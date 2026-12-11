@@ -298,7 +298,7 @@ const pages = {
       lead: (fields: number | null) => fill(methodHead.sections.topics.lead, { fields: fields == null ? '' : String(fields) }),
       more: {
         table: (version: string | null) =>
-          `Die Zuordnung steht in \`config/topics.yaml\`${version ? `, Version ${version}` : ''}. Jeder Sachbereich gehört zu genau einem Themenfeld. Ein Hauptthema bestimmen wir nicht: Alle Themenfelder eines Geschäfts gelten gleich. Die Zuordnung ist ein erster Stand und wird noch überprüft. Ändert sie sich, steigt die Version.`,
+          `Die Zuordnung steht in \`config/topics.yaml\`${version ? `, Version ${version}` : ''}. Jeder Sachbereich gehört zu genau einem Themenfeld. Ein Hauptthema bestimmen wir nicht: Alle Themenfelder eines Geschäfts gelten gleich. Die Zuordnung ist geprüft und bestätigt. Ändert sie sich, steigt die Version.`,
         counts:
           'Pro Themenfeld gibt es zurzeit nur Anzahlen: wie viele Geschäfte und gezählte Abstimmungen dazugehören, keine eigene Kernzahl. Ein einzelnes Geschäft mit vielen Abstimmungen, etwa der Voranschlag, kann ein Feld fast allein ausmachen. Weil ein Geschäft mehrere Themenfelder haben kann, kann die Summe über alle Felder grösser sein als die Gesamtzahl. Abstimmungen ohne Geschäft gehören zu keinem Feld.',
         filter: 'Der Themenfilter zeigt nur die Abstimmungen eines Themenfelds oder hebt sie hervor. Er ändert keine Kennzahl.',

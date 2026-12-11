@@ -1,0 +1,496 @@
+"""Beide Räte zusammen: abgeleitete Dateien aus den Sessionsberichten (monitor combine).
+
+Regeln: docs/methode.md, Abschnitt «Beide Räte zusammen». Es entsteht keine neue Kennzahl:
+Die Dateien zählen, paaren und übernehmen nur, was in den Berichten `<rat>-<sessionId>.json`
+(kind = session) steht. Kopfdateien, Legislatur- und Sachbereichsberichte bleiben aussen vor,
+Rohdaten auch. Nur Standardbibliothek, damit der Schritt beim Website-Bau schnell bleibt.
+
+Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session und die Geschäfte in
+`SHARDS` Schalen `businesses/<k>.json` (k = businessId mod SHARDS), damit die Website wenige
+Dateien hochlädt. Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+"""
+
+import json
+import re
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+from ..councils import councils
+
+SESSION_PREFIX = "session-"
+SESSION_OUT = re.compile(r"^session-\d+\.json$")
+BUSINESS_DIR = "businesses"
+# Dateiformat, keine Regel: feste Zahl der Schalen, jede Schale nennt sie selbst (`shards`).
+SHARDS = 64
+# Nur bei diesen Abstimmungstypen stehen die Positionen der Fraktionen in den Stationen.
+STATION_GROUP_TYPES = ("final", "overall")
+PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
+GROUP_KEYS = ("code", "abbr", "name", "seats")
+
+
+class CombineError(ValueError):
+    """Widersprüchliche oder doppelte Berichte: combine schreibt dann nichts."""
+
+
+def _council_order() -> list[str]:
+    """Räte in der Reihenfolge von config/councils.yaml (NR vor SR), klein geschrieben."""
+    return [c.slug for c in councils().values()]
+
+
+def _dump(data: object) -> str:
+    """Wie write_report: eingerückt mit einem Leerzeichen, Umlaute unverändert."""
+    return json.dumps(data, ensure_ascii=False, indent=1)
+
+
+def _natural(value: str | None) -> tuple:
+    """Natürliche Sortierung: Ziffernfolgen als Zahl, «25.082» vor «25.1000»."""
+    if value is None:
+        return ()
+    parts = re.findall(r"\d+|\D+", str(value))
+    return tuple((0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts)
+
+
+def _downloaded(report: dict) -> datetime:
+    return datetime.fromisoformat(report["source"]["downloadedAt"])
+
+
+def _vote_key(v: dict) -> tuple:
+    """Abstimmungen nach Beginn, bei gleichem Beginn nach ID als Zahl."""
+    vid = str(v["id"])
+    return (v["start"], int(vid) if vid.isdigit() else 0, vid)
+
+
+def _session_id(report: dict) -> int:
+    return int(str(report["id"]).split("-", 1)[1])
+
+
+def load_session_reports(folder: Path) -> list[dict]:
+    """Alle Sessionsberichte `<rat>-<sessionId>.json` im Ordner, nach Session und Rat.
+
+    Bricht ab, wenn ein Bericht doppelt vorkommt oder der Dateiname nicht zur ID passt.
+    """
+    order = _council_order()
+    name = re.compile(rf"^({'|'.join(map(re.escape, order))})-(\d+)\.json$")
+    seen: dict[str, Path] = {}
+    reports = []
+    for path in sorted(folder.glob("*.json")):
+        m = name.match(path.name)
+        if not m:
+            continue
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(report, dict) or report.get("kind", "session") != "session":
+            continue
+        rid = report.get("id")
+        if rid in seen:
+            raise CombineError(f"Bericht {rid} doppelt: {seen[rid].name} und {path.name}")
+        seen[rid] = path
+        if rid != path.stem or str(report.get("council", "")).lower() != m[1]:
+            raise CombineError(
+                f"{path.name}: Bericht {rid} (Rat {report.get('council')}) passt nicht zum Namen"
+            )
+        reports.append(report)
+    return sorted(reports, key=lambda r: (_session_id(r), order.index(_council(r))))
+
+
+def _council(report: dict) -> str:
+    return str(report["council"]).lower()
+
+
+def _same(reports: dict[str, dict], key: str, sid: int):
+    """Wert, der in allen Berichten einer Session gleich sein muss (Titel, Legislatur, Art)."""
+    values = {c: r.get(key) for c, r in reports.items()}
+    distinct = {_dump(v) for v in values.values()}
+    if len(distinct) > 1:
+        raise CombineError(f"Session {sid}: {key} widersprüchlich: {values}")
+    return next(iter(values.values()))
+
+
+def _topic_version(reports: dict[str, dict], sid: int | None) -> str | None:
+    versions = {
+        c: (r.get("topicFields") or {}).get("version")
+        for c, r in reports.items()
+        if (r.get("topicFields") or {}).get("version") is not None
+    }
+    if len(set(versions.values())) > 1:
+        raise CombineError(f"Session {sid}: Themenfelder in verschiedenen Versionen: {versions}")
+    return next(iter(versions.values()), None)
+
+
+def _votes_by_business(report: dict) -> dict[int, list[dict]]:
+    """Abstimmungen mit Geschäft, pro Geschäft; Abstimmungen ohne Geschäft zählen nirgends."""
+    out: dict[int, list[dict]] = {}
+    for v in report["votes"]:
+        bid = v.get("businessId")
+        if bid is not None:
+            out.setdefault(int(bid), []).append(v)
+    return out
+
+
+def _business_entry(report: dict, bid: int, vote: dict) -> dict:
+    """Eintrag des Geschäfts im Bericht; fehlt er, bricht combine ab (methode.md)."""
+    entry = (report.get("businesses") or {}).get(str(bid))
+    if entry is None:
+        raise CombineError(f"{report['id']}: Geschäft {bid} hat Abstimmungen, aber keinen Eintrag")
+    if not entry.get("number"):
+        raise CombineError(f"{report['id']}: Geschäft {bid} ohne Nummer")
+    known = {f["id"] for f in (report.get("topicFields") or {}).get("fields") or []}
+    if unknown := set(entry.get("topicFields") or []) - known:
+        raise CombineError(f"{report['id']}: Geschäft {bid} mit unbekanntem Themenfeld {unknown}")
+    return entry
+
+
+def _latest(candidates: list[tuple[str, dict]]) -> tuple[str, dict]:
+    """Bericht mit dem jüngsten Abruf; Gleichstand: Rat in der Folge NR vor SR, dann die
+    höhere Session-ID."""
+    order = _council_order()
+    return min(
+        candidates,
+        key=lambda cr: (
+            -_downloaded(cr[1]).timestamp(),
+            order.index(cr[0]),
+            -_session_id(cr[1]),
+        ),
+    )
+
+
+def _fields_of(reports: dict[str, dict], bid: int) -> set[str]:
+    """Vereinigung der Themenfelder des Geschäfts aus allen Berichten der Session."""
+    out: set[str] = set()
+    for r in reports.values():
+        out |= set(((r.get("businesses") or {}).get(str(bid)) or {}).get("topicFields") or [])
+    return out
+
+
+def _field_list(reports: dict[str, dict]) -> list[dict]:
+    """Themenfelder (id, label) in der Reihenfolge der Berichte (= config/topics.yaml)."""
+    for r in reports.values():
+        fields = (r.get("topicFields") or {}).get("fields")
+        if fields:
+            return [{"id": f["id"], "label": f.get("label")} for f in fields]
+    return []
+
+
+def opposed(vote: dict) -> bool:
+    """Mindestens eine Fraktion mit Position gegen das Ergebnis: Nein bei angenommen, Ja bei
+    abgelehnt. Gespalten und Enthaltung zählen nicht; anderes Ergebnis: nie dagegen."""
+    against = {"accepted": "no", "rejected": "yes"}.get(vote["result"].get("outcome"))
+    return against is not None and any(g.get("position") == against for g in vote["groups"])
+
+
+def _result(vote: dict) -> dict:
+    r = vote["result"]
+    return {k: r.get(k) for k in ("yes", "no", "abstain", "outcome")}
+
+
+def _positions(vote: dict) -> list[dict]:
+    return [{"group": g["group"], "position": g.get("position")} for g in vote["groups"]]
+
+
+def _patterns(report: dict) -> dict | None:
+    """Muster des Berichts ohne Band (scale) und ohne gleich gewichtete Geschäfte."""
+    p = report.get("patterns")
+    if not p:
+        return None
+    out: dict = {"items": [{k: item.get(k) for k in PATTERN_ITEM_KEYS} for item in p["items"]]}
+    if "coverage" in p:
+        out["coverage"] = {k: p["coverage"].get(k) for k in ("count", "share")}
+    if "other" in p:
+        out["other"] = {k: p["other"].get(k) for k in ("count", "combinations", "maxCount")}
+    return out
+
+
+def _top_business(report: dict) -> dict | None:
+    top = report.get("topBusiness")
+    if not top:
+        return None
+    entry = (report.get("businesses") or {}).get(str(top["businessId"]))
+    if entry is None:
+        raise CombineError(f"{report['id']}: topBusiness {top['businessId']} ohne Eintrag")
+    return dict(top) | {"number": entry["number"], "title": entry["title"]}
+
+
+def _council_block(report: dict, by_business: dict[int, list[dict]]) -> dict:
+    return {
+        "report": report["id"],
+        "status": report["status"],
+        "start": report["start"],
+        "end": report["end"],
+        "totals": report["totals"],
+        "businesses": len(by_business),
+        "groups": [{k: g.get(k) for k in GROUP_KEYS} for g in report["groups"]],
+        "displayOrder": report.get("displayOrder"),
+        "minVotes": report.get("minVotes"),
+        "belowMinimum": report.get("belowMinimum"),
+        "headline": report.get("headline"),
+        "patterns": _patterns(report),
+        "topBusiness": _top_business(report),
+    }
+
+
+def _source(report: dict) -> dict:
+    s = report["source"]
+    return {k: s.get(k) for k in ("name", "downloadedAt", "rulesVersion")}
+
+
+def combine_session(sid: int, reports: dict[str, dict]) -> dict:
+    """Eine Session, beide Räte (Rat ohne Bericht fehlt). reports: Rat (klein) -> Bericht."""
+    order = [c for c in _council_order() if c in reports]
+    reports = {c: reports[c] for c in order}
+    title = _same(reports, "title", sid)
+    legislature = _same(reports, "legislature", sid)
+    session_type = _same(reports, "sessionType", sid)
+    by_business = {c: _votes_by_business(r) for c, r in reports.items()}
+    all_ids = sorted({b for votes in by_business.values() for b in votes})
+
+    # Angaben zum Geschäft: Bericht mit dem jüngsten Abruf (wie businesses/<id>.json)
+    info: dict[int, dict] = {}
+    for bid in all_ids:
+        c, r = _latest([(c, reports[c]) for c in order if bid in by_business[c]])
+        info[bid] = _business_entry(r, bid, min(by_business[c][bid], key=_vote_key))
+    fields_of = {
+        bid: _fields_of({c: reports[c] for c in order if bid in by_business[c]}, bid)
+        for bid in all_ids
+    }
+
+    topic_fields = []
+    for f in _field_list(reports):
+        ids = [b for b in all_ids if f["id"] in fields_of[b]]
+        per_council = {}
+        for c in order:
+            own = reports[c].get("businesses") or {}
+            per_council[c] = sum(
+                1
+                for b in by_business[c]
+                if f["id"] in ((own.get(str(b)) or {}).get("topicFields") or [])
+            )
+        topic_fields.append(
+            {"id": f["id"], "label": f["label"], "businesses": len(ids)}
+            | per_council
+            | {"items": ids}
+        )
+
+    finals = _finals(reports, info, fields_of, _field_list(reports))
+    both = (
+        sum(1 for b in all_ids if all(b in by_business[c] for c in order)) if len(order) > 1 else 0
+    )
+    return {
+        "id": f"{SESSION_PREFIX}{sid}",
+        "kind": "sessionBoth",
+        "sessionId": sid,
+        "title": title,
+        "legislature": legislature,
+        "sessionType": session_type,
+        "start": min(r["start"] for r in reports.values()),
+        "end": max(r["end"] for r in reports.values()),
+        "status": "final"
+        if all(r["status"] == "final" for r in reports.values())
+        else "provisional",
+        "reports": {c: r["id"] for c, r in reports.items()},
+        "source": {c: _source(r) for c, r in reports.items()},
+        "topicFieldsVersion": _topic_version(reports, sid),
+        "councils": {c: _council_block(r, by_business[c]) for c, r in reports.items()},
+        "businesses": {"total": len(all_ids), "both": both},
+        "topicFields": topic_fields,
+        "withoutField": sum(1 for b in all_ids if not fields_of[b]),
+        "finals": finals,
+        "finalsSummary": {
+            "entries": len(finals),
+            "opposed": sum(1 for e in finals if e["opposed"]),
+        }
+        | {c: sum(1 for e in finals if c in e["votes"]) for c in order},
+    }
+
+
+def _finals(
+    reports: dict[str, dict], info: dict[int, dict], fields_of: dict, field_list: list[dict]
+) -> list[dict]:
+    """Schlussabstimmungen gepaart nach (Geschäft, Erlassnummer oder None)."""
+    pairs: dict[tuple, dict[str, list[dict]]] = {}
+    for c, r in reports.items():
+        for v in r["votes"]:
+            if v.get("voteType") != "final" or v.get("businessId") is None:
+                continue
+            number = (v.get("draft") or {}).get("number")
+            key = (int(v["businessId"]), None if number is None else str(number))
+            pairs.setdefault(key, {}).setdefault(c, []).append(v)
+    out = []
+    for (bid, _), per_council in pairs.items():
+        votes = {c: sorted(per_council[c], key=_vote_key) for c in reports if c in per_council}
+        # Erlass aus der massgeblichen (letzten) Abstimmung des ersten Rats (NR vor SR)
+        first = votes[next(iter(votes))][-1]
+        draft = first.get("draft")
+        e = info[bid]
+        out.append(
+            {
+                "businessId": bid,
+                "number": e.get("number"),
+                "title": e.get("title"),
+                "type": e.get("type"),
+                "draft": None
+                if draft is None
+                else {"number": draft.get("number"), "title": draft.get("title")},
+                "topicFields": [f["id"] for f in field_list if f["id"] in fields_of[bid]],
+                "votes": {
+                    c: [
+                        {
+                            "id": v["id"],
+                            "start": v["start"],
+                            "result": _result(v),
+                            "groups": _positions(v),
+                            "opposed": opposed(v),
+                        }
+                        for v in vs
+                    ]
+                    for c, vs in votes.items()
+                },
+                "opposed": any(opposed(vs[-1]) for vs in votes.values()),
+            }
+        )
+    out.sort(
+        key=lambda e: (
+            _natural(e["number"]),
+            e["businessId"],
+            _natural(None if e["draft"] is None else e["draft"]["number"]),
+        )
+    )
+    return out
+
+
+def _compact(v: dict) -> dict:
+    """Abstimmung einer Station; Positionen der Fraktionen nur bei Schluss- und
+    Gesamtabstimmungen (sonst verlinkt die Seite auf die Abstimmung)."""
+    out = {
+        "id": v["id"],
+        "start": v["start"],
+        "voteType": v.get("voteType"),
+        "subject": v.get("subject"),
+        "draft": v.get("draft"),
+        "result": _result(v),
+        "filtered": v["filtered"],
+        "coalitionType": v.get("coalitionType"),
+        "pattern": v.get("pattern"),
+    }
+    if v.get("voteType") in STATION_GROUP_TYPES:
+        out["groups"] = _positions(v)
+    return out
+
+
+def _display_groups(report: dict) -> list[dict]:
+    """Fraktionen des Berichts (code, abbr) in der Anzeigefolge, übrige dahinter."""
+    order = report.get("displayOrder") or []
+    groups = report["groups"]
+
+    def rank(i: int) -> tuple[int, int]:
+        code = groups[i]["code"]
+        return (order.index(code) if code in order else len(order), i)
+
+    ranked = sorted(range(len(groups)), key=rank)
+    return [{"code": groups[i]["code"], "abbr": groups[i].get("abbr")} for i in ranked]
+
+
+def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) -> dict:
+    """Ein Geschäft über Räte und Sessionen. stations_in: (Rat, Bericht, Abstimmungen).
+
+    Ergebnis ohne `id` und `kind`: Es steht unter seiner ID in der Schale (`shard`)."""
+    order = _council_order()
+    with_entry = [(c, r) for c, r, _ in stations_in if str(bid) in (r.get("businesses") or {})]
+    if with_entry:
+        _, chosen = _latest(with_entry)
+        business = chosen["businesses"][str(bid)]
+    else:
+        # erste Abstimmung der ersten Station (gleiche Ordnung wie die Stationen)
+        c, chosen, votes = min(
+            stations_in, key=lambda x: (_vote_key(min(x[2], key=_vote_key))[:2], order.index(x[0]))
+        )
+        business = _business_entry(chosen, bid, min(votes, key=_vote_key))
+    labels = {f["id"]: f.get("label") for f in (chosen.get("topicFields") or {}).get("fields", [])}
+
+    stations = []
+    for c, r, votes in stations_in:
+        vs = sorted(votes, key=_vote_key)
+        stations.append(
+            {
+                "report": r["id"],
+                "council": c,
+                "sessionId": _session_id(r),
+                "title": r.get("title"),
+                "start": r["start"],
+                "end": r["end"],
+                "status": r["status"],
+                "downloadedAt": r["source"]["downloadedAt"],
+                "votes": [_compact(v) for v in vs],
+            }
+        )
+    stations.sort(
+        key=lambda s: (_vote_key(s["votes"][0])[:2], order.index(s["council"]), s["sessionId"])
+    )
+    last_report = {s["council"]: s["report"] for s in stations}
+    reports_by_id = {r["id"]: r for _, r, _ in stations_in}
+    totals = {}
+    for c in order:
+        own = [v for s in stations if s["council"] == c for v in s["votes"]]
+        if own:
+            totals[c] = {"votes": len(own), "counted": sum(1 for v in own if not v["filtered"])}
+    return {
+        "businessId": bid,
+        "source": {"name": chosen["source"].get("name"), "report": chosen["id"]},
+        "business": business,
+        "topicFields": [
+            {"id": f, "label": labels.get(f)} for f in business.get("topicFields") or []
+        ],
+        "groups": {
+            c: _display_groups(reports_by_id[last_report[c]]) for c in order if c in last_report
+        },
+        "totals": totals,
+        "stations": stations,
+    }
+
+
+def combine(folder: Path) -> dict[str, dict]:
+    """Alle abgeleiteten Dateien als {relativer Pfad: Inhalt}, ohne zu schreiben."""
+    reports = load_session_reports(folder)
+    by_session: dict[int, dict[str, dict]] = {}
+    for r in reports:
+        by_session.setdefault(_session_id(r), {})[_council(r)] = r
+    out: dict[str, dict] = {}
+    for sid in sorted(by_session):
+        out[f"{SESSION_PREFIX}{sid}.json"] = combine_session(sid, by_session[sid])
+
+    per_business: dict[int, list[tuple[str, dict, list[dict]]]] = {}
+    for r in reports:
+        for bid, votes in _votes_by_business(r).items():
+            per_business.setdefault(bid, []).append((_council(r), r, votes))
+    shards: list[dict[str, dict]] = [{} for _ in range(SHARDS)]
+    for bid in sorted(per_business):
+        shards[shard_of(bid)][str(bid)] = combine_business(bid, per_business[bid])
+    # alle Schalen, auch leere: feste Dateizahl
+    for k, businesses in enumerate(shards):
+        out[f"{BUSINESS_DIR}/{k}.json"] = {
+            "id": f"businesses-{k}",
+            "kind": "businessShard",
+            "shard": k,
+            "shards": SHARDS,
+            "businesses": businesses,
+        }
+    return out
+
+
+def shard_of(bid: int) -> int:
+    """Schale eines Geschäfts: businessId mod SHARDS."""
+    return int(bid) % SHARDS
+
+
+def write_combined(folder: Path) -> dict[str, dict]:
+    """Rechnet alles zuerst, entfernt dann alte abgeleitete Dateien und schreibt die neuen."""
+    files = combine(folder)
+    for old in sorted(folder.glob(f"{SESSION_PREFIX}*.json")):
+        if SESSION_OUT.match(old.name):
+            old.unlink()
+    if (folder / BUSINESS_DIR).is_dir():
+        shutil.rmtree(folder / BUSINESS_DIR)
+    for rel, data in files.items():
+        path = folder / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_dump(data), encoding="utf-8")
+    return files

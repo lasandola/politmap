@@ -23,6 +23,9 @@ from .findings import Findings
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema" / "export.json"
 BASIC = ("string", "number", "boolean", "null", "object", "array", "any")
 SAMPLES = 3  # konkrete Fundstellen pro Meldung
+# Arten, die keine Berichte sind: eigener Weg durch check_export_schema
+OTHER_KINDS = ("index", "sessionBoth", "businessShard")
+COMBINED_KINDS = ("sessionBoth", "businessShard")
 
 
 def load_schema(path: Path = SCHEMA_PATH) -> dict:
@@ -311,10 +314,11 @@ def _kind_object(
 ) -> ObjectSpec | None:
     """Objekt des Schemas zur Art des Berichts (kind), für Kopfdateien ohne heads.without."""
     kind = doc.get("kind", "session") if isinstance(doc, dict) else None
-    name = schema.files.get(kind) if kind != "index" else None
+    name = schema.files.get(kind) if kind not in OTHER_KINDS else None
     if name is None:
+        kinds = sorted(k for k in schema.files if k not in OTHER_KINDS)
         findings.add("P4", "error" if strict else "info", "schema_type", f"{label}: kind",
-                     "Art des Berichts nicht im Schema", expected=sorted(schema.files),
+                     "Art des Berichts nicht im Schema", expected=kinds,
                      actual=kind)  # fmt: skip
         return None
     return schema.head_object(name) if head else schema.objects[name]
@@ -327,8 +331,11 @@ def check_export_schema(
     current_version: str,
     findings: Findings,
     schema: ExportSchema | None = None,
+    combined: list[tuple[str, object, bool]] | None = None,
 ) -> str:
-    """Alle geprüften Dateien gegen das Schema. Gibt die Version des Schemas zurück."""
+    """Alle geprüften Dateien gegen das Schema. Gibt die Version des Schemas zurück.
+
+    combined: abgeleitete Dateien beider Räte (Name, Inhalt, streng)."""
     schema = schema or ExportSchema()
     for rid, rep in sorted(reports.items()):
         strict = _rules_version(rep) == current_version
@@ -353,4 +360,12 @@ def check_export_schema(
             for r in reports.values()
         )
         check_file(name, index, index_obj, schema, strict, findings)
+    for name, doc, strict in combined or []:
+        kind = doc.get("kind") if isinstance(doc, dict) else None
+        if kind not in COMBINED_KINDS:
+            findings.add("P4", "error" if strict else "info", "schema_type", f"{name}: kind",
+                         "Art der Datei beider Räte nicht im Schema",
+                         expected=list(COMBINED_KINDS), actual=kind)  # fmt: skip
+            continue
+        check_file(name, doc, schema.objects[schema.files[kind]], schema, strict, findings)
     return schema.version

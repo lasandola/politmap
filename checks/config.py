@@ -122,6 +122,12 @@ def council_keys(path: Path = CONFIG / "councils.yaml") -> dict[str, str]:
     return {str(v["key"]): k for k, v in data.items()}
 
 
+def council_slugs(path: Path = CONFIG / "councils.yaml") -> list[str]:
+    """Räte klein wie in den Dateinamen (nr, sr), in der Reihenfolge der Datei (NR vor SR)."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return [str(k).lower() for k in data]
+
+
 @dataclass(frozen=True)
 class TopicFieldMap:
     """Themenfelder aus config/topics.yaml, unabhängig von pipeline/ gelesen."""
