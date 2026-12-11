@@ -1,0 +1,486 @@
+# KI-Texte zu Geschäft 26.4121, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264121
+number: '26.4121'
+title:
+  de: Raumluftqualität in Schulen und Alters- und Pflegeheimen nachhaltig verbessern
+  fr: Améliorer durablement la qualité de l'air intérieur dans les écoles et les établissements médico-sociaux (EMS)
+  it: Migliorare durevolmente la qualità dell'aria nelle scuole e nelle case di cura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Raumluftqualität in Schulen sowie Alters- und Pflegeheimen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt einen Bericht über Massnahmen zur Gewährleistung einer ausreichenden Raumluftqualität in Schulen sowie Alters- und Pflegeheimen [f1]. Dabei soll geprüft werden, ob Zielwerte für den Luftwechsel und die CO²-Konzentration festgelegt werden können [f2] und ob ein Bundesprogramm zur finanziellen Unterstützung von Lüftungsanlagen möglich ist [f3]. Der Bundesrat weist darauf hin, dass die Zuständigkeit bei den Kantonen und Gemeinden liegt [f5] und keine gesetzliche Grundlage für eine Förderung allein aufgrund der Innenraumluftqualität existiert [f6].
+      facts: [f1, f2, f3, f5, f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat [f1].
+      facts: [f1]
+    - text: Es geht um die Luftqualität in Schulen und Heimen [f1].
+      facts: [f1]
+    - text: Der Bericht soll Zielwerte für den Luftwechsel prüfen [f2].
+      facts: [f2]
+    - text: Auch eine finanzielle Hilfe für Lüftungsanlagen soll untersucht werden [f3].
+      facts: [f3]
+    - text: Laut Bundesrat sind die Kantone und Gemeinden zuständig [f5].
+      facts: [f5]
+    - text: Eine gesetzliche Grundlage für eine solche Hilfe gibt es nicht [f6].
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur la qualité de l'air intérieur dans les écoles et les EMS.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les mesures pour garantir une qualité d'air suffisante dans les écoles et les EMS, incluant l'examen de valeurs cibles pour le CO² et le renouvellement de l'air ainsi que d'un soutien financier pour les ventilations.
+      facts: [f1, f2, f3]
+    - text: La demande s'appuie sur une étude de l'OFSP indiquant que l'air était insuffisant dans environ deux tiers des écoles suisses.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter le postulat, car la compétence en matière d'hygiène et de santé dans les bâtiments revient aux cantons et aux communes et qu'il n'existe pas de base légale pour un soutien fondé uniquement sur la qualité de l'air.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un texte demande un rapport sur l'air dans les écoles et les EMS.
+      facts: [f1]
+    - text: Il s'agit de fixer des limites pour le gaz CO².
+      facts: [f2]
+    - text: Le texte propose aussi une aide financière pour les ventilations.
+      facts: [f3]
+    - text: Selon l'OFSP, l'air est mauvais dans environ deux tiers des écoles.
+      facts: [f4]
+    - text: Le Conseil fédéral veut refuser cette demande.
+      facts: [f5, f6]
+    - text: Il dit que les cantons et les communes sont responsables.
+      facts: [f5]
+    - text: Il n'y a pas de loi pour payer seulement pour la qualité de l'air.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla qualità dell'aria nelle scuole e nelle case di cura. [f1]
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un rapporto su misure per garantire una qualità dell'aria sufficiente nelle scuole e nelle case di cura, includendo l'analisi di valori di riferimento per il ricambio d'aria e la CO₂ [f1, f2]. Si chiede inoltre di valutare un sostegno finanziario per gli impianti di ventilazione tramite il Programma Edifici o un programma specifico [f3]. Secondo il Consiglio federale, la competenza in materia di igiene e salute negli edifici spetta a Cantoni e Comuni [f5]. Il Consiglio federale propone di respingere il postulato [responseProposal].
+      facts: [f1, f2, f3, f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla qualità dell'aria [f1]. Questo riguarda le scuole e le case di cura [f1]. Il rapporto deve valutare limiti per la CO₂ e il ricambio d'aria [f2]. Deve verificare se lo Stato può pagare i nuovi impianti di ventilazione [f3]. Secondo il Consiglio federale, di questo si occupano i Cantoni e i Comuni [f5]. Il Consiglio federale non ha basi legali per dare soldi solo per l'aria interna [f6]. Il Consiglio federale propone di respingere la richiesta [responseProposal].
+      facts: [f1, f2, f3, f5, f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über Massnahmen zur Gewährleistung einer ausreichenden Raumluftqualität in Schulen sowie Alters- und Pflegeheimen vorlegen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen, in dem Massnahmen aufgezeigt werden, mit denen eine ausreichende Raumluftqualität in Schulen und Alters- und Pflegeheimen in der Schweiz gewährleistet werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll prüfen, ob Zielwerte für die Raumluftqualität, insbesondere für den Luftwechsel und die CO₂-Konzentration, festgelegt werden können.
+  quote: die Möglichkeit, gemeinsam mit den Kantonen und Gemeinden Zielwerte oder Mindestanforderungen für die Raumluftqualität in Schulräumen und Alters- und Pflegeheimen festzulegen, insbesondere in Bezug auf den Luftwechsel und die CO₂-Konzentration
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, ob ein Bundesprogramm zur finanziellen Unterstützung für Lüftungsanlagen eingerichtet oder in das bestehende Gebäudeprogramm integriert werden kann.
+  quote: die Möglichkeit, gemeinsam mit den Kantonen ein Bundesprogramm zur finanziellen Unterstützung des Einbaus oder der Modernisierung von Lüftungsanlagen in Schulen und Alters- und Pflegeheimen einzurichten, wobei zu prüfen ist, ob diese Unterstützung in das Gebäudeprogramm oder in ein spezifisches Programm des Bundes integriert werden kann
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass laut einer Studie des BAG die Luftqualität in etwa zwei Dritteln der Schweizer Schulen ungenügend war.
+  quote: Laut einer Studie des BAG war die Luftqualität in rund zwei Dritteln der Schweizer Schulen unzureichend.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für Sicherheit, Hygiene und Gesundheitsschutz in Gebäuden bei den Kantonen und Gemeinden.
+  quote: Sicherheit, Hygiene und Gesundheitsschutz in Gebäuden liegt in der Zuständigkeit der Kantone und Gemeinden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass keine gesetzliche Grundlage für eine Förderung existiert, die allein auf dem Kriterium der Innenraumluftqualität basiert.
+  quote: Für eine Förderung allein nach dem Kriterium der Innenraumluftqualität hat der Bund keine gesetzliche Grundlage.
+checks:
+  status: fail
+  rules:
+  - check: too_long
+    level: fail
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, höchstens 120
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5, 6'
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 2'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 3'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: 'Zahl ohne Beleg: 5'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: 'Zahl ohne Beleg: 6'
+  - check: too_long
+    level: fail
+    lang: fr
+    text: summary
+    detail: 648 Zeichen, höchstens 600
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: sentence_count
+    level: fail
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5'
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5, 6'
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 83 Wörter, höchstens 15
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: teaser
+    detail: 'de: [], it: [''1'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''1'', ''2'', ''3'', ''5'', ''6''], fr: []'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5'', ''f6''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''1'', ''2'', ''3'', ''5'', ''6''], it: [''1'', ''2'', ''3'', ''5'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''1'', ''2'', ''3'', ''5'', ''6''], fr: []'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5'', ''f6''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '2'
+    textsHash: 9d1f98010dcb
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: Der Satz ist korrekt, da er sich direkt auf den Inhalt des Postulats bezieht.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz geht über den Inhalt des Postulats hinaus, da es nicht um die Erstellung eines Berichts, sondern um die Aufforderung an den Bundesrat geht.
+    - check: ai_evaluative
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz enthält wertende Aussagen wie 'nachhaltig verbessern', die nicht im Postulat enthalten sind.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie Zielwerte für den Luftwechsel und die CO₂-Konzentration.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Prüfung eines Bundesprogramms zur finanziellen Unterstützung.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine Förderung.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Erstellung eines Berichts.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Luftqualität in Schulen und Heimen.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie Zielwerte für den Luftwechsel.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die finanzielle Hilfe für Lüftungsanlagen.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine solche Hilfe.
+    - check: ai_unsupported
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: Der Satz ist korrekt, da er sich direkt auf den Inhalt des Postulats bezieht.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: Der Satz geht über den Inhalt des Postulats hinaus, da es nicht um die Erstellung eines Berichts, sondern um die Aufforderung an den Bundesrat geht.
+    - check: ai_evaluative
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: Der Satz enthält wertende Aussagen wie 'garantir une qualité de l'air suffisante', die nicht im Postulat enthalten sind.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie Zielwerte für die CO₂-Konzentration und den Luftwechsel.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Prüfung eines Bundesprogramms zur finanziellen Unterstützung.
+    - check: ai_evaluative
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: Der Satz enthält wertende Aussagen wie 'propose de rejeter', die nicht im Postulat enthalten sind.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine Förderung.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Erstellung eines Berichts.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zielwerte für den CO₂.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die finanzielle Hilfe für Lüftungsanlagen.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine solche Hilfe.
+    - check: ai_unsupported
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: Der Satz ist korrekt, da er sich direkt auf den Inhalt des Postulats bezieht.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 1
+      detail: Der Satz geht über den Inhalt des Postulats hinaus, da es nicht um die Erstellung eines Berichts, sondern um die Aufforderung an den Bundesrat geht.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Prüfung von Zielwerten für den Luftwechsel und die CO₂-Konzentration.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Prüfung eines Bundesprogramms zur finanziellen Unterstützung.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine Förderung.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Erstellung eines Berichts.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie Zielwerte für die CO₂ und den Luftwechsel.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die finanzielle Hilfe für impianti di ventilazione.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die Zuständigkeit der Kantone und Gemeinden.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz enthält Informationen, die nicht im Postulat enthalten sind, wie die fehlende gesetzliche Grundlage für eine solche Hilfe.
+    usage:
+      inputTokens: 3841
+      outputTokens: 2436
+      seconds: 25.9
+      calls: 1
+      chf: 0.002595
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, das Postulat abzulehnen.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6827af2cf9769252
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264121
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 10058
+    outputTokens: 1940
+    seconds: 28.0
+    calls: 4
+    chf: 0.002788
+    structuredOutput: json_schema

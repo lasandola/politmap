@@ -1,0 +1,121 @@
+# KI-Texte zu Geschäft 24.3230, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243230
+number: '24.3230'
+title:
+  de: Für eine harmonisierte und nationale Strategie des Wasserverbrauchs
+  fr: Pour une stratégie harmonisée et nationale de la consommation d'eau
+  it: Per una strategia nazionale armonizzata per il consumo idrico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestinhalte der kantonalen Richtpläne integrieren.
+  quote: Der Bundesrat wird beauftragt, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung könnte durch Anpassungen im Raumplanungsgesetz, in den Richtlinien des Bundesamtes für Raumentwicklung oder in der Gewässerschutzgesetzgebung erfolgen.
+  quote: 'Dieses Ziel könnte beispielsweise verankert werden durch: 1. die Aufnahme eines neuen Artikels 8c über den «Inhalt des Richtplans im Bereich Wasser» in das Raumplanungsgesetz (RPG); und/oder 2. die Änderung der Richtlinien des Bundesamtes für Raumentwicklung (ARE) für die Erstellung der kantonalen Richtpläne; und/oder 3. die Änderung der Bundesgesetzgebung zum Gewässerschutz'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut dem Bundesamt für Umwelt könnte die Wassermenge in der Schweiz im Sommer um bis zu 50 Prozent sinken.
+  quote: Das Bundesamt für Umwelt (BAFU) schätzt, dass die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent erleben könnte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Echtzeitüberwachungssysteme zur Reduzierung von Wasserverlusten in Netzen und Haushalten beitragen könnten.
+  quote: Systeme zur Echtzeitüberwachung des Verbrauchs könnten eine entscheidende Rolle bei der Reduzierung von Verlusten sowohl im Verteilungsnetz als auch in den Haushalten spielen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder von Netzverlusten.
+  quote: Der kantonale Richtplan ist allerdings nicht das richtige Instrument, um den Trinkwasserverbauch und die Verluste an Trinkwasser durch mangelnden Netzunterhalt zu reduzieren.
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+rejectedFacts:
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+error: 'gemma-4-31b: keine gültige Antwort (Unterminated string starting at: line 1 column 197 (char 196))'
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ad3b591f66315ad
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243230
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 4333
+    outputTokens: 8750
+    seconds: 106.8
+    calls: 3
+    chf: 0.004367
+    structuredOutput: json_schema

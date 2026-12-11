@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 25.4154, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254154
+number: '25.4154'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl Personal-Vollzeitäquivalente einführt (f1). Laut Begründung stieg die Zahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten im Jahr 2007 auf 39 000 im Jahr 2024 (f3). Der Bundesrat lehnt eine solche Obergrenze ab, da sie die Aufgabenerfüllung der Bundesverwaltung beeinträchtigen und politische Entscheide behindern könnte (f5, f6).
+      facts: [f1, f3, f5, f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten (f1).
+      facts: [f1]
+    - text: Die Zahl der Angestellten stieg von etwa 32 000 im Jahr 2007 auf 39 000 im Jahr 2024 (f3).
+      facts: [f3]
+    - text: Der Bundesrat lehnt diese Grenze ab (f6).
+      facts: [f6]
+    - text: Laut Bundesrat könnte die Arbeit der Verwaltung dadurch schlechter werden (f5).
+      facts: [f5]
+    - text: Auch politische Entscheide könnten behindert werden (f6).
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'instauration d'un plafond fixe pour le nombre d'employés en équivalents plein temps (EPT).
+      facts: [f1]
+    summary:
+    - text: Selon la motivation, le nombre d'employés est passé de quelque 32 000 EPT en 2007 à 39 000 EPT en 2024, et les dépenses de personnel sont estimées à plus de 6,5 milliards de francs en 2025 [f2, f3]. La numérisation et l'automatisation permettraient de renoncer à un nouveau recrutement [f4]. Le Conseil fédéral propose de rejeter la motion, car un plafonnement durable pourrait nuire à l'exécution des tâches de l'administration et entraver des décisions politiques [f5, f6].
+      facts: [f2, f3, f4, f5, f6]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés de la Confédération [f1].
+      facts: [f1]
+    - text: Le nombre d'employés est monté à 39 000 EPT en 2024 [f3].
+      facts: [f3]
+    - text: Les coûts du personnel sont estimés à plus de 6,5 milliards de francs en 2025 [f2].
+      facts: [f2]
+    - text: Le numérique pourrait remplacer du personnel [f4].
+      facts: [f4]
+    - text: Le Conseil fédéral refuse ce plafond [f6].
+      facts: [f6]
+    - text: Il craint que cela gêne le travail de l'administration [f5].
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in ETP.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede l'introduzione di un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale [f1]. Secondo la motivazione, il personale è passato da circa 32 000 ETP nel 2007 a 39 000 nel 2024 e le spese per il personale sono stimate a oltre 6,5 miliardi di franchi nel 2025 [f2, f3]. Digitalizzazione e automazione potrebbero permettere di evitare nuovi aumenti di personale [f4]. Il Consiglio federale propone di respingere la mozione, poiché strumenti rigidi potrebbero ostacolare l'adempimento dei compiti e l'attuazione di decisioni politiche [f5, f6].
+      facts: [f1, f2, f3, f4, f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di dipendenti per lo Stato [f1].
+      facts: [f1]
+    - text: I dipendenti a tempo pieno sono passati da 32 000 nel 2007 a 39 000 nel 2024 [f3].
+      facts: [f3]
+    - text: Le spese per il personale saranno di oltre 6,5 miliardi di franchi nel 2025 [f2].
+      facts: [f2]
+    - text: L'uso di computer e intelligenza artificiale potrebbe ridurre il bisogno di personale [f4].
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la richiesta [f6].
+      facts: [f6]
+    - text: Secondo il Consiglio federale, un limite fisso potrebbe bloccare decisioni politiche [f6].
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführen.
+  quote: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Personalaufwand des Bundes im Jahr 2025 auf über 6,5 Milliarden CHF geschätzt wird.
+  quote: Der Personalaufwand des Bundes stellt mit über 6,5 Milliarden CHF im Jahr 2025 (laut Schätzung) den grössten Posten im Eigenaufwand dar.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung stieg die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten im Jahr 2007 auf 39 000 im Jahr 2024.
+  quote: In den letzten 20 Jahren ist die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten (FTE) im Jahr 2007 auf 39 000 im Jahr 2024 gestiegen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht in Digitalisierung und Automatisierung eine Möglichkeit, auf weiteren Personalaufbau zu verzichten.
+  quote: Investitionen in Digitalisierung und Automatisierung, wie E-Government und KI-gestützte Verwaltungsprozesse, werden in Zukunft in vielen Bereichen eine effizientere Aufgabenerledigung ermöglichen, wodurch von einem weiteren Personalaufbau abgesehen werden kann.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Bundesverwaltung beeinträchtigen.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese politische Entscheide behindern könnten.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 3'
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 3'
+  - check: sentence_too_long
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: sentence_count
+    level: fail
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 2, 3, 4'
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 3'
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 2'
+  - check: sentence_too_long
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 4'
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: too_long
+    level: fail
+    lang: it
+    text: summary
+    detail: 625 Zeichen, höchstens 600
+  - check: sentence_count
+    level: fail
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 4'
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 3'
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 2'
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 4'
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''1'', ''2007'', ''2024'', ''3'', ''32000'', ''39000'', ''5'', ''6''], fr: [''2'', ''2007'', ''2024'', ''2025'', ''3'', ''32000'', ''39000'', ''4'', ''5'', ''6'', ''6.5'', ''6.5 billion'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], fr: [''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''1'', ''2007'', ''2024'', ''3'', ''32000'', ''39000'', ''5'', ''6''], it: [''1'', ''2'', ''2007'', ''2024'', ''2025'', ''3'', ''32000'', ''39000'', ''4'', ''5'', ''6'', ''6.5'', ''6.5 billion'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''1'', ''2007'', ''2024'', ''3'', ''32000'', ''39000'', ''5'', ''6''], fr: [''1'', ''2'', ''2024'', ''2025'', ''3'', ''39000'', ''4'', ''5'', ''6'', ''6.5'', ''6.5 billion'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''1'', ''2007'', ''2024'', ''3'', ''32000'', ''39000'', ''5'', ''6''], it: [''1'', ''2'', ''2007'', ''2024'', ''2025'', ''3'', ''32000'', ''39000'', ''4'', ''6'', ''6.5'', ''6.5 billion'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '2'
+    textsHash: 8e2ff9cf405a
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz 'Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.' ist korrekt (f1), aber der Satz 'Laut Begründung stieg die Zahl der Bundesangestellten von etwa 32 000 im Jahr 2007 auf 39 000 im Jahr 2024.' ist nicht korrekt, da die Begründung nicht explizit die Zahl der Bundesangestellten nennt, sondern die Anzahl der Personal-Vollzeitäquivalente (FTE) im Jahr 2007 und 2024.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: Die französische Fassung 'Une motion demande l'instauration d'un plafond fixe pour le nombre d'employés en équivalents plein temps (EPT).' entspricht dem deutschen Titel 'Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.' und ist korrekt (f1).
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 1
+      detail: Der Satz 'Una mozione chiede l'introduzione di un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale.' ist nicht korrekt, da der Satz 'Una mozione chiede l'introduzione di un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale.' lautet.
+    usage:
+      inputTokens: 3011
+      outputTokens: 387
+      seconds: 4.6
+      calls: 1
+      chf: 0.000892
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cab01220b57f7ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254154
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 7621
+    outputTokens: 2198
+    seconds: 33.5
+    calls: 4
+    chf: 0.002403
+    structuredOutput: json_schema

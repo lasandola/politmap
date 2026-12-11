@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 25.3246, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253246
+number: '25.3246'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer fixen Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführt [f1]. Der Bundesrat lehnt diese starren Instrumente ab [f5]. Laut Bundesrat widerspricht eine dauerhafte Plafonierung dem heutigen Führungsmodell des Bundes sowie dem Prinzip des Globalbudgets [f3]. Zudem befürchtet er, dass die Massnahme durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte [f4].
+      facts: [f1, f5, f3, f4]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Mitarbeiter beim Bund [f1]. Diese Grenze gilt für die Personal-Vollzeitäquivalente (FTE) [f1]. Der Bundesrat lehnt diesen Vorschlag ab [f5]. Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell [f3]. Er befürchtet, dass Aufgaben stattdessen an externe Firmen vergeben werden [f4]. Das könnte zu höheren Kosten führen [f4].
+      facts: [f1, f5, f3, f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral instaure un plafond fixe pour le nombre d'employés en équivalents plein temps (FTE).
+      facts: [f1]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+    - text: Selon lui, un plafonnement durable contredirait le modèle de gestion actuel et le principe du budget global, tout en risquant de nuire à l'exécution des tâches.
+      facts: [f3]
+    - text: Le Conseil fédéral craint également que l'attribution de travaux à des tiers ne contourne ce plafond, entraînant potentiellement des dépenses supplémentaires.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés à la Confédération.
+      facts: [f1]
+    - text: Le Conseil fédéral propose de rejeter cette demande.
+      facts: [f5]
+    - text: Selon lui, un plafond fixe ne convient pas au modèle de gestion actuel.
+      facts: [f3]
+    - text: Cela pourrait gêner le travail de l'administration.
+      facts: [f3, f5]
+    - text: Le Conseil fédéral craint aussi que l'on engage des tiers.
+      facts: [f4]
+    - text: Cela pourrait coûter plus cher à l'État.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di introdurre un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale [f1]. Il Consiglio federale propone di respingere la mozione [f5]. Secondo l'Esecutivo, un limite fisso contrasterebbe con l'attuale modello di gestione e il principio del preventivo globale, rischiando di compromettere l'adempimento dei compiti [f3]. Inoltre, il Consiglio federale teme che l'affidamento di lavori a terzi possa aggirare tale limite e causare maggiori spese [f4].
+      facts: [f1, f5, f3, f4]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di personale nell'Amministrazione federale [f1].
+      facts: [f1]
+    - text: Il limite riguarda i collaboratori in equivalenti a tempo pieno (ETP) [f1].
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere questa richiesta [f5].
+      facts: [f5]
+    - text: Secondo il Consiglio federale, un limite fisso ostacolerebbe il lavoro dell'amministrazione [f3, f5].
+      facts: [f3, f5]
+    - text: L'Esecutivo teme inoltre che i costi aumentino se i lavori fossero dati a terzi [f4].
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen.
+  quote: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry Burkart im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht eine dauerhafte Plafonierung des Personalbestands dem heutigen Führungsmodell des Bundes sowie dem Prinzip des Globalbudgets.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine Plafonierung durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
+  quote: Ausserdem könnte die Plafonierung durch Vergabe von Arbeiten an Dritte unterlaufen werden, was die angestrebten Einsparungen verhindern bzw. teilweise gar zu Mehrausgaben für den Bundeshaushalt führen könnte.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 3, 4, 5'
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 3, 4, 5'
+  - check: sentence_too_long
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 56 Wörter, höchstens 15
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 12.2, Richtwert 60
+  - check: too_long
+    level: fail
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, höchstens 120
+  - check: sentence_count
+    level: fail
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 3, 4, 5'
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 1'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 5'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 3, 5'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 'Zahl ohne Beleg: 4'
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''1'', ''3'', ''4'', ''5''], fr: []'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''1'', ''3'', ''4'', ''5''], fr: []'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '2'
+    textsHash: c47d16d08b17
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: Der Satz 'Eine Motion verlangt die Einführung einer fixen Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) beim Bund.' ist nicht wörtlich in der Quelle enthalten. Er geht über den Inhalt der Motion hinaus, da diese nicht explizit eine 'feste Höchstgrenze' verlangt, sondern eine fixe Obergrenze für FTE einführen will.
+    - check: ai_evaluative
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz enthält wertende Wörter wie 'starre Instrumente' und 'angestrebte Einsparungen', die nicht in der Quelle stehen.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: Der Satz 'Laut Bundesrat widerspricht eine dauerhafte Plafonierung des Personalbestands dem heutigen Führungsmodell des Bundes sowie dem Prinzip des Globalbudgets.' ist nicht wörtlich in der Quelle enthalten, sondern paraphrasiert.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz 'Eine Motion will eine feste Höchstgrenze für die Mitarbeiter beim Bund.' ist nicht wörtlich in der Quelle enthalten. Er geht über den Inhalt der Motion hinaus, da diese nicht explizit eine 'feste Höchstgrenze' verlangt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz 'Diese Grenze gilt für die Personal-Vollzeitäquivalente (FTE).' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz 'Der Bundesrat lehnt diesen Vorschlag ab.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz 'Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz 'Er befürchtet, dass Aufgaben stattdessen an externe Firmen vergeben werden.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: Der Satz 'Das könnte zu höheren Kosten führen.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: Der Satz 'Cela pourrait gêner le travail de l'administration.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz 'Cela pourrait gêner le travail de l'administration.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz 'L'Esecutivo teme inoltre che i costi aumentino se i lavori fossero dati a terzi.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 1
+      detail: Der Satz 'Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 2
+      detail: Der Satz 'Il Consiglio federale propone di respingere la mozione.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 3
+      detail: Der Satz 'Secondo l'Esecutivo, un limite fisso contrasterebbe con l'attuale modello di gestione e il principio del preventivo globale.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summary
+      sentence: 4
+      detail: Der Satz 'Inoltre, il Consiglio federale teme che l'affidamento di lavori a terzi possa aggirare tale limite e causare maggiori spese.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz 'Il limite riguarda i collaboratori in equivalenti a tempo pieno (ETP).' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz 'Il Consiglio federale vuole respingere questa richiesta.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz 'Secondo il Consiglio federale, un limite fisso ostacolerebbe il lavoro dell'amministrazione.' ist nicht wörtlich in der Quelle enthalten.
+    - check: ai_unsupported
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: Der Satz 'L'Esecutivo teme inoltre che i costi aumentino se i lavori fossero dati a terzi.' ist nicht wörtlich in der Quelle enthalten.
+    usage:
+      inputTokens: 2761
+      outputTokens: 1542
+      seconds: 17.9
+      calls: 1
+      chf: 0.001709
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f2
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3d8566b89d1a7e88
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253246
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 7601
+    outputTokens: 1849
+    seconds: 26.2
+    calls: 4
+    chf: 0.00226
+    structuredOutput: json_schema

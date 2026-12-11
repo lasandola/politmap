@@ -1,0 +1,351 @@
+# KI-Texte zu Geschäft 26.4070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264070
+number: '26.4070'
+title:
+  de: Moratorium jetzt. Keine plafonderhöhenden Mehrausgaben im Personalbereich 2028-2031
+  fr: Un moratoire, tout de suite. Pas de dépenses supplémentaires en matière de personnel nécessitant un relèvement du plafond des dépenses concerné pour la période 2028-2031
+  it: Moratoria subito. Nessuna uscita supplementare che aumenti il limite di spesa nel settore del personale nel periodo 2028–2031
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat für 2028 bis 2031 keine plafonderhöhenden Mehrausgaben im Personalbereich beantragt.
+      facts: [f1]
+    summary:
+    - text: Die Finanzkommission Ständerat verlangt, dass der Bundesrat im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt [f1]. Ausnahmen seien nur bei ausserordentlichen, exogenen Gründen zulässig [f2]. Laut Begründung war das Wachstum im Personalbereich der letzten Jahre übermässig [f3]. Der Bundesrat lehnt die Motion ab, da das Moratorium den Handlungsspielraum bei der Aufgabenerfüllung einschränken würde [f5].
+      facts: [f1, f2, f3, f5]
+    summaryEasy:
+    - text: Die Finanzkommission Ständerat will Ausgaben für Personal begrenzen [f1]. Der Bundesrat soll von 2028 bis 2031 keine höheren Beträge beantragen [f1]. Das gilt für das Budget und den Finanzplan [f1]. Ausnahmen gibt es nur bei besonderen Gründen von aussen [f2]. Laut Begründung wuchs das Personal in den letzten Jahren zu stark [f3]. Der Bundesrat lehnt dies ab [f5]. Er sagt, sein Spielraum für die Arbeit würde eingeschränkt [f5].
+      facts: [f1, f2, f3, f5]
+  fr:
+    teaser:
+    - text: Une motion demande un moratoire sur les dépenses de personnel nécessitant un relèvement du plafond jusqu'en 2031.
+      facts: [f1]
+    summary:
+    - text: La Commission des finances du Conseil des États demande que le Conseil fédéral ne sollicite pas de dépenses de personnel augmentant le plafond pour le budget 2028 et le plan financier 2029-2031, sauf motifs exceptionnels exogènes [f1, f2]. Selon la justification, la croissance du personnel a été excessive [f3] et les ajustements nécessaires doivent être compensés par des repriorisations [f4]. Le Conseil fédéral propose de rejeter la motion [responseProposal], car elle limiterait sa marge de manœuvre et celle du Parlement [f5].
+      facts: [f1, f2, f3, f4, f5]
+    summaryEasy:
+    - text: Une commission demande un arrêt des dépenses de personnel qui augmentent le plafond budgétaire [f1]. Cela concerne le budget 2028 et le plan financier 2029-2031 [f1]. Des exceptions sont possibles pour des raisons extérieures exceptionnelles [f2]. La commission trouve que le personnel a trop augmenté [f3]. Le Conseil fédéral propose de rejeter cette demande [responseProposal]. Selon lui, cela limiterait sa liberté d'action pour remplir ses tâches [f5].
+      facts: [f1, f2, f3, f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di non aumentare il limite di spesa per il personale tra il 2028 e il 2031.
+      facts: [f1]
+    summary:
+    - text: Una mozione della Commissione delle finanze del Consiglio degli Stati chiede che il Consiglio federale non proponga uscite supplementari che aumentino il limite di spesa nel settore del personale per il preventivo 2028 e il piano finanziario 2029–2031.
+      facts: [f1]
+    - text: Eccezioni sarebbero ammesse solo per motivi esogeni straordinari, mentre gli adeguamenti inevitabili dovrebbero essere compensati tramite ridefinizioni delle priorità.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, la crescita del personale degli ultimi anni è stata eccessiva.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, sostenendo che limiterebbe il margine di manovra nell'adempimento dei compiti.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di non aumentare le spese per il personale tra il 2028 e il 2031.
+      facts: [f1]
+    - text: Eccezioni sono possibili solo per motivi esterni straordinari.
+      facts: [f2]
+    - text: Nuovi posti di lavoro dovrebbero essere compensati con altre priorità.
+      facts: [f4]
+    - text: Secondo la mozione, il personale è cresciuto troppo negli ultimi anni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la proposta.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, questa regola limiterebbe la sua libertà di azione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragen.
+  quote: Der Bundesrat wird beauftragt, im Entwurf zum Voranschlag 2028 bzw. im Finanzplan 2029-2031 (und in den zugehörigen Voranschlagsentwürfen) dem Parlament keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget zu beantragen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ausnahmen von dieser Vorgabe sind nur bei ausserordentlichen, exogenen Gründen zulässig.
+  quote: Ausnahmen sind nur bei Vorliegen ausserordentlicher, exogener Gründe möglich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Wachstum im Personalbereich der letzten Jahre übermässig war und gebremst werden muss.
+  quote: Das Wachstum im Personalbereich in den letzten Jahren war übermässig und muss zwingend wirksam gebremst und zurückgebunden werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Unumgängliche Stellenanpassungen sollen durch Repriorisierungen kompensiert werden.
+  quote: Aufgrund des neuen Führungsmodells für die Bundesverwaltung (NFB) bedeutet dies, dass allfällige unumgängliche Stellenanpassungen durch Repriorisierungen konsequent kompensiert werden müssen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde das Moratorium den Handlungsspielraum des Bundesrates und der eidgenössischen Räte bei der Aufgabenerfüllung einschränken.
+  quote: Eine zusätzliche Vorgabe wie das vorgeschlagene Moratorium würde dieses System verkomplizieren und den Handlungsspielraum der eidgenössischen Räte und des Bundesrates bei der Aufgabenerfüllung einschränken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein Teuerungsausgleich für das Personal nur bei einer Kompensation innerhalb der Globalbudgets möglich wäre.
+  quote: das Moratorium dazu führen, dass der Bundesrat seiner gesetzlichen Pflicht, dem Personal der Bundesverwaltung einen angemessenen Teuerungsausgleich zu gewähren, nur dann nachkommen könnte, wenn die finanziellen Mittel innerhalb der Globalbudgets der Verwaltungseinheiten kompensiert würden
+checks:
+  status: fail
+  rules:
+  - check: too_long
+    level: fail
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, höchstens 120
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5'
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5'
+  - check: sentence_too_long
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 68 Wörter, höchstens 15
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 15.6, Richtwert 60
+  - check: sentence_count
+    level: fail
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 4, 5'
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: sentence_count
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 1, 2, 3, 5'
+  - check: sentence_too_long
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 67 Wörter, höchstens 15
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 8.3, Richtwert 60
+  - check: too_long
+    level: fail
+    lang: it
+    text: summary
+    detail: 642 Zeichen, höchstens 600
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 'de: [''2028'', ''2031''], fr: [''2031'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''1'', ''2'', ''2028'', ''2029'', ''2031'', ''3'', ''5''], fr: [''1'', ''2'', ''2028'', ''2029'', ''2031'', ''3'', ''4'', ''5'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''1'', ''2'', ''2028'', ''2029'', ''2031'', ''3'', ''5''], it: [''2028'', ''2029'', ''2031'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''1'', ''2'', ''2028'', ''2031'', ''3'', ''5''], fr: [''1'', ''2'', ''2028'', ''2029'', ''2031'', ''3'', ''5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''1'', ''2'', ''2028'', ''2031'', ''3'', ''5''], it: [''2028'', ''2031'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f5''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '2'
+    textsHash: 2f37b8856c79
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz 'Ausnahmen seien nur bei ausserordentlichen, exogenen Gründen zulässig' ist im Original nicht als direkte Aussage der Motion enthalten, sondern wird erst in der Begründung der Motion erwähnt. Zudem fehlt die Angabe, dass der Bundesrat diese Vorgabe im Rahmen der Budgetbotschaft transparent darlegen muss.
+    - check: ai_person_name
+      lang: de
+      text: summary
+      sentence: 2
+      detail: Der Name 'Herzog' wird im Original nicht als Urheberin der Motion genannt.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: Der Satz 'Der Bundesrat lehnt die Motion ab, da das Moratorium den Handlungsspielraum bei der Aufgabenerfüllung einschränken würde' ist im Original nicht als direkte Begründung des Bundesrats enthalten, sondern wird als dessen Haltung im Feld 'response' dargestellt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz 'Der Bundesrat soll von 2028 bis 2031 keine höheren Beträge beantragen' ist im Original nicht enthalten, sondern wird im Feld 'summary' als 'Der Bundesrat soll im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragen' dargestellt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz 'Das gilt für das Budget und den Finanzplan' ist im Original nicht enthalten.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: Der Satz 'Ausnahmen gibt es nur bei besonderen Gründen von aussen' ist im Original nicht enthalten, sondern wird im Feld 'summary' als 'Eccezioni sono possibili solo per motivi esterni straordinari' dargestellt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: Der Satz 'Laut Begründung wuchs das Personal in den letzten Jahren zu stark' ist im Original nicht enthalten, sondern wird im Feld 'statementOfReasons' als 'Das Wachstum im Personalbereich in den letzten Jahren war übermässig und muss zwingend wirksam gebremst und zurückgebunden werden' dargestellt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz 'Der Bundesrat lehnt dies ab' ist im Original nicht enthalten, sondern wird im Feld 'response' als 'Der Bundesrat beantragt die Ablehnung der Motion' dargestellt.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: Der Satz 'Er sagt, sein Spielraum für die Arbeit würde eingeschränkt' ist im Original nicht enthalten, sondern wird im Feld 'response' als 'den Handlungsspielraum der eidgenössischen Räte und des Bundesrates bei der Aufgabenerfüllung einschränken' dargestellt.
+    usage:
+      inputTokens: 3257
+      outputTokens: 851
+      seconds: 8.7
+      calls: 1
+      chf: 0.00129
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:802c1e9919b36565
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264070
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 8780
+    outputTokens: 1771
+    seconds: 24.9
+    calls: 4
+    chf: 0.002464
+    structuredOutput: json_schema

@@ -1,0 +1,114 @@
+# KI-Texte zu Geschäft 26.059, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260059
+number: '26.059'
+title:
+  de: Abkommen zwischen der Schweiz und der Europäischen Union über den automatischen Informationsaustausch über Finanzkonten. Änderung
+  fr: Accord entre la Confédération suisse et l'Union européenne sur l'échange automatique d'informations relatives aux comptes financiers. Modification
+  it: Accordo tra la Confederazione Svizzera e l’Unione europea sullo scambio automatico di informazioni finanziarie. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll passt das Abkommen zwischen der Schweiz und der EU an den revidierten OECD-Standard an.
+  quote: Mit dem Änderungsprotokoll wird das AIA-Abkommen an den revidierten OECD-Standard angepasst, den die Schweiz seit 2026 umsetzt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Es ist eine Ausnahme von den Meldepflichten für gemeinnützige Einrichtungen in der Schweiz vorgesehen.
+  quote: Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll führt neue Bestimmungen zur gegenseitigen Amtshilfe bei der Einziehung von Mehrwertsteuerforderungen ein.
+  quote: Das Änderungsprotokoll enthält neu Bestimmungen über die gegenseitige Amtshilfe bei der Einziehung (Beitreibung) von Steuerforderungen im Bereich der Mehrwertsteuer.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die administrative Belastung bei der Einziehung von Mehrwertsteuerforderungen wird durch eine Mindesthöhe der Forderungen begrenzt.
+  quote: Die Anzahl der Gesuche und damit die administrative Belastung für die Staaten wird durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vertragsparteien prüfen bis vier Jahre nach dem 1. Januar 2026 die Amtshilfe bei der Einziehung weiterer Steuerforderungen.
+  quote: Schliesslich wurde vereinbart, dass die Vertragsparteien innerhalb von vier Jahren ab dem 1. Januar 2026 Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen prüfen werden.
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+error: 'gemma-4-31b: keine gültige Antwort (Unterminated string starting at: line 1 column 179 (char 178))'
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:45+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:45e448686fbff1e5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260059
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 4015
+    outputTokens: 8620
+    seconds: 131.5
+    calls: 3
+    chf: 0.004251
+    structuredOutput: json_schema

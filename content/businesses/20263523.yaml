@@ -1,0 +1,116 @@
+# KI-Texte zu Geschäft 26.3523, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263523
+number: '26.3523'
+title:
+  de: Mitfinanzierung von Sicherheitssystemen für den Schwerverkehr
+  fr: Cofinancement de l'installation de systèmes de sûreté pour les poids lourds
+  it: Cofinanziamento dell'installazione di dispositivi di sicurezza per i veicoli pesanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+  quote: Der Bundesrat wird beauftragt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass der Bund die Nachrüstung von Lastwagen, die bereits in Verkehr sind, mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass ein Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung zugelassener Lastwagen verwendet wird.
+  quote: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat bringen nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit wie werkseitig integrierte Systeme.
+  quote: Hinzu kommt, dass nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit aufweisen, wie werkseitig in neue Lastwagen integrierte und kalibrierte Systeme.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die Gesamtkosten für die Nachrüstung der immatrikulierten Fahrzeugflotte auf etwa 300 Millionen Franken.
+  quote: Entsprechend der Stellungnahme zur Motion 25.4767 Storni schätzt der Bundesrat die Kosten für die Nachrüstung der bereits immatrikulierten Fahrzeugflotte auf rund 300 Millionen Franken.
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+rejectedFacts:
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+  reason: Zitat hat 9 Zeichen
+error: 'gemma-4-31b: keine gültige Antwort (Unterminated string starting at: line 1 column 183 (char 182))'
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d7a5f34cfef459ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263523
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.6.1
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 4835
+    outputTokens: 8661
+    seconds: 119.0
+    calls: 3
+    chf: 0.004431
+    structuredOutput: json_schema
