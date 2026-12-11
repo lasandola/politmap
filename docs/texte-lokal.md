@@ -128,6 +128,7 @@ uv run monitor texts status                                    # Übersicht
 - `generate` nimmt `defaults.writer`, `check-ai` `defaults.checker`. Lokal: `--model qwen-27b` bzw. `--model apertus-8b`.
 - `generate` schreibt Texte eines anderen Modells neu (anders als `run`), geprüfte nie. `--force` erzeugt auch Texte desselben Modells neu, zum Beispiel nach einer Änderung an den Prompts.
 - Nach `generate` steht bei jedem Text der Hinweis `ai_check_missing`, bis `check-ai` gelaufen ist.
+- `generate` (wie `run` und `compare`) lässt Befunde fail der Regeln einmal vom schreibenden Modell korrigieren; was davor stand, steht unter `generated.correction` (docs/texte.md, Korrektur).
 
 ## 5. Texte prüfen
 
@@ -207,7 +208,7 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | Pfad | Inhalt |
 | --- | --- |
 | `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Begriffsliste |
-| `config/prompts/` | Aufträge an die Modelle (facts, write, check) |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, check) |
 | `config/topics.yaml` | Themenfelder |
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |

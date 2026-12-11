@@ -13,7 +13,7 @@ import yaml
 from ..paths import CONFIG
 
 PROMPTS = CONFIG / "prompts"
-PROMPT_FILES = ("facts", "write", "check")
+PROMPT_FILES = ("facts", "write", "check", "correct")
 TEXT_KINDS = ("teaser", "summary", "summaryEasy")
 
 
@@ -236,6 +236,17 @@ class TextSettings:
         """Abkürzungen, nach denen eine Belegmarke kein Satzende ist (markers.py)."""
         markers = self.raw.get("markers") or {}
         return list((markers.get("abbreviations") or {}).get(lang, []))
+
+    @property
+    def correction_rounds(self) -> int:
+        """Korrekturaufträge pro Geschäft (correction), 0 = keine Korrektur."""
+        c = self.raw.get("correction") or {}
+        return int(c.get("max_rounds") or 0) if c.get("enabled") else 0
+
+    @property
+    def check_follow_up_rounds(self) -> int:
+        """Nachfragen bei der KI-Prüfung für fehlende Urteile (ai_check.follow_up_rounds)."""
+        return int((self.raw.get("ai_check") or {}).get("follow_up_rounds") or 0)
 
     @property
     def units(self) -> dict[str, str]:

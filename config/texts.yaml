@@ -14,11 +14,15 @@
 # 0.7.0: Erster Lauf (11.12.2026): Belegmarken im Text (fact_marker), kurze Zitate als
 #        ganzes Feld, KI-Prüfung mit Urteil pro Satz, Prompts 3. Abkürzungen, nach denen
 #        Belegmarken keinen Satz beenden (markers.abbreviations).
-version: "0.7.0"
+# 0.8.0: Korrekturrunde: Der Schreiber korrigiert Befunde der Regeln (fail) einmal pro
+#        Geschäft (correction), die KI-Prüfung wird für fehlende Urteile einmal nachgefragt
+#        (ai_check.follow_up_rounds). Prompts 4 (correct).
+version: "0.8.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
-prompt_version: "3"
+# 4: Korrekturauftrag an den Schreiber (correct).
+prompt_version: "4"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -121,6 +125,20 @@ attribution:
     de: [laut, gemäss, begründung, motion, postulat, initiative, urheber, verlangt, fordert]
     fr: [selon, d'après, développement, motion, postulat, initiative, auteur, demande, texte]
     it: [secondo, motivazione, mozione, postulato, iniziativa, autore, chiede, testo]
+
+# Korrekturrunde (docs/texte.md, Korrektur): Hat ein Text nach den Regelprüfungen Befunde
+# der Stufe fail (nur Regeln, nicht ai_*), bekommt das schreibende Modell einen Auftrag
+# (config/prompts/correct.md), nur die betroffenen Sätze zu ändern, mit Fakten nur aus der
+# Belegliste. Danach laufen alle Regeln neu, dann die KI-Prüfung. Befunde der KI-Prüfung
+# lösen keine Korrektur aus. max_rounds: höchstens so viele Korrekturaufträge pro Geschäft.
+correction:
+  enabled: true
+  max_rounds: 1
+
+# KI-Prüfung: Fehlen in der Antwort Urteile, folgen höchstens so viele Nachfragen nur mit
+# den fehlenden Sätzen. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft.
+ai_check:
+  follow_up_rounds: 1
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
