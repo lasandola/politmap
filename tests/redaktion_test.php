@@ -1,0 +1,93 @@
+<?php
+// Probe für deploy/redaktion/lib.php (Einmalcodes, Notfallcodes, Sperre, Entwürfe).
+// Aufruf: php tests/redaktion_test.php (läuft in pytest über tests/test_redaktion.py)
+
+declare(strict_types=1);
+
+require __DIR__ . '/../deploy/redaktion/lib.php';
+
+$failed = 0;
+function check(bool $ok, string $name): void
+{
+    global $failed;
+    echo ($ok ? 'ok   ' : 'FAIL ') . $name . "\n";
+    if (!$ok) {
+        $failed++;
+    }
+}
+
+// RFC 6238, Anhang B (SHA-1, 8 Stellen, Schlüssel "12345678901234567890")
+$key = '12345678901234567890';
+$vectors = [59 => '94287082', 1111111109 => '07081804', 1111111111 => '14050471',
+    1234567890 => '89005924', 2000000000 => '69279037', 20000000000 => '65353130'];
+foreach ($vectors as $t => $want) {
+    check(hotp($key, totp_step($t), 8) === $want, "RFC 6238 T=$t");
+}
+// RFC 4226, Anhang D (HOTP, 6 Stellen)
+$hotp = ['755224', '287082', '359152', '969429', '338314', '254676', '287922', '162583', '399871', '520489'];
+foreach ($hotp as $i => $want) {
+    check(hotp($key, $i) === $want, "RFC 4226 Zähler $i");
+}
+
+// Base32 hin und zurück, auch mit Leerzeichen und Kleinbuchstaben
+check(base32_encode($key) === 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'Base32 kodieren');
+check(base32_decode('gezd gnbv gy3t qojq gezd gnbv gy3t qojq') === $key, 'Base32 lesen');
+$s = new_totp_secret();
+check(strlen($s) === 32 && base32_encode(base32_decode($s)) === $s, 'neues Geheimnis 160 Bit');
+
+// Prüfen mit Toleranz und Schutz gegen doppelte Verwendung
+$secret = base32_encode($key);
+$t = 1_700_000_000;
+$code = hotp($key, totp_step($t));
+check(totp_verify($secret, $code, $t) === totp_step($t), 'Code jetzt gültig');
+check(totp_verify($secret, substr($code, 0, 3) . ' ' . substr($code, 3), $t) !== null, 'Code mit Leerzeichen');
+check(totp_verify($secret, $code, $t + 30) !== null, 'Code 30 s später noch gültig');
+check(totp_verify($secret, $code, $t + 90) === null, 'Code 90 s später ungültig');
+check(totp_verify($secret, $code, $t, totp_step($t)) === null, 'Code nicht zweimal');
+check(totp_verify($secret, '12345', $t) === null && totp_verify($secret, 'abcdef', $t) === null, 'Form falsch');
+
+// Notfallcodes: einmal gültig, Schreibweise egal
+$codes = new_recovery_codes(3);
+check(count(array_unique($codes)) === 3 && preg_match('/^[a-z2-9]{5}-[a-z2-9]{5}$/', $codes[0]) === 1, 'Notfallcodes Form');
+$hashes = array_map(fn ($c) => password_hash(normalize_recovery($c), PASSWORD_DEFAULT), $codes);
+$rest = use_recovery_code($hashes, strtoupper(str_replace('-', ' ', $codes[1])));
+check(is_array($rest) && count($rest) === 2, 'Notfallcode angenommen');
+check(use_recovery_code($rest, $codes[1]) === null, 'Notfallcode nicht zweimal');
+check(use_recovery_code($hashes, 'aaaaa-aaaaa') === null, 'falscher Notfallcode');
+
+// Sperre nach fünf Fehlversuchen pro Adresse, nach zwanzig für alle
+$state = [];
+for ($i = 0; $i < MAX_FAILURES - 1; $i++) {
+    $state = register_failure($state, $t, '1.2.3.4');
+}
+check(is_locked($state, $t, '1.2.3.4') === 0, 'vier Fehlversuche: noch offen');
+$state = register_failure($state, $t, '1.2.3.4');
+check(is_locked($state, $t, '1.2.3.4') === LOCK_SECONDS, 'fünf Fehlversuche: Adresse gesperrt');
+check(is_locked($state, $t, '5.6.7.8') === 0, 'andere Adresse offen');
+check(is_locked($state, $t + LOCK_SECONDS, '1.2.3.4') === 0, 'Sperre läuft ab');
+check(!str_contains(json_encode($state), '1.2.3.4') && strlen($state['salt']) === 32, 'Adresse nur als Hash mit zufälligem Salz');
+for ($i = 0; $i < MAX_FAILURES_ALL; $i++) {
+    $state = register_failure($state, $t, "10.0.0.$i");
+}
+check(is_locked($state, $t, '5.6.7.8') === LOCK_SECONDS, 'zwanzig Fehlversuche: alle gesperrt');
+$s0 = ['salt' => 'abc'];
+$state = register_success($s0 + ['locks' => [client_key($s0, '9.9.9.9') => ['n' => 3, 'at' => $t]], 'failures' => 3], '9.9.9.9');
+check(($state['locks'] ?? []) === [] && $state['failures'] === 0, 'Erfolg setzt Zähler zurück');
+
+// Entwürfe: nur bekannte Seiten als Objekte
+$h = str_repeat('a', 64);
+check(validate_draft(['files' => ['about' => ['title' => ['de' => 'x']]], 'base' => ['about' => $h]])[1] === null, 'Entwurf gültig');
+check(validate_draft(['files' => ['about' => ['title' => ['de' => 'x']]]])[1] !== null, 'Entwurf ohne Stand abgelehnt');
+check(validate_draft(['files' => ['about' => ['t' => 1]], 'base' => ['about' => 'xyz']])[1] !== null, 'Stand ungültig abgelehnt');
+check(validate_draft(['files' => ['../x' => []]])[1] !== null, 'Seite mit Pfad abgelehnt');
+check(validate_draft(['files' => ['about' => 'x']])[1] !== null, 'Seite ohne Objekt abgelehnt');
+check(validate_draft(['files' => ['about' => [1, 2]]])[1] !== null, 'Seite als Liste abgelehnt');
+check(validate_draft(['files' => []])[1] !== null && validate_draft(null)[1] !== null, 'leer abgelehnt');
+check(validate_draft(['files' => ['about' => ['t' => str_repeat('x', MAX_DRAFT_BYTES)]], 'base' => ['about' => $h]])[1] !== null, 'zu gross abgelehnt');
+// Seiten wie in web/src/content/schema.json: sonst lehnt der Zugang Entwürfe einer neuen Datei ab
+$schema = json_decode((string) file_get_contents(__DIR__ . '/../web/src/content/schema.json'), true);
+check(array_keys($schema['pages']) === PAGES, 'Seiten wie im Schema');
+check(is_draft_id(bin2hex(random_bytes(16))) && !is_draft_id('../zustand') && !is_draft_id(str_repeat('a', 31)), 'Entwurfsnummer');
+
+echo $failed === 0 ? "alle Proben bestanden\n" : "$failed Proben fehlgeschlagen\n";
+exit($failed === 0 ? 0 : 1);

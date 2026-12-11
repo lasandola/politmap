@@ -1,0 +1,134 @@
+# Gestaltung, Wortlaut und Responsiv
+
+Stand: 11. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
+
+## Leitlinien
+
+- Überblick zuerst, Details auf Abruf, viel Weissraum (A12). Drei Ebenen: Auf einen Blick, Verstehen,
+  Prüfen (Werkstatt als eigene Seite) (A33, A48).
+- Zielgruppe zuerst Medien, die Öffentlichkeit über deren Berichte (A1). Grafiken für Laien (A9).
+- Kernfrage «Wer mit wem?» (A48). Grafiken zeigen, wer mit wem stimmte; das Zentrum
+  der Achse erscheint in keiner Grafik (M2).
+- Alles kommt automatisiert aus den Daten: amtliche Titel unverändert (gekürzt mit «…», voll beim
+  Darüberfahren), keine redaktionellen Schlagzeilen (A39).
+
+## Look
+
+- Schriften: Inter (`--sans`) für Text und Bedienung; Source Serif 4 (`--serif`, 500) nur für Seiten-
+  und Abschnittstitel, Kennzahlen, Ergebnisse und die Wortmarke (A13). Nur lokale Schriften, nur Latein.
+- Farbrichtung «Sandstein»: warme Töne, der Hero hebt sich über eine eigene Fläche (`--hero-bg`) und
+  grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`).
+- Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
+- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband sticky
+  darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
+  bei «reduzierte Bewegung».
+
+## Fraktionen
+
+- Feste Folge in allen Grafiken, Legenden und Sätzen, beide Räte: Grüne, SP, GLP, Mitte, FDP, SVP (A17).
+  Die Folge kommt aus dem Export (`displayOrder`); die Achsengrafik «Für Fachleute» bleibt positionsgetreu.
+- Farben angelehnt an die Parteifarben (`--g-<Code>`, A2, A23). Nur als Fläche, nie als Text, und an
+  jeder Fraktionsmarke das Kürzel (Farbsehschwäche).
+- Muster heissen nur nach den Fraktionen, mit Zeichen (Mehrheit oben, übrige unten); keine Etiketten
+  wie «bürgerlich» (A34). Lagerübergreifend gefüllt, ein Lager umrandet, gleich stark (A35).
+- Geschlossenheit und Zugehörigkeit zu Mustern nur als Anzahl, nie als Erfolgsquote; keine Ranglisten
+  und keine Sortierung von Fraktionen (A37).
+- Halbrund: Präsidium und Sitze ohne ausgewertete Fraktion vorne in der Mitte, nie am Bogenende; «Übrige»
+  nur als Anzahl, nie nach Stimme aufgeteilt.
+- Im Mehrheitsrechner keine Erfolgszahl für eine einzelne Fraktion. Keine Schätzfragen an Besuchende.
+- Themenzeichen einfarbig, immer mit Text, nie in Fraktionsfarben und nie in Fraktionsgrafiken.
+
+## Wortlaut
+
+- Keine Siegersprache: «gemeinsam bei der Mehrheit», «Seite der Mehrheit», fr «décidés», nicht «remportés».
+- «Zentrum der Achse» statt «Mitte» (Parteiname). «ohne Stimme» statt «abwesend».
+- Mehrheit = Mehrheit der Stimmenden; das Ratspräsidium stimmt nicht mit (ParlG Art. 80). Nie behaupten,
+  eine Mehrheit brauche mehr als die Hälfte der Sitze, ausser bei Beschlüssen mit Mehrheit aller Mitglieder
+  (BV Art. 159 Abs. 3).
+- Band (Massstab) = nur frühere abgeschlossene Sessionen, immer als kleine Grafik (A48): Balken pro
+  frühere Session, Punkt diese Session, Wort nur daneben («wie früher», «höher als früher», «tiefer als
+  früher», laufend mit «bisher»), Zeile «früher a bis b», Vorlegislatur «Sessionen der Vorlegislatur».
+  Ohne Band ein leerer Rahmen und «Noch kein Vergleich». Das Wort kommt aus `scale.position`.
+- Kopf der Bilanz als Folien (M3.10): eine Aussage, ein Bild, Zählen statt Prozent («n von N»).
+  Liegen mehrere Muster auf Platz 2 gleichauf, entfällt die zweite Folie (kein Herausgreifen nach
+  Reihenfolge); auf Platz 1 «…, gleichauf mit einem weiteren Muster». Lager-Satz nur mit Fraktionsnamen
+  aus `groups[].side`, ohne Zentrum (A49). Die Legislatur-Bilanz behält den bisherigen Kopf.
+- Legende «nicht gezählt (fast einstimmig oder Stimmengleichheit)».
+- Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
+- Graue Sitze: «ohne ausgewertete Fraktion».
+- Datenstand auf Bilanz und Abstimmungen: Status, «bis Sitzungstag …» und Abrufzeit. Die geplanten
+  Abrufe stehen nur auf der Seite Daten unter «Letzter Abruf», solange eine Session läuft (10.12.2026).
+  Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
+  Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
+- Hero der Startseite: Unter dem Halbrund «Sitze im Nationalrat, Wintersession …», der Rat kommt aus
+  dem gezeigten Export (10.12.2026).
+- KI-Texte in eigener heller Karte, klar getrennt von amtlichen Daten und als ungeprüft gekennzeichnet (K12).
+
+## Navigation
+
+- Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
+  Startseite `/{lang}/` (A13, A36).
+- Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
+  `tools/qa/nav-check.cjs`.
+- Hero der Startseite: Anhalten/Abspielen als Symbol (zwei Balken, Dreieck, Name und Tooltip
+  wechseln mit dem Zustand, `viz/PlayPauseButton.tsx`), sichtbar ein Kreis von 36 px, Trefferfläche
+  44 × 44 px. Das Intro blättert nie von selbst und hat keinen Abspielknopf (A46); die Segmente zeigen
+  erledigte Schritte gefüllt. Die Fortschrittssegmente des Intros sind Knöpfe («Schritt 2
+  von 4: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
+  Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
+  (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
+
+## Responsiv
+
+- Ziel: optimiert auf Handy, Tablet und Desktop, hell und dunkel, de, fr, it.
+- Kinder von `.app-body` haben `width: 100%; min-width: 0`. Neue Grid- und Flex-Kinder mit breitem
+  Inhalt brauchen `min-width: 0`.
+- Feste Mindestbreiten (`minmax(380px, …)`, `min-width: 620px`) nur mit Media Query darunter.
+- Bewusst seitwärts scrollbar: Auswahlband am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
+- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640 px. Touch-Anpassungen mit
+  `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
+- Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.
+
+## Learning Nuggets (Häppchen)
+
+- Kurze Erklärungen zu Grundfragen des Parlaments neben der Grafik, die die Frage aufwirft (A45).
+  Nicht für die Rechnung von Politmap: die bleibt in «So lesen» und in der Methode.
+- Frage als Pille (`--accent-bg`, Kreis mit «?» in `--accent`, 44 px hoch), Antwort als Karte im
+  Fluss darunter: Kicker «Kurz erklärt», Titel in `--serif`, Bild, höchstens drei Sätze, Fundstelle.
+  Bild links, Text rechts, sobald die Karte selbst mindestens 680 px breit ist (Container Query auf
+  `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
+  höchstens ein Häppchen pro Abschnitt.
+- Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
+  Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
+  reduzierter Bewegung sofort das Endbild.
+- Abläufe im Parlament als Liniennetz (Häppchen «Reise», Bilanz bei «Entscheide nach Geschäft»): zwei
+  gleich starke graue Spuren für die Räte, Lila nur für die gefahrene Route, Haken und «Gesetz»;
+  Kästchen = Abstimmung, gestrichelt = nicht in den Abstimmungsdaten. Bühne ohne viewBox, damit die
+  Beschriftungen bei jeder Breite 12 bis 13 px bleiben.
+- Kommissionen (Häppchen «Kommission», Abstimmung bei «Worum es geht»): zwei getrennte, gleich starke
+  Spalten, aus jedem Halbrund setzen sich neutrale Punkte an einen eigenen Tisch mit Schloss, die
+  kleinere Gruppe wird hohl, zwei Antrags-Pillen (● Mehrheit, ○ Minderheit) führen lila nur in den
+  eigenen Rat zurück; Ratsgrössen aus den Daten, Kommissionsgrössen als Schema-Konstanten.
+- Zeit als Streifen (Welle 3): «Session» am Ende des Bilanz-Kopfs (unter der Kennzahlenzeile, nie in
+  `.kpis`), zwölf Monate bis zum Monat, in dem die gezeigte Session endet (bei wenig Daten ab der
+  frühesten, nie über die jüngste hinaus); «Legislatur» am Ende des Kopfs der Legislaturseite, Achse
+  vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus dem
+  Rats-Index, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
+  Legislaturachse bleiben bis zum nächsten Kästchen immer 3 px frei, das geht vor, `LEG_BOX`),
+  Sondersession niedriger (Form, nicht nur Farbe), Lila nur für die gezeigte bzw. zuletzt ausgewertete
+  Session mit Namen (vorläufige mit «, vorläufig» wie auf der Fraktionsseite); künftige Zeit
+  gestrichelt, nie erfundene Sessionen. Abgeschlossene Legislatur (`status: final`): Achse durchgezogen
+  bis zur nächsten Wahl, keine Marke, nichts gestrichelt. Der Schlüssel nennt nur Formen, die im Bild
+  stehen. Monate und Zeiträume mit `Intl` in UTC, Jahre aus dem Datum.
+- Bildbeschreibung (`aria-label`) wiederholt nicht, was die Notiz direkt darunter sagt (Zeitraum,
+  «Schema, keine echte Abstimmung»).
+- «Geschlossenheit» auf der Fraktionsseite im gleichnamigen Abschnitt: Schema einer erfundenen
+  Fraktion ohne Fraktionsfarbe (`UNI_SCHEMA`), Ja gefüllt, Nein hohl wie «Mehr Ja als Nein», Wörter
+  aus der Geschlossenheit darüber; unter 340 px Bildbreite Felder untereinander (Container Query).
+- Beschriftungen, die an einem x hängen, mit `left: var(--p); transform: translateX(calc(-1 * var(--p)))`:
+  am Rand bündig, in der Mitte zentriert, nie ausserhalb der Bühne. Lage und Zeiten als reine
+  Funktionen in `lib/nuggets.ts` (`sessionStrip`, `legislatureAxis`, `uniSchema`), geprüft in
+  `scripts/nuggets.test.mjs`; Keyframes statisch in `styles.css`, Werte nur als CSS-Variablen (CSP).
+- Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
+  schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.

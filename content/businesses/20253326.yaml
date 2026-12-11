@@ -1,0 +1,146 @@
+# KI-Texte zu Geschäft 25.3326, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253326
+number: '25.3326'
+title:
+  de: Umfang der Informationspflicht für Wasserversorger präzisieren
+  fr: Clarifier la portée du devoir d'information des distributeurs d'eau potable
+  it: Chiarire la portata dell'obbligo di informazione da parte delle aziende di distribuzione di acqua potabile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt klarere Regeln, worüber Wasserversorger zum Trinkwasser informieren müssen.
+      facts: [f1]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat den Umfang der Informationspflicht der Wasserversorger in der Trinkwasserverordnung (TBDV) präzisiert.
+      facts: [f1]
+    - text: Angaben sollen etwa Herkunft, Aufbereitung, Wasserhärte, Nitratgehalt sowie die mikrobiologische und chemische Qualität mit Laborergebnissen betreffen.
+      facts: [f2, f3]
+    - text: Laut einer in der Motion angeführten Untersuchung informieren nur knapp 10 Prozent der Wasserversorger ordnungsgemäss.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion anzunehmen.
+      facts: [f6]
+    summaryEasy:
+    - text: Wasserversorger müssen über das Trinkwasser informieren.
+      facts: [f1]
+    - text: Eine Motion will genauer festlegen, was sie sagen müssen.
+      facts: [f1]
+    - text: Zum Beispiel, woher das Wasser kommt und wie hart es ist.
+      facts: [f2]
+    - text: Laut einer Untersuchung informieren nur knapp 10 Prozent richtig.
+      facts: [f4]
+    - text: Der Bundesrat ist für die Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de préciser les informations que les distributeurs d'eau doivent fournir sur l'eau potable.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral précise la portée du devoir d'information des distributeurs d'eau dans l'ordonnance sur l'eau potable (OPBD).
+      facts: [f1]
+    - text: Les informations doivent porter notamment sur la provenance, le traitement, la dureté de l'eau, la teneur en nitrates ainsi que la qualité microbiologique et chimique avec résultats de laboratoire.
+      facts: [f2, f3]
+    - text: Selon une enquête citée dans la motion, à peine 10 pour cent des distributeurs d'eau informent correctement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose d'accepter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Les distributeurs d'eau doivent informer sur l'eau potable.
+      facts: [f1]
+    - text: Une motion veut fixer plus précisément ce qu'ils doivent dire.
+      facts: [f1]
+    - text: Par exemple, d'où vient l'eau et si elle est dure.
+      facts: [f2]
+    - text: Selon une enquête, à peine 10 pour cent informent correctement.
+      facts: [f4]
+    - text: Le Conseil fédéral est pour la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di precisare le informazioni che le aziende di distribuzione devono fornire sull'acqua potabile.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale precisi la portata dell'obbligo di informazione delle aziende di distribuzione di acqua potabile nell'ordinanza (OPPD).
+      facts: [f1]
+    - text: Le informazioni devono riguardare ad esempio provenienza, trattamento, durezza dell'acqua, tenore di nitrati e qualità microbiologica e chimica con i risultati di laboratorio.
+      facts: [f2, f3]
+    - text: Secondo un'indagine citata nella mozione, appena il 10 per cento delle aziende di distribuzione informa correttamente.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Le aziende dell'acqua devono informare sull'acqua potabile.
+      facts: [f1]
+    - text: Una mozione vuole stabilire meglio cosa devono dire.
+      facts: [f1]
+    - text: Per esempio, da dove viene l'acqua e quanto è dura.
+      facts: [f2]
+    - text: Secondo un'indagine, solo il 10 per cento informa bene.
+      facts: [f4]
+    - text: Il Consiglio federale è a favore della mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion beauftragt den Bundesrat, den Umfang der Informationspflicht der Wasserversorger in der Trinkwasserverordnung (TBDV) zu präzisieren.
+  quote: Der Bundesrat wird beauftragt, den Umfang der Informationspflicht mit einer Änderung der TBDV zu präzisieren, um sowohl für die Konsumentinnen und Konsumenten als auch für die Wasserversorger Rechtssicherheit zu gewährleisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Angaben sollen etwa Herkunft und Beschaffenheit des Wassers, Aufbereitung, Wasserhärte und Nitratgehalt betreffen.
+  quote: 'Insbesondere sollen und können Angaben gemacht werden zu: Herkunft und Beschaffenheit des Wassers, möglicher Aufbereitung (Chlorung, UV-Bestrahlung usw.), Wasserhärte, Nitratgehalt'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Auch die mikrobiologische und chemische Qualität des Wassers soll mit Laborergebnissen und den geltenden Bestimmungen angegeben werden.
+  quote: mikrobiologischer und chemischer Qualität des Wassers (per- und polyfluorierte Alkylverbindungen, Trifluoressigsäure, Rückstände usw.), jeweils mit den entsprechenden Laborergebnissen und den dazugehörigen geltenden gesetzlichen Bestimmungen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Laut einer in der Motion angeführten Untersuchung informieren nur knapp 10 Prozent der Wasserversorger ordnungsgemäss.
+  quote: Laut den Untersuchungsergebnissen informieren nur knapp 10 Prozent der Wasserversorger ordnungsgemäss.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Motion hält fest, die Trinkwasserqualität in der Schweiz sei gut, uneinheitliche Angaben sorgten aber für Verwirrung und Misstrauen.
+  quote: Ebenso sorgen die hohe Anzahl der unbeantworteten Schreiben und die uneinheitlichen Angaben bei den Konsumentinnen und Konsumenten für Verwirrung und Misstrauen, obwohl die Trinkwasserqualität in der Schweiz gut ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion anzunehmen.
+  quote: Der Bundesrat beantragt die Annahme der Motion.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:48+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:484f7b88815cc6df
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253326
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

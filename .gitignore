@@ -1,0 +1,18 @@
+# Daten werden aus der Pipeline erzeugt, nicht versioniert
+/data/
+
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+web/node_modules/
+web/dist/
+web/dist-editor/
+# Exporte aus den Releases (npm run fetch-data), nur lokal
+web/public/data/sessions/*.json
+!web/public/data/sessions/index.json
+.DS_Store
+qa-out/

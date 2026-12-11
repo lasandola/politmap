@@ -1,0 +1,151 @@
+# KI-Texte zu Geschäft 26.032, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260032
+number: '26.032'
+title:
+  de: Raumfahrtgesetz
+  fr: Loi fédérale sur les opérations spatiales
+  it: Legge federale sulle operazioni spaziali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein neues Gesetz soll erstmals regeln, wie Schweizer Satelliten im Weltraum betrieben werden.
+      facts: [f2]
+    summary:
+    - text: Der Bundesrat hat am 25. Februar 2026 die Botschaft und den Entwurf zu einem Bundesgesetz über die Raumfahrt verabschiedet.
+      facts: [f1]
+    - text: Das Gesetz regelt erstmals die Anforderungen für den Betrieb von Schweizer Satelliten im Weltraum, dazu Haftungsfragen und ein nationales Register für Weltraumgegenstände.
+      facts: [f2, f4]
+    - text: Laut Bundesrat soll jede Raumfahrtaktivität bewilligt und beaufsichtigt werden und internationalen Standards entsprechen.
+      facts: [f3]
+    - text: Laut Bundesrat erleichtert ein klarer Rechtsrahmen private Investitionen in den Raumfahrtsektor.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein neues Gesetz regelt die Raumfahrt in der Schweiz.
+      facts: [f1, f2]
+    - text: Es sagt zum ersten Mal, was für Schweizer Satelliten gilt.
+      facts: [f2]
+    - text: Jede Tätigkeit im Weltraum braucht eine Bewilligung.
+      facts: [f3]
+    - text: Das Gesetz regelt auch, wer bei Schäden haftet.
+      facts: [f4]
+    - text: Ein nationales Register erfasst Gegenstände im Weltraum.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une nouvelle loi doit régler pour la première fois l'exploitation de satellites suisses dans l'espace.
+      facts: [f2]
+    summary:
+    - text: Le Conseil fédéral a adopté le 25 février 2026 le message et le projet de loi fédérale sur les opérations spatiales.
+      facts: [f1]
+    - text: La loi règle pour la première fois les exigences pour l'exploitation de satellites suisses dans l'espace, ainsi que la responsabilité et un registre national des objets spatiaux.
+      facts: [f2, f4]
+    - text: Selon le Conseil fédéral, chaque activité spatiale doit être autorisée, surveillée et conforme aux normes internationales.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, un cadre juridique clair facilite les investissements privés dans ce secteur.
+      facts: [f6]
+    summaryEasy:
+    - text: Une nouvelle loi règle les activités spatiales en Suisse.
+      facts: [f1, f2]
+    - text: Elle dit pour la première fois ce qui vaut pour les satellites suisses.
+      facts: [f2]
+    - text: Chaque activité dans l'espace a besoin d'une autorisation.
+      facts: [f3]
+    - text: La loi règle aussi qui est responsable en cas de dommages.
+      facts: [f4]
+    - text: Un registre national recense les objets envoyés dans l'espace.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una nuova legge deve disciplinare per la prima volta l'esercizio di satelliti svizzeri nello spazio.
+      facts: [f2]
+    summary:
+    - text: Il 25 febbraio 2026 il Consiglio federale ha adottato il messaggio e il disegno di legge federale sulle operazioni spaziali.
+      facts: [f1]
+    - text: La legge disciplina per la prima volta i requisiti per l'esercizio di satelliti svizzeri nello spazio, la responsabilità civile e un registro nazionale degli oggetti spaziali.
+      facts: [f2, f4]
+    - text: Secondo il Consiglio federale, ogni attività spaziale deve essere autorizzata, sorvegliata e conforme agli standard internazionali.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, un quadro giuridico chiaro facilita gli investimenti privati nel settore.
+      facts: [f6]
+    summaryEasy:
+    - text: Una nuova legge disciplina le attività spaziali in Svizzera.
+      facts: [f1, f2]
+    - text: Dice per la prima volta cosa vale per i satelliti svizzeri.
+      facts: [f2]
+    - text: Ogni attività nello spazio ha bisogno di un'autorizzazione.
+      facts: [f3]
+    - text: La legge stabilisce anche chi è responsabile in caso di danni.
+      facts: [f4]
+    - text: Un registro nazionale elenca gli oggetti inviati nello spazio.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 25. Februar 2026 die Botschaft und den Entwurf zu einem Bundesgesetz über die Raumfahrt verabschiedet.
+  quote: Der Bundesrat hat am 25. Februar 2026 die Botschaft und den Entwurf zu einem Bundesgesetz über die Raumfahrt zuhanden des Parlaments verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz regelt erstmals die Anforderungen für den Betrieb von Schweizer Satelliten im Weltraum.
+  quote: Das neue Bundesgesetz über die Raumfahrt regelt erstmals die Anforderungen für den Betrieb von Schweizer Satelliten im Weltraum.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll jede Raumfahrtaktivität bewilligt und beaufsichtigt werden und internationalen Standards entsprechen.
+  quote: Gemäss Bundesrat soll jede Raumfahrtaktivität bewilligt und beaufsichtigt werden und internationalen Standards entsprechen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz regelt Haftungsfragen und schafft ein nationales Register für Weltraumgegenstände.
+  quote: Das Gesetz regelt zudem Haftungsfragen und schafft ein nationales Register für Weltraumgegenstände.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Gesetz Akteuren in der Schweiz technologische und wirtschaftliche Chancen im Weltraum ermöglichen.
+  quote: Mit dem neuen Gesetz will er Akteuren in der Schweiz die Nutzung technologischer und wirtschaftlicher Chancen im Weltraum ermöglichen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat erleichtert ein klarer Rechtsrahmen private Investitionen in den Raumfahrtsektor.
+  quote: Ein klarer Rechtsrahmen in der Schweiz erleichtert private Investitionen in diesen wachstumsstarken Sektor
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat haben Kantone, Parteien, Wirtschaft und Bevölkerung den Entwurf in der Vernehmlassung breit unterstützt.
+  quote: Die Vernehmlassung hat gezeigt, dass der Gesetzesentwurf von Kantonen, Parteien, Wirtschaft und Bevölkerung breit unterstützt wird.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:50+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1838046854e72158
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260032
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

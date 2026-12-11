@@ -1,0 +1,257 @@
+"""Einstellungen für die KI-Texte: config/texts.yaml und die Prompts in config/prompts/."""
+
+import hashlib
+import os
+import re
+from dataclasses import dataclass
+from functools import cached_property
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from ..paths import CONFIG
+
+PROMPTS = CONFIG / "prompts"
+PROMPT_FILES = ("facts", "write", "check")
+TEXT_KINDS = ("teaser", "summary", "summaryEasy")
+
+
+class SetupError(RuntimeError):
+    """Einrichtung fehlt (z. B. Umgebungsvariable). Eigene Meldung ohne Werte aus der
+    Umgebung, darf in die Zusammenfassung."""
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    name: str
+    base_url: str
+    timeout_seconds: float
+    structured_output: str
+    api_key_env: str | None = None
+    context_length: int = 16384
+    # openai: OpenAI-kompatibel über httpx; anthropic: Claude über das SDK;
+    # files: Antworten als Dateien (Ablauf «chat»)
+    kind: str = "openai"
+    folder: str | None = None  # nur files: Ordner für Aufträge und Antworten
+    max_output_tokens: int | None = None  # Obergrenze des Servers für max_tokens
+    # Kostenpflichtig: Jedes Modell braucht einen Preis (Kostendeckel, generated.usage.chf).
+    paid: bool = False
+
+    def resolved_url(self) -> str:
+        """base_url mit ${VAR} aus der Umgebung."""
+        if not self.base_url:
+            return ""
+        url = os.path.expandvars(self.base_url)
+        if "${" in url or "$" in url.split("//", 1)[-1]:
+            missing = ", ".join(re.findall(r"\$\{?(\w+)\}?", self.base_url))
+            raise SetupError(
+                f"Endpunkt {self.name}: Umgebungsvariable fehlt ({missing}). "
+                "Lokal in .env eintragen und mit `uv run --env-file .env …` starten."
+            )
+        return url.rstrip("/")
+
+    def api_key(self) -> str | None:
+        if not self.api_key_env:
+            return None
+        key = os.environ.get(self.api_key_env)
+        if not key:
+            raise SetupError(
+                f"Endpunkt {self.name}: {self.api_key_env} fehlt. Lokal in .env eintragen, "
+                "in CI als GitHub-Secret. Nie in Code, Logs oder Commits."
+            )
+        return key
+
+
+@dataclass(frozen=True)
+class Price:
+    """Preis in CHF pro Million Tokens (Eingabe, Ausgabe), aus config/texts.yaml."""
+
+    input: float
+    output: float
+
+    def chf(self, input_tokens: int, output_tokens: int) -> float:
+        return (input_tokens * self.input + output_tokens * self.output) / 1_000_000
+
+
+@dataclass(frozen=True)
+class Model:
+    key: str
+    endpoint: Endpoint
+    model: str
+    family: str
+    temperature: float
+    max_tokens: int
+    download: str | None = None
+    revision: str | None = None
+    extra_body: dict | None = None
+    effort: str | None = None  # nur Claude: Denktiefe (low, medium, high)
+    price: Price | None = None  # CHF pro Mio. Tokens; ohne Preis kostet ein Lauf nichts
+
+    def cost_chf(self, input_tokens: int, output_tokens: int) -> float:
+        return self.price.chf(input_tokens, output_tokens) if self.price else 0.0
+
+    def describe(self) -> dict:
+        """Angaben zum Modell für die erzeugte Datei (ohne Schlüssel)."""
+        out = {
+            "key": self.key,
+            "model": self.model,
+            "family": self.family,
+            "endpoint": self.endpoint.name,
+        }
+        if self.download:
+            out["file"] = self.download
+        if self.revision:
+            out["revision"] = self.revision
+        if self.effort:
+            out["effort"] = self.effort
+        return out
+
+
+@dataclass(frozen=True)
+class TextSettings:
+    raw: dict[str, Any]
+    prompts: dict[str, str]
+
+    @property
+    def version(self) -> str:
+        return str(self.raw["version"])
+
+    @property
+    def prompt_version(self) -> str:
+        return str(self.raw["prompt_version"])
+
+    @cached_property
+    def prompt_hash(self) -> str:
+        h = hashlib.sha256()
+        for name in PROMPT_FILES:
+            h.update(name.encode())
+            h.update(self.prompts[name].encode())
+        return h.hexdigest()[:12]
+
+    @property
+    def languages(self) -> list[str]:
+        return list(self.raw["languages"])
+
+    @property
+    def source_fields(self) -> dict[str, str]:
+        return dict(self.raw["source"]["fields"])
+
+    def limit(self, kind: str, name: str, default: Any = None) -> Any:
+        return self.raw["limits"][kind].get(name, default)
+
+    def level(self, check: str) -> str:
+        return self.raw["checks"]["levels"].get(check, "fail")
+
+    def endpoint(self, name: str) -> Endpoint:
+        e = self.raw["endpoints"][name]
+        kind = e.get("kind", "openai")
+        if kind not in ("openai", "anthropic", "files"):
+            raise ValueError(f"Endpunkt {name}: unbekannte Art «{kind}» (openai, anthropic, files)")
+        return Endpoint(
+            name=name,
+            base_url=e.get("base_url") or "",
+            timeout_seconds=float(e.get("timeout_seconds", 600)),
+            structured_output=e.get("structured_output", "json_schema"),
+            api_key_env=e.get("api_key_env"),
+            context_length=int(e.get("context_length", 16384)),
+            kind=kind,
+            folder=e.get("folder"),
+            max_output_tokens=int(e["max_output_tokens"]) if e.get("max_output_tokens") else None,
+            paid=bool(e.get("paid", False)),
+        )
+
+    def model(self, key: str) -> Model:
+        models = self.raw["models"]
+        if key not in models:
+            raise SystemExit(
+                f"Modell «{key}» fehlt in config/texts.yaml. Bekannt: {sorted(models)}"
+            )
+        m = models[key]
+        endpoint = self.endpoint(m["endpoint"])
+        price = m.get("price_chf_per_mtok")
+        model = Model(
+            key=key,
+            endpoint=endpoint,
+            model=m["model"],
+            family=m["family"],
+            temperature=float(m.get("temperature", 0.2)),
+            max_tokens=int(m.get("max_tokens", 4096)),
+            download=m.get("download"),
+            revision=m.get("revision"),
+            extra_body=m.get("extra_body"),
+            effort=m.get("effort"),
+            price=Price(float(price["input"]), float(price["output"])) if price else None,
+        )
+        if endpoint.max_output_tokens and model.max_tokens > endpoint.max_output_tokens:
+            raise SystemExit(
+                f"Modell {key}: max_tokens {model.max_tokens} über der Grenze von "
+                f"{endpoint.name} ({endpoint.max_output_tokens}), config/texts.yaml anpassen."
+            )
+        if endpoint.paid and model.price is None:
+            raise SystemExit(
+                f"Modell {key}: Preis fehlt (price_chf_per_mtok in config/texts.yaml). "
+                "Ohne Preis greift der Kostendeckel nicht."
+            )
+        return model
+
+    def default(self, name: str) -> Any:
+        return self.raw["defaults"][name]
+
+    @property
+    def max_chf_per_run(self) -> float | None:
+        """Kostendeckel pro Lauf in CHF (budget.max_chf_per_run), None = ohne Deckel."""
+        value = (self.raw.get("budget") or {}).get("max_chf_per_run")
+        return float(value) if value is not None else None
+
+    @property
+    def min_reserve_share(self) -> float:
+        """Mindestreserve für das nächste Geschäft als Anteil am Deckel
+        (budget.min_reserve_share)."""
+        return float((self.raw.get("budget") or {}).get("min_reserve_share") or 0.0)
+
+    def new_budget(self):
+        """Kostendeckel für einen Lauf mit den Werten aus config/texts.yaml."""
+        from .budget import Budget  # budget importiert settings
+
+        return Budget(self.max_chf_per_run, self.min_reserve_share)
+
+    def pattern(self, type_key: str | None, lang: str) -> str:
+        patterns = self.raw["type_patterns"]
+        return (patterns.get(type_key or "") or patterns["default"])[lang]
+
+    def banned_terms(self, lang: str) -> list[dict]:
+        return list(self.raw["terms"]["banned"].get(lang, []))
+
+    def caution_terms(self, lang: str) -> list[str]:
+        return list(self.raw["terms"]["caution"].get(lang, []))
+
+    def loaded_terms(self, lang: str) -> list[dict]:
+        return list(self.raw["terms"]["loaded"].get(lang, []))
+
+    def allowed_phrases(self, lang: str) -> list[str]:
+        return list((self.raw["terms"].get("allowed") or {}).get(lang, []))
+
+    @property
+    def units(self) -> dict[str, str]:
+        return dict(self.raw.get("units") or {})
+
+
+def load_text_settings(
+    path: Path = CONFIG / "texts.yaml", prompts_dir: Path = PROMPTS
+) -> TextSettings:
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    prompts = {n: (prompts_dir / f"{n}.md").read_text(encoding="utf-8") for n in PROMPT_FILES}
+    return TextSettings(raw=raw, prompts=prompts)
+
+
+def render(template: str, **values: Any) -> str:
+    """Ersetzt {{name}} im Prompt. Fehlende Werte sind ein Fehler, nicht leerer Text."""
+
+    def sub(m: re.Match) -> str:
+        key = m.group(1)
+        if key not in values:
+            raise KeyError(f"Prompt-Platzhalter ohne Wert: {key}")
+        return str(values[key])
+
+    return re.sub(r"\{\{(\w+)\}\}", sub, template)

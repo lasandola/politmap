@@ -1,0 +1,155 @@
+# KI-Texte zu Geschäft 26.4400, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264400
+number: '26.4400'
+title:
+  de: Rolle von Meinungsforschung und Wirkungsanalysen in der direkten Demokratie
+  fr: Rôle des sondages d'opinion et des analyses d'impact dans la démocratie directe
+  it: Ruolo delle indagini dell'opinione pubblica e delle analisi d'impatto nella democrazia diretta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über Meinungs- und Kampagnenforschung in der Bundesverwaltung.
+      facts: [f1]
+    summary:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Rolle von Meinungsforschung, Kampagnenforschung und Wirkungsanalysen in der Bundesverwaltung.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, welche Regeln sicherstellen, dass staatliche Kommunikation der sachlichen Information und der freien Willensbildung dient.
+      facts: [f2]
+    - text: Der Bundesrat teilt die Ansicht, dass Behörden die Grenze zwischen Information und Kampagne beachten müssen, hält den Bericht aber für zu weit gefasst.
+      facts: [f5, f8]
+    - text: Der Bundesrat beantragt, das Postulat abzulehnen.
+      facts: [f9]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über Umfragen in der Verwaltung.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wofür die Verwaltung sie braucht.
+      facts: [f3]
+    - text: Er soll auch die Regeln für sachliche Information zeigen.
+      facts: [f2]
+    - text: Der Bundesrat ist gegen das Postulat.
+      facts: [f9]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur les sondages d'opinion et les analyses de campagne dans l'administration fédérale.
+      facts: [f1]
+    summary:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le rôle des sondages d'opinion, des analyses de campagnes et des analyses d'impact dans l'administration fédérale.
+      facts: [f1]
+    - text: Le rapport doit montrer quelles règles garantissent que la communication de l'État sert l'information objective et la libre formation de l'opinion.
+      facts: [f2]
+    - text: Le Conseil fédéral partage l'avis que les autorités doivent respecter la limite entre information et campagne, mais juge le rapport trop large.
+      facts: [f5, f8]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f9]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les sondages dans l'administration.
+      facts: [f1]
+    - text: Le rapport doit montrer à quoi ils servent à l'administration.
+      facts: [f3]
+    - text: Il doit aussi présenter les règles pour une information objective.
+      facts: [f2]
+    - text: Le Conseil fédéral est contre le postulat.
+      facts: [f9]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulle indagini d'opinione e le analisi delle campagne nell'Amministrazione federale.
+      facts: [f1]
+    summary:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul ruolo delle indagini dell'opinione pubblica, delle analisi delle campagne e delle analisi d'impatto nell'Amministrazione federale.
+      facts: [f1]
+    - text: Il rapporto deve mostrare quali regole garantiscono che la comunicazione statale serva all'informazione oggettiva e alla libera formazione dell'opinione.
+      facts: [f2]
+    - text: Il Consiglio federale condivide l'idea che le autorità debbano rispettare il confine tra informazione e campagna, ma ritiene il rapporto troppo ampio.
+      facts: [f5, f8]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f9]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sui sondaggi nell'amministrazione.
+      facts: [f1]
+    - text: Il rapporto deve mostrare a cosa servono all'amministrazione.
+      facts: [f3]
+    - text: Deve anche presentare le regole per un'informazione oggettiva.
+      facts: [f2]
+    - text: Il Consiglio federale è contro il postulato.
+      facts: [f9]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat verlangt einen Bericht, welche Rolle Meinungsforschung, Kampagnenforschung und Wirkungsanalysen in der Bundesverwaltung spielen und wie ihre Ergebnisse einfliessen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, welche Rolle Meinungsforschung, Kampagnenforschung und Wirkungsanalysen in der Bundesverwaltung spielen und wie deren Ergebnisse in den politischen Prozess, die staatliche Kommunikation und die öffentliche Meinungsbildung einfliessen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll zeigen, welche Regeln sicherstellen, dass staatliche Kommunikation der sachlichen Information und der freien Willensbildung dient.
+  quote: Zudem soll dargestellt werden, welche Regeln und Leitlinien sicherstellen, dass staatliche Kommunikation der sachlichen Information und der freien Willensbildung dient und nicht darauf ausgerichtet ist, die Bevölkerung möglichst wirksam zu überzeugen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll offenlegen, welche solchen Analysen die Verwaltung durchführt oder in Auftrag gibt und wofür.
+  quote: Der Bericht soll aufzeigen, welche Meinungs-, Kampagnen- und Wirkungsanalysen die Bundesverwaltung selbst durchführt oder in Auftrag gibt, welchem Zweck sie dienen und wie ihre Ergebnisse verwendet werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung kann solche Forschung zeigen, welche Argumente bei bestimmten Zielgruppen besonders stark wirken.
+  quote: Sie können auch Erkenntnisse darüber liefern, welche Argumente und Darstellungsformen auf bestimmte Zielgruppen besonders stark wirken.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat teilt die Ansicht, dass Behörden die Grenze zwischen sachlicher Information und Kampagne beachten müssen.
+  quote: Der Bundesrat teilt die Ansicht, dass die Behörden der Grenze zwischen sachlicher Information und einer auf bestimmte Wirkung ausgelegten Kommunikation (Kampagne) hohe Beachtung schenken müssen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann Meinungsforschung für politische Entscheide nützlich sein.
+  quote: Meinungsforschung kann für die politische Entscheidfindung sehr nützlich sein.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist Kampagnenforschung nicht erlaubt, wenn sie die Akzeptanz einer Vorlage steigern soll.
+  quote: Nicht statthaft ist jedoch der Rückgriff auf Kampagnenforschung (und Meinungsforschung), wenn diese das Ziel verfolgt, eine politische Vorlage so zu präsentieren, dass ihre Akzeptanz steigt (z.B. durch das Testen von Argumenten).
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der verlangte Bericht zu weit und zu heterogen gefasst.
+  quote: Der Fokus des geforderten Berichts ist seines Erachtens jedoch zu weit und zu heterogen
+- id: f9
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, das Postulat abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b647b20b6bde83f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264400
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

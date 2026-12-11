@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Politmap · Wer mit wem?</title>
+    <meta name="description" content="Welche Fraktionen bilden im Nationalrat und im Ständerat gemeinsam Mehrheiten? Ausgewertet nach offengelegten Regeln aus den amtlichen Abstimmungsdaten." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+    <!-- Vorschau beim Teilen (Messenger, soziale Netzwerke). Seitengenaue Angaben folgen mit dem Vorrendern. -->
+    <meta property="og:site_name" content="Politmap" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Politmap · Wer mit wem?" />
+    <meta property="og:description" content="Welche Fraktionen bilden im Nationalrat und im Ständerat gemeinsam Mehrheiten? Ausgewertet nach offengelegten Regeln aus den amtlichen Abstimmungsdaten." />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:locale:alternate" content="fr_CH" />
+    <meta property="og:locale:alternate" content="it_CH" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      // Thema vor dem ersten Zeichnen setzen: ?theme=light|dark|auto (Einbettungen), sonst die
+      // eigene Wahl über den Schalter (localStorage), sonst die Systemeinstellung.
+      ;(function () {
+        var root = document.documentElement
+        var p = new URLSearchParams(location.search).get('theme')
+        var s = null
+        try {
+          s = localStorage.getItem('monitor.theme')
+        } catch (e) {}
+        var mq = matchMedia('(prefers-color-scheme: dark)')
+        var fixed = p === 'light' || p === 'dark'
+        var own = !fixed && p !== 'auto' && (s === 'light' || s === 'dark')
+        root.dataset.theme = fixed ? p : own ? s : mq.matches ? 'dark' : 'light'
+        if (fixed) root.dataset.themeFixed = p
+        // Ohne feste Wahl folgt die Seite der Systemeinstellung auch nach dem Laden
+        if (!fixed && !own && mq.addEventListener)
+          mq.addEventListener('change', function (e) {
+            if (!root.dataset.themeChosen) root.dataset.theme = e.matches ? 'dark' : 'light'
+          })
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

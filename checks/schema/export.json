@@ -1,0 +1,573 @@
+{
+  "$comment": [
+    "Schema des Exports (P4, checks/export_schema.py). Grundlage: web/src/data/types.ts und echte Exporte.",
+    "Jede Datei des Exports hat nur die Felder, die hier stehen: required = Pflicht, optional = erlaubt.",
+    "Bei Exporten mit dem Regelstand von config/rules.yaml sind Abweichungen Fehler, bei älteren Hinweise.",
+    "Typen: string, number, boolean, null, object (beliebiges Objekt), array (beliebige Liste), any.",
+    "#Name = Objekt aus objects, []X = Liste von X, {}X = Objekt mit beliebigen Schlüsseln und Werten X,",
+    "A|B = A oder B, Klammern gruppieren: [](number|null) ist eine Liste von Zahlen oder null.",
+    "patterns: Schlüssel nach regulärem Ausdruck (z. B. broad_0.25 aus rules.yaml camps.broad_center_shares).",
+    "Kopfdateien <id>.head.json: derselbe Bericht ohne die Felder unter without.",
+    "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
+    "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
+    "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
+    "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
+  ],
+  "version": "1.0.0",
+  "files": {
+    "session": "SessionReport",
+    "legislature": "LegislatureReport",
+    "topic": "TopicReport",
+    "index": "ScopeIndex"
+  },
+  "heads": {
+    "without": ["votes", "businesses"]
+  },
+  "personKeys": {
+    "patterns": [
+      "person",
+      "member",
+      "councillor",
+      "councilor",
+      "parlamentarier",
+      "ratsmitglied",
+      "firstname",
+      "lastname",
+      "givenname",
+      "familyname",
+      "fullname",
+      "surname",
+      "vorname",
+      "nachname",
+      "birth",
+      "canton",
+      "ballot",
+      "voting"
+    ],
+    "allowed": [
+      "excludedGroups[].members",
+      "source.rules.group_position.min_members"
+    ]
+  },
+  "objects": {
+    "ReportBase": {
+      "required": {
+        "id": "string",
+        "kind": "string",
+        "axisBasis": "string",
+        "axisSessions": "[]string",
+        "council": "string",
+        "title": "#LocalizedText",
+        "legislature": "number",
+        "sessionType": "string|null",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "source": "#Source",
+        "groups": "[]#Group",
+        "displayOrder": "[]string",
+        "updates": "#Updates",
+        "excludedGroups": "[]#ExcludedGroup",
+        "axis": "#Axis",
+        "totals": "#Totals",
+        "minVotes": "number",
+        "belowMinimum": "boolean",
+        "coalitionTypes": "[]#CoalitionTypeCount",
+        "alternativeDefinitions": "{}#CountShare",
+        "broadCenterBlocks": "{}[]string",
+        "orderStability": "{}number",
+        "byVoteType": "{}#ByVoteType",
+        "perBusinessEqual": "#PerBusinessEqual|null",
+        "minBusinesses": "number",
+        "sensitivity": "{}#Sensitivity",
+        "sideShareSensitivity": "{}#SideShareSensitivity",
+        "coalitions": "[]#Coalition",
+        "agreementMatrix": "[]#Agreement",
+        "majorityShare": "[]#MajorityShare",
+        "councilSeats": "#CouncilSeats",
+        "unity": "[]#Unity",
+        "exampleVote": "#ExampleVote|null",
+        "groupCombinations": "[]#GroupCombination",
+        "businesses": "{}#Business",
+        "topics": "{}#LocalizedText",
+        "topicFields": "#TopicFieldInfo",
+        "topicFieldStats": "[]#TopicFieldStat",
+        "patterns": "#Patterns",
+        "crossCampScale": "#Scale|null",
+        "headline": "#Headline|null",
+        "topBusiness": "#TopBusiness|null"
+      }
+    },
+    "SessionReport": {
+      "extends": "ReportBase",
+      "required": {
+        "sittingDays": "[]string",
+        "cohesion": "[]#Cohesion",
+        "votes": "[]#Vote"
+      },
+      "optional": {
+        "lastSittingDay": "string"
+      }
+    },
+    "LegislatureReport": {
+      "extends": "ReportBase",
+      "required": {
+        "sessions": "[]string",
+        "perSession": "[]#PatternSessionPoint",
+        "cohesion": "[]#CohesionCompact",
+        "votes": "[]#CompactVote"
+      }
+    },
+    "TopicReport": {
+      "extends": "ReportBase",
+      "required": {
+        "topicId": "string",
+        "cohesion": "[]#CohesionCompact",
+        "votes": "[]#CompactVote"
+      },
+      "optional": {
+        "sessions": "[]string"
+      }
+    },
+    "LocalizedText": {
+      "required": {"de": "string", "fr": "string", "it": "string"}
+    },
+    "Source": {
+      "required": {
+        "name": "string",
+        "downloadedAt": "string",
+        "rulesVersion": "string",
+        "rules": "object",
+        "codeVersion": "string|null",
+        "snapshot": "string",
+        "snapshotUrl": "string|null"
+      },
+      "optional": {
+        "snapshots": "{}string"
+      }
+    },
+    "Group": {
+      "required": {
+        "code": "string",
+        "abbr": "#LocalizedText",
+        "name": "#LocalizedText",
+        "seats": "number",
+        "axisPosition": "number",
+        "axisOrder": "number",
+        "side": "string"
+      }
+    },
+    "ExcludedGroup": {
+      "required": {"code": "string", "members": "number"},
+      "optional": {"abbr": "#LocalizedText"}
+    },
+    "Updates": {
+      "required": {
+        "timezone": "string",
+        "duringSession": "[]string",
+        "afterSessionEnd": "boolean",
+        "outsideSession": "#OutsideSession",
+        "onlyWithPassedChecks": "boolean",
+        "scheduleVersion": "string"
+      }
+    },
+    "OutsideSession": {
+      "required": {"isoWeekday": "number", "time": "string"}
+    },
+    "Axis": {
+      "required": {
+        "center": "number",
+        "centerGroup": "string",
+        "explainedVariance": "number",
+        "centerBootstrap": "{}number"
+      }
+    },
+    "Totals": {
+      "required": {"votes": "number", "counted": "number", "filtered": "number"}
+    },
+    "CountShare": {
+      "required": {"count": "number", "share": "number|null"}
+    },
+    "CoalitionTypeCount": {
+      "required": {"type": "string", "count": "number", "share": "number|null"}
+    },
+    "ByVoteType": {
+      "required": {"votes": "number", "cross": "number", "share": "number|null"}
+    },
+    "PerBusinessEqual": {
+      "required": {
+        "businesses": "number",
+        "share": "number|null",
+        "votesWithoutBusiness": "number"
+      }
+    },
+    "Sensitivity": {
+      "required": {"votes": "number"},
+      "optional": {
+        "main": "#CountShare",
+        "center_both_sides": "#CountShare",
+        "center_counts_left": "#CountShare",
+        "center_counts_right": "#CountShare"
+      },
+      "patterns": {"^broad_[0-9]+(\\.[0-9]+)?$": "#CountShare"}
+    },
+    "SideShareSensitivity": {
+      "required": {"votes": "number", "main": "#CountShare"}
+    },
+    "Coalition": {
+      "required": {
+        "majority": "[]string",
+        "minority": "[]string",
+        "split": "[]string",
+        "type": "string",
+        "count": "number",
+        "share": "number|null",
+        "voteIds": "[]string"
+      }
+    },
+    "Agreement": {
+      "required": {"a": "string", "b": "string", "share": "number|null", "n": "number"}
+    },
+    "Cohesion": {
+      "required": {"group": "string", "median": "number|null", "values": "[](number|null)"}
+    },
+    "CohesionCompact": {
+      "required": {"group": "string", "median": "number|null"}
+    },
+    "MajorityShare": {
+      "required": {"group": "string", "count": "number", "share": "number|null", "of": "number"}
+    },
+    "CouncilSeats": {
+      "required": {"total": "number", "absoluteMajority": "number"}
+    },
+    "Unity": {
+      "required": {
+        "group": "string",
+        "unanimous": "number",
+        "deviations": "number",
+        "split": "number",
+        "notPresent": "number",
+        "of": "number"
+      }
+    },
+    "ExampleVote": {
+      "required": {
+        "voteId": "string",
+        "sessionId": "string",
+        "majority": "[]string",
+        "minority": "[]string",
+        "split": "[]string",
+        "count": "number",
+        "fallback": "boolean",
+        "tiedWith": "[]#Constellation"
+      }
+    },
+    "Constellation": {
+      "required": {"majority": "[]string", "minority": "[]string", "split": "[]string"}
+    },
+    "GroupCombination": {
+      "required": {"groups": "[]string", "seats": "number", "together": "number"}
+    },
+    "TopicFieldInfo": {
+      "required": {"version": "string", "fields": "[]#TopicFieldLabel"}
+    },
+    "TopicFieldLabel": {
+      "required": {"id": "string", "label": "#LocalizedText"}
+    },
+    "TopicFieldStat": {
+      "required": {
+        "id": "string",
+        "businesses": "number",
+        "counted": "number",
+        "byBusiness": "[]#BusinessCount"
+      }
+    },
+    "BusinessCount": {
+      "required": {"businessId": "number", "counted": "number"}
+    },
+    "Patterns": {
+      "required": {
+        "basis": "string",
+        "items": "[]#PatternItem",
+        "other": "#PatternOther",
+        "coverage": "#Coverage",
+        "perBusinessEqual": "#PatternsPerBusinessEqual"
+      }
+    },
+    "PatternItem": {
+      "required": {
+        "index": "number",
+        "majority": "[]string",
+        "others": "[]string",
+        "type": "string|null",
+        "count": "number",
+        "share": "number|null",
+        "scale": "#Scale|null"
+      }
+    },
+    "PatternOther": {
+      "required": {"count": "number", "combinations": "number", "maxCount": "number"}
+    },
+    "Coverage": {
+      "required": {"count": "number", "share": "number|null", "scale": "#Scale|null"}
+    },
+    "PatternsPerBusinessEqual": {
+      "required": {
+        "businesses": "number",
+        "votesWithoutBusiness": "number",
+        "patterns": "[](number|null)",
+        "coverage": "number|null"
+      }
+    },
+    "Scale": {
+      "required": {
+        "value": "number",
+        "min": "number",
+        "max": "number",
+        "median": "number",
+        "sessions": "[]string",
+        "basis": "string",
+        "position": "string|null"
+      }
+    },
+    "Headline": {
+      "required": {
+        "first": "number",
+        "second": "number|null",
+        "close": "boolean|null",
+        "tie": "boolean"
+      },
+      "optional": {"tiedWith": "[]number"}
+    },
+    "TopBusiness": {
+      "required": {"businessId": "number", "counted": "number", "tiedWith": "[]number"}
+    },
+    "PatternSessionPoint": {
+      "required": {
+        "sessionId": "string",
+        "status": "string",
+        "counted": "number",
+        "belowMinimum": "boolean",
+        "crossCamp": "#CountShare",
+        "patterns": "[]#CountShare",
+        "coverage": "#CountShare"
+      }
+    },
+    "Business": {
+      "required": {
+        "id": "number",
+        "number": "string",
+        "title": "#LocalizedText",
+        "type": "#BusinessType",
+        "officialTopics": "[]string",
+        "topicFields": "[]string",
+        "urls": "#BusinessUrls"
+      },
+      "optional": {
+        "authority": "#LocalizedText",
+        "committees": "[]#LocalizedText",
+        "author": "#Author",
+        "status": "#LocalizedText",
+        "officialSummaryHtml": "#LocalizedText",
+        "texts": "#BusinessTexts"
+      }
+    },
+    "BusinessType": {
+      "required": {"code": "string", "label": "#LocalizedText"}
+    },
+    "BusinessUrls": {
+      "required": {"curiaVista": "string"},
+      "optional": {"message": "string"}
+    },
+    "Author": {
+      "required": {"kind": "string"},
+      "optional": {"label": "#LocalizedText", "council": "string", "group": "string"}
+    },
+    "BusinessTexts": {
+      "required": {
+        "teaser": "#LangSentences",
+        "summary": "#LangSentences",
+        "summaryEasy": "#LangSentences",
+        "review": "#TextReview",
+        "checks": "#TextChecks",
+        "generated": "#TextGenerated",
+        "source": "#TextSource"
+      }
+    },
+    "LangSentences": {
+      "required": {"de": "[]#AiSentence", "fr": "[]#AiSentence", "it": "[]#AiSentence"}
+    },
+    "AiSentence": {
+      "required": {"text": "string", "facts": "[]#AiFact"}
+    },
+    "AiFact": {
+      "required": {"id": "string", "field": "string", "lang": "string", "quote": "string"}
+    },
+    "TextReview": {
+      "required": {"status": "string", "date": "string|null", "languages": "[]string"}
+    },
+    "TextChecks": {
+      "required": {"status": "string", "aiCheck": "boolean", "warnings": "[]string"}
+    },
+    "TextGenerated": {
+      "required": {
+        "date": "string",
+        "model": "string",
+        "label": "string",
+        "family": "string",
+        "configVersion": "string",
+        "promptVersion": "string"
+      }
+    },
+    "TextSource": {
+      "required": {
+        "snapshot": "string",
+        "downloadedAt": "string",
+        "fields": "[]string",
+        "url": "string"
+      }
+    },
+    "Vote": {
+      "required": {
+        "id": "string",
+        "businessId": "number|null",
+        "business": "#VoteBusiness",
+        "subject": "#LocalizedText|null",
+        "start": "string",
+        "sittingDay": "number",
+        "voteType": "string",
+        "result": "#VoteResult",
+        "groups": "[]#VoteGroup",
+        "coalitionType": "string",
+        "filtered": "boolean",
+        "pattern": "number|null"
+      },
+      "optional": {
+        "sessionId": "string",
+        "draft": "#Draft",
+        "meaningYes": "#LocalizedText",
+        "meaningNo": "#LocalizedText",
+        "crossCampBecause": "#CrossCampBecause",
+        "filterReason": "string"
+      }
+    },
+    "VoteBusiness": {
+      "required": {
+        "number": "string|null",
+        "title": "#LocalizedText",
+        "type": "#LocalizedText|null",
+        "url": "string|null"
+      }
+    },
+    "Draft": {
+      "required": {"number": "string|null", "title": "#LocalizedText|null"}
+    },
+    "VoteResult": {
+      "required": {
+        "yes": "number",
+        "no": "number",
+        "abstain": "number",
+        "absent": "number",
+        "president": "number",
+        "outcome": "string",
+        "qualifiedMajority": "boolean"
+      },
+      "optional": {"required": "number"}
+    },
+    "VoteGroup": {
+      "required": {
+        "group": "string",
+        "yes": "number",
+        "no": "number",
+        "abstain": "number",
+        "absent": "number",
+        "position": "string",
+        "agreementIndex": "number|null",
+        "inMajority": "boolean|null"
+      },
+      "optional": {"narrow": "boolean"}
+    },
+    "CrossCampBecause": {
+      "required": {"left": "[]string", "right": "[]string"},
+      "optional": {"narrow": "[]string"}
+    },
+    "CompactVote": {
+      "required": {
+        "id": "string",
+        "sessionId": "string",
+        "businessId": "number|null",
+        "start": "string",
+        "voteType": "string",
+        "coalitionType": "string",
+        "filtered": "boolean",
+        "outcome": "string",
+        "majority": "[]string",
+        "pattern": "number|null"
+      },
+      "optional": {
+        "filterReason": "string",
+        "crossCampBecause": "#CrossCampBecause"
+      }
+    },
+    "ScopeIndex": {
+      "required": {
+        "council": "string",
+        "legislatures": "[]#IndexLegislature",
+        "topics": "[]#IndexTopic",
+        "minVotes": "number",
+        "minGroupSize": "number"
+      }
+    },
+    "IndexLegislature": {
+      "required": {
+        "number": "number",
+        "from": "string",
+        "to": "string",
+        "sessions": "[]#IndexSession"
+      },
+      "optional": {
+        "id": "string",
+        "status": "string",
+        "counted": "number",
+        "patterns": "#IndexPatterns",
+        "headline": "#Headline|null",
+        "topBusiness": "#TopBusiness|null",
+        "perSession": "[]#PatternSessionPoint"
+      }
+    },
+    "IndexPatterns": {
+      "required": {
+        "items": "[]#IndexPatternItem",
+        "coverage": "#CountShare",
+        "other": "#PatternOther"
+      }
+    },
+    "IndexPatternItem": {
+      "required": {
+        "index": "number",
+        "majority": "[]string",
+        "others": "[]string",
+        "type": "string|null",
+        "count": "number",
+        "share": "number|null"
+      }
+    },
+    "IndexSession": {
+      "required": {
+        "id": "string",
+        "council": "string",
+        "title": "#LocalizedText",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "legislature": "number",
+        "sessionType": "string|null",
+        "counted": "number",
+        "axisBasis": "string"
+      }
+    },
+    "IndexTopic": {
+      "required": {"id": "string", "label": "#LocalizedText", "counts": "{}number"}
+    }
+  }
+}

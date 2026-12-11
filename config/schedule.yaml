@@ -1,0 +1,14 @@
+# Zeitplan des automatischen Datenbezugs (Entscheide 7.12.2026). Bestimmt nur, wann
+# abgerufen wird, keine Kennzahl. Gestartet wird vom Auslöser auf dem Hosting
+# (deploy/zeitplan-ausloeser.php, SLOTS müssen gleich sein, ein Test prüft das). Die Website zeigt
+# damit die nächste Aktualisierung an (Export: updates). Jede Änderung erhöht die Version.
+
+version: "1.0.0"
+timezone: Europe/Zurich
+# Während einer Session und am Tag nach ihrem Ende (Schlusslauf). Ratsschluss meist 13, 19
+# oder 20 Uhr; abends vor Redaktionsschluss.
+session_times: ["07:00", "13:30", "20:30"]
+# Ausserhalb der Sessionen: die zuletzt beendete Session, für Geschäftsstände und KI-Texte.
+weekly:
+  weekday: 1  # ISO: 1 = Montag
+  time: "07:00"

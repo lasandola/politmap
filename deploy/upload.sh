@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Lädt die gebaute Website auf das Hosting (Workflow «Website», docs/betrieb.md).
+#
+#   deploy/upload.sh <Ordner> full     ganze Website: zuerst assets/, dann der Rest, zuletzt
+#                                      löschen, was nicht mehr dazugehört
+#   deploy/upload.sh <Ordner> status   nur data/status.json (Lauf ohne neue Daten)
+#
+# Umgebung: METANET_HOST, METANET_USER, METANET_PATH (Web-Ordner auf dem Server),
+# METANET_PROTOCOL (ftps oder sftp, Standard sftp), METANET_PORT (Standard 21 bzw. 22),
+# ALLOW_CLEAR=true (nur beim ersten Upload in einen Ordner, in dem schon etwas liegt).
+#
+# Schutz vor dem Löschen fremder Dateien (Supervision BC1): Nach jedem vollen Upload liegt im
+# Ziel die Marke .politmap-deploy (vom Server nie ausgeliefert, .htaccess sperrt Dotfiles).
+# Fehlt sie, würde --delete also zum ersten Mal in diesem Ordner löschen. Dann bricht der Upload
+# ab und listet, was gelöscht würde, ausser mit ALLOW_CLEAR=true (Eingabe «ziel_leeren» beim
+# Start von Hand). Ein Ordner mit httpdocs/ oder logs/ (ganzer Webspace) bricht immer ab.
+#
+# ftps: FTP-Konto, das nur den Ordner der Website sieht (Entscheid 7.12.2026). Passwort in
+#       LFTP_PASSWORD. Nur verschlüsselt (Anmeldung, Listen, Dateien), Zertifikat wird geprüft.
+#       METANET_TLS_FINGERPRINT (optional) lässt genau dieses eine Zertifikat zu, wenn sein
+#       Name nicht zum Server passt. METANET_PATH «/» ist erlaubt, wenn das Konto nur die
+#       Website sieht.
+# sftp: Schlüssel in ~/.ssh/deploy, bekannter Host-Key in ~/.ssh/known_hosts; ein fremder
+#       Host-Key bricht den Upload ab.
+set -euo pipefail
+
+src=${1:?Ordner fehlt}
+mode=${2:-full}
+: "${METANET_HOST:?METANET_HOST fehlt}" "${METANET_USER:?METANET_USER fehlt}"
+remote=${METANET_PATH:?METANET_PATH fehlt}
+protocol=${METANET_PROTOCOL:-sftp}
+
+case "$protocol" in
+  ftps) port=${METANET_PORT:-21} ;;
+  sftp) port=${METANET_PORT:-22} ;;
+  *) echo "METANET_PROTOCOL ungültig: '$protocol' (ftps oder sftp)" >&2; exit 1 ;;
+esac
+[[ "$port" =~ ^[0-9]+$ ]] || { echo "METANET_PORT ist keine Zahl: '$port'" >&2; exit 1; }
+
+# Schutz vor einem leeren oder falschen Zielordner: --delete würde dort alles löschen.
+# Die Wurzel «/» nur bei ftps, wo das Konto auf den Ordner der Website beschränkt ist.
+# shellcheck disable=SC2088  # «~» ist hier wörtlich gemeint
+case "$remote" in
+  "" | "." | "./" | "~" | "~/" | *..* | *"'"* | *'"'*)
+    echo "METANET_PATH ungültig: '$remote'" >&2; exit 1 ;;
+  "/")
+    [ "$protocol" = ftps ] || { echo "METANET_PATH '/' nur mit ftps erlaubt" >&2; exit 1; } ;;
+esac
+remote=${remote%/}
+# Lauf ohne neue Daten (Modus status) bringt nur data/status.json mit, keine index.html
+if [ "$mode" = status ]; then
+  [ -f "$src/data/status.json" ] || { echo "$src/data/status.json fehlt" >&2; exit 1; }
+else
+  [ -f "$src/index.html" ] || { echo "$src/index.html fehlt, kein Website-Ordner" >&2; exit 1; }
+fi
+
+if [ "$protocol" = ftps ]; then
+  : "${LFTP_PASSWORD:?LFTP_PASSWORD fehlt (Secret METANET_FTP_PASSWORD)}"
+  fp=${METANET_TLS_FINGERPRINT:-}
+  if [ -n "$fp" ] && ! [[ "$fp" =~ ^[0-9A-Fa-f:]+$ ]]; then
+    echo "METANET_TLS_FINGERPRINT ungültig" >&2; exit 1
+  fi
+  connect="
+    set ftp:ssl-force yes
+    set ftp:ssl-protect-data yes
+    set ftp:ssl-protect-list yes
+    set ftp:ssl-auth TLS
+    set ftp:passive-mode yes
+    set ssl:verify-certificate yes
+    ${fp:+set ssl:verify-certificate/$fp no}
+    open --env-password -u '$METANET_USER' -p $port ftp://$METANET_HOST"
+else
+  ssh_cmd="ssh -a -x -i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+  ssh_cmd="$ssh_cmd -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+  connect="
+    set sftp:auto-confirm no
+    set sftp:connect-program '$ssh_cmd'
+    open -u '$METANET_USER,' -p $port sftp://$METANET_HOST"
+fi
+
+lftp_run() {
+  lftp -c "
+    set cmd:fail-exit yes
+    set net:max-retries 3
+    set net:timeout 30
+    # Erst unter temporärem Namen hochladen, dann umbenennen: kein halber Stand einer Datei.
+    set xfer:use-temp-file yes
+    $connect
+    $1"
+}
+
+marker=.politmap-deploy
+# Nie löschen: Zertifikats-Prüfung von Let's Encrypt, Dateien des Hosters, die Marke.
+keep="--exclude ^\.well-known/ --exclude ^cgi-bin/ --exclude ^\.politmap-deploy\$"
+
+guard_target() {
+  local listing dry deletions
+  listing=$(lftp_run "cd '${remote:-/}'; cls -1") || {
+    echo "Zielordner nicht lesbar: ${remote:-/}" >&2
+    exit 1
+  }
+  # Ein Ordner mit httpdocs/ oder logs/ ist der ganze Webspace (Plesk), nicht der Ordner der
+  # Website. Dort würde --delete andere Websites löschen.
+  if grep -qE '(^|/)(httpdocs|logs)/?$' <<<"$listing"; then
+    echo "Zielordner ${remote:-/} enthält httpdocs/ oder logs/: das ist der ganze Webspace," \
+      "nicht der Ordner der Website. Abbruch, nichts hochgeladen und nichts gelöscht." >&2
+    exit 1
+  fi
+  grep -qx "$marker" <<<"$listing" && return 0
+  # Erster Upload in diesen Ordner: Was würde gelöscht? (Adresse samt Anmeldung aus der
+  # Ausgabe entfernen, nur Pfade zeigen.)
+  dry=$(lftp_run "mirror -R --dry-run --no-perms --delete $keep '$src' '${remote:-/}'")
+  # Jede Zeile mit «rm» zählt als Löschung (Supervision BC4); sed dient nur der Anzeige.
+  grep -q '^rm' <<<"$dry" || return 0
+  deletions=$(grep '^rm' <<<"$dry" | sed -E 's#^(rm( -r)?) [a-z]+://[^/]*#\1 #; t; s#^rm.*#rm (Pfad nicht lesbar)#')
+  if [ "${ALLOW_CLEAR:-}" = true ]; then
+    echo "Erster Upload, löscht auf Wunsch (ziel_leeren):"
+    while read -r d; do echo "  $d"; done <<<"$deletions"
+    return 0
+  fi
+  echo "::error::Erster Upload in ${remote:-/}: Dort liegen Dateien, die nicht zur Website" \
+    "gehören und gelöscht würden. Abbruch, nichts hochgeladen und nichts gelöscht."
+  while read -r d; do echo "  $d"; done <<<"$deletions"
+  echo "Gehören sie weg, den Workflow von Hand mit «ziel_leeren» starten (docs/betrieb.md)."
+  exit 1
+}
+
+case "$mode" in
+  full)
+    guard_target
+    # 1. Neue Dateien mit Hash im Namen. Die alten bleiben, bis die Seiten umgestellt sind.
+    lftp_run "mirror -R --no-perms --parallel=4 '$src/assets' '$remote/assets'"
+    # 2. Seiten, Daten und Server-Regeln; danach löschen, was nicht mehr zum Stand gehört.
+    lftp_run "mirror -R --no-perms --parallel=4 --delete $keep '$src' '${remote:-/}'"
+    # 3. Marke: dieser Ordner gehört der Website, künftige Uploads dürfen hier löschen.
+    stamp=$(mktemp)
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$stamp"
+    lftp_run "put '$stamp' -o '$remote/$marker'"
+    rm -f "$stamp"
+    ;;
+  status)
+    lftp_run "mkdir -p -f '$remote/data'; put -O '$remote/data' '$src/data/status.json'"
+    ;;
+  *)
+    echo "Unbekannter Modus: $mode" >&2
+    exit 1
+    ;;
+esac
+echo "Hochgeladen ($mode, $protocol) nach $METANET_HOST:${remote:-/}"

@@ -1,0 +1,155 @@
+# KI-Texte zu Geschäft 26.070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260070
+number: '26.070'
+title:
+  de: Ausserparlamentarische Kommissionen. Gesetzliche Neuordnung im Rahmen der Überprüfung 2025
+  fr: Commissions extraparlementaires. Réorganisation dans le cadre du réexamen 2025
+  it: Commissioni extraparlamentari. Riorganizzazione nel quadro della verifica 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will einige ausserparlamentarische Kommissionen auflösen und andere zusammenlegen.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat hat am 9. September 2026 die Botschaft zur Neuordnung der ausserparlamentarischen Kommissionen verabschiedet; diese werden alle vier Jahre überprüft.
+      facts: [f1, f3]
+    - text: Er will unter anderem drei Kommissionen auflösen, darunter jene für Konsumentenfragen und für Wohnungswesen, und sieben Kommissionen zu zwei zusammenlegen.
+      facts: [f2, f5, f6, f7]
+    - text: Eine Gesetzesänderung soll den Zweck der Kommissionen präzisieren und ihre Kommunikation mit dem Parlament und der Öffentlichkeit regeln.
+      facts: [f8]
+    - text: Laut Bundesrat dürfte die Vorlage fast 100 000 Franken pro Jahr einsparen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bund hat Fachgruppen, die ihn beraten.
+      facts: [f3]
+    - text: Der Bundesrat will drei davon auflösen.
+      facts: [f2]
+    - text: Sieben Gruppen sollen zu zwei werden.
+      facts: [f2]
+    - text: Laut Bundesrat dürfte der Bund so fast 100 000 Franken pro Jahr sparen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut dissoudre certaines commissions extraparlementaires et en fusionner d'autres.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral a approuvé le 9 septembre 2026 le message concernant la réorganisation des commissions extraparlementaires, qui sont réexaminées tous les quatre ans.
+      facts: [f1, f3]
+    - text: Il prévoit entre autres de dissoudre trois commissions, dont celles chargées de la consommation et du logement, et de fusionner sept commissions en deux.
+      facts: [f2, f5, f6, f7]
+    - text: Une modification de loi doit préciser le but des commissions et régler leur communication avec le Parlement et le public.
+      facts: [f8]
+    - text: Selon le Conseil fédéral, le projet devrait permettre d'économiser près de 100 000 francs par an.
+      facts: [f4]
+    summaryEasy:
+    - text: La Confédération a des groupes d'experts qui la conseillent.
+      facts: [f3]
+    - text: Le Conseil fédéral veut en supprimer trois.
+      facts: [f2]
+    - text: Sept groupes doivent devenir deux.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela devrait économiser près de 100 000 francs par an.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sciogliere alcune commissioni extraparlamentari e accorparne altre.
+      facts: [f1, f2]
+    summary:
+    - text: Il 9 settembre 2026 il Consiglio federale ha adottato il messaggio sulla riorganizzazione delle commissioni extraparlamentari, che vengono verificate ogni quattro anni.
+      facts: [f1, f3]
+    - text: Prevede tra l'altro di sciogliere tre commissioni, tra cui quelle per il consumo e per l'abitazione, e di accorpare sette commissioni in due.
+      facts: [f2, f5, f6, f7]
+    - text: Una modifica di legge deve precisare lo scopo delle commissioni e disciplinare la loro comunicazione con il Parlamento e il pubblico.
+      facts: [f8]
+    - text: Secondo il Consiglio federale, il progetto dovrebbe far risparmiare quasi 100 000 franchi all'anno.
+      facts: [f4]
+    summaryEasy:
+    - text: La Confederazione ha gruppi di esperti che la consigliano.
+      facts: [f3]
+    - text: Il Consiglio federale vuole sciogliere tre di questi gruppi.
+      facts: [f2]
+    - text: Sette gruppi devono diventare due.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la Confederazione dovrebbe così risparmiare quasi 100 000 franchi all'anno.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 9. September 2026 die Botschaft zur Neuordnung der ausserparlamentarischen Kommissionen verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 9. September 2026 die Botschaft zur Neuordnung der ausserparlamentarischen Kommissionen im Rahmen der Überprüfung 2025 verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht unter anderem vor, drei Kommissionen aufzulösen und sieben Kommissionen zu zwei zusammenzulegen.
+  quote: Die Vorlage sieht unter anderem die Auflösung von drei ausserparlamentarischen Kommissionen und die Fusion von sieben Kommissionen zu zwei vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Zweck, Aufgaben und Zusammensetzung der ausserparlamentarischen Kommissionen werden alle vier Jahre überprüft.
+  quote: Der Zweck, die Aufgaben und die Zusammensetzung der ausserparlamentarischen Kommissionen werden alle vier Jahre anlässlich ihrer Gesamterneuerung überprüft.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat dürfte die Vorlage fast 100 000 Franken pro Jahr einsparen.
+  quote: Die Vorlage dürfte zu Einsparungen von fast 100 000 Franken pro Jahr führen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Aufgelöst werden sollen die Kommission für die Vermittlung schweizerischer Bildung im Ausland, die Eidgenössische Kommission für Konsumentenfragen und die Eidgenössische Kommission für Wohnungswesen.
+  quote: Kommission für die Vermittlung schweizerischer Bildung im Ausland, Eidgenössische Kommission für Konsumentenfragen, Eidgenössische Kommission für Wohnungswesen;
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Fünf Prüfungskommissionen der Medizinalberufe sollen zur Prüfungskommission der universitären Medizinalberufe werden.
+  quote: Prüfungskommission für Chiropraktik, Prüfungskommission für Veterinärmedizin, Prüfungskommission für Zahnmedizin, Prüfungskommission für Humanmedizin und Prüfungskommission für Pharmazie, die zur Prüfungskommission der universitären Medizinalberufe werden;
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Eidgenössische Arbeitskommission und die Tripartite Kommission des Bundes sollen zur Tripartiten Arbeitskommission des Bundes werden.
+  quote: Eidgenössische Arbeitskommission und Tripartite Kommission des Bundes im Rahmen der flankierenden Massnahmen zum freien Personenverkehr, die zur Tripartiten Arbeitskommission des Bundes werden;
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Eine Gesetzesänderung soll den Zweck der Kommissionen präzisieren und ihre Kommunikation mit dem Parlament und der Öffentlichkeit regeln.
+  quote: weiter umfasst die Vorlage eine Änderung des Regierungs- und Verwaltungsorganisationsgesetzes zur Präzisierung des Zwecks der Kommissionen und zur Regelung der Kommunikation der Kommissionen mit den Mitgliedern des Parlaments und der Öffentlichkeit.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat könnte die Zahl der ausserparlamentarischen Kommissionen per 1. Januar 2028 um mehr als 16 Prozent sinken.
+  quote: Durch die beschlossenen und die dem Parlament unterbreiteten Auflösungen könnte die Zahl der ausserparlamentarischen Kommissionen per 1. Januar 2028 um mehr als 16 Prozent reduziert werden.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:53+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f226bf03f29f8c39
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260070
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

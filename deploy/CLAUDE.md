@@ -1,0 +1,25 @@
+# deploy/ und .github/workflows/: Betrieb
+
+Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
+
+## Ablauf
+
+- Datenstand der Website: pro Rat und Legislatur genau der neuste Release `daten-<rat>-leg<n>-*`.
+  Vor jedem Upload prüft `checks verify` genau diese Dateien mit den Rohdaten. Ohne grünen
+  Prüfbericht kein Upload, online bleibt der letzte gute Stand (DECISIONS P12).
+- Den Zeitplan startet nur der Auslöser auf dem Hosting (`workflow_dispatch` mit `slot`), keine
+  GitHub-Crons. Die Überwachung läuft einmal täglich nach dem Lauf von 07:00.
+- Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain.
+
+## Stolpersteine
+
+- Einen laufenden Upload nie abbrechen. Vor dem Upload darf ein Push-Lauf abgebrochen werden.
+- Upload per FTPS lädt jede Datei einzeln (etwa 1 s): Dateizahl klein halten, byte-gleiche Kopien
+  von `index.html` entfernt `deploy shells`. Neue vorgerenderte Seiten vorher hier abstimmen.
+- Überwachung und Rauchtest hängen an `.kpis` (mindestens eine Ziffer) und `a.home-cta` in `web/`.
+- Alle Jobs laufen auf `ubuntu-latest`; kein eigener Runner (öffentliches Repo: fremder Code aus Pull Requests).
+- Actions per SHA pinnen, `persist-credentials: false`, Rechte `contents: read`, Eingaben über `env`.
+- Jobs im Zeitplan heissen «… / run» (deploy zählt sie), Artefaktnamen eindeutig pro Job.
+- Actions-Updates nicht unmittelbar vor einem Zeitplan-Lauf (7:00, 13:30, 20:30) mergen.
+- Secrets, Variablen und Actions-Einstellungen setzt nur die Projektleitung; aus der Cloud sind sie gesperrt.
+- Keine Hostnamen, Konten oder Pfade des Hostings in Repo-Dateien, nur in Variablen und Secrets.

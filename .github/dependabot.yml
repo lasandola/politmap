@@ -1,0 +1,51 @@
+# Dependabot: Updates der Abhängigkeiten als Pull Requests (Betrieb, docs/betrieb.md).
+# Monatlich und gebündelt (pro Bereich ein PR für kleine Updates, einer für grosse Versionssprünge),
+# damit wenige PRs zu prüfen sind. Sicherheitsupdates
+# kommen unabhängig davon sofort, sobald die Dependabot-Warnungen in den Einstellungen an sind.
+# cooldown: neue Versionen erst nach einer Woche, damit ein kompromittiertes Release meist
+# schon zurückgezogen ist, bevor es hier ankommt.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      python:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
+    commit-message:
+      prefix: "Abhängigkeiten (Python)"
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      web:
+        update-types: [minor, patch]
+      web-major:
+        update-types: [major]
+    commit-message:
+      prefix: "Abhängigkeiten (Website)"
+
+  # Actions sind auf Commits gepinnt; Dependabot setzt neue Commits mit Versionskommentar.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Abhängigkeiten (Actions)"

@@ -1,0 +1,325 @@
+"""Einzelne Regeln der Nachrechnung in checks/, unabhängig von pipeline/."""
+
+import ast
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from checks.config import load_rules, load_tolerances
+from checks.findings import CONSOLE_VALUE_CHARS, Finding, Findings, console_line
+from checks.raw import RawVote
+from checks.recompute import (
+    agreement_index,
+    classical_mds,
+    classify,
+    group_position,
+    seats_at_last_vote,
+    vote_type,
+)
+from checks.reference import check_cases, load_cases
+
+RULES = load_rules()
+
+
+def test_checks_never_import_pipeline():
+    """Unabhängigkeit: Eine Nachrechnung mit demselben Code würde dieselben Fehler wiederholen."""
+    for path in Path("checks").rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names = [node.module]
+            assert not any(n.split(".")[0] == "pipeline" for n in names), path
+
+
+@pytest.mark.parametrize(
+    ("yes", "no", "abstain", "share", "position"),
+    [
+        (15, 12, 3, 0.5, "yes"),  # genau 50 % reichen (Entscheid)
+        (13, 13, 0, 0.5, "split"),  # Gleichstand der zwei stärksten Optionen
+        (13, 12, 2, 0.5, "split"),  # unter 50 %
+        (0, 0, 22, 0.5, "abstain"),
+        (0, 0, 0, 0.5, "split"),  # niemand anwesend
+        (6, 4, 0, 0.67, "split"),  # Spannweite 67 %
+    ],
+)
+def test_group_position(yes, no, abstain, share, position):
+    assert group_position(yes, no, abstain, share)[0] == position
+
+
+def test_agreement_index():
+    assert agreement_index(10, 0, 0) == 1.0
+    assert agreement_index(5, 5, 0) == pytest.approx(0.25)
+    assert agreement_index(0, 0, 0) is None
+
+
+def test_classical_mds_recovers_order():
+    pos = np.array([0.0, 0.1, 0.5, 0.9, 1.0])
+    agree = 1 - np.abs(pos[:, None] - pos[None, :])
+    x, explained = classical_mds(agree)
+    assert list(np.argsort(x)) in ([0, 1, 2, 3, 4], [4, 3, 2, 1, 0])
+    assert explained > 0.9
+
+
+@pytest.mark.parametrize(
+    ("subject", "kind"),
+    [
+        ("Schlussabstimmung", "final"),
+        ("Vote sur l'ensemble", "overall"),
+        ("Rückweisungsantrag (gilt auch für die Entwürfe 2 und 3)", "entry"),
+        ("Ordnungsantrag Muster", "procedural"),
+        ("Art. 1", "detail"),
+        (None, "detail"),
+    ],
+)
+def test_vote_type(subject, kind):
+    assert vote_type(subject, RULES) == kind
+
+
+def _raw(tally, subject="Art. 1", groups=None):
+    v = RawVote("1", 1, "2026-12-01T10:00:00", subject, None, None, dict(tally), Counter(tally))
+    v.groups = {g: Counter(c) for g, c in (groups or {}).items()}
+    return v
+
+
+def test_tie_is_undetermined_and_filtered():
+    v = classify(_raw({"+": 98, "-": 98, "0": 4}), RULES, "NR", [])
+    assert v.outcome == "undetermined"
+    assert v.filter_reason(RULES.min_minority_share) == "tie"
+
+
+def test_qualified_majority_needs_absolute_majority():
+    subject = "Art. 4 - Abstimmung über die Ausgabenbremse"
+    v = classify(_raw({"+": 100, "-": 60}, subject), RULES, "NR", [])
+    assert (v.qualified, v.required, v.outcome) == (True, 101, "rejected")
+    v = classify(_raw({"+": 24, "-": 10}, "Dringlichkeitsklausel"), RULES, "SR", [])
+    assert (v.required, v.outcome) == (24, "accepted")
+
+
+def test_token_x_counts_as_absent():
+    v = classify(_raw({"+": 120, "-": 70, "X": 2}, groups={"S": {"+": 10, "X": 2}}),
+                 RULES, "NR", ["S"])  # fmt: skip
+    assert (v.groups["S"].absent, v.groups["S"].position) == (2, "yes")
+
+
+def test_reference_cases_follow_the_rules():
+    """Referenzfälle aus echten Abstimmungen, auch ohne Rohdaten (Anzahlen im Fall)."""
+    findings = Findings()
+    check_cases(RULES, findings, {})
+    assert findings.ok, findings.errors()
+    ids = [c["id"] for c in load_cases()["cases"]]
+    assert len(ids) == len(set(ids))
+
+
+def test_tolerances_are_versioned():
+    tol = load_tolerances()
+    assert tol.version and 0 < tol.share <= 0.001 and tol.close_vote_margin == 5
+
+
+def test_example_vote_tie_break():
+    """Zwei Mehrheiten gleich häufig: ohne tie_break Warnung, mit latest_vote die jüngste."""
+    from checks.config import Rules
+    from checks.raw import RawVote
+    from checks.recompute import Vote, _example_vote
+
+    def vote(vid: str, start: str) -> Vote:
+        return Vote(
+            RawVote(vid, 1, start, None, None, None, {}), "final", "accepted", False, None, 0.4
+        )
+
+    counted = [
+        vote("1", "2026-12-01T10:00:00"),
+        vote("2", "2026-12-02T10:00:00"),
+        vote("3", "2026-12-03T10:00:00"),
+        vote("4", "2026-12-01T11:00:00"),
+    ]
+    winners = {"1": ["S", "G"], "2": ["RL", "V"], "3": ["S", "G"], "4": ["RL", "V"]}
+    base = {"vote_types": ["final", "overall"], "fallback_any_type": True}
+    old = Rules({"version": "0.9.0", "example_vote": base}, "t")
+    assert "ambiguous" in _example_vote(counted, winners, old)
+    rules = Rules({"version": "0.9.1", "example_vote": {**base, "tie_break": "latest_vote"}}, "t")
+    chosen = _example_vote(counted, winners, rules)
+    assert chosen["majority"] == ["S", "G"] and chosen["voteId"] == "3"
+    assert chosen["tiedWith"] == [["RL", "V"]]
+
+
+def test_example_vote_by_constellation():
+    """count_by: constellation zählt die Beispielabstimmung wie coalitions (Regeln 0.9.2)."""
+    from checks.config import Rules
+    from checks.recompute import Vote, _example_vote
+
+    def vote(vid: str) -> Vote:
+        start = f"2026-12-0{vid}T10:00:00"
+        return Vote(
+            RawVote(vid, 1, start, None, None, None, {}), "final", "accepted", False, None, 0.4
+        )
+
+    counted = [vote(str(i)) for i in range(1, 6)]
+    winners = {
+        "1": ["S", "G"],
+        "2": ["S", "G"],
+        "3": ["S", "G"],
+        "4": ["RL", "V"],
+        "5": ["RL", "V"],
+    }
+    constellations = {
+        "1": (("S", "G"), ("RL", "V"), ()),
+        "2": (("S", "G"), ("RL",), ("V",)),
+        "3": (("S", "G"), ("V",), ("RL",)),
+        "4": (("RL", "V"), ("S", "G"), ()),
+        "5": (("RL", "V"), ("S", "G"), ()),
+    }
+    base = {"vote_types": ["final"], "fallback_any_type": True, "tie_break": "latest_vote"}
+    by_majority = _example_vote(
+        counted, winners, Rules({"version": "0.9.1", "example_vote": base}, "t"), constellations
+    )
+    assert by_majority["majority"] == ["S", "G"] and by_majority["count"] == 3
+    assert "minority" not in by_majority
+    rules = Rules({"version": "0.9.2", "example_vote": {**base, "count_by": "constellation"}}, "t")
+    chosen = _example_vote(counted, winners, rules, constellations)
+    assert chosen["majority"] == ["RL", "V"] and chosen["minority"] == ["S", "G"]
+    assert chosen["split"] == [] and chosen["count"] == 2 and chosen["voteId"] == "5"
+    assert chosen["tiedWith"] == []
+    # Gleichstand zweier Konstellationen: die jüngste gewinnt, tiedWith nennt die andere ganz
+    tie = {**constellations, "3": (("S", "G"), ("RL", "V"), ())}
+    tied = _example_vote(counted, winners, rules, tie)
+    assert tied["majority"] == ["RL", "V"] and tied["count"] == 2
+    assert tied["tiedWith"] == [{"majority": ["S", "G"], "minority": ["RL", "V"], "split": []}]
+    # Unbekannte Zählweise: Fehler statt stiller Annahme
+    unknown = Rules({"version": "0.9.2", "example_vote": {**base, "count_by": "x"}}, "t")
+    with pytest.raises(ValueError):
+        _example_vote(counted, winners, unknown, constellations)
+
+
+COMMITTEE_LANGS = ("de", "fr", "it")
+
+
+def _organ(lang, oid, role, council="1311000", ended=False):
+    from checks.raw import Organ
+
+    return Organ(lang, oid, role, ended, council, f"K{oid} {lang}")
+
+
+def _committee_findings(organs, exported):
+    """Kommission eines Geschäfts im Nationalrat prüfen: exported = organ.id, Namen oder None."""
+    from checks.businesses import check_committees
+
+    f = Findings()
+    business = {"id": 1, "number": "26.001"}
+    if isinstance(exported, list):  # committees (AS1), committee = erste
+        listed = [{lang: f"K{oid} {lang}" for lang in COMMITTEE_LANGS} for oid in exported]
+        business["committees"] = listed
+        if listed:
+            business["committee"] = listed[0]
+    elif isinstance(exported, int):
+        business["committee"] = {lang: f"K{exported} {lang}" for lang in COMMITTEE_LANGS}
+    elif exported is not None:
+        business["committee"] = exported
+    check_committees({"council": "NR", "businesses": {"1": business}}, {1: organs}, f, "nr-1")
+    return {(x.severity, x.code) for x in f.items}
+
+
+def test_committee_without_roles():
+    """Ältere Daten ohne Rolle: nur prüfen, dass alle Sprachen dieselbe Kommission nennen."""
+    organs = [_organ(lang, oid, None) for lang in COMMITTEE_LANGS for oid in (1, 2)]
+    assert _committee_findings(organs, 2) == set()
+    mixed = {"de": "K1 de", "fr": "K2 fr", "it": "K1 it"}
+    assert _committee_findings(organs, mixed) == {("error", "committee_languages_differ")}
+
+
+def test_committee_ambiguous_and_only_co_reports():
+    two_leads = [_organ(lang, oid, "1281001") for lang in COMMITTEE_LANGS for oid in (1, 2)]
+    assert _committee_findings(two_leads, 1) == {("warning", "committee_ambiguous")}
+    only_co = [_organ(lang, 1, "1281002") for lang in COMMITTEE_LANGS]
+    assert _committee_findings(only_co, 1) == {("error", "committee_not_lead")}
+    assert _committee_findings(only_co, None) == set()
+    # Federführend nur im anderen Rat: die gilt dann (wie die Pipeline)
+    other = [_organ(lang, 3, "1281001", council="1311001") for lang in COMMITTEE_LANGS]
+    assert _committee_findings(other, 3) == set()
+
+
+def test_committees_list():
+    """committees (AS1): genau die aktiven federführenden des eigenen Rats, nach organ.id."""
+    leads = [_organ(lang, oid, "1281001") for lang in COMMITTEE_LANGS for oid in (1, 2)]
+    co = [_organ(lang, 3, "1281002") for lang in COMMITTEE_LANGS]
+    ended = [_organ(lang, 4, "1281001", ended=True) for lang in COMMITTEE_LANGS]
+    other = [_organ(lang, 5, "1281001", council="1311001") for lang in COMMITTEE_LANGS]
+    organs = leads + co + ended + other
+    assert _committee_findings(organs, [1, 2]) == set()
+    assert _committee_findings(organs, [1]) == {("error", "committees_incomplete")}
+    assert _committee_findings(organs, [2, 1]) == {("error", "committees_order")}
+    assert _committee_findings(organs, [1, 1, 2]) == {("error", "committees_order")}
+    assert _committee_findings(organs, [1, 2, 3]) == {("error", "committee_not_lead")}
+    assert _committee_findings(organs, [1, 2, 4]) == {("error", "committee_not_lead")}
+    assert _committee_findings(organs, [1, 2, 5]) == {("error", "committee_not_lead")}
+    # committee muss die erste aus committees sein
+    from checks.businesses import check_committees
+
+    f = Findings()
+    names = [{lang: f"K{oid} {lang}" for lang in COMMITTEE_LANGS} for oid in (1, 2)]
+    business = {"id": 1, "committees": names, "committee": names[1]}
+    check_committees({"council": "NR", "businesses": {"1": business}}, {1: organs}, f, "nr-1")
+    assert {x.code for x in f.errors()} == {"committee_not_first"}
+    # Ohne das veraltete committee: nur committees zählt
+    f = Findings()
+    business = {"id": 1, "committees": names}
+    check_committees({"council": "NR", "businesses": {"1": business}}, {1: organs}, f, "nr-1")
+    assert not f.items
+    # Nur Mitberichte: keine zuständige; nur im anderen Rat federführend: die gelten
+    assert _committee_findings(co, [3]) == {("error", "committee_not_lead")}
+    assert _committee_findings(other, [5]) == set()
+    # Ohne Rolle (ältere Daten): nur Sprachen und Reihenfolge
+    no_role = [_organ(lang, oid, None) for lang in COMMITTEE_LANGS for oid in (1, 2)]
+    assert _committee_findings(no_role, [1, 2]) == set()
+    assert _committee_findings(no_role, [2, 1]) == {("error", "committees_order")}
+
+
+def _seat_vote(vid, start, members):
+    """Abstimmung mit Fraktion -> Mitglieder-IDs (alle stimmen Ja)."""
+    v = RawVote(vid, 1, start, None, None, None, {})
+    v.members = {g: set(ids) for g, ids in members.items()}
+    v.groups = {g: Counter({"+": len(ids)}) for g, ids in members.items()}
+    return v
+
+
+def test_seats_successor_within_session_counts_once():
+    """Nachfolge mitten in der Session (7.12.2026, FDP-Fraktion NR): Sitze wie in der letzten
+    Abstimmung, nicht Ausgeschiedene und Nachfolge zusammen (methode.md, Sitze)."""
+    rl_before = set(range(1, 28))
+    rl_after = (rl_before - {1}) | {999}
+    early = _seat_vote("1", "2026-12-03T09:00:00", {"RL": rl_before, "GL": set(range(100, 110))})
+    late = _seat_vote("2", "2026-12-07T15:00:00", {"RL": rl_after, "GL": set(range(100, 110))})
+    assert len(rl_before | rl_after) == 28  # so zählte die Pipeline bis PR 98
+    for seats_from in ([early, late], [late, early]):  # Reihenfolge der Liste egal
+        assert seats_at_last_vote(seats_from, ["GL", "RL"]) == {"GL": 10, "RL": 27}
+
+
+def test_seats_group_switch_counts_in_new_group_only():
+    early = _seat_vote("1", "2026-12-01T09:00:00", {"RL": set(range(1, 28)), "GL": {100, 101}})
+    late = _seat_vote("2", "2026-12-02T09:00:00", {"RL": set(range(2, 28)), "GL": {1, 100, 101}})
+    assert seats_at_last_vote([early, late], ["GL", "RL"]) == {"GL": 3, "RL": 26}
+
+
+def test_seats_vacancy_in_last_vote_and_missing_group():
+    early = _seat_vote("1", "2026-12-01T09:00:00", {"RL": set(range(1, 28))})
+    late = _seat_vote("2", "2026-12-02T09:00:00", {"RL": set(range(2, 28))})
+    assert seats_at_last_vote([early, late], ["GL", "RL"]) == {"GL": 0, "RL": 26}
+
+
+def test_console_line_shows_expected_and_actual():
+    """Soll und Ist im Log, damit ein roter Lauf ohne Artefakt lesbar ist (NR, 7.12.2026)."""
+    f = Finding("P2", "error", "mismatch", "nr-5201: groups[RL].seats", "Wert weicht ab", 27, 28)
+    assert console_line(f) == (
+        "error   P2 mismatch: nr-5201: groups[RL].seats: Wert weicht ab (erwartet 27, im Export 28)"
+    )
+    plain = Finding("P4", "warning", "x", "nr-5201", "Hinweis")
+    assert console_line(plain) == "warning P4 x: nr-5201: Hinweis"
+    zero = Finding("P2", "error", "mismatch", "a", "Wert weicht ab", 0, None)
+    assert console_line(zero).endswith("(erwartet 0, im Export None)")
+    long = Finding("P2", "error", "m", "a", "b", list(range(100)), "x")
+    shown = console_line(long).split("(erwartet ")[1].split(", im Export")[0]
+    assert len(shown) == CONSOLE_VALUE_CHARS and shown.endswith("…")

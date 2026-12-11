@@ -1,0 +1,24 @@
+/* Anmeldung und Konto der Redaktion (index.php). Bewusst schlicht, Systemschriften. */
+:root { color-scheme: light dark; --fg: #1c1c1e; --bg: #fafaf7; --muted: #5d5d63; --line: #d6d6d0; --accent: #1f4e79; --bad: #a3261b; --good: #22663a; }
+@media (prefers-color-scheme: dark) { :root { --fg: #ececec; --bg: #17181a; --muted: #a8a8ad; --line: #3a3b3e; --accent: #8cb8e6; --bad: #ff8a7a; --good: #7fd49a; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+main { max-width: 34rem; margin: 3rem auto; padding: 0 1.25rem; }
+.kicker { color: var(--muted); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+h1 { font-size: 1.6rem; margin: .25rem 0 1.25rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+form { display: grid; gap: .9rem; margin: 1rem 0; }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+input { font: inherit; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
+button, .button { justify-self: start; font: inherit; font-weight: 600; padding: .55rem 1.1rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--bg); cursor: pointer; text-decoration: none; display: inline-block; }
+a { color: var(--accent); }
+.error { color: var(--bad); font-weight: 600; }
+.ok { color: var(--good); font-weight: 600; }
+.small { font-size: .85rem; color: var(--muted); }
+code { font: .95em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.secret { font-size: 1.15rem; letter-spacing: .05em; user-select: all; }
+.uri { word-break: break-all; user-select: all; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.codes { columns: 2; list-style: none; padding: 0; font-size: 1.1rem; }

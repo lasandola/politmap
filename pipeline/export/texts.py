@@ -1,0 +1,145 @@
+"""KI-Texte aus content/businesses/ in den Export übernehmen (businesses[].texts).
+
+Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur, wenn
+- die regelbasierte Prüfung nicht fail ergab (checks.status ok oder warn),
+- er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
+- seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
+- er alle Sprachen des Exports hat.
+Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
+"""
+
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..texts import store
+from ..texts.settings import load_text_settings
+from ..texts.source import BusinessSource, load_sources
+
+LANGS = ("de", "fr", "it")
+KINDS = ("teaser", "summary", "summaryEasy")
+EXPORTED_REVIEW = ("unreviewed", "reviewed")
+
+
+def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> list[dict]:
+    """Sätze einer Textart mit ihren Belegen (amtliche Zitate aus facts)."""
+    return [
+        {
+            "text": sentence["text"].strip(),
+            "facts": [facts[f] for f in sentence.get("facts") or [] if f in facts],
+        }
+        for sentence in record["texts"][lang].get(kind) or []
+    ]
+
+
+def export_record(
+    record: dict, source: BusinessSource | None, labels: dict[str, str] | None = None
+) -> tuple[dict | None, str]:
+    """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
+
+    labels: lesbarer Name pro Modellschlüssel (config/texts.yaml models.<key>.label).
+    """
+    checks = record.get("checks") or {}
+    review = record.get("review") or {}
+    if checks.get("status") not in ("ok", "warn"):
+        return None, f"Prüfung {checks.get('status')}"
+    if review.get("status") not in EXPORTED_REVIEW:
+        return None, f"Review {review.get('status')}"
+    if source is None:
+        return None, "nicht in den Rohdaten"
+    if (record.get("source") or {}).get("hash") != source.hash():
+        return None, "Quelle geändert"
+    texts = record.get("texts") or {}
+    if any(not (texts.get(lang) or {}).get(kind) for lang in LANGS for kind in KINDS):
+        return None, "Sprache oder Textart fehlt"
+
+    generated = record.get("generated") or {}
+    writer = generated.get("writer") or {}
+    src = record["source"]
+    facts = {
+        f["id"]: {"id": f["id"], "field": f["field"], "lang": f["lang"], "quote": f["quote"]}
+        for f in record.get("facts") or []
+    }
+    # Pro Textart und Sprache die Sätze; das Frontend verbindet sie mit Leerzeichen und
+    # zeigt beim Antippen eines Satzes die belegte Stelle.
+    out = {kind: {lang: _sentences(record, lang, kind, facts) for lang in LANGS} for kind in KINDS}
+    out |= {
+        "review": {
+            "status": review["status"],
+            "date": review.get("date"),
+            "languages": list(review.get("languages") or []),
+        },
+        "checks": {
+            "status": checks["status"],
+            # Lief eine KI-Prüfung durch eine zweite Modellfamilie? Im MVP nein.
+            "aiCheck": bool(checks.get("ai")),
+            "warnings": sorted(
+                {x["check"] for x in checks.get("rules") or [] if x.get("level") == "warn"}
+            ),
+        },
+        "generated": {
+            "date": generated.get("date"),
+            "model": writer.get("model"),
+            # Lesbarer Name für die Website (Supervision AH2), sonst die Kennung
+            "label": (labels or {}).get(writer.get("key")) or writer.get("model"),
+            "family": writer.get("family"),
+            "configVersion": generated.get("configVersion"),
+            "promptVersion": generated.get("promptVersion"),
+        },
+        "source": {
+            "snapshot": src.get("snapshot"),
+            "downloadedAt": src.get("downloadedAt"),
+            "fields": list(src.get("fields") or []),
+            "url": src.get("url"),
+        },
+    }
+    return out, ""
+
+
+@dataclass
+class BusinessTexts:
+    """Exportierbare Texte pro Geschäft, einmal pro Lauf aus content/ und Rohdaten geladen."""
+
+    texts: dict[int, dict] = field(default_factory=dict)
+    skipped: dict[int, str] = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, snapshots: list[Path], content: Path = store.CONTENT) -> "BusinessTexts":
+        settings = load_text_settings()
+        sources = load_sources(snapshots, LANGS, settings.source_fields)
+        labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
+        out = cls()
+        for _, record in store.all_records(content):
+            bid = int(record["id"])
+            exported, reason = export_record(record, sources.get(bid), labels)
+            if exported is None:
+                out.skipped[bid] = reason
+            else:
+                out.texts[bid] = exported
+        return out
+
+    def attach(self, report: dict, compact: bool = False) -> dict:
+        """Setzt businesses[].texts. compact (Legislatur, Sachbereich): Sätze ohne Belege,
+        die stehen in der Bilanz der Session."""
+        for key, business in report.get("businesses", {}).items():
+            item = self.texts.get(int(key))
+            if item is None:
+                continue
+            if compact:
+                item = {
+                    k: {lang: [{"text": x["text"], "facts": []} for x in v[lang]] for lang in v}
+                    if k in KINDS
+                    else v
+                    for k, v in item.items()
+                }
+            business["texts"] = item
+        return report
+
+    def log(self, report: dict) -> None:
+        ids = {int(k) for k in report.get("businesses", {})}
+        n = sum(1 for b in ids if b in self.texts)
+        reasons = Counter(self.skipped[b] for b in ids if b in self.skipped)
+        print(f"KI-Texte: {n} von {len(ids)} Geschäften", end="")
+        print(f", ausgelassen {dict(reasons)}" if reasons else "")
+        for b in sorted(ids & set(self.skipped)):
+            print(f"  ohne KI-Text {b}: {self.skipped[b]}")

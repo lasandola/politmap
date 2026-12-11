@@ -1,0 +1,688 @@
+"""Auswahl der Geschäfte, Erzeugen und Prüfen in Serie, Zusammenfassung eines Laufs.
+
+`monitor texts run` (ein Commit oder Pull Request pro Lauf):
+Auswahl (Session, Geschäfte oder Anzahl), pro Geschäft Texte mit defaults.writer und
+sofort die KI-Prüfung mit defaults.checker, danach die regelbasierten Prüfungen und eine
+Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
+dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Sie erscheinen nicht auf
+der Website. Der Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste
+Geschäft) beendet den Lauf ohne Fehler.
+"""
+
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..paths import ROOT
+from . import store
+from .budget import Budget
+from .checks import apply_rule_checks, name_pattern, texts_hash
+from .generate import ai_check, decide, generate_record, lms_load, model_info
+from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
+from .settings import Model, SetupError, TextSettings
+from .source import (
+    BusinessSource,
+    find_snapshots,
+    load_sources,
+    member_names,
+    session_business_ids,
+)
+
+
+@dataclass
+class Selection:
+    snapshots: list[Path]
+    sources: dict[int, BusinessSource]
+    label: str
+
+
+def select(
+    settings: TextSettings,
+    snapshots: list[Path] | None = None,
+    session: int | None = None,
+    ids: str | None = None,
+    limit: int | None = None,
+) -> Selection:
+    """Geschäfte für einen Lauf.
+
+    session: nur Geschäfte mit Abstimmungen in dieser Session (beide Räte, ohne Duplikate).
+    Die Quelle kommt aus dem neusten Abruf aller geladenen Snapshots, wie im Export.
+    ids: Geschäftsnummern oder IDs mit Komma. limit: höchstens so viele (nach ID sortiert).
+    """
+    snapshots = list(snapshots or find_snapshots())
+    if not snapshots:
+        raise SystemExit(
+            "Keine Rohdaten mit Geschäften gefunden. Zuerst `uv run monitor texts download`."
+        )
+    wanted: set[int] | None = None
+    label = "alle geladenen Sessionen"
+    if session is not None:
+        wanted = session_business_ids(snapshots, session)
+        if wanted is None:
+            raise SystemExit(
+                f"Keine Rohdaten der Session {session}. Zuerst "
+                f"`uv run monitor texts download --session {session}` oder `--legislature`."
+            )
+        label = f"Session {session} (Nationalrat und Ständerat)"
+    sources = load_sources(snapshots, settings.languages, settings.source_fields, wanted)
+    if ids:
+        by_number = {v.number: k for k, v in sources.items()}
+        chosen, missing = set(), []
+        for token in (x.strip() for x in ids.split(",") if x.strip()):
+            bid = int(token) if token.isdigit() else by_number.get(token)
+            if bid in sources:
+                chosen.add(bid)
+            else:
+                missing.append(token)
+        if missing:
+            raise SystemExit(f"Nicht in den Rohdaten: {', '.join(missing)}")
+        sources = {k: v for k, v in sources.items() if k in chosen}
+        label += f", Auswahl {ids}"
+    if limit:
+        sources = dict(sorted(sources.items())[:limit])
+        label += f", höchstens {limit}"
+    return Selection(snapshots, sources, label)
+
+
+def names_for(snapshots: list[Path], settings: TextSettings):
+    ignore = settings.raw.get("person_name_ignore") or []
+    return name_pattern(member_names(snapshots), ignore)
+
+
+def _write_one(
+    src: BusinessSource,
+    settings: TextSettings,
+    writer: Model,
+    client,
+    info: dict,
+    budget: Budget,
+    names,
+    content: Path,
+    label: str,
+) -> tuple[str, dict | None, list[Path]]:
+    """Schreibt die Texte eines Geschäfts. Ergebnis: generated, error oder pending."""
+    try:
+        record = generate_record(src, settings, writer, client, names, info)
+    except AnswerPending as e:
+        print(f"{label} {src.number} wartet auf {len(e.paths)} Antwort(en)")
+        return "pending", None, list(e.paths)
+    path = store.write(record, content)
+    u = record["generated"]["usage"]
+    budget.add(writer, u)
+    note = f" FEHLER: {record['error']}" if record.get("error") else ""
+    cost = f", CHF {u['chf']:.4f}" if "chf" in u else ""
+    print(
+        f"{label} {src.number} {record['checks']['status']}, "
+        f"{len(record['facts'])} Fakten, {u['outputTokens']} Tokens{cost}, "
+        f"{u['seconds']} s -> {path.name}{note}"
+    )
+    return ("error" if record.get("error") else "generated"), record, []
+
+
+def _check_state(
+    record: dict | None,
+    src: BusinessSource,
+    checker: Model,
+    only_writer: str | None = None,
+    force: bool = False,
+) -> str | None:
+    """Warum keine KI-Prüfung nötig oder möglich ist, None = prüfen."""
+    if not record or record.get("error") or not record.get("texts"):
+        return "no_text"
+    writer = (record.get("generated") or {}).get("writer") or {}
+    if only_writer and writer.get("key") != only_writer:
+        return "other_writer"
+    if record["source"]["hash"] != src.hash():
+        print(f"{src.number}: Quelle geändert, zuerst neu erzeugen")
+        return "source_changed"
+    if writer.get("family") == checker.family:
+        print(f"{src.number}: geschrieben von {checker.family}, Prüfung braucht andere Familie")
+        return "same_family"
+    ai = (record.get("checks") or {}).get("ai")
+    if ai and ai.get("textsHash") == texts_hash(record) and not force:
+        return "current"
+    return None
+
+
+def _check_one(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client,
+    info: dict,
+    budget: Budget,
+    names,
+    content: Path,
+    label: str,
+) -> str:
+    """KI-Prüfung eines Geschäfts. Ergebnis: checked oder failed. Auch gescheiterte
+    Versuche zählen zum Kostendeckel."""
+    try:
+        record = ai_check(src, record, settings, checker, client, info)
+    except ModelError as e:
+        budget.add(checker, e.usage.as_dict(checker.price))
+        print(f"{label} {src.number}: keine Prüfung ({e})")
+        return "failed"
+    apply_rule_checks(record, settings, src, names)
+    store.write(record, content)
+    budget.add(checker, record["checks"]["ai"]["usage"])
+    n = len(record["checks"]["ai"]["findings"])
+    print(f"{label} {src.number}: {n} Befunde, Status {record['checks']['status']}")
+    return "checked"
+
+
+def _stop_note(budget: Budget, n_open: int) -> None:
+    print(
+        f"Kostendeckel erreicht (CHF {budget.spent:.4f}, Reserve CHF {budget.reserve():.4f}): "
+        f"{n_open} offen"
+    )
+
+
+def generate_many(
+    selection: Selection,
+    settings: TextSettings,
+    writer: Model,
+    budget: Budget,
+    names=None,
+    force: bool = False,
+    no_lms: bool = False,
+    replace_other_writer: bool = True,
+    content: Path | None = None,
+) -> dict[int, str]:
+    """Texte für die Auswahl. Ergebnis pro Geschäft: generated, error, skipped,
+    source_changed, pending (Ablauf «chat») oder budget (Kostendeckel erreicht)."""
+    content = content or store.CONTENT
+    out: dict[int, str] = {}
+    todo = []
+    for bid, src in sorted(selection.sources.items()):
+        existing = store.load(bid, content)
+        action = decide(existing, src, writer, settings, force, replace_other_writer)
+        if action == "source_changed":
+            existing["review"]["status"] = "source_changed"
+            store.write(existing, content)
+            out[bid] = "source_changed"
+            print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (Status source_changed)")
+        elif action == "generate":
+            todo.append(src)
+        else:
+            out[bid] = "skipped"
+    print(f"{len(todo)} von {len(selection.sources)} Geschäften zu erzeugen mit {writer.key}")
+    if not todo:
+        return out
+    if budget.exhausted():
+        out |= {src.id: "budget" for src in todo}
+        return out
+    if not no_lms:
+        lms_load(writer)
+    client = make_client(writer.endpoint)
+    info = model_info(writer)
+    waiting: list[Path] = []
+    try:
+        for i, src in enumerate(todo, start=1):
+            if budget.exhausted():
+                out |= {s.id: "budget" for s in todo[i - 1 :]}
+                _stop_note(budget, len(todo) - i + 1)
+                break
+            start = budget.start()
+            label = f"[{i}/{len(todo)}]"
+            outcome, _, paths = _write_one(
+                src, settings, writer, client, info, budget, names, content, label
+            )
+            budget.finish(start)
+            out[src.id] = outcome
+            waiting.extend(paths)
+    finally:
+        client.close()
+    if waiting:
+        print(
+            f"{len(waiting)} Aufträge offen in {waiting[0].parent}. Antworten nach answers/ "
+            "legen und denselben Befehl wiederholen (Ablauf «chat», docs/texte-chat.md)."
+        )
+    return out
+
+
+def check_ai_many(
+    selection: Selection,
+    settings: TextSettings,
+    checker: Model,
+    budget: Budget,
+    names=None,
+    force: bool = False,
+    no_lms: bool = False,
+    only_writer: str | None = None,
+    content: Path | None = None,
+) -> dict[int, str]:
+    """KI-Prüfung für die Auswahl. Ergebnis pro Geschäft: checked, failed (keine gültige
+    Antwort), current (Prüfung aktuell), same_family, source_changed, no_text,
+    other_writer (nur bei only_writer) oder budget."""
+    content = content or store.CONTENT
+    out: dict[int, str] = {}
+    todo = []
+    for bid, src in sorted(selection.sources.items()):
+        record = store.load(bid, content)
+        state = _check_state(record, src, checker, only_writer, force)
+        if state:
+            out[bid] = state
+        else:
+            todo.append((src, record))
+    print(f"{len(todo)} Geschäfte zur KI-Prüfung mit {checker.key}")
+    if not todo:
+        return out
+    if budget.exhausted():
+        out |= {src.id: "budget" for src, _ in todo}
+        return out
+    if not no_lms:
+        lms_load(checker)
+    client = make_client(checker.endpoint)
+    info = model_info(checker)
+    try:
+        for i, (src, record) in enumerate(todo, start=1):
+            if budget.exhausted():
+                out |= {s.id: "budget" for s, _ in todo[i - 1 :]}
+                _stop_note(budget, len(todo) - i + 1)
+                break
+            start = budget.start()
+            out[src.id] = _check_one(
+                src,
+                record,
+                settings,
+                checker,
+                client,
+                info,
+                budget,
+                names,
+                content,
+                f"[{i}/{len(todo)}]",
+            )
+            budget.finish(start)
+    finally:
+        client.close()
+    return out
+
+
+def check_rules(
+    selection: Selection, settings: TextSettings, names=None, content: Path | None = None
+) -> Counter:
+    """Regelbasierte Prüfungen für die Texte der Auswahl, Anzahl pro Status."""
+    content = content or store.CONTENT
+    counts: Counter = Counter()
+    for bid, src in sorted(selection.sources.items()):
+        record = store.load(bid, content)
+        if record is None:
+            continue
+        apply_rule_checks(record, settings, src, names)
+        store.write(record, content)
+        counts[record["checks"]["status"]] += 1
+    return counts
+
+
+@dataclass
+class RunResult:
+    selection: Selection
+    writer: Model
+    checker: Model
+    budget: Budget
+    generated: dict[int, str] = field(default_factory=dict)
+    checked: dict[int, str] = field(default_factory=dict)
+    error: str | None = None
+
+
+GENERATED_LABELS = {
+    "generated": "erzeugt",
+    "error": "ohne gültige Antwort",
+    "skipped": "übersprungen (schon vorhanden)",
+    "source_changed": "Quelle geändert (geprüfter Text bleibt)",
+    "pending": "wartet auf Antwort",
+    "budget": "offen (Kostendeckel)",
+}
+CHECKED_LABELS = {
+    "checked": "geprüft",
+    "failed": "ohne gültige Antwort",
+    "current": "schon geprüft",
+    "same_family": "gleiche Modellfamilie",
+    "source_changed": "Quelle geändert",
+    "no_text": "ohne Text",
+    "other_writer": "Text eines anderen Modells",
+    "budget": "offen (Kostendeckel)",
+}
+
+
+def _chf(value: float) -> str:
+    return f"CHF {value:.4f}"
+
+
+def _counts(outcomes: dict[int, str], labels: dict[str, str]) -> str:
+    c = Counter(outcomes.values())
+    return ", ".join(f"{labels.get(k, k)} {c[k]}" for k in labels if c[k]) or "keine"
+
+
+def _model_line(role: str, m: Model, labels: dict[str, str]) -> str:
+    price = (
+        f", CHF {m.price.input:.2f}/{m.price.output:.2f} pro Mio. Tokens ein/aus" if m.price else ""
+    )
+    label = labels.get(m.key) or m.model
+    return f"- {role}: `{m.key}` ({label}, `{m.model}`, Familie {m.family}{price})"
+
+
+def summary_markdown(result: RunResult, settings: TextSettings, content: Path | None = None) -> str:
+    """Zusammenfassung für den Pull Request: Mengen, Status je Geschäft, Kosten, Modelle."""
+    content = content or store.CONTENT
+    labels = {k: m.get("label", "") for k, m in settings.raw["models"].items()}
+    b = result.budget
+    sel = result.selection
+    rows = []
+    status: Counter = Counter()
+    pub = publishable(sel, settings, content)
+    direct_ids = {x["id"] for x in pub["publishable"]}
+    for bid, src in sorted(sel.sources.items()):
+        record = store.load(bid, content)
+        if record is None:
+            status["kein Text"] += 1
+            note = GENERATED_LABELS.get(result.generated.get(bid, ""), "")
+            rows.append(
+                f"| [{src.number or bid}]({src.url}) | – | – | – | – | {note or '–'} | nein |"
+            )
+            continue
+        st = record["checks"]["status"]
+        status[st] += 1
+        fails = sorted(
+            {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "fail"}
+        )
+        warns = sorted(
+            {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "warn"}
+        )
+        run_note = GENERATED_LABELS.get(result.generated.get(bid, ""), "")
+        direct = "ja" if bid in direct_ids else "nein"
+        rows.append(
+            f"| [{src.number or bid}]({src.url}) | {st} | {record['review']['status']} | "
+            f"{', '.join(fails) or '–'} | {', '.join(warns) or '–'} | {run_note or '–'} | "
+            f"{direct} |"
+        )
+    lines = [
+        "## KI-Texte: Lauf",
+        "",
+        f"- Auswahl: {sel.label}, {len(sel.sources)} Geschäfte",
+        _model_line("Schreiben", result.writer, labels),
+        _model_line("Prüfen", result.checker, labels),
+        f"- Texte: {_counts(result.generated, GENERATED_LABELS)}",
+        f"- KI-Prüfung: {_counts(result.checked, CHECKED_LABELS)}",
+        "- Status der Texte in der Auswahl: "
+        + (
+            ", ".join(f"{k} {status[k]}" for k in ("ok", "warn", "fail", "kein Text") if status[k])
+            or "keine"
+        ),
+        f"- Kosten (geschätzt aus Tokens × Preis): {_chf(b.spent)}"
+        + (f" von höchstens {_chf(b.max_chf)}" if b.max_chf is not None else ""),
+        f"- Konfiguration {settings.version}, Prompts {settings.prompt_version} "
+        f"({settings.prompt_hash})",
+    ]
+    held: Counter = Counter(r for x in pub["withheld"] for r in x["reasons"])
+    lines.append(
+        f"- Direkt veröffentlichbar (K18): {len(pub['publishable'])} von {len(sel.sources)}"
+        + (
+            "; zurückgehalten wegen " + ", ".join(f"{k} {held[k]}" for k in sorted(held))
+            if held
+            else ""
+        )
+    )
+    if b.estimated_calls:
+        lines.append(
+            f"- {b.estimated_calls} Aufrufe ohne Tokens vom Server, Kosten konservativ "
+            "geschätzt (Zeichen der Anfrage, max_tokens)"
+        )
+    if b.reached:
+        open_n = len(
+            {k for d in (result.generated, result.checked) for k, v in d.items() if v == "budget"}
+        )
+        lines += [
+            "",
+            f"**Kostendeckel erreicht.** {open_n} Geschäfte offen. Der nächste Lauf mit "
+            "derselben Auswahl schreibt nur Geschäfte, die noch keinen fehlerfreien Text "
+            "dieses Modells zur aktuellen Quelle und Prompt-Version haben. Geschriebene, "
+            "noch nicht KI-geprüfte Texte prüft er nur, ohne sie neu zu schreiben. Texte "
+            "mit aktueller KI-Prüfung bleiben unverändert.",
+        ]
+    if result.error:
+        lines += ["", f"**Abbruch wegen eines technischen Fehlers:** {result.error}"]
+    lines += [
+        "",
+        "| Modell | Aufrufe | Tokens ein | Tokens aus | Kosten |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for key, c in sorted(b.per_model.items()):
+        lines.append(
+            f"| `{key}` | {c.calls} | {c.input_tokens} | {c.output_tokens} | {_chf(c.chf)} |"
+        )
+    if not b.per_model:
+        lines.append("| – | 0 | 0 | 0 | CHF 0.0000 |")
+    lines += [
+        "",
+        "`fail`: Der Text erscheint nicht auf der Website, bis ein Mensch ihn geprüft hat. "
+        "`warn`: Hinweis für das Review. Methode: docs/texte.md.",
+        "",
+        "<details><summary>Status je Geschäft</summary>",
+        "",
+        "| Geschäft | Status | Review | Befunde fail | Hinweise warn | dieser Lauf | direkt |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+        *rows,
+        "",
+        "</details>",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _uses_lms(model: Model, no_lms: bool) -> bool:
+    return not no_lms and model.endpoint.name == "lmstudio"
+
+
+def run(
+    settings: TextSettings,
+    selection: Selection,
+    writer: Model,
+    checker: Model,
+    force: bool = False,
+    no_lms: bool = False,
+    replace_other_writer: bool = False,
+    content: Path | None = None,
+) -> RunResult:
+    """Schreiben und KI-Prüfung pro Geschäft, dann Regelprüfung. Technische Fehler stehen
+    in result.error.
+
+    Pro Geschäft: Deckel mit Reserve prüfen, Texte schreiben, sofort mit dem zweiten Modell
+    prüfen, erst dann das nächste Geschäft. So hat jeder bezahlte Text seine KI-Prüfung,
+    auch wenn der Deckel greift. Geschriebene, noch nicht KI-geprüfte Texte des
+    schreibenden Modells (z. B. nach einem Abbruch) werden nur geprüft, nicht neu
+    geschrieben. Texte anderer Modelle bleiben unverändert (ausser den Regelprüfungen),
+    ihr Neuschreiben ist ein eigener Schritt.
+
+    Ausnahme: Laufen beide Modelle in LM Studio (lokal, kostenlos) und lädt der Lauf sie
+    selbst, wird zuerst alles geschrieben und dann alles geprüft, damit nur einmal pro
+    Modell geladen wird.
+    """
+    if writer.family == checker.family:
+        raise SystemExit(
+            f"Schreiben ({writer.key}) und Prüfen ({checker.key}) brauchen verschiedene "
+            f"Modellfamilien, beide sind {writer.family}."
+        )
+    result = RunResult(selection, writer, checker, settings.new_budget())
+    names = names_for(selection.snapshots, settings)
+    try:
+        if _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms):
+            result.generated = generate_many(
+                selection,
+                settings,
+                writer,
+                result.budget,
+                names,
+                force=force,
+                no_lms=no_lms,
+                replace_other_writer=replace_other_writer,
+                content=content,
+            )
+            result.checked = check_ai_many(
+                selection,
+                settings,
+                checker,
+                result.budget,
+                names,
+                no_lms=no_lms,
+                only_writer=writer.key,
+                content=content,
+            )
+        else:
+            _run_each(result, settings, force, no_lms, replace_other_writer, names, content)
+        check_rules(selection, settings, names, content)
+    except Exception as e:  # noqa: BLE001 – wird in der Zusammenfassung gemeldet, Exit ≠ 0
+        result.error = error_message(e, [writer.endpoint, checker.endpoint])
+    return result
+
+
+def error_message(e: Exception, endpoints) -> str:
+    """Meldung für Zusammenfassung und Exit: eigene Meldungen der Clients unverändert,
+    sonst nur die Art des Fehlers. Einzelheiten nur ins Log, ohne Werte aus der Umgebung."""
+    if isinstance(e, (EndpointError, ModelError, SetupError)):
+        return f"{type(e).__name__}: {e}"
+    log_detail(f"{type(e).__name__}: " + redact(str(e)[:300], endpoints))
+    return f"{type(e).__name__} (Einzelheiten im Log des Laufs)"
+
+
+def _run_each(
+    result: RunResult,
+    settings: TextSettings,
+    force: bool,
+    no_lms: bool,
+    replace_other_writer: bool,
+    names,
+    content: Path | None,
+) -> None:
+    """Schreiben und Prüfen Geschäft für Geschäft (siehe run)."""
+    content = content or store.CONTENT
+    writer, checker, budget = result.writer, result.checker, result.budget
+    sources = sorted(result.selection.sources.items())
+    clients: dict[str, tuple] = {}
+
+    def client_for(model: Model) -> tuple:
+        if model.key not in clients:
+            if _uses_lms(model, no_lms):
+                lms_load(model)
+            clients[model.key] = (make_client(model.endpoint), model_info(model))
+        return clients[model.key]
+
+    waiting: list[Path] = []
+    try:
+        for i, (bid, src) in enumerate(sources, start=1):
+            label = f"[{i}/{len(sources)}]"
+            existing = store.load(bid, content)
+            action = decide(existing, src, writer, settings, force, replace_other_writer)
+            if action == "source_changed":
+                existing["review"]["status"] = "source_changed"
+                store.write(existing, content)
+                result.generated[bid] = result.checked[bid] = "source_changed"
+                print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (source_changed)")
+                continue
+            write = action == "generate"
+            if not write:
+                result.generated[bid] = "skipped"
+                state = _check_state(existing, src, checker, only_writer=writer.key)
+                if state:
+                    result.checked[bid] = state
+                    continue
+            if budget.exhausted():
+                if write:
+                    result.generated[bid] = "budget"
+                result.checked[bid] = "budget"
+                continue
+            start = budget.start()
+            record = existing
+            if write:
+                client, info = client_for(writer)
+                outcome, record, paths = _write_one(
+                    src, settings, writer, client, info, budget, names, content, label
+                )
+                result.generated[bid] = outcome
+                waiting.extend(paths)
+            state = _check_state(record, src, checker, only_writer=writer.key)
+            if state:
+                result.checked[bid] = state
+            else:
+                client, info = client_for(checker)
+                result.checked[bid] = _check_one(
+                    src, record, settings, checker, client, info, budget, names, content, label
+                )
+            budget.finish(start)
+    finally:
+        for client, _ in clients.values():
+            client.close()
+    n_open = sum(1 for v in result.checked.values() if v == "budget")
+    if n_open:
+        _stop_note(budget, n_open)
+    if waiting:
+        print(
+            f"{len(waiting)} Aufträge offen in {waiting[0].parent}. Antworten nach answers/ "
+            "legen und denselben Befehl wiederholen (Ablauf «chat», docs/texte-chat.md)."
+        )
+
+
+# Bedingungen für die direkte Veröffentlichung (K18), Reihenfolge der Gründe fest.
+PUBLISH_REVIEW = ("unreviewed", "reviewed")
+
+
+def publish_reasons(record: dict | None, src: BusinessSource, settings: TextSettings) -> list[str]:
+    """Gründe, warum ein Text nicht direkt online darf; leer = darf (Regel: docs/texte.md,
+    Direkte Veröffentlichung)."""
+    if record is None or not record.get("texts"):
+        return ["no_text"]
+    reasons = []
+    if record.get("error"):
+        reasons.append("error")
+    if (record.get("review") or {}).get("status") not in PUBLISH_REVIEW:
+        reasons.append("review_status")
+    if (record.get("source") or {}).get("hash") != src.hash():
+        reasons.append("source_changed")
+    checks = record.get("checks") or {}
+    if checks.get("status") not in ("ok", "warn"):
+        reasons.append("status_fail")
+    ai = checks.get("ai")
+    writer_family = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    if not ai:
+        reasons.append("ai_check_missing")
+    else:
+        if ai.get("textsHash") != texts_hash(record):
+            reasons.append("ai_check_outdated")
+        if not writer_family or (ai.get("model") or {}).get("family") == writer_family:
+            reasons.append("ai_check_same_family")
+        if ai.get("findings"):
+            reasons.append("ai_findings")
+    if any(x.get("check") == "missing_attribution" for x in checks.get("rules") or []):
+        reasons.append("missing_attribution")
+    return reasons
+
+
+def _rel(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def publishable(selection: Selection, settings: TextSettings, content: Path | None = None) -> dict:
+    """Maschinenlesbare Liste für die direkte Veröffentlichung (K18): welche Geschäfte der
+    Auswahl direkt online dürfen und warum die übrigen zurückbleiben. Sortiert nach ID."""
+    content = content or store.CONTENT
+    ok, held = [], []
+    for bid, src in sorted(selection.sources.items()):
+        record = store.load(bid, content)
+        item = {"id": bid, "number": src.number, "path": _rel(store.path_for(bid, content))}
+        reasons = publish_reasons(record, src, settings)
+        if reasons:
+            held.append({**item, "reasons": reasons})
+        else:
+            ok.append(item)
+    return {
+        "rule": "K18, docs/texte.md (Direkte Veröffentlichung)",
+        "configVersion": settings.version,
+        "selection": selection.label,
+        "publishable": ok,
+        "withheld": held,
+    }

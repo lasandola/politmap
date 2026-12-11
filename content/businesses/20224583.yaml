@@ -1,0 +1,166 @@
+# KI-Texte zu Geschäft 22.4583, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224583
+number: '22.4583'
+title:
+  de: Lebensmittelverluste vermeiden durch Mindesthaltbarkeitsdatum sowie Aufklärung der Bevölkerung
+  fr: Prévenir le gaspillage alimentaire grâce à la date de durabilité minimale et à l'information de la population
+  it: Evitare gli sprechi alimentari grazie al termine minimo di conservazione e all'informazione della popolazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will Lebensmittelverluste mit dem Mindesthaltbarkeitsdatum und Information der Bevölkerung verringern.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat die Leitfäden zur Reduktion von Lebensmittelverlusten umsetzt und sich der Bund an der Information der Bevölkerung beteiligt.
+      facts: [f1, f3]
+    - text: Lebensmittel sollen wenn möglich mit dem Mindesthaltbarkeitsdatum (MHD oder MHD+) statt mit dem Verbrauchsdatum gekennzeichnet werden.
+      facts: [f2]
+    - text: Laut Bundesrat nimmt sein Aktionsplan gegen die Lebensmittelverschwendung die Anliegen bereits auf; er will die Verschwendung bis 2030 gegenüber 2017 halbieren.
+      facts: [f8, f7]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f10]
+    summaryEasy:
+    - text: Laut Begründung landen viele Lebensmittel unnötig im Abfall.
+      facts: [f4]
+    - text: Eine Motion will das ändern.
+      facts: [f1]
+    - text: Auf Lebensmitteln soll öfter «mindestens haltbar bis» stehen.
+      facts: [f2]
+    - text: Der Bund soll die Leute besser informieren.
+      facts: [f3]
+    - text: Der Bundesrat ist gegen die Motion.
+      facts: [f10]
+  fr:
+    teaser:
+    - text: Une motion veut réduire le gaspillage alimentaire grâce à la date de durabilité minimale et à l'information.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Une motion demande que le Conseil fédéral mette en œuvre les guides pour la réduction du gaspillage alimentaire et que la Confédération participe à l'information de la population.
+      facts: [f1, f3]
+    - text: Les denrées alimentaires devraient si possible porter une date de durabilité minimale (DDM ou DDM+) au lieu de la date limite de consommation.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, son plan d'action contre le gaspillage alimentaire reprend déjà ces demandes; il vise à réduire le gaspillage de moitié d'ici 2030 par rapport à 2017.
+      facts: [f8, f7]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f10]
+    summaryEasy:
+    - text: Selon le texte, beaucoup d'aliments finissent inutilement à la poubelle.
+      facts: [f4]
+    - text: Une motion veut changer cela.
+      facts: [f1]
+    - text: Les aliments doivent plus souvent porter «à consommer de préférence avant».
+      facts: [f2]
+    - text: La Confédération doit mieux informer la population.
+      facts: [f3]
+    - text: Le Conseil fédéral est contre la motion.
+      facts: [f10]
+  it:
+    teaser:
+    - text: Una mozione vuole ridurre gli sprechi alimentari con il termine minimo di conservazione e l'informazione.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale attui le guide per ridurre gli sprechi alimentari e che la Confederazione contribuisca all'informazione della popolazione.
+      facts: [f1, f3]
+    - text: Le derrate alimentari dovrebbero se possibile riportare il termine minimo di conservazione (TMC o TMC+) anziché la data di scadenza.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il suo piano d'azione contro lo spreco alimentare riprende già queste richieste; mira a dimezzare lo spreco entro il 2030 rispetto al 2017.
+      facts: [f8, f7]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f10]
+    summaryEasy:
+    - text: Secondo il testo, molti alimenti finiscono inutilmente nella spazzatura.
+      facts: [f4]
+    - text: Una mozione vuole cambiare questa situazione.
+      facts: [f1]
+    - text: Sugli alimenti dovrebbe stare più spesso «da consumarsi preferibilmente entro».
+      facts: [f2]
+    - text: La Confederazione deve informare meglio la popolazione.
+      facts: [f3]
+    - text: Il Consiglio federale è contro la mozione.
+      facts: [f10]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion beauftragt den Bundesrat, die Leitfäden zur Reduktion von Lebensmittelverlusten umzusetzen.
+  quote: Der Bundesrat wird beauftragt zur Vermeidung von Foodwaste die Leitfäden zur Reduktion von Lebensmittelverlusten umzusetzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Lebensmittel sollen wenn möglich mit dem Mindesthaltbarkeitsdatum (MHD oder MHD+) statt mit dem Verbrauchsdatum gekennzeichnet werden.
+  quote: Insbesondere sollen, wenn immer möglich, Lebensmittel statt mit dem Verbrauchsdatum VD mit dem Mindesthaltbarkeitsdatum MHD oder MHD+ gekennzeichnet werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bund soll sich an der Information der Bevölkerung beteiligen.
+  quote: Zudem soll sich der Bund an der Information der Bevölkerung beteiligen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind in der Schweiz 2,8 Millionen Tonnen Lebensmittelverluste vermeidbar.
+  quote: In der Schweiz sind 2,8 Millionen Tonnen Lebensmittelverluste vermeidbar, sie verursachen rund 25 Prozent der Umweltbelastung durch die Ernährung.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Das MHD+ gibt an, wie viele Tage ein korrekt gelagertes Lebensmittel nach dem MHD noch konsumiert und abgegeben werden kann.
+  quote: Das MHD+ gibt an, wieviel Tage die korrekt gelagerten Lebensmittel über das jeweilige MHD hinaus konsumiert und abgegeben werden können, sofern sie gut aussehen, riechen und schmecken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat am 6. April 2022 einen Aktionsplan gegen die Lebensmittelverschwendung verabschiedet.
+  quote: Er hat am 6. April 2022 einen Aktionsplan gegen die Lebensmittelverschwendung verabschiedet
+- id: f7
+  field: response
+  lang: de
+  statement: Ziel des Aktionsplans ist, die Lebensmittelverschwendung bis 2030 gegenüber 2017 zu halbieren.
+  quote: Ziel ist, die Lebensmittelverschwendung bis 2030 im Vergleich zu 2017 zu halbieren.
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat nimmt der Aktionsplan die Anliegen der Motion bereits auf.
+  quote: Die Anliegen der Motion werden somit bereits mit dem Aktionsplan gegen die Lebensmittelverschwendung aufgenommen.
+- id: f9
+  field: response
+  lang: de
+  statement: In einer ersten Phase sollen die beteiligten Organisationen freiwillig Massnahmen umsetzen.
+  quote: In der ersten Phase des Aktionsplans will der Bundesrat den unterzeichnenden Organisationen ermöglichen, auf freiwilligem Weg griffige Massnahmen umzusetzen.
+- id: f10
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a5004f1a8b78b6a6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224583
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

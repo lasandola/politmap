@@ -1,0 +1,202 @@
+"""Bausteine des Workflows «Website»: Auswahl der Releases, Kennung des Stands, CSP, status.json.
+
+Rechnet keine Kennzahl und verändert keine Daten. Es bestimmt nur, welche Releases die Website
+zeigt, trägt die Hashes der Inline-Skripte in die Server-Regeln ein und schreibt eine
+Statusdatei für Überwachung und Website.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import re
+import shutil
+from datetime import UTC, datetime
+from pathlib import Path
+
+# Legislatur-Release aus `monitor build` (Workflow Pipeline, Befehl build, oder Zeitplan).
+LEG_TAG = re.compile(r"^daten-(nr|sr)-leg(\d+)-(\d{8}T\d{6}Z)$")
+# Platzhalter in web/public/.htaccess, ersetzt durch die Hashes der Inline-Skripte.
+CSP_PLACEHOLDER = "__INLINE_SCRIPT_HASHES__"
+# Inline-Skript = <script> ohne src.
+# Ordner des Redaktionszugangs in dist/ (Texte-Editor, deploy/redaktion/).
+REDAKTION = "redaktion"
+INLINE_SCRIPT = re.compile(r"<script\b(?![^>]*\bsrc\s*=)([^>]*)>(.*?)</script>", re.S | re.I)
+# Strukturierte Daten (JSON-LD der vorgerenderten Seiten) führt der Browser nicht aus; die CSP
+# braucht dafür keinen Hash. Nur genau dieser Typ ist ausgenommen, alles andere bekommt einen.
+JSON_LD = re.compile(r"""^\s*type\s*=\s*(["']?)application/ld\+json\1\s*$""", re.I)
+
+
+def select_releases(tags: list[str]) -> list[str]:
+    """Neuster Legislatur-Release pro Rat und Legislatur (Absprache mit dem Bau-Thread).
+
+    Session-Releases aus `run` (eigene Achse, nur für den schnellen Stand) zählen nicht: Die
+    Website zeigt Sessionen und Sachbereiche mit der Achse ihrer Legislatur (6.12.2026).
+    Reihenfolge: Rat, dann Legislatur aufsteigend. Wer in dieser Reihenfolge auspackt, hat
+    am Schluss den Index der neusten Legislatur.
+    """
+    latest: dict[tuple[str, int], tuple[str, str]] = {}
+    for tag in tags:
+        m = LEG_TAG.match(tag)
+        if not m:
+            continue
+        key = (m[1], int(m[2]))
+        if key not in latest or latest[key][0] < m[3]:
+            latest[key] = (m[3], tag)
+    return [latest[k][1] for k in sorted(latest)]
+
+
+def fingerprint(tags: list[str], trees: list[str]) -> str:
+    """Kennung des Stands: gleiche Releases und gleicher Code (Git-Bäume) = gleiche Website."""
+    payload = json.dumps({"releases": sorted(tags), "trees": trees})
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def inline_script_hashes(html: str) -> list[str]:
+    """CSP-Quellen für jedes Inline-Skript ausser JSON-LD, z. B. 'sha256-…'."""
+    out = []
+    for attrs, body in INLINE_SCRIPT.findall(html):
+        if JSON_LD.match(attrs):
+            continue
+        digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
+        out.append(f"'sha256-{digest}'")
+    return out
+
+
+def apply_csp(dist: Path) -> list[str]:
+    """Hashes aller Inline-Skripte der HTML-Dateien in dist/.htaccess eintragen."""
+    # redaktion/ hat eigene Server-Regeln mit eigener CSP (deploy/redaktion/.htaccess)
+    pages = (p for p in dist.rglob("*.html") if p.relative_to(dist).parts[0] != REDAKTION)
+    hashes = sorted({h for p in pages for h in inline_script_hashes(p.read_text("utf-8"))})
+    htaccess = dist / ".htaccess"
+    text = htaccess.read_text(encoding="utf-8")
+    if CSP_PLACEHOLDER not in text:
+        raise ValueError(f"{htaccess}: Platzhalter {CSP_PLACEHOLDER} fehlt")
+    htaccess.write_text(text.replace(CSP_PLACEHOLDER, " ".join(hashes)), encoding="utf-8")
+    return hashes
+
+
+def status(
+    tags: list[str],
+    commit: str,
+    fp: str,
+    trigger: str,
+    checked_at: str | None,
+    now: datetime | None = None,
+) -> dict:
+    """Inhalt von data/status.json.
+
+    deployedAt: wann dieser Stand gebaut wurde. checkedAt: Beginn des letzten Zeitplan-Laufs,
+    der mit grünem Prüfbericht endete (null, wenn unbekannt). Ein Lauf ohne neue Daten
+    erneuert nur checkedAt.
+    """
+    now = now or datetime.now(UTC)
+    return {
+        "deployedAt": now.replace(microsecond=0).isoformat(),
+        "checkedAt": checked_at,
+        "trigger": trigger,
+        "commit": commit,
+        "fingerprint": fp,
+        "releases": sorted(tags),
+    }
+
+
+def prune_shells(dist: Path) -> int:
+    """Entfernt Kopien von index.html in Unterordnern (Adress-Hüllen des Builds).
+
+    Auf dem Hosting liefert .htaccess für jede unbekannte Adresse ausserhalb von assets/ und
+    data/ dieselbe index.html aus. Byte-gleiche Kopien sind dort überflüssig und machen den
+    Upload über FTP langsam (eine Verbindung pro Datei). Abweichende Dateien, etwa später
+    vorgerenderte Seiten, bleiben. Gibt die Zahl der entfernten Dateien zurück.
+    """
+    root = dist / "index.html"
+    shell = root.read_bytes()
+    removed = 0
+    for path in sorted(dist.rglob("index.html")):
+        rel = path.relative_to(dist)
+        if path == root or rel.parts[0] in ("assets", "data"):
+            continue
+        if path.read_bytes() == shell:
+            path.unlink()
+            removed += 1
+    # Leere Ordner von unten nach oben entfernen.
+    for folder in sorted((p for p in dist.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    return removed
+
+
+def add_redaktion(dist: Path, editor: Path, access: Path) -> list[str]:
+    """Legt den Redaktionszugang nach dist/redaktion/ (Texte-Editor, docs/inhalte.md).
+
+    access: deploy/redaktion/ (PHP, Server-Regeln, Stil). editor: Build von
+    `npm run build:editor` (editor.html, assets/). Dateien, die byte-gleich schon in
+    dist/assets/ liegen (Schriften), kommen nicht doppelt mit: /redaktion/.htaccess holt sie
+    von dort. Jede Datei kostet beim FTP-Upload rund eine Sekunde. Gibt die Dateien zurück.
+    """
+    target = dist / REDAKTION
+    if target.exists():
+        raise ValueError(f"{target} gibt es schon")
+    if not (editor / "editor.html").is_file():
+        raise ValueError(f"{editor}/editor.html fehlt (npm run build:editor)")
+    if inline_script_hashes((editor / "editor.html").read_text("utf-8")):
+        raise ValueError(
+            "editor.html enthält ein Inline-Skript; die CSP der Redaktion erlaubt keins"
+        )
+    target.mkdir()
+    copied = []
+    access_files = (".htaccess", "index.php", "lib.php", "zugang.css")
+    for name in access_files:
+        if not (access / name).is_file():
+            raise ValueError(f"{access}/{name} fehlt")
+        shutil.copyfile(access / name, target / name)
+        copied.append(name)
+    shutil.copyfile(editor / "editor.html", target / "editor.html")
+    copied.append("editor.html")
+    for path in sorted((editor / "assets").iterdir()):
+        site = dist / "assets" / path.name
+        if site.is_file():
+            if site.read_bytes() != path.read_bytes():
+                raise ValueError(
+                    f"assets/{path.name} unterscheidet sich zwischen Website und Editor"
+                )
+            continue
+        (target / "assets").mkdir(exist_ok=True)
+        shutil.copyfile(path, target / "assets" / path.name)
+        copied.append(f"assets/{path.name}")
+    return copied
+
+
+def check_release(tag: str, folder: Path) -> list[str]:
+    """Prüft, ob der Inhalt von berichte.tar.gz zum Rat im Tag passt.
+
+    Jede Datei heisst <rat>-….json oder index-<rat>.json, der Index ist da, und jeder Bericht
+    nennt denselben Rat im Feld council. Gibt die Fehler zurück (leer = in Ordnung).
+    Anlass: Ein Release mit NR-Tag enthielt Ständeratsdaten (7.12.2026).
+    """
+    match = LEG_TAG.match(tag)
+    if not match:
+        return [f"{tag}: kein Legislatur-Release"]
+    council = match.group(1)
+    errors = []
+    files = sorted(p for p in folder.rglob("*") if p.is_file())
+    if not (folder / f"index-{council}.json").is_file():
+        errors.append(f"{tag}: index-{council}.json fehlt")
+    for path in files:
+        name = path.relative_to(folder).as_posix()
+        if name == f"index-{council}.json":
+            continue
+        if not re.fullmatch(rf"{council}-[^/]+\.json", name):
+            errors.append(f"{tag}: {name} gehört nicht zum Rat {council.upper()}")
+            continue
+        try:
+            found = json.loads(path.read_text("utf-8")).get("council")
+        except (ValueError, AttributeError):
+            errors.append(f"{tag}: {name} ist kein lesbares JSON-Objekt")
+            continue
+        if str(found).lower() != council:
+            errors.append(f"{tag}: {name} nennt Rat {found}, erwartet {council.upper()}")
+    if not any(p.name.startswith(f"{council}-") for p in files):
+        errors.append(f"{tag}: keine Berichte für {council.upper()}")
+    return errors

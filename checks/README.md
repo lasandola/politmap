@@ -1,0 +1,207 @@
+# Prüfungen gegen Falschangaben (`checks/`)
+
+Etappe 1 des Prüfkonzepts (Entscheid E-P11): Jede Zahl der Bilanz wird ein zweites Mal
+ausgerechnet, unabhängig von `pipeline/`, und mit dem Export verglichen. Dazu kommen
+Prüfungen der Rohdaten und Regeln, die jeder Export erfüllen muss.
+
+Automatische Läufe des Zeitplans und jeder Upload der Website gehen nur mit grünem Prüfbericht
+online (Entscheid E-P12); sonst bleibt der letzte gute Stand. Für Läufe von Hand und die Etappen 2
+bis 5 gilt E-P11 weiter. Lokal prüft `npm run --prefix web check:data` vor jedem Commit alle lokalen
+Exporte ohne Rohdaten (rund 8 s für beide Räte; bei einer Regeländerung nur das Schema).
+
+## Aufruf
+
+```sh
+# Export mit Rohdaten prüfen (P1, P2, P4, Referenzfälle)
+uv run python -m checks verify --export web/public/data/sessions --raw data/raw/parl_ws --out pruefbericht
+
+# Release prüfen: bilanz.json und entpacktes rohdaten.tar.gz
+uv run python -m checks verify --export bilanz.json --raw rohdaten/ \
+  --rules-from-export --allow-old-rules --out pruefbericht
+
+# Release mit Tag: Rat, Bericht und Snapshot im Tag gegen den Inhalt
+uv run python -m checks verify --export bilanz.json --raw rohdaten/ \
+  --rules-from-export --allow-old-rules --tag daten-nr-5216-20261206T174601Z --release-dir .
+
+# Nur Invarianten (ohne Rohdaten)
+uv run python -m checks verify --export bilanz.json
+
+# Schnell vor dem Commit: nur der neuste Sessionsbericht pro Rat (ohne Rohdaten)
+uv run python -m checks verify --export web/public/data/sessions --latest-session
+```
+
+- `--export`: Bilanz-Dateien oder Ordner. Index-Dateien werden übersprungen.
+- `--raw`: Ordner mit Rohdaten-Snapshots, als Pipeline-Ablage (`<rat>/session_<id>/<snapshot>`)
+  oder als entpacktes Release-Archiv.
+- `--rules-from-export`: mit den Regeln rechnen, die im Export stehen. Für ältere Releases.
+- `--allow-old-rules`: einen anderen Regelstand als `config/rules.yaml` nur als Warnung melden.
+- `--out`: schreibt `pruefbericht.json` (maschinenlesbar) und `pruefbericht.md`.
+- `--tag`: Release-Tag `daten-<rat>-<bericht>-<snapshot>`. Jeder Bericht muss zum Rat im Tag
+  gehören, der Bericht aus dem Tag muss dabei sein und seinen Snapshot tragen.
+- `--latest-session`: schneller Modus für lokale Prüfungen von Hand. Aus jedem
+  Ordner unter `--export` nur der neuste Sessionsbericht pro Rat (höchste Session-ID im
+  Dateinamen `<rat>-<id>.json`), dazu seine Kopfdatei und `index-<rat>.json`. Legislatur,
+  Sachbereiche und ältere Sessionen werden nicht gelesen; was übersprungen wurde, meldet der
+  Hinweis `latest_session_only` (auch in der Konsole). Prüfungen über mehrere Berichte ergeben
+  dann nur Hinweise: Index gegen nicht mitgeprüfte Berichte (`index_not_checked`), Legislatur
+  gleich Summe der Sessionen und Kopfdateien fallen für die übersprungenen Berichte weg.
+  Nur ohne `--raw` und `--tag`: Die Nachrechnung einer Session mit Legislaturachse und der
+  Massstab der Vorsessionen brauchen die Rohdaten der ganzen Legislatur (Nationalrat rund
+  85 s und 450 MB). Einzeln angegebene Dateien prüft der Modus wie angegeben. Laufzeit über
+  den Release leg52: rund 0,3 s pro Rat statt 3 bis 6 s ohne `--latest-session` (ohne Rohdaten).
+- `--release-dir`: Ordner mit den Release-Dateien. Mit `--tag` müssen `bilanz.json` der Bericht
+  aus dem Tag sein und `index-<rat>.json` zum Rat im Tag gehören.
+
+Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den Exit-Code nicht.
+
+## Prüfungen
+
+| Kennung | Prüfung | Datei |
+|---|---|---|
+| P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. | `raw.py`, `businesses.py`, `texts.py`, `topics.py` |
+| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0). Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `export_schema.py`, `schema/export.json` |
+| REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
+
+Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
+**Hinweis** (zur Kenntnis, z. B. Vakanz oder ein Feld, das ein älterer Export noch nicht hat).
+
+Fehlt einem Export mit dem aktuellen Regelstand ein Feld, ist das ein Fehler (`missing_field`):
+Die Seite blendet fehlende Abschnitte aus, statt abzustürzen, und ein solcher Fehler bliebe
+sonst unbemerkt. Bei älteren Releases mit anderem Regelstand ist es nur ein Hinweis.
+
+Feste Folge der Fraktionen (E-A17): Führt der Export `displayOrder`, muss jede ausgewertete
+Fraktion darin stehen. Laufen die gerechneten Seiten entlang dieser Folge nicht links, Zentrum,
+rechts (z. B. anderes Zentrum in einem Sachbereich), meldet die Prüfung eine Warnung
+(`display_order_sides`): Die Grafik legte sonst eine andere Lage nahe als die Rechnung.
+
+Zuständige Kommission (E-A18, Supervision AD1): Der Export nennt die federführende Kommission
+des eigenen Rats (amtliche Rolle «Federführend», nicht beendet), in allen Sprachen dieselbe
+(gleiche `organ.id`). Nennt er eine mitberichtende Kommission, die des anderen Rats, obwohl der
+eigene eine führt, oder je Sprache eine andere, ist das ein Fehler. Führen die Rohdaten keine
+Rolle (ältere Daten), wird nur geprüft, dass alle Sprachen dieselbe Kommission nennen.
+Federführend ist eine Kommission pro Entwurf, ein Geschäft mit mehreren Entwürfen hat darum oft
+mehrere (Supervision AS1). Führt der Export `committees`, muss die Liste genau die aktiven
+federführenden Kommissionen des eigenen Rats nennen (sonst die des anderen Rats), jede in allen
+Sprachen dieselbe, nach `organ.id` sortiert. Das veraltete `committee` darf fehlen; steht es
+noch im Export, muss es die erste davon sein. Ältere Exporte mit nur `committee` werden wie
+bisher geprüft, mehrere Federführende dort nur als
+Warnung.
+
+KI-Texte (E-K10, E-K11): Im MVP prüft kein zweites Modell die Texte. Darum muss die
+Kennzeichnung stimmen: nie Prüfstatus `fail` im Export; ohne KI-Prüfung Status `warn` mit
+`ai_check_missing`; «geprüft» nur mit Datum und geprüften Sprachen; jede Textart in allen drei
+Sprachen; Quelle zeigt auf dasselbe Geschäft. Jedes Zitat (`facts[].quote`) muss wörtlich im
+amtlichen Feld stehen, das es nennt (Feldpfade aus `config/texts.yaml`, Vergleich ohne Markup
+und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum). Ob ein Satz
+sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
+
+Themenfelder (E-A20, Etappe 1 der Themen): Die Prüfung liest die Zuordnung selbst aus
+`config/topics.yaml`. Ein Geschäft gehört zu jedem Feld, dessen `official`-Liste einen seiner
+amtlichen Sachbereiche enthält (alle Sprachfassungen der Rohdaten vereinigt), in der
+Reihenfolge der Datei. `topicFieldStats` wird aus den Rohdaten nachgezählt: pro Feld die
+Geschäfte mit mindestens einer Abstimmung im Bericht (auch nur gefilterte), die gezählten
+(nicht gefilterten) Abstimmungen dieser Geschäfte und `byBusiness` nach `businessId`
+aufsteigend; alle Felder, auch mit 0. Abstimmungen ohne Geschäft zählen nirgends. Trägt der
+Export eine andere Version der Zuordnung als `config/topics.yaml`, prüft sie nur die innere
+Stimmigkeit (Hinweis `topic_fields_version`). Exporte ohne Themenfelder ergeben einen Hinweis.
+
+Muster und Massstab (Vision, Regeln ab 0.11.0, `patterns.py`): Die Prüfung rechnet nach der
+Definition in `docs/methode.md` (Abschnitte «Muster» und «Massstab»), nicht nach dem Code der
+Pipeline. Muster ist die Menge der Fraktionen in der Mehrheit einer gezählten Abstimmung, aus
+der eigenen Nachrechnung; die `patterns.count` häufigsten der Legislatur (Achsengrundlage), bei
+Gleichstand nach der festen Folge. Pro Bericht werden Anzahl, Anteil, Art, «die übrigen»,
+`other` (mit `maxCount`), Abdeckung, `headline` (mit `close` und `tie`), `topBusiness`,
+`votes[].pattern` und `perBusinessEqual` nachgerechnet. Das Band neben jeder Kernzahl kommt aus
+den Rohdaten aller Sessionen der Legislatur: abgeschlossen (letzter Abruf nach dem letzten
+Sessionstag, Zürcher Datum), über der Mindestzahl, nicht die eigene, vor ihrem Beginn zu Ende;
+Wert, Grenzen und Median auf `scale.digits` Stellen kaufmännisch aus dem exakten Bruch, die
+Einordnung auf diesen Werten mit eingeschlossenen Grenzen. Diese Werte vergleicht die Prüfung
+genau, Anteile auf 4 Stellen mit der Toleranz für Anteile. Themen und Einzelläufe haben kein
+Band, die Legislatur zeigt die Spannweite ohne Einordnung und `perSession`. Das Band der
+Vorlegislatur ist nur nachprüfbar, wenn deren Sessionsberichte mitgeprüft werden; sonst meldet
+die Prüfung eine Warnung (`pattern_scale_unverified`, `pattern_scale_previous_missing`), weil
+die Pipeline sie aus ihrem Ausgabeordner liest.
+
+Index pro Rat (Supervision BV1, `index.py`): Auswahl und Startseite lesen Zahlen aus
+`index-<rat>.json` statt aus den Berichten. Jede Angabe dort muss dem Bericht gleichen, aus dem
+sie stammt: pro Session Status, gezählte Abstimmungen, Daten, Art und Achsengrundlage; für die
+Legislatur Status, Anzahl, Muster ohne Band, Abdeckung, `other` mit `maxCount`, `headline` mit
+`tie` (Pflicht, sonst stünde «am häufigsten» womöglich falsch) und `perSession`; pro amtlichem
+Sachbereich die gezählten Abstimmungen jedes Berichts; `minVotes` und `minGroupSize` gegen die
+Regeln. Index-Dateien kommen aus `--export` und `--release-dir`. Nicht mitgeprüfte Berichte
+(Session-Release mit nur `bilanz.json`) ergeben einen Hinweis, ein älterer Index ohne Muster
+eine Warnung.
+
+Schema des Exports (P4, `export_schema.py`, `schema/export.json`): Allowlist der
+Exportschlüssel. Das Schema nennt für Sessionsbericht, Legislatur, Sachbereich, Kopfdatei
+(Bericht ohne `heads.without`) und `index-<rat>.json` die Pflichtfelder (`required`) und die
+erlaubten Felder (`optional`) auf oberster Ebene und in den verschachtelten Objekten (u. a.
+`source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Scale`, `headline`), je mit Typ
+(`string`, `number`, `boolean`, `null`, `object`, `array`, Listen `[]X`, Zuordnungen `{}X`,
+Varianten `A|B`). Grundlage sind `web/src/data/types.ts` und echte Exporte; wo der Export mehr
+hat als `types.ts` (z. B. `votes[].sessionId`, `null` in `votes[].business`), gilt der Export.
+Felder, die `types.ts` als optional führt, die der aktuelle Regelstand aber immer schreibt
+(`patterns`, `headline`, `displayOrder`, `updates` u. a.), sind Pflicht. Ein Test hält fest,
+dass jedes Pflichtfeld der obersten Ebene aus `types.ts` im Schema Pflicht ist.
+
+| Kennung | Befund |
+|---|---|
+| `schema_missing_key` | Pflichtfeld fehlt |
+| `schema_unknown_key` | Schlüssel steht nicht im Schema: neues Feld erst ins Schema (Version erhöhen) |
+| `schema_type` | Typ weicht ab, z. B. Zahl als Text |
+| `schema_person_key` | Schlüssel mit Personenbezug (`personKeys.patterns`, z. B. `lastName`, `memberId`, `councillor`, in allen Schreibweisen), an jeder Stelle, auch in `source.rules` und als Schlüssel einer Zuordnung |
+
+Hat der Export den Regelstand von `config/rules.yaml`, sind das Fehler, bei älterem Regelstand
+Hinweise (wie `missing_field`). Der Index trägt keinen Regelstand: Er wird streng geprüft, wenn
+ein mitgeprüfter Bericht desselben Rats mit den aktuellen Regeln rechnet. `schema_person_key`
+ist immer ein Fehler; Ausnahmen nur mit Pfad unter `personKeys.allowed` (reine Anzahlen:
+`excludedGroups[].members`, `source.rules.group_position.min_members`). Anders als
+`person_key` meldet das Schema auch Schlüssel mit Anzahlen als Wert und prüft Kopf- und
+Indexdateien. Gleiche Befunde in Listen werden pro Schema-Pfad einmal gemeldet, mit Anzahl
+(`votes[].extra (4×)`). Die Version des Schemas steht im Prüfbericht.
+
+## Unabhängigkeit
+
+`checks/` importiert nichts aus `pipeline/` (ein Test prüft das). Die Regeln kommen aus
+`config/rules.yaml`, die Sitzzahlen aus `config/councils.yaml`, die Quellfelder der KI-Texte
+aus `config/texts.yaml`, die Themenfelder aus `config/topics.yaml`. So fällt ein Fehler in der
+Pipeline nicht in beiden Rechnungen gleich aus. Wer eine Regel in `pipeline/` ändert, muss
+sie auch hier nachziehen; die Tests in `tests/test_checks_pipeline.py` zeigen jede Abweichung.
+
+## Toleranzen
+
+In `config/checks.yaml`, mit eigener Version. Sie ändern keine Kennzahl, nur wie streng
+verglichen wird: Anteile 0,0001 (der Export rundet auf 4 Stellen), Achse 0,001, Bootstrap
+0,07 (zwei unabhängige Zufallsstichproben).
+
+## Referenzfälle
+
+`reference/cases.yaml` enthält zehn echte Abstimmungen der Wintersession 2026, je ein
+Grenzfall (genau 50 %, gespaltene Fraktion, qualifiziertes Mehr, Enthaltung einer ganzen
+Fraktion, kleine Fraktion, Fraktionslose, fast einstimmig). Bevor ein Fall als geprüft gilt,
+vergleicht ein Mensch die Zahlen mit dem amtlichen Abstimmungsprotokoll auf parlament.ch und
+trägt Name und Datum unter `checked_by` ein. Bis dahin meldet der Bericht eine Warnung.
+
+## In CI
+
+- `ci.yml`: Die Tests (`tests/test_checks_*.py`) laufen mit pytest, auch Negativtests mit
+  absichtlich verfälschten Exporten und Rohdaten. Ein Test rechnet denselben Snapshot zweimal
+  in getrennten Prozessen (anderer Hash-Seed, andere Zahl Threads) und verlangt denselben
+  Export: Eine zufällige Reihenfolge fällt so auf, bevor sie als Änderung zwischen zwei
+  Releases erscheint.
+- `checks.yml`: prüft den neusten Release jedes Rats mit dem aktuellen Prüfcode. Läuft bei
+  Änderungen an `checks/` und `config/` und von Hand (wahlweise mit einem Release-Tag).
+  Session-Release (`daten-<rat>-<id>-…`): `bilanz.json`. Legislatur-Release aus `build`
+  (`daten-<rat>-leg<n>-…`): alle Berichte aus `berichte.tar.gz` (Sessionen, Legislatur,
+  Sachbereiche), mit den Rohdaten aller Sessionen aus `rohdaten.tar.gz`.
+- `pipeline.yml`: prüft nach `run` und `build` den frischen Export. Der Bericht steht in der
+  Zusammenfassung des Laufs, bei einem Fehler auch im Artefakt `diagnose-<rat>`.
+
+`ci.yml` bricht bei einem fehlgeschlagenen Test ab. `checks.yml` und Läufe von Hand melden ein
+Nichtbestehen als Warnung. Im Zeitplan sperrt ein Fehler Release und Upload (E-P12): Online
+bleibt der letzte gute Stand.
+
+## Kopfdateien
+
+Startseite und Legislaturbilanz laden nur `<id>.head.json`: derselbe Bericht ohne `votes` und `businesses`. checks lädt Kopfdateien nicht als Berichte, sondern vergleicht jede Schlüssel für Schlüssel mit dem gleichnamigen Bericht (P4 `head_mismatch`). Kopf ohne Bericht ist `head_orphan`. Hat ein Export Kopfdateien, braucht jeder Bericht der Art `session` oder `legislature` eine (`head_missing`). Ältere Exporte ohne Kopfdateien bestehen ohne Meldung.

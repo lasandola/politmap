@@ -1,0 +1,32 @@
+# Redaktionszugang /redaktion/ (index.php). Ersetzt die Umleitungen der Haupt-.htaccess.
+# Pflege: Betrieb und Texte-Editor, siehe docs/betrieb.md, Abschnitt Redaktion.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Versteckte Dateien nie ausliefern
+RewriteRule (^|/)\. - [F]
+
+# Daten und Schriften der Website (gleiche Dateien, nicht doppelt hochladen)
+RewriteRule ^data/(.*)$ /data/$1 [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^assets/(.+)$ /assets/$1 [L]
+
+# Eigene Dateien der Oberfläche direkt; alles andere (auch editor.html und lib.php) über index.php
+RewriteRule ^(index\.php|assets/[\w.-]+|zugang\.css)$ - [L]
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+  # Ohne «always»: ersetzt so die gleichnamigen Kopfzeilen der Haupt-.htaccess und von index.php
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-store"
+</IfModule>

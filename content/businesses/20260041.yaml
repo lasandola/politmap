@@ -1,0 +1,124 @@
+# KI-Texte zu Geschäft 26.041, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260041
+number: '26.041'
+title:
+  de: Voranschlag 2027 mit integriertem Aufgaben- und Finanzplan 2028-2030
+  fr: Budget 2027 assorti du plan intégré des tâches et des finances 2028-2030
+  it: Preventivo 2027 con piano integrato dei compiti e delle finanze 2028-2030
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat legt das Budget des Bundes für 2027 und den Finanzplan bis 2030 vor.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat hat am 19. August 2026 die Botschaft zum Voranschlag 2027 mit integriertem Aufgaben- und Finanzplan 2028–2030 verabschiedet.
+      facts: [f1]
+    - text: Sie führt alle für 2027 vorgesehenen Einnahmen und Ausgaben des Bundes auf, dazu die Aussichten für die drei folgenden Planjahre.
+      facts: [f2]
+    - text: Laut Bundesrat verbessern ein Entlastungspaket und Mehreinnahmen die Finanzlage.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat plant das Geld des Bundes für das Jahr 2027.
+      facts: [f1, f2]
+    - text: Im Budget stehen alle Einnahmen und Ausgaben für 2027.
+      facts: [f2]
+    - text: Dazu kommt ein Plan für die drei Jahre danach.
+      facts: [f2]
+    - text: Laut Bundesrat verbessern ein Entlastungspaket und mehr Einnahmen die Finanzen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral présente le budget 2027 de la Confédération et le plan financier jusqu'en 2030.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral a adopté le 19 août 2026 le message concernant le budget 2027 assorti du plan intégré des tâches et des finances 2028-2030.
+      facts: [f1]
+    - text: Le budget présente toutes les recettes et dépenses de la Confédération prévues pour 2027, ainsi que les perspectives des trois années de planification suivantes.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, un programme d'allègement et des recettes supplémentaires permettent une meilleure situation financière.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral prévoit l'argent de la Confédération pour 2027.
+      facts: [f1, f2]
+    - text: Le budget contient toutes les recettes et les dépenses pour 2027.
+      facts: [f2]
+    - text: Il y a aussi un plan pour les trois années suivantes.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, un programme d'allègement et plus de recettes aident les finances.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale presenta il preventivo 2027 della Confederazione e il piano finanziario fino al 2030.
+      facts: [f1, f2]
+    summary:
+    - text: Il 19 agosto 2026 il Consiglio federale ha adottato il messaggio concernente il preventivo 2027 con piano integrato dei compiti e delle finanze 2028-2030.
+      facts: [f1]
+    - text: Il preventivo elenca tutte le entrate e le uscite della Confederazione previste per il 2027 e le prospettive per i tre anni di pianificazione successivi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un pacchetto di sgravio e maggiori entrate rendono più solida la situazione finanziaria.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale pianifica i soldi della Confederazione per il 2027.
+      facts: [f1, f2]
+    - text: Il preventivo contiene tutte le entrate e le uscite per il 2027.
+      facts: [f2]
+    - text: C'è anche un piano per i tre anni seguenti.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un pacchetto di sgravio e più entrate aiutano le finanze.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zum Voranschlag 2027 mit integriertem Aufgaben- und Finanzplan 2028–2030 am 19. August 2026 verabschiedet.
+  quote: An seiner Sitzung vom 19. August 2026 hat der Bundesrat die «Botschaft zum Voranschlag 2027 mit integriertem Aufgaben- und Finanzplan 2028–2030» (Voranschlag mit IAFP) verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Botschaft führt alle für 2027 vorgesehenen Einnahmen und Ausgaben des Bundes auf, dazu die Aussichten für die drei folgenden Planjahre.
+  quote: Darin sind sämtliche Einnahmen und Ausgaben des Bundes aufgeführt, wie sie für das Jahr 2027 vorgesehen sind, sowie die Aussichten für die drei darauffolgenden Planjahre.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Eckwerte zum Budget 2027 hatte der Bundesrat am 24. Juni 2026 bekannt gegeben.
+  quote: Nachdem der Bundesrat am 24. Juni 2026 die Eckwerte zum Budget 2027 bekannt gegeben hat, liegt nun der Budgetentwurf im Detail vor.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut einer Medienmitteilung des Bundesrats vom 24. Juni 2026 verbessern ein Entlastungspaket und Mehreinnahmen die Finanzlage.
+  quote: 'Medienmitteilung vom 24. Juni 2026: «Budget 2027: Entlastungspaket und Mehreinnahmen verbessern die Finanzlage»'
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5216/20261206T215534Z
+  downloadedAt: '2026-12-06T21:56:21+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:5472c0dde533a631
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260041
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

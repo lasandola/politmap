@@ -1,0 +1,177 @@
+name: Zeitplan
+
+# Entscheide 7.12.2026: Während der Sessionen mehrmals täglich abrufen, dazu einmal am
+# Tag nach Sessionsende (Schlusslauf). Ausserhalb der Sessionen einmal pro Woche (Montag)
+# die zuletzt beendete Session, für neue Geschäftsstände und
+# KI-Texte. Automatische Läufe gehen nur mit grünem Prüfbericht weiter (E-P12). Nach neuen
+# Daten startet der Job «texte» den Workflow «KI-Texte» (texte.yml).
+#
+# Gestartet wird nur von aussen: eine geplante Aufgabe auf dem Hosting ruft den Workflow über
+# die API mit `slot` auf (deploy/zeitplan-ausloeser.php, Uhrzeiten aus config/schedule.yaml).
+# GitHubs eigene Zeitpläne waren unzuverlässig (7.12.2026: 12:30 und 13:30 fielen aus, in der
+# Nacht auf den 8.12. vier Läufe Stunden zu spät) und kosteten Actions-Minuten ohne Nutzen.
+# Darum hat dieser Workflow keine eigenen Startzeiten mehr (Entscheid 8.12.2026).
+# Startet der Auslöser denselben Termin doppelt, wartet der zweite Lauf (concurrency) und
+# überspringt den Termin, wenn er schon abgerufen ist (siehe plan).
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Bei Änderungen Release anlegen (sonst nur rechnen und prüfen)"
+        type: boolean
+        default: false
+      slot:
+        description: "Zürcher Uhrzeit HH:MM, wie ein geplanter Lauf (Auslöser auf dem Hosting); leer = manuell"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zeitplan
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # frühere Läufe desselben Termins lesen (BM2)
+    outputs:
+      jobs: ${{ steps.due.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Fällige Sessionen bestimmen
+        id: due
+        env:
+          PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
+          SLOT: ${{ inputs.slot }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          out=$(uv run monitor due ${SLOT:+--slot "$SLOT"})
+          jobs=$(tail -n 1 <<<"$out")
+          planned=$(sed -n 's/^planned=//p' <<<"$out")
+          # Der Auslöser auf dem Hosting startet denselben Termin womöglich zweimal.
+          # Hat ein anderer Lauf seit dem Termin schon einen Abruf erfolgreich gerechnet
+          # (Job «… / run» grün), überspringt dieser Lauf ihn (Supervision BM2, Kosten).
+          if [ -n "$planned" ] && [ "$jobs" != "[]" ]; then
+            runs=$(gh api "repos/$REPO/actions/workflows/zeitplan.yml/runs?created=>=$planned&status=success&per_page=20" \
+              --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id")
+            for id in $runs; do
+              done_jobs=$(gh api "repos/$REPO/actions/runs/$id/jobs?per_page=100" \
+                --jq '[.jobs[] | select((.name | endswith(" / run")) and .conclusion == "success")] | length')
+              if [ "$done_jobs" -gt 0 ]; then
+                echo "Termin $planned schon von Lauf $id abgerufen, nichts zu tun."
+                jobs='[]'
+                break
+              fi
+            done
+          fi
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "Termin: ${planned:-von Hand}, fällig: $jobs"
+
+  update:
+    name: ${{ matrix.council }} Legislatur ${{ matrix.legislature }}
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]' && needs.plan.outputs.jobs != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    permissions:
+      contents: write  # nur der Release-Job im aufgerufenen Workflow nutzt das Schreibrecht
+      actions: write   # nur der Release-Job: Übergabe-Artefakt nach dem Release löschen
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      # Sessionen verwenden die Achse ihrer Legislatur (Entscheid 6.12.2026): build
+      # rechnet die ganze Legislatur mit der laufenden Session, Abgeschlossenes aus dem Cache.
+      command: build
+      council: ${{ matrix.council }}
+      legislature: ${{ matrix.legislature }}
+      # fällige Sessionen neu laden (laufende, gestern beendete, im Wochenlauf die letzte)
+      refresh: ${{ matrix.refresh }}
+      publish: ${{ inputs.publish == true }}
+      gate: true
+      only_if_changed: true
+      allow_empty: true
+    # Nur der API-Schlüssel, keine weiteren Secrets (z. B. Hosting) an den Datenabruf.
+    secrets:
+      PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
+
+  # KI-Texte (Entscheid 11.12.2026): Hat dieser Lauf neue Daten veröffentlicht (Release
+  # aus diesem Lauf), startet er den Workflow «KI-Texte» einmal für alle abgerufenen Sessionen
+  # (ein Lauf pro Session verdrängte wartende Läufe, concurrency in texte.yml). Als eigener Lauf
+  # (gh workflow run), nicht als Job hier: Der Zeitplan ist so in Sekunden fertig, und Fehler
+  # der Texte färben weder Zeitplan noch Prüfbericht. Der Upload (deploy.yml, workflow_run)
+  # hängt nicht von den Texten ab.
+  # continue-on-error: Auch ein Fehler hier lässt den Lauf grün (sonst fehlte checkedAt). Der
+  # Name endet nicht auf «/ run»: deploy.yml und plan zählen nur die Datenläufe. Online kommen
+  # die Texte mit dem nächsten Datenlauf.
+  # Variablen: TEXTE_PUBLISH (direct, pr oder aus; leer = direct), TEXTE_MAX_NEW (leer = 10).
+  texte:
+    name: KI-Texte anstossen
+    needs: [plan, update]
+    if: >-
+      always() && inputs.publish && github.ref == 'refs/heads/main'
+      && needs.update.result != 'skipped' && vars.TEXTE_PUBLISH != 'aus'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    permissions:
+      contents: read       # Releases dieses Laufs lesen
+      actions: write       # Workflow «KI-Texte» starten (Lauf lesen, gh workflow run)
+      pull-requests: read  # TEXTE_PUBLISH=pr: offener Pull Request texte/…
+    steps:
+      - name: Neue Daten, KI-Texte starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS: ${{ needs.plan.outputs.jobs }}
+          RUN_ID: ${{ github.run_id }}
+          PUBLISH: ${{ vars.TEXTE_PUBLISH || 'direct' }}
+          MAX_NEW: ${{ vars.TEXTE_MAX_NEW || '10' }}
+          HAS_SECRETS: ${{ secrets.INFOMANIAK_API_KEY != '' && secrets.INFOMANIAK_PRODUCT_ID != '' }}
+        run: |
+          say() { echo "KI-Texte: $1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          if [ "$HAS_SECRETS" != true ]; then
+            say "Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID fehlen, nicht gestartet (docs/betrieb.md, KI-Texte)."
+            exit 0
+          fi
+          case "$PUBLISH" in direct|pr) ;; *) say "TEXTE_PUBLISH=$PUBLISH ist nicht direct, pr oder aus: nicht gestartet."; exit 0 ;; esac
+          [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || { say "TEXTE_MAX_NEW=$MAX_NEW ist keine Zahl von 1 bis 9999: nicht gestartet."; exit 0; }
+          # Neue Daten: ein Release dieses Laufs (Code dieses Laufs, angelegt nach seinem Start).
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .run_started_at)
+          new=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq "[.[]
+            | select((.tag_name | startswith(\"daten-\")) and .target_commitish == \"$GITHUB_SHA\"
+              and .created_at >= \"$started\") | .tag_name] | join(\" \")")
+          if [ -z "$new" ]; then say "keine neuen Daten in diesem Lauf, nicht gestartet."; exit 0; fi
+          if [ "$PUBLISH" = pr ]; then
+            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+              --jq '[.[] | select(.head.ref | startswith("texte/")) | .html_url] | join(" ")')
+            if [ -n "$open" ]; then say "offener Pull Request $open, zuerst mergen oder schliessen: nicht gestartet."; exit 0; fi
+          fi
+          sessions=$(jq -r '[.[].refresh | split(" ")[] | select(test("^[0-9]{4}$"))] | unique | join(" ")' <<<"$JOBS")
+          if [ -z "$sessions" ]; then say "keine Session im Abruf, nicht gestartet."; exit 0; fi
+          # Ein Lauf für alle Sessionen, max_new gilt für den ganzen Lauf.
+          gh workflow run texte.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f mode=run -f session="$sessions" -f publish="$PUBLISH" -f max_new="$MAX_NEW"
+          say "gestartet für Session(en) $sessions ($PUBLISH, höchstens $MAX_NEW Geschäfte ohne Text; neue Daten: $new)."
+
+  # GitHub startet geplante Läufe unzuverlässig, am 7.12.2026 auch die Überwachung nie. Der
+  # Auslöser auf dem Hosting startet diesen Workflow jeden Tag um 07:00, 13:30 und 20:30, auch
+  # ausserhalb der Sessionen. Einmal täglich, nach dem Abruf von 07:00 (also gegen 07:30), prüft
+  # er dabei die Website (Supervision CC1, Entscheid 7.12.2026: «einmal täglich um 7:30»).
+  # Ein roter Befund färbt den Zeitplan-Lauf rot (E-Mail); den Datenabruf hält er nicht auf.
+  ueberwachung:
+    needs: [plan, update]
+    if: always() && inputs.slot == '07:00'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ueberwachung.yml

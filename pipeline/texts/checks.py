@@ -1,0 +1,438 @@
+"""Regelbasierte Prüfungen der KI-Texte. Unabhängig vom Modell, ohne Sprachmodell.
+
+Ein Befund hat eine Stufe aus config/texts.yaml: fail (Text erscheint nicht ohne
+menschliche Prüfung) oder warn (Hinweis für das Review).
+Zitate und Personennamen brauchen die Rohdaten (SOURCE_CHECKS), alles andere prüft
+nur die Datei selbst und läuft deshalb auch in CI.
+"""
+
+import hashlib
+import json
+import re
+
+from .settings import TEXT_KINDS, TextSettings
+from .source import BusinessSource, normalize
+
+SOURCE_CHECKS = {"quote_not_found", "person_name"}
+
+_NUMBER = re.compile(r"\d+(?:[’'    ]\d{3}(?!\d))*(?:[.,]\d+)*")
+_WORD = re.compile(r"[^\W_]+(?:['’-][^\W_]+)*")
+_VOWELS = {
+    "de": "aeiouyäöü",
+    "fr": "aeiouyàâäéèêëîïôöùûüœæ",
+    "it": "aeiouàèéìíòóùú",
+}
+_MONTHS = set(
+    "januar februar märz april mai juni juli august september oktober november dezember "
+    "janvier février mars avril juin juillet août septembre octobre novembre décembre "
+    "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre dicembre".split()
+)
+_ABBREVIATIONS = set(
+    "art abs bst ziff lit nr mio mrd bzw ca vgl kt iv mo po pa dr prof al etc cf let cpv lett "
+    "cap ecc vol fr chf ch no mme mm st".split()
+)
+_BREAK = re.compile(r"([.!?])\s+([A-ZÄÖÜÀ-Ý«\"][^\W\d_]*)")
+
+
+def several_sentences(text: str) -> bool:
+    """Grobe Erkennung mehrerer Sätze in einem Satzobjekt (Abkürzungen, Daten ausgenommen)."""
+    for m in _BREAK.finditer(text):
+        if m.group(1) == ".":
+            prev = re.search(r"([^\W_]+)$", text[: m.start()])
+            token = prev.group(1).lower() if prev else ""
+            if token in _ABBREVIATIONS or len(token) == 1:
+                continue
+            if token.isdigit() and m.group(2).lower() in _MONTHS:
+                continue
+        return True
+    return False
+
+
+_STOPWORDS = {
+    "de": set(
+        "der die das und ist nicht mit von für auf dem den eine einer soll sollen wird".split()
+    ),
+    "fr": set("le la les et est pas avec des pour sur une du au aux doit doivent sera".split()),
+    "it": set("il lo la gli le e è non con dei per sul una del al alle deve devono sarà".split()),
+}
+
+
+def language_of(text: str) -> str | None:
+    """Sprache nach häufigen Wörtern, None bei zu wenig Hinweisen."""
+    tokens = [w.lower() for w in words(text)]
+    hits = {lang: sum(t in stop for t in tokens) for lang, stop in _STOPWORDS.items()}
+    best = max(hits, key=hits.get)
+    if hits[best] < 2 or list(hits.values()).count(hits[best]) > 1:
+        return None
+    return best
+
+
+def number_set(text: str) -> set[str]:
+    """Zahlen in Vergleichsform: ohne Tausendertrennzeichen, Komma als Punkt."""
+    out = set()
+    for raw in _NUMBER.findall(text):
+        n = re.sub(r"[’'    ]", "", raw).replace(",", ".")
+        head, _, tail = n.partition(".")
+        out.add((head.lstrip("0") or "0") + (f".{tail}" if tail else ""))
+    return out
+
+
+def _number_parts(text: str) -> set[str]:
+    """Zahlen und ihre Teile (Daten wie 05.06.2026 auch als 5, 6, 2026)."""
+    out = set()
+    for n in number_set(text):
+        out.add(n)
+        out |= {p.lstrip("0") or "0" for p in n.split(".")}
+    return out
+
+
+def words(text: str) -> list[str]:
+    return _WORD.findall(text)
+
+
+def _syllables(word: str, lang: str) -> int:
+    w = word.lower()
+    groups = len(re.findall(f"[{_VOWELS[lang]}]+", w))
+    if lang == "fr" and groups > 1 and re.search(r"[^aeiouy]e(s|nt)?$", w):
+        groups -= 1  # stummes e
+    return max(groups, 1)
+
+
+def readability(text: str, lang: str, sentences: int) -> float | None:
+    """de: Amstad, fr: Kandel und Moles, it: Gulpease. Höher = leichter."""
+    ws = words(text)
+    if not ws or not sentences:
+        return None
+    asl = len(ws) / sentences
+    if lang == "it":
+        letters = sum(len(re.sub(r"[^\w]", "", w)) for w in ws)
+        return round(89 + (300 * sentences - 10 * letters) / len(ws), 1)
+    asw = sum(_syllables(w, lang) for w in ws) / len(ws)
+    if lang == "de":
+        return round(180 - asl - 58.5 * asw, 1)
+    if lang == "fr":
+        return round(207 - 1.015 * asl - 73.6 * asw, 1)
+    return None
+
+
+def texts_hash(record: dict) -> str:
+    raw = json.dumps(record.get("texts") or {}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def _sentences(record: dict, lang: str, kind: str) -> list[dict]:
+    return ((record.get("texts") or {}).get(lang) or {}).get(kind) or []
+
+
+def _finding(settings: TextSettings, check: str, detail: str, **where) -> dict:
+    out = {"check": check, "level": settings.level(check)}
+    out |= {k: v for k, v in where.items() if v is not None}
+    out["detail"] = detail
+    return out
+
+
+def _term_hits(patterns: list[str], text: str, title: str) -> list[str]:
+    hits = []
+    for p in patterns:
+        m = re.search(p, text, flags=re.IGNORECASE)
+        if m and not re.search(p, title, flags=re.IGNORECASE):
+            hits.append(m.group(0))
+    return hits
+
+
+def _without(text: str, phrases: list[str]) -> str:
+    """Amtliche Wendungen (z. B. «loi fédérale déclarée urgente») vor der Begriffsprüfung
+    entfernen.
+
+    Hat ein Muster eine Gruppe «allowed», fällt nur diese weg, der Kontext davor bleibt in
+    der Prüfung (Supervision T9). Wiederholt, bis nichts mehr passt, damit auch ein zweites
+    Vorkommen im selben Satz erfasst wird."""
+
+    def blank(m: re.Match) -> str:
+        if "allowed" not in m.re.groupindex or m.group("allowed") is None:
+            return " "
+        start, end = m.span("allowed")
+        return m.string[m.start() : start] + " " + m.string[end : m.end()]
+
+    for p in phrases:
+        rx = re.compile(p, flags=re.IGNORECASE)
+        for _ in range(len(text) + 1):
+            new = rx.sub(blank, text)
+            if new == text:
+                break
+            text = new
+    return text
+
+
+def unit_pairs(text: str, units: dict[str, str]) -> set[str]:
+    """Zahlen mit Einheit in Vergleichsform, z. B. «2,5 Mrd.» und «2,5 milliards» -> 2.5 billion."""
+    out = set()
+    for name, pattern in units.items():
+        rx = re.compile(rf"({_NUMBER.pattern})\s?(?:{pattern})(?![^\W\d_])", flags=re.IGNORECASE)
+        for m in rx.finditer(text):
+            out |= {f"{n} {name}" for n in number_set(m.group(1))}
+    return out
+
+
+def name_pattern(names: set[str], ignore: list[str] | None = None) -> re.Pattern | None:
+    names = {n for n in names if n not in set(ignore or [])}
+    if not names:
+        return None
+    alternation = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    return re.compile(rf"(?<![\w])(?:{alternation})(?![\w])")
+
+
+def rule_findings(
+    record: dict,
+    settings: TextSettings,
+    source: BusinessSource | None = None,
+    names: re.Pattern | None = None,
+) -> list[dict]:
+    """Alle regelbasierten Befunde. Ohne source und names fehlen SOURCE_CHECKS."""
+    f: list[dict] = []
+    facts = {x["id"]: x for x in record.get("facts") or []}
+    allowed_numbers: set[str] = set()
+    for x in facts.values():
+        allowed_numbers |= _number_parts(x.get("quote", ""))
+    for t in (record.get("title") or {}).values():
+        allowed_numbers |= _number_parts(t or "")
+    units = settings.units
+    allowed_units: set[str] = set()
+    for text in [x.get("quote", "") for x in facts.values()] + list(
+        (record.get("title") or {}).values()
+    ):
+        allowed_units |= unit_pairs(text or "", units)
+    position_facts = {
+        i for i, x in facts.items() if x.get("field") in ("responseProposal", "response")
+    }
+    needs_position = "responseProposal" in ((record.get("source") or {}).get("fields") or [])
+    attribution = settings.raw.get("attribution") or {}
+    claim_facts = {
+        i for i, x in facts.items() if x.get("field") in (attribution.get("fields") or [])
+    }
+    markers = {
+        lang: re.compile(r"(?<!\w)(" + "|".join(re.escape(m) for m in words_) + r")", re.IGNORECASE)
+        for lang, words_ in (attribution.get("markers") or {}).items()
+        if words_
+    }
+
+    numbers_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
+    facts_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
+    for lang in settings.languages:
+        title = (record.get("title") or {}).get(lang, "")
+        for kind in TEXT_KINDS:
+            sentences = _sentences(record, lang, kind)
+            if not sentences:
+                f.append(_finding(settings, "missing_text", "Text fehlt", lang=lang, text=kind))
+                continue
+            joined = " ".join(s.get("text", "") for s in sentences)
+            detected = language_of(joined)
+            if detected and detected != lang:
+                f.append(
+                    _finding(
+                        settings, "wrong_language", f"Text ist {detected}", lang=lang, text=kind
+                    )
+                )
+            numbers_by_kind[kind][lang] = number_set(joined) | unit_pairs(joined, units)
+            facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
+            max_chars = settings.limit(kind, "max_chars")
+            if max_chars and len(joined) > max_chars:
+                f.append(
+                    _finding(
+                        settings,
+                        "too_long",
+                        f"{len(joined)} Zeichen, höchstens {max_chars}",
+                        lang=lang,
+                        text=kind,
+                    )
+                )
+            lo, hi = settings.limit(kind, "min_sentences"), settings.limit(kind, "max_sentences")
+            if (lo and len(sentences) < lo) or (hi and len(sentences) > hi):
+                f.append(
+                    _finding(
+                        settings,
+                        "sentence_count",
+                        f"{len(sentences)} Sätze, erlaubt {lo} bis {hi}",
+                        lang=lang,
+                        text=kind,
+                    )
+                )
+            max_words = settings.limit(kind, "max_words_per_sentence")
+            for n, s in enumerate(sentences, start=1):
+                text = s.get("text", "")
+                where = {"lang": lang, "text": kind, "sentence": n}
+                ids = s.get("facts") or []
+                if not ids:
+                    f.append(_finding(settings, "sentence_without_fact", "kein Beleg", **where))
+                unknown = [i for i in ids if i not in facts]
+                if unknown:
+                    f.append(
+                        _finding(
+                            settings,
+                            "unknown_fact",
+                            f"unbekannte Fakten {', '.join(unknown)}",
+                            **where,
+                        )
+                    )
+                missing = sorted(number_set(text) - allowed_numbers)
+                if missing:
+                    f.append(
+                        _finding(
+                            settings,
+                            "number_not_in_quotes",
+                            f"Zahl ohne Beleg: {', '.join(missing)}",
+                            **where,
+                        )
+                    )
+                wrong_units = sorted(unit_pairs(text, units) - allowed_units)
+                if wrong_units:
+                    f.append(
+                        _finding(
+                            settings,
+                            "unit_not_in_quotes",
+                            f"Zahl mit Einheit ohne Beleg: {', '.join(wrong_units)}",
+                            **where,
+                        )
+                    )
+                if max_words and len(words(text)) > max_words:
+                    f.append(
+                        _finding(
+                            settings,
+                            "sentence_too_long",
+                            f"{len(words(text))} Wörter, höchstens {max_words}",
+                            **where,
+                        )
+                    )
+                marker = markers.get(lang)
+                if marker and claim_facts & set(ids) and not marker.search(text):
+                    f.append(
+                        _finding(
+                            settings,
+                            "missing_attribution",
+                            "stützt sich auf die Begründung, nennt aber nicht, wer das sagt",
+                            **where,
+                        )
+                    )
+                if several_sentences(text):
+                    f.append(
+                        _finding(settings, "several_sentences", "vermutlich mehrere Sätze", **where)
+                    )
+                allowed = settings.allowed_phrases(lang)
+                plain, plain_title = _without(text, allowed), _without(title, allowed)
+                banned = [t["term"] for t in settings.banned_terms(lang)]
+                if hits := _term_hits(banned, plain, plain_title):
+                    f.append(_finding(settings, "banned_term", ", ".join(hits), **where))
+                loaded = [t["term"] for t in settings.loaded_terms(lang)]
+                if hits := _term_hits(loaded, plain, plain_title):
+                    f.append(_finding(settings, "loaded_term", ", ".join(hits), **where))
+                if hits := _term_hits(settings.caution_terms(lang), plain, plain_title):
+                    f.append(_finding(settings, "caution_term", ", ".join(hits), **where))
+                if names is not None and (m := names.search(text)):
+                    f.append(_finding(settings, "person_name", m.group(0), **where))
+            if kind == "summary" and needs_position:
+                cited = {i for s in sentences for i in s.get("facts") or []}
+                if not cited & position_facts:
+                    f.append(
+                        _finding(
+                            settings,
+                            "federal_council_position_missing",
+                            "Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)",
+                            lang=lang,
+                            text=kind,
+                        )
+                    )
+            if kind == "summaryEasy":
+                minimum = (settings.raw.get("readability") or {}).get("summaryEasy_min", {})
+                score = readability(joined, lang, len(sentences))
+                if score is not None and lang in minimum and score < minimum[lang]:
+                    f.append(
+                        _finding(
+                            settings,
+                            "readability",
+                            f"Lesbarkeit {score}, Richtwert {minimum[lang]}",
+                            lang=lang,
+                            text=kind,
+                        )
+                    )
+
+    base = settings.languages[0]
+    for kind in TEXT_KINDS:
+        for lang in settings.languages[1:]:
+            a, b = numbers_by_kind[kind].get(base), numbers_by_kind[kind].get(lang)
+            if a is not None and b is not None and a != b:
+                f.append(
+                    _finding(
+                        settings,
+                        "numbers_differ_between_languages",
+                        f"{base}: {sorted(a)}, {lang}: {sorted(b)}",
+                        lang=lang,
+                        text=kind,
+                    )
+                )
+            a, b = facts_by_kind[kind].get(base), facts_by_kind[kind].get(lang)
+            if a is not None and b is not None and a != b:
+                f.append(
+                    _finding(
+                        settings,
+                        "facts_differ_between_languages",
+                        f"{base}: {sorted(a)}, {lang}: {sorted(b)}",
+                        lang=lang,
+                        text=kind,
+                    )
+                )
+
+    if source is not None:
+        for x in facts.values():
+            field_text = (source.fields.get(x.get("lang", "de")) or {}).get(x.get("field"), "")
+            if normalize(x.get("quote", "")) not in normalize(field_text) or not x.get("quote"):
+                f.append(
+                    _finding(
+                        settings,
+                        "quote_not_found",
+                        f"Zitat von {x['id']} steht nicht in {x.get('field')}",
+                        lang=x.get("lang"),
+                    )
+                )
+
+    ai = (record.get("checks") or {}).get("ai")
+    if ai and ai.get("textsHash") != texts_hash(record):
+        f.append(_finding(settings, "ai_check_outdated", "Texte nach der KI-Prüfung geändert"))
+    elif not ai and record.get("texts"):
+        f.append(_finding(settings, "ai_check_missing", "KI-Prüfung fehlt: monitor texts check-ai"))
+    return f
+
+
+def ai_findings_as_rules(record: dict, settings: TextSettings) -> list[dict]:
+    ai = (record.get("checks") or {}).get("ai") or {}
+    return [{**x, "level": settings.level("ai_finding")} for x in ai.get("findings") or []]
+
+
+def status(record: dict, settings: TextSettings) -> str:
+    """fail, warn oder ok aus regelbasierten Befunden und Befunden der KI-Prüfung."""
+    levels = {x["level"] for x in (record.get("checks") or {}).get("rules") or []}
+    levels |= {x["level"] for x in ai_findings_as_rules(record, settings)}
+    if "fail" in levels:
+        return "fail"
+    return "warn" if "warn" in levels else "ok"
+
+
+def apply_rule_checks(
+    record: dict,
+    settings: TextSettings,
+    source: BusinessSource | None = None,
+    names: re.Pattern | None = None,
+) -> dict:
+    """Schreibt die Befunde in record["checks"]. Ohne Rohdaten bleiben die Befunde der
+    SOURCE_CHECKS aus dem letzten Lauf stehen."""
+    checks = record.setdefault("checks", {})
+    previous = checks.get("rules") or []
+    found = rule_findings(record, settings, source, names)
+    kept = []
+    if source is None:
+        kept += [x for x in previous if x["check"] == "quote_not_found"]
+    if names is None:
+        kept += [x for x in previous if x["check"] == "person_name"]
+    checks["rules"] = kept + found
+    checks.setdefault("ai", None)
+    checks["status"] = status(record, settings)
+    return record

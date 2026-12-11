@@ -1,0 +1,152 @@
+# KI-Texte zu Geschäft 22.405, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220405
+number: '22.405'
+title:
+  de: Einführung einer Klimareserve für Schweizer Wein
+  fr: Introduction d'une réserve climatique pour les vins suisses
+  it: Introduzione di una riserva climatica per i vini svizzeri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Für Schweizer Wein soll eine Klimareserve eingeführt werden.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Rechtsgrundlagen für eine Klimareserve für Schweizer Wein.
+      facts: [f1]
+    - text: Damit dürfte mehr Traubenmenge geerntet werden als die kantonale Quote, aber weniger als der nationale Maximalernteertrag für AOC-Weine.
+      facts: [f2]
+    - text: Laut Kommissionsmehrheit hilft eine solche Reserve, Ernteschwankungen auszugleichen; eine Minderheit befürchtet Überproduktion und Preisdruck, besonders für kleine Produzentinnen und Produzenten.
+      facts: [f3, f5]
+    - text: Der Bundesrat hat dem Entwurf zur Änderung des Landwirtschaftsgesetzes am 22. April 2026 zugestimmt.
+      facts: [f6]
+    summaryEasy:
+    - text: Wer Wein macht, soll eine Reserve bilden dürfen.
+      facts: [f1, f3]
+    - text: Dann darf man mehr Trauben ernten als die Quote im Kanton.
+      facts: [f2]
+    - text: Es gibt aber eine Obergrenze für die ganze Schweiz.
+      facts: [f2]
+    - text: Laut Mehrheit der Kommission gleicht die Reserve schwankende Ernten aus.
+      facts: [f3]
+    - text: Eine Minderheit fürchtet zu viele Trauben und tiefere Preise.
+      facts: [f5]
+    - text: Der Bundesrat ist mit der Gesetzesänderung einverstanden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une réserve climatique doit être introduite pour les vins suisses.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande les bases légales pour introduire une réserve climatique pour les vins suisses.
+      facts: [f1]
+    - text: Il serait possible de récolter une quantité de raisin supérieure au quota cantonal, mais inférieure au rendement maximal national pour les vins AOC.
+      facts: [f2]
+    - text: Selon la majorité de la commission, une telle réserve permet de compenser les fluctuations de récolte; une minorité craint une surproduction et une pression sur les prix, surtout pour les petits producteurs.
+      facts: [f3, f5]
+    - text: Le Conseil fédéral a approuvé le 22 avril 2026 le projet de modification de la loi sur l'agriculture.
+      facts: [f6]
+    summaryEasy:
+    - text: Les producteurs de vin doivent pouvoir constituer une réserve de vin.
+      facts: [f1, f3]
+    - text: Ils pourraient récolter plus de raisin que le quota du canton.
+      facts: [f2]
+    - text: Une limite nationale reste toutefois en vigueur.
+      facts: [f2]
+    - text: Selon la majorité de la commission, la réserve compense les variations des récoltes.
+      facts: [f3]
+    - text: Une minorité craint trop de raisin et des prix plus bas.
+      facts: [f5]
+    - text: Le Conseil fédéral est d'accord avec la modification de la loi.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Per i vini svizzeri deve essere introdotta una riserva climatica.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede le basi legali per introdurre una riserva climatica per i vini svizzeri.
+      facts: [f1]
+    - text: Sarebbe possibile raccogliere più uva della quota cantonale, ma meno della resa massima nazionale per i vini a denominazione di origine controllata.
+      facts: [f2]
+    - text: Secondo la maggioranza della Commissione, una tale riserva aiuta a compensare le fluttuazioni dei raccolti; una minoranza teme una sovrapproduzione e una pressione sui prezzi, soprattutto per i piccoli produttori.
+      facts: [f3, f5]
+    - text: Il 22 aprile 2026 il Consiglio federale ha approvato il progetto di modifica della legge sull'agricoltura.
+      facts: [f6]
+    summaryEasy:
+    - text: I produttori di vino devono poter creare una riserva di vino.
+      facts: [f1, f3]
+    - text: Potrebbero raccogliere più uva della quota del Cantone.
+      facts: [f2]
+    - text: Resta però un limite valido per tutta la Svizzera.
+      facts: [f2]
+    - text: Secondo la maggioranza della Commissione, la riserva compensa i raccolti variabili.
+      facts: [f3]
+    - text: Una minoranza teme troppa uva e prezzi più bassi.
+      facts: [f5]
+    - text: Il Consiglio federale è d'accordo con la modifica di legge.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative verlangt die Rechtsgrundlagen für eine Klimareserve für Schweizer Wein.
+  quote: Es sind die Rechtsgrundlagen zu schaffen, die zur Einführung einer Klimareserve für Schweizer Wein erforderlich sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Mit einer Klimareserve darf mehr Traubenmenge geerntet werden als die kantonale Quote, aber weniger als der nationale Maximalernteertrag für AOC-Weine.
+  quote: 'Unter Klimareserve versteht man die Möglichkeit, eine Traubenmenge (bemessen in kg/m2) zu ernten, die über der kantonalen Quote, aber unter dem nationalen Maximalernteertrag für Weine mit dem Label "kontrollierte Ursprungsbezeichnung" (KUB; Französisch: "appellation d''origine contrôlée", AOC) liegt.'
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Kommissionsmehrheit hilft eine Reserve von AOC-Wein, Ernteschwankungen auszugleichen und die Weinbranche zu unterstützen.
+  quote: Die Kommissionsmehrheit hält die Möglichkeit einer Reservebildung von AOC-Wein zum Ausgleich von Ernteschwankungen nach wie vor für ein sinnvolles Instrument zur Unterstützung der Weinbranche.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Kommissionsmehrheit erfüllt die Vorlage ein Anliegen aus der Westschweiz und dem Tessin.
+  quote: Die Vorlage erfülle insbesondere ein Anliegen aus der Westschweiz und dem Tessin, was auch die Vernehmlassung bestätigt habe.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Eine Kommissionsminderheit will nicht auf den Entwurf eintreten, weil sie Überproduktion und Preisdruck befürchtet, besonders für kleine Weinproduzentinnen und -produzenten.
+  quote: Eine Kommissionsminderheit beantragt, nicht auf den Entwurf einzutreten, weil sie das Risiko einer Traubenüberproduktion und eines zunehmenden Preisdrucks befürchtet, was insbesondere die kleinen Weinproduzentinnen und -produzenten treffen würde.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat dem Entwurf zur Änderung des Landwirtschaftsgesetzes am 22. April 2026 zugestimmt.
+  quote: An seiner Sitzung vom 22. April 2026 hat der Bundesrat dem Entwurf zur Änderung des Landwirtschaftsgesetzes zugestimmt
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:45+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:d637554f1caeb46e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220405
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

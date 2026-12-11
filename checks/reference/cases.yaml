@@ -1,0 +1,185 @@
+# Referenzfälle für die Nachrechnung (Thread Datenintegrität).
+#
+# Echte Abstimmungen mit Grenzfällen der Regeln. Die Zahlen stammen aus den Rohdaten
+# (Snapshot unten). Erwartet ist, was die Regeln laut docs/methode.md ergeben müssen.
+# Ein Mensch prüft jeden Fall einmal gegen das amtliche Abstimmungsprotokoll
+# (parlament.ch, Abstimmungen des Rats) und trägt Name und Datum unter checked_by ein.
+# Bis dahin meldet der Prüfbericht den Fall als Warnung.
+#
+# Gruppen: nur die Fraktionen, um die es im Fall geht. Stimmcodes wie in der Schnittstelle:
+# + Ja, - Nein, = Enthaltung, 0 nicht teilgenommen, E entschuldigt, P Präsidium, X anwesend.
+# Keine Namen: Die Fälle enthalten nur Anzahlen pro Fraktion.
+#
+# Noch ohne echten Fall (Session 5216 hat keinen): Gleichstand im Rat, Stimmcode X,
+# Vakanz. Diese Regeln prüfen bis dahin synthetische Tests (tests/test_checks_units.py).
+
+version: "1.0.0"
+snapshots:
+  NR: "nr/session_5216/20261206T184921Z"
+  SR: "sr/session_5216/20261206T184923Z"
+
+cases:
+  - id: R1
+    what: Genau 50 % der Anwesenden reichen für eine Position, sie ist knapp
+    council: NR
+    vote: "39097"
+    business: "26.041"
+    time: "2026-12-03 10:12"
+    subject: "EDA / Humanitäre Aktionen"
+    result: {"+": 101, "-": 85, "=": 4, "0": 4, "E": 5, "P": 1}
+    groups:
+      M-E: {"+": 12, "-": 15, "=": 3, "0": 1}
+    expect:
+      outcome: accepted
+      qualified: false
+      positions: {M-E: "no"}
+      narrow: [M-E]
+      in_majority: {M-E: false}
+    checked_by: null
+
+  - id: R2
+    what: Gleichstand innerhalb einer Fraktion ergibt «gespalten»
+    council: NR
+    vote: "39064"
+    business: "26.041"
+    time: "2026-12-02 10:00"
+    subject: "Kontengruppen - Personalausgaben"
+    result: {"+": 117, "-": 75, "=": 0, "0": 3, "E": 4, "P": 1}
+    groups:
+      RL: {"+": 13, "-": 13, "0": 1}
+    expect:
+      outcome: accepted
+      positions: {RL: "split"}
+      in_majority: {RL: null}
+    checked_by: null
+
+  - id: R3
+    what: Qualifiziertes Mehr (Ausgabenbremse) mit mindestens 101 Ja angenommen
+    council: NR
+    vote: "39161"
+    business: "26.041"
+    time: "2026-12-03 17:12"
+    subject: "Art. 4 - Abstimmung über die Ausgabenbremse"
+    result: {"+": 125, "-": 56, "=": 5, "0": 8, "E": 6, "P": 0}
+    groups: {}
+    expect:
+      outcome: accepted
+      qualified: true
+      required: 101
+      filter: null
+    checked_by: null
+
+  - id: R4
+    what: Ständerat, Lösen der Ausgabenbremse, mindestens 24 Ja; knappe Fraktionsposition
+    council: SR
+    vote: "12247"
+    business: "26.040"
+    time: "2026-11-30 18:28"
+    subject: "Art. 1 Abstimmung über das Lösen der Ausgabenbremse"
+    result: {"+": 31, "-": 13, "=": 2, "0": 0, "E": 0, "P": 0}
+    groups:
+      RL: {"+": 5, "-": 6, "=": 1}
+    expect:
+      outcome: accepted
+      qualified: true
+      required: 24
+      positions: {RL: "no"}
+      narrow: [RL]
+      in_majority: {RL: false}
+    checked_by: null
+
+  - id: R5
+    what: Enthaltung als Fraktionsposition, alle Anwesenden enthalten sich
+    council: NR
+    vote: "39029"
+    business: "26.051"
+    time: "2026-12-01 10:22"
+    subject: "Art. 6 Abs. 2"
+    result: {"+": 105, "-": 61, "=": 29, "0": 2, "E": 2, "P": 1}
+    groups:
+      G: {"=": 22, "E": 1}
+    expect:
+      outcome: accepted
+      positions: {G: "abstain"}
+      in_majority: {G: null}
+      unity: {G: unanimous}
+    checked_by: null
+
+  - id: R6
+    what: Enthaltung als Position mit einer abweichenden Stimme
+    council: NR
+    vote: "39030"
+    business: "26.051"
+    time: "2026-12-01 10:23"
+    subject: "Art. 6 Abs. 2"
+    result: {"+": 51, "-": 122, "=": 22, "0": 2, "E": 2, "P": 1}
+    groups:
+      G: {"=": 21, "+": 1, "E": 1}
+    expect:
+      outcome: rejected
+      positions: {G: "abstain"}
+      in_majority: {G: null}
+      unity: {G: deviations}
+    checked_by: null
+
+  - id: R7
+    what: Knappes Resultat (4 Stimmen Differenz), Eintreten abgelehnt
+    council: NR
+    vote: "39035"
+    business: "26.051"
+    time: "2026-12-01 10:30"
+    subject: "Eintreten"
+    result: {"+": 95, "-": 99, "=": 1, "0": 2, "E": 2, "P": 1}
+    groups: {}
+    expect:
+      outcome: rejected
+      qualified: false
+      vote_type: entry
+      filter: null
+    checked_by: null
+
+  - id: R8
+    what: Fraktion unter 3 Mitgliedern (GLP im Ständerat) wird nicht ausgewertet
+    council: SR
+    vote: "12273"
+    business: "26.4049"
+    time: "2026-12-01 11:58"
+    subject: "Abstimmung über Ziffer 1 der Motion"
+    result: {"+": 30, "-": 13, "=": 1, "0": 0, "E": 1, "P": 1}
+    groups:
+      GL: {"=": 1}
+    expect:
+      outcome: accepted
+      excluded: [GL]
+    checked_by: null
+
+  - id: R9
+    what: Fraktionslose zählen im Resultat, nie als Fraktion
+    council: SR
+    vote: "12246"
+    business: "26.040"
+    time: "2026-11-30 18:27"
+    subject: "Art. 1 Bst. i"
+    result: {"+": 20, "-": 25, "=": 0, "0": 0, "E": 0, "P": 1}
+    groups:
+      FRAKTIONSLOS: {"-": 1}
+    expect:
+      outcome: rejected
+      excluded: [FRAKTIONSLOS]
+    checked_by: null
+
+  - id: R10
+    what: Fast einstimmig (Ausgabenbremse 45 zu 0) fällt aus der Auswertung
+    council: SR
+    vote: "12285"
+    business: "26.053"
+    time: "2026-12-02 09:44"
+    subject: "Art. 1 Abstimmung über die Ausgabenbremse"
+    result: {"+": 45, "-": 0, "=": 0, "0": 0, "E": 1, "P": 0}
+    groups: {}
+    expect:
+      outcome: accepted
+      qualified: true
+      required: 24
+      filter: near_unanimous
+    checked_by: null

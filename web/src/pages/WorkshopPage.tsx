@@ -1,0 +1,230 @@
+import type { GroupCode, SessionReport } from '../data/types'
+import { listJoin, pct, pick, useI18n } from '../i18n'
+import { usePages } from '../i18n/pages'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { Link } from '../layout/Link'
+import { available } from '../lib/compat'
+import { abbrOf, abbrs } from '../lib/groups'
+import { reportPath, sectionPath, splitSessionId } from '../lib/route'
+import { ruleValues, shareKey } from '../lib/rulesView'
+import { sessionTitle } from '../lib/sessions'
+import { AgreementLadder } from '../viz/AgreementLadder'
+import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
+import { MajorityCalculator } from '../viz/MajorityCalculator'
+import { UnityBars } from '../viz/UnityBars'
+import { VoteTypeBars } from '../viz/VoteTypeBars'
+import { type SpanGroup, SpanChart } from '../viz/method/SpanChart'
+
+const ALT_KEYS = ['center_counts_right', 'center_counts_left', 'center_both_sides'] as const
+
+function Question({ id, n, title, intro, children, wide = false }: { id: string; n: number; title: string; intro?: string; children: React.ReactNode; wide?: boolean }) {
+  const { m } = useI18n()
+  return (
+    <section id={id} className={`ws-card${wide ? ' wide' : ''}`} aria-labelledby={`${id}-h`}>
+      <p className="ws-kicker">{m.workshop.question(n)}</p>
+      <h2 id={`${id}-h`}>{title}</h2>
+      {intro && <p className="ws-intro">{intro}</p>}
+      {children}
+    </section>
+  )
+}
+
+// Werkstatt (neue Vision): alle Zahlen hinter der Bilanz für Fachleute, je eine Frage pro Karte.
+// Die Detailgrafiken der bisherigen Bilanz stehen hier; ihre Anker (#axis, #cohesion …) bleiben.
+export function WorkshopPage({ report }: { report: SessionReport }) {
+  const { lang, m } = useI18n()
+  const t = usePages().method
+  const rules = ruleValues(report.source)
+  const { council: councilSlug, scope } = splitSessionId(report.id)
+  const council = m.council[report.council]
+  const title = sessionTitle(report, lang, m)
+  const counted = report.totals.counted
+  const below = report.belowMinimum
+  const has = available(report)
+  const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
+
+  const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')
+  const main = { count: crossItem?.count ?? 0, share: crossItem?.share ?? null }
+  const mainText = main.share != null ? pct(main.share) : m.kpi.of(main.count, counted)
+  const centerName = abbrOf(report.groups, report.axis.centerGroup, lang)
+
+  // Kernzahl unter anderen Definitionen und Schwellen (wie auf der Methodenseite)
+  const alt = report.alternativeDefinitions ?? {}
+  const broadKeys = Object.keys(alt)
+    .filter((k) => k.startsWith('broad_'))
+    .sort()
+  const defs = [
+    { key: 'main', label: t.crossCamp.more.defs.main, ...main, current: true },
+    ...ALT_KEYS.filter((k) => alt[k]).map((k) => ({ key: k, label: t.crossCamp.more.defs[k], ...alt[k], current: false })),
+    ...broadKeys.map((k) => {
+      const s = k.slice('broad_'.length)
+      return { key: k, label: t.crossCamp.more.defs.broad(pct(Number(s)), listJoin(ab(report.broadCenterBlocks?.[s] ?? []), m)), ...alt[k], current: false }
+    }),
+  ]
+  const spanGroups: SpanGroup[] = [
+    {
+      key: 'center',
+      label: t.sensitivity.groups.center,
+      rows: defs.map((d) => ({ key: d.key, label: d.label, share: d.share, count: d.count, votes: counted, current: d.current })),
+    },
+    {
+      key: 'side',
+      label: t.sensitivity.groups.side,
+      rows: Object.entries(report.sideShareSensitivity ?? {})
+        .sort(([a], [b]) => Number(a) - Number(b))
+        .map(([k, x]) => ({
+          key: k,
+          label: pct(Number(k)),
+          share: x.main.share,
+          count: x.main.count,
+          votes: x.votes,
+          current: rules.sideShare != null && k === shareKey(rules.sideShare),
+        })),
+    },
+    {
+      key: 'filter',
+      label: t.sensitivity.groups.filter,
+      rows: Object.entries(report.sensitivity ?? {})
+        .filter(([, x]) => x.main)
+        .sort(([a], [b]) => Number(a) - Number(b))
+        .map(([k, x]) => ({
+          key: k,
+          label: pct(Number(k)),
+          share: x.main?.share ?? null,
+          count: x.main?.count ?? 0,
+          votes: x.votes,
+          current: rules.minMinority != null && k === shareKey(rules.minMinority),
+        })),
+    },
+  ].filter((g) => g.rows.length > 0)
+
+  const pb = report.perBusinessEqual
+  const pairNs = report.agreementMatrix.map((p) => p.n)
+  const file = `${report.id}.json`
+  const exportHref = `${import.meta.env.BASE_URL}data/sessions/${file}`
+
+  const questions = [
+    { id: 'robust', nav: m.workshop.robustNav(mainText) },
+    { id: 'by-type', nav: m.workshop.byTypeNav },
+    ...(pb ? [{ id: 'per-business', nav: m.workshop.perBusinessNav }] : []),
+    { id: 'axis', nav: m.workshop.pairsNav },
+    { id: 'axis-experts', nav: m.workshop.axisNav },
+    ...(has.unity ? [{ id: 'cohesion', nav: m.workshop.cohesionNav }] : []),
+    ...(has.calculator ? [{ id: 'calculator', nav: m.workshop.calculatorNav }] : []),
+    { id: 'data', nav: m.workshop.dataNav },
+  ]
+  const n = (id: string) => questions.findIndex((q) => q.id === id) + 1
+
+  return (
+    <main className="page workshop wrap" id="main">
+      <header className="ws-head">
+        <Breadcrumbs items={[{ label: m.crumbs.report(council, title), href: reportPath(lang, councilSlug, scope) }, { label: m.workshop.title }]} />
+        <h1>{m.workshop.title}</h1>
+        <p className="ws-lead">{m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)}</p>
+      </header>
+
+      <div className="ws-layout">
+        <nav className="ws-toc" aria-label={m.workshop.toc}>
+          <ol>
+            {questions.map((q) => (
+              <li key={q.id}>
+                <a href={`#${q.id}`}>{q.nav}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="ws-cards">
+          <Question id="robust" n={n('robust')} title={m.workshop.robustTitle(mainText)} intro={m.workshop.robustIntro(centerName, counted)} wide>
+            <SpanChart groups={spanGroups} main={main.share} />
+            <p className="note">{t.crossCamp.more.broad.replace(/`[^`]*`/g, '').replace(/\s+\)/g, ')').replace(/\(\)/g, '').trim()}</p>
+          </Question>
+
+          <Question id="by-type" n={n('by-type')} title={m.workshop.byTypeTitle} intro={m.workshop.byTypeIntro(report.minVotes)} wide>
+            <VoteTypeBars report={report} />
+          </Question>
+
+          {pb && (
+            <Question id="per-business" n={n('per-business')} title={m.workshop.perBusinessTitle} intro={m.workshop.perBusinessIntro(report.minBusinesses)} wide>
+              <p className="ws-value">
+                {m.workshop.perBusinessValue(pb.businesses, pb.share != null ? pct(pb.share) : null)}
+                {m.workshop.perBusinessWithout(pb.votesWithoutBusiness)}
+              </p>
+              <p className="note">
+                <Link href={`${sectionPath(lang, 'method')}#vote-types`}>{m.nav.method}</Link>
+              </p>
+            </Question>
+          )}
+
+          <Question id="axis" n={n('axis')} title={m.workshop.pairsTitle} intro={below ? undefined : m.axis.ladderIntro(Math.min(...pairNs), Math.max(...pairNs))} wide>
+            {below ? (
+              <p className="note">{m.minimum(counted, report.minVotes)}</p>
+            ) : (
+              <>
+                <AgreementLadder report={report} />
+                <h3>{m.axis.matrixTitle}</h3>
+                <div className="matrix-wrap">
+                  <AgreementMatrix report={report} />
+                  <div className="how-to">
+                    <p className="how-to-title">{m.axis.howTo}</p>
+                    <p>{m.axis.howTo1}</p>
+                    <p>{m.axis.howTo2}</p>
+                    <AgreementScale />
+                  </div>
+                </div>
+              </>
+            )}
+          </Question>
+
+          <Question id="axis-experts" n={n('axis-experts')} title={m.workshop.axisTitle} intro={m.axis.intro(counted)} wide>
+            <AxisChart report={report} />
+            <p className="note">{m.axis.note}</p>
+          </Question>
+
+          {has.unity && (
+            <Question id="cohesion" n={n('cohesion')} title={m.workshop.cohesionTitle} intro={m.cohesion.intro(counted)} wide>
+              <UnityBars report={report} />
+              <p className="note">
+                {m.cohesion.note} <Link href={`${sectionPath(lang, 'method')}#cohesion`}>{m.nav.method}</Link>
+              </p>
+            </Question>
+          )}
+
+          {has.calculator && (
+            <Question id="calculator" n={n('calculator')} title={m.workshop.calculatorTitle} intro={m.calculator.intro} wide>
+              <MajorityCalculator report={report} />
+            </Question>
+          )}
+
+          <section id="data" className="ws-data wide" aria-labelledby="data-h">
+            <p className="ws-kicker">{m.workshop.dataKicker}</p>
+            <h2 id="data-h">{m.workshop.dataTitle}</h2>
+            <div className="ws-data-grid">
+              <div>
+                <p className="ws-data-label">{m.workshop.dataExport}</p>
+                <p>{m.workshop.dataExportText(file)}</p>
+                <a href={exportHref} download={file}>
+                  {m.workshop.download}
+                </a>
+              </div>
+              <div>
+                <p className="ws-data-label">{m.workshop.rules(report.source.rulesVersion)}</p>
+                <p>{m.workshop.rulesText}</p>
+                <Link href={sectionPath(lang, 'method')}>{m.workshop.toMethod}</Link>
+              </div>
+              <div>
+                <p className="ws-data-label">{m.workshop.snapshot(report.source.snapshot)}</p>
+                <p>{m.workshop.snapshotText}</p>
+                <Link href={sectionPath(lang, 'data')}>{m.workshop.toData}</Link>
+              </div>
+            </div>
+          </section>
+
+          {report.excludedGroups?.length > 0 && (
+            <p className="note wide">{m.workshop.excluded(report.excludedGroups.map((g) => `${g.abbr ? pick(g.abbr, lang) : g.code} (${g.members})`).join(', '))}</p>
+          )}
+        </div>
+      </div>
+    </main>
+  )
+}

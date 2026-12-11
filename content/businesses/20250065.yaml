@@ -1,0 +1,145 @@
+# KI-Texte zu Geschäft 25.065, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250065
+number: '25.065'
+title:
+  de: Wohnraumförderungsgesetz. Änderung
+  fr: Loi sur le logement. Modification
+  it: Legge sulla promozione dell’alloggio. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Für vom Bund geförderte Wohnungen soll ein neues Kostenmietmodell gelten.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt Rechtsgrundlagen für ein neues Kostenmietmodell und für staatliche Mietzinskontrollen bei vom Bund geförderten Wohnungen.
+      facts: [f1]
+    - text: Das Modell orientiert sich am tatsächlichen Aufwand für Finanzierung und Betrieb der Liegenschaften; die Betriebskosten sollen pauschal mit dem Gebäudeversicherungswert berechnet werden können.
+      facts: [f4, f5]
+    - text: Fördert auch der Kanton ein Projekt und kontrolliert er die Mietzinse selbst, soll der Bund auf eigene Kontrollen verzichten können.
+      facts: [f6]
+    summaryEasy:
+    - text: Es geht um Wohnungen, die der Bund fördert.
+      facts: [f1]
+    - text: Für ihre Miete soll eine neue Berechnung gelten.
+      facts: [f1]
+    - text: Die Miete richtet sich nach den echten Kosten für das Haus.
+      facts: [f4]
+    - text: Der Staat kontrolliert, ob die Mieten stimmen.
+      facts: [f1]
+    - text: Kontrolliert schon der Kanton, kann der Bund darauf verzichten.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un nouveau modèle de loyer basé sur les coûts doit s'appliquer aux logements aidés par la Confédération.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose des bases légales pour un nouveau modèle de loyer fixé sur la base des coûts et pour les contrôles étatiques des loyers des logements subventionnés par la Confédération.
+      facts: [f1]
+    - text: Le modèle se fonde sur les dépenses effectives de financement et d'exploitation des immeubles; les frais d'exploitation pourront être calculés de manière forfaitaire à l'aide de la valeur d'assurance du bâtiment.
+      facts: [f4, f5]
+    - text: Si un canton soutient aussi un projet et contrôle lui-même les loyers, la Confédération pourra renoncer à ses propres contrôles.
+      facts: [f6]
+    summaryEasy:
+    - text: Il s'agit de logements aidés par la Confédération.
+      facts: [f1]
+    - text: Un nouveau calcul doit s'appliquer à leur loyer.
+      facts: [f1]
+    - text: Le loyer dépend des coûts réels du bâtiment.
+      facts: [f4]
+    - text: L'État contrôle si les loyers sont corrects.
+      facts: [f1]
+    - text: Si le canton contrôle déjà, la Confédération peut y renoncer.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Per le abitazioni promosse dalla Confederazione deve valere un nuovo modello di pigione commisurata ai costi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone basi giuridiche per un nuovo modello di pigione commisurata ai costi e per i controlli statali delle pigioni nelle abitazioni promosse dalla Confederazione.
+      facts: [f1]
+    - text: Il modello si basa sulle spese effettive di finanziamento e di gestione degli immobili; le spese d'esercizio potranno essere calcolate forfettariamente in base al valore d'assicurazione dell'edificio.
+      facts: [f4, f5]
+    - text: Se anche il Cantone promuove un progetto e controlla esso stesso le pigioni, la Confederazione potrà rinunciare ai propri controlli.
+      facts: [f6]
+    summaryEasy:
+    - text: Si tratta di abitazioni sostenute dalla Confederazione.
+      facts: [f1]
+    - text: Per la loro pigione deve valere un nuovo calcolo.
+      facts: [f1]
+    - text: La pigione dipende dai costi reali dell'edificio.
+      facts: [f4]
+    - text: Lo Stato controlla se le pigioni sono corrette.
+      facts: [f1]
+    - text: Se il Cantone controlla già, la Confederazione può rinunciare.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt Rechtsgrundlagen für ein neues Kostenmietmodell und für staatliche Mietzinskontrollen bei vom Bund geförderten Wohnungen.
+  quote: Der Bundesrat beantragt dem Parlament klare Rechtsgrundlagen für die Einführung eines neuen Kostenmietmodells bei vom Bund geförderten Wohnungen und für die staatlichen Mietzinskontrollen bei diesen Wohnungen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zur Änderung des Wohnraumförderungsgesetzes am 20. Juni 2025 verabschiedet.
+  quote: Er hat am 20. Juni 2025 die Botschaft für die entsprechende Änderung des Wohnraumförderungsgesetzes (WFG) verabschiedet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bund vergibt aus einem Fonds de Roulement zinsgünstige Darlehen für preisgünstige Mietwohnungen.
+  quote: Er äufnet einen Fonds de Roulement, der von den gesamtschweizerischen Dachorganisationen treuhänderisch verwaltet wird. Daraus werden zinsgünstige Darlehen für den Bau, die Erneuerung oder den Erwerb von preisgünstigen Mietwohnungen vergeben.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Kostenmietmodell orientiert sich am tatsächlichen Aufwand für Finanzierung und Betrieb der Liegenschaften.
+  quote: Das Modell orientiert sich am tatsächlichen Aufwand für die Finanzierung und den Betrieb der Liegenschaften.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Betriebskosten sollen neu pauschal mit dem Gebäudeversicherungswert berechnet werden können.
+  quote: Neu sollen insbesondere die Betriebskosten pauschal mit Hilfe des Gebäudeversicherungswertes berechnet werden können.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bund soll auf Mietzinskontrollen verzichten können, wenn auch der Kanton ein Projekt fördert und selbst vergleichbar kontrolliert.
+  quote: der Bund soll demnach dann auf Mietzinskontrollen verzichten können, wenn ein Projekt sowohl vom Bund als auch vom jeweiligen Kanton gefördert wird und wenn der Kanton selbst eine vergleichbare Mietzinskontrolle durchführt.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat wurden die Änderungen in der Vernehmlassung im Herbst 2024 breit unterstützt.
+  quote: Die vorgeschlagenen Gesetzesänderungen waren in der Vernehmlassung, die im Herbst 2024 durchgeführt worden war, breit unterstützt worden.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:47+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f1badcf28da7a7a7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250065
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

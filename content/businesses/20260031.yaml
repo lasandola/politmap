@@ -1,0 +1,155 @@
+# KI-Texte zu Geschäft 26.031, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260031
+number: '26.031'
+title:
+  de: Bundesgesetz über die Krankenversicherung (Sicherstellung des Prinzips der einmaligen Erhebung der Daten). Änderung
+  fr: Loi fédérale sur l’assurance-maladie (garantie du principe de la collecte unique des données). Modification
+  it: Legge federale sull’assicurazione malattie (Garanzia del principio della rilevazione unica dei dati). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Gesundheitsdaten sollen von der Verwaltung nur noch einmal erhoben werden.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will im KVG festhalten, dass die Verwaltung Gesundheitsdaten nur noch einmal erhebt statt mehrfach bei den Leistungserbringern.
+      facts: [f1, f4]
+    - text: Die Leistungserbringer sollen die Daten einmal an das Bundesamt für Statistik liefern, Spitaldaten über die Plattform SpiGes.
+      facts: [f4, f7]
+    - text: Gleichzeitig erhalten mehr Stellen Zugang zu den Daten, die anonymisiert bleiben.
+      facts: [f5, f8]
+    - text: Laut Bundesrat senkt das den administrativen Aufwand und erhöht die Datenqualität.
+      facts: [f6]
+    summaryEasy:
+    - text: Laut Bundesrat fragen heute oft mehrere Ämter nach den gleichen Daten.
+      facts: [f3]
+    - text: Neu sollen Spitäler und Ärzte die Daten nur einmal liefern.
+      facts: [f1, f4]
+    - text: Mehr Stellen dürfen die Daten dann nutzen.
+      facts: [f5]
+    - text: Die Daten bleiben ohne Namen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Les données sur la santé doivent être collectées une seule fois par l'administration.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut inscrire dans la LAMal que l'administration ne collecte les données sur la santé qu'une seule fois, au lieu de les demander plusieurs fois aux fournisseurs de prestations.
+      facts: [f1, f4]
+    - text: Les fournisseurs de prestations transmettront les données une fois à l'Office fédéral de la statistique, celles des hôpitaux via la plateforme SpiGes.
+      facts: [f4, f7]
+    - text: Davantage d'organismes auront accès aux données, qui restent anonymisées.
+      facts: [f5, f8]
+    - text: Selon le Conseil fédéral, cela réduit la charge administrative et accroît la qualité des données.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le Conseil fédéral, plusieurs services demandent souvent les mêmes données.
+      facts: [f3]
+    - text: Les hôpitaux et les médecins ne doivent plus les livrer qu'une seule fois.
+      facts: [f1, f4]
+    - text: Davantage de services pourront ensuite utiliser les données.
+      facts: [f5]
+    - text: Les données restent sans nom.
+      facts: [f8]
+  it:
+    teaser:
+    - text: I dati sanitari devono essere rilevati dall'amministrazione una sola volta.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole sancire nella LAMal che l'amministrazione rilevi i dati sanitari una sola volta, anziché richiederli più volte ai fornitori di prestazioni.
+      facts: [f1, f4]
+    - text: I fornitori di prestazioni trasmetteranno i dati una volta all'Ufficio federale di statistica, quelli ospedalieri tramite la piattaforma SpiGes.
+      facts: [f4, f7]
+    - text: Più enti avranno accesso ai dati, che restano anonimizzati.
+      facts: [f5, f8]
+    - text: Secondo il Consiglio federale ciò riduce l'onere amministrativo e aumenta la qualità dei dati.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo il Consiglio federale, spesso più uffici chiedono gli stessi dati.
+      facts: [f3]
+    - text: Ospedali e medici dovranno fornire i dati una sola volta.
+      facts: [f1, f4]
+    - text: Più enti potranno poi usare i dati.
+      facts: [f5]
+    - text: I dati restano senza nomi.
+      facts: [f8]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Gesundheitsdaten sollen von der Verwaltung nur noch einmal erhoben werden statt mehrfach bei den Leistungserbringern.
+  quote: Gesundheitsdaten sollen künftig verwaltungsseitig nur noch ein einziges Mal erhoben werden, statt sie mehrfach von den Leistungserbringern zu verlangen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft am 18. Februar 2026 an das Parlament überwiesen.
+  quote: Der Bundesrat hat die entsprechende Botschaft an seiner Sitzung vom 18. Februar 2026 an das Parlament überwiesen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat werden die Daten heute oft mehrfach erhoben, was aufwendig, teuer und fehleranfällig ist.
+  quote: Die Erhebung der Daten erfolgt heute oft mehrfach durch verschiedene Behördenstellen und Organisationen. Diese Mehrfacherhebungen sind aufwendig, teuer und fehleranfällig.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Leistungserbringer sollen die Daten einmal an das Bundesamt für Statistik (BFS) liefern.
+  quote: Eine Änderung des KVG sieht die einmalige Weitergabe der Daten von Leistungserbringern an das Bundesamt für Statistik (BFS) vor und soll unnötigen Mehrfacherhebungen entgegenwirken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Gleichzeitig erhalten mehr Stellen Zugang zu den Daten.
+  quote: Gleichzeitig wird der Kreis der Datenempfänger erweitert.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat senkt das den administrativen Aufwand und verbessert die Datenqualität und den Zugang zu den Daten.
+  quote: Dies reduziert den administrativen Aufwand, erhöht die Datenqualität und verbessert Kantonen, Versicherern, Spitälern und Gerichten den Zugang zu den Daten sowie deren Nutzung.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Daten aus dem stationären Spitalbereich gehen künftig an die Plattform SpiGes des BFS.
+  quote: In Zukunft werden die Daten im spitalstationären Bereich an die Plattform SpiGes («Spitalstationäre Gesundheitsversorgung») geliefert, die das BFS gemeinsam mit den betroffenen Akteuren entwickelt hat.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Daten bleiben anonymisiert.
+  quote: Die Daten bleiben jedoch anonymisiert.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Später sollen auch ambulante Daten in die Plattform des BFS kommen können.
+  quote: Die angepassten Rechtsgrundlagen schaffen die Voraussetzung dafür, dass zu einem späteren Zeitpunkt auch ambulante Daten in die vom BFS bereitgestellte Plattform integriert werden können.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:49+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:72b1a412bc3a69c9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260031
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

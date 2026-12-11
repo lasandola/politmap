@@ -1,0 +1,213 @@
+# Anleitung: KI-Texte erzeugen (Infomaniak und lokal)
+
+Diese Anleitung führt durch einen Lauf: Rohdaten holen, Modelle vergleichen, Texte erzeugen, prüfen und als Pull Request einreichen. Standard ist die Schnittstelle von Infomaniak (offene Modelle, Rechenzentren in der Schweiz, kostenpflichtig, Entscheid 11.12.2026). Sie läuft automatisch auf dem eigenen Runner, ein Pull Request pro Lauf. Dieselben Befehle gehen auf dem eigenen Mac, über Infomaniak oder kostenlos mit LM Studio. Methode, Kosten und Stilregeln: [texte.md](texte.md). Die Texte aus dem Chat (MVP) sind historisch ([texte-chat.md](texte-chat.md)).
+
+## 1. Einmal einrichten
+
+1. **Werkzeuge installieren** (falls noch nicht vorhanden), im Terminal:
+
+   ```sh
+   brew install uv gh git        # auf Linux: uv und gh nach Anleitung der Projekte
+   gh auth login                 # Zugriff auf das Repo (Rohdaten aus den Releases)
+   ```
+
+2. **Repo holen** und Python-Pakete installieren:
+
+   ```sh
+   gh repo clone lasandola/politmap
+   cd politmap
+   uv sync
+   ```
+
+   Ist das Repo schon da: `git checkout main && git pull && uv sync`.
+
+3. **Infomaniak:** Konto und KI-Produkt bei Infomaniak anlegen, einen API-Token mit Zugriff auf die KI-Schnittstelle erstellen. Zwei Werte braucht es:
+
+   | Variable | Inhalt |
+   | --- | --- |
+   | `INFOMANIAK_API_KEY` | API-Token (Bearer) |
+   | `INFOMANIAK_PRODUCT_ID` | Nummer des Produkts, Teil der Adresse `https://api.infomaniak.com/1/ai/<Produkt>/openai` |
+
+   Lokal in `.env` im Repo eintragen (`.env` kommt nie ins Git):
+
+   ```sh
+   INFOMANIAK_API_KEY=...
+   INFOMANIAK_PRODUCT_ID=...
+   ```
+
+   Auf dem Runner sind es die Secrets `INFOMANIAK_API_KEY` und `INFOMANIAK_PRODUCT_ID`. Alle Befehle mit Infomaniak starten mit `uv run --env-file .env …` (lokal) oder mit den Secrets in der Umgebung (Runner). Verbindungstest:
+
+   ```sh
+   uv run --env-file .env monitor texts models --endpoint infomaniak
+   ```
+
+4. **Rechner ohne AVX2:** `monitor` lädt beim Start Polars und DuckDB, die AVX2 brauchen. Auf einem solchen Rechner dieselben Befehle mit `uv run python -m pipeline.texts …` statt `uv run monitor texts …` aufrufen; dieser Einstieg lädt beides nicht.
+
+5. **Optional, LM Studio auf dem Mac** (kostenlos, Apple Silicon mit 32 GB Arbeitsspeicher, rund 25 GB frei): LM Studio einmal öffnen, danach funktioniert im Terminal `lms`. Modelle in LM Studio unter «Discover» suchen und herunterladen:
+
+   | Modell | Suchbegriff in LM Studio | Grösse |
+   | --- | --- | --- |
+   | Apertus v1.5 8B (ETH, EPFL, CSCS) | `tokimoa/apertus-v1.5-8b-mlx-4bit` | rund 4.5 GB |
+   | Qwen3.8 27B (Alibaba) | `lmstudio-community/Qwen3.8-27B-MLX-4bit` | rund 15 GB |
+
+   Beide stehen unter der Lizenz Apache 2.0. Die Apertus-Datei ist eine Umwandlung des offiziellen Modells `swiss-ai/Apertus-v1.5-8B` für Apple Silicon (MLX, 4 Bit) durch eine Drittperson. Damit nachvollziehbar bleibt, welche Gewichte einen Text geschrieben haben, hält jede erzeugte Datei einen Fingerabdruck der lokalen Modelldateien fest (`weights`). Wer die Umwandlung lieber selbst macht: auf Hugging Face die Bedingungen von `swiss-ai/Apertus-v1.5-8B` annehmen, mit `uvx hf auth login` anmelden, dann `uvx --from mlx-lm mlx_lm.convert --hf-path swiss-ai/Apertus-v1.5-8B -q --q-bits 4 --mlx-path ~/.lmstudio/models/eigene/apertus-v1.5-8b-mlx-4bit` und in `config/texts.yaml` unter `download` den Pfad `eigene/apertus-v1.5-8b-mlx-4bit` eintragen. Server starten mit `lms server start --port 1234`, Test mit `uv run monitor texts models`. Lokale Modelle immer mit `--model` (bzw. `--writer`, `--checker`) wählen, der Standard ist Infomaniak.
+
+## 2. Rohdaten holen
+
+```sh
+uv run monitor texts download --legislature 52   # alle Sessionen der 52. Legislatur, beide Räte
+uv run monitor texts download --session 5216     # nur eine Session
+uv run monitor texts download                    # neuster Release je Rat
+uv run monitor texts topics --session 5216       # Kontrolle: Geschäfte und ihre Themenfelder
+```
+
+`download` lädt die Rohdaten von Nationalrat und Ständerat aus den Releases des Repos nach `data/raw/` (`daten-<rat>-leg52-…` mit einem Snapshot pro Session, älter `daten-<rat>-<session>-…`). Mit `--session` gilt der neuere der beiden passenden Releases, aus einem Legislatur-Release wird nur diese Session entpackt. Ein Rat: `--council nr`. Es braucht keinen Schlüssel der Parlamentsdienste, nur Lesezugriff auf das Repo (`gh auth login` oder `GITHUB_TOKEN`). Die Rohdaten bleiben lokal und kommen nicht ins Git. Für einen Lauf pro Session immer zuerst die ganze Legislatur laden: Die Quelle eines Geschäfts kommt aus dem neusten Abruf, wie im Export.
+
+Ohne `gh`-Anmeldung, nur mit einem Token: `gh api -H "Accept: application/octet-stream" repos/<owner>/<repo>/releases/assets/<id> > rohdaten.tar.gz` lädt ein Archiv (`gh release download` braucht GraphQL und geht nicht überall).
+
+## 3. Probelauf: Modellpaare blind vergleichen
+
+```sh
+uv run --env-file .env monitor texts compare \
+  --models gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b
+```
+
+- `--models` nennt pro Variante das schreibende Modell und nach dem Doppelpunkt den Prüfer. Ohne Doppelpunkt prüft `--checker` oder `defaults.checker`. Der Prüfer muss aus einer anderen Modellfamilie stammen, sonst bricht der Befehl ab. `--no-check` vergleicht ohne KI-Prüfung.
+- Der Befehl wählt 20 Geschäfte zufällig aus (Bundesratsgeschäfte und Vorstösse im Verhältnis der Daten), mit `--session 5216` nur aus einer Session.
+- API-Modelle laufen ohne LM Studio. Lokale Modelle (Endpunkt `lmstudio`) lädt der Befehl selbst nacheinander, es liegt immer nur eines im Speicher; dann mit `caffeinate -i` davor, damit der Mac nicht einschläft.
+- Der Kostendeckel gilt auch hier (`budget.max_chf_per_run`, mit Reserve für das nächste Geschäft).
+
+Danach:
+
+1. Die Bewertungsseite öffnen, der Pfad steht am Ende der Ausgabe:
+
+   ```sh
+   open data/texts/compare/<Lauf>/blind.html
+   ```
+
+2. Pro Geschäft jede Variante von 1 bis 5 bewerten und die beste wählen. Die Modelle sind nicht genannt, die Reihenfolge ist zufällig. Der Browser speichert die Bewertungen laufend.
+3. Oben auf «Bewertungen herunterladen» klicken. Erst dann den Schlüssel auflösen:
+
+   ```sh
+   uv run monitor texts compare-result --run data/texts/compare/<Lauf> \
+     --ratings ~/Downloads/bewertungen-<Lauf>.json
+   ```
+
+   Die Tabelle zeigt pro Paar die Mittelwerte, wie oft es am besten war, wie viele Texte die Regelprüfungen nicht bestanden, wie viele Befunde der KI-Prüfung hatten, Rechenzeit und Kosten. Sie steht auch in `ergebnis.md` im Ordner des Laufs.
+4. Das bessere Paar in `config/texts.yaml` unter `defaults.writer` und `defaults.checker` eintragen (Version erhöhen).
+
+## 4. Lauf pro Session (Runner)
+
+Ein Lauf ergibt einen Pull Request. So läuft er auf dem Runner, mit den Secrets in der Umgebung:
+
+```sh
+uv run python -m pipeline.texts download --legislature 52
+uv run python -m pipeline.texts run --session 5216 --summary data/texts/lauf.md \
+  --publishable data/texts/direkt.json
+```
+
+- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` und prüft sofort mit `defaults.checker`, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
+- `--publishable` schreibt die Liste der Geschäfte, die direkt online dürfen (JSON, Regel und Format in [texte.md](texte.md), Direkte Veröffentlichung).
+- Andere Auswahl: `--ids 26.046,26.4050` oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
+- Exit-Code 0 auch bei Texten mit `fail` (sie erscheinen nicht auf der Website) und bei erreichtem Kostendeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
+- Ein abgebrochener Lauf lässt sich einfach neu starten. Geschäfte mit fehlerfreiem Text und aktueller KI-Prüfung werden übersprungen. Geschriebene, noch nicht KI-geprüfte Texte werden nur geprüft, nicht neu geschrieben. Geschäfte mit `error` werden neu geschrieben (das kostet erneut).
+- Fehlerfreie Texte eines anderen Modells (z. B. die Texte aus dem Chat) bleiben stehen und werden nicht neu geprüft. Neu schreiben: `--replace-writer`. Geprüfte Texte werden nie überschrieben; ändert sich die Quelle, steht beim Text `source_changed`.
+- Die 52. Legislatur rückwirkend: Session für Session von der ältesten zur neusten, ein Lauf und ein Pull Request pro Session. Danach nach jeder neuen Session ein Lauf.
+
+Lokal dasselbe mit `uv run --env-file .env monitor texts run --session 5216`.
+
+Die Schritte einzeln:
+
+```sh
+uv run --env-file .env monitor texts generate --session 5216   # schreibt content/businesses/<id>.yaml
+uv run --env-file .env monitor texts check-ai --session 5216   # KI-Prüfung mit dem zweiten Modell
+uv run monitor texts check --session 5216                      # Regelprüfungen
+uv run monitor texts status                                    # Übersicht
+```
+
+- `generate` nimmt `defaults.writer`, `check-ai` `defaults.checker`. Lokal: `--model qwen-27b` bzw. `--model apertus-8b`.
+- `generate` schreibt Texte eines anderen Modells neu (anders als `run`), geprüfte nie. `--force` erzeugt auch Texte desselben Modells neu, zum Beispiel nach einer Änderung an den Prompts.
+- Nach `generate` steht bei jedem Text der Hinweis `ai_check_missing`, bis `check-ai` gelaufen ist.
+
+## 5. Texte prüfen
+
+Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Oben stehen Status und Texte, darunter die Belegliste, die Befunde und die Herkunft.
+
+1. **Befunde lesen** unter `checks`. `status: fail` heisst, dass mindestens eine Prüfung nicht bestanden ist. Die wichtigsten Befunde:
+
+   | Befund | Bedeutung |
+   | --- | --- |
+   | `number_not_in_quotes` | Eine Zahl im Text steht in keinem Zitat. Gegen die Quelle prüfen. |
+   | `unit_not_in_quotes` | Zahl mit Einheit stimmt nicht mit dem Zitat überein, z. B. Millionen statt Milliarden oder Prozent statt Prozentpunkte |
+   | `federal_council_position_missing` | Vorstoss: Die Zusammenfassung nennt den Antrag des Bundesrats nicht |
+   | `ai_check_missing`, `ai_check_outdated` | `check-ai` laufen lassen (auch nach Änderungen von Hand) |
+   | `person_name` | Ein Name eines Ratsmitglieds. Entfernen, oder bei Fehlalarm notieren. |
+   | `banned_term`, `loaded_term`, `caution_term` | wertendes Wort, Kampfbegriff oder Wort mit möglicher Wertung |
+   | `too_long`, `sentence_too_long` | Grenze aus dem Datenvertrag überschritten |
+   | `ai_unsupported`, `ai_translation` usw. | Befund der KI-Prüfung, Erklärung unter `detail` |
+   | `quote_not_found` | Zitat steht nicht in der Quelle (Quelle geändert oder von Hand bearbeitet) |
+
+2. **Texte lesen** und mit dem amtlichen Text vergleichen (Link unter `source.url`). Stimmt jeder Satz? Ist nichts bewertet? Steht nichts über Entscheide des Parlaments?
+3. **Korrigieren** direkt in der Datei: Text eines Satzes unter `texts.<Sprache>.<Feld>` ändern. Die Belege (`facts`) bleiben stehen.
+4. **Status setzen:**
+
+   ```yaml
+   review:
+     status: reviewed          # oder rejected
+     date: '2026-12-19'
+     languages: [de]           # geprüfte Sprachen
+     note: null                # z. B. «Fehlalarm Name: Stark ist hier ein Adjektiv»
+   ```
+
+5. **Prüfungen neu laufen lassen**, damit die Befunde zu den Texten passen. Nach Änderungen an Texten auch die KI-Prüfung:
+
+   ```sh
+   uv run --env-file .env monitor texts check-ai --ids <nummer>   # nur nach Änderungen an Texten
+   uv run monitor texts check
+   ```
+
+   Ohne diesen Schritt schlägt die automatische Prüfung im Pull Request fehl.
+
+## 6. Pull Request
+
+Auf dem Runner öffnet der Lauf den Pull Request selbst, mit der Zusammenfassung von `run` als Text. Von Hand:
+
+```sh
+git checkout -b texte/session-5216
+git add content/businesses
+git commit -m "KI-Texte: Session 5216"
+git push -u origin texte/session-5216
+gh pr create --title "KI-Texte: Session 5216" --body-file data/texts/lauf.md
+```
+
+Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehört, ist bereits ausgeschlossen: `.env`, `data/` mit Rohdaten, Zusammenfassung und Blindvergleich.
+
+## Probleme
+
+| Meldung | Lösung |
+| --- | --- |
+| «Umgebungsvariable fehlt (INFOMANIAK_PRODUCT_ID)» oder «INFOMANIAK_API_KEY fehlt» | `.env` ergänzen und mit `uv run --env-file .env …` starten, auf dem Runner die Secrets setzen |
+| «infomaniak antwortet mit HTTP 401» oder 403 | API-Token ungültig oder ohne Recht auf das Produkt |
+| «infomaniak antwortet mit HTTP 402» | Guthaben bei Infomaniak aufgebraucht |
+| «infomaniak antwortet mit HTTP 404» | Produkt-ID oder Modellname falsch; Modellnamen mit `monitor texts models --endpoint infomaniak` prüfen |
+| «Anfrage abgelehnt (HTTP …)» beim Geschäft | Den Text des Servers zeigt nur das Log (stderr), nie die Datei oder die Zusammenfassung |
+| «Kostendeckel erreicht» | Lauf erneut starten (macht mit den offenen Geschäften weiter) oder `budget.max_chf_per_run` anpassen (Version erhöhen) |
+| «Preis fehlt» | `price_chf_per_mtok` beim Modell in `config/texts.yaml` eintragen |
+| «Illegal instruction» beim Start | Rechner ohne AVX2: `uv run python -m pipeline.texts …` statt `monitor texts …` |
+| «Server lmstudio nicht erreichbar» | `lms server start --port 1234` |
+| «Laden in LM Studio fehlgeschlagen» | Mit `lms ls` den genauen Namen des Modells nachsehen und in `config/texts.yaml` unter `download` eintragen. Oder das Modell von Hand laden (Befehl steht in der Meldung) und mit `--no-lms` starten. |
+| «keine gültige Antwort» beim Geschäft | Das Modell lieferte zweimal kein gültiges JSON. Das Geschäft mit `--ids <id> --force` neu erzeugen oder ein anderes Modell nehmen. |
+| Viele verworfene Fakten (`rejectedFacts`) | Das Modell zitiert nicht wörtlich. Das ist ein Qualitätsmerkmal für den Blindvergleich. |
+| Mac wird sehr langsam (LM Studio) | Andere Programme schliessen. Es ist immer nur ein Modell geladen. |
+| «Keine Rohdaten mit Geschäften gefunden» oder «Keine Rohdaten der Session …» | `uv run monitor texts download --legislature 52` |
+
+## Was wo liegt
+
+| Pfad | Inhalt |
+| --- | --- |
+| `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Begriffsliste |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, check) |
+| `config/topics.yaml` | Themenfelder |
+| `content/businesses/` | Texte pro Geschäft, im Git |
+| `data/raw/` | Rohdaten, nur lokal |
+| `data/texts/compare/` | Blindvergleiche, nur lokal |

@@ -1,0 +1,36 @@
+{
+  "name": "kompromiss-monitor-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node --experimental-strip-types --no-warnings scripts/check-content.mjs && tsc -b && vite build",
+    "check-content": "node --experimental-strip-types --no-warnings scripts/check-content.mjs",
+    "check-texts": "node scripts/check-texts.mjs",
+    "check:data": "node scripts/check-data.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/*.test.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "editor": "vite --config vite.editor.config.ts --mode editor",
+    "build:editor": "tsc -b && EDITOR_PUBLIC=0 vite build --config vite.editor.config.ts --mode editor",
+    "fetch-data": "node scripts/fetch-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "d3": "^7.9.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

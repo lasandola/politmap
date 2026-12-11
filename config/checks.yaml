@@ -1,0 +1,18 @@
+# Toleranzen der Prüfungen in checks/ (Thread Datenintegrität).
+# Ändern keine Kennzahl, nur wie streng die Nachrechnung vergleicht. Jede Änderung erhöht
+# die Version, und die Version steht im Prüfbericht.
+
+version: "1.0.0"
+
+tolerances:
+  # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
+  # höchstens 0,00005. Strenger als die Anzeige (ganze Prozent), damit keine Rundung kippt.
+  share: 0.0001
+  # Achsenpositionen und erklärter Anteil der ersten Dimension (Export auf 4 Stellen).
+  axis: 0.001
+  # Bootstrap (Zentrum, Reihenfolge): Beide Rechnungen ziehen unabhängige Zufallsstichproben.
+  # Bei 1000 Stichproben liegt die Differenz zweier Schätzungen meist unter 0,04.
+  bootstrap: 0.07
+  # Abgleich mit dem amtlichen Resultat (Etappe 5): Abstimmungen mit höchstens so vielen
+  # Stimmen Differenz zwischen Ja und Nein werden von Hand geprüft.
+  close_vote_margin: 5

@@ -1,0 +1,23 @@
+// Knopf Anhalten/Abspielen als Symbol (10.12.2026): zwei Balken, solange es läuft, ein Dreieck,
+// wenn es steht. Der zugängliche Name wechselt mit dem Zustand und sagt, was ein Druck tut; derselbe
+// Text steht als Tooltip. Das Symbol nimmt die Schriftfarbe (currentColor), hell und dunkel gleich.
+// Gemeinsam für das Intro und das Halbrund im Hero; Grösse und Rahmen kommen aus der Klasse.
+
+interface Props {
+  playing: boolean
+  onClick: () => void
+  className: string
+  labels: { play: string; pause: string }
+  disabled?: boolean
+}
+
+export function PlayPauseButton({ playing, onClick, className, labels, disabled }: Props) {
+  const name = playing ? labels.pause : labels.play
+  return (
+    <button type="button" className={`play-pause ${className}`} onClick={onClick} disabled={disabled} aria-label={name} title={name}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+        {playing ? <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" /> : <path d="M4.5 2.5 13.5 8l-9 5.5Z" />}
+      </svg>
+    </button>
+  )
+}

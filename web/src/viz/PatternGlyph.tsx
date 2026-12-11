@@ -1,0 +1,39 @@
+import type { Group, GroupCode } from '../data/types'
+import { pick, useI18n } from '../i18n'
+import { groupColor } from '../lib/groups'
+
+// Musterzeichen (neue Vision): eine Spalte pro Fraktion in der festen Folge. Oben gefüllt, wer zur
+// Mehrheit gehörte, unten gefüllt alle übrigen (dagegen, gespalten oder abwesend). Leere Plätze
+// tragen nur einen feinen Rand. Die Farbe trägt nur die Fraktion, nie eine Wertung; ein Zentrum
+// ist nicht markiert. Der Text daneben nennt die Fraktionen, darum ist das Zeichen dekorativ.
+
+type Size = 'head' | 'row' | 'mini'
+
+interface Props {
+  groups: Group[] // in Darstellungsfolge
+  majority: GroupCode[]
+  size?: Size
+  // Kürzel unter den Spalten (Kopf der Bilanz), weil FDP und SVP nur über die Farbe kaum zu trennen sind
+  labels?: boolean
+}
+
+export function PatternGlyph({ groups, majority, size = 'row', labels = false }: Props) {
+  const { lang } = useI18n()
+  const cols = { gridTemplateColumns: `repeat(${groups.length}, auto)` }
+  const cell = (code: GroupCode, on: boolean) => (
+    <span key={code} className={on ? 'pg-cell on' : 'pg-cell'} style={on ? { background: groupColor(code) } : undefined} />
+  )
+  return (
+    <span className={`pglyph pg-${size}`} aria-hidden="true" style={cols}>
+      {groups.map((g) => cell(g.code, majority.includes(g.code)))}
+      <span className="pg-line" style={{ gridColumn: `1 / span ${groups.length}` }} />
+      {groups.map((g) => cell(g.code, !majority.includes(g.code)))}
+      {labels &&
+        groups.map((g) => (
+          <span key={`l-${g.code}`} className="pg-label">
+            {pick(g.abbr, lang)}
+          </span>
+        ))}
+    </span>
+  )
+}

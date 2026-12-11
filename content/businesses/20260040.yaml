@@ -1,0 +1,160 @@
+# KI-Texte zu Geschäft 26.040, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260040
+number: '26.040'
+title:
+  de: Immobilienbotschaft zivil 2026
+  fr: Message sur les immeubles civils 2026
+  it: Messaggio sugli immobili civili 2026
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt 773,8 Millionen Franken für Bauten des Bundes, am meisten für die Nationalbibliothek.
+      facts: [f2, f4]
+    summary:
+    - text: Der Bundesrat beantragt mit der Immobilienbotschaft 2026 neun Verpflichtungskredite von insgesamt 773,8 Millionen Franken.
+      facts: [f1, f2]
+    - text: Das grösste Projekt ist die Sanierung und Erweiterung der Nationalbibliothek in Bern für 211,7 Millionen Franken.
+      facts: [f4]
+    - text: Weitere Kredite betreffen unter anderem die Gesamtsanierung der Schweizer Botschaft in London (96 Millionen Franken) und ein Besuchszentrum des Parlaments am Bundesplatz (44,2 Millionen Franken).
+      facts: [f5, f6, f9]
+    - text: Laut Bundesrat berücksichtigt der Antrag die angespannte finanzielle Situation des Bundes.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bund will Gebäude bauen und sanieren.
+      facts: [f7]
+    - text: Dafür beantragt der Bundesrat 773,8 Millionen Franken.
+      facts: [f2]
+    - text: Am meisten Geld geht an die Nationalbibliothek in Bern.
+      facts: [f4]
+    - text: Auch die Schweizer Botschaft in London soll saniert werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande 773,8 millions de francs pour des immeubles, surtout la Bibliothèque nationale.
+      facts: [f2, f4]
+    summary:
+    - text: Avec le message 2026 sur l'immobilier, le Conseil fédéral demande neuf crédits d'engagement pour un total de 773,8 millions de francs.
+      facts: [f1, f2]
+    - text: Le plus grand projet est l'assainissement et l'agrandissement de la Bibliothèque nationale à Berne pour 211,7 millions de francs.
+      facts: [f4]
+    - text: D'autres crédits concernent notamment l'assainissement complet de l'ambassade de Suisse à Londres (96 millions de francs) et un centre d'accueil du Parlement sur la place Fédérale (44,2 millions de francs).
+      facts: [f5, f6, f9]
+    - text: Selon le Conseil fédéral, la demande tient compte de la situation financière tendue de la Confédération.
+      facts: [f3]
+    summaryEasy:
+    - text: La Confédération veut construire et rénover des bâtiments.
+      facts: [f7]
+    - text: Le Conseil fédéral demande pour cela 773,8 millions de francs.
+      facts: [f2]
+    - text: La plus grande somme va à la Bibliothèque nationale à Berne.
+      facts: [f4]
+    - text: L'ambassade de Suisse à Londres doit aussi être rénovée.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede 773,8 milioni di franchi per immobili, soprattutto la Biblioteca nazionale.
+      facts: [f2, f4]
+    summary:
+    - text: Con il messaggio sugli immobili civili 2026 il Consiglio federale chiede nove crediti d'impegno per un totale di 773,8 milioni di franchi.
+      facts: [f1, f2]
+    - text: Il progetto più grande è il risanamento e l'ampliamento della Biblioteca nazionale a Berna per 211,7 milioni di franchi.
+      facts: [f4]
+    - text: Altri crediti riguardano tra l'altro il risanamento completo dell'ambasciata svizzera a Londra (96 milioni di franchi) e un centro visitatori del Parlamento in Piazza federale (44,2 milioni di franchi).
+      facts: [f5, f6, f9]
+    - text: Secondo il Consiglio federale la richiesta tiene conto della situazione finanziaria tesa della Confederazione.
+      facts: [f3]
+    summaryEasy:
+    - text: La Confederazione vuole costruire e risanare edifici.
+      facts: [f7]
+    - text: Il Consiglio federale chiede per questo 773,8 milioni di franchi.
+      facts: [f2]
+    - text: La somma più grande va alla Biblioteca nazionale a Berna.
+      facts: [f4]
+    - text: Anche l'ambasciata svizzera a Londra deve essere risanata.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Immobilienbotschaft 2026 am 13. Mai 2026 verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 13. Mai 2026 die Immobilienbotschaft 2026 verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt neun Verpflichtungskredite von insgesamt 773,8 Millionen Franken.
+  quote: Darin beantragt er dem Parlament neun Verpflichtungskredite in der Höhe von insgesamt 773,8 Millionen Franken.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat berücksichtigt der Antrag die angespannte finanzielle Situation des Bundes.
+  quote: Mit diesem Antrag setzt der Bundesrat klare Prioritäten und berücksichtigt die angespannte finanzielle Situation des Bundes.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das grösste Projekt ist die Sanierung und Erweiterung der Nationalbibliothek in Bern für 211,7 Millionen Franken.
+  quote: Mit 211,7 Millionen Franken ist die Sanierung und Erweiterung der Nationalbibliothek in Bern, Sitz des Bundesamtes für Kultur, das grösste Bauprojekt in der Immobilienbotschaft 2026.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Schweizer Botschaft in London soll gesamthaft saniert werden.
+  quote: Gesamtsanierung der Schweizer Botschaft in London
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Kredit für die Gesamtsanierung des Botschaftsgebäudes beträgt 96 Millionen Franken.
+  quote: Das 1971 erstellte Botschaftsgebäude soll nach über 50 Jahren Betrieb umfassend saniert werden. Der Verpflichtungskredit für die Gesamtsanierung beträgt 96 Millionen Franken.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Weitere Kredite betreffen Gebäude in Bern, einen Neubau in Magglingen und ein Magazin für das Bundesarchiv in Zollikofen.
+  quote: den Umbau und die Sanierung des Verwaltungsgebäudes Bundesgasse 32 in Bern (24,6 Millionen Franken), die Sanierung des Verwaltungs- und Bildungsgebäudes Monbijoustrasse 40 in Bern (66 Millionen Franken), den Neubau des Unterkunfts- und Ausbildungsgebäudes in Magglingen (30,9 Millionen Franken) sowie den Neubau des Magazins für das Bundesarchiv in Zollikofen (73,6 Millionen Franken)
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Ein weiterer Kredit von 170 Millionen Franken ist für kleinere Vorhaben, Liegenschaftskäufe und Projektierungen vorgesehen.
+  quote: Für nicht einzeln spezifizierte Vorhaben unter einem Betrag von 10 Millionen Franken, für nicht planbare oder dringliche Liegenschaftskäufe sowie für die Projektierung von zukünftigen Immobilienbotschaftsprojekten wird ein weiterer Verpflichtungskredit in Höhe von 170 Millionen Franken beantragt.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Für ein Besuchs- und Informationszentrum des Parlaments am Bundesplatz sind 44,2 Millionen Franken eingeplant.
+  quote: 44,2 Millionen Franken sind für ein Besuchs- und Informationszentrum des Parlaments am Bundesplatz in Bern eingeplant.
+- id: f10
+  field: initialSituation
+  lang: de
+  statement: Für einen Stützpunkt des Zolls in Basel sind 56,8 Millionen Franken für eine Miete vorgesehen.
+  quote: 56,8 Millionen Franken sind für den Stützpunkt regionale Führung Zoll Nord, Lokalebene Basel Nord und Mitte im Stücki Park in Basel vorgesehen.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:50+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f6627af9aadf851f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260040
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

@@ -1,0 +1,83 @@
+# Themenfelder des Kompromiss-Monitors.
+#
+# Fasst die 28 amtlichen Sachbereiche der Parlamentsdienste (Stammdaten-Kategorie 123,
+# indexing.topics jedes Geschäfts) zu 12 Themenfeldern zusammen. Die Zuordnung ist eine
+# feste Tabelle ohne Sprachmodell, weil ein Themenfilter bestimmt, welche Abstimmungen in
+# eine Kennzahl eingehen. Ein Geschäft gehört zu jedem Themenfeld seiner Sachbereiche.
+#
+# Jeder Sachbereich steht in genau einem Themenfeld (geprüft in tests/test_texts_topics.py).
+# Jede Änderung der Zuordnung erhöht die Version; die Version steht auf der Website.
+# IDs sind englisch und stabil, sie stehen in URLs. Bezeichnungen de, fr, it. Kein
+# Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
+#
+# Status: Entwurf aus dem Konzept vom 6.12.2026, zum Bau freigegeben, später
+# durch den Beirat zu bestätigen. Strafrecht bleibt bei «society», Raumplanung und
+# Wohnungswesen bei «environment» (Entscheid 7.12.2026).
+
+version: "0.2.0"
+
+fields:
+  social:
+    label: {de: "Sozialstaat und Familie", fr: "État social et famille", it: "Stato sociale e famiglia"}
+    official:
+      - "1231018"   # Soziale Fragen
+      - "1231019"   # Sozialer Schutz
+  health:
+    label: {de: "Gesundheit", fr: "Santé", it: "Sanità"}
+    official:
+      - "1231006"   # Gesundheit
+  education:
+    label: {de: "Bildung und Forschung", fr: "Formation et recherche", it: "Formazione e ricerca"}
+    official:
+      - "1231001"   # Bildung
+      - "1231026"   # Wissenschaft / Forschung
+  migration:
+    label: {de: "Migration", fr: "Migration", it: "Migrazione"}
+    official:
+      - "1231012"   # Migration
+  society:
+    label: {de: "Gesellschaft, Recht und Kultur", fr: "Société, droit et culture", it: "Società, diritto e cultura"}
+    official:
+      - "1231005"   # Gerichtswesen
+      - "1231009"   # Kultur
+      - "1231015"   # Recht Allgemein
+      - "1231016"   # Rechte und Freiheiten
+      - "1231022"   # Strafrecht (offen, siehe oben)
+      - "1231027"   # Zivilrecht
+  finance:
+    label: {de: "Finanzen und Steuern", fr: "Finances et impôts", it: "Finanze e imposte"}
+    official:
+      - "1231004"   # Finanzwesen
+      - "1231021"   # Steuer
+  economy:
+    label: {de: "Wirtschaft und Arbeit", fr: "Économie et travail", it: "Economia e lavoro"}
+    official:
+      - "1231000"   # Beschäftigung und Arbeit
+      - "1231025"   # Wirtschaft
+  energy-transport:
+    label: {de: "Energie und Verkehr", fr: "Énergie et transports", it: "Energia e trasporti"}
+    official:
+      - "1231002"   # Energie
+      - "1231024"   # Verkehr
+  environment:
+    label: {de: "Umwelt, Raum und Landwirtschaft", fr: "Environnement, territoire et agriculture", it: "Ambiente, territorio e agricoltura"}
+    official:
+      - "1231010"   # Landwirtschaft
+      - "1231014"   # Raumplanung und Wohnungswesen (offen, siehe oben)
+      - "1231023"   # Umwelt
+  democracy:
+    label: {de: "Staat, Demokratie und Medien", fr: "État, démocratie et médias", it: "Stato, democrazia e media"}
+    official:
+      - "1231011"   # Medien / Kommunikation
+      - "1231013"   # Parlament
+      - "1231020"   # Staatspolitik
+  security:
+    label: {de: "Sicherheit und Armee", fr: "Sécurité et armée", it: "Sicurezza ed esercito"}
+    official:
+      - "1231017"   # Sicherheitspolitik
+  foreign:
+    label: {de: "Aussenbeziehungen und Europa", fr: "Relations extérieures et Europe", it: "Relazioni esterne ed Europa"}
+    official:
+      - "1231003"   # Europapolitik
+      - "1231007"   # Internationale Politik
+      - "1231008"   # Internationales Recht

@@ -1,0 +1,42 @@
+[project]
+name = "kompromiss-monitor"
+version = "0.1.0"
+description = "Lagerübergreifende Mehrheiten im Schweizer Parlament, regelbasiert und reproduzierbar ausgewertet"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.17.0",
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "nh3>=0.3.8",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipeline"]
+
+[project.scripts]
+monitor = "pipeline.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

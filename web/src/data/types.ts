@@ -1,0 +1,476 @@
+// Datenvertrag Pipeline -> Frontend.
+// Die Pipeline (pipeline/export/session.py) schreibt diese Struktur nach
+// public/data/sessions/<id>.json. Das Frontend rechnet nichts nach.
+// Grundlage: UX-Konzept (Datenvertrag vom 6.12.2026), ergänzt um abstain, undetermined,
+// centerGroup, centerBootstrap, alternativeDefinitions und sensitivity.
+
+// Sprachen der Parlamentsdienste (ws.parl.ch). Kein Rätoromanisch (Entscheid 7.12.2026).
+export type Lang = 'de' | 'fr' | 'it'
+
+export interface LocalizedText {
+  de: string
+  fr: string
+  it: string
+}
+
+// Sprachneutrale Codes aus ws.parl.ch. Fraktionslose erscheinen nie in
+// Fraktionsauswertungen, nur im Gesamtresultat.
+export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL'
+
+export type CoalitionType = 'cross_camp' | 'one_camp' | 'undetermined'
+// regelbasiert aus subject; entry = Eintreten oder Rückweisung (Grundsatzentscheide)
+export type VoteType = 'final' | 'overall' | 'entry' | 'detail' | 'procedural'
+// abstain: Die Fraktion hat sich mehrheitlich enthalten und steht auf keiner Seite.
+export type Position = 'yes' | 'no' | 'abstain' | 'split'
+export type Status = 'provisional' | 'final'
+// session: eine Session; legislature: alle Sessionen einer Legislatur;
+// topic: ein amtlicher Sachbereich innerhalb einer Legislatur
+export type ReportKind = 'session' | 'legislature' | 'topic'
+
+export interface SessionIndex {
+  sessions: SessionRef[]
+}
+
+export interface SessionRef {
+  id: string // Rat plus Session-ID der Parlamentsdienste, z. B. 'nr-5216'; Teil der URL
+  council: 'NR' | 'SR'
+  title: LocalizedText
+  start: string // ISO-Datum
+  end: string
+  status: Status
+}
+
+export interface SourceInfo {
+  name: string // «Parlamentsdienste der Bundesversammlung, Bern»
+  downloadedAt: string // ISO-Zeitpunkt des letzten Abrufs dieser Session, muss sichtbar sein
+  rulesVersion: string
+  rules: Record<string, unknown> // Werte, mit denen gerechnet wurde
+  codeVersion: string | null // Git-Commit der Pipeline
+  snapshot: string // ID des Rohdaten-Snapshots, z. B. '20261219T060000Z'
+  snapshotUrl: string | null // öffentlicher Link auf Rohdaten und Export, null solange privat
+  // nur Legislatur und Sachbereich: Snapshot pro Session, Schlüssel = Session-ID
+  snapshots?: Record<string, string>
+}
+
+export interface Group {
+  code: GroupCode
+  abbr: LocalizedText
+  name: LocalizedText
+  seats: number
+  axisPosition: number // ausgerichtet: positive_group (V) liegt positiv = rechts
+  axisOrder: number // 0 = links
+  side: 'left' | 'center' | 'right' // center = Median-Fraktion, bildet allein keine Seite
+}
+
+// narrow: Fraktionen aus left und right mit knapper Position (fehlt, wenn keine)
+export interface CrossCampBecause {
+  left: GroupCode[]
+  right: GroupCode[]
+  narrow?: GroupCode[]
+}
+
+export interface CrossCampShare {
+  count: number
+  share: number | null
+}
+
+export interface SessionReport {
+  id: string
+  kind: 'session'
+  // ID des Ausschnitts, dessen Achse, Zentrum und Fraktionen gelten. Bei Sessionen, die mit
+  // ihrer Legislatur gerechnet wurden, die Legislatur (z. B. 'nr-leg52'), sonst die eigene ID.
+  axisBasis: string
+  // Sessionen, aus denen Achse und Zentrum geschätzt wurden. Solange eine Legislatur läuft,
+  // kommt jede neue Session dazu, und frühere Einordnungen können sich ändern.
+  axisSessions: string[]
+  council: 'NR' | 'SR'
+  title: LocalizedText
+  legislature: number
+  sessionType: string | null // Schlüssel der Schnittstelle (ordentliche Session, Sondersession)
+  start: string
+  end: string
+  status: Status
+  lastSittingDay?: string // nur bei provisional
+  sittingDays: string[]
+  source: SourceInfo
+  groups: Group[]
+  // Feste Anzeigefolge der Fraktionen (rules.yaml display.group_order, Entscheid),
+  // in beiden Räten gleich; kann Codes ohne Fraktion in diesem Ausschnitt enthalten.
+  // Fehlt in Exporten vor Regeln 0.10.0. Achse und Seiten stehen weiter in groups.
+  displayOrder?: GroupCode[]
+  // Zeitplan des automatischen Abrufs (config/schedule.yaml, Entscheide 7.12.2026), für
+  // die Anzeige der nächsten Aktualisierung. Uhrzeiten «HH:MM» in timezone. Während einer
+  // Session und am Tag nach ihrem Ende zu duringSession, sonst wöchentlich (isoWeekday
+  // 1 = Montag). Neue Daten erscheinen nur mit bestandenem Prüfbericht; ein Lauf ohne neue
+  // Daten ändert den Export nicht (source.downloadedAt bleibt). Fehlt in älteren Exporten.
+  updates?: {
+    timezone: string
+    duringSession: string[]
+    afterSessionEnd: boolean
+    outsideSession: { isoWeekday: number; time: string }
+    onlyWithPassedChecks: boolean
+    scheduleVersion: string
+  }
+  // Fraktionen unter der Mindestgrösse (rules.yaml, group_position.min_members), z. B. GLP
+  // im Ständerat: nicht ausgewertet, ohne Stimmenzahlen, nur zum Ausweisen
+  excludedGroups: { code: GroupCode; members: number; abbr?: LocalizedText }[]
+  axis: {
+    center: number
+    centerGroup: GroupCode
+    explainedVariance: number
+    centerBootstrap: Partial<Record<GroupCode, number>> // Anteil der Stichproben als Zentrum
+  }
+  totals: {
+    votes: number
+    counted: number
+    filtered: number
+  }
+  // Entscheid: unter minVotes gezählten Abstimmungen keine Anteile (share = null,
+  // auch in agreementMatrix), nur Anzahlen. belowMinimum sagt, ob das für die ganze
+  // Bilanz zutrifft. Einträge in byVoteType und sensitivity mit weniger als minVotes
+  // Abstimmungen haben share = null, auch wenn die Bilanz darüber liegt.
+  minVotes: number
+  belowMinimum: boolean
+  // Ungewichtet (Entscheid): share = count / totals.counted
+  coalitionTypes: { type: Exclude<CoalitionType, 'undetermined'>; count: number; share: number | null }[]
+  // Kernzahl unter alternativen Definitionen, für die Methodenseite
+  // Schlüssel: center_both_sides, center_counts_left, center_counts_right, broad_<Anteil>
+  alternativeDefinitions: Record<string, CrossCampShare>
+  broadCenterBlocks: Record<string, GroupCode[]> // breites Zentrum je Anteil der Spannweite
+  orderStability: Record<string, number> // «GL<M-E»: Anteil der Bootstrap-Stichproben
+  byVoteType: Partial<Record<VoteType, { votes: number; cross: number; share: number | null }>>
+  // Kernzahl mit jedem Geschäft gleich gewichtet. Entscheid (DI-B2): share = null unter
+  // minBusinesses Geschäften mit gezählten Abstimmungen (und unter minVotes), nur Anzahl.
+  // votesWithoutBusiness: umstrittene Abstimmungen ohne Geschäft, nicht eingerechnet
+  perBusinessEqual: {
+    businesses: number
+    share: number | null
+    votesWithoutBusiness: number
+  } | null
+  minBusinesses: number
+  // Kernzahl bei anderen Filterschwellen (Anteil der kleineren Seite an Ja + Nein)
+  sensitivity: Record<string, { votes: number; main?: CrossCampShare }>
+  // Kernzahl bei anderen Schwellen für eine Fraktionsposition (min_share_for_side),
+  // gleiche Achse und gleiches Zentrum. Schlüssel z. B. '0.50', '0.60', '0.67'
+  sideShareSensitivity: Record<string, { votes: number; main: CrossCampShare }>
+  coalitions: {
+    majority: GroupCode[]
+    minority: GroupCode[]
+    split: GroupCode[] // gespalten oder enthalten
+    type: CoalitionType
+    count: number
+    share: number | null
+    voteIds: string[]
+  }[]
+  agreementMatrix: { a: GroupCode; b: GroupCode; share: number | null; n: number }[]
+  cohesion: { group: GroupCode; median: number | null; values: (number | null)[] }[]
+  majorityShare: { group: GroupCode; count: number; share: number | null; of: number }[]
+  // Sitze laut Gesetz (NR 200, SR 46) und Mehrheit aller Mitglieder (NR 101, SR 24), die
+  // Schwelle des qualifizierten Mehrs. Tatsächlich Stimmende pro Abstimmung in result.
+  councilSeats: { total: number; absoluteMajority: number }
+  // Geschlossenheit pro Fraktion in drei Klassen über die gezählten Abstimmungen (Anzahlen,
+  // auch unter minVotes). unanimous: alle Anwesenden gleich; deviations: Position steht,
+  // einzelne anders (Enthaltung bei Position Ja/Nein zählt als Abweichung); split: keine
+  // Position; notPresent: niemand anwesend. Summe = of = totals.counted
+  unity: {
+    group: GroupCode
+    unanimous: number
+    deviations: number
+    split: number
+    notPresent: number
+    of: number
+  }[]
+  // Beispielabstimmung nach Regel (rules.yaml example_vote): jüngste Gesamt- oder
+  // Schlussabstimmung mit der häufigsten Mehrheit. fallback: kein solcher Typ, jüngste
+  // Abstimmung jedes Typs. null: keine Abstimmung mit klarer Mehrheit.
+  exampleVote: {
+    voteId: string
+    sessionId: string
+    // Konstellation wie in coalitions (Mehrheit, Minderheit, ohne Seite)
+    majority: GroupCode[]
+    minority: GroupCode[]
+    split: GroupCode[]
+    count: number // Abstimmungen mit dieser Konstellation, gleich wie in coalitions
+    fallback: boolean
+    // andere Konstellationen, die gleich oft vorkamen (leer, wenn keine), jüngste zuerst.
+    // Die Regel wählt bei Gleichstand die Konstellation mit der jüngsten Abstimmung.
+    tiedWith: { majority: GroupCode[]; minority: GroupCode[]; split: GroupCode[] }[]
+  } | null
+  // Jede Kombination ab zwei Fraktionen (in Achsenreihenfolge): Sitze zusammen und Anzahl
+  // gezählter Abstimmungen, in denen alle bei der Mehrheit standen (inMajority true)
+  groupCombinations: { groups: GroupCode[]; seats: number; together: number }[]
+  votes: VoteSummary[]
+  // Amtliche Angaben pro Geschäft, Schlüssel = businessId als Zeichenkette
+  businesses: Record<string, Business>
+  topics: Record<string, LocalizedText> // amtliche Sachbereiche, Schlüssel = officialTopics
+  // Themenfelder (config/topics.yaml) in fester Reihenfolge, mit Version der Zuordnung.
+  // Fehlt in Exporten vor dieser Version.
+  topicFields?: TopicFieldInfo
+  // Anzahlen pro Themenfeld in der festen Reihenfolge von topics.yaml (keine Rangfolge im
+  // Export, sortieren ist Sache der Darstellung). Nur Anzahlen. Ein Geschäft zählt in jedem
+  // seiner Felder. Fehlt in älteren Exporten.
+  topicFieldStats?: TopicFieldStat[]
+  // Vision (Regeln ab 0.11.0, pipeline/export/patterns.py). Fehlen in älteren Exporten.
+  patterns?: Patterns
+  crossCampScale?: Scale | null // Massstab zum Anteil lagerübergreifend
+  headline?: Headline | null // null: keine gezählte Abstimmung in einem Muster
+  topBusiness?: { businessId: number; counted: number; tiedWith: number[] } | null
+}
+
+// Muster = Fraktionen in der Mehrheit einer gezählten Abstimmung (die übrigen waren
+// dagegen, gespalten oder abwesend: «nicht in der Mehrheit», nie «dagegen»).
+export interface Patterns {
+  basis: string // Export, aus dem die Muster stammen (= axisBasis, beim Einzellauf die Session)
+  items: PatternItem[] // höchstens rules patterns.count, in Rangfolge der Basis
+  // übrige gezählte Abstimmungen; maxCount = häufigste übrige Zusammensetzung (ist sie
+  // mindestens so häufig wie das erste Muster, nicht «am häufigsten» schreiben)
+  other: { count: number; combinations: number; maxCount: number }
+  coverage: { count: number; share: number | null; scale: Scale | null } // alle Muster zusammen
+  // Kontrolle «jedes Geschäft gleich»: Anteile null unter minBusinesses Geschäften
+  perBusinessEqual: {
+    businesses: number
+    votesWithoutBusiness: number
+    patterns: (number | null)[] // gleiche Reihenfolge wie items
+    coverage: number | null
+  }
+}
+
+export interface PatternItem {
+  index: number
+  majority: GroupCode[] // feste Fraktionsfolge
+  others: GroupCode[] // alle übrigen Fraktionen, feste Folge
+  type: 'cross_camp' | 'one_camp' | null
+  count: number
+  share: number | null // null unter minVotes
+  scale: Scale | null
+}
+
+// Massstab: Band abgeschlossener Sessionen (rules scale). In Sessionen ohne die eigene,
+// im Legislaturexport die Spannweite aller abgeschlossenen Sessionen (position null).
+// Alle Werte auf scale.digits gerundet, genau wie angezeigt; position darauf gerechnet.
+export interface Scale {
+  value: number
+  min: number
+  max: number
+  median: number
+  sessions: string[] // nach Beginn
+  basis: 'legislature' | 'previous_legislature'
+  position: 'within' | 'above' | 'below' | null
+}
+
+export interface Headline {
+  first: number // index in patterns.items
+  second: number | null
+  close: boolean | null // zweites «knapp dahinter»; null unter minVotes oder ohne zweites
+  tie: boolean // erstes und zweites gleich viele Abstimmungen (auch unter minVotes)
+  tiedWith?: number[] // alle weiteren Muster (index) gleichauf mit dem ersten, nach Rang
+}
+
+export interface PatternSessionPoint {
+  sessionId: string
+  status: Status
+  counted: number
+  belowMinimum: boolean
+  crossCamp: { count: number; share: number | null }
+  patterns: { count: number; share: number | null }[]
+  coverage: { count: number; share: number | null }
+}
+
+export interface TopicFieldStat {
+  id: string
+  businesses: number // Geschäfte mit mindestens einer Abstimmung im Bericht
+  counted: number // gezählte (nicht gefilterte) Abstimmungen zu diesen Geschäften
+  byBusiness: { businessId: number; counted: number }[] // nach businessId aufsteigend
+}
+
+export interface TopicFieldInfo {
+  version: string
+  fields: { id: string; label: LocalizedText }[]
+}
+
+// Legislatur ('nr-leg52') oder Sachbereich in einer Legislatur ('nr-leg52-t<Schlüssel>').
+// Gleiche Kennzahlen wie die Session, aber Abstimmungen nur kompakt (Details in der
+// Bilanz der Session), Geschlossenheit ohne Einzelwerte, ohne amtliche Zusammenfassungen.
+export interface AggregateReport
+  extends Omit<SessionReport, 'kind' | 'votes' | 'cohesion' | 'sittingDays' | 'lastSittingDay'> {
+  kind: 'legislature' | 'topic'
+  topicId?: string // nur topic: Schlüssel in topics
+  sessions?: string[] // nur legislature: Session-IDs, z. B. 'nr-5216'
+  perSession?: PatternSessionPoint[] // nur legislature: Verlauf, nach Beginn
+  cohesion: { group: GroupCode; median: number | null }[]
+  votes: CompactVote[]
+}
+
+export type Report = SessionReport | AggregateReport
+
+// Kopfdatei <id>.head.json: derselbe Bericht ohne Abstimmungen und Geschäfte (Export, von checks/ geprüft).
+// Reicht für Startseite, Legislatur, Fraktion und den Fuss der Begleitseiten.
+export type SessionHead = Omit<SessionReport, 'votes' | 'businesses'>
+export type AggregateHead = Omit<AggregateReport, 'votes' | 'businesses'>
+export type ReportHead = SessionHead | AggregateHead
+
+export interface CompactVote {
+  id: string
+  sessionId: string // Bilanz der Session mit allen Angaben zur Abstimmung
+  businessId: number | null
+  start: string
+  voteType: VoteType
+  coalitionType: CoalitionType
+  filtered: boolean
+  filterReason?: 'near_unanimous' | 'tie'
+  crossCampBecause?: CrossCampBecause
+  outcome: 'accepted' | 'rejected' | 'undetermined'
+  majority: GroupCode[] // Fraktionen auf der Siegerseite
+  pattern?: number | null // index in patterns.items; null: nicht gezählt oder übrige
+}
+
+export interface Business {
+  id: number
+  number: string // '26.068'
+  title: LocalizedText
+  type: { code: string; label: LocalizedText }
+  officialTopics: string[] // Schlüssel der Sachbereiche, Namen in SessionReport.topics
+  // Themenfelder aus config/topics.yaml (IDs, Reihenfolge wie topicFields.fields), für Filter
+  // und Icons (Etappe 1, 7.12.2026). Leer, wenn kein Sachbereich zugeordnet ist.
+  // Fehlt in Exporten vor dieser Version.
+  topicFields?: string[]
+  authority?: LocalizedText // federführendes Departement
+  // Alle federführenden Kommissionen, wenn vorhanden die des eigenen Rats, nach organ_id.
+  // Meist eine pro Entwurf; Pakete und Berichte über Vorstösse haben mehrere. Fehlt ohne
+  // federführende Kommission. Exporte vor PR 63 hatten nur committee (eine), hier nicht mehr.
+  committees?: LocalizedText[]
+  // Ratsmitglied: nie mit Namen. group fehlt bei Fraktionslosen und kleinen Fraktionen.
+  author?: {
+    kind: 'federal_council' | 'committee' | 'canton' | 'member' | 'other'
+    label?: LocalizedText
+    council?: 'nr' | 'sr'
+    group?: GroupCode
+  }
+  status?: LocalizedText
+  // Amtlich, unverändert, HTML der Schnittstelle: vor dem Anzeigen bereinigen (sanitize)
+  officialSummaryHtml?: LocalizedText
+  urls: { curiaVista: string; message?: string }
+  // KI-Texte aus content/businesses/ (docs/texte.md). Fehlt, wenn es keinen Text gibt oder er
+  // nicht exportiert wird (Prüfung fail, verworfen, Quelle geändert). Immer kennzeichnen.
+  texts?: BusinessTexts
+}
+
+export type TextLang = Lang
+
+// Amtliches Zitat, auf das sich ein Satz stützt (Feld und Sprache der Quelle)
+export interface AiFact {
+  id: string
+  field: string // z. B. 'initialSituation', 'submittedText'
+  lang: TextLang
+  quote: string
+}
+
+// Ein Satz; das Frontend verbindet die Sätze einer Textart mit Leerzeichen.
+// facts ist in Legislatur- und Sachbereichsberichten leer (Belege in der Session-Bilanz).
+export interface AiSentence {
+  text: string
+  facts: AiFact[]
+}
+
+export interface BusinessTexts {
+  teaser: Record<TextLang, AiSentence[]>
+  summary: Record<TextLang, AiSentence[]>
+  summaryEasy: Record<TextLang, AiSentence[]> // einfache Sprache
+  review: { status: 'unreviewed' | 'reviewed'; date: string | null; languages: TextLang[] }
+  checks: {
+    status: 'ok' | 'warn' // fail wird nie exportiert
+    aiCheck: boolean // false = ohne zweite KI-Prüfung (MVP, Entscheid)
+    warnings: string[] // Prüfungen mit Warnung, z. B. 'ai_check_missing'
+  }
+  generated: {
+    date: string
+    model: string // Kennung, z. B. 'claude-opus-5-5'
+    label: string // lesbarer Name aus config/texts.yaml, sonst die Kennung
+    family: string
+    configVersion: string // config/texts.yaml
+    promptVersion: string
+  }
+  source: { snapshot: string; downloadedAt: string; fields: string[]; url: string }
+}
+
+// Index pro Rat (public/data/sessions/index-<rat>.json) für den Auswahlbereich
+export interface ScopeIndex {
+  council: 'nr' | 'sr'
+  legislatures: {
+    number: number
+    from: string
+    to: string
+    // nur wenn eine Auswertung der Legislatur vorliegt
+    id?: string // z. B. 'nr-leg52'
+    status?: Status
+    counted?: number
+    // Muster und Verlauf aus dem Legislaturexport, ohne Band (Startseite, Vision PR 3).
+    // Fehlen in Exporten vor Regeln 0.11.0.
+    patterns?: {
+      items: Omit<PatternItem, 'scale'>[]
+      coverage: { count: number; share: number | null }
+      other: { count: number; combinations: number; maxCount: number }
+    }
+    headline?: Headline | null
+    perSession?: PatternSessionPoint[]
+    sessions: (SessionRef & {
+      legislature: number
+      sessionType: string | null
+      counted: number
+      axisBasis: string
+    })[]
+  }[]
+  // counts: gezählte Abstimmungen pro Ausschnitt, Schlüssel = ID, z. B. 'nr-5216'
+  topics: { id: string; label: LocalizedText; counts: Record<string, number> }[]
+  minVotes: number // Mindestzahl gezählter Abstimmungen für die Kernzahl (rules.yaml)
+  minGroupSize: number
+}
+
+export interface VoteSummary {
+  id: string
+  businessId: number | null // Schlüssel in SessionReport.businesses
+  business: {
+    number: string
+    title: LocalizedText
+    type: LocalizedText
+    url: string | null
+  }
+  subject: LocalizedText | null // null: Die Schnittstelle liefert keinen Gegenstand
+  // Entwurf (Vorlage) des Geschäfts, z. B. bei mehreren Gesamtabstimmungen zum selben
+  // Geschäft. Fehlt, wenn die Schnittstelle keinen liefert. title fehlt bei manchen
+  // Entwürfen (null), dann nur die Nummer zeigen.
+  draft?: { number: string | null; title: LocalizedText | null }
+  meaningYes?: LocalizedText
+  meaningNo?: LocalizedText
+  start: string
+  sittingDay: number // 1-basiert, Index in sittingDays
+  voteType: VoteType
+  result: {
+    yes: number
+    no: number
+    abstain: number
+    absent: number // keine Stimme: nicht teilgenommen, entschuldigt, anwesend ohne Stimme
+    president: number // Präsidium, stimmt in der Regel nicht
+    outcome: 'accepted' | 'rejected' | 'undetermined'
+    qualifiedMajority: boolean
+    required?: number
+  }
+  groups: {
+    group: GroupCode
+    yes: number
+    no: number
+    abstain: number
+    absent: number
+    position: Position
+    agreementIndex: number | null
+    inMajority: boolean | null // null bei split, abstain oder offenem Ergebnis
+    // Entscheid: knappe Position, die stärkste Option liegt unter narrow_below (0.60)
+    // der Anwesenden. Nur Kennzeichnung, ändert keine Zahl. Fehlt, wenn nicht knapp.
+    narrow?: true
+  }[]
+  coalitionType: CoalitionType
+  crossCampBecause?: CrossCampBecause
+  filtered: boolean
+  filterReason?: 'near_unanimous' | 'tie'
+  pattern?: number | null // index in patterns.items; null: nicht gezählt oder übrige
+}

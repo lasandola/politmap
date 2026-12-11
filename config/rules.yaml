@@ -1,0 +1,149 @@
+# Regeln des Kompromiss-Monitors.
+# Diese Datei ist der einzige Ort für Schwellen, Gewichte und Zuordnungen. Jede Änderung
+# erhöht die Version, und die Version erscheint auf der Website neben jeder Auswertung.
+# Werte mit «offen» sind noch nicht von der Projektleitung bzw. dem Beirat festgelegt.
+
+version: "0.11.0"
+
+outcome:
+  # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
+  # Einfaches Mehr: mehr Ja als Nein. Qualifiziertes Mehr (Ausgabenbremse, Dringlichkeit):
+  # mindestens die Mehrheit aller Mitglieder des jeweiligen Rats.
+  qualified_majority_yes:
+    NR: 101
+    SR: 24
+  # Erkennung nur über den Gegenstand der Abstimmung (reguläre Ausdrücke, Gross-/Klein-
+  # schreibung egal). Treffer werden im Log und im Export ausgewiesen.
+  # Muster in de, fr und it: Der deutsche Gegenstand kommt auch auf Französisch oder
+  # Italienisch vor (z. B. «Vote sur l'ensemble» im Feld der deutschen Antwort).
+  qualified_patterns:
+    - "ausgabenbremse"
+    - "dringlichkeitsklausel"
+    - "dringlicherkl[äa]rung"
+    - "frein aux d[ée]penses"
+    - "clause d['’]urgence"
+    - "freno alle spese"
+    - "clausola d['’]urgenza"
+  # Bei Gleichstand ohne Stichentscheid in den Daten bleibt das Ergebnis offen und die
+  # Abstimmung fällt aus der Auswertung (protokolliert).
+
+filter:
+  # Fast einstimmige Abstimmungen fallen weg: Anteil der kleineren Seite an Ja + Nein.
+  # Enthaltungen zählen nicht zum Nenner.
+  min_minority_share: 0.10        # offen
+  # Zusätzlich gerechnete Werte für den Methodenteil (Spannweite der Kernzahl).
+  sensitivity_shares: [0.05, 0.10, 0.20]
+  # Entscheid 6.12.2026: Unter dieser Zahl gezählter Abstimmungen erscheint keine
+  # Kernzahl (kein Anteil lagerübergreifend), nur die Koalitionen mit Anzahl.
+  # Gilt für jeden Ausschnitt: Session, Legislatur, Thema.
+  min_counted_votes: 30
+  # Entscheid 6.12.2026 (Karte, DI-B2): «Ja, unter 30 Geschäften nur Anzahl».
+  # Kernzahl mit jedem Geschäft gleich gewichtet (perBusinessEqual): Anteil nur ab so vielen
+  # Geschäften mit gezählten Abstimmungen, sonst nur die Anzahl. Gilt für jeden Ausschnitt.
+  min_businesses: 30
+
+group_position:
+  # Position einer Fraktion = Option mit den meisten Stimmen (Ja, Nein, Enthaltung),
+  # Nenner = anwesende Mitglieder inklusive Enthaltungen. Erreicht die stärkste Option
+  # diesen Anteil nicht, gilt die Fraktion als gespalten und steht auf keiner Seite.
+  min_share_for_side: 0.50        # Entscheid 6.12.2026
+  # Knappe Position: Die stärkste Option erreicht die Schwelle oben, aber weniger als
+  # diesen Anteil (Nenner wie oben). Nur Kennzeichnung im Export, ändert keine Zahl.
+  # Entscheid 6.12.2026: «ab 50 % zählen, unter 60 % ‹knapp› kennzeichnen».
+  narrow_below: 0.60              # Entscheid 6.12.2026
+  # Kernzahl zusätzlich mit diesen Werten für min_share_for_side gerechnet, bei gleicher
+  # Achse und gleichem Zentrum (Spannweite für den Methodenteil).
+  side_share_sensitivity: [0.50, 0.60, 0.67]
+  # Fraktionslose sind nie Teil von Fraktionsauswertungen (siehe NO_GROUP im Code).
+  # Fraktionen mit weniger Mitgliedern im Rat werden wie Fraktionslose behandelt: keine
+  # Position, nicht auf der Achse, nicht in Koalitionen, im Export ohne Stimmenzahlen.
+  # Sonst stünden die Stimmen einzelner Personen als «Fraktion» in den Daten
+  # (im Ständerat hat die GLP ein Mitglied). Gezählt werden die verschiedenen Mitglieder
+  # der Fraktion in den Einzelstimmen der Session.
+  min_members:                    # Entscheid 6.12.2026: ab 3 Mitgliedern
+    NR: 3
+    SR: 3
+
+vote_types:
+  # Zuordnung über den Gegenstand (subject), erste passende Regel gilt, sonst «detail».
+  # Dient nur der Aufschlüsselung, nicht der Gewichtung. Muster in de, fr und it (siehe oben).
+  final: "^schlussabstimmung|^vote final|^votazione finale"
+  overall: "^gesamtabstimmung|^vote sur l['’]ensemble|^votazione sul(l['’]insieme| complesso)"
+  entry: "^eintreten|^r[üu]ckweisung|^entr[ée]e en mati[èe]re|^renvoi|^entrata in materia|^rinvio"
+  procedural: "ordnungsantrag|motion d['’]ordre|mozione d['’]ordine"
+
+# Entscheid (6.12.2026): keine Gewichte. Jede Abstimmung zählt gleich; die Kernzahl
+# wird zusätzlich getrennt nach Abstimmungstyp ausgewiesen, jeweils mit Anzahl.
+
+axis:
+  # Klassische MDS auf der Distanz 1 − Übereinstimmung der Fraktionspositionen
+  # (nur Abstimmungen, in denen beide Fraktionen eine Position haben).
+  method: classical_mds
+  # Vorzeichen: Diese Fraktion liegt auf der positiven Seite (verhindert Spiegelung).
+  positive_group: "V"
+  # Robustheit der Reihenfolge, über Abstimmungen gezogen.
+  bootstrap_samples: 1000
+  bootstrap_seed: 2026
+  # Stellen der Bootstrap-Anteile im Export (centerBootstrap, orderStability). Die Anteile
+  # schwanken je nach Rechner in der dritten Stelle (Linearalgebra-Bibliothek, Supervision
+  # AJ1); gerundet ergibt derselbe Snapshot fast immer denselben Export (ausser ein Anteil
+  # liegt genau an einer Rundungsgrenze).
+  bootstrap_decimals: 2
+
+camps:
+  # Entscheid 6.12.2026: Die sitzgewichtete Median-Fraktion ist Zentrum und bildet
+  # allein keine Seite. Lagerübergreifend = mindestens eine Fraktion links und eine
+  # rechts des Zentrums auf der Siegerseite.
+  center: median_group_weighted_by_seats
+  # Nur zum Vergleich (Variante «breites Zentrum» der Supervision): Fraktionen, die höchstens
+  # diesen Anteil der Achsenspannweite von der sitzgewichteten Achsenmitte entfernt sind.
+  broad_center_shares: [0.15, 0.25, 0.35]
+
+example_vote:
+  # Beispielabstimmung für die Grafiken (freigegeben mit PR C, 6.12.2026): die jüngste
+  # gezählte Abstimmung dieser Typen in der häufigsten Konstellation des Ausschnitts
+  # (Mehrheit, Minderheit und Fraktionen ohne Seite, gleich gezählt wie coalitions).
+  vote_types: [overall, final]
+  # Zählweise der häufigsten Konstellation: wie coalitions (bis Regeln 0.9.1 nur Mehrheit)
+  count_by: constellation
+  # Gibt es keine solche Abstimmung: die jüngste gezählte Abstimmung jedes Typs in dieser
+  # Konstellation (fallback im Export), sonst keine.
+  fallback_any_type: true
+  # Sind zwei Konstellationen gleich häufig, gilt die mit der jüngsten Abstimmung (nur
+  # Dokumentation des bisherigen Verhaltens; keine andere Reihenfolge im Code).
+  tie_break: latest_vote
+
+display:
+  # Feste Folge der Fraktionen in allen Grafiken, Tabellen und Texten, in beiden Räten
+  # gleich (Entscheid 6.12.2026: «grüne, sp, glp, mitte, fdp, svp. das schema muss
+  # immer gleich sein»). Reine Darstellung, ändert keine Kennzahl: Achse, Zentrum und
+  # Seiten rechnen weiter aus den Daten (axisOrder). Im Export als displayOrder. Jeder Code
+  # aus config/groups.yaml muss hier stehen; frühere Codes kommen mit ihrer Legislatur dazu.
+  group_order: [G, S, GL, M-E, RL, V]
+
+patterns:
+  # Muster = Menge der Fraktionen in der Mehrheit einer gezählten Abstimmung (Vision,
+  # 7.12.2026, A30 bis A41). Die count häufigsten der Legislatur heissen im Export patterns;
+  # jede Session zählt dieselben nach. Gleichstand: feste Fraktionsfolge (display).
+  count: 4
+  # Schlagzeile: das zweite Muster wird mitgenannt, wenn es höchstens so viele Abstimmungen
+  # hinter dem ersten liegt (Anteil an den gezählten). Entscheid 7.12.2026: 3 Prozentpunkte.
+  close_within: 0.03
+
+scale:
+  # Massstab neben jeder Kernzahl: Band (min, max, median) abgeschlossener Sessionen
+  # (status final = Rohdaten nach dem letzten Sessionstag abgerufen) über minVotes, ohne die
+  # Session selbst. Mindestens min_sessions, sonst die Vorlegislatur, sonst kein Band.
+  min_sessions: 3
+  # Stellen der Anteile, auf denen Band und Einordnung gerechnet werden (wie angezeigt:
+  # 2 = ganze Prozent), Grenzen eingeschlossen (Supervision BR5).
+  digits: 2
+  # Nur diese Sessionsarten ins Band (1861001 ordentlich, 1861003 Sondersession); leer = alle.
+  # Entscheid 7.12.2026: Sondersessionen zählen mit (Supervision BR2).
+  session_types: []
+  # Nur Sessionen, die vor der betrachteten zu Ende gingen, damit der Satz einer alten
+  # Session stabil bleibt (Datenintegrität). Entscheid 7.12.2026 («nur frühere»).
+  only_earlier: true
+  # Einordnung (höher, tiefer, im Rahmen) auch für die laufende Session; die Website sagt
+  # dann «bisher … vorläufig» (Supervision BR3, Vision-Thread).
+  position_while_provisional: true

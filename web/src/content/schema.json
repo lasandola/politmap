@@ -1,0 +1,589 @@
+{
+  "_": "Aufbau der Inhaltsdateien in seiten/: welche Felder es gibt, welche Auszeichnung erlaubt ist und wie viele Einträge eine Liste haben darf. plain = Text ohne Auszeichnung; rich = **fett**, *kursiv*, [Link](ziel); list = Aufzählung oder Absätze, Einträge mit id; cards = Karten mit Titel und Text. Ziffern sind nicht erlaubt (Ausnahmen: digits: true; digits: \"articles\" erlaubt nur Artikelnummern nach «Art.» in Fundstellen); ids legt bei einer Liste genau die erlaubten Einträge fest, weil die Website sie Grafiken zuordnet, Werte aus Regeln oder Daten stehen als Platzhalter wie {minVotes} im Text und werden von der Website eingesetzt; placeholders nennt die Platzhalter eines Felds, alle müssen in jeder Sprache vorkommen.",
+  "version": 1,
+  "pages": {
+    "home": {
+      "label": "Startseite",
+      "route": "",
+      "fields": {
+        "seo.title": {
+          "kind": "plain",
+          "label": "Titel für Suchmaschinen",
+          "max": 60
+        },
+        "seo.description": {
+          "kind": "plain",
+          "label": "Beschreibung für Suchmaschinen",
+          "max": 160
+        },
+        "title": {
+          "kind": "plain",
+          "label": "Grosser Titel (h1)",
+          "max": 60
+        },
+        "latestTitle": {
+          "kind": "plain",
+          "label": "Titel «Neuste Sessionen»",
+          "max": 80
+        },
+        "seatsTitle": {
+          "kind": "plain",
+          "label": "Titel Sitzrechner",
+          "max": 80
+        },
+        "seatsIntro": {
+          "kind": "plain",
+          "label": "Einleitung Sitzrechner"
+        },
+        "toGuide": {
+          "kind": "plain",
+          "label": "Link zum geführten Einstieg",
+          "max": 80
+        },
+        "seatsNote": {
+          "kind": "plain",
+          "label": "Hinweis unter dem Sitzrechner"
+        },
+        "principlesTitle": {
+          "kind": "plain",
+          "label": "Titel Grundsätze (nur für Screenreader)",
+          "max": 60
+        },
+        "principles": {
+          "kind": "cards",
+          "label": "Grundsätze (Karten)",
+          "min": 1,
+          "max": 6,
+          "item": {
+            "title": {
+              "kind": "plain",
+              "label": "Titel",
+              "max": 60
+            },
+            "text": {
+              "kind": "plain",
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "nuggets": {
+      "label": "Startseite, Bilanz (Grafiken und Kopf), Abstimmung, Fraktion und Legislatur: Erklärungen neben Grafiken",
+      "route": "",
+      "fields": {
+        "items": {
+          "kind": "cards",
+          "label": "Erklärungen (aufklappbar neben Grafiken)",
+          "min": 8,
+          "max": 8,
+          "ids": [
+            "fraktion",
+            "mehrheit",
+            "raete",
+            "reise",
+            "kommission",
+            "session",
+            "geschlossen",
+            "legislatur"
+          ],
+          "item": {
+            "question": {
+              "kind": "plain",
+              "label": "Frage (Knopf zum Aufklappen)",
+              "max": 60
+            },
+            "title": {
+              "kind": "plain",
+              "label": "Kernsatz",
+              "max": 50
+            },
+            "text": {
+              "kind": "plain",
+              "label": "Erklärung",
+              "max": 380
+            },
+            "source": {
+              "kind": "plain",
+              "label": "Grundlage (Fundstelle)",
+              "max": 100,
+              "digits": "articles"
+            }
+          }
+        }
+      }
+    },
+    "about": {
+      "label": "Über uns",
+      "route": "about/",
+      "fields": {
+        "seo.title": {
+          "kind": "plain",
+          "label": "Titel für Suchmaschinen",
+          "max": 60
+        },
+        "seo.description": {
+          "kind": "plain",
+          "label": "Beschreibung für Suchmaschinen",
+          "max": 160
+        },
+        "kicker": {
+          "kind": "plain",
+          "label": "Kicker über dem Titel",
+          "max": 40
+        },
+        "title": {
+          "kind": "plain",
+          "label": "Seitentitel (h1)",
+          "max": 80
+        },
+        "intro": {
+          "kind": "rich",
+          "label": "Einleitung"
+        },
+        "what.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Was Politmap macht»: Titel",
+          "max": 80
+        },
+        "what.text": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Was Politmap macht»: Absätze",
+          "min": 1,
+          "max": 6
+        },
+        "pilot.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Pilotbetrieb»: Titel",
+          "max": 80
+        },
+        "pilot.text": {
+          "kind": "rich",
+          "label": "Abschnitt «Pilotbetrieb»: Text"
+        },
+        "principles.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Grundsätze»: Titel",
+          "max": 80
+        },
+        "principles.items": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Grundsätze»: Punkte",
+          "min": 1,
+          "max": 10
+        },
+        "name.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Der Name»: Titel",
+          "max": 80
+        },
+        "name.text": {
+          "kind": "rich",
+          "label": "Abschnitt «Der Name»: Text"
+        },
+        "languages.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Sprachen»: Titel",
+          "max": 80
+        },
+        "languages.text": {
+          "kind": "rich",
+          "label": "Abschnitt «Sprachen»: Text"
+        },
+        "who.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Wer dahinter steht»: Titel",
+          "max": 80
+        },
+        "who.text": {
+          "kind": "rich",
+          "label": "Abschnitt «Wer dahinter steht»: Text"
+        },
+        "privacy.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Datenschutz»: Titel",
+          "max": 80
+        },
+        "privacy.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Datenschutz»: Text"
+        },
+        "privacy.items": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Datenschutz»: Punkte",
+          "min": 1,
+          "max": 14
+        }
+      }
+    },
+    "strategy": {
+      "label": "Angebot",
+      "route": "strategy/",
+      "fields": {
+        "seo.title": {
+          "kind": "plain",
+          "label": "Titel für Suchmaschinen",
+          "max": 60
+        },
+        "seo.description": {
+          "kind": "plain",
+          "label": "Beschreibung für Suchmaschinen",
+          "max": 160
+        },
+        "kicker": {
+          "kind": "plain",
+          "label": "Kicker über dem Titel",
+          "max": 40
+        },
+        "title": {
+          "kind": "plain",
+          "label": "Seitentitel (h1)",
+          "max": 80
+        },
+        "intro": {
+          "kind": "rich",
+          "label": "Einleitung"
+        },
+        "offer.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Was wir anbieten»: Titel",
+          "max": 80
+        },
+        "offer.items": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Was wir anbieten»: Punkte",
+          "min": 1,
+          "max": 8
+        },
+        "tools.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Woran wir arbeiten»: Titel",
+          "max": 80
+        },
+        "tools.text": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Woran wir arbeiten»: Absätze",
+          "min": 1,
+          "max": 6
+        },
+        "separate.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Getrennt von den Zahlen»: Titel",
+          "max": 80
+        },
+        "separate.items": {
+          "kind": "list",
+          "item": "rich",
+          "label": "Abschnitt «Getrennt von den Zahlen»: Punkte",
+          "min": 1,
+          "max": 8
+        },
+        "contact.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Anfragen»: Titel",
+          "max": 80
+        },
+        "contact.text": {
+          "kind": "rich",
+          "label": "Abschnitt «Anfragen»: Text"
+        }
+      }
+    },
+    "method": {
+      "label": "Methode",
+      "route": "method/",
+      "fields": {
+        "seo.title": {
+          "kind": "plain",
+          "label": "Titel für Suchmaschinen",
+          "max": 60
+        },
+        "seo.description": {
+          "kind": "plain",
+          "label": "Beschreibung für Suchmaschinen",
+          "max": 160
+        },
+        "kicker": {
+          "kind": "plain",
+          "label": "Kicker über dem Titel",
+          "max": 40
+        },
+        "title": {
+          "kind": "plain",
+          "label": "Seitentitel (h1)",
+          "max": 80
+        },
+        "intro": {
+          "kind": "rich",
+          "label": "Einleitung"
+        },
+        "sections.scope.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Was gezählt wird»: Titel",
+          "max": 80
+        },
+        "sections.scope.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Was gezählt wird»: Lead",
+          "placeholders": [
+            "minMembers"
+          ]
+        },
+        "sections.outcome.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Welche Seite sich durchsetzt»: Titel",
+          "max": 80
+        },
+        "sections.outcome.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Welche Seite sich durchsetzt»: Lead",
+          "placeholders": [
+            "quorumNR",
+            "quorumSR"
+          ]
+        },
+        "sections.filter.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Welche Abstimmungen zählen»: Titel",
+          "max": 80
+        },
+        "sections.filter.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Welche Abstimmungen zählen»: Lead",
+          "placeholders": [
+            "minMinority",
+            "minVotes"
+          ]
+        },
+        "sections.position.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Position einer Fraktion»: Titel",
+          "max": 80
+        },
+        "sections.position.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Position einer Fraktion»: Lead",
+          "placeholders": [
+            "sideShare",
+            "narrowBelow"
+          ]
+        },
+        "sections.axis.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Achse und Zentrum»: Titel",
+          "max": 80
+        },
+        "sections.axis.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Achse und Zentrum»: Lead"
+        },
+        "sections.crossCamp.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Lagerübergreifend»: Titel",
+          "max": 80
+        },
+        "sections.crossCamp.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Lagerübergreifend»: Lead"
+        },
+        "sections.patterns.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Muster»: Titel",
+          "max": 80
+        },
+        "sections.patterns.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Muster»: Lead",
+          "placeholders": [
+            "patternCount"
+          ]
+        },
+        "sections.scale.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Massstab»: Titel",
+          "max": 80
+        },
+        "sections.scale.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Massstab»: Lead"
+        },
+        "sections.voteTypes.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Keine Gewichte»: Titel",
+          "max": 80
+        },
+        "sections.voteTypes.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Keine Gewichte»: Lead"
+        },
+        "sections.topics.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Themenfelder»: Titel",
+          "max": 80
+        },
+        "sections.topics.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Themenfelder»: Lead",
+          "placeholders": [
+            "fields"
+          ]
+        },
+        "sections.sensitivity.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Wie robust die Zahl ist»: Titel",
+          "max": 80
+        },
+        "sections.sensitivity.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Wie robust die Zahl ist»: Lead"
+        },
+        "sections.cohesion.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Geschlossenheit»: Titel",
+          "max": 80
+        },
+        "sections.cohesion.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Geschlossenheit»: Lead"
+        },
+        "sections.combinations.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Beispielabstimmung und Mehrheitsrechner»: Titel",
+          "max": 80
+        },
+        "sections.combinations.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Beispielabstimmung und Mehrheitsrechner»: Lead"
+        },
+        "sections.revisions.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Wenn sich Zahlen ändern»: Titel",
+          "max": 80
+        },
+        "sections.revisions.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Wenn sich Zahlen ändern»: Lead"
+        },
+        "sections.aiTexts.title": {
+          "kind": "plain",
+          "label": "Abschnitt «KI-Texte zu Geschäften»: Titel",
+          "max": 80
+        },
+        "sections.aiTexts.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «KI-Texte zu Geschäften»: Lead"
+        },
+        "sections.limits.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Was die Zahlen nicht sagen»: Titel",
+          "max": 80
+        },
+        "sections.references.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Quellen und Versionen»: Titel",
+          "max": 80
+        }
+      }
+    },
+    "data": {
+      "label": "Daten",
+      "route": "data/",
+      "fields": {
+        "seo.title": {
+          "kind": "plain",
+          "label": "Titel für Suchmaschinen",
+          "max": 60
+        },
+        "seo.description": {
+          "kind": "plain",
+          "label": "Beschreibung für Suchmaschinen",
+          "max": 160
+        },
+        "kicker": {
+          "kind": "plain",
+          "label": "Kicker über dem Titel",
+          "max": 40
+        },
+        "title": {
+          "kind": "plain",
+          "label": "Seitentitel (h1)",
+          "max": 80
+        },
+        "intro": {
+          "kind": "rich",
+          "label": "Einleitung"
+        },
+        "sections.source.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Quelle und Bedingungen»: Titel",
+          "max": 80
+        },
+        "sections.source.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Quelle und Bedingungen»: Lead"
+        },
+        "sections.coverage.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Abdeckung»: Titel",
+          "max": 80
+        },
+        "sections.coverage.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Abdeckung»: Lead",
+          "digits": true
+        },
+        "sections.pipeline.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Ablauf und Prüfungen»: Titel",
+          "max": 80
+        },
+        "sections.pipeline.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Ablauf und Prüfungen»: Lead"
+        },
+        "sections.updates.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Aktualisierung»: Titel",
+          "max": 80
+        },
+        "sections.downloads.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Downloads»: Titel",
+          "max": 80
+        },
+        "sections.downloads.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Downloads»: Lead"
+        },
+        "sections.versions.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Versionen»: Titel",
+          "max": 80
+        },
+        "sections.versions.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Versionen»: Lead"
+        },
+        "sections.license.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Lizenz und Weiterverwendung»: Titel",
+          "max": 80
+        },
+        "sections.contact.title": {
+          "kind": "plain",
+          "label": "Abschnitt «Fehler melden»: Titel",
+          "max": 80
+        },
+        "sections.contact.lead": {
+          "kind": "rich",
+          "label": "Abschnitt «Fehler melden»: Lead"
+        }
+      }
+    }
+  }
+}
