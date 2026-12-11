@@ -114,7 +114,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
           SITE_URL: ${{ vars.SITE_URL }}
-          HOST: ${{ vars.METANET_HOST }}
+          HOST: ${{ secrets.METANET_HOST }}
           SOURCE: ${{ github.event.workflow_run.name }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
           SOURCE_STARTED: ${{ github.event.workflow_run.run_started_at }}
@@ -124,7 +124,7 @@ jobs:
           say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; echo "mode=$2" >> "$GITHUB_OUTPUT"; exit 0; }
           [ -n "$TAGS" ] || say "Noch kein Legislatur-Release aus main: nichts zu tun." skip
           [ -n "$HOST" ] || [ "$EVENT" = workflow_dispatch ] \
-            || say "Hosting noch nicht eingerichtet (Variable METANET_HOST): nichts zu tun." skip
+            || say "Hosting noch nicht eingerichtet (Secret METANET_HOST): nichts zu tun." skip
           # Zeitplan: zählt nur, wenn ein Datenlauf stattfand (sonst war keine Session fällig).
           # Scheitert ein Rat, kann der andere trotzdem neue Releases haben: darum weiter, aber
           # checkedAt nur, wenn der ganze Lauf grün war.
@@ -280,7 +280,7 @@ jobs:
   upload:
     needs: [decide, build]
     if: >-
-      !cancelled() && github.ref == 'refs/heads/main' && vars.METANET_HOST != ''
+      !cancelled() && github.ref == 'refs/heads/main' && vars.SITE_URL != ''
       && (
         (inputs.rollback_run && needs.decide.result == 'skipped')
         || (needs.decide.outputs.mode == 'status')
@@ -351,8 +351,8 @@ jobs:
       - name: Hochladen
         env:
           METANET_PROTOCOL: ${{ vars.METANET_PROTOCOL || 'sftp' }}
-          METANET_HOST: ${{ vars.METANET_HOST }}
-          METANET_USER: ${{ vars.METANET_USER }}
+          METANET_HOST: ${{ secrets.METANET_HOST }}
+          METANET_USER: ${{ secrets.METANET_USER }}
           METANET_PATH: ${{ vars.METANET_PATH }}
           METANET_PORT: ${{ vars.METANET_PORT }}
           METANET_TLS_FINGERPRINT: ${{ vars.METANET_TLS_FINGERPRINT }}

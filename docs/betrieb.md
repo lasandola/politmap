@@ -40,8 +40,8 @@ Was nur die Projektleitung tun kann, weil es Zugang zu Metanet und zu den Repo-E
 | --- | --- | --- |
 | `METANET_FTP_PASSWORD` | Secret | Passwort des FTP-Kontos |
 | `METANET_PROTOCOL` | Variable | `ftps` (sonst gilt `sftp`, siehe unten) |
-| `METANET_HOST` | Variable | Servername, wie im Zertifikat des FTP-Servers. Leer = kein Upload |
-| `METANET_USER` | Variable | FTP-Konto |
+| `METANET_HOST` | Secret | Servername, wie im Zertifikat des FTP-Servers. Leer = kein Upload. Secret, damit er im öffentlichen Log nicht erscheint |
+| `METANET_USER` | Secret | FTP-Konto (Secret wie der Servername) |
 | `METANET_PATH` | Variable | `/`, wenn das Home-Verzeichnis des Kontos der Ordner der Website ist |
 | `METANET_PORT` | Variable | Nur wenn nicht 21 (FTPS) bzw. 22 (SFTP) |
 | `METANET_TLS_FINGERPRINT` | Variable | Letzter Ausweg, wenn kein Servername zum Zertifikat passt: SHA-1-Fingerabdruck genau dieses Zertifikats (steht in der Fehlermeldung). Muss nach jeder Erneuerung des Zertifikats ersetzt werden, sonst bricht jeder Upload ab |
