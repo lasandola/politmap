@@ -36,12 +36,12 @@ export function groupColor(code: GroupCode | string): string {
   return `var(--g-${code}, var(--g-other))`
 }
 
-export function abbrOf(groups: Group[], code: GroupCode, lang: Lang): string {
+export function abbrOf(groups: readonly Pick<Group, 'code' | 'abbr'>[], code: GroupCode, lang: Lang): string {
   const g = groups.find((x) => x.code === code)
   return g ? pick(g.abbr, lang) : code
 }
 
-export function abbrs(groups: Group[], codes: GroupCode[], lang: Lang): string[] {
+export function abbrs(groups: readonly Pick<Group, 'code' | 'abbr'>[], codes: GroupCode[], lang: Lang): string[] {
   // Folge von groups (beim Laden in Darstellungsfolge gebracht), unbekannte Kürzel hinten
   const index = new Map(groups.map((g, i) => [g.code, i]))
   const rank = (code: GroupCode) => index.get(code) ?? groups.length

@@ -10,7 +10,7 @@ import { groupColor } from '../lib/groups'
 type Size = 'head' | 'row' | 'mini'
 
 interface Props {
-  groups: Group[] // in Darstellungsfolge
+  groups: readonly Pick<Group, 'code' | 'abbr'>[] // in Darstellungsfolge
   majority: GroupCode[]
   size?: Size
   // Kürzel unter den Spalten (Kopf der Bilanz), weil FDP und SVP nur über die Farbe kaum zu trennen sind

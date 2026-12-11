@@ -2184,19 +2184,70 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
 .bk-head > .breadcrumbs { margin-bottom: 14px; }
 .bk-head > .ia-title { margin-top: 12px; }
 
-/* Session beider Räte (11.12.2026, Tafel IASession; erster Stand, Inhalt folgt in Schritt 2) */
+/* Session beider Räte (11.12.2026, Tafeln IASession und IASessionMobil) */
 .sx-kicker { margin: 0 0 10px; font-weight: 600; }
 .session-page .bk-h1 { margin-top: 0; }
 .sx-kpis { display: block; }
 .sx-lead { margin: 14px 0 0; max-width: 760px; font: 400 18px/1.55 var(--sans); color: var(--sec); }
+.sx-lead strong { color: var(--ink); font-weight: 600; }
 .session-page .b-head > .data-status { margin-top: 12px; }
+.sx-note { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--sec); }
+.sx-note a { color: var(--ink); }
+.sx-note strong { color: var(--ink); font-weight: 600; }
+/* Drei Aussagen */
+.sx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sx-stat { gap: 12px; }
+.sx-stat .sx-kpi { margin: 0; font-size: 44px; overflow-wrap: anywhere; }
+.sx-sq { display: flex; flex-wrap: wrap; gap: 4px; }
+.sx-maj { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 14px/1.35 var(--sans); }
+.sx-maj .sx-cn { min-width: 86px; }
+.sx-maj-among { font-weight: 400; color: var(--sec); }
+/* Beschlüsse */
+.sx-final-h { margin: 0; font: inherit; }
+.sx-sub { margin: -6px 0 0; font: 400 14px/1.45 var(--sans); color: var(--sec); }
+.sx-mix { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+.sx-c { display: grid; grid-template-columns: 86px auto 64px minmax(0, 1fr); align-items: center; gap: 6px 12px; font: 400 13px/1.35 var(--sans); }
+.sx-cn { font: 600 13px/1.25 var(--sans); }
+.sx-res { font: 600 14px var(--sans); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.sx-ag { color: var(--sec); min-width: 0; }
+.sx-none { grid-column: 2 / -1; color: var(--sec); }
+.sx-empty { margin: 0; max-width: 720px; font: 400 16px/1.5 var(--sans); color: var(--sec); }
+.sx-more-narrow { display: none; }
+/* Themen */
+.sx-topics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); max-width: 900px; }
+.sx-topics li { display: grid; grid-template-columns: 28px minmax(0, 280px) minmax(0, 1fr) 48px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font: 500 15px/1.35 var(--sans); }
+.sx-topics .bar { height: 12px; }
+.sx-topics .n { font: 600 15px var(--sans); text-align: right; font-variant-numeric: tabular-nums; }
+.sx-ti { display: inline-flex; width: 24px; height: 24px; color: var(--ink); }
+.sx-ti .topic-icon { width: 24px; height: 24px; color: var(--ink); }
+/* Räte */
 .sx-councils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.sx-council h3 { margin: 0; font: 500 22px/1.2 var(--serif); }
-.sx-note { margin: 0; color: var(--sec); }
-.sx-link { font-weight: 600; align-self: flex-start; }
+.sx-council h3 { margin: 0; font: 500 28px/1.15 var(--serif); }
+.sx-council-label { margin-top: 4px; }
+.sx-cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 14px var(--sans); }
+.sx-cta:hover { color: var(--bg); opacity: 0.88; }
+@media (max-width: 1100px) {
+  .sx-stat .sx-kpi { font-size: 38px; }
+}
+@media (max-width: 900px) {
+  .sx-stats { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) {
   .sx-councils { grid-template-columns: minmax(0, 1fr); }
   .sx-lead { font-size: 16.5px; }
+  .sx-council h3 { font-size: 24px; }
+  .sx-c { grid-template-columns: 78px auto minmax(0, 1fr); }
+  .sx-ag { grid-column: 1 / -1; }
+  .sx-topics li { grid-template-columns: 24px minmax(0, 1fr) 40px; row-gap: 6px; }
+  .sx-topics .bar { grid-column: 1 / -1; grid-row: 2; }
+  .sx-finals:not(.all) .sx-extra { display: none; }
+  .sx-more-narrow { display: inline-flex; }
+}
+@media (max-width: 380px) {
+  .sx-c { grid-template-columns: minmax(0, 1fr) auto; }
+  .sx-c .pglyph { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .sx-c .sx-res { grid-column: 2; grid-row: 1; }
+  .sx-none { grid-column: 1 / -1; }
 }
 
 /* Geschäft über Räte und Sessionen (11.12.2026, Tafel IAGeschaeft; erster Stand, Inhalt folgt in Schritt 6) */

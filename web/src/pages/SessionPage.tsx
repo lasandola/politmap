@@ -1,16 +1,40 @@
-import type { CouncilKey, SessionBoth } from '../data/types'
-import { formatDateTime, formatDay, useI18n } from '../i18n'
+import { useState } from 'react'
+import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
+import { formatDateTime, formatDay, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
-import { reportPath } from '../lib/route'
+import { abbrs } from '../lib/groups'
+import { businessPath, reportPath } from '../lib/route'
+import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, topTopics } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
+import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
+import { PatternGlyph } from '../viz/PatternGlyph'
+import { TopicIcon } from '../viz/Topics'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
-// Session beider Räte (/de/5216/, 11.12.2026): Ziel von «Bilanz» im Kopf und von a.home-cta.
-// Erster Stand: Kopf mit Datenstand und Faktenzeile, die Räte mit Link zu ihrer Bilanz. Der Inhalt
-// nach Tafel IASession folgt (PLAN M3.17, Schritt 2). Alle Zahlen aus session-<id>.json.
+// Beschlüsse: so viele Karten zuerst (Tafel IASession), am Handy weniger (Tafel IASessionMobil, per CSS)
+const FIRST = 6
+const FIRST_NARROW = 4
+// Häufigste Themen: so viele Zeilen (Tafel IASession)
+const TOPICS = 5
+// Titel im Satz «Am meisten abgestimmt» kürzen, voll im Tooltip
+const CLIP = 80
+
+const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
+
+function clip(s: string, n: number): string {
+  if (s.length <= n) return s
+  const cut = s.slice(0, n)
+  const space = cut.lastIndexOf(' ')
+  return `${(space > n * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:–-]+$/, '')}…`
+}
+
+// Session beider Räte (/de/5215/, Tafeln IASession und IASessionMobil, 11.12.2026): Ziel von «Bilanz»
+// im Kopf und von a.home-cta. Kopf, drei Aussagen mit Häppchen «Session», Beschlüsse aus den
+// Schlussabstimmungen, häufigste Themen, die Räte mit Häppchen «Zwei Räte». Alle Zahlen aus
+// session-<id>.json; sortiert wird nur für die Anzeige (lib/sessionView.ts).
 export function SessionPage({ session }: { session: SessionBoth }) {
   const { lang, m } = useI18n()
   const title = sessionTitle(session, lang, m)
@@ -20,6 +44,8 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   const nr = session.councils.nr
   const sr = session.councils.sr
   const lead = nr && sr ? m.sessionPage.lead(total, nr.businesses, sr.businesses, session.businesses.both) : m.sessionPage.leadOne(m.council[COUNCIL[councils[0]]], total)
+  const [leadA, ...leadB] = lead.split(total)
+  const nuggetReport = councils.length ? { id: session.reports[councils[0]] ?? '', council: COUNCIL[councils[0]] } : null
 
   return (
     <main className="page bilanz session-page wrap" id="main">
@@ -31,7 +57,17 @@ export function SessionPage({ session }: { session: SessionBoth }) {
         </h1>
         {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
         <div className="kpis sx-kpis" role="group" aria-label={title}>
-          <p className="sx-lead">{lead}</p>
+          <p className="sx-lead">
+            {leadB.length ? (
+              <>
+                {leadA}
+                <strong>{total}</strong>
+                {leadB.join(total)}
+              </>
+            ) : (
+              lead
+            )}
+          </p>
         </div>
         <p className="data-status">
           <span className="badge status">{session.status === 'provisional' ? m.status.provisional : m.status.final}</span>
@@ -43,25 +79,59 @@ export function SessionPage({ session }: { session: SessionBoth }) {
         </p>
       </section>
 
+      <section className="b-block" aria-labelledby="sx-stats-h">
+        <div className="b-block-head">
+          <div>
+            <h2 id="sx-stats-h">{m.sessionPage.statsTitle}</h2>
+          </div>
+        </div>
+        <div className="sx-stats">
+          <FinalsStat session={session} councils={councils} />
+          <MostStat session={session} councils={councils} />
+          <article className="biz-card sx-stat">
+            <p className="field-label">{m.sessionPage.majLabel}</p>
+            <p className="kpi-value sx-kpi">{m.sessionPage.majValue}</p>
+            {councils.map((c) => (
+              <CouncilMajority key={c} council={session.councils[c]!} label={m.council[COUNCIL[c]]} />
+            ))}
+            <MajorityNote session={session} councils={councils} />
+          </article>
+        </div>
+        {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
+      </section>
+
+      <Finals session={session} councils={councils} />
+
+      <Topics session={session} councils={councils} />
+
       <section className="b-block" aria-labelledby="sx-councils-h">
         <div className="b-block-head">
           <div>
-            <h2 id="sx-councils-h">{m.sessionPage.councils}</h2>
+            <h2 id="sx-councils-h">{m.sessionPage.councilsTitle}</h2>
+            <p className="b-sub">{m.sessionPage.councilsSub}</p>
           </div>
         </div>
+        <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
         <div className="sx-councils">
           {councils.map((c) => {
             const x = session.councils[c]!
+            const maj = councilMajority(x)
+            const t = maj ? m.sessionPage.majTogether(maj.count, maj.counted) : null
             return (
               <article key={c} className="biz-card sx-council">
                 <h3>{m.council[COUNCIL[c]]}</h3>
-                <p className="sx-note">
-                  {m.sessionPage.counted(x.totals.counted)}
-                  <span aria-hidden="true"> · </span>
-                  {m.sessionPage.businesses(x.businesses)}
-                </p>
-                <Link className="sx-link" href={reportPath(lang, c, String(session.sessionId))}>
-                  {m.sessionPage.toCouncil[COUNCIL[c]]} →
+                <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
+                <p className="field-label sx-council-label">{m.sessionPage.majLabel}</p>
+                <CouncilMajority council={x} />
+                {t && (
+                  <p className="sx-note">
+                    {t.before}
+                    <strong>{t.strong}</strong>
+                    {t.after}
+                  </p>
+                )}
+                <Link className="sx-cta" href={reportPath(lang, c, String(session.sessionId))}>
+                  {m.sessionPage.toCouncilCta[COUNCIL[c]]} →
                 </Link>
               </article>
             )
@@ -69,5 +139,296 @@ export function SessionPage({ session }: { session: SessionBoth }) {
         </div>
       </section>
     </main>
+  )
+}
+
+interface Part {
+  session: SessionBoth
+  councils: CouncilKey[]
+}
+
+// Häufigste Mehrheit eines Rats: Musterzeichen mit den Kürzeln daneben (das Zeichen ist dekorativ)
+function CouncilMajority({ council, label }: { council: SessionBothCouncil; label?: string }) {
+  const { lang, m } = useI18n()
+  const maj = councilMajority(council)
+  const names = (codes: GroupCode[]) => listJoin(abbrs(council.groups, codes, lang), m)
+  return (
+    <p className={label ? 'sx-maj' : 'sx-maj sx-maj-plain'}>
+      {label && <span className="sx-cn">{label}</span>}
+      {maj ? (
+        <>
+          <PatternGlyph groups={council.groups} majority={maj.majority} />
+          <span className="sx-maj-names">
+            {names(maj.majority)}
+            {maj.tied > 0 && `, ${m.sessionPage.majTied(maj.tied)}`}
+            {maj.among && <span className="sx-maj-among">{` (${m.sessionPage.majAmong})`}</span>}
+          </span>
+        </>
+      ) : (
+        <span className="sx-maj-names">{m.sessionPage.majNone}</span>
+      )}
+    </p>
+  )
+}
+
+function MajorityNote({ session, councils }: Part) {
+  const { m } = useI18n()
+  const parts = councils.flatMap((c) => {
+    const maj = councilMajority(session.councils[c]!)
+    return maj ? [m.sessionPage.majIn[COUNCIL[c]](maj.count, maj.counted)] : []
+  })
+  if (!parts.length) return null
+  return <p className="sx-note">{cap(m.sessionPage.majNote(parts.join(', ')))}</p>
+}
+
+// «Schlussabstimmungen»: Anzahl Erlasse, ein Kästchen pro Erlass in der Folge der Karten, gefüllt
+// mit Gegenstimmen einer Fraktion (opposed), sonst umrandet
+function FinalsStat({ session, councils }: Part) {
+  const { m } = useI18n()
+  const { entries, opposed } = session.finalsSummary
+  const per = councils.flatMap((c) => {
+    const n = session.finalsSummary[c]
+    return n != null ? [m.sessionPage.finalsIn[COUNCIL[c]](n)] : []
+  })
+  return (
+    <article className="biz-card sx-stat">
+      <p className="field-label">{m.sessionPage.finalsLabel}</p>
+      <p className="kpi-value sx-kpi">{m.sessionPage.erlasse(entries)}</p>
+      {entries > 0 ? (
+        <>
+          <div className="sx-sq" role="img" aria-label={m.sessionPage.finalsAria(entries, opposed)}>
+            {finalsForDisplay(session.finals).map((f) => (
+              <span key={`${f.businessId}-${f.draft?.number ?? ''}`} className={`vc vc-small ${f.opposed ? 'cross' : 'one'}`} />
+            ))}
+          </div>
+          <p className="sx-note">
+            {m.sessionPage.finalsNote(listJoin(per, m))} {m.sessionPage.finalsOpposed(opposed)}
+          </p>
+        </>
+      ) : (
+        <p className="sx-note">{m.sessionPage.finalsNone}</p>
+      )}
+    </article>
+  )
+}
+
+// «Am meisten abgestimmt»: topBusiness jedes Rats (gezählte Abstimmungen), Titel gekürzt mit Link
+function MostStat({ session, councils }: Part) {
+  const { lang, m } = useI18n()
+  const tops = councils.flatMap((c) => {
+    const t = session.councils[c]?.topBusiness
+    return t && t.counted > 0 ? [{ c, t }] : []
+  })
+  const link = (t: (typeof tops)[number]['t']) => {
+    const full = pick(t.title, lang).trim() || t.number || String(t.businessId)
+    return (
+      <Link href={businessPath(lang, t.businessId)} title={full}>
+        {clip(full, CLIP)}
+      </Link>
+    )
+  }
+  const tied = (t: (typeof tops)[number]['t']) => (t.tiedWith.length ? ` ${m.sessionPage.mostTied(t.tiedWith.length)}` : '')
+  const same = tops.length === 2 && tops[0].t.businessId === tops[1].t.businessId
+  return (
+    <article className="biz-card sx-stat">
+      <p className="field-label">{m.sessionPage.mostLabel}</p>
+      <p className="kpi-value sx-kpi">{tops.length ? listJoin(tops.map((x) => String(x.t.counted)), m) : '0'}</p>
+      {tops.length ? (
+        <p className="sx-note">
+          {m.sessionPage.mostCounted(tops.every((x) => x.t.counted === 1))}{' '}
+          {same ? (
+            <>
+              {m.sessionPage.mostIn.both} {link(tops[0].t)}
+              {tied(tops[0].t)}.
+            </>
+          ) : (
+            tops.map((x, i) => (
+              <span key={x.c}>
+                {i > 0 && ', '}
+                {i === 0 ? m.sessionPage.mostIn[COUNCIL[x.c]] : m.sessionPage.mostInNext[COUNCIL[x.c]]} {link(x.t)}
+                {tied(x.t)}
+                {i === tops.length - 1 && '.'}
+              </span>
+            ))
+          )}
+        </p>
+      ) : (
+        <p className="sx-note">{m.sessionPage.mostNone}</p>
+      )}
+    </article>
+  )
+}
+
+// «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst
+function Finals({ session, councils }: Part) {
+  const { m } = useI18n()
+  const [all, setAll] = useState(false)
+  const finals = finalsForDisplay(session.finals)
+  const shown = all ? finals : finals.slice(0, FIRST)
+  return (
+    <section className="b-block" aria-labelledby="sx-finals-h">
+      <div className="b-block-head">
+        <div>
+          <h2 id="sx-finals-h">{m.sessionPage.finalsTitle}</h2>
+          {finals.length > 0 && <p className="b-sub">{m.sessionPage.finalsSub}</p>}
+        </div>
+      </div>
+      {finals.length ? (
+        <div className={`biz sx-finals${all ? ' all' : ''}`}>
+          <div className="biz-grid" id="sx-finals-grid">
+            {shown.map((f, i) => (
+              <FinalCard key={`${f.businessId}-${f.draft?.number ?? ''}`} f={f} session={session} councils={councils} extra={i >= FIRST_NARROW} />
+            ))}
+          </div>
+          {finals.length > FIRST_NARROW && (
+            <button
+              type="button"
+              className={`btn-outline show-more${finals.length <= FIRST ? ' sx-more-narrow' : ''}`}
+              aria-expanded={all}
+              aria-controls="sx-finals-grid"
+              onClick={() => setAll((a) => !a)}
+            >
+              {all ? m.sessionPage.showFewer : m.sessionPage.showAll(finals.length)}
+            </button>
+          )}
+        </div>
+      ) : (
+        <p className="sx-empty">{m.sessionPage.finalsEmpty}</p>
+      )}
+    </section>
+  )
+}
+
+function FinalCard({ f, session, councils, extra }: Part & { f: SessionBothFinal; extra: boolean }) {
+  const { lang, m } = useI18n()
+  const draftTitle = pick(f.draft?.title, lang).trim()
+  const businessTitle = pick(f.title, lang).trim()
+  const title = draftTitle || businessTitle
+  const sub = draftTitle && businessTitle && businessTitle !== draftTitle ? businessTitle : null
+  const fields = f.topicFields.flatMap((id) => {
+    const x = session.topicFields.find((t) => t.id === id)
+    return x ? [{ id, label: pick(x.label, lang) }] : []
+  })
+  const outcomes = finalOutcomes(f)
+  const sameAll = outcomes.length === 2 && outcomes[0].outcome === outcomes[1].outcome
+  const foot = sameAll
+    ? m.sessionPage.outcomeIn[outcomes[0].outcome].both
+    : outcomes.map((o) => m.sessionPage.outcomeIn[o.outcome][COUNCIL[o.council]]).join(', ')
+  return (
+    <article className={`biz-card sx-final${extra ? ' sx-extra' : ''}`}>
+      <p className="biz-meta">
+        {f.number && <span className="num">{f.number}</span>}
+        {f.number && <span aria-hidden="true">·</span>}
+        <span>{m.voteType.final}</span>
+        {fields.length > 0 && (
+          <span className="topic-pills" role="list" aria-label={m.topics.fieldsLabel}>
+            {fields.map((x) => (
+              <span key={x.id} role="listitem">
+                <span className="topic-pill">
+                  <TopicIcon id={x.id} />
+                  <span className="topic-pill-text">{x.label}</span>
+                </span>
+              </span>
+            ))}
+          </span>
+        )}
+      </p>
+      <h3 className="sx-final-h">
+        <Link className="biz-title" href={businessPath(lang, f.businessId)} title={title}>
+          {title}
+        </Link>
+      </h3>
+      {sub && <p className="sx-sub">{sub}</p>}
+      <div className="biz-mix sx-mix">
+        {councils.map((c) => (
+          <FinalRow key={c} f={f} c={c} council={session.councils[c]!} />
+        ))}
+      </div>
+      <p className="biz-foot">
+        <span>{cap(foot)}</span>
+        <span className="biz-cta" aria-hidden="true">
+          {m.sessionPage.toBusiness} →
+        </span>
+      </p>
+    </article>
+  )
+}
+
+function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; council: SessionBothCouncil }) {
+  const { lang, m } = useI18n()
+  const name = m.council[COUNCIL[c]]
+  const v = decisiveVote(f, c)
+  if (!v)
+    return (
+      <div className="sx-c">
+        <span className="sx-cn">{name}</span>
+        <span className="sx-none">{m.sessionPage.noFinal}</span>
+      </div>
+    )
+  const side = finalSide(v, council.groups)
+  const names = (codes: GroupCode[]) => listJoin(abbrs(council.groups, codes, lang), m)
+  const t = m.sessionPage
+  const parts =
+    side.outcome === 'undetermined'
+      ? [t.tie]
+      : [
+          side.outcome === 'accepted'
+            ? side.opposite.length
+              ? t.against(names(side.opposite))
+              : t.noneAgainst
+            : side.opposite.length
+              ? t.for(names(side.opposite))
+              : t.noneFor,
+        ]
+  if (side.split.length) parts.push(t.split(names(side.split)))
+  if (side.abstain.length) parts.push(t.abstain(names(side.abstain)))
+  return (
+    <div className="sx-c">
+      <span className="sx-cn">{name}</span>
+      <PatternGlyph groups={council.groups} majority={side.majority} />
+      <span className="sx-res">
+        <span aria-hidden="true">{t.result(side.yes, side.no)}</span>
+        <span className="visually-hidden">{t.resultSpoken(side.yes, side.no)}</span>
+      </span>
+      <span className="sx-ag">
+        {side.majority.length > 0 && <span className="visually-hidden">{`${t.majorityGroups(names(side.majority))}. `}</span>}
+        {parts.join('. ')}
+      </span>
+    </div>
+  )
+}
+
+// «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen (Mehrfachzählung im Untertitel)
+function Topics({ session, councils }: Part) {
+  const { lang, m } = useI18n()
+  const top = topTopics(session.topicFields, (f) => pick(f.label, lang), m.locale, TOPICS)
+  if (!top.length) return null
+  const max = top[0].businesses
+  return (
+    <section className="b-block" aria-labelledby="sx-topics-h">
+      <div className="b-block-head">
+        <div>
+          <h2 id="sx-topics-h">{m.sessionPage.topicsTitle}</h2>
+          <p className="b-sub">{m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)}</p>
+        </div>
+      </div>
+      <ol className="sx-topics">
+        {top.map((f) => (
+          <li key={f.id}>
+            <span className="sx-ti">
+              <TopicIcon id={f.id} />
+            </span>
+            <span className="sx-tl">{pick(f.label, lang)}</span>
+            <span className="bar" aria-hidden="true">
+              <span style={{ width: `${(f.businesses / max) * 100}%` }} />
+            </span>
+            <span className="n num">
+              <span aria-hidden="true">{f.businesses}</span>
+              <span className="visually-hidden">{`${m.punct.colon}${m.sessionPage.businesses(f.businesses)}`}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
