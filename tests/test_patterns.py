@@ -102,6 +102,7 @@ def test_add_patterns_counts_other_coverage_and_votes():
         "close": True,
         "tie": False,
         "tiedWith": [],
+        "coverage": {"count": 74, "share": 0.5286},  # 74 / 140
     }  # 38 - 36 = 2 <= 4.2
     by_id = {v["id"]: v.get("pattern") for v in r["votes"]}
     assert by_id["nr-5216-1"] == 0
@@ -126,6 +127,7 @@ def test_headline_close_exact_boundary():
         "close": None,
         "tie": False,
         "tiedWith": [],
+        "coverage": {"count": 9, "share": None},  # unter der Mindestzahl nur die Anzahl
     }
     # Gleichstand unter der Mindestzahl (SR Winter 2026: zwei Muster mit je 9)
     r = report("a", {tuple(A): 4, tuple(B): 9, tuple(C): 9}, below=True)
@@ -136,11 +138,14 @@ def test_headline_close_exact_boundary():
         "close": None,
         "tie": True,
         "tiedWith": [2],
+        "coverage": {"count": 18, "share": None},
     }
     # drei gleichauf (kurze SR-Session, 9/9/9): alle weiteren nach Rang
     r = report("a", {tuple(A): 9, tuple(B): 9, tuple(C): 9}, below=True)
     out3 = add_patterns(r, pats3, "b", rules)["headline"]
     assert (out3["first"], out3["second"], out3["tiedWith"]) == (0, 1, [1, 2])
+    # tiedWith zählt nicht mit: nur first und second, wie die Schlagzeile sie nennt
+    assert out3["coverage"] == {"count": 18, "share": None}
     assert out["patterns"]["items"][0]["share"] is None
     # nur ein Muster mit Abstimmungen
     r = report("a", {tuple(A): 5})
@@ -150,7 +155,22 @@ def test_headline_close_exact_boundary():
         "close": None,
         "tie": False,
         "tiedWith": [],
+        "coverage": None,
     }
+
+
+def test_headline_coverage_share_and_rounding():
+    rules = load_rules()
+    pats = [frozenset(A), frozenset(B), frozenset(C)]
+    # drei gleichauf über der Mindestzahl: nur die zwei genannten, 2/3 auf 4 Stellen
+    r = report("a", {tuple(A): 20, tuple(B): 20, tuple(C): 20})
+    h = add_patterns(r, pats, "b", rules)["headline"]
+    assert h["tiedWith"] == [1, 2]
+    assert h["coverage"] == {"count": 40, "share": 0.6667}
+    # kaufmännisch auf 4 Stellen: 25 / 160 = 0.15625 -> 0.1563
+    r = report("a", {tuple(A): 15, tuple(B): 10, tuple(E): 135})
+    h = add_patterns(r, pats, "b", rules)["headline"]
+    assert h["coverage"] == {"count": 25, "share": 0.1563}
 
 
 def _pool(pats, rules):

@@ -15,6 +15,8 @@ Gleichstand, Rundung und Grenze ist eindeutig, damit checks/ genau nachrechnen k
 - Anteile im Export auf 4 Stellen. Band und Einordnung auf scale.digits Stellen, exakt aus
   dem Bruch mit ROUND_HALF_UP (wie die Seite sie zeigt), Grenzen eingeschlossen.
 - «knapp dahinter»: (count1 - count2) <= close_within * counted, exakt als Bruch.
+- headline.coverage: count1 + count2 und Anteil an totals.counted (4 Stellen), nur first
+  und second, auch bei tiedWith.
 """
 
 from __future__ import annotations
@@ -287,7 +289,8 @@ def _per_business_equal(report: dict, k: int, rules: Rules) -> None:
 def _headline(counts: list[int], counted: int, below: bool, rules: Rules) -> dict | None:
     """Häufigstes und zweithäufigstes Muster dieses Exports (Gleichstand: kleinerer Index).
 
-    Nur Anzahlen, darum auch unter minVotes; dort ist «knapp dahinter» (close) null.
+    Nur Anzahlen, darum auch unter minVotes; dort sind «knapp dahinter» (close) und der
+    Anteil in coverage null. coverage: beide Muster zusammen, null ohne zweites Muster.
     """
     ranked = [i for i in sorted(range(len(counts)), key=lambda i: (-counts[i], i)) if counts[i]]
     if not counted or not ranked:
@@ -303,7 +306,20 @@ def _headline(counts: list[int], counted: int, below: bool, rules: Rules) -> dic
     # Alle weiteren Muster gleichauf mit dem ersten, nach Rang (z. B. 9/9/9), damit die Seite
     # keines weglässt (Supervision, Prüfung 95). Wie topBusiness.tiedWith.
     tied = [i for i in ranked[1:] if counts[i] == counts[first]]
-    return {"first": first, "second": second, "close": close, "tie": tie, "tiedWith": tied}
+    # Anteil der zwei genannten Muster zusammen (Regeln 0.12.0). Nur first und second, auch
+    # bei tiedWith; Anteil wie patterns.coverage erst ab der Mindestzahl.
+    coverage = None
+    if second is not None:
+        both = counts[first] + counts[second]
+        coverage = {"count": both, "share": None if below else _share(both, counted)}
+    return {
+        "first": first,
+        "second": second,
+        "close": close,
+        "tie": tie,
+        "tiedWith": tied,
+        "coverage": coverage,
+    }
 
 
 def per_session(pool: list[dict]) -> list[dict]:
