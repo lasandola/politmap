@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 
+from .markers import marker_pattern
 from .settings import TEXT_KINDS, TextSettings
 from .source import BusinessSource, normalize
 
@@ -216,6 +217,13 @@ def rule_findings(
         if words_
     }
 
+    # Belegmarken, die nach dem Schreiben im Text blieben (markers.py): eigener Befund,
+    # ohne Folgebefunde aus den Ziffern («f1») oder Wörtern der Marke.
+    marker_rx = marker_pattern(["title", *settings.source_fields])
+
+    def unmarked(text: str) -> str:
+        return marker_rx.sub(" ", text)
+
     numbers_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     facts_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     for lang in settings.languages:
@@ -233,7 +241,8 @@ def rule_findings(
                         settings, "wrong_language", f"Text ist {detected}", lang=lang, text=kind
                     )
                 )
-            numbers_by_kind[kind][lang] = number_set(joined) | unit_pairs(joined, units)
+            plain_joined = unmarked(joined)
+            numbers_by_kind[kind][lang] = number_set(plain_joined) | unit_pairs(plain_joined, units)
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
             if max_chars and len(joined) > max_chars:
@@ -259,8 +268,18 @@ def rule_findings(
                 )
             max_words = settings.limit(kind, "max_words_per_sentence")
             for n, s in enumerate(sentences, start=1):
-                text = s.get("text", "")
+                raw = s.get("text", "")
+                text = unmarked(raw)
                 where = {"lang": lang, "text": kind, "sentence": n}
+                if found_markers := marker_rx.findall(raw):
+                    f.append(
+                        _finding(
+                            settings,
+                            "fact_marker",
+                            f"Belegmarke im Text: {', '.join(found_markers)}",
+                            **where,
+                        )
+                    )
                 ids = s.get("facts") or []
                 if not ids:
                     f.append(_finding(settings, "sentence_without_fact", "kein Beleg", **where))
@@ -343,7 +362,7 @@ def rule_findings(
                     )
             if kind == "summaryEasy":
                 minimum = (settings.raw.get("readability") or {}).get("summaryEasy_min", {})
-                score = readability(joined, lang, len(sentences))
+                score = readability(plain_joined, lang, len(sentences))
                 if score is not None and lang in minimum and score < minimum[lang]:
                     f.append(
                         _finding(

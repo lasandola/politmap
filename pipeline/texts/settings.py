@@ -232,6 +232,11 @@ class TextSettings:
     def allowed_phrases(self, lang: str) -> list[str]:
         return list((self.raw["terms"].get("allowed") or {}).get(lang, []))
 
+    def abbreviations(self, lang: str) -> list[str]:
+        """Abkürzungen, nach denen eine Belegmarke kein Satzende ist (markers.py)."""
+        markers = self.raw.get("markers") or {}
+        return list((markers.get("abbreviations") or {}).get(lang, []))
+
     @property
     def units(self) -> dict[str, str]:
         return dict(self.raw.get("units") or {})

@@ -82,6 +82,21 @@ TEXTS = {
 }
 
 
+def check_answer(user: str, findings: list[dict] | None = None) -> dict:
+    """Antwort der KI-Prüfung: ein Urteil pro Satz-ID aus dem Auftrag. findings in der
+    gespeicherten Form (lang, text, sentence, issue, explanation) werden «problem»."""
+    out = []
+    for sid in re.findall(r"^\[(\w+\.\w+\.\d+)\]", user, flags=re.MULTILINE):
+        lang, kind, n = sid.split(".")
+        hits = [
+            {"issue": x["issue"], "explanation": x["explanation"]}
+            for x in findings or []
+            if (x["lang"], x["text"], x["sentence"]) == (lang, kind, int(n))
+        ]
+        out.append({"id": sid, "verdict": "problem" if hits else "ok", "findings": hits})
+    return {"sentences": out}
+
+
 def fake_server(log: list, texts=TEXTS, findings=None, reject_schema=False, in_reasoning=False):
     """Antwortet je nach verlangtem Schema wie ein OpenAI-kompatibler Server."""
 
@@ -98,7 +113,7 @@ def fake_server(log: list, texts=TEXTS, findings=None, reject_schema=False, in_r
             code = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]
             content = texts[code]
         else:
-            content = {"findings": findings or []}
+            content = check_answer(body["messages"][1]["content"], findings)
         # Denkspur vor der Antwort, wie bei Qwen
         text = "<think>überlegen</think>" + json.dumps(content, ensure_ascii=False)
         message = {"role": "assistant", "content": text}
@@ -374,7 +389,7 @@ def test_facts_retry_when_federal_council_position_missing(tmp_path):
                 ],
             }
         else:
-            content = {"findings": []}
+            content = check_answer(body["messages"][1]["content"])
         return httpx.Response(
             200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
         )

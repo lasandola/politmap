@@ -6,7 +6,9 @@ Die Texte:
 3. summaryEasy: dieselben Inhalte in einfacher Sprache (Niveau B1): höchstens {{easy_max_chars}} Zeichen, jeder Satz höchstens {{easy_max_words}} Wörter, gebräuchliche Wörter, Fachwörter kurz erklärt, keine Verschachtelungen.
 
 Regeln:
-- Verwende nur die Fakten der Belegliste. Jeder Satz nennt in «facts» die IDs der Fakten, auf die er sich stützt (mindestens eine).
+- Jedes Objekt in einer Liste enthält genau einen Satz. Mehrere Sätze sind mehrere Objekte, jedes mit eigenem «facts».
+- Verwende nur die Fakten der Belegliste. Jeder Satz nennt in «facts» die IDs der Fakten, auf die er sich stützt (mindestens eine, nur IDs wie f1, nie Feldnamen).
+- Keine Belegmarken im Text: kein «[f1]», «(f2)» und kein Feldname. Die IDs stehen nur in «facts».
 - Übernimm Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen. Keine eigenen Rechnungen, keine Rundungen.
 - Beschreibe, was die Vorlage oder der Vorstoss will. Bewerte nichts: keine wertenden Wörter, keine Motive, keine Prognosen.
 - Einschätzungen einer Seite immer zuschreiben («laut Bundesrat», «laut Begründung»).

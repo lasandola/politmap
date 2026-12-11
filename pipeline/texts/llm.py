@@ -277,24 +277,30 @@ class ChatClient:
             return {"type": "json_object"}
         return None
 
-    def _post_structured(self, body: dict, schema: dict, schema_name: str) -> httpx.Response:
-        """POST mit der strukturierten Ausgabe des Endpunkts.
+    def _post_structured(
+        self, body: dict, schema: dict, schema_name: str, looser: bool = False
+    ) -> tuple[httpx.Response, str]:
+        """POST mit der strukturierten Ausgabe des Endpunkts. Ergebnis: Antwort und Stufe.
 
         Lehnt der Server sie mit 400 ab, folgt ein Versuch mit json_object, dann einer ohne
         (das Prompt verlangt JSON ohnehin, und die Antwort wird geprüft). Die erste Stufe,
         die der Server annimmt, gilt für alle weiteren Aufrufe dieses Clients.
+        looser: nur dieser Aufruf eine Stufe lockerer (neuer Versuch nach abgeschnittener
+        Antwort), ohne die Stufe des Clients zu ändern.
         """
         start = STRUCTURED_MODES.index(self._structured or "none")
-        first: httpx.Response | None = None
+        if looser:
+            start = min(start + 1, len(STRUCTURED_MODES) - 1)
+        first: tuple[httpx.Response, str] | None = None
         for mode in STRUCTURED_MODES[start:]:
             fmt = self._format(mode, schema, schema_name)
             request = {**body, "response_format": fmt} if fmt else dict(body)
             res = self._post(request)
             if res.status_code != 400 or fmt is None:
-                if res.status_code < 400:
+                if res.status_code < 400 and not looser:
                     self._structured = mode
-                return res if res.status_code < 400 or first is None else first
-            first = first or res
+                return (res, mode) if res.status_code < 400 or first is None else first
+            first = first or (res, mode)
         return first  # type: ignore[return-value]
 
     def complete_json(
@@ -311,10 +317,16 @@ class ChatClient:
 
         Bei ungültiger Antwort wird einmal nachgefragt, mit dem Fehler als Hinweis.
         Lehnt der Server strukturierte Ausgabe ab, geht es mit json_object oder ohne weiter.
+        Brach die Antwort bei max_tokens ab (finish_reason «length», meist eine
+        Wiederholungsschleife), geht sie nicht zurück an das Modell: Der neue Versuch beginnt
+        mit dem ursprünglichen Auftrag und einem Hinweis, eine Stufe lockerer in der
+        strukturierten Ausgabe (json_schema -> json_object). Jeder Versuch zählt zum Verbrauch.
         """
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        original = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        messages = original
         usage = Usage()
         last_error = ""
+        looser = False
         self._http()
         for _ in range(attempts):
             body = {
@@ -327,11 +339,11 @@ class ChatClient:
             if model.extra_body:
                 body.update(model.extra_body)
             started = time.monotonic()
-            res = self._post_structured(body, schema, schema_name)
+            res, mode = self._post_structured(body, schema, schema_name, looser)
             if res.status_code >= 400:
                 # Anfrage für dieses Geschäft abgelehnt (z. B. zu lang): kein Abbruch des Laufs
                 self._log_response(res)
-                usage.add(self._usage(res, model, messages, started))
+                usage.add(self._usage(res, model, messages, started, mode=mode))
                 raise ModelError(
                     f"{self.endpoint.name}: Anfrage abgelehnt (HTTP {res.status_code})", usage
                 )
@@ -339,19 +351,45 @@ class ChatClient:
                 data = res.json()
             except ValueError as e:
                 self._log_response(res)
-                usage.add(self._usage(res, model, messages, started))
+                usage.add(self._usage(res, model, messages, started, mode=mode))
                 raise ModelError(f"{self.endpoint.name}: Antwort ist kein JSON", usage) from e
-            usage.add(self._usage(res, model, messages, started, data))
-            message = (data.get("choices") or [{}])[0].get("message") or {}
+            call = self._usage(res, model, messages, started, data, mode)
+            usage.add(call)
+            choice = (data.get("choices") or [{}])[0] or {}
+            finish = choice.get("finish_reason")
+            message = choice.get("message") or {}
             # Denkende Modelle (z. B. Qwen 3.6 in LM Studio) legen die Antwort bei erzwungenem
             # JSON-Schema teils ins Feld reasoning_content und lassen content leer.
             content = message.get("content") or message.get("reasoning_content")
             try:
                 parsed = parse_json(content or "")
                 validate(parsed)
+                if finish == "length":
+                    log_detail(f"{model.key}: finish_reason length, JSON trotzdem vollständig")
                 return parsed, usage
             except (ValueError, KeyError, TypeError) as e:
                 last_error = str(e)
+                tail = redact((content or "")[-160:], [self.endpoint])
+                log_detail(
+                    f"{model.key}: ungültige Antwort ({last_error}), finish_reason {finish}, "
+                    f"{call.output_tokens} Ausgabe-Tokens, Stufe {mode}, Ende: {tail!r}"
+                )
+                if finish == "length":
+                    last_error = (
+                        f"Antwort bei max_tokens {model.max_tokens} abgeschnitten "
+                        f"(finish_reason length, Stufe {mode}): {last_error}"
+                    )
+                    looser = True
+                    messages = [
+                        original[0],
+                        {
+                            "role": "user",
+                            "content": f"{user}\n\nEine frühere Antwort brach nach "
+                            f"{model.max_tokens} Tokens ab, ohne fertiges JSON. Antworte knapp, "
+                            "nur mit JSON nach dem verlangten Schema, ohne Wiederholungen.",
+                        },
+                    ]
+                    continue
                 messages = [
                     *messages,
                     {"role": "assistant", "content": content or ""},
@@ -370,6 +408,7 @@ class ChatClient:
         messages: list[dict],
         started: float,
         data: dict | None = None,
+        mode: str | None = None,
     ) -> Usage:
         """Tokens aus der Antwort, auch bei einer Fehlerantwort. Nennt der Server bei einem
         kostenpflichtigen Modell keine, gilt die Schätzung (estimate_usage)."""
@@ -387,7 +426,7 @@ class ChatClient:
             output_tokens=out,
             seconds=seconds,
             calls=1,
-            structured=self._structured if res.status_code < 400 else None,
+            structured=(mode or self._structured) if res.status_code < 400 else None,
         )
 
 
