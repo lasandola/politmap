@@ -1,6 +1,6 @@
 import { extent, scaleLinear } from 'd3'
 import { useState } from 'react'
-import type { Group, Report, SessionReport } from '../data/types'
+import type { Group, ReportHead } from '../data/types'
 import { pct, pick, useI18n } from '../i18n'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { useWidth } from '../lib/useWidth'
@@ -26,7 +26,7 @@ function placeInLanes(items: { g: Group; x: number; r: number }[]): Placed[] {
 }
 
 // Achse aus dem Stimmverhalten. Bewusst ohne Beschriftung der Enden und ohne Zentrum.
-export function AxisChart({ report }: { report: SessionReport }) {
+export function AxisChart({ report }: { report: ReportHead }) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(816)
   // Die Achse zeigt die gerechneten Positionen; die Beschriftungen werden von links nach rechts
@@ -87,7 +87,7 @@ export function AxisChart({ report }: { report: SessionReport }) {
 }
 
 // Übereinstimmung zwischen je zwei Fraktionen als Dreiecksmatrix, eine Farbe von hell nach dunkel
-export function AgreementMatrix({ report }: { report: Report }) {
+export function AgreementMatrix({ report }: { report: ReportHead }) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(420)
   const [tip, setTip] = useState<TipState | null>(null)

@@ -557,6 +557,13 @@ const de = {
     core: 'Mehrheiten bilden sich von Geschäft zu Geschäft.',
     roledesc: 'Folien',
     steps: 'Aussagen dieser Session',
+    stepsLeg: 'Aussagen dieser Legislatur',
+    // Legislatur: Balken aller Sessionen (perSession), Spanne der abgeschlossenen aus dem Export (scale)
+    legWord: 'Session für Session',
+    legRange: (range: string) => `${range} je Session`,
+    // closedOnly: Die Spanne (scale) gilt nur für die abgeschlossenen Sessionen, die Balken zeigen auch die vorläufige
+    legCaption: (n: number, closedOnly: boolean) =>
+      `${n === 1 ? 'Balken: die eine Session der Legislatur' : `Balken: die ${n} Sessionen der Legislatur, älteste links`}${closedOnly ? '. Spanne ohne die vorläufige Session' : ''}`,
     goTo: (i: number, n: number, title: string) => `Aussage ${i} von ${n}: ${title}`,
     step: (i: number, n: number) => `${i} / ${n}`,
     back: 'Zurück',
@@ -673,6 +680,7 @@ const de = {
   workshopTeaser: {
     kicker: 'Für Fachleute',
     title: 'Werkstatt: alle Kennzahlen dieser Session prüfen',
+    titleLeg: 'Werkstatt: alle Kennzahlen dieser Legislatur prüfen',
     text: 'Nach Abstimmungsart, mit anderen Definitionen des Zentrums, Übereinstimmung der Fraktionspaare, Achse und Geschlossenheit.',
     cta: 'Zur Werkstatt',
   },
@@ -709,6 +717,7 @@ const de = {
     dataTitle: 'Selbst nachrechnen',
     dataExport: 'Export dieser Session',
     dataExportText: (file: string) => `${file}, alle Abstimmungen mit Fraktionspositionen.`,
+    dataExportTextLeg: (file: string) => `${file}, alle Abstimmungen der Legislatur in Kurzform, mit den Fraktionen der Mehrheit.`,
     download: 'Herunterladen',
     rules: (v: string) => `Regeln ${v}`,
     rulesText: 'Schwellen und Definitionen, versioniert.',
@@ -921,11 +930,9 @@ const de = {
     },
   },
   legislature: {
-    kicker: (council: string, leg: string, period: string) => `${council} · ${leg} · ${period}`,
+    sessionsN: (n: number): string => (n === 1 ? 'Session' : 'Sessionen'),
     since: (from: string) => `seit ${from}`,
     span: (from: string, to: string) => `${from} bis ${to}`,
-    lead: (sessions: number, counted: number) => `${sessions} Sessionen, ${counted} gezählte Abstimmungen.`,
-    leadCoverage: (share: string, k: number) => `Bei ${share} davon bildete eines der ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster die Mehrheit.`,
     patternsTitle: (k: number) => (k === 1 ? 'Das Muster, Session für Session' : `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster, Session für Session`),
     patternsSub: 'Anteil der gezählten Abstimmungen pro Session, gleiche Skala in allen Zeilen. Die grosse Zahl ist der Anteil über die ganze Legislatur.',
     legShare: 'Legislatur',
@@ -946,10 +953,6 @@ const de = {
     toGroup: 'Eine Fraktion im Detail',
     unityTitle: 'Geschlossenheit',
     unitySub: 'Wie oft alle Anwesenden einer Fraktion gleich stimmten, über die ganze Legislatur.',
-    otherTitle: (council: string, leg: string) => `${council}, ${leg}`,
-    otherCounted: (n: number) => `${n} gezählte Abstimmungen.`,
-    otherNote: 'Der andere Rat hat andere Fraktionsgrössen, und nicht alle Fraktionen erreichen dort die Mindestgrösse. Die Anteile sind darum nicht direkt vergleichbar.',
-    toOther: (council: string) => `${council} ansehen`,
     loading: 'Die Auswertung der Legislatur wird geladen …',
   },
   group: {

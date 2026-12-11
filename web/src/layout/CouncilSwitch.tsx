@@ -16,7 +16,7 @@ export function CouncilSwitch({ council, scope, page = 'report' }: Props) {
   const { lang, m } = useI18n()
   const indexes = { nr: useCouncilIndex('nr'), sr: useCouncilIndex('sr') }
   const isLeg = /^leg\d{2}$/.test(scope)
-  const pathFor = (c: CouncilSlug, sc: string) => (page === 'workshop' && !isLeg ? workshopPath(lang, c, sc) : reportPath(lang, c, sc))
+  const pathFor = (c: CouncilSlug, sc: string) => (page === 'workshop' ? workshopPath(lang, c, sc) : reportPath(lang, c, sc))
   const hrefFor = (c: CouncilSlug): string | null => {
     if (c === council) return pathFor(c, scope)
     const index = indexes[c]

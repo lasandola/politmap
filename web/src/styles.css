@@ -1481,7 +1481,7 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 .bk-head > .bk-lead { margin-top: 22px; }
 .bk { margin-top: 22px; min-width: 0; }
 .bk-deck { --ring: var(--hero-bg); background: var(--hero-bg); color: var(--ink); border-radius: 20px; padding: 28px 40px 22px; }
-.bilanz .bk-h { margin: 0; font: 500 36px/1.17 var(--serif); letter-spacing: -0.015em; text-wrap: pretty; }
+.bk-head .bk-h { margin: 0; font: 500 36px/1.17 var(--serif); letter-spacing: -0.015em; text-wrap: pretty; }
 
 /* Segmente wie im Intro: Balken 3 px, Trefferfläche in den Rand oben und den Abstand darunter */
 .bk-segs { --pad-top: 28px; --pad-bottom: 16px; display: flex; margin-inline: -3px; }
@@ -1584,7 +1584,7 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
   .bk-deck { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; padding: 14px 20px 12px; }
   .bk-segs { --pad-top: 25px; }
   .bk-stage { margin-top: 12px; }
-  .bilanz .bk-h { font-size: 24px; line-height: 1.2; }
+  .bk-head .bk-h { font-size: 24px; line-height: 1.2; }
   /* Handy: Abstände im Folienblock straffer, damit die Steuerung im ersten Bildschirm liegt (it, 390 x 844) */
   .bk-glyph, .bk-count { margin-top: 10px; }
   .bk-boxes { margin-top: 10px; }
@@ -1604,14 +1604,14 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 @media (min-width: 760px) {
   .bk-deck { border-radius: 18px; padding: 24px 32px 20px; }
   .bk-segs { --pad-top: 24px; }
-  .bilanz .bk-h { font-size: 30px; }
+  .bk-head .bk-h { font-size: 30px; }
   .bk-grid { --bx-max: 14px; --gap: 3px; --blk: 6px; }
 }
 @media (min-width: 1000px) {
   .bk-deck { border-radius: 20px; padding: 28px 40px 22px; }
   .bk-segs { --pad-top: 28px; }
   .bk-stage { margin-top: 28px; }
-  .bilanz .bk-h { font-size: 36px; line-height: 1.17; }
+  .bk-head .bk-h { font-size: 36px; line-height: 1.17; }
   .bk-slide, .bk-slide.solo {
     grid-template-columns: minmax(0, 1fr) 446px; column-gap: 56px; grid-template-rows: auto auto auto 1fr;
     grid-template-areas: 'h fig' 'glyph fig' 'note fig' '. fig';
@@ -1953,15 +1953,22 @@ a.same-text:hover strong { text-decoration: underline; text-underline-offset: 3p
 
 /* Legislatur als Zeitraum (Vision PR 4): Kopf wie die Bilanz, Karten mit Verlauf pro Session */
 main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96px; }
+/* Tafel IALegislatur (A59): Kopf als Folien wie die Ratsseite, mehr Luft zwischen den Abschnitten */
+main.page.legislature { gap: 64px; }
+.legislature .b-block h2 { margin: 0; font: 500 34px/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+/* Folie der Legislatur: Anteilbalken statt Kästchen (Bereich boxes), Balken pro Session ohne Punkt */
+.lg-share { grid-area: boxes; height: 10px; max-width: 420px; margin-top: 12px; border-radius: 999px; background: var(--hero-line); overflow: hidden; }
+.lg-share span { display: block; height: 100%; border-radius: 999px; background: var(--ink); }
+.bk-bar.gap { box-sizing: border-box; height: 8px; background: none; border: 1px dashed var(--intro-seg); border-radius: 2px; }
+.lg-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin: 20px 0 0; font: 400 14px var(--sans); color: var(--sec); }
+.lg-facts > span { display: inline-flex; align-items: baseline; gap: 6px; }
+.lg-facts strong { font: 500 22px var(--serif); color: var(--ink); }
 .leg-card { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
 .leg-card .module-head { gap: 6px; }
 .leg-card h2 { margin: 0; font: 500 28px/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
 .leg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; align-items: start; }
 .leg-more { margin: 0; font: 600 15px var(--sans); }
 .leg-more a { text-decoration-color: var(--muted-line); }
-.leg-other { display: flex; flex-direction: column; gap: 14px; padding: 28px; background: var(--panel); border-radius: 14px; }
-.leg-other > * { max-width: 760px; }
-.leg-other-headline { margin: 0; font: 500 23px/1.35 var(--serif); text-wrap: pretty; }
 .psess { display: flex; flex-direction: column; }
 .psess-row { display: grid; grid-template-columns: auto minmax(180px, 260px) minmax(0, 1fr) 190px; gap: 8px 20px; align-items: end; padding-block: 16px; border-top: 1px solid var(--rule); }
 .psess-row:first-child { border-top: 0; padding-top: 4px; }
@@ -2029,7 +2036,9 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
 }
 @media (max-width: 640px) {
   main.page.legislature, main.page.group-page { gap: 24px; padding-block: 24px 64px; }
-  .leg-card, .leg-other { padding: 20px; }
+  main.page.legislature { gap: 40px; }
+  .legislature .b-block h2 { font-size: 26px; }
+  .leg-card { padding: 20px; }
   .leg-card h2 { font-size: 23px; }
   .psess-value .num { font-size: 28px; }
   .psess-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }

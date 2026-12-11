@@ -1,4 +1,4 @@
-import type { GroupCode, SessionReport } from '../data/types'
+import type { AggregateHead, GroupCode, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -32,7 +32,9 @@ function Question({ id, n, title, intro, children, wide = false }: { id: string;
 
 // Werkstatt (neue Vision): alle Zahlen hinter der Bilanz für Fachleute, je eine Frage pro Karte.
 // Die Detailgrafiken der bisherigen Bilanz stehen hier; ihre Anker (#axis, #cohesion …) bleiben.
-export function WorkshopPage({ report }: { report: SessionReport }) {
+// Auch für eine Legislatur (Teaser der Legislaturseite): gleiche Fragen aus dem Legislaturexport,
+// ohne Mehrheitsrechner (er braucht die Sitze und Abstimmungen einer Session).
+export function WorkshopPage({ report }: { report: SessionReport | AggregateHead }) {
   const { lang, m } = useI18n()
   const t = usePages().method
   const rules = ruleValues(report.source)
@@ -40,6 +42,7 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
   const counted = report.totals.counted
   const below = report.belowMinimum
   const has = available(report)
+  const session = report.kind === 'session' ? report : null
   const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
 
   const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')
@@ -109,7 +112,7 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
     { id: 'axis', nav: m.workshop.pairsNav },
     { id: 'axis-experts', nav: m.workshop.axisNav },
     ...(has.unity ? [{ id: 'cohesion', nav: m.workshop.cohesionNav }] : []),
-    ...(has.calculator ? [{ id: 'calculator', nav: m.workshop.calculatorNav }] : []),
+    ...(has.calculator && session ? [{ id: 'calculator', nav: m.workshop.calculatorNav }] : []),
     { id: 'data', nav: m.workshop.dataNav },
   ]
   const n = (id: string) => questions.findIndex((q) => q.id === id) + 1
@@ -192,9 +195,9 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
             </Question>
           )}
 
-          {has.calculator && (
+          {has.calculator && session && (
             <Question id="calculator" n={n('calculator')} title={m.workshop.calculatorTitle} intro={m.calculator.intro} wide>
-              <MajorityCalculator report={report} />
+              <MajorityCalculator report={session} />
             </Question>
           )}
 
@@ -204,7 +207,7 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
             <div className="ws-data-grid">
               <div>
                 <p className="ws-data-label">{m.workshop.dataExport}</p>
-                <p>{m.workshop.dataExportText(file)}</p>
+                <p>{session ? m.workshop.dataExportText(file) : m.workshop.dataExportTextLeg(file)}</p>
                 <a href={exportHref} download={file}>
                   {m.workshop.download}
                 </a>

@@ -62,7 +62,7 @@ export default function App() {
   const legOfSession =
     route.page === 'group' && reportId && index.state === 'ready' ? index.data.find((s) => s.id === reportId)?.legislature : undefined
   const legId =
-    (route.page === 'report' || route.page === 'group') && sessionRoute
+    (route.page === 'report' || route.page === 'group' || route.page === 'workshop') && sessionRoute
       ? legScope
         ? `${sessionRoute.council}-${legScope}`
         : legOfSession != null
@@ -111,8 +111,8 @@ export default function App() {
       document.title = [b ? `${b.number ?? businessData.businessId} ${pick(b.title, lang).trim()}` : missing ? m.businessPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
       return
     }
-    if (legScope && agg && route.page === 'report') {
-      document.title = [m.council[agg.council], m.scope.legislatureN(agg.legislature ?? 0), m.brand].join(' · ')
+    if (legScope && agg && (route.page === 'report' || route.page === 'workshop')) {
+      document.title = [...(route.page === 'workshop' ? [m.workshop.title] : []), m.council[agg.council], m.scope.legislatureN(agg.legislature ?? 0), m.brand].join(' · ')
       return
     }
     const parts = data ? [m.council[data.council], sessionTitle(data, lang, m)] : []
@@ -212,6 +212,16 @@ export default function App() {
     body =
       aggregate?.state === 'ready' ? (
         <LegislaturePage key={aggregate.data.id} report={aggregate.data} council={route.council} scope={legScope} sessions={index.state === 'ready' ? index.data : []} />
+      ) : aggregate?.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : (
+        <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
+      )
+  else if (route.page === 'workshop' && legScope)
+    // Werkstatt der Legislatur (Teaser der Legislaturseite, Tafel IALegislatur)
+    body =
+      aggregate?.state === 'ready' ? (
+        <WorkshopPage key={aggregate.data.id} report={aggregate.data} />
       ) : aggregate?.state === 'error' ? (
         <p className="state wrap">{m.state.error}</p>
       ) : (

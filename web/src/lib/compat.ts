@@ -1,4 +1,4 @@
-import type { Headline, SessionReport } from '../data/types'
+import type { Headline, ReportHead, SessionReport } from '../data/types'
 import { displayOrderOf, sortForDisplay } from './groups'
 
 // Ältere Exporte (vor den Bau-PRs 20, 24 und 28) haben einzelne Felder noch nicht, etwa wenn
@@ -14,7 +14,7 @@ export interface Available {
 const REQUIRED = ['unity', 'exampleVote', 'councilSeats', 'groupCombinations'] as const
 const warned = new Set<string>()
 
-export function available(report: SessionReport): Available {
+export function available(report: ReportHead): Available {
   const r = report as Partial<SessionReport>
   const missing = REQUIRED.filter((k) => r[k] === undefined)
   if (missing.length && !warned.has(report.id)) {

@@ -1,5 +1,6 @@
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import type { Group, GroupCode, Patterns, PatternSessionPoint, Scale, SessionReport } from '../data/types'
+import { scaleLinear } from 'd3'
+import type { Group, GroupCode, Patterns, PatternSessionPoint, Scale, SessionHead } from '../data/types'
 import { listJoin, listParts, pct, useI18n } from '../i18n'
 import type { Messages } from '../i18n'
 import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, campSides, deckSlides } from '../lib/deck'
@@ -13,15 +14,23 @@ import { PatternGlyph } from './PatternGlyph'
 // Wischen. Alle Folien stehen im HTML (Vorrendern), inaktive unsichtbar, inert und in derselben
 // Rasterzelle, damit der Block so hoch ist wie die längste Folie. Pfeiltasten nur mit Fokus im
 // Block.
+// Legislatur (Tafel IALegislatur, A59): dieselben Folien, statt Kästchen und Vergleich ein
+// Anteilbalken und ein Balken pro Session der Legislatur (perSession des Exports), ohne Punkt und
+// ohne Einordnungswort; die Spanne der abgeschlossenen Sessionen aus scale.
 
 const TOKEN = ['\u0000', '\u0001'] // Platzhalter für Namen im Satz, ersetzt durch Knoten
 
+// Felder, die Session und Legislatur gleich führen
+type DeckReport = Pick<SessionHead, 'totals' | 'belowMinimum' | 'status' | 'source' | 'coalitionTypes' | 'headline' | 'minVotes' | 'axisBasis' | 'crossCampScale'>
+
 interface Props {
-  report: SessionReport
+  report: DeckReport
   patterns: Patterns | null
   groups: Group[]
-  perSession: PatternSessionPoint[] | null // Rats-Index der Legislatur, null ohne Index
-  indexItems: { majority: GroupCode[] }[] | null // Muster derselben Legislatur im Index
+  // Session: Rats-Index der Legislatur (null ohne Index). Legislatur: perSession des Exports selbst.
+  perSession: PatternSessionPoint[] | null
+  indexItems: { majority: GroupCode[] }[] | null // Muster derselben Legislatur im Index (nur Session)
+  mode?: 'session' | 'legislature'
 }
 
 interface Slide {
@@ -33,6 +42,8 @@ interface Slide {
   share: number | null
   scale: Scale | null
   bars: number[] | null
+  // Legislatur: ein Wert pro Session, null unter der Mindestzahl (kein Anteil)
+  legBars: (number | null)[] | null
   majority: GroupCode[] | null
   note: ReactNode
 }
@@ -77,7 +88,7 @@ function reducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export function SessionDeck({ report, patterns, groups, perSession, indexItems }: Props) {
+export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session' }: Props) {
   const { lang, m } = useI18n()
   const counted = report.totals.counted
   const below = report.belowMinimum
@@ -102,6 +113,9 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems }
   const legislature = axisFromLegislature(report.axisBasis)
   // Kurzname in den Schritt-Knöpfen: gleichauf liegende Muster ohne Rangwort
   const ord = [m.deck.shortFirst, m.deck.shortSecond, m.deck.shortThird]
+  const leg = mode === 'legislature'
+  const legBars = (value: (p: PatternSessionPoint) => number | null | undefined) =>
+    leg && perSession?.length ? perSession.map((p) => (p.belowMinimum ? null : (value(p) ?? null))) : null
 
   const slides: Slide[] = plan.map((s, i) => {
     if (s.kind === 'cross') {
@@ -115,7 +129,8 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems }
         count: crossItem?.count ?? 0,
         share: below ? null : (crossItem?.share ?? null),
         scale,
-        bars: barValues(scale, perSession, (p) => p.crossCamp.share, digits),
+        bars: leg ? null : barValues(scale, perSession, (p) => p.crossCamp.share, digits),
+        legBars: legBars((p) => p.crossCamp.share),
         majority: null,
         note: sides ? fill(m.deck.camps(TOKEN[0], TOKEN[1], legislature), [codesNode(sides[0]), codesNode(sides[1])]) : null,
       }
@@ -139,9 +154,11 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems }
       scale,
       // Index und Export müssen dasselbe Muster an derselben Stelle führen, sonst Bereichsbalken
       bars:
-        indexItems?.[it.index]?.majority.join() === it.majority.join()
+        !leg && indexItems?.[it.index]?.majority.join() === it.majority.join()
           ? barValues(scale, perSession, (p) => p.patterns[it.index]?.share, digits)
           : null,
+      // Legislatur: perSession stammt aus demselben Export, patterns[i] gehört zu items[i]
+      legBars: legBars((p) => p.patterns[it.index]?.share),
       majority: it.majority,
       note: null,
     }
@@ -190,12 +207,12 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems }
     <div className="bk">
       <section
         className={sectionCls}
-        aria-label={m.deck.steps}
+        aria-label={leg ? m.deck.stepsLeg : m.deck.steps}
         aria-roledescription={deck ? m.deck.roledesc : undefined}
         onKeyDown={deck ? onKey : undefined}
       >
         {deck && (
-          <div className="bk-segs" role="group" aria-label={m.deck.steps}>
+          <div className="bk-segs" role="group" aria-label={leg ? m.deck.stepsLeg : m.deck.steps}>
             {slides.map((s, i) => (
               <button
                 key={s.key}
@@ -229,6 +246,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems }
                   below={below}
                   minVotes={report.minVotes}
                   minSessions={minSessions}
+                  closedOnly={leg && !!perSession && perSession.some((p) => p.status !== 'final')}
                   m={m}
                 />
               </div>
@@ -271,17 +289,15 @@ interface BodyProps {
   below: boolean
   minVotes: number
   minSessions: number | null
+  closedOnly: boolean // Legislatur: die Spanne gilt nur für die abgeschlossenen Sessionen
   m: Messages
 }
 
 // Eine Folie als Raster mit benannten Bereichen (styles.css, .bk-slide): am Handy eine Spalte mit
 // Zeichen und Zähler nebeneinander, ab 1000 px zwei Spalten (links Satz, Zeichen, Lager-Satz;
 // rechts Zähler, Kästchen, Legende, Vergleich). Jeder Teil steht nur einmal im HTML.
-function SlideBody({ slide: s, first, counted, groups, provisional, below, minVotes, minSessions, m }: BodyProps) {
+function SlideBody({ slide: s, first, counted, groups, provisional, below, minVotes, minSessions, closedOnly, m }: BodyProps) {
   const cross = s.majority == null
-  const blocks = boxBlocks(counted, s.count)
-  const value = s.scale?.value ?? s.share
-  const boxVars = { '--cols-w': boxColumns(counted, true), '--cols-n': boxColumns(counted, false) } as CSSProperties
   return (
     <>
       <h2 className={first ? 'bk-h bk-lead' : 'bk-h'}>
@@ -305,6 +321,41 @@ function SlideBody({ slide: s, first, counted, groups, provisional, below, minVo
             {s.share != null && <span className="bk-pct"> · {pct(s.share)}</span>}
           </span>
         </p>
+        {s.legBars ? (
+          <LegFigure slide={s} closedOnly={closedOnly} below={below} minVotes={minVotes} m={m} />
+        ) : (
+          <SessionFigure slide={s} counted={counted} cross={cross} provisional={provisional} below={below} minVotes={minVotes} minSessions={minSessions} m={m} />
+        )}
+      </div>
+    </>
+  )
+}
+
+// Session: Kästchen, Legende, Vergleich mit früheren Sessionen
+function SessionFigure({
+  slide: s,
+  counted,
+  cross,
+  provisional,
+  below,
+  minVotes,
+  minSessions,
+  m,
+}: {
+  slide: Slide
+  counted: number
+  cross: boolean
+  provisional: boolean
+  below: boolean
+  minVotes: number
+  minSessions: number | null
+  m: Messages
+}) {
+  const blocks = boxBlocks(counted, s.count)
+  const value = s.scale?.value ?? s.share
+  const boxVars = { '--cols-w': boxColumns(counted, true), '--cols-n': boxColumns(counted, false) } as CSSProperties
+  return (
+    <>
         <div className="bk-boxes" aria-hidden="true">
           <span className="bk-grid" style={boxVars}>
             {blocks.map((b, i) => (
@@ -334,7 +385,44 @@ function SlideBody({ slide: s, first, counted, groups, provisional, below, minVo
             {below && m.bilanz.belowNote(minVotes)}
           </p>
         )}
+    </>
+  )
+}
+
+// Legislatur: Anteilbalken (Anteil aus dem Export), darunter ein Balken pro Session, älteste links,
+// mit der Spanne der abgeschlossenen Sessionen aus scale. Unter der Mindestzahl einer Session ein
+// gestrichelter Platzhalter statt eines Balkens. D3 nur für die Skala; die Grafik ist dekorativ, die
+// Zahlen stehen im Text daneben und im Abschnitt der Muster.
+function LegFigure({ slide: s, closedOnly, below, minVotes, m }: { slide: Slide; closedOnly: boolean; below: boolean; minVotes: number; m: Messages }) {
+  const vals = s.legBars ?? []
+  const top = Math.max(0, ...vals.map((v) => v ?? 0))
+  const y = scaleLinear()
+    .domain([0, top || 1])
+    .range([0, 100])
+    .clamp(true)
+  return (
+    <>
+      {s.share != null && (
+        <div className="lg-share" aria-hidden="true">
+          <span style={{ width: `${(Math.min(1, Math.max(0, s.share)) * 100).toFixed(2)}%` }} />
+        </div>
+      )}
+      <div className="bk-cmp bk-cmp-slide lg-cmp">
+        <span className="bk-plot" aria-hidden="true" style={{ '--n': vals.length } as CSSProperties}>
+          <span className="bk-bars">
+            {vals.map((v, i) => (v == null ? <span key={i} className="bk-bar gap" /> : <span key={i} className="bk-bar" style={{ height: `max(2px, ${y(v).toFixed(2)}%)` }} />))}
+            <span className="bk-base" />
+          </span>
+        </span>
+        <p className="bk-ctext">
+          <span className="bk-word">{m.deck.legWord}</span>
+          {s.scale && <span className="bk-detail b">{m.deck.legRange(m.scale.range(pct(s.scale.min), pct(s.scale.max)))}</span>}
+        </p>
       </div>
+      <p className="bk-cap">
+        {m.deck.legCaption(vals.length, closedOnly && !!s.scale)}
+        {below && ` ${m.bilanz.belowNote(minVotes)}`}
+      </p>
     </>
   )
 }
