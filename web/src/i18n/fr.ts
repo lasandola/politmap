@@ -1002,7 +1002,7 @@ const fr: Messages = {
     toHome: 'Vers l’accueil',
     status: 'Statut selon les Services du Parlement',
     votes: (n) => (n === 1 ? `${n} vote` : `${n} votes`),
-    journeyTitle: 'Le parcours à travers les conseils',
+    journeyTitle: 'Le voyage à travers les deux conseils',
     journeySub: 'Où et quand cet objet a été voté. La ligne violette montre le parcours jusqu’ici. Chaque point est un vote et mène à celui-ci.',
     journeyLabel: 'Étapes de l’objet dans l’ordre chronologique',
     lane: { NR: 'CN', SR: 'CE' },

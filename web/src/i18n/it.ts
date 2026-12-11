@@ -1001,7 +1001,7 @@ const it: Messages = {
     toHome: 'Alla pagina iniziale',
     status: 'Stato secondo i Servizi del Parlamento',
     votes: (n) => (n === 1 ? `${n} votazione` : `${n} votazioni`),
-    journeyTitle: 'Il percorso attraverso le Camere',
+    journeyTitle: 'Il viaggio attraverso entrambi i Consigli',
     journeySub: 'Dove e quando si è votato su questo oggetto. La linea viola mostra il percorso finora. Ogni punto è una votazione e porta a essa.',
     journeyLabel: 'Tappe dell’oggetto in ordine cronologico',
     lane: { NR: 'CN', SR: 'CS' },

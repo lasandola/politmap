@@ -155,7 +155,7 @@ function useBoxWidth<T extends HTMLElement>() {
   return [ref, width] as const
 }
 
-// «Der Weg durch die Räte»: eine Station pro Rat und Session, in zeitlicher Folge. Die Liste mit
+// «Reise durch beide Räte»: eine Station pro Rat und Session, in zeitlicher Folge. Die Liste mit
 // Text ist das Eigentliche, Spuren und Linie sind Schmuck (aria-hidden). Lila nur als Linie.
 function Journey({ item }: { item: BusinessAcross }) {
   const { m } = useI18n()

@@ -1058,7 +1058,7 @@ const de = {
     toHome: 'Zur Startseite',
     status: 'Status laut Parlamentsdiensten',
     votes: (n: number) => (n === 1 ? `${n} Abstimmung` : `${n} Abstimmungen`),
-    journeyTitle: 'Der Weg durch die Räte',
+    journeyTitle: 'Reise durch beide Räte',
     journeySub: 'Wo und wann über dieses Geschäft abgestimmt wurde. Die lila Linie ist der bisherige Weg. Jeder Punkt ist eine Abstimmung und führt zu ihr.',
     journeyLabel: 'Stationen des Geschäfts in zeitlicher Folge',
     lane: { NR: 'NR', SR: 'SR' },
