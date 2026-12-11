@@ -240,6 +240,12 @@ def _compare(args, settings) -> None:
     page, key = compare.write_run(run_dir, chosen, candidates, settings.languages, seed)
     _cost_line(budget)
     print(f"Bewertungsseite: {page}\nSchlüssel (erst nach der Bewertung öffnen): {key}")
+    # Ohne einen einzigen Text ist der Vergleich wertlos: Lauf rot statt grün (Probelauf
+    # 11.12.2026 lief mit lauter abgelehnten Modellnamen grün durch).
+    if not any(
+        r.get("texts") and not r.get("error") for c in candidates.values() for r in c.values()
+    ):
+        raise SystemExit("Kein Modell lieferte einen Text: Endpunkt und Modellnamen prüfen.")
 
 
 def _compare_result(args) -> None:

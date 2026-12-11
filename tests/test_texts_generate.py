@@ -294,7 +294,7 @@ def test_api_key_comes_from_environment(monkeypatch):
     endpoint = SETTINGS.endpoint("infomaniak")
     monkeypatch.delenv("INFOMANIAK_API_KEY", raising=False)
     monkeypatch.setenv("INFOMANIAK_PRODUCT_ID", "123")
-    assert endpoint.resolved_url() == "https://api.infomaniak.com/1/ai/123/openai"
+    assert endpoint.resolved_url() == "https://api.infomaniak.com/2/ai/123/openai/v1"
     with pytest.raises(RuntimeError, match="INFOMANIAK_API_KEY fehlt"):
         endpoint.api_key()
     monkeypatch.delenv("INFOMANIAK_PRODUCT_ID")

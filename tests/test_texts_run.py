@@ -207,7 +207,7 @@ def test_run_reports_budget_and_technical_errors(api, raw, tmp_path):
     assert "4711" not in md and "token invalid" not in md and "4711" not in result.error
 
     # Andere Ausnahmen: nur die Art des Fehlers, Einzelheiten ins Log
-    url = "https://api.infomaniak.com/1/ai/4711/openai/chat/completions"
+    url = "https://api.infomaniak.com/2/ai/4711/openai/v1/chat/completions"
     message = runner.error_message(RuntimeError(f"kaputt bei {url}"), [writer.endpoint])
     assert message == "RuntimeError (Einzelheiten im Log des Laufs)"
 
@@ -231,6 +231,21 @@ def test_cli_run_exit_codes(api, raw, tmp_path, monkeypatch):
         main([*args, *snaps])
     assert e.value.code not in (0, None)
     assert "Abbruch" in summary.read_text(encoding="utf-8")
+
+
+def test_cli_compare_fails_without_any_text(api, raw, tmp_path, monkeypatch):
+    """Lehnt der Server jeden Aufruf ab (z. B. Modellname unbekannt), endet compare rot."""
+    from pipeline.texts.__main__ import main
+
+    new_run_dir = compare.new_run_dir
+    monkeypatch.setattr(compare, "new_run_dir", lambda: new_run_dir(tmp_path / "compare"))
+    api["transport"] = httpx.MockTransport(
+        lambda r: httpx.Response(422, json={"error": "The selected model is invalid."})
+    )
+    snaps = [x for f in raw for x in ("--snapshot", str(f))]
+    args = ["compare", "--session", "5216", "--models", "gemma-4-31b,qwen-27b-api", "--no-lms"]
+    with pytest.raises(SystemExit, match="Kein Modell lieferte einen Text"):
+        main([*args, *snaps])
 
 
 def test_compare_pairs_need_other_family():

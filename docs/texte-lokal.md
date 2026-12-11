@@ -26,7 +26,7 @@ Diese Anleitung führt durch einen Lauf: Rohdaten holen, Modelle vergleichen, Te
    | Variable | Inhalt |
    | --- | --- |
    | `INFOMANIAK_API_KEY` | API-Token (Bearer) |
-   | `INFOMANIAK_PRODUCT_ID` | Nummer des Produkts, Teil der Adresse `https://api.infomaniak.com/1/ai/<Produkt>/openai` |
+   | `INFOMANIAK_PRODUCT_ID` | Nummer des Produkts, Teil der Adresse `https://api.infomaniak.com/2/ai/<Produkt>/openai/v1` |
 
    Lokal in `.env` im Repo eintragen (`.env` kommt nie ins Git):
 
