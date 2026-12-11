@@ -3,10 +3,10 @@ import type { ScopeIndex, SessionHead } from '../data/types'
 import { formatMonthYear, pct, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { displayOrderOf, orderedGroups } from '../lib/groups'
-import { introData, introHall } from '../lib/intro'
+import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
 import { headlineCoverage } from '../lib/compat'
 import { heroItems, heroLead } from '../lib/hub'
-import { type CouncilSlug, sectionPath } from '../lib/route'
+import { type CouncilSlug, sectionPath, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import type { Load } from '../lib/useReport'
@@ -97,14 +97,31 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const settled = (l: Load<SessionHead> | null) => !l || l.state !== 'loading'
   const loading = !state && (nrIndex === undefined || srIndex === undefined || !settled(nr) || !settled(sr))
 
-  // Intro für den ersten Besuch (8.12.2026): Sitze der jüngsten Session beider Räte,
-  // Beispiele aus den Mustern der Legislatur. Erscheint einmal von selbst, danach über den Knopf im Hero.
-  const nrItems = hubs.find((h) => h.council === 'NR')?.patterns.items
-  const srItems = hubs.find((h) => h.council === 'SR')?.patterns.items
-  const intro =
-    nrReport && srReport && nrIndex !== undefined && srIndex !== undefined
-      ? introData(introHall(nrReport, nrItems, lang), introHall(srReport, srItems, lang))
-      : null
+  // Intro für den ersten Besuch in sieben Tafeln (A61): Sitze aus dem Kopf der neusten Session je Rat,
+  // Mehrheiten aus dem Rats-Index. Erst wenn beide Indexe geladen sind (oder fehlen), damit die Zahl
+  // der Tafeln während der Anzeige gleich bleibt. Erscheint einmal von selbst, danach über den Knopf im Hero.
+  const intro = useMemo(() => {
+    if (!nrReport || !srReport || nrIndex === undefined || srIndex === undefined) return null
+    const council = (report: SessionHead, key: CouncilKey): IntroCouncil | null => {
+      const hall = introHall(report, lang)
+      if (!hall) return null
+      const hub = hubs.find((h) => h.council === key)
+      const patterns = hub ? introPatterns(hub.patterns.items) : null
+      return {
+        hall,
+        glyphGroups: orderedGroups(report),
+        title: sessionTitle(report, lang, m),
+        lastDay: report.lastSittingDay ?? report.sittingDays.at(-1) ?? null,
+        source: report.source.name,
+        leg: hub && patterns ? { number: hub.leg.number, counted: hub.counted, provisional: hub.leg.status === 'provisional', patterns } : null,
+      }
+    }
+    return introData(council(nrReport, 'NR'), council(srReport, 'SR'))
+  }, [nrReport, srReport, nrIndex, srIndex, hubs, lang, m])
+  const calcLinks = (['nr', 'sr'] as const).flatMap((c) => {
+    const l = latest[c]
+    return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilKey, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
+  })
   const [introOpen, setIntroOpen] = useState(false)
   const autoOpened = useRef(false)
   useEffect(() => {
@@ -117,7 +134,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   // Häppchen «Fraktion» (9.12.2026, Ort seit A54 bei den Mustern): Sitze der jüngsten Session je Rat.
   // Fehlt ein Rat, zeigt es nur den vorhandenen.
   const nuggetHalls = useMemo(
-    () => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, null, lang)] : [])).filter((h) => h !== null),
+    () => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, lang)] : [])).filter((h) => h !== null),
     [nrReport, srReport, lang],
   )
   const orderFrom = nrReport ?? srReport
@@ -178,7 +195,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           )}
         </div>
       </section>
-      {introOpen && intro && <IntroStory data={intro} seatsNote={seatsNote} onClose={() => setIntroOpen(false)} />}
+      {introOpen && intro && <IntroStory data={intro} goHref={reportHref} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !loading && (
         <div className="wrap home-body">

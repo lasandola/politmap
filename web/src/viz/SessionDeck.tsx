@@ -5,15 +5,18 @@ import { listJoin, listParts, pct, useI18n } from '../i18n'
 import type { Messages } from '../i18n'
 import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, campSides, deckSlides } from '../lib/deck'
 import { abbrs } from '../lib/groups'
+import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
 import { PatternGlyph } from './PatternGlyph'
 
 // Kopf der Sessionsbilanz als Folienfolge (PLAN M3.10, Spec «Bilanz-Kopf als Folien»,
 // 11.12.2026). Eine Folie = ein Satz (h2) und ein Bild, das dasselbe zeigt: Musterzeichen, Zähler,
-// Kästchen, Vergleich mit früheren Sessionen. Kein automatisches Weiterblättern (A46), kein
-// Wischen. Alle Folien stehen im HTML (Vorrendern), inaktive unsichtbar, inert und in derselben
-// Rasterzelle, damit der Block so hoch ist wie die längste Folie. Pfeiltasten nur mit Fokus im
-// Block.
+// Kästchen, Vergleich mit früheren Sessionen. Kein automatisches Weiterblättern (A46). Alle Folien
+// stehen im HTML (Vorrendern), inaktive unsichtbar, inert und in derselben Rasterzelle, damit der
+// Block so hoch ist wie die längste Folie. Pfeiltasten nur mit Fokus im Block.
+// Wischen wie im Intro (A61, lib/useSwipe.ts) als Zusatz zu Segmenten, Zurück und Weiter: auf der
+// Bühne, touch-action pan-y nur dort; mit der Maus nur, wenn das Ziehen auf dem Bild beginnt
+// (Musterzeichen, Zahl, Kästchen, Balken), nie auf Text, damit Sätze markierbar bleiben.
 // Legislatur (Tafel IALegislatur, A59): dieselben Folien, statt Kästchen und Vergleich ein
 // Anteilbalken und ein Balken pro Session der Legislatur (perSession des Exports), ohne Punkt und
 // ohne Einordnungswort; die Spanne der abgeschlossenen Sessionen aus scale.
@@ -82,6 +85,12 @@ function nameList(names: string[], m: Messages): ReactNode {
       p.value
     ),
   )
+}
+
+// Maus-Ziehen beginnt nur auf dem Bild einer Folie, nie auf Text
+const PICTURE = '.pglyph, .bk-num, .bk-boxes, .bk-plot, .lg-share'
+function onPicture(target: Element): boolean {
+  return !!target.closest(PICTURE)
 }
 
 function reducedMotion(): boolean {
@@ -178,8 +187,6 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
     nextRef.current?.focus()
   }, [idx])
 
-  if (!n) return null
-
   const go = (i: number) => {
     const to = Math.max(0, Math.min(n - 1, i))
     if (to === idx) return
@@ -190,6 +197,10 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
     setIdx(to)
     setSaid(m.deck.goTo(to + 1, n, slides[to].text))
   }
+
+  const swipe = useSwipe({ onSwipe: (d) => go(idx + d), canNext: idx < n - 1, canPrev: idx > 0, mouseStart: onPicture })
+
+  if (!n) return null
 
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
     if (n < 2) return
@@ -227,7 +238,11 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
             ))}
           </div>
         )}
-        <div className="bk-stage">
+        <div
+          className={`bk-stage${deck ? ' bk-swipe' : ''}${swipe.dragging ? ' drag' : ''}`}
+          style={swipe.offset ? { transform: `translateX(${swipe.offset}px)` } : undefined}
+          {...(deck ? swipe.handlers : {})}
+        >
           {slides.map((s, i) => {
             const on = !deck || i === idx
             return (

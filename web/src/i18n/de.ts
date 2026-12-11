@@ -728,45 +728,73 @@ const de = {
     back: 'Zur Bilanz',
     excluded: (items: string) => `Nicht ausgewertet, weil unter der Mindestgrösse: ${items}.`,
   },
-  // Intro für den ersten Besuch (8.12.2026): plakativ, vier Bilder, beide Räte gleichwertig.
+  // Intro für den ersten Besuch in sieben Tafeln (A61, 11.12.2026): je ein Satz und ein Bild, beide Räte gleichwertig.
   // Zahlen kommen nur als Platzhalter aus den Exporten, nie fest im Text.
   intro: {
     label: 'Kurze Einführung',
     open: 'Kurz erklärt: Wer entscheidet?',
     skip: 'Intro überspringen',
     go: 'Los geht’s',
+    toSession: 'Zur neusten Session, beide Räte',
     again: 'Nochmals ansehen',
     back: 'Zurück',
     next: 'Weiter',
-    pause: 'Anhalten',
-    play: 'Abspielen',
     step: (i: number, n: number) => `${i} / ${n}`,
     steps: 'Schritte',
     goTo: (i: number, n: number, title: string) => `Schritt ${i} von ${n}: ${title}`,
-    chambers: {
-      title: 'Wer entscheidet im Parlament?',
-      text: (seats: number) => `Nationalrat und Ständerat, zusammen ${seats} Sitze. Beide Räte haben gleich viel zu sagen. Jeder Punkt ist ein Sitz.`,
+    // Ein Satz pro Tafel (Wortbausteine, Abschnitt 2; «beschliessen», weil die Räte Gesetze
+    // beschliessen, entworfen werden sie meist vom Bundesrat, BV Art. 156 Abs. 2)
+    sentence: {
+      chambers: 'Zwei Räte beschliessen die Gesetze der Schweiz.',
+      trip: 'Ein Gesetz muss durch beide Räte.',
+      alone: 'Keine Fraktion hat allein mehr als die Hälfte der Sitze.',
+      blocks: 'Im Parlament gibt es keine festen Mehrheiten.',
+      mix: 'Mehrheiten bilden sich von Geschäft zu Geschäft.',
+      rows: (brand: string) => `${brand} zeigt, wer mit wem stimmte.`,
+      go: 'Jetzt selbst ansehen.',
     },
-    alone: {
-      title: 'Allein hat keine die Mehrheit.',
-      text: 'Jede Farbe ist eine Fraktion: Wer politisch ähnlich denkt, bildet eine Gruppe. Keine hat allein mehr als die Hälfte der Sitze.',
-    },
-    together: {
-      title: 'Also tun sie sich zusammen.',
-      text: 'Mal so, mal ganz anders: Je nach Frage finden andere Fraktionen zueinander.',
-    },
-    end: {
-      title: (brand: string) => `Wer mit wem? Das zeigt ${brand}.`,
-      text: 'Für die Abstimmungen dieser Legislatur in beiden Räten, direkt aus den Daten des Parlaments.',
-    },
-    caption: (council: string, seats: number) => `${council} · ${seats} Sitze`,
-    of: (total: number) => `von ${total}`,
-    overHalf: 'Über der Hälfte',
-    missing: (n: number, need: number) => `${n} ${n === 1 ? 'fehlt' : 'fehlen'} bis über die Hälfte: ${need}`,
-    missingShort: (n: number) => `${n} ${n === 1 ? 'fehlt' : 'fehlen'}`,
+    seatsUnit: (n: number): string => (n === 1 ? 'Sitz' : 'Sitze'),
+    dotKey: 'Ein Punkt = ein Sitz',
     half: (need: number) => `mehr als die Hälfte: ${need}`,
+    trip: {
+      start: 'Vorlage',
+      law: 'Gesetz',
+      diff: 'hin und her, bis beide einig sind',
+      both: 'Beide stimmen zu',
+    },
+    schema: 'Schema, vereinfacht. Beginnen kann der Nationalrat oder der Ständerat.',
+    // k fehlt, wenn die Räte verschieden viele Mehrheiten zeigen (Gleichstand auf Platz drei)
+    mixCap: (k: number | null, legislature: number) =>
+      `Die ${k ? `${['', '', 'zwei', 'drei'][k] ?? k} ` : ''}häufigsten Mehrheiten der ${legislature}. Legislatur`,
+    legOn: 'in der Mehrheit',
+    legOff: 'die übrigen',
+    rowsHead: (n: number) => `${n} ${n === 1 ? 'Abstimmung' : 'Abstimmungen'}`,
+    times: 'Mal',
+    glyphCap: 'Oben in der Mehrheit, unten die übrigen',
+    calc: 'Mehrheitsrechner in der Werkstatt',
+    // Fusszeile: Stand und Quelle der gezeigten Zahlen
+    inText: (session: string) => session,
+    seatsNote: (session: string) => `Sitze: Stand ${session}.`,
+    votesNote: (legislature: number, until: string | null, provisional: boolean) =>
+      `Abstimmungen der ${legislature}. Legislatur${until ? ` bis ${until}` : ''}${provisional ? ' (vorläufig)' : ''}.`,
+    dayOf: (day: string, council: string) => `${day} (${council})`,
+    source: (name: string) => `Quelle: ${name}`,
+    aria: {
+      halls: (nr: number, sr: number) => `Halbrunde: Nationalrat mit ${nr} Sitzen, Ständerat mit ${sr} Sitzen. Ein Punkt pro Sitz.`,
+      trip: 'Schema: Eine Vorlage geht durch den Nationalrat und den Ständerat, hin und her, bis beide zustimmen. Dann ist sie ein Gesetz.',
+      bars: (parts: string) => `Sitze pro Fraktion. ${parts}`,
+      barsC: (council: string, total: number, need: number, list: string) => `${council}, ${total} Sitze, mehr als die Hälfte: ${need}. ${list}.`,
+      blocks: (parts: string) => `Halbrunde, jede Fraktion als eigener Block mit Abstand. ${parts}`,
+      blocksC: (council: string, list: string) => `${council}: ${list}.`,
+      mix: (cap: string, parts: string) => `${cap}, gefüllt in der Mehrheit, blass die übrigen. ${parts}`,
+      mixC: (council: string, list: string) => `${council}: ${list}`,
+      rows: (legislature: number, parts: string) => `Musterzeichen mit Anzahl, ${legislature}. Legislatur. ${parts}`,
+      rowsC: (council: string, counted: string, list: string) => `${council}, ${counted}: ${list}.`,
+      rowsI: (names: string, n: number) => `${names} ${n} Mal`,
+    },
+    // Häppchen und Startseite (viz/Nugget.tsx, NuggetPlaces.tsx)
+    caption: (council: string, seats: number) => `${council} · ${seats} Sitze`,
     seatsAsOf: (session: string) => `Sitze: Stand ${session}`,
-    figure: 'Halbrunde von Nationalrat und Ständerat, ein Punkt pro Sitz, gefärbt nach Fraktion',
   },
   // Bedienung und Bildbeschriftungen der Häppchen (viz/Nugget.tsx); Frage, Titel, Text und Fundstelle
   // stehen in m.nuggets (Inhaltsdatei). Zahlen nur als Parameter aus den Daten.
