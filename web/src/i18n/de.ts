@@ -529,6 +529,9 @@ const de = {
       `Die übrigen ${n === 1 ? '1 Abstimmung verteilt sich' : `${n} Abstimmungen verteilen sich`} auf ${k === 1 ? '1 weitere Zusammensetzung' : `${k} weitere Zusammensetzungen`}.`,
     belowNote: (min: number) => `Unter ${min} gezählten Abstimmungen zeigen wir nur Anzahlen.`,
     of: (n: number, counted: number) => `${n} von ${counted}`,
+    // Abschnitt «Die Fraktionen» vor den weiteren Links (Tafel IARat, 11.12.2026)
+    groupsTitle: 'Die Fraktionen',
+    groupsSub: 'Wie stimmte eine Fraktion über die ganze Legislatur, mit wem bildete sie Mehrheiten?',
   },
   // Massstab (7.12.2026, 15:13): Band aus den früheren abgeschlossenen Sessionen derselben
   // Legislatur, Sondersessionen inbegriffen. Laufende Session «bisher … vorläufig». Ohne Band keine Einordnung.

@@ -1663,6 +1663,12 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 .b-block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
 .bilanz h2 { margin: 0; font: 500 34px/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
 .b-sub { margin: 8px 0 0; max-width: 720px; font: 400 16px/1.5 var(--sans); color: var(--sec); }
+/* Die Fraktionen: Pill-Link pro Fraktion zur Fraktionsseite, Farbe nur als Fläche (Tafel IARat) */
+.ia-groups { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.ia-groups li { min-width: 0; }
+.ia-groups a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font: 500 15px var(--sans); }
+.ia-groups a:hover { border-color: var(--ink); color: var(--ink); }
+.ia-sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .b-howto { max-width: 440px; font: 400 14px/1.5 var(--sans); color: var(--sec); }
 .b-howto summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; }
 .b-howto summary::-webkit-details-marker { display: none; }
@@ -2162,7 +2168,6 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
 
 /* Pfad und Rat-Schalter im Kopf der Ratsseite (11.12.2026, Tafel IARat) */
 .bk-head > .breadcrumbs { margin-bottom: 14px; }
-.bk-head > .ia-title { margin-top: 12px; }
 
 /* Session beider Räte (11.12.2026, Tafeln IASession und IASessionMobil) */
 .sx-kicker { margin: 0 0 10px; font-weight: 600; }

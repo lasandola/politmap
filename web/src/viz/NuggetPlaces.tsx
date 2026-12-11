@@ -10,7 +10,7 @@ import { LegislaturFigure, Nugget, RaeteFigure, SessionFigure } from './Nugget'
 // Bausteine, damit die Seiten nur eine Zeile brauchen. Ohne Index, ohne die Session oder ohne die
 // Legislatur im Index kein Häppchen, nie ein erfundenes Bild.
 
-// «Was ist eine Session?» im Kopf der Bilanz, unter der Kennzahlenzeile
+// «Was ist eine Session?» auf der Session-Seite beider Räte (nie im Kopf einer Seite)
 export function SessionNugget({ report }: { report: Pick<SessionReport, 'id' | 'council'> }) {
   const index = useCouncilIndex(report.council === 'SR' ? 'sr' : 'nr')
   const sessions = useMemo(() => index?.legislatures.flatMap((l) => l.sessions) ?? [], [index])

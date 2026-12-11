@@ -504,6 +504,8 @@ const it: Messages = {
       `${n === 1 ? 'La votazione restante si distribuisce' : `Le ${n} votazioni restanti si distribuiscono`} su ${k === 1 ? '1 altra composizione' : `${k} altre composizioni`}.`,
     belowNote: (min) => `Sotto ${min} votazioni contate indichiamo solo numeri.`,
     of: (n, counted) => `${n} su ${counted}`,
+    groupsTitle: 'I gruppi',
+    groupsSub: 'Come ha votato un gruppo sull’intera legislatura, con chi ha formato maggioranze?',
   },
   deck: {
     core: 'Le maggioranze si formano oggetto per oggetto.',

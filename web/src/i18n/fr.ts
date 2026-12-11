@@ -505,6 +505,8 @@ const fr: Messages = {
       `${n === 1 ? 'Le vote restant se répartit' : `Les ${n} votes restants se répartissent`} sur ${k === 1 ? '1 autre composition' : `${k} autres compositions`}.`,
     belowNote: (min) => `En dessous de ${min} votes comptés, nous n’indiquons que des nombres.`,
     of: (n, counted) => `${n} sur ${counted}`,
+    groupsTitle: 'Les groupes',
+    groupsSub: 'Comment un groupe a-t-il voté sur toute la législature, avec qui a-t-il formé des majorités\u202f?',
   },
   deck: {
     core: 'Les majorités se forment d’objet en objet.',
