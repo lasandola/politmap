@@ -201,6 +201,9 @@ jobs:
             tar -xzf "rel/$tag/rohdaten.tar.gz" -C rel/raw
             echo "$tag: $(tar -tzf "rel/$tag/berichte.tar.gz" | wc -l) Berichte"
           done
+      # Sessionen beider Räte und Geschäfte über Räte und Sessionen (docs/methode.md)
+      - name: Beide Räte zusammenfassen
+        run: uv run monitor combine --export web/public/data/sessions
       # Sperre (E-P12): ohne grünen Prüfbericht kein Upload.
       - name: Daten prüfen
         run: >

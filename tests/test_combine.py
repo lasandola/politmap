@@ -1,0 +1,420 @@
+"""monitor combine: Sessionen beider Räte und Geschäfte über Räte und Sessionen."""
+
+import json
+
+import pytest
+
+from pipeline.export.combine import (
+    SHARDS,
+    CombineError,
+    combine,
+    opposed,
+    shard_of,
+    write_combined,
+)
+
+TITLE = {
+    "de": "Herbstsession 2026",
+    "fr": "Session d'automne 2026",
+    "it": "Sessione autunnale 2026",
+}
+FIELDS = [
+    {"id": "social", "label": {"de": "Sozialstaat", "fr": "Social", "it": "Sociale"}},
+    {"id": "health", "label": {"de": "Gesundheit", "fr": "Santé", "it": "Sanità"}},
+    {"id": "finance", "label": {"de": "Finanzen", "fr": "Finances", "it": "Finanze"}},
+]
+GROUPS = {"nr": ["S", "M-E", "V"], "sr": ["S", "M-E"]}
+
+
+def _vote(vid, bid, start, *, vote_type="detail", draft="1", outcome="accepted", pos=None,
+          filtered=False, council="nr"):  # fmt: skip
+    pos = pos or {g: "yes" for g in GROUPS[council]}
+    v = {
+        "id": str(vid),
+        "businessId": bid,
+        "business": None
+        if bid is None
+        else {"number": f"26.{bid % 10000:03d}", "title": {"de": f"Geschäft {bid}"}},
+        "subject": {"de": "Schlussabstimmung" if vote_type == "final" else "Antrag"},
+        "start": start,
+        "voteType": vote_type,
+        "result": {"yes": 10, "no": 5, "abstain": 1, "absent": 0, "outcome": outcome},
+        "groups": [{"group": g, "position": p, "inMajority": True} for g, p in pos.items()],
+        "coalitionType": None if filtered else "cross_camp",
+        "filtered": filtered,
+        "pattern": None if filtered else 0,
+    }
+    if draft is not None:
+        v["draft"] = {"number": draft, "title": {"de": f"Erlass {draft}"}}
+    if filtered:
+        v["filterReason"] = "near_unanimous"
+    return v
+
+
+def _business(bid, fields, title=None):
+    return {
+        "id": bid,
+        "number": f"26.{bid % 10000:03d}",
+        "title": {"de": title or f"Geschäft {bid}"},
+        "type": {"code": "BRG", "label": {"de": "Geschäft des Bundesrats"}},
+        "topicFields": fields,
+        "texts": {"teaser": {"de": [{"text": "Kurz."}]}},
+    }
+
+
+def _report(council, sid, votes, businesses, *, downloaded="2026-10-05T08:00:00+00:00",
+            status="final", title=TITLE, start="2026-09-14", end="2026-10-02"):  # fmt: skip
+    return {
+        "id": f"{council}-{sid}",
+        "kind": "session",
+        "council": council.upper(),
+        "title": title,
+        "legislature": 52,
+        "sessionType": "1861001",
+        "start": start,
+        "end": end,
+        "status": status,
+        "source": {
+            "name": "Parlamentsdienste",
+            "downloadedAt": downloaded,
+            "rulesVersion": "0.11.0",
+        },
+        "groups": [
+            {"code": g, "abbr": {"de": g}, "name": {"de": g}, "seats": 5, "axisOrder": i}
+            for i, g in enumerate(reversed(GROUPS[council]))
+        ],
+        "displayOrder": ["S", "GL", "M-E", "V"],
+        "totals": {"votes": len(votes), "counted": sum(not v["filtered"] for v in votes)},
+        "votes": votes,
+        "businesses": {str(b["id"]): b for b in businesses},
+        "topicFields": {"version": "0.2.0", "fields": FIELDS},
+        "minVotes": 30,
+        "belowMinimum": True,
+        "patterns": {
+            "items": [
+                {
+                    "index": 0,
+                    "majority": ["S"],
+                    "others": ["V"],
+                    "type": "one_camp",
+                    "count": 1,
+                    "share": None,
+                    "scale": None,
+                }
+            ],
+            "other": {"count": 0, "combinations": 0, "maxCount": 0},
+            "coverage": {"count": 1, "share": None, "scale": None},
+        },  # fmt: skip
+        "headline": {"first": 0, "second": None, "close": False, "tie": False, "tiedWith": []},
+        "topBusiness": {"businessId": businesses[0]["id"], "counted": 1, "tiedWith": []}
+        if businesses
+        else None,
+    }
+
+
+def _write(folder, *reports):
+    for r in reports:
+        (folder / f"{r['id']}.json").write_text(json.dumps(r), encoding="utf-8")
+    return folder
+
+
+@pytest.fixture
+def folder(tmp_path):
+    nr = _report(
+        "nr",
+        5215,
+        [
+            _vote(2, 20260001, "2026-09-15T10:00:00", vote_type="final"),
+            _vote(1, 20260001, "2026-09-15T09:00:00"),
+            _vote(3, 20260002, "2026-09-16T09:00:00", filtered=True),
+            _vote(4, None, "2026-09-16T10:00:00", vote_type="final"),
+            _vote(
+                5,
+                20260003,
+                "2026-10-02T09:00:00",
+                vote_type="final",
+                draft=None,
+                pos={"S": "yes", "M-E": "split", "V": "abstain"},
+            ),
+        ],  # fmt: skip
+        [
+            _business(20260001, ["social", "health"]),
+            _business(20260002, []),
+            _business(20260003, ["finance"]),
+        ],
+    )
+    sr = _report(
+        "sr",
+        5215,
+        [
+            # gleiche ID wie im NR: IDs sind nur innerhalb eines Rats eindeutig
+            _vote(
+                1,
+                20260001,
+                "2026-09-20T09:00:00",
+                vote_type="final",
+                council="sr",
+                pos={"S": "yes", "M-E": "no"},
+            ),
+            _vote(2, 20260004, "2026-09-21T09:00:00", council="sr"),
+        ],  # fmt: skip
+        [
+            _business(20260001, ["health", "finance"], title="Neuer Titel"),
+            _business(20260004, ["health"]),
+        ],
+        downloaded="2026-10-06T08:00:00+00:00",
+    )
+    # Legislatur, Kopfdatei und Sachbereich werden nicht gelesen
+    leg = _report("nr", 5299, [], []) | {"id": "nr-leg52", "kind": "legislature"}
+    (tmp_path / "nr-leg52.json").write_text(json.dumps(leg), encoding="utf-8")
+    (tmp_path / "nr-5215.head.json").write_text("{}", encoding="utf-8")
+    return _write(tmp_path, nr, sr)
+
+
+def test_session_counts_and_topics(folder):
+    s = combine(folder)["session-5215.json"]
+    assert s["id"] == "session-5215" and s["kind"] == "sessionBoth"
+    assert s["reports"] == {"nr": "nr-5215", "sr": "sr-5215"}
+    assert s["businesses"] == {"total": 4, "both": 1}
+    assert s["councils"]["nr"]["businesses"] == 3  # gefiltert zählt, ohne Geschäft nicht
+    assert s["councils"]["sr"]["businesses"] == 2
+    assert s["councils"]["nr"]["topBusiness"]["number"] == "26.001"
+    assert "scale" not in s["councils"]["nr"]["patterns"]["items"][0]
+    by_id = {f["id"]: f for f in s["topicFields"]}
+    assert [f["id"] for f in s["topicFields"]] == ["social", "health", "finance"]
+    # Vereinigung der Felder beider Berichte, jedes Geschäft einmal pro Feld
+    assert by_id["health"]["items"] == [20260001, 20260004]
+    assert by_id["finance"]["items"] == [20260001, 20260003]
+    # pro Rat: Felder des eigenen Berichts (wie topicFieldStats)
+    assert (by_id["finance"]["nr"], by_id["finance"]["sr"]) == (1, 1)
+    assert (by_id["social"]["nr"], by_id["social"]["sr"]) == (1, 0)
+    assert s["withoutField"] == 1
+    assert sum(f["businesses"] for f in s["topicFields"]) > s["businesses"]["total"]
+    assert "businessList" not in s
+    # Titel aus dem jüngsten Abruf (SR) auch in den Schlussabstimmungen
+    assert s["finals"][0]["title"] == {"de": "Neuer Titel"}
+
+
+def test_finals_pairing_and_opposed(folder):
+    s = combine(folder)["session-5215.json"]
+    finals = s["finals"]
+    assert [(e["businessId"], e["draft"] and e["draft"]["number"]) for e in finals] == [
+        (20260001, "1"),
+        (20260003, None),
+    ]
+    pair = finals[0]
+    assert pair["votes"]["nr"][0]["id"] == "2" and pair["votes"]["sr"][0]["id"] == "1"
+    assert pair["votes"]["nr"][0]["opposed"] is False
+    assert pair["votes"]["sr"][0]["opposed"] is True  # M-E Nein bei angenommen
+    assert pair["opposed"] is True
+    assert finals[1]["draft"] is None and "sr" not in finals[1]["votes"]
+    assert finals[1]["opposed"] is False  # gespalten und Enthaltung zählen nicht
+    assert s["finalsSummary"] == {"entries": 2, "opposed": 1, "nr": 2, "sr": 1}
+
+
+def test_opposed_rule():
+    v = _vote(1, 1, "t", outcome="rejected", pos={"S": "no", "M-E": "abstain", "V": "split"})
+    assert not opposed(v)
+    v["groups"][0]["position"] = "yes"
+    assert opposed(v)
+    v["result"]["outcome"] = "undetermined"
+    assert not opposed(v)
+
+
+def test_finals_several_votes_last_counts(tmp_path):
+    votes = [
+        _vote(9, 20260001, "2026-09-15T08:28:00", vote_type="final", draft="2"),
+        _vote(8, 20260001, "2026-09-15T08:24:00", vote_type="final", draft="2",
+              pos={"S": "no", "M-E": "yes", "V": "yes"}),
+        _vote(7, 20260001, "2026-09-15T08:20:00", vote_type="final", draft="1"),
+    ]  # fmt: skip
+    _write(tmp_path, _report("nr", 5204, votes, [_business(20260001, [])]))
+    s = combine(tmp_path)["session-5204.json"]
+    assert [e["draft"]["number"] for e in s["finals"]] == ["1", "2"]
+    two = s["finals"][1]
+    assert [v["id"] for v in two["votes"]["nr"]] == ["8", "9"]  # nach Beginn, nicht nach ID
+    assert two["votes"]["nr"][0]["opposed"] is True
+    assert two["opposed"] is False  # massgeblich ist die letzte
+    assert list(s["councils"]) == ["nr"] and s["businesses"]["both"] == 0
+
+
+def test_finals_natural_order(tmp_path):
+    b1, b2 = _business(20251000, []), _business(20250082, [])
+    b1["number"], b2["number"] = "25.1000", "25.082"
+    votes = [
+        _vote(1, 20251000, "2026-09-15T08:00:00", vote_type="final", draft="10"),
+        _vote(2, 20250082, "2026-09-15T08:01:00", vote_type="final", draft="10"),
+        _vote(3, 20250082, "2026-09-15T08:02:00", vote_type="final", draft="9"),
+    ]
+    _write(tmp_path, _report("nr", 5215, votes, [b1, b2]))
+    finals = combine(tmp_path)["session-5215.json"]["finals"]
+    assert [(e["number"], e["draft"]["number"]) for e in finals] == [
+        ("25.082", "9"),
+        ("25.082", "10"),
+        ("25.1000", "10"),
+    ]
+
+
+def test_council_missing_and_status(tmp_path):
+    nr = _report("nr", 5203, [_vote(1, 20260001, "2024-04-15T09:00:00")],
+                 [_business(20260001, [])], status="provisional")  # fmt: skip
+    _write(tmp_path, nr)
+    s = combine(tmp_path)["session-5203.json"]
+    assert list(s["councils"]) == ["nr"] and list(s["source"]) == ["nr"]
+    assert s["status"] == "provisional"
+
+
+def test_status_final_only_if_all_final(folder):
+    sr = json.loads((folder / "sr-5215.json").read_text(encoding="utf-8"))
+    assert combine(folder)["session-5215.json"]["status"] == "final"
+    _write(folder, sr | {"status": "provisional"})
+    assert combine(folder)["session-5215.json"]["status"] == "provisional"
+
+
+def test_title_conflict_fails(folder):
+    sr = json.loads((folder / "sr-5215.json").read_text(encoding="utf-8"))
+    _write(folder, sr | {"title": {"de": "Wintersession 2026"}})
+    with pytest.raises(CombineError, match="title"):
+        combine(folder)
+
+
+def test_duplicate_report_fails(folder):
+    sr = (folder / "sr-5215.json").read_text(encoding="utf-8")
+    (folder / "sr-5216.json").write_text(sr, encoding="utf-8")
+    with pytest.raises(CombineError, match="doppelt"):
+        combine(folder)
+
+
+def _business_of(files, bid):
+    shard = files[f"businesses/{bid % SHARDS}.json"]
+    return shard["businesses"][str(bid)]
+
+
+def test_shards(folder):
+    files = combine(folder)
+    names = sorted(k for k in files if k.startswith("businesses/"))
+    assert names == sorted(f"businesses/{k}.json" for k in range(SHARDS))
+    assert "businesses/index.json" not in files
+    for k in range(SHARDS):
+        shard = files[f"businesses/{k}.json"]
+        assert shard["id"] == f"businesses-{k}" and shard["kind"] == "businessShard"
+        assert (shard["shard"], shard["shards"]) == (k, SHARDS)
+        ids = list(shard["businesses"])
+        assert ids == sorted(ids, key=int)
+        assert all(shard_of(int(b)) == k for b in ids)
+    total = sum(len(files[n]["businesses"]) for n in names)
+    assert total == 4  # jedes Geschäft genau einmal, leere Schalen trotzdem da
+    assert any(not files[n]["businesses"] for n in names)
+
+
+def test_shard_order_numeric(tmp_path):
+    # 64 und 640: gleiche Schale, Schlüssel als Zahl geordnet (nicht als Text «640» < «64»)
+    votes = [
+        _vote(1, 640, "2026-09-15T08:00:00"),
+        _vote(2, 64, "2026-09-15T08:01:00"),
+        _vote(3, 1024, "2026-09-15T08:02:00"),
+    ]
+    entries = [_business(640, []), _business(64, []), _business(1024, [])]
+    _write(tmp_path, _report("nr", 5215, votes, entries))
+    assert list(combine(tmp_path)["businesses/0.json"]["businesses"]) == ["64", "640", "1024"]
+
+
+def test_station_groups_only_final_and_overall(tmp_path):
+    votes = [
+        _vote(1, 20260001, "2026-09-15T08:00:00", vote_type="detail", filtered=True),
+        _vote(2, 20260001, "2026-09-15T08:01:00", vote_type="overall"),
+        _vote(3, 20260001, "2026-09-15T08:02:00", vote_type="final"),
+    ]
+    _write(tmp_path, _report("nr", 5215, votes, [_business(20260001, [])]))
+    station = _business_of(combine(tmp_path), 20260001)["stations"][0]
+    assert [("groups" in v) for v in station["votes"]] == [False, True, True]
+    assert station["votes"][2]["groups"][0] == {"group": "S", "position": "yes"}
+    assert "filterReason" not in station["votes"][0] and "rulesVersion" not in station
+    assert station["downloadedAt"] == "2026-10-05T08:00:00+00:00"
+
+
+def test_business_file(folder):
+    files = combine(folder)
+    b = _business_of(files, 20260001)
+    assert "id" not in b and "kind" not in b and b["businessId"] == 20260001
+    # jüngster Abruf: SR-Bericht, mit Texten so wie im Bericht
+    assert b["business"]["title"] == {"de": "Neuer Titel"}
+    assert b["business"]["texts"] == {"teaser": {"de": [{"text": "Kurz."}]}}
+    assert [f["id"] for f in b["topicFields"]] == ["health", "finance"]
+    assert [(s["report"], [v["id"] for v in s["votes"]]) for s in b["stations"]] == [
+        ("nr-5215", ["1", "2"]),
+        ("sr-5215", ["1"]),
+    ]
+    assert b["totals"] == {"nr": {"votes": 2, "counted": 2}, "sr": {"votes": 1, "counted": 1}}
+    assert [g["code"] for g in b["groups"]["nr"]] == ["S", "M-E", "V"]  # Anzeigefolge
+    only_nr = _business_of(files, 20260002)
+    assert list(only_nr["totals"]) == ["nr"] and only_nr["totals"]["nr"]["counted"] == 0
+    assert only_nr["stations"][0]["votes"][0]["filtered"] is True
+
+
+def test_latest_tie_prefers_nr(folder):
+    sr = json.loads((folder / "sr-5215.json").read_text(encoding="utf-8"))
+    sr["source"]["downloadedAt"] = "2026-10-05T10:00:00+02:00"  # gleich wie NR in UTC
+    _write(folder, sr)
+    b = _business_of(combine(folder), 20260001)
+    assert b["business"]["title"] == {"de": "Geschäft 20260001"}
+
+
+def test_station_order_by_first_vote(folder):
+    early = _report("sr", 5214, [_vote(1, 20260001, "2026-06-02T09:00:00", council="sr")],
+                    [_business(20260001, [])], start="2026-06-01", end="2026-06-19",
+                    title={"de": "Sommersession 2026"})  # fmt: skip
+    _write(folder, early)
+    b = _business_of(combine(folder), 20260001)
+    assert [s["report"] for s in b["stations"]] == ["sr-5214", "nr-5215", "sr-5215"]
+    assert b["totals"]["sr"]["votes"] == 2
+
+
+def test_write_deterministic_and_removes_old(folder):
+    (folder / "session-5100.json").write_text("{}", encoding="utf-8")
+    (folder / "businesses").mkdir()
+    (folder / "businesses" / "20260001.json").write_text("{}", encoding="utf-8")
+    (folder / "businesses" / "index.json").write_text("{}", encoding="utf-8")
+    write_combined(folder)
+    assert not (folder / "session-5100.json").exists()
+    assert not (folder / "businesses" / "20260001.json").exists()
+    assert not (folder / "businesses" / "index.json").exists()
+    assert len(list((folder / "businesses").glob("*.json"))) == SHARDS
+
+    def snapshot():
+        out = {}
+        for p in sorted(folder.rglob("*.json")):
+            if p.name.startswith("session-") or p.parent.name == "businesses":
+                out[str(p.relative_to(folder))] = p.read_bytes()
+        return out
+
+    first = snapshot()
+    write_combined(folder)
+    assert snapshot() == first
+    text = first["session-5215.json"].decode("utf-8")
+    assert "Santé" in text and not text.endswith("\n")
+    assert sorted(k for k in first if not k.startswith("businesses")) == ["session-5215.json"]
+
+
+def test_failure_writes_nothing(folder):
+    write_combined(folder)
+    sr = json.loads((folder / "sr-5215.json").read_text(encoding="utf-8"))
+    _write(folder, sr | {"legislature": 51})
+    with pytest.raises(CombineError):
+        write_combined(folder)
+    assert (folder / "session-5215.json").exists()  # alter Stand bleibt bei Fehler
+
+
+def test_missing_entry_aborts(tmp_path):
+    # Abstimmung zu einem Geschäft ohne Eintrag in businesses: Abbruch statt Ersatzwerten
+    votes = [_vote(1, 20260001, "2026-09-15T08:00:00")]
+    _write(tmp_path, _report("nr", 5215, votes, []))
+    with pytest.raises(CombineError, match="keinen Eintrag"):
+        combine(tmp_path)
+
+
+def test_unknown_topic_field_aborts(tmp_path):
+    votes = [_vote(1, 20260001, "2026-09-15T08:00:00")]
+    _write(tmp_path, _report("nr", 5215, votes, [_business(20260001, ["nofield"])]))
+    with pytest.raises(CombineError, match="unbekanntem Themenfeld"):
+        combine(tmp_path)

@@ -179,6 +179,22 @@ def _due(args) -> None:
     print(json.dumps(jobs, ensure_ascii=False))
 
 
+def _combine(folder: Path) -> None:
+    """Abgeleitete Dateien beider Räte (docs/methode.md, «Beide Räte zusammen»)."""
+    from .export.combine import CombineError, write_combined
+
+    if not folder.is_dir():
+        raise SystemExit(f"combine: Ordner {folder} fehlt")
+    try:
+        files = write_combined(folder)
+    except CombineError as e:
+        raise SystemExit(f"combine: {e}") from None
+    sessions = sum(1 for k in files if not k.startswith("businesses/"))
+    shards = [v for k, v in files.items() if k.startswith("businesses/")]
+    businesses = sum(len(v["businesses"]) for v in shards)
+    print(f"combine: {sessions} Sessionen, {businesses} Geschäfte, {len(shards)} Schalen, {folder}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="monitor", description="Kompromiss-Monitor Pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -223,6 +239,12 @@ def main() -> None:
         "--reports-from",
         type=Path,
         help="data/last_run.json eines build: alle Berichte vergleichen",
+    )
+    combine_ = sub.add_parser(
+        "combine", help="Beide Räte zusammenfassen: session-<id>.json und businesses/"
+    )
+    combine_.add_argument(
+        "--export", type=Path, default=WEB_DATA, help="Ordner mit den Sessionsberichten"
     )
     sub.add_parser("rules", help="Aktive Regeln anzeigen")
     texts_cli.register(sub)
@@ -296,6 +318,8 @@ def main() -> None:
                 "Anders eingeordnet als im letzten veröffentlichten Stand: "
                 f"{len(meta['changes'])} Ausschnitte"
             )
+    elif args.command == "combine":
+        _combine(args.export)
     elif args.command == "rules":
         print(load_rules().raw)
     elif args.command == "texts":

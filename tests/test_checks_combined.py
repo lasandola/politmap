@@ -1,0 +1,504 @@
+"""Dateien beider Räte (checks/combined.py): session-<id>.json und businesses/<k>.json.
+
+Kleine synthetische Berichte. Die erwarteten Werte stehen von Hand nach docs/methode.md,
+Abschnitt «Beide Räte zusammen», nicht aus dem Code. Jede Prüfung hat eine Mutationsprobe.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from checks.combined import (
+    SKIP,
+    expected_files,
+    load_derived,
+    natural,
+    vote_opposed,
+)
+from checks.combined import (
+    check_combined as _check_combined,
+)
+from checks.export_schema import check_export_schema
+from checks.findings import Findings
+from checks.verify import latest_session_files, load_exports, run
+
+OLD = "0.0.1"  # älterer Regelstand: Schema der Berichte nur als Hinweis (Berichte sind minimal)
+LABEL = {"de": "x", "fr": "x", "it": "x"}
+
+
+def _t(text: str) -> dict:
+    return {"de": text, "fr": text, "it": text}
+
+
+def _vote(vid, bid, start, vote_type="detail", draft="1", outcome="accepted", groups=None,
+          filtered=False, number=None):  # fmt: skip
+    groups = groups or [("S", "yes"), ("V", "no")]
+    v = {
+        "id": str(vid),
+        "businessId": bid,
+        "business": {
+            "number": number,
+            "title": _t(f"Titel {bid}"),
+            "type": _t("Motion"),
+            "url": None,
+        },  # fmt: skip
+        "subject": _t("Gegenstand"),
+        "start": start,
+        "voteType": vote_type,
+        "result": {
+            "yes": 10,
+            "no": 5,
+            "abstain": 1,
+            "absent": 0,
+            "president": 0,
+            "outcome": outcome,
+            "qualifiedMajority": False,
+        },  # fmt: skip
+        "groups": [
+            {"group": g, "position": p, "yes": 1, "no": 0, "abstain": 0, "absent": 0}
+            for g, p in groups
+        ],  # fmt: skip
+        "coalitionType": "one_camp",
+        "filtered": filtered,
+        "pattern": None if filtered else 0,
+    }
+    if draft is not None:
+        v["draft"] = {"number": draft, "title": _t(f"Erlass {draft}")}
+    return v
+
+
+def _entry(bid: int, number: str, title: str, fields: list[str]) -> dict:
+    return {"id": bid, "number": number, "title": _t(title),
+            "type": {"code": "MOTION", "label": _t("Motion")}, "officialTopics": [],
+            "topicFields": fields, "urls": {"curiaVista": "u"}}  # fmt: skip
+
+
+FIELDS = [{"id": "social", "label": _t("Sozial")}, {"id": "health", "label": _t("Gesundheit")}]
+
+
+def _report(council: str, sid: int, votes: list, businesses: dict, downloaded: str,
+            status: str = "provisional", start: str = "2026-11-30",
+            end: str = "2026-12-18") -> dict:  # fmt: skip
+    groups = [
+        {"code": c, "abbr": _t(c), "name": _t(f"Fraktion {c}"), "seats": 10, "axisPosition": 0}
+        for c in ("V", "S", "X")
+    ]
+    counted = sum(not v["filtered"] for v in votes)
+    return {
+        "id": f"{council}-{sid}",
+        "kind": "session",
+        "council": council.upper(),
+        "title": _t(f"Session {sid}"),
+        "legislature": 52,
+        "sessionType": "1861001",
+        "start": start,
+        "end": end,
+        "status": status,
+        "source": {
+            "name": "Quelle",
+            "downloadedAt": downloaded,
+            "rulesVersion": OLD,
+            "snapshot": "s",
+        },  # fmt: skip
+        "groups": groups,
+        "displayOrder": ["S", "V"],
+        "totals": {"votes": len(votes), "counted": counted, "filtered": len(votes) - counted},
+        "minVotes": 30,
+        "belowMinimum": True,
+        "headline": None,
+        "patterns": {
+            "basis": "b",
+            "items": [
+                {
+                    "index": 0,
+                    "majority": ["S"],
+                    "others": ["V"],
+                    "type": "one_camp",
+                    "count": counted,
+                    "share": 1.0,
+                    "scale": None,
+                }
+            ],  # fmt: skip
+            "coverage": {"count": counted, "share": 1.0, "scale": None},
+            "other": {"count": 0, "combinations": 0, "maxCount": 0},
+            "perBusinessEqual": {},
+        },
+        "topBusiness": {"businessId": 100, "counted": 1, "tiedWith": []},
+        "topicFields": {"version": "0.2.0", "fields": FIELDS},
+        "businesses": businesses,
+        "votes": votes,
+    }
+
+
+def _reports() -> dict[str, dict]:
+    nr15 = _report(
+        "nr", 5215,
+        [_vote(1, 100, "2026-09-10T09:00:00", number="24.500")],
+        {"100": _entry(100, "24.500", "alt", ["social"])},
+        "2026-10-01T08:00:00+00:00", status="final", start="2026-09-08", end="2026-09-26",
+    )  # fmt: skip
+    nr16 = _report(
+        "nr", 5216,
+        [
+            # Geschäft 100: Detail, dann Schlussabstimmung Erlass 1 (Fraktion V dagegen)
+            _vote(20, 100, "2026-12-01T09:00:00", number="24.500"),
+            _vote(21, 100, "2026-12-18T09:00:00", "final", number="24.500"),
+            # 25.1000 und 25.082: natürliche Folge 25.082 vor 25.1000
+            _vote(22, 101, "2026-12-18T09:05:00", "final", groups=[("S", "yes"), ("V", "split")],
+                  number="25.1000"),
+            _vote(23, 102, "2026-12-18T09:10:00", "final", outcome="rejected",
+                  groups=[("S", "yes"), ("V", "no")], number="25.082"),
+            # Gesamtabstimmung und gefilterte Abstimmung
+            _vote(24, 102, "2026-12-02T09:00:00", "overall", filtered=True, number="25.082"),
+            # ohne Geschäft: zählt nirgends
+            _vote(25, None, "2026-12-18T09:15:00", "final"),
+        ],
+        {"100": _entry(100, "24.500", "neu NR", ["social"]),
+         "101": _entry(101, "25.1000", "Hunderttausend", []),
+         "102": _entry(102, "25.082", "Zweiundachtzig", ["health", "social"])},
+        "2026-12-11T10:00:00+00:00",
+    )  # fmt: skip
+    sr16 = _report(
+        "sr", 5216,
+        [
+            # gleicher Beginn und gleiche ID wie die erste NR-Abstimmung: NR vor SR
+            _vote(20, 100, "2026-12-01T09:00:00", number="24.500"),
+            _vote(31, 100, "2026-12-17T09:00:00", "final", draft="10", number="24.500"),
+            _vote(32, 100, "2026-12-17T08:00:00", "final", draft="9", number="24.500"),
+            _vote(33, 100, "2026-12-18T08:00:00", "final", groups=[("S", "yes"), ("V", "abstain")],
+                  number="24.500"),
+            # Geschäft ohne Eintrag in businesses, Schlussabstimmung ohne draft
+            _vote(34, 164, "2026-12-03T09:00:00", "final", draft=None, outcome="undetermined",
+                  number="26.001"),
+        ],
+        {"100": _entry(100, "24.500", "neu SR", ["health"])},
+        "2026-12-11T10:00:00Z",  # gleicher Zeitpunkt wie NR, anders geschrieben
+    )  # fmt: skip
+    return {r["id"]: r for r in (nr15, nr16, sr16)}
+
+
+def _materialize(value):
+    """SKIP (von der Methode offen) für die Testdatei durch einen festen Wert ersetzen."""
+    open_values = {"type": LABEL, "source": {"name": "Quelle", "report": "offen"}}
+    if isinstance(value, dict):
+        return {k: (open_values.get(k, "offen") if v is SKIP else _materialize(v))
+                for k, v in value.items()}  # fmt: skip
+    if isinstance(value, list):
+        return [_materialize(v) for v in value]
+    return value
+
+
+def _write(path: Path, doc: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+@pytest.fixture
+def export(tmp_path: Path) -> Path:
+    for rid, rep in _reports().items():
+        _write(tmp_path / f"{rid}.json", rep)
+    by_path: dict[Path, dict] = {}
+    load_exports([tmp_path], by_path)
+    for name, doc in expected_files(tmp_path, by_path).items():
+        _write(tmp_path / name, _materialize(doc))
+    return tmp_path
+
+
+def _load(folder: Path, name: str) -> dict:
+    return json.loads((folder / name).read_text(encoding="utf-8"))
+
+
+def check(folder: Path) -> Findings:
+    by_path: dict[Path, dict] = {}
+    load_exports([folder], by_path)
+    f = Findings()
+    for d in load_derived([folder]):
+        _check_combined(d, by_path, f)
+    return f
+
+
+# Regeln von Hand -----------------------------------------------------------------------------
+
+
+def test_natural_order():
+    assert natural("25.082") < natural("25.1000")
+    assert natural("9") < natural("10")
+    assert natural("1a") < natural("1b") and natural("1") < natural("1a")
+    assert natural("2") < natural("a")  # Ziffern vor Text an derselben Stelle
+
+
+@pytest.mark.parametrize(
+    ("outcome", "position", "opposed"),
+    [("accepted", "no", True), ("accepted", "yes", False), ("rejected", "yes", True),
+     ("rejected", "no", False), ("accepted", "split", False), ("accepted", "abstain", False),
+     ("undetermined", "no", False), ("undetermined", "yes", False)],
+)  # fmt: skip
+def test_opposed(outcome, position, opposed):
+    v = {"result": {"outcome": outcome}, "groups": [{"group": "S", "position": position}]}
+    assert vote_opposed(v) is opposed
+
+
+def test_session_by_hand(export):
+    s = _load(export, "session-5216.json")
+    assert s["reports"] == {"nr": "nr-5216", "sr": "sr-5216"}
+    assert list(s["councils"]) == ["nr", "sr"]
+    assert s["status"] == "provisional"
+    assert s["businesses"] == {"total": 4, "both": 1}  # 100, 101, 102, 164; nur 100 in beiden
+    assert s["councils"]["nr"]["businesses"] == 3 and s["councils"]["sr"]["businesses"] == 2
+    assert s["councils"]["nr"]["topBusiness"]["title"] == _t("neu NR")
+    social, health = s["topicFields"]
+    assert (social["businesses"], social["nr"], social["sr"], social["items"]) == (
+        2,
+        2,
+        0,
+        [100, 102],
+    )
+    assert (health["businesses"], health["nr"], health["sr"], health["items"]) == (
+        2,
+        1,
+        1,
+        [100, 102],
+    )
+    assert s["withoutField"] == 2  # 101 und 164
+    keys = [(f["businessId"], (f["draft"] or {}).get("number")) for f in s["finals"]]
+    assert keys == [(100, "1"), (100, "9"), (100, "10"), (102, "1"), (101, "1"), (164, None)]
+    first = s["finals"][0]
+    # jüngster Bericht: gleicher Abruf, NR vor SR
+    assert first["title"] == _t("neu NR") and first["topicFields"] == ["social", "health"]
+    assert [v["id"] for v in first["votes"]["nr"]] == ["21"]
+    assert first["votes"]["nr"][0]["opposed"] is True
+    assert first["votes"]["sr"][0]["opposed"] is False  # Enthaltung zählt nicht
+    assert first["opposed"] is True
+    assert s["finals"][3]["opposed"] is True  # abgelehnt, S dafür
+    assert s["finals"][4]["opposed"] is False  # gespalten zählt nicht
+    fallback = s["finals"][5]
+    assert fallback["type"] == {"code": None, "label": _t("Motion")} and fallback["draft"] is None
+    assert fallback["number"] == "26.001" and "nr" not in fallback["votes"]
+    # opposed: 100/1, 100/9, 100/10 (je V dagegen) und 102; nicht 101 (split) und 164
+    assert s["finalsSummary"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
+
+
+def test_shard_by_hand(export):
+    shard = _load(export, "businesses/36.json")  # 100 und 164 mod 64 = 36
+    assert list(shard["businesses"]) == ["100", "164"]
+    b = shard["businesses"]["100"]
+    assert b["source"] == {"name": "Quelle", "report": "nr-5216"}
+    assert b["business"]["title"] == _t("neu NR")
+    assert [s["report"] for s in b["stations"]] == ["nr-5215", "nr-5216", "sr-5216"]
+    sr = b["stations"][2]
+    assert [v["id"] for v in sr["votes"]] == ["20", "32", "31", "33"]
+    assert "groups" not in sr["votes"][0] and "groups" in sr["votes"][1]
+    assert b["groups"]["nr"] == [{"code": "S", "abbr": _t("S")}, {"code": "V", "abbr": _t("V")},
+                                 {"code": "X", "abbr": _t("X")}]  # fmt: skip
+    assert b["totals"] == {"nr": {"votes": 3, "counted": 3}, "sr": {"votes": 4, "counted": 4}}
+    assert _load(export, "businesses/38.json")["businesses"]["102"]["totals"] == {
+        "nr": {"votes": 2, "counted": 1}
+    }
+    assert all((export / f"businesses/{k}.json").exists() for k in range(64))
+
+
+def test_clean_export_passes(export):
+    f = check(export)
+    assert f.ok, [(x.code, x.where, x.message) for x in f.items]
+    assert not f.items
+
+
+# Mutationsproben -----------------------------------------------------------------------------
+
+
+def _mutate(folder: Path, name: str, fn) -> None:
+    doc = _load(folder, name)
+    fn(doc)
+    _write(folder / name, doc)
+
+
+def _set(path: list, value):
+    def fn(doc):
+        obj = doc
+        for p in path[:-1]:
+            obj = obj[p]
+        obj[path[-1]] = value(obj[path[-1]]) if callable(value) else value
+
+    return fn
+
+
+MUTATIONS = [
+    ("session-5216.json", _set(["businesses", "total"], lambda x: x + 1), "session_both_mismatch"),
+    ("session-5216.json", _set(["businesses", "both"], 0), "session_both_mismatch"),
+    ("session-5216.json", _set(["councils", "nr", "businesses"], 4), "session_both_mismatch"),
+    (
+        "session-5216.json",
+        _set(["councils", "sr", "totals", "counted"], 0),
+        "session_both_mismatch",
+    ),
+    ("session-5216.json", _set(["councils", "nr", "belowMinimum"], 1), "session_both_mismatch"),
+    ("session-5216.json", _set(["topicFields", 0, "items"], [100]), "session_both_mismatch"),
+    ("session-5216.json", _set(["topicFields", 1, "sr"], 2), "session_both_mismatch"),
+    ("session-5216.json", _set(["withoutField"], 1), "session_both_mismatch"),
+    ("session-5216.json", _set(["status"], "final"), "session_both_mismatch"),
+    ("session-5216.json", _set(["start"], "2026-12-01"), "session_both_mismatch"),
+    ("session-5216.json", _set(["source", "sr", "downloadedAt"], "x"), "session_both_mismatch"),
+    (
+        "session-5216.json",
+        _set(["reports"], {"sr": "sr-5216", "nr": "nr-5216"}),
+        "session_both_mismatch",
+    ),
+    (
+        "session-5216.json",
+        _set(["finals", 0, "votes", "sr", 0, "opposed"], True),
+        "session_both_mismatch",
+    ),
+    ("session-5216.json", _set(["finals", 4, "opposed"], True), "session_both_mismatch"),
+    ("session-5216.json", _set(["finals", 0, "title"], _t("neu SR")), "session_both_mismatch"),
+    ("session-5216.json", _set(["finalsSummary", "sr"], 3), "session_both_mismatch"),
+    ("session-5216.json", lambda d: d["finals"].reverse(), "session_both_finals"),
+    ("session-5216.json", lambda d: d["finals"].pop(), "session_both_finals"),
+    (
+        "businesses/36.json",
+        _set(["businesses", "100", "source", "report"], "sr-5216"),
+        "business_shard_mismatch",
+    ),
+    (
+        "businesses/36.json",
+        _set(["businesses", "100", "totals", "sr", "counted"], 3),
+        "business_shard_mismatch",
+    ),
+    (
+        "businesses/36.json",
+        lambda d: d["businesses"]["100"]["stations"].reverse(),
+        "business_shard_stations",
+    ),
+    (
+        "businesses/36.json",
+        lambda d: d["businesses"]["100"]["stations"][2]["votes"].reverse(),
+        "business_shard_mismatch",
+    ),
+    (
+        "businesses/36.json",
+        _set(["businesses", "100", "stations", 0, "votes", 0, "groups"], []),
+        "business_shard_mismatch",
+    ),
+    (
+        "businesses/36.json",
+        lambda d: d["businesses"]["100"]["groups"]["nr"].reverse(),
+        "business_shard_mismatch",
+    ),
+    (
+        "businesses/36.json",
+        _set(["businesses", "100", "topicFields", 0, "label"], LABEL),
+        "business_shard_mismatch",
+    ),
+    ("businesses/36.json", _set(["shards"], 32), "business_shard_mismatch"),
+    (
+        "businesses/36.json",
+        lambda d: d.update(businesses=dict(reversed(d["businesses"].items()))),
+        "business_shard_assignment",
+    ),
+    ("businesses/36.json", lambda d: d["businesses"].pop("164"), "business_shard_assignment"),
+    (
+        "businesses/37.json",
+        lambda d: d["businesses"].update({"100": {}}),
+        "business_shard_assignment",
+    ),
+    (
+        "businesses/37.json",
+        lambda d: d["businesses"].update({"165": {}}),
+        "business_shard_assignment",
+    ),
+]
+
+
+@pytest.mark.parametrize(("name", "fn", "code"), MUTATIONS)
+def test_mutation_turns_red(export, name, fn, code):
+    _mutate(export, name, fn)
+    f = check(export)
+    assert code in f.codes("error"), [(x.code, x.where) for x in f.items]
+    hit = next(x for x in f.items if x.code == code)
+    assert hit.expected is not None or hit.actual is not None
+
+
+def test_missing_and_orphan_files(export):
+    (export / "session-5215.json").unlink()
+    (export / "businesses" / "7.json").unlink()
+    _write(export / "session-5299.json", _load(export, "session-5216.json"))
+    _write(export / "businesses" / "index.json", {})
+    _write(export / "businesses" / "100.json", {})
+    f = check(export)
+    missing = {x.where for x in f.items if x.code == "combined_missing"}
+    orphan = {Path(x.where).name for x in f.items if x.code == "combined_orphan"}
+    assert {Path(w).name for w in missing} == {"session-5215.json", "7.json"}
+    assert orphan == {"session-5299.json", "index.json", "100.json"}
+
+
+def test_inconsistent_reports(export):
+    _mutate(export, "sr-5216.json", _set(["legislature"], 51))
+    assert "combined_input" in check(export).codes("error")
+
+
+def test_without_derived_files_no_error(tmp_path):
+    reports = _reports()
+    _write(tmp_path / "nr-5216.json", reports["nr-5216"])
+    assert not check(tmp_path).items  # ein Rat ohne combine: kein Befund
+    _write(tmp_path / "sr-5216.json", reports["sr-5216"])
+    f = check(tmp_path)
+    assert f.ok and f.codes("info") == {"combined_absent"}
+
+
+# Einbindung in verify ------------------------------------------------------------------------
+
+
+def test_derived_files_are_not_reports(export):
+    by_path: dict[Path, dict] = {}
+    reports = load_exports([export], by_path)
+    assert sorted(reports) == ["nr-5215", "nr-5216", "sr-5216"]
+    assert all(p.parent == export for p in by_path)
+
+
+def test_latest_session_ignores_session_files(export):
+    f = Findings()
+    chosen = [p.name for p in latest_session_files([export], f)]
+    assert chosen == ["nr-5216.json", "sr-5216.json"]
+    hint = next(x for x in f.items if x.code == "latest_session_only")
+    assert "2 Sessionen beider Räte und die Schalen businesses/" in hint.message
+
+
+def test_run_checks_derived_files(export, monkeypatch):
+    # Die minimalen Berichte taugen nicht für P4 der Berichte: hier nur die Einbindung
+    monkeypatch.setattr("checks.verify.Verifier.verify", lambda self, reports: None)
+    findings, _ = run([export], None, None)
+    assert not {c for c in findings.codes("error") if not c.startswith("schema_")}
+    _mutate(export, "businesses/36.json", _set(["businesses", "100", "totals", "nr", "votes"], 9))
+    findings, _ = run([export], None, None)
+    assert "business_shard_mismatch" in findings.codes("error")
+
+
+def test_schema_accepts_derived_files(export):
+    docs = [(n, _load(export, n), True) for n in ("session-5216.json", "businesses/36.json")]
+    f = Findings()
+    check_export_schema({}, {}, {}, "x", f, combined=docs)
+    assert not f.items, [(x.code, x.where) for x in f.items]
+    bad = copy.deepcopy(docs[0][1])
+    bad["finals"][0]["votes"]["nr"][0]["lastName"] = "x"
+    bad["extra"] = 1
+    f = Findings()
+    check_export_schema({}, {}, {}, "x", f, combined=[("session-5216.json", bad, True)])
+    assert {"schema_unknown_key", "schema_person_key"} <= f.codes("error")
+    f = Findings()
+    check_export_schema({}, {}, {}, "x", f, combined=[("session-1.json", {"kind": "x"}, True)])
+    assert f.codes("error") == {"schema_type"}
+
+
+def test_single_derived_file_only_hint(export, monkeypatch):
+    monkeypatch.setattr("checks.verify.Verifier.verify", lambda self, reports: None)
+    findings, _ = run([export / "session-5216.json", export / "nr-5216.json"], None, None)
+    assert "combined_not_checked" in findings.codes("info")
+
+
+def test_unreadable_report(export):
+    _mutate(export, "sr-5216.json", lambda d: d["votes"][0].update(start="kein Datum"))
+    f = check(export)
+    assert "combined_input" in f.codes("error")

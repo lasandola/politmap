@@ -8,17 +8,20 @@
     "A|B = A oder B, Klammern gruppieren: [](number|null) ist eine Liste von Zahlen oder null.",
     "patterns: Schlüssel nach regulärem Ausdruck (z. B. broad_0.25 aus rules.yaml camps.broad_center_shares).",
     "Kopfdateien <id>.head.json: derselbe Bericht ohne die Felder unter without.",
+    "sessionBoth (session-<id>.json) und businessShard (businesses/<k>.json): Dateien beider Räte, docs/methode.md «Beide Räte zusammen».",
     "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
     "topic": "TopicReport",
-    "index": "ScopeIndex"
+    "index": "ScopeIndex",
+    "sessionBoth": "SessionBoth",
+    "businessShard": "BusinessShard"
   },
   "heads": {
     "without": ["votes", "businesses"]
@@ -568,6 +571,153 @@
     },
     "IndexTopic": {
       "required": {"id": "string", "label": "#LocalizedText", "counts": "{}number"}
+    },
+    "SessionBoth": {
+      "required": {
+        "id": "string",
+        "kind": "string",
+        "sessionId": "number",
+        "title": "#LocalizedText",
+        "legislature": "number",
+        "sessionType": "string|null",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "reports": "{}string",
+        "source": "{}#BothSource",
+        "topicFieldsVersion": "string|null",
+        "councils": "{}#BothCouncil",
+        "businesses": "#BothBusinessCount",
+        "topicFields": "[]#BothTopicField",
+        "withoutField": "number",
+        "finals": "[]#BothFinal",
+        "finalsSummary": "#BothFinalsSummary"
+      }
+    },
+    "BothSource": {
+      "required": {"name": "string", "downloadedAt": "string", "rulesVersion": "string"}
+    },
+    "BothCouncil": {
+      "required": {
+        "report": "string",
+        "status": "string",
+        "start": "string",
+        "end": "string",
+        "totals": "#Totals",
+        "businesses": "number",
+        "groups": "[]#BothGroup",
+        "displayOrder": "[]string",
+        "minVotes": "number",
+        "belowMinimum": "boolean",
+        "headline": "#Headline|null",
+        "patterns": "#BothPatterns|null",
+        "topBusiness": "#BothTopBusiness|null"
+      }
+    },
+    "BothGroup": {
+      "required": {"code": "string", "abbr": "#LocalizedText", "name": "#LocalizedText", "seats": "number"}
+    },
+    "BothPatterns": {
+      "required": {"items": "[]#BothPatternItem", "coverage": "#BothCoverage", "other": "#PatternOther"}
+    },
+    "BothPatternItem": {
+      "required": {"index": "number", "majority": "[]string", "others": "[]string", "type": "string|null", "count": "number", "share": "number|null"}
+    },
+    "BothCoverage": {
+      "required": {"count": "number", "share": "number|null"}
+    },
+    "BothTopBusiness": {
+      "extends": "TopBusiness",
+      "required": {"number": "string|null", "title": "#LocalizedText|null"}
+    },
+    "BothBusinessCount": {
+      "required": {"total": "number", "both": "number"}
+    },
+    "BothTopicField": {
+      "required": {"id": "string", "label": "#LocalizedText", "businesses": "number", "items": "[]number"},
+      "optional": {"nr": "number", "sr": "number"}
+    },
+    "BothFinal": {
+      "required": {
+        "businessId": "number",
+        "number": "string|null",
+        "title": "#LocalizedText",
+        "type": "#BothBusinessType|null",
+        "draft": "#Draft|null",
+        "topicFields": "[]string",
+        "votes": "{}[]#BothFinalVote",
+        "opposed": "boolean"
+      }
+    },
+    "BothBusinessType": {
+      "required": {"code": "string|null", "label": "#LocalizedText|null"}
+    },
+    "BothFinalVote": {
+      "required": {"id": "string", "start": "string", "result": "#BothVoteResult", "groups": "[]#BothVoteGroup", "opposed": "boolean"}
+    },
+    "BothVoteResult": {
+      "required": {"yes": "number", "no": "number", "abstain": "number", "outcome": "string"}
+    },
+    "BothVoteGroup": {
+      "required": {"group": "string", "position": "string"}
+    },
+    "BothFinalsSummary": {
+      "required": {"entries": "number", "opposed": "number"},
+      "optional": {"nr": "number", "sr": "number"}
+    },
+    "BusinessShard": {
+      "required": {"id": "string", "kind": "string", "shard": "number", "shards": "number", "businesses": "{}#ShardBusiness"}
+    },
+    "ShardBusiness": {
+      "required": {
+        "businessId": "number",
+        "source": "#ShardSource",
+        "business": "#ShardBusinessEntry",
+        "topicFields": "[]#TopicFieldLabel",
+        "groups": "{}[]#ShardGroup",
+        "totals": "{}#ShardTotals",
+        "stations": "[]#Station"
+      }
+    },
+    "ShardSource": {
+      "required": {"name": "string", "report": "string"}
+    },
+    "ShardBusinessEntry": {
+      "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
+      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts"}
+    },
+    "ShardGroup": {
+      "required": {"code": "string", "abbr": "#LocalizedText"}
+    },
+    "ShardTotals": {
+      "required": {"votes": "number", "counted": "number"}
+    },
+    "Station": {
+      "required": {
+        "report": "string",
+        "council": "string",
+        "sessionId": "number",
+        "title": "#LocalizedText",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "downloadedAt": "string",
+        "votes": "[]#StationVote"
+      }
+    },
+    "StationVote": {
+      "required": {
+        "id": "string",
+        "start": "string",
+        "voteType": "string",
+        "subject": "#LocalizedText|null",
+        "draft": "#Draft|null",
+        "result": "#BothVoteResult",
+        "filtered": "boolean",
+        "coalitionType": "string",
+        "pattern": "number|null"
+      },
+      "optional": {"groups": "[]#BothVoteGroup"}
     }
   }
 }

@@ -291,7 +291,7 @@ const pages: PageMessages = {
       lead: (fields) => fill(methodHead.sections.topics.lead, { fields: fields == null ? '' : String(fields) }),
       more: {
         table: (version) =>
-          `L’attribuzione si trova in \`config/topics.yaml\`${version ? `, versione ${version}` : ''}. Ogni settore ufficiale appartiene a un solo ambito tematico. Non stabiliamo un tema principale: tutti gli ambiti tematici di un oggetto valgono allo stesso modo. L’attribuzione è una prima versione e sarà ancora verificata. Se cambia, la versione aumenta.`,
+          `L’attribuzione si trova in \`config/topics.yaml\`${version ? `, versione ${version}` : ''}. Ogni settore ufficiale appartiene a un solo ambito tematico. Non stabiliamo un tema principale: tutti gli ambiti tematici di un oggetto valgono allo stesso modo. L’attribuzione è stata verificata e confermata. Se cambia, la versione aumenta.`,
         counts:
           'Per ambito tematico esistono per ora solo numeri: quanti oggetti e quante votazioni contate ne fanno parte, senza una cifra chiave propria. Un singolo oggetto con molte votazioni, come il preventivo, può costituire quasi da solo un ambito. Poiché un oggetto può avere più ambiti, la somma su tutti gli ambiti può superare il totale. Le votazioni senza oggetto non appartengono ad alcun ambito.',
         filter: 'Il filtro tematico mostra solo le votazioni di un ambito tematico o le evidenzia. Non cambia alcuna cifra chiave.',

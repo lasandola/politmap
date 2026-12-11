@@ -292,7 +292,7 @@ const pages: PageMessages = {
       lead: (fields) => fill(methodHead.sections.topics.lead, { fields: fields == null ? '' : String(fields) }),
       more: {
         table: (version) =>
-          `L’attribution figure dans \`config/topics.yaml\`${version ? `, version ${version}` : ''}. Chaque domaine officiel appartient à un seul domaine thématique. Nous ne désignons pas de thème principal\u202f: tous les domaines thématiques d’un objet ont le même rang. L’attribution est une première version et sera encore vérifiée. Si elle change, sa version augmente.`,
+          `L’attribution figure dans \`config/topics.yaml\`${version ? `, version ${version}` : ''}. Chaque domaine officiel appartient à un seul domaine thématique. Nous ne désignons pas de thème principal\u202f: tous les domaines thématiques d’un objet ont le même rang. L’attribution a été vérifiée et confirmée. Si elle change, sa version augmente.`,
         counts:
           'Par domaine thématique, il n’y a pour l’instant que des nombres\u202f: combien d’objets et de votes comptés en font partie, sans chiffre clé propre. Un seul objet comptant de nombreux votes, comme le budget, peut constituer presque à lui seul un domaine. Comme un objet peut relever de plusieurs domaines, la somme sur tous les domaines peut dépasser le total. Les votes sans objet n’appartiennent à aucun domaine.',
         filter: 'Le filtre thématique affiche seulement les votes d’un domaine thématique ou les met en évidence. Il ne change aucun chiffre clé.',
