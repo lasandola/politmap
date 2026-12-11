@@ -9,7 +9,7 @@
 
 # 0.4.0: Infomaniak als Standard (11.12.2026), Preise, Kostendeckel, neue Route.
 # 0.5.0: Reserve für das nächste Geschäft beim Kostendeckel (budget.min_reserve_share).
-version: "0.6.0"
+version: "0.6.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 prompt_version: "2"
@@ -258,10 +258,11 @@ endpoints:
     timeout_seconds: 1800
     structured_output: json_schema
   infomaniak:
-    # Offene Modelle, Rechenzentren in der Schweiz (Entscheid 11.12.2026). Route der
-    # Doku: POST https://api.infomaniak.com/1/ai/{product_id}/openai/chat/completions mit
-    # Bearer-Token (die Route /2/llm/… ist veraltet). Schlüssel und Produkt-ID nie ins Repo.
-    base_url: "https://api.infomaniak.com/1/ai/${INFOMANIAK_PRODUCT_ID}/openai"
+    # Offene Modelle, Rechenzentren in der Schweiz (Entscheid 11.12.2026). Route:
+    # POST https://api.infomaniak.com/2/ai/{product_id}/openai/v1/chat/completions mit
+    # Bearer-Token. Die ältere Route /1/ai/…/openai kennt nur alte Modelle (Probelauf 11.12.:
+    # «The selected model is invalid»), /2/llm/… ist veraltet. Schlüssel und Produkt-ID nie ins Repo.
+    base_url: "https://api.infomaniak.com/2/ai/${INFOMANIAK_PRODUCT_ID}/openai/v1"
     api_key_env: INFOMANIAK_API_KEY
     timeout_seconds: 600
     # Ob json_schema unterstützt wird, ist nicht dokumentiert: Rückfall siehe oben.

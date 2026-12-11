@@ -43,7 +43,7 @@ def test_route_and_bearer_token(source, infomaniak_env):  # noqa: F811
     assert "error" not in record
     request = log[0]
     assert request.method == "POST"
-    assert str(request.url) == "https://api.infomaniak.com/1/ai/4711/openai/chat/completions"
+    assert str(request.url) == "https://api.infomaniak.com/2/ai/4711/openai/v1/chat/completions"
     assert request.headers["Authorization"] == "Bearer geheim-test"
     body = json.loads(request.content)
     assert body["model"] == "google/gemma-4-31B-it"
@@ -275,7 +275,7 @@ def test_server_text_and_product_id_stay_out_of_messages(
 ):
     _, src = source
     writer = SETTINGS.model("gemma-4-31b")
-    body = "product 4711 unknown at https://api.infomaniak.com/1/ai/4711/openai"
+    body = "product 4711 unknown at https://api.infomaniak.com/2/ai/4711/openai/v1"
     client = ChatClient(
         writer.endpoint,
         transport=httpx.MockTransport(lambda r: httpx.Response(status, text=body)),
