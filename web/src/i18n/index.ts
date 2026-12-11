@@ -1,0 +1,107 @@
+import { createContext, useContext } from 'react'
+import type { Lang, LocalizedText } from '../data/types'
+import de, { type Messages } from './de'
+import fr from './fr'
+import it from './it'
+
+export type { Messages }
+
+export const LANGS: Lang[] = ['de', 'fr', 'it']
+export const catalogs: Record<Lang, Messages> = { de, fr, it }
+
+export interface I18n {
+  lang: Lang
+  m: Messages
+}
+
+export const I18nContext = createContext<I18n>({ lang: 'de', m: de })
+
+export function useI18n(): I18n {
+  return useContext(I18nContext)
+}
+
+export function isLang(x: string | undefined): x is Lang {
+  return !!x && (LANGS as string[]).includes(x)
+}
+
+// Fehlt ein Text in der Sprache der Seite, zeigt sie Deutsch.
+export function pick(text: LocalizedText | null | undefined, lang: Lang): string {
+  if (!text) return ''
+  return text[lang] ?? text.de
+}
+
+// Prozent mit geschütztem Leerzeichen, wie in Schweizer Medien üblich
+export function pct(share: number): string {
+  return `${Math.round(share * 100)} %`
+}
+
+// Zwei Nachkommastellen mit Komma (de, fr, it)
+export function dec2(n: number): string {
+  return n.toFixed(2).replace('.', ',')
+}
+
+// Aufzählung in Teilen, damit jedes Element für sich gesetzt werden kann (z. B. ohne Umbruch)
+export function listParts(items: string[], m: Messages): { type: 'element' | 'literal'; value: string }[] {
+  return new Intl.ListFormat(m.locale, { type: 'conjunction' }).formatToParts(items)
+}
+
+// Untertitel einer Abstimmung: Entwurf (Vorlage) und Gegenstand. Der Gegenstand kommt schon
+// bereinigt (subjectText), der Entwurf aus dem Export (votes[].draft).
+export function voteSubline(
+  draft: { number: string | null; title: LocalizedText | null } | undefined,
+  subject: string,
+  lang: Lang,
+  m: Messages,
+): string {
+  const title = pick(draft?.title, lang)
+  const number = draft?.number ? m.vote.draft(draft.number) : ''
+  const d = number && title ? `${number}${m.punct.colon}${title}` : number || title
+  return [d, subject].filter(Boolean).join(' · ')
+}
+
+export function listJoin(items: string[], m: Messages): string {
+  return new Intl.ListFormat(m.locale, { type: 'conjunction' }).format(items)
+}
+
+function parseDate(iso: string): Date {
+  // Reine Daten als Mittag lesen, damit keine Zeitzone den Tag verschiebt
+  return new Date(iso.length === 10 ? `${iso}T12:00:00` : iso)
+}
+
+export function formatDay(iso: string, m: Messages, withYear = false): string {
+  return new Intl.DateTimeFormat(m.locale, {
+    day: 'numeric',
+    month: 'long',
+    ...(withYear ? { year: 'numeric' } : {}),
+  }).format(parseDate(iso))
+}
+
+// Monat und Jahr, z. B. «Dezember 2023»
+export function formatMonthYear(iso: string, m: Messages): string {
+  return new Intl.DateTimeFormat(m.locale, { month: 'long', year: 'numeric' }).format(parseDate(iso))
+}
+
+// Langes Datum mit Wochentag, z. B. «Montag, 30. November 2026»
+export function formatDayLong(iso: string, m: Messages): string {
+  const d = parseDate(iso)
+  return new Intl.DateTimeFormat(m.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d)
+}
+
+export function formatDayShort(iso: string, m: Messages): { weekday: string; date: string } {
+  const d = parseDate(iso)
+  return {
+    weekday: new Intl.DateTimeFormat(m.locale, { weekday: 'short' }).format(d).replace('.', ''),
+    date: new Intl.DateTimeFormat(m.locale, { day: 'numeric', month: 'numeric' }).format(d),
+  }
+}
+
+export function formatDateTime(iso: string, m: Messages): string {
+  return new Intl.DateTimeFormat(m.locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Zurich',
+  }).format(new Date(iso))
+}

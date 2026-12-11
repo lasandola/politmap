@@ -1,0 +1,166 @@
+# KI-Texte zu Geschäft 26.051, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260051
+number: '26.051'
+title:
+  de: Finanzierung der Rüstungsausgaben der Armee durch Erhöhung des MWST-Satzes
+  fr: Financement de dépenses d’armement de l’armée au moyen d’un relèvement de la TVA
+  it: Finanziamento di uscite per l’armamento dell’esercito tramite un aumento dell'IVA
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Mehrwertsteuer für 12 Jahre erhöhen, um Rüstungsausgaben der Armee zu finanzieren.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat will die Mehrwertsteuer ab 2028 während 12 Jahren erhöhen und die Mehreinnahmen ausschliesslich für prioritäre Rüstungsausgaben der Armee einsetzen.
+      facts: [f1, f2, f3]
+    - text: Der Normalsatz steigt um 0,5, der Sondersatz um 0,3 Prozentpunkte; der reduzierte Satz etwa für Lebensmittel bleibt gleich.
+      facts: [f4]
+    - text: Laut Bundesrat braucht die Armee in den kommenden Jahren 24 Milliarden Franken zusätzlich für Rüstungsinvestitionen.
+      facts: [f5]
+    - text: Ohne neue Volksabstimmung kann die Erhöhung nicht verlängert werden; über die Mittel des Fonds entscheidet das Parlament.
+      facts: [f8, f10]
+    summaryEasy:
+    - text: Der Bundesrat will mehr Geld für die Armee.
+      facts: [f2]
+    - text: Dafür soll die Mehrwertsteuer steigen.
+      facts: [f1]
+    - text: Das gilt ab 2028 für 12 Jahre.
+      facts: [f3]
+    - text: Für Lebensmittel bleibt die Steuer gleich.
+      facts: [f4]
+    - text: Laut Bundesrat braucht die Armee 24 Milliarden Franken mehr.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut relever la TVA pendant 12 ans pour financer des dépenses d'armement de l'armée.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral veut relever la TVA à partir de 2028 pendant 12 ans et affecter les recettes supplémentaires exclusivement aux dépenses d'armement prioritaires de l'armée.
+      facts: [f1, f2, f3]
+    - text: Le taux normal augmente de 0,5 et le taux spécial de 0,3 points de pourcentage; le taux réduit, par exemple pour les denrées alimentaires, ne change pas.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, l'armée a besoin ces prochaines années de 24 milliards de francs de plus pour l'armement.
+      facts: [f5]
+    - text: Le relèvement ne peut pas être prolongé sans nouvelle votation populaire; le Parlement décide de l'utilisation des moyens du fonds.
+      facts: [f8, f10]
+    summaryEasy:
+    - text: Le Conseil fédéral veut plus d'argent pour l'armée.
+      facts: [f2]
+    - text: Pour cela, la TVA doit augmenter.
+      facts: [f1]
+    - text: Cela vaut dès 2028, pendant 12 ans.
+      facts: [f3]
+    - text: Pour la nourriture, la taxe ne change pas.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, l'armée a besoin de 24 milliards de francs de plus.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare l'IVA per 12 anni per finanziare uscite per l'armamento dell'esercito.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale vuole aumentare l'IVA dal 2028 per 12 anni e destinare le entrate supplementari esclusivamente alle uscite prioritarie per l'armamento dell'esercito.
+      facts: [f1, f2, f3]
+    - text: L'aliquota normale aumenta di 0,5 e l'aliquota speciale di 0,3 punti percentuali; l'aliquota ridotta, ad esempio per le derrate alimentari, non cambia.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, nei prossimi anni l'esercito ha bisogno di 24 miliardi di franchi supplementari per investimenti nell'armamento.
+      facts: [f5]
+    - text: L'aumento non può essere prorogato senza una nuova votazione popolare; sull'impiego dei mezzi del fondo decide il Parlamento.
+      facts: [f8, f10]
+    summaryEasy:
+    - text: Il Consiglio federale vuole più soldi per l'esercito.
+      facts: [f2]
+    - text: Per questo l'IVA deve aumentare.
+      facts: [f1]
+    - text: Vale dal 2028 per 12 anni.
+      facts: [f3]
+    - text: Per gli alimenti l'imposta non cambia.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, l'esercito ha bisogno di 24 miliardi di franchi in più.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will die Mehrwertsteuer wegen der Sicherheitslage während 12 Jahren um 0,5 Prozentpunkte erhöhen.
+  quote: Aufgrund der verschärften Sicherheitslage will der Bundesrat die Sicherheit und Verteidigung der Schweiz stärken und dazu die Mehrwertsteuer während 12 Jahren um 0,5 Prozentpunkte erhöhen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Mehreinnahmen sind ausschliesslich für prioritäre Rüstungsausgaben der Armee bestimmt.
+  quote: Die dadurch erzielten Mehreinnahmen werden ausschliesslich für prioritäre Rüstungsausgaben der Armee eingesetzt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Erhöhung soll ab 2028 gelten.
+  quote: Der Bundesrat will diesen Mehrbedarf durch eine Erhöhung der Mehrwertsteuer ab 2028 für die Dauer von 12 Jahren decken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Normalsatz steigt um 0,5, der Sondersatz um 0,3 Prozentpunkte; der reduzierte Satz etwa für Lebensmittel bleibt.
+  quote: Der Normalsatz soll befristet um 0,5 Prozentpunkte und der Sondersatz um 0,3 Prozentpunkte steigen. Der reduzierte Mehrwertsteuersatz, welcher beispielsweise auf Lebensmittel oder Medikamenten erhoben wird, wird nicht erhöht.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat braucht die Armee in den kommenden Jahren 24 Milliarden Franken zusätzlich für Rüstungsinvestitionen.
+  quote: Zur Abwehr der wahrscheinlichsten Bedrohungen, d.h. hybrider Aktionen und Bedrohungen aus der Distanz, benötigt die Armee in den kommenden Jahren 24 Milliarden Franken an zusätzlichen Rüstungsinvestitionen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: 15 Milliarden Franken sind für den raschen Aufbau von Fähigkeiten zur Abwehr der wahrscheinlichsten Bedrohungen vorgesehen.
+  quote: 15 Milliarden Franken für den raschen Fähigkeitsaufbau zur Abwehr der wahrscheinlichsten Bedrohungen.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: 9 Milliarden Franken sollen die Preissteigerungen im Rüstungsbereich ausgleichen.
+  quote: 9 Milliarden Franken, um die erheblichen Preissteigerungen im Rüstungsbereich infolge der weltweit erhöhten Nachfrage auszugleichen.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Erhöhung ist auf 12 Jahre befristet und kann ohne neue Volksabstimmung nicht verlängert werden.
+  quote: Die Mehrwertststeuer ist zeitlich auf 12 Jahre befristet und kann ohne erneute Volksabstimmung nicht verlängert werden.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Ein Rüstungsfonds darf sich bis maximal 6 Milliarden Franken verschulden; die Schuld muss bis zum Ende der Erhöhung abgebaut sein.
+  quote: Die Verschuldung ist auf maximal 6 Milliarden Franken begrenzt und muss bis zum Ende der befristeten Mehrwertsteuererhöhung wieder abgebaut sein.
+- id: f10
+  field: initialSituation
+  lang: de
+  statement: Über die Verwendung der Mittel des Fonds entscheidet das Parlament.
+  quote: Das Parlament entscheidet über die Mittelverwendung des Fonds.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5216/20261206T215534Z
+  downloadedAt: '2026-12-06T21:56:23+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:886fac2b93d4ad2f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260051
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

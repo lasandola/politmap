@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 24.419, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240419
+number: '24.419'
+title:
+  de: Kinder unverheirateter Eltern. Für eine gemeinsame elterliche Sorge ab der Geburt
+  fr: Pour l'autorité parentale conjointe dès la naissance de l'enfant de parents non mariés
+  it: Autorità parentale congiunta dalla nascita per i figli di genitori non coniugati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die gemeinsame elterliche Sorge ab der Geburt auch für unverheiratete Eltern.
+      facts: [f7]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die gemeinsame elterliche Sorge ab der Geburt gilt, ob die Eltern verheiratet sind oder nicht.
+      facts: [f7]
+    - text: Heute gilt sie bei verheirateten Eltern automatisch, unverheiratete Eltern müssen dafür eine gemeinsame Erklärung abgeben.
+      facts: [f3, f4]
+    - text: Bis dahin hat die Mutter die Sorge allein; die Initiative will, dass sie in dieser Zeit Vater und Mutter gemeinsam zusteht.
+      facts: [f5, f1]
+    - text: Die Kindesschutzbehörde könnte weiterhin die alleinige Sorge einführen, wenn ein Elternteil dafür nicht in Frage kommt.
+      facts: [f8]
+    summaryEasy:
+    - text: Sind Eltern verheiratet, sorgen beide ab der Geburt für das Kind.
+      facts: [f3]
+    - text: Sind sie nicht verheiratet, braucht es dafür eine Erklärung.
+      facts: [f4]
+    - text: Bis dahin sorgt die Mutter allein.
+      facts: [f5]
+    - text: Eine Initiative will das ändern.
+      facts: [f7]
+    - text: Beide Eltern sollen immer ab der Geburt sorgen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'autorité parentale conjointe dès la naissance, aussi pour les parents non mariés.
+      facts: [f7]
+    summary:
+    - text: Une initiative parlementaire demande que l'autorité parentale conjointe s'applique dès la naissance, que les parents soient mariés ou non.
+      facts: [f7]
+    - text: Aujourd'hui, elle s'applique automatiquement aux parents mariés, alors que les parents non mariés doivent déposer une déclaration commune.
+      facts: [f3, f4]
+    - text: Jusque-là, la mère a seule l'autorité parentale; l'initiative veut que le père et la mère l'exercent conjointement pendant cette période.
+      facts: [f5, f1]
+    - text: L'autorité de protection de l'enfant pourrait toujours instaurer l'autorité parentale exclusive si un parent n'entre pas en ligne de compte.
+      facts: [f8]
+    summaryEasy:
+    - text: Chez les parents mariés, les deux décident ensemble pour l'enfant dès la naissance.
+      facts: [f3]
+    - text: Les parents non mariés doivent faire une déclaration pour cela.
+      facts: [f4]
+    - text: Avant, seule la mère décide.
+      facts: [f5]
+    - text: Une initiative veut changer cela.
+      facts: [f7]
+    - text: Les deux parents doivent décider ensemble dès la naissance.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'autorità parentale congiunta dalla nascita anche per i genitori non coniugati.
+      facts: [f7]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che l'autorità parentale congiunta valga dalla nascita, indipendentemente dal fatto che i genitori siano coniugati o no.
+      facts: [f7]
+    - text: Oggi vale automaticamente per i genitori coniugati, mentre i genitori non coniugati devono presentare una dichiarazione comune.
+      facts: [f3, f4]
+    - text: Fino ad allora l'autorità parentale spetta solo alla madre; l'iniziativa vuole che in questo periodo spetti congiuntamente al padre e alla madre.
+      facts: [f5, f1]
+    - text: L'autorità di protezione dei minori potrebbe continuare a introdurre l'autorità parentale esclusiva se un genitore non entra in linea di conto.
+      facts: [f8]
+    summaryEasy:
+    - text: Se i genitori sono sposati, padre e madre decidono insieme per il figlio dalla nascita.
+      facts: [f3]
+    - text: I genitori non sposati devono fare una dichiarazione.
+      facts: [f4]
+    - text: Prima decide solo la madre.
+      facts: [f5]
+    - text: Un'iniziativa vuole cambiare questa regola.
+      facts: [f7]
+    - text: Entrambi i genitori devono decidere insieme dalla nascita.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative will im Zivilgesetzbuch festhalten, dass die elterliche Sorge Vater und Mutter gemeinsam zusteht, bis die Erklärung vorliegt.
+  quote: 5 Bis die Erklärung vorliegt, steht die elterliche Sorge dem Vater und der Mutter gemeinsam zu.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist die gemeinsame elterliche Sorge seit 2014 die Regel und die alleinige Sorge die Ausnahme.
+  quote: Seit 2014 ist die gemeinsame elterliche Sorge in der Schweizer Gesetzgebung die Regel und die alleinige Sorge nur noch die Ausnahme.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Bei Kindern verheirateter Eltern gilt die gemeinsame Sorge automatisch ab der Geburt.
+  quote: Für Kinder verheirateter Eltern gilt dieser Grundsatz automatisch ab der Geburt, ohne dass es eines Gerichtsentscheids bedarf, selbst wenn die Eltern getrennt leben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Unverheiratete Eltern müssen für die gemeinsame Sorge eine gemeinsame Erklärung abgeben.
+  quote: Bei Kindern unverheirateter Eltern müssen die Eltern eine gemeinsame Erklärung abgeben, um die gemeinsame elterliche Sorge zu begründen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Bis zur gemeinsamen Erklärung oder zum Entscheid der Kindesschutzbehörde hat heute die Mutter die Sorge allein.
+  quote: Allerdings steht gemäss dem Gesetz bis zur gemeinsamen Erklärung oder bis zum Entscheid der KESB die Sorge allein der Mutter zu (Art. 298a Abs. 5 ZGB).
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung hält es für inkohärent, den Vater bis dahin von der gemeinsamen Sorge auszuschliessen.
+  quote: Es ist jedoch inkohärent, den Vater während der Zeit von der Geburt bis zur gemeinsamen Erklärung oder zum Entscheid der KESB von der gemeinsamen elterlichen Sorge auszuschliessen
+- id: f7
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative schlägt vor, die gemeinsame elterliche Sorge ab der Geburt anzuerkennen, ob die Eltern verheiratet sind oder nicht.
+  quote: Die vorliegende parlamentarische Initiative schlägt daher vor, dass unabhängig davon, ob die Eltern verheiratet sind oder nicht, ab der Geburt des Kindes die gemeinsame elterliche Sorge anerkannt wird.
+- id: f8
+  field: statementOfReasons
+  lang: de
+  statement: Die Kindesschutzbehörde könnte weiterhin die alleinige Sorge einführen, wenn ein Elternteil dafür nicht in Frage kommt.
+  quote: Die KESB wäre weiterhin befugt, in Fällen, in denen ein Elternteil für die Übernahme der elterlichen Sorge nicht in Frage kommt, wieder die alleinige Sorge einzuführen.
+- id: f9
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wird ein Drittel aller Kinder unehelich geboren.
+  quote: Ein Drittel aller Kinder wird mittlerweile unehelich geboren, und alles deutet darauf hin, dass diese Zahl noch weiter steigen wird.
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summary
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summary
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:46+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2a88543aba66a1e4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240419
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

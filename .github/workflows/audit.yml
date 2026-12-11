@@ -1,0 +1,63 @@
+name: Sicherheit
+
+# Wöchentlicher Sicherheits-Scan (Betrieb, docs/betrieb.md): bekannte Schwachstellen in den
+# Abhängigkeiten von Pipeline und Website, dazu die Workflows selbst. Läuft auch bei Pull
+# Requests, die Abhängigkeiten oder Workflows ändern. Ein Befund färbt den Lauf rot, GitHub
+# meldet ihn per E-Mail. Werkzeuge: pip-audit (Apache-2.0), npm audit, zizmor (MIT).
+
+on:
+  schedule:
+    - cron: "15 5 * * 1"  # Montag, 06:15 Zürcher Winterzeit
+  pull_request:
+    paths:
+      - "uv.lock"
+      - "pyproject.toml"
+      - "web/package.json"
+      - "web/package-lock.json"
+      - ".github/workflows/**"
+      - ".github/dependabot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: pip-audit
+        run: |
+          # Genau die Versionen aus uv.lock, auch die Entwicklungswerkzeuge (laufen in CI).
+          uv export --locked --all-groups --no-hashes --no-emit-project --format requirements-txt > req.txt
+          uvx pip-audit==2.10.1 --requirement req.txt --disable-pip --no-deps --progress-spinner off
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: npm audit
+        # Ab mittlerem Schweregrad; Build-Werkzeuge zählen mit, weil sie in CI laufen.
+        run: npm audit --package-lock-only --audit-level=moderate
+
+  workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: zizmor
+        # Nur mittlere und hohe Befunde färben den Lauf rot; Hinweise stehen im Log.
+        run: uvx zizmor==1.33.1 --offline --min-severity medium .github/workflows/

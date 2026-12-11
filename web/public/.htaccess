@@ -1,0 +1,72 @@
+# Server-Regeln für das Hosting (Apache, Metanet). Pflege: Betrieb, siehe docs/betrieb.md.
+# __INLINE_SCRIPT_HASHES__ ersetzt der Workflow «Website» vor dem Hochladen durch die Hashes
+# der Inline-Skripte in index.html (python -m deploy csp). Bleibt er stehen, blockiert der
+# Browser nur das Theme-Skript; die Seite läuft weiter.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType application/json .json
+  AddType font/woff2 .woff2
+</IfModule>
+
+RewriteEngine On
+
+# Nur HTTPS. Steht ein Proxy davor, zeigt X-Forwarded-Proto das Protokoll.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Versteckte Dateien nie ausliefern, ausser .well-known (Zertifikat von Let's Encrypt).
+RewriteRule (^|/)\.(?!well-known/) - [F]
+
+# Startadresse «/»: auf die Sprache des Browsers weiterleiten, damit auch Suchmaschinen und
+# Programme ohne JavaScript eine Seite finden. Massgebend ist die erste unterstützte Sprache
+# (de, fr, it) in Accept-Language, wie in der App; sonst Deutsch. 302, weil die Antwort
+# vom Browser abhängt.
+RewriteCond %{HTTP:Accept-Language} ^(?:(?!\s*(?:de|fr|it))[^,]*,)*\s*fr [NC]
+RewriteRule ^$ /fr/ [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^(?:(?!\s*(?:de|fr|it))[^,]*,)*\s*it [NC]
+RewriteRule ^$ /it/ [R=302,L]
+RewriteRule ^$ /de/ [R=302,L]
+
+# Adressen ohne eigene Datei bekommen die App, die den Pfad selbst auswertet (/de/nr/5216/ usw.).
+# Nicht für Daten und Assets und nicht für Dateinamen mit Endung (robots.txt, sitemap.xml,
+# favicon.ico, …): Eine fehlende Datei soll dort als 404 auffallen, nicht als Startseite.
+RewriteCond %{REQUEST_URI} !^/(assets|data)/
+RewriteCond %{REQUEST_URI} !\.[a-z0-9]{1,12}$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  # Browser merken sich ein Jahr lang, dass die Seite nur über HTTPS läuft.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  # Die Weiterleitung von «/» hängt von der Sprache ab: Zwischenspeicher sollen das wissen.
+  <If "%{REQUEST_URI} == '/'">
+    Header always merge Vary "Accept-Language"
+  </If>
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Nur eigene Dateien, keine fremden Server. Stile inline erlaubt (Grafiken setzen Positionen
+  # und Farben per style; geringes Risiko, die Seite hat keine Nutzereingaben). Einbettung in
+  # andere Seiten über HTTPS ist gewollt (?theme=), darum frame-ancestors https: und kein
+  # X-Frame-Options.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.sario.li __INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://analytics.sario.li; font-src 'self'; connect-src 'self' https://analytics.sario.li; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors https:; upgrade-insecure-requests"
+
+  # Dateien mit Hash im Namen ändern sich nie: ein Jahr im Cache. Alles andere (Seiten,
+  # Daten) fragt jedes Mal nach, weil der Zeitplan die Daten bis dreimal täglich erneuert.
+  Header set Cache-Control "no-cache"
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>

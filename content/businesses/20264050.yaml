@@ -1,0 +1,178 @@
+# KI-Texte zu Geschäft 26.4050, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264050
+number: '26.4050'
+title:
+  de: Nationales Register für Implantate
+  fr: Registre national pour les implants
+  it: Registro nazionale degli impianti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will ein nationales Register mit den Einkaufspreisen von Implantaten.
+      facts: [f1, f3]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat ein nationales Register für Implantate einführt, die von der Grundversicherung vergütet werden.
+      facts: [f1]
+    - text: Es soll die Einkaufspreise anonymisiert erfassen und nur Behörden, Spitälern und Krankenversicherungen zugänglich sein.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist Preistransparenz zentral, ein Register würde aber erheblichen Aufwand verursachen; stattdessen sollen Implantate auf der Rechnung eindeutig erkennbar sein.
+      facts: [f6, f8, f9]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f10]
+    summaryEasy:
+    - text: Laut Preisüberwacher zahlen Spitäler für Implantate ganz verschiedene Preise.
+      facts: [f4]
+    - text: Eine Motion will die Preise in einer Liste sammeln.
+      facts: [f3]
+    - text: Laut Bundesrat gibt das viel Arbeit.
+      facts: [f8]
+    - text: Der Bundesrat ist gegen die Motion.
+      facts: [f10]
+  fr:
+    teaser:
+    - text: Une motion demande un registre national des prix d'achat des implants.
+      facts: [f1, f3]
+    summary:
+    - text: Une motion demande que le Conseil fédéral crée un registre national pour les implants remboursés par l'assurance obligatoire des soins.
+      facts: [f1]
+    - text: Il recenserait les prix d'achat de manière anonymisée et serait accessible uniquement aux autorités, aux hôpitaux et aux assurances-maladie.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, la transparence des prix compte, mais un registre entraînerait une charge considérable; les implants devraient plutôt être identifiables sur la facture.
+      facts: [f6, f8, f9]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f10]
+    summaryEasy:
+    - text: Selon le Surveillant des prix, les hôpitaux paient des prix très différents pour les implants.
+      facts: [f4]
+    - text: Une motion veut réunir les prix d'achat dans un registre.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, ce serait beaucoup de travail.
+      facts: [f8]
+    - text: Le Conseil fédéral est contre la motion.
+      facts: [f10]
+  it:
+    teaser:
+    - text: Una mozione chiede un registro nazionale dei prezzi d'acquisto degli impianti.
+      facts: [f1, f3]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale istituisca un registro nazionale degli impianti rimunerati dall'assicurazione obbligatoria delle cure medico-sanitarie.
+      facts: [f1]
+    - text: Il registro rileverebbe i prezzi d'acquisto in forma anonima e sarebbe accessibile solo ad autorità, ospedali e assicuratori-malattie.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale la trasparenza dei prezzi conta, ma un registro comporterebbe un onere considerevole; gli impianti dovrebbero invece essere identificabili in fattura.
+      facts: [f6, f8, f9]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f10]
+    summaryEasy:
+    - text: Secondo il Sorvegliante dei prezzi, gli ospedali pagano prezzi molto diversi per gli impianti.
+      facts: [f4]
+    - text: Una mozione vuole raccogliere i prezzi d'acquisto in un registro.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, sarebbe molto lavoro.
+      facts: [f8]
+    - text: Il Consiglio federale è contro la mozione.
+      facts: [f10]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion beauftragt den Bundesrat, ein nationales Register für Implantate einzuführen, die von der Grundversicherung vergütet werden.
+  quote: Der Bundesrat wird beauftragt, ein nationales Register für Implantate einzuführen, die von der obligatorischen Krankenpflegeversicherung (OKP) vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zugang zum Register sollen nur Behörden, Spitäler und Krankenversicherungen haben.
+  quote: Der Zugang zu dieser Datenbank soll den Behörden, den Spitälern und den Krankenversicherungen vorbehalten sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Das Register soll die tiefsten, höchsten und durchschnittlichen Einkaufspreise für Implantate anonymisiert erfassen.
+  quote: Der Bund, oder beauftragte Dritte, ist für die Entwicklung eines solchen Registers verantwortlich, um die tiefsten, die höchsten und die durchschnittlichen Einkaufspreise für Implantate anonymisiert zu erheben und zu analysieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung zeigt eine Untersuchung des Preisüberwachers grosse Unterschiede bei den Einkaufspreisen für Implantate in Schweizer Spitälern.
+  quote: Eine Untersuchung des Preisüberwachers zeigt erhebliche Unterschiede bei den Einkaufspreisen für orthopädische und kardiale Implantate in Schweizer Spitälern auf
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung halten 93 Prozent der Spitäler die Preise für Implantate im Vergleich zu Europa für deutlich zu hoch.
+  quote: Die grosse Mehrheit der Schweizer Spitäler (93 Prozent) ist denn auch der Ansicht, dass die Preise für medizinische Implantate im Vergleich zum restlichen Europa deutlich zu hoch sind.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält Preistransparenz bei Implantaten für einen funktionierenden Markt für essenziell.
+  quote: Der Bundesrat teilt die Auffassung, dass die Preistransparenz auch im Bereich der Implantate für einen funktionierenden Markt essenziell ist.
+- id: f7
+  field: response
+  lang: de
+  statement: Ein eigenes Register mit Einkaufspreisen hält der Bundesrat dafür aber nicht für geeignet.
+  quote: Den von der Motion vorgeschlagenen Weg über ein eigenständiges nationales Register mit Einkaufspreisen erachtet er jedoch nicht als geeignetes Instrument zur Stärkung der Preistransparenz.
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Register erheblichen administrativen und technischen Aufwand verursachen.
+  quote: Die Einrichtung eines Registers würde entsprechend einen erheblichen administrativen und technischen Aufwand verursachen
+- id: f9
+  field: response
+  lang: de
+  statement: Stattdessen sollen separat abrechenbare Implantate auf der Rechnung eindeutig identifizierbar sein.
+  quote: sollen dahingehend ergänzt werden, dass separat abrechenbare Medizinprodukte, wie Implantate, auf der Rechnung eindeutig identifizierbar sein müssen.
+- id: f10
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:021cddf7c283af57
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264050
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

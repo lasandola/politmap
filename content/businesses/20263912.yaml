@@ -1,0 +1,166 @@
+# KI-Texte zu Geschäft 26.3912, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263912
+number: '26.3912'
+title:
+  de: Verzicht auf sicherheitspolitisch nachteilige Suspendierungsklauseln
+  fr: Renoncer aux clauses de suspension, préjudiciables à la sécurité du pays
+  it: Rinuncia a clausole sospensive svantaggiose per la politica di sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will keine Suspendierungsklauseln mehr in sicherheitspolitischen Abkommen.
+      facts: [f1]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat in neue sicherheitspolitische Abkommen keine Suspendierungsklauseln mehr aufnimmt und sie aus bestehenden schrittweise entfernt.
+      facts: [f1]
+    - text: Laut Begründung setzt eine solche Klausel Abkommen ausgerechnet dann ausser Kraft, wenn sie gebraucht würden.
+      facts: [f3]
+    - text: Laut Bundesrat erlaubt die Klausel verteidigungspolitische Kooperationen unter Einhaltung des Neutralitätsrechts.
+      facts: [f6, f7]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f10]
+    summaryEasy:
+    - text: Die Schweiz arbeitet mit anderen Ländern für die Sicherheit zusammen.
+      facts: [f1]
+    - text: Laut Motion können manche Verträge sofort gestoppt werden.
+      facts: [f2]
+    - text: Die Motion will diese Regel streichen.
+      facts: [f1]
+    - text: Laut Bundesrat braucht es die Regel wegen der Neutralität.
+      facts: [f7]
+    - text: Der Bundesrat ist gegen die Motion.
+      facts: [f10]
+  fr:
+    teaser:
+    - text: Une motion demande de renoncer aux clauses de suspension dans les accords de coopération en matière de sécurité.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral n'inclue plus de clauses de suspension dans les nouveaux accords de coopération relevant de la sécurité et les élimine progressivement des accords existants.
+      facts: [f1]
+    - text: Selon le développement, une telle clause suspend les accords justement au moment où l'on en aurait besoin.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la clause permet des coopérations en matière de défense tout en respectant le droit de la neutralité.
+      facts: [f6, f7]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f10]
+    summaryEasy:
+    - text: La Suisse travaille avec d'autres pays pour la sécurité.
+      facts: [f1]
+    - text: Selon la motion, certains accords peuvent être suspendus immédiatement.
+      facts: [f2]
+    - text: La motion veut supprimer cette règle.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la règle est utile pour la neutralité.
+      facts: [f7]
+    - text: Le Conseil fédéral est contre la motion.
+      facts: [f10]
+  it:
+    teaser:
+    - text: Una mozione chiede di rinunciare alle clausole sospensive negli accordi di cooperazione in materia di sicurezza.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale non inserisca più clausole sospensive nei nuovi accordi di cooperazione in materia di politica di sicurezza e le elimini gradualmente da quelli esistenti.
+      facts: [f1]
+    - text: Secondo la motivazione, una simile clausola sospende gli accordi proprio quando servirebbero.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la clausola consente cooperazioni in materia di difesa rispettando il diritto della neutralità.
+      facts: [f6, f7]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f10]
+    summaryEasy:
+    - text: La Svizzera collabora con altri Paesi per la sicurezza.
+      facts: [f1]
+    - text: Secondo la mozione, alcuni accordi possono essere sospesi subito.
+      facts: [f2]
+    - text: La mozione vuole togliere questa regola.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la regola serve per la neutralità.
+      facts: [f7]
+    - text: Il Consiglio federale è contro la mozione.
+      facts: [f10]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass der Bundesrat in neue sicherheitspolitische Abkommen keine Suspendierungsklauseln mehr aufnimmt und sie aus bestehenden Abkommen schrittweise entfernt.
+  quote: Der Bundesrat wird beauftragt, in neue internationale Abkommen zur sicherheitspolitischen Zusammenarbeit keine Suspendierungsklauseln mehr aufzunehmen und Verhandlungen einzuleiten, um solche Klauseln aus bestehenden Abkommen schrittweise zu entfernen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung können solche Abkommen heute in einer Krise durch blosse Notifizierung mit sofortiger Wirkung suspendiert werden.
+  quote: wonach sie im Falle «einer Krise oder aus einem anderen wichtigen Grund von nationalem Interesse» durch blosse Notifizierung «mit sofortiger Wirkung» suspendiert werden können
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, eine solche Klausel setze Abkommen ausgerechnet dann ausser Kraft, wenn sie gebraucht würden.
+  quote: Aus sicherheitspolitischer Sicht macht es wenig Sinn, Abkommen zur internationalen Zusammenarbeit mittels «Suspendierungsklausel» ausgerechnet in jenem Moment ausser Kraft zu setzen, wenn sie wirklich gebraucht würden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung hat der Bundesrat am 11. Februar 2026 beschlossen, eine solche Klausel auch in ein Abkommen zum Austausch von Luftlagedaten aufzunehmen.
+  quote: Der Bundesrat beschloss an seiner Sitzung vom 11. Februar 2026, eine solche «Suspendierungsklausel» auch in das angestrebte internationale Abkommen zum Austausch von Luftlagedaten aufzunehmen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung lässt sich so keine Partnerschaft auf gegenseitigem Vertrauen aufbauen.
+  quote: Eine tragfähige Partnerschaft, die auf gegenseitigem Vertrauen und grösstmöglicher Verlässlichkeit beruht, kann so nicht aufgebaut werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat darf die Schweiz im Frieden keine Verpflichtungen eingehen, die ihr in einem internationalen bewaffneten Konflikt die Einhaltung des Neutralitätsrechts verunmöglichen.
+  quote: Gemäss der neutralitätsrechtlichen Vorwirkung darf die Schweiz in Friedenssituationen keine Sachzwänge oder Verpflichtungen eingehen, die ihr die Einhaltung der Pflichten aus dem Neutralitätsrecht im Fall eines international bewaffneten Konflikts verunmöglichen würden.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat erlaubt die Klausel verteidigungspolitische Kooperationen unter Einhaltung dieser Pflicht.
+  quote: Dank der Suspendierungsklausel kann die Schweiz verteidigungspolitische Kooperationen eingehen und gleichzeitig diese neutralitätsrechtliche Pflicht einhalten.
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat entscheidet die Schweiz selbst, ob sie die Klausel anwendet.
+  quote: Es liegt aber im Ermessen der Schweiz, ob sie die Suspendierungsklausel anwendet oder nicht.
+- id: f9
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die neutralitätsrechtlichen Aspekte den Partnern bekannt und weitgehend akzeptiert.
+  quote: Die neutralitätsrechtlichen Aspekte sind den internationalen Partnern bekannt und werden weitgehend akzeptiert.
+- id: f10
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b5bd79e10cde2924
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263912
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Prüft nach dem Hochladen, ob die Website genau den gebauten Stand ausliefert
+# (Workflow «Website», docs/betrieb.md). Bricht beim ersten Fehler ab.
+#
+#   deploy/smoke.sh <Ordner> <URL>      z. B. deploy/smoke.sh site https://example.ch
+set -euo pipefail
+
+src=${1:?Ordner fehlt}
+url=${2:?URL fehlt}
+url=${url%/}
+fail() { echo "::error title=Rauchtest::$1" >&2; exit 1; }
+# Das Hosting weist kurz nach dem Hochladen (viele FTPS-Verbindungen vom selben Runner)
+# neue Verbindungen zeitweise ab (7.12.2026). Darum: Verbindungsaufbau mit eigener Frist,
+# damit curl ihn wiederholt (ohne Frist meldet curl Fehler 7 und gibt sofort auf),
+# und alle Daten über eine einzige Verbindung.
+curl_opts=(-fsS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused)
+get() { curl "${curl_opts[@]}" "$@"; }
+
+# 1. Startseite liefert das neue Programm (Dateiname mit Hash aus dem Build)
+js=$(grep -o '/assets/index-[^"]*\.js' "$src/index.html" | head -n 1)
+[ -n "$js" ] || fail "Kein Programm in $src/index.html"
+# Erst ganz laden, dann suchen: Bei vorgerenderten Seiten (gross) beendet grep -q die Leitung
+# vorzeitig, curl meldet dann Fehler 23 und pipefail bricht ab (7.12.2026).
+page=$(get "$url/de/") || fail "$url/de/ nicht erreichbar"
+grep -qF "$js" <<<"$page" || fail "$url/de/ liefert nicht $js (alter Stand oder Fehlerseite)"
+get -o /dev/null "$url$js" || fail "$url$js nicht abrufbar"
+
+# 2. Statusdatei und alle Daten Byte für Byte wie gebaut
+online=$(mktemp -d)
+trap 'rm -rf "$online"' EXIT
+files=("$src"/data/status.json "$src"/data/sessions/*.json)
+args=()
+for f in "${files[@]}"; do
+  rel=${f#"$src"}
+  mkdir -p "$online$(dirname "$rel")"
+  args+=(-o "$online$rel" "$url$rel")
+done
+# Ein Aufruf, eine Verbindung (keep-alive) für alle Dateien
+get --fail-early "${args[@]}" || fail "Daten unter $url/data/ nicht vollständig abrufbar"
+for f in "${files[@]}"; do
+  rel=${f#"$src"}
+  cmp -s "$f" "$online$rel" || fail "$url$rel weicht vom Build ab"
+done
+echo "Daten geprüft: ${#files[@]} Dateien wie gebaut"
+
+# Lizenzhinweise für Drittcode (Supervision AZ3), sobald der Build sie enthält
+if [ -f "$src/third-party-licenses.txt" ]; then
+  get "$url/third-party-licenses.txt" | cmp -s - "$src/third-party-licenses.txt" \
+    || fail "$url/third-party-licenses.txt fehlt oder weicht vom Build ab"
+fi
+
+# 3. Schutz-Header und HTTPS-Zwang
+headers=$(get -D - -o /dev/null "$url/de/")
+for h in strict-transport-security content-security-policy x-content-type-options; do
+  grep -qi "^$h:" <<<"$headers" || fail "Header $h fehlt"
+done
+grep -qi "^content-security-policy:.*__INLINE_SCRIPT_HASHES__" <<<"$headers" \
+  && fail "CSP enthält noch den Platzhalter"
+# HTTP_URL nur für Tests mit anderem Port
+http=${HTTP_URL:-${url/https:/http:}}
+loc=$(curl -sS -o /dev/null -w '%{redirect_url}' --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused "$http/de/") || true
+case "$loc" in https://*) ;; *) fail "$http/de/ leitet nicht auf HTTPS um" ;; esac
+
+echo "Rauchtest bestanden: $url"

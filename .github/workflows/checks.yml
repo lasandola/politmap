@@ -1,0 +1,113 @@
+name: Prüfbericht
+
+# Etappe 1 der Prüfmechanismen (E-P11): prüft den neusten Release jedes Rats mit dem
+# aktuellen Prüfcode (Rohdaten P1, zweite Nachrechnung P2, Invarianten P4, Referenzfälle).
+# Session-Release (daten-<rat>-<id>-…): bilanz.json. Legislatur-Release aus build
+# (daten-<rat>-leg<n>-…): alle Berichte aus berichte.tar.gz.
+# Blockiert noch nichts: Über eine Sperre vor Veröffentlichung wird später entschieden.
+# Die Tests von checks/ laufen in ci.yml mit pytest.
+on:
+  pull_request:
+    paths:
+      - "checks/**"
+      - "config/**"
+      - ".github/workflows/checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "checks/**"
+      - "config/**"
+      - ".github/workflows/checks.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release-Tag (leer: neuster Release pro Rat)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        council: [nr, sr]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Release laden
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNCIL: ${{ matrix.council }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$TAG" ]; then
+            case "$TAG" in daten-"$COUNCIL"-*) ;; *) echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+          else
+            # Neuster Release dieses Rats, Pre-Releases eingeschlossen.
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+              --jq "[.[] | select(.draft | not) | select(.tag_name | startswith(\"daten-$COUNCIL-\"))]
+                    | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+          fi
+          if [ -z "$TAG" ]; then
+            echo "Kein Release für $COUNCIL gefunden." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          mkdir -p rel/raw
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir rel \
+            --pattern bilanz.json --pattern rohdaten.tar.gz --pattern 'index-*.json'
+          tar -xzf rel/rohdaten.tar.gz -C rel/raw
+          # Release aus build (daten-<rat>-leg<n>-…): berichte.tar.gz enthält alle Berichte
+          # (Sessionen, Legislatur, Sachbereiche). Dann alle prüfen, sonst nur bilanz.json.
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' \
+              | grep -qx berichte.tar.gz; then
+            mkdir -p rel/berichte
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir rel --pattern berichte.tar.gz
+            tar -xzf rel/berichte.tar.gz -C rel/berichte
+            echo "export=rel/berichte" >> "$GITHUB_OUTPUT"
+          else
+            echo "export=rel/bilanz.json" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prüfen
+        id: verify
+        if: steps.rel.outputs.skip != 'true'
+        # Ältere Releases mit den Regeln aus dem Export nachrechnen; anderer Regelstand nur als Warnung.
+        continue-on-error: true
+        # --tag: Rat, Bericht und Snapshot im Tag gegen Inhalt (Release mit Daten des anderen Rats).
+        env:
+          EXPORT: ${{ steps.rel.outputs.export }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: >
+          uv run python -m checks verify --export "$EXPORT" --raw rel/raw
+          --rules-from-export --allow-old-rules --out bericht
+          --tag "$TAG" --release-dir rel
+      - name: Zusammenfassung
+        if: always() && (steps.verify.outcome == 'success' || steps.verify.outcome == 'failure')
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+          OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          {
+            echo "## Prüfbericht $TAG"
+            if [ "$OUTCOME" = "success" ]; then echo "Ergebnis: bestanden"; else echo "Ergebnis: **nicht bestanden**"; fi
+            echo
+            if [ -f bericht/pruefbericht.md ]; then cat bericht/pruefbericht.md; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$OUTCOME" != "success" ]; then
+            echo "::warning title=Prüfbericht $TAG::Nicht bestanden. Details in der Zusammenfassung und im Artefakt."
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.rel.outputs.skip != 'true'
+        with:
+          name: pruefbericht-${{ matrix.council }}
+          path: bericht/
+          if-no-files-found: warn
+          retention-days: 7  # Text steht auch in der Zusammenfassung des Laufs

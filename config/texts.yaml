@@ -1,0 +1,405 @@
+# KI-Texte pro Geschäft: Quellfelder, Modelle, Grenzen und Prüfungen.
+#
+# Eigene Datei mit eigener Version, weil diese Werte keine Kennzahl des Monitors
+# verändern (die Version von rules.yaml steht neben jeder Auswertung). Jede Änderung
+# erhöht die Version. Version, Prompt-Version und Modell stehen in jeder erzeugten Datei.
+#
+# Die KI schreibt nur Texte. Themen, Zahlen und alle Prüfungen ausser der KI-Prüfung
+# sind regelbasiert. Methode und Stilregeln: docs/texte.md, Anleitung: docs/texte-lokal.md.
+
+# 0.4.0: Infomaniak als Standard (11.12.2026), Preise, Kostendeckel, neue Route.
+# 0.5.0: Reserve für das nächste Geschäft beim Kostendeckel (budget.min_reserve_share).
+version: "0.6.0"
+# Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
+# Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
+prompt_version: "2"
+
+# Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
+languages: [de, fr, it]
+
+# Sprachangaben an das Modell beim Schreiben.
+language_rules:
+  de:
+    name: "Deutsch (Schweiz)"
+    rules: "Schweizer Rechtschreibung: ss statt ß. Anführungszeichen «…»."
+  fr:
+    name: "Französisch (Schweiz)"
+    rules: "Français de Suisse. Guillemets « … ». Écris le texte en français."
+  it:
+    name: "Italienisch (Schweiz)"
+    rules: "Italiano svizzero. Virgolette «…». Scrivi il testo in italiano."
+
+source:
+  # Felder aus /api/v1/businesses/{id} (Rohdaten, unverändert), in dieser Reihenfolge
+  # an das Modell. Der amtliche Titel kommt immer dazu (Feld «title»).
+  # Bewusst nicht dabei: businessSummary.proceedings. Das sind SDA-Meldungen zu den
+  # Debatten. Sie nennen Ratsmitglieder und beschreiben, was das Parlament entschieden
+  # hat. Das zeigt der Monitor aus den Abstimmungen, nicht aus einem KI-Text.
+  fields:
+    initialSituation: businessSummary.initialSituation   # Ausgangslage, meist Medienmitteilung
+    submittedText: texts.submittedText                   # eingereichter Text (Vorstösse)
+    statementOfReasons: texts.statementOfReasons         # Begründung der Urheberschaft
+    responseProposal: response.proposal.name             # Antrag des Bundesrats, z. B. «Ablehnung»
+    response: response.text                              # Stellungnahme des Bundesrats
+  # Schutz vor sehr langen Feldern (Zeichen pro Feld an das Modell). Die Zitate werden
+  # immer gegen das ganze Feld geprüft.
+  max_chars_per_field: 8000
+
+facts:
+  min: 3
+  max: 10
+  quote_min_chars: 15
+  quote_max_chars: 400
+
+limits:
+  teaser: {max_chars: 120, min_sentences: 1, max_sentences: 1}
+  summary: {max_chars: 600, min_sentences: 2, max_sentences: 4}
+  summaryEasy: {max_chars: 600, min_sentences: 2, max_sentences: 8, max_words_per_sentence: 15}
+
+# Einheiten bei Zahlen: Zahl samt Einheit muss so in einem Zitat oder im Titel stehen
+# (Supervision T1). Muster pro Einheit über alle Sprachen, Gross-/Kleinschreibung egal.
+units:
+  million: "millionen|million[ie]?s?|mio\\.?|milion[ei]"
+  billion: "milliarden|milliarde|milliards?|mrd\\.?|mia\\.?|miliard[io]"
+  percent: "%|prozent|pour ?cent|per ?cento|percento"
+  percentage_point: "prozentpunkte?n?|points? de pourcentage|punti percentuali|punto percentuale"
+
+readability:
+  # Richtwerte für die einfache Sprache, nur Hinweis. Am Testset zu eichen.
+  # de: Amstad (Flesch für Deutsch), fr: Kandel und Moles, it: Gulpease. Höher = leichter.
+  summaryEasy_min: {de: 60, fr: 60, it: 60}
+
+checks:
+  # fail: Der Text erscheint nicht, bis ein Mensch ihn geprüft hat.
+  # warn: Hinweis für das Review.
+  levels:
+    missing_text: fail
+    wrong_language: fail          # Text in einer anderen Sprache als verlangt
+    unknown_fact: fail            # Satz verweist auf einen Fakt, den es nicht gibt
+    sentence_without_fact: fail   # Satz ohne Beleg
+    quote_not_found: fail         # Zitat steht nicht wörtlich in der Quelle
+    number_not_in_quotes: fail    # Zahl im Text steht in keinem Zitat und keinem Titel
+    unit_not_in_quotes: fail      # Zahl samt Einheit (Mio., Mrd., %) steht so in keinem Zitat
+    federal_council_position_missing: fail  # Vorstoss: Antrag des Bundesrats fehlt in summary
+    too_long: fail
+    sentence_count: fail
+    sentence_too_long: fail       # einfache Sprache: Wörter pro Satz
+    banned_term: fail             # wertendes Wort
+    loaded_term: fail             # Kampfbegriff
+    person_name: fail             # Nachname eines Ratsmitglieds aus den Rohdaten
+    ai_finding: fail              # Befund der KI-Prüfung
+    # MVP: ohne KI-Prüfung durch eine zweite Modellfamilie (6.12.2026, Karte).
+    # Regelprüfungen und menschliches Review bleiben. Wechselt auf fail, sobald der Bestand
+    # (26 Texte aus dem Chat) über Infomaniak neu geschrieben ist (eigener Schritt).
+    ai_check_missing: warn        # KI-Prüfung noch nicht gelaufen
+    ai_check_outdated: fail       # Texte nach der KI-Prüfung geändert
+    numbers_differ_between_languages: warn
+    facts_differ_between_languages: warn
+    readability: warn
+    caution_term: warn
+    several_sentences: warn       # ein Satzobjekt enthält vermutlich mehrere Sätze
+    # Begründung der Urheber ohne Zuschreibung (Supervision AG4). Seit 0.6.0 fail: Texte gehen
+    # nach K18 ohne menschliche Freigabe online, eine nicht zugeschriebene Begründung wäre
+    # eine Falschangabe (P8). ai_check_missing folgt mit dem Neuschreiben des Bestands.
+    missing_attribution: fail
+
+# Sätze, die sich auf Fakten aus diesen Feldern stützen, geben wieder, was die Urheber
+# sagen. Sie brauchen in jeder Fassung und Sprache eine Zuschreibung (Wortanfang, ohne
+# Gross-/Kleinschreibung). Grob: ein Treffer genügt, das Review prüft den Rest.
+attribution:
+  fields: [statementOfReasons]
+  markers:
+    de: [laut, gemäss, begründung, motion, postulat, initiative, urheber, verlangt, fordert]
+    fr: [selon, d'après, développement, motion, postulat, initiative, auteur, demande, texte]
+    it: [secondo, motivazione, mozione, postulato, iniziativa, autore, chiede, testo]
+
+# Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
+# (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.
+person_name_ignore: []
+
+terms:
+  # Reguläre Ausdrücke, Gross-/Kleinschreibung egal. Ein Treffer ist erlaubt, wenn der
+  # Begriff im amtlichen Titel derselben Sprache steht. «instead» geht auch an das Modell.
+  #
+  # banned: wertende Wörter, unabhängig von einer politischen Seite.
+  banned:
+    de:
+      - {term: "\\bwichtig", instead: "weglassen oder zuschreiben («laut Bundesrat»)"}
+      - {term: "\\bdringend", instead: "weglassen oder zuschreiben"}
+      - {term: "\\bumstritten", instead: "weglassen; Mehrheiten zeigt der Monitor"}
+      - {term: "\\bendlich\\b", instead: "weglassen"}
+      - {term: "\\bleider\\b", instead: "weglassen"}
+      - {term: "glücklicherweise|zum glück", instead: "weglassen"}
+      - {term: "skandal", instead: "weglassen"}
+      - {term: "\\bchaos", instead: "sachliche Beschreibung"}
+      - {term: "ß", instead: "ss (Schweizer Rechtschreibung)"}
+    fr:
+      - {term: "\\bimportante?s?\\b", instead: "omettre ou attribuer (« selon le Conseil fédéral »)"}
+      - {term: "\\burgente?s?\\b", instead: "omettre ou attribuer"}
+      - {term: "controvers", instead: "omettre"}
+      - {term: "\\benfin\\b", instead: "omettre"}
+      - {term: "malheureusement|heureusement", instead: "omettre"}
+      - {term: "scandal", instead: "omettre"}
+      - {term: "\\bchaos\\b", instead: "description factuelle"}
+    it:
+      - {term: "\\bimportant[ei]\\b", instead: "omettere o attribuire («secondo il Consiglio federale»)"}
+      - {term: "\\burgent[ei]\\b", instead: "omettere o attribuire"}
+      - {term: "controvers", instead: "omettere"}
+      - {term: "\\bfinalmente\\b", instead: "omettere"}
+      - {term: "purtroppo|fortunatamente", instead: "omettere"}
+      - {term: "scandal", instead: "omettere"}
+      - {term: "\\bcaos\\b", instead: "descrizione fattuale"}
+  # loaded: Kampfbegriffe. Kriterium: Der Begriff wird vor allem von einer politischen
+  # Seite verwendet, und es gibt eine amtliche oder neutrale Bezeichnung. Die Liste ist
+  # pro Sprache ausgeglichen: gleich viele Begriffe, die vor allem links («left») und vor
+  # allem rechts («right») verwendet werden (geprüft in tests/test_texts_checks.py).
+  # Entwurf; vor der Veröffentlichung vom Beirat zu bestätigen (Supervision T2).
+  loaded:
+    de:
+      - {term: "zwangsgebühr", instead: "Radio- und Fernsehabgabe", side: right}
+      - {term: "fremde richter", instead: "Streitbeilegung, Rolle des EuGH", side: right}
+      - {term: "unterwerfungsvertrag|kolonialvertrag", instead: "Abkommen mit der EU (amtlicher Titel)", side: right}
+      - {term: "masseneinwanderung", instead: "Zuwanderung", side: right}
+      - {term: "heizungsverbot", instead: "Vorschriften zum Heizungsersatz", side: right}
+      - {term: "bürokratiemonster", instead: "Vorschriften, administrativer Aufwand", side: right}
+      - {term: "kuscheljustiz", instead: "Strafmass, Strafvollzug", side: right}
+      - {term: "steuergeschenk", instead: "Steuersenkung", side: left}
+      - {term: "rentenklau", instead: "Rentenkürzung, Senkung des Umwandlungssatzes", side: left}
+      - {term: "sozialabbau", instead: "Kürzung bei … (Leistung und Betrag aus der Quelle)", side: left}
+      - {term: "kahlschlag", instead: "Kürzung um … (Betrag aus der Quelle)", side: left}
+      - {term: "abzocker", instead: "Vergütungen, Bezüge", side: left}
+      - {term: "mietwucher", instead: "missbräuchliche Mietzinse", side: left}
+      - {term: "steueroase|steuerparadies", instead: "Staat oder Kanton mit tiefen Steuern", side: left}
+    fr:
+      - {term: "redevance forcée|taxe forcée", instead: "redevance de radio-télévision", side: right}
+      - {term: "juges étrangers", instead: "règlement des différends, rôle de la CJUE", side: right}
+      - {term: "accord colonial|traité colonial|accord de soumission", instead: "accord avec l'UE (titre officiel)", side: right}
+      - {term: "immigration de masse", instead: "immigration", side: right}
+      - {term: "interdiction de chauffage|interdiction des chauffages", instead: "règles sur le remplacement des chauffages", side: right}
+      - {term: "monstre bureaucratique", instead: "prescriptions, charge administrative", side: right}
+      - {term: "laxisme judiciaire|justice laxiste", instead: "peines, exécution des peines", side: right}
+      - {term: "cadeaux? fisca(l|ux)", instead: "baisse d'impôt", side: left}
+      - {term: "vol des rentes", instead: "baisse des rentes", side: left}
+      - {term: "démantèlement social", instead: "réduction de … (prestation et montant de la source)", side: left}
+      - {term: "coupes? claires?|coupes? sombres?", instead: "réduction de … (montant de la source)", side: left}
+      - {term: "profiteurs?", instead: "rémunérations", side: left}
+      - {term: "loyers? usuraires?", instead: "loyers abusifs", side: left}
+      - {term: "paradis fisca(l|ux)", instead: "État ou canton à faible imposition", side: left}
+    it:
+      - {term: "canone forzato|tassa forzata", instead: "canone radiotelevisivo", side: right}
+      - {term: "giudici stranieri", instead: "composizione delle controversie, ruolo della CGUE", side: right}
+      - {term: "accordo coloniale|trattato coloniale|accordo di sottomissione", instead: "accordo con l'UE (titolo ufficiale)", side: right}
+      - {term: "immigrazione di massa", instead: "immigrazione", side: right}
+      - {term: "divieto di riscaldamento", instead: "norme sulla sostituzione degli impianti di riscaldamento", side: right}
+      - {term: "mostro burocratico", instead: "prescrizioni, oneri amministrativi", side: right}
+      - {term: "giustizia buonista|buonismo giudiziario", instead: "pene, esecuzione delle pene", side: right}
+      - {term: "regal[oi] fiscal[ei]", instead: "riduzione d'imposta", side: left}
+      - {term: "furto delle (rendite|pensioni)", instead: "riduzione delle rendite", side: left}
+      - {term: "smantellamento sociale|macelleria sociale", instead: "riduzione di … (prestazione e importo della fonte)", side: left}
+      - {term: "tagli? selvagg[io]", instead: "riduzione di … (importo della fonte)", side: left}
+      - {term: "approfittator[ei]|profittator[ei]", instead: "retribuzioni", side: left}
+      - {term: "affitti usurai|affitti da usura", instead: "pigioni abusive", side: left}
+      - {term: "paradis[oi] fiscal[ei]", instead: "Stato o Cantone a bassa imposizione", side: left}
+  # allowed: amtliche Wendungen, die vor der Prüfung aus dem Text genommen werden
+  # (Supervision T3), z. B. dringlich erklärte Bundesgesetze. Hat ein Muster eine Gruppe
+  # (?P<allowed>…), fällt nur diese weg; der Kontext bleibt in der Prüfung (Supervision T9).
+  allowed:
+    # «Kahlschlag» ist im Waldgesetz ein Rechtsbegriff (Art. 22 WaG): erlaubt, wenn der
+    # Satz vom Wald spricht (Supervision T8).
+    de: ["wald[^.]*?(?P<allowed>kahlschl[aä]ge?n?)", "kahlschl[aä]ge?n?(?=[^.]*wald)"]
+    fr: ["déclarée?s? urgentes?", "clause d['’]urgence"]
+    it: ["dichiarat[aeio] urgent[ei]", "clausola d['’]urgenza"]
+  # Wörter, die eine Wertung enthalten können. Erlaubt, wenn zugeschrieben; Hinweis im Review.
+  caution:
+    de: ["\\bnotwendig", "\\bsinnvoll", "\\bbewährt", "\\bverbessert", "\\bstärkt", "\\bmassiv", "\\bdeutlich", "\\bklar\\b"]
+    fr: ["\\bnécessaire", "\\bjudicieu", "\\bamélior", "\\brenforc", "\\bmassi[fv]", "\\bnettement"]
+    it: ["\\bnecessari", "\\bsensat", "\\bmiglior", "\\brafforz", "\\bmassicci", "\\bnettamente"]
+
+# Satzmuster je Geschäftstyp (type.key der Schnittstelle), als Vorgabe an das Modell.
+type_patterns:
+  GESCHAEFTDESBUNDESRA:
+    de: "Der Bundesrat will … / Der Bundesrat beantragt … Bei einer Volksinitiative: Die Volksinitiative «…» verlangt …"
+    fr: "Le Conseil fédéral veut … / propose … Pour une initiative populaire : L'initiative populaire « … » demande …"
+    it: "Il Consiglio federale vuole … / propone … Per un'iniziativa popolare: L'iniziativa popolare «…» chiede …"
+  MOTION:
+    de: "Eine Motion verlangt, dass der Bundesrat … Der Bundesrat beantragt … (falls angegeben)"
+    fr: "Une motion demande que le Conseil fédéral … Le Conseil fédéral propose … (si indiqué)"
+    it: "Una mozione chiede che il Consiglio federale … Il Consiglio federale propone … (se indicato)"
+  POSTULAT:
+    de: "Ein Postulat verlangt vom Bundesrat einen Bericht über … Der Bundesrat beantragt … (falls angegeben)"
+    fr: "Un postulat demande au Conseil fédéral un rapport sur … Le Conseil fédéral propose … (si indiqué)"
+    it: "Un postulato chiede al Consiglio federale un rapporto su … Il Consiglio federale propone … (se indicato)"
+  PARLAMENTARISCHEINIT:
+    de: "Eine parlamentarische Initiative verlangt …"
+    fr: "Une initiative parlementaire demande …"
+    it: "Un'iniziativa parlamentare chiede …"
+  STANDESINITIATIVE:
+    de: "Der Kanton … verlangt …"
+    fr: "Le canton de … demande …"
+    it: "Il Cantone … chiede …"
+  default:
+    de: "Das Geschäft betrifft …"
+    fr: "L'objet porte sur …"
+    it: "L'oggetto riguarda …"
+
+# Server mit OpenAI-kompatibler Schnittstelle: POST <base_url>/chat/completions,
+# GET <base_url>/models. ${VAR} in base_url wird aus der Umgebung ersetzt (lokal .env,
+# auf dem Runner Secrets). structured_output: erste Stufe der strukturierten Ausgabe;
+# lehnt der Server sie mit 400 ab, geht es mit json_object, dann ohne weiter (steht in
+# generated.usage.structuredOutput). Die Antwort wird immer geprüft.
+endpoints:
+  lmstudio:
+    base_url: "http://localhost:1234/v1"
+    timeout_seconds: 1800
+    structured_output: json_schema   # json_schema | json_object | none
+    context_length: 16384            # beim Laden mit `lms load` (Tokens)
+  ollama:
+    base_url: "http://localhost:11434/v1"
+    timeout_seconds: 1800
+    structured_output: json_schema
+  infomaniak:
+    # Offene Modelle, Rechenzentren in der Schweiz (Entscheid 11.12.2026). Route der
+    # Doku: POST https://api.infomaniak.com/1/ai/{product_id}/openai/chat/completions mit
+    # Bearer-Token (die Route /2/llm/… ist veraltet). Schlüssel und Produkt-ID nie ins Repo.
+    base_url: "https://api.infomaniak.com/1/ai/${INFOMANIAK_PRODUCT_ID}/openai"
+    api_key_env: INFOMANIAK_API_KEY
+    timeout_seconds: 600
+    # Ob json_schema unterstützt wird, ist nicht dokumentiert: Rückfall siehe oben.
+    structured_output: json_schema
+    max_output_tokens: 5000          # Obergrenze für max_tokens laut Doku
+    paid: true                       # jedes Modell braucht price_chf_per_mtok
+  chat:
+    # Ablauf «chat» (Entscheid 6.12.2026, für den MVP): Claude schreibt die Antworten
+    # im Chat. Aufträge in <folder>/pending/, Antworten in <folder>/answers/. Gleiche
+    # Prompts und Prüfungen wie bei einem Server. Anleitung: docs/texte-chat.md.
+    kind: files
+    folder: data/texts/chat
+  anthropic:
+    # Später: Claude über das offizielle SDK von Anthropic. Zugang: `ant auth login` oder
+    # ANTHROPIC_API_KEY in .env (in CI als Secret). Abgerechnet über die Claude Console,
+    # nicht über ein Claude-Abo. Strukturierte Ausgabe ist immer an.
+    kind: anthropic
+    timeout_seconds: 600
+
+# Offene Modelle (lokal in LM Studio oder über Infomaniak), dazu Claude (geschlossen,
+# historisch und für Notfälle). «model» ist die Kennung beim Server: bei LM Studio die
+# Kennung aus `lms load … --identifier`, bei Infomaniak der Name aus der Modellliste, bei
+# Anthropic die Modell-ID. «family» verhindert, dass dieselbe Modellfamilie schreibt und prüft.
+# «revision»: Commit-Hash der Modelldatei auf Hugging Face, falls bekannt.
+# «price_chf_per_mtok»: Preis in CHF pro Million Tokens (Eingabe, Ausgabe), Stand
+# 11.12.2026. Daraus die geschätzten Kosten (generated.usage.chf) und der Kostendeckel.
+models:
+  # label: lesbarer Name für die Website (Export generated.label, Supervision AH2)
+  apertus-8b:
+    label: "Apertus 8B (Swiss AI)"
+    endpoint: lmstudio
+    model: apertus-v1.5-8b
+    # MLX-Umwandlung einer Drittperson von swiss-ai/Apertus-v1.5-8B (laut Modellkarte aus
+    # Commit a411d83). Revision der Datei nach dem Download eintragen (Supervision T6);
+    # zusätzlich hält jede Datei einen Fingerabdruck der lokalen Gewichte fest.
+    download: tokimoa/apertus-v1.5-8b-mlx-4bit
+    revision: null
+    family: apertus
+    temperature: 0.2
+    max_tokens: 4096
+  qwen-27b:
+    label: "Qwen3.8 27B (Alibaba Qwen)"
+    endpoint: lmstudio
+    model: qwen3.8-27b
+    download: lmstudio-community/Qwen3.8-27B-MLX-4bit
+    revision: null
+    family: qwen
+    temperature: 0.2
+    max_tokens: 4096
+  qwen-35b-a3b:
+    label: "Qwen3.6 35B-A3B (Alibaba Qwen)"
+    # Mixture of Experts: 35 Mrd. Parameter, davon rund 3 Mrd. pro Token aktiv. Schneller
+    # als qwen-27b, braucht aber rund 20 GB Arbeitsspeicher.
+    endpoint: lmstudio
+    model: qwen3.6-35b-a3b
+    download: lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit
+    revision: null
+    family: qwen
+    temperature: 0.2
+    max_tokens: 8192  # lange Beleglisten brauchen mehr als 4096
+  # Infomaniak: günstiges Paar gemma-4-31b + mistral-small-4 (Standard), teureres Paar
+  # qwen-27b-api + apertus-70b. Probelauf mit Blindvergleich: docs/texte-lokal.md.
+  gemma-4-31b:
+    label: "Gemma 4 31B (Google)"
+    endpoint: infomaniak
+    model: google/gemma-4-31B-it
+    family: gemma
+    temperature: 0.2
+    max_tokens: 4096
+    price_chf_per_mtok: {input: 0.20, output: 0.40}
+  mistral-small-4:
+    label: "Mistral Small 4 (Mistral AI)"
+    endpoint: infomaniak
+    model: mistralai/Mistral-Small-4-119B-2603
+    family: mistral
+    temperature: 0.2
+    max_tokens: 4096
+    price_chf_per_mtok: {input: 0.20, output: 0.75}
+  qwen-27b-api:
+    label: "Qwen3.8 27B (Alibaba Qwen)"
+    endpoint: infomaniak
+    model: Qwen/Qwen3.8-27B-FP8
+    family: qwen
+    temperature: 0.2
+    # Denkendes Modell: die Denkspur zählt zu den Ausgabe-Tokens (Grenze 5000).
+    max_tokens: 5000
+    price_chf_per_mtok: {input: 0.40, output: 3.00}
+  apertus-70b:
+    label: "Apertus 70B (Swiss AI)"
+    endpoint: infomaniak
+    model: swiss-ai/Apertus-v1.5-70B
+    family: apertus
+    temperature: 0.2
+    max_tokens: 4096
+    price_chf_per_mtok: {input: 0.70, output: 2.50}
+  qwen-397b:
+    label: "Qwen3.5 397B-A17B (Alibaba Qwen)"
+    # Ohne Preis nicht verwendbar (Kostendeckel): vor Gebrauch price_chf_per_mtok eintragen.
+    endpoint: infomaniak
+    model: Qwen/Qwen3.5-397B-A17B-FP8
+    family: qwen
+    temperature: 0.2
+    max_tokens: 4096
+  claude-chat:
+    label: "Claude Opus 5.5 (Anthropic)"
+    # Historisch: Claude im Chat (Ablauf «chat», MVP). Schrieb die 26 Texte der
+    # Wintersession 2026; der Eintrag bleibt, weil diese Dateien ihn nennen (Export label).
+    # Claude schreibt keine neuen Texte (DECISIONS K14). «model» ist das Modell der Sitzung.
+    endpoint: chat
+    model: claude-opus-5-5
+    family: claude
+  claude-haiku:
+    label: "Claude Haiku 5.5 (Anthropic)"
+    endpoint: anthropic
+    model: claude-haiku-5-5
+    family: claude
+    # Keine Temperatur: Die Schnittstelle lehnt Stichprobenparameter ab. Das Modell denkt
+    # vor der Antwort, «effort» steuert wie gründlich (low, medium, high). max_tokens
+    # schliesst das Denken ein. Gewichte sind nicht einsehbar, festgehalten wird die ID.
+    effort: medium
+    max_tokens: 16000
+
+defaults:
+  # Infomaniak, günstiges Paar (11.12.2026). Bis 11.12.2026: claude-chat (MVP).
+  # Schreiber und Prüfer müssen aus verschiedenen Familien stammen, sonst überspringt
+  # check-ai alles und `run` bricht ab. Lokal auf dem Mac: --model qwen-27b usw.
+  writer: gemma-4-31b
+  checker: mistral-small-4
+  # Blindvergleich: Anzahl Geschäfte und Zufallszahl für Auswahl und Reihenfolge.
+  compare_sample: 20
+  compare_seed: 2026
+
+budget:
+  # Kostendeckel pro Lauf (generate, check-ai, run, compare) in CHF, geschätzt aus den
+  # Tokens der Antworten × price_chf_per_mtok, gescheiterte Versuche eingeschlossen.
+  # Geprüft vor jedem Geschäft: Ein neues beginnt nur, wenn Kosten + Reserve unter dem
+  # Deckel liegen. Reserve = Mittel der bisherigen Geschäfte im Lauf, mindestens
+  # min_reserve_share × max_chf_per_run. Ein angefangenes Geschäft wird fertig. Was der
+  # nächste Lauf wiederholt: docs/texte.md (Kostendeckel).
+  max_chf_per_run: 10
+  min_reserve_share: 0.01

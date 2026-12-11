@@ -1,0 +1,356 @@
+"""Schema des Exports (P4): erlaubte Schlüssel, Pflichtfelder und Typen jeder Exportdatei.
+
+Das Schema steht in checks/schema/export.json (eigene Version, Syntax dort beschrieben). Es
+gilt für Session-, Legislatur- und Sachbereichsberichte, Kopfdateien <id>.head.json und den
+Index pro Rat index-<rat>.json. Ein Schlüssel, der nicht im Schema steht, ist neu und muss
+zuerst begründet ins Schema (Allowlist der Exportschlüssel). Schlüssel, die auf Einzelpersonen
+deuten, sind an jeder Stelle verboten, auch in Zuordnungen und in source.rules.
+
+Bei Exporten mit dem Regelstand von config/rules.yaml sind Abweichungen Fehler, bei älteren
+Regelständen Hinweise (wie missing_field): Ältere Releases dürfen Felder noch nicht haben.
+Schlüssel mit Personenbezug sind immer Fehler.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .findings import Findings
+
+SCHEMA_PATH = Path(__file__).resolve().parent / "schema" / "export.json"
+BASIC = ("string", "number", "boolean", "null", "object", "array", "any")
+SAMPLES = 3  # konkrete Fundstellen pro Meldung
+
+
+def load_schema(path: Path = SCHEMA_PATH) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+_TYPES = {type(None): "null", bool: "boolean", int: "number", float: "number", str: "string",
+          list: "array", dict: "object"}  # fmt: skip
+
+
+def json_type(value: object) -> str:
+    known = _TYPES.get(type(value))
+    if known is not None:
+        return known
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, int | float):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    return "object" if isinstance(value, dict) else type(value).__name__
+
+
+def normalize_key(key: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(key).lower())
+
+
+# Typangaben: ("basic", name) | ("ref", name) | ("array", spec) | ("map", spec) | ("union", [..])
+def parse_spec(text: str) -> tuple:
+    text = text.strip()
+    alts, depth, start = [], 0, 0
+    for i, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == "|" and depth == 0:
+            alts.append(text[start:i])
+            start = i + 1
+    alts.append(text[start:])
+    if len(alts) > 1:
+        return ("union", [parse_spec(a) for a in alts])
+    if text.startswith("(") and text.endswith(")"):
+        return parse_spec(text[1:-1])
+    if text.startswith("[]"):
+        return ("array", parse_spec(text[2:]))
+    if text.startswith("{}"):
+        return ("map", parse_spec(text[2:]))
+    if text.startswith("#"):
+        return ("ref", text[1:])
+    if text not in BASIC:
+        raise ValueError(f"Unbekannter Typ im Schema: {text}")
+    return ("basic", text)
+
+
+def spec_text(spec: tuple) -> str:
+    kind, arg = spec
+    if kind == "basic":
+        return arg
+    if kind == "ref":
+        return f"#{arg}"
+    if kind == "union":
+        return "|".join(spec_text(a) for a in arg)
+    inner = spec_text(arg)
+    inner = f"({inner})" if arg[0] == "union" else inner
+    return ("[]" if kind == "array" else "{}") + inner
+
+
+def _top_type(spec: tuple) -> str:
+    kind, arg = spec
+    if kind == "basic":
+        return arg
+    return "array" if kind == "array" else "object"
+
+
+@dataclass
+class ObjectSpec:
+    required: dict[str, tuple]
+    optional: dict[str, tuple]
+    patterns: list[tuple[re.Pattern, tuple]]
+    keys: dict[str, tuple] = field(init=False)  # Pflicht und erlaubt zusammen
+
+    def __post_init__(self) -> None:
+        self.keys = {**self.required, **self.optional}
+
+
+@dataclass
+class _Hits:
+    """Befunde einer Datei, zusammengefasst pro Code und Schema-Pfad (votes[].groups[] …)."""
+
+    items: dict[tuple[str, str], list] = field(default_factory=dict)
+
+    def add(self, code: str, path: str, expected: object, actual: object) -> None:
+        entry = self.items.setdefault((code, path), [0, expected, actual])
+        entry[0] += 1
+
+
+class ExportSchema:
+    def __init__(self, raw: dict | None = None) -> None:
+        self.raw = raw if raw is not None else load_schema()
+        self.version = str(self.raw["version"])
+        self.files = dict(self.raw["files"])
+        self.head_without = list(self.raw["heads"]["without"])
+        person = self.raw["personKeys"]
+        self.person_patterns = [re.compile(p) for p in person["patterns"]]
+        self._person_cache: dict[str, bool] = {}
+        self.person_allowed = set(person["allowed"])
+        self.objects: dict[str, ObjectSpec] = {}
+        for name in self.raw["objects"]:
+            self.objects[name] = self._resolve(name)
+        for obj in self.objects.values():
+            for spec in [*obj.keys.values(), *(s for _, s in obj.patterns)]:
+                self._check_refs(spec)
+        for name in self.files.values():
+            if name not in self.objects:
+                raise ValueError(f"Datei verweist auf unbekanntes Objekt {name}")
+
+    def _resolve(self, name: str) -> ObjectSpec:
+        d = self.raw["objects"][name]
+        base = self._resolve(d["extends"]) if "extends" in d else ObjectSpec({}, {}, [])
+        required = {**base.required, **{k: parse_spec(v) for k, v in d.get("required", {}).items()}}
+        optional = {**base.optional, **{k: parse_spec(v) for k, v in d.get("optional", {}).items()}}
+        patterns = base.patterns + [
+            (re.compile(p), parse_spec(v)) for p, v in d.get("patterns", {}).items()
+        ]
+        return ObjectSpec(required, optional, patterns)
+
+    def _check_refs(self, spec: tuple) -> None:
+        kind, arg = spec
+        if kind == "ref" and arg not in self.raw["objects"]:
+            raise ValueError(f"Unbekanntes Objekt im Schema: #{arg}")
+        if kind in ("array", "map"):
+            self._check_refs(arg)
+        if kind == "union":
+            for a in arg:
+                self._check_refs(a)
+
+    def head_object(self, name: str) -> ObjectSpec:
+        obj = self.objects[name]
+        drop = set(self.head_without)
+        return ObjectSpec(
+            {k: v for k, v in obj.required.items() if k not in drop},
+            {k: v for k, v in obj.optional.items() if k not in drop},
+            obj.patterns,
+        )
+
+    def is_person_key(self, key: str) -> bool:
+        hit = self._person_cache.get(key)
+        if hit is None:  # dieselben Schlüssel kommen tausendfach vor
+            norm = normalize_key(key)
+            hit = self._person_cache[key] = any(p.search(norm) for p in self.person_patterns)
+        return hit
+
+    # Prüfung -----------------------------------------------------------------------------
+
+    def validate(self, doc: object, obj: ObjectSpec) -> _Hits:
+        hits = _Hits()
+        self._object(doc, obj, "", hits)
+        return hits
+
+    def _child(self, path: str, key: str) -> str:
+        return f"{path}.{key}" if path else str(key)
+
+    def _person(self, key: str, path: str, hits: _Hits) -> bool:
+        if self.is_person_key(key) and path not in self.person_allowed:
+            hits.add("schema_person_key", path, "kein Personenbezug", key)
+            return True
+        return False
+
+    def _object(self, value: dict, obj: ObjectSpec, path: str, hits: _Hits) -> None:
+        for key in obj.required:
+            if key not in value:
+                hits.add("schema_missing_key", self._child(path, key), "vorhanden", "fehlt")
+        keys = obj.keys
+        for key, item in value.items():
+            p = self._child(path, key)
+            person = self._person(key, p, hits)
+            spec = keys.get(key)
+            if spec is None:
+                spec = next((s for rx, s in obj.patterns if rx.search(key)), None)
+            if spec is None:
+                if not person:
+                    hits.add("schema_unknown_key", p, "nur Felder aus dem Schema", key)
+                self._free(item, p, hits)
+                continue
+            self._value(item, spec, p, hits)
+
+    def _value(self, value: object, spec: tuple, path: str, hits: _Hits) -> None:
+        kind, arg = spec
+        if kind == "union":
+            actual = json_type(value)
+            match = next(
+                (a for a in arg if _top_type(a) in (actual, "any")),
+                None,
+            )
+            if match is None:
+                hits.add("schema_type", path, spec_text(spec), actual)
+                self._free(value, path, hits)
+                return
+            spec = match
+            kind, arg = spec
+        actual = json_type(value)
+        expected = _top_type(spec)
+        if expected != "any" and expected != actual:
+            hits.add("schema_type", path, spec_text(spec), actual)
+            self._free(value, path, hits)
+            return
+        if kind == "ref":
+            self._object(value, self.objects[arg], path, hits)
+        elif kind == "array":
+            item_path = f"{path}[]"
+            for item in value:
+                self._value(item, arg, item_path, hits)
+        elif kind == "map":
+            item_path = f"{path}{{}}"
+            for key, item in value.items():
+                self._person(key, item_path, hits)
+                self._value(item, arg, item_path, hits)
+        else:
+            self._free(value, path, hits)  # object, array, any: nur Personenbezug prüfen
+
+    def _free(self, value: object, path: str, hits: _Hits) -> None:
+        """Freie Werte (z. B. source.rules): kein Schema, aber keine Schlüssel mit Personenbezug."""
+        if isinstance(value, dict):
+            for key, item in value.items():
+                p = self._child(path, key)
+                self._person(key, p, hits)
+                self._free(item, p, hits)
+        elif isinstance(value, list):
+            for item in value:
+                self._free(item, f"{path}[]", hits)
+
+
+MESSAGES = {
+    "schema_missing_key": "Pflichtfeld fehlt",
+    "schema_unknown_key": "Feld steht nicht im Schema des Exports",
+    "schema_type": "Typ weicht vom Schema ab",
+    "schema_person_key": "Schlüssel mit Personenbezug im Export",
+}
+
+
+def report(label: str, hits: _Hits, strict: bool, findings: Findings, schema_version: str) -> None:
+    for (code, path), (count, expected, actual) in sorted(hits.items.items()):
+        severity = "error" if strict or code == "schema_person_key" else "info"
+        where = f"{label}: {path or '(Datei)'}" + (f" ({count}×)" if count > 1 else "")
+        message = MESSAGES[code]
+        if severity == "info":
+            message += " (älterer Regelstand)"
+        findings.add(
+            "P4",
+            severity,
+            code,
+            where,
+            f"{message}, Schema {schema_version}",
+            expected=expected,
+            actual=actual,
+        )
+
+
+def check_file(
+    label: str,
+    doc: object,
+    obj: ObjectSpec,
+    schema: ExportSchema,
+    strict: bool,
+    findings: Findings,
+) -> None:
+    if not isinstance(doc, dict):
+        severity = "error" if strict else "info"
+        findings.add("P4", severity, "schema_type", label, "Datei ist kein Objekt",
+                     expected="object", actual=json_type(doc))  # fmt: skip
+        return
+    report(label, schema.validate(doc, obj), strict, findings, schema.version)
+
+
+def _rules_version(doc: dict) -> object:
+    return (doc.get("source") or {}).get("rulesVersion") if isinstance(doc, dict) else None
+
+
+def _kind_object(
+    label: str, doc: dict, schema: ExportSchema, strict: bool, findings: Findings, head: bool
+) -> ObjectSpec | None:
+    """Objekt des Schemas zur Art des Berichts (kind), für Kopfdateien ohne heads.without."""
+    kind = doc.get("kind", "session") if isinstance(doc, dict) else None
+    name = schema.files.get(kind) if kind != "index" else None
+    if name is None:
+        findings.add("P4", "error" if strict else "info", "schema_type", f"{label}: kind",
+                     "Art des Berichts nicht im Schema", expected=sorted(schema.files),
+                     actual=kind)  # fmt: skip
+        return None
+    return schema.head_object(name) if head else schema.objects[name]
+
+
+def check_export_schema(
+    reports: dict[str, dict],
+    heads: dict[str, tuple[Path, object]],
+    indexes: dict[str, dict],
+    current_version: str,
+    findings: Findings,
+    schema: ExportSchema | None = None,
+) -> str:
+    """Alle geprüften Dateien gegen das Schema. Gibt die Version des Schemas zurück."""
+    schema = schema or ExportSchema()
+    for rid, rep in sorted(reports.items()):
+        strict = _rules_version(rep) == current_version
+        obj = _kind_object(rid, rep, schema, strict, findings, head=False)
+        if obj is not None:
+            check_file(rid, rep, obj, schema, strict, findings)
+    for _, (path, head) in sorted(heads.items()):
+        strict = _rules_version(head) == current_version
+        if not isinstance(head, dict):
+            check_file(path.name, head, schema.objects["ReportBase"], schema, strict, findings)
+            continue
+        obj = _kind_object(path.name, head, schema, strict, findings, head=True)
+        if obj is not None:
+            check_file(path.name, head, obj, schema, strict, findings)
+    index_obj = schema.objects[schema.files["index"]]
+    for name, index in sorted(indexes.items()):
+        # Der Index trägt keinen Regelstand: streng, wenn ein mitgeprüfter Bericht desselben
+        # Rats mit den aktuellen Regeln rechnet (der Index entsteht im selben Lauf).
+        council = name.removeprefix("index-").removesuffix(".json").upper()
+        strict = any(
+            r.get("council") == council and _rules_version(r) == current_version
+            for r in reports.values()
+        )
+        check_file(name, index, index_obj, schema, strict, findings)
+    return schema.version

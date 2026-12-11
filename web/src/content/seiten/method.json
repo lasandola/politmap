@@ -1,0 +1,225 @@
+{
+  "seo": {
+    "title": {
+      "de": "Methode: Wie Politmap Mehrheiten zählt",
+      "fr": "Méthode : comment Politmap compte les majorités",
+      "it": "Metodo: come Politmap conta le maggioranze"
+    },
+    "description": {
+      "de": "Nach welchen Regeln Politmap Abstimmungen auswählt, Positionen der Fraktionen bestimmt und lagerübergreifende Mehrheiten zählt.",
+      "fr": "Selon quelles règles Politmap sélectionne les votes, détermine la position des groupes et compte les majorités au-delà des camps.",
+      "it": "Secondo quali regole Politmap seleziona le votazioni, determina la posizione dei gruppi e conta le maggioranze trasversali."
+    }
+  },
+  "kicker": {
+    "de": "Methode",
+    "fr": "Méthode",
+    "it": "Metodo"
+  },
+  "title": {
+    "de": "Wie Politmap zählt",
+    "fr": "Comment compte Politmap",
+    "it": "Come conta Politmap"
+  },
+  "intro": {
+    "de": "Politmap zählt, welche Fraktionen bei umstrittenen Abstimmungen im Nationalrat und im Ständerat gemeinsam bei der Mehrheit waren. Alles ist regelbasiert und nachprüfbar: Jede Abstimmung zählt gleich, kein Sprachmodell rechnet Zahlen, und einzelne Ratsmitglieder werten wir nicht aus.",
+    "fr": "Politmap compte quels groupes parlementaires étaient ensemble dans la majorité lors des votes disputés au Conseil national et au Conseil des États. Tout repose sur des règles et peut être vérifié : chaque vote compte autant, aucun modèle de langue ne calcule de chiffres, et nous n’analysons pas les parlementaires individuellement.",
+    "it": "Politmap conta quali gruppi parlamentari erano insieme nella maggioranza nelle votazioni contese in Consiglio nazionale e in Consiglio degli Stati. Tutto si basa su regole ed è verificabile: ogni votazione conta allo stesso modo, nessun modello linguistico calcola cifre e non analizziamo i singoli parlamentari."
+  },
+  "sections": {
+    "scope": {
+      "title": {
+        "de": "Was gezählt wird",
+        "fr": "Ce qui est compté",
+        "it": "Che cosa contiamo"
+      },
+      "lead": {
+        "de": "Politmap wertet die Abstimmungen im Nationalrat und im Ständerat aus, jeden Rat für sich. Gezählt werden Fraktionen, nicht Personen. Eine Fraktion braucht mindestens {minMembers} Mitglieder im Rat, damit ihre Position zählt.",
+        "fr": "Politmap analyse les votes du Conseil national et du Conseil des États, chaque conseil séparément. Ce sont les groupes qui sont comptés, pas les personnes. Un groupe doit compter au moins {minMembers} membres au conseil pour que sa position compte.",
+        "it": "Politmap analizza le votazioni del Consiglio nazionale e del Consiglio degli Stati, ogni Camera separatamente. Si contano i gruppi, non le persone. Un gruppo deve avere almeno {minMembers} membri nella Camera perché la sua posizione conti."
+      }
+    },
+    "outcome": {
+      "title": {
+        "de": "Welche Seite sich durchsetzt",
+        "fr": "Quel côté l’emporte",
+        "it": "Quale parte prevale"
+      },
+      "lead": {
+        "de": "Bei jeder Abstimmung setzt sich Ja oder Nein durch. Oft stehen die beiden nicht für eine Vorlage, sondern für zwei Anträge, etwa der Mehrheit und einer Minderheit der Kommission. In der Regel setzt sich die Seite mit mehr Stimmen durch. Für die Ausgabenbremse und die Dringlichkeitsklausel braucht Ja mehr: die Mehrheit aller Mitglieder des Rats, also {quorumNR} Ja im Nationalrat und {quorumSR} im Ständerat. Die Seite, die sich durchsetzt, heisst hier «Seite der Mehrheit». Beim qualifizierten Mehr kann das die Nein-Seite sein, obwohl sie weniger Stimmen hat.",
+        "fr": "À chaque vote, le oui ou le non l’emporte. Souvent, ils ne représentent pas un objet, mais deux propositions, par exemple celle de la majorité et celle d’une minorité de la commission. En règle générale, le côté qui a le plus de voix l’emporte. Pour le frein aux dépenses et la clause d’urgence, le oui doit obtenir davantage : la majorité de tous les membres du conseil, soit {quorumNR} oui au Conseil national et {quorumSR} au Conseil des États. Le côté qui l’emporte est appelé ici « côté de la majorité ». En cas de majorité qualifiée, ce peut être le non, même avec moins de voix.",
+        "it": "In ogni votazione prevale il sì o il no. Spesso non rappresentano un oggetto, ma due proposte, per esempio quella della maggioranza e quella di una minoranza della commissione. Di regola prevale la parte con più voti. Per il freno alle spese e la clausola d’urgenza il sì deve ottenere di più: la maggioranza di tutti i membri della Camera, cioè {quorumNR} sì in Consiglio nazionale e {quorumSR} in Consiglio degli Stati. La parte che prevale qui si chiama «parte della maggioranza». Con la maggioranza qualificata può essere il no, anche con meno voti."
+      }
+    },
+    "filter": {
+      "title": {
+        "de": "Welche Abstimmungen zählen",
+        "fr": "Quels votes comptent",
+        "it": "Quali votazioni contano"
+      },
+      "lead": {
+        "de": "Fast einstimmige Abstimmungen sagen nichts darüber, wer mit wem eine Mehrheit bildet. Sie fallen weg, wenn die kleinere Seite weniger als {minMinority} der Ja- und Nein-Stimmen hat. Anteile zeigen wir erst ab {minVotes} gezählten Abstimmungen.",
+        "fr": "Les votes presque unanimes ne disent rien sur qui forme une majorité avec qui. Ils sont écartés si le camp minoritaire obtient moins de {minMinority} des oui et des non. Nous n’indiquons des parts qu’à partir de {minVotes} votes comptés.",
+        "it": "Le votazioni quasi unanimi non dicono nulla su chi forma una maggioranza con chi. Vengono escluse se la parte minoritaria ha meno del {minMinority} dei sì e dei no. Indichiamo quote solo a partire da {minVotes} votazioni contate."
+      }
+    },
+    "position": {
+      "title": {
+        "de": "Position einer Fraktion",
+        "fr": "Position d’un groupe",
+        "it": "Posizione di un gruppo"
+      },
+      "lead": {
+        "de": "Eine Fraktion steht dort, wo die meisten ihrer anwesenden Mitglieder stimmten: Ja, Nein oder Enthaltung. Diese Option braucht mindestens {sideShare} der Anwesenden. Liegt sie unter {narrowBelow}, kennzeichnen wir die Position als knapp.",
+        "fr": "Un groupe se place là où la plupart de ses membres présents ont voté : oui, non ou abstention. Cette option doit réunir au moins {sideShare} des présents. Si elle reste sous {narrowBelow}, nous signalons la position comme serrée.",
+        "it": "Un gruppo si colloca dove ha votato la maggior parte dei suoi membri presenti: sì, no o astensione. Questa opzione deve raccogliere almeno {sideShare} dei presenti. Se resta sotto il {narrowBelow}, segnaliamo la posizione come di misura."
+      }
+    },
+    "axis": {
+      "title": {
+        "de": "Achse und Zentrum",
+        "fr": "Axe et centre",
+        "it": "Asse e centro"
+      },
+      "lead": {
+        "de": "Fraktionen, die oft gleich stimmen, liegen nahe beieinander. Daraus ergibt sich eine Reihenfolge von links nach rechts, pro Rat und Legislatur aus allen umstrittenen Abstimmungen. Das Zentrum ist die Fraktion, welche die mittleren Sitze hält: Zählt man die Sitze von links, erreicht man in ihr die Hälfte.",
+        "fr": "Les groupes qui votent souvent de la même façon sont proches. Il en résulte un ordre de gauche à droite, par conseil et par législature, à partir de tous les votes disputés. Le centre est le groupe qui détient les sièges du milieu : en comptant les sièges depuis la gauche, on atteint la moitié dans ce groupe.",
+        "it": "I gruppi che votano spesso allo stesso modo sono vicini. Ne risulta un ordine da sinistra a destra, per Camera e legislatura, a partire da tutte le votazioni contese. Il centro è il gruppo che detiene i seggi centrali: contando i seggi da sinistra, si raggiunge la metà in questo gruppo."
+      }
+    },
+    "crossCamp": {
+      "title": {
+        "de": "Lagerübergreifend",
+        "fr": "Au-delà des camps",
+        "it": "Trasversale"
+      },
+      "lead": {
+        "de": "Eine Mehrheit ist lagerübergreifend, wenn auf der Seite der Mehrheit mindestens eine Fraktion links und eine Fraktion rechts des Zentrums steht. Das Zentrum allein macht eine Mehrheit nicht lagerübergreifend.",
+        "fr": "Une majorité va au-delà des camps si le côté de la majorité compte au moins un groupe à gauche et un groupe à droite du centre. Le centre seul ne suffit pas.",
+        "it": "Una maggioranza è trasversale se dalla parte della maggioranza c’è almeno un gruppo a sinistra e un gruppo a destra del centro. Il centro da solo non rende trasversale una maggioranza."
+      }
+    },
+    "patterns": {
+      "title": {
+        "de": "Muster",
+        "fr": "Schémas",
+        "it": "Schemi"
+      },
+      "lead": {
+        "de": "Ein Muster sagt, welche Fraktionen gemeinsam die Mehrheit bildeten. Die übrigen Fraktionen sind «nicht in der Mehrheit», ob sie dagegen stimmten, sich enthielten, gespalten waren oder nicht stimmten. Die {patternCount} häufigsten Zusammensetzungen einer Legislatur sind ihre Muster. Jede Session zählt dieselben Muster, darum lassen sich Sessionen vergleichen.",
+        "fr": "Un schéma indique quels groupes ont formé ensemble la majorité. Les autres groupes sont « pas dans la majorité », qu’ils aient voté contre, se soient abstenus, aient été divisés ou n’aient pas voté. Les {patternCount} compositions les plus fréquentes d’une législature sont ses schémas. Chaque session compte les mêmes schémas, ce qui permet de comparer les sessions.",
+        "it": "Uno schema indica quali gruppi hanno formato insieme la maggioranza. Gli altri gruppi sono «non nella maggioranza», che abbiano votato contro, si siano astenuti, siano stati divisi o non abbiano votato. Le {patternCount} composizioni più frequenti di una legislatura sono i suoi schemi. Ogni sessione conta gli stessi schemi, così le sessioni si possono confrontare."
+      }
+    },
+    "scale": {
+      "title": {
+        "de": "Massstab",
+        "fr": "Point de comparaison",
+        "it": "Termine di confronto"
+      },
+      "lead": {
+        "de": "Vergleich mit früher. Neben den Kennzahlen der Bilanz (lagerübergreifend, jedes Muster, Abdeckung) steht ein Band: vom kleinsten bis zum grössten Wert der früheren abgeschlossenen Sessionen derselben Legislatur. Der Satz dazu sagt nur, ob die Zahl im Rahmen liegt oder höher oder tiefer ist als in jeder dieser Sessionen.",
+        "fr": "Comparaison avec avant. À côté des chiffres clés du bilan (au-delà des camps, chaque schéma, couverture) figure une bande : de la valeur la plus basse à la plus élevée des sessions précédentes terminées de la même législature. La phrase qui l’accompagne indique seulement si le chiffre se situe dans la fourchette, ou s’il est plus élevé ou plus bas que dans chacune de ces sessions.",
+        "it": "Confronto con prima. Accanto alle cifre chiave del bilancio (trasversale, ogni schema, copertura) c’è una fascia: dal valore più basso al più alto delle sessioni precedenti concluse della stessa legislatura. La frase che l’accompagna dice solo se la cifra rientra nella fascia o se è più alta o più bassa che in ognuna di queste sessioni."
+      }
+    },
+    "voteTypes": {
+      "title": {
+        "de": "Keine Gewichte",
+        "fr": "Aucune pondération",
+        "it": "Nessuna ponderazione"
+      },
+      "lead": {
+        "de": "Jede Abstimmung zählt gleich, ob Schlussabstimmung oder Detailfrage. Wer wissen will, was eine Gewichtung ändern würde, findet die Kernzahl in der Werkstatt jeder Bilanz zusätzlich getrennt nach Abstimmungstyp, immer mit Anzahl.",
+        "fr": "Chaque vote compte autant, vote final ou question de détail. Pour voir ce que changerait une pondération, l’atelier de chaque bilan indique aussi le chiffre clé par type de vote, toujours avec le nombre.",
+        "it": "Ogni votazione conta allo stesso modo, che sia finale o di dettaglio. Per vedere che cosa cambierebbe una ponderazione, l’officina di ogni bilancio indica la cifra chiave anche per tipo di votazione, sempre con il numero."
+      }
+    },
+    "topics": {
+      "title": {
+        "de": "Themenfelder",
+        "fr": "Domaines thématiques",
+        "it": "Ambiti tematici"
+      },
+      "lead": {
+        "de": "Die Parlamentsdienste ordnen jedes Geschäft amtlichen Sachbereichen zu. Wir fassen diese Sachbereiche zu {fields} Themenfeldern zusammen, mit einer festen Tabelle und ohne Sprachmodell. Ein Geschäft zählt in jedem seiner Themenfelder.",
+        "fr": "Les Services du Parlement attribuent chaque objet à des domaines officiels. Nous regroupons ces domaines en {fields} domaines thématiques, à l’aide d’un tableau fixe et sans modèle de langue. Un objet compte dans chacun de ses domaines thématiques.",
+        "it": "I Servizi del Parlamento attribuiscono ogni oggetto a settori ufficiali. Raggruppiamo questi settori in {fields} ambiti tematici, con una tabella fissa e senza modello linguistico. Un oggetto conta in ciascuno dei suoi ambiti tematici."
+      }
+    },
+    "sensitivity": {
+      "title": {
+        "de": "Wie robust die Zahl ist",
+        "fr": "Quelle est la solidité du chiffre",
+        "it": "Quanto è solida la cifra"
+      },
+      "lead": {
+        "de": "Jede Regel enthält eine Schwelle, und andere Schwellen ergäben andere Zahlen. Darum rechnen wir die Kernzahl auch mit anderen Werten. Die Grafik zeigt, wie weit sie sich bewegt.",
+        "fr": "Chaque règle contient un seuil, et d’autres seuils donneraient d’autres chiffres. C’est pourquoi nous calculons aussi le chiffre clé avec d’autres valeurs. Le graphique montre jusqu’où il varie.",
+        "it": "Ogni regola contiene una soglia, e altre soglie darebbero altre cifre. Per questo calcoliamo la cifra chiave anche con altri valori. Il grafico mostra di quanto varia."
+      }
+    },
+    "cohesion": {
+      "title": {
+        "de": "Geschlossenheit",
+        "fr": "Cohésion",
+        "it": "Coesione"
+      },
+      "lead": {
+        "de": "Wie geschlossen hat eine Fraktion gestimmt? Die Werkstatt jeder Bilanz zählt pro Fraktion, in wie vielen Abstimmungen sie ohne Abweichung stimmte, mit Abweichungen oder gespalten.",
+        "fr": "Avec quelle cohésion un groupe a-t-il voté ? L’atelier de chaque bilan compte, pour chaque groupe, dans combien de votes il a voté sans voix divergente, avec des divergences ou divisé.",
+        "it": "Con quanta coesione ha votato un gruppo? L’officina di ogni bilancio conta, per ogni gruppo, in quante votazioni ha votato senza voti divergenti, con divergenze o diviso."
+      }
+    },
+    "combinations": {
+      "title": {
+        "de": "Beispielabstimmung und Mehrheitsrechner",
+        "fr": "Vote exemple et calculateur de majorités",
+        "it": "Votazione esempio e calcolatore di maggioranze"
+      },
+      "lead": {
+        "de": "Die Bilanz zeigt die häufigste Mehrheit an einer echten Abstimmung. Mit dem Mehrheitsrechner in der Werkstatt lässt sich ausprobieren, wie viele Sitze eine Auswahl von Fraktionen zusammen hat und wie oft sie gemeinsam bei der Mehrheit stand.",
+        "fr": "Le bilan montre la majorité la plus fréquente à l’aide d’un vote réel. Dans l’atelier, le calculateur de majorités permet d’essayer combien de sièges une sélection de groupes réunit et combien de fois ces groupes étaient ensemble dans la majorité.",
+        "it": "Il bilancio mostra la maggioranza più frequente con una votazione reale. Con il calcolatore di maggioranze nell’officina si può provare quanti seggi ha insieme una selezione di gruppi e quante volte questi gruppi erano insieme nella maggioranza."
+      }
+    },
+    "revisions": {
+      "title": {
+        "de": "Wenn sich Zahlen ändern",
+        "fr": "Quand les chiffres changent",
+        "it": "Quando le cifre cambiano"
+      },
+      "lead": {
+        "de": "Eine Bilanz ist vorläufig, bis die Daten nach dem letzten Sessionstag abgerufen wurden. Solange eine Legislatur läuft, kommt mit jeder Session eine weitere zur Grundlage der Achse dazu. Verschiebt sich dadurch die Reihenfolge oder das Zentrum, kann eine frühere Abstimmung anders eingeordnet werden. Das geschieht nie still.",
+        "fr": "Un bilan est provisoire jusqu’à ce que les données aient été téléchargées après le dernier jour de session. Tant qu’une législature est en cours, chaque session s’ajoute à la base de l’axe. Si l’ordre ou le centre se déplace, un vote antérieur peut être classé autrement. Cela ne se fait jamais en silence.",
+        "it": "Un bilancio è provvisorio finché i dati non sono stati scaricati dopo l’ultimo giorno di sessione. Finché una legislatura è in corso, ogni sessione si aggiunge alla base dell’asse. Se l’ordine o il centro si spostano, una votazione precedente può essere classificata diversamente. Ciò non avviene mai in silenzio."
+      }
+    },
+    "aiTexts": {
+      "title": {
+        "de": "KI-Texte zu Geschäften",
+        "fr": "Textes IA sur les objets",
+        "it": "Testi IA sugli oggetti"
+      },
+      "lead": {
+        "de": "Zu manchen Geschäften erscheint ein kurzer Text, der erklärt, worum es geht. Ein Sprachmodell schreibt ihn aus den amtlichen Texten der Parlamentsdienste. Solche Texte stehen in einer eigenen Karte, sind gekennzeichnet und bestimmen keine Zahl, kein Thema und keine Einordnung. Massgebend ist immer der amtliche Text.",
+        "fr": "Pour certains objets, un court texte explique de quoi il s’agit. Un modèle de langue le rédige à partir des textes officiels des Services du Parlement. Ces textes figurent dans une carte à part, sont signalés et ne déterminent aucun chiffre, aucun thème ni aucun classement. Seul le texte officiel fait foi.",
+        "it": "Per alcuni oggetti compare un breve testo che spiega di che cosa si tratta. Un modello linguistico lo scrive a partire dai testi ufficiali dei Servizi del Parlamento. Questi testi stanno in una scheda a parte, sono segnalati e non determinano alcuna cifra, alcun tema né alcuna classificazione. Fa sempre fede il testo ufficiale."
+      }
+    },
+    "limits": {
+      "title": {
+        "de": "Was die Zahlen nicht sagen",
+        "fr": "Ce que les chiffres ne disent pas",
+        "it": "Che cosa le cifre non dicono"
+      }
+    },
+    "references": {
+      "title": {
+        "de": "Quellen und Versionen",
+        "fr": "Sources et versions",
+        "it": "Fonti e versioni"
+      }
+    }
+  }
+}

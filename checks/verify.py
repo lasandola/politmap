@@ -1,0 +1,456 @@
+"""Alle Prüfungen der Etappe 1 über einen Satz Exportdateien laufen lassen."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .businesses import check_committees
+from .compare import compare_report
+from .config import (
+    Rules,
+    Tolerances,
+    council_seats,
+    load_rules,
+    load_tolerances,
+    rules_from_export,
+    topic_fields,
+)
+from .export_schema import check_export_schema
+from .findings import Findings
+from .heads import HEAD_SUFFIX, check_heads, is_head, load_heads
+from .index import NAME as INDEX_NAME
+from .index import check_index, load_indexes
+from .invariants import check_report, check_scopes, min_businesses
+from .patterns import (
+    PatternBasis,
+    PatternChecker,
+    facts_from_votes,
+    pattern_basis,
+    pattern_rules,
+    session_status,
+    session_type_key,
+)
+from .raw import NO_GROUP, Snapshot, check_one_session_per_vote, find_snapshot, load_snapshot
+from .recompute import Basis, build_basis, expected_report
+from .reference import check_cases
+from .release import check_council_ids, check_release_tag
+from .texts import check_quotes, check_texts
+from .topics import check_topic_fields_export, check_topic_fields_raw
+
+
+def load_exports(paths: list[Path]) -> dict[str, dict]:
+    files: list[Path] = []
+    for p in paths:
+        files += sorted(p.glob("*.json")) if p.is_dir() else [p]
+    reports = {}
+    for f in files:
+        if is_head(f):
+            continue  # Kopfdateien prüft check_heads gegen den gleichnamigen Bericht
+        data = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "votes" in data and "totals" in data:
+            reports[data["id"]] = data
+    return reports
+
+
+SESSION_FILE = re.compile(r"^(?P<council>[a-z]+)-(?P<session>\d+)\.json$")
+
+
+def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
+    """Schneller Modus: aus jedem Ordner nur den neusten Sessionsbericht pro Rat (höchste
+    Session-ID im Dateinamen), dazu seine Kopfdatei und index-<rat>.json. Legislatur,
+    Sachbereiche und ältere Sessionen fallen weg; was wegfällt, steht in einem Hinweis.
+    Einzeln angegebene Dateien bleiben, wie sie sind."""
+    out: list[Path] = []
+    for p in paths:
+        if not p.is_dir():
+            out.append(p)
+            continue
+        files = sorted(p.glob("*.json"))
+        latest: dict[str, tuple[int, Path]] = {}
+        for f in files:
+            m = SESSION_FILE.match(f.name)
+            if m and int(m["session"]) > latest.get(m["council"], (-1, f))[0]:
+                latest[m["council"]] = (int(m["session"]), f)
+        chosen: list[Path] = []
+        for council, (_, f) in sorted(latest.items()):
+            chosen.append(f)
+            for extra in (p / f"{f.stem}{HEAD_SUFFIX}", p / f"index-{council}.json"):
+                if extra.exists():
+                    chosen.append(extra)
+        skipped = [f for f in files if f not in chosen]
+        reports = [f for f in skipped if not is_head(f) and not INDEX_NAME.match(f.name)]
+        sessions = [f for f in reports if SESSION_FILE.match(f.name)]
+        findings.info(
+            "P4",
+            "latest_session_only",
+            str(p),
+            f"Schneller Modus: geprüft {', '.join(f.name for f in chosen) or 'nichts'}; "
+            f"übersprungen {len(sessions)} ältere Sessionen, {len(reports) - len(sessions)} "
+            f"weitere Berichte (Legislatur, Sachbereiche) und {len(skipped) - len(reports)} "
+            "Kopf- und Indexdateien. Legislatur gleich Summe, Index gegen die übrigen Berichte "
+            "und Massstab der Vorsessionen nur im vollen Lauf",
+        )
+        out += chosen
+    return out
+
+
+def _session_id(report_id: str) -> int:
+    return int(report_id.split("-", 1)[1])
+
+
+class Verifier:
+    def __init__(
+        self,
+        raw_root: Path | None,
+        rules: Rules | None,
+        tol: Tolerances,
+        findings: Findings,
+        allow_old_rules: bool = False,
+        current_version: str | None = None,
+    ):
+        self.raw_root = raw_root
+        # Regelstand von rules.yaml: Exporte mit diesem Stand müssen jedes Feld haben.
+        self.current_version = current_version
+        self.fixed_rules = rules
+        self.tol = tol
+        self.f = findings
+        self.allow_old_rules = allow_old_rules
+        self.snapshots: dict[tuple[int, str], Snapshot] = {}
+        self.bases: dict[str, tuple[Basis, dict]] = {}
+        self.summaries: list[dict] = []
+        self.topic_cfg = topic_fields()
+        self.patterns = PatternChecker(findings, tol.share)
+        self.pattern_bases: dict[str, PatternBasis] = {}
+        # Muster erst nach allen Berichten prüfen: das Band der Vorlegislatur braucht deren
+        # Sessionen, die in anderen Berichten stecken.
+        self.pattern_jobs: list[tuple] = []
+
+    def rules_for(self, rep: dict) -> Rules:
+        return self.fixed_rules or rules_from_export(rep)
+
+    def snapshot(self, council: str, session_id: int, name: str) -> Snapshot | None:
+        key = (session_id, name)
+        if key not in self.snapshots:
+            folder = find_snapshot(self.raw_root, name, session_id) if self.raw_root else None
+            if folder is None:
+                self.f.error(
+                    "P1",
+                    "snapshot_missing",
+                    f"{council} Session {session_id}",
+                    "Rohdaten-Snapshot nicht gefunden",
+                    expected=name,
+                )
+                return None
+            self.snapshots[key] = load_snapshot(folder, council, council_seats(council), self.f)
+        return self.snapshots[key]
+
+    def _snapshot_map(self, rep: dict, reports: dict[str, dict]) -> dict[int, str]:
+        """Session-ID -> Snapshot für alle Sessionen der Achsengrundlage."""
+        basis = reports.get(rep.get("axisBasis", rep["id"]), rep)
+        snaps = dict((basis.get("source") or {}).get("snapshots") or {})
+        snaps.update((rep.get("source") or {}).get("snapshots") or {})
+        if rep.get("kind", "session") == "session":
+            snaps.setdefault(rep["id"], rep["source"]["snapshot"])
+        return {_session_id(k): v for k, v in snaps.items()}
+
+    def verify(self, reports: dict[str, dict]) -> None:
+        for rid in sorted(reports):
+            rep = reports[rid]
+            rules = self.rules_for(rep)
+            council = rep["council"]
+            seats = council_seats(council)
+            names: set[str] = set()
+            topics_current = check_topic_fields_export(rep, self.topic_cfg, self.f)
+            if self.raw_root is not None:
+                names = self._recompute(rep, reports, rules, topics_current)
+            check_report(rep, rules, self.tol, seats, self.f, self.allow_old_rules, names or None)
+            check_texts(rep, self.f)
+        check_scopes(reports, self.f)
+        for job in self.pattern_jobs:
+            self.patterns.check(*job)
+
+    def _recompute(
+        self, rep: dict, reports: dict[str, dict], rules: Rules, topics_current: bool = False
+    ) -> set[str]:
+        council = rep["council"]
+        slug = rep["id"].split("-", 1)[0]
+        snaps = self._snapshot_map(rep, reports)
+        basis_id = rep.get("axisBasis", rep["id"])
+        axis_sessions = [_session_id(s) for s in rep.get("axisSessions") or [rep["id"]]]
+        loaded = {}
+        for sid in axis_sessions:
+            if sid not in snaps:
+                self.f.error(
+                    "P2",
+                    "basis_snapshot_unknown",
+                    rep["id"],
+                    f"Snapshot der Session {sid} unbekannt, Achse nicht nachrechenbar",
+                )
+                return set()
+            snap = self.snapshot(council, sid, snaps[sid])
+            if snap is None:
+                return set()
+            loaded[sid] = snap
+        check_one_session_per_vote(list(loaded.values()), council, self.f)
+        cache_key = f"{basis_id}|{rules.version}"
+        if cache_key not in self.bases:
+            all_raw = [v for s in loaded.values() for v in s.votes]
+            last = max(loaded.values(), key=lambda s: s.session["start"])
+            basis, votes = build_basis(basis_id, council, all_raw, rules, last.votes)
+            if basis.center_ambiguous:
+                self.f.warning(
+                    "P2",
+                    "center_ambiguous",
+                    basis_id,
+                    "Sitzgewichteter Median genau auf der Grenze zweier Fraktionen",
+                )
+            self.bases[cache_key] = (basis, {v.id: v for v in votes})
+        basis, by_id = self.bases[cache_key]
+
+        kind = rep.get("kind", "session")
+        # Geschäftsangaben: Session aus ihrem Snapshot, sonst wie die Pipeline vereinigt
+        own = [loaded[_session_id(rep["id"])]] if kind == "session" else list(loaded.values())
+        organs: dict[int, set] = {}
+        for s in own:
+            for bid, items in s.business_organs.items():
+                organs.setdefault(bid, set()).update(items)
+        check_committees(rep, {k: list(v) for k, v in organs.items()}, self.f, rep["id"])
+        check_quotes(rep, [s.path for s in own], self.f)
+        # Sachbereiche pro Geschäft, über die Sessionen vereinigt wie in der Pipeline
+        raw_topics = _business_topics(own)
+        if kind == "session":
+            scope_ids = [v.id for v in loaded[_session_id(rep["id"])].votes]
+        elif kind == "legislature":
+            scope_ids = list(by_id)
+        else:
+            topic = str(rep.get("topicId"))
+            scope_ids = [
+                vid for vid, v in by_id.items() if topic in raw_topics.get(v.raw.business_id, [])
+            ]
+        scope = [by_id[i] for i in scope_ids]
+        threshold = rules.min_minority_share
+        check_topic_fields_raw(
+            rep,
+            raw_topics,
+            [(v.raw.business_id, v.filter_reason(threshold) is None) for v in scope],
+            self.topic_cfg,
+            topics_current,
+            self.f,
+        )
+        expected = expected_report(scope, basis, rules, compact=kind != "session")
+        ev = expected.get("exampleVote")
+        if ev and "voteId" in ev:
+            ev["sessionId"] = f"{slug}-{by_id[ev['voteId']].raw.session_id}"
+        strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
+        compare_report(
+            expected, rep, basis.__dict__, self.tol, self.f, min_businesses(rules), strict
+        )
+        if kind == "session":
+            self._check_status(rep, loaded[_session_id(rep["id"])])
+        self._queue_patterns(rep, rules, strict, cache_key, basis_id, slug, loaded, scope)
+        self.summaries.append(_summary(rep, scope, rules))
+        names = set()
+        for s in loaded.values():
+            names |= s.member_names
+        return names
+
+    def _check_status(self, rep: dict, snap: Snapshot) -> None:
+        """Status «abgeschlossen» aus den Rohdaten: Abruf nach dem letzten Sessionstag. Er
+        entscheidet über «vorläufig» auf der Seite und darüber, welche Sessionen ins Band
+        kommen."""
+        expected = session_status(snap.fetched_at, snap.session["end"])
+        if rep.get("status") != expected:
+            self.f.error(
+                "P2",
+                "session_status",
+                f"{rep['id']}: status",
+                "Status weicht vom Abruf der Rohdaten ab",
+                expected=expected,
+                actual=rep.get("status"),
+            )
+
+    def _queue_patterns(
+        self,
+        rep: dict,
+        rules: Rules,
+        strict: bool,
+        cache_key: str,
+        basis_id: str,
+        slug: str,
+        loaded: dict[int, Snapshot],
+        scope: list,
+    ) -> None:
+        pr = pattern_rules(rules)
+        if pr is None:
+            return  # Regelstand vor 0.11.0: keine Muster
+        basis, by_id = self.bases[cache_key]
+        leg = rep.get("legislature")
+        if cache_key not in self.pattern_bases:
+            sessions = []
+            for sid, snap in sorted(loaded.items()):
+                s = snap.session
+                sessions.append(
+                    facts_from_votes(
+                        f"{slug}-{sid}",
+                        [by_id[v.id] for v in snap.votes],
+                        basis,
+                        rules,
+                        status=session_status(snap.fetched_at, s["end"]),
+                        session_type=session_type_key(s.get("type")),
+                        start=str(s["start"]),
+                        end=str(s["end"]),
+                        legislature=leg,
+                    )
+                )
+            self.pattern_bases[cache_key] = pattern_basis(
+                basis_id, basis, list(by_id.values()), sessions, rules, pr
+            )
+        pb = self.pattern_bases[cache_key]
+        for s in pb.sessions:
+            self.patterns.remember(s)
+        if not self.patterns.has_fields(rep, strict):
+            return
+        kind = rep.get("kind", "session")
+        if kind == "session":
+            facts = next(s for s in pb.sessions if s.id == rep["id"])
+        else:
+            facts = facts_from_votes(
+                rep["id"], scope, basis, rules, start=rep.get("start"), legislature=leg
+            )
+        # Band nur in Legislaturläufen (Sessionen mit der Legislatur als Basis, Legislatur
+        # selbst); Themen und Einzelläufe ohne Band
+        with_scale = kind == "legislature" or (kind == "session" and basis_id != rep["id"])
+        self.pattern_jobs.append((rep, facts, pb, pr, with_scale))
+
+
+def _business_topics(snapshots: list[Snapshot]) -> dict[int, list[str]]:
+    out: dict[int, set[str]] = {}
+    for s in snapshots:
+        for bid, keys in s.business_topics.items():
+            out.setdefault(bid, set()).update(keys)
+    return {bid: sorted(keys) for bid, keys in out.items()}
+
+
+def _summary(rep: dict, scope: list, rules: Rules) -> dict:
+    counted = [v for v in scope if v.filter_reason(rules.min_minority_share) is None]
+    by_business = Counter(v.raw.business_number for v in counted if v.raw.business_number)
+    largest = None
+    if by_business:
+        number, n = by_business.most_common(1)[0]
+        largest = {"number": number, "counted": n, "share": n / len(counted)}
+    src = rep.get("source") or {}
+    return {
+        "id": rep["id"],
+        "snapshot": src.get("snapshot"),
+        "downloadedAt": src.get("downloadedAt"),
+        "rulesVersion": src.get("rulesVersion"),
+        "votes": len(scope),
+        "counted": len(counted),
+        "largestBusiness": largest,
+    }
+
+
+def _raw_votes(snapshots) -> dict:
+    out = {}
+    for snap in snapshots:
+        members: dict[str, set[int]] = {}
+        for v in snap.votes:
+            for g, ids in v.members.items():
+                members.setdefault(g or NO_GROUP, set()).update(ids)
+        counts = {g: len(ids) for g, ids in members.items()}
+        for v in snap.votes:
+            out[(snap.council, v.id)] = (v, counts)
+    return out
+
+
+def _commit() -> str | None:
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"]
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def run(
+    exports: list[Path],
+    raw_root: Path | None,
+    out_dir: Path | None,
+    rules_from_exports: bool = False,
+    allow_old_rules: bool = False,
+    rules_path: Path | None = None,
+    tag: str | None = None,
+    release_dir: Path | None = None,
+    latest_session: bool = False,
+) -> tuple[Findings, dict]:
+    findings = Findings()
+    tol = load_tolerances()
+    rules = None if rules_from_exports else (load_rules(rules_path) if rules_path else load_rules())
+    if latest_session:
+        if raw_root is not None or tag:
+            raise ValueError("Schneller Modus nur ohne Rohdaten und ohne Release-Tag")
+        exports = latest_session_files(list(exports), findings)
+    reports = load_exports(exports)
+    if not reports:
+        findings.error("P4", "no_reports", ", ".join(map(str, exports)), "Keine Bilanz gefunden")
+    check_council_ids(reports, findings)
+    # Kopfdateien (Bericht ohne votes und businesses) müssen dem Bericht genau entsprechen
+    check_heads(list(exports), reports, findings)
+    # Index pro Rat gegen die Berichte (Auswahl und Startseite lesen daraus)
+    index_paths = list(exports) + ([release_dir] if release_dir is not None else [])
+    indexes = load_indexes(index_paths)
+    for name, index in sorted(indexes.items()):
+        check_index(name, index, reports, rules, findings)
+    if tag:
+        check_release_tag(tag, reports, release_dir, findings)
+    current = (load_rules(rules_path) if rules_path else load_rules()).version
+    # Schema: erlaubte Schlüssel, Pflichtfelder und Typen jeder geprüften Datei
+    schema_version = check_export_schema(
+        reports, load_heads(list(exports)), indexes, current, findings
+    )
+    verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current)
+    verifier.verify(reports)
+    if rules_from_exports:
+        repo = load_rules()
+        for rid, rep in sorted(reports.items()):
+            version = (rep.get("source") or {}).get("rulesVersion")
+            if version != repo.version:
+                findings.warning(
+                    "P4",
+                    "rules_version_old",
+                    f"{rid}: source.rulesVersion",
+                    "Export rechnet mit älterem Regelstand als rules.yaml (DI-B5)",
+                    expected=repo.version,
+                    actual=version,
+                )
+    check_cases(rules or load_rules(), findings, _raw_votes(verifier.snapshots.values()))
+    meta = {
+        "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "commit": _commit(),
+        "rules_version": rules.version if rules else "aus dem jeweiligen Export",
+        "rules_source": rules.source if rules else "Export (source.rules)",
+        "tolerances_version": tol.version,
+        "schema_version": schema_version,
+        "latest_session": latest_session,
+        "tag": tag,
+        "reports": verifier.summaries
+        or [{"id": r, "rulesVersion": reports[r]["source"].get("rulesVersion")} for r in reports],
+        "raw_files": {
+            f"{s.path.name}/{name}": digest
+            for s in verifier.snapshots.values()
+            for name, digest in s.files.items()
+        },
+    }
+    if out_dir is not None:
+        from .findings import write_report
+
+        write_report(findings, meta, out_dir)
+    return findings, meta

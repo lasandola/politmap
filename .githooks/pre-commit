@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Pre-commit-Hook: schnelle Datenprüfung (npm run check:data), nur wenn der Commit Dateien
+# berührt, die Kennzahlen, Export oder Texte der Website ändern können.
+# Einrichten: git config core.hooksPath .githooks (setzt der SessionStart-Hook in
+# .claude/settings.json für jede Claude-Session automatisch).
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+# Erst die ganze Liste lesen, dann suchen: grep -q mit pipefail könnte sonst git diff mit
+# SIGPIPE beenden, und der Hook übersprünge die Prüfung still.
+staged="$(git diff --cached --name-only --diff-filter=ACMRD)"
+if ! grep -qE '^(pipeline/|checks/|config/|web/src/(data|lib|i18n|content)/)' <<<"$staged"; then
+  exit 0
+fi
+
+if [ ! -d web/node_modules ]; then
+  echo "pre-commit: web/node_modules fehlt. Zuerst: cd web && npm ci" >&2
+  exit 1
+fi
+
+if ! npm run --silent --prefix web check:data; then
+  echo "pre-commit: Datenprüfung fehlgeschlagen. Fehler oben beheben, dann erneut committen (Prüfung allein: npm run --prefix web check:data)." >&2
+  exit 1
+fi

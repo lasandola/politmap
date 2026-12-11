@@ -1,0 +1,81 @@
+name: Überwachung
+
+# Prüft die öffentliche Website (Betrieb, docs/betrieb.md): erreichbar, Zertifikat noch
+# mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt (ausserhalb der Sessionen läuft
+# der Zeitplan wöchentlich), Kennzahlen im Browser sichtbar (Supervision AP3). Einmal täglich
+# gegen 07:30 (Entscheid 7.12.2026) und nach jedem Upload (aus deploy.yml). Den täglichen
+# Lauf startet zeitplan.yml nach dem Abruf von 07:00 (Auslöser auf dem Hosting), weil GitHub
+# eigene Startzeiten oft auslässt; darum hier keine eigene Startzeit. Ein roter Lauf kommt per
+# E-Mail.
+# Ohne Variable SITE_URL tut er nichts. Braucht keine Secrets.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MAX_AGE_DAYS: 8
+  MIN_CERT_DAYS: 14
+
+jobs:
+  site:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy
+      - name: Erreichbar und Datenstand
+        run: |
+          url=${SITE_URL%/}
+          # Kurz nach einem Upload nimmt das Hosting Verbindungen von GitHub zeitweise nicht an
+          # (7.12.2026, einige Minuten). Darum bis 10 Minuten wiederholen; eine echte Störung
+          # wird so höchstens 10 Minuten später gemeldet.
+          status=$(curl -fsS --connect-timeout 15 --max-time 60 --retry 20 --retry-delay 30 \
+            --retry-connrefused --retry-max-time 600 "$url/data/status.json") \
+            || { echo "::error title=Überwachung::$url/data/status.json nicht erreichbar"; exit 1; }
+          checked=$(jq -r '.checkedAt // .deployedAt' <<<"$status")
+          age=$(( ( $(date +%s) - $(date -d "$checked" +%s) ) / 86400 ))
+          echo "Datenstand zuletzt geprüft: $checked ($age Tage)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$age" -gt "$MAX_AGE_DAYS" ]; then
+            echo "::error title=Überwachung::Datenstand seit $age Tagen nicht erneuert"
+            exit 1
+          fi
+      - name: Zertifikat
+        run: |
+          host=$(sed -E 's#^https://([^/:]+).*#\1#' <<<"$SITE_URL")
+          end=""
+          for _ in 1 2 3 4 5; do  # Verbindung kann kurz ausfallen (siehe oben)
+            end=$(timeout 30 openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null \
+              | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2) || true
+            [ -n "$end" ] && break
+            sleep 30
+          done
+          # Ohne Antwort wäre end leer und date -d "" ergäbe Mitternacht, also «0 Tage» (Supervision BO1)
+          [ -n "$end" ] || { echo "::error title=Überwachung::Keine TLS-Verbindung zu $host:443, Zertifikat nicht lesbar"; exit 1; }
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Zertifikat gültig bis $end ($days Tage)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$days" -lt "$MIN_CERT_DAYS" ]; then
+            echo "::error title=Überwachung::Zertifikat läuft in $days Tagen ab"
+            exit 1
+          fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Kennzahlen im Browser
+        run: |
+          set -o pipefail  # sonst verschluckt tee einen roten render-check
+          mkdir -p "$RUNNER_TEMP/render" && cp deploy/render-check.mjs "$RUNNER_TEMP/render/"
+          cd "$RUNNER_TEMP/render"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.65.2 >/dev/null
+          # Vorinstalliertes Chrome des Runners nutzen, nur ohne Chrome selbst laden (Minuten sparen)
+          if command -v google-chrome >/dev/null; then export PW_CHANNEL=chrome
+          else npx playwright install --with-deps chromium >/dev/null; fi
+          node render-check.mjs "$SITE_URL" | tee -a "$GITHUB_STEP_SUMMARY"

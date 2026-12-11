@@ -1,0 +1,63 @@
+name: CI Web
+
+# Website: Tests, Build und oxlint. Python prüft ci.yml.
+# Läuft nur, wenn sich web/ oder Dateien ändern, die der Build liest (config/, content/).
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - "config/**"
+      - "content/**"
+      - "!**/CLAUDE.md"
+      - ".github/workflows/ci-web.yml"
+  push:
+    branches: [main]
+    paths:  # gleich wie oben
+      - "web/**"
+      - "config/**"
+      - "content/**"
+      - "!**/CLAUDE.md"
+      - ".github/workflows/ci-web.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint

@@ -1,0 +1,192 @@
+# Betrieb: Website, Sicherheit, Wartung
+
+Stand: 11. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
+
+## Ablauf
+
+1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12).
+2. Danach startet der Workflow **Website** (`deploy.yml`). Er nimmt pro Rat und Legislatur den neusten Release `daten-<rat>-leg<n>-*`, der mit Code aus `main` gerechnet wurde. Session-Releases aus `run` zählen nie (Achse der Legislatur, Entscheid 6.12.2026). Testläufe von anderen Branches gehen nie online.
+3. Er prüft genau diese Dateien noch einmal mit `checks/` gegen ihre Rohdaten. Bei einem Fehler bricht er ab, und online bleibt der letzte gute Stand.
+4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`.
+5. Er lädt per FTPS (verschlüsseltes FTP) hoch: zuerst die Dateien mit Hash im Namen, dann Seiten und Daten, zuletzt löscht er, was nicht mehr dazugehört. Jede Datei kommt erst unter temporärem Namen an und wird dann umbenannt.
+6. Ein **Rauchtest** prüft, dass die Website genau den gebauten Stand ausliefert: Programm, alle Daten Byte für Byte, Schutz-Header, Umleitung auf HTTPS.
+
+Ohne Änderung (gleiche Releases, gleicher Code) lädt ein Zeitplan-Lauf nur `data/status.json` neu, damit `checkedAt` den letzten erfolgreichen Prüflauf zeigt. Pushes auf `main` mit Änderungen in `web/` oder `deploy/` bauen die Website ebenfalls neu.
+
+`data/status.json`:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `deployedAt` | Wann dieser Stand gebaut wurde |
+| `checkedAt` | Beginn des letzten Zeitplan-Laufs, der Daten abrief und grün endete |
+| `releases` | Releases, aus denen die Website besteht |
+| `commit`, `fingerprint`, `trigger` | Code-Stand, Kennung des Stands, Auslöser |
+
+## Einrichtung (einmalig)
+
+Was nur die Projektleitung tun kann, weil es Zugang zu Metanet und zu den Repo-Einstellungen braucht:
+
+1. **Zertifikat:** In Plesk bei der Domain unter Sicherheit → SSL/TLS-Zertifikate das Zertifikat von Let's Encrypt installieren.
+2. **Apache und nginx:** Unter Hosting & DNS → Apache & nginx die «Intelligente Verarbeitung statischer Dateien» und «Statische Dateien direkt durch nginx bereitstellen» ausschalten. Sonst liefert nginx die Dateien aus, und die Server-Regeln (`.htaccess`) greifen nicht.
+3. **Eigener Ordner:** Die Website liegt in einem Ordner, in dem sonst nichts liegt (Dokumentstamm der Domain). Der Upload löscht dort alles, was nicht zur Website gehört (ausser `.well-known/` und `cgi-bin/`).
+4. **Eigenes FTP-Konto** (Plesk → FTP → FTP-Konto hinzufügen), Home-Verzeichnis = genau dieser Ordner, Passwort generieren. Nicht den Systembenutzer des Webspace verwenden: Der sieht alle Websites des Abos (Entscheid 7.12.2026). Das Passwort als Secret `METANET_FTP_PASSWORD` ablegen. SSH bleibt in Plesk verboten. Test auf dem eigenen Rechner: `curl --ssl-reqd --user <Konto> ftp://<Server>/` zeigt nur die Dateien der Website.
+5. **Variablen** (Settings → Secrets and variables → Actions → Variables) gemäss Tabelle unten.
+6. **Vor dem ersten Lauf:** Die Seite ist ab dem ersten Upload öffentlich (Entscheid 7.12.2026, kein Passwort). Darum vorher Datenschutzerklärung und Kontakt auf «Über uns» (Abschnitt Datenschutz) vervollständigen, mit der Aufbewahrungsfrist der Server-Protokolle bei Metanet. Wenn möglich bei Metanet kurze Aufbewahrung oder gekürzte IP-Adressen einstellen.
+7. **Erster Lauf:** Actions → Website → Run workflow, «Hochladen» an. Liegen im Ordner noch Dateien von Plesk, bricht er mit einer Liste ab; nach Kontrolle der Liste noch einmal mit «ziel_leeren». Das Log des ersten Laufs ansehen (Plesk nutzt ProFTPD, lokal getestet wurde mit pure-ftpd, Supervision BC3). Der Rauchtest zeigt im Lauf, ob alles stimmt; danach prüft die Überwachung die Seite im Browser.
+8. **E-Mail bei Fehlern:** GitHub → Settings → Notifications → Actions: E-Mail für fehlgeschlagene Workflows einschalten. Sonst bleiben rote Läufe von Zeitplan, Website und Überwachung unbemerkt.
+9. **Dependabot-Warnungen** einschalten: Settings → Advanced Security → «Dependency graph», «Dependabot alerts» und «Dependabot security updates» aktivieren.
+
+| Name | Art | Inhalt |
+| --- | --- | --- |
+| `METANET_FTP_PASSWORD` | Secret | Passwort des FTP-Kontos |
+| `METANET_PROTOCOL` | Variable | `ftps` (sonst gilt `sftp`, siehe unten) |
+| `METANET_HOST` | Variable | Servername, wie im Zertifikat des FTP-Servers. Leer = kein Upload |
+| `METANET_USER` | Variable | FTP-Konto |
+| `METANET_PATH` | Variable | `/`, wenn das Home-Verzeichnis des Kontos der Ordner der Website ist |
+| `METANET_PORT` | Variable | Nur wenn nicht 21 (FTPS) bzw. 22 (SFTP) |
+| `METANET_TLS_FINGERPRINT` | Variable | Letzter Ausweg, wenn kein Servername zum Zertifikat passt: SHA-1-Fingerabdruck genau dieses Zertifikats (steht in der Fehlermeldung). Muss nach jeder Erneuerung des Zertifikats ersetzt werden, sonst bricht jeder Upload ab |
+| `SITE_URL` | Variable | Öffentliche Adresse, z. B. `https://example.ch` (für Rauchtest und Vergleich) |
+| `DEPLOY_PAUSED` | Variable | `true` hält die automatischen Läufe an |
+
+Der Upload ist nur verschlüsselt möglich (Anmeldung, Listen und Dateien über TLS, Zertifikat geprüft); ein Server ohne TLS bricht ab. `METANET_HOST` muss der Name sein, auf den das Zertifikat des Servers lautet, nicht die IP-Adresse.
+
+Schutz vor dem Löschen fremder Dateien (Supervision BC1):
+
+- Enthält der Zielordner `httpdocs/` oder `logs/`, ist es der ganze Webspace: Abbruch, immer.
+- Nach jedem vollen Upload liegt im Ziel die Marke `.concordantia-deploy` (wird nie ausgeliefert). Fehlt sie und liegen im Ordner Dateien, die nicht zur Website gehören (z. B. die Startseite von Plesk), bricht der erste Upload ab und listet sie im Lauf. Nichts wird hochgeladen oder gelöscht; der Lauf ist damit zugleich ein Verbindungstest.
+- Gehören die gelisteten Dateien weg: Actions → Website → Run workflow mit «ziel_leeren». Nur dieser eine Lauf darf sie löschen, danach gilt die Marke.
+
+Das Passwort ist nur im Job «upload» sichtbar. Dieser Job nutzt keine fremden Actions und nicht den API-Schlüssel von ws.parl.ch. Das FTP-Konto erreicht nur den Ordner der Website (Entscheid 7.12.2026). Die Hosting-Secrets liegen im Environment `hosting`, das nur Läufe auf `main` erhalten; Workflows aus fremden Pull Requests sehen keine Secrets.
+
+**SFTP statt FTPS** (z. B. mit eigenem Webspace-Abo, dessen Systembenutzer nur diese Website sieht): `METANET_PROTOCOL` leer lassen, Secret `METANET_SSH_KEY` (privater Schlüssel, erzeugt mit `ssh-keygen -t ed25519 -N "" -C "github-website" -f website-deploy`, öffentlicher Teil in `.ssh/authorized_keys` des Benutzers) und Variable `METANET_KNOWN_HOSTS` (Ausgabe von `ssh-keyscan -p <Port> <Host>`). Metanet nutzt für SSH den Port laut Hosting.
+
+## Server-Regeln
+
+`web/public/.htaccess` (landet mit dem Build im Web-Ordner):
+
+- Nur HTTPS (Umleitung), dazu HSTS für ein Jahr.
+- Content-Security-Policy: nur eigene Dateien und die Besucherstatistik `https://analytics.sario.li` (Matomo, eigener Server; in `script-src`, `connect-src`, `img-src`). Ein Test hält CSP und die Adresse im Build (`VITE_MATOMO_URL` in `deploy.yml`) gleich. Inline-Skripte nur mit Hash (Platzhalter `__INLINE_SCRIPT_HASHES__`, beim Upload ersetzt). Ein neues Inline-Skript in `web/index.html` ist erlaubt, der Hash kommt automatisch; ein Test prüft, dass Platzhalter und Skript zusammenpassen.
+- Einbettung in andere Seiten über HTTPS ist erlaubt (`?theme=` für Einbettungen).
+- Cache: Dateien in `assets/` ein Jahr, Seiten und Daten immer neu nachfragen.
+- Fehlende Dateien in `assets/` und `data/` geben 404 statt der App.
+
+Lokal geprüft mit Apache 2.4 (mod_rewrite, mod_headers, mod_ssl): Header, Umleitung, Cache, 404, versteckte Dateien, und im Browser keine CSP-Verletzung auf Bilanz, Liste, Detail, Methode.
+
+## Notfall
+
+**Prüfbericht rot.** Nichts geht online, der letzte gute Stand bleibt. Den Prüfbericht im Lauf öffnen (Zusammenfassung; Zeitplan: Artefakt `diagnose-<rat>` mit Prüfbericht, Export und Rohdaten, drei Tage; Website: Artefakt `pruefbericht`).
+
+**Release scheitert beim Download des Artefakts** («Artifact download failed after 5 retries»): Im Lauf «Re-run failed jobs»; das Übergabe-Artefakt `release-<rat>` bleibt einen Tag.
+
+**Falscher Stand online, schnell zurück (Rollback):**
+
+1. Variable `DEPLOY_PAUSED` auf `true` setzen, damit der nächste Zeitplan-Lauf den Fehler nicht wieder hochlädt.
+2. Unter Actions → Website einen früheren erfolgreichen Lauf öffnen; die Zahl am Ende der Adresse ist die Run-ID.
+3. Run workflow mit `rollback_run` = diese Run-ID. Der Stand von damals wird unverändert hochgeladen und geprüft. Es zählen nur erfolgreiche Website-Läufe auf `main`; es bleiben nur der aktuelle und die zwei vorherigen Builds von `main`, höchstens 3 Tage (Speicher). Ist der gute Stand älter: Daten mit `releases` (unten) wählen oder den Code auf `main` zurücksetzen (Revert, danach baut ein Push die Website neu).
+4. Ursache beheben, dann `DEPLOY_PAUSED` löschen.
+
+**Älterer Datenstand mit aktuellem Code:** Run workflow mit `releases` = gewünschte Tags (mit Leerschlag getrennt). Auch sie werden vorher geprüft.
+
+**Rauchtest rot.** Der Upload ist erfolgt, aber die Seite liefert nicht den gebauten Stand. Häufige Ursachen: falscher `METANET_PATH`, `.htaccess` wird nicht gelesen (Header fehlen), Umleitungsschleife bei HTTPS hinter einem Proxy. Im Zweifel Rollback.
+
+**Zugang verloren oder verdächtig:** In Plesk das Passwort des FTP-Kontos neu generieren und das Secret `METANET_FTP_PASSWORD` ersetzen (bei SFTP: Zeile in `.ssh/authorized_keys` entfernen, neues Paar, Secret ersetzen). Bei Verdacht auch das Passwort des Hosting-Kontos und des GitHub-Kontos wechseln.
+
+## Wartung und Überwachung
+
+Automatisch:
+
+| Workflow | Wann | Was |
+| --- | --- | --- |
+| Überwachung (`ueberwachung.yml`) | täglich gegen 07:30 (aus dem Zeitplan nach dem Abruf von 07:00), nach jedem Upload | Seite erreichbar, Zertifikat noch mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt, Kennzahlen im Browser sichtbar auf Startseite und Bilanz (über den Link «Zur Bilanz» oder die Weiterleitung), Deutsch und Französisch |
+| Sicherheit (`audit.yml`) | Montag 06:15, bei PRs mit neuen Abhängigkeiten oder Workflows | Bekannte Schwachstellen in Python- und Website-Paketen (pip-audit, npm audit), Workflows (zizmor) |
+| Dependabot (`.github/dependabot.yml`) | monatlich, gebündelt | Update-PRs für Python, Website und Actions, pro Bereich höchstens einer für kleine Updates und einer für grosse Versionssprünge; neue Versionen erst nach 7 Tagen. Sicherheitsupdates sofort, sobald eingeschaltet (Einrichtung, Schritt 9) |
+
+Jeder rote Lauf kommt per E-Mail an das GitHub-Konto, das den Workflow zuletzt geändert hat, sofern dort unter Settings → Notifications → Actions «Only notify for failed workflows» per E-Mail eingeschaltet ist (bei der Einrichtung prüfen). Dependabot-PRs gehen wie alle PRs durch die Supervision und brauchen eine Freigabe.
+
+Besucherstatistik (Matomo): zählt nur im Build des Workflows «Website». In Matomo unter Administration → Websites → Globale Einstellungen den User-Agent `HeadlessChrome` ausschliessen, sonst zählt die Überwachung täglich und nach jedem Upload mit (Supervision BI4). Die Überwachung lädt Matomo weiter und bemerkt so, wenn die CSP die Zählung blockiert.
+
+Sicherheit der Besucherstatistik (Supervision BK1): Die CSP vertraut Skripten von `analytics.sario.li`. Würde der Matomo-Server übernommen, könnte ein veränderter `matomo.js` auf concordantia.ch Zahlen verfälschen. Darum Matomo automatisch aktualisieren lassen und für alle Matomo-Konten die Zwei-Faktor-Anmeldung einschalten. Wer es enger will: `script-src` nur `https://analytics.sario.li/matomo.js`, `connect-src` und `img-src` nur `https://analytics.sario.li/matomo.php` (Test in `tests/test_deploy.py` dann anpassen).
+
+Von Hand:
+
+- Jährlich: Passwort des FTP-Kontos wechseln (bei SFTP: Schlüssel wechseln, Host-Key abgleichen).
+- Actions sind auf Commits gepinnt (Kommentar = Version). Neue Actions nur gepinnt aufnehmen; den Commit liefert das Log eines Laufs («Download action repository … (SHA:…)») oder Dependabot.
+- Speicher: Im öffentlichen Repo sind Minuten und Artefakt-Speicher bei GitHub frei. Artefakte bleiben trotzdem kurz, damit nichts Altes herumliegt. Aufbewahrung:
+
+  | Artefakt | Workflow | Frist | Wozu |
+  | --- | --- | --- | --- |
+  | `release-<rat>` | Pipeline | nach dem Release gelöscht, sonst 1 Tag | Übergabe an den Job «release» (bei GitHub): nur Rohdaten-Archiv, Bilanz, Index, Berichte, Änderungsliste (NR rund 85 MB, SR rund 32 MB) |
+  | `diagnose-<rat>` | Pipeline | 3 Tage, nur bei Fehlern | Prüfbericht, Export und Rohdaten des roten Laufs |
+  | `website` | Website | die drei neusten von `main` (aktueller Stand und zwei für Rollback), höchstens 3 Tage | Upload und Rollback (rund 22 MB pro Build); Job «aufraeumen» löscht ältere nach jedem Upload |
+  | `status` | Website | 1 Tag | Upload von `data/status.json` im selben Lauf |
+  | `pruefbericht`, `pruefbericht-<rat>` | Website, Prüfbericht | 7 Tage | Prüfbericht; der Text steht auch in der Zusammenfassung |
+  | `inhalte` | Inhalte | 30 Tage | Änderung aus der Redaktion (wenige KB) |
+  | `texte` | KI-Texte | 1 Tag | Übergabe der neuen Texte an den Job «uebernehmen» bzw. «pull-request» (Patch, Zusammenfassung, Änderungsliste) |
+  | `blindvergleich` | KI-Texte | 7 Tage | Bewertungsseite und Schlüssel eines Blindvergleichs |
+
+
+## Auslöser des Datenabrufs auf dem Hosting
+
+GitHub verwirft geplante Läufe unter Last ohne Meldung (7.12.2026: 12:30 und 13:30 fielen aus). Darum startet eine geplante Aufgabe in Plesk den Workflow «Zeitplan» über die API (Entscheid 7.12.2026). Das Skript `deploy/zeitplan-ausloeser.php` läuft alle 15 Minuten und startet nur in den ersten 15 Minuten nach 07:00, 13:30 oder 20:30 Zürcher Zeit, immer mit `publish: true` und der Uhrzeit als `slot`. Was abgerufen wird, entscheidet `monitor due` auf GitHub, die Prüfsperre gilt wie bei geplanten Läufen. Mehr im Abschnitt Zeitplan von [architektur.md](architektur.md).
+
+1. **Token:** Fine-grained Token auf GitHub (Settings → Developer settings → Fine-grained tokens), nur dieses Repo, nur die Berechtigung «Actions: Read and write», Ablauf «No expiration» (Entscheid 7.12.2026). Bei Verdacht auf Missbrauch sofort löschen und neu ausstellen. Bei einem neuen Repo (siehe unten) neu anlegen.
+2. **Ablage:** Skript und Token ausserhalb von `httpdocs`, z. B. im Home unter `zeitplan/`. Der Token steht nie im PHP-Code, sondern allein in der Datei `zeitplan/.zeitplan-token` (Rechte 600).
+3. **Plesk-Aufgabe:** Geplante Aufgaben → «PHP-Skript ausführen» (nicht «URL abrufen»), Skript `zeitplan/zeitplan-ausloeser.php`, Cron-Stil `*/15 * * * *`, Benachrichtigung nur bei Fehlern. Probe mit dem Argument `--probe` startet nichts. Das Skript gibt den Token nie aus, nur Status und Antwort von GitHub.
+4. **Restrisiko:** «Actions: write» erlaubt auch, den Workflow «Website» von Hand zu starten, also einen Rollback auf einen älteren guten Stand oder `ziel_leeren`. Code, Daten und Secrets kann der Token nicht ändern, und vor jedem Upload laufen die Prüfungen aus `checks/`. Bei Verdacht den Token auf GitHub widerrufen.
+5. **Notfall:** Die Aufgabe in Plesk deaktivieren. Seit 8.12.2026 hat der Zeitplan keine eigenen Startzeiten bei GitHub mehr (D20): Ohne Auslöser gibt es keinen automatischen Abruf, bis die Aufgabe wieder läuft.
+
+## Redaktion (Texte-Editor unter /redaktion/)
+
+Zugang zum Editor für die Seitentexte, Ablauf in [inhalte.md](inhalte.md). Der Workflow «Website» baut ihn mit (`npm run build:editor`, `python -m deploy redaktion`) und lädt sieben Dateien nach `redaktion/` hoch; Schriften und Daten kommen aus `/assets/` und `/data/` der Website. Eigene Server-Regeln in `deploy/redaktion/.htaccess` (eigene CSP ohne Inline-Skripte, keine Einbettung, `noindex`, `no-store`), `deploy csp` lässt den Ordner aus.
+
+1. **Ordner für Zugangsdaten:** in Plesk im Dateimanager neben `httpdocs` (nicht darin) den Ordner `redaktion-daten` anlegen. Darin entstehen Passwort-Hash, Schlüssel der App, Notfallcodes (Hashes), Token, Sitzungen und Entwürfe, alle mit Rechten 600 bzw. 700. Im Website-Ordner würde der Upload sie löschen. Ob PHP dort lesen und schreiben darf (open_basedir), prüft der Zugang selbst und meldet es.
+2. **Einrichtungscode:** im Ordner die Datei `einrichtung.txt` mit einem zufälligen Code (mindestens 12 Zeichen, z. B. aus dem Passwort-Manager; falsche Eingaben werden hier nicht gesperrt, Supervision CK4) anlegen. Er schützt die Einrichtung davor, dass jemand anders sie zuerst aufruft. Der Zugang löscht die Datei danach.
+3. **Token:** eigenes Fine-grained Token (nicht das des Auslösers, damit sich jedes allein widerrufen lässt, Hinweis Deploy R2), nur dieses Repo, nur «Actions: Read and write», Ablauf «No expiration». Kein Schreibrecht auf Inhalte nötig.
+4. **Einrichten:** `https://concordantia.ch/redaktion/` öffnen, Einrichtungscode, Passwort und Token eingeben, den angezeigten Schlüssel in der Authenticator-App eintragen und mit dem ersten Code bestätigen. Die Notfallcodes erscheinen nur dann: ausdrucken oder im Passwort-Manager ablegen.
+5. **Prüfen nach der Einrichtung** (Supervision CK1): Die Sperre pro Adresse braucht die echte Adresse der Besucher. Steht in Plesk nginx davor und kommt bei PHP nur dessen Adresse an, sperren Fehlversuche von irgendwem alle. Probe: von einem zweiten Gerät (z. B. Handy ohne WLAN) fünfmal falsch anmelden, dann vom Rechner normal anmelden; klappt das nicht, die Projektleitung informieren.
+6. **Konto:** unter `/redaktion/konto` die letzten Veröffentlichungen, neue Notfallcodes, Token ersetzen, Abmelden.
+7. **Gesperrt:** Nach fünf Fehlversuchen ist die Anmeldung von dieser Adresse 15 Minuten gesperrt, nach zwanzig Fehlversuchen insgesamt für alle (Hinweis Deploy R1). Sofort entsperren: in `redaktion-daten/zustand.json` `locked_until` auf `0` setzen und den Eintrag `locks` leeren (`{}`).
+8. **Zurücksetzen** (Telefon und Notfallcodes weg, Passwort vergessen): in Plesk `redaktion-daten/zustand.json` löschen und eine neue `einrichtung.txt` anlegen, dann neu einrichten. Bei Verdacht auf Missbrauch zuerst den Token auf GitHub widerrufen.
+9. **Restrisiko:** wie beim Auslöser kann der Token auch «Website» von Hand starten, auch mit `rollback_run` (älterer guter Stand) oder `ziel_leeren`. Code und Secrets ändert er nicht; Texte gehen nur nach den Prüfungen von «Inhalte» nach main.
+
+## KI-Texte (Workflow «KI-Texte», `texte.yml`)
+
+Texte pro Geschäft über die Schnittstelle von Infomaniak, dauerhaft und auch für neue Geschäfte (Entscheid 11.12.2026). Methode und Prüfungen: [texte.md](texte.md). Nach jedem Zeitplan-Lauf mit neuen Daten startet der Lauf von selbst (unten); von Hand für ältere Sessionen oder Nachholen.
+
+**Einrichtung (einmalig, nur Projektleitung):**
+
+1. **Infomaniak:** Im Manager das Produkt AI Tools öffnen und die Produkt-ID notieren. Unter API-Token einen Token nur für AI Tools erstellen.
+2. **Ausgabengrenze bei Infomaniak:** Falls das Produkt eine Ausgabengrenze oder ein begrenztes Guthaben anbietet, einstellen (Vorschlag: wenig über dem geplanten Monatsbetrag). Der Kostendeckel im Code ist nur eine Schätzung aus den Tokens und schützt nicht vor einem gestohlenen Token.
+3. **Secrets** (Settings → Secrets and variables → Actions → Secrets): `INFOMANIAK_API_KEY` (Token) und `INFOMANIAK_PRODUCT_ID` (Produkt-ID). Nur der Schritt, der das Modell aufruft, sieht sie. Fehlen sie, bricht der Lauf mit einer Meldung ab.
+4. **Nur für `publish: pr` – Pull Requests durch Actions erlauben:** Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests» einschalten. Ohne diese Einstellung pusht der Lauf den Branch trotzdem, endet rot und zeigt in der Zusammenfassung den Link, um den Pull Request von Hand zu öffnen.
+5. **Variablen für den Zeitplan (optional):** `TEXTE_PUBLISH` = `direct` (leer gilt als `direct`), `pr` oder `aus` (kein automatischer Start). `TEXTE_MAX_NEW` = höchstens so viele Geschäfte ohne Text pro Lauf, über alle Sessionen des Laufs (leer = 10).
+
+**Start:** Actions → KI-Texte → Run workflow (nur auf `main`).
+
+| Eingabe | Bedeutung |
+| --- | --- |
+| `mode` | `run`: Texte schreiben, prüfen, übernehmen. `compare`: Blindvergleich, kein Commit |
+| `publish` | nur `run`: `direct` (Standard) committet nach `main`; `pr` öffnet einen Pull Request |
+| `session` | Session-ID, z. B. `5216`, oder mehrere mit Leerzeichen oder Komma, z. B. `5214,5215,5216`: Sie laufen nacheinander im selben Lauf, die neuste zuerst. Bei `run` Pflicht; bei `compare` höchstens eine, leer = alle Sessionen des neusten Release |
+| `ids`, `limit` | optional, nur mit einer Session: nur diese Geschäfte (Nummern oder IDs mit Komma) bzw. höchstens so viele |
+| `max_new` | optional, nur `run` ohne `ids`: höchstens so viele Geschäfte ohne Text im ganzen Lauf, neuste zuerst; Sessionen danach beginnen nicht |
+| `models`, `n` | nur `compare`: Paare Schreiber:Prüfer mit Komma, z. B. `gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b`; Anzahl Geschäfte (Standard 20) |
+
+Reihenfolge: zuerst der Probelauf (`compare`, 20 Geschäfte), dann die vergangenen Sessionen der 52. Legislatur mit `run` (eine oder mehrere pro Lauf, siehe Grenzen unten), danach übernimmt der Zeitplan jede neue Session.
+
+**Automatisch nach dem Zeitplan:** Hat ein Zeitplan-Lauf einen neuen Release angelegt, startet sein Job «KI-Texte anstossen» den Workflow «KI-Texte» einmal für alle abgerufenen Sessionen (`run`, `publish` aus `TEXTE_PUBLISH`, `max_new` aus `TEXTE_MAX_NEW`). Als eigener Lauf, nicht als Teil des Zeitplans: Der Zeitplan ist in Sekunden fertig, und ein Fehler bei den Texten färbt weder Zeitplan noch Prüfbericht. Der Upload hängt nicht von den Texten ab; beide laufen gleichzeitig. Ohne Secrets, ohne neue Daten, mit `TEXTE_PUBLISH=aus` oder (bei `pr`) mit offenem Pull Request `texte/…` startet nichts; der Grund steht in der Zusammenfassung des Zeitplan-Laufs, der Lauf bleibt grün.
+
+**Wann die Texte online sind:** Die Website zeigt Texte aus dem Export, und den rechnet der nächste Zeitplan-Lauf mit Daten (`build` liest `content/businesses/`; neue oder geänderte Texte gelten als Änderung und ergeben einen neuen Release mit Upload). Während einer Session und am Tag danach ist das der nächste Termin (07:00, 13:30 oder 20:30), also nach 6½ bis 10½ Stunden. Ausserhalb der Sessionen (nach dem Wochenlauf und nach dem letzten Lauf am Tag nach Sessionsende) erst mit dem nächsten Wochenlauf am Montag. Schneller ginge es nur mit einem eigenen Datenlauf nach jedem Commit (Zeitplan von Hand mit `publish`, geschätzt 10 bis 20 Minuten auf GitHubs Rechnern pro Lauf): nicht eingebaut, wegen der Minuten. Von Hand jederzeit möglich.
+
+**Ablauf `run`:** Der Job «erzeugen» lädt die Rohdaten der ganzen Legislatur aus den Releases (nur Lesezugriff, kein Schlüssel der Parlamentsdienste), schreibt und prüft die Texte, führt die Regelprüfungen und `tests/test_texts_content.py` aus und lässt nur Änderungen an `content/businesses/<id>.yaml` zu. Erst dann übernimmt ein Job mit Schreibrecht die Dateien, mit der Zusammenfassung (Anzahl, Status je Geschäft, Kosten in CHF, Modelle) im Lauf:
+
+- **`direct` (Standard):** Ohne menschliche Prüfung nach `main` geht nur, was `python -m pipeline.texts run --publishable` unter `publishable` listet (Regel K18, [texte.md](texte.md), «Direkte Veröffentlichung»). Geschäfte unter `withheld` bleiben wie auf `main`; Nummer und Gründe (Codes aus texte.md) stehen in der Zusammenfassung des Laufs und im Commit. Dazu zwei eigene Codes des Workflows: `not_in_list` (Datei geändert, aber in keiner Liste) und `changed_after_list` (Datei nach der Liste noch geändert, etwa durch die Regelprüfung). Ausnahme: Hat die Datei `checks.status` fail, geht sie trotzdem nach `main`; der Text erscheint nie, und der nächste Lauf schreibt das Geschäft nicht neu. Ein übriges zurückgehaltenes Geschäft ohne Datei auf `main` (etwa ohne zweite KI-Prüfung nach einem Abbruch) schreibt der nächste Lauf neu und bezahlt es noch einmal; bleibt es immer hängen, von Hand mit `publish: pr` und `ids` laufen lassen und im Pull Request entscheiden. Job «uebernehmen» committet nach `main`, Titel «Inhalte: KI-Texte Session <id>» (mehrere: «Sessionen <id>, <id>»), im Commit die Liste der übernommenen Geschäfte (neu oder geändert, Prüfung) und der zurückgehaltenen. Ist `main` seit dem Start weiter, folgt ein zweiter Versuch auf dem neusten Stand; ändert jemand dieselben Dateien, endet der Job rot und der Lauf lässt sich neu starten. Commits aus Actions lösen keine CI aus; die Prüfungen liefen schon im Lauf.
+- **`pr`:** Job «pull-request» pusht den Branch `texte/<Session>-<Zeitstempel>` und öffnet den Pull Request «Inhalte: KI-Texte Session <id>». **Merge nur mit Freigabe.** Wer die CI will: Pull Request schliessen und wieder öffnen. Solange ein Pull Request von einem Branch `texte/…` offen ist, startet `run` mit `pr` nicht: Ein neuer Lauf beginnt auf `main` und würde sonst dieselben Geschäfte noch einmal schreiben und bezahlen.
+- **Kostendeckel:** `budget.max_chf_per_run` in `config/texts.yaml` (geschätzt aus Tokens × Preis). Er gilt pro Aufruf von `pipeline.texts run`, also pro Session; ist er erreicht, beginnt keine weitere Session, und der Lauf endet grün mit dem Hinweis in der Zusammenfassung. Ein Lauf mit mehreren Sessionen kann so bis zu Deckel × Anzahl Sessionen kosten (im Zeitplan begrenzt `TEXTE_MAX_NEW`). Der nächste Lauf mit derselben Auswahl schreibt nur Geschäfte neu, die keinen fehlerfreien Text des schreibenden Modells zur aktuellen Quelle und Prompt-Version haben; geschriebene, noch nicht aktuell KI-geprüfte Texte prüft er nur nach ([texte.md](texte.md), «Nächster Lauf nach Deckel oder Abbruch»).
+- **Technischer Fehler** (z. B. Zugang abgelehnt, Guthaben leer, Server nicht erreichbar): Der Lauf wird rot, weitere Sessionen beginnen nicht. Fertige Geschäfte werden trotzdem übernommen, sofern die Prüfungen grün sind (bei `direct` nur die der Freigabeliste); Commit bzw. Pull Request sagen das. Zusammenfassung, Commit und Pull Request enthalten nur eigene Meldungen, keine Log-Auszüge.
+- **Dauer und Runner:** höchstens 6 Stunden pro Lauf, alle Sessionen zusammen. Darum begrenzt der Zeitplan jeden Lauf auf `TEXTE_MAX_NEW` Geschäfte ohne Text (neuste zuerst), der nächste Lauf macht weiter. Rückstand einer ganzen Session besser von Hand am Abend nach dem Lauf von 20:30 starten.
+- **Grenze der Warteschlange:** Es läuft immer nur ein Lauf «KI-Texte», und höchstens einer wartet. Ein weiterer Start verdrängt den wartenden (GitHub bricht ihn ab, ohne Kosten). Darum mehrere Sessionen in einem Start angeben statt mehrere Starts nacheinander; der Zeitplan startet ebenfalls einen Lauf mit allen abgerufenen Sessionen.
+
+**Ablauf `compare`:** gleiche Rohdaten, dann der Blindvergleich. Das Artefakt `blindvergleich` (7 Tage) enthält `blind.html` (Bewertungsseite) und `schluessel.json` (erst nach der Bewertung öffnen). Auswertung lokal mit `compare-result`, Anleitung in [texte-lokal.md](texte-lokal.md).
+
+**Notfall:** Token verdächtig: bei Infomaniak widerrufen, neuen Token als Secret ablegen. Automatische Läufe stoppen: Variable `TEXTE_PUBLISH` = `aus`. Falscher Text online: Datei unter `content/businesses/` auf `review.status: rejected` setzen (Commit nach `main`), der nächste Datenlauf nimmt ihn heraus. Laufende Kosten stoppen: Lauf unter Actions abbrechen. Die Website ist nicht betroffen; die bis dahin geschriebenen Texte gehen verloren (bezahlt, aber nicht gepusht). Restrisiko wie beim FTP-Passwort: Auf GitHub Free kann jeder Workflow mit Schreibzugriff die Secrets lesen.

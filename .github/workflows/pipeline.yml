@@ -1,0 +1,344 @@
+name: Pipeline
+
+# Manuell starten oder aus dem Zeitplan (zeitplan.yml, während der Sessionen).
+on:
+  workflow_call:
+    inputs:
+      command: {type: string, required: true}
+      council: {type: string, required: true}
+      session: {type: string, required: false}
+      legislature: {type: string, required: false}
+      # build: Session-IDs (Leerzeichen getrennt), die neu geladen werden (Zeitplan)
+      refresh: {type: string, required: false}
+      publish: {type: boolean, default: false}
+      # Zeitplan (Entscheid 7.12.2026, E-P12): nur mit grünem Prüfbericht weiter.
+      gate: {type: boolean, default: false}
+      # Zeitplan: Release nur bei neuen Abstimmungen oder neuem Status.
+      only_if_changed: {type: boolean, default: false}
+      # Zeitplan: Session ohne Abstimmungen in diesem Rat ist kein Fehler.
+      allow_empty: {type: boolean, default: false}
+    secrets:
+      PARL_API_KEY: {required: false}
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Befehl: run, fetch, build oder fetch-spec"
+        required: true
+        default: run
+      council:
+        description: "Rat: nr (Nationalrat) oder sr (Ständerat)"
+        type: choice
+        options: [nr, sr]
+        default: nr
+      session:
+        description: "Session-Name, z. B. Wintersession 2026 (für run und fetch)"
+        required: false
+      legislature:
+        description: "Legislatur, z. B. 52 (für build)"
+        required: false
+      publish:
+        description: "Rohdaten und Export als Release ablegen (run und build, für veröffentlichte Stände)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      status: ${{ steps.meta.outputs.status }}
+      # false nur im Zeitplan, wenn sich gegenüber dem letzten Release nichts geändert hat
+      changed: ${{ steps.compare.outputs.changed }}
+      # ID des Übergabe-Artefakts, damit der Job release es danach löscht
+      handover: ${{ steps.handover.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      # Rohdaten früherer Läufe: Abgeschlossene Sessionen werden nicht neu geladen.
+      # Jeder Lauf legt einen neuen Cache an (Schlüssel mit run_id), gelesen wird der neueste.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: inputs.command == 'build'
+        with:
+          path: data/raw/parl_ws/${{ inputs.council }}
+          key: raw-${{ inputs.council }}-leg${{ inputs.legislature }}-${{ github.run_id }}
+          restore-keys: raw-${{ inputs.council }}-leg${{ inputs.legislature }}-
+      # Vergleichsbasis ist der letzte veröffentlichte Stand der Legislatur (Release), nicht der
+      # letzte Lauf: Testläufe ohne publish verschieben sie so nicht (Supervision L4).
+      # Neuster = zuletzt veröffentlicht (published_at): created_at ist bei GitHub das Datum des
+      # Commits, zwei Läufe auf demselben Commit hätten sonst gleiche Zeiten (11.12.2026).
+      - name: Letzten Release als Vergleichsbasis laden
+        if: inputs.command == 'build'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNCIL: ${{ inputs.council }}
+          LEGISLATURE: ${{ inputs.legislature }}
+        run: |
+          prefix="daten-$COUNCIL-leg$LEGISLATURE-"
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "[.[] | select(.tag_name | startswith(\"$prefix\"))] | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+          if [ -z "$tag" ]; then
+            echo "Kein Release $prefix*: kein Vergleich möglich"
+            exit 0
+          fi
+          mkdir -p tmp-previous "data/previous/$COUNCIL"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p berichte.tar.gz -D tmp-previous
+          tar -xzf tmp-previous/berichte.tar.gz -C "data/previous/$COUNCIL"
+          echo "$tag" > "data/previous/$COUNCIL/RELEASE"
+          echo "Vergleichsbasis: $tag"
+      - name: Pipeline ausführen
+        env:
+          PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
+          COMMAND: ${{ inputs.command }}
+          SESSION: ${{ inputs.session }}
+          COUNCIL: ${{ inputs.council }}
+          LEGISLATURE: ${{ inputs.legislature }}
+          REFRESH: ${{ inputs.refresh }}
+          ALLOW_EMPTY: ${{ inputs.allow_empty && '--allow-empty' || '' }}
+        run: |
+          case "$COMMAND" in
+            run) uv run monitor run --council "$COUNCIL" --session "$SESSION" $ALLOW_EMPTY ;;
+            fetch) uv run monitor fetch --council "$COUNCIL" --session "$SESSION" ;;
+            build) uv run monitor build --council "$COUNCIL" --legislature "$LEGISLATURE" ${REFRESH:+--refresh $REFRESH} ;;
+            fetch-spec) uv run monitor fetch-spec ;;
+            *) echo "Unbekannter Befehl: $COMMAND" && exit 1 ;;
+          esac
+      # Prüfbericht (Etappe 1, E-P11): Rohdaten prüfen, Export unabhängig nachrechnen, Invarianten.
+      # Manuell nur meldend. Im Zeitplan Sperre (7.12.2026, E-P12): Fehler stoppen den
+      # Lauf vor Release und Upload, online bleibt der letzte gute Stand.
+      - name: Export prüfen
+        id: checks
+        if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
+        continue-on-error: ${{ !inputs.gate }}
+        run: >
+          uv run python -m checks verify --export web/public/data/sessions
+          --raw data/raw/parl_ws --out pruefbericht
+      - name: Prüfbericht in die Zusammenfassung
+        if: always() && (steps.checks.outcome == 'success' || steps.checks.outcome == 'failure')
+        env:
+          OUTCOME: ${{ steps.checks.outcome }}
+          COUNCIL: ${{ inputs.council }}
+        run: |
+          {
+            echo "## Prüfbericht"
+            if [ "$OUTCOME" = "success" ]; then echo "Ergebnis: bestanden"; else echo "Ergebnis: **nicht bestanden**"; fi
+            echo
+            if [ -f pruefbericht/pruefbericht.md ]; then cat pruefbericht/pruefbericht.md; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$OUTCOME" != "success" ]; then
+            echo "::warning title=Prüfbericht::Nicht bestanden. Details in der Zusammenfassung und im Artefakt diagnose-$COUNCIL."
+          fi
+      - name: Release-Angaben bestimmen
+        id: meta
+        if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          m = json.load(open("data/last_run.json"))
+          print(f"tag=daten-{m['report_id']}-{m['snapshot']}")
+          print(f"status={m['status']}")
+          print(f"snapshot={m['snapshot']}")
+          PY
+      # Zeitplan: Release nur, wenn sich gegenüber dem letzten Release etwas geändert hat.
+      # build: alle Berichte gegen berichte.tar.gz des letzten Legislatur-Release (oben geladen).
+      - name: Mit dem letzten Release vergleichen
+        id: compare
+        if: inputs.only_if_changed && steps.meta.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMAND: ${{ inputs.command }}
+          COUNCIL: ${{ inputs.council }}
+        run: |
+          if [ "$COMMAND" = "build" ]; then
+            previous=""
+            if [ -f "data/previous/$COUNCIL/RELEASE" ]; then
+              previous="--previous-dir data/previous/$COUNCIL"
+              echo "Letzter Release: $(cat "data/previous/$COUNCIL/RELEASE")"
+            fi
+            uv run monitor changed $previous --current web/public/data/sessions \
+              --reports-from data/last_run.json | tee compare.txt
+            grep '^changed=' compare.txt >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          id=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['report_id'])")
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "[.[] | select(.tag_name | startswith(\"daten-$id-\"))] | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+          previous=""
+          if [ -n "$tag" ]; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p bilanz.json -D tmp-release
+            previous="--previous tmp-release/bilanz.json"
+            echo "Letzter Release: $tag"
+          fi
+          uv run monitor changed $previous --current "web/public/data/sessions/$id.json" | tee compare.txt
+          grep '^changed=' compare.txt >> "$GITHUB_OUTPUT"
+      - name: Snapshot packen
+        if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
+        env:
+          COMMAND: ${{ inputs.command }}
+        run: |
+          # Alle Rohdaten-Snapshots, auf denen der Export beruht (run: einer, build: einer pro Session).
+          python3 -c "import json;print('\n'.join(json.load(open('data/last_run.json'))['snapshots']))" > snapshots.txt
+          snap=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['snapshot'])")
+          id=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['report_id'])")
+          # Quellenangabe im Archiv selbst, nicht nur im Release-Text (Supervision S3).
+          mkdir -p quelle
+          cat > quelle/QUELLE.txt <<EOF
+          Quelle: Parlamentsdienste der Bundesversammlung, Bern (ws.parl.ch).
+          Abruf: Snapshots (UTC) siehe Ordnernamen, neuester $snap. Jede Datei enthält URL und Downloadzeitpunkt.
+          Die Daten sind unverändert. Keine amtliche Publikation.
+          Bilanz: $id
+          EOF
+          tar -czf rohdaten.tar.gz -C data/raw/parl_ws -T snapshots.txt -C "$PWD/quelle" QUELLE.txt
+          cp "web/public/data/sessions/$id.json" bilanz.json
+          # Index des Rats (Sessionen, Sachbereiche) für den Build der Seiten.
+          cp "web/public/data/sessions/index-${id%%-*}.json" .
+          # build: alle Berichte (Sessionen, Legislatur, Sachbereiche) und der Index, damit sich
+          # die Website aus dem Release nachbauen lässt und der nächste build damit vergleicht.
+          if [ "$COMMAND" = "build" ]; then
+            # Berichte und Kopfdateien (<id>.head.json, ohne votes/businesses)
+            python3 -c "import json;r=json.load(open('data/last_run.json'));print('\n'.join(r['reports']+r.get('heads',[])))" > berichte.txt
+            echo "index-${id%%-*}.json" >> berichte.txt
+            tar -czf berichte.tar.gz -C web/public/data/sessions -T berichte.txt
+            # Geänderte Einordnungen gegenüber dem letzten Release (Supervision AK1)
+            cp data/aenderungen.json .
+          fi
+      # Übergabe an den Release-Job: nur die Dateien des Releases, nur wenn er läuft (gleiche
+      # Bedingung wie unten), nach dem Release gelöscht, sonst ein Tag. Früher lagen hier auch data/raw/ und der
+      # ganze Export (bis 200 MB, tausende Dateien, 90 Tage): Das füllte den Speicher des
+      # Gratis-Plans, und grosse Downloads scheiterten (9./10.12.2026).
+      # Eindeutig pro Rat: Im Zeitplan laufen NR und SR im selben Workflow-Lauf, und
+      # ein gemeinsamer Name liess den Release-Job das Artefakt des anderen Rats holen.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: handover
+        if: inputs.publish && steps.meta.outputs.tag != '' && steps.compare.outputs.changed != 'false'
+        with:
+          name: release-${{ inputs.council }}
+          path: |
+            rohdaten.tar.gz
+            bilanz.json
+            index-*.json
+            berichte.tar.gz
+            aenderungen.json
+          if-no-files-found: error
+          retention-days: 1
+      # Diagnose nur bei Fehlern (Prüfbericht rot, auch ohne Sperre, oder Abbruch): Prüfbericht,
+      # Export und die Rohdaten, auf denen er beruht, gepackt (wenige Dateien), drei Tage.
+      - name: Diagnose packen
+        id: diagnose
+        if: always() && (failure() || steps.checks.outcome == 'failure')
+        run: |
+          mkdir -p diagnose
+          if [ -d pruefbericht ]; then cp -R pruefbericht diagnose/; fi
+          if [ -f data/last_run.json ]; then
+            cp data/last_run.json diagnose/
+            python3 -c "import json;print('\n'.join(json.load(open('data/last_run.json'))['snapshots']))" \
+              > diagnose-snapshots.txt
+            tar -czf diagnose/rohdaten.tar.gz -C data/raw/parl_ws -T diagnose-snapshots.txt \
+              || echo "::warning::Rohdaten für die Diagnose nicht vollständig"
+          fi
+          if [ -d web/public/data/sessions ]; then
+            tar -czf diagnose/export.tar.gz -C web/public/data sessions
+          fi
+          du -sh diagnose
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.diagnose.outcome != 'skipped'
+        with:
+          name: diagnose-${{ inputs.council }}
+          path: diagnose/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  # Eigener Job mit Schreibrecht, ohne API-Schlüssel: legt Rohdaten und Export dauerhaft ab.
+  release:
+    needs: run
+    if: >-
+      (inputs.command == 'run' || inputs.command == 'build') && inputs.publish
+      && needs.run.outputs.tag != '' && needs.run.outputs.changed != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # Release anlegen
+      actions: write   # Übergabe-Artefakt danach löschen
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ inputs.council }}
+      # Sperre: Inhalt muss zum Tag passen (Bericht, Index und Rohdaten desselben Rats).
+      - name: Inhalt gegen Tag prüfen
+        env:
+          TAG: ${{ needs.run.outputs.tag }}
+          COUNCIL: ${{ inputs.council }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys, tarfile
+          tag, council = os.environ["TAG"], os.environ["COUNCIL"]
+          report = json.load(open("bilanz.json"))
+          problems = []
+          if not tag.startswith(f"daten-{report['id']}-"):
+              problems.append(f"bilanz.json ist {report['id']}, Tag {tag}")
+          if not report["id"].startswith(f"{council}-"):
+              problems.append(f"bilanz.json ist {report['id']}, Rat {council}")
+          if glob.glob("index-*.json") != [f"index-{council}.json"]:
+              problems.append(f"Index: {glob.glob('index-*.json')}")
+          if os.path.exists("berichte.tar.gz"):
+              with tarfile.open("berichte.tar.gz") as t:
+                  other = [n for n in t.getnames() if not n.startswith(f"{council}-")
+                           and n != f"index-{council}.json"]
+              if other:
+                  problems.append(f"berichte.tar.gz enthält {other[:3]}")
+          with tarfile.open("rohdaten.tar.gz") as t:
+              other = [n for n in t.getnames() if "/" in n and not n.startswith(f"{council}/")]
+          if other:
+              problems.append(f"rohdaten.tar.gz enthält {other[:3]}")
+          if problems:
+              print("Inhalt passt nicht zum Release:", *problems, sep="\n  ")
+              sys.exit(1)
+          print(f"Inhalt passt zu {tag}")
+          PY
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.run.outputs.tag }}
+          STATUS: ${{ needs.run.outputs.status }}
+        run: |
+          # Vorläufige Bilanzen nur als Pre-Release (Supervision S2).
+          prerelease=""
+          if [ "$STATUS" != "final" ]; then prerelease="--prerelease"; fi
+          # build: zusätzlich alle Berichte (berichte.tar.gz, L4) und die Änderungsliste (AK1).
+          files="rohdaten.tar.gz bilanz.json index-*.json"
+          notes="Rohdaten (unverändert, Quelle: Parlamentsdienste der Bundesversammlung, Bern) und Export der Bilanz. Status: $STATUS."
+          if [ -f berichte.tar.gz ]; then
+            files="$files berichte.tar.gz aenderungen.json"
+            compared=$(python3 -c '
+          import json
+          a = json.load(open("aenderungen.json"))
+          base, cur, old = a["comparedWith"], a["rulesVersion"]["current"], a["rulesVersion"]["comparedWith"]
+          n = len(a["changes"] or {})
+          if base is None:
+              print("Kein Vergleich möglich: kein früherer Release dieser Legislatur.")
+          else:
+              print(f"Verglichen mit {base}: {n} Ausschnitte anders eingeordnet (Regeln {old} -> {cur}).")
+          ')
+            notes="$notes $compared Einzelheiten in aenderungen.json."
+          fi
+          gh release create "$TAG" $files $prerelease \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$TAG ($STATUS)" \
+            --notes "$notes"
+      # Übergabe-Artefakt sofort löschen: Der Speicher des Gratis-Plans (500 MB, gezählt pro
+      # Stunde) trüge sonst einen Tag lang bis zu 90 MB pro Rat und Lauf. Scheitert das Löschen,
+      # läuft es nach einem Tag ab; das ist kein Grund für einen roten Lauf. Scheitert der
+      # Release, bleibt das Artefakt einen Tag für «Re-run failed jobs».
+      - name: Übergabe-Artefakt löschen
+        if: needs.run.outputs.handover != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.run.outputs.handover }}
+        run: |
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" \
+            || echo "::warning::Übergabe-Artefakt nicht gelöscht, es läuft nach einem Tag ab."

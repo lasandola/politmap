@@ -1,0 +1,164 @@
+// Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot sowie die Bilanz der
+// neusten Legislatur und der neusten Session pro Rat, je de/fr/it (27 Dateien). Ergebnis:
+// dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
+// JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
+//
+//   node prerender.mjs --dist <web/dist> [--strict] [--content <web/src/content/seiten>] [--site https://…]
+//
+// Braucht Playwright (Apache-2.0); der Workflow «Website» installiert es wie für render-check und
+// kopiert dieses Skript mit prerender-head.mjs in einen eigenen Ordner.
+// Rechnet nichts: Die App zeichnet jede Seite aus den Dateien im Build, die vorher `checks verify`
+// geprüft hat, und das Skript speichert, was sie zeigt (E-P12). Anfragen an fremde Server (Matomo)
+// sind gesperrt. --strict (Website-Build): jede fehlende Seite, jeder Programm- oder CSP-Fehler und
+// jede Kennzahl ohne Ziffer bricht ab. Ohne --strict werden solche Seiten übersprungen und geloggt.
+
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { extname, join, normalize, resolve, sep } from 'node:path'
+import { chromium } from 'playwright'
+import { LANGS, bilanzDescription, clip, pageHtml } from './prerender-head.mjs'
+
+const args = process.argv.slice(2)
+const opt = (name) => {
+  const i = args.indexOf(name)
+  return i >= 0 ? args[i + 1] : undefined
+}
+const dist = resolve(opt('--dist') ?? 'dist')
+const strict = args.includes('--strict')
+const contentDir = opt('--content')
+const site = (opt('--site') || process.env.SITE_URL || 'https://concordantia.ch').replace(/\/+$/, '')
+const DOC_PAGES = ['method', 'data', 'about', 'strategy']
+
+const shellPath = join(dist, 'index.html')
+if (!existsSync(shellPath)) {
+  console.error(`${shellPath} fehlt: zuerst npm run build`)
+  process.exit(2)
+}
+const shell = readFileSync(shellPath, 'utf-8')
+const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) : null)
+
+// Kleiner statischer Server wie .htaccess: Dateien direkt, sonst die leere index.html, ausser unter
+// assets/ und data/ und für Adressen mit Dateiendung (404). Jede index.html wird als leere Hülle
+// ausgeliefert, auch wenn dieser Lauf sie schon vorgerendert hat.
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' }
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+  const file = normalize(join(dist, path))
+  if (file !== dist && !file.startsWith(dist + sep)) return res.writeHead(403).end()
+  const target = existsSync(file) && statSync(file).isDirectory() ? join(file, 'index.html') : file
+  if (existsSync(target) && statSync(target).isFile()) {
+    res.writeHead(200, { 'content-type': TYPES[extname(target)] ?? 'application/octet-stream' })
+    return res.end(target.endsWith(`${sep}index.html`) ? shell : readFileSync(target))
+  }
+  if (/^\/(assets|data)\//.test(path) || extname(path)) return res.writeHead(404).end()
+  res.writeHead(200, { 'content-type': TYPES['.html'] })
+  res.end(shell)
+})
+await new Promise((r) => server.listen(0, '127.0.0.1', r))
+const origin = `http://127.0.0.1:${server.address().port}`
+
+const problems = []
+const report = (label, msg) => (strict ? problems.push(`${label}: ${msg}`) : console.log(`übersprungen ${label}: ${msg}`))
+
+// Seiten: Begleitseiten und aus den Indexdateien die neuste Legislatur und Session pro Rat. Der Status
+// (vorläufig oder abgeschlossen) kommt aus dem Index, nicht aus dem Text der Seite.
+const pages = [{ path: '', kind: 'home' }, ...DOC_PAGES.map((p) => ({ path: `${p}/`, kind: p }))]
+const indexes = {}
+for (const council of ['nr', 'sr']) {
+  const index = readJson(join(dist, 'data', 'sessions', `index-${council}.json`))
+  const leg = index?.legislatures?.at(-1)
+  if (!leg) {
+    report(`index-${council}.json`, 'fehlt oder nennt keine Legislatur')
+    continue
+  }
+  indexes[council] = index
+  pages.push({ path: `${council}/leg${leg.number}/`, kind: 'legislature', provisional: leg.status !== 'final' })
+  const session = leg.sessions?.at(-1)
+  if (session) pages.push({ path: `${council}/${String(session.id).split('-')[1]}/`, kind: 'session', provisional: session.status !== 'final' })
+}
+// Für das Dataset der Daten-Seite: Zeitraum und Downloads
+const legs = Object.values(indexes).flatMap((i) => i.legislatures ?? [])
+const from = legs.map((l) => l.from).filter(Boolean).sort()[0]
+const to = legs.map((l) => l.to).filter(Boolean).sort().at(-1)
+const coverage = from && to ? `${from}/${to}` : undefined
+const downloads = Object.keys(indexes).map((c) => `${site}/data/sessions/index-${c}.json`)
+
+// Titel und Beschreibung der Begleitseiten aus den Inhaltsdateien des Texte-Editors, falls vorhanden
+function seoFromContent(kind, lang) {
+  if (!contentDir) return null
+  const c = readJson(join(contentDir, `${kind}.json`))
+  return { title: c?.seo?.title?.[lang], description: c?.seo?.description?.[lang] }
+}
+
+// PW_CHANNEL=chrome: vorinstalliertes Google Chrome des GitHub-Runners (Workflow «Website»)
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined })
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' })
+await context.route('**/*', (route) => (route.request().url().startsWith(origin) ? route.continue() : route.abort()))
+let written = 0
+for (const lang of LANGS) {
+  for (const p of pages) {
+    const label = `/${lang}/${p.path}`
+    const page = await context.newPage()
+    const errors = []
+    page.on('pageerror', (e) => errors.push(`Programmfehler: ${e.message}`))
+    page.on('console', (m) => m.type() === 'error' && /CSP|Content.Security/i.test(m.text()) && errors.push(m.text()))
+    try {
+      await page.goto(`${origin}${label}`, { waitUntil: 'domcontentloaded' })
+      await page.waitForSelector('#root[data-ready]', { state: 'attached', timeout: 30_000 })
+    } catch {
+      errors.push('App wurde nicht bereit (30 s)')
+    }
+    const r = await page.evaluate(() => {
+      const root = document.getElementById('root')
+      const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim()
+      const text = (sel) => clean(root?.querySelector(sel)?.textContent)
+      const firstP = [...(root?.querySelectorAll('main p') ?? [])].map((x) => clean(x.textContent)).find((t) => t.length > 60) ?? ''
+      // Datenstand der Bilanz: Marke («Vorläufig») und der Satzteil bis zur Abrufzeit
+      const time = root?.querySelector('.data-status time')
+      const holder = clean(time?.parentElement?.textContent)
+      const t = clean(time?.textContent)
+      const asOf = t && holder.includes(t) ? clean(holder.slice(0, holder.indexOf(t) + t.length).split('·').at(-1)) : ''
+      return {
+        title: document.title,
+        htmlLang: document.documentElement.lang,
+        kpis: text('.kpis'),
+        busy: !!root?.querySelector('[aria-busy="true"], .state'),
+        stateText: text('.state'),
+        // Satz für die Beschreibung: Startseite, Sessionsbilanz (erste Folie, PLAN M3.10), Legislatur
+        lead: text('.home-lead') || text('.bk-lead') || text('.b-headline h1'),
+        firstP,
+        badge: text('.data-status .badge'),
+        asOf,
+        inner: root?.innerHTML ?? '',
+      }
+    })
+    await page.close()
+    if ((p.kind === 'home' || p.kind === 'session') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
+    if (!r.inner || r.busy) errors.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
+    if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (vorläufig, Abrufzeit) nicht gefunden')
+    if (errors.length) {
+      report(label, errors.join('; '))
+      continue
+    }
+    const seo = seoFromContent(p.kind, lang)
+    // Titel aus den Inhaltsdateien nennen die Marke schon selbst (Texte-Editor, ≤ 60 Zeichen)
+    const title = seo?.title || r.title
+    const description = seo?.description
+      ? clip(seo.description, 160)
+      : p.provisional
+        ? bilanzDescription(r.lead || r.firstP, { provisional: true, badge: r.badge, asOf: r.asOf }, { headline: !!r.lead })
+        : bilanzDescription(r.lead || r.firstP, null, { headline: !!r.lead })
+    const html = pageHtml(shell, { lang, path: p.path, kind: p.kind, title, description, site, coverage, downloads, htmlLang: r.htmlLang }, r.inner)
+    mkdirSync(join(dist, lang, p.path), { recursive: true })
+    writeFileSync(join(dist, lang, p.path, 'index.html'), html)
+    written++
+  }
+}
+await browser.close()
+server.close()
+
+console.log(`prerender: ${written} von ${LANGS.length * pages.length} Seiten vorgerendert`)
+if (problems.length) {
+  console.error(problems.map((x) => `FEHLER ${x}`).join('\n'))
+  process.exit(1)
+}

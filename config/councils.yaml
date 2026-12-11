@@ -1,0 +1,20 @@
+# Räte, wie sie die Schnittstelle ws.parl.ch führt. Fakten, keine Schwellen
+# (Schwellen stehen in rules.yaml).
+#
+# first_complete_session: erste Session, ab der die Namenslisten aller Abstimmungen
+# vollständig vorliegen (geprüft 6.12.2026, Stichproben pro Monat). Ältere Sessionen
+# lädt die Pipeline nicht, statt unvollständig auszuwerten.
+
+# key: Stammdaten-Schlüssel des Rats (Kategorie 131). Die Abkürzung ist sprachabhängig
+# (fr: CN, CE), der Schlüssel nicht.
+
+NR:
+  key: "1311000"
+  api: nc               # /votes-nc, /sessions/{id}/votes-nc
+  seats: 200
+  first_complete_session: 5001   # Wintersession 2015, früher nicht geprüft
+SR:
+  key: "1311001"
+  api: cs               # /votes-cs, ohne Sessionsbezug: Zuordnung über das Datum
+  seats: 46
+  first_complete_session: 5113   # Frühjahrssession 2022, davor meist ohne Namenslisten

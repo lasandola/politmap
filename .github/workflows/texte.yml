@@ -1,0 +1,636 @@
+name: KI-Texte
+
+# KI-Texte pro Geschäft über die Schnittstelle von Infomaniak (Entscheid 11.12.2026:
+# dauerhaft, auch für neue Geschäfte). Methode: docs/texte.md. Einrichtung und Betrieb:
+# docs/betrieb.md, Abschnitt KI-Texte.
+#
+# - Start von Hand (workflow_dispatch) auf main oder durch den Zeitplan: Hat ein Zeitplan-Lauf
+#   neue Daten veröffentlicht, startet sein Job «KI-Texte anstossen» diesen Workflow einmal
+#   für alle abgerufenen Sessionen (publish aus der Variable TEXTE_PUBLISH, höchstens
+#   TEXTE_MAX_NEW Geschäfte ohne Text). Als eigener Lauf: Ein Fehler hier färbt den Zeitplan
+#   nicht rot. Keine Abhängigkeit vom Upload.
+# - session nimmt eine oder mehrere Sessionen (Leerzeichen oder Komma). Sie laufen nacheinander
+#   in diesem Lauf, die neuste zuerst. Grund: concurrency hält nur einen wartenden Lauf, ein
+#   weiterer Start verdrängt ihn. Darum ein Lauf mit allen Sessionen statt einer pro Session.
+# - Nur `python -m pipeline.texts …` (lädt weder Polars noch DuckDB), nie `monitor`.
+# - mode run: Job «erzeugen» lädt die Rohdaten der Legislaturen aus den Releases, schreibt und
+#   prüft die Texte jeder Session (Kostendeckel in config/texts.yaml) und prüft sie wie die CI
+#   (Regelprüfungen, tests/test_texts_content.py). Er hat kein Schreibrecht. Übernommen
+#   werden nur Dateien unter content/businesses/:
+#   - publish direct (Standard): nur Geschäfte, die `pipeline.texts run --publishable` unter
+#     publishable listet (K18, docs/texte.md «Direkte Veröffentlichung»). Zurückgehaltene
+#     Dateien (withheld) gehen nicht nach main; Nummer und Gründe stehen in der Zusammenfassung
+#     und im Commit. Job «uebernehmen» committet nach main, Titel «Inhalte: KI-Texte Session
+#     <id>» (mehrere: «Sessionen <id>, <id>»). Online mit dem nächsten Zeitplan-Lauf mit Daten.
+#     Ist main inzwischen weiter, ein zweiter Versuch auf dem neusten Stand.
+#   - publish pr: Job «pull-request» pusht texte/<Sessionen>-<Zeitstempel> und öffnet einen
+#     Pull Request gegen main, Merge nur mit Freigabe. Pull Requests mit GITHUB_TOKEN
+#     lösen keine CI aus: Die Prüfungen laufen darum hier vor dem Push. Solange ein Pull
+#     Request texte/… offen ist, startet kein neuer Lauf mit pr (er würde dieselben Geschäfte
+#     noch einmal schreiben und bezahlen).
+# - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
+#   kein Commit, kein Pull Request.
+# - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
+#   die Zusammenfassung von pipeline.texts, keine Log-Auszüge (Antworten von Servern).
+# - Die Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID sieht nur der Schritt, der das
+#   Modell aufruft.
+
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "Session-IDs mit Leerzeichen oder Komma, z. B. 5216 oder 5215,5216 (run: Pflicht; compare: höchstens eine, leer = alle Sessionen des neusten Release)"
+        required: false
+      ids:
+        description: "Nur diese Geschäfte, mit Komma getrennt, z. B. 26.046,20260047 (optional, nur mit einer Session)"
+        required: false
+      limit:
+        description: "Höchstens so viele Geschäfte (optional, nur mit einer Session)"
+        required: false
+      max_new:
+        description: "run ohne ids: höchstens so viele Geschäfte ohne Text im ganzen Lauf (optional, Zeitplan: TEXTE_MAX_NEW)"
+        required: false
+      mode:
+        description: "run: Texte schreiben und übernehmen; compare: Blindvergleich"
+        type: choice
+        options: [run, compare]
+        default: run
+      publish:
+        description: "run: direct = nach main, nur Freigabeliste K18 (online mit dem nächsten Zeitplan-Lauf); pr = Pull Request"
+        type: choice
+        options: [direct, pr]
+        default: direct
+      models:
+        description: "compare: Paare Schreiber:Prüfer mit Komma, z. B. gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b"
+        required: false
+      n:
+        description: "compare: Anzahl Geschäfte"
+        required: false
+        default: "20"
+
+permissions:
+  contents: read
+
+# Ein Lauf zur Zeit, höchstens einer wartet; ein weiterer Start verdrängt den wartenden.
+concurrency:
+  group: texte
+  cancel-in-progress: false
+
+jobs:
+  erzeugen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      pull-requests: read  # offene Pull Requests mit KI-Texten erkennen
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      label: ${{ steps.inputs.outputs.label }}
+      slug: ${{ steps.inputs.outputs.slug }}
+      publish: ${{ steps.inputs.outputs.publish }}
+      failed: ${{ steps.texte.outputs.failed }}
+    steps:
+      - name: Eingaben prüfen
+        id: inputs
+        env:
+          SESSION: ${{ inputs.session }}
+          IDS: ${{ inputs.ids }}
+          LIMIT: ${{ inputs.limit }}
+          MAX_NEW: ${{ inputs.max_new }}
+          MODE: ${{ inputs.mode }}
+          PUBLISH: ${{ inputs.publish }}
+          MODELS: ${{ inputs.models }}
+          N: ${{ inputs.n }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          IDS=${IDS// /}
+          MODELS=${MODELS// /}
+          case "$MODE" in run|compare) ;; *) fail "mode muss run oder compare sein" ;; esac
+          case "$PUBLISH" in direct|pr) ;; *) fail "publish muss direct oder pr sein" ;; esac
+          chars='^[0-9 ,]*$'
+          [[ "$SESSION" =~ $chars ]] || fail "session: vierstellige Session-IDs mit Leerzeichen oder Komma, z. B. 5215,5216"
+          read -r -a list <<<"${SESSION//,/ }"
+          for s in "${list[@]}"; do
+            [[ "$s" =~ ^[0-9]{4}$ ]] || fail "session: vierstellige Session-IDs mit Leerzeichen oder Komma, z. B. 5215,5216"
+          done
+          # Neuste Session zuerst, jede nur einmal. Gleiche Legislaturen liegen so beieinander.
+          SESSIONS=$(printf '%s\n' "${list[@]}" | sed '/^$/d' | sort -ru | tr '\n' ' ')
+          SESSIONS=${SESSIONS% }
+          count=$(wc -w <<<"$SESSIONS")
+          [ "$MODE" != run ] || [ "$count" -ge 1 ] || fail "session fehlt (für run Pflicht)"
+          [ "$MODE" != compare ] || [ "$count" -le 1 ] || fail "compare: höchstens eine Session"
+          [ "$count" -le 1 ] || [ -z "$IDS$LIMIT" ] || fail "ids und limit nur mit einer Session"
+          [ -z "$IDS" ] || [[ "$IDS" =~ ^[0-9]+(\.[0-9]+)?(,[0-9]+(\.[0-9]+)?)*$ ]] || fail "ids: Geschäftsnummern oder IDs mit Komma, z. B. 26.046,20260047"
+          [ -z "$LIMIT" ] || [[ "$LIMIT" =~ ^[1-9][0-9]{0,3}$ ]] || fail "limit: Zahl von 1 bis 9999"
+          [ -z "$MAX_NEW" ] || [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || fail "max_new: Zahl von 1 bis 9999"
+          if [ "$MODE" = compare ]; then
+            key='[a-z0-9][a-z0-9._-]*'
+            [[ "$MODELS" =~ ^$key(:$key)?(,$key(:$key)?)+$ ]] || fail "models: mindestens zwei Schlüssel aus config/texts.yaml, z. B. gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b"
+            [[ "$N" =~ ^[1-9][0-9]{0,2}$ ]] || fail "n: Zahl von 1 bis 999"
+          fi
+          legislatures=""
+          for s in $SESSIONS; do
+            leg=$((10#$s / 100))
+            [[ " $legislatures " == *" $leg "* ]] || legislatures="${legislatures:+$legislatures }$leg"
+          done
+          label="Session $SESSIONS"
+          [ "$count" -le 1 ] || label="Sessionen ${SESSIONS// /, }"
+          {
+            echo "sessions=$SESSIONS"
+            echo "legislatures=$legislatures"
+            echo "label=$label"
+            echo "slug=${SESSIONS// /-}"
+            echo "ids=$IDS"
+            echo "limit=$LIMIT"
+            echo "max_new=$MAX_NEW"
+            echo "publish=$PUBLISH"
+            echo "models=$MODELS"
+            echo "n=$N"
+          } >> "$GITHUB_OUTPUT"
+      # Der Lauf startet von main. Liegen Texte noch in einem offenen Pull Request, würde er
+      # dieselben Geschäfte noch einmal schreiben und bezahlen (auch über Sessionen hinweg).
+      # Nur bei publish pr: direct übernimmt jeden Lauf sofort nach main.
+      - name: Kein offener Pull Request mit KI-Texten
+        if: inputs.mode == 'run' && steps.inputs.outputs.publish == 'pr'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.ref | startswith("texte/")) | .html_url] | join(" ")')
+          if [ -n "$open" ]; then
+            echo "::error::Zuerst den offenen Pull Request mit KI-Texten mergen oder schliessen: $open"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      # Pro Legislatur die ganze Legislatur, nicht nur die Session: Die Quelle eines Geschäfts
+      # kommt aus dem neusten Abruf, wie im Export (docs/texte-lokal.md). Sonst passt source.hash
+      # nicht. Mehrere Legislaturen liegen getrennt unter $RUNNER_TEMP/raw/<n>, die letzte in
+      # data/raw; der Lauf tauscht sie pro Session ein.
+      - name: Rohdaten aus den Releases laden
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MONITOR_REPO: ${{ github.repository }}
+          LEGISLATURES: ${{ steps.inputs.outputs.legislatures }}
+        run: |
+          if [ -z "$LEGISLATURES" ]; then
+            uv run python -m pipeline.texts download
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/raw"
+          last=${LEGISLATURES##* }
+          for leg in $LEGISLATURES; do
+            rm -rf data/raw
+            uv run python -m pipeline.texts download --legislature "$leg"
+            [ "$leg" = "$last" ] || mv data/raw "$RUNNER_TEMP/raw/$leg"
+          done
+
+      # --- mode run ---------------------------------------------------------------------
+      # Sessionen nacheinander, die neuste zuerst. Pro Session: Auswahl, Texte schreiben und
+      # prüfen (Liste K18 nach $RUNNER_TEMP/direkt-<Session>.json), Regelprüfungen.
+      # Zeitplan: Ein Lauf soll kurz bleiben. Darum höchstens max_new Geschäfte ohne
+      # Text im ganzen Lauf (neuste zuerst); der nächste Lauf macht weiter. --limit genügt dafür
+      # nicht: Es zählt auch Geschäfte, die schon Text haben. Hat eine Session nicht mehr als die
+      # übrigen, läuft sie ganz (auch geänderte Quellen).
+      # Nach einem technischen Fehler oder erreichtem Kostendeckel beginnt keine weitere Session
+      # (der Deckel gilt pro Aufruf, also pro Session).
+      - name: Texte schreiben und prüfen (Infomaniak)
+        id: texte
+        if: inputs.mode == 'run'
+        env:
+          INFOMANIAK_API_KEY: ${{ secrets.INFOMANIAK_API_KEY }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          SESSIONS: ${{ steps.inputs.outputs.sessions }}
+          LEGISLATURES: ${{ steps.inputs.outputs.legislatures }}
+          IDS: ${{ steps.inputs.outputs.ids }}
+          LIMIT: ${{ steps.inputs.outputs.limit }}
+          MAX_NEW: ${{ steps.inputs.outputs.max_new }}
+        run: |
+          if [ -z "$INFOMANIAK_API_KEY" ] || [ -z "$INFOMANIAK_PRODUCT_ID" ]; then
+            echo "::error::Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID fehlen (Einrichtung: docs/betrieb.md, Abschnitt KI-Texte)"
+            exit 1
+          fi
+          current=${LEGISLATURES##* }
+          use_legislature() {
+            [ "$1" = "$current" ] && return 0
+            mv data/raw "$RUNNER_TEMP/raw/$current"
+            mv "$RUNNER_TEMP/raw/$1" data/raw
+            current=$1
+          }
+          # Ausgabe «verbraucht ids»: ids leer = ganze Session.
+          select_ids() {
+            uv run python - "$1" "$2" <<'PY'
+          import os
+          import sys
+          from pipeline.texts import store
+          from pipeline.texts.source import find_snapshots, session_business_ids
+          session, n = int(sys.argv[1]), int(sys.argv[2])
+          ids = session_business_ids(find_snapshots(), session) or set()
+          new = sorted((b for b in ids if not store.path_for(b).exists()), reverse=True)
+          chosen = new[:n] if len(new) > n else []
+          note = f"höchstens {n}: {len(chosen)} gewählt" if chosen else "alle"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              print(f"Session {session}: {len(new)} von {len(ids)} Geschäften ohne Text ({note})", file=f)
+          print(len(chosen) if chosen else len(new), ",".join(str(b) for b in chosen))
+          PY
+          }
+          # Freigabeliste K18 einer Session in $RUNNER_TEMP/direkt.json übernehmen, mit dem
+          # Hash jeder freigegebenen Datei direkt nach dem Lauf. Kommt ein Geschäft in mehreren
+          # Sessionen vor, gilt die Liste der späteren Session (neuerer Stand der Datei).
+          record_list() {
+            uv run python - "$1" "$RUNNER_TEMP/direkt.json" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+          src, state_path = Path(sys.argv[1]), Path(sys.argv[2])
+          state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+          data = json.loads(src.read_text(encoding="utf-8"))
+          for item in data.get("publishable") or []:
+              path = Path(item["path"])
+              digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
+              state[str(item["id"])] = {**item, "reasons": [], "sha256": digest}
+          for item in data.get("withheld") or []:
+              state[str(item["id"])] = {**item, "sha256": ""}
+          state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+          PY
+          }
+          remaining=$MAX_NEW
+          stop=""
+          skipped=""
+          failed=false
+          : > "$RUNNER_TEMP/zusammenfassung.md"
+          for session in $SESSIONS; do
+            if [ -n "$stop" ]; then skipped="${skipped:+$skipped, }$session"; continue; fi
+            use_legislature "$((10#$session / 100))"
+            ids=$IDS
+            if [ -n "$MAX_NEW" ] && [ -z "$IDS" ]; then
+              if [ "$remaining" -le 0 ]; then
+                skipped="${skipped:+$skipped, }$session"
+                continue
+              fi
+              out=$(select_ids "$session" "$remaining")
+              read -r used ids <<<"$out"
+              remaining=$((remaining - used))
+            fi
+            summary="$RUNNER_TEMP/zusammenfassung-$session.md"
+            list="$RUNNER_TEMP/direkt-$session.json"
+            args=(run --session "$session" --no-lms --summary "$summary" --publishable "$list")
+            [ -z "$ids" ] || args+=(--ids "$ids")
+            [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+            # Ein technischer Fehler (Exit ≠ 0) bricht hier noch nicht ab: Fertige Geschäfte
+            # sind gespeichert und werden nach den Prüfungen übernommen. Der Job wird am Ende
+            # rot (Schritt «Lauf-Fehler melden»).
+            set +e
+            uv run python -m pipeline.texts "${args[@]}"
+            rc=$?
+            set -e
+            if [ -f "$summary" ]; then
+              cat "$summary" >> "$RUNNER_TEMP/zusammenfassung.md"
+            else
+              echo "## KI-Texte Session $session: Lauf ohne Zusammenfassung (Exit $rc), Details im Log" >> "$RUNNER_TEMP/zusammenfassung.md"
+            fi
+            echo >> "$RUNNER_TEMP/zusammenfassung.md"
+            [ ! -f "$list" ] || record_list "$list"
+            if [ "$rc" -ne 0 ]; then
+              failed=true
+              stop="technischer Fehler"
+            elif [ -f "$summary" ] && grep -q 'Kostendeckel erreicht' "$summary"; then
+              stop="Kostendeckel erreicht"
+            fi
+            uv run python -m pipeline.texts check --session "$session"
+          done
+          if [ -n "$skipped" ]; then
+            why=${stop:-"höchstens $MAX_NEW Geschäfte ohne Text erreicht"}
+            echo "**Nicht begonnen ($why):** $skipped. Ein neuer Lauf macht weiter." >> "$RUNNER_TEMP/zusammenfassung.md"
+          fi
+          cat "$RUNNER_TEMP/zusammenfassung.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+      - name: Nur Texte unter content/businesses/
+        if: inputs.mode == 'run'
+        run: |
+          # Erlaubt: neue (??) und geänderte ( M) Dateien content/businesses/<id>.yaml.
+          bad=$(git status --porcelain --untracked-files=all \
+            | grep -v -E '^(\?\?| M) content/businesses/[0-9]+\.yaml$' || true)
+          [ -z "$bad" ] || { echo "::error::Lauf ändert andere Dateien: $bad"; exit 1; }
+      - name: Prüfen wie die CI (Befunde der Texte)
+        if: inputs.mode == 'run'
+        run: |
+          # Die Regelprüfungen liefen pro Session im Schritt davor (check --session).
+          # Ohne Polars lauffähig (nur pipeline.texts). Prüft alle Dateien in content/businesses/.
+          uv run pytest -q -p no:cacheprovider tests/test_texts_content.py
+          bad=$(git status --porcelain --untracked-files=all \
+            | grep -v -E '^(\?\?| M) content/businesses/[0-9]+\.yaml$' || true)
+          [ -z "$bad" ] || { echo "::error::Prüfung ändert andere Dateien: $bad"; exit 1; }
+      # Ohne menschliche Prüfung nach main nur, was die Freigabeliste K18 nennt (docs/texte.md,
+      # «Direkte Veröffentlichung»). Alles andere bleibt wie auf main und wird gemeldet:
+      # withheld mit den Gründen aus der Liste, dazu eigene Codes dieses Schritts:
+      # not_in_list (Datei geändert, aber in keiner Liste, z. B. durch check einer anderen
+      # Session) und changed_after_list (Datei nach der Liste noch geändert, z. B. durch check).
+      # Ausnahme: Dateien mit checks.status fail gehen nach main (erscheinen nie), damit der
+      # nächste Lauf sie nicht neu schreibt. Zurückgehaltene ohne Datei schreibt er neu (Kosten).
+      - name: Direkt nur Geschäfte der Freigabeliste (K18)
+        if: inputs.mode == 'run' && steps.inputs.outputs.publish == 'direct'
+        run: |
+          uv run python - "$RUNNER_TEMP/direkt.json" "$RUNNER_TEMP/zurueckgehalten.md" <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          import yaml
+          state_path, out = Path(sys.argv[1]), Path(sys.argv[2])
+          state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+          by_path = {item["path"]: item for item in state.values()}
+          status = subprocess.run(
+              ["git", "status", "--porcelain", "--untracked-files=all", "--", "content/businesses"],
+              capture_output=True, text=True, check=True,
+          ).stdout
+          held, stored_fail, kept = [], [], 0
+          for line in status.splitlines():
+              code, path = line[:2], line[3:]
+              item = by_path.get(path)
+              if item is None:
+                  reasons = ["not_in_list"]
+              elif item["reasons"]:
+                  reasons = item["reasons"]
+                  # Ein Text mit checks.status fail erscheint nie (pipeline/export/texts.py).
+                  # Er geht trotzdem nach main, damit der nächste Lauf ihn nicht neu schreibt
+                  # und bezahlt; online bleibt nur der amtliche Titel ohne KI-Text.
+                  record = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+                  if (record.get("checks") or {}).get("status") == "fail":
+                      stored_fail.append(f"- {item.get('number') or path}: {', '.join(reasons)}")
+                      continue
+              elif hashlib.sha256(Path(path).read_bytes()).hexdigest() != item["sha256"]:
+                  reasons = ["changed_after_list"]
+              else:
+                  kept += 1
+                  continue
+              if code == "??":
+                  Path(path).unlink()
+              else:
+                  subprocess.run(["git", "checkout", "--", path], check=True)
+              number = (item or {}).get("number") or path
+              held.append(f"- {number}: {', '.join(reasons)}")
+          lines = []
+          if held:
+              lines = [
+                  f"Zurückgehalten (K18, nicht nach main, {len(held)}), Gründe in docs/texte.md:",
+                  *held,
+              ]
+          if stored_fail:
+              lines += [
+                  f"Gespeichert mit fail, erscheint nicht ({len(stored_fail)}):",
+                  *stored_fail,
+              ]
+          out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              print(
+                  f"\n### Direkt (K18): {kept} übernommen, {len(stored_fail)} mit fail gespeichert, "
+                  f"{len(held)} zurückgehalten\n",
+                  file=f,
+              )
+              print("\n".join(held + stored_fail), file=f)
+          if held:
+              print(f"::warning::{len(held)} Geschäfte zurückgehalten (K18), siehe Zusammenfassung")
+          PY
+      - name: Änderungen als Patch
+        id: patch
+        if: inputs.mode == 'run'
+        run: |
+          git add -A -- content/businesses
+          git diff --cached --binary > "$RUNNER_TEMP/texte.patch"
+          if [ -s "$RUNNER_TEMP/texte.patch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Geänderte Dateien: $(git diff --cached --name-only | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Keine Änderungen unter content/businesses/: nichts zu übernehmen." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ -s "$RUNNER_TEMP/zusammenfassung.md" ] || echo "Keine Zusammenfassung (technischer Fehler, siehe Log)." > "$RUNNER_TEMP/zusammenfassung.md"
+          touch "$RUNNER_TEMP/zurueckgehalten.md"
+          # Änderungsliste für den Commit (publish direct): Nummer, neu oder geändert, Prüfung.
+          git diff --cached --name-status -- content/businesses > "$RUNNER_TEMP/dateien.txt"
+          uv run python - "$RUNNER_TEMP/dateien.txt" > "$RUNNER_TEMP/aenderungen.md" <<'PY'
+          import sys
+          from pathlib import Path
+          import yaml
+          for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+              code, path = line.split("\t", 1)
+              record = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+              what = "neu" if code == "A" else "geändert"
+              status = (record.get("checks") or {}).get("status", "?")
+              print(f"- {record.get('number', path)}: {what}, Prüfung {status}")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: texte
+          path: |
+            ${{ runner.temp }}/texte.patch
+            ${{ runner.temp }}/zusammenfassung.md
+            ${{ runner.temp }}/aenderungen.md
+            ${{ runner.temp }}/zurueckgehalten.md
+          retention-days: 1
+      - name: Lauf-Fehler melden
+        if: steps.texte.outputs.failed == 'true'
+        run: |
+          echo "::error::Technischer Fehler im Lauf (siehe Zusammenfassung). Fertige, geprüfte Texte werden trotzdem übernommen; erneut starten macht mit den offenen weiter."
+          exit 1
+
+      # --- mode compare -----------------------------------------------------------------
+      - name: Blindvergleich (Infomaniak)
+        if: inputs.mode == 'compare'
+        env:
+          INFOMANIAK_API_KEY: ${{ secrets.INFOMANIAK_API_KEY }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          SESSION: ${{ steps.inputs.outputs.sessions }}
+          IDS: ${{ steps.inputs.outputs.ids }}
+          LIMIT: ${{ steps.inputs.outputs.limit }}
+          MODELS: ${{ steps.inputs.outputs.models }}
+          N: ${{ steps.inputs.outputs.n }}
+        run: |
+          if [ -z "$INFOMANIAK_API_KEY" ] || [ -z "$INFOMANIAK_PRODUCT_ID" ]; then
+            echo "::error::Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID fehlen (Einrichtung: docs/betrieb.md, Abschnitt KI-Texte)"
+            exit 1
+          fi
+          args=(compare --models "$MODELS" --n "$N" --no-lms)
+          [ -z "$SESSION" ] || args+=(--session "$SESSION")
+          [ -z "$IDS" ] || args+=(--ids "$IDS")
+          [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+          set +e
+          uv run python -m pipeline.texts "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/vergleich.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "## KI-Texte: Blindvergleich"
+            echo
+            scope="alle Sessionen des neusten Release"
+            [ -z "$SESSION" ] || scope="Session $SESSION"
+            echo "- Modelle: \`$MODELS\`, Auswahl: $scope${IDS:+, Geschäfte $IDS}, n = $N"
+            echo "- Status: $([ "$rc" -eq 0 ] && echo fertig || echo "**Abbruch (Exit $rc)**")"
+            # Nur eigene Zeilen des Programms, keine Log-Auszüge (Antworten von Servern).
+            echo "- $(grep -E '^Kosten \(geschätzt\): CHF [0-9.]+$' "$RUNNER_TEMP/vergleich.log" | tail -n1 || true)"
+            if grep -q '^Kostendeckel erreicht' "$RUNNER_TEMP/vergleich.log"; then
+              echo "- **Kostendeckel erreicht** (budget.max_chf_per_run in config/texts.yaml)"
+            fi
+            echo
+            echo "Artefakt \`blindvergleich\` (7 Tage): \`blind.html\` bewerten, \`schluessel.json\` erst danach öffnen. Auswertung lokal mit \`compare-result\` (docs/texte-lokal.md)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.mode == 'compare' && !cancelled()
+        with:
+          name: blindvergleich
+          path: data/texts/compare/
+          if-no-files-found: warn
+          retention-days: 7
+
+  # publish direct: nur Dateien content/businesses/<id>.yaml aus dem geprüften Patch nach main.
+  uebernehmen:
+    needs: erzeugen
+    # Auch nach einem technischen Fehler im Lauf, sofern die Prüfungen grün waren (sonst
+    # fehlt changed): Fertige Texte bleiben so nicht liegen.
+    if: >-
+      !cancelled() && inputs.mode == 'run' && needs.erzeugen.outputs.publish == 'direct'
+      && needs.erzeugen.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # Commit nach main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: texte
+          path: ${{ runner.temp }}/texte
+      - name: Nach main übernehmen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: ${{ needs.erzeugen.outputs.label }}
+          SLUG: ${{ needs.erzeugen.outputs.slug }}
+          FAILED: ${{ needs.erzeugen.outputs.failed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          patch="$RUNNER_TEMP/texte/texte.patch"
+          [[ "$SLUG" =~ ^[0-9]{4}(-[0-9]{4})*$ ]] || { echo "::error::Session fehlt"; exit 1; }
+          # Jede Datei im Patch muss content/businesses/<id>.yaml sein, sonst Abbruch.
+          bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
+          [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
+          if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
+          git apply --index "$patch"
+          count=$(git diff --cached --name-only | wc -l)
+          {
+            echo "Inhalte: KI-Texte $LABEL"
+            echo
+            echo "$count Dateien, erzeugt und geprüft in $RUN_URL"
+            echo "Nur Geschäfte der Freigabeliste (K18, docs/texte.md, Direkte Veröffentlichung)."
+            if [ "$FAILED" = true ]; then echo "Der Lauf endete mit einem technischen Fehler; enthalten sind nur fertige Geschäfte."; fi
+            echo
+            head -n 300 "$RUNNER_TEMP/texte/aenderungen.md"
+            if [ -s "$RUNNER_TEMP/texte/zurueckgehalten.md" ]; then
+              echo
+              head -n 300 "$RUNNER_TEMP/texte/zurueckgehalten.md"
+            fi
+          } > "$RUNNER_TEMP/message.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
+          # main hat sich seit dem Start bewegt: einmal auf dem neusten Stand neu anwenden.
+          if ! git_auth push -q origin HEAD:main; then
+            echo "::warning::main hat sich bewegt, zweiter Versuch auf dem neusten Stand"
+            git_auth fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            git apply --index "$patch" \
+              || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
+            git commit -q -F "$RUNNER_TEMP/message.txt"
+            git_auth push -q origin HEAD:main
+          fi
+          {
+            echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
+            echo "Online mit dem nächsten Zeitplan-Lauf, der Daten abruft (neuer Release mit den Texten)."
+            echo
+            cat "$RUNNER_TEMP/texte/aenderungen.md"
+            echo
+            cat "$RUNNER_TEMP/texte/zurueckgehalten.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # publish pr: Branch texte/… und Pull Request, Merge nur mit Freigabe.
+  pull-request:
+    needs: erzeugen
+    # Auch nach einem technischen Fehler im Lauf, sofern die Prüfungen grün waren (sonst
+    # fehlt changed): Fertige Texte bleiben so nicht liegen.
+    if: >-
+      !cancelled() && inputs.mode == 'run' && needs.erzeugen.outputs.publish == 'pr'
+      && needs.erzeugen.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write       # Branch texte/… pushen
+      pull-requests: write  # Pull Request öffnen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: texte
+          path: ${{ runner.temp }}/texte
+      - name: Branch pushen und Pull Request öffnen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: ${{ needs.erzeugen.outputs.label }}
+          SLUG: ${{ needs.erzeugen.outputs.slug }}
+          FAILED: ${{ needs.erzeugen.outputs.failed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          patch="$RUNNER_TEMP/texte/texte.patch"
+          [[ "$SLUG" =~ ^[0-9]{4}(-[0-9]{4})*$ ]] || { echo "::error::Session fehlt"; exit 1; }
+          # Jede Datei im Patch muss content/businesses/<id>.yaml sein, sonst Abbruch.
+          bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
+          [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
+          if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
+          git apply --index "$patch"
+          count=$(git diff --cached --name-only | wc -l)
+          branch="texte/$SLUG-$(date -u +%Y%m%dT%H%M%SZ)"
+          title="Inhalte: KI-Texte $LABEL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n\n%s Dateien, erzeugt und geprüft in %s\n' "$title" "$count" "$RUN_URL" > "$RUNNER_TEMP/message.txt"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$branch"
+          {
+            echo "**Merge nur mit Freigabe.** Menschliche Prüfung aller Fassungen in de, fr und it, auch der einfachen Sprache (docs/texte.md)."
+            echo
+            echo "Erzeugt und geprüft im Lauf $RUN_URL (Regelprüfungen und \`tests/test_texts_content.py\`). Pull Requests aus Actions lösen keine CI aus; wer sie trotzdem will: Pull Request schliessen und wieder öffnen."
+            if [ "$FAILED" = true ]; then
+              echo
+              echo "**Der Lauf endete mit einem technischen Fehler.** Enthalten sind nur die fertigen Geschäfte; ein neuer Lauf derselben Sessionen macht weiter."
+            fi
+            echo
+            head -c 60000 "$RUNNER_TEMP/texte/zusammenfassung.md"
+          } > "$RUNNER_TEMP/body.md"
+          if url=$(gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" \
+              -f title="$title" -f head="$branch" -f base=main \
+              -F body=@"$RUNNER_TEMP/body.md" --jq .html_url); then
+            echo "## Pull Request: $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            {
+              echo "## Pull Request nicht erstellt"
+              echo "Branch \`$branch\` ist gepusht. Pull Request von Hand: $compare"
+              echo "Ursache meist: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests» ist aus (docs/betrieb.md, KI-Texte)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Pull Request nicht erstellt. Branch $branch ist gepusht: $compare"
+            exit 1
+          fi

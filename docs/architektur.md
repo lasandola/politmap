@@ -1,0 +1,87 @@
+# Kompromiss-Monitor – Architektur (MVP)
+
+Stand: 6. Dezember 2026. Entwurf.
+
+## Ziel und Grenzen
+
+- Der MVP zeigt für die Wintersession 2026 (Nationalrat), welche Mehrheiten über die Lager hinweg zustande kamen.
+- Skalierbar heisst hier: Ständerat, weitere Sessionen, Kantone und weitere Auswertungen kommen dazu, ohne dass die Architektur neu gebaut wird. Das erreichen wir über Schichten und Schnittstellen, nicht über Serverinfrastruktur.
+- Der Monitor rechnet regelbasiert und reproduzierbar. Es gibt kein Sprachmodell für Zahlen und keine Prognosen zu einzelnen Ratsmitgliedern.
+
+## Entscheide
+
+| Thema | Entscheid | Herkunft | Skalierungspfad |
+| --- | --- | --- | --- |
+| Datenbank | DuckDB, Rohdaten als Parquet | Projektleitung | PostgreSQL, falls die Datenmenge es verlangt. DuckDB schreibt direkt in PostgreSQL. |
+| Pipeline | Python 3.12+, Polars, DuckDB | Vorschlag | Bleibt gleich, neue Quellen kommen als zusätzliche Adapter dazu |
+| Frontend | React, Vite, TypeScript, statisch gebaut | Projektleitung | Später serverseitiges Rendering möglich, ohne Komponenten umzuschreiben |
+| Visualisierung | D3 nur für Skalen und Layouts, React rendert SVG, React Three Fiber für 3D | Projektleitung (Darstellungsfreiheit) | Canvas oder WebGL, wenn SVG zu dicht wird |
+| Automatisierung | GitHub Actions | Vorschlag | Cronjob auf einem eigenen Server, falls nötig |
+| Hosting | Statische Seite auf Metanet | Vorschlag | Kleiner Server in der Schweiz, falls nötig |
+| Lizenz Code | Alle Rechte vorbehalten, Nachprüfen erlaubt | Entscheid 11.12.2026 | Methode und Code bleiben einsehbar |
+
+## Aufbau des Repos
+
+```
+politmap/
+  pipeline/            Python-Paket
+    sources/           ein Adapter pro Quelle (parl_ws.py, später openparldata.py)
+    transform/         raw -> clean: Datenmodell, Typen, Validierung
+    metrics/           clean -> metrics: Fraktionsposition, Agreement-Index, Achse, Koalitionen
+    export/            metrics -> JSON für das Frontend
+    texts/             KI-Texte pro Geschäft und Prüfungen (docs/texte.md); Lauf pro Session
+                       über Infomaniak auf dem Runner, ohne Polars: python -m pipeline.texts run
+  config/
+    rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
+    topics.yaml        Themenfelder aus den amtlichen Sachbereichen
+    texts.yaml         Modelle, Grenzen und Prüfungen der KI-Texte, prompts/ dazu
+  content/businesses/  KI-Texte pro Geschäft, geprüft im Pull Request
+  data/                nicht im Git: raw/, clean/, metrics/ als Parquet, monitor.duckdb
+  web/                 React-App (Vite, TypeScript)
+    src/viz/           eigene Visualisierungskomponenten
+    public/data/       exportierte JSON-Dateien pro Session
+  docs/                Architektur, Methode, Datenquellen
+  tests/
+  .github/workflows/   Pipeline-Lauf und Build
+```
+
+## Datenfluss
+
+1. **raw:** Der Adapter lädt die Antworten von ws.parl.ch unverändert und speichert sie mit Downloadzeitpunkt, pro Rat und Session in `data/raw/parl_ws/<rat>/session_<id>/<Zeitstempel>/`. Jeder Abruf ist ein eigener Snapshot. So bleibt jede Auswertung reproduzierbar, und die Daten werden inhaltlich nicht verändert. Beim Ständerat kommt ein Verzeichnis aller Abstimmungen (nur ID und Beginn) dazu, weil die Schnittstelle dort keine Session führt.
+2. **clean:** Wir überführen die Daten in das Datenmodell: Fraktion, Ratsmitglied, Geschäft, Abstimmung, Stimme. Rat, Legislatur und Kanton sind Felder; die IDs der Abstimmungen sind nur innerhalb eines Rats eindeutig, darum gehört der Rat zum Schlüssel.
+3. **metrics:** SQL in DuckDB und Polars berechnen die Kennzahlen pro Abstimmung und pro Session. Die Regeln kommen aus `config/rules.yaml`.
+4. **export:** Pro Ausschnitt (Session, Legislatur, Sachbereich einer Legislatur) entsteht eine JSON-Datei mit Kennzahlen, Quellenangabe und Downloaddatum, dazu ein Index pro Rat (`index-<rat>.json`). Das Frontend liest nur diese Dateien. Legislatur und Sachbereich führen die Abstimmungen nur kompakt, mit Verweis auf die Bilanz der Session. Für Sessionen und Legislaturen gibt es zusätzlich eine Kopfdatei `<id>.head.json`: derselbe Bericht ohne `votes` und `businesses`, für Seiten, die diese Listen nicht brauchen (Startseite, Legislaturbilanz). Sie liegt im selben Ordner und in `berichte.tar.gz`, zählt beim Vergleich mit dem letzten Release aber nicht als eigener Bericht.
+
+Abgeschlossene Sessionen werden nicht neu geladen: `monitor build` nimmt einen vorhandenen Snapshot, wenn er nach dem letzten Sessionstag abgerufen wurde. Im Workflow liegen die Rohdaten dafür im Actions-Cache.
+
+Daneben gibt es eine eigene Schicht für Texte: Ein offenes Sprachmodell schreibt pro Geschäft kurze Zusammenfassungen aus den amtlichen Texten, belegt mit wörtlichen Zitaten und regelbasiert geprüft. Die Texte liegen als Dateien in `content/businesses/` und werden im Pull Request geprüft. Sie bestimmen keine Zahl. Methode: [texte.md](texte.md).
+
+Die Trennung zwischen Pipeline und Frontend über JSON-Dateien ist die wichtigste Skalierungsentscheidung. Ersetzen wir später die Dateien durch eine API, bleibt das Frontend gleich.
+
+## Zeitplan
+
+Der Workflow `zeitplan.yml` ruft die Daten automatisch ab (Entscheide 7.12.2026):
+
+- Während einer Session und am Tag nach ihrem Ende läuft er zu den Zürcher Uhrzeiten aus `config/schedule.yaml` (7:00, 13:30, 20:30), für Nationalrat und Ständerat. Ob eine Session läuft, entscheidet `monitor due` anhand der Sessionsdaten der Parlamentsdienste. Sondersessionen sind damit ohne eigenen Kalender dabei, und ein Rat ohne Abstimmungen in der Session ist kein Fehler.
+- Ausserhalb der Sessionen läuft er einmal pro Woche (Montag 7:00, ebenfalls aus `config/schedule.yaml`) für die zuletzt beendete Session. So kommen neue Geschäftsstände und KI-Texte auf die Seite.
+- Jeder Lauf rechnet die ganze Legislatur der Session (`build`), weil Sessionen die Achse ihrer Legislatur verwenden (Entscheid 6.12.2026). Abgeschlossene Sessionen kommen aus dem Cache. Verglichen wird jeder Bericht mit dem gleichnamigen im letzten Legislatur-Release.
+- Gestartet wird der Workflow nur von einer geplanten Aufgabe auf dem Hosting über die API (Entscheide 7.12. und 8.12.2026). GitHubs eigene Zeitpläne waren unzuverlässig (am 7.12.2026 fielen 12:30 und 13:30 aus, in der Nacht danach kamen vier Läufe Stunden zu spät) und kosteten Actions-Minuten. Fällt der Auslöser aus, gibt es keinen Abruf: Plesk meldet Fehler der Aufgabe per E-Mail, und die Überwachung prüft das Alter des Datenstands. `deploy/zeitplan-ausloeser.php` läuft in Plesk alle 15 Minuten und startet `zeitplan.yml` nur in den ersten 15 Minuten nach einer Uhrzeit aus `config/schedule.yaml`, mit dieser Uhrzeit als `slot`. `monitor due --slot` bestimmt damit die fälligen Sessionen. Startet sie denselben Termin doppelt, wartet der zweite Lauf und überspringt den Termin, wenn ein anderer Lauf seit dem Termin schon einen Abruf erfolgreich gerechnet hat (Job «… / run» grün; auch ein Lauf von Hand ohne publish zählt). Läufe von Hand ohne `slot` rechnen immer. Einrichtung: Fine-grained Token auf GitHub (nur dieses Repo, «Actions: Read and write», Ablaufdatum notieren), als `.zeitplan-token` (Rechte 600) neben das Skript ausserhalb von `httpdocs`, geplante Aufgabe «PHP-Skript ausführen» mit `*/15 * * * *` und Benachrichtigung bei Fehlern. Probe: `php zeitplan-ausloeser.php --probe`. Wer den Token hat, kann nur Workflows starten, nicht Code oder Secrets ändern.
+- Der Datenabruf bekommt nur den API-Schlüssel als Secret. Jeder Lauf nutzt `pipeline.yml` mit dem Prüfschritt als Sperre: Meldet `checks` einen Fehler, endet der Lauf ohne Release, und der letzte gute Stand bleibt online.
+- Ein Release entsteht nur, wenn sich gegenüber dem letzten Release etwas geändert hat (`monitor changed`): neue Abstimmungen, neuer Status, Korrekturen, neue Regeln, geänderte Geschäftsangaben oder KI-Texte. Angaben, die sich bei jedem Abruf ändern (Downloadzeit, Snapshot, Codestand, Zeitplan), zählen nicht. So führt der Link auf die Rohdaten (`snapshotUrl`) immer zu einem Release.
+- Jeder Bericht trägt den Zeitplan (`updates`), damit die Website Datenstand und nächste geplante Aktualisierung zeigt. Ein Lauf ohne neue Daten oder mit Fehler im Prüfbericht ändert die Website nicht; `source.downloadedAt` ist darum der Zeitpunkt der gezeigten Daten, nicht der letzten Prüfung.
+- Nach jedem Lauf baut der Workflow `deploy.yml` die Website aus den neusten Legislatur-Releases, prüft sie noch einmal mit `checks/` und lädt sie per FTPS auf das Hosting. Einrichtung, Rollback und Wartung: [betrieb.md](betrieb.md).
+
+## Datenquelle ws.parl.ch (geprüft am 6.12.2026)
+
+- Registrierung unter ws.parl.ch, der Schlüssel geht im Header `X-API-KEY` mit. Das Projekt hat einen Schlüssel.
+- Die Endpunkte sind in einer Swagger/OpenAPI-Spezifikation dokumentiert. Der Adapter wird gegen diese Spezifikation gebaut, sobald das Repo verknüpft ist. Aus dieser Umgebung ist ws.parl.ch nicht erreichbar.
+- Die alten Schnittstellen werden abgeschaltet: ws-old.parlament.ch spätestens Ende 2027, ws.parlament.ch spätestens Ende 2028.
+- Bedingungen: Quelle «Parlamentsdienste der Bundesversammlung, Bern» nennen, nicht wie eine amtliche Publikation auftreten, Daten inhaltlich nicht verändern, Downloaddatum deutlich zeigen.
+- Der Schlüssel liegt nur als GitHub-Secret und in einer lokalen `.env`, nie im Code.
+
+## Offene Punkte
+
+- Regeln des Monitors: Schwelle für gespaltene Fraktionen, Gewichtung der Abstimmungstypen. Sie werden in Schritt 3 als Parameter angelegt und festgelegt.
+- Verfahren für die Achse: Vorschlag ist eine Hauptkomponentenanalyse auf der Übereinstimmungsmatrix der Fraktionen. Es ist einfach, transparent und genügt bei rund sieben Fraktionen.
+
+Quelle zur Schnittstelle: https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services

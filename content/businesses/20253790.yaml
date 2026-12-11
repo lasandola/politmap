@@ -1,0 +1,146 @@
+# KI-Texte zu Geschäft 25.3790, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253790
+number: '25.3790'
+title:
+  de: Gefechtsübungen der Armee müssen auch hier wieder möglich sein
+  fr: Pour autoriser à nouveau les exercices de combat en Suisse
+  it: L’esercito dovrà di nuovo poter svolgere esercizi di combattimento anche in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Armee soll in der Schweiz möglichst echt üben können.
+      facts: [f1, f2]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat in der Schweiz geeignetes Trainings- und Übungsgelände für die Armee ermöglicht.
+      facts: [f1]
+    - text: Dazu soll er Verbote, Regulierungen und Vorgaben abbauen, die möglichst echte Übungen verhindern.
+      facts: [f2]
+    - text: Laut Begründung muss die Armee heute ins Ausland, um die Verteidigung richtig zu üben.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion anzunehmen.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Armee soll in der Schweiz besser üben können.
+      facts: [f1]
+    - text: Dafür sollen Verbote wegfallen, die echte Übungen verhindern.
+      facts: [f2]
+    - text: Laut Begründung muss die Armee heute dafür ins Ausland.
+      facts: [f4]
+    - text: Laut Begründung soll sie auch in Städten üben können.
+      facts: [f5]
+    - text: Der Bundesrat ist für die Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L'armée doit pouvoir s'exercer en Suisse dans des conditions aussi réalistes que possible.
+      facts: [f1, f2]
+    summary:
+    - text: Une motion demande que le Conseil fédéral permette la mise à disposition de terrains d'entraînement et d'exercice appropriés en Suisse pour l'armée.
+      facts: [f1]
+    - text: Il devrait lever les interdictions, réglementations et directives qui empêchent des exercices réalistes en Suisse.
+      facts: [f2]
+    - text: Selon le développement, l'armée doit aujourd'hui se rendre à l'étranger pour exercer correctement sa capacité de défense.
+      facts: [f4]
+    - text: Le Conseil fédéral propose d'accepter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: L'armée doit pouvoir mieux s'exercer en Suisse.
+      facts: [f1]
+    - text: Pour cela, les interdictions qui empêchent des exercices réalistes doivent disparaître.
+      facts: [f2]
+    - text: Selon le texte, l'armée doit aujourd'hui aller à l'étranger pour s'exercer.
+      facts: [f4]
+    - text: Selon le texte, elle doit aussi pouvoir s'exercer en ville.
+      facts: [f5]
+    - text: Le Conseil fédéral est favorable à la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L'esercito deve potersi esercitare in Svizzera in condizioni il più possibile realistiche.
+      facts: [f1, f2]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale metta a disposizione in Svizzera terreni d'allenamento e d'esercizio adeguati per l'esercito.
+      facts: [f1]
+    - text: A tal fine dovrebbe abolire divieti, regolamentazioni e prescrizioni che impediscono esercitazioni vicine alla realtà.
+      facts: [f2]
+    - text: Secondo la motivazione, oggi l'esercito deve recarsi all'estero per esercitare adeguatamente la propria capacità di difesa.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: L'esercito deve potersi esercitare meglio in Svizzera.
+      facts: [f1]
+    - text: Per questo vanno tolti i divieti che impediscono esercitazioni realistiche.
+      facts: [f2]
+    - text: Secondo il testo, oggi l'esercito deve andare all'estero per esercitarsi.
+      facts: [f4]
+    - text: Secondo il testo, deve potersi esercitare anche in città.
+      facts: [f5]
+    - text: Il Consiglio federale è favorevole alla mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion beauftragt den Bundesrat, in der Schweiz geeignetes Trainings- und Übungsgelände für die Armee zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz zu ermöglichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Dazu soll der Bundesrat Verbote, Regulierungen und Vorgaben abbauen, die möglichst echte Übungen in der Schweiz verhindern.
+  quote: Hierzu soll er Verbote, Regulierungen und Vorgaben abbauen, die möglichst echte Übungs- und Trainingssituationen in der Schweiz verhindern.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Das Interesse, die Verteidigung im Schweizer Gelände zu üben, soll gegenüber anderen Interessen gestärkt werden.
+  quote: Das Interesse, die Verteidigung des Schweizer Geländes üben zu können, soll gegenüber anderen Interessen gestärkt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, die Armee müsse heute ins Ausland, um die Verteidigung richtig zu üben.
+  quote: Die Schweizer Armee muss heute ins Ausland, um die Verteidigungsfähigkeit richtig üben zu können.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll mehr in urbanem Gelände geübt werden, mit Pilotprojekten in geeigneten Städten.
+  quote: Es ist auch nötig, dass mehr in urbanem Gelände geübt werden kann. Hierfür sind Pilotprojekte mit geeigneten Städten einzuleiten.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion anzunehmen.
+  quote: Der Bundesrat beantragt die Annahme der Motion.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:62d95a8a044a40f9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253790
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

@@ -1,0 +1,162 @@
+"""Befunde und Prüfbericht."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+# P1 Rohdaten, P2 zweite Nachrechnung, P4 Invarianten (Nummern wie im Prüfkonzept)
+CHECKS = {
+    "P1": "Rohdaten",
+    "P2": "Zweite Nachrechnung",
+    "P4": "Invarianten",
+    "REF": "Referenzfälle",
+}
+SEVERITIES = ("error", "warning", "info")
+
+
+@dataclass
+class Finding:
+    check: str
+    severity: str
+    code: str
+    where: str
+    message: str
+    expected: object = None
+    actual: object = None
+
+    def __post_init__(self) -> None:
+        if self.check not in CHECKS:
+            raise ValueError(f"Unbekannte Prüfung {self.check}")
+        if self.severity not in SEVERITIES:
+            raise ValueError(f"Unbekannte Schwere {self.severity}")
+
+
+@dataclass
+class Findings:
+    items: list[Finding] = field(default_factory=list)
+
+    def add(self, check: str, severity: str, code: str, where: str, message: str, **kw) -> None:
+        self.items.append(Finding(check, severity, code, where, message, **kw))
+
+    def error(self, check: str, code: str, where: str, message: str, **kw) -> None:
+        self.add(check, "error", code, where, message, **kw)
+
+    def warning(self, check: str, code: str, where: str, message: str, **kw) -> None:
+        self.add(check, "warning", code, where, message, **kw)
+
+    def info(self, check: str, code: str, where: str, message: str, **kw) -> None:
+        self.add(check, "info", code, where, message, **kw)
+
+    def extend(self, other: Findings) -> None:
+        self.items.extend(other.items)
+
+    def errors(self) -> list[Finding]:
+        return [f for f in self.items if f.severity == "error"]
+
+    def codes(self, severity: str | None = None) -> set[str]:
+        return {f.code for f in self.items if severity is None or f.severity == severity}
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors()
+
+
+CONSOLE_VALUE_CHARS = 60  # längere Werte nur im Prüfbericht, das Log bleibt lesbar
+
+
+def _short(value: object) -> str:
+    text = str(value)
+    return text if len(text) <= CONSOLE_VALUE_CHARS else text[: CONSOLE_VALUE_CHARS - 1] + "…"
+
+
+def console_line(f: Finding) -> str:
+    """Eine Zeile fürs Log, mit Soll und Ist, damit ein Fehler ohne Artefakt lesbar ist."""
+    line = f"{f.severity:7} {f.check} {f.code}: {f.where}: {f.message}"
+    if f.expected is None and f.actual is None:
+        return line
+    return f"{line} (erwartet {_short(f.expected)}, im Export {_short(f.actual)})"
+
+
+def write_report(findings: Findings, meta: dict, out_dir: Path) -> tuple[Path, Path]:
+    """Prüfbericht als JSON (maschinenlesbar) und Markdown (für Menschen) schreiben."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = {
+        **meta,
+        "ok": findings.ok,
+        "counts": {s: sum(f.severity == s for f in findings.items) for s in SEVERITIES},
+        "findings": [asdict(f) for f in findings.items],
+    }
+    json_path = out_dir / "pruefbericht.json"
+    json_path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding="utf-8"
+    )
+    md_path = out_dir / "pruefbericht.md"
+    md_path.write_text(render_markdown(data), encoding="utf-8")
+    return json_path, md_path
+
+
+def _cell(value: object) -> str:
+    if value is None:
+        return ""
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    text = text.replace("|", "\\|").replace("\n", " ")
+    return text if len(text) <= 160 else text[:157] + "…"
+
+
+def render_markdown(data: dict) -> str:
+    status = "bestanden" if data["ok"] else "NICHT bestanden"
+    lines = [
+        "# Prüfbericht",
+        "",
+        f"**Ergebnis: {status}** ({data['counts']['error']} Fehler, "
+        f"{data['counts']['warning']} Warnungen, {data['counts']['info']} Hinweise)",
+        "",
+    ]
+    for key, label in (
+        ("checked_at", "Geprüft"),
+        ("commit", "Commit"),
+        ("rules_version", "Regelversion der Prüfung"),
+        ("rules_source", "Regeln gelesen aus"),
+        ("tolerances_version", "Toleranzen"),
+        ("schema_version", "Schema des Exports"),
+    ):
+        if data.get(key):
+            lines.append(f"- {label}: {data[key]}")
+    if data.get("latest_session"):
+        lines.append("- Schneller Modus: nur der neuste Sessionsbericht pro Rat")
+    for rep in data.get("reports", []):
+        lines.append(
+            f"- Bilanz {rep['id']}: Snapshot {rep.get('snapshot')}, "
+            f"Abruf {rep.get('downloadedAt')}, Regeln {rep.get('rulesVersion')}, "
+            f"Abstimmungen {rep.get('votes')}, "
+            f"gezählt {rep.get('counted')}"
+        )
+        if rep.get("largestBusiness"):
+            lb = rep["largestBusiness"]
+            lines.append(
+                f"  - Grösstes Geschäft: {lb['number']} mit {lb['counted']} von "
+                f"{rep.get('counted')} gezählten Abstimmungen ({lb['share']:.0%})"
+            )
+    lines.append("")
+    for check, label in CHECKS.items():
+        items = [f for f in data["findings"] if f["check"] == check]
+        errors = sum(f["severity"] == "error" for f in items)
+        lines.append(f"## {check} {label}: {'bestanden' if not errors else f'{errors} Fehler'}")
+        lines.append("")
+        shown = [f for f in items if f["severity"] != "info"] + [
+            f for f in items if f["severity"] == "info"
+        ][:50]
+        if not shown:
+            lines.append("Keine Befunde.")
+        else:
+            lines.append("| Schwere | Code | Ort | Befund | erwartet | im Export |")
+            lines.append("| --- | --- | --- | --- | --- | --- |")
+            for f in shown:
+                lines.append(
+                    f"| {f['severity']} | {f['code']} | {_cell(f['where'])} "
+                    f"| {_cell(f['message'])} | {_cell(f['expected'])} | {_cell(f['actual'])} |"
+                )
+        lines.append("")
+    return "\n".join(lines)

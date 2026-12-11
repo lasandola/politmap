@@ -1,0 +1,160 @@
+# KI-Texte zu Geschäft 26.042, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260042
+number: '26.042'
+title:
+  de: Voranschlag 2026. Nachtrag II
+  fr: Budget 2026. Supplément II
+  it: Preventivo 2026. Aggiunta II
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt zusätzliche 1044,7 Millionen Franken für 2026, vor allem für Rüstungsgüter.
+      facts: [f1, f3]
+    summary:
+    - text: Der Bundesrat beantragt mit dem Nachtrag II zum Voranschlag 2026 vier Nachtragskredite von 1044,7 Millionen Franken.
+      facts: [f1]
+    - text: 970 Millionen Franken sollen Produktionskapazitäten und Liefertermine für Systeme des Rüstungsprogramms 2026 sichern, unter anderem für die Luftverteidigung.
+      facts: [f3, f4]
+    - text: Wegen Hitze und Trockenheit soll der Fonds für Betriebshilfen der Landwirtschaft einmalig um 54 Millionen Franken aufgestockt werden.
+      facts: [f5, f6]
+    - text: Zudem will der Bund 80 Prozent der Sicherheitskosten der Kantone für den G7-Gipfel und die OSZE-Konferenz übernehmen; laut Bundesrat wird die Schuldenbremse eingehalten.
+      facts: [f7, f8, f10]
+    summaryEasy:
+    - text: Der Bundesrat braucht 2026 mehr Geld als geplant.
+      facts: [f1]
+    - text: Er beantragt 1044,7 Millionen Franken mehr.
+      facts: [f1]
+    - text: Das meiste Geld ist für die Abwehr von Angriffen aus der Luft.
+      facts: [f3, f4]
+    - text: Ein Teil geht an Bauern wegen der Hitze im Sommer.
+      facts: [f5, f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande 1044,7 millions de francs de plus pour 2026, surtout pour du matériel d'armement.
+      facts: [f1, f3]
+    summary:
+    - text: Avec le supplément II au budget 2026, le Conseil fédéral demande quatre crédits de 1044,7 millions de francs.
+      facts: [f1]
+    - text: 970 millions de francs doivent garantir des capacités de production et des délais de livraison pour des systèmes du programme d'armement 2026.
+      facts: [f3, f4]
+    - text: En raison de la chaleur et de la sécheresse, le fonds d'aide aux exploitations agricoles doit être augmenté de 54 millions de francs.
+      facts: [f5, f6]
+    - text: La Confédération veut aussi prendre en charge 80 pour cent des frais de sécurité des cantons pour le sommet du G7 et la conférence de l'OSCE; le frein à l'endettement est respecté, selon le Conseil fédéral.
+      facts: [f7, f8, f10]
+    summaryEasy:
+    - text: En 2026, le Conseil fédéral a besoin de plus d'argent que prévu.
+      facts: [f1]
+    - text: Il demande 1044,7 millions de francs de plus.
+      facts: [f1]
+    - text: La plus grande partie sert à la défense contre les attaques aériennes.
+      facts: [f3, f4]
+    - text: Une partie va aux paysans à cause de la chaleur de l'été.
+      facts: [f5, f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede 1044,7 milioni di franchi in più per il 2026, soprattutto per l'armamento.
+      facts: [f1, f3]
+    summary:
+    - text: Con l'aggiunta II al preventivo 2026 il Consiglio federale chiede quattro crediti aggiuntivi per 1044,7 milioni di franchi.
+      facts: [f1]
+    - text: 970 milioni di franchi devono garantire capacità produttive e termini di consegna per sistemi del programma d'armamento 2026.
+      facts: [f3, f4]
+    - text: A causa del caldo e della siccità, il fondo per gli aiuti alle aziende agricole deve essere aumentato di 54 milioni di franchi.
+      facts: [f5, f6]
+    - text: La Confederazione vuole inoltre assumere l'80 per cento dei costi di sicurezza dei Cantoni per il vertice del G7 e la conferenza dell'OSCE; secondo il Consiglio federale il freno all'indebitamento è rispettato.
+      facts: [f7, f8, f10]
+    summaryEasy:
+    - text: Nel 2026 il Consiglio federale ha bisogno di più soldi del previsto.
+      facts: [f1]
+    - text: Chiede 1044,7 milioni di franchi in più.
+      facts: [f1]
+    - text: La parte più grande serve alla difesa contro attacchi aerei.
+      facts: [f3, f4]
+    - text: Una parte va ai contadini a causa del caldo d'estate.
+      facts: [f5, f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt mit dem Nachtrag II vier Nachtragskredite von 1044,7 Millionen Franken.
+  quote: Mit dem Nachtrag II zum Voranschlag 2026 beantragt der Bundesrat dem Parlament vier Nachtragskredite im Umfang von 1044,7 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat machen die Bedrohungslage in Europa und die Lage auf dem Rüstungsmarkt zusätzliche Anzahlungen für Rüstungsgüter nötig.
+  quote: Die verschlechterte Bedrohungslage in Europa und die angespannte Situation auf dem Rüstungsmarkt machen zusätzliche Anzahlungen für die Beschaffung von Rüstungsgütern nötig.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Ein Kredit von 970 Millionen Franken soll Produktionskapazitäten und Liefertermine für Systeme des Rüstungsprogramms 2026 sichern.
+  quote: Mit dem Nachtragskredit von 970 Millionen Franken sollen Produktionskapazitäten und Liefertermine für dringend benötigte Systeme gemäss Rüstungsprogramm 2026 gesichert werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Geld ist für Luftverteidigung, ein Radar und die Abwehr von Mini-Drohnen vorgesehen.
+  quote: Die Mittel sind für die Beschaffung von Systemen für die bodengestützte Luftverteidigung mittlerer und kleinerer Reichweite (650 Mio. bzw. 250 Mio.), eines teilmobilen Radars mittlerer Reichweite (60 Mio.) sowie von Systemen für die Abwehr von Mini-Drohen (10 Mio.) vorgesehen
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Hitze und Trockenheit im Sommer 2026 führen in der Landwirtschaft zu Ertragsausfällen und Mehrkosten.
+  quote: Die ausgeprägte Hitze und Trockenheit im Sommer 2026 führen bei den Landwirtschaftsbetrieben zu Ertragsausfällen und Mehrkosten, insbesondere für den Zukauf von Raufutter und die Bewässerung.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Fonds für Betriebshilfen soll einmalig um 54 Millionen Franken aufgestockt werden.
+  quote: Der Bundesrat will den Fonds deshalb einmalig um 54 Millionen Franken aufstocken.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Genf, Waadt, Wallis und Tessin verlangen eine Abgeltung der Sicherheitskosten für den G7-Gipfel in Evian und die OSZE-Ministerratskonferenz in Lugano.
+  quote: Die Kantone Genf, Waadt, Wallis und Tessin haben den Bund um finanzielle Abgeltungen für die Sicherheitskosten im Zusammenhang mit dem G7-Gipfel in Evian und der OSZE-Ministerratskonferenz in Lugano im Jahr 2026 ersucht.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Der Bund will 80 Prozent der massgeblichen Sicherheitskosten übernehmen.
+  quote: Der Bundesrat hat diese Grossanlässe als ausserordentliche Ereignisse eingestuft und beschlossen, 80 Prozent der massgeblichen Sicherheitskosten zu übernehmen.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Mit einer Kreditübertragung ergeben sich für 2026 Mehrausgaben von 1068,3 Millionen Franken.
+  quote: Einschliesslich einer Kreditübertragung von 23,6 Millionen Franken aus dem Jahr 2025 ergeben sich aus dem Nachtrag II für den Bundeshaushalt 2026 Mehrausgaben von 1068,3 Millionen Franken.
+- id: f10
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat wird die Schuldenbremse dank erwarteter Mehreinnahmen eingehalten.
+  quote: Die Vorgaben der Schuldenbremse werden dank der erwarteten Mehreinnahmen eingehalten
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5216/20261206T215534Z
+  downloadedAt: '2026-12-06T21:56:22+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:9486035fe09dcd3b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260042
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

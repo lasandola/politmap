@@ -1,0 +1,144 @@
+name: Inhalte
+
+# Übernimmt Texte aus dem Redaktionszugang (concordantia.ch/redaktion/) nach main und startet
+# den Upload. Ablauf und Einrichtung: docs/inhalte.md und docs/betrieb.md, Abschnitt Redaktion.
+#
+# - Start nur per workflow_dispatch durch den Zugang (Token mit «Actions: Read and write», kein
+#   Schreibrecht auf den Code). Eingabe: die Nummer des Entwurfs.
+# - Job «pruefen» holt den Entwurf von der Website, schreibt nur web/src/content/seiten/*.json
+#   und prüft wie die CI (check-content, npm test, Build). Er hat kein Schreibrecht.
+# - Job «uebernehmen» wendet nur diesen Patch an, wenn er ausschliesslich Inhaltsdateien
+#   betrifft, committet nach main (Änderungsliste im Commit und in der Zusammenfassung,
+#   Supervision CE3) und startet deploy.yml, ausser DEPLOY_PAUSED ist true.
+# - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
+
+on:
+  workflow_dispatch:
+    inputs:
+      entwurf:
+        description: "Nummer des Entwurfs (32 Zeichen, vom Redaktionszugang)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inhalte
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Entwurf holen
+        env:
+          ENTWURF: ${{ inputs.entwurf }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          [[ "$ENTWURF" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::Nummer des Entwurfs ungültig"; exit 1; }
+          [ -n "$SITE_URL" ] || { echo "::error::Variable SITE_URL fehlt"; exit 1; }
+          # Kurz nach einem Upload lässt das Hosting Verbindungen von GitHub einige Minuten nicht
+          # zu (wie smoke.sh): darum mehrere Versuche über rund zehn Minuten.
+          curl -fsS --connect-timeout 15 --max-time 60 --retry 12 --retry-delay 45 --retry-all-errors \
+            "${SITE_URL%/}/redaktion/api/entwurf/$ENTWURF" -o "$RUNNER_TEMP/entwurf.json"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Entwurf in die Inhaltsdateien schreiben
+        id: apply
+        working-directory: web
+        run: |
+          node scripts/apply-draft.mjs "$RUNNER_TEMP/entwurf.json" "$RUNNER_TEMP/aenderungen.md"
+          {
+            echo "## Änderungen"
+            cat "$RUNNER_TEMP/aenderungen.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          git diff --binary -- src/content/seiten > "$RUNNER_TEMP/inhalte.patch"
+          other=$(git status --porcelain | grep -v '^ M web/src/content/seiten/[a-z]*\.json$' || true)
+          [ -z "$other" ] || { echo "::error::Entwurf ändert andere Dateien: $other"; exit 1; }
+          if [ -s "$RUNNER_TEMP/inhalte.patch" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - run: npm ci
+        if: steps.apply.outputs.changed == 'true'
+        working-directory: web
+      - name: Prüfen wie die CI (Inhalte, Tests, Build)
+        if: steps.apply.outputs.changed == 'true'
+        working-directory: web
+        run: |
+          npm run check-content
+          npm test
+          npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.apply.outputs.changed == 'true'
+        with:
+          name: inhalte
+          path: |
+            ${{ runner.temp }}/inhalte.patch
+            ${{ runner.temp }}/aenderungen.md
+          retention-days: 30
+
+  uebernehmen:
+    needs: pruefen
+    if: needs.pruefen.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # Commit nach main
+      actions: write   # deploy.yml starten (Pushes mit GITHUB_TOKEN lösen keine Workflows aus)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: inhalte
+          path: ${{ runner.temp }}/inhalte
+      - name: Nur Inhaltsdateien übernehmen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENTWURF: ${{ inputs.entwurf }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          patch="$RUNNER_TEMP/inhalte/inhalte.patch"
+          # Jede Datei im Patch muss eine bestehende Inhaltsdatei sein, sonst Abbruch
+          bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^web/src/content/seiten/[a-z]+\.json$' || true)
+          [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
+          git apply --check "$patch" || { echo "::error::main hat sich inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
+          git apply "$patch"
+          files=$(git diff --name-only | xargs -n1 basename | sed 's/\.json$//' | paste -sd, - | sed 's/,/, /g')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "Texte: $files (Redaktion)"
+            echo
+            echo "Aus dem Redaktionszugang, Entwurf $ENTWURF, geprüft in $RUN_URL"
+            echo
+            cat "$RUNNER_TEMP/inhalte/aenderungen.md"
+          } > "$RUNNER_TEMP/message.txt"
+          git commit -q -a -F "$RUNNER_TEMP/message.txt"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main
+          {
+            echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
+            cat "$RUNNER_TEMP/inhalte/aenderungen.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Website hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAUSED: ${{ vars.DEPLOY_PAUSED }}
+        run: |
+          # Ein Start von Hand umgeht DEPLOY_PAUSED; darum hier prüfen.
+          if [ "$PAUSED" = true ]; then
+            echo "DEPLOY_PAUSED ist gesetzt: Texte liegen auf main, Upload später." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Website-Lauf gestartet." | tee -a "$GITHUB_STEP_SUMMARY"

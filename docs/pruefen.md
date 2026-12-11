@@ -1,0 +1,68 @@
+# Prüfwege und Testdaten
+
+Stand: 9. Dezember 2026. Wer prüft: der Agent `reviewer` (nur prüfen und berichten) und vor jedem
+Commit die Tests aus `CLAUDE.md`.
+
+## Testdaten
+
+- Website: `cd web && npm run fetch-data` (braucht `gh auth login` oder `GITHUB_TOKEN`). In der Cloud
+  geht `gh release download` nicht (GraphQL); stattdessen die Assets der neusten Releases
+  `daten-<rat>-leg52-*` mit `gh api -H "Accept: application/octet-stream"
+  repos/<owner>/<repo>/releases/assets/<id>` laden und `berichte.tar.gz` nach
+  `web/public/data/sessions/` entpacken, wie `deploy.yml`.
+- Export offline neu bauen (ohne API-Schlüssel): `rohdaten.tar.gz` nach `data/raw/parl_ws/` entpacken,
+  dann `uv run python tools/testdaten/offline-build.py build --council nr --legislature 52`.
+- Gebaute Seite ansehen: `npm run build && npx vite preview --port 4173` (nicht `python -m http.server`,
+  dort fehlt der Rückfall für Adressen ohne Datei).
+
+## Kernstellen
+
+Bei jedem PR, der sie berührt, besonders genau prüfen: Übereinstimmung (Agreement-Index),
+Fraktionsposition, Filter fast einstimmiger Abstimmungen, Achse und Mehrheitsberechnung, Neutralität des
+Monitors, Lizenz und Quellenangabe.
+
+## Checkliste reviewer (UI-PRs)
+
+1. **Navigation:** `node tools/qa/nav-check.cjs http://localhost:4173 de fr it` (Kopf, Sprachen, Fuss
+   gleich, keine 404, keine Programmfehler).
+2. **Responsiv:** `W=320,360,390,568,667,768,844,1024,1440,1920 node tools/qa/audit.cjs
+   http://localhost:4173 qa-out/shots` meldet Überlauf pro Seite und Breite; Ursache mit
+   `node tools/qa/bisect.cjs <url> <breite> 1`. Bilder ansehen: Handy 390, Tablet 768, Desktop 1280,
+   dunkel, fr und it (lange Wörter).
+3. **Tippflächen:** `node tools/qa/targets.cjs http://localhost:4173` (unter 24 px, Links im Fliesstext
+   ausgenommen).
+4. **WCAG 2.2 AA:** Kontrast (Fraktionsfarben nur als Fläche), Fokus sichtbar, Tastatur, `aria-*` an
+   Grafiken und Karten-Tabellen, reduzierte Bewegung, Sprache im `lang`-Attribut.
+5. **SEO:** Titel und Beschreibung pro Seite, `canonical`, `hreflang`, Sitemap, vorgerenderte Seiten
+   enthalten Inhalt und Zahlen (`deploy/render-check.mjs`), keine Soft-404.
+6. **Betrieb:** `.kpis` mit Ziffer, `a.home-cta` vorhanden, keine externen Quellen (CSP), Dateizahl im Build.
+7. **Inhalt:** Wortlaut nach `docs/ui.md`, Zahlen der richtigen Zeit zugeordnet, Rechtsregeln korrekt,
+   unter 30 nur Anzahlen, keine Personennamen.
+
+Bericht: Checkliste mit Befunden (Kennung, Ort, Schwere: Fehler, Hinweis), ohne Änderungen am Code.
+
+## Leistung
+
+Lighthouse lokal: Daten wie oben, `npm run build`, Apache mit `.htaccess` aus `deploy/`, dann
+`lighthouse` mit `CHROME_PATH` auf das vorinstallierte Chromium. Die Live-Seite ist aus der Cloud nicht
+erreichbar.
+
+## Vor jedem Commit (automatisch)
+
+`.githooks/pre-commit` startet `npm run --prefix web check:data`, wenn der Commit Daten, Regeln oder
+Texte berührt: Inhaltsprüfung, Ziffernprüfung der Oberflächentexte (`web/scripts/check-texts.mjs`),
+dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessions/` (rund 8 s; ohne
+Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
+`git config core.hooksPath .githooks`.
+
+Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in
+`pipeline/` zeigt `tests/test_checks_pipeline.py` Abweichungen. Bei einer Regeländerung (Version in
+`config/rules.yaml` anders als in den Exporten) meldet der Hook das und prüft nur das Schema. Nachweis
+für den PR ist dann der Offline-Bau (oben) mit voller Prüfung `checks verify --raw` über die neu
+gebauten Exporte, Ergebnis im PR nennen.
+
+## Daten
+
+`uv run python -m checks verify --export web/public/data/sessions --raw data/raw/parl_ws` (Aufruf und Optionen: `checks/README.md`). Diagnose roter Zeitplan-Läufe
+nur über die Job-Logs (`gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`); Artefakte und
+ws.parl.ch sind aus der Cloud gesperrt.

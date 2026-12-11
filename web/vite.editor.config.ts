@@ -1,0 +1,81 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import react from '@vitejs/plugin-react'
+import { type Plugin, defineConfig } from 'vite'
+
+// Editor für die redaktionellen Texte (docs/inhalte.md). Eigener Einstieg editor.html, eigener
+// Build nach dist-editor/; die Website (vite.config.ts) bleibt davon unberührt.
+//   npm run editor        lokal: http://localhost:5174/de/ , Speichern schreibt nach src/content/seiten/
+//   npm run build:editor  für den Zugang auf dem Hosting (deploy/redaktion/)
+// Modus «editor»: content/index.ts liest die Texte live und markiert sie (nur hier).
+
+const seiten = join(import.meta.dirname, 'src', 'content', 'seiten')
+
+// Lokal: dieselben Adressen wie der PHP-Teil, ohne Anmeldung, nur auf diesem Rechner
+function localApi(): Plugin {
+  return {
+    name: 'editor-local-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = req.url ?? ''
+        if (url === '/api/session') {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ mode: 'local', user: 'lokal' }))
+          return
+        }
+        if (url === '/api/publish' && req.method === 'POST') {
+          // Nur der Editor selbst darf speichern (Supervision CG2): JSON und Herkunft localhost:5174,
+          // sonst könnte eine andere offene Website per einfachem POST Inhaltsdateien überschreiben
+          const origin = req.headers.origin ?? ''
+          const okOrigin = /^http:\/\/(localhost|127\.0\.0\.1):5174$/.test(origin)
+          const okHost = /^(localhost|127\.0\.0\.1):5174$/.test(req.headers.host ?? '')
+          if (!okOrigin || !okHost || !(req.headers['content-type'] ?? '').startsWith('application/json')) {
+            res.statusCode = 403
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: 'Nur aus dem lokalen Editor' }))
+            return
+          }
+          let body = ''
+          req.on('data', (c) => (body += c))
+          req.on('end', () => {
+            try {
+              const files = (JSON.parse(body) as { files: Record<string, unknown> }).files
+              const names = Object.keys(files).filter((n) => /^[a-z]+$/.test(n))
+              for (const n of names) {
+                readFileSync(join(seiten, `${n}.json`)) // nur bestehende Dateien
+                writeFileSync(join(seiten, `${n}.json`), `${JSON.stringify(files[n], null, 2)}\n`)
+              }
+              res.setHeader('Content-Type', 'application/json')
+              res.end(JSON.stringify({ message: `Lokal gespeichert: ${names.join(', ')}. Prüfen mit npm run check-content.` }))
+            } catch (e) {
+              res.statusCode = 400
+              res.end(JSON.stringify({ error: String(e) }))
+            }
+          })
+          return
+        }
+        // Jede Seitenadresse bekommt den Editor
+        if (req.method === 'GET' && /^\/(de|fr|it)\//.test(url) && !url.includes('.')) req.url = '/editor.html'
+        next()
+      })
+    },
+  }
+}
+
+// Auf dem Hosting unter /redaktion/ (deploy/redaktion/), lokal an der Wurzel
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/redaktion/' : '/',
+  plugins: [react(), localApi()],
+  server: { port: 5174, strictPort: true, watch: { ignored: [`${seiten}/**`] } },
+  build: {
+    outDir: 'dist-editor',
+    emptyOutDir: true,
+    // Ein Skript und ein Stil: jede Datei kostet beim FTP-Upload rund eine Sekunde (Deploy-Thread).
+    // Schriften sind byte-gleich mit denen der Website; /redaktion/.htaccess holt sie aus /assets/.
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: { input: 'editor.html', output: { inlineDynamicImports: true } },
+  },
+  // Daten kommen auf dem Hosting aus /data/ der Website (redaktion/.htaccess leitet um); lokal public/data
+  publicDir: process.env.EDITOR_PUBLIC === '0' ? false : 'public',
+}))

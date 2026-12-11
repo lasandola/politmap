@@ -1,0 +1,287 @@
+"""Rohdaten eines Snapshots lesen und prüfen (P1).
+
+Ein Snapshot ist ein Ordner mit den unveränderten Antworten von ws.parl.ch, wie ihn die
+Pipeline ablegt und das Release-Archiv `rohdaten.tar.gz` enthält. Jede Datei hat die Form
+`{url, downloaded_at, payload}`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from .findings import Findings
+
+# Stimm-Tokens der Schnittstelle: Ja, Nein, Enthaltung, nicht teilgenommen, entschuldigt,
+# Präsidium, anwesend ohne Stimme
+TOKENS = {"+", "-", "=", "0", "E", "P", "X"}
+# So führt die Schnittstelle Ratsmitglieder ohne Fraktion.
+NO_GROUP = "FRAKTIONSLOS"
+
+
+@dataclass
+class RawVote:
+    id: str
+    session_id: int
+    start: str
+    subject: str | None
+    business_id: int | None
+    business_number: str | None
+    result: dict[str, int]
+    tally: Counter = field(default_factory=Counter)
+    # Fraktion -> Token -> Anzahl; None = ohne Fraktion (fraktionslos)
+    groups: dict[str | None, Counter] = field(default_factory=dict)
+    members: dict[str | None, set[int]] = field(default_factory=dict)
+
+    @property
+    def day(self) -> str:
+        return self.start[:10]
+
+
+@dataclass(frozen=True)
+class Organ:
+    """Kommission bei einem Geschäft, wie sie in competentOrgans eines Entwurfs steht."""
+
+    lang: str
+    organ_id: int | None
+    role: str | None  # Stammdaten 128: 1281001 federführend, 1281002 Mitbericht
+    ended: bool
+    council_key: str | None
+    name: str
+
+
+@dataclass
+class Snapshot:
+    path: Path
+    council: str
+    session: dict
+    downloaded_at: str
+    votes: list[RawVote]
+    business_topics: dict[int, list[str]]
+    # Geschäft -> Kommissionen aus allen Sprachen (für die Prüfung der Kommission)
+    business_organs: dict[int, list[Organ]]
+    # Vor- und Nachnamen nur im Speicher, für die Prüfung «keine Namen im Export»
+    member_names: set[str]
+    files: dict[str, str]  # relativer Pfad -> SHA-256
+    # Letzter Abruf von Abstimmungen und Einzelstimmen (status final, wenn nach Sessionsende)
+    fetched_at: str | None = None
+
+    @property
+    def session_id(self) -> int:
+        return int(self.session["id"])
+
+
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _pages(folder: Path, pattern: str, times: dict[Path, str] | None = None) -> list[dict]:
+    """Inhalt aller Seiten; times sammelt den Abrufzeitpunkt jeder gelesenen Datei."""
+    items: list[dict] = []
+    for f in sorted(folder.glob(pattern)):
+        env = _read(f)
+        if times is not None:
+            times[f] = env["downloaded_at"]
+        items.extend(env["payload"]["content"])
+    return items
+
+
+def _checksums(folder: Path) -> dict[str, str]:
+    return {
+        str(f.relative_to(folder)): hashlib.sha256(f.read_bytes()).hexdigest()
+        for f in sorted(folder.rglob("*.json"))
+    }
+
+
+def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) -> Snapshot:
+    """Snapshot lesen und dabei P1 prüfen. Fehler landen in findings, nicht als Ausnahme."""
+    where = f"{council} {folder.name}"
+    env = _read(folder / "session.json")
+    session = env["payload"]
+    start, end = date.fromisoformat(session["start"][:10]), date.fromisoformat(session["end"][:10])
+    downloaded = [env["downloaded_at"]]
+
+    # Letzter Abruf der Abstimmungen und Einzelstimmen (für den Status «abgeschlossen»)
+    fetched: dict[Path, str] = {}
+    raw_votes = _pages(folder, "votes_de_p*.json", fetched)
+    downloaded += list(fetched.values())
+    ids = [v["id"] for v in raw_votes]
+    if len(ids) != len(set(ids)):
+        findings.error("P1", "duplicate_vote", where, "Abstimmung doppelt in der Liste")
+
+    votes: list[RawVote] = []
+    names: set[str] = set()
+    for v in raw_votes:
+        vid = str(v["id"])
+        w = f"{where} Abstimmung {vid}"
+        business = v.get("business") or {}
+        vote = RawVote(
+            id=vid,
+            session_id=int(session["id"]),
+            start=v["start"],
+            subject=v.get("subject"),
+            business_id=business.get("id"),
+            business_number=business.get("number"),
+            result={k: int(n) for k, n in (v.get("result") or {}).items()},
+        )
+        day = date.fromisoformat(v["start"][:10])
+        if not start <= day <= end:
+            findings.error(
+                "P1",
+                "vote_outside_session",
+                w,
+                "Abstimmung liegt ausserhalb der Session",
+                expected=f"{start} bis {end}",
+                actual=str(day),
+            )
+        ballots = _pages(folder / "votings", f"{vid}_p*.json", fetched)
+        if not ballots:
+            findings.error("P1", "no_ballots", w, "Keine Einzelstimmen")
+        seen: set[int] = set()
+        for b in ballots:
+            member = b["assemblyMember"]
+            mid = int(member["id"])
+            if mid in seen:
+                findings.error(
+                    "P1", "duplicate_member", w, "Ratsmitglied doppelt in den Einzelstimmen"
+                )
+            seen.add(mid)
+            token = (b.get("decision") or {}).get("token")
+            if token not in TOKENS:
+                findings.error("P1", "unknown_token", w, "Unbekannter Stimmcode", actual=token)
+                continue
+            if int((b.get("vote") or {}).get("id", v["id"])) != int(v["id"]):
+                findings.error(
+                    "P1", "foreign_ballot", w, "Einzelstimme gehört zu anderer Abstimmung"
+                )
+            group = (member.get("parliamentaryGroup") or {}).get("code") or None
+            if group == NO_GROUP:
+                group = None
+            vote.tally[token] += 1
+            vote.groups.setdefault(group, Counter())[token] += 1
+            vote.members.setdefault(group, set()).add(mid)
+            first, last = member.get("firstName"), member.get("lastName")
+            if first and last:
+                names.add(f"{first} {last}")
+                names.add(f"{last} {first}")
+        result = {k: n for k, n in vote.result.items() if n}
+        if dict(vote.tally) != result:
+            findings.error(
+                "P1",
+                "tally_mismatch",
+                w,
+                "Einzelstimmen pro Stimmcode stimmen nicht mit dem Resultat der Schnittstelle",
+                expected=result,
+                actual=dict(vote.tally),
+            )
+        if sum(vote.tally.values()) > seats:
+            findings.error(
+                "P1",
+                "too_many_ballots",
+                w,
+                "Mehr Einzelstimmen als Sitze",
+                expected=seats,
+                actual=sum(vote.tally.values()),
+            )
+        elif sum(vote.tally.values()) < seats:
+            findings.info(
+                "P1",
+                "vacancy",
+                w,
+                "Weniger Einzelstimmen als Sitze (Vakanz)",
+                expected=seats,
+                actual=sum(vote.tally.values()),
+            )
+        votes.append(vote)
+
+    # Sachbereiche aller Sprachfassungen vereinigt (wie officialTopics im Export)
+    topic_sets: dict[int, set[str]] = {}
+    organs: dict[int, list[Organ]] = {}
+    for f in sorted((folder / "businesses").glob("*_*.json")):
+        lang = f.stem.rsplit("_", 1)[1]
+        b = _read(f)["payload"]
+        topic_sets.setdefault(int(b["id"]), set()).update(
+            str(t["topic"]["key"])
+            for t in ((b.get("indexing") or {}).get("topics") or [])
+            if (t.get("topic") or {}).get("key")
+        )
+        organs.setdefault(int(b["id"]), []).extend(_organs(b, lang))
+    topics = {bid: sorted(keys) for bid, keys in topic_sets.items()}
+
+    for f in sorted((folder / "votings").glob("*.json")):
+        if f not in fetched:
+            fetched[f] = _read(f)["downloaded_at"]
+
+    return Snapshot(
+        path=folder,
+        council=council,
+        session=session,
+        downloaded_at=max(downloaded),
+        votes=votes,
+        business_topics=topics,
+        business_organs={k: sorted(set(v), key=repr) for k, v in organs.items()},
+        member_names=names,
+        files=_checksums(folder),
+        fetched_at=max(fetched.values(), default=None),
+    )
+
+
+def _organs(b: dict, lang: str) -> list[Organ]:
+    """Kommissionen aller Entwürfe. Rolle und Ende stehen beim Eintrag, nicht beim Organ."""
+    out = []
+    for d in b.get("drafts") or []:
+        for item in d.get("competentOrgans") or []:
+            organ = item.get("organ") if isinstance(item.get("organ"), dict) else item
+            if not organ.get("name"):
+                continue
+            entry = item if organ is not item else {}
+            out.append(
+                Organ(
+                    lang=lang,
+                    organ_id=organ.get("id"),
+                    role=str((entry.get("type") or {}).get("key") or "") or None,
+                    ended=entry.get("end") is not None,
+                    council_key=str((organ.get("council") or {}).get("key") or "") or None,
+                    name=organ["name"],
+                )
+            )
+    return out
+
+
+def find_snapshot(root: Path, snapshot: str, session_id: int | None = None) -> Path | None:
+    """Snapshot-Ordner unter root suchen (Pipeline-Ablage oder entpacktes Release-Archiv)."""
+    # Zuerst die bekannten Ablagen, erst dann den ganzen Baum (Legislatur: viele Dateien).
+    direct = [root / snapshot]
+    if session_id is not None:
+        direct += [root / f"session_{session_id}" / snapshot]
+        direct += [c / f"session_{session_id}" / snapshot for c in root.iterdir() if c.is_dir()]
+    candidates = [p for p in direct if (p / "session.json").exists()]
+    if not candidates:
+        found = root.rglob(snapshot)
+        candidates = [p for p in found if p.is_dir() and (p / "session.json").exists()]
+    if session_id is not None:
+        candidates = [
+            p for p in candidates if int(_read(p / "session.json")["payload"]["id"]) == session_id
+        ]
+    return sorted(candidates)[0] if candidates else None
+
+
+def check_one_session_per_vote(snapshots: list[Snapshot], council: str, findings: Findings) -> None:
+    """Jede Abstimmung gehört zu genau einer Session (Ständerat: Zuordnung über das Datum)."""
+    owner: dict[str, int] = {}
+    for snap in snapshots:
+        for v in snap.votes:
+            if v.id in owner and owner[v.id] != snap.session_id:
+                findings.error(
+                    "P1",
+                    "vote_in_two_sessions",
+                    f"{council} Abstimmung {v.id}",
+                    "Abstimmung in zwei Sessionen",
+                    expected=owner[v.id],
+                    actual=snap.session_id,
+                )
+            owner[v.id] = snap.session_id

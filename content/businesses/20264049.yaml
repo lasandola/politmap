@@ -1,0 +1,160 @@
+# KI-Texte zu Geschäft 26.4049, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264049
+number: '26.4049'
+title:
+  de: Die Funktion des Isos auf den Kerngehalt zurückführen
+  fr: Revenir à l'essence même de la fonction de l'Isos
+  it: Riportare l'Isos alla sua funzione originaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will die rechtliche Bedeutung des ISOS auf den ursprünglichen Kerngehalt zurückführen.
+      facts: [f1]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat die rechtliche Bedeutung des ISOS auf den ursprünglichen Kerngehalt zurückführt und dazu eine Gesetzesvorlage unterbreitet.
+      facts: [f1]
+    - text: Direkt anwendbar soll das ISOS nur sein, wenn der Bund selbst baut; als Sachplan soll es nur gelten, wenn die Bevölkerung mitwirken konnte.
+      facts: [f2, f3]
+    - text: Der Bundesrat sieht ebenfalls Handlungsbedarf, will aber die Wirkung der laufenden Revision der Verordnungen abwarten.
+      facts: [f6, f8]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f10]
+    summaryEasy:
+    - text: Der Bund hat eine Liste mit Ortsbildern, die geschützt werden sollen.
+      facts: [f1]
+    - text: Eine Motion will die Regeln für diese Liste ändern.
+      facts: [f1]
+    - text: Direkt gelten soll sie nur, wenn der Bund selbst baut.
+      facts: [f3]
+    - text: Der Bundesrat ist gegen die Motion.
+      facts: [f10]
+  fr:
+    teaser:
+    - text: Une motion veut ramener la portée normative de l'ISOS à son essence première.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral ramène la portée normative de l'ISOS à son essence première et présente un projet de modification des bases légales.
+      facts: [f1]
+    - text: L'ISOS ne s'appliquerait directement que si la Confédération construit elle-même et ne vaudrait comme plan sectoriel qu'après participation de la population.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral voit aussi un besoin d'agir, mais veut attendre l'effet de la révision en cours des ordonnances.
+      facts: [f6, f8]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f10]
+    summaryEasy:
+    - text: La Confédération a une liste de sites bâtis à protéger.
+      facts: [f1]
+    - text: Une motion veut changer les règles de cette liste.
+      facts: [f1]
+    - text: Elle ne doit s'appliquer directement que si la Confédération construit elle-même.
+      facts: [f3]
+    - text: Le Conseil fédéral est contre la motion.
+      facts: [f10]
+  it:
+    teaser:
+    - text: Una mozione vuole riportare il significato normativo dell'ISOS alla sua funzione originaria.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale riporti il significato normativo dell'ISOS alla sua funzione originaria e presenti un disegno di modifica delle basi legali.
+      facts: [f1]
+    - text: L'ISOS sarebbe direttamente applicabile solo se la Confederazione costruisce essa stessa e varrebbe come piano settoriale solo dopo la partecipazione della popolazione.
+      facts: [f2, f3]
+    - text: Anche il Consiglio federale vede la necessità di intervenire, ma vuole attendere l'effetto della revisione in corso delle ordinanze.
+      facts: [f6, f8]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f10]
+    summaryEasy:
+    - text: La Confederazione ha una lista di insediamenti da proteggere.
+      facts: [f1]
+    - text: Una mozione vuole cambiare le regole di questa lista.
+      facts: [f1]
+    - text: Deve valere direttamente solo se la Confederazione costruisce.
+      facts: [f3]
+    - text: Il Consiglio federale è contro la mozione.
+      facts: [f10]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, die rechtliche Bedeutung des Bundesinventars der schützenswerten Ortsbilder (ISOS) auf den ursprünglichen Kerngehalt zurückzuführen.
+  quote: Der Bundesrat wird beauftragt, die normative Bedeutung des Bundesinventars der schützenswerten Ortsbilder der Schweiz (ISOS) auf den ursprünglichen Kerngehalt zurückzuführen und eine Vorlage zur Änderung der massgeblichen rechtlichen Grundlagen zu unterbreiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: ISOS-Objekte sollen nur als Sachplan gelten, wenn die Bevölkerung, insbesondere die Eigentümer, informiert wurde und mitwirken konnte.
+  quote: Es ist festzuhalten, dass Inventarobjekte des ISOS nur dann als Sachplan gemäss Art. 13 RPG gelten, wenn Information und Mitwirkung der Bevölkerung – insbesondere der betroffenen Eigentümer – gemäss Art. 4 RPG erfolgt sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Direkt anwendbar soll das ISOS nur sein, wenn der Bund oder verselbständigte Einheiten des Bundes selbst bauen.
+  quote: Die Direktanwendung von «Bundesaufgaben» ist eindeutig und ausschliesslich auf Fälle einzugrenzen, bei denen der Bund oder verselbständigte Einheiten des Bundes als Bauherren auftreten (Art. 2 Abs. 1 lit. a NHG).
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Das ISOS erfasst nicht einzelne Bauten, sondern ganze Siedlungen.
+  quote: Das ISOS erfasst nicht Einzelbauten, sondern Siedlungen in ihrer Gesamtheit.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind drei Viertel des Gebiets der Stadt Zürich mit ISOS-Schutzzielen überlagert.
+  quote: Beispielsweise sind heute drei Viertel des Gebiets der Stadt Zürich mit ISOS-Schutzzielen überlagert
+- id: f6
+  field: response
+  lang: de
+  statement: Auch der Bundesrat sieht bei der Anwendung des ISOS Handlungsbedarf.
+  quote: Obwohl deren Zweck und Kerngehalt grundsätzlich unverändert sind, ist der Bundesrat der Ansicht, dass bei der Anwendung des ISOS Handlungsbedarf besteht.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hat am 26. September 2025 Anpassungen der ISOS-Verordnung und der Raumplanungsverordnung in die Vernehmlassung geschickt.
+  quote: Deshalb schickte er am 26. September 2025 eine Anpassung der Verordnung über das ISOS (VISOS; SR 451.12) und die Raumplanungsverordnung (RPV; SR 700.1) in die Vernehmlassung.
+- id: f8
+  field: response
+  lang: de
+  statement: Der Bundesrat will die Wirkung dieser Revision abwarten, bevor er weitere Anpassungen prüft.
+  quote: Bevor weitere Anpassungen geprüft werden, soll die Wirkung der aktuellen Revision der VISOS und der RPV abgewartet werden.
+- id: f9
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Motion die Schutzbestimmungen im Natur- und Heimatschutz unverhältnismässig einschränken.
+  quote: verlangt Massnahmen, die eine erhebliche Reduktion der Bundesaufgaben voraussetzen und damit zu einer unverhältnismässigen Einschränkung der geltenden Schutzbestimmungen im Bereich des Natur- und Heimatschutzes führen würden.
+- id: f10
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5216/20261206T215532Z
+  downloadedAt: '2026-12-06T21:55:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ffe24b08d8d6f319
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264049
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4

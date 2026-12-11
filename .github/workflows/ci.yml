@@ -1,0 +1,54 @@
+name: CI
+
+# Python: ruff und pytest für pipeline/, checks/, deploy/ und tests/. Die Website prüft
+# ci-web.yml. Gratisminuten (GitHub Free, privat: 2000 pro Monat) sind knapp: Jeder Workflow
+# läuft nur, wenn sich Dateien seines Bereichs ändern; reine Doku-Änderungen lösen keine CI aus,
+# und ein neuer Push auf denselben PR bricht den älteren Lauf ab (7.12.2026, 11.12.2026).
+# Die Tests lesen aus web/ nur das Exportschema (web/src/data/), die CSP-Quellen (index.html,
+# .htaccess) und das Inhaltsschema der Redaktion: Nur diese Dateien aus web/ starten ci.yml.
+on:
+  pull_request:
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!*.md"  # nur Wurzelordner; config/prompts/*.md bleibt in der CI (Supervision CO1)
+      - "!**/CLAUDE.md"
+      - "!.claude/agents/**"
+      - "!web/**"
+      - "web/src/data/**"
+      - "web/index.html"
+      - "web/public/.htaccess"
+      - "web/src/content/schema.json"
+  push:
+    branches: [main]
+    paths:  # gleich wie oben
+      - "**"
+      - "!docs/**"
+      - "!*.md"
+      - "!**/CLAUDE.md"
+      - "!.claude/agents/**"
+      - "!web/**"
+      - "web/src/data/**"
+      - "web/index.html"
+      - "web/public/.htaccess"
+      - "web/src/content/schema.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q

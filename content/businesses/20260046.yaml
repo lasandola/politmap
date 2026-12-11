@@ -1,0 +1,161 @@
+# KI-Texte zu Geschäft 26.046, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260046
+number: '26.046'
+title:
+  de: Tierseuchengesetz. Änderung
+  fr: Loi sur les épizooties. Modification
+  it: Legge sulle epizoozie. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Bei Tierseuchen sollen im Notfall auch nicht zugelassene Impfstoffe eingesetzt werden dürfen.
+      facts: [f3]
+    summary:
+    - text: Der Bundesrat will mit einer Änderung des Tierseuchengesetzes eine gesetzliche Grundlage schaffen, um in Notsituationen rasch und rechtssicher zu reagieren; die Botschaft hat er am 5. Juni 2026 verabschiedet.
+      facts: [f1, f2]
+    - text: Bei Tierseuchen sollen unter bestimmten Bedingungen auch nicht zugelassene Impfstoffe in Verkehr gebracht werden dürfen, wenn kein gleichwertiges Mittel verfügbar ist.
+      facts: [f3, f4]
+    - text: Die befristete Bewilligung erteilt das BLV, Swissmedic beurteilt die Gesuche fachlich.
+      facts: [f5, f6]
+    - text: Tierhaltende entscheiden in der Regel selbst über eine Impfung, in Ausnahmefällen kann eine Behörde sie anordnen.
+      facts: [f7]
+    summaryEasy:
+    - text: Manchmal breiten sich Krankheiten bei Tieren stark aus.
+      facts: [f2]
+    - text: Dann soll die Schweiz schnell handeln können.
+      facts: [f2]
+    - text: Auch Impfstoffe ohne Zulassung sollen dann erlaubt sein.
+      facts: [f3]
+    - text: Das gilt nur, wenn es kein anderes Mittel gibt.
+      facts: [f4]
+    - text: Die Erlaubnis gilt nur für kurze Zeit.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: En cas d'épizootie, des vaccins non autorisés doivent pouvoir être utilisés en situation d'urgence.
+      facts: [f3]
+    summary:
+    - text: Le Conseil fédéral veut modifier la loi sur les épizooties pour créer une base légale permettant de réagir rapidement et conformément au droit dans les situations d'urgence; il a approuvé le message le 5 juin 2026.
+      facts: [f1, f2]
+    - text: En cas d'épizootie, des vaccins non autorisés pourront être mis sur le marché à certaines conditions, si aucun produit équivalent n'est disponible.
+      facts: [f3, f4]
+    - text: L'autorisation, limitée dans le temps, est délivrée par l'OSAV, Swissmedic évaluant les demandes.
+      facts: [f5, f6]
+    - text: En règle générale, les détenteurs d'animaux décident eux-mêmes de la vaccination; dans des cas exceptionnels, une autorité peut l'ordonner.
+      facts: [f7]
+    summaryEasy:
+    - text: Parfois, des maladies se répandent fortement chez les animaux.
+      facts: [f2]
+    - text: La Suisse doit alors pouvoir agir vite.
+      facts: [f2]
+    - text: Des vaccins sans autorisation seront alors permis.
+      facts: [f3]
+    - text: Seulement s'il n'y a pas d'autre produit.
+      facts: [f4]
+    - text: Cette permission est limitée dans le temps.
+      facts: [f6]
+  it:
+    teaser:
+    - text: In caso di epizoozia, nelle situazioni di emergenza devono poter essere usati anche vaccini non omologati.
+      facts: [f3]
+    summary:
+    - text: Il Consiglio federale vuole modificare la legge sulle epizoozie per creare una base legale che permetta di intervenire rapidamente e con certezza del diritto nelle situazioni di emergenza; ha adottato il messaggio il 5 giugno 2026.
+      facts: [f1, f2]
+    - text: In caso di epizoozia, a determinate condizioni potranno essere immessi in commercio vaccini non omologati, se non è disponibile un prodotto equivalente.
+      facts: [f3, f4]
+    - text: L'autorizzazione, limitata nel tempo, è rilasciata dall'USAV, mentre Swissmedic valuta le domande.
+      facts: [f5, f6]
+    - text: Di regola i detentori di animali decidono da sé sulla vaccinazione; in casi eccezionali un'autorità può ordinarla.
+      facts: [f7]
+    summaryEasy:
+    - text: A volte le malattie si diffondono molto tra gli animali.
+      facts: [f2]
+    - text: Allora la Svizzera deve poter agire in fretta.
+      facts: [f2]
+    - text: Allora saranno permessi anche vaccini senza omologazione.
+      facts: [f3]
+    - text: Solo se non c'è un altro prodotto.
+      facts: [f4]
+    - text: Il permesso vale solo per poco tempo.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zur Änderung des Tierseuchengesetzes am 5. Juni 2026 verabschiedet.
+  quote: Der Bundesrat hat am 5. Juni 2026 die Botschaft zur Änderung des Tierseuchengesetzes verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel ist eine gesetzliche Grundlage, um bei Tierseuchen in Notsituationen rasch und rechtssicher reagieren zu können.
+  quote: Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Bei Tierseuchen sollen unter bestimmten Bedingungen auch nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel in Verkehr gebracht werden dürfen.
+  quote: Künftig soll es im Fall von Tierseuchen unter bestimmten Bedingungen erlaubt sein, nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche in Verkehr zu bringen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Voraussetzung ist, dass kein gleichwertiges Mittel in der Schweiz zugelassen und verfügbar ist und auch keines aus dem Ausland eingeführt werden kann.
+  quote: Voraussetzung ist, dass in der Schweiz kein alternativ anwendbares und gleichwertiges Tierarzneimittel zugelassen und verfügbar ist und auch kein entsprechendes im Ausland zugelassenes Präparat eingeführt werden kann.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Bewilligung erteilt das BLV, die Gesuche beurteilt Swissmedic fachlich.
+  quote: Für die Erteilung der Bewilligung ist das BLV zuständig; es zieht zur fachlichen Beurteilung der Gesuche das Schweizerische Heilmittelinstitut (Swissmedic) bei.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Bewilligung ist befristet und soll nur eine Versorgungslücke im Seuchenfall überbrücken.
+  quote: Die Bewilligung ist befristet und dient ausschliesslich dazu, eine Versorgungslücke im Tierseuchenfall zu überbrücken.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Tierhaltende entscheiden in der Regel selbst über eine Impfung, in Ausnahmefällen kann eine Behörde sie anordnen.
+  quote: Tierhaltende entscheiden in der Regel selbst, ob sie ihre Tiere impfen lassen. In Ausnahmefällen kann eine Impfung jedoch behördlich angeordnet werden, wenn dies die einzige Möglichkeit ist, eine Tierseuche einzudämmen oder einem Ausbruch vorzubeugen.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Europäische Union hat bereits eine entsprechende gesetzliche Grundlage.
+  quote: Die Europäische Union verfügt bereits über eine entsprechende gesetzliche Grundlage.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat erfüllt damit zwei gleichlautende Motionen zur Bekämpfung der Blauzungenkrankheit.
+  quote: Mit der Verabschiedung der Botschaft zur Änderung des Tierseuchengesetzes erfüllt der Bundesrat zudem den Auftrag aus den beiden gleichlautenden Motionen «Bekämpfung der tödlichen Blauzungenkrankheit»
+checks:
+  status: warn
+  rules:
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5216/20261206T215534Z
+  downloadedAt: '2026-12-06T21:56:22+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:02952a6e2fe4b198
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260046
+generated:
+  date: '2026-12-06'
+  writer:
+    key: claude-chat
+    model: claude-opus-5-5
+    family: claude
+    endpoint: chat
+  configVersion: 0.3.2
+  promptVersion: '2'
+  promptHash: 5c4d42e5d1ae
+  usage:
+    inputTokens: 0
+    outputTokens: 0
+    seconds: 0.0
+    calls: 4
