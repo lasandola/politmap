@@ -12,7 +12,8 @@
 # 0.6.0: missing_attribution ist ein Fehler (Text erscheint nicht).
 # 0.6.1: Infomaniak über die Route /2/ai/…/openai/v1 (Probelauf 11.12.2026).
 # 0.7.0: Erster Lauf (11.12.2026): Belegmarken im Text (fact_marker), kurze Zitate als
-#        ganzes Feld, KI-Prüfung mit Urteil pro Satz, Prompts 3.
+#        ganzes Feld, KI-Prüfung mit Urteil pro Satz, Prompts 3. Abkürzungen, nach denen
+#        Belegmarken keinen Satz beenden (markers.abbreviations).
 version: "0.7.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
@@ -82,8 +83,8 @@ checks:
     missing_text: fail
     wrong_language: fail          # Text in einer anderen Sprache als verlangt
     unknown_fact: fail            # Satz verweist auf einen Fakt, den es nicht gibt
-    fact_marker: fail             # Belegmarke wie [f4] oder [responseProposal] im Text, die
-                                  # nicht zu den Fakten des Satzes passt (docs/texte.md)
+    fact_marker: fail             # jede Belegmarke wie [f4] oder [responseProposal], die nach
+                                  # der Bereinigung im Text bleibt (docs/texte.md)
     sentence_without_fact: fail   # Satz ohne Beleg
     quote_not_found: fail         # Zitat steht nicht wörtlich in der Quelle
     number_not_in_quotes: fail    # Zahl im Text steht in keinem Zitat und keinem Titel
@@ -120,6 +121,18 @@ attribution:
     de: [laut, gemäss, begründung, motion, postulat, initiative, urheber, verlangt, fordert]
     fr: [selon, d'après, développement, motion, postulat, initiative, auteur, demande, texte]
     it: [secondo, motivazione, mozione, postulato, iniziativa, autore, chiede, testo]
+
+# Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
+# nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
+# Kleinschreibung; ein Leerzeichen in der Abkürzung darf im Text fehlen («z.B.»).
+markers:
+  abbreviations:
+    de: [Mio., Mrd., Fr., Art., Abs., Ziff., Bst., lit., Nr., Kap., S., z. B., d. h., u. a.,
+         bzw., resp., vgl., ca., inkl., exkl., evtl., ggf., sog., usw., etc., Abk., Mia.]
+    fr: [mio., mrd., fr., art., al., ch., let., no., p., p. ex., c.-à-d., env., cf.,
+         etc., resp., chap.]
+    it: [mio., mia., fr., art., cpv., n., lett., p., ad es., p. es., cfr., ca., ecc.,
+         risp., cap.]
 
 # Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
 # (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.

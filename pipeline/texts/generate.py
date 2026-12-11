@@ -121,6 +121,8 @@ def _validate_facts(data: dict) -> None:
     if not isinstance(facts, list) or not facts:
         raise ValueError("facts ist leer")
     for x in facts:
+        if not isinstance(x, dict):
+            raise ValueError("Fakt ist kein Objekt")
         for key in ("id", "field", "statement", "quote"):
             if not isinstance(x.get(key), str) or not x[key].strip():
                 raise ValueError(f"Fakt ohne {key}")
@@ -132,6 +134,8 @@ def _validate_texts(data: dict) -> None:
         if not isinstance(items, list) or not items:
             raise ValueError(f"{kind} fehlt")
         for s in items:
+            if not isinstance(s, dict):
+                raise ValueError(f"{kind}: Satz ist kein Objekt")
             if not isinstance(s.get("text"), str) or not s["text"].strip():
                 raise ValueError(f"{kind}: Satz ohne Text")
             if not isinstance(s.get("facts"), list):
@@ -147,6 +151,9 @@ def _check_validator(ids: list[str]):
             raise ValueError("sentences ist keine Liste")
         seen = set()
         for x in items:
+            # Kein Objekt: ValueError, damit der Rückfall greift und der Verbrauch zählt
+            if not isinstance(x, dict):
+                raise ValueError("Eintrag in sentences ist kein Objekt")
             if x.get("id") not in ids:
                 raise ValueError(f"unbekannte Satz-ID {x.get('id')!r}")
             if x.get("verdict") not in VERDICTS:
@@ -154,6 +161,8 @@ def _check_validator(ids: list[str]):
             if not isinstance(x.get("findings"), list):
                 raise ValueError(f"{x['id']}: findings ist keine Liste")
             for y in x["findings"]:
+                if not isinstance(y, dict):
+                    raise ValueError(f"{x['id']}: Eintrag in findings ist kein Objekt")
                 if not isinstance(y.get("issue"), str) or not isinstance(y.get("explanation"), str):
                     raise ValueError(f"{x['id']}: Befund ohne issue oder explanation")
             seen.add(x["id"])
@@ -391,7 +400,7 @@ def generate_record(
                     for s in data[kind]
                 ]
                 # Belegmarken im Text (docs/texte.md, Belegmarken)
-                items, stats = clean_sentences(items, fields)
+                items, stats = clean_sentences(items, fields, settings.abbreviations(lang))
                 record["texts"][lang][kind] = items
                 for key in markers:
                     markers[key] += stats[key]

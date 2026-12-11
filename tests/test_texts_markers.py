@@ -263,3 +263,109 @@ def test_check_verdicts(source):  # noqa: F811
     # Fehlt ein Urteil, ist die Antwort ungültig
     with pytest.raises(ModelError, match="ohne Urteil: de.teaser.1"):
         ai_check(src, record, SETTINGS, checker, answer(lambda s: s.pop(0)))
+
+
+# Hinweise aus dem Review (11.12.2026)
+
+DE_ABBR = SETTINGS.abbreviations("de")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Es geht um 5 Mio. [f1] Franken pro Jahr. Satz zwei [f2].",
+        "Betroffen sind z. B. [f1] Gemeinden und Kantone. Satz zwei [f2].",
+        "Betroffen sind z.B. [f1] Gemeinden. Satz zwei [f2].",
+        "Gemeint sind etwa die Kantone. [f1] und die Gemeinden. [f2]",
+    ],
+)
+def test_abbreviation_or_lowercase_after_marker_is_no_sentence_end(text):
+    """Punkt einer Abkürzung oder kein Satzanfang danach: nicht teilen, nur Marken weg."""
+    out, stats = clean_sentences([{"text": text, "facts": ["f1", "f2"]}], FIELDS, DE_ABBR)
+    assert len(out) == 1 and out[0]["facts"] == ["f1", "f2"]
+    assert "[f" not in out[0]["text"] and stats["split"] == 0
+
+
+def test_sentence_start_after_quote_and_abbreviation_mid_sentence():
+    items = [
+        {
+            "text": "Es geht um 5 Mio. [f1] Franken [f1]. «Neu» ist die Frist [f2]. "
+            "Satz drei. [f3]",
+            "facts": ["f1", "f2", "f3"],
+        }
+    ]
+    out, _ = clean_sentences(items, FIELDS, DE_ABBR)
+    assert out == [
+        {"text": "Es geht um 5 Mio. Franken.", "facts": ["f1"]},
+        {"text": "«Neu» ist die Frist.", "facts": ["f2"]},
+        {"text": "Satz drei.", "facts": ["f3"]},
+    ]
+
+
+def test_space_before_french_punctuation_is_kept():
+    nb = " "
+    items = [
+        {
+            "text": f"Le Conseil fédéral propose{nb}[f1]: rejeter la motion. "
+            f"Est-ce la règle [f1]{nb}? Oui, selon le texte{nb}! [f2]",
+            "facts": ["f1", "f2"],
+        }
+    ]
+    out, stats = clean_sentences(items, FIELDS, SETTINGS.abbreviations("fr"))
+    assert out == [
+        {
+            "text": f"Le Conseil fédéral propose{nb}: rejeter la motion. Est-ce la règle{nb}?",
+            "facts": ["f1"],
+        },
+        {"text": f"Oui, selon le texte{nb}!", "facts": ["f2"]},
+    ]
+    assert stats == {"removed": 3, "split": 1}
+    # Ohne Teilen bleibt der Leerraum vor «;» und «?» ebenso
+    out, _ = clean_sentences(
+        [{"text": f"Deux cas [f1]{nb}; un seul est retenu{nb}[f1]?", "facts": ["f1"]}], FIELDS
+    )
+    assert out == [{"text": f"Deux cas{nb}; un seul est retenu{nb}?", "facts": ["f1"]}]
+
+
+def test_non_object_entries_are_invalid_answers(source):  # noqa: F811
+    from pipeline.texts.generate import _check_validator, _validate_facts, _validate_texts
+
+    with pytest.raises(ValueError, match="kein Objekt"):
+        _check_validator(["de.teaser.1"])({"sentences": ["de.teaser.1"]})
+    with pytest.raises(ValueError, match="kein Objekt"):
+        _check_validator(["de.teaser.1"])(
+            {"sentences": [{"id": "de.teaser.1", "verdict": "problem", "findings": ["x"]}]}
+        )
+    with pytest.raises(ValueError, match="kein Objekt"):
+        _validate_facts({"facts": ["f1"]})
+    texts = {kind: ["Satz."] for kind in ("teaser", "summary", "summaryEasy")}
+    with pytest.raises(ValueError, match="kein Objekt"):
+        _validate_texts(texts)
+
+    # Über ai_check: Rückfall greift, Verbrauch beider Versuche zählt
+    _, src = source
+    record = _written(src)
+    checker = SETTINGS.model("qwen-27b")
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        content = json.dumps({"sentences": ["de.teaser.1"]})
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": content}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = ChatClient(checker.endpoint, transport=httpx.MockTransport(handler))
+    with pytest.raises(ModelError, match="kein Objekt") as e:
+        ai_check(src, record, SETTINGS, checker, client)
+    assert len(calls) >= 2 and e.value.usage.calls == len(calls)
+
+
+def test_prompts_name_whole_field_quotes_and_own_quotes():
+    assert "ganze Feld" in SETTINGS.prompts["facts"]
+    assert "Beleg passt nicht" in SETTINGS.prompts["check"]
+    assert "eigenen Fakten" in SETTINGS.prompts["check"]
