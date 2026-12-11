@@ -800,33 +800,27 @@ const it: Messages = {
       NR: (k, since) =>
         k === 1
           ? `delle votazioni contate al Consiglio nazionale da ${since} seguono lo schema più frequente.`
-          : `delle votazioni contate al Consiglio nazionale da ${since} seguono uno dei ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi.`,
+          : `delle votazioni contate al Consiglio nazionale da ${since} seguono uno di questi ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi.`,
       SR: (k, since) =>
         k === 1
           ? `delle votazioni contate al Consiglio degli Stati da ${since} seguono lo schema più frequente.`
-          : `delle votazioni contate al Consiglio degli Stati da ${since} seguono uno dei ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi.`,
+          : `delle votazioni contate al Consiglio degli Stati da ${since} seguono uno di questi ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi.`,
     },
     latestCross: (session) => `delle votazioni contate oltre i campi, ${session}`,
     latestCounted: (session) => `votazioni contate, ${session}`,
     hemi: {
-      aria: (seats) => `Emiciclo con i ${seats} seggi dei gruppi analizzati. Pieni i gruppi della maggioranza mostrata, cerchiati gli altri.`,
+      aria: (council, seats) => `${council}: emiciclo con i ${seats} seggi dei gruppi analizzati. Pieni i gruppi della maggioranza mostrata, cerchiati gli altri.`,
       inMajority: 'Insieme nella maggioranza',
       shareLabel: 'delle votazioni contate',
       pause: 'Pausa',
       play: 'Avvia',
       pick: 'Scegliere uno schema',
-      dot: (n, label) => `Schema ${n}: ${label}`,
-      live: (n, label, share) => `Schema ${n}: ${label}, ${share} delle votazioni contate.`,
-      seatsAsOf: (council, session) => `Seggi nel ${council}, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
+      dot: (council, n, label) => `${council}, schema ${n}: ${label}`,
+      live: (council, n, label, share) => `${council}, schema ${n}: ${label}, ${share} delle votazioni contate.`,
+      seatsAsOf: (council, session) => `${council} · seggi, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     },
-    patternsTitle: {
-      NR: (k) => `Le ${['', '', 'due', 'tre', 'quattro'][k] ?? k} maggioranze più frequenti al Consiglio nazionale`,
-      SR: (k) => `Le ${['', '', 'due', 'tre', 'quattro'][k] ?? k} maggioranze più frequenti al Consiglio degli Stati`,
-    },
-    patternsTitleNeutral: {
-      NR: (k) => `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi della legislatura al Consiglio nazionale`,
-      SR: (k) => `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi della legislatura al Consiglio degli Stati`,
-    },
+    patternsTitle: (k, since) => `Le ${['', '', 'due', 'tre', 'quattro'][k] ?? k} maggioranze più frequenti da ${since}`,
+    patternsTitleNeutral: (k, since) => `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi da ${since}`,
     patternsSub: (share, counted, since, k) =>
       `${nel(share, true)}${share} delle ${counted} votazioni contate da ${since}, uno di questi ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi ha formato la maggioranza.`,
     barsNote: (n, min, last, provisional) =>
@@ -837,26 +831,10 @@ const it: Messages = {
     },
     barsAria: (n) => `Quota per sessione, ${n} sessioni`,
     axis: { winter: (y) => `Inverno ${y}`, spring: (y) => `Primavera ${y}`, summer: (y) => `Estate ${y}`, autumn: (y) => `Autunno ${y}` },
-    get latestTitle() {
-      return homeTexts.latestTitle
-    },
-    crossLine: (share) => `Oltre i campi ${share}`,
     toReport: 'Al bilancio',
-    get seatsTitle() {
-      return homeTexts.seatsTitle
-    },
-    get seatsIntro() {
-      return homeTexts.seatsIntro
-    },
     seatsAsOf: (session) => `Ripartizione dei seggi, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     oneSeats: (group, seats, more, majority) =>
       more ? `${group}: ${seats} seggi, più della metà.` : `${group}: ${seats} seggi, meno della metà. Più della metà sarebbero ${majority}.`,
-    get seatsNote() {
-      return homeTexts.seatsNote
-    },
-    get toGuide() {
-      return homeTexts.toGuide
-    },
     get principlesTitle() {
       return homeTexts.principlesTitle
     },

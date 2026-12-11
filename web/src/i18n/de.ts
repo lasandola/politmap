@@ -840,34 +840,37 @@ const de = {
       return homeTexts.title
     },
     toSession: (title: string) => `${title} ansehen`,
-    // Der eine Satz im Hero, hinter dem Anteil (7.12.2026: wenig Text, die Botschaft kommt aus dem Bild)
+    // Der eine Satz im Hero, hinter dem Anteil (7.12.2026: wenig Text, die Botschaft kommt aus dem Bild).
+    // Seit A54 (11.12.2026) für den Rat im Halbrund, über die dort gezeigten Muster.
     lead: {
       NR: (k: number, since: string) =>
         k === 1
           ? `der gezählten Abstimmungen im Nationalrat seit ${since} folgen dem häufigsten Muster.`
-          : `der gezählten Abstimmungen im Nationalrat seit ${since} folgen einem der ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
+          : `der gezählten Abstimmungen im Nationalrat seit ${since} folgen einem dieser ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
       SR: (k: number, since: string) =>
         k === 1
           ? `der gezählten Abstimmungen im Ständerat seit ${since} folgen dem häufigsten Muster.`
-          : `der gezählten Abstimmungen im Ständerat seit ${since} folgen einem der ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
+          : `der gezählten Abstimmungen im Ständerat seit ${since} folgen einem dieser ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
     },
     // Ohne Muster im Index (ältere Daten): Kernzahl der neusten Session
     latestCross: (session: string) => `der gezählten Abstimmungen lagerübergreifend, ${session}`,
     latestCounted: (session: string) => `gezählte Abstimmungen, ${session}`,
     hemi: {
-      aria: (seats: number) => `Halbrund mit den ${seats} Sitzen der ausgewerteten Fraktionen. Gefüllt die Fraktionen der gezeigten Mehrheit, umrandet die übrigen.`,
+      aria: (council: string, seats: number) =>
+        `${council}: Halbrund mit den ${seats} Sitzen der ausgewerteten Fraktionen. Gefüllt die Fraktionen der gezeigten Mehrheit, umrandet die übrigen.`,
       inMajority: 'Gemeinsam in der Mehrheit',
       shareLabel: 'der gezählten Abstimmungen',
       pause: 'Anhalten',
       play: 'Abspielen',
       pick: 'Muster wählen',
-      dot: (n: number, label: string) => `Muster ${n}: ${label}`,
-      live: (n: number, label: string, share: string) => `Muster ${n}: ${label}, ${share} der gezählten Abstimmungen.`,
-      seatsAsOf: (council: string, session: string) => `Sitze im ${council}, ${session}`,
+      dot: (council: string, n: number, label: string) => `${council}, Muster ${n}: ${label}`,
+      live: (council: string, n: number, label: string, share: string) => `${council}, Muster ${n}: ${label}, ${share} der gezählten Abstimmungen.`,
+      seatsAsOf: (council: string, session: string) => `${council} · Sitze in der ${session}`,
     },
-    patternsTitle: { NR: (k: number) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} häufigsten Mehrheiten im Nationalrat`, SR: (k: number) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} häufigsten Mehrheiten im Ständerat` },
+    // Rat am Schalter darunter (A54, 11.12.2026), darum ohne Rat im Titel
+    patternsTitle: (k: number, since: string) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} häufigsten Mehrheiten seit ${since}`,
     // Kam eine übrige Zusammensetzung gleich oft vor wie das letzte Muster (other.maxCount), nicht «häufigsten»
-    patternsTitleNeutral: { NR: (k: number) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster der Legislatur im Nationalrat`, SR: (k: number) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster der Legislatur im Ständerat` },
+    patternsTitleNeutral: (k: number, since: string) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster seit ${since}`,
     patternsSub: (share: string, counted: number, since: string, k: number) =>
       `Bei ${share} der ${counted} gezählten Abstimmungen seit ${since} bildete eines dieser ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster die Mehrheit.`,
     barsNote: (n: number, min: number, last: string, provisional: boolean) =>
@@ -879,26 +882,10 @@ const de = {
     barsAria: (n: number) => `Anteil pro Session, ${n} Sessionen`,
     // Achse unter den Balken: Jahreszeit und Jahr aus dem Startdatum, sonst nur das Jahr
     axis: { winter: (y: number) => `Winter ${y}`, spring: (y: number) => `Frühjahr ${y}`, summer: (y: number) => `Sommer ${y}`, autumn: (y: number) => `Herbst ${y}` },
-    get latestTitle() {
-      return homeTexts.latestTitle
-    },
-    crossLine: (share: string) => `Lagerübergreifend ${share}`,
     toReport: 'Zur Bilanz',
-    get seatsTitle() {
-      return homeTexts.seatsTitle
-    },
-    get seatsIntro() {
-      return homeTexts.seatsIntro
-    },
     seatsAsOf: (session: string) => `Sitzverteilung in der ${session}`,
     oneSeats: (group: string, seats: number, more: boolean, majority: number): string =>
       more ? `${group}: ${seats} Sitze, mehr als die Hälfte.` : `${group}: ${seats} Sitze, weniger als die Hälfte. Mehr als die Hälfte wären ${majority}.`,
-    get seatsNote() {
-      return homeTexts.seatsNote
-    },
-    get toGuide() {
-      return homeTexts.toGuide
-    },
     get principlesTitle() {
       return homeTexts.principlesTitle
     },

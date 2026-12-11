@@ -187,9 +187,9 @@ button.link { background: none; border: 0; padding: 0; text-decoration: underlin
   font: 500 13px var(--sans); padding: 6px 14px; min-height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--ink);
   white-space: nowrap; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
 }
-.segmented [aria-checked='true'], .segmented [aria-current='page'] { background: var(--ink); color: var(--bg); font-weight: 600; }
+.segmented [aria-checked='true'], .segmented [aria-current='page'], .segmented [aria-pressed='true'] { background: var(--ink); color: var(--bg); font-weight: 600; }
 .segmented [aria-disabled='true'], .segmented button:disabled { color: var(--sec); cursor: not-allowed; opacity: 0.6; }
-.segmented button:not([aria-checked='true']):not(.current):not(:disabled):hover, .segmented a:not([aria-current]):hover { background: var(--surface); }
+.segmented button:not([aria-checked='true']):not([aria-pressed='true']):not(.current):not(:disabled):hover, .segmented a:not([aria-current]):hover { background: var(--surface); }
 .segmented.small button { font-size: 12.5px; min-height: 30px; }
 .segmented span.current { font: 600 13px var(--sans); padding: 6px 14px; min-height: 32px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; }
 .scope .segmented span.current { font-size: 14px; min-height: 34px; padding: 6px 16px; }
@@ -1070,7 +1070,10 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .phemi-swap { animation: phemi-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
 @keyframes phemi-in { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 .phemi-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
-.phemi-dots { display: flex; margin-left: -12px; }
+/* Punkte pro Rat mit dem Namen davor (A54, beide Räte im Hero) */
+.phemi-dots { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+.phemi-dot-group { display: inline-flex; align-items: center; }
+.phemi-dot-council { margin-right: 2px; font: 500 12.5px var(--sans); color: var(--ink); white-space: nowrap; }
 .phemi-dot { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px; transition: width 300ms ease; }
 .phemi-dot > span { position: relative; overflow: hidden; display: block; width: 10px; height: 10px; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--sec); transition: width 300ms ease, background-color 300ms ease; }
 .phemi-dot[aria-pressed='true'] { width: 50px; }
@@ -1097,7 +1100,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 }
 
 /* Inhalt unter dem Hero */
-.home-body { display: flex; flex-direction: column; gap: 96px; padding-top: 96px; }
+.home-body { display: flex; flex-direction: column; gap: 96px; padding-top: 96px; width: 100%; }
 .home .module { gap: 32px; border-top: 0; padding-top: 0; }
 .home .module-head { gap: 12px; max-width: 720px; }
 .home h2 { margin: 0; font: 500 36px/1.15 var(--serif); letter-spacing: -0.012em; text-wrap: pretty; }
@@ -1120,28 +1123,10 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .ptrend-empty { fill: none; stroke: var(--muted-line); stroke-width: 1; stroke-dasharray: 2 2; }
 .ptrend-axis { white-space: nowrap; margin: -8px 0 0; display: flex; justify-content: space-between; gap: 8px; font: 400 12px var(--sans); color: var(--sec); }
 
-/* Die neusten Sessionen: ganze Karte anklickbar */
-.home-latest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
-.home-latest-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; min-width: 0; }
-.home-latest-card:hover { border-color: var(--muted-line); }
-.home-latest-card:has(.home-latest-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-.home-latest-card .kicker { letter-spacing: 0.06em; }
-.home-latest-headline { margin: 0; font: 500 26px/1.3 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
-.home-latest-cross { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font: 400 14px/1.45 var(--sans); color: var(--sec); }
-.home-latest-cross .scale-band { width: 160px; flex: none; --ring: var(--surface); }
-.home-latest-link { margin-top: auto; font: 600 15px var(--sans); color: var(--ink); text-decoration: none; }
-.home-latest-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
-.home-latest-link:hover { color: var(--ink); }
-.home-latest-link:focus-visible { outline: none; }
-
-/* Sitzrechner auf eigener Fläche */
-.home .home-seats { background: var(--panel); border-radius: 18px; padding: 40px; }
-.home-seats .calc-track { background: var(--surface); }
-.home-guide-link { margin: 4px 0 0; font: 600 15px var(--sans); }
-.home-seats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
-.home-council { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.home-council-head { display: flex; flex-direction: column; gap: 2px; }
-.home .home-council h3 { margin: 0; font: 500 22px/1.25 var(--serif); }
+/* Rat der Muster auf der Startseite: wie die übrigen Schalter, Fläche wie die Karten */
+.home .home-council-pick { background: var(--surface); }
+.home .home-council-pick button { font-size: 14px; min-height: 36px; padding: 6px 16px; }
+@media (max-width: 400px) { .home .home-council-pick { border-radius: 20px; } .home .home-council-pick button { padding: 6px 12px; } }
 
 /* Drei Grundsätze */
 .home-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; border-top: 1px solid var(--rule); padding-top: 40px; }
@@ -1440,7 +1425,6 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 }
 
 @media (max-width: 900px) {
-  .home-seats-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .home .home-patterns h2 { font-size: 36px; }
 }
 
@@ -1463,10 +1447,6 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .home-body { gap: 64px; padding-top: 56px; }
   .home h2, .home .home-patterns h2 { font-size: 28px; }
   .home .module-sub { font-size: 15.5px; }
-  .home-latest-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-latest-card { padding: 22px; }
-  .home-latest-headline { font-size: 22px; }
-  .home .home-seats { padding: 24px 20px; margin-inline: calc(-1 * var(--gutter) + 8px); border-radius: 14px; }
   .ptrend-card { padding: 20px; }
 }
 
