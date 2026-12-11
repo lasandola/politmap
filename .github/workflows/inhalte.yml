@@ -48,7 +48,7 @@ jobs:
           # zu (wie smoke.sh): darum mehrere Versuche über rund zehn Minuten.
           curl -fsS --connect-timeout 15 --max-time 60 --retry 12 --retry-delay 45 --retry-all-errors \
             "${SITE_URL%/}/redaktion/api/entwurf/$ENTWURF" -o "$RUNNER_TEMP/entwurf.json"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
