@@ -146,4 +146,4 @@ case "$mode" in
     exit 1
     ;;
 esac
-echo "Hochgeladen ($mode, $protocol) nach $METANET_HOST:${remote:-/}"
+echo "Hochgeladen ($mode, $protocol) nach ${remote:-/}"
