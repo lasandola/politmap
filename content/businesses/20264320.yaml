@@ -1,0 +1,243 @@
+# KI-Texte zu Geschäft 26.4320, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264320
+number: '26.4320'
+title:
+  de: Erziehungsgutschriften der AHV für Einzahlungen in die Säule 3a anerkennen
+  fr: Reconnaître les bonifications pour tâches éducatives de l'AVS pour les versements dans le pilier 3a
+  it: Riconoscere gli accrediti per compiti educativi dell'AVS per i versamenti al pilastro 3a
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass AHV-Erziehungsgutschriften für Einzahlungen in die Säule 3a anerkannt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der BVV3, damit Personen mit AHV-Erziehungsgutschriften im maximalen Umfang in die Säule 3a einzahlen können.
+      facts: [f1]
+    - text: Diese Gutschriften sollen dabei wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will eine Regelung ändern.
+      facts: [f1]
+    - text: Eltern sollen mehr Geld in die Säule 3a einzahlen dürfen.
+      facts: [f1]
+    - text: Laut Begründung gibt die AHV Eltern für die Kinderbetreuung fiktive Einkommen.
+      facts: [f3]
+    - text: Diese Erziehungsgutschriften sollen wie ein normales Lohn-Einkommen zählen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les bonifications pour tâches éducatives de l'AVS permettent de cotiser au pilier 3a.
+      facts: [f1]
+    summary:
+    - text: Une motion demande de modifier l'OPP 3 pour que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal du pilier 3a.
+      facts: [f1]
+    - text: Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l'AVS.
+      facts: [f2]
+    - text: Le Conseil fédéral oppose que le pilier 3a nécessite une activité lucrative et que la mesure entraînerait des pertes fiscales considérables.
+      facts: [f4, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Selon le développement, l'AVS donne un revenu fictif aux parents avec des enfants de moins de 16 ans.
+      facts: [f3]
+    - text: Une motion veut que ce revenu permette de verser de l'argent dans le pilier 3a.
+      facts: [f1]
+    - text: Le pilier 3a est une prévoyance individuelle pour la retraite.
+      facts: [f1]
+    - text: Le Conseil fédéral refuse cette idée.
+      facts: [f7]
+    - text: Selon lui, le pilier 3a demande un travail rémunéré.
+      facts: [f4]
+    - text: Il craint aussi des pertes d'impôts pour l'État.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di permettere a chi riceve accrediti AVS per compiti educativi di versare contributi al pilastro 3a.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede di modificare l'OPP 3 per consentire a chi riceve accrediti AVS per compiti educativi di versare contributi al pilastro 3a fino all'importo massimo.
+      facts: [f1]
+    - text: Secondo la motivazione, tali accrediti dovrebbero essere trattati come un normale reddito soggetto all'AVS.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché il pilastro 3a presuppone un'attività lucrativa.
+      facts: [f4, f7]
+    - text: Secondo il Consiglio federale, la misura richiederebbe una nuova base legale e causerebbe notevoli perdite fiscali.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole aiutare i genitori che accudiscono i figli.
+      facts: [f1]
+    - text: Secondo la motivazione, l'AVS riconosce a questi genitori un reddito fittizio.
+      facts: [f3]
+    - text: La mozione chiede di usare questo reddito per versare soldi nel pilastro 3a.
+      facts: [f1, f2]
+    - text: Il pilastro 3a è una previdenza individuale per la vecchiaia.
+      facts: [f1]
+    - text: Il Consiglio federale propone di rifiutare la richiesta.
+      facts: [f7]
+    - text: Per versare nel pilastro 3a serve un lavoro vero.
+      facts: [f4]
+    - text: Inoltre, lo Stato perderebbe troppe entrate dalle tasse.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der BVV3, damit Personen mit AHV-Erziehungsgutschriften maximal in die Säule 3a einzahlen können.
+  quote: Der Bundesrat wird beauftragt, Artikel 7, Absatz 1 der Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV3) so zu ändern, dass Personen mit Erziehungsgutschriften in der AHV auch freiwillig und im maximalen Umfang in die gebundene Selbstvorsorge der Säule 3a einzahlen können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Erziehungsgutschriften sollen dabei wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
+  quote: Die Erziehungsgutschriften sind wie ein reguläres AHV-pflichtiges Einkommen von Arbeitnehmerinnen, Arbeitnehmern und Selbständigerwerbenden zu behandeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die AHV für jedes Jahr mit Kindern unter 16 Jahren ein fiktives Einkommen anrechnet.
+  quote: Die AHV rechnet für jedes Jahr, in dem Kinder unter 16 Jahren sind, ein fiktives Einkommen an, das bei der Rentenberechnung berücksichtigt wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat setzen die zweite Säule und die Säule 3a eine Erwerbstätigkeit voraus.
+  quote: Im Gegensatz zur Volksversicherung der Alters- und Hinterlassenenversicherung (AHV) setzen die zweite Säule und die Säule 3a eine Erwerbstätigkeit voraus.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Änderung eine neue bundesgesetzliche Grundlage erfordern würde, deren Verfassungsmässigkeit geprüft werden müsste.
+  quote: Die vorgeschlagene Änderung der BVV 3 würde somit eine neue bundesgesetzliche Grundlage erfordern, deren Verfassungsmässigkeit noch eingehend geprüft werden müsste.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Massnahme zu erheblichen Steuerausfällen bei Bund, Kantonen und Gemeinden führen.
+  quote: Sie würde zudem zu erheblichen Steuerausfällen bei Bund, Kantonen und Gemeinden führen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  - check: sentence_too_long
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, höchstens 15
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f7''], fr: [''f1'', ''f2'', ''f4'', ''f6'', ''f7'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f7''], it: [''f1'', ''f2'', ''f4'', ''f5'', ''f6'', ''f7'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''3''], fr: [''16'', ''3'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f7''], fr: [''f1'', ''f3'', ''f4'', ''f6'', ''f7'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f7''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f6'', ''f7'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '4'
+    textsHash: a386f2b4dc9e
+    sentences: 32
+    findings: []
+    usage:
+      inputTokens: 8298
+      outputTokens: 742
+      seconds: 8.5
+      calls: 2
+      chf: 0.002216
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:381ec208199ebe85
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264320
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 11858
+    outputTokens: 2656
+    seconds: 49.8
+    calls: 5
+    chf: 0.003434
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: too_long
+      level: fail
+      lang: it
+      text: summary
+      detail: 635 Zeichen, höchstens 600
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 6

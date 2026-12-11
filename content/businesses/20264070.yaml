@@ -1,0 +1,223 @@
+# KI-Texte zu Geschäft 26.4070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264070
+number: '26.4070'
+title:
+  de: Moratorium jetzt. Keine plafonderhöhenden Mehrausgaben im Personalbereich 2028-2031
+  fr: Un moratoire, tout de suite. Pas de dépenses supplémentaires en matière de personnel nécessitant un relèvement du plafond des dépenses concerné pour la période 2028-2031
+  it: Moratoria subito. Nessuna uscita supplementare che aumenti il limite di spesa nel settore del personale nel periodo 2028–2031
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat im Personalbereich von 2028 bis 2031 keine plafonderhöhenden Mehrausgaben beantragt.
+      facts: [f1]
+    summary:
+    - text: Die Finanzkommission Ständerat verlangt, dass der Bundesrat im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahr beantragt.
+      facts: [f1]
+    - text: Ausnahmen seien nur bei ausserordentlichen, exogenen Gründen zulässig.
+      facts: [f2]
+    - text: Laut Begründung war das Wachstum im Personalbereich der letzten Jahre übermässig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot für höhere Personalkosten von 2028 bis 2031.
+      facts: [f1]
+    - text: Höhere Kosten wären nur bei besonderen äusseren Gründen erlaubt.
+      facts: [f2]
+    - text: Gemäss Begründung war das Personalwachstum der letzten Jahre zu hoch.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un moratoire sur les dépenses de personnel pour la période 2028-2031.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral ne sollicite pas de relèvement du plafond des dépenses de personnel pour le budget 2028 et le plan financier 2029-2031, sauf motifs exceptionnels exogènes.
+      facts: [f1, f2]
+    - text: Selon le développement, la croissance du personnel a été excessive ces dernières années.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car un tel moratoire limiterait sa marge de manœuvre et rendrait difficile la compensation du renchérissement sans supprimer des postes.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Une motion veut limiter les dépenses pour le personnel de l'État.
+      facts: [f1]
+    - text: Le Conseil fédéral ne devrait pas demander plus d'argent pour le personnel dès 2028.
+      facts: [f1]
+    - text: Des exceptions sont possibles pour des raisons extérieures exceptionnelles.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de refuser cette demande.
+      facts: [f6]
+    - text: Selon lui, cela limiterait sa liberté d'action.
+      facts: [f4]
+    - text: L'augmentation du coût de la vie exigerait alors de supprimer des postes.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di non aumentare il limite di spesa per il personale tra il 2028 e il 2031.
+      facts: [f1]
+    summary:
+    - text: Una mozione della Commissione delle finanze del Consiglio degli Stati chiede che il Consiglio federale non proponga uscite supplementari che aumentino il limite di spesa nel settore del personale per il periodo 2028–2031.
+      facts: [f1]
+    - text: Eccezioni sarebbero ammesse solo per motivi esogeni straordinari.
+      facts: [f2]
+    - text: Secondo la motivazione, la crescita del personale degli ultimi anni è stata eccessiva.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una commissione chiede di bloccare l'aumento delle spese per il personale.
+      facts: [f1]
+    - text: Questo blocco riguarda il periodo dal 2028 al 2031.
+      facts: [f1]
+    - text: Eccezioni sono possibili solo per motivi esterni straordinari.
+      facts: [f2]
+    - text: Secondo la commissione, il numero di dipendenti è cresciuto troppo.
+      facts: [f3]
+    - text: Il Consiglio federale vuole che la proposta sia respinta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahr beantragen.
+  quote: Der Bundesrat wird beauftragt, im Entwurf zum Voranschlag 2028 bzw. im Finanzplan 2029-2031 (und in den zugehörigen Voranschlagsentwürfen) dem Parlament keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget zu beantragen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ausnahmen von dieser Vorgabe sind nur bei ausserordentlichen, exogenen Gründen zulässig.
+  quote: Ausnahmen sind nur bei Vorliegen ausserordentlicher, exogener Gründe möglich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Wachstum im Personalbereich der letzten Jahre übermässig war und gebremst werden muss.
+  quote: Das Wachstum im Personalbereich in den letzten Jahren war übermässig und muss zwingend wirksam gebremst und zurückgebunden werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Moratorium den Handlungsspielraum des Bundesrates und der eidgenössischen Räte bei der Aufgabenerfüllung einschränken.
+  quote: Eine zusätzliche Vorgabe wie das vorgeschlagene Moratorium würde dieses System verkomplizieren und den Handlungsspielraum der eidgenössischen Räte und des Bundesrates bei der Aufgabenerfüllung einschränken.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein Teuerungsausgleich für das Personal unter dem Moratorium kaum ohne Stellenabbau realisierbar wäre.
+  quote: So könnte zum Beispiel nur dann ein Teuerungsausgleich von 1,0 Prozent gewährt werden, wenn im Gleichschritt rund 350 Stellen abgebaut würden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: too_long
+    level: fail
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, höchstens 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f6''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''2028'', ''2029'', ''2031''], it: [''2028'', ''2031'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''2028'', ''2031''], fr: [''2028'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f6''], fr: [''f1'', ''f2'', ''f4'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '4'
+    textsHash: 767b0119f9a8
+    sentences: 29
+    findings: []
+    usage:
+      inputTokens: 4991
+      outputTokens: 666
+      seconds: 7.6
+      calls: 1
+      chf: 0.001498
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:802c1e9919b36565
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264070
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 11593
+    outputTokens: 1770
+    seconds: 36.1
+    calls: 5
+    chf: 0.003027
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: too_long
+      level: fail
+      lang: de
+      text: teaser
+      detail: 125 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: sentence_too_long
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: 16 Wörter, höchstens 15
+    - check: sentence_too_long
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: 16 Wörter, höchstens 15
+    changedSentences: 4

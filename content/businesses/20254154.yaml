@@ -1,0 +1,236 @@
+# KI-Texte zu Geschäft 25.4154, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254154
+number: '25.4154'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl Personal-Vollzeitäquivalente einführt.
+      facts: [f1]
+    - text: Laut Begründung soll dies dazu führen, dass Prioritäten gesetzt und ineffiziente Strukturen abgebaut werden, da der Personalaufwand 2025 auf über 6,5 Milliarden CHF geschätzt wird.
+      facts: [f2, f3]
+    - text: Der Bundesrat argumentiert, dass eine solche Plafonierung die Aufgabenerfüllung der Verwaltung beeinträchtigen könnte, und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Grenze für die Anzahl der Bundesangestellten.
+      facts: [f1]
+    - text: Laut Begründung werden die Personalkosten für 2025 auf über 6,5 Milliarden CHF geschätzt.
+      facts: [f2]
+    - text: Laut Begründung sollen so Prioritäten gesetzt und ineffiziente Strukturen abgebaut werden.
+      facts: [f3]
+    - text: Der Bundesrat glaubt, dass eine solche Grenze die Arbeit der Verwaltung behindern könnte.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un plafond fixe pour le nombre d'équivalents plein temps à la Confédération.
+      facts: [f1]
+    summary:
+    - text: Selon la motivation, les dépenses de personnel sont estimées à plus de 6,5 milliards de francs en 2025.
+      facts: [f2]
+    - text: Selon le développement, le plafond viserait à établir des priorités et à supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral estime que des instruments rigides pourraient nuire à l'exécution des tâches ou aux décisions politiques.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés à la Confédération.
+      facts: [f1]
+    - text: Selon le texte, le personnel coûte plus de 6,5 milliards de francs en 2025.
+      facts: [f2]
+    - text: Selon le texte, ce plafond doit aider à supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral pense que cela pourrait gêner le travail de l'administration.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral demande de refuser cette motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di introdurre un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    - text: Secondo la motivazione, ciò servirebbe a definire le priorità e a smantellare le strutture inefficienti, dato che le spese per il personale sono stimate a oltre 6,5 miliardi di franchi nel 2025.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché strumenti rigidi potrebbero ostacolare l'adempimento dei compiti e l'attuazione di decisioni politiche.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di dipendenti per l'Amministrazione federale.
+      facts: [f1]
+    - text: I dipendenti sono contati in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    - text: Secondo la motivazione, le spese per il personale supereranno i 6,5 miliardi di franchi nel 2025.
+      facts: [f2]
+    - text: Secondo la motivazione, il limite servirebbe a eliminare strutture inefficienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la richiesta.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, un limite rigido potrebbe bloccare il lavoro dell'amministrazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführen.
+  quote: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Personalaufwand des Bundes im Jahr 2025 auf über 6,5 Milliarden CHF geschätzt wird.
+  quote: Der Personalaufwand des Bundes stellt mit über 6,5 Milliarden CHF im Jahr 2025 (laut Schätzung) den grössten Posten im Eigenaufwand dar.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Obergrenze dazu führen, dass Prioritäten gesetzt und ineffiziente Strukturen abgebaut werden.
+  quote: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Verwaltung beeinträchtigen könnte.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten starre Instrumente wie eine Personalobergrenze die Aufgabenerfüllung oder politische Entscheide behindern.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, höchstens 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f6''], fr: [''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '4'
+    textsHash: 8c586eb37379
+    sentences: 29
+    findings: []
+    usage:
+      inputTokens: 4693
+      outputTokens: 667
+      seconds: 10.3
+      calls: 1
+      chf: 0.001439
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cab01220b57f7ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254154
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 10471
+    outputTokens: 2091
+    seconds: 41.8
+    calls: 5
+    chf: 0.002931
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: too_long
+      level: fail
+      lang: fr
+      text: teaser
+      detail: 124 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: sentence_too_long
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: 17 Wörter, höchstens 15
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 6

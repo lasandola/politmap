@@ -1,0 +1,250 @@
+# KI-Texte zu Geschäft 26.3523, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263523
+number: '26.3523'
+title:
+  de: Mitfinanzierung von Sicherheitssystemen für den Schwerverkehr
+  fr: Cofinancement de l'installation de systèmes de sûreté pour les poids lourds
+  it: Cofinanziamento dell'installazione di dispositivi di sicurezza per i veicoli pesanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bund die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanziert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+      facts: [f1]
+    - text: Laut Begründung soll ein Teil der Einnahmen aus der Schwerverkehrsabgabe dafür verwendet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Der Bund soll die Nachrüstung von Lastwagen mit Sicherheitssystemen mitbezahlen.
+      facts: [f1]
+    - text: Er soll 50 Prozent der Kosten übernehmen.
+      facts: [f1]
+    - text: Laut Begründung soll das Geld aus der Schwerverkehrsabgabe kommen.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que la Confédération cofinance à 50% l'installation de systèmes de sûreté sur les poids lourds.
+      facts: [f1]
+    summary:
+    - text: Une motion demande de modifier la loi relative à une redevance sur le trafic des poids lourds liée aux prestations pour cofinancer à 50% l'installation de systèmes de sûreté sur les camions déjà en circulation.
+      facts: [f1]
+    - text: Selon le développement, une partie des recettes de cette redevance serait utilisée pour ce financement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f3]
+    - text: Selon lui, les systèmes installés a posteriori sont moins fiables que ceux intégrés en usine et le coût total pour la flotte immatriculée s'élèverait à environ 300 millions de francs.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut aider à payer des systèmes de sécurité pour les camions.
+      facts: [f1]
+    - text: La Confédération paierait 50% du prix pour les camions déjà utilisés.
+      facts: [f1]
+    - text: Selon le texte, l'argent viendrait d'une taxe sur les poids lourds.
+      facts: [f2]
+    - text: Le Conseil fédéral refuse cette demande.
+      facts: [f3]
+    - text: Il estime que ces systèmes ajoutés plus tard sont moins fiables.
+      facts: [f4]
+    - text: Le coût total serait d'environ 300 millions de francs.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Bund cofinanzi i sistemi di sicurezza per veicoli pesanti già in circolazione.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede di modificare la legge sul traffico pesante (LTTP) per finanziare fino al 50 per cento l'installazione di dispositivi di sicurezza su veicoli pesanti già in circolazione.
+      facts: [f1]
+    - text: Secondo la motivazione, per questo scopo potrebbe essere utilizzata una piccola parte delle entrate della LTTP.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, i sistemi installati a posteriori non sono affidabili come quelli integrati in fabbrica e i costi per l'aggiornamento della flotta ammonterebbero a circa 300 milioni di franchi.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede un aiuto finanziario per i camion già in uso.
+      facts: [f1]
+    - text: Lo Stato dovrebbe pagare il 50 per cento di nuovi sistemi di sicurezza.
+      facts: [f1]
+    - text: Secondo la motivazione, i soldi verrebbero dalla tassa sul traffico pesante.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere questa richiesta.
+      facts: [f3]
+    - text: Secondo il governo, questi sistemi aggiunti dopo non sono abbastanza sicuri.
+      facts: [f4]
+    - text: Il costo totale per tutti i veicoli sarebbe di circa 300 milioni di franchi.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+  quote: Der Bundesrat wird beauftragt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass der Bund die Nachrüstung von Lastwagen, die bereits in Verkehr sind, mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, einen Teil der Einnahmen aus der Schwerverkehrsabgabe für diese Mitfinanzierung zu verwenden.
+  quote: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat bringen nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht die gleiche Zuverlässigkeit wie werkseitig integrierte Systeme.
+  quote: Hinzu kommt, dass nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit aufweisen, wie werkseitig in neue Lastwagen integrierte und kalibrierte Systeme.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die Gesamtkosten für die Nachrüstung der immatrikulierten Fahrzeugflotte auf etwa 300 Millionen Franken.
+  quote: Entsprechend der Stellungnahme zur Motion 25.4767 Storni schätzt der Bundesrat die Kosten für die Nachrüstung der bereits immatrikulierten Fahrzeugflotte auf rund 300 Millionen Franken.
+checks:
+  status: fail
+  rules:
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: teaser
+    detail: 'de: [''50'', ''50 percent''], it: []'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''50'', ''50 percent''], fr: [''300'', ''300 million'', ''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''50'', ''50 percent''], it: [''300'', ''300 million'', ''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''50'', ''50 percent''], fr: [''300'', ''300 million'', ''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''50'', ''50 percent''], it: [''300'', ''300 million'', ''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '4'
+    textsHash: dea4a8a11bed
+    sentences: 31
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: Der Satz sagt «zu 50 Prozent mitfinanzieren», die Begründung spricht aber nur von einer «Mitfinanzierung» ohne Prozentangabe.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: Das Wort «sûreté» wird falsch verwendet. Die korrekte Übersetzung ist «sicherheitssysteme» (Sicherheitssysteme).
+    usage:
+      inputTokens: 10668
+      outputTokens: 809
+      seconds: 8.6
+      calls: 2
+      chf: 0.00274
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 29
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d7a5f34cfef459ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263523
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 11954
+    outputTokens: 2111
+    seconds: 37.8
+    calls: 5
+    chf: 0.003235
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: too_long
+      level: fail
+      lang: it
+      text: teaser
+      detail: 124 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
