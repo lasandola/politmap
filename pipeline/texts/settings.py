@@ -239,9 +239,10 @@ class TextSettings:
 
     @property
     def correction_rounds(self) -> int:
-        """Korrekturaufträge pro Geschäft (correction), 0 = keine Korrektur."""
+        """Korrekturaufträge pro Geschäft (correction), 0 = keine Korrektur. Höchstens 1:
+        Eine zweite Korrektur ist nicht vorgesehen (Entscheid 11.12.2026, docs/texte.md)."""
         c = self.raw.get("correction") or {}
-        return int(c.get("max_rounds") or 0) if c.get("enabled") else 0
+        return min(int(c.get("max_rounds") or 0), 1) if c.get("enabled") else 0
 
     @property
     def check_follow_up_rounds(self) -> int:

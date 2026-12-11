@@ -418,8 +418,14 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         f"- Texte: {_counts(result.generated, GENERATED_LABELS)}",
         f"- KI-Prüfung: {_counts(result.checked, CHECKED_LABELS)}"
         + (f", davon mit Nachfrage für fehlende Urteile {follow_ups}" if follow_ups else ""),
-        f"- Korrekturrunde (Regelbefunde fail): {corrected} Geschäfte korrigiert, danach "
-        f"ohne Regelbefund fail {fixed}",
+        *(
+            [
+                f"- Korrekturrunde (Regelbefunde fail): {corrected} Geschäfte korrigiert, danach "
+                f"ohne Regelbefund fail {fixed}"
+            ]
+            if settings.correction_rounds
+            else []
+        ),
         "- Status der Texte in der Auswahl: "
         + (
             ", ".join(f"{k} {status[k]}" for k in ("ok", "warn", "fail", "kein Text") if status[k])
