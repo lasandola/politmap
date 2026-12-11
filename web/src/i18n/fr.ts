@@ -334,6 +334,17 @@ const fr: Messages = {
     columns: 'Colonnes du motif de majorité\u202f:',
     allLink: (n) => `Les ${n} votes sous forme de liste`,
     open: 'Le vote en détail',
+    runCount: (n) => `${n} votes`,
+    runRest: (kinds) => ` successifs sur cet objet\u202f: ${kinds}`,
+    runKind: {
+      cross: (n) => `${n} au-delà des camps`,
+      one: (n) => `${n} d’un seul camp`,
+      undetermined: (n) => `${n} ${n === 1 ? 'non attribuable' : 'non attribuables'}`,
+      filtered: (n) => `${n} ${n === 1 ? 'non compté' : 'non comptés'}`,
+    },
+    runUntil: (time) => `jusqu’à ${time}`,
+    runShow: (n) => `Afficher les ${n}`,
+    runHide: 'Replier',
   },
   detail: {
     back: 'Tous les votes',
@@ -386,7 +397,9 @@ const fr: Messages = {
     qualified: (required) => `Majorité qualifiée\u202f: adopté seulement avec au moins ${required} voix oui, soit la majorité des membres.`,
     meaningYes: 'Oui signifie',
     meaningNo: 'Non signifie',
-    context: 'Comprendre le contenu',
+    context: 'Informations sur l’objet',
+    businessTitle: 'L’objet',
+    usualSection: 'Qui avec qui, et est-ce habituel\u202f?',
     usual: {
       title: 'À quelle fréquence cette majorité\u202f?',
       pattern: (k) => `Cette majorité est l’un des ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas de la législature.`,
@@ -422,6 +435,8 @@ const fr: Messages = {
     chipUnreviewed: 'IA, non vérifié',
     chipLabelReviewed: 'Résumé par IA, vérifié par des personnes',
     more: 'En savoir plus sur l’objet',
+    fullText: 'Texte complet',
+    less: 'Moins',
     title: 'De quoi s’agit-il',
     versions: 'Version',
     summary: 'Résumé',
@@ -723,8 +738,9 @@ const fr: Messages = {
       no: 'non',
       out: 'absent ou abstention',
       schema: 'Schéma, pas un vrai vote',
-      figure: (total) =>
-        `Schéma de deux votes au Conseil national, pas de vrais votes\u202f: deux rangées de ${total} points chacune, un par siège. En haut, beaucoup votent\u202f: plus de oui que de non, adopté. En bas, certains sont absents ou s’abstiennent\u202f: moins de oui que la moitié des sièges, mais plus de oui que de non, adopté aussi.`,
+      inCouncil: { NR: 'au Conseil national', SR: 'au Conseil des États' },
+      figure: (total, inCouncil) =>
+        `Schéma de deux votes ${inCouncil}, pas de vrais votes\u202f: deux rangées de ${total} points chacune, un par siège. En haut, beaucoup votent\u202f: plus de oui que de non, adopté. En bas, certains sont absents ou s’abstiennent\u202f: moins de oui que la moitié des sièges, mais plus de oui que de non, adopté aussi.`,
     },
     raete: {
       byPopulation: 'sièges selon la population',

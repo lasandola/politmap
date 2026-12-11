@@ -334,6 +334,17 @@ const it: Messages = {
     columns: 'Colonne dello schema della maggioranza:',
     allLink: (n) => `Tutte le ${n} votazioni come elenco`,
     open: 'La votazione in dettaglio',
+    runCount: (n) => `${n} votazioni`,
+    runRest: (kinds) => ` consecutive su questo oggetto: ${kinds}`,
+    runKind: {
+      cross: (n) => `${n} ${n === 1 ? 'trasversale' : 'trasversali'}`,
+      one: (n) => `${n} di un solo schieramento`,
+      undetermined: (n) => `${n} ${n === 1 ? 'non attribuibile' : 'non attribuibili'}`,
+      filtered: (n) => `${n} ${n === 1 ? 'non contata' : 'non contate'}`,
+    },
+    runUntil: (time) => `fino alle ${time}`,
+    runShow: (n) => `Mostra tutte le ${n}`,
+    runHide: 'Chiudi',
   },
   detail: {
     back: 'Tutte le votazioni',
@@ -386,7 +397,9 @@ const it: Messages = {
     qualified: (required) => `Maggioranza qualificata: accolto solo con almeno ${required} voti sì, la maggioranza dei membri.`,
     meaningYes: 'Sì significa',
     meaningNo: 'No significa',
-    context: 'Capire il contenuto',
+    context: 'Informazioni sull’oggetto',
+    businessTitle: 'L’oggetto',
+    usualSection: 'Chi con chi, ed è consueto?',
     usual: {
       title: 'Quanto spesso c’è stata questa maggioranza?',
       pattern: (k) => `Questa maggioranza è uno dei ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi della legislatura.`,
@@ -421,6 +434,8 @@ const it: Messages = {
     chipUnreviewed: 'IA, non verificato',
     chipLabelReviewed: 'Riassunto con IA, verificato da persone',
     more: 'Di più sull’oggetto',
+    fullText: 'Testo completo',
+    less: 'Meno',
     title: 'Di che cosa si tratta',
     versions: 'Versione',
     summary: 'Riassunto',
@@ -722,8 +737,9 @@ const it: Messages = {
       no: 'no',
       out: 'assente o astenuto',
       schema: 'Schema, non una votazione reale',
-      figure: (total) =>
-        `Schema di due votazioni nel Consiglio nazionale, non votazioni reali: due righe di ${total} punti ciascuna, uno per seggio. In alto molti votano: più sì che no, approvato. In basso alcuni sono assenti o si astengono: meno sì della metà dei seggi, ma più sì che no, approvato anch’esso.`,
+      inCouncil: { NR: 'nel Consiglio nazionale', SR: 'nel Consiglio degli Stati' },
+      figure: (total, inCouncil) =>
+        `Schema di due votazioni ${inCouncil}, non votazioni reali: due righe di ${total} punti ciascuna, uno per seggio. In alto molti votano: più sì che no, approvato. In basso alcuni sono assenti o si astengono: meno sì della metà dei seggi, ma più sì che no, approvato anch’esso.`,
     },
     raete: {
       byPopulation: 'seggi in base alla popolazione',

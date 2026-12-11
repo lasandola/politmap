@@ -179,9 +179,9 @@ function Captions({ cols, children }: { cols: number[]; children: ReactNode[] })
   )
 }
 
-// --- Mehr Ja als Nein: genügt das? Schema zweier Abstimmungen im Nationalrat ---------------------
+// --- Mehr Ja als Nein: genügt das? Schema zweier Abstimmungen im Rat der Seite --------------------
 
-export function MajorityFigure({ total }: { total: number }) {
+export function MajorityFigure({ total, council }: { total: number; council: 'NR' | 'SR' }) {
   const { m } = useI18n()
   const schema = useMemo(() => majoritySchema(total), [total])
   if (!schema) return null
@@ -191,7 +191,7 @@ export function MajorityFigure({ total }: { total: number }) {
   const halfAt = `${(((schema.half + 3) / (schema.W + 6)) * 100).toFixed(2)}%`
   return (
     <>
-      <div className="nug-art nug-majority" role="img" aria-label={t.figure(total)}>
+      <div className="nug-art nug-majority" role="img" aria-label={t.figure(total, t.inCouncil[council])}>
         {schema.rowsOf.map((row, n) => {
           const t0 = n ? 1.2 : 0.1
           return (

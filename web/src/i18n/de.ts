@@ -341,6 +341,18 @@ const de = {
     columns: 'Spalten im Mehrheitsmuster:',
     allLink: (n: number) => `Alle ${n} Abstimmungen als Liste`,
     open: 'Abstimmung im Detail',
+    // Gruppe aufeinanderfolgender Abstimmungen zum selben Geschäft, zugeklappt (A58)
+    runCount: (n: number) => `${n} Abstimmungen`,
+    runRest: (kinds: string) => ` nacheinander zu diesem Geschäft: ${kinds}`,
+    runKind: {
+      cross: (n: number) => `${n} lagerübergreifend`,
+      one: (n: number) => `${n} ein Lager`,
+      undetermined: (n: number) => `${n} nicht zuzuordnen`,
+      filtered: (n: number) => `${n} nicht gezählt`,
+    },
+    runUntil: (time: string) => `bis ${time}`,
+    runShow: (n: number) => `Alle ${n} zeigen`,
+    runHide: 'Zuklappen',
   },
   detail: {
     back: 'Alle Abstimmungen',
@@ -402,7 +414,10 @@ const de = {
     qualified: (required: number) => `Qualifiziertes Mehr: angenommen nur mit mindestens ${required} Ja-Stimmen, der Mehrheit aller Mitglieder.`,
     meaningYes: 'Ja bedeutet',
     meaningNo: 'Nein bedeutet',
-    context: 'Inhalt verstehen',
+    context: 'Angaben zum Geschäft',
+    // Abschnitte unter dem Kopf (A57)
+    businessTitle: 'Das Geschäft',
+    usualSection: 'Wer mit wem, und ist das gewöhnlich?',
     usual: {
       title: 'Wie oft gab es diese Mehrheit?',
       pattern: (k: number) => `Diese Mehrheit ist eines der ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster der Legislatur.`,
@@ -439,6 +454,8 @@ const de = {
     chipUnreviewed: 'KI, ungeprüft',
     chipLabelReviewed: 'Mit KI zusammengefasst, von Menschen geprüft',
     more: 'Mehr zum Geschäft',
+    fullText: 'Ganzer Text',
+    less: 'Weniger',
     title: 'Worum es geht',
     versions: 'Fassung',
     summary: 'Zusammenfassung',
@@ -764,8 +781,9 @@ const de = {
       no: 'Nein',
       out: 'fehlt oder enthält sich',
       schema: 'Schema, keine echte Abstimmung',
-      figure: (total: number) =>
-        `Schema zweier Abstimmungen im Nationalrat, keine echten Abstimmungen: zwei Reihen mit je ${total} Punkten, einer pro Sitz. Oben stimmen viele mit: mehr Ja als Nein, angenommen. Unten fehlen einige oder enthalten sich: weniger Ja als die Hälfte der Sitze, aber mehr Ja als Nein, ebenfalls angenommen.`,
+      inCouncil: { NR: 'im Nationalrat', SR: 'im Ständerat' },
+      figure: (total: number, inCouncil: string) =>
+        `Schema zweier Abstimmungen ${inCouncil}, keine echten Abstimmungen: zwei Reihen mit je ${total} Punkten, einer pro Sitz. Oben stimmen viele mit: mehr Ja als Nein, angenommen. Unten fehlen einige oder enthalten sich: weniger Ja als die Hälfte der Sitze, aber mehr Ja als Nein, ebenfalls angenommen.`,
     },
     raete: {
       byPopulation: 'Sitze nach Bevölkerung',

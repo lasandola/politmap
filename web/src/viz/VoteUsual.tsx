@@ -11,7 +11,7 @@ interface Props {
   leg: Legislature | undefined // aus index-<rat>.json, Muster der Legislatur
 }
 
-// Kasten «Ist das gewöhnlich?» auf der Abstimmungsseite (Vision PR 4): Gehört die Mehrheit zu
+// Kasten «Ist das gewöhnlich?» auf der Abstimmungsseite (Vision PR 4, Ort seit A57 im Abschnitt «Wer mit wem»): Gehört die Mehrheit zu
 // einem der Muster der Legislatur, wie oft bildete dieses Muster die Mehrheit in der Legislatur
 // (Index), in dieser Session (Export) und zu diesem Geschäft (Abstimmungen der Session mit
 // demselben Musterindex). Daneben das Band der früheren abgeschlossenen Sessionen. Unter der
@@ -61,10 +61,8 @@ export function VoteUsual({ report, vote, leg }: Props) {
     )
   }
   return (
-    <section className="vote-usual" aria-labelledby="usual-h">
-      <h2 id="usual-h" className="kicker">
-        {m.detail.usual.title}
-      </h2>
+    // Überschrift steht seit A57 am Abschnitt «Wer mit wem, und ist das gewöhnlich?» der Seite
+    <section className="vote-usual" aria-label={m.detail.usual.title}>
       {body}
     </section>
   )

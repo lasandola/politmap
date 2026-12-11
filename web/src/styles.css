@@ -755,7 +755,6 @@ button.mrow:hover { background: var(--surface); }
 .ai-chip { display: inline-block; font: 700 10px/1 var(--sans); letter-spacing: 0.04em; color: var(--sec); border: 1px solid var(--muted-line); border-radius: 4px; padding: 2px 4px; margin-right: 6px; vertical-align: 2px; }
 /* KI-Texte stehen immer in einer eigenen hellen Karte, klar getrennt von den amtlichen Daten (7.12.2026) */
 .ai-teaser { margin: 10px 0 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; font: 400 14px/1.5 var(--sans); color: var(--ink); max-width: 760px; }
-.vote-top .ai-teaser { margin-top: 0; font-size: 15px; }
 .ai-more { white-space: nowrap; }
 .vote-meaning { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 0; font: 400 14px/1.5 var(--sans); max-width: 760px; }
 .vote-meaning div { display: contents; }
@@ -1860,7 +1859,6 @@ main.page.vote-page { gap: 40px; padding-block: 28px 96px; }
 .vote-meaning-box { display: flex; flex-direction: column; gap: 4px; }
 .vote-meaning-box .hint { margin: 0; font: 400 12.5px/1.4 var(--sans); color: var(--sec); }
 .vote-usual { display: flex; flex-direction: column; gap: 12px; background: var(--panel); border-radius: 14px; padding: 22px 24px; }
-.vote-usual h2.kicker { margin: 0; }
 .vote-usual p { margin: 0; font: 400 16px/1.55 var(--sans); max-width: 640px; }
 .usual-band { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font: 400 14px/1.4 var(--sans); color: var(--sec); }
 .usual-band .scale-band { width: 200px; flex: none; --ring: var(--panel); }
@@ -2243,3 +2241,43 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
 .biz-stations li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .biz-station-name { flex: 1 1 260px; min-width: 0; font-weight: 500; }
 .biz-station-count { color: var(--sec); }
+
+/* Abstimmung, Abschnitte unter dem Kopf (A57, Tafeln StandAbstimmung): «Das Geschäft» und «Wer mit
+   wem, und ist das gewöhnlich?». Lila nur in den Häppchen. */
+.vote-sec { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; margin: 0 0 40px; }
+.vote-sec > * { max-width: 760px; }
+.vote-sec > h2 { margin: 0; font: 500 26px/1.2 var(--serif); letter-spacing: -0.01em; }
+.vote-sec > .vote-usual, .vote-sec > .ai-card, .vote-sec > .why, .vote-sec > .nug { width: 100%; }
+.vote-sec .topic-pills { margin: 0; }
+.ai-card { margin: 0; gap: 12px; }
+.ai-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ai-teaser-text { margin: 0; font: 400 16px/1.55 var(--sans); }
+.ai-card .ai-toggle { align-self: flex-start; }
+.ai-toggle svg, .run-toggle svg { transition: transform 200ms ease; }
+.ai-toggle[aria-expanded='true'] svg, .run-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.vote-context-links { display: flex; flex-direction: column; gap: 12px; }
+.vote-context-links p { margin: 0; }
+
+/* Liste: aufeinanderfolgende Abstimmungen zum selben Geschäft als Gruppe, zugeklappt (A58, Tafeln
+   ListeGruppiert). Die Linie links beginnt am Punkt der Zusammenfassung und läuft nur offen weiter. */
+.run-sum {
+  position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 12px 6px 12px var(--thread-w); border-bottom: 1px solid var(--rule); --dot-y: 24px;
+}
+.run-sum .thread::before { top: var(--dot-y); }
+.run-sum[data-open='false'] .thread::before { display: none; }
+.run-sum .vr-time { display: flex; flex-direction: column; gap: 2px; align-self: start; padding-top: 14px; }
+.run-sum .vr-main { gap: 4px; }
+.run-sum .vr-sub strong { font-weight: 600; color: var(--ink); }
+.run-strand { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.run-sum .topic-pills { margin-top: 4px; }
+.run-toggle { white-space: nowrap; }
+@media (max-width: 640px) {
+  .vote-sec > h2 { font-size: 23px; }
+  .run-sum { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 10px; align-items: start; }
+  .run-sum .vr-time { padding-top: 0; }
+  .run-sum .run-toggle { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-toggle svg, .run-toggle svg { transition: none; }
+}

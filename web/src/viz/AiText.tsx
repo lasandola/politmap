@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -60,31 +60,39 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
   return texts.checks.aiCheck ? m.ai.unreviewedChecked : m.ai.unreviewed
 }
 
-// Zusammenfassung mit Umschalter auf einfache Sprache und Belegen je Satz
-export function AiSummary({ business }: { business: Business | undefined }) {
+// Zusammenfassung mit Auswahl Zusammenfassung/einfache Sprache und Belegen je Satz.
+// collapsible (Karte «Worum es geht» auf der Abstimmung, A57): zugeklappt nur der Teaser, «Ganzer
+// Text» klappt an Ort auf; die Auswahl der Fassung, Kennzeichnung und Links erst im offenen Zustand.
+// Ohne Teaser bleibt die Karte offen, ohne Zusammenfassung zeigt sie nur den Teaser.
+export function AiSummary({ business, collapsible = false }: { business: Business | undefined; collapsible?: boolean }) {
   const { lang, m } = useI18n()
   const [mode, setMode] = useState<AiField>('summary')
   const [evidence, setEvidence] = useState(false)
+  const [open, setOpen] = useState(false)
+  const bodyId = useId()
   const texts = aiTextsOf(business)
   if (!texts) return null
   const modes = (['summary', 'summaryEasy'] as const).filter((f) => aiSentences(texts, f, lang))
-  if (!modes.length) return null
+  const teaser = collapsible ? aiSentences(texts, 'teaser', lang) : null
+  if (!modes.length && !teaser) return null
+  const canCollapse = !!teaser && modes.length > 0
+  const expanded = !canCollapse || open
   const active = modes.includes(mode as 'summary' | 'summaryEasy') ? mode : modes[0]
-  const shown = aiSentences(texts, active, lang)!
+  const shown = expanded && active ? aiSentences(texts, active, lang)! : teaser!
   const foreign = shown.lang !== lang
   const textLang = foreign ? shown.lang : undefined
   const url = localizedUrl(texts.source.url, lang)
   // Belege gibt es nur in der Session-Bilanz; in Legislatur- und Sachbereichsberichten sind sie leer
-  const hasEvidence = shown.sentences.some((s) => s.facts.length > 0)
+  const hasEvidence = expanded && shown.sentences.some((s) => s.facts.length > 0)
 
   return (
-    <div className="ai-block">
+    <div className={`ai-block${collapsible ? ' ai-card' : ''}`}>
       <div className="ai-head">
         <h3>
           <Chip reviewed={isReviewed(texts, shown.lang)} />
           {m.ai.title}
         </h3>
-        {modes.length > 1 && (
+        {expanded && modes.length > 1 && (
           <div className="segmented small" role="radiogroup" aria-label={m.ai.versions}>
             {modes.map((f) => (
               <button key={f} type="button" role="radio" aria-checked={active === f} onClick={() => setMode(f)}>
@@ -95,55 +103,73 @@ export function AiSummary({ business }: { business: Business | undefined }) {
         )}
       </div>
 
-      {evidence && hasEvidence ? (
-        <>
-          <p className="note">{m.ai.evidenceIntro}</p>
-          <ol className="ai-evidence">
-            {shown.sentences.map((s, i) => (
-              <li key={i}>
-                <p lang={textLang}>{s.text}</p>
-                {s.facts.map((f, j) => (
-                  <blockquote key={j} lang={f.lang}>
-                    <p>{m.guide.quote(f.quote)}</p>
-                    <footer>
-                      {m.ai.field[f.field] ?? f.field}
-                      {f.lang !== lang && `, ${m.ai.quoteIn[f.lang] ?? f.lang}`}
-                    </footer>
-                  </blockquote>
-                ))}
-              </li>
-            ))}
-          </ol>
-        </>
-      ) : (
-        <p className="ai-text" lang={textLang}>
-          {joinSentences(shown.sentences)}
-        </p>
-      )}
-      {foreign && <p className="note">{m.ai.onlyGerman}</p>}
+      <div className="ai-body" id={bodyId}>
+        {!expanded ? (
+          <p className="ai-teaser-text" lang={textLang}>
+            {joinSentences(shown.sentences)}
+          </p>
+        ) : evidence && hasEvidence ? (
+          <>
+            <p className="note">{m.ai.evidenceIntro}</p>
+            <ol className="ai-evidence">
+              {shown.sentences.map((s, i) => (
+                <li key={i}>
+                  <p lang={textLang}>{s.text}</p>
+                  {s.facts.map((f, j) => (
+                    <blockquote key={j} lang={f.lang}>
+                      <p>{m.guide.quote(f.quote)}</p>
+                      <footer>
+                        {m.ai.field[f.field] ?? f.field}
+                        {f.lang !== lang && `, ${m.ai.quoteIn[f.lang] ?? f.lang}`}
+                      </footer>
+                    </blockquote>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : (
+          <p className={modes.length ? 'ai-text' : 'ai-teaser-text'} lang={textLang}>
+            {joinSentences(shown.sentences)}
+          </p>
+        )}
+        {foreign && <p className="note">{m.ai.onlyGerman}</p>}
 
-      <p className="ai-label">
-        {m.ai.label} {status(texts, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}
-      </p>
-      <p className="ai-links">
-        {hasEvidence && (
+        {expanded && (
           <>
-            <button type="button" className="link" aria-expanded={evidence} onClick={() => setEvidence((e) => !e)}>
-              {evidence ? m.ai.hideEvidence : m.ai.showEvidence}
-            </button>
-            <span aria-hidden="true"> · </span>
+            <p className="ai-label">
+              {m.ai.label} {status(texts, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}
+            </p>
+            <p className="ai-links">
+              {hasEvidence && (
+                <>
+                  <button type="button" className="link" aria-expanded={evidence} onClick={() => setEvidence((e) => !e)}>
+                    {evidence ? m.ai.hideEvidence : m.ai.showEvidence}
+                  </button>
+                  <span aria-hidden="true"> · </span>
+                </>
+              )}
+              {url && (
+                <>
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {m.ai.official}
+                  </a>
+                  <span aria-hidden="true"> · </span>
+                </>
+              )}
+              <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
+            </p>
           </>
         )}
-        {url && (
-          <>
-            <a href={url} target="_blank" rel="noreferrer">
-              {m.ai.official}
-            </a>
-            <span aria-hidden="true"> · </span>
-          </>
-        )}
-        <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
-      </p>
+      </div>
+      {canCollapse && (
+        <button type="button" className="btn-outline ai-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((o) => !o)}>
+          {open ? m.ai.less : m.ai.fullText}
+          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" fill="none" strokeWidth="1.6" />
+          </svg>
+        </button>
+      )}
     </div>
   )
 }
