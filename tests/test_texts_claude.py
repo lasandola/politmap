@@ -12,7 +12,7 @@ import pytest
 from pipeline.texts.generate import ai_check, generate_record
 from pipeline.texts.llm import AnswerPending, ChatClient, ClaudeClient, FileClient, make_client
 from pipeline.texts.settings import load_text_settings
-from tests.test_texts_generate import FACTS, TEXTS, source  # noqa: F401 (Fixture)
+from tests.test_texts_generate import FACTS, TEXTS, check_answer, source  # noqa: F401 (Fixture)
 
 SETTINGS = load_text_settings()
 WRITER = SETTINGS.model("claude-haiku")
@@ -58,7 +58,7 @@ class FakeClaude:
             lang = re.search(r"Sprache: (\w+)", system).group(1)
             code = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]
             return _answer(TEXTS[code])
-        return _answer({"findings": []})
+        return _answer(check_answer(request["messages"][0]["content"]))
 
 
 def _status_error(cls, status, message):

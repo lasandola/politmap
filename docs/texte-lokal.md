@@ -138,6 +138,7 @@ Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Ob
    | Befund | Bedeutung |
    | --- | --- |
    | `number_not_in_quotes` | Eine Zahl im Text steht in keinem Zitat. Gegen die Quelle prüfen. |
+   | `fact_marker` | Belegmarke wie `[f4]` oder `[responseProposal]` im Text, die nicht zu den Fakten des Satzes passt. Stützt sich der Satz auf einen verworfenen oder fremden Fakt? Marke entfernen, `facts` berichtigen. |
    | `unit_not_in_quotes` | Zahl mit Einheit stimmt nicht mit dem Zitat überein, z. B. Millionen statt Milliarden oder Prozent statt Prozentpunkte |
    | `federal_council_position_missing` | Vorstoss: Die Zusammenfassung nennt den Antrag des Bundesrats nicht |
    | `ai_check_missing`, `ai_check_outdated` | `check-ai` laufen lassen (auch nach Änderungen von Hand) |

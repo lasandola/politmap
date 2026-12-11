@@ -20,6 +20,7 @@ from pathlib import Path
 from ..paths import DATA
 from .checks import apply_rule_checks, texts_hash
 from .llm import AnswerPending, LlmClient, ModelError, Usage
+from .markers import clean_sentences
 from .settings import TEXT_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
 from .store import new_review
@@ -75,28 +76,44 @@ ISSUES = (
     "translation",
     "other",
 )
-CHECK_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "findings": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "lang": {"type": "string"},
-                    "text": {"type": "string", "enum": list(TEXT_KINDS)},
-                    "sentence": {"type": "integer"},
-                    "issue": {"type": "string", "enum": list(ISSUES)},
-                    "explanation": {"type": "string"},
+VERDICTS = ("ok", "problem")
+
+
+def check_schema(ids: list[str]) -> dict:
+    """Schema der KI-Prüfung: ein Urteil pro Satz, mit den IDs der zu prüfenden Sätze.
+
+    «ok» mit leerer Liste heisst: kein Befund. So muss das Modell keinen Befund erfinden,
+    um einen Satz zu beurteilen (erster Lauf 11.12.2026: Befunde mit «Der Satz ist korrekt»).
+    """
+    finding = {
+        "type": "object",
+        "properties": {
+            "issue": {"type": "string", "enum": list(ISSUES)},
+            "explanation": {"type": "string"},
+        },
+        "required": ["issue", "explanation"],
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "properties": {
+            "sentences": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string", "enum": list(ids)},
+                        "verdict": {"type": "string", "enum": list(VERDICTS)},
+                        "findings": {"type": "array", "items": finding},
+                    },
+                    "required": ["id", "verdict", "findings"],
+                    "additionalProperties": False,
                 },
-                "required": ["lang", "text", "sentence", "issue", "explanation"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["findings"],
-    "additionalProperties": False,
-}
+            }
+        },
+        "required": ["sentences"],
+        "additionalProperties": False,
+    }
 
 
 def _validate_facts(data: dict) -> None:
@@ -121,13 +138,30 @@ def _validate_texts(data: dict) -> None:
                 raise ValueError(f"{kind}: Satz ohne facts-Liste")
 
 
-def _validate_check(data: dict) -> None:
-    if not isinstance(data["findings"], list):
-        raise ValueError("findings ist keine Liste")
-    for x in data["findings"]:
-        for key in ("lang", "text", "issue", "explanation"):
-            if not isinstance(x.get(key), str):
-                raise ValueError(f"Befund ohne {key}")
+def _check_validator(ids: list[str]):
+    """Prüft die Antwort der KI-Prüfung: jeder Satz mindestens einmal, keine fremden IDs."""
+
+    def validate(data: dict) -> None:
+        items = data["sentences"]
+        if not isinstance(items, list):
+            raise ValueError("sentences ist keine Liste")
+        seen = set()
+        for x in items:
+            if x.get("id") not in ids:
+                raise ValueError(f"unbekannte Satz-ID {x.get('id')!r}")
+            if x.get("verdict") not in VERDICTS:
+                raise ValueError(f"{x['id']}: verdict muss ok oder problem sein")
+            if not isinstance(x.get("findings"), list):
+                raise ValueError(f"{x['id']}: findings ist keine Liste")
+            for y in x["findings"]:
+                if not isinstance(y.get("issue"), str) or not isinstance(y.get("explanation"), str):
+                    raise ValueError(f"{x['id']}: Befund ohne issue oder explanation")
+            seen.add(x["id"])
+        missing = [i for i in ids if i not in seen]
+        if missing:
+            raise ValueError(f"ohne Urteil: {', '.join(missing)}")
+
+    return validate
 
 
 def _source_block(src: BusinessSource, lang: str, limit: int, with_title: bool = True) -> str:
@@ -184,7 +218,11 @@ def verify_facts(
             reason = f"Feld {x['field']} gibt es nicht"
         elif normalize(quote) not in normalize(field_text):
             reason = "Zitat steht nicht wörtlich im Feld"
-        elif not cfg["quote_min_chars"] <= len(quote) <= cfg["quote_max_chars"]:
+        elif len(quote) > cfg["quote_max_chars"] or (
+            # Kürzer als quote_min_chars nur, wenn das Zitat das ganze Feld ist (z. B. der
+            # Antrag des Bundesrats «Ablehnung» in responseProposal).
+            len(quote) < cfg["quote_min_chars"] and normalize(quote) != normalize(field_text)
+        ):
             reason = f"Zitat hat {len(quote)} Zeichen"
         elif x["id"] in seen:
             reason = "ID doppelt"
@@ -233,6 +271,12 @@ def _facts_problems(
     return "\n".join(lines)
 
 
+def _belegliste(facts: list[dict]) -> str:
+    return "\n".join(
+        f"- {x['id']} (Feld {x['field']}): {x['statement']} (Zitat: «{x['quote']}»)" for x in facts
+    )
+
+
 def write_messages(
     src: BusinessSource, facts: list[dict], lang: str, settings: TextSettings
 ) -> tuple[str, str]:
@@ -255,13 +299,13 @@ def write_messages(
         banned_terms=banned or "keine",
         position_rule=(
             "- Die Zusammenfassung (summary) nennt den Antrag des Bundesrats, gestützt auf "
-            "einen Fakt aus responseProposal oder response."
+            "einen Fakt der Belegliste aus dem Feld responseProposal oder response "
+            "(in «facts» dessen ID)."
             if needs_position(src)
             else ""
         ),
     )
-    belegliste = "\n".join(f"- {x['id']}: {x['statement']} (Zitat: «{x['quote']}»)" for x in facts)
-    user = f"{_official(src, lang)}\n\nBelegliste (geprüft):\n{belegliste}"
+    user = f"{_official(src, lang)}\n\nBelegliste (geprüft):\n{_belegliste(facts)}"
     if lang != "de":
         limit = settings.raw["source"]["max_chars_per_field"]
         user += (
@@ -327,6 +371,8 @@ def generate_record(
         if len(facts) < settings.raw["facts"]["min"]:
             raise ModelError(f"nur {len(facts)} geprüfte Fakten")
         pending: list = []
+        fields = ["title", *settings.source_fields]
+        markers = {"removed": 0, "split": 0}
         for lang in settings.languages:
             system, user = write_messages(src, facts, lang, settings)
             try:
@@ -338,15 +384,21 @@ def generate_record(
                 pending.extend(e.paths)
                 continue
             usage.add(u)
-            record["texts"][lang] = {
-                kind: [
+            record["texts"][lang] = {}
+            for kind in TEXT_KINDS:
+                items = [
                     {"text": s["text"].strip(), "facts": [str(i) for i in s["facts"]]}
                     for s in data[kind]
                 ]
-                for kind in TEXT_KINDS
-            }
+                # Belegmarken im Text (docs/texte.md, Belegmarken)
+                items, stats = clean_sentences(items, fields)
+                record["texts"][lang][kind] = items
+                for key in markers:
+                    markers[key] += stats[key]
         if pending:
             raise AnswerPending(pending)
+        if markers["removed"]:
+            record["generated"]["markers"] = markers
     except ModelError as e:
         usage.add(e.usage)  # Verbrauch der gescheiterten Versuche zählt zum Kostendeckel
         record["error"] = str(e)
@@ -354,19 +406,33 @@ def generate_record(
     return apply_rule_checks(record, settings, src, names)
 
 
-def check_messages(src: BusinessSource, record: dict, settings: TextSettings) -> tuple[str, str]:
-    limit = settings.raw["source"]["max_chars_per_field"]
-    belegliste = "\n".join(
-        f"- {x['id']}: {x['statement']} (Zitat: «{x['quote']}»)" for x in record["facts"]
-    )
-    texts = []
+def sentence_ids(record: dict, settings: TextSettings) -> dict[str, tuple[str, str, int]]:
+    """ID jedes zu prüfenden Satzes (Sprache.Text.Nummer, ab 1) -> (Sprache, Text, Nummer)."""
+    out = {}
     for lang in settings.languages:
         for kind in TEXT_KINDS:
-            for n, s in enumerate(record["texts"].get(lang, {}).get(kind, []), start=1):
-                texts.append(f"[{lang} {kind} {n}] {s['text']} (Fakten: {', '.join(s['facts'])})")
+            for n, _ in enumerate(record["texts"].get(lang, {}).get(kind, []), start=1):
+                out[f"{lang}.{kind}.{n}"] = (lang, kind, n)
+    return out
+
+
+def check_messages(src: BusinessSource, record: dict, settings: TextSettings) -> tuple[str, str]:
+    """Auftrag an die KI-Prüfung: ganze deutsche Quelle (alle Felder), Belegliste und jeder
+    Satz mit seiner ID und den Zitaten seiner Fakten."""
+    limit = settings.raw["source"]["max_chars_per_field"]
+    facts = {x["id"]: x for x in record["facts"]}
+    texts = []
+    for sid, (lang, kind, n) in sentence_ids(record, settings).items():
+        s = record["texts"][lang][kind][n - 1]
+        texts.append(f"[{sid}] {s['text']}")
+        for i in s["facts"]:
+            x = facts.get(i)
+            cited = f"Feld {x['field']}: «{x['quote']}»" if x else "nicht in der Belegliste"
+            texts.append(f"    {i}: {cited}")
     user = (
         f"{_official(src, 'de')}\n\nAmtliche Quelle:\n\n{_source_block(src, 'de', limit)}\n\n"
-        f"Belegliste:\n{belegliste}\n\nZu prüfende Sätze:\n" + "\n".join(texts)
+        f"Belegliste:\n{_belegliste(record['facts'])}\n\n"
+        "Zu prüfende Sätze, jeder mit den Zitaten seiner Fakten:\n" + "\n".join(texts)
     )
     return settings.prompts["check"], user
 
@@ -379,29 +445,49 @@ def ai_check(
     client: LlmClient,
     checker_info: dict | None = None,
 ) -> dict:
-    """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende."""
+    """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende.
+
+    Jeder Satz bekommt ein Urteil. Gespeichert werden die Befunde; ein Urteil «problem»
+    ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8)."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
     system, user = check_messages(src, record, settings)
+    where = sentence_ids(record, settings)
+    ids = list(where)
     data, usage = client.complete_json(
-        checker, system, user, CHECK_SCHEMA, "check", _validate_check
+        checker, system, user, check_schema(ids), "check", _check_validator(ids)
     )
+    found: dict[str, list[dict]] = {i: [] for i in ids}
+    problem: set[str] = set()
+    for x in data["sentences"]:
+        found[x["id"]] += x["findings"]
+        if x["verdict"] == "problem":
+            problem.add(x["id"])
     findings = []
-    for x in data["findings"]:
-        item = {
-            "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
-            "lang": x["lang"],
-            "text": x["text"],
-            "sentence": x.get("sentence"),
-            "detail": x["explanation"].strip(),
-        }
-        findings.append({k: v for k, v in item.items() if v is not None})
+    for sid in ids:
+        lang, kind, n = where[sid]
+        items = found[sid] or (
+            [{"issue": "other", "explanation": "Urteil «problem» ohne Angabe eines Befunds"}]
+            if sid in problem
+            else []
+        )
+        for x in items:
+            findings.append(
+                {
+                    "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
+                    "lang": lang,
+                    "text": kind,
+                    "sentence": n,
+                    "detail": x["explanation"].strip(),
+                }
+            )
     record.setdefault("checks", {})["ai"] = {
         "model": checker_info or checker.describe(),
         "date": date.today().isoformat(),
         "promptVersion": settings.prompt_version,
         "textsHash": texts_hash(record),
+        "sentences": len(ids),
         "findings": findings,
         "usage": usage.as_dict(checker.price),
     }

@@ -11,10 +11,13 @@
 # 0.5.0: Reserve für das nächste Geschäft beim Kostendeckel (budget.min_reserve_share).
 # 0.6.0: missing_attribution ist ein Fehler (Text erscheint nicht).
 # 0.6.1: Infomaniak über die Route /2/ai/…/openai/v1 (Probelauf 11.12.2026).
-version: "0.6.1"
+# 0.7.0: Erster Lauf (11.12.2026): Belegmarken im Text (fact_marker), kurze Zitate als
+#        ganzes Feld, KI-Prüfung mit Urteil pro Satz, Prompts 3.
+version: "0.7.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
-prompt_version: "2"
+# 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
+prompt_version: "3"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -50,6 +53,7 @@ source:
 facts:
   min: 3
   max: 10
+  # Kürzere Zitate nur, wenn sie das ganze Feld sind (z. B. responseProposal «Ablehnung»).
   quote_min_chars: 15
   quote_max_chars: 400
 
@@ -78,6 +82,8 @@ checks:
     missing_text: fail
     wrong_language: fail          # Text in einer anderen Sprache als verlangt
     unknown_fact: fail            # Satz verweist auf einen Fakt, den es nicht gibt
+    fact_marker: fail             # Belegmarke wie [f4] oder [responseProposal] im Text, die
+                                  # nicht zu den Fakten des Satzes passt (docs/texte.md)
     sentence_without_fact: fail   # Satz ohne Beleg
     quote_not_found: fail         # Zitat steht nicht wörtlich in der Quelle
     number_not_in_quotes: fail    # Zahl im Text steht in keinem Zitat und keinem Titel
