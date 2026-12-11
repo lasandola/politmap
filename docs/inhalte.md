@@ -1,6 +1,6 @@
 # Redaktionelle Texte
 
-Stand: 7. Dezember 2026.
+Stand: 11. Dezember 2026.
 
 Die Texte der statischen Seiten liegen nicht mehr im Code, sondern als Inhaltsdateien in
 `web/src/content/seiten/`. So lassen sie sich später im Editor bearbeiten (Entscheid 7.12.2026),
@@ -8,8 +8,8 @@ ohne Code anzufassen.
 
 | Datei | Seite | Was darin steht |
 | --- | --- | --- |
-| `home.json` | Startseite | Titel, Sitzrechner-Texte, Grundsätze (Karten) |
-| `nuggets.json` | Startseite, Bilanz (Grafiken und Kopf), Abstimmung, Fraktion und Legislatur (im Editor eigene Seite) | Häppchen: kurze Erklärungen, die neben Grafiken aufklappen (Frage, Kernsatz, Erklärung, Grundlage) |
+| `home.json` | Startseite | Titel, Grundsätze (Karten); der Sitzrechner in der Werkstatt hat seine Texte im Code |
+| `nuggets.json` | Startseite, Session-Seite, Ratsseite, Abstimmung, Fraktion und Legislatur (im Editor eigene Seite) | Häppchen: kurze Erklärungen, die neben Grafiken aufklappen (Frage, Kernsatz, Erklärung, Grundlage) |
 | `about.json` | Über uns | ganze Seite |
 | `strategy.json` | Angebot | ganze Seite |
 | `method.json` | Methode | Kicker, Titel, Einleitung, Titel und Lead jedes Abschnitts |
