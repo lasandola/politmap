@@ -2235,12 +2235,105 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
   .sx-none { grid-column: 1 / -1; }
 }
 
-/* Geschäft über Räte und Sessionen (11.12.2026, Tafel IAGeschaeft; erster Stand, Inhalt folgt in Schritt 6) */
-.business-page .b-head h1 { margin: 0; max-width: 900px; font: 500 clamp(28px, 4vw, 44px)/1.12 var(--serif); letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.biz-stations { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.biz-stations li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.biz-station-name { flex: 1 1 260px; min-width: 0; font-weight: 500; }
-.biz-station-count { color: var(--sec); }
+/* Geschäft über Räte und Sessionen (11.12.2026, Tafeln IAGeschaeft und IAGeschaeftMobil). Lila nur als
+   Linie des bisherigen Wegs, nie als Fläche. Punkte: gefüllt gezählt, Ring nicht gezählt. */
+main.page.business-page { gap: 44px; padding-block: 28px 72px; }
+.biz-head { display: flex; flex-direction: column; gap: 0; max-width: 900px; }
+.biz-head .breadcrumbs { margin-bottom: 20px; }
+.business-page .biz-head h1 { margin: 8px 0 0; font: 500 clamp(28px, 4vw, 44px)/1.12 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; overflow-wrap: anywhere; }
+.biz-topics { margin-top: 18px; }
+.biz-topics .topic-pill { min-height: 32px; padding: 4px 12px 4px 10px; font-size: 13px; }
+.biz-head .data-status { margin-top: 14px; }
+.biz-missing { margin: 16px 0 0; max-width: 680px; font: 400 16px/1.5 var(--sans); color: var(--sec); }
+.biz-missing a { color: var(--ink); }
+.business-page h2 { margin: 0; font: 500 30px/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+.biz-sec { display: flex; flex-direction: column; min-width: 0; }
+.biz-sub { margin: 8px 0 18px; max-width: 760px; font: 400 15px/1.45 var(--sans); color: var(--sec); }
+/* «Worum es geht»: dieselbe KI-Karte wie auf der Abstimmung, als eigener Abschnitt */
+.ai-page { max-width: 860px; margin: 0; padding: 26px 28px; border-radius: 12px; gap: 14px; }
+.ai-page .ai-head h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.ai-page .ai-head h2 .ai-chip { margin-right: 0; vertical-align: 0; }
+.ai-page .ai-text { font-size: 19px; line-height: 1.6; }
+.ai-page .ai-label { font-size: 12px; }
+.ai-page .ai-links { font: 500 14px/1.4 var(--sans); }
+.ai-page .segmented button { min-height: 34px; font-size: 14px; }
+/* Weg durch die Räte: Liste mit Text, Spuren und Linie als Schmuck */
+.jr { position: relative; min-width: 0; }
+.jr-list { margin: 0; padding: 0; list-style: none; }
+.jr-rail { stroke: var(--band); stroke-width: 6; stroke-linecap: butt; }
+.jr-route { fill: none; stroke: var(--accent); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.jr-mark { fill: var(--bg); stroke: var(--accent); stroke-width: 4; }
+.jr-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.jr-title { margin: 0; display: flex; flex-direction: column; gap: 0; font: 600 14px/1.3 var(--sans); }
+.jr-council { font: 600 12px/1.3 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); }
+.jr-meta { margin: 0; display: flex; flex-direction: column; font: 400 13px/1.35 var(--sans); color: var(--sec); }
+.jr-dots { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; }
+.jr-dot { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; }
+.jr-dot:hover { background: var(--panel); }
+.jr-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.jr-dot-shape { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sec); }
+.jr-dot.is-filtered .jr-dot-shape, .jr-dot-shape.is-filtered { background: transparent; box-shadow: inset 0 0 0 2px var(--sec); }
+.jr-finals { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.jr-final { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; font: 400 13px/1.35 var(--sans); text-align: left; }
+.jr-final { position: relative; }
+.jr-final:hover { border-color: var(--muted-line); }
+/* Ganze Karte als Ziel der Abstimmung, Fokus an der Karte */
+.jr-final-a { display: inline-flex; align-items: center; min-height: 24px; font-weight: 600; color: var(--ink); }
+.jr-final-a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.jr-final-a:focus-visible { outline: none; }
+.jr-final:has(.jr-final-a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.jr-final-when { color: var(--sec); }
+.jr-res { font: 500 20px/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.jr-ag { color: var(--sec); }
+.jr-key { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; font: 400 13px/1.4 var(--sans); color: var(--sec); }
+.jr-key li { display: inline-flex; align-items: center; gap: 8px; }
+/* Waagrecht (Desktop): Spalte mit den Räten, eine Spalte pro Station; NR-Stationen über dem Band,
+   SR-Stationen darunter. Die Liste und ihre Einträge übernehmen Spalten und Zeilen (subgrid). */
+.jr.jr-h { display: grid; }
+.jr-lanes { grid-column: 1; grid-row: 2; position: relative; }
+.jr-rails { grid-column: 2 / -1; grid-row: 2; display: block; min-width: 0; }
+.jr-lanes span { position: absolute; left: 0; right: 12px; transform: translateY(-50%); font: 600 15px/1.2 var(--sans); color: var(--ink); }
+.jr-h .jr-list { grid-column: 2 / -1; grid-row: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.jr-h .jr-st { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; min-width: 0; }
+.jr-h .jr-band { grid-row: 2; position: relative; min-width: 0; }
+.jr-h .jr-band svg { display: block; overflow: visible; }
+.jr-h .jr-body { align-items: center; text-align: center; padding-inline: 6px; }
+.jr-h .jr-nr .jr-body { grid-row: 1; align-self: end; padding-bottom: 8px; }
+.jr-h .jr-sr .jr-body { grid-row: 3; align-self: start; padding-top: 8px; }
+.jr-h .jr-council { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; position: absolute; white-space: nowrap; }
+.jr-h .jr-dots { justify-content: center; }
+.jr-h .jr-finals { align-self: stretch; }
+/* Senkrecht (Handy, viele Stationen): Rinne mit beiden Spuren links, Text rechts */
+.jr-vhead { position: relative; height: 22px; width: 68px; }
+.jr-vhead span { position: absolute; top: 0; transform: translateX(-50%); font: 600 12px/1.2 var(--sans); color: var(--sec); }
+.jr-v .jr-list {
+  /* Beide Spuren in einem Stück, Mitte bei 18 und 50 px wie LANE_X in BusinessPage.tsx */
+  background: linear-gradient(var(--band), var(--band)) 15px 0 / 6px 100% no-repeat, linear-gradient(var(--band), var(--band)) 47px 0 / 6px 100% no-repeat;
+}
+.jr-v .jr-st { position: relative; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 0 10px; min-height: 96px; }
+.jr-v .jr-body { padding: 14px 0 52px; }
+.jr-v .jr-st:last-child .jr-body { padding-bottom: 20px; }
+.jr-gut { position: relative; grid-column: 1; grid-row: 1; }
+.jr-gut svg { position: absolute; left: 0; overflow: visible; }
+.jr-gut-main { top: 0; bottom: 40px; height: calc(100% - 40px); }
+.jr-gut-end { bottom: 0; }
+.jr-v .jr-body { grid-column: 2; grid-row: 1; }
+.jr-v .jr-title { flex-direction: column; }
+.jr-v .jr-meta { flex-direction: row; flex-wrap: wrap; gap: 0 10px; }
+.jr-v .jr-finals { max-width: 420px; }
+/* Angaben und weiter */
+.biz-facts { max-width: 760px; }
+.biz-facts h2 { font-size: 26px; }
+.biz-next { display: flex; flex-wrap: wrap; gap: 10px 24px; border-top: 1px solid var(--rule); padding-top: 20px; font: 500 15px/1.4 var(--sans); }
+.biz-next a { color: var(--ink); display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 640px) {
+  main.page.business-page { gap: 36px; }
+  .business-page h2 { font-size: 24px; }
+  .biz-facts h2 { font-size: 22px; }
+  .ai-page { padding: 20px; }
+  .ai-page .ai-text { font-size: 17px; }
+  .biz-next { flex-direction: column; }
+}
 
 /* Abstimmung, Abschnitte unter dem Kopf (A57, Tafeln StandAbstimmung): «Das Geschäft» und «Wer mit
    wem, und ist das gewöhnlich?». Lila nur in den Häppchen. */

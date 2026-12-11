@@ -10,7 +10,7 @@ import { latestDownload } from './lib/combined'
 import { type CouncilSlug, navigate, parseRoute, preferredLang, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { sessionTitle } from './lib/sessions'
 import { type Load, useAggregate, useBusiness, useReport, useReportHead, useSessionBoth } from './lib/useReport'
-import { BusinessPage } from './pages/BusinessPage'
+import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { HomePage } from './pages/HomePage'
 import { PageLinksContext } from './pages/doc/links'
 import { ReportPage } from './pages/ReportPage'
@@ -107,7 +107,8 @@ export default function App() {
     }
     if (route.page === 'business') {
       const b = businessData?.business
-      document.title = [b ? `${b.number ?? businessData.businessId} ${pick(b.title, lang).trim()}` : null, m.brand].filter(Boolean).join(' · ')
+      const missing = business?.state === 'ready' && !businessData
+      document.title = [b ? `${b.number ?? businessData.businessId} ${pick(b.title, lang).trim()}` : missing ? m.businessPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (legScope && agg && route.page === 'report') {
@@ -120,7 +121,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, businessData])
+  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, businessData, business?.state])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -205,7 +206,7 @@ export default function App() {
       ) : business.data ? (
         <BusinessPage key={business.data.businessId} item={business.data} />
       ) : (
-        <p className="state wrap">{m.businessPage.missing}</p>
+        <BusinessMissing key={route.businessId} businessId={route.businessId} />
       )
   else if (route.page === 'report' && legScope)
     body =

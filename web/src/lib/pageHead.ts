@@ -1,0 +1,69 @@
+import { useEffect } from 'react'
+import type { Lang } from '../data/types'
+
+// Kopf einer Seite, die nicht vorgerendert wird (Geschäftsseiten: zu viele für den Upload, der jede
+// Datei einzeln lädt). Setzt Beschreibung, Canonical, hreflang, Open Graph und JSON-LD wie
+// scripts/prerender-head.mjs für die vorgerenderten Seiten, solange die Seite offen ist. Beim Verlassen
+// kommen die vorherigen Angaben zurück (Navigation innerhalb der App). JSON-LD ist ein Datenblock und
+// wird nicht ausgeführt; die CSP für Skripte gilt dafür nicht.
+
+export interface PageHead {
+  lang: Lang
+  path: string // ohne Sprache, z. B. 'business/20260051/'
+  title: string
+  description: string
+  noindex?: boolean
+  jsonLd?: (url: string, site: string) => Record<string, unknown>[]
+}
+
+const LANGS: Lang[] = ['de', 'fr', 'it']
+
+// Elemente, die pro Seite gelten: werden entfernt und beim Verlassen wieder eingesetzt
+const OWN = [
+  'meta[name="description"]',
+  'meta[name="robots"]',
+  'link[rel="canonical"]',
+  'link[rel="alternate"][hreflang]',
+  'meta[property="og:url"]',
+  'meta[property="og:title"]',
+  'meta[property="og:description"]',
+  'script[type="application/ld+json"]',
+].join(',')
+
+function el(tag: 'meta' | 'link' | 'script', attrs: Record<string, string>, text?: string): HTMLElement {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v)
+  if (text != null) e.textContent = text
+  return e
+}
+
+export function usePageHead(head: PageHead | null) {
+  const key = head ? JSON.stringify({ ...head, jsonLd: head.jsonLd ? 1 : 0 }) : null
+  useEffect(() => {
+    if (!head) return
+    const site = `${location.origin}${import.meta.env.BASE_URL}`.replace(/\/+$/, '')
+    const url = `${site}/${head.lang}/${head.path}`
+    const removed = [...document.head.querySelectorAll<HTMLElement>(OWN)].map((node) => ({ node, next: node.nextSibling }))
+    for (const r of removed) r.node.remove()
+    const added: HTMLElement[] = [
+      el('meta', { name: 'description', content: head.description }),
+      ...(head.noindex ? [el('meta', { name: 'robots', content: 'noindex' })] : []),
+      el('link', { rel: 'canonical', href: url }),
+      ...LANGS.map((l) => el('link', { rel: 'alternate', hreflang: l, href: `${site}/${l}/${head.path}` })),
+      el('link', { rel: 'alternate', hreflang: 'x-default', href: `${site}/de/${head.path}` }),
+      el('meta', { property: 'og:url', content: url }),
+      el('meta', { property: 'og:title', content: head.title }),
+      el('meta', { property: 'og:description', content: head.description }),
+    ]
+    const ld = head.jsonLd?.(url, site)
+    if (ld?.length) added.push(el('script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')))
+    for (const a of added) document.head.appendChild(a)
+    return () => {
+      for (const a of added) a.remove()
+      // Rückwärts: Der Nachbar eines Elements ist dann schon wieder an seinem Platz
+      for (const r of [...removed].reverse()) document.head.insertBefore(r.node, r.next && r.next.parentNode === document.head ? r.next : null)
+    }
+    // key fasst alle Angaben zusammen; jsonLd wird bei gleichem key nicht neu gebaut
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+}

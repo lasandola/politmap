@@ -64,12 +64,16 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
 // collapsible (Karte «Worum es geht» auf der Abstimmung, A57): zugeklappt nur der Teaser, «Ganzer
 // Text» klappt an Ort auf; die Auswahl der Fassung, Kennzeichnung und Links erst im offenen Zustand.
 // Ohne Teaser bleibt die Karte offen, ohne Zusammenfassung zeigt sie nur den Teaser.
-export function AiSummary({ business, collapsible = false }: { business: Business | undefined; collapsible?: boolean }) {
+// page (Geschäftsseite, Tafel IAGeschaeft): eigener Abschnitt mit Titel h2 und grösserer Schrift.
+export function AiSummary({ business, collapsible = false, page = false }: { business: Business | undefined; collapsible?: boolean; page?: boolean }) {
   const { lang, m } = useI18n()
   const [mode, setMode] = useState<AiField>('summary')
   const [evidence, setEvidence] = useState(false)
   const [open, setOpen] = useState(false)
   const bodyId = useId()
+  const headId = useId()
+  const Wrap = page ? 'section' : 'div'
+  const Heading = page ? 'h2' : 'h3'
   const texts = aiTextsOf(business)
   if (!texts) return null
   const modes = (['summary', 'summaryEasy'] as const).filter((f) => aiSentences(texts, f, lang))
@@ -86,12 +90,12 @@ export function AiSummary({ business, collapsible = false }: { business: Busines
   const hasEvidence = expanded && shown.sentences.some((s) => s.facts.length > 0)
 
   return (
-    <div className={`ai-block${collapsible ? ' ai-card' : ''}`}>
+    <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}`} aria-labelledby={page ? headId : undefined}>
       <div className="ai-head">
-        <h3>
+        <Heading id={page ? headId : undefined}>
           <Chip reviewed={isReviewed(texts, shown.lang)} />
           {m.ai.title}
-        </h3>
+        </Heading>
         {expanded && modes.length > 1 && (
           <div className="segmented small" role="radiogroup" aria-label={m.ai.versions}>
             {modes.map((f) => (
@@ -170,6 +174,6 @@ export function AiSummary({ business, collapsible = false }: { business: Busines
           </svg>
         </button>
       )}
-    </div>
+    </Wrap>
   )
 }
