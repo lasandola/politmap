@@ -1,5 +1,7 @@
 """Muster und Massstab unabhängig nachrechnen (Vision, Regeln ab 0.11.0).
 
+Anteil der zwei genannten Muster in der Schlagzeile (headline.coverage) ab Regeln 0.12.0.
+
 Grundlage sind docs/methode.md (Abschnitte «Muster» und «Massstab») und config/rules.yaml
 (patterns, scale, display.group_order), nicht pipeline/export/patterns.py. Die Mehrheit jeder
 Abstimmung kommt aus der eigenen Nachrechnung (recompute.py), Status, Art und Daten jeder
@@ -7,8 +9,8 @@ Session aus den Rohdaten.
 
 Genau verglichen wird, was eine Aussage auf der Seite trägt: Anzahlen, Rang und Art der
 Muster, Band und Einordnung (auf scale.digits Stellen, kaufmännisch aus dem exakten Bruch,
-Grenzen eingeschlossen), Schlagzeile und Geschäft. Anteile auf 4 Stellen mit der Toleranz für
-Anteile aus config/checks.yaml.
+Grenzen eingeschlossen), Schlagzeile (mit Anzahl der zwei genannten Muster) und Geschäft.
+Anteile auf 4 Stellen mit der Toleranz für Anteile aus config/checks.yaml.
 
 Das Band der Vorlegislatur ist nur nachprüfbar, wenn deren Sessionsberichte mitgeprüft
 werden. Fehlen sie, gibt es eine Warnung statt eines Fehlers (der Bau las sie aus seinem
@@ -280,6 +282,21 @@ def expected_headline(counts: list[int], counted: int, below: bool, pr: PatternR
     return {"first": first, "second": second, "close": close, "tie": tie, "tiedWith": tied}
 
 
+def expected_headline_coverage(
+    headline: dict | None, counts: list[int], counted: int, below: bool
+) -> dict | None:
+    """Anteil der zwei genannten Muster (methode.md, Muster, Schlagzeile; Regeln ab 0.12.0).
+
+    count: gezählte Abstimmungen mit Muster first oder second (nicht die Muster in tiedWith),
+    share: count / gezählt auf 4 Stellen kaufmännisch, unter der Mindestzahl null. Ohne second
+    (oder ohne Schlagzeile) gibt es keinen Anteil: null.
+    """
+    if headline is None or headline.get("second") is None:
+        return None
+    n = counts[headline["first"]] + counts[headline["second"]]
+    return {"count": n, "share": _share(n, counted, below)}
+
+
 def expected_top_business(facts: ScopeFacts) -> dict | None:
     counts = Counter(b for _, _, b in facts.counted if b is not None)
     if not counts:
@@ -529,7 +546,9 @@ class PatternChecker:
             rep.get("crossCampScale"),
         )
 
-        self._compare_dict(c, "headline", expected_headline(per, n, below, pr), rep.get("headline"))
+        headline = expected_headline(per, n, below, pr)
+        self._compare_dict(c, "headline", headline, rep.get("headline"), known=("coverage",))
+        self._headline_coverage(c, rep, headline, per, n, below)
         self._compare_dict(
             c, "top_business", expected_top_business(facts), rep.get("topBusiness"), "topBusiness"
         )
@@ -639,8 +658,15 @@ class PatternChecker:
         c.extra(path, act, exp)
 
     def _compare_dict(
-        self, c: _Cmp, code: str, exp: dict | None, act: object, name: str | None = None
+        self,
+        c: _Cmp,
+        code: str,
+        exp: dict | None,
+        act: object,
+        name: str | None = None,
+        known: tuple[str, ...] = (),
     ) -> None:
+        """known: Felder, die eine eigene Prüfung vergleicht (nicht als ungeprüft melden)."""
         path = name or code
         if exp is None or act is None:
             if exp is not None or act is not None:
@@ -651,6 +677,35 @@ class PatternChecker:
             return
         for key, value in exp.items():
             c.same(code, f"{path}.{key}", value, act.get(key))
+        c.extra(path, act, (*exp, *known))
+
+    def _headline_coverage(
+        self,
+        c: _Cmp,
+        rep: dict,
+        headline: dict | None,
+        per: list[int],
+        n: int,
+        below: bool,
+    ) -> None:
+        """headline.coverage gegen die eigene Zählung aus den Rohdaten. Fehlt das Feld, meldet
+        das check_headline_coverage (P4, auch ohne Rohdaten); fehlt die Schlagzeile selbst,
+        der Vergleich der Schlagzeile."""
+        act_head = rep.get("headline")
+        if not isinstance(act_head, dict) or "coverage" not in act_head:
+            return
+        exp = expected_headline_coverage(headline, per, n, below)
+        act = act_head["coverage"]
+        code, path = "headline_coverage", "headline.coverage"
+        if exp is None or act is None:
+            if exp is not None or act is not None:
+                c.error(code, path, "Anteil der zwei Muster fehlt oder ist zu viel", exp, act)
+            return
+        if not isinstance(act, dict):
+            c.error(code, path, "Angabe hat keine Felder", exp, act)
+            return
+        c.same(code, f"{path}.count", exp["count"], act.get("count"))
+        c.number(code, f"{path}.share", exp["share"], act.get("share"), self.share_tol)
         c.extra(path, act, exp)
 
     def _per_session(
@@ -701,3 +756,90 @@ class PatternChecker:
                     item.get("share"),
                     self.share_tol,
                 )
+
+
+def check_headline_coverage(rep: dict, strict: bool, findings: Findings, share_tol: float) -> None:
+    """P4 ohne Rohdaten: headline.coverage (Regeln ab 0.12.0) gegen die Muster im Export.
+
+    methode.md (Muster, Schlagzeile): count = patterns.items[first].count +
+    patterns.items[second].count, share = count / totals.counted auf 4 Stellen kaufmännisch,
+    null unter der Mindestzahl (belowMinimum); ohne second ist coverage null. Ob die Anzahlen
+    der Muster selbst stimmen, rechnet P2 aus den Rohdaten nach. strict: Export mit dem
+    Regelstand von config/rules.yaml; fehlt das Feld, ist das dann ein Fehler, sonst ein
+    Hinweis (vor 0.12.0 gab es das Feld nicht).
+    """
+    rid = rep.get("id", "?")
+    head = rep.get("headline")
+    if not isinstance(head, dict):
+        return
+    where = f"{rid}: headline.coverage"
+    exp = _coverage_from_export(rep, head)
+    if "coverage" not in head:
+        if strict:
+            findings.error(
+                "P4",
+                "missing_field",
+                where,
+                "Feld fehlt im Export, obwohl er mit dem aktuellen Regelstand gerechnet ist",
+                expected=None if exp is _UNKNOWN else _plain(exp),
+                actual=None,
+            )
+        else:
+            findings.info(
+                "P4",
+                "not_in_export",
+                where,
+                "Feld fehlt im Export (Regelstand vor 0.12.0?), nicht geprüft",
+            )
+        return
+    if exp is _UNKNOWN:
+        return  # Muster oder Schlagzeile ohne lesbare Anzahlen: meldet das Schema
+    act = head["coverage"]
+
+    def err(path: str, message: str, e: object, a: object) -> None:
+        findings.error(
+            "P4", "headline_coverage_sum", f"{rid}: {path}", message, expected=_plain(e), actual=a
+        )
+
+    if exp is None or act is None:
+        if exp is not None or act is not None:
+            err("headline.coverage", "Anteil der zwei Muster fehlt oder ist zu viel", exp, act)
+        return
+    if not isinstance(act, dict):
+        err("headline.coverage", "Angabe hat keine Felder", exp, act)
+        return
+    if act.get("count") != exp["count"] or isinstance(act.get("count"), bool):
+        err(
+            "headline.coverage.count",
+            "Nicht die Summe der Anzahlen von first und second",
+            exp["count"],
+            act.get("count"),
+        )
+    share = act.get("share")
+    if exp["share"] is None or share is None:
+        if exp["share"] is not None or share is not None:
+            err("headline.coverage.share", "Anteil fehlt oder ist zu viel", exp["share"], share)
+    elif isinstance(share, bool) or not isinstance(share, int | float):
+        err("headline.coverage.share", "Kein Zahlenwert", exp["share"], share)
+    elif abs(float(exp["share"]) - float(share)) > share_tol:
+        err("headline.coverage.share", "Nicht Anzahl durch gezählte", exp["share"], share)
+
+
+_UNKNOWN = object()
+
+
+def _coverage_from_export(rep: dict, head: dict) -> object:
+    """Erwartetes headline.coverage aus Mustern und Summen des Exports, _UNKNOWN wenn die
+    Angaben dafür fehlen."""
+    if head.get("second") is None:
+        return None
+    items = (rep.get("patterns") or {}).get("items")
+    counted = (rep.get("totals") or {}).get("counted")
+    if not isinstance(items, list) or not isinstance(counted, int):
+        return _UNKNOWN
+    by_index = {i.get("index"): i.get("count") for i in items if isinstance(i, dict)}
+    pair = [by_index.get(head.get("first")), by_index.get(head.get("second"))]
+    if not all(isinstance(x, int) and not isinstance(x, bool) for x in pair):
+        return _UNKNOWN
+    n = pair[0] + pair[1]
+    return {"count": n, "share": _share(n, counted, bool(rep.get("belowMinimum")))}

@@ -14,7 +14,7 @@
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -338,9 +338,13 @@
         "first": "number",
         "second": "number|null",
         "close": "boolean|null",
-        "tie": "boolean"
+        "tie": "boolean",
+        "coverage": "#HeadlineCoverage|null"
       },
       "optional": {"tiedWith": "[]number"}
+    },
+    "HeadlineCoverage": {
+      "required": {"count": "number", "share": "number|null"}
     },
     "TopBusiness": {
       "required": {"businessId": "number", "counted": "number", "tiedWith": "[]number"}

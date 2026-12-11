@@ -502,3 +502,40 @@ def test_unreadable_report(export):
     _mutate(export, "sr-5216.json", lambda d: d["votes"][0].update(start="kein Datum"))
     f = check(export)
     assert "combined_input" in f.codes("error")
+
+
+HEADLINE = {
+    "first": 0, "second": 1, "close": False, "tie": False, "tiedWith": [],
+    "coverage": {"count": 1, "share": None},
+}  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda h: h["coverage"].update(count=2),
+        lambda h: h["coverage"].update(share=0.5),
+        lambda h: h.update(coverage=None),
+        lambda h: h.pop("coverage"),
+    ],
+)
+def test_headline_coverage_copied(tmp_path, change):
+    """headline.coverage (Regeln 0.12.0) steht als Kopie in councils.<rat>.headline."""
+    reports = _reports()
+    reports["nr-5216"]["headline"] = copy.deepcopy(HEADLINE)
+    for rid, rep in reports.items():
+        _write(tmp_path / f"{rid}.json", rep)
+    by_path: dict[Path, dict] = {}
+    load_exports([tmp_path], by_path)
+    for name, doc in expected_files(tmp_path, by_path).items():
+        _write(tmp_path / name, _materialize(doc))
+    assert _load(tmp_path, "session-5216.json")["councils"]["nr"]["headline"] == HEADLINE
+    assert check(tmp_path).ok
+    f = Findings()
+    doc = _load(tmp_path, "session-5216.json")
+    check_export_schema({}, {}, {}, "x", f, combined=[("session-5216.json", doc, True)])
+    assert not f.items, [(x.code, x.where) for x in f.items]
+    _mutate(tmp_path, "session-5216.json", lambda d: change(d["councils"]["nr"]["headline"]))
+    f = check(tmp_path)
+    hits = [x for x in f.errors() if x.code == "session_both_mismatch" and "headline" in x.where]
+    assert hits, [(x.code, x.where) for x in f.items]

@@ -60,8 +60,8 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 | Kennung | Prüfung | Datei |
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. | `raw.py`, `businesses.py`, `texts.py`, `topics.py` |
-| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0). Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `businesses/<k>.json`) aus den Sessionsberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `export_schema.py`, `schema/export.json` |
+| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `businesses/<k>.json`) aus den Sessionsberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -113,7 +113,17 @@ Pipeline. Muster ist die Menge der Fraktionen in der Mehrheit einer gezählten A
 der eigenen Nachrechnung; die `patterns.count` häufigsten der Legislatur (Achsengrundlage), bei
 Gleichstand nach der festen Folge. Pro Bericht werden Anzahl, Anteil, Art, «die übrigen»,
 `other` (mit `maxCount`), Abdeckung, `headline` (mit `close` und `tie`), `topBusiness`,
-`votes[].pattern` und `perBusinessEqual` nachgerechnet. Das Band neben jeder Kernzahl kommt aus
+`votes[].pattern` und `perBusinessEqual` nachgerechnet.
+
+Anteil der zwei genannten Muster (`headline.coverage`, Regeln ab 0.12.0): `count` = gezählte
+Abstimmungen mit dem Muster `first` oder `second` (nie die Muster in `tiedWith`), `share` =
+`count` durch gezählte auf 4 Stellen kaufmännisch, unter der Mindestzahl null; ohne `second`
+ist `coverage` null. Mit Rohdaten aus der eigenen Zählung (`headline_coverage`, P2), immer
+auch ohne Rohdaten gegen die Anzahlen der Muster im Export (`headline_coverage_sum`, P4).
+Fehlt das Feld bei einem Export mit dem Regelstand von `config/rules.yaml`, ist das ein Fehler
+(`missing_field`), bei älterem Regelstand ein Hinweis (`not_in_export`). Die Kopien in
+Kopfdatei, Index und `session-<id>.json` (`councils.<rat>.headline`) vergleichen
+`head_mismatch`, `index_mismatch` und `session_both_mismatch` mit dem Bericht. Das Band neben jeder Kernzahl kommt aus
 den Rohdaten aller Sessionen der Legislatur: abgeschlossen (letzter Abruf nach dem letzten
 Sessionstag, Zürcher Datum), über der Mindestzahl, nicht die eigene, vor ihrem Beginn zu Ende;
 Wert, Grenzen und Median auf `scale.digits` Stellen kaufmännisch aus dem exakten Bruch, die
@@ -128,8 +138,8 @@ Index pro Rat (Supervision BV1, `index.py`): Auswahl und Startseite lesen Zahlen
 `index-<rat>.json` statt aus den Berichten. Jede Angabe dort muss dem Bericht gleichen, aus dem
 sie stammt: pro Session Status, gezählte Abstimmungen, Daten, Art und Achsengrundlage; für die
 Legislatur Status, Anzahl, Muster ohne Band, Abdeckung, `other` mit `maxCount`, `headline` mit
-`tie` (Pflicht, sonst stünde «am häufigsten» womöglich falsch) und `perSession`; pro amtlichem
-Sachbereich die gezählten Abstimmungen jedes Berichts; `minVotes` und `minGroupSize` gegen die
+`tie` und `coverage` (Pflicht, sonst stünde «am häufigsten» womöglich falsch) und
+`perSession`; pro amtlichem Sachbereich die gezählten Abstimmungen jedes Berichts; `minVotes` und `minGroupSize` gegen die
 Regeln. Index-Dateien kommen aus `--export` und `--release-dir`. Nicht mitgeprüfte Berichte
 (Session-Release mit nur `bilanz.json`) ergeben einen Hinweis, ein älterer Index ohne Muster
 eine Warnung.

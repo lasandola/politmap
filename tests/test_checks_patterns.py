@@ -20,8 +20,10 @@ from checks.patterns import (
     PatternBasis,
     PatternChecker,
     ScopeFacts,
+    check_headline_coverage,
     eligible,
     expected_headline,
+    expected_headline_coverage,
     expected_top_business,
     in_display_order,
     pattern_rules,
@@ -135,6 +137,95 @@ def test_headline_close_tie():
     # Drei gleichauf (Supervision, Prüfung 95): alle nach Rang
     assert expected_headline([9, 9, 4, 9], 31, False, PR)["tiedWith"] == [1, 3]
     assert expected_headline([0, 0, 0, 0], 3, True, PR) is None
+
+
+def test_headline_coverage():
+    """headline.coverage (Regeln 0.12.0): first + second, nie tiedWith, Anteil kaufmännisch."""
+    head = expected_headline([40, 37, 1, 0], 100, False, PR)
+    assert expected_headline_coverage(head, [40, 37, 1, 0], 100, False) == {
+        "count": 77, "share": Fraction(77, 100),
+    }  # fmt: skip
+    # Drei gleichauf: nur die zwei genannten zählen (9 + 9, nicht 27)
+    counts = [9, 9, 4, 9]
+    head = expected_headline(counts, 31, False, PR)
+    assert head["tiedWith"] == [1, 3]
+    assert expected_headline_coverage(head, counts, 31, False) == {
+        "count": 18, "share": Fraction(5806, 10000),
+    }  # fmt: skip
+    # 5 von 160 = 0,03125: kaufmännisch 0,0313 (nicht 0,0312 wie bei gerader Rundung)
+    head = expected_headline([3, 2, 0, 0], 160, False, PR)
+    assert expected_headline_coverage(head, [3, 2, 0, 0], 160, False)["share"] == Fraction(
+        313, 10000
+    )
+    # Unter der Mindestzahl nur die Anzahl, ohne zweites Muster oder Schlagzeile null
+    head = expected_headline([9, 2, 9, 3], 23, True, PR)
+    assert expected_headline_coverage(head, [9, 2, 9, 3], 23, True) == {"count": 18, "share": None}
+    head = expected_headline([0, 5, 0, 0], 5, True, PR)
+    assert expected_headline_coverage(head, [0, 5, 0, 0], 5, True) is None
+    assert expected_headline_coverage(None, [0, 0, 0, 0], 3, True) is None
+
+
+@pytest.mark.parametrize(("strict", "severity", "code"), [
+    (True, "error", "missing_field"),
+    (False, "info", "not_in_export"),
+])  # fmt: skip
+def test_headline_coverage_missing(strict, severity, code):
+    """Fehlt headline.coverage: beim aktuellen Regelstand Fehler, bei älterem nur Hinweis."""
+    f = Findings()
+    check_headline_coverage(_coverage_report(), strict, f, 0.0001)
+    assert f.ok
+    rep = _coverage_report()
+    rep["headline"].pop("coverage")
+    check_headline_coverage(rep, strict, f, 0.0001)
+    assert [(x.check, x.severity, x.code, x.where) for x in f.items] == [
+        ("P4", severity, code, "nr-1: headline.coverage")
+    ]
+    if strict:
+        assert f.items[0].expected == {"count": 77, "share": 0.77}
+
+
+def _coverage_report(below: bool = False) -> dict:
+    items = [{"index": i, "count": n} for i, n in enumerate([40, 37, 1, 0])]
+    head = expected_headline([40, 37, 1, 0], 100, below, PR)
+    head["coverage"] = {"count": 77, "share": None if below else 0.77}
+    return {
+        "id": "nr-1",
+        "belowMinimum": below,
+        "totals": {"counted": 100},
+        "patterns": {"items": items},
+        "headline": head,
+    }
+
+
+@pytest.mark.parametrize(("change", "path"), [
+    (lambda r: r["headline"]["coverage"].update(count=78), "headline.coverage.count"),
+    (lambda r: r["headline"]["coverage"].update(count=78.0 + 0.5), "headline.coverage.count"),
+    (lambda r: r["headline"]["coverage"].update(count=True), "headline.coverage.count"),
+    (lambda r: r["headline"]["coverage"].update(share=0.7702), "headline.coverage.share"),
+    (lambda r: r["headline"]["coverage"].update(share=None), "headline.coverage.share"),
+    (lambda r: r["headline"]["coverage"].update(share="0.77"), "headline.coverage.share"),
+    (lambda r: r["headline"].update(coverage=None), "headline.coverage"),
+    (lambda r: r["headline"].update(coverage=77), "headline.coverage"),
+    # Unter der Mindestzahl kein Anteil
+    (lambda r: r.update(belowMinimum=True), "headline.coverage.share"),
+    # Ohne zweites Muster kein Anteil der zwei
+    (lambda r: r["headline"].update(second=None), "headline.coverage"),
+    # Anderes zweites Muster: andere Summe
+    (lambda r: r["headline"].update(second=2), "headline.coverage.count"),
+])  # fmt: skip
+def test_headline_coverage_without_raw_data(change, path):
+    """P4: coverage gleich Summe der Anzahlen von first und second (methode.md)."""
+    rep = _coverage_report()
+    change(rep)
+    f = Findings()
+    check_headline_coverage(rep, True, f, 0.0001)
+    hits = [x for x in f.errors() if x.code == "headline_coverage_sum"]
+    assert f"nr-1: {path}" in [x.where for x in hits], [(x.code, x.where) for x in f.items]
+    assert hits[0].expected is not None or hits[0].actual is not None
+    below = _coverage_report(below=True)
+    f = Findings()
+    check_headline_coverage(below, True, f, 0.0001)
+    assert f.ok
 
 
 def test_top_business_ties():
@@ -382,6 +473,18 @@ MANIPULATIONS = {
     "tied_with": ("nr-9999", lambda r: r["headline"].update(tiedWith=[3]), "headline"),
     "close": ("nr-leg52", lambda r: r["headline"].update(close=not r["headline"]["close"]),
               "headline"),
+    "headline_coverage_count": ("nr-9999", lambda r: r["headline"]["coverage"].update(
+        count=r["headline"]["coverage"]["count"] + 1), "headline_coverage"),
+    "headline_coverage_share": ("nr-leg52", lambda r: r["headline"]["coverage"].update(
+        share=r["headline"]["coverage"]["share"] + 0.01), "headline_coverage"),
+    "headline_coverage_share_null": ("nr-9996", lambda r: r["headline"]["coverage"].update(
+        share=None), "headline_coverage"),
+    "headline_coverage_null": ("nr-leg52-t2", lambda r: r["headline"].update(coverage=None),
+                               "headline_coverage"),
+    "headline_coverage_tied": ("nr-9998", lambda r: r["headline"]["coverage"].update(
+        count=sum(i["count"] for i in r["patterns"]["items"][:3])), "headline_coverage"),
+    "headline_coverage_missing": ("nr-leg52-t1", lambda r: r["headline"].pop("coverage"),
+                                  "missing_field"),
     "top_business": ("nr-9996", lambda r: r["topBusiness"].update(businessId=99),
                      "top_business"),
     "vote_pattern": ("nr-9999", lambda r: _pattern_vote(r).update(
@@ -400,6 +503,22 @@ MANIPULATIONS = {
     "missing_vote_pattern": ("nr-9996", lambda r: r["votes"][0].pop("pattern"),
                              "missing_field"),
 }  # fmt: skip
+
+
+def test_headline_coverage_without_raw_run(legislature, tmp_path):
+    """Ohne Rohdaten (Hook, --latest-session): headline.coverage gegen die Muster im Export."""
+    _, reports, _ = legislature
+    findings = _verify(tmp_path, None, reports)
+    assert findings.ok, [f for f in findings.errors()][:5]
+    bad = copy.deepcopy(reports)
+    bad["nr-9999"]["headline"]["coverage"]["count"] += 1
+    bad["nr-leg52-t2"]["headline"].pop("coverage")
+    findings = _verify(tmp_path, None, bad)
+    assert {(f.code, f.where) for f in findings.errors()} == {
+        ("headline_coverage_sum", "nr-9999: headline.coverage.count"),
+        ("missing_field", "nr-leg52-t2: headline.coverage"),
+        ("schema_missing_key", "nr-leg52-t2: headline.coverage"),
+    }
 
 
 @pytest.mark.parametrize("name", sorted(MANIPULATIONS))
