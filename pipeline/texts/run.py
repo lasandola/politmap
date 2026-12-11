@@ -17,7 +17,7 @@ from ..paths import ROOT
 from . import store
 from .budget import Budget
 from .checks import apply_rule_checks, name_pattern, texts_hash
-from .generate import ai_check, decide, generate_record, lms_load, model_info
+from .generate import ai_check, decide, generate_record, lms_load, model_info, rule_fails
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
 from .settings import Model, SetupError, TextSettings
 from .source import (
@@ -110,6 +110,8 @@ def _write_one(
     u = record["generated"]["usage"]
     budget.add(writer, u)
     note = f" FEHLER: {record['error']}" if record.get("error") else ""
+    if corr := record["generated"].get("correction"):
+        note += f", korrigiert ({corr['changedSentences']} Sätze geändert)"
     cost = f", CHF {u['chf']:.4f}" if "chf" in u else ""
     print(
         f"{label} {src.number} {record['checks']['status']}, "
@@ -375,6 +377,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
     status: Counter = Counter()
     pub = publishable(sel, settings, content)
     direct_ids = {x["id"] for x in pub["publishable"]}
+    corrected = fixed = follow_ups = 0
     for bid, src in sorted(sel.sources.items()):
         record = store.load(bid, content)
         if record is None:
@@ -386,6 +389,13 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             continue
         st = record["checks"]["status"]
         status[st] += 1
+        if result.generated.get(bid) == "generated" and record["generated"].get("correction"):
+            corrected += 1
+            fixed += not rule_fails(record)
+        if result.checked.get(bid) == "checked" and (record["checks"].get("ai") or {}).get(
+            "followUp"
+        ):
+            follow_ups += 1
         fails = sorted(
             {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "fail"}
         )
@@ -406,7 +416,16 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         _model_line("Schreiben", result.writer, labels),
         _model_line("Prüfen", result.checker, labels),
         f"- Texte: {_counts(result.generated, GENERATED_LABELS)}",
-        f"- KI-Prüfung: {_counts(result.checked, CHECKED_LABELS)}",
+        f"- KI-Prüfung: {_counts(result.checked, CHECKED_LABELS)}"
+        + (f", davon mit Nachfrage für fehlende Urteile {follow_ups}" if follow_ups else ""),
+        *(
+            [
+                f"- Korrekturrunde (Regelbefunde fail): {corrected} Geschäfte korrigiert, danach "
+                f"ohne Regelbefund fail {fixed}"
+            ]
+            if settings.correction_rounds
+            else []
+        ),
         "- Status der Texte in der Auswahl: "
         + (
             ", ".join(f"{k} {status[k]}" for k in ("ok", "warn", "fail", "kein Text") if status[k])

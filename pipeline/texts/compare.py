@@ -298,12 +298,15 @@ def summarize(run_dir: Path, ratings: dict) -> str:
         "",
         "| Modell | "
         + " | ".join(CRITERIA)
-        + " | beste | Prüfung fail | KI-Befunde | Tokens aus | Sekunden | CHF |",
-        "| --- | " + " | ".join("---" for _ in CRITERIA) + " | --- | --- | --- | --- | --- | --- |",
+        + " | beste | Prüfung fail | korrigiert | KI-Befunde | Tokens aus | Sekunden | CHF |",
+        "| --- | "
+        + " | ".join("---" for _ in CRITERIA)
+        + " | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for model in sorted(candidates):
         records = list(candidates[model].values())
         fails = sum(1 for r in records if _fails_rules(r))
+        corrected = sum(1 for r in records if (r.get("generated") or {}).get("correction"))
         usage = [(r.get("generated") or {}).get("usage") or {} for r in records]
         out_tokens = sum(u.get("outputTokens", 0) for u in usage)
         seconds = sum(u.get("seconds", 0) for u in usage)
@@ -314,13 +317,15 @@ def summarize(run_dir: Path, ratings: dict) -> str:
         lines.append(
             f"| {model} | "
             + " | ".join(cells)
-            + f" | {best[model]} | {fails}/{len(records)} | {ai} | {out_tokens} | {seconds:.0f}"
+            + f" | {best[model]} | {fails}/{len(records)} | {corrected}/{len(records)} | {ai}"
+            + f" | {out_tokens} | {seconds:.0f}"
             + f" | {chf:.4f} |"
         )
     lines += [
         "",
         "Skala 1 (schlecht) bis 5 (sehr gut). «Prüfung fail»: Geschäfte mit mindestens einem "
-        "Befund der Stufe fail in den regelbasierten Prüfungen. «KI-Befunde»: geprüfte "
+        "Befund der Stufe fail in den regelbasierten Prüfungen (nach der Korrekturrunde). "
+        "«korrigiert»: Geschäfte mit Korrekturrunde. «KI-Befunde»: geprüfte "
         "Geschäfte mit mindestens einem Befund der KI-Prüfung. CHF: geschätzte Kosten "
         "(Schreiben und Prüfen).",
     ]

@@ -97,7 +97,29 @@ def check_answer(user: str, findings: list[dict] | None = None) -> dict:
     return {"sentences": out}
 
 
-def fake_server(log: list, texts=TEXTS, findings=None, reject_schema=False, in_reasoning=False):
+def correction_answer(user: str, fix=None) -> dict:
+    """Antwort auf einen Korrekturauftrag: für jeden freigegebenen Satz fix(id, Satz) oder,
+    ohne fix oder wenn fix None liefert, der Satz unverändert."""
+    allowed = re.search(r"^Ändern darfst du nur diese Sätze: (.+)$", user, flags=re.MULTILINE)
+    ids = allowed.group(1).split(", ")
+    current = {}
+    for m in re.finditer(r"^\[([\w.]+)\] (.*)\n    Fakten: (.*)$", user, flags=re.MULTILINE):
+        current[m.group(1)] = {"text": m.group(2), "facts": m.group(3).split(", ")}
+    out = []
+    for sid in ids:
+        replacement = fix(sid, current[sid]) if fix else None
+        out.append({"id": sid, "replacement": replacement or [current[sid]]})
+    return {"sentences": out}
+
+
+def fake_server(
+    log: list,
+    texts=TEXTS,
+    findings=None,
+    reject_schema=False,
+    in_reasoning=False,
+    fix=None,
+):
     """Antwortet je nach verlangtem Schema wie ein OpenAI-kompatibler Server."""
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -112,6 +134,8 @@ def fake_server(log: list, texts=TEXTS, findings=None, reject_schema=False, in_r
             lang = re.search(r"Sprache: (\w+)", system).group(1)
             code = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]
             content = texts[code]
+        elif "korrigierst nur" in system:
+            content = correction_answer(body["messages"][1]["content"], fix)
         else:
             content = check_answer(body["messages"][1]["content"], findings)
         # Denkspur vor der Antwort, wie bei Qwen
