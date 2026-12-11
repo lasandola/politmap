@@ -1046,6 +1046,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .home-kpi-label { font: 400 14px/1.4 var(--sans); color: var(--sec); }
 .home-kpis .state { margin: 0; font: 400 15px var(--sans); color: var(--sec); }
 /* Platzhalter beim Laden, ungefähr so hoch wie Satz und Halbrund (CLS) */
+.home-lead-value.home-lead-counts { font-size: 44px; }
 .home-lead-wait { min-height: 150px; }
 .phemi-wait { min-height: 480px; }
 
@@ -1434,6 +1435,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .home-hero h1 { font-size: 60px; }
   .home-lead { font-size: 17px; }
   .home-lead-value { font-size: 48px; }
+  .home-lead-value.home-lead-counts { font-size: 36px; }
   .home-lead-wait { min-height: 128px; }
   .phemi-wait { min-height: 390px; }
   .home-kpi-value { font-size: 34px; }

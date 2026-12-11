@@ -4,6 +4,7 @@ import { formatMonthYear, pct, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { displayOrderOf, orderedGroups } from '../lib/groups'
 import { introData, introHall } from '../lib/intro'
+import { headlineCoverage } from '../lib/compat'
 import { heroItems, heroLead } from '../lib/hub'
 import { type CouncilSlug, sectionPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
@@ -69,11 +70,11 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
     [nrIndex, srIndex, latestNrId, latestSrId, nrReport, srReport],
   )
 
-  // Hero: je Rat die ersten Muster der Legislatur; der Satz folgt dem Rat im Halbrund
+  // Hero: je Rat die zwei Muster der Schlagzeile der Legislatur; der Satz folgt dem Rat im Halbrund
   const slides = useMemo<HemiSlide[]>(
     () =>
       hubs.flatMap((h) =>
-        heroItems(h.patterns.items).map((item, i) => ({
+        heroItems(h.patterns.items, h.leg.headline).map((item, i) => ({
           council: h.council,
           seatsFrom: h.report,
           item,
@@ -86,7 +87,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const [heroAt, setHeroAt] = useState(0)
   const heroCouncil = slides[Math.min(heroAt, slides.length - 1)]?.council ?? 'NR'
   const heroHub = hubs.find((h) => h.council === heroCouncil) ?? hubs[0]
-  const lead = heroHub ? heroLead(heroHub.patterns.items, heroHub.counted) : null
+  const lead = heroHub ? heroLead(heroHub.patterns.items, heroHub.leg.headline, headlineCoverage(heroHub.leg.headline)) : null
 
   let state: string | null = null
   if (failed) state = m.state.error
@@ -136,10 +137,18 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
             {state ? (
               <p className="state">{state}</p>
             ) : lead && heroHub ? (
-              <p className="home-lead">
-                <span className="home-lead-value num">{lead.share != null ? pct(lead.share) : m.bilanz.of(lead.count, heroHub.counted)}</span>{' '}
-                <span className="home-lead-text">{m.home.lead[heroHub.council](lead.k, formatMonthYear(heroHub.leg.from, m))}</span>
-              </p>
+              lead.share != null || lead.k === 1 ? (
+                <p className="home-lead">
+                  <span className="home-lead-value num">{lead.share != null ? pct(lead.share) : m.bilanz.of(lead.counts[0], heroHub.counted)}</span>{' '}
+                  <span className="home-lead-text">{m.home.lead[heroHub.council](lead.k, formatMonthYear(heroHub.leg.from, m))}</span>
+                </p>
+              ) : (
+                // Ohne Anteil aus dem Export (ältere Daten, unter minVotes): Anzahlen je Muster, keine Summe
+                <p className="home-lead">
+                  <span className="home-lead-value home-lead-counts num">{m.home.leadCounts(lead.counts)}</span>{' '}
+                  <span className="home-lead-text">{m.home.leadCountsText[heroHub.council](heroHub.counted, formatMonthYear(heroHub.leg.from, m))}</span>
+                </p>
+              )
             ) : nrReport ? (
               <LatestKpis report={nrReport} />
             ) : nr?.state === 'error' ? (

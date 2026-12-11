@@ -264,6 +264,9 @@ export interface Headline {
   close: boolean | null // zweites «knapp dahinter»; null unter minVotes oder ohne zweites
   tie: boolean // erstes und zweites gleich viele Abstimmungen (auch unter minVotes)
   tiedWith?: number[] // alle weiteren Muster (index) gleichauf mit dem ersten, nach Rang
+  // Anteil von first und second zusammen (Regeln 0.12.0): count = Summe ihrer Anzahlen, share
+  // null unter minVotes; null ohne second. Fehlt in älteren Exporten (lib/compat.ts).
+  coverage?: { count: number; share: number | null } | null
 }
 
 export interface PatternSessionPoint {

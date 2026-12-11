@@ -855,6 +855,12 @@ const de = {
           ? `der gezählten Abstimmungen im Ständerat seit ${since} folgen dem häufigsten Muster.`
           : `der gezählten Abstimmungen im Ständerat seit ${since} folgen einem dieser ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
     },
+    leadCounts: (counts: number[]) => counts.join(' und '),
+    // Ohne Anteil: hinter den Anzahlen je Muster (erstes und zweites Muster der Schlagzeile)
+    leadCountsText: {
+      NR: (counted: number, since: string) => `von ${counted} gezählten Abstimmungen im Nationalrat seit ${since} folgen dem ersten und dem zweiten dieser Muster.`,
+      SR: (counted: number, since: string) => `von ${counted} gezählten Abstimmungen im Ständerat seit ${since} folgen dem ersten und dem zweiten dieser Muster.`,
+    },
     // Ohne Muster im Index (ältere Daten): Kernzahl der neusten Session
     latestCross: (session: string) => `der gezählten Abstimmungen lagerübergreifend, ${session}`,
     latestCounted: (session: string) => `gezählte Abstimmungen, ${session}`,

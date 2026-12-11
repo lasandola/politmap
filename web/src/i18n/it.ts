@@ -808,6 +808,11 @@ const it: Messages = {
           ? `delle votazioni contate al Consiglio degli Stati da ${since} seguono lo schema più frequente.`
           : `delle votazioni contate al Consiglio degli Stati da ${since} seguono uno di questi ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi.`,
     },
+    leadCounts: (counts) => counts.join(' e '),
+    leadCountsText: {
+      NR: (counted, since) => `delle ${counted} votazioni contate al Consiglio nazionale da ${since} seguono il primo e il secondo di questi schemi.`,
+      SR: (counted, since) => `delle ${counted} votazioni contate al Consiglio degli Stati da ${since} seguono il primo e il secondo di questi schemi.`,
+    },
     latestCross: (session) => `delle votazioni contate oltre i campi, ${session}`,
     latestCounted: (session) => `votazioni contate, ${session}`,
     hemi: {

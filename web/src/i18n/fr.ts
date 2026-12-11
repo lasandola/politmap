@@ -809,6 +809,11 @@ const fr: Messages = {
           ? `des votes comptés au Conseil des États depuis ${since} suivent le schéma le plus fréquent.`
           : `des votes comptés au Conseil des États depuis ${since} suivent l’un de ces ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas.`,
     },
+    leadCounts: (counts) => counts.join(' et '),
+    leadCountsText: {
+      NR: (counted, since) => `des ${counted} votes comptés au Conseil national depuis ${since} suivent le premier et le second de ces schémas.`,
+      SR: (counted, since) => `des ${counted} votes comptés au Conseil des États depuis ${since} suivent le premier et le second de ces schémas.`,
+    },
     latestCross: (session) => `des votes comptés au-delà des camps, ${session}`,
     latestCounted: (session) => `votes comptés, ${session}`,
     hemi: {

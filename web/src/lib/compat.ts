@@ -1,4 +1,4 @@
-import type { SessionReport } from '../data/types'
+import type { Headline, SessionReport } from '../data/types'
 import { displayOrderOf, sortForDisplay } from './groups'
 
 // Ältere Exporte (vor den Bau-PRs 20, 24 und 28) haben einzelne Felder noch nicht, etwa wenn
@@ -43,3 +43,11 @@ export function inDisplayOrder<T extends Pick<SessionReport, 'groups' | 'display
 // der Datenstand älter ist als `monitor combine`, liefert das Laden null und die Seite zeigt einen
 // eigenen Zustand statt abzustürzen.
 export { businessShardOf, sessionBothOf } from './combined.ts'
+
+// Anteil der zwei Muster der Schlagzeile (headline.coverage, Regeln 0.12.0). Exporte davor haben
+// das Feld nicht: dann null, und die Seite nennt nur die Anzahlen je Muster (lib/hub.ts).
+export function headlineCoverage(headline: Headline | null | undefined): { count: number; share: number | null } | null {
+  const c = headline?.coverage
+  if (!c || typeof c.count !== 'number') return null
+  return { count: c.count, share: typeof c.share === 'number' ? c.share : null }
+}
