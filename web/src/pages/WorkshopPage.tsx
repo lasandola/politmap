@@ -2,12 +2,13 @@ import type { GroupCode, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { Link } from '../layout/Link'
 import { available } from '../lib/compat'
+import { councilCrumbs } from '../lib/crumbs'
 import { abbrOf, abbrs } from '../lib/groups'
-import { reportPath, sectionPath, splitSessionId } from '../lib/route'
+import { sectionPath, splitSessionId } from '../lib/route'
 import { ruleValues, shareKey } from '../lib/rulesView'
-import { sessionTitle } from '../lib/sessions'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
 import { MajorityCalculator } from '../viz/MajorityCalculator'
@@ -36,8 +37,6 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
   const t = usePages().method
   const rules = ruleValues(report.source)
   const { council: councilSlug, scope } = splitSessionId(report.id)
-  const council = m.council[report.council]
-  const title = sessionTitle(report, lang, m)
   const counted = report.totals.counted
   const below = report.belowMinimum
   const has = available(report)
@@ -118,8 +117,11 @@ export function WorkshopPage({ report }: { report: SessionReport }) {
   return (
     <main className="page workshop wrap" id="main">
       <header className="ws-head">
-        <Breadcrumbs items={[{ label: m.crumbs.report(council, title), href: reportPath(lang, councilSlug, scope) }, { label: m.workshop.title }]} />
-        <h1>{m.workshop.title}</h1>
+        <Breadcrumbs items={[...councilCrumbs(lang, m, report, councilSlug, scope), { label: m.workshop.title }]} />
+        <div className="ia-title">
+          <h1>{m.workshop.title}</h1>
+          <CouncilSwitch council={councilSlug} scope={scope} page="workshop" />
+        </div>
         <p className="ws-lead">{m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)}</p>
       </header>
 

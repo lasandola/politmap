@@ -31,6 +31,7 @@ const fr: Messages = {
     home: 'Accueil',
     report: (council, period) => `${council}, ${period}`,
     group: (abbr) => `Groupe ${abbr}`,
+    business: (number) => `Objet ${number}`,
   },
   season: {
     winter: (y) => `Session d’hiver ${y}`,
@@ -40,7 +41,8 @@ const fr: Messages = {
   },
   scope: {
     clearTopic: 'Retirer le thème',
-    label: 'Sélection\u202f: conseil, période et thème',
+    label: 'Sélection\u202f: période et thème',
+    labelWithCouncil: 'Sélection\u202f: conseil, période et thème',
     council: 'Conseil',
     councilHint: 'Les deux conseils ne sont jamais additionnés.',
     period: 'Période',
@@ -926,7 +928,27 @@ const fr: Messages = {
     pilot: 'Politmap est un projet pilote. Nous mettons en place des contrôles et des améliorations en continu.',
     source: (name, date, rules) =>
       `Source\u202f: ${name}. Données téléchargées le ${date}. Analyse propre, pas une publication officielle. Règles version ${rules}.`,
+    sourceShort: (name, date) => `Source\u202f: ${name}. Données téléchargées le ${date}. Analyse propre, pas une publication officielle.`,
     snapshot: (id) => `État des données brutes ${id}.`,
+  },
+  sessionPage: {
+    kicker: (from, to) => `Session · deux conseils · ${from} – ${to}`,
+    businesses: (n) => (n === 1 ? `${n} objet` : `${n} objets`),
+    lead: (total, nr, sr, both) =>
+      `Le Conseil national et le Conseil des États ont voté sur ${total} : ${nr} au Conseil national, ${sr} au Conseil des États, dont ${both} dans les deux.`,
+    leadOne: (council, total) => `Le ${council} a voté sur ${total}.`,
+    councils: 'Les conseils durant cette session',
+    counted: (n) => (n === 1 ? `${n} vote pris en compte` : `${n} votes pris en compte`),
+    toCouncil: { NR: 'Bilan du Conseil national', SR: 'Bilan du Conseil des États' },
+    loading: 'Chargement de la session …',
+    missing: 'Il n’existe pas encore de vue d’ensemble des deux conseils pour cette session.',
+  },
+  businessPage: {
+    loading: 'Chargement de l’objet …',
+    missing: 'Cet objet ne figure pas dans les sessions analysées.',
+    stations: 'Votes par conseil et par session',
+    votes: (n) => (n === 1 ? `${n} vote` : `${n} votes`),
+    toList: 'Vers la liste',
   },
   state: {
     loading: 'Chargement des données …',

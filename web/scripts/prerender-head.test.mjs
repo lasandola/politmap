@@ -3,7 +3,7 @@
 // die der Texte-Editor ohne Review veröffentlicht.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { bilanzDescription, clip, esc, headFor, jsonLd, ldJson, pageHtml, sentences } from './prerender-head.mjs'
+import { bilanzDescription, clip, esc, headFor, jsonLd, ldJson, newestSession, pageHtml, sentences } from './prerender-head.mjs'
 
 const SITE = 'https://politmap.ch'
 const SHELL = `<!doctype html>
@@ -144,4 +144,16 @@ test('Bilanz-Beschreibung nennt «vorläufig» und Abrufzeit (CF2), nur ganze S�
   assert.equal(bilanzDescription('Erster Satz mit 5 von 9 Mal. Zweiter.', null), 'Erster Satz mit 5 von 9 Mal. Zweiter.')
   assert.equal(bilanzDescription(`${tie} ${tie}`, null), `${tie} ${tie}`)
   assert.equal(bilanzDescription(`${tie} ${tie}`, null, { headline: false }), 'Die Mehrheit bildeten Grüne, SP, GLP, Mitte-EVP und FDP: 1082 von 3971 Mal. Fast gleich oft bildeten andere Fraktionen die Mehrheit.')
+})
+
+test('newestSession: neuste Session über beide Räte, vorläufig solange ein Rat nicht abgeschlossen hat', () => {
+  const idx = (c, sessions) => ({ council: c, legislatures: [{ number: 52, sessions }] })
+  const nr = idx('nr', [
+    { id: 'nr-5215', start: '2026-09-07', status: 'final' },
+    { id: 'nr-5216', start: '2026-11-30', status: 'final' },
+  ])
+  const sr = idx('sr', [{ id: 'sr-5216', start: '2026-11-30', status: 'provisional' }])
+  assert.deepEqual(newestSession([nr, sr]), { scope: '5216', provisional: true })
+  assert.deepEqual(newestSession([nr]), { scope: '5216', provisional: false })
+  assert.equal(newestSession([]), null)
 })

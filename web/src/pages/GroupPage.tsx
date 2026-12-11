@@ -3,6 +3,7 @@ import { listJoin, pct, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { DataStatus } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
+import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, reportPath } from '../lib/route'
@@ -54,7 +55,7 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
     <main className="page group-page wrap" id="main">
       <Breadcrumbs
         items={[
-          { label: m.crumbs.report(m.council[report.council], sessionName ?? legLabel), href: reportPath(lang, council, scope) },
+          ...councilCrumbs(lang, m, session ?? { council: report.council, title: report.title, start: report.start }, council, scope),
           { label: m.crumbs.group(pick(g.abbr, lang)) },
         ]}
       />

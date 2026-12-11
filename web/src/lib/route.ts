@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import type { Lang } from '../data/types'
-import { isLang } from '../i18n'
 
 // Adressschema (mit dem Bau-Thread vereinbart):
 //   /{lang}/{rat}/{zeitraum}/            Bilanz, z. B. /de/nr/5216/, später /de/nr/leg52/, /de/nr/all/
@@ -8,6 +7,8 @@ import { isLang } from '../i18n'
 //   /{lang}/{rat}/{zeitraum}/votes/{id}/ eine Abstimmung im Detail (ID der Parlamentsdienste)
 //   /{lang}/{rat}/{zeitraum}/workshop/   Werkstatt: alle Kennzahlen für Fachleute (neue Vision)
 //   /{lang}/{rat}/{zeitraum}/group/{code}/ eine Fraktion: mit wem sie stimmte (Vision PR 4), Code klein, z. B. m-e
+//   /{lang}/{sessionId}/                 Session beider Räte, z. B. /de/5216/ (11.12.2026)
+//   /{lang}/business/{businessId}/       ein Geschäft über Räte und Sessionen, z. B. /de/business/20260041/
 //   /{lang}/                             Startseite
 //   /{lang}/method/, /data/, /about/     Begleitseiten
 //   /{lang}/strategy/                    Angebot (vorher Strategie)
@@ -23,10 +24,18 @@ export type Route =
   | { page: 'vote'; lang: Lang; council: CouncilSlug; scope: string; voteId: string }
   | { page: 'workshop'; lang: Lang; council: CouncilSlug; scope: string }
   | { page: 'group'; lang: Lang; council: CouncilSlug; scope: string; group: string }
+  | { page: 'session'; lang: Lang; sessionId: string }
+  | { page: 'business'; lang: Lang; businessId: string }
   | { page: 'later'; lang: Lang; section: Section; council?: CouncilSlug; scope?: string }
   | { page: 'notFound'; lang: Lang }
 
-const base = import.meta.env.BASE_URL
+// Ohne Vite (Node-Tests, scripts/route.test.mjs) gilt die Wurzel
+const base: string = import.meta.env?.BASE_URL ?? '/'
+
+// Wie LANGS in i18n, hier ohne die Texte zu laden (route.ts läuft auch in den Node-Tests)
+function isLang(x: string | undefined): x is Lang {
+  return x === 'de' || x === 'fr' || x === 'it'
+}
 
 export function parseRoute(pathname: string): Route {
   const rel = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, '')
@@ -38,6 +47,8 @@ export function parseRoute(pathname: string): Route {
   if (a === 'method' || a === 'data' || a === 'about' || a === 'strategy') {
     return parts.length === 2 ? { page: 'later', lang, section: a } : { page: 'notFound', lang }
   }
+  if (/^\d{4}$/.test(a) && parts.length === 2) return { page: 'session', lang, sessionId: a }
+  if (a === 'business' && parts.length === 3 && /^[1-9]\d{0,11}$/.test(b)) return { page: 'business', lang, businessId: b }
   if ((a === 'nr' || a === 'sr') && b && /^(\d{4}|leg\d{2}|all)$/.test(b)) {
     if (!c) return { page: 'report', lang, council: a, scope: b }
     if (c === 'votes' && parts.length === 4) return { page: 'votes', lang, council: a, scope: b }
@@ -50,6 +61,15 @@ export function parseRoute(pathname: string): Route {
 
 export function reportPath(lang: Lang, council: CouncilSlug, scope: string): string {
   return `${base}${lang}/${council}/${scope}/`
+}
+
+// Session beider Räte, Ziel von «Bilanz» im Kopf und von a.home-cta (11.12.2026)
+export function sessionPagePath(lang: Lang, scope: string | number): string {
+  return `${base}${lang}/${scope}/`
+}
+
+export function businessPath(lang: Lang, businessId: string | number): string {
+  return `${base}${lang}/business/${businessId}/`
 }
 
 export function sectionPath(lang: Lang, section: Section, council?: CouncilSlug, scope?: string): string {

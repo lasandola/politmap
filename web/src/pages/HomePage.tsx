@@ -24,7 +24,8 @@ interface Props {
   sr: Load<SessionHead> | null
   failed: boolean
   empty: boolean
-  reportHref: string
+  reportHref: string // Session beider Räte der neusten Session (Ziel von «Bilanz» und a.home-cta)
+  newestTitle: string | null
   latest: { nr: Latest; sr: Latest }
 }
 
@@ -38,7 +39,7 @@ type Legislature = ScopeIndex['legislatures'][number]
 // (index-<rat>.json, aus dem Legislaturexport kopiert), Sitze und Sätze der Sessionen aus deren
 // Export. Die Seite zählt nichts nach. Ohne Muster im Index (ältere Daten) zeigt der Hero die
 // Kernzahl der neusten Session.
-export function HomePage({ nr, sr, failed, empty, reportHref, latest }: Props) {
+export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, latest }: Props) {
   const { lang, m } = useI18n()
   const nrIndex = useCouncilIndex('nr')
   const nrReport = nr?.state === 'ready' ? nr.data : null
@@ -129,9 +130,10 @@ export function HomePage({ nr, sr, failed, empty, reportHref, latest }: Props) {
             )}
           </div>
           <p className="home-actions">
-            {/* Klasse home-cta: die Überwachung folgt diesem Link zur Bilanz (Deploy PR 78), nicht umbenennen */}
-            <Link className="home-cta" href={nrHref}>
-              {nrReport ? m.home.toSession(sessionTitle(nrReport, lang, m)) : m.home.toReport} →
+            {/* Klasse home-cta: die Überwachung folgt diesem Link zur Bilanz (Deploy PR 78), nicht umbenennen.
+                Ziel seit 11.12.2026 die Session beider Räte der neusten Session (dort ebenfalls .kpis) */}
+            <Link className="home-cta" href={reportHref}>
+              {newestTitle ? m.home.toSession(newestTitle) : m.home.toReport} →
             </Link>
             {intro && (
               <button type="button" className="home-intro" onClick={() => setIntroOpen(true)}>

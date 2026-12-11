@@ -37,3 +37,9 @@ export function available(report: SessionReport): Available {
 export function inDisplayOrder<T extends Pick<SessionReport, 'groups' | 'displayOrder'>>(report: T): T {
   return { ...report, groups: sortForDisplay(report.groups, displayOrderOf(report)) }
 }
+
+// Dateien beider Räte (session-<id>.json, businesses/<k>.json): Prüfung und Darstellungsfolge in
+// lib/combined.ts (dort ohne Laufzeit-Abhängigkeiten, für die Node-Tests). Fehlt eine Datei, weil
+// der Datenstand älter ist als `monitor combine`, liefert das Laden null und die Seite zeigt einen
+// eigenen Zustand statt abzustürzen.
+export { businessShardOf, sessionBothOf } from './combined.ts'

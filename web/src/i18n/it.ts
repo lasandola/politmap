@@ -34,6 +34,7 @@ const it: Messages = {
     home: 'Pagina iniziale',
     report: (council, period) => `${council}, ${period}`,
     group: (abbr) => `Gruppo ${abbr}`,
+    business: (number) => `Oggetto ${number}`,
   },
   season: {
     winter: (y) => `Sessione invernale ${y}`,
@@ -43,7 +44,8 @@ const it: Messages = {
   },
   scope: {
     clearTopic: 'Togliere il tema',
-    label: 'Selezione: consiglio, periodo e tema',
+    label: 'Selezione: periodo e tema',
+    labelWithCouncil: 'Selezione: consiglio, periodo e tema',
     council: 'Consiglio',
     councilHint: 'Le due Camere non vengono mai sommate.',
     period: 'Periodo',
@@ -925,7 +927,27 @@ const it: Messages = {
     pilot: 'Politmap è un progetto pilota. Verifiche e miglioramenti vengono introdotti di continuo.',
     source: (name, date, rules) =>
       `Fonte: ${name}. Dati scaricati il ${date}. Analisi propria, non una pubblicazione ufficiale. Regole versione ${rules}.`,
+    sourceShort: (name, date) => `Fonte: ${name}. Dati scaricati il ${date}. Analisi propria, non una pubblicazione ufficiale.`,
     snapshot: (id) => `Stato dei dati grezzi ${id}.`,
+  },
+  sessionPage: {
+    kicker: (from, to) => `Sessione · entrambe le Camere · ${from} – ${to}`,
+    businesses: (n) => (n === 1 ? `${n} oggetto` : `${n} oggetti`),
+    lead: (total, nr, sr, both) =>
+      `Il Consiglio nazionale e il Consiglio degli Stati hanno votato su ${total}: ${nr} nel Consiglio nazionale, ${sr} nel Consiglio degli Stati, di cui ${both} in entrambi.`,
+    leadOne: (council, total) => `Il ${council} ha votato su ${total}.`,
+    councils: 'Le Camere in questa sessione',
+    counted: (n) => (n === 1 ? `${n} votazione considerata` : `${n} votazioni considerate`),
+    toCouncil: { NR: 'Bilancio del Consiglio nazionale', SR: 'Bilancio del Consiglio degli Stati' },
+    loading: 'Caricamento della sessione …',
+    missing: 'Per questa sessione non c’è ancora una panoramica delle due Camere.',
+  },
+  businessPage: {
+    loading: 'Caricamento dell’oggetto …',
+    missing: 'Questo oggetto non figura nelle sessioni analizzate.',
+    stations: 'Votazioni per Camera e sessione',
+    votes: (n) => (n === 1 ? `${n} votazione` : `${n} votazioni`),
+    toList: 'Alla lista',
   },
   state: {
     loading: 'Caricamento dei dati …',

@@ -29,7 +29,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Feste Folge in allen Grafiken, Legenden und Sätzen, beide Räte: Grüne, SP, GLP, Mitte, FDP, SVP (A17).
   Die Folge kommt aus dem Export (`displayOrder`); die Achsengrafik «Für Fachleute» bleibt positionsgetreu.
 - Farben angelehnt an die Parteifarben (`--g-<Code>`, A2, A23). Nur als Fläche, nie als Text, und an
-  jeder Fraktionsmarke das Kürzel (Farbsehschwäche).
+  jeder Fraktionsmarke das Kürzel (Farbsehschwäche). Grüne, GLP und SVP unterscheiden sich in
+  Helligkeit und Farbton; neue Farben gegen alle sieben Flächen prüfen, normal und mit
+  Farbsehschwäche, ≥ 3:1 zu `--hero-bg` und `--bg`.
 - Muster heissen nur nach den Fraktionen, mit Zeichen (Mehrheit oben, übrige unten); keine Etiketten
   wie «bürgerlich» (A34). Lagerübergreifend gefüllt, ein Lager umrandet, gleich stark (A35).
 - Geschlossenheit und Zugehörigkeit zu Mustern nur als Anzahl, nie als Erfolgsquote; keine Ranglisten

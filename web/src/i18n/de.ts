@@ -33,6 +33,7 @@ const de = {
     home: 'Startseite',
     report: (council: string, period: string) => `${council}, ${period}`,
     group: (abbr: string) => `Fraktion ${abbr}`,
+    business: (number: string) => `Geschäft ${number}`,
   },
   season: {
     winter: (y: number) => `Wintersession ${y}`,
@@ -42,7 +43,8 @@ const de = {
   },
   scope: {
     clearTopic: 'Thema aufheben',
-    label: 'Auswahl: Rat, Zeitraum und Thema',
+    label: 'Auswahl: Zeitraum und Thema',
+    labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
     council: 'Rat',
     councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',
@@ -967,7 +969,28 @@ const de = {
     pilot: 'Politmap ist ein Pilot. Prüfungen und Verbesserungen setzen wir laufend um.',
     source: (name: string, date: string, rules: string) =>
       `Quelle: ${name}. Daten heruntergeladen am ${date}. Eigene Auswertung, keine amtliche Publikation. Regeln Version ${rules}.`,
+    sourceShort: (name: string, date: string) => `Quelle: ${name}. Daten heruntergeladen am ${date}. Eigene Auswertung, keine amtliche Publikation.`,
     snapshot: (id: string) => `Rohdaten-Stand ${id}.`,
+  },
+  // Session beider Räte (/de/5216/, 11.12.2026) und Geschäft über Räte und Sessionen (/de/business/…/)
+  sessionPage: {
+    kicker: (from: string, to: string) => `Session · beide Räte · ${from} bis ${to}`,
+    businesses: (n: number) => (n === 1 ? `${n} Geschäft` : `${n} Geschäfte`),
+    lead: (total: string, nr: number, sr: number, both: number) =>
+      `Nationalrat und Ständerat haben über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
+    leadOne: (council: string, total: string) => `Der ${council} hat über ${total} abgestimmt.`,
+    councils: 'Die Räte in dieser Session',
+    counted: (n: number) => (n === 1 ? `${n} gezählte Abstimmung` : `${n} gezählte Abstimmungen`),
+    toCouncil: { NR: 'Bilanz des Nationalrats', SR: 'Bilanz des Ständerats' },
+    loading: 'Die Session wird geladen …',
+    missing: 'Für diese Session gibt es noch keine Übersicht beider Räte.',
+  },
+  businessPage: {
+    loading: 'Das Geschäft wird geladen …',
+    missing: 'Dieses Geschäft kommt in den ausgewerteten Sessionen nicht vor.',
+    stations: 'Abstimmungen nach Rat und Session',
+    votes: (n: number) => (n === 1 ? `${n} Abstimmung` : `${n} Abstimmungen`),
+    toList: 'Zur Liste',
   },
   state: {
     loading: 'Lade Daten …',

@@ -4,8 +4,9 @@ import { dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '
 import { DataStatus } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
-import { type CouncilSlug, reportPath, sectionPath, votePath } from '../lib/route'
+import { type CouncilSlug, sectionPath, votePath } from '../lib/route'
 import { coalitionSentence } from '../lib/sentences'
 import { sessionTitle } from '../lib/sessions'
 import { chronological, committeeNames, localizedUrl, sidesOf, subjectText, voteKind } from '../lib/votes'
@@ -143,7 +144,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
     <main className="page wrap vote-page" id="main">
       <Breadcrumbs
         items={[
-          { label: m.crumbs.report(m.council[report.council], sessionTitle(report, lang, m)), href: reportPath(lang, council, scope) },
+          ...councilCrumbs(lang, m, report, council, scope),
           { label: m.nav.votes, href: listHref },
           { label: `${vote.business.number} ${m.voteType[vote.voteType]}` },
         ]}

@@ -1,5 +1,7 @@
 import type { AggregateHead, ScopeIndex } from '../data/types'
 import { formatMonthYear, pct, useI18n } from '../i18n'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { DataStatus } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
 import { orderedGroups } from '../lib/groups'
@@ -69,8 +71,13 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
   return (
     <main className="page legislature wrap" id="main">
       <section className="b-head" aria-labelledby="leg-h">
+        <Breadcrumbs items={[{ label: m.crumbs.report(m.council[report.council], legLabel) }]} />
         <DataStatus report={report} />
-        <p className="kicker">{m.legislature.kicker(m.council[report.council], legLabel, period)}</p>
+        {/* Rat am Titel (11.12.2026, Tafel IALegislatur), nicht mehr im Auswahlband */}
+        <div className="ia-title">
+          <p className="kicker">{m.legislature.kicker(m.council[report.council], legLabel, period)}</p>
+          <CouncilSwitch council={council} scope={scope} />
+        </div>
         <div className="b-headline">
           <h1 id="leg-h">{headline}</h1>
           {headGlyphs.length > 0 && (

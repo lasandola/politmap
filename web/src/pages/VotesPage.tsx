@@ -4,9 +4,9 @@ import { formatDayLong, pick, useI18n, voteSubline } from '../i18n'
 import { DataStatus } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { councilCrumbs } from '../lib/crumbs'
 import { orderedGroups } from '../lib/groups'
-import { type CouncilSlug, reportPath, votePath } from '../lib/route'
-import { sessionTitle } from '../lib/sessions'
+import { type CouncilSlug, votePath } from '../lib/route'
 import { VOTE_TYPES, businessPositions, businessRuns, chronological, patternOfVote, subjectText, voteKind } from '../lib/votes'
 import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
@@ -111,9 +111,9 @@ export function VotesPage({
 
   return (
     <>
-      <ScopePanel sessions={sessions} council={council} scope={scope} report={report} page="votes" filters={filters} filterText={filterText} />
+      <ScopePanel sessions={sessions} council={council} scope={scope} report={report} page="votes" withCouncil filters={filters} filterText={filterText} />
     <main className="page wrap" id="main">
-      <Breadcrumbs items={[{ label: m.crumbs.report(m.council[report.council], sessionTitle(report, lang, m)), href: reportPath(lang, council, scope) }, { label: m.nav.votes }]} />
+      <Breadcrumbs items={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]} />
       {/* Kopf schlank (7.12.2026): Titel, Datenstand, eine Zeile mit Anzahl und «So lesen»;
           Erklärungen nur im Aufklapper, damit die Liste auch mobil gleich sichtbar ist */}
       <section className="lead list-lead">

@@ -18,17 +18,19 @@
   --shadow: 0 8px 28px rgb(28 27 25 / 10%), 0 1px 3px rgb(28 27 25 / 6%);
   --radius: 10px;
 
-  /* Fraktionsfarben, angelehnt an die Parteifarben (Entscheid).
-     Sie sind für Farbsehschwäche nicht unterscheidbar genug: jede Marke trägt darum ihr Kürzel. */
+  /* Fraktionsfarben, angelehnt an die Parteifarben (Entscheid, Variante C vom 11.12.2026).
+     Sie sind für Farbsehschwäche nicht unterscheidbar genug: jede Marke trägt darum ihr Kürzel.
+     Grüntöne über Helligkeit getrennt (hell SVP < GLP < Grüne), Grüne bläulich, GLP gelblich. */
   --g-S: #cf2a3b;
-  --g-G: #2f7d3a;
-  --g-GL: #86940f;
-  --g-M-E: #d9730d;
-  /* FDP heller als die SVP, damit die kleinen Quadrate unterscheidbar sind (7.12.2026). Kontrast zum
-     Hintergrund nur knapp über 3:1: nur als Fläche, nie als Textfarbe und nie mit weisser Schrift darauf. */
-  --g-RL: #4a8ae0;
-  --g-V: #184b2c;
-  --g-other: #8a857b;
+  --g-G: #0b7f52;
+  --g-GL: #4f6400;
+  --g-M-E: #d56215;
+  /* FDP heller als die SVP, damit die kleinen Quadrate unterscheidbar sind (7.12.2026). Kontrast
+     3.05:1 zu --hero-bg und 3.6:1 zu --bg: nur als Fläche, nie als Textfarbe und nie mit weisser
+     Schrift darauf. */
+  --g-RL: #3e85dd;
+  --g-V: #0d3a20;
+  --g-other: #858076;
   /* Abschnitte in «Worüber abgestimmt wurde»: neutral, nie Fraktionsfarben */
   --topic-seg: #d9d4c9;
   /* Massstab: Spur und Band der abgeschlossenen Sessionen */
@@ -68,12 +70,12 @@
   --hatch: #9a9488;
   --shadow: 0 6px 18px rgb(0 0 0 / 45%);
   --g-S: #e8606b;
-  --g-G: #6cc078;
-  --g-GL: #bcc83e;
+  --g-G: #4fd08e;
+  --g-GL: #d8e04a;
   --g-M-E: #f08f33;
   --g-RL: #6e9ce6;
-  --g-V: #3a9a5d;
-  --g-other: #8f897d;
+  --g-V: #2d814b;
+  --g-other: #9a9488;
   --topic-seg: #46433c;
   --track: #2a2925;
   --band: #4a4740;
@@ -152,14 +154,8 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + var(--scope-h, 0px) + 16
 .chev { transition: transform var(--t-fast, 160ms) ease; }
 .scope-meta { margin-left: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font: 400 13px var(--sans); color: var(--sec); }
 .scope-note { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); font-weight: 500; }
-/* Aktive Auswahl im mitlaufenden Band: Muster als Chip, Thema mit eigenem Knopf zum Aufheben */
-.scope-sel { display: flex; padding-bottom: 10px; margin-top: -2px; }
+/* Aktive Auswahl im mitlaufenden Band: Thema mit eigenem Knopf zum Aufheben */
 .scope-pill-group { display: inline-flex; align-items: center; gap: 4px; }
-.scope-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 13.5px var(--sans); max-width: 100%; }
-.scope-chip > span:not(.pglyph) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.scope-chip .pg-cell { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent); }
-.scope-chip .pg-cell.on { box-shadow: 0 0 0 1px var(--bg); }
-.scope-chip .pg-line { background: var(--bg); opacity: 0.5; }
 .scope-x { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .scope-x:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 .scope-pill-group .scope-x { color: var(--ink); width: 36px; height: 36px; border: 1px solid var(--rule); }
@@ -456,6 +452,11 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
 .breadcrumbs a { color: var(--sec); text-decoration: underline; text-decoration-color: var(--muted-line); text-underline-offset: 3px; }
 .breadcrumbs a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .breadcrumbs [aria-current='page'] { color: var(--ink); font-weight: 500; }
+/* Seitentitel mit Rat-Schalter (11.12.2026, Tafel IARat): der Rat steht beim Titel, nicht im Auswahlband */
+.ia-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; min-width: 0; }
+.ia-title > * { min-width: 0; }
+.ia-title h1, .ia-title .bk-h1, .ia-title .kicker { margin: 0; }
+.ia-title .segmented { flex: none; }
 .vote-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); gap: 24px 48px; max-width: none; align-items: start; }
 .vote-lead-text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .vote-lead-pattern { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
@@ -688,9 +689,6 @@ button.mrow:hover { background: var(--surface); }
   .scope .segmented button, .scope .segmented a { font-size: 13px; padding: 6px 12px; }
   .scope-pill { min-height: 36px; padding: 0 12px; font-size: 13px; }
   .scope-copy { display: none; }
-  .scope-sel { padding-bottom: 8px; }
-  .scope-chip { min-height: 36px; font-size: 13px; padding-block: 4px; }
-  .scope-chip > span:not(.pglyph) { white-space: normal; line-height: 1.3; }
   .scope-meta { margin-left: 0; flex-wrap: nowrap; white-space: nowrap; }
   .site-header .wrap { gap: 4px 16px; }
   .brand-group { gap: 6px; }
@@ -2181,3 +2179,29 @@ main.page.legislature, main.page.group-page { gap: 32px; padding-block: 40px 96p
   .breadcrumbs a, .pilot-badge { position: relative; }
   .breadcrumbs a::after, .pilot-badge::after { content: ''; position: absolute; inset: -8px -4px; }
 }
+
+/* Pfad und Rat-Schalter im Kopf der Ratsseite (11.12.2026, Tafel IARat) */
+.bk-head > .breadcrumbs { margin-bottom: 14px; }
+.bk-head > .ia-title { margin-top: 12px; }
+
+/* Session beider Räte (11.12.2026, Tafel IASession; erster Stand, Inhalt folgt in Schritt 2) */
+.sx-kicker { margin: 0 0 10px; font-weight: 600; }
+.session-page .bk-h1 { margin-top: 0; }
+.sx-kpis { display: block; }
+.sx-lead { margin: 14px 0 0; max-width: 760px; font: 400 18px/1.55 var(--sans); color: var(--sec); }
+.session-page .b-head > .data-status { margin-top: 12px; }
+.sx-councils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sx-council h3 { margin: 0; font: 500 22px/1.2 var(--serif); }
+.sx-note { margin: 0; color: var(--sec); }
+.sx-link { font-weight: 600; align-self: flex-start; }
+@media (max-width: 640px) {
+  .sx-councils { grid-template-columns: minmax(0, 1fr); }
+  .sx-lead { font-size: 16.5px; }
+}
+
+/* Geschäft über Räte und Sessionen (11.12.2026, Tafel IAGeschaeft; erster Stand, Inhalt folgt in Schritt 6) */
+.business-page .b-head h1 { margin: 0; max-width: 900px; font: 500 clamp(28px, 4vw, 44px)/1.12 var(--serif); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.biz-stations { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.biz-stations li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.biz-station-name { flex: 1 1 260px; min-width: 0; font-weight: 500; }
+.biz-station-count { color: var(--sec); }

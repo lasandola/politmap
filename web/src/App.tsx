@@ -1,17 +1,20 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { loadCouncilIndex } from './data/load'
 import type { ScopeIndex } from './data/types'
-import { I18nContext, catalogs } from './i18n'
+import { I18nContext, catalogs, pick } from './i18n'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
-import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, splitSessionId, useLocationPath } from './lib/route'
+import { latestDownload } from './lib/combined'
+import { type CouncilSlug, navigate, parseRoute, preferredLang, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { sessionTitle } from './lib/sessions'
-import { type Load, useAggregate, useReport, useReportHead } from './lib/useReport'
+import { type Load, useAggregate, useBusiness, useReport, useReportHead, useSessionBoth } from './lib/useReport'
+import { BusinessPage } from './pages/BusinessPage'
 import { HomePage } from './pages/HomePage'
 import { PageLinksContext } from './pages/doc/links'
 import { ReportPage } from './pages/ReportPage'
+import { SessionPage } from './pages/SessionPage'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
@@ -75,6 +78,11 @@ export default function App() {
   // Startseite und Begleitseiten brauchen nur den Kopf (Sitze, Sätze, Quelle), nicht die Abstimmungen
   const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
   const srHead = useReportHead(isHome ? (latestSr?.id ?? null) : null)
+  // Session beider Räte und Geschäft über Räte und Sessionen (11.12.2026)
+  const both = useSessionBoth(route.page === 'session' ? route.sessionId : null)
+  const business = useBusiness(route.page === 'business' ? route.businessId : null)
+  const bothData = both?.state === 'ready' ? both.data : null
+  const businessData = business?.state === 'ready' ? business.data : null
 
   // Adresse ohne Sprache: Startseite in der bevorzugten Sprache
   useEffect(() => {
@@ -93,6 +101,15 @@ export default function App() {
       document.title = [m.brand, m.home.title].join(' · ')
       return
     }
+    if (route.page === 'session') {
+      document.title = [bothData ? sessionTitle(bothData, lang, m) : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
+    if (route.page === 'business') {
+      const b = businessData?.business
+      document.title = [b ? `${b.number ?? businessData.businessId} ${pick(b.title, lang).trim()}` : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
     if (legScope && agg && route.page === 'report') {
       document.title = [m.council[agg.council], m.scope.legislatureN(agg.legislature ?? 0), m.brand].join(' · ')
       return
@@ -103,11 +120,15 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg])
+  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, businessData])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
-  const titleReady = !(reportId && (!report || report.state === 'loading')) && !(legScope && (!aggregate || aggregate.state === 'loading'))
+  const titleReady =
+    !(reportId && (!report || report.state === 'loading')) &&
+    !(legScope && (!aggregate || aggregate.state === 'loading')) &&
+    both?.state !== 'loading' &&
+    business?.state !== 'loading'
   useEffect(() => {
     if (titleReady && !(route.page === 'home' && route.lang === null)) trackPage(path, document.title)
   }, [path, route, titleReady])
@@ -118,11 +139,14 @@ export default function App() {
   // Zuletzt angesehene Session, nur im Speicher der Seite (kein Browser-Speicher, Supervision AX1)
   const [lastSession, setLastSession] = useState<{ council: CouncilSlug; scope: string } | null>(null)
   if (council && scope && (lastSession?.council !== council || lastSession.scope !== scope)) setLastSession({ council, scope })
-  // Navigation auf jeder Seite gleich (7.12.2026): ohne eigene Session (Methode, Daten,
-  // Über uns, Startseite) führen Bilanz und Abstimmungen zur zuletzt angesehenen Session, sonst
-  // zur neusten Session des Nationalrats.
+  // Navigation auf jeder Seite gleich (7.12.2026): «Bilanz» führt zur Session beider Räte der
+  // neusten Session aus den Indexen beider Räte (11.12.2026). «Abstimmungen» führt ohne eigene
+  // Session (Methode, Daten, Über uns, Startseite) zur zuletzt angesehenen Session, sonst zur
+  // neusten Session des Nationalrats.
   const navTarget = council && scope ? { council, scope } : (lastSession ?? latest)
-  const reportHref = navTarget ? reportPath(lang, navTarget.council, navTarget.scope) : `${import.meta.env.BASE_URL}${lang}/`
+  const newest = index.state === 'ready' ? index.data.at(-1) : undefined
+  const newestScope = newest ? splitSessionId(newest.id).scope : null
+  const reportHref = newestScope ? sessionPagePath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
   const votesHref = navTarget ? sectionPath(lang, 'votes', navTarget.council, navTarget.scope) : `${import.meta.env.BASE_URL}${lang}/`
   const sessions = index.state === 'ready' ? index.data : null
   const links = {
@@ -132,7 +156,14 @@ export default function App() {
     strategy: sectionPath(lang, 'strategy'),
     report: reportHref,
   }
-  const active = route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
+  const active = route.page === 'session' || route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
+
+  // Quelle im Fuss der Seiten beider Räte: Abruf des Rats mit dem jüngsten Stand bzw. des Berichts,
+  // aus dem die Angaben zum Geschäft stammen
+  const bothFetched = bothData ? latestDownload(bothData) : null
+  const bothSource = bothData ? Object.values(bothData.source).find((x) => x.downloadedAt === bothFetched) : undefined
+  const businessStation = businessData?.stations.filter((x) => x.report === businessData.source.report).at(-1)
+  const businessSource = businessData && businessStation ? { name: businessData.source.name, downloadedAt: businessStation.downloadedAt } : undefined
 
   let body: React.ReactNode
   if (route.page === 'notFound') body = <p className="state wrap">{m.state.notFound}</p>
@@ -149,10 +180,33 @@ export default function App() {
         failed={index.state === 'error'}
         empty={index.state === 'ready' && !latestNr && !latestSr}
         reportHref={reportHref}
+        newestTitle={newest ? sessionTitle(newest, lang, m) : null}
         latest={{ nr: latestNr ? splitSessionId(latestNr.id) : null, sr: latestSr ? splitSessionId(latestSr.id) : null }}
       />
     )
   else if (route.page === 'home') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
+  else if (route.page === 'session')
+    body =
+      !both || both.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.sessionPage.loading}</p>
+      ) : both.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : both.data ? (
+        <SessionPage key={both.data.id} session={both.data} />
+      ) : (
+        <p className="state wrap">{m.sessionPage.missing}</p>
+      )
+  else if (route.page === 'business')
+    body =
+      !business || business.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.businessPage.loading}</p>
+      ) : business.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : business.data ? (
+        <BusinessPage key={business.data.businessId} item={business.data} />
+      ) : (
+        <p className="state wrap">{m.businessPage.missing}</p>
+      )
   else if (route.page === 'report' && legScope)
     body =
       aggregate?.state === 'ready' ? (
@@ -204,7 +258,7 @@ export default function App() {
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>
-        <Footer source={legScope ? agg?.source : (data?.source ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
+        <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
       </PageLinksContext.Provider>
     </I18nContext.Provider>
   )
