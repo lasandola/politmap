@@ -1,0 +1,225 @@
+# KI-Texte zu Geschäft 24.3230, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243230
+number: '24.3230'
+title:
+  de: Für eine harmonisierte und nationale Strategie des Wasserverbrauchs
+  fr: Pour une stratégie harmonisée et nationale de la consommation d'eau
+  it: Per una strategia nazionale armonizzata per il consumo idrico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in den kantonalen Richtplänen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufnimmt.
+      facts: [f1]
+    - text: In der Begründung wird auf Schätzungen des Bundesamts für Umwelt verwiesen, wonach die Wassermenge im Sommer um bis zu 50 Prozent zurückgehen könnte.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    - text: Laut Bundesrat sei der kantonale Richtplan kein geeignetes Instrument, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu reduzieren.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Trinkwasserverbrauch in der Schweiz besser steuern.
+      facts: [f1]
+    - text: Der Bundesrat soll Regeln dafür in die kantonalen Richtpläne aufnehmen.
+      facts: [f1]
+    - text: Richtpläne sind Pläne für die Nutzung des Bodens in einem Kanton.
+      facts: [f1]
+    - text: Laut Bundesamt für Umwelt könnte die Wassermenge im Sommer um bis zu 50 Prozent sinken.
+      facts: [f3]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f6]
+    - text: Er sagt, dass die Richtpläne dafür nicht das richtige Werkzeug sind.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande d'intégrer des mesures pour la gestion efficace de l'eau potable dans les plans directeurs cantonaux.
+      facts: [f1]
+    summary:
+    - text: La motion propose d'inclure des mesures pour une gestion efficace de la consommation d'eau potable dans les exigences de contenu minimal des plans directeurs cantonaux.
+      facts: [f1]
+    - text: La motivation s'appuie sur l'estimation de l'Office fédéral de l'environnement selon laquelle le débit des eaux pourrait baisser jusqu'à 50% en été.
+      facts: [f3]
+    - text: Des systèmes de suivi en temps réel sont suggérés pour réduire les pertes dans le réseau et les habitations.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion, car le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation ou les pertes d'eau.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut mieux gérer la consommation d'eau potable.
+      facts: [f1]
+    - text: Elle demande d'ajouter des règles dans les plans directeurs cantonaux.
+      facts: [f1]
+    - text: Le plan directeur est un document de planification du territoire.
+      facts: [f5]
+    - text: L'Office fédéral de l'environnement prévoit moins d'eau en été.
+      facts: [f3]
+    - text: La baisse pourrait atteindre 50%.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de refuser cette demande.
+      facts: [f6]
+    - text: Selon lui, le plan directeur n'est pas l'outil adapté.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di includere misure per una gestione efficiente dell'acqua potabile nei piani direttori cantonali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale integri requisiti per una gestione efficiente del consumo di acqua potabile nei piani direttori cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, l'Ufficio federale dell'ambiente stima che in estate la quantità d'acqua in Svizzera potrebbe diminuire fino al 50 per cento.
+      facts: [f3]
+    - text: Vengono suggeriti sistemi di monitoraggio in tempo reale per ridurre le perdite nelle reti e nelle case.
+      facts: [f4]
+    - text: Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole gestire meglio l'acqua potabile.
+      facts: [f1]
+    - text: Le misure dovrebbero stare nei piani direttori cantonali.
+      facts: [f1]
+    - text: I piani direttori sono documenti che organizzano il territorio.
+      facts: [f1]
+    - text: In estate l'acqua disponibile potrebbe calare del 50 per cento.
+      facts: [f3]
+    - text: Sistemi di controllo immediato potrebbero ridurre gli sprechi.
+      facts: [f4]
+    - text: Il Consiglio federale non ritiene utile usare i piani direttori.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la richiesta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass laut Bundesamt für Umwelt die Wassermenge in der Schweiz im Sommer um bis zu 50 Prozent zurückgehen könnte.
+  quote: Das Bundesamt für Umwelt (BAFU) schätzt, dass die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent erleben könnte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt Systeme zur Echtzeitüberwachung des Verbrauchs vor, um Verluste im Verteilungsnetz und in Haushalten zu reduzieren.
+  quote: Systeme zur Echtzeitüberwachung des Verbrauchs könnten eine entscheidende Rolle bei der Reduzierung von Verlusten sowohl im Verteilungsnetz als auch in den Haushalten spielen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu reduzieren.
+  quote: Der kantonale Richtplan ist allerdings nicht das richtige Instrument, um den Trinkwasserverbauch und die Verluste an Trinkwasser durch mangelnden Netzunterhalt zu reduzieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summary
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], fr: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f6''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '3'
+    textsHash: 2fe9ac050843
+    sentences: 35
+    findings: []
+    usage:
+      inputTokens: 10198
+      outputTokens: 1635
+      seconds: 19.2
+      calls: 2
+      chf: 0.003266
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Umsetzungsmöglichkeiten werden unter anderem Änderungen am Raumplanungsgesetz, an den Richtlinien des Bundesamtes für Raumentwicklung oder an der Gewässerschutzgesetzgebung vorgeschlagen.
+  quote: 'Dieses Ziel könnte beispielsweise verankert werden durch: 1. die Aufnahme eines neuen Artikels 8c über den «Inhalt des Richtplans im Bereich Wasser» in das Raumplanungsgesetz (RPG); und/oder 2. die Änderung der Richtlinien des Bundesamtes für Raumentwicklung (ARE) für die Erstellung der kantonalen Richtpläne; und/oder 3. die Änderung der Bundesgesetzgebung zum Gewässerschutz (Gewässerschutzgesetz [GSchG] und Gewässerschutzverordnung [GSchV]).'
+  reason: Zitat hat 446 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ad3b591f66315ad
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243230
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.7.0
+  promptVersion: '3'
+  promptHash: 003b131c4346
+  usage:
+    inputTokens: 7319
+    outputTokens: 2191
+    seconds: 56.8
+    calls: 4
+    chf: 0.00234
+    structuredOutput: json_schema

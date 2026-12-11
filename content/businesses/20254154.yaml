@@ -1,0 +1,243 @@
+# KI-Texte zu Geschäft 25.4154, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254154
+number: '25.4154'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführt.
+      facts: [f1]
+    - text: Laut Begründung stieg die Zahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten im Jahr 2007 auf 39 000 im Jahr 2024.
+      facts: [f2]
+    - text: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung beeinträchtigen könnten.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten.
+      facts: [f1]
+    - text: Die Zahl der Angestellten stieg von etwa 32 000 im Jahr 2007 auf 39 000 im Jahr 2024.
+      facts: [f2]
+    - text: Der Bundesrat lehnt diese Grenze ab.
+      facts: [f5]
+    - text: Er sagt, dass die Arbeit der Verwaltung sonst leiden könnte.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'instauration d'un plafond fixe pour le nombre d'employés en équivalents plein temps à la Confédération.
+      facts: [f1]
+    summary:
+    - text: Selon la motivation, le nombre d'employés est passé de quelque 32 000 équivalents plein temps en 2007 à 39 000 en 2024.
+      facts: [f2]
+    - text: L'objectif serait de fixer des priorités et de supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral estime qu'un tel plafonnement pourrait nuire à l'exécution des tâches de l'administration.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés à la Confédération.
+      facts: [f1]
+    - text: Le nombre d'employés est passé de 32 000 en 2007 à 39 000 en 2024.
+      facts: [f2]
+    - text: Le but est de supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral pense que cela pourrait gêner le travail de l'administration.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose de refuser cette demande.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in ETP.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede di introdurre un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    - text: Secondo la motivazione, l'organico è passato da circa 32 000 ETP nel 2007 a 39 000 ETP nel 2024, e un limite servirebbe a definire le priorità e smantellare strutture inefficienti.
+      facts: [f2, f3]
+    - text: Il Consiglio federale ritiene che strumenti rigidi potrebbero ostacolare l'adempimento dei compiti e propone di respingere la mozione.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di dipendenti per l'Amministrazione federale.
+      facts: [f1]
+    - text: I dipendenti a tempo pieno sono passati da 32 000 nel 2007 a 39 000 nel 2024.
+      facts: [f2]
+    - text: Il limite servirebbe a eliminare strutture che non funzionano bene.
+      facts: [f3]
+    - text: Il Consiglio federale teme che questo limite possa bloccare il lavoro dell'amministrazione.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la richiesta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführen.
+  quote: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten im Jahr 2007 auf 39 000 im Jahr 2024 gestiegen ist.
+  quote: In den letzten 20 Jahren ist die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten (FTE) im Jahr 2007 auf 39 000 im Jahr 2024 gestiegen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Bundesrat durch eine fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
+  quote: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: sentence_too_long
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: too_long
+    level: fail
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, höchstens 120
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, höchstens 15
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f4'', ''f5'', ''f6''], fr: [''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f4'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f4'', ''f5'', ''f6''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f4'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-11'
+    promptVersion: '3'
+    textsHash: fa4c2306bb77
+    sentences: 29
+    findings:
+    - check: ai_translation
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz sagt «Eine Motion verlangt...», aber die Motion verlangt nicht eine Obergrenze, sondern der Bundesrat wird beauftragt, eine Obergrenze einzuführen.
+    - check: ai_unattributed
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: Der Satz sagt «Il Consiglio federale propone di respingere la richiesta», aber die Quelle sagt nicht, dass il Consiglio federale die richiesta propone, sondern nur, dass der Bundesrat die Motion ablehnt.
+    usage:
+      inputTokens: 4904
+      outputTokens: 792
+      seconds: 10.7
+      calls: 1
+      chf: 0.001575
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261211T152713Z
+  downloadedAt: '2026-12-11T15:27:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cab01220b57f7ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254154
+generated:
+  date: '2026-12-11'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.7.0
+  promptVersion: '3'
+  promptHash: 003b131c4346
+  usage:
+    inputTokens: 7874
+    outputTokens: 1668
+    seconds: 47.3
+    calls: 4
+    chf: 0.002242
+    structuredOutput: json_schema
