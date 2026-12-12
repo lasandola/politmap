@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 26.022, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260022
+number: '26.022'
+title:
+  de: Bundesgesetz über die Unterstützung der Opfer der Brandkatastrophe von Crans-Montana vom 1. Januar 2026
+  fr: Loi fédérale sur le soutien aux victimes de l'incendie de Crans-Montana du 1er janvier 2026
+  it: Legge federale sul sostegno alle vittime dell’incendio di Crans-Montana del 1° gennaio 2026
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana finanziell unterstützen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant einen einmaligen Solidaritätsbeitrag von 50 000 Franken für schwerverletzte Opfer und Angehörige Verstorbener.
+      facts: [f1]
+    - text: Zudem schlägt er vor, die betroffenen Kantone mit 8,5 Millionen Franken zu unterstützen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will Opfer einer Brandkatastrophe unterstützen.
+      facts: [f1]
+    - text: Er plant einen Solidaritätsbeitrag von 50 000 Franken.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, schwerverletzten Opfern und Angehörigen Verstorbener der Brandkatastrophe von Crans-Montana einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu zahlen.
+  quote: Die schwerverletzten Opfer sowie die Angehörigen der Verstorbenen der Brandkatastrophe von Crans-Montana sollen vom Bund einen einmaligen Solidaritätsbeitrag von 50 000 Franken erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Anspruchsberechtigt für den Solidaritätsbeitrag sind grundsätzlich jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
+  quote: Der Solidaritätsbeitrag soll denselben anspruchsberechtigten Personen ausbezahlt werden, die den Soforthilfebeitrag des Kantons Wallis erhalten. Grundsätzlich ist dies jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt die Einrichtung eines runden Tisches vor, um Betroffene, Versicherungen und Behörden bei der Erarbeitung einer Vergleichslösung zu unterstützen.
+  quote: Der Bundesrat schlägt weiter vor, dass ein runder Tisch unter der Leitung und auf Kosten des Bundes die Opfer, ihre Angehörigen, die Versicherungen sowie weitere leistungspflichtige Personen und betroffene Behörden bei der Erarbeitung einer Vergleichslösung unterstützen soll.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im neuen Bundesgesetz ist vorgesehen, dass der Bundesrat sich mit maximal 20 Millionen Franken an aussergerichtlichen Vergleichslösungen beteiligen kann.
+  quote: Im neuen Bundesgesetz ist ausserdem vorgesehen, dass sich der Bundesrat an den aussergerichtlichen Vergleichslösungen mit einem Betrag von maximal 20 Millionen Franken beteiligen könnte.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die betroffenen Kantone mit 8,5 Millionen Franken an den ausserordentlichen Ausgaben für Opferhilfeleistungen zu unterstützen.
+  quote: Aus Solidarität mit den Kantonen schlägt der Bundesrat vor, dass sich der Bund mit 8,5 Millionen Franken an diesen ausserordentlichen Ausgaben beteiligt.
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 50000'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 50000'
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.9, Richtwert 60
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:24+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:a029be05c519bfc9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260022
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 5189
+    outputTokens: 796
+    seconds: 12.6
+    calls: 3
+    chf: 0.001356
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 50000'
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summaryEasy
+      detail: 1 Sätze, erlaubt 2 bis 8
+    changedSentences: 2
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: number_not_in_quotes'

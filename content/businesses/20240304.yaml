@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.304, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240304
+number: '24.304'
+title:
+  de: Kostendeckende Tarife für versorgungsrelevante Spitäler
+  fr: Accès aux soins. Pour des tarifs hospitaliers qui couvrent les coûts des prestations
+  it: Tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt kostendeckende Tarife für versorgungsrelevante Spitäler.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen fordert, dass Leistungen für versorgungsrelevante Spitäler im Durchschnitt kostendeckend vergütet werden.
+      facts: [f1]
+    - text: Zudem soll ein Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung eingeführt werden.
+      facts: [f2]
+    - text: Laut Begründung führen die Orientierung an kostengünstigen Spitälern und das Angebot unrentabler Leistungen zu Defiziten.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will neue Regeln für Spital-Tarife.
+      facts: [f1]
+    - text: Versorgungsrelevante Spitäler sollen ihre Kosten im Durchschnitt zurückbekommen.
+      facts: [f1]
+    - text: Die Tarife sollen auch an die Teuerung angepasst werden.
+      facts: [f2]
+    - text: Laut Begründung machen grosse öffentliche Spitäler oft Verluste.
+      facts: [f5]
+    - text: Laut Begründung liegt dies an notwendigen, unrentablen Leistungen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande des tarifs couvrant les coûts pour les hôpitaux.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande que les prestations pour les hôpitaux soient rémunérées en moyenne de manière à couvrir les coûts.
+      facts: [f1]
+    - text: En outre, un mécanisme permettant d'adapter les tarifs au renchérissement doit être introduit.
+      facts: [f2]
+    - text: Selon le développement, l'orientation vers des hôpitaux peu coûteux et l'offre de prestations non rentables entraînent des déficits.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut de nouvelles règles pour les tarifs hospitaliers.
+      facts: [f1]
+    - text: Les hôpitaux doivent récupérer leurs coûts en moyenne.
+      facts: [f1]
+    - text: Les tarifs doivent aussi être adaptés au renchérissement.
+      facts: [f2]
+    - text: Selon le développement, les grands hôpitaux publics font souvent des pertes.
+      facts: [f5]
+    - text: Selon le développement, cela est dû à des prestations nécessaires mais non rentables.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Cantone di San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di San Gallo chiede che le prestazioni per gli ospedali rilevanti per l'assistenza sanitaria siano remunerate in media a copertura dei costi.
+      facts: [f1]
+    - text: Inoltre deve essere introdotto un meccanismo per considerare il rincaro nell'adeguamento delle tariffe.
+      facts: [f2]
+    - text: Secondo la motivazione, l'orientamento agli ospedali più vantaggiosi e l'offerta di prestazioni non redditizie portano a deficit.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Il Cantone di San Gallo vuole nuove regole per le tariffe ospedaliere.
+      facts: [f1]
+    - text: Gli ospedali rilevanti per l'assistenza sanitaria devono ricevere in media i costi.
+      facts: [f1]
+    - text: Le tariffe devono essere adeguate anche al rincaro.
+      facts: [f2]
+    - text: Secondo la motivazione, i grandi ospedali pubblici hanno spesso perdite.
+      facts: [f5]
+    - text: Secondo la motivazione, ciò è dovuto a prestazioni necessarie e non redditizie.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler mit regionalen End- und Maximalversorgungsaufträgen, im Durchschnitt kostendeckend vergütet werden.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, dahingehend tätig zu werden, dass die erbrachten Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, welche Leistungsaufträge für regionale End- und Maximalversorgung wahrnehmen, sowie umfassende Vorhalteleistungen sicherstellen, im Durchschnitt kostendeckend vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Einführung eines Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+  quote: Es soll auch ein Mechanismus vorgesehen werden, welcher die Anpassung der Tarife an die Teuerung berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die Orientierung an kostengünstigen Spitälern zu Problemen, wenn Spitäler mit End- und Maximalversorgungsaufträgen keine angemessene Vergütung für ihre spezifische Kostenstruktur erhalten.
+  quote: Eine solche Orientierung an den kostengünstigen Spitälern ist dann problematisch, wenn Spitäler, welche Leistungsaufträge für End- und Maximalversorgung wahrnehmen und umfassende Vorhalteleistungen erbringen, keine angemessene Vergütung für ihre spezifische Risiko- und Kostenstruktur erhalten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass eine geplante Revision der KVV die Effizienzvorgabe von den 40 Prozent auf die 30 Prozent kostengünstigsten Akutspitäler verschärfen soll.
+  quote: Während man sich bis anhin bezüglich der Effizienzvorgabe an den 40 Prozent kostengünstigsten Akutspitälern orientiert hat, sollen es gemäss einer sich in der Vernehmlassung befindlichen Revision der KVV die 30 Prozent kostengünstigen sein.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird ausgeführt, dass für grosse öffentliche Spitäler im ambulanten Bereich grosse Defizite entstehen, da sie auch notwendige, aber unrentable Leistungen anbieten müssen.
+  quote: Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: necessari
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: ab4041c705b3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7415
+      outputTokens: 653
+      seconds: 9.3
+      calls: 1
+      chf: 0.001973
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f82fc0735b1bc68
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240304
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 11700
+    outputTokens: 1728
+    seconds: 30.4
+    calls: 6
+    chf: 0.003031
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: importants
+      sentences: [fr.teaser.1, fr.summary.1, fr.summaryEasy.2]
+      changedSentences: 3

@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 26.026, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260026
+number: '26.026'
+title:
+  de: Mehrwertsteuer-Sondersatz für Beherbergungsleistungen
+  fr: Taux spécial de la TVA pour les prestations du secteur de l’hébergement
+  it: Aliquota speciale dell'IVA per le prestazioni nel settore alberghiero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Mehrwertsteuer-Sondersatz für Beherbergungsleistungen bis Ende 2035 verlängern.
+      facts: [f3]
+    summary:
+    - text: Der Bundesrat setzt eine Motion des Parlaments um und will den Mehrwertsteuer-Sondersatz von 3,8 Prozent für Beherbergungsleistungen verlängern.
+      facts: [f1, f2]
+    - text: Die Verlängerung soll befristet bis Ende 2035 gelten.
+      facts: [f3]
+    - text: Laut Bundesrat würde die Fortführung ab 2028 geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken verursachen.
+      facts: [f4]
+    - text: Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zur Vorlage zu stellen.
+      facts: [f6]
+    summaryEasy:
+    - text: Es gibt einen Sondersatz für die Mehrwertsteuer bei Beherbergungsleistungen.
+      facts: [f2]
+    - text: Dieser Satz beträgt 3,8 Prozent.
+      facts: [f2]
+    - text: Der Bundesrat will diesen Satz bis Ende 2035 verlängern.
+      facts: [f3]
+    - text: Das kostet den Staat jedes Jahr geschätzt rund 300 Millionen Franken.
+      facts: [f4]
+    - text: Der Bundesrat stellt dem Parlament keinen Antrag auf Zustimmung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut prolonger le taux spécial de TVA pour les prestations du secteur de l’hébergement jusqu'à fin 2035.
+      facts: [f3]
+    summary:
+    - text: Le Conseil fédéral met en œuvre une motion du Parlement et veut prolonger le taux spécial de TVA de 3,8 % pour les prestations du secteur de l’hébergement.
+      facts: [f1, f2]
+    - text: La prolongation doit être limitée jusqu'à fin 2035.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, le maintien à partir de 2028 entraînerait des recettes manquantes annuelles estimées à environ 300 millions de francs.
+      facts: [f4]
+    - text: Le Conseil fédéral renonce à présenter au Parlement une demande d'approbation du projet.
+      facts: [f6]
+    summaryEasy:
+    - text: Il existe un taux spécial de TVA pour les prestations d'hébergement.
+      facts: [f2]
+    - text: Ce taux est de 3,8 %.
+      facts: [f2]
+    - text: Le Conseil fédéral veut prolonger ce taux jusqu'à fin 2035.
+      facts: [f3]
+    - text: Cela coûte à l'État environ 300 millions de francs par an.
+      facts: [f4]
+    - text: Le Conseil fédéral ne demande pas l'approbation du Parlement.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole prolungare l'aliquota speciale IVA per le prestazioni nel settore alberghiero fino a fine 2035.
+      facts: [f3]
+    summary:
+    - text: Il Consiglio federale attua una mozione del Parlamento e vuole prolungare l'aliquota speciale IVA del 3,8 per cento per le prestazioni nel settore alberghiero.
+      facts: [f1, f2]
+    - text: Il prolungamento dovrebbe valere a termine fino alla fine del 2035.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la prosecuzione comporterebbe a partire dal 2028 minori entrate annuali stimate di circa 300 milioni di franchi.
+      facts: [f4]
+    - text: Il Consiglio federale rinuncia a presentare al Parlamento una richiesta di approvazione del progetto.
+      facts: [f6]
+    summaryEasy:
+    - text: Esiste un'aliquota speciale IVA per le prestazioni nel settore alberghiero.
+      facts: [f2]
+    - text: Questa aliquota è del 3,8 per cento.
+      facts: [f2]
+    - text: Il Consiglio federale vuole prolungarla fino a fine 2035.
+      facts: [f3]
+    - text: Ciò costa allo Stato circa 300 milioni di franchi all'anno.
+      facts: [f4]
+    - text: Il Consiglio federale non chiede l'approvazione al Parlamento.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat setzt mit der Botschaft eine Motion des Parlaments um, welche die Fortführung des Mehrwertsteuer-Sondersatzes von 3,8 Prozent fordert.
+  quote: Damit setzt er eine Motion des Parlaments um, die eine Fortführung des Mehrwertsteuer-Sondersatzes von 3,8 Prozent fordert.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der aktuelle Sondersatz für Beherbergungsleistungen beträgt 3,8 Prozent und ist bis Ende 2027 befristet.
+  quote: Aktuell gilt für Beherbergungsleistungen ein Sondersatz von 3,8 Prozent. Er ist befristet bis Ende 2027.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Aufgrund von Vernehmlassungsergebnissen hält der Bundesrat an einer Befristung der Verlängerung des Sondersatzes bis Ende 2035 fest.
+  quote: Aufgrund der Ergebnisse hält er an einer Befristung der Verlängerung bis Ende 2035 fest.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Eine Fortführung des Sondersatzes ab 2028 würde geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken verursachen.
+  quote: Eine Fortführung des Sondersatzes hat ab 2028 jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die wirtschaftliche Lage der Beherbergungsbranche eine weitere Subventionierung nicht mehr rechtfertigt.
+  quote: Der Bundesrat anerkennt die wirtschaftliche Bedeutung des Tourismus, ist jedoch der Ansicht, dass die heutige wirtschaftliche Lage der Beherbergungsbranche, die in den letzten Jahren Rekordzahlen verzeichnet hat, eine weitere Subventionierung nicht mehr rechtfertigen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zur Vorlage zu stellen.
+  quote: Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8915fb02e87cd605
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260026
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7258
+    outputTokens: 1594
+    seconds: 24.6
+    calls: 4
+    chf: 0.002089
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

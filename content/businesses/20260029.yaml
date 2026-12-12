@@ -1,0 +1,370 @@
+# KI-Texte zu Geschäft 26.029, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260029
+number: '26.029'
+title:
+  de: «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)». Volksinitiative und indirekter Gegenvorschlag (Bundesgesetz über die Inklusion von Menschen mit Behinderungen und Revision des Invalidenversicherungsgesetzes)
+  fr: « Pour l’égalité des personnes handicapées (initiative pour l’inclusion) ». Initiative populaire et contre-projet indirect (loi fédérale sur l’inclusion des personnes handicapées et révision de la loi sur l’assurance-invalidité)
+  it: «Per l’uguaglianza delle persone con disabilità (Iniziativa per l’inclusione)» e il controprogetto indiretto (legge federale sulla promozione dell’inclusione delle persone con disabilità)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)» fordert Gleichstellung in allen Lebensbereichen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat lehnt die Volksinitiative ab und schlägt einen indirekten Gegenvorschlag vor.
+      facts: [f2]
+    - text: Dieser umfasst ein neues Bundesgesetz über die Förderung der Inklusion sowie eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+      facts: [f3]
+    - text: Das neue Gesetz soll einen Rahmen für die Umsetzung der UN-BRK bieten, während im Bereich der Invalidenversicherung der Zugang zu Hilfsmitteln und zum Assistenzbeitrag verbessert werden soll.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Die Volksinitiative fordert die Gleichstellung von Menschen mit Behinderungen.
+      facts: [f1]
+    - text: Der Bundesrat lehnt diese Initiative ab.
+      facts: [f2]
+    - text: Er schlägt stattdessen ein neues Gesetz und eine Änderung des Invalidenversicherungsgesetzes vor.
+      facts: [f3]
+    - text: Das neue Gesetz soll die Umsetzung der UN-BRK fördern.
+      facts: [f4]
+    - text: Zudem soll der Zugang zu Hilfsmitteln und zum Assistenzbeitrag einfacher werden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pour l’égalité des personnes handicapées (initiative pour l’inclusion) » demande l’égalité dans tous les domaines.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral rejette l’initiative populaire et propose un contre-projet indirect.
+      facts: [f2]
+    - text: Celui-ci comprend une nouvelle loi fédérale sur l’inclusion ainsi qu’une révision partielle de la loi sur l’assurance-invalidité (LAI).
+      facts: [f3]
+    - text: La nouvelle loi doit offrir un cadre pour la mise en œuvre de la CDPH, tandis que l’accès aux moyens auxiliaires et à la contribution d’assistance doit être amélioré dans le domaine de l’assurance-invalidité.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: L’initiative populaire demande l’égalité pour les personnes handicapées.
+      facts: [f1]
+    - text: Le Conseil fédéral rejette cette initiative.
+      facts: [f2]
+    - text: Il propose plutôt une nouvelle loi et une modification de la LAI.
+      facts: [f3]
+    - text: La nouvelle loi doit favoriser la mise en œuvre de la CDPH.
+      facts: [f4]
+    - text: L'accès aux moyens auxiliaires et à la contribution d'assistance doit aussi devenir plus simple.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L'iniziativa «Per l’uguaglianza delle persone con disabilità» chiede l'uguaglianza in tutti gli ambiti della vita.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale respinge l'iniziativa popolare e propone un controprogetto indiretto.
+      facts: [f2]
+    - text: Quest'ultimo comprende una nuova legge federale sulla promozione dell'inclusione delle persone con disabilità e una revisione parziale della legge federale sull'assicurazione per l'invalidità (LAI).
+      facts: [f3]
+    - text: La nuova legge deve offrire un quadro per l'attuazione della CDPD, mentre nel settore dell'assicurazione per l'invalidità l'accesso ai mezzi ausiliari e al contributo per l'assistenza deve essere migliorato.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: L'iniziativa popolare chiede l'uguaglianza delle persone con disabilità.
+      facts: [f1]
+    - text: Il Consiglio federale respinge questa iniziativa.
+      facts: [f2]
+    - text: Propone invece una nuova legge e una modifica della legge sull'assicurazione per l'invalidità.
+      facts: [f3]
+    - text: La nuova legge deve favorire l'attuazione della CDPD.
+      facts: [f4]
+    - text: Inoltre l'accesso ai mezzi ausiliari e al contributo per l'assistenza deve diventare più semplice.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative fordert die rechtliche und tatsächliche Gleichstellung von Menschen mit Behinderungen in allen Lebensbereichen, insbesondere bei der Wahl von Wohnform und Wohnort.
+  quote: Die Volksinitiative «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)» fordert die rechtliche und tatsächliche Gleichstellung von Menschen mit Behinderungen und Menschen ohne Behinderungen in allen Lebensbereichen, insbesondere bei der freien Wahl der Wohnform und des Wohnorts.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat lehnt die Initiative ab und schlägt stattdessen einen indirekten Gegenvorschlag auf Gesetzesstufe vor.
+  quote: Er lehnt die Initiative ab, will die Anliegen jedoch mit einem indirekten Gegenvorschlag aufnehmen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der indirekte Gegenvorschlag umfasst ein neues Rahmengesetz zur Förderung der Inklusion sowie eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+  quote: Dieser umfasst ein neues Rahmengesetz zur Förderung der Inklusion von Menschen mit Behinderungen und eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das neue Bundesgesetz soll einen Rahmen für die Umsetzung der UN-BRK bieten, inklusive einer nationalen Strategie und eines Aktionsplans.
+  quote: Ein neues Bundesgesetz über die Förderung der Inklusion von Menschen mit Behinderungen soll einen programmatischen Rahmen bieten für die kohärente Umsetzung der UN-BRK. Vorgesehen ist die Erarbeitung einer nationalen Strategie und eines Aktionsplans unter Einbezug von Menschen mit Behinderungen und ihren Organisationen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Überwachung der UN-BRK-Umsetzung durch ein unabhängiges Monitoring der schweizerischen Menschenrechtsinstitution (SMRI) erfolgen.
+  quote: Nach Prüfung verschiedener Varianten schlägt der Bundesrat vor, diese Aufgabe der schweizerischen Menschenrechtsinstitution (SMRI) zu übertragen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Im Bereich der Invalidenversicherung will der Bundesrat den Zugang zu modernen Hilfsmitteln verbessern und den Zugang zum Assistenzbeitrag für Personen mit eingeschränkter Handlungsfähigkeit vereinfachen.
+  quote: Einerseits soll die IV aktiver auf die Preisgestaltung von Hilfsmitteln Einfluss nehmen können. Dadurch sollen Menschen mit Behinderungen einen besseren Zugang zu technisch modernen Hilfsmitteln haben (z.B. Prothesen). Andererseits will der Bundesrat den Zugang zum Assistenzbeitrag der IV für Personen mit eingeschränkter Handlungsfähigkeit vereinfachen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.3, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: 75572957c2dc
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 52869
+      outputTokens: 2508
+      seconds: 27.6
+      calls: 9
+      chf: 0.012455
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:aff5f3cfbc01cb7f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260029
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121069'
+    business: 20260029
+    de:
+      name: Generalsekretariat EDI
+      abbreviation: GS-EDI
+    fr:
+      name: Secrétariat général DFI
+      abbreviation: SG-DFI
+    it:
+      name: Segreteria generale DFI
+      abbreviation: SG-DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16145
+    outputTokens: 1791
+    seconds: 30.8
+    calls: 6
+    chf: 0.003945
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: too_long
+        level: fail
+        lang: it
+        text: teaser
+        detail: 153 Zeichen, höchstens 150 (Ziel 120)
+      sentences: [it.teaser.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«une nouvelle loi et une modification de la LAI»: Der Satz sagt «une nouvelle loi et une modification de la LAI», aber die Faktenzitate sagen «un nouveau Rahmengesetz zur Förderung der Inklusion von Menschen mit Behinderungen und eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG)». Der Satz ist also ungenau, da er nicht spezifiziert, dass es sich um ein Rahmengesetz handelt.'
+      confirmation: '«une nouvelle loi et une modification de la LAI»: Der Satz sagt «une nouvelle loi et une modification de la LAI», aber die Faktenzitate sprechen von «un nouveau Rahmengesetz zur Förderung der Inklusion von Menschen mit Behinderungen und eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG)». Der Satz ist also ungenau, da er nicht klarstellt, dass es sich um ein Rahmengesetz handelt.'
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«L’accès aux moyens auxiliaires et à la contribution d’assistance doit être plus simple»: Der Satz sagt «L’accès aux moyens auxiliaires et à la contribution d’assistance doit être plus simple», aber die Faktenzitate sagen «Einerseits soll die IV aktiver auf die Preisgestaltung von Hilfsmitteln Einfluss nehmen können. Dadurch sollen Menschen mit Behinderungen einen besseren Zugang zu technisch modernen Hilfsmitteln haben (z.B. Prothesen). Andererseits will der Bundesrat den Zugang zum Assistenzbeitrag der IV für Personen mit eingeschränkter Handlungsfähigkeit vereinfachen». Der Satz ist also ungenau, da er nicht spezifiziert, dass es sich um Einflussnahme auf die Preisgestaltung und um aktive Massnahmen handelt.'
+      confirmation: '«L’accès aux moyens auxiliaires et à la contribution d’assistance doit être plus simple»: Der Satz entspricht der Aussage in den Faktenzitaten, die besagen, dass der Zugang zu Hilfsmitteln und zum Assistenzbeitrag einfacher werden soll. Die Faktenzitate spezifizieren zwar weitere Massnahmen (Preisgestaltung, Handlungsfähigkeit), aber der Kernsatz ist korrekt.'
+    previous:
+      fr.summaryEasy.3: Il propose une nouvelle loi et une modification de la LAI.
+      fr.summaryEasy.5: L’accès aux moyens auxiliaires et à la contribution d’assistance doit être plus simple.
+    changedSentences: 0
+    retranslated: [fr.summaryEasy.3, fr.summaryEasy.5]

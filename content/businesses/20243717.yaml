@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 24.3717, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243717
+number: '24.3717'
+title:
+  de: Die Schweiz muss so rasch wie möglich am Copernicus-Programm teilnehmen
+  fr: Participation dans les plus brefs délais au programme Copernicus
+  it: Partecipazione tempestiva al programma Copernicus
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Schweiz so rasch wie möglich am Copernicus-Programm teilnimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat seinen Entscheid vom 1. Mai 2024 überdenkt und die Teilnahme am Erdbeobachtungsprogramm Copernicus aushandelt.
+      facts: [f1]
+    - text: Laut Begründung liefert das Programm der EU Echtzeitdaten über Umwelt und Klima mittels Satelliten und Sensoren.
+      facts: [f2]
+    - text: Der Bundesrat verzichtet wegen der Finanzlage auf eine Teilnahme bis Ende 2027, prüft aber eine Beteiligung für die Periode 2028–2034.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Laut Begründung sammelt das EU-Programm Daten über Umwelt und Klima.
+      facts: [f2]
+    - text: Es nutzt dafür Satelliten und Sensoren.
+      facts: [f2]
+    - text: Eine Motion will, dass die Schweiz an diesem Programm teilnimmt.
+      facts: [f1]
+    - text: Der Bundesrat lehnt dies bis Ende 2027 wegen Geldmangel ab.
+      facts: [f4]
+    - text: Er prüft eine Teilnahme für die Jahre 2028 bis 2034.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll seinen Entscheid vom 1. Mai 2024 überdenken und die Teilnahme der Schweiz am Erdbeobachtungsprogramm Copernicus so rasch wie möglich aushandeln.
+  quote: Der Bundesrat wird beauftragt, seinen Entscheid vom 1. Mai 2024 zu überdenken und die Teilnahme der Schweiz am Erdbeobachtungsprogramm Copernicus so rasch wie möglich auszuhandeln.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Das Copernicus-Programm der EU stellt Echtzeitdaten über Umwelt und Klima mittels Satelliten und Sensoren bereit.
+  quote: Mithilfe eines umfassenden Netzwerks von Satelliten und anderen Sensoren liefert das Copernicus-Programm der Europäischen Union Echtzeitdaten über unsere Umwelt und unser Klima.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung verzichtete der Bundesrat am 1. Mai 2024 aufgrund der angespannten Finanzlage des Bundes auf die Teilnahme.
+  quote: Leider hat der Bundesrat am 1. Mai 2024 schliesslich auf die Teilnahme der Schweiz am Copernicus-Programm verzichtet. Der Grund für diese Entscheidung sei die angespannte Finanzlage des Bundes.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verzichtet aufgrund der Finanzlage auf eine Teilnahme im aktuellen Programmzeitraum bis Ende 2027.
+  quote: Der Bundesrat hat am 1. Mai 2024 beschlossen, aufgrund der zunehmend angespannten Finanzlage des Bundes auf eine Teilnahme an Copernicus im derzeitigen Programmzeitraum, der Ende 2027 ausläuft, zu verzichten.
+- id: f5
+  field: response
+  lang: de
+  statement: Eine mögliche Beteiligung in der Periode 2028–2034 wird während der aktuellen Laufzeit geprüft.
+  quote: Eine allfällige Beteiligung in der nächsten Programmperiode (2028–2034) wird in der derzeitigen Laufzeit geprüft
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2beb9eb40137968c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243717
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 4962
+    outputTokens: 1016
+    seconds: 18.5
+    calls: 3
+    chf: 0.001399
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution'

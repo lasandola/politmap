@@ -1,0 +1,246 @@
+# KI-Texte zu Geschäft 25.4599, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254599
+number: '25.4599'
+title:
+  de: Klärung der Zuständigkeiten zwischen Bund und Kantonen bei der Bekämpfung der organisierten Kriminalität
+  fr: Clarifier les compétences respectives de la Confédération et des cantons dans la lutte contre le crime organisé
+  it: Chiarire le competenze di Confederazione e Cantoni nella lotta alla criminalità organizzata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung der Zuständigkeiten bei der Bekämpfung der organisierten Kriminalität.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, ob die Kompetenzverteilung zwischen Bund und Kantonen bei der Bekämpfung der organisierten Kriminalität noch zweckmässig ist.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob eine teilweise Zentralisierung der Strafverfolgung bei schweren Formen der organisierten Kriminalität angezeigt wäre und wie die Zusammenarbeit der Sicherheitsbehörden verbessert werden kann.
+      facts: [f2, f3]
+    - text: Laut Bundesrat wurde die Zweckmässigkeit zuletzt im Oktober 2023 geprüft, wobei kein Reformbedarf festgestellt wurde.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung der Zuständigkeiten bei der organisierten Kriminalität.
+      facts: [f1]
+    - text: Es geht um die Aufteilung der Aufgaben zwischen Bund und Kantonen.
+      facts: [f1]
+    - text: Geprüft werden soll eine teilweise Zentralisierung der Strafverfolgung.
+      facts: [f2]
+    - text: Auch die Zusammenarbeit der Sicherheitsbehörden soll verbessert werden.
+      facts: [f3]
+    - text: Laut Bundesrat gab es im Oktober 2023 keinen Bedarf für Reformen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die aktuelle Kompetenzverteilung zwischen Bund und Kantonen bei der Bekämpfung der organisierten Kriminalität noch zweckmässig ist.
+  quote: ob die heutige Kompetenzverteilung zwischen Bund und Kantonen (Art. 57 BV, Art. 23 StPO) für die Bekämpfung der organisierten Kriminalität noch zweckmässig ist
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob eine teilweise Zentralisierung der Strafverfolgung bei schweren Formen der organisierten Kriminalität angezeigt wäre.
+  quote: ob eine teilweise Zentralisierung der Strafverfolgung für schwere Formen der OK (ähnlich der Terrorismusbekämpfung) angezeigt wäre
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Prüfung soll beinhalten, wie die rechtliche und organisatorische Zusammenarbeit verschiedener Sicherheitsbehörden verbessert werden kann.
+  quote: wie die Zusammenarbeit von BKP, kantonalen Polizeikorps, NDB, Zoll und Bundesanwaltschaft rechtlich und organisatorisch verbessert werden kann
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zuständigkeiten zwischen Bund und Kantonen fragmentiert seien.
+  quote: die Kompetenzen und Zuständigkeiten zwischen Bund und Kantonen fragmentiert sind und die Bekämpfung der OK „hohe Anforderungen an die Koordination“ stellt
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Zweckmässigkeit der Kompetenzverteilung zuletzt im Oktober 2023 geprüft, wobei kein Reformbedarf festgestellt wurde.
+  quote: Der Bundesrat gelangte damals zur Erkenntnis, dass kein Reformbedarf besteht
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: verbessert
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 2023'
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: verbessert
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: 'Zahl ohne Beleg: 2023'
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6c03ed3c8ddb56f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254599
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 4529
+    outputTokens: 922
+    seconds: 14.8
+    calls: 3
+    chf: 0.001275
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 2023'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: 'Zahl ohne Beleg: 2023'
+    changedSentences: 0
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: number_not_in_quotes'
