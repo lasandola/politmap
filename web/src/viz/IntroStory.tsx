@@ -20,8 +20,8 @@ import { PatternGlyph } from './PatternGlyph'
 //
 // Bedienung (A46): nie automatisch weiter. Weiter, Zurück, Segmente, Pfeiltasten, Pos1/Ende und
 // Wischen auf der Bühne (lib/useSwipe.ts), alle gleichwertig. Escape und «Intro überspringen»
-// schliessen. Nach dem Betreten der letzten Tafel liegt der Fokus auf «Los geht’s», der zur Session
-// beider Räte der neusten Session führt. Bei «Bewegung reduzieren» sofort das Endbild, kein Mitziehen.
+// schliessen. Nach dem Betreten der letzten Tafel liegt der Fokus auf «Los geht’s», der das Intro
+// schliesst; die Startseite bleibt (12.12.2026). Bei «Bewegung reduzieren» sofort das Endbild, kein Mitziehen.
 
 interface Props {
   data: IntroData
@@ -121,7 +121,15 @@ export function IntroStory({ data, calcLinks, onClose }: Props) {
     box.current?.focus()
     return () => {
       html.style.overflow = overflow
-      if (before?.isConnected) before.focus({ preventScroll: true })
+      if (before?.isConnected && before !== document.body) {
+        before.focus({ preventScroll: true })
+        return
+      }
+      // Automatisch geöffnet (vorher kein Fokus): auf den Titel der Seite dahinter
+      const h = document.querySelector<HTMLElement>('main h1')
+      if (!h) return
+      if (!h.hasAttribute('tabindex')) h.tabIndex = -1
+      h.focus({ preventScroll: true })
     }
   }, [])
 

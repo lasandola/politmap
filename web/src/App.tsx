@@ -179,7 +179,7 @@ export default function App() {
   const navTarget = toSession(council && scope ? { council, scope } : lastSession)
   const newest = index.state === 'ready' ? index.data.at(-1) : undefined
   const newestScope = newest ? splitSessionId(newest.id).scope : null
-  // Ziel von «Bilanz», a.home-cta und «Los geht’s»: die Session-Seite nur, wenn ihre Datei
+  // Ziel von «Bilanz» und a.home-cta: die Session-Seite nur, wenn ihre Datei
   // session-<id>.json da ist (dieselbe Anfrage wie die Seite, danach im Speicher); sonst die
   // Ratsseite der neusten Session, Nationalrat vor Ständerat. Beide Ziele zeigen .kpis mit Ziffern.
   const newestBoth = useSessionBoth(newestScope)
