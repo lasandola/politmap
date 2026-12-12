@@ -2,7 +2,7 @@
 // Session, Seite der Mehrheit aus dem Rats-Index. Aufruf: npm test. Zahlen erfunden, nur für die Probe.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { heroPattern, legPatternCount, majoritySideOf, sideBar, sideGroups } from '../src/lib/hub.ts'
+import { heroPattern, legPatternCount, majoritySideOf, sameSides, sideBar, sideGroups } from '../src/lib/hub.ts'
 
 const items = [
   { index: 0, majority: ['G', 'S'], others: ['RL', 'V'], type: 'one_camp', count: 40, share: 0.4 },
@@ -12,7 +12,7 @@ const items = [
 const head = (headline, its = items) => ({ totals: { votes: 110, counted: 100, filtered: 10 }, patterns: { items: its }, headline })
 
 test('Hero: Muster headline.first aus dem Kopf der Session, Anteil aus dem Export', () => {
-  assert.deepEqual(heroPattern(head({ first: 1 })), { item: items[1], share: 0.34, count: 34, counted: 100 })
+  assert.deepEqual(heroPattern(head({ first: 1 })), { item: items[1], share: 0.34, count: 34, counted: 100, tied: 0 })
   // first ist der Index im Export, nicht die Stelle in der Liste
   const shuffled = [items[2], items[0], items[1]]
   assert.equal(heroPattern(head({ first: 2 }, shuffled))?.item, items[2])
@@ -20,7 +20,16 @@ test('Hero: Muster headline.first aus dem Kopf der Session, Anteil aus dem Expor
 
 test('Hero: Anteil null unter minVotes, die Anzahlen bleiben', () => {
   const below = items.map((x) => ({ ...x, share: null }))
-  assert.deepEqual(heroPattern(head({ first: 0 }, below)), { item: below[0], share: null, count: 40, counted: 100 })
+  assert.deepEqual(heroPattern(head({ first: 0 }, below)), { item: below[0], share: null, count: 40, counted: 100, tied: 0 })
+})
+
+test('Hero: Gleichstand auf Platz 1 aus tiedWith, ältere Exporte aus tie und second', () => {
+  assert.equal(heroPattern(head({ first: 0, second: 1, tie: true, tiedWith: [1, 2] }))?.tied, 2)
+  assert.equal(heroPattern(head({ first: 0, second: 1, tie: true }))?.tied, 1)
+  assert.equal(heroPattern(head({ first: 0, second: 1, tie: false }))?.tied, 0)
+  assert.equal(heroPattern(head({ first: 0, second: 1, tie: true, tiedWith: [] }))?.tied, 0)
+  // Indexe ohne Muster im Export zählen nicht
+  assert.equal(heroPattern(head({ first: 0, tiedWith: [9] }))?.tied, 0)
 })
 
 test('Hero: ohne Schlagzeile oder Muster keine Folie, kein eigenes «häufigstes»', () => {
@@ -72,6 +81,16 @@ test('Fraktionen einer Seite über beide Räte in der Folge des Exports', () => 
   assert.deepEqual(sideGroups([null, sr], 'right', order), ['RL', 'V'])
   assert.deepEqual(sideGroups([{ ...side, right: { ...side.right, groups: ['X', 'V'] } }], 'right', order), ['V', 'X'])
   assert.deepEqual(sideGroups([null, null], 'left', order), [])
+})
+
+test('Gleiche Seiten nur bei denselben Fraktionen in allen gezeigten Räten', () => {
+  const sr = { ...side, left: { ...side.left, groups: ['G', 'S'] } }
+  assert.equal(sameSides([side]), true)
+  assert.equal(sameSides([side, { ...side, counted: 50 }]), true)
+  assert.equal(sameSides([side, { ...side, left: { ...side.left, groups: ['GL', 'S', 'G'] } }]), true)
+  assert.equal(sameSides([side, sr]), false)
+  assert.equal(sameSides([side, { ...side, right: { ...side.right, groups: ['RL', 'V', 'M-E'] } }]), false)
+  assert.equal(sameSides([]), false)
 })
 
 test('Anzahl Muster je Rat aus dem Index, nicht aus den Regeln', () => {

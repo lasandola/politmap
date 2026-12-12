@@ -4,12 +4,12 @@ import { formatDay, formatMonthYear, listJoin, pct, pick, useI18n } from '../i18
 import { Link } from '../layout/Link'
 import { majoritySideOf } from '../lib/compat'
 import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
-import { heroPattern, legPatternCount, sideBar, sideGroups } from '../lib/hub'
+import { heroPattern, legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
-import { type CouncilSlug, legislaturePagePath, sectionPath, workshopPath } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
-import type { Load } from '../lib/useReport'
+import { type Load, useLegislatureBoth } from '../lib/useReport'
 import { IntroStory } from '../viz/IntroStory'
 import { FraktionFigure, Nugget } from '../viz/Nugget'
 import { type HemiSlide, PatternHemicycle } from '../viz/PatternHemicycle'
@@ -128,15 +128,33 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const leg = nrLeg ?? srLeg
   const legNumber = nrReport?.legislature ?? srReport?.legislature ?? leg?.number ?? null
   const legEvaluated = [nrLeg, srLeg].some((l) => l?.id && l.number === legNumber)
-  const legK = legPatternCount([nrLeg?.patterns, srLeg?.patterns])
+  // Ziel «Legislatur» wie bei reportHref (App.tsx): die Legislatur beider Räte nur, wenn ihre Datei
+  // legislature-<n>.json da ist (dieselbe Anfrage wie die Seite, danach im Speicher); sonst die
+  // Legislaturseite des Rats, Nationalrat vor Ständerat. Der Inhalt unter dem Hero wartet auf die
+  // Antwort, damit Link und Text nicht nachträglich wechseln.
+  const legBoth = useLegislatureBoth(legEvaluated && legNumber != null ? String(legNumber) : null)
+  const legOne = nrLeg?.id && nrLeg.number === legNumber ? nrLeg : srLeg?.id && srLeg.number === legNumber ? srLeg : null
+  const legOneId = legOne?.id ? splitSessionId(legOne.id) : null
+  const legTarget: { href: string; council: CouncilKey | null; patterns: Legislature['patterns'][] } | null =
+    !legEvaluated || legNumber == null || legBoth?.state === 'loading'
+      ? null
+      : legBoth?.state === 'ready' && legBoth.data
+        ? { href: legislaturePagePath(lang, legNumber), council: null, patterns: [nrLeg?.patterns, srLeg?.patterns] }
+        : legOne && legOneId
+          ? { href: reportPath(lang, legOneId.council, legOneId.scope), council: legOneId.council === 'nr' ? 'NR' : 'SR', patterns: [legOne.patterns] }
+          : null
+  const legK = legPatternCount(legTarget?.patterns ?? [])
+  const legCouncil = legTarget?.council ? m.council[legTarget.council] : null
+  const bodyLoading = loading || legBoth?.state === 'loading'
 
   return (
     <main className="page home" id="main">
       <section className="home-hero" aria-labelledby="home-h">
         <div className={`wrap home-hero-grid${slides.length || loading ? '' : ' no-visual'}`}>
           <h1 id="home-h">{m.home.title}</h1>
-          {/* Klasse kpis: die Überwachung prüft, ob die Startseite Zahlen zeigt */}
-          <div className="kpis home-kpis" role="group" aria-label={m.home.title}>
+          {/* Klasse kpis: die Überwachung prüft, ob die Startseite Zahlen zeigt. Ohne role und Namen: der
+              Satz darin nennt Rat und Session selbst, der Name wäre sonst eine Wiederholung des h1 */}
+          <div className="kpis home-kpis">
             {state ? (
               <p className="state">{state}</p>
             ) : heroNow ? (
@@ -150,6 +168,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
                     sessionTitle(heroNow.report, lang, m),
                     isProvisional(heroNow.report),
                     listJoin(abbrs(orderedGroups(heroNow.report), heroNow.hero.item.majority, lang), m),
+                    heroNow.hero.tied > 0 ? m.sessionPage.majTied(heroNow.hero.tied) : null,
                   )}
                 </span>
               </p>
@@ -181,9 +200,9 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
       </section>
       {introOpen && intro && <IntroStory data={intro} goHref={reportHref} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
-      {!state && !loading && (
+      {!state && !bodyLoading && (
         <div className="wrap home-body">
-          <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legEvaluated && legNumber != null ? legislaturePagePath(lang, legNumber) : null} legK={legK} />
+          <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} />
 
           <section className="module home-go-block" aria-labelledby="home-go-h">
             <div className="module-head">
@@ -205,15 +224,15 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
                   </span>
                 </article>
               )}
-              {legEvaluated && legNumber != null && (
+              {legTarget && legNumber != null && (
                 <article className="home-card home-go-card">
-                  <p className="home-go-kick">{m.home.goBoth}</p>
+                  <p className="home-go-kick">{legCouncil ? m.home.goOne(legCouncil) : m.home.goBoth}</p>
                   <h3>
-                    <Link className="home-go-link" href={legislaturePagePath(lang, legNumber)}>
+                    <Link className="home-go-link" href={legTarget.href}>
                       {m.scope.legislatureN(legNumber)}
                     </Link>
                   </h3>
-                  {leg && <p className="home-go-text">{m.home.goLegText(formatMonthYear(leg.from, m), legK.k, legK.neutral)}</p>}
+                  {leg && <p className="home-go-text">{m.home.goLegText(formatMonthYear(leg.from, m), legK.k, legK.neutral, legCouncil)}</p>}
                   <span className="home-go-arrow">
                     {m.home.goLeg}
                     {' →'}
@@ -261,6 +280,7 @@ function HomeSides({
   nrReport,
   srReport,
   legHref,
+  legCouncil,
   legK,
 }: {
   nrLeg: Legislature | null
@@ -268,6 +288,7 @@ function HomeSides({
   nrReport: SessionHead | null
   srReport: SessionHead | null
   legHref: string | null
+  legCouncil: string | null // Rückfall auf die Legislatur eines Rats
   legK: { k: number | null; neutral: boolean }
 }) {
   const { lang, m } = useI18n()
@@ -296,7 +317,10 @@ function HomeSides({
     <section className="module home-sides-block" aria-labelledby="home-sides-h">
       <div className="module-head">
         <h2 id="home-sides-h">{m.home.sidesTitle(since)}</h2>
-        <p className="module-sub">{m.home.sidesSub(names(sideGroups(sides, 'left', order)), names(sideGroups(sides, 'right', order)))}</p>
+        {/* Fraktionen im Untertitel nur bei gleichen Seiten in allen gezeigten Räten, sonst nur auf den Karten */}
+        <p className="module-sub">
+          {m.home.sidesSub(sameSides(sides) ? { left: names(sideGroups(sides, 'left', order)), right: names(sideGroups(sides, 'right', order)) } : null, cards.length > 1)}
+        </p>
       </div>
       {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       <div className="home-sides">
@@ -307,7 +331,7 @@ function HomeSides({
       {legHref && (
         <p className="home-sides-more">
           <Link href={legHref}>
-            {m.home.sidesToLeg(legK.k, legK.neutral)}
+            {m.home.sidesToLeg(legK.k, legK.neutral, legCouncil)}
             {' →'}
           </Link>
         </p>
@@ -331,19 +355,30 @@ function SideCard({
 }) {
   const { m } = useI18n()
   const w = sideBar(side)
+  // Unter der Mindestzahl (Anteile null) nur Anzahlen: grosse Zahl mit Einheit und kein Balken (M5)
+  const shares = side.left.share != null && side.right.share != null
   const value = (s: { count: number; share: number | null }) => m.home.sideValue(s.count, s.share != null ? pct(s.share) : null)
-  const big = (s: { count: number; share: number | null }) => (s.share != null ? pct(s.share) : String(s.count))
+  const big = (s: { count: number; share: number | null }) =>
+    s.share != null ? (
+      pct(s.share)
+    ) : (
+      <>
+        {s.count} <span className="home-side-unit">{m.home.sideUnit(s.count)}</span>
+      </>
+    )
   const left = names(side.left.groups)
   const right = names(side.right.groups)
   return (
     <article className="home-card home-side-card">
       <h3>{m.council[council]}</h3>
       <p className="home-side-n">{m.home.sidesCounted(side.counted, since)}</p>
-      <div className="home-side-bar" role="img" aria-label={m.home.sidesAria(m.council[council], left, value(side.left), value(side.even), right, value(side.right))}>
-        {w.left > 0 && <span className="l" style={{ width: `${w.left}%` }} />}
-        {w.even > 0 && <span className="e" style={{ width: `${w.even}%` }} />}
-        {w.right > 0 && <span className="r" style={{ width: `${w.right}%` }} />}
-      </div>
+      {shares && (
+        <div className="home-side-bar" role="img" aria-label={m.home.sidesAria(m.council[council], left, value(side.left), value(side.even), right, value(side.right))}>
+          {w.left > 0 && <span className="l" style={{ width: `${w.left}%` }} />}
+          {w.even > 0 && <span className="e" style={{ width: `${w.even}%` }} />}
+          {w.right > 0 && <span className="r" style={{ width: `${w.right}%` }} />}
+        </div>
+      )}
       <div className="home-side-legend">
         {(
           [
@@ -370,7 +405,8 @@ function SideCard({
 }
 
 // Alle Abstimmungen der Session: Anzahlen je Rat aus den Köpfen der neusten Sessionen (totals.votes),
-// Links auf die Abstimmungsliste der neusten Session des Rats
+// Links auf die Abstimmungsliste der neusten Session des Rats. Sind die neusten Sessionen der Räte
+// verschieden, nennt die Karte je Rat die eigene Session statt «der Session» mit gemischten Zahlen.
 function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | null; srReport: SessionHead | null; latest: Props['latest'] }) {
   const { lang, m } = useI18n()
   const links = (['nr', 'sr'] as const).flatMap((c) => {
@@ -380,12 +416,13 @@ function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | nul
   })
   if (!links.length) return null
   const reports = [nrReport, srReport].filter((r) => r !== null)
-  const counts = reports.map((r) => ({ council: m.council[r.council], n: r.totals.votes }))
+  const each = latest.nr != null && latest.sr != null && latest.nr.scope !== latest.sr.scope
+  const counts = reports.map((r) => ({ council: m.council[r.council], n: r.totals.votes, session: sessionTitle(r, lang, m), provisional: isProvisional(r) }))
   return (
     <article className="home-card home-go-card">
       <p className="home-go-kick">{m.home.goVotes}</p>
-      <h3>{m.home.goVotesTitle}</h3>
-      <p className="home-go-text">{m.home.goVotesText(counts, reports.some(isProvisional))}</p>
+      <h3>{each ? m.home.goVotesTitleEach : m.home.goVotesTitle}</h3>
+      <p className="home-go-text">{each && counts.length ? m.home.goVotesTextEach(counts) : m.home.goVotesText(counts, reports.some(isProvisional))}</p>
       <p className="home-go-two">
         {links.map((l) => (
           <Link key={l.key} href={l.href}>

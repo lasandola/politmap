@@ -909,8 +909,8 @@ const it: Messages = {
       return homeTexts.title
     },
     toSession: (title) => `Al bilancio della ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
-    heroLead: (share, council, session, provisional, groups) =>
-      `${share ? 'delle ' : ''}votazioni contate al ${council} nella ${session.charAt(0).toLowerCase()}${session.slice(1)}${provisional ? ', finora' : ''}: ${groups} insieme nella maggioranza.`,
+    heroLead: (share, council, session, provisional, groups, tied) =>
+      `${share ? 'delle ' : ''}votazioni contate al ${council} nella ${session.charAt(0).toLowerCase()}${session.slice(1)}${provisional ? ', finora' : ''}: ${groups} insieme nella maggioranza${tied ? `, ${tied}` : ''}.`,
     latestCross: (session) => `delle votazioni contate oltre i campi, ${session}`,
     latestCounted: (session) => `votazioni contate, ${session}`,
     hemi: {
@@ -939,29 +939,36 @@ const it: Messages = {
     axis: { winter: (y) => `Inverno ${y}`, spring: (y) => `Primavera ${y}`, summer: (y) => `Estate ${y}`, autumn: (y) => `Autunno ${y}` },
     toReport: 'Al bilancio',
     sidesTitle: (since) => `Da ${since}: quale parte prevale?`,
-    sidesSub: (left, right) =>
-      `Si conta se nella maggioranza ci sono proporzionalmente più seggi di una parte che dell’altra: ${left} da una parte, ${right} dall’altra. Stesso calcolo per entrambe le Camere.`,
+    sidesSub: (sides, both) =>
+      `Si conta se nella maggioranza ci sono proporzionalmente più seggi di una parte che dell’altra${
+        sides ? `: ${sides.left} da una parte, ${sides.right} dall’altra.` : `. I gruppi di ciascuna parte figurano sulla scheda${both ? ' di ogni Camera' : ''}.`
+      }${both ? ' Stesso calcolo per entrambe le Camere.' : ''}`,
     sidesCounted: (n, since) => `${n} votazioni contate da ${since}`,
     sideMore: (groups) => `più con: ${groups}`,
     sideEven: (count, share) => `In equilibrio: ${count} ${count === 1 ? 'votazione' : 'votazioni'}${share ? ` (${share})` : ''}`,
+    sideUnit: (count) => (count === 1 ? 'votazione' : 'votazioni'),
     sideValue: (count, share) => `${count} ${count === 1 ? 'votazione' : 'votazioni'}${share ? ` (${share})` : ''}`,
     sidesAria: (council, left, leftValue, even, right, rightValue) =>
       `${council}. Più con: ${left}, ${leftValue}. In equilibrio: ${even}. Più con: ${right}, ${rightValue}.`,
-    sidesToLeg: (k, neutral) => {
+    sidesToLeg: (k, neutral, council) => {
       const n = k ? `${['', '', 'due', 'tre', 'quattro'][k] ?? k} ` : ''
-      return `${neutral ? `I ${n}schemi` : `Le ${n}maggioranze più frequenti`} per Camera nel bilancio della legislatura`
+      return `${neutral ? `I ${n}schemi` : `Le ${n}maggioranze più frequenti`} ${council ? `al ${council}` : 'per Camera'} nel bilancio della legislatura`
     },
     goTitle: 'Bilanci e votazioni',
     goBoth: 'Bilancio · entrambe le Camere',
+    goOne: (council) => `Bilancio · ${council}`,
     goSessionText: 'I temi e le maggioranze più frequenti di entrambe le Camere e, alla fine della sessione, le decisioni.',
     goSession: 'Alla sessione',
-    goLegText: (since, k, neutral) => {
+    goLegText: (since, k, neutral, council) => {
       const n = k ? `${['', '', 'due', 'tre', 'quattro'][k] ?? k} ` : ''
-      return `Da ${since}: ${neutral ? `i ${n}schemi` : `le ${n}maggioranze più frequenti`} per Camera e quanto spesso si sono ${neutral ? 'presentati' : 'presentate'} sessione per sessione.`
+      return `Da ${since}: ${neutral ? `i ${n}schemi` : `le ${n}maggioranze più frequenti`} ${council ? `al ${council}` : 'per Camera'} e quanto spesso si sono ${neutral ? 'presentati' : 'presentate'} sessione per sessione.`
     },
     goLeg: 'Alla legislatura',
     goVotes: 'Votazioni',
     goVotesTitle: 'Tutte le votazioni della sessione',
+    goVotesTitleEach: 'Tutte le votazioni dell’ultima sessione, per Camera',
+    goVotesTextEach: (counts) =>
+      `${counts.map((c) => `${c.n} al ${c.council} nella ${c.session.charAt(0).toLowerCase()}${c.session.slice(1)}${c.provisional ? ' (finora)' : ''}`).join(' e ')}, per giorno di seduta e oggetto, con ricerca.`,
     goVotesText: (counts, provisional) =>
       counts.length
         ? `${provisional ? 'Finora ' : ''}${counts.map((c) => `${c.n} al ${c.council}`).join(' e ')}, per giorno di seduta e oggetto, con ricerca.`

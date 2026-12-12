@@ -910,8 +910,8 @@ const fr: Messages = {
       return homeTexts.title
     },
     toSession: (title) => `Vers le bilan de la ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
-    heroLead: (share, council, session, provisional, groups) =>
-      `${share ? 'des ' : ''}votes comptés au ${council} durant la ${session.charAt(0).toLowerCase()}${session.slice(1)}${provisional ? ', jusqu’ici' : ''}\u202f: ${groups} ensemble dans la majorité.`,
+    heroLead: (share, council, session, provisional, groups, tied) =>
+      `${share ? 'des ' : ''}votes comptés au ${council} durant la ${session.charAt(0).toLowerCase()}${session.slice(1)}${provisional ? ', jusqu’ici' : ''}\u202f: ${groups} ensemble dans la majorité${tied ? `, ${tied}` : ''}.`,
     latestCross: (session) => `des votes comptés au-delà des camps, ${session}`,
     latestCounted: (session) => `votes comptés, ${session}`,
     hemi: {
@@ -940,25 +940,32 @@ const fr: Messages = {
     axis: { winter: (y) => `Hiver ${y}`, spring: (y) => `Printemps ${y}`, summer: (y) => `Été ${y}`, autumn: (y) => `Automne ${y}` },
     toReport: 'Vers le bilan',
     sidesTitle: (since) => `Depuis ${since}\u202f: quel côté s’impose\u202f?`,
-    sidesSub: (left, right) =>
-      `On compte si la majorité réunit proportionnellement plus de sièges d’un côté que de l’autre\u202f: ${left} d’un côté, ${right} de l’autre. Même calcul pour les deux conseils.`,
+    sidesSub: (sides, both) =>
+      `On compte si la majorité réunit proportionnellement plus de sièges d’un côté que de l’autre${
+        sides ? `\u202f: ${sides.left} d’un côté, ${sides.right} de l’autre.` : `. Les groupes de chaque côté figurent sur la carte${both ? ' de chaque conseil' : ''}.`
+      }${both ? ' Même calcul pour les deux conseils.' : ''}`,
     sidesCounted: (n, since) => `${n} votes comptés depuis ${since}`,
     sideMore: (groups) => `davantage avec\u202f: ${groups}`,
     sideEven: (count, share) => `Équilibré\u202f: ${count} ${count === 1 ? 'vote' : 'votes'}${share ? ` (${share})` : ''}`,
+    sideUnit: (count) => (count === 1 ? 'vote' : 'votes'),
     sideValue: (count, share) => `${count} ${count === 1 ? 'vote' : 'votes'}${share ? ` (${share})` : ''}`,
     sidesAria: (council, left, leftValue, even, right, rightValue) =>
       `${council}. Davantage avec\u202f: ${left}, ${leftValue}. Équilibré\u202f: ${even}. Davantage avec\u202f: ${right}, ${rightValue}.`,
-    sidesToLeg: (k, neutral) =>
-      `Les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} par conseil dans le bilan de la législature`,
+    sidesToLeg: (k, neutral, council) =>
+      `Les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}` : 'par conseil'} dans le bilan de la législature`,
     goTitle: 'Bilans et votes',
     goBoth: 'Bilan · les deux conseils',
+    goOne: (council) => `Bilan · ${council}`,
     goSessionText: 'Les thèmes et les majorités les plus fréquents des deux conseils et, à la fin de la session, les décisions.',
     goSession: 'Vers la session',
-    goLegText: (since, k, neutral) =>
-      `Depuis ${since}\u202f: les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} par conseil et leur fréquence, session par session.`,
+    goLegText: (since, k, neutral, council) =>
+      `Depuis ${since}\u202f: les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}` : 'par conseil'} et leur fréquence, session par session.`,
     goLeg: 'Vers la législature',
     goVotes: 'Votes',
     goVotesTitle: 'Tous les votes de la session',
+    goVotesTitleEach: 'Tous les votes de la dernière session, par conseil',
+    goVotesTextEach: (counts) =>
+      `${counts.map((c) => `${c.n} au ${c.council} durant la ${c.session.charAt(0).toLowerCase()}${c.session.slice(1)}${c.provisional ? ' (jusqu’ici)' : ''}`).join(' et ')}, par jour de séance et par objet, avec recherche.`,
     goVotesText: (counts, provisional) =>
       counts.length
         ? `${provisional ? 'Jusqu’ici, ' : ''}${counts.map((c) => `${c.n} au ${c.council}`).join(' et ')}, par jour de séance et par objet, avec recherche.`

@@ -12,6 +12,8 @@
   --sec: #5f5b53;
   --rule: #e8e4dc;
   --muted-line: #aba598;
+  /* Rand leerer Zellen im einzeiligen Musterzeichen: mindestens 3:1 zu --surface (WCAG 1.4.11) */
+  --cell-line: #8f897d;
   --one: #cbc6bb;
   --hatch-bg: #f1eee7;
   --hatch: #6b665d;
@@ -65,6 +67,7 @@
   --sec: #a8a296;
   --rule: #34322d;
   --muted-line: #6f6a60;
+  --cell-line: var(--muted-line);
   --one: #4d4a43;
   --hatch-bg: #23221f;
   --hatch: #9a9488;
@@ -1138,8 +1141,10 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .home-side-legend > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .home-side-legend > .home-side-r { align-items: flex-end; text-align: right; }
 .home-side-num { font: 500 28px/1 var(--serif); letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.home-side-unit { font: 500 15px/1 var(--sans); letter-spacing: 0; color: var(--sec); }
 .home-side-card .pglyph { gap: 3px; }
 .home-side-card .pg-cell { width: 16px; height: 11px; border-radius: 2px; }
+.pglyph.pg-one .pg-cell:not(.on) { box-shadow: inset 0 0 0 1px var(--cell-line); }
 .home-side-who { font: 500 14px/1.35 var(--sans); color: var(--ink); }
 .home-side-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .home-side-even { margin: 0; font: 400 14px/1.4 var(--sans); color: var(--sec); }
@@ -1464,7 +1469,8 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 }
 
 @media (max-width: 960px) {
-  .home-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'visual' 'lead' 'cta'; grid-template-rows: auto; padding-block: 48px 56px; }
+  /* Handy und Tablet wie Tafel StandStartWegweiserMobil: Titel, Satz, Knöpfe, dann das Halbrund */
+  .home-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'lead' 'cta' 'visual'; grid-template-rows: auto; padding-block: 48px 56px; }
   .home-hero .phemi { max-width: 600px; }
   .home-hero h1 { font-size: 80px; }
 }

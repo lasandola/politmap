@@ -973,8 +973,9 @@ const de = {
     // Startseite als Wegweiser (12.12.2026): Knopf a.home-cta zur Session beider Räte
     toSession: (title: string) => `Zur Bilanz der ${title}`,
     // Satz im Hero hinter dem Anteil bzw. «x von y»: das häufigste Muster der neusten Session des Rats im Halbrund
-    heroLead: (share: boolean, council: string, session: string, provisional: boolean, groups: string) =>
-      `${share ? 'der ' : ''}gezählten Abstimmungen im ${council} in der ${session}${provisional ? ', bisher' : ''}: ${groups} gemeinsam in der Mehrheit.`,
+    // tied: Zusatz bei Gleichstand auf Platz 1 (sessionPage.majTied, wie im Kopf der Session)
+    heroLead: (share: boolean, council: string, session: string, provisional: boolean, groups: string, tied: string | null) =>
+      `${share ? 'der ' : ''}gezählten Abstimmungen im ${council} in der ${session}${provisional ? ', bisher' : ''}: ${groups} gemeinsam in der Mehrheit${tied ? `, ${tied}` : ''}.`,
     // Ohne Muster im Kopf der Session (ältere Daten): Kernzahl der neusten Session
     latestCross: (session: string) => `der gezählten Abstimmungen lagerübergreifend, ${session}`,
     latestCounted: (session: string) => `gezählte Abstimmungen, ${session}`,
@@ -1012,26 +1013,38 @@ const de = {
     // Seite der Mehrheit (Regeln 0.13.0): Seiten nur nach ihren Fraktionen, ohne Etikett (A34), ohne Zentrum.
     // «mehr mit: Grüne, SP und GLP» mit Doppelpunkt, weil die Namen aus dem Export ungebeugt bleiben.
     sidesTitle: (since: string) => `Seit ${since}: Welche Seite setzt sich durch?`,
-    sidesSub: (left: string, right: string) =>
-      `Gezählt wird, ob bei der Mehrheit anteilig mehr Sitze der einen Seite stehen als der anderen: ${left} auf der einen, ${right} auf der anderen. Beide Räte gleich gerechnet.`,
+    // sides: Fraktionen nur, wenn die Seiten in allen gezeigten Räten gleich sind, sonst stehen sie nur auf
+    // den Karten; both: zwei Karten
+    sidesSub: (sides: { left: string; right: string } | null, both: boolean) =>
+      `Gezählt wird, ob bei der Mehrheit anteilig mehr Sitze der einen Seite stehen als der anderen${
+        sides ? `: ${sides.left} auf der einen, ${sides.right} auf der anderen.` : `. Welche Fraktionen zu einer Seite gehören, steht auf der Karte${both ? ' des Rats' : ''}.`
+      }${both ? ' Beide Räte gleich gerechnet.' : ''}`,
     sidesCounted: (n: number, since: string) => `${n} gezählte Abstimmungen seit ${since}`,
     sideMore: (groups: string) => `mehr mit: ${groups}`,
     sideEven: (count: number, share: string | null) => `Ausgeglichen: ${count} ${count === 1 ? 'Abstimmung' : 'Abstimmungen'}${share ? ` (${share})` : ''}`,
+    // Einheit neben der grossen Zahl, wenn es keinen Anteil gibt (unter der Mindestzahl)
+    sideUnit: (count: number): string => (count === 1 ? 'Abstimmung' : 'Abstimmungen'),
     sideValue: (count: number, share: string | null) => `${count} ${count === 1 ? 'Abstimmung' : 'Abstimmungen'}${share ? ` (${share})` : ''}`,
     sidesAria: (council: string, left: string, leftValue: string, even: string, right: string, rightValue: string) =>
       `${council}. Mehr mit: ${left}, ${leftValue}. Ausgeglichen: ${even}. Mehr mit: ${right}, ${rightValue}.`,
-    sidesToLeg: (k: number | null, neutral: boolean) =>
-      `Die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} je Rat in der Bilanz der Legislatur`,
+    // council: Rückfall auf die Legislatur eines Rats, wenn die Datei beider Räte fehlt
+    sidesToLeg: (k: number | null, neutral: boolean, council: string | null) =>
+      `Die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} ${council ? `im ${council}` : 'je Rat'} in der Bilanz der Legislatur`,
     // Absprünge: Bilanzen und Abstimmungen
     goTitle: 'Bilanzen und Abstimmungen',
     goBoth: 'Bilanz · beide Räte',
+    goOne: (council: string) => `Bilanz · ${council}`,
     goSessionText: 'Die häufigsten Themen und Mehrheiten beider Räte, am Ende der Session die Beschlüsse.',
     goSession: 'Zur Session',
-    goLegText: (since: string, k: number | null, neutral: boolean) =>
-      `Seit ${since}: die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} je Rat und wie oft sie Session für Session vorkamen.`,
+    goLegText: (since: string, k: number | null, neutral: boolean, council: string | null) =>
+      `Seit ${since}: die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} ${council ? `im ${council}` : 'je Rat'} und wie oft sie Session für Session vorkamen.`,
     goLeg: 'Zur Legislatur',
     goVotes: 'Abstimmungen',
     goVotesTitle: 'Alle Abstimmungen der Session',
+    // Neuste Session der Räte verschieden: je Rat die eigene Session
+    goVotesTitleEach: 'Alle Abstimmungen der neusten Session je Rat',
+    goVotesTextEach: (counts: { council: string; n: number; session: string; provisional: boolean }[]) =>
+      `${counts.map((c) => `${c.n} im ${c.council} in der ${c.session}${c.provisional ? ' (bisher)' : ''}`).join(' und ')}, nach Sitzungstag und Geschäft, mit Suche.`,
     goVotesText: (counts: { council: string; n: number }[], provisional: boolean) =>
       counts.length
         ? `${provisional ? 'Bisher ' : ''}${counts.map((c) => `${c.n} im ${c.council}`).join(' und ')}, nach Sitzungstag und Geschäft, mit Suche.`

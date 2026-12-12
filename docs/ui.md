@@ -83,13 +83,18 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   der neusten Session (`headline.first` aus dem Kopf der Session), Nationalrat vor Ständerat, ein Punkt
   je Rat. Der Satz folgt dem Rat im Halbrund: Anteil des Musters aus dem Export (unter der Mindestzahl
   «x von y») «der gezählten Abstimmungen im Nationalrat in der Wintersession 2026, bisher: … gemeinsam
-  in der Mehrheit». Knopf `a.home-cta` «Zur Bilanz der ‹Session› →» und der Einstieg ins Intro.
-  Kein Häppchen im Hero. Ohne Muster im Kopf (ältere Daten) die Kernzahl der neusten Session.
-- «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur): je Rat eine weisse Karte,
+  in der Mehrheit», bei Gleichstand auf Platz 1 mit «…, gleichauf mit einem weiteren Muster» wie im Kopf
+  der Session. Knopf `a.home-cta` «Zur Bilanz der ‹Session› →» und der Einstieg ins Intro. Am Handy
+  und Tablet Titel, Satz, Knöpfe, dann das Halbrund (Tafel StandStartWegweiserMobil). Kein Häppchen im Hero. Ohne Muster im Kopf (ältere Daten) die Kernzahl der neusten Session.
+- «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur; der Titel ist per Karte
+  entschieden, 12.12.2026, bewusste Ausnahme zu «Keine Siegersprache»): je Rat eine weisse Karte,
   beide gleich gross (am Handy untereinander), aus `majoritySide` im Rats-Index. Balken links,
   ausgeglichen (hohl), rechts mit Breiten aus `count / counted` (Darstellung), darunter je Seite Anteil,
   Musterzeichen nur mit der oberen Zeile und «mehr mit: ‹Fraktionen›» (Namen aus dem Export, ungebeugt,
-  darum mit Doppelpunkt), dann «Ausgeglichen: n Abstimmungen». Seiten nur nach ihren Fraktionen, kein
+  darum mit Doppelpunkt), dann «Ausgeglichen: n Abstimmungen». Unter der Mindestzahl die Anzahl mit
+  Einheit («12 Abstimmungen») und kein Balken. Der Untertitel nennt die Fraktionen nur, wenn die Seiten
+  in allen gezeigten Räten gleich sind (im Ständerat fehlt sonst etwa eine nicht ausgewertete Fraktion),
+  «Beide Räte gleich gerechnet» nur bei zwei Karten. Leere Zellen im Zeichen mit `--cell-line` (≥ 3:1). Seiten nur nach ihren Fraktionen, kein
   Etikett wie «links» oder «bürgerlich» im sichtbaren Text (A34), das Zentrum erscheint nicht. Balken mit
   `role="img"` und allen Werten im `aria-label`; Farben `--side-l` und `--side-r`, je mindestens 3:1 zur
   Karte und zueinander, hell und dunkel. Häppchen «Fraktion» unter dem Untertitel, darunter der Link zu den
@@ -97,7 +102,9 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   einem nur der vorhandene Rat.
 - «Bilanzen und Abstimmungen»: drei weisse Karten, Session und Legislatur ganz klickbar über den Link im
   Titel (Fokusring am Kartenrand), Abstimmungen mit zwei Links je Rat auf die Liste der neusten Session.
-  Anzahlen nur aus den Köpfen der Sessionen.
+  Anzahlen nur aus den Köpfen der Sessionen; sind die neusten Sessionen der Räte verschieden, nennt die
+  Karte je Rat die Session. «Legislatur» und der Link unter den Seiten führen nur dann auf `/{lang}/leg{n}/`,
+  wenn `legislature-<n>.json` da ist, sonst auf die Legislatur des Rats (Nationalrat vor Ständerat).
 - Danach die Grundsätze. Lila nur als Linie oder Grafikelement (Häppchen ausgenommen).
 
 ## Navigation
