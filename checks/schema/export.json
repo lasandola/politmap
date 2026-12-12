@@ -8,19 +8,20 @@
     "A|B = A oder B, Klammern gruppieren: [](number|null) ist eine Liste von Zahlen oder null.",
     "patterns: Schlüssel nach regulärem Ausdruck (z. B. broad_0.25 aus rules.yaml camps.broad_center_shares).",
     "Kopfdateien <id>.head.json: derselbe Bericht ohne die Felder unter without.",
-    "sessionBoth (session-<id>.json) und businessShard (businesses/<k>.json): Dateien beider Räte, docs/methode.md «Beide Räte zusammen».",
+    "sessionBoth (session-<id>.json), legislatureBoth (legislature-<n>.json) und businessShard (businesses/<k>.json): Dateien beider Räte, docs/methode.md «Beide Räte zusammen».",
     "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.2.0",
+  "version": "1.3.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
     "topic": "TopicReport",
     "index": "ScopeIndex",
     "sessionBoth": "SessionBoth",
+    "legislatureBoth": "LegislatureBoth",
     "businessShard": "BusinessShard"
   },
   "heads": {
@@ -668,6 +669,44 @@
     "BothFinalsSummary": {
       "required": {"entries": "number", "opposed": "number"},
       "optional": {"nr": "number", "sr": "number"}
+    },
+    "LegislatureBoth": {
+      "required": {
+        "id": "string",
+        "kind": "string",
+        "legislature": "number",
+        "title": "#LocalizedText",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "reports": "{}string",
+        "source": "{}#BothSource",
+        "topicFieldsVersion": "string|null",
+        "councils": "{}#BothCouncil",
+        "businesses": "#BothBusinessCount",
+        "topicFields": "[]#LegislatureBothTopicField",
+        "withoutField": "number",
+        "sessions": "[]#LegislatureBothSession",
+        "finalsSummary": "#BothFinalsSummary"
+      }
+    },
+    "LegislatureBothTopicField": {
+      "required": {"id": "string", "label": "#LocalizedText", "businesses": "number"},
+      "optional": {"nr": "number", "sr": "number"}
+    },
+    "LegislatureBothSession": {
+      "required": {
+        "sessionId": "number",
+        "title": "#LocalizedText",
+        "sessionType": "string|null",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "councils": "[]string",
+        "businesses": "number",
+        "finals": "#BothFinalsSummary",
+        "opposed": "[]boolean"
+      }
     },
     "BusinessShard": {
       "required": {"id": "string", "kind": "string", "shard": "number", "shards": "number", "businesses": "{}#ShardBusiness"}
