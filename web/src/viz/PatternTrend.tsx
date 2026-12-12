@@ -15,7 +15,7 @@ interface Props {
   groups: Group[] // in Darstellungsfolge
   items: Item[]
   perSession: PatternSessionPoint[]
-  sessions: (SessionRef & { sessionType?: string | null })[] // Titel und Art der Sessionen
+  sessions: (SessionRef & { sessionType: string | null })[] // Titel und Art der Sessionen
   counted: number
 }
 

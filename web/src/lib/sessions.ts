@@ -12,11 +12,13 @@ export function legislatureOf(id: string): number {
   return Math.floor(num / 100)
 }
 
-// Titel aus den Daten; fehlt er in der Sprache der Seite, aus Jahreszeit und Jahr
+// Titel aus den Daten; fehlt er in der Sprache der Seite, aus Jahreszeit und Jahr. Die Stationen
+// eines Geschäfts führen keine Sessionsart: dort fällt eine Sommersession mit Beginn im Mai auf
+// den deutschen Titel zurück.
 export function sessionTitle(s: Pick<SessionRef, 'title' | 'start'> & { sessionType?: string | null }, lang: Lang, m: Messages): string {
   const own = s.title[lang]
   if (own) return own
-  const season = seasonOf(s)
+  const season = seasonOf({ start: s.start, sessionType: s.sessionType ?? null })
   return season ? m.season[season](Number(s.start.slice(0, 4))) : s.title.de
 }
 
@@ -36,7 +38,7 @@ export function legislatureCalendar(n: number): { years: string; slots: Calendar
   return { years: `${y0}–${y0 + 4}`, slots }
 }
 
-export function slotOf(s: Pick<SessionRef, 'start'> & { sessionType?: string | null }): CalendarSlot | null {
+export function slotOf(s: Pick<SessionRef, 'start'> & { sessionType: string | null }): CalendarSlot | null {
   const season = seasonOf(s)
   return season ? { season, year: Number(s.start.slice(0, 4)) } : null
 }
