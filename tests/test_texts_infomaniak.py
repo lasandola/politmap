@@ -218,7 +218,7 @@ def test_api_models_and_defaults():
         assert (m.price.input, m.price.output) == (price_in, price_out)
     writer = SETTINGS.model(SETTINGS.default("writer"))
     checker = SETTINGS.model(SETTINGS.default("checker"))
-    assert writer.key == "gemma-4-31b" and checker.key == "mistral-small-4"
+    assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert writer.family != checker.family
     assert SETTINGS.max_chf_per_run == 10
     # Vorerst nur Hinweise (wechseln mit dem Neuschreiben des Bestands)

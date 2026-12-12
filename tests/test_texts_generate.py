@@ -83,9 +83,10 @@ TEXTS = {
 
 
 def check_answer(user: str, findings: list[dict] | None = None) -> dict:
-    """Antwort der KI-Prüfung: ein Urteil pro Satz-ID aus dem Auftrag. findings in der
-    gespeicherten Form (lang, text, sentence, issue, explanation, optional words) werden
-    «problem»."""
+    """Antwort der KI-Prüfung in der inneren Form der Tests: ein Urteil pro Satz-ID aus dem
+    Auftrag (verdict ok/problem, findings). findings in der gespeicherten Form (lang, text,
+    sentence, issue, explanation, optional words) werden «problem». Auf die Leitung geht sie
+    über wire()."""
     out = []
     for sid in re.findall(r"^\[(\w+\.\w+\.\d+)\]", user, flags=re.MULTILINE):
         lang, kind, n = sid.split(".")
@@ -97,6 +98,40 @@ def check_answer(user: str, findings: list[dict] | None = None) -> dict:
         ]
         out.append({"id": sid, "verdict": "problem" if hits else "ok", "findings": hits})
     return {"sentences": out}
+
+
+# Urteil der engen Prüfung aus einem Befund der inneren Form: unsupported wird new_fact,
+# jede andere Angabe contradiction (gespeichert als ai_new_fact, ai_contradiction)
+WIRE_VERDICT = {"unsupported": "new_fact", "new_fact": "new_fact"}
+
+
+def wire(content):
+    """Antwort einer Prüfung in der inneren Form (verdict problem, findings) im Schema der
+    engen Prüfung (verdict contradiction/new_fact, words, reason). Andere Antworten bleiben."""
+    items = content.get("sentences") if isinstance(content, dict) else None
+    if not isinstance(items, list) or not any(
+        isinstance(x, dict) and "findings" in x for x in items
+    ):
+        return content
+    out = []
+    for x in items:
+        if not isinstance(x, dict) or "findings" not in x:
+            out.append(x)
+            continue
+        f = (x["findings"] or [{}])[0]
+        if x["verdict"] == "ok" and not x["findings"]:
+            out.append({"id": x["id"], "verdict": "ok", "words": "", "reason": ""})
+            continue
+        verdict = WIRE_VERDICT.get(f.get("issue"), "contradiction")
+        out.append(
+            {
+                "id": x["id"],
+                "verdict": x["verdict"] if x["verdict"] not in ("ok", "problem") else verdict,
+                "words": f.get("words", ""),
+                "reason": f.get("explanation", ""),
+            }
+        )
+    return {**content, "sentences": out}
 
 
 def correction_answer(user: str, fix=None) -> dict:
@@ -172,7 +207,9 @@ def fake_server(
         if reject_schema and "response_format" in body:
             return httpx.Response(400, json={"error": "response_format not supported"})
         system = body["messages"][0]["content"]
-        content = answer(system, body["messages"][1]["content"], texts, findings, fix, confirm)
+        content = wire(
+            answer(system, body["messages"][1]["content"], texts, findings, fix, confirm)
+        )
         # Denkspur vor der Antwort, wie bei Qwen
         text = "<think>überlegen</think>" + json.dumps(content, ensure_ascii=False)
         message = {"role": "assistant", "content": text}
@@ -294,7 +331,7 @@ def test_ai_check_needs_other_family_and_records_findings(source):
     record = ai_check(src, record, SETTINGS, checker, client)
     ai = record["checks"]["ai"]
     assert ai["model"]["key"] == "qwen-27b"
-    assert ai["findings"][0]["check"] == "ai_translation"
+    assert ai["findings"][0]["check"] == "ai_contradiction"
     assert ai["textsHash"] == texts_hash(record)
     assert record["checks"]["status"] == "fail"  # Befunde der KI-Prüfung sperren den Text
     assert not any(x["check"] == "ai_check_missing" for x in record["checks"]["rules"])

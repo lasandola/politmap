@@ -10,7 +10,7 @@ from pipeline.texts import evaluate as ev
 from pipeline.texts import store
 from pipeline.texts.generate import generate_record
 from pipeline.texts.llm import ChatClient
-from pipeline.texts.settings import load_text_settings
+from pipeline.texts.settings import TextSettings, load_text_settings
 from pipeline.texts.source import load_sources
 from tests.test_texts_generate import fake_server
 from tests.texts_fixtures import write_snapshot
@@ -153,7 +153,9 @@ def test_verify_check_asks_again_for_missing_verdicts(record):
     checker = SETTINGS.model("qwen-27b")
     log: list = []
     client = ChatClient(checker.endpoint, transport=verify_server(log, drop_first="de.summary.1"))
-    flags, usage, missing = ev.verify_check(src, rec, SETTINGS, ev.load_prompts(), checker, client)
+    flags, usage, missing = ev.verify_check(
+        src, rec, SETTINGS, ev.load_prompts(SETTINGS), checker, client
+    )
     assert missing == []
     assert usage.calls == 4  # de, Nachfrage de, fr, it
     assert "Zitat (" in log[0] and "Deutscher Satz:" in log[2]
@@ -268,10 +270,15 @@ def test_production_check_counts_raw_and_kept_findings(record):
         "words": "recevraient",
         "explanation": "anders als de",
     }
+    # Mit zweiter Meinung (seit 0.12.0 im Lauf aus): verworfene Befunde zählen nur roh
+    confirm_on = TextSettings(
+        raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "confirm": True}},
+        prompts=SETTINGS.prompts,
+    )
     for confirm, kept_expected in ((True, 1), (False, 0)):
         server = fake_server([], findings=[finding], confirm=confirm)
         client = ChatClient(checker.endpoint, transport=server)
-        raw, kept, usage, missing = ev.production_check(src, rec, SETTINGS, checker, client)
+        raw, kept, usage, missing = ev.production_check(src, rec, confirm_on, checker, client)
         assert missing == [] and usage.calls >= 3
         assert list(raw) == ["fr.summary.2"] and raw["fr.summary.2"][0]["words"] == "recevraient"
         assert len(kept.get("fr.summary.2", [])) == kept_expected

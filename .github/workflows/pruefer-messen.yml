@@ -8,8 +8,8 @@ name: Prüfer messen
 # - Grundlage (content_ref): fertige Texte eines Messlaufs, z. B. refs/pull/25/head (Texte des
 #   zweiten Messlaufs am Prüfsatz). Gelesen wird nur content/businesses/ dieses Stands.
 # - configs: Einstellungen <produktion|eng>:<Modell> mit Komma, parallel gerechnet. produktion
-#   ist die KI-Prüfung wie im Lauf (mit zweiter Meinung), eng die enge Frage aus
-#   config/prompts/messung/. Kostendeckel max_chf über alle zusammen.
+#   ist die KI-Prüfung wie im Lauf (mit Nachfrage), eng nur die enge Frage; beide mit
+#   config/prompts/check.md und check_translation.md. Kostendeckel max_chf über alle zusammen.
 # - dry_run: nur die eingebauten Fehler zeigen, ohne Aufruf eines Modells (ohne Kosten).
 # - Die Meldungen der Modelle stehen nur im Log, nicht in der Zusammenfassung.
 # - Die Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID sieht nur der Schritt «Messen».

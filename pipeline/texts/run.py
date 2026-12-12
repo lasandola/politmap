@@ -2,8 +2,8 @@
 
 `monitor texts run` (ein Commit oder Pull Request pro Lauf):
 Auswahl (Session, Geschäfte, Prüfsatz oder Anzahl), pro Geschäft Texte mit defaults.writer
-und sofort die KI-Prüfung mit defaults.checker (mit zweiter Meinung und einer Korrektur
-bestätigter Befunde durch den Schreiber), danach die regelbasierten Prüfungen und eine
+und sofort die KI-Prüfung mit defaults.checker (einer Korrektur
+der Befunde durch den Schreiber), danach die regelbasierten Prüfungen und eine
 Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
 dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Sie erscheinen nicht auf
 der Website. Der Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste
@@ -187,7 +187,7 @@ def _check_one(
     writer_client=None,
 ) -> str:
     """KI-Prüfung eines Geschäfts, mit zweiter Meinung und, falls writer angegeben, einer
-    Korrektur bestätigter Befunde (review_record). Ergebnis: checked oder failed. Auch
+    Korrektur der Befunde (review_record). Ergebnis: checked oder failed. Auch
     gescheiterte Versuche zählen zum Kostendeckel, der Korrekturauftrag beim Schreiber."""
     written = dict((record.get("generated") or {}).get("usage") or {})
     try:
@@ -483,7 +483,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         ),
         *(
             [
-                f"- KI-Korrektur (bestätigte KI-Befunde): {ai_corrected} Geschäfte korrigiert, "
+                f"- KI-Korrektur (KI-Befunde): {ai_corrected} Geschäfte korrigiert, "
                 f"danach ohne KI-Befund {ai_fixed}"
             ]
             if settings.ai_correction_rounds

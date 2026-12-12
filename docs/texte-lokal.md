@@ -106,7 +106,7 @@ uv run python -m pipeline.texts run --session 5216 --summary data/texts/lauf.md 
   --publishable data/texts/direkt.json
 ```
 
-- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (mit zweiter Meinung zu jedem Befund); bestätigte Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
+- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (enge Frage pro Satz, `docs/texte.md` Punkt 5); Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
 - `--publishable` schreibt die Liste der Geschäfte, die direkt online dürfen (JSON, Regel und Format in [texte.md](texte.md), Direkte Veröffentlichung).
 - Andere Auswahl: `--ids 26.046,26.4050`, `--set pruefsatz` (unten) oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
 - Exit-Code 0 auch bei Texten mit `fail` (sie erscheinen nicht auf der Website) und bei erreichtem Kostendeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
@@ -129,7 +129,7 @@ uv run monitor texts status                                    # Übersicht
 - `generate` schreibt Texte eines anderen Modells neu (anders als `run`), geprüfte nie. `--force` erzeugt auch Texte desselben Modells neu, zum Beispiel nach einer Änderung an den Prompts.
 - Nach `generate` steht bei jedem Text der Hinweis `ai_check_missing`, bis `check-ai` gelaufen ist.
 - `generate` (wie `run` und `compare`) lässt Befunde fail der Regeln in der deutschen Fassung einmal vom schreibenden Modell korrigieren und Sätze in fr oder it mit Befund fail einmal neu übersetzen; was davor stand, steht unter `generated.correction` und `generated.translation.correction` (docs/texte.md, Korrektur und Übersetzung).
-- `check-ai` prüft mit zweiter Meinung, korrigiert aber nicht (dafür fehlt das schreibende Modell). Die Korrektur bestätigter KI-Befunde (`generated.aiCorrection`) macht nur `run`, und nur wenn nicht beide Modelle in LM Studio laufen.
+- `check-ai` prüft wie `run`, korrigiert aber nicht (dafür fehlt das schreibende Modell). Die Korrektur der KI-Befunde (`generated.aiCorrection`) macht nur `run`, und nur wenn nicht beide Modelle in LM Studio laufen.
 
 ### Prüfsatz für Messläufe
 
@@ -155,7 +155,7 @@ Misst die KI-Prüfung an Texten mit eingebauten Fehlern (`pipeline/texts/evaluat
 
 - **Grundlage:** fertige Texte eines Messlaufs am Prüfsatz (z. B. `refs/pull/25/head`, Messlauf 2), nur `content/businesses/` dieses Stands.
 - **Eingebaute Fehler:** pro Sprache und Geschäft `--per-language` Sätze (Standard 2), jede Art höchstens einmal, Auswahl fest nach SHA-256. Arten: `proposal` (Annahme und Ablehnung vertauscht), `actor` (Bundesrat, Ständerat, Nationalrat vertauscht), `direction` (erhöhen und senken usw.), `negation` (Verneinung weg), `number` (letzte Ziffer der ersten Zahl geändert), `addition` (Zusatz ohne Beleg, nur wenn keine andere Art passt). In fr und it nie ein Satz, dessen deutscher Satz verändert ist; diese fr- und it-Sätze zählen weder als Treffer noch als Fehlalarm. Die veränderten Texte sind Testdaten: Sie gehen nie nach `content/`.
-- **Einstellungen** `<Auftrag>:<Modell>`: `produktion` ist die KI-Prüfung wie im Lauf (mit zweiter Meinung; gezählt roh und danach), `eng` die enge Frage aus `config/prompts/messung/`: Widerspricht der Satz seinen Zitaten (fr, it: dem deutschen Satz) oder behauptet er eine neue Tatsache? Die Einstellungen laufen parallel, der Kostendeckel `--max-chf` gilt über alle zusammen.
+- **Einstellungen** `<Auftrag>:<Modell>`: `produktion` ist die KI-Prüfung wie im Lauf (mit Nachfrage, mit `ai_check.confirm` auch zweiter Meinung; gezählt roh und danach), `eng` nur die enge Frage ohne Nachfrage. Beide nutzen seit 0.12.0 dieselben Aufträge (`config/prompts/check.md`, `check_translation.md`): Widerspricht der Satz seinen Zitaten (fr, it: dem deutschen Satz) oder behauptet er eine neue Tatsache? Die Messung vom 12.12.2026 (Grundlage für 0.12.0) lief noch mit der breiten Prüfung als `produktion`. Die Einstellungen laufen parallel, der Kostendeckel `--max-chf` gilt über alle zusammen.
 - **Ergebnis:** Treffer (Satz mit eingebautem Fehler gemeldet), genaue Treffer (die Meldung nennt die veränderten Wörter), Meldequote unveränderter Sätze (obere Grenze der Fehlalarme, die Texte können eigene Fehler haben), Sätze ohne Urteil, Kosten. Bericht `data/texts/messung/bericht.md`, eingebaute Fehler mit den veränderten Sätzen `fehler.json` (nur lokal), Meldungen `meldungen.json` (zu eingebauten Fehlern nur Satz-ID, Art und Ergebnis, nie Wörter daraus; zu unveränderten Sätzen Wörter und Begründung).
 
 ```sh
@@ -246,7 +246,7 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | --- | --- |
 | `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Kampfbegriffe, Prüfsatz |
 | `config/glossary.yaml` | Begriffsliste: eigene Einträge mit amtlichen Übersetzungen (die übrigen kommen aus den Rohdaten) |
-| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, check_translation, confirm); `messung/` nur für die Messung der Prüfer |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, check_translation, confirm) |
 | `config/topics.yaml` | Themenfelder |
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |
