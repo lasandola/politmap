@@ -9,7 +9,7 @@ import { cardTone, entryStacks, isRunning } from '../../lib/stories'
 import { LazyBundeshaus, LazyViewer } from './lazy'
 
 // Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): auf der Startseite die Zeile «Die Session
-// in Karten» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
+// in 60 Sekunden» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
 // und die Kacheln (neuster Tag, «bisher», ältere Tage; nach der Session zuerst «bisher»). Jede Kachel ist
 // ein echter Link auf die Seite mit allen Karten des Stapels; mit JavaScript öffnet sie den Betrachter.
 // Gesehen merkt sich nur die offene Seite (kein Browser-Speicher, wie die zuletzt angesehene Session,
