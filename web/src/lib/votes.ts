@@ -127,3 +127,9 @@ export function businessPositions(votes: VoteSummary[]): Map<string, { i: number
   }
   return out
 }
+
+// Art einer Zeile in der Liste (Filter «Mehrheit», Gruppen nach Geschäft). Gezählt: lagerübergreifend
+// oder aus einem Lager. Nicht gezählt: fast einstimmig oder Gleichstand.
+export type Kind = 'cross' | 'one' | 'undetermined' | 'filtered'
+export const KINDS: Kind[] = ['cross', 'one', 'undetermined', 'filtered']
+export const kindOf = (v: VoteSummary): Kind => (v.filtered ? 'filtered' : voteKind(v))

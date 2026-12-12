@@ -26,6 +26,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((x) => ({ default:
 const StrategyPage = lazy(() => import('./pages/StrategyPage').then((x) => ({ default: x.StrategyPage })))
 const LegislaturePage = lazy(() => import('./pages/LegislaturePage').then((x) => ({ default: x.LegislaturePage })))
 const GroupPage = lazy(() => import('./pages/GroupPage').then((x) => ({ default: x.GroupPage })))
+const VotesLegPage = lazy(() => import('./pages/VotesLegPage').then((x) => ({ default: x.VotesLegPage })))
 const WorkshopPage = lazy(() => import('./pages/WorkshopPage').then((x) => ({ default: x.WorkshopPage })))
 
 function useIndexes(): Load<IndexedSession[]> {
@@ -62,7 +63,7 @@ export default function App() {
   const legOfSession =
     route.page === 'group' && reportId && index.state === 'ready' ? index.data.find((s) => s.id === reportId)?.legislature : undefined
   const legId =
-    (route.page === 'report' || route.page === 'group' || route.page === 'workshop') && sessionRoute
+    (route.page === 'report' || route.page === 'group' || route.page === 'workshop' || (route.page === 'votes' && legScope)) && sessionRoute
       ? legScope
         ? `${sessionRoute.council}-${legScope}`
         : legOfSession != null
@@ -112,6 +113,11 @@ export default function App() {
       document.title = [b ? `${b.number ?? businessData.businessId} ${pick(b.title, lang).trim()}` : missing ? m.businessPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
       return
     }
+    // Abstimmungsliste der Legislatur (12.12.2026): Titel ohne Daten, Rat und Legislatur aus der Adresse
+    if (legScope && route.page === 'votes') {
+      document.title = [m.nav.votes, m.council[route.council === 'nr' ? 'NR' : 'SR'], m.scope.legislatureN(Number(legScope.slice(3))), m.brand].join(' · ')
+      return
+    }
     if (legScope && agg && (route.page === 'report' || route.page === 'workshop')) {
       document.title = [...(route.page === 'workshop' ? [m.workshop.title] : []), m.council[agg.council], m.scope.legislatureN(agg.legislature ?? 0), m.brand].join(' · ')
       return
@@ -122,7 +128,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state])
+  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -267,6 +273,16 @@ export default function App() {
         />
       ) : (
         <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
+      )
+  else if (route.page === 'votes' && legScope)
+    // Alle Abstimmungen der Legislatur, nach Session gegliedert (12.12.2026)
+    body =
+      index.state === 'ready' ? (
+        <VotesLegPage key={`${route.council}-${legScope}`} council={route.council} scope={legScope} sessions={index.data} />
+      ) : index.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : (
+        <p className="state wrap" aria-busy="true">{m.state.loading}</p>
       )
   else if (!reportId) body = <p className="state wrap">{m.state.later}</p>
   else if (!report || report.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>

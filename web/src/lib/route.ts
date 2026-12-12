@@ -112,8 +112,13 @@ export const NAV_EVENT = 'monitor:navigate'
 
 export function navigate(href: string, replace = false) {
   const url = new URL(href, location.href)
-  // Darstellungsparameter (?theme=, ?embed=) bleiben beim Navigieren erhalten
-  if (!url.search && location.search) url.search = location.search
+  // Darstellungsparameter (?theme=, ?embed=) bleiben beim Navigieren erhalten; der Listenfilter ?q=
+  // gehört nur zu seiner Liste (Suche, 12.12.2026) und wandert nicht mit
+  if (!url.search && location.search) {
+    const keep = new URLSearchParams(location.search)
+    keep.delete('q')
+    url.search = keep.toString()
+  }
   if (replace) history.replaceState(null, '', url)
   else history.pushState(null, '', url)
   window.dispatchEvent(new Event(NAV_EVENT))

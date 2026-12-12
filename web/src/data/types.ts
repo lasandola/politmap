@@ -603,3 +603,21 @@ export interface BusinessStation {
     groups?: BothVoteGroup[] // nur bei Schluss- und Gesamtabstimmungen
   }[]
 }
+
+// Suchindex pro Sprache (search-<lang>.json, monitor combine, docs/methode.md «Suchindex»). Keine
+// Kennzahl, nur Angaben aus den Berichten und Anzahlen. Zeilen statt Objekte (Grösse); die Spalten
+// nennt columns, das Frontend liest sie über SEARCH_COLUMNS in lib/search.ts.
+export interface SearchIndex {
+  id: string // search-<lang>
+  kind: 'search'
+  lang: Lang
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  sessions: Partial<Record<CouncilKey, number[]>> // Session-IDs pro Rat, aufsteigend
+  topicFieldsVersion: string | null
+  topicFields: { id: string; label: string | null }[]
+  columns: string[] // ["id", "number", "title", "type", "topicFields", "votes", "last"]
+  businesses: SearchRow[]
+}
+
+// [id, number, title, type, topicFields, votes (Bericht-ID -> Anzahl Abstimmungen), last (grösste Session-ID)]
+export type SearchRow = [number, string | null, string | null, string | null, string[], Record<string, number>, number]
