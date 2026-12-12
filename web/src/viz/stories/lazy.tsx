@@ -1,4 +1,5 @@
 import { type ComponentProps, Suspense, lazy } from 'react'
+import { orReload } from '../../lib/reload'
 import type { Bundeshaus as BundeshausType } from './Bundeshaus'
 import type { StoryViewer as StoryViewerType } from './StoryViewer'
 
@@ -7,7 +8,7 @@ import type { StoryViewer as StoryViewerType } from './StoryViewer'
 // sie in den vorgerenderten Seiten nicht. Der Platzhalter ist leer und nimmt keinen Platz (Zeichnung
 // liegt absolut, der Betrachter als Portal über der Seite).
 
-const load = () => import('./deferred')
+const load = () => orReload(import('./deferred'))
 const Viewer = lazy(() => load().then((x) => ({ default: x.StoryViewer })))
 const House = lazy(() => load().then((x) => ({ default: x.Bundeshaus })))
 

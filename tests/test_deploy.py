@@ -4,18 +4,22 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from deploy.site import (
+    ASSET_KEEP_DAYS,
     CSP_PLACEHOLDER,
     add_redaktion,
     apply_csp,
     check_release,
     fingerprint,
     inline_script_hashes,
+    prune_assets,
     prune_shells,
     select_releases,
     status,
@@ -238,3 +242,122 @@ def test_redaktion_htaccess_is_strict():
         assert header in text
     # lib.php und editor.html nur über index.php (Anmeldung)
     assert "RewriteRule ^ index.php [L]" in text
+
+
+NOW = 1_800_000_000
+DAY = 86400
+
+
+def _index(text: str) -> dict[str, int]:
+    return {name: int(t) for t, name in (line.split(" ") for line in text.splitlines())}
+
+
+def test_prune_assets_keeps_current_and_recent_deletes_old():
+    listing = ["index-new.js", "page-new.js", "page-recent.js", "page-old.js", "index-cur.css"]
+    index = (
+        f"{NOW - 30 * DAY} index-cur.css\n"
+        f"{NOW - (ASSET_KEEP_DAYS - 1) * DAY} page-recent.js\n"
+        f"{NOW - (ASSET_KEEP_DAYS + 1) * DAY} page-old.js\n"
+    )
+    local = ["index-new.js", "page-new.js", "index-cur.css"]
+    text, delete, skipped = prune_assets(listing, index, local, NOW)
+    assert delete == ["page-old.js"]
+    assert skipped == []
+    # Aktueller Stand bekommt jetzt, auch wenn er früher schon einmal dabei war
+    assert _index(text) == {
+        "index-cur.css": NOW,
+        "index-new.js": NOW,
+        "page-new.js": NOW,
+        "page-recent.js": NOW - (ASSET_KEEP_DAYS - 1) * DAY,
+    }
+
+
+def test_prune_assets_unknown_server_files_start_now():
+    """Ohne Eintrag (erster Lauf mit Verzeichnis) zählt eine Datei erst ab heute."""
+    text, delete, _ = prune_assets(["a-1.js", "b-2.js"], "", ["b-2.js"], NOW)
+    assert delete == []
+    assert _index(text) == {"a-1.js": NOW, "b-2.js": NOW}
+    # Nach Ablauf der Frist ohne neuen Stand, der a-1.js enthält: weg
+    later = NOW + (ASSET_KEEP_DAYS + 1) * DAY
+    text, delete, _ = prune_assets(["a-1.js", "b-2.js"], text, ["b-2.js"], later)
+    assert delete == ["a-1.js"]
+    assert _index(text) == {"b-2.js": later}
+
+
+def test_prune_assets_never_touches_folders_dotfiles_or_odd_names():
+    old = NOW - 100 * DAY
+    odd = [
+        "sub/",
+        ".",
+        "..",
+        ".in.x.js.",
+        ".htaccess",
+        "a b.js",
+        "x;rm.js",
+        "ü.js",
+        "'q'.js",
+        "-r",
+        "--x.js",
+    ]
+    index = "".join(f"{old} {name}\n" for name in odd)
+    text, delete, skipped = prune_assets(odd + ["ok.js"], index, ["ok.js"], NOW)
+    assert delete == []
+    assert _index(text) == {"ok.js": NOW}
+    assert len(skipped) == len(odd)
+
+
+def test_prune_assets_skips_broken_index_lines_and_keeps_longer():
+    """Kaputte Zeilen zählen nicht; die Datei bekommt jetzt und bleibt, nie kürzer."""
+    old = NOW - 100 * DAY
+    index = f"kaputt\n{old}\nabc old.js\n{old} old.js extra\n\n{old} gone.js\n"
+    text, delete, skipped = prune_assets(["old.js", "cur.js"], index, ["cur.js"], NOW)
+    assert delete == []
+    assert _index(text) == {"cur.js": NOW, "old.js": NOW}
+    assert len(skipped) == 4
+    # Eintrag für eine Datei, die nicht mehr auf dem Server liegt, fällt weg (gone.js)
+
+
+def test_prune_assets_future_stamp_counts_as_now_and_empty_stand_refuses():
+    text, delete, _ = prune_assets(["a.js", "b.js"], f"{NOW + 999 * DAY} a.js\n", ["b.js"], NOW)
+    assert delete == []
+    assert _index(text)["a.js"] == NOW
+    with pytest.raises(ValueError, match="leer"):
+        prune_assets(["a.js"], "", [], NOW)
+
+
+def test_deploy_assets_cli_runs_with_deploy_folder_only(tmp_path):
+    """Im Job «upload» gibt es nur deploy/ und python3 ohne uv (sparse-checkout).
+
+    -S: ohne site-packages, also nur Standardbibliothek und der kopierte Ordner deploy/.
+    """
+    sparse = tmp_path / "repo"
+    sparse.mkdir()
+    for path in (ROOT / "deploy").glob("*.py"):
+        (sparse / "deploy").mkdir(exist_ok=True)
+        (sparse / "deploy" / path.name).write_bytes(path.read_bytes())
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (assets / "new.js").write_text("x", "utf-8")
+    (tmp_path / "listing").write_text("new.js\nold.js\nsub/\n", "utf-8")
+    (tmp_path / "old").write_text(f"{NOW - 30 * DAY} old.js\n", "utf-8")
+    out = tmp_path / "new"
+    args = [str(tmp_path / n) for n in ("listing", "old")] + [str(assets), "--out", str(out)]
+    run = subprocess.run(
+        [sys.executable, "-S", "-m", "deploy", "assets", *args, "--now", str(NOW)],
+        cwd=sparse,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert run.stdout == "old.js\n"
+    assert out.read_text("utf-8") == f"{NOW} new.js\n"
+    # Unlesbares Verzeichnis: Abbruch, upload.sh löscht dann nichts
+    (tmp_path / "old").write_bytes(b"\xff\xfe")
+    run = subprocess.run(
+        [sys.executable, "-S", "-m", "deploy", "assets", *args],
+        cwd=sparse,
+        capture_output=True,
+        text=True,
+    )
+    assert run.returncode != 0
+    assert run.stdout == ""
