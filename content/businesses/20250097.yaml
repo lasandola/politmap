@@ -15,146 +15,323 @@ review:
 texts:
   de:
     teaser:
-    - text: Versicherte mit 1e-Vorsorgeplan sollen ihr Guthaben beim Stellenwechsel vorübergehend anders anlegen können.
-      facts: [f1]
+    - text: Der Bundesrat will die Übertragung von Vorsorgeguthaben bei Stellenwechseln und die Suche nach vergessenen Guthaben regeln.
+      facts: [f1, f5]
     summary:
-    - text: Der Bundesrat will, dass Versicherte mit einem 1e-Vorsorgeplan ihr Guthaben beim Stellenwechsel für zwei Jahre auf eine Freizügigkeitseinrichtung übertragen können.
-      facts: [f1, f3]
-    - text: Das gilt, wenn die neue Vorsorgeeinrichtung keine Wahl der Anlagestrategie zulässt; so können Versicherte ähnlich anlegen wie bisher.
-      facts: [f2, f4]
-    - text: 1e-Pläne gibt es für den Lohnanteil über 136'080 Franken; 2023 hatten sie etwa 46'000 Versicherte.
-      facts: [f5, f6]
-    - text: Zudem müssen Vorsorgeeinrichtungen neu aktiv nach Guthaben suchen, wenn Versicherte ihre bisherige Einrichtung nicht melden.
-      facts: [f8]
-    summaryEasy:
-    - text: Es geht um Geld für die Rente aus der Pensionskasse.
+    - text: Der Bundesrat will Arbeitnehmenden in 1e-Vorsorgeplänen ermöglichen, ihr Guthaben bei einem Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung zu übertragen, falls die neue Vorsorgeeinrichtung keine Wahl der Anlagestrategie zulässt.
       facts: [f1]
-    - text: Manche Versicherte dürfen selbst wählen, wie ihr Geld angelegt wird.
-      facts: [f1]
-    - text: Nicht jede Pensionskasse erlaubt diese Wahl.
-      facts: [f2]
-    - text: Wer die Stelle wechselt, soll das Geld dann für zwei Jahre anders anlegen dürfen.
+    - text: Dies soll es den Versicherten erlauben, das Guthaben in ähnliche Anlagen zu investieren, um Verluste auszugleichen.
       facts: [f3]
+    - text: Gleichzeitig soll verhindert werden, dass Guthaben unnötig auf Freizügigkeitseinrichtungen verbleiben.
+      facts: [f4]
+    - text: Zudem sollen zusätzliche Melde- und Einforderungspflichten eingeführt werden, um vergessene Guthaben zu vermeiden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Freizügigkeitsgesetz ändern.
+      facts: [f1]
+    - text: Einige Arbeitnehmende haben spezielle Vorsorgepläne.
+      facts: [f1]
+    - text: Bei einem Jobwechsel wollen sie ihr Geld vorübergehend anders anlegen.
+      facts: [f1]
+    - text: So können sie mögliche Verluste wieder ausgleichen.
+      facts: [f3]
+    - text: Das Geld soll aber nicht unnötig dort bleiben.
+      facts: [f4]
+    - text: Neue Pflichten sollen helfen, vergessene Gelder zu finden.
+      facts: [f5]
   fr:
     teaser:
-    - text: Les assurés d'un plan 1e doivent pouvoir transférer temporairement leur avoir à une institution de libre passage.
-      facts: [f1]
+    - text: Le Conseil fédéral veut régler le transfert des avoirs de prévoyance lors de changements d'emploi et la recherche d'avoirs oubliés.
+      facts: [f1, f5]
     summary:
-    - text: Le Conseil fédéral veut que les assurés d'un plan de prévoyance 1e puissent, en cas de changement d'emploi, transférer leur avoir à une institution de libre passage pendant deux ans.
-      facts: [f1, f3]
-    - text: Cela vaut si la nouvelle institution de prévoyance ne permet pas de choisir la stratégie de placement; les assurés peuvent ainsi investir comme avant.
-      facts: [f2, f4]
-    - text: Les plans 1e concernent la part de salaire supérieure à 136'080 francs; en 2023, ils comptaient environ 46'000 assurés.
-      facts: [f5, f6]
-    - text: Les institutions de prévoyance devront en outre rechercher activement les avoirs si les assurés n'indiquent pas leur ancienne institution.
-      facts: [f8]
-    summaryEasy:
-    - text: Il s'agit de l'argent de la caisse de pension pour la retraite.
+    - text: Le Conseil fédéral veut permettre aux salariés dans des plans de prévoyance 1e de transférer temporairement leur avoir à une institution de libre passage en cas de changement d'emploi, si la nouvelle institution de prévoyance ne permet pas de choisir la stratégie de placement.
       facts: [f1]
-    - text: Certains assurés peuvent choisir comment leur argent est placé.
-      facts: [f1]
-    - text: Toutes les caisses de pension ne permettent pas ce choix.
-      facts: [f2]
-    - text: En cas de changement d'emploi, ils pourront alors placer leur argent autrement pendant deux ans.
+    - text: Cela devrait permettre aux assurés d'investir l'avoir dans des placements similaires afin de compenser des pertes.
       facts: [f3]
+    - text: Il s'agit simultanément d'éviter que des avoirs ne restent inutilement dans des institutions de libre passage.
+      facts: [f4]
+    - text: De plus, des obligations d'annonce et de réclamation supplémentaires doivent être introduites pour éviter les avoirs oubliés.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la loi sur le libre passage.
+      facts: [f1]
+    - text: Certains salariés ont des plans de prévoyance spéciaux.
+      facts: [f1]
+    - text: Lors d'un changement d'emploi, ils veulent placer leur argent autrement temporairement.
+      facts: [f1]
+    - text: Ainsi, ils peuvent compenser d'éventuelles pertes.
+      facts: [f3]
+    - text: L'argent ne doit pas rester là inutilement.
+      facts: [f4]
+    - text: De nouvelles obligations doivent aider à trouver l'argent oublié.
+      facts: [f5]
   it:
     teaser:
-    - text: Gli assicurati con un piano 1e devono poter trasferire temporaneamente il loro avere a un istituto di libero passaggio.
-      facts: [f1]
+    - text: Il Consiglio federale vuole regolare il trasferimento degli averi di previdenza e la ricerca di quelli dimenticati.
+      facts: [f1, f5]
     summary:
-    - text: Il Consiglio federale vuole che gli assicurati con un piano di previdenza 1e possano, cambiando lavoro, trasferire il loro avere a un istituto di libero passaggio per due anni.
-      facts: [f1, f3]
-    - text: Ciò vale se il nuovo istituto di previdenza non consente di scegliere la strategia d'investimento; gli assicurati possono così investire come prima.
-      facts: [f2, f4]
-    - text: I piani 1e riguardano la parte di salario superiore a 136'080 franchi; nel 2023 avevano circa 46'000 assicurati.
-      facts: [f5, f6]
-    - text: Gli istituti di previdenza dovranno inoltre cercare attivamente gli averi se gli assicurati non indicano il loro istituto precedente.
-      facts: [f8]
-    summaryEasy:
-    - text: Si tratta dei soldi della cassa pensioni per la vecchiaia.
+    - text: Il Consiglio federale vuole consentire ai lavoratori con piani di previdenza 1e di trasferire temporaneamente il proprio avere a un istituto di libero passaggio in caso di cambiamento del posto di lavoro, se il nuovo istituto di previdenza non consente la scelta della strategia d'investimento.
       facts: [f1]
-    - text: Alcuni assicurati possono scegliere come investire i loro soldi.
-      facts: [f1]
-    - text: Non tutte le casse pensioni consentono questa scelta.
-      facts: [f2]
-    - text: Chi cambia lavoro potrà allora investire i soldi in altro modo per due anni.
+    - text: Ciò dovrebbe permettere agli assicurati di investire l'avere in investimenti simili per compensare eventuali perdite.
       facts: [f3]
+    - text: Contemporaneamente, si vuole evitare che gli averi rimangano inutilmente presso gli istituti di libero passaggio.
+      facts: [f4]
+    - text: Inoltre, dovrebbero essere introdotti ulteriori obblighi di comunicazione e di esigere il trasferimento per evitare averi dimenticati.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare la legge sul libero passaggio.
+      facts: [f1]
+    - text: Alcuni lavoratori hanno piani di previdenza speciali.
+      facts: [f1]
+    - text: In caso di cambio di lavoro vogliono investire il denaro diversamente per un tempo limitato.
+      facts: [f1]
+    - text: Così possono compensare eventuali perdite.
+      facts: [f3]
+    - text: Il denaro non deve però restare lì inutilmente.
+      facts: [f4]
+    - text: Nuovi obblighi devono aiutare a trovare i soldi dimenticati.
+      facts: [f5]
 facts:
 - id: f1
   field: initialSituation
   lang: de
-  statement: Wer in einem 1e-Vorsorgeplan mit wählbarem Anlagerisiko versichert ist, soll das Guthaben beim Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung übertragen können.
-  quote: Arbeitnehmende, die in der 2. Säule in einem sogenannten 1e-Vorsorgeplan mit wählbarem Anlagerisiko versichert sind, sollen ihr Vorsorgeguthaben bei einem Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung übertragen können.
-- id: f2
-  field: initialSituation
-  lang: de
-  statement: Das gilt, wenn die neue Vorsorgeeinrichtung keine Wahl der Anlagestrategie zulässt.
-  quote: Dies gilt, wenn das Guthaben andernfalls in eine Vorsorgeeinrichtung eingebracht werden müsste, die keine Wahl der Anlagestrategie zulässt.
+  statement: Arbeitnehmende in 1e-Vorsorgeplänen sollen ihr Guthaben bei einem Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung übertragen können, sofern die neue Vorsorgeeinrichtung keine Wahl der Anlagestrategie zulässt.
+  quote: Arbeitnehmende, die in der 2. Säule in einem sogenannten 1e-Vorsorgeplan mit wählbarem Anlagerisiko versichert sind, sollen ihr Vorsorgeguthaben bei einem Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung übertragen können. Dies gilt, wenn das Guthaben andernfalls in eine Vorsorgeeinrichtung eingebracht werden müsste, die keine Wahl der Anlagestrategie zulässt.
 - id: f3
   field: initialSituation
   lang: de
-  statement: Die Übertragung soll für zwei Jahre möglich sein.
-  quote: schlägt der Bundesrat vor, den betroffenen Versicherten die Möglichkeit zu geben, das Vorsorgeguthaben aus dem 1e-Plan vorübergehend für zwei Jahre auf eine Freizügigkeitseinrichtung zu übertragen.
+  statement: Ziel der vorübergehenden Übertragung ist es, dass Versicherte ihr Guthaben in ähnliche Anlagen investieren können, um Verluste auszugleichen.
+  quote: Mit der Wahl einer entsprechenden Einrichtung kann die versicherte Person das Vorsorgeguthaben in ähnliche Anlagen wie in der früheren Vorsorgeeinrichtung investieren und damit allfällige Verluste nach Möglichkeit wieder gutmachen.
 - id: f4
   field: initialSituation
   lang: de
-  statement: So können Versicherte ähnlich anlegen wie bisher und allfällige Verluste nach Möglichkeit wettmachen.
-  quote: Mit der Wahl einer entsprechenden Einrichtung kann die versicherte Person das Vorsorgeguthaben in ähnliche Anlagen wie in der früheren Vorsorgeeinrichtung investieren und damit allfällige Verluste nach Möglichkeit wieder gutmachen.
+  statement: Es soll sichergestellt werden, dass Vorsorgeguthaben nicht unnötig auf Freizügigkeitseinrichtungen verbleiben, wenn sie in eine Pensionskasse eingebracht werden müssten.
+  quote: Zudem soll generell sichergestellt werden, dass Vorsorgeguthaben nicht auf Freizügigkeitseinrichtungen verbleiben, obwohl die Versicherten diese Guthaben wieder in eine Pensionskasse einbringen müssten.
 - id: f5
   field: initialSituation
   lang: de
-  statement: 1e-Pläne gibt es für den Lohnanteil über 136'080 Franken im Jahr.
-  quote: Arbeitgebende können Arbeitnehmende mit einem Jahreslohn von über 136'080 Franken für den darüberliegenden Lohnanteil bei speziellen Vorsorgeeinrichtungen versichern.
-- id: f6
-  field: initialSituation
-  lang: de
-  statement: Im Jahr 2023 gab es 30 1e-Vorsorgeeinrichtungen mit etwa 46'000 Versicherten.
-  quote: Im Jahr 2023 gab es 30 1e-Vorsorgeeinrichtungen mit etwa 46'000 Versicherten.
-- id: f7
-  field: initialSituation
-  lang: de
-  statement: Zudem sollen Guthaben nicht auf Freizügigkeitseinrichtungen bleiben, wenn sie in eine Pensionskasse gehören.
-  quote: Zudem soll generell sichergestellt werden, dass Vorsorgeguthaben nicht auf Freizügigkeitseinrichtungen verbleiben, obwohl die Versicherten diese Guthaben wieder in eine Pensionskasse einbringen müssten.
-- id: f8
-  field: initialSituation
-  lang: de
-  statement: Vorsorgeeinrichtungen müssen neu aktiv nach Guthaben suchen, wenn Versicherte ihre bisherige Einrichtung nicht melden.
-  quote: Melden Versicherte ihrer neuen Vorsorgeeinrichtung nicht, wo sie bisher versichert waren, so müssen die Vorsorgeeinrichtungen neu aktiv nach dem Guthaben der Versicherten suchen.
-- id: f9
-  field: initialSituation
-  lang: de
-  statement: Der Bundesrat hat die Botschaft am 5. Dezember 2025 verabschiedet.
-  quote: Der Bundesrat hat an seiner Sitzung vom 5. Dezember 2025 die Ergebnisse der Vernehmlassung zur Änderung des Freizügigkeitsgesetzes zur Kenntnis genommen und die Botschaft zuhanden des Parlaments verabschiedet.
-- id: f10
-  field: initialSituation
-  lang: de
-  statement: Laut Bundesrat befürwortete die überwiegende Mehrheit in der Vernehmlassung die vorübergehende Übertragung.
-  quote: Die überwiegende Mehrheit der Teilnehmenden hat sich in der Vernehmlassung für die Möglichkeit ausgesprochen, dass Vorsorgeguthaben von 1e-Vorsorgeeinrichtungen vorübergehend auf eine Freizügigkeitseinrichtung übertragen werden können.
+  statement: Zur Vermeidung vergessener Guthaben sollen zusätzliche Melde- und Einforderungspflichten eingeführt werden.
+  quote: Ebenso sprach sich die Mehrheit der Teilnehmenden für die zusätzlichen Melde- und Einforderungspflichten zur Vermeidung von vergessenen Guthaben aus.
 checks:
   status: warn
   rules:
-  - check: ai_check_missing
+  - check: over_target
     level: warn
-    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
-  ai: null
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 661 Zeichen, Ziel 600
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: 52a3ecdff528
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 17421
+      outputTokens: 1080
+      seconds: 14.0
+      calls: 3
+      chf: 0.004294
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Certains salariés ont des plans de prévoyance spéciaux.»: Die Aussage steht so nicht in den Zitaten des Satzes. Der Satz spricht von ''certains salariés'', während die Quelle von ''Arbeitnehmenden'' spricht, die in 1e-Plänen versichert sind.'
+      reason: Der Befund trifft nicht zu, da der Satz 'Certains salariés ont des plans de prévoyance spéciaux.' durch die amtlichen Quellen gedeckt ist. Die Medienmitteilung erwähnt explizit 'Arbeitgebende können Arbeitnehmende mit einem Jahreslohn von über 136'080 Franken für den darüberliegenden Lohnanteil bei speziellen Vorsorgeeinrichtungen versichern', was die Aussage über spezielle Vorsorgepläne für bestimmte Arbeitnehmende stützt. Zudem ist die Aussage 'einige Arbeitnehmende haben spezielle Vorsorgepläne' in der deutschen Fassung de.summaryEasy.2 korrekt wiedergegeben.
+    confirm:
+      asked: 1
+      confirmed: 0
+      dismissed: 1
+      failed: 0
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die Übertragung des Vorsorgeguthabens aus dem 1e-Plan auf eine Freizügigkeitseinrichtung für eine Dauer von zwei Jahren zu ermöglichen.
+  quote: in Umsetzung der Motion 21.4142 «Altersguthaben schützen bei einem Austritt aus einem 1e-Plan» von Ständerat Josef Dittli schlägt der Bundesrat vor, den betroffenen Versicherten die Möglichkeit zu geben, das Vorsorgeguthaben aus dem 1e-Plan vorübergehend für zwei Jahre auf eine Freizügigkeitseinrichtung zu übertragen.
+  reason: Zitat steht nicht wörtlich im Feld
 source:
-  snapshot: parl_ws/sr/session_5216/20261206T215532Z
-  downloadedAt: '2026-12-06T21:55:47+00:00'
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:20+00:00'
   fields: [title, initialSituation]
   hash: sha256:7bd2c40d10486113
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250097
 generated:
-  date: '2026-12-06'
+  date: '2026-12-12'
   writer:
-    key: claude-chat
-    model: claude-opus-5-5
-    family: claude
-    endpoint: chat
-  configVersion: 0.3.2
-  promptVersion: '2'
-  promptHash: 5c4d42e5d1ae
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
   usage:
-    inputTokens: 0
-    outputTokens: 0
-    seconds: 0.0
+    inputTokens: 8702
+    outputTokens: 1811
+    seconds: 31.8
     calls: 4
+    chf: 0.002465
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

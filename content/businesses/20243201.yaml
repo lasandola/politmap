@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 24.3201, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243201
+number: '24.3201'
+title:
+  de: Für eine harmonisierte und nationale Strategie des Wasserverbrauchs
+  fr: Pour une stratégie harmonisée et nationale de la consommation d'eau
+  it: Per una strategia nazionale armonizzata per il consumo idrico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Massnahmen zur Senkung des Wasserverbrauchs in die kantonalen Richtpläne aufnimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, Massnahmen zur Verringerung des Wasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne zu integrieren.
+      facts: [f1]
+    - text: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder zur Behebung von Netzverlusten.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Wasserverbrauch in der Schweiz senken.
+      facts: [f1]
+    - text: Der Bundesrat soll Massnahmen in die kantonalen Richtpläne aufnehmen.
+      facts: [f1]
+    - text: Laut Bundesrat ist dieser Plan dafür nicht geeignet.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral intègre des mesures pour réduire la consommation d'eau dans les plans directeurs cantonaux.
+      facts: [f1]
+    summary:
+    - text: La Motion demande d'intégrer des mesures visant à réduire la consommation d'eau dans les exigences de contenu minimal des plans directeurs cantonaux.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation d'eau potable ou pour remédier aux pertes de réseau.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut réduire la consommation d'eau en Suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit inscrire des mesures dans les plans directeurs cantonaux.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ce plan n'est pas adapté.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale inserisca misure per ridurre il consumo d'acqua nei piani direttori cantonali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare misure per la riduzione del consumo d'acqua tra i requisiti minimi dei piani direttori cantonali.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, il piano direttore cantonale non è lo strumento adatto per ridurre il consumo di acqua potabile o per rimediare alle perdite della rete.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole ridurre il consumo d'acqua in Svizzera.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe inserire misure nei piani direttori cantonali.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questo piano non è adatto.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen zur Senkung des Wasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne zu integrieren.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zur Verringerung des Wasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesamt für Umwelt könnte die Wassermenge in der Schweiz im Sommer um bis zu 50% zurückgehen.
+  quote: Das Bundesamt für Umwelt (BAFU) schätzt, dass die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50% erleben könnte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Echtzeitüberwachungssysteme helfen könnten, Verluste im Verteilungsnetz und in Haushalten zu reduzieren.
+  quote: Systeme zur Echtzeitüberwachung des Verbrauchs könnten eine entscheidende Rolle bei der Reduzierung von Verlusten sowohl im Verteilungsnetz als auch in den Haushalten spielen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder zur Behebung von Netzverlusten.
+  quote: Der kantonale Richtplan ist allerdings nicht das richtige Instrument, um den Trinkwasserverbauch und die Verluste an Trinkwasser durch mangelnden Netzunterhalt zu reduzieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: 4533aa1a4e51
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11871
+      outputTokens: 1005
+      seconds: 12.0
+      calls: 3
+      chf: 0.003128
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Une Motion demande que le Conseil fédéral intègre des mesures pour réduire la consommation d''eau dans les plans directeurs cantonaux.»: Der Satz entspricht nicht exakt dem Zitat aus dem Feld submittedText, sondern fasst es zusammen. Die offizielle Begründung des Bundesrats zur Motion ist im Feld response zu finden.'
+      reason: 'Der Satz ist korrekt, da er sich auf den Geschäftstyp (Motion) und die Urheberschaft (Bundesrat) bezieht, welche durch die amtlichen Angaben (Geschäftstyp: Motion, Urheberschaft: Bundesrat) und die Begriffsliste gedeckt sind. Die Aussage «Massnahmen zur Senkung des Wasserverbrauchs» entspricht dem Inhalt der Motion (Feld submittedText), welche Massnahmen zur Verringerung des Wasserverbrauchs verlangt. Die Formulierung «in die kantonalen Richtpläne aufnimmt» ist eine sinngemässe Zusammenfassung der Motion und entspricht den amtlichen Angaben (Geschäftstyp: Motion, Urheberschaft: Bundesrat) sowie der Begriffsliste (kantonaler Richtplan).'
+    - check: ai_translation
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Una mozione chiede che il Consiglio federale inserisca misure per ridurre il consumo d''acqua nei piani direttori cantonali.»: Der Satz entspricht nicht exakt dem Zitat aus dem Feld submittedText, sondern fasst es zusammen. Die offizielle Begründung ist im Feld statementOfReasons zu finden.'
+      reason: Der Satz fasst die Aussage des Zitats zusammen, ohne sie wörtlich zu übernehmen. Er entspricht nicht exakt dem submittedText, der von 'Massnahmen zur Verringerung des Wasserverbrauchs' spricht.
+    confirm:
+      asked: 2
+      confirmed: 0
+      dismissed: 2
+      failed: 0
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Umsetzungsmöglichkeiten werden Änderungen am Raumplanungsgesetz, an den Richtlinien des Bundesamtes für Raumentwicklung oder an der Gewässerschutzgesetzgebung vorgeschlagen.
+  quote: 'Dieses Ziel könnte beispielsweise verankert werden durch: 1. die Aufnahme eines neuen Artikels 8c über den „Inhalt des Richtplans im Bereich Wasser“ in das Raumplanungsgesetz (RPG) und/oder 2. die Änderung der Richtlinien des Bundesamtes für Raumentwicklung (ARE) für die Erstellung der kantonalen Richtpläne und/oder 3. die Änderung der Bundesgesetzgebung zum Gewässerschutz (Gewässerschutzgesetz (GSchG) und Gewässerschutzverordnung (GSchV).'
+  reason: Zitat hat 443 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:08d7c15ee9757d96
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243201
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7866
+    outputTokens: 1405
+    seconds: 23.0
+    calls: 4
+    chf: 0.002135
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

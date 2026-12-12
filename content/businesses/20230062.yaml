@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 23.062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230062
+number: '23.062'
+title:
+  de: Bankengesetz. Änderung («Public Liquidity Backstop»)
+  fr: Loi sur les banques. Modification (public liquidity backstop)
+  it: Legge sulle banche. Modifica («Public Liquidity Backstop»)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die staatliche Liquiditätssicherung für systemrelevante Banken in ordentliches Recht überführen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die staatliche Liquiditätssicherung (Public Liquidity Backstop, PLB) für systemrelevante Banken gesetzlich verankern.
+      facts: [f1]
+    - text: Ein PLB erlaubt es der Zentralbank, im Rahmen einer Sanierung staatlich garantierte Liquidität bereitzustellen, wenn andere Mittel erschöpft sind.
+      facts: [f3]
+    - text: Die Höhe der Garantie wird individuell festgelegt.
+      facts: [f4]
+    - text: Systemrelevante Banken sollen im Voraus eine Abgeltungspauschale an den Bund zahlen, wobei bei einem Bezug zusätzlich Prämien und Zinsen anfallen.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz für die staatliche Liquiditätssicherung.
+      facts: [f1]
+    - text: Diese Sicherung gilt für systemrelevante Banken.
+      facts: [f1]
+    - text: Die Zentralbank kann diesen Banken bei einer Sanierung Geld geben.
+      facts: [f3]
+    - text: Der Staat garantiert dieses Geld.
+      facts: [f3]
+    - text: Die Banken müssen dem Bund im Voraus eine Pauschale zahlen.
+      facts: [f5]
+    - text: Nutzen die Banken die Hilfe, zahlen sie zusätzlich Zinsen und Prämien.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut transposer en droit ordinaire le mécanisme public de garantie des liquidités.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut ancrer légalement le mécanisme public de garantie des liquidités (public liquidity backstop, PLB) pour les banques d’importance systémique.
+      facts: [f1]
+    - text: Un PLB permet à la banque centrale de mettre à disposition des liquidités garanties par l’État dans le cadre d’un assainissement, lorsque d’autres moyens sont épuisés.
+      facts: [f3]
+    - text: Le montant de la garantie est déterminé au cas par cas.
+      facts: [f4]
+    - text: Les banques d’importance systémique doivent verser à l’avance un forfait à la Confédération, tandis que des primes et des intérêts s’appliquent en cas de recours au mécanisme.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une loi pour la garantie des liquidités.
+      facts: [f1]
+    - text: Cette garantie concerne les banques d’importance systémique.
+      facts: [f1]
+    - text: La banque centrale peut donner de l'argent à ces banques lors d'un assainissement.
+      facts: [f3]
+    - text: L’État garantit cet argent.
+      facts: [f3]
+    - text: Les banques doivent payer un forfait à la Confédération à l'avance.
+      facts: [f5]
+    - text: Si les banques utilisent l'aide, elles paient aussi des intérêts et des primes.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole trasporre nel diritto ordinario la garanzia statale della liquidità per banche di rilevanza sistemica.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole ancorare per legge la garanzia statale della liquidità («Public Liquidity Backstop», PLB) per banche di rilevanza sistemica.
+      facts: [f1]
+    - text: Un PLB permette alla banca centrale di fornire liquidità garantita dallo Stato nel quadro di un risanamento, quando altri mezzi sono esauriti.
+      facts: [f3]
+    - text: L'ammontare della garanzia è stabilito caso per caso.
+      facts: [f4]
+    - text: Le banche di rilevanza sistemica dovranno versare preventivamente alla Confederazione un indennizzo forfettario; in caso di ricorso, saranno dovuti inoltre premi e interessi.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una legge per la garanzia statale della liquidità.
+      facts: [f1]
+    - text: Questa garanzia vale per le banche di rilevanza sistemica.
+      facts: [f1]
+    - text: La banca centrale può dare denaro a queste banche durante un risanamento.
+      facts: [f3]
+    - text: Lo Stato garantisce questo denaro.
+      facts: [f3]
+    - text: Le banche devono pagare in anticipo una quota forfettaria alla Confederazione.
+      facts: [f5]
+    - text: Se le banche usano l'aiuto, pagano in più interessi e premi.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die staatliche Liquiditätssicherung (Public Liquidity Backstop, PLB) für systemrelevante Banken in ordentliches Recht zu überführen.
+  quote: Jetzt sollen der PLB sowie einzelne noch erforderliche Bestimmungen der Verordnung ins ordentliche Recht überführt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat dienen systemrelevante Banken Aufgaben, deren Ausfall zu erheblichen Verwerfungen im Finanzsystem und volkswirtschaftlichen Schäden führen kann.
+  quote: Systemrelevante Banken erfüllen Aufgaben, deren Ausfall erhebliche Verwerfungen im Finanzsystem sowie bedeutende volkswirtschaftliche Schäden verursachen kann.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Ein PLB ermöglicht es der Zentralbank im Rahmen einer Sanierung, weitere vom Staat garantierte Liquidität bereitzustellen, sofern bankeigene Mittel und ausserordentliche Liquiditätshilfen der Zentralbank erschöpft sind.
+  quote: Dann erlaubt ein PLB in dritter Linie, dass die Zentralbank im Rahmen einer Sanierung der betroffenen Bank weitere Liquidität bereitstellt, die vom Staat garantiert ist.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Höhe der staatlichen Garantie wird individuell festgelegt.
+  quote: Die Höhe der Garantie wird im Einzelfall und je nach Konstellation festgelegt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht eine Abgeltungspauschale vor, die systemrelevante Banken im Voraus an den Bund zahlen müssen, um Risiken abzugelten und Wettbewerbsverzerrungen zu mindern.
+  quote: Um einem breit geäusserten Anliegen aus der Vernehmlassung zu entsprechen, soll der PLB mit einer Abgeltungspauschale ergänzt werden, welche die systemrelevanten Banken im Voraus zuhanden des Bundes entrichten müssen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Zusätzlich zur Pauschale fallen bei einem tatsächlichen Bezug des PLB Prämien und Zinsen an.
+  quote: Beim tatsächlichen Bezug fallen zusätzlich Prämien und Zinsen an.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: bc4ef235573a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7898
+      outputTokens: 757
+      seconds: 7.6
+      calls: 1
+      chf: 0.002147
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:16+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c4351cb8e80662b6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230062
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8912
+    outputTokens: 1674
+    seconds: 27.7
+    calls: 4
+    chf: 0.002452
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
