@@ -8,6 +8,7 @@ import {
   bandMax,
   boxCells,
   cardBox,
+  cardComplete,
   cardCouncils,
   cardTone,
   entryStacks,
@@ -78,6 +79,29 @@ test('storiesOf: nur Stories-Dateien, Fraktionen in displayOrder, unbekannte Kar
   assert.equal(s.stacks[0].cards.length, 1)
   assert.deepEqual(s.stacks[0].cards[0].vote.groups.map((x) => x.group), ['G', 'V'])
   assert.deepEqual(s.topicFields, [])
+})
+
+test('storiesOf: Karten ohne Pflichtfelder fallen weg statt abzustürzen', () => {
+  const ok = vote([g('V', 0, 4, 'no')], { yes: 0, no: 4, outcome: 'rejected' }, [])
+  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr', vote: ok }), true)
+  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr' }), false)
+  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'xx', vote: ok }), false)
+  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr', vote: { ...ok, result: { yes: 1 } } }), false)
+  assert.equal(cardComplete({ type: 'overview', scope: 'day', sittingDay: 1, week: 1, weeks: 3, councils: { nr: { sitting: true } } }), true)
+  assert.equal(cardComplete({ type: 'overview', scope: 'day', week: 1, weeks: 3, councils: {} }), false)
+  assert.equal(cardComplete({ type: 'votes', scope: 'day', councils: { nr: { votes: 3, businesses: 1 } } }), false)
+  assert.equal(cardComplete({ type: 'topics', scope: 'sofar', councils: { sr: ['a', 2] } }), false)
+  assert.equal(cardComplete({ type: 'topicBoth', scope: 'day', councils: { nr: 2 } }), false)
+  assert.equal(cardComplete({ type: 'pattern', scope: 'sofar', councils: { nr: { counted: 9, top: { majority: ['V'] } } } }), false)
+  assert.equal(cardComplete({ type: 'pattern', scope: 'sofar', councils: { nr: { counted: 0, top: null } } }), true)
+  const s = storiesOf({
+    kind: 'stories',
+    sessionId: 1,
+    councils: {},
+    stacks: [{ id: 'sofar', kind: 'sofar', date: '2026-12-10', cards: [{ type: 'topicBoth', scope: 'sofar', councils: {} }, { type: 'votes', scope: 'sofar', councils: { nr: null } }] }],
+  })
+  assert.equal(s.stacks.length, 1)
+  assert.equal(s.stacks[0].cards.length, 1)
 })
 
 test('Kacheln: während der Session neuster Tag, bisher, ältere Tage; danach bisher zuerst', () => {

@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { loadCouncilIndex } from './data/load'
 import type { ScopeIndex } from './data/types'
-import { I18nContext, catalogs, formatDayLong, pick } from './i18n'
+import { I18nContext, catalogs, pick } from './i18n'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { ScopePanel } from './layout/ScopePanel'
@@ -19,6 +19,7 @@ import { PageLinksContext } from './pages/doc/links'
 import { ReportPage } from './pages/ReportPage'
 import { SessionMissing, SessionPage } from './pages/SessionPage'
 import { StoriesMissing, StoriesPage } from './pages/StoriesPage'
+import { stackPageTitle } from './viz/stories/helpers'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
@@ -95,6 +96,10 @@ export default function App() {
   // Seite eines Stapels der Session-Stories (12.12.2026)
   const storiesLoad = useStories(route.page === 'stories' ? route.sessionId : null)
   const storiesData = storiesLoad?.state === 'ready' ? storiesLoad.data : null
+  // Sessiontitel für die Brotkrumen und den Titel eines fehlenden Stapels, aus dem Index
+  const storiesSession = route.page === 'stories' && index.state === 'ready' ? index.data.find((s) => splitSessionId(s.id).scope === route.sessionId) : undefined
+  const storiesSessionName = storiesSession ? sessionTitle(storiesSession, lang, m) : null
+
   const bothData = both?.state === 'ready' ? both.data : null
   const businessData = business?.state === 'ready' ? business.data : null
 
@@ -121,9 +126,9 @@ export default function App() {
       return
     }
     if (route.page === 'stories') {
-      const st = storiesData?.stacks.find((x) => x.id === route.stack)
-      const day = st ? (st.kind === 'sofar' ? m.stories.sofar(!!storiesData && !isRunning(storiesData, zurichDay(new Date()))) : formatDayLong(st.date, m)) : null
-      document.title = [day ? m.stories.page.title(day) : m.stories.title, storiesData ? sessionTitle(storiesData, lang, m) : null, m.brand].filter(Boolean).join(' · ')
+      document.title = storiesData
+        ? stackPageTitle(storiesData, storiesData.stacks.find((x) => x.id === route.stack), !isRunning(storiesData, zurichDay(new Date())), lang, m)
+        : [m.stories.title, storiesSessionName, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (route.page === 'legislatureBoth') {
@@ -158,7 +163,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state, storiesData])
+  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state, storiesData, storiesSessionName])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -272,9 +277,10 @@ export default function App() {
       ) : storiesLoad.state === 'error' ? (
         <p className="state wrap">{m.state.error}</p>
       ) : storiesLoad.data ? (
-        <StoriesPage key={`${route.sessionId}-${route.stack}`} stories={storiesLoad.data} stackId={route.stack} />
+        // Vorgerendert und in der Sitemap nur die Stapel der neusten Session (web/seo.ts); ältere ohne Index
+        <StoriesPage key={`${route.sessionId}-${route.stack}`} stories={storiesLoad.data} stackId={route.stack} noindex={!!newestScope && newestScope !== route.sessionId} />
       ) : (
-        <StoriesMissing key={route.sessionId} sessionId={route.sessionId} />
+        <StoriesMissing key={route.sessionId} sessionId={route.sessionId} stackId={route.stack} sessionName={storiesSessionName} />
       )
   else if (route.page === 'legislatureBoth')
     body =

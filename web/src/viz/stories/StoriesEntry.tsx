@@ -6,8 +6,7 @@ import { zurichDay } from '../../lib/schedule'
 import { sessionPagePath, storiesPath } from '../../lib/route'
 import { sessionTitle } from '../../lib/sessions'
 import { cardTone, entryStacks, isRunning } from '../../lib/stories'
-import { Bundeshaus } from './Bundeshaus'
-import { StoryViewer } from './StoryViewer'
+import { LazyBundeshaus, LazyViewer } from './lazy'
 
 // Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): auf der Startseite die Zeile «Die Session
 // in Karten» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
@@ -47,7 +46,7 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         <h2 id={`st-entry-h-${stories.sessionId}`} className="st-entry-h">
           {m.stories.title}
         </h2>
-        <Bundeshaus className="st-entry-bh" />
+        <LazyBundeshaus className="st-entry-bh" />
       </div>
       <ul className="st-tiles" aria-label={m.stories.tiles}>
         {stacks.map((s) => {
@@ -89,7 +88,7 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         </p>
       )}
       {open && (
-        <StoryViewer
+        <LazyViewer
           stories={stories}
           stack={open}
           done={done}

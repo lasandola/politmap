@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, useEffect, useReducer, useRef, useState } from 'react'
+import { type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, useEffect, useReducer, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Stories, StoryStack } from '../../data/types'
 import { useI18n } from '../../i18n'
@@ -13,9 +13,10 @@ import { dayShort } from './helpers'
 // Dialog als Portal in document.body (das Vorrendern liest nur #root). Rahmen nach Fenster
 // (lib/stories.ts, viewerFrame): Handy Vollbild hoch, Tablet und Desktop hoch 9:16 mit angeschnittenen
 // Nachbarn, ab 900 px Breite im Querformat 16:9. Nachbarn 0,86-fach, unscharf, inert und aria-hidden.
-// Bedienung: ← → blättern, Leertaste hält an, Esc schliesst (Fokus zurück), Wischen, Tippen auf das
+// Bedienung: ← → blättern, Leertaste hält an (überall im Dialog), Esc schliesst (Fokus zurück), Wischen, Tippen auf das
 // linke oder rechte Drittel, Fortschritt als Knöpfe. Von selbst weiter nach STORY_CARD_MS (Füllen des
-// Segments, CSS), nie bei «Bewegung reduzieren» (WCAG 2.2.2: Anhalten-Knopf auf jeder Karte).
+// Segments, CSS), nie bei «Bewegung reduzieren» (WCAG 2.2.2: Anhalten-Knopf auf jeder Karte), nicht solange
+// Maus oder Fokus auf der Karte liegen. Anfangsfokus auf Anhalten (reduziert: Weiter), nie auf Schliessen.
 
 interface Props {
   stories: Stories
@@ -39,6 +40,21 @@ function useWindowSize() {
   return size
 }
 
+// Fokus auf der aktiven Karte: Anhalten-Knopf, bei «Bewegung reduzieren» Weiter (Pfeil im Fuss oder
+// neben der Karte), sonst Zurück und zuletzt der Dialog selbst. Nie zuerst Schliessen: die Leertaste soll anhalten.
+function focusDefault(root: HTMLElement | null, reduced: boolean) {
+  if (!root) return
+  const slot = root.querySelector('.sv-slot.on')
+  const sels = reduced
+    ? ['.st-arrow.next:not(:disabled)', '.sv-arrow.next:not(:disabled)', '.st-arrow.prev:not(:disabled)', '.sv-arrow.prev:not(:disabled)']
+    : ['.play-pause']
+  for (const sel of sels) {
+    const el = slot?.querySelector<HTMLElement>(sel) ?? root.querySelector<HTMLElement>(`:scope > ${sel}`)
+    if (el) return el.focus({ preventScroll: true })
+  }
+  root.focus({ preventScroll: true })
+}
+
 export function StoryViewer({ stories, stack, done, onClose }: Props) {
   const { lang, m } = useI18n()
   const [reduced] = useState(reducedMotion)
@@ -46,7 +62,6 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
   const n = stack.cards.length
   const [state, dispatch] = useReducer(viewerReducer, { idx: 0, n, playing: !reduced })
   const box = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
   const downX = useRef<number | null>(null)
   const { w, h } = useWindowSize()
   const frame = viewerFrame(w, h)
@@ -68,18 +83,42 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
     const html = document.documentElement
     const overflow = html.style.overflow
     html.style.overflow = 'hidden'
-    closeRef.current?.focus({ preventScroll: true })
+    focusDefault(box.current, reduced)
     return () => {
       html.style.overflow = overflow
       if (before?.isConnected) before.focus({ preventScroll: true })
     }
-  }, [])
+  }, [reduced])
 
-  // Fokus verloren (Knopf einer verlassenen Karte jetzt inert): auf Schliessen der aktiven Karte
+  // Weiterblättern ruht, solange die Maus über der aktiven Karte ist (nicht im Vollbild: dort ist sie es
+  // immer) oder der Fokus in ihr liegt (ausser auf dem Anhalten-Knopf, der den Lauf selbst steuert); der
+  // Zustand «läuft» bleibt dabei erhalten
+  // Gemerkt wird die Karte (idx), auf der Maus oder Fokus liegen: beim Blättern gilt es für die neue Karte nicht mehr
+  const [hover, setHover] = useState<number | null>(null)
+  const [focusIn, setFocusIn] = useState<number | null>(null)
+  const held = hover === idx || focusIn === idx
+  const onFocusCard = (e: FocusEvent<HTMLDivElement>) => setFocusIn((e.target as HTMLElement).closest('.play-pause') ? null : idx)
+  const onBlurCard = (e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusIn(null)
+  }
+
+  // Zuletzt fokussierter Pfeil im Fuss einer Karte (im Vollbild verschwindet die alte Karte samt Fokus)
+  const lastArrow = useRef<'next' | 'prev' | null>(null)
+  const onFocusAny = (e: FocusEvent<HTMLDivElement>) => {
+    const t = e.target as HTMLElement
+    lastArrow.current = t.classList.contains('st-arrow') ? (t.classList.contains('next') ? 'next' : 'prev') : null
+  }
+
+  // Fokus verloren (Knopf einer verlassenen Karte jetzt inert oder weg, Pfeil am Ende gesperrt): derselbe
+  // Pfeil auf der aktiven Karte, sonst wie beim Öffnen
   useEffect(() => {
     const a = document.activeElement as HTMLElement | null
-    if (!a || a === document.body || a.closest('[inert]') || (a as HTMLButtonElement).disabled) closeRef.current?.focus({ preventScroll: true })
-  }, [idx])
+    if (a && a !== document.body && !a.closest('[inert]') && !(a as HTMLButtonElement).disabled) return
+    const dir = lastArrow.current
+    const same = dir ? box.current?.querySelector<HTMLButtonElement>(`.sv-slot.on .st-arrow.${dir}:not(:disabled)`) : null
+    if (same) same.focus({ preventScroll: true })
+    else focusDefault(box.current, reduced)
+  }, [idx, reduced])
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return
@@ -92,9 +131,12 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault()
       go(-1)
-    } else if (e.key === ' ' && !reduced) {
+    } else if (e.key === ' ') {
+      // Leertaste hält an, wo der Fokus auch liegt (auch auf Schliessen und den Pfeilen); nicht auf Links
+      // und nicht auf dem Anhalten-Knopf selbst (der schaltet schon, sonst doppelt). Bei «Bewegung reduzieren»
+      // gibt es nichts anzuhalten: Knöpfe tun, was sie sagen.
       const t = e.target as HTMLElement
-      if (t.closest('a, button')) return
+      if (reduced || t.closest('a, .play-pause')) return
       e.preventDefault()
       dispatch({ t: 'toggle' })
     } else if (e.key === 'Tab') {
@@ -139,6 +181,7 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
       ref={box}
       tabIndex={-1}
       onKeyDown={onKey}
+      onFocus={onFocusAny}
       lang={lang}
       style={rootStyle}
     >
@@ -164,7 +207,17 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
               style={style}
               aria-hidden={active ? undefined : true}
               inert={!active}
-              {...(active ? { ...swipe.handlers, onPointerDown, onClick } : {})}
+              {...(active
+                ? {
+                    ...swipe.handlers,
+                    onPointerDown,
+                    onClick,
+                    onPointerEnter: (e: PointerEvent<HTMLDivElement>) => e.pointerType === 'mouse' && frame !== 'full' && setHover(idx),
+                    onPointerLeave: (e: PointerEvent<HTMLDivElement>) => e.pointerType === 'mouse' && setHover(null),
+                    onFocus: onFocusCard,
+                    onBlur: onBlurCard,
+                  }
+                : {})}
             >
               <StoryCardView
                 card={stack.cards[i]}
@@ -175,6 +228,7 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
                   count: n,
                   active,
                   playing: state.playing,
+                  held,
                   reduced,
                   onEnded: () => dispatch({ t: 'ended' }),
                   onToggle: () => dispatch({ t: 'toggle' }),
@@ -182,7 +236,6 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
                   onPrev: () => go(-1),
                   onNext: () => go(1),
                   footArrows: !quer,
-                  closeRef: active ? closeRef : undefined,
                 }}
               />
             </div>

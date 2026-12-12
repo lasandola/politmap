@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { CouncilKey, GroupCode, Stories, StoryCard, StoryPatternCouncil, StoryStack, StoryVote } from '../../data/types'
-import { formatDay, listJoin, pick, useI18n, voteSubline } from '../../i18n'
+import { formatDay, listJoin, pct, pick, useI18n, voteSubline } from '../../i18n'
 import type { Messages } from '../../i18n'
 import { Link } from '../../layout/Link'
 import { COUNCILS } from '../../lib/combined'
@@ -9,7 +9,7 @@ import { sessionTitle } from '../../lib/sessions'
 import { bandMax, cardCouncils, cardSplit, cardTone, patternVerdict, patternWord, voteDiff, voteVerdict, votesVerdict } from '../../lib/stories'
 import { PlayPauseButton } from '../PlayPauseButton'
 import { TopicIcon } from '../Topics'
-import { Bundeshaus } from './Bundeshaus'
+import { LazyBundeshaus } from './lazy'
 import { KeyMark, StoryBand, StoryBars, StoryBoxes, StoryHall, TopicBothFigure } from './figures'
 import { boxLayout, councilSeats, dayShort, fetchedLine, voteSeats } from './helpers'
 
@@ -32,6 +32,7 @@ export interface CardControls {
   count: number
   active: boolean
   playing: boolean
+  held?: boolean // Maus oder Fokus auf der Karte: Füllen ruht, «läuft» bleibt
   reduced: boolean // «Bewegung reduzieren»: kein Weiterblättern, kein Anhalten-Knopf, kein Füllen
   onEnded: () => void
   onToggle: () => void
@@ -39,7 +40,6 @@ export interface CardControls {
   onPrev: () => void
   onNext: () => void
   footArrows: boolean
-  closeRef?: React.Ref<HTMLButtonElement>
 }
 
 function abbrOf(stories: Stories, council: CouncilKey, code: GroupCode, lang: 'de' | 'fr' | 'it'): string {
@@ -51,7 +51,20 @@ function pctNum(share: number): string {
   return String(Math.round(share * 100))
 }
 
-export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; ctx: CardContext; quer: boolean; controls?: CardControls }) {
+// heading: h2 auf der Seite eines Stapels (Karten direkt unter h1), sonst h3 (unter dem Einstieg)
+export function StoryCardView({
+  card,
+  ctx,
+  quer,
+  controls,
+  heading: Heading = 'h3',
+}: {
+  card: StoryCard
+  ctx: CardContext
+  quer: boolean
+  controls?: CardControls
+  heading?: 'h2' | 'h3'
+}) {
   const { lang, m } = useI18n()
   const { stories, stack, done, today } = ctx
   const tone = cardTone(card)
@@ -71,7 +84,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
       className={`st-card tone-${tone}${dark ? ' st-dark' : ''}${quer ? ' st-quer' : ' st-hoch'}${split ? ' st-split' : ''} st-type-${card.type}`}
       lang={lang}
     >
-      {card.type === 'overview' && <Bundeshaus className="st-bh" />}
+      {card.type === 'overview' && <LazyBundeshaus className="st-bh" />}
       <header className="st-top">
         {c && (
           // Fortschritt nur als Bild: blättern über Pfeile, Tasten, Wischen und Tippen; die Stelle sagt die Ansage
@@ -81,7 +94,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
                 {i < c.index && <span className="st-seg-fill" />}
                 {i === c.index &&
                   (c.active && !c.reduced ? (
-                    <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
+                    <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing && !c.held ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
                   ) : (
                     <span className="st-seg-fill" />
                   ))}
@@ -100,7 +113,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
               {!c.reduced && (
                 <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
               )}
-              <button ref={c.closeRef} type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
+              <button type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
                   <path d="M3 3l10 10M13 3L3 13" />
                 </svg>
@@ -122,7 +135,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
           ) : (
             body.kicker && <p className="st-kick">{body.kicker}</p>
           )}
-          <h3 className="st-title">{body.title}</h3>
+          <Heading className="st-title">{body.title}</Heading>
           {body.sub && <p className="st-sub">{body.sub}</p>}
           {body.big}
           {split && body.note}
@@ -135,7 +148,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
       <footer className="st-foot">
         <div className="st-foot-row">
           {c?.footArrows && (
-            <button type="button" className="st-arrow" onClick={c.onPrev} disabled={c.index === 0} aria-label={m.stories.prev}>
+            <button type="button" className="st-arrow prev" onClick={c.onPrev} disabled={c.index === 0} aria-label={m.stories.prev}>
               <Chevron dir={-1} />
             </button>
           )}
@@ -144,7 +157,7 @@ export function StoryCardView({ card, ctx, quer, controls }: { card: StoryCard; 
             {' →'}
           </Link>
           {c?.footArrows && (
-            <button type="button" className="st-arrow" onClick={c.onNext} disabled={c.index === c.count - 1} aria-label={m.stories.next}>
+            <button type="button" className="st-arrow next" onClick={c.onNext} disabled={c.index === c.count - 1} aria-label={m.stories.next}>
               <Chevron dir={1} />
             </button>
           )}
@@ -365,7 +378,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
               ]}
               label={m.stories.hemiAria(
                 name(c),
-                vote.groups.map((g) => m.stories.groupVotes(abbr(g.group), g.yes, g.no, g.abstain, g.absent)).join('; '),
+                vote.groups.map((g) => m.stories.groupVotes(abbr(g.group), g.yes, g.no, g.abstain, g.absent)).join(m.punct.semicolon),
                 vote.seatsWithoutGroup,
                 vote.result.president,
               )}
@@ -405,18 +418,21 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
           <p className="st-key">{m.stories.groupsOnly(vote.groups.reduce((a, g) => a + g.yes, 0), vote.groups.reduce((a, g) => a + g.no, 0))}</p>
         ) : undefined
       const full = pick(vote.title, lang)
-      const subline = voteSubline(vote.draft ?? undefined, pick(vote.subject, lang), lang, m)
+      // Ohne Gegenstand (subject): er nennt teils Ratsmitglieder und kommt oft nur deutsch. Nummer, amtlicher
+      // Titel und Entwurf; den Gegenstand zeigt die Seite der Abstimmung (Link im Fuss)
+      const subline = voteSubline(vote.draft ?? undefined, '', lang, m)
       return {
         kicker,
         title,
         big: (
           <>
-            <p className="st-big num" aria-label={m.stories.scoreAria(vote.result.yes, vote.result.no, outcome)}>
+            <p className="st-big num">
               <span aria-hidden="true">
                 {vote.result.yes}
                 <span className="st-colon">{m.stories.scoreSep}</span>
                 {vote.result.no}
               </span>
+              <span className="visually-hidden">{m.stories.scoreAria(vote.result.yes, vote.result.no, outcome)}</span>
             </p>
             <p className="st-score-sub">{m.stories.scoreSub(outcome)}</p>
           </>
@@ -481,8 +497,8 @@ function PatternRow({ council, p, stories, domain }: { council: CouncilKey; p: S
   const majority = new Set(top.majority)
   const word = patternWord(p)
   const scale = !p.belowMinimum ? top.scale : null
-  const earlier = scale ? m.stories.pattern.earlier(pctNum(scale.min), `${pctNum(scale.max)} %`) : null
-  const value = top.share != null ? `${pctNum(top.share)} %` : m.stories.pattern.of(top.count, p.counted)
+  const earlier = scale ? m.stories.pattern.earlier(pctNum(scale.min), pct(scale.max, m)) : null
+  const value = top.share != null ? pct(top.share, m) : m.stories.pattern.of(top.count, p.counted)
   const groups = listJoin(top.majority.map((g) => abbrOf(stories, council, g, lang)), m)
   return (
     <div className="st-pat-row">

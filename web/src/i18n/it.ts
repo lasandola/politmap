@@ -21,7 +21,7 @@ const it: Messages = {
   skipToContent: 'Vai al contenuto',
   languages: 'Lingua',
   theme: { toDark: 'Passa alla modalità scura', toLight: 'Passa alla modalità chiara' },
-  punct: { colon: ': ', semicolon: '; ' },
+  punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
   nav: {
     label: 'Navigazione principale',
     report: 'Bilancio',
@@ -1290,6 +1290,7 @@ const it: Messages = {
       title: (day) => `Giorno per giorno: ${day}`,
       lead: (session, day, n) => `${session}, ${day}: ${n} schede su Consiglio nazionale e Consiglio degli Stati. Le frasi seguono modelli fissi, le cifre provengono dai dati dei Servizi del Parlamento.`,
       leadSofar: (session, day, n) => `${session}, tutti i giorni di seduta fino al ${day}: ${n} schede su Consiglio nazionale e Consiglio degli Stati. Le frasi seguono modelli fissi, le cifre provengono dai dati dei Servizi del Parlamento.`,
+      description: (session, day, n, sofar) => `${session}, ${sofar ? `fino al ${day}` : day}: ${n} schede sui due Consigli, cifre dei Servizi del Parlamento.`,
       play: 'Mostra come schede',
       others: 'Altre pile di questa sessione',
       cards: 'Schede',

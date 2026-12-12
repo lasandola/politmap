@@ -7,12 +7,55 @@ import { COUNCILS, inOrder } from './combined.ts'
 // bekommt, Reihenfolge der Kacheln und die Logik des Betrachters. Gerechnet wird nichts: Anzahlen,
 // Auswahl und Einordnung kommen aus dem Export, die Vorlagen wählen nur nach Bedingungen.
 
-// Anzeigedauer einer Karte, bevor der Betrachter von selbst weiterblättert (nicht bei «Bewegung reduzieren»)
+// Anzeigedauer einer Karte, bevor der Betrachter von selbst weiterblättert (nicht bei «Bewegung reduzieren»).
+// Bewusst eine Konstante hier und nicht in config/rules.yaml: eine Grösse der Oberfläche, keine Regel der
+// Auswertung; sie ändert keine Zahl und gehört nicht in den Export (Review der Stories, 12.12.2026).
 export const STORY_CARD_MS = 7000
 
 const CARD_TYPES = new Set(['overview', 'topics', 'topicBoth', 'votes', 'onlyVote', 'closest', 'overallVote', 'pattern'])
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
+const isCouncil = (x: unknown): x is CouncilKey => (COUNCILS as readonly unknown[]).includes(x)
+// Jeder vorhandene Rat einer Karte erfüllt ok (Räte ohne Bericht fehlen, das ist erlaubt)
+const everyCouncil = (x: unknown, ok: (v: unknown) => boolean): boolean =>
+  isObject(x) && Object.entries(x).every(([k, v]) => !isCouncil(k) || v == null || ok(v))
+
+function voteComplete(v: unknown): boolean {
+  if (!isObject(v) || typeof v.id !== 'string' || typeof v.number !== 'string' || !isObject(v.title) || !isObject(v.result)) return false
+  const r = v.result
+  if (!isNum(r.yes) || !isNum(r.no) || !isNum(r.president) || typeof r.outcome !== 'string') return false
+  if (!isNum(v.seatsWithoutGroup) || typeof v.groupSumsMatch !== 'boolean') return false
+  return Array.isArray(v.groups) && v.groups.every((g) => isObject(g) && typeof g.group === 'string' && isNum(g.yes) && isNum(g.no) && isNum(g.abstain) && isNum(g.absent))
+}
+
+// Pflichtfelder je Kartentyp (types.ts): unvollständige Karten fallen weg, statt die Karte abstürzen zu lassen
+export function cardComplete(c: unknown): boolean {
+  if (!isObject(c) || typeof c.type !== 'string' || !CARD_TYPES.has(c.type) || (c.scope !== 'day' && c.scope !== 'sofar')) return false
+  switch (c.type) {
+    case 'overview':
+      return isNum(c.sittingDay) && isNum(c.week) && isNum(c.weeks) && everyCouncil(c.councils, (v) => isObject(v) && typeof v.sitting === 'boolean')
+    case 'topics':
+      return everyCouncil(c.councils, (v) => Array.isArray(v) && v.every((id) => typeof id === 'string'))
+    case 'topicBoth':
+      return typeof c.field === 'string' && everyCouncil(c.councils, isNum)
+    case 'votes':
+      return everyCouncil(
+        c.councils,
+        (v) => isObject(v) && isNum(v.votes) && isNum(v.businesses) && Array.isArray(v.perBusiness) && v.perBusiness.every((b) => isObject(b) && isNum(b.votes)),
+      )
+    case 'onlyVote':
+    case 'closest':
+    case 'overallVote':
+      return isCouncil(c.council) && voteComplete(c.vote)
+    case 'pattern':
+      return everyCouncil(
+        c.councils,
+        (v) => isObject(v) && isNum(v.counted) && (v.top == null || (isObject(v.top) && Array.isArray(v.top.majority) && isNum(v.top.count))),
+      )
+  }
+  return false
+}
 
 // Codes in die Folge von order; Codes ausserhalb dahinter in der Folge der Datei
 function codesInOrder(codes: readonly GroupCode[] | undefined, order: readonly GroupCode[]): GroupCode[] {
@@ -41,7 +84,7 @@ function cardInOrder(card: StoryCard, councils: Partial<Record<CouncilKey, Stori
 
 // Datei prüfen und für die Darstellung vorbereiten (wie sessionBothOf). null, wenn es keine Stories-Datei
 // ist. Fraktionen der Räte und jeder Abstimmung in die Darstellungsfolge (displayOrder des Rats); Karten
-// mit unbekanntem Typ (neuere Exporte) fallen weg, Stapel ohne Karte ebenso.
+// mit unbekanntem Typ (neuere Exporte) oder ohne Pflichtfelder fallen weg, Stapel ohne Karte ebenso.
 export function storiesOf(raw: unknown): Stories | null {
   if (!isObject(raw) || raw.kind !== 'stories' || typeof raw.sessionId !== 'number' || !Array.isArray(raw.stacks)) return null
   const s = raw as unknown as Stories
@@ -54,8 +97,8 @@ export function storiesOf(raw: unknown): Stories | null {
   }
   const stacks: StoryStack[] = []
   for (const st of s.stacks) {
-    if (!isObject(st) || !Array.isArray(st.cards) || typeof st.id !== 'string') continue
-    const cards = (st.cards as StoryCard[]).filter((c) => isObject(c) && CARD_TYPES.has(c.type)).map((c) => cardInOrder(c, councils))
+    if (!isObject(st) || !Array.isArray(st.cards) || typeof st.id !== 'string' || typeof st.date !== 'string') continue
+    const cards = (st.cards as unknown[]).filter(cardComplete).map((c) => cardInOrder(c as StoryCard, councils))
     if (cards.length) stacks.push({ ...(st as unknown as StoryStack), cards })
   }
   return { ...s, reports: s.reports ?? {}, source: s.source ?? {}, topicFields: s.topicFields ?? [], sittingDays: s.sittingDays ?? [], councils, stacks }

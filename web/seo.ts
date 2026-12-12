@@ -1,5 +1,5 @@
 // Dateien für Suchmaschinen und KI-Dienste, beim Bau aus den Indexdateien erzeugt (dazu die Stapel der
-// Session-Stories aus stories-<id>.json): robots.txt, sitemap.xml,
+// Session-Stories der neusten Session aus stories-<id>.json): robots.txt, sitemap.xml,
 // sitemap-abstimmungen.xml, sitemap-geschaefte.xml und llms.txt (Vorlage seo/llms.md). Rechnet keine Kennzahl;
 // nennt nur Adressen und Titel. Seiten der Sessionen und Legislaturen beider Räte (/de/5216/, /de/leg52/) aus den
 // Indexdateien, sobald ihre Datei im Build liegt, Geschäfte
@@ -68,6 +68,10 @@ export function collectRoutes(dist: string): SiteRoutes {
   const pages = ['', ...DOC_PAGES.map((p) => `${p}/`)]
   const votes: string[] = []
   const sessions = new Set<string>()
+  // Stapel der Session-Stories nur der neusten Session: nur sie werden vorgerendert (prerender.mjs). Ältere
+  // Stapel bleiben erreichbar (.htaccess liefert index.html), stehen aber nicht in der Sitemap, haben keine
+  // eigene Hülle und tragen noindex (StoriesPage)
+  const newestScope = newestSession(readIndexes(dataDir))?.scope
   for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {
       const council = String(leg.id ?? '').split('-')[0] || String(index.council ?? '').toLowerCase()
@@ -82,7 +86,7 @@ export function collectRoutes(dist: string): SiteRoutes {
         if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`)
         // Stapel der Session-Stories (/de/5216/stories/<stapel>/), sobald ihre Datei im Build liegt
         const storiesFile = join(dataDir, `stories-${scope}.json`)
-        if (existsSync(storiesFile)) {
+        if (scope === newestScope && existsSync(storiesFile)) {
           const stacks = (JSON.parse(readFileSync(storiesFile, 'utf-8')) as { stacks?: { id?: string }[] }).stacks ?? []
           for (const st of stacks) if (st.id && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(st.id)) sessions.add(`${scope}/stories/${st.id}/`)
         }

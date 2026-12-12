@@ -1,7 +1,8 @@
 // Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, die Session beider Räte
 // der neusten Session (Ziel von «Bilanz», 11.12.2026), die neuste Legislatur beider Räte (12.12.2026)
 // sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien), dazu die
-// Stapel der Session-Stories der neusten Session (/de/5216/stories/2026-12-10/, je Stapel drei Dateien). Ergebnis:
+// Stapel der Session-Stories der neusten Session (/de/5216/stories/2026-12-10/, je Stapel drei Dateien; nur
+// diese stehen in der Sitemap, web/seo.ts). Ergebnis:
 // dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
 // JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
 //
@@ -150,6 +151,8 @@ for (const lang of LANGS) {
         firstP,
         badge: text('.data-status .badge'),
         asOf,
+        // Eigene kurze Beschreibung der Seite (usePageHead), für die Stapel der Session-Stories
+        headDescription: document.head.querySelector('meta[name="description"][data-page-head]')?.getAttribute('content') ?? '',
         inner: root?.innerHTML ?? '',
       }
     })
@@ -164,9 +167,12 @@ for (const lang of LANGS) {
     const seo = seoFromContent(p.kind, lang)
     // Titel aus den Inhaltsdateien nennen die Marke schon selbst (Texte-Editor, ≤ 60 Zeichen)
     const title = seo?.title || r.title
+    // Stapel der Session-Stories: kurze Beschreibung der Seite selbst (mit Stand bei vorläufigen Daten)
     const description = seo?.description
       ? clip(seo.description, 160)
-      : p.provisional
+      : p.kind === 'stories' && r.headDescription
+        ? clip(r.headDescription, 160)
+        : p.provisional
         ? bilanzDescription(r.lead || r.firstP, { provisional: true, badge: r.badge, asOf: r.asOf }, { headline: !!r.lead })
         : bilanzDescription(r.lead || r.firstP, null, { headline: !!r.lead })
     const html = pageHtml(shell, { lang, path: p.path, kind: p.kind, title, description, site, coverage, downloads, htmlLang: r.htmlLang }, r.inner)

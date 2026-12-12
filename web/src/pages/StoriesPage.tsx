@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Stories, StoryStack } from '../data/types'
-import { formatDayLong, formatFetched, useI18n } from '../i18n'
+import { formatDay, formatDayLong, formatFetched, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
@@ -11,12 +11,15 @@ import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { entryStacks, isRunning } from '../lib/stories'
 import { StoryCardView } from '../viz/stories/StoryCard'
-import { StoryViewer } from '../viz/stories/StoryViewer'
+import { stackPageTitle } from '../viz/stories/helpers'
+import { LazyViewer } from '../viz/stories/lazy'
 
 // Ein Stapel der Session-Stories als Seite (/de/5216/stories/2026-12-10/): alle Karten untereinander,
 // Ziel der Kacheln ohne JavaScript und für Suchmaschinen (vorgerendert für die neuste Session). Mit
 // JavaScript lässt sich der Stapel im Betrachter abspielen. Darunter die übrigen Stapel der Session.
-export function StoriesPage({ stories, stackId }: { stories: Stories; stackId: string }) {
+// Stapel älterer Sessionen bleiben erreichbar, aber ohne Index (noindex, nicht in der Sitemap, web/seo.ts);
+// ebenso ein unbekannter Stapel. Beschreibung kurz (≤ 160 Zeichen, auch fürs Vorrendern).
+export function StoriesPage({ stories, stackId, noindex = false }: { stories: Stories; stackId: string; noindex?: boolean }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState(false)
   const stack = stories.stacks.find((s) => s.id === stackId)
@@ -31,16 +34,14 @@ export function StoriesPage({ stories, stackId }: { stories: Stories; stackId: s
       ? m.stories.page.leadSofar(title, formatDayLong(stack.date, m), stack.cards.length)
       : m.stories.page.lead(title, formatDayLong(stack.date, m), stack.cards.length)
     : ''
-  usePageHead(
-    stack
-      ? {
-          lang,
-          path: `${stories.sessionId}/stories/${stack.id}/`,
-          title: [m.stories.page.title(dayName), title, m.brand].join(' · '),
-          description: provisional && fetched ? `${lead} (${m.status.provisional}, ${m.status.fetched(formatFetched(fetched))})` : lead,
-        }
-      : null,
-  )
+  const short = stack ? m.stories.page.description(title, formatDay(stack.date, m), stack.cards.length, stack.kind === 'sofar') : m.stories.page.missing
+  usePageHead({
+    lang,
+    path: `${stories.sessionId}/stories/${stackId}/`,
+    title: stackPageTitle(stories, stack, !running, lang, m),
+    description: stack && provisional && fetched ? `${short} (${m.status.provisional}, ${m.status.fetched(formatFetched(fetched))})` : short,
+    noindex: noindex || !stack,
+  })
   if (!stack) {
     return (
       <main className="page wrap st-page" id="main">
@@ -74,7 +75,7 @@ export function StoriesPage({ stories, stackId }: { stories: Stories; stackId: s
       <ol className="st-list" aria-label={m.stories.page.cards}>
         {stack.cards.map((card, i) => (
           <li key={i} className="st-list-item">
-            <StoryCardView card={card} ctx={{ stories, stack, done: !running, today }} quer={false} />
+            <StoryCardView card={card} ctx={{ stories, stack, done: !running, today }} quer={false} heading="h2" />
           </li>
         ))}
       </ol>
@@ -90,17 +91,19 @@ export function StoriesPage({ stories, stackId }: { stories: Stories; stackId: s
           </ul>
         </nav>
       )}
-      {open && <StoryViewer stories={stories} stack={stack} done={!running} onClose={() => setOpen(false)} />}
+      {open && <LazyViewer stories={stories} stack={stack} done={!running} onClose={() => setOpen(false)} />}
     </main>
   )
 }
 
-// Fallback ohne Stories-Datei (älterer Datenstand)
-export function StoriesMissing({ sessionId }: { sessionId: string }) {
+// Fallback ohne Stories-Datei (älterer Datenstand): Brotkrumen mit dem Sessiontitel aus dem Index, falls
+// bekannt; ohne Index (noindex) wie andere fehlende Seiten
+export function StoriesMissing({ sessionId, sessionName, stackId }: { sessionId: string; sessionName: string | null; stackId: string }) {
   const { lang, m } = useI18n()
+  usePageHead({ lang, path: `${sessionId}/stories/${stackId}/`, title: [m.stories.title, sessionName, m.brand].filter(Boolean).join(' · '), description: m.stories.page.missing, noindex: true })
   return (
     <main className="page wrap st-page" id="main">
-      <Breadcrumbs items={[{ label: sessionId, href: sessionPagePath(lang, sessionId) }, { label: m.stories.title }]} />
+      <Breadcrumbs items={[{ label: sessionName ?? sessionId, href: sessionPagePath(lang, sessionId) }, { label: m.stories.title }]} />
       <p className="state">{m.stories.page.missing}</p>
     </main>
   )

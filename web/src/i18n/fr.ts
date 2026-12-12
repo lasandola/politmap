@@ -15,7 +15,7 @@ const fr: Messages = {
   skipToContent: 'Aller au contenu',
   languages: 'Langue',
   theme: { toDark: 'Passer au mode sombre', toLight: 'Passer au mode clair' },
-  punct: { colon: '\u202f: ', semicolon: '\u202f; ' },
+  punct: { colon: '\u202f: ', semicolon: '\u202f; ', percent: '\u202f%' },
   nav: {
     label: 'Navigation principale',
     report: 'Bilan',
@@ -1285,6 +1285,7 @@ const fr: Messages = {
       title: (day) => `Jour après jour\u202f: ${day}`,
       lead: (session, day, n) => `${session}, ${day}\u202f: ${n} cartes sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
       leadSofar: (session, day, n) => `${session}, tous les jours de séance jusqu’au ${day}\u202f: ${n} cartes sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
+      description: (session, day, n, sofar) => `${session}, ${sofar ? `jusqu’au ${day}` : day}\u202f: ${n} cartes sur les deux conseils, chiffres des Services du Parlement.`,
       play: 'Afficher en cartes',
       others: 'Autres piles de cette session',
       cards: 'Cartes',

@@ -3006,6 +3006,8 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-quer .st-bh { color: var(--st-ov-bh-quer); top: 22px; right: 36px; width: min(300px, 30cqw); }
 .tone-sofar.st-quer .st-bh { color: color-mix(in srgb, var(--c-ink) 9%, transparent); }
 .bundeshaus { display: block; overflow: visible; }
+/* Platzhalter, solange die Zeichnung lädt (lazy.tsx): unsichtbar, nur aria-busy fürs Vorrendern */
+.st-lazy-wait { display: none; }
 
 .st-top { flex: none; }
 .st-segs { display: flex; gap: 4px; padding-top: 4px; }
@@ -3121,7 +3123,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 
 /* Querformat (ab 900 px, Tafeln StoriesQuer, StoriesQuerEinordnung): Bild links, Aussage rechts 336 px */
 .st-quer { padding: 16px 32px 12px; }
-.st-quer .st-title { font-size: min(42px, 7.2cqh); -webkit-line-clamp: 4; line-clamp: 4; }
+.st-quer .st-title { font-size: min(42px, 7.2cqh); -webkit-line-clamp: 6; line-clamp: 6; }
 .st-quer .st-big { font-size: min(120px, 20cqh); }
 .st-split .st-body { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: minmax(0, 1fr); gap: 0 40px; }
 .st-split .st-fig { grid-column: 1; grid-row: 1; margin: 0; }
@@ -3136,10 +3138,17 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-quer .st-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .st-quer .st-foot-row { justify-content: flex-start; }
 .st-quer .st-src { text-align: right; }
+/* Häufigste Mehrheit quer: Prozent kleiner als die grosse Zahl der Abstimmungskarten (zwei Räte untereinander) */
+.st-quer .st-big-pct { font-size: min(56px, 11cqh); }
+/* Schmale Querkarten (Fenster ab 900 px, Karte unter 880 px, z. B. 1024 × 768 und 900 × 600) */
 @container (max-width: 880px) {
   .st-quer .st-title { font-size: min(34px, 7.2cqh); }
   .st-quer .st-big { font-size: min(96px, 18cqh); }
   .st-split .st-body { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 24px; }
+  .st-quer .st-big-pct { font-size: min(44px, 9cqh); }
+  .st-quer .st-pattern { gap: 2px; }
+  .st-quer .st-pat-grid { gap: 8px; }
+  .st-quer .st-band { margin: 2px 0; }
 }
 
 /* Betrachter */
@@ -3171,11 +3180,13 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 }
 
 /* Einstieg auf Startseite und Session-Seite (Tafel StoriesEinstieg) */
+.st-entry, .st-entry-wait { --st-entry-head: 200px; }
 .st-entry { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 8px; min-width: 0; }
-.st-entry-wait { min-height: 1px; }
+/* Platz des Einstiegs, solange die Stories laden (Session-Seite): Kopf + Abstand + Kacheln mit Rand, gleiche Ränder */
+.st-entry-wait { min-height: calc(var(--st-entry-head) + 14px + 132px); margin: 28px 0 8px; }
 .st-entry-line { margin: 0; font: 600 16px/1.4 var(--sans); color: var(--ink); }
 .st-entry-head {
-  position: relative; overflow: hidden; min-height: 200px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--st-edge);
+  position: relative; overflow: hidden; min-height: var(--st-entry-head); padding: 18px 20px; border-radius: 18px; border: 1px solid var(--st-edge);
   background: var(--st-ov); color: var(--st-ov-ink);
 }
 .st-entry-kick { position: relative; z-index: 1; margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--st-ov-acc); }
@@ -3184,6 +3195,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tiles { list-style: none; margin: 0 -10px; padding: 10px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: thin; }
 .st-tiles li { flex: none; }
 .st-tile {
+  /* Höhe 112 px + Rand der Liste 2 × 10 px = 132 px (Platzhalter .st-entry-wait) */
   display: flex; flex-direction: column; justify-content: space-between; width: 78px; height: 112px; padding: 10px 10px 9px; border-radius: 12px;
   text-decoration: none; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
 }
@@ -3204,7 +3216,8 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .home-stories { width: 100%; min-width: 0; }
 .home-stories > .st-entry { margin: 28px 0 0; }
 @media (min-width: 700px) {
-  .st-entry-head { min-height: 220px; padding: 24px 28px; }
+  .st-entry, .st-entry-wait { --st-entry-head: 220px; }
+  .st-entry-head { padding: 24px 28px; }
   .st-entry-h { font-size: 38px; }
   .st-entry-bh { width: 300px; right: 24px; }
 }

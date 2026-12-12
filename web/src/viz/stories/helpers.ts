@@ -1,5 +1,6 @@
-import type { CouncilKey, GroupCode, Stories, StoriesCouncil, StoryVote } from '../../data/types'
-import type { Messages } from '../../i18n'
+import type { CouncilKey, GroupCode, Lang, Stories, StoriesCouncil, StoryStack, StoryVote } from '../../data/types'
+import { type Messages, formatDay } from '../../i18n'
+import { sessionTitle } from '../../lib/sessions'
 import { boxCells, boxColumnsFor } from '../../lib/stories'
 
 // Hilfen der Story-Karten ohne Komponenten (figures.tsx und StoryCard.tsx zeichnen): Sitze, Kästchen, Daten
@@ -63,4 +64,12 @@ export function fetchedLine(stories: Stories, councils: CouncilKey[], m: Message
   if (list.length === 1) return `${list[0].day}, ${list[0].time}`
   if (list.every((x) => x.day === list[0].day)) return [list[0].day, ...list.map((x) => `${m.stories.councilShort[COUNCIL[x.c]]} ${x.time}`)].join(', ')
   return list.map((x) => `${m.stories.councilShort[COUNCIL[x.c]]} ${x.day}, ${x.time}`).join(', ')
+}
+
+// Titel der Seite eines Stapels (Browser, Vorrendern): kurzer Tag ohne Wochentag und Jahr (das Jahr steht
+// im Sessionstitel), damit der Titel um 60 Zeichen bleibt. «Tag für Tag: 10. Dezember · Wintersession 2026 · Politmap»
+export function stackPageTitle(stories: Stories, stack: StoryStack | undefined, done: boolean, lang: Lang, m: Messages): string {
+  // «bisher» kurz wie auf der Kachel («Bisher»), nach der Session «Die ganze Session»
+  const day = stack ? (stack.kind === 'sofar' ? (done ? m.stories.sofar(true) : m.stories.tileSofar(false)) : formatDay(stack.date, m)) : null
+  return [day ? m.stories.page.title(day) : m.stories.title, sessionTitle(stories, lang, m), m.brand].join(' · ')
 }

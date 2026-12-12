@@ -17,7 +17,7 @@ const de = {
   languages: 'Sprache',
   theme: { toDark: 'Zu dunkler Darstellung wechseln', toLight: 'Zu heller Darstellung wechseln' },
   // Satzzeichen, die der Code zwischen Teile setzt (fr: schmales geschütztes Leerzeichen davor)
-  punct: { colon: ': ', semicolon: '; ' },
+  punct: { colon: ': ', semicolon: '; ', percent: '\u00a0%' },
   nav: {
     label: 'Hauptnavigation',
     report: 'Bilanz',
@@ -1374,6 +1374,8 @@ const de = {
       title: (day: string): string => `Tag für Tag: ${day}`,
       lead: (session: string, day: string, n: number): string => `${session}, ${day}: ${n} Karten zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
       leadSofar: (session: string, day: string, n: number): string => `${session}, alle Sitzungstage bis ${day}: ${n} Karten zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,
+      description: (session: string, day: string, n: number, sofar: boolean): string =>
+        `${session}, ${sofar ? `bis ${day}` : day}: ${n} Karten zu beiden Räten, Zahlen der Parlamentsdienste.`,
       play: 'Als Karten abspielen',
       others: 'Weitere Stapel dieser Session',
       cards: 'Karten',
