@@ -126,11 +126,11 @@ facts:
 checks:
   status: fail
   rules:
-  - check: too_long
-    level: fail
+  - check: over_target
+    level: warn
     lang: de
     text: teaser
-    detail: 125 Zeichen, höchstens 120
+    detail: 125 Zeichen, Ziel 120
   - check: numbers_differ_between_languages
     level: warn
     lang: fr

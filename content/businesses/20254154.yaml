@@ -121,20 +121,20 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: sentence_too_long
-    level: fail
+  - check: sentence_over_target
+    level: warn
     lang: fr
     text: summaryEasy
     sentence: 2
-    detail: 18 Wörter, höchstens 15
-  - check: sentence_too_long
-    level: fail
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
     lang: it
     text: summaryEasy
     sentence: 2
-    detail: 16 Wörter, höchstens 15
+    detail: 16 Wörter, Ziel 15
   - check: numbers_differ_between_languages
     level: warn
     lang: fr
