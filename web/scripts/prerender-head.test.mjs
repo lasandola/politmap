@@ -140,6 +140,12 @@ test('Bilanz-Beschreibung nennt «vorläufig» und Abrufzeit (CF2), nur ganze S�
   const l = bilanzDescription(long, status)
   assert.ok(l.startsWith(long) && !l.includes('…'), l)
   assert.ok(l.endsWith('(Vorläufig, 7. Dezember 2026)'), l)
+  // Kurzform im Kopf (12.12.2026): zuerst ohne Uhrzeit, dann nur das Datum
+  const short = { ...status, asOf: 'abgerufen 12.12.2026, 07:01' }
+  assert.equal(bilanzDescription('Kernsatz.', short), 'Kernsatz. (Vorläufig, abgerufen 12.12.2026, 07:01)')
+  const mid = `${'Wort '.repeat(24)}Ende.`
+  assert.equal(bilanzDescription(mid, short), `${mid} (Vorläufig, abgerufen 12.12.2026)`)
+  assert.ok(bilanzDescription(long, short).endsWith('(Vorläufig, 12.12.2026)'))
   // Abgeschlossen: ohne Status, ganze Sätze
   assert.equal(bilanzDescription('Erster Satz mit 5 von 9 Mal. Zweiter.', null), 'Erster Satz mit 5 von 9 Mal. Zweiter.')
   assert.equal(bilanzDescription(`${tie} ${tie}`, null), `${tie} ${tie}`)

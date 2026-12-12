@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
-import { LANGS, catalogs, formatDateTime, formatDay, formatDayRange, listJoin, pick, useI18n } from '../i18n'
+import { LANGS, catalogs, formatDay, formatFetched, formatDayRange, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
 import { aiTeaserText } from '../lib/aiTexts'
 import { type JourneyStation, type StationVote, horizontalFits, journeyOf, splitCurve } from '../lib/businessView'
@@ -94,15 +95,15 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
         )}
         {(source || status) && (
           <p className="data-status">
-            {source && <span className="badge status">{provisional ? m.status.provisional : m.status.final}</span>}
+            {source && (
+              <>
+                <StatusBadge provisional={provisional} />{' '}
+              </>
+            )}
             <span>
               {status && `${m.businessPage.status}${m.punct.colon}${status}`}
-              {status && source && <span aria-hidden="true"> · </span>}
-              {source && (
-                <>
-                  {m.status.asOf} <time dateTime={source.downloadedAt}>{formatDateTime(source.downloadedAt, m)}</time>
-                </>
-              )}
+              {status && source && <Sep />}
+              {source && fetchedParts(status ? m.status.fetched : m.status.fetchedStart, <time dateTime={source.downloadedAt}>{formatFetched(source.downloadedAt)}</time>)}
             </span>
           </p>
         )}

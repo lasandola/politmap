@@ -73,11 +73,12 @@ const fr: Messages = {
   status: {
     provisional: 'Provisoire',
     final: 'Terminée',
-    until: (day, date) => `Jusqu’au jour de séance ${day} (${date})`,
-    untilTime: (day, date, time) => `Jour de séance ${day} (${date}), votes jusqu’à ${time}`,
-    onDay: (day, date) => `Jour de séance ${day} (${date})`,
-    inCouncil: (council, until) => `${council} : ${until.charAt(0).toLowerCase()}${until.slice(1)}`,
-    asOf: 'Données téléchargées le',
+    stand: (date) => `État au ${date}`,
+    standTime: (date, time) => `${date}, ${time}`,
+    standCouncils: (parts) => `État\u202f: ${parts.join(', ')}`,
+    inCouncil: (council, date) => `${council} au ${date}`,
+    fetched: (time) => `téléchargé le ${time}`,
+    fetchedStart: (time) => `Téléchargé le ${time}`,
     updates: (times) => `Téléchargements prévus pendant la session\u202f: ${times}`,
   },
   lead: {
