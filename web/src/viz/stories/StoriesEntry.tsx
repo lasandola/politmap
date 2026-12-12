@@ -16,11 +16,14 @@ import { LazyBundeshaus, LazyViewer } from './lazy'
 // Supervision AX1): ungesehen mit lila Rahmen.
 
 const seen = new Set<string>()
+// Schmale Bildschirme: zwei Reihen à vier Kacheln, der Rest hinter «Alle Tage zeigen» (ab 700 px alle)
+const TILES_FOLDED = 8
 
 export function StoriesEntry({ stories, home = false, more = home }: { stories: Stories; home?: boolean; more?: boolean }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<StoryStack | null>(null)
   const [, setTick] = useState(0)
+  const [all, setAll] = useState(false)
   const [today] = useState(() => zurichDay(new Date()))
   const running = isRunning(stories, today)
   const done = !running
@@ -48,15 +51,15 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         </h2>
         <LazyBundeshaus className="st-entry-bh" />
       </div>
-      <ul className="st-tiles" aria-label={m.stories.tiles}>
-        {stacks.map((s) => {
+      <ul id={`st-tiles-${stories.sessionId}`} className={`st-tiles${all ? ' all' : ''}`} aria-label={m.stories.tiles}>
+        {stacks.map((s, i) => {
           const tone = cardTone(s.cards[0])
           const was = seen.has(key(s))
           const [, mm, dd] = s.date.split('-')
           const month = new Intl.DateTimeFormat(m.locale, { month: 'short' }).format(new Date(`${s.date}T12:00:00`))
           const name = s.kind === 'sofar' ? m.stories.tileSofarName(done, s.cards.length, was) : m.stories.tileName(formatDayLong(s.date, m), s.cards.length, was)
           return (
-            <li key={s.id}>
+            <li key={s.id} className={i >= TILES_FOLDED ? 'st-tile-extra' : undefined}>
               <a className={`st-tile tone-${tone}${was ? ' seen' : ''}`} href={storiesPath(lang, stories.sessionId, s.id)} onClick={(e) => onTile(e, s)} aria-label={name}>
                 <span className="st-tile-segs" aria-hidden="true" />
                 {s.kind === 'sofar' ? (
@@ -79,6 +82,11 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
           )
         })}
       </ul>
+      {stacks.length > TILES_FOLDED && !all && (
+        <button type="button" className="st-tiles-all" aria-expanded={false} aria-controls={`st-tiles-${stories.sessionId}`} onClick={() => setAll(true)}>
+          {m.stories.tilesAll}
+        </button>
+      )}
       {more && (
         <p className="st-entry-more">
           <Link href={sessionPagePath(lang, stories.sessionId)}>
