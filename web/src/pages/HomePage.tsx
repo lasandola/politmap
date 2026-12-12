@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ScopeIndex, SessionHead } from '../data/types'
 import { formatMonthYear, pct, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -122,13 +122,14 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
     const l = latest[c]
     return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilKey, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
   })
-  const [introOpen, setIntroOpen] = useState(false)
-  const autoOpened = useRef(false)
+  // Offen ist das Intro nach Wahl der Besuchenden, sonst von selbst beim ersten Besuch, sobald die
+  // Tafeln bereit sind. Gemerkt wird der erste Besuch erst, wenn das Intro wirklich aufgeht.
+  const [introChoice, setIntroOpen] = useState<boolean | null>(null)
+  const [introAuto] = useState(introWanted)
+  const introOpen = introChoice ?? (introAuto && intro !== null)
   useEffect(() => {
-    if (!intro || autoOpened.current) return
-    autoOpened.current = true
-    if (introWanted()) setIntroOpen(true)
-  }, [intro])
+    if (introOpen && introChoice === null) markIntroSeen()
+  }, [introOpen, introChoice])
   const seatsNote = m.intro.seatsAsOf([...new Set([nrReport, srReport].flatMap((r) => (r ? [sessionTitle(r, lang, m)] : [])))].join(', '))
 
   // Häppchen «Fraktion» (9.12.2026, Ort seit A54 bei den Mustern): Sitze der jüngsten Session je Rat.
@@ -160,10 +161,10 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
                   <span className="home-lead-text">{m.home.lead[heroHub.council](lead.k, formatMonthYear(heroHub.leg.from, m))}</span>
                 </p>
               ) : (
-                // Ohne Anteil aus dem Export (ältere Daten, unter minVotes): Anzahlen je Muster, keine Summe
+                // Ohne Anteil aus dem Export (ältere Daten, unter minVotes): je Muster die eigene Anzahl, keine Summe
                 <p className="home-lead">
-                  <span className="home-lead-value home-lead-counts num">{m.home.leadCounts(lead.counts)}</span>{' '}
-                  <span className="home-lead-text">{m.home.leadCountsText[heroHub.council](heroHub.counted, formatMonthYear(heroHub.leg.from, m))}</span>
+                  <span className="home-lead-value num">{lead.counts[0]}</span>{' '}
+                  <span className="home-lead-text">{m.home.leadCountsText[heroHub.council](heroHub.counted, formatMonthYear(heroHub.leg.from, m), lead.counts[1])}</span>
                 </p>
               )
             ) : nrReport ? (
@@ -279,11 +280,17 @@ function introWanted(): boolean {
   try {
     const q = new URLSearchParams(location.search)
     if (q.has('theme') || q.has('embed') || window.self !== window.top || navigator.webdriver) return false
-    if (localStorage.getItem(INTRO_KEY)) return false
-    localStorage.setItem(INTRO_KEY, 'seen')
-    return true
+    return !localStorage.getItem(INTRO_KEY)
   } catch {
     return false
+  }
+}
+
+function markIntroSeen() {
+  try {
+    localStorage.setItem(INTRO_KEY, 'seen')
+  } catch {
+    // ohne Speicher erscheint das Intro beim nächsten Besuch wieder von selbst
   }
 }
 

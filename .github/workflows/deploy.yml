@@ -220,7 +220,7 @@ jobs:
           VITE_MATOMO_URL: https://analytics.sario.li/
           VITE_MATOMO_SITE_ID: "4"
           SITE_URL: ${{ vars.SITE_URL }}  # Sitemap, robots.txt, llms.txt (web/seo.ts)
-      # Kernseiten vorrendern (Audit Performance/SEO 7.12.2026): 27 HTML-Dateien mit Inhalt, Titel,
+      # Kernseiten vorrendern (Audit Performance/SEO 7.12.2026): 30 HTML-Dateien mit Inhalt, Titel,
       # Beschreibung und strukturierten Daten für Suchmaschinen, KI-Dienste und Linkvorschauen. Die
       # App zeichnet die Seiten aus den oben geprüften Daten; streng: jeder Fehler bricht ab.
       # Playwright nur in einem eigenen Ordner, nicht in web/ (wie render-check).

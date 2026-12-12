@@ -2,10 +2,12 @@ import { useEffect } from 'react'
 import type { Lang } from '../data/types'
 
 // Kopf einer Seite, die nicht vorgerendert wird (Geschäftsseiten: zu viele für den Upload, der jede
-// Datei einzeln lädt). Setzt Beschreibung, Canonical, hreflang, Open Graph und JSON-LD wie
-// scripts/prerender-head.mjs für die vorgerenderten Seiten, solange die Seite offen ist. Beim Verlassen
-// kommen die vorherigen Angaben zurück (Navigation innerhalb der App). JSON-LD ist ein Datenblock und
-// wird nicht ausgeführt; die CSP für Skripte gilt dafür nicht.
+// Datei einzeln lädt; Session-Seiten ausser der neusten). Setzt Beschreibung, Canonical, hreflang,
+// Open Graph und JSON-LD wie scripts/prerender-head.mjs für die vorgerenderten Seiten, solange die
+// Seite offen ist. Beim Verlassen kommen die vorherigen Angaben zurück (Navigation innerhalb der App).
+// Trägt das Dokument schon den vorgerenderten Kopf dieser Seite (Canonical mit demselben Pfad), bleibt
+// er unverändert: nichts doppelt, nichts widersprüchlich. JSON-LD ist ein Datenblock und wird nicht
+// ausgeführt; die CSP für Skripte gilt dafür nicht.
 
 export interface PageHead {
   lang: Lang
@@ -43,6 +45,8 @@ export function usePageHead(head: PageHead | null) {
     if (!head) return
     const site = `${location.origin}${import.meta.env.BASE_URL}`.replace(/\/+$/, '')
     const url = `${site}/${head.lang}/${head.path}`
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([data-page-head])')
+    if (canonical && new URL(canonical.href, location.href).pathname === new URL(url).pathname) return
     const removed = [...document.head.querySelectorAll<HTMLElement>(OWN)].map((node) => ({ node, next: node.nextSibling }))
     for (const r of removed) r.node.remove()
     const added: HTMLElement[] = [
@@ -57,7 +61,10 @@ export function usePageHead(head: PageHead | null) {
     ]
     const ld = head.jsonLd?.(url, site)
     if (ld?.length) added.push(el('script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')))
-    for (const a of added) document.head.appendChild(a)
+    for (const a of added) {
+      a.setAttribute('data-page-head', '')
+      document.head.appendChild(a)
+    }
     return () => {
       for (const a of added) a.remove()
       // Rückwärts: Der Nachbar eines Elements ist dann schon wieder an seinem Platz

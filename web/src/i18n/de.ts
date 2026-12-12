@@ -75,6 +75,10 @@ const de = {
     final: 'Abgeschlossen',
     until: (day: number, date: string) => `Bis Sitzungstag ${day} (${date})`,
     untilTime: (day: number, date: string, time: string) => `Sitzungstag ${day} (${date}), Abstimmungen bis ${time} Uhr`,
+    // Abruf am letzten Sitzungstag, ohne Abstimmungszeiten (Kopfdatei, Session-Seite): der Tag ist womöglich nicht zu Ende
+    onDay: (day: number, date: string) => `Sitzungstag ${day} (${date})`,
+    // Session-Seite: Datenstand je Rat, nach dem Doppelpunkt klein («bis», Nomen bleiben gross)
+    inCouncil: (council: string, until: string) => `${council}: ${until.replace(/^Bis /, 'bis ')}`,
     asOf: 'Daten abgerufen am',
     updates: (times: string) => `Während der Session geplante Abrufe: ${times} Uhr`,
   },
@@ -910,11 +914,12 @@ const de = {
           ? `der gezählten Abstimmungen im Ständerat seit ${since} folgen dem häufigsten Muster.`
           : `der gezählten Abstimmungen im Ständerat seit ${since} folgen einem dieser ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster.`,
     },
-    leadCounts: (counts: number[]) => counts.join(' und '),
-    // Ohne Anteil: hinter den Anzahlen je Muster (erstes und zweites Muster der Schlagzeile)
+    // Ohne Anteil: hinter der Anzahl des ersten Musters der Schlagzeile, je Muster eine eigene Anzahl, keine Summe
     leadCountsText: {
-      NR: (counted: number, since: string) => `von ${counted} gezählten Abstimmungen im Nationalrat seit ${since} folgen dem ersten und dem zweiten dieser Muster.`,
-      SR: (counted: number, since: string) => `von ${counted} gezählten Abstimmungen im Ständerat seit ${since} folgen dem ersten und dem zweiten dieser Muster.`,
+      NR: (counted: number, since: string, second: number) =>
+        `von ${counted} gezählten Abstimmungen im Nationalrat seit ${since} folgen dem ersten dieser Muster, ${second} dem zweiten.`,
+      SR: (counted: number, since: string, second: number) =>
+        `von ${counted} gezählten Abstimmungen im Ständerat seit ${since} folgen dem ersten dieser Muster, ${second} dem zweiten.`,
     },
     // Ohne Muster im Index (ältere Daten): Kernzahl der neusten Session
     latestCross: (session: string) => `der gezählten Abstimmungen lagerübergreifend, ${session}`,
@@ -1026,6 +1031,7 @@ const de = {
     leadOne: (council: string, total: string) => `Der ${council} hat über ${total} abgestimmt.`,
     loading: 'Die Session wird geladen …',
     missing: 'Für diese Session gibt es noch keine Übersicht beider Räte.',
+    missingTitle: 'Keine Übersicht zu dieser Session',
     // Tafel IASession (11.12.2026): drei Aussagen, Beschlüsse, Themen, Räte. Zahlen nur als Parameter.
     statsTitle: 'Die Session in drei Aussagen',
     finalsLabel: 'Schlussabstimmungen',

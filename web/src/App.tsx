@@ -7,14 +7,14 @@ import { Header } from './layout/Header'
 import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
-import { type CouncilSlug, navigate, parseRoute, preferredLang, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
+import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { sessionTitle } from './lib/sessions'
 import { type Load, useAggregate, useBusiness, useReport, useReportHead, useSessionBoth } from './lib/useReport'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { HomePage } from './pages/HomePage'
 import { PageLinksContext } from './pages/doc/links'
 import { ReportPage } from './pages/ReportPage'
-import { SessionPage } from './pages/SessionPage'
+import { SessionMissing, SessionPage } from './pages/SessionPage'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
@@ -102,7 +102,8 @@ export default function App() {
       return
     }
     if (route.page === 'session') {
-      document.title = [bothData ? sessionTitle(bothData, lang, m) : null, m.brand].filter(Boolean).join(' · ')
+      const missing = both?.state === 'ready' && !bothData
+      document.title = [bothData ? sessionTitle(bothData, lang, m) : missing ? m.sessionPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (route.page === 'business') {
@@ -121,7 +122,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, businessData, business?.state])
+  }, [m, lang, data, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -144,10 +145,30 @@ export default function App() {
   // neusten Session aus den Indexen beider Räte (11.12.2026). «Abstimmungen» führt ohne eigene
   // Session (Methode, Daten, Über uns, Startseite) zur zuletzt angesehenen Session, sonst zur
   // neusten Session des Nationalrats.
-  const navTarget = council && scope ? { council, scope } : (lastSession ?? latest)
+  // Auf einer Legislaturseite gibt es keine Liste: dann die neuste Session dieses Rats.
+  const latestOf = (c: CouncilSlug) => {
+    const s = c === 'nr' ? latestNr : latestSr
+    return s ? splitSessionId(s.id) : null
+  }
+  const toSession = (t: { council: CouncilSlug; scope: string } | null) => (!t ? latest : /^\d{4}$/.test(t.scope) ? t : (latestOf(t.council) ?? latest))
+  const navTarget = toSession(council && scope ? { council, scope } : lastSession)
   const newest = index.state === 'ready' ? index.data.at(-1) : undefined
   const newestScope = newest ? splitSessionId(newest.id).scope : null
-  const reportHref = newestScope ? sessionPagePath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
+  // Ziel von «Bilanz», a.home-cta und «Los geht’s»: die Session-Seite nur, wenn ihre Datei
+  // session-<id>.json da ist (dieselbe Anfrage wie die Seite, danach im Speicher); sonst die
+  // Ratsseite der neusten Session, Nationalrat vor Ständerat. Beide Ziele zeigen .kpis mit Ziffern.
+  const newestBoth = useSessionBoth(newestScope)
+  const newestCouncil: CouncilSlug | null =
+    newestScope && index.state === 'ready'
+      ? index.data.some((s) => s.id === sessionId('nr', newestScope))
+        ? 'nr'
+        : index.data.some((s) => s.id === sessionId('sr', newestScope))
+          ? 'sr'
+          : null
+      : null
+  const newestFallback = newestScope && newestCouncil ? reportPath(lang, newestCouncil, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
+  const newestMissing = newestBoth?.state === 'error' || (newestBoth?.state === 'ready' && !newestBoth.data)
+  const reportHref = !newestScope ? `${import.meta.env.BASE_URL}${lang}/` : newestMissing ? newestFallback : sessionPagePath(lang, newestScope)
   const votesHref = navTarget ? sectionPath(lang, 'votes', navTarget.council, navTarget.scope) : `${import.meta.env.BASE_URL}${lang}/`
   const sessions = index.state === 'ready' ? index.data : null
   const links = {
@@ -195,7 +216,11 @@ export default function App() {
       ) : both.data ? (
         <SessionPage key={both.data.id} session={both.data} />
       ) : (
-        <p className="state wrap">{m.sessionPage.missing}</p>
+        <SessionMissing
+          key={route.sessionId}
+          sessionId={route.sessionId}
+          councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id === sessionId(c, route.sessionId)))}
+        />
       )
   else if (route.page === 'business')
     body =

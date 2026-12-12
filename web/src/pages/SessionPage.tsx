@@ -2,12 +2,15 @@ import { useState } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDateTime, formatDay, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { untilText } from '../lib/dataStatus'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
-import { businessPath, reportPath } from '../lib/route'
+import { usePageHead } from '../lib/pageHead'
+import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
 import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, topTopics } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
+import { useReportHead } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { TopicIcon } from '../viz/Topics'
@@ -46,6 +49,26 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   const lead = nr && sr ? m.sessionPage.lead(total, nr.businesses, sr.businesses, session.businesses.both) : m.sessionPage.leadOne(m.council[COUNCIL[councils[0]]], total)
   const [leadA, ...leadB] = lead.split(total)
   const nuggetReport = councils.length ? { id: session.reports[councils[0]] ?? '', council: COUNCIL[councils[0]] } : null
+  const provisional = session.status === 'provisional'
+  const badge = provisional ? m.status.provisional : m.status.final
+
+  // «Bis Sitzungstag …» je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite
+  const nrHead = useReportHead(session.reports.nr ?? null)
+  const srHead = useReportHead(session.reports.sr ?? null)
+  const until = councils.flatMap((c) => {
+    const head = c === 'nr' ? nrHead : srHead
+    const t = head?.state === 'ready' ? untilText(head.data, m) : null
+    return t ? [m.status.inCouncil(m.council[COUNCIL[c]], t)] : []
+  })
+
+  // Kopf zur Laufzeit (nur die neuste Session ist vorgerendert; deren Kopf bleibt, lib/pageHead.ts).
+  // Beschreibung wie beim Vorrendern: der Satz unter dem Titel, vorläufig mit Status und Abrufzeit.
+  usePageHead({
+    lang,
+    path: `${session.sessionId}/`,
+    title: [title, m.brand].join(' · '),
+    description: provisional && fetched ? `${lead} (${badge}, ${m.status.asOf} ${formatDateTime(fetched, m)})` : lead,
+  })
 
   return (
     <main className="page bilanz session-page wrap" id="main">
@@ -70,10 +93,20 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           </p>
         </div>
         <p className="data-status">
-          <span className="badge status">{session.status === 'provisional' ? m.status.provisional : m.status.final}</span>
-          {fetched && (
+          <span className="badge status">{badge}</span>
+          {(until.length > 0 || fetched) && (
             <span>
-              {m.status.asOf} <time dateTime={fetched}>{formatDateTime(fetched, m)}</time>
+              {until.map((t) => (
+                <span key={t}>
+                  {t}
+                  <span aria-hidden="true"> · </span>
+                </span>
+              ))}
+              {fetched && (
+                <>
+                  {m.status.asOf} <time dateTime={fetched}>{formatDateTime(fetched, m)}</time>
+                </>
+              )}
             </span>
           )}
         </p>
@@ -137,6 +170,33 @@ export function SessionPage({ session }: { session: SessionBoth }) {
             )
           })}
         </div>
+      </section>
+    </main>
+  )
+}
+
+// Session ohne Übersicht beider Räte (/de/9999/ oder ohne session-<id>.json): eigene Seite mit Titel,
+// Pfad und noindex statt eines leeren Satzes; Wege zu den Räten, die der Index für diese Session nennt.
+export function SessionMissing({ sessionId, councils }: { sessionId: string; councils: CouncilSlug[] }) {
+  const { lang, m } = useI18n()
+  const title = m.sessionPage.missingTitle
+  usePageHead({ lang, path: `${sessionId}/`, title: [title, m.brand].join(' · '), description: m.sessionPage.missing, noindex: true })
+  return (
+    <main className="page bilanz session-page wrap" id="main">
+      <section className="b-head bk-head" aria-labelledby="s-h">
+        <Breadcrumbs items={[{ label: title }]} />
+        <h1 id="s-h" className="bk-h1">
+          {title}
+        </h1>
+        <p className="biz-missing">{m.sessionPage.missing}</p>
+        {councils.map((c) => (
+          <p key={c} className="biz-missing">
+            <Link href={reportPath(lang, c, sessionId)}>{m.sessionPage.toCouncilCta[c === 'nr' ? 'NR' : 'SR']} →</Link>
+          </p>
+        ))}
+        <p className="biz-missing">
+          <Link href={`${import.meta.env.BASE_URL}${lang}/`}>{m.businessPage.toHome} →</Link>
+        </p>
       </section>
     </main>
   )
