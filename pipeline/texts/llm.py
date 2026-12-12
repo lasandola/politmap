@@ -266,6 +266,16 @@ class ChatClient:
                 time.sleep(wait)
                 wait *= 2
                 continue
+            except (httpx.RemoteProtocolError, httpx.ReadError, httpx.WriteError) as e:
+                # Verbindung während der Anfrage getrennt (Messlauf 12.12.2026: Abbruch nach
+                # 14 Geschäften): wie ein Zeitlimit, ein späterer Versuch kann gelingen.
+                if last:
+                    raise EndpointError(
+                        f"{self.endpoint.name}: Verbindung getrennt ({type(e).__name__})"
+                    ) from e
+                time.sleep(wait)
+                wait *= 2
+                continue
             if res.status_code in _FATAL_STATUS:
                 self._log_response(res)
                 raise EndpointError(

@@ -7,7 +7,12 @@ import pytest
 
 from pipeline.texts import glossary as gloss
 from pipeline.texts import run as runner
-from pipeline.texts.checks import glossary_findings, rule_findings
+from pipeline.texts.checks import (
+    apply_rule_checks,
+    german_word_findings,
+    glossary_findings,
+    rule_findings,
+)
 from pipeline.texts.generate import (
     _translation_validator,
     check_messages,
@@ -277,6 +282,43 @@ def test_glossary_term_finding(tmp_path):
     # Ohne Begriffsliste in der Datei (ältere Dateien): kein Befund
     record["generated"].pop("glossary")
     assert glossary_findings(record, SETTINGS) == []
+
+
+def test_german_word_finding(tmp_path):
+    texts = json.loads(json.dumps(TEXTS))
+    texts["de"]["summary"][0]["text"] = "Laut Bundesrat soll der Bund das Testgesetz prüfen."
+    texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, le Bund doit prüfen la loi."
+    texts["it"]["summary"][0]["text"] = "Secondo il Consiglio federale, la Confederazione esamina."
+    src, record = _record(tmp_path, texts)
+    found = [
+        (x["lang"], x["text"], x["sentence"], x["detail"], x["level"])
+        for x in german_word_findings(record, SETTINGS, src)
+    ]
+    assert found == [
+        ("fr", "summary", 1, "Deutsches Wort in der Übersetzung: Bund, prüfen", "fail")
+    ]
+    # Ein Name, der in den Rohdaten dieser Sprache steht, ist kein deutsches Wort
+    src.fields["fr"]["initialSituation"] = src.fields["fr"].get("initialSituation", "") + " Bund"
+    found = german_word_findings(record, SETTINGS, src)
+    assert [x["detail"] for x in found] == ["Deutsches Wort in der Übersetzung: prüfen"]
+    # Ohne Rohdaten bleibt der Befund aus dem letzten Lauf stehen (wie quote_not_found)
+    apply_rule_checks(record, SETTINGS, src)
+    assert record["checks"]["status"] == "fail"
+    apply_rule_checks(record, SETTINGS, None)
+    assert [x["check"] for x in record["checks"]["rules"] if x["level"] == "fail"] == [
+        "german_word"
+    ]
+    # Teile von Wörtern mit Apostroph oder Bindestrich in den Rohdaten sind bekannt
+    texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, la Ukraine reçoit du Covid."
+    texts["de"]["summary"][0]["text"] = "Laut Bundesrat erhält die Ukraine Covid."
+    src, record = _record(tmp_path / "a", texts)
+    src.fields["fr"]["initialSituation"] = "Aide à l'Ukraine pendant la COVID-19."
+    assert german_word_findings(record, SETTINGS, src) == []
+    # Klein geschrieben mitten im Satz und ohne Umlaut: gewöhnliches Wort, kein Befund
+    texts["de"]["summary"][0]["text"] = "Laut Bundesrat soll das Budget sinken."
+    texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, le budget doit baisser."
+    src, record = _record(tmp_path / "b", texts)
+    assert german_word_findings(record, SETTINGS, src) == []
 
 
 def test_check_and_confirm_prompts_have_all_languages(tmp_path):

@@ -38,7 +38,10 @@
 #        28 % der beurteilten). de mit den Zitaten des Satzes statt der ganzen Quelle. Keine zweite Meinung mehr,
 #        jeder Befund geht an die Korrektur. Die Aufträge der Messung werden check.md und
 #        check_translation.md (Ordner messung/ entfällt). Prompts 8.
-version: "0.12.0"
+# 0.13.0 fr und it: Befund mit Art der Abweichung (kind), nur Sachfehler sperren
+#        (ai_check.blocking_kinds), Wortwahl und Auslassungen als Hinweis ai_note (Messlauf 3
+#        vom 12.12.2026). Neue Regel german_word. Prompts 9.
+version: "0.13.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -50,7 +53,9 @@ version: "0.12.0"
 # 7: Prüfung pro Sprache (check, neu check_translation), evidence in der zweiten Meinung
 #    (confirm), Auftrag pro Regel und keine unveränderten Sätze (correct).
 # 8: KI-Prüfung als enge Frage, Widerspruch oder neue Tatsache (check, check_translation).
-prompt_version: "8"
+# 9: Art der Abweichung (kind) in fr und it, amtlich «développement»/«motivazione»
+#    (check_translation).
+prompt_version: "9"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -141,6 +146,8 @@ checks:
     loaded_term: fail             # Kampfbegriff
     person_name: fail             # Nachname eines Ratsmitglieds aus den Rohdaten
     ai_finding: fail              # Befund der KI-Prüfung
+    ai_note: warn                 # Hinweis der KI-Prüfung (fr, it: Art sperrt nicht, 0.13.0)
+    german_word: fail             # fr, it: unübersetztes deutsches Wort (0.13.0)
     # MVP: ohne KI-Prüfung durch eine zweite Modellfamilie (6.12.2026, Karte).
     # Regelprüfungen und menschliches Review bleiben. Wechselt auf fail, sobald der Bestand
     # (26 Texte aus dem Chat) über Infomaniak neu geschrieben ist (eigener Schritt).
@@ -200,6 +207,10 @@ correction:
 # 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
 ai_check:
   follow_up_rounds: 1
+  # fr und it: Diese Arten einer Abweichung vom deutschen Satz sperren (0.13.0). Auslassungen
+  # (omission) und Wortwahl (wording) sind Hinweise für das Review (checks.ai.notes, warn).
+  # Messlauf 3 vom 12.12.2026: 18 von 28 Befunden in fr und it waren Wortwahl.
+  blocking_kinds: [number, date, actor, proposal, negation, direction, addition, subject]
   confirm: false
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
@@ -216,6 +227,16 @@ markers:
          etc., resp., chap.]
     it: [mio., mia., fr., art., cpv., n., lett., p., ad es., p. es., cfr., ca., ecc.,
          risp., cap.]
+
+# Unübersetzte deutsche Wörter in fr und it (german_word, 0.13.0, pipeline/texts/checks.py).
+# endings: Wörter, die so auch im Französischen oder Italienischen stehen können
+# («Information», «Region»); ignore: geprüfte Ausnahmen pro Sprache.
+german_word:
+  min_chars: 3
+  endings: [ion, al, el, at, ent, ant, us, um, or, o, a, i]
+  ignore:
+    fr: []
+    it: []
 
 # Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
 # (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.

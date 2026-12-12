@@ -22,6 +22,23 @@ class SetupError(RuntimeError):
     Umgebung, darf in die Zusammenfassung."""
 
 
+# Art einer Abweichung in fr und it (seit 0.13.0, Messlauf 3 vom 12.12.2026: Kimi meldete in
+# fr und it vor allem Wortwahl). Welche Arten sperren, steht in ai_check.blocking_kinds; die
+# übrigen sind Hinweise (checks.ai.notes, warn). "none" nur bei verdict "ok".
+TRANSLATION_KINDS = (
+    "number",
+    "date",
+    "actor",
+    "proposal",
+    "negation",
+    "direction",
+    "addition",
+    "subject",
+    "omission",
+    "wording",
+)
+
+
 @dataclass(frozen=True)
 class Endpoint:
     name: str
@@ -282,6 +299,18 @@ class TextSettings:
                 f"Prüfsatz «{name}» fehlt in config/texts.yaml. Bekannt: {sorted(sets)}"
             )
         return [dict(x) for x in sets[name]["businesses"]]
+
+    @property
+    def check_blocking_kinds(self) -> frozenset[str]:
+        """Arten von Befunden in fr und it, die sperren (ai_check.blocking_kinds). Ohne
+        Eintrag sperren alle Arten, wie vor 0.13.0."""
+        raw = (self.raw.get("ai_check") or {}).get("blocking_kinds")
+        if raw is None:
+            return frozenset(TRANSLATION_KINDS)
+        unknown = sorted(set(raw) - set(TRANSLATION_KINDS))
+        if unknown:
+            raise SystemExit(f"ai_check.blocking_kinds: unbekannte Art {', '.join(unknown)}")
+        return frozenset(raw)
 
     @property
     def check_follow_up_rounds(self) -> int:
