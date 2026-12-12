@@ -1,11 +1,10 @@
-import { type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { GroupCode } from '../data/types'
 import { formatDay, listJoin, listParts, useI18n } from '../i18n'
 import type { Messages } from '../i18n'
 import { Link } from '../layout/Link'
 import { groupColor } from '../lib/groups'
-import { navigate } from '../lib/route'
 import { EXPLODE_PAD, type HallGeom, type IntroCouncil, type IntroData, type IntroSlide, type TripForm, UNIT, hallGeoms, tripLayout } from '../lib/intro'
 import { useSwipe } from '../lib/useSwipe'
 import { PatternGlyph } from './PatternGlyph'
@@ -26,7 +25,6 @@ import { PatternGlyph } from './PatternGlyph'
 
 interface Props {
   data: IntroData
-  goHref: string // Session-Seite der neusten Session (wie «Bilanz» und a.home-cta)
   calcLinks: { council: 'NR' | 'SR'; href: string }[] // Mehrheitsrechner in der Werkstatt je Rat
   onClose: () => void
 }
@@ -74,7 +72,7 @@ function namesOf(c: IntroCouncil, codes: GroupCode[]): string[] {
   return c.hall.groups.filter((g) => codes.includes(g.code)).map((g) => g.abbr)
 }
 
-export function IntroStory({ data, goHref, calcLinks, onClose }: Props) {
+export function IntroStory({ data, calcLinks, onClose }: Props) {
   const { lang, m } = useI18n()
   const slides = data.slides
   const n = slides.length
@@ -83,7 +81,7 @@ export function IntroStory({ data, goHref, calcLinks, onClose }: Props) {
   const [reduced] = useState(reducedMotion)
   const box = useRef<HTMLDivElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
-  const goRef = useRef<HTMLAnchorElement>(null)
+  const goRef = useRef<HTMLButtonElement>(null)
   const changed = useRef(false)
   const slide = slides[idx]
   const last = idx === n - 1
@@ -215,7 +213,7 @@ export function IntroStory({ data, goHref, calcLinks, onClose }: Props) {
             {slides.includes('trip') && <TripLayer on={slide === 'trip'} />}
             {slides.includes('mix') && <MixLayer councils={data.councils} on={slide === 'mix'} />}
             {slides.includes('rows') && <RowsLayer councils={data.councils} on={slide === 'rows'} />}
-            <GoLayer councils={data.councils} on={slide === 'go'} goHref={goHref} goRef={goRef} calcLinks={calcLinks} onClose={onClose} onAgain={() => go(0)} />
+            <GoLayer councils={data.councils} on={slide === 'go'} goRef={goRef} calcLinks={calcLinks} onClose={onClose} onAgain={() => go(0)} />
           </div>
         </div>
         <p className="it-note">{notes(slide)}</p>
@@ -454,7 +452,8 @@ function MixLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
   )
 }
 
-// Tafel 6: dieselben Mehrheiten als Musterzeichen mit Kürzeln und Anzahl, Rat als Titel
+// Tafel 6: dieselben Mehrheiten als Musterzeichen mit Anzahl, Rat als Titel; Kürzel nur über der
+// ersten Zeile je Rat (luftiger, 12.12.2026)
 function RowsLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
   const { m } = useI18n()
   const L = councils[0].leg!.number
@@ -499,25 +498,18 @@ function RowsLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) 
 interface GoProps {
   councils: IntroCouncil[]
   on: boolean
-  goHref: string
-  goRef: React.RefObject<HTMLAnchorElement | null>
+  goRef: React.RefObject<HTMLButtonElement | null>
   calcLinks: Props['calcLinks']
   onClose: () => void
   onAgain: () => void
 }
 
-// Tafel 7: die Halbrunde aus Tafel 1, klein und schwarz (Wiederholung, darum aria-hidden), ein Knopf
-// zur Session beider Räte der neusten Session, «Nochmals ansehen» und dezent der Mehrheitsrechner
-function GoLayer({ councils, on, goHref, goRef, calcLinks, onClose, onAgain }: GoProps) {
+// Tafel 7: die Halbrunde aus Tafel 1, klein und schwarz (Wiederholung, darum aria-hidden), ein Knopf,
+// der das Intro schliesst und auf der Startseite lässt (12.12.2026), «Nochmals ansehen» und dezent
+// der Mehrheitsrechner
+function GoLayer({ councils, on, goRef, calcLinks, onClose, onAgain }: GoProps) {
   const { m } = useI18n()
   const geoms = useMemo(() => hallGeoms(councils.map((c) => c.hall)), [councils])
-  // Wie ein interner Link (layout/Link.tsx): Intro schliessen, dann ohne Neuladen zur Session
-  const follow = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    onClose()
-    navigate(href)
-  }
   return (
     <Layer on={on} className="it-go">
       <div className="g-halls" aria-hidden="true">
@@ -528,11 +520,11 @@ function GoLayer({ councils, on, goHref, goRef, calcLinks, onClose, onAgain }: G
           </span>
         ))}
       </div>
-      <a ref={goRef} className="it-gobtn" href={goHref} onClick={(e) => follow(e, goHref)} aria-describedby="intro-to">
+      <button ref={goRef} type="button" className="it-gobtn" onClick={onClose} aria-describedby="intro-to">
         {m.intro.go} <span aria-hidden="true">→</span>
-      </a>
+      </button>
       <p className="g-to" id="intro-to">
-        {m.intro.toSession}
+        {m.intro.toHome}
       </p>
       <button type="button" className="it-again" onClick={onAgain}>
         {m.intro.again}

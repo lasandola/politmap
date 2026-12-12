@@ -10,7 +10,7 @@ import { hallSeats } from './hall.ts'
 //   4 blocks    Keine festen Mehrheiten. Jede Fraktion rückt als Block nach aussen.
 //   5 mix       Mehrheiten von Geschäft zu Geschäft. Die drei häufigsten Mehrheiten je Rat.
 //   6 rows      Politmap zeigt, wer mit wem stimmte. Dieselben als Musterzeichen mit Anzahl.
-//   7 go        Jetzt selbst ansehen. Knopf zur Session beider Räte.
+//   7 go        Jetzt selbst ansehen. Knopf «Los geht’s» schliesst das Intro, die Startseite bleibt.
 //
 // Keine neue Rechnung, alle Zahlen aus den Exporten (Datenintegrität A43): Sitze, Mehrheitsmarke und
 // Fraktionen aus dem Kopf der neusten Session je Rat (councilSeats, groups[] in Darstellungsfolge),

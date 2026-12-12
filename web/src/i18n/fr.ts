@@ -758,7 +758,7 @@ const fr: Messages = {
     open: 'En bref : qui décide ?',
     skip: 'Passer l’intro',
     go: 'C’est parti',
-    toSession: 'Vers la dernière session, les deux conseils',
+    toHome: 'Vers la page d’accueil',
     again: 'Revoir',
     back: 'Retour',
     next: 'Suivant',

@@ -2234,34 +2234,40 @@ main.page.legislature { gap: 64px; }
 @keyframes it-up { from { opacity: 0; transform: translateY(10px); } }
 
 /* Musterzeichen, Tafel 6: ein Raster, Zeichen links bündig, Zahlen auf einer Achse, Rat als Serif-Titel */
-.r-wrap { display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 8px; align-items: center; justify-content: center; }
+/* Luftig: Kürzel nur einmal je Rat über der ersten Zeile, Zahl auf der Höhe des Strichs. Masse über
+   Variablen auf .it-rows, damit der Versatz der ersten Zahl (Kürzelzeile) immer stimmt. */
+.it-rows { --pg-w: 22px; --pg-h: 15px; --pg-rg: 3px; --pg-cg: 4px; --lab-fs: 10px; --lab-lh: 12px; --lab-mb: 2px; }
+.r-wrap { display: grid; grid-template-columns: auto auto; column-gap: 18px; row-gap: 12px; align-items: center; justify-content: center; }
 .r-block, .r-row { display: contents; }
-.r-head { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; margin: 0 0 2px; text-align: left; }
-.r-block + .r-block .r-head { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--intro-seg); }
+.r-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; text-align: left; }
+.r-block + .r-block .r-head { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--intro-seg); }
 .r-council { font: 500 22px/1.05 var(--serif); letter-spacing: -0.015em; }
 .r-sub { font: 400 12px/1.3 var(--sans); color: var(--hero-text); }
 .r-row .pglyph, .r-cnt { justify-self: start; }
 .r-cnt { margin: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.r-num { font: 500 22px/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.r-num { font: 500 28px/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 .r-unit { font: 400 12px var(--sans); color: var(--hero-text); }
-.r-key { margin: 8px 0 0; font: 400 11.5px/1.3 var(--sans); color: var(--hero-text); text-align: center; }
-.pg-intro { gap: 2px; }
-.pg-intro .pg-cell { width: 18px; height: 13px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--intro-seg); }
+/* Kürzel stehen in jeder Zeile (gleiche Spaltenbreiten), sichtbar nur in der ersten */
+.r-row:not(.s0) .pg-label { grid-row: auto; height: 0; margin: 0 0 calc(-1 * var(--pg-rg)); overflow: hidden; visibility: hidden; }
+.r-row.s0 .r-cnt { padding-top: calc(var(--lab-lh) + var(--lab-mb) + var(--pg-rg)); }
+.r-key { margin: 14px 0 0; font: 400 11.5px/1.3 var(--sans); color: var(--hero-text); text-align: center; }
+.pg-intro { gap: var(--pg-rg) var(--pg-cg); }
+.pg-intro .pg-cell { width: var(--pg-w); height: var(--pg-h); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--intro-seg); }
 .pg-intro .pg-cell.on { box-shadow: none; }
 .pg-intro .pg-line { background: var(--intro-seg); }
-.pg-intro .pg-label { font: 500 9.5px/1.15 var(--sans); color: var(--hero-text); }
+.pg-intro .pg-label { grid-row: 1; margin-bottom: var(--lab-mb); font: 500 var(--lab-fs)/var(--lab-lh) var(--sans); color: var(--hero-text); }
 .it-rows.on .pg-cell.on { animation: it-pop 350ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
 .it-rows.on .s1 .pg-cell.on { animation-delay: 250ms; }
 .it-rows.on .s2 .pg-cell.on { animation-delay: 500ms; }
 .it-rows.on .r-cnt { animation: it-fade 400ms ease 700ms both; }
 
-/* Tafel 7: die Halbrunde aus Tafel 1, klein; Knopf «Los geht’s» zur Session beider Räte */
+/* Tafel 7: die Halbrunde aus Tafel 1, klein; Knopf «Los geht’s» schliesst das Intro (Startseite) */
 .it-go { --R: max(36px, min(70px, calc((100cqw - 24px) / 2 / 2.17))); }
 .it-go .seat { fill: var(--ink); }
 .g-halls { display: flex; justify-content: center; align-items: flex-end; gap: 24px; }
 .g-hall { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .g-name { font: 600 12.5px/1.2 var(--sans); white-space: nowrap; }
-.it-gobtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; min-height: 56px; min-width: 240px; padding: 0 32px; border-radius: 999px; background: var(--ink); color: var(--hero-bg); font: 600 18px var(--sans); text-decoration: none; white-space: nowrap; }
+.it-gobtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; min-height: 56px; min-width: 240px; padding: 0 32px; border-radius: 999px; background: var(--ink); color: var(--hero-bg); font: 600 18px var(--sans); border: 0; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .it-gobtn:hover { background: color-mix(in srgb, var(--ink) 85%, var(--hero-bg)); color: var(--hero-bg); }
 .g-to { margin: 8px 0 0; font: 400 13px/1.3 var(--sans); color: var(--hero-text); text-align: center; }
 .it-again { margin-top: 10px; min-height: 44px; padding: 0 4px; border: 0; background: none; font: 500 15px var(--sans); color: var(--hero-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -2284,13 +2290,9 @@ main.page.legislature { gap: 64px; }
   .h-num { font-size: 48px; }
   .k-rows { font-size: 10.5px; row-gap: 1px; }
   .m-cap { font-size: 10.5px; }
-  .pg-intro { gap: 1px 4px; }
-  .pg-intro .pg-cell { width: 13px; height: 8px; border-radius: 2px; }
-  .pg-intro .pg-label { font-size: 9px; }
-  .r-num { font-size: 19px; }
-  .r-wrap { row-gap: 3px; column-gap: 10px; }
-  .r-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
-  .r-block + .r-block .r-head { margin-top: 5px; padding-top: 6px; }
+  .it-rows { --pg-w: 18px; --pg-h: 13px; --pg-cg: 3px; --lab-fs: 9.5px; --lab-lh: 11px; }
+  .r-num { font-size: 24px; }
+  .r-wrap { column-gap: 12px; row-gap: 12px; }
   .it-gobtn { min-height: 52px; min-width: 220px; margin-top: 20px; }
   .it-go { --R: max(30px, min(50px, calc((100cqw - 24px) / 2 / 2.17))); }
 }
@@ -2299,15 +2301,12 @@ main.page.legislature { gap: 64px; }
 @container intro-main (max-height: 560px) {
   .k-rows { row-gap: 1px; }
   .h-wrap, .m-wrap { gap: 12px; }
-  .pg-intro { gap: 1px 4px; }
-  .pg-intro .pg-cell { width: 13px; height: 8px; border-radius: 2px; }
-  .pg-intro .pg-label { font-size: 9px; line-height: 1.1; }
-  .r-num { font-size: 19px; }
-  .r-wrap { row-gap: 3px; column-gap: 10px; }
-  .r-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .it-rows { --pg-w: 18px; --pg-h: 9px; --pg-rg: 2px; --pg-cg: 3px; --lab-fs: 9.5px; --lab-lh: 11px; }
+  .r-num { font-size: 22px; }
+  .r-wrap { row-gap: 4px; }
   .r-council { font-size: 20px; }
-  .r-block + .r-block .r-head { margin-top: 4px; padding-top: 6px; }
-  .r-key { margin-top: 6px; }
+  .r-block + .r-block .r-head { margin-top: 2px; padding-top: 6px; }
+  .r-key { margin-top: 8px; }
   .it-mix { --R: 36px; }
   .m-block { gap: 4px; }
   .m-key { margin-top: 4px; }
@@ -2323,8 +2322,12 @@ main.page.legislature { gap: 64px; }
   .it-mix { --R: 34px; }
   .m-cap { font-size: 10px; }
   .m-key { margin-top: 4px; font-size: 10.5px; }
-  .r-wrap { row-gap: 2px; }
-  .r-key { margin-top: 3px; font-size: 10.5px; }
+  .it-rows { --pg-w: 16px; --pg-h: 8px; --pg-rg: 1px; }
+  .r-num { font-size: 20px; }
+  .r-wrap { row-gap: 4px; }
+  .r-council { font-size: 19px; }
+  .r-block + .r-block .r-head { margin-top: 2px; padding-top: 6px; }
+  .r-key { margin-top: 6px; font-size: 10.5px; }
   .it-go { --R: 40px; }
   .it-gobtn { margin-top: 12px; }
   .it-again { margin-top: 0; }
@@ -2365,17 +2368,16 @@ main.page.legislature { gap: 64px; }
   .m-cap { max-width: 220px; font-size: 14px; }
   .m-key { margin-top: 14px; font-size: 13px; }
   .r-wrap { display: flex; justify-content: center; gap: 64px; width: 100%; }
-  .r-block { display: grid; grid-template-columns: auto auto; column-gap: 22px; row-gap: 14px; align-items: center; align-content: start; }
-  .r-head { margin-bottom: 6px; }
+  .it-rows { --pg-w: 30px; --pg-h: 21px; --pg-cg: 4px; --lab-fs: 12px; --lab-lh: 14px; --lab-mb: 4px; }
+  .r-block { display: grid; grid-template-columns: auto auto; column-gap: 24px; row-gap: 24px; align-items: center; align-content: start; }
+  .r-head { flex-direction: column; gap: 2px; margin-bottom: 4px; }
   .r-block + .r-block .r-head { margin-top: 0; padding-top: 0; border-top: 0; }
   .r-council { font-size: 30px; }
   .r-sub { font-size: 14px; }
-  .r-num { font-size: 40px; }
+  .r-num { font-size: 44px; }
   .r-unit { font-size: 15px; }
-  .r-key { margin-top: 14px; font-size: 13px; }
-  .pg-intro { gap: 3px; }
-  .pg-intro .pg-cell { width: 28px; height: 20px; border-radius: 4px; }
-  .pg-intro .pg-label { font-size: 11px; }
+  .r-key { margin-top: 26px; font-size: 13px; }
+  .pg-intro .pg-cell { border-radius: 4px; }
   .it-go { --R: max(60px, min(120px, calc((100cqw - 48px) / 2 / 2.17), calc((100cqh - 470px) / 1.1))); }
   .g-halls { gap: 48px; }
   .g-name { font-size: 14px; }
@@ -2425,24 +2427,24 @@ main.page.legislature { gap: 64px; }
   .r-head { flex-direction: column; gap: 2px; }
   .r-block + .r-block .r-head { margin-top: 0; padding-top: 0; border-top: 0; }
   .r-num { font-size: 18px; }
-  .pg-intro { gap: 2px; }
-  .pg-intro .pg-label { font-size: 9.5px; }
-  .pg-intro .pg-cell { width: 17px; height: 12px; }
+  .it-rows { --pg-w: 17px; --pg-h: 12px; --pg-rg: 2px; --pg-cg: 2px; --lab-fs: 9.5px; --lab-lh: 11px; }
+  .r-key { margin-top: 8px; }
   .it-go { --R: max(36px, min(66px, calc((100cqw - 24px) / 2 / 2.17))); }
   .it-gobtn { margin-top: 16px; }
   .it-again { margin-top: 4px; }
 }
 
-/* Musterzeichen auf schmaler Bühne (quer am kleinen Handy): beide Räte in einem Raster untereinander */
-@container intro-stage (max-width: 460px) {
-  .r-wrap { display: grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 3px; align-items: center; justify-content: center; width: auto; }
-  .r-block { display: contents; }
-  .r-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
-  .r-block + .r-block .r-head { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--intro-seg); }
-  .pg-intro { gap: 1px 4px; }
-  .pg-intro .pg-cell { width: 13px; height: 8px; border-radius: 2px; }
-  .pg-intro .pg-label { font-size: 9px; line-height: 1.1; }
-  .r-key { margin-top: 4px; }
+/* Musterzeichen auf schmaler Bühne quer am kleinen Handy: beide Räte in einem Raster untereinander.
+   Hochkant gilt die Grundform (luftig, Kürzel einmal je Rat). */
+@media (orientation: landscape) and (max-height: 500px) {
+  @container intro-stage (max-width: 460px) {
+    .it-rows { --pg-w: 13px; --pg-h: 8px; --pg-rg: 1px; --lab-fs: 9px; --lab-lh: 10px; --lab-mb: 1px; }
+    .r-wrap { display: grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 3px; align-items: center; justify-content: center; width: auto; }
+    .r-block { display: contents; }
+    .r-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+    .r-block + .r-block .r-head { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--intro-seg); }
+    .r-key { margin-top: 4px; }
+  }
 }
 /* Desktop-Form auf schmaler Bühne (Tablet hochkant): Räte näher zusammen */
 @media (min-width: 760px) {

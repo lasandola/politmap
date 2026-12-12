@@ -808,7 +808,7 @@ const de = {
     open: 'Kurz erklärt: Wer entscheidet?',
     skip: 'Intro überspringen',
     go: 'Los geht’s',
-    toSession: 'Zur neusten Session, beide Räte',
+    toHome: 'Zur Startseite',
     again: 'Nochmals ansehen',
     back: 'Zurück',
     next: 'Weiter',

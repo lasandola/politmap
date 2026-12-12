@@ -196,7 +196,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           )}
         </div>
       </section>
-      {introOpen && intro && <IntroStory data={intro} goHref={reportHref} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
+      {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !loading && (
         <div className="wrap home-body">
