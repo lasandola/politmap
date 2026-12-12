@@ -286,6 +286,16 @@ def test_unknown_rule_blocks():
     assert f.codes("error") == {"majority_side_rule"}
 
 
+def test_missing_rule_key_blocks():
+    """Abschnitt majority_side ohne tie: nicht nachrechenbar, Fehler (die Pipeline bricht ab)."""
+    rules = load_rules()
+    raw = copy.deepcopy(rules.raw)
+    del raw["majority_side"]["tie"]
+    f = Findings()
+    check_majority_side(_report(), type(rules)(raw, "test"), f, TOL)
+    assert f.codes("error") == {"majority_side_rule"}
+
+
 # --- Legislatur gleich Summe der Sessionen ----------------------------------------------------
 
 

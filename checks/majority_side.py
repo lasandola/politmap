@@ -52,6 +52,8 @@ def rule_problem(rules: Rules | None) -> str | None:
     """Text, wenn majority_side in den Regeln anders steht, als die Methode es beschreibt."""
     spec = (rules.raw.get("majority_side") if rules is not None else None) or {}
     for key, value in KNOWN_RULE.items():
+        if spec and key not in spec:
+            return f"majority_side.{key} fehlt, nachrechenbar ist nur {value!r}"
         if key in spec and spec[key] != value:
             return f"majority_side.{key} = {spec[key]!r}, nachrechenbar ist nur {value!r}"
     return None
