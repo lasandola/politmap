@@ -254,10 +254,15 @@ def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, st
     return system, user
 
 
+NAME_IN_FACT = "Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen"
+
+
 def verify_facts(
-    facts: list[dict], src: BusinessSource, settings: TextSettings
+    facts: list[dict], src: BusinessSource, settings: TextSettings, names=None
 ) -> tuple[list[dict], list[dict]]:
-    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld."""
+    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld
+    und nennt (mit names) kein Ratsmitglied: Die Website zeigt das Zitat beim Satz, und Namen
+    einzelner Ratsmitglieder erscheinen nicht im Export (12.12.2026, 25.3246)."""
     cfg = settings.raw["facts"]
     ok, rejected = [], []
     seen: set[str] = set()
@@ -277,6 +282,8 @@ def verify_facts(
             reason = f"Zitat hat {len(quote)} Zeichen"
         elif x["id"] in seen:
             reason = "ID doppelt"
+        elif names is not None and (names.search(quote) or names.search(x["statement"])):
+            reason = NAME_IN_FACT
         item = {
             "id": x["id"],
             "field": x["field"],
@@ -284,7 +291,10 @@ def verify_facts(
             "statement": x["statement"].strip(),
             "quote": quote,
         }
-        if reason:
+        if reason == NAME_IN_FACT:
+            # Ohne Zitat und Aussage gespeichert: Die Datei ist öffentlich
+            rejected.append({**item, "statement": "", "quote": "", "reason": reason})
+        elif reason:
             rejected.append({**item, "reason": reason})
         else:
             seen.add(x["id"])
@@ -411,7 +421,7 @@ def generate_record(
         system, user = facts_messages(src, settings)
         data, u = client.complete_json(writer, system, user, FACTS_SCHEMA, "facts", _validate_facts)
         usage.add(u)
-        facts, rejected = verify_facts(data["facts"], src, settings)
+        facts, rejected = verify_facts(data["facts"], src, settings, names)
         problems = _facts_problems(facts, rejected, src, settings)
         if problems:
             data, u = client.complete_json(
@@ -423,7 +433,7 @@ def generate_record(
                 _validate_facts,
             )
             usage.add(u)
-            facts, rejected = verify_facts(data["facts"], src, settings)
+            facts, rejected = verify_facts(data["facts"], src, settings, names)
         record["facts"] = facts
         if rejected:
             record["rejectedFacts"] = rejected

@@ -64,7 +64,7 @@ Jede Datei hält fest: Modell, Server, Konfigurations- und Prompt-Version, Hash 
 | Länge über der Grenze, Anzahl Sätze, Wörter pro Satz in einfacher Sprache über der Grenze | fail |
 | Länge oder Wörter pro Satz über dem Zielwert, unter der Grenze | warn |
 | Keine wertenden Wörter und keine Kampfbegriffe aus der Liste | fail |
-| Kein Nachname eines Ratsmitglieds (aus den Einzelstimmen der Rohdaten) | fail |
+| Kein Nachname eines Ratsmitglieds (aus den Einzelstimmen der Rohdaten), auch nicht in Zitat oder Aussage eines Fakts (seit 12.12.2026: Die Website zeigt das Zitat beim Satz). Beim Schreiben wird ein solcher Fakt verworfen und ohne Zitat und Aussage unter `rejectedFacts` gespeichert | fail |
 | Befund der KI-Prüfung (mit `ai_check.confirm`: von der zweiten Meinung bestätigt, ohne gültige zweite Meinung oder ohne zweite Meinung) | fail |
 | KI-Prüfung ist älter als die Texte | fail |
 | KI-Prüfung fehlt (vorerst, bis der Bestand aus dem Chat neu geschrieben ist) | warn |

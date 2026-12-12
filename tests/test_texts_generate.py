@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from pipeline.texts import store
-from pipeline.texts.checks import name_pattern, texts_hash
+from pipeline.texts.checks import name_pattern, rule_findings, texts_hash
 from pipeline.texts.generate import (
     _check_validator,
     ai_check,
@@ -353,6 +353,27 @@ def test_ai_check_needs_other_family_and_records_findings(source):
     clean = ChatClient(checker.endpoint, transport=fake_server([], findings=[]))
     record = ai_check(src, record, SETTINGS, checker, clean)
     assert record["checks"]["status"] == "ok", record["checks"]["rules"]
+
+
+def test_fact_naming_a_council_member_is_rejected_and_blocks(source):
+    _, src = source
+    names = re.compile(r"\bGemeinden\b")  # steht im Zitat von f2, hier als Name
+    facts, rejected = verify_facts(FACTS, src, SETTINGS, names)
+    assert [x["id"] for x in facts] == ["f1", "f3"]
+    named = next(x for x in rejected if x["id"] == "f2")
+    assert named["quote"] == "" and named["statement"] == ""  # öffentlich: ohne Namen
+    assert "Ratsmitglied" in named["reason"]
+    # Steht ein solcher Fakt in einer Datei (älterer Lauf), sperrt die Regel person_name
+    writer = SETTINGS.model("apertus-8b")
+    record = generate_record(
+        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([]))
+    )
+    found = [
+        (x["level"], x["detail"])
+        for x in rule_findings(record, SETTINGS, src, names)
+        if x["check"] == "person_name" and x["detail"].startswith("Fakt")
+    ]
+    assert found == [("fail", "Fakt f2 nennt ein Ratsmitglied")]
 
 
 def test_translation_findings_block_only_factual_kinds(source):

@@ -435,6 +435,20 @@ def rule_findings(
 
     f += glossary_findings(record, settings)
 
+    if names is not None:
+        # Auch in Zitat und Aussage eines Fakts: Die Website zeigt das Zitat beim Satz
+        for x in facts.values():
+            m = names.search(x.get("quote", "")) or names.search(x.get("statement", ""))
+            if m:
+                f.append(
+                    _finding(
+                        settings,
+                        "person_name",
+                        f"Fakt {x['id']} nennt ein Ratsmitglied",
+                        lang=x.get("lang"),
+                    )
+                )
+
     if source is not None:
         for x in facts.values():
             field_text = (source.fields.get(x.get("lang", "de")) or {}).get(x.get("field"), "")
