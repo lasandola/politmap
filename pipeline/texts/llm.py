@@ -134,10 +134,16 @@ def _chars(messages: list[dict]) -> int:
     return sum(len(str(m.get("content") or "")) for m in messages)
 
 
+# Aus bei der Messung der Prüfer (evaluate): Ausschnitte der Antworten könnten veränderte
+# Sätze wiedergeben, und das Log ist öffentlich.
+DETAILS = {"enabled": True}
+
+
 def log_detail(text: str) -> None:
     """Einzelheiten eines Fehlers (z. B. Ausschnitt der Serverantwort) nur ins Log (stderr),
     nie in Dateien oder Zusammenfassungen."""
-    print(text, file=sys.stderr)
+    if DETAILS["enabled"]:
+        print(text, file=sys.stderr)
 
 
 def redact(text: str, endpoints: "list[Endpoint] | tuple[Endpoint, ...]" = ()) -> str:

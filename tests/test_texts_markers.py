@@ -27,6 +27,7 @@ from tests.test_texts_generate import (  # noqa: F401
     fake_server,
     motion_snapshot,
     source,
+    wire,
 )
 
 SETTINGS = load_text_settings()
@@ -227,12 +228,12 @@ def test_check_prompt_has_all_fields_and_quotes_per_sentence(source):  # noqa: F
     _, src = source
     record = _written(src)
     system, user = check_messages(src, record, SETTINGS)
-    assert "verdict" in system and "statementOfReasons" in system
-    assert "### Feld: initialSituation" in user
-    # Jeder Satz mit ID und den Zitaten seiner Fakten
+    assert "verdict" in system and "new_fact" in system
+    # Enge Frage: nicht die ganze Quelle, jeder Satz mit ID und den Zitaten seiner Fakten
+    assert "### Feld:" not in user
     assert "[de.summary.2] Gemeinden sollen bis zu 1'500 Franken pro Jahr erhalten." in user
     quote = record["facts"][1]["quote"]
-    assert f"    f2: Feld initialSituation: «{quote}»" in user
+    assert f"    Zitat (initialSituation): «{quote}»" in user
     ids = check_schema(["de.teaser.1"])["properties"]["sentences"]["items"]["properties"]["id"]
     assert ids["enum"] == ["de.teaser.1"]
 
@@ -247,12 +248,12 @@ def test_check_verdicts(source):  # noqa: F811
             body = json.loads(request.content)
             if "zweite Meinung" in body["messages"][0]["content"]:
                 data = confirm_answer(body["messages"][1]["content"])
-                text = json.dumps(data, ensure_ascii=False)
+                text = json.dumps(wire(data), ensure_ascii=False)
                 return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
             data = check_answer(body["messages"][1]["content"])
             if data["sentences"][0]["id"].startswith("de."):
                 rewrite(data["sentences"])
-            text = json.dumps(data, ensure_ascii=False)
+            text = json.dumps(wire(data), ensure_ascii=False)
             return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
 
         return ChatClient(checker.endpoint, transport=httpx.MockTransport(handler))
@@ -262,14 +263,18 @@ def test_check_verdicts(source):  # noqa: F811
     assert r["checks"]["ai"]["findings"] == [] and r["checks"]["ai"]["sentences"] == 15
     assert r["checks"]["status"] != "fail"
 
-    # «problem» ohne Befund bleibt ein Befund (P8)
+    # new_fact mit Wörtern aus dem Satz: Befund ai_new_fact, sperrt
     def problem(s):
-        s[1]["verdict"] = "problem"
+        if len(s) > 1 and s[1]["id"] == "de.summary.1":
+            s[1]["verdict"] = "problem"
+            s[1]["findings"] = [
+                {"issue": "unsupported", "words": "Der Bundesrat", "explanation": "x"}
+            ]
 
     r = ai_check(src, record, SETTINGS, checker, answer(problem))
     assert [
         (x["check"], x["lang"], x["text"], x["sentence"]) for x in r["checks"]["ai"]["findings"]
-    ] == [("ai_other", "de", "summary", 1)]
+    ] == [("ai_new_fact", "de", "summary", 1)]
     assert r["checks"]["status"] == "fail"
 
     # Fehlt ein Urteil, ist die Antwort ungültig
@@ -344,9 +349,13 @@ def test_non_object_entries_are_invalid_answers(source):  # noqa: F811
 
     with pytest.raises(ValueError, match="kein Objekt"):
         _check_validator(["de.teaser.1"])({"sentences": ["de.teaser.1"]})
-    with pytest.raises(ValueError, match="kein Objekt"):
+    with pytest.raises(ValueError, match="kein Text"):
         _check_validator(["de.teaser.1"])(
-            {"sentences": [{"id": "de.teaser.1", "verdict": "problem", "findings": ["x"]}]}
+            {"sentences": [{"id": "de.teaser.1", "verdict": "ok", "words": ["x"], "reason": ""}]}
+        )
+    with pytest.raises(ValueError, match="contradiction oder new_fact"):
+        _check_validator(["de.teaser.1"])(
+            {"sentences": [{"id": "de.teaser.1", "verdict": "problem", "words": "", "reason": ""}]}
         )
     with pytest.raises(ValueError, match="kein Objekt"):
         _validate_facts({"facts": ["f1"]})
@@ -379,5 +388,5 @@ def test_non_object_entries_are_invalid_answers(source):  # noqa: F811
 
 def test_prompts_name_whole_field_quotes_and_own_quotes():
     assert "ganze Feld" in SETTINGS.prompts["facts"]
-    assert "Beleg passt nicht" in SETTINGS.prompts["check"]
-    assert "eigenen Fakten" in SETTINGS.prompts["check"]
+    assert "seinen Zitaten" in SETTINGS.prompts["check"]
+    assert "Tatsache" in SETTINGS.prompts["check"]

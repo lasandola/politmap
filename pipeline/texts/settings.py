@@ -246,7 +246,7 @@ class TextSettings:
 
     @property
     def ai_correction_rounds(self) -> int:
-        """Korrekturen pro Geschäft für bestätigte Befunde der KI-Prüfung
+        """Korrekturen pro Geschäft für Befunde der KI-Prüfung
         (correction.ai_rounds), 0 = keine. Höchstens 1, wie bei den Regelbefunden."""
         c = self.raw.get("correction") or {}
         return min(int(c.get("ai_rounds") or 0), 1) if c.get("enabled") else 0

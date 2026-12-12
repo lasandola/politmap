@@ -33,7 +33,12 @@
 # 0.11.1 Prüfer messen (12.12.2026): Modelle kimi-k2.6 und qwen-397b mit Preis, ohne Denkspur.
 #        Die Aufträge der Messung (config/prompts/messung/) gehören nicht zu den Prompts der
 #        Texte und ändern prompt_version nicht.
-version: "0.11.1"
+# 0.12.0 KI-Prüfung mit Kimi K2.6 und einer engen Frage pro Satz (Messung 12.12.2026: findet
+#        98 % der eingebauten Fehler, meldet 5 % der übrigen Sätze; Mistral wie bisher 56 % und
+#        28 % der beurteilten). de mit den Zitaten des Satzes statt der ganzen Quelle. Keine zweite Meinung mehr,
+#        jeder Befund geht an die Korrektur. Die Aufträge der Messung werden check.md und
+#        check_translation.md (Ordner messung/ entfällt). Prompts 8.
+version: "0.12.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -44,7 +49,8 @@ version: "0.11.1"
 #    für Befunde der KI-Prüfung (correct).
 # 7: Prüfung pro Sprache (check, neu check_translation), evidence in der zweiten Meinung
 #    (confirm), Auftrag pro Regel und keine unveränderten Sätze (correct).
-prompt_version: "7"
+# 8: KI-Prüfung als enge Frage, Widerspruch oder neue Tatsache (check, check_translation).
+prompt_version: "8"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -190,9 +196,11 @@ correction:
 # (Zitat nicht im Satz, Urteil «problem» ohne Befund): Sie sperren direkt.
 # max_confirm: höchstens so viele Aufrufe der zweiten Meinung pro Geschäft und Prüfung
 # (Kosten); weitere Befunde bleiben bestehen und sperren.
+# Seit 0.12.0 ohne zweite Meinung (confirm: false): In der Messung vom 12.12.2026 verwarf sie
+# 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
 ai_check:
   follow_up_rounds: 1
-  confirm: true
+  confirm: false
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
   min_evidence_words: 3
@@ -467,7 +475,8 @@ models:
     price_chf_per_mtok: {input: 0.80, output: 3.60}
   kimi-k2.6:
     label: "Kimi K2.6 (Moonshot AI)"
-    # Prüfer messen (Messsatz). Ohne Denkspur («instant»), Temperatur laut Modellkarte 0.6.
+    # Prüfer seit 0.12.0 (defaults.checker). Ohne Denkspur («instant»), Temperatur laut
+    # Modellkarte 0.6 für diese Betriebsart; die Urteile sind darum nicht ganz wiederholbar.
     endpoint: infomaniak
     model: moonshotai/Kimi-K2.6
     family: kimi
@@ -499,7 +508,8 @@ defaults:
   # Schreiber und Prüfer müssen aus verschiedenen Familien stammen, sonst überspringt
   # check-ai alles und `run` bricht ab. Lokal auf dem Mac: --model qwen-27b usw.
   writer: gemma-4-31b
-  checker: mistral-small-4
+  # Seit 0.12.0 Kimi K2.6 (Messung der Prüfer 12.12.2026), bis dahin mistral-small-4.
+  checker: kimi-k2.6
   # Blindvergleich: Anzahl Geschäfte und Zufallszahl für Auswahl und Reihenfolge.
   compare_sample: 20
   compare_seed: 2026

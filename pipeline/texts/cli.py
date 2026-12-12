@@ -109,7 +109,7 @@ def register(sub: argparse._SubParsersAction) -> None:
     )
     mess.add_argument(
         "--configs",
-        default="produktion:mistral-small-4,eng:mistral-small-4",
+        default="produktion:kimi-k2.6",
         help="Einstellungen <produktion|eng>:<Modell> mit Komma",
     )
     mess.add_argument("--max-chf", type=float, default=3.0, help="Kostendeckel über alle")

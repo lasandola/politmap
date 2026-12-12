@@ -14,10 +14,12 @@ Meldungen (meldungen.json). meldungen.json enthält zu eingebauten Fehlern nur S
 Ergebnis, nie den veränderten Satz oder Wörter daraus: Die Datei steht im öffentlichen Log.
 
 Prüfaufträge:
-- produktion: die KI-Prüfung wie im Lauf (generate.ai_check), mit zweiter Meinung. Gezählt
-  werden die Rohbefunde (vor der zweiten Meinung) und die verbleibenden.
-- eng: eine enge Frage pro Satz (config/prompts/messung/): Widerspruch oder neue Tatsache?
-  de gegen die Zitate des Satzes und die amtlichen Angaben, fr und it gegen den deutschen Satz.
+- produktion: die KI-Prüfung wie im Lauf (generate.ai_check), mit Nachfrage und, mit
+  ai_check.confirm, zweiter Meinung. Gezählt werden die Rohbefunde (vor einer zweiten
+  Meinung) und die verbleibenden.
+- eng: nur die enge Frage pro Satz (Widerspruch oder neue Tatsache?), ohne zweite Meinung,
+  Nachfrage und Korrektur. Seit texts.yaml 0.12.0 ist das die Frage der KI-Prüfung im Lauf
+  (config/prompts/check.md, check_translation.md); produktion rechnet zusätzlich wie der Lauf.
 """
 
 import copy
@@ -30,24 +32,23 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..paths import CONFIG, DATA
-from . import store
+from ..paths import DATA
+from . import llm, store
 from .budget import Budget
 from .generate import (
-    _glossary_block,
+    _check_validator,
     _norm_words,
-    _official,
     ai_check,
+    check_messages,
+    check_schema,
     quoted_in_sentence,
     sentence_ids,
 )
 from .llm import LlmClient, ModelError, Usage, make_client
-from .settings import TEXT_KINDS, Model, TextSettings, render
+from .settings import TEXT_KINDS, Model, TextSettings
 
 MESSUNG = DATA / "texts" / "messung"
-PROMPTS = CONFIG / "prompts" / "messung"
 MODES = ("produktion", "eng")
-VERDICTS = ("ok", "contradiction", "new_fact")
 
 # Eingebaute Fehler: pro Art und Sprache Paare (Muster, Ersatz). Ersetzt wird der erste Treffer
 # im Satz (frühester über alle Muster der Art), mit gleicher Grossschreibung am Wortanfang.
@@ -311,89 +312,19 @@ def affected(mutations: list[dict], settings: TextSettings) -> set[str]:
 # --- enger Prüfauftrag ------------------------------------------------------------------
 
 
-def load_prompts(folder: Path = PROMPTS) -> dict[str, str]:
+def load_prompts(settings: TextSettings) -> dict[str, str]:
+    """Aufträge der engen Prüfung: dieselben wie im Lauf (config/prompts/check*.md)."""
     return {
-        n: (folder / f"{n}.md").read_text(encoding="utf-8")
-        for n in ("verify", "verify_translation")
+        "verify": settings.prompts["check"],
+        "verify_translation": settings.prompts["check_translation"],
     }
-
-
-def verify_schema(ids: list[str]) -> dict:
-    return {
-        "type": "object",
-        "properties": {
-            "sentences": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "id": {"type": "string", "enum": list(ids)},
-                        "verdict": {"type": "string", "enum": list(VERDICTS)},
-                        "words": {"type": "string"},
-                        "reason": {"type": "string"},
-                    },
-                    "required": ["id", "verdict", "words", "reason"],
-                    "additionalProperties": False,
-                },
-            }
-        },
-        "required": ["sentences"],
-        "additionalProperties": False,
-    }
-
-
-def _verify_validator(ids: list[str]):
-    def validate(data: dict) -> None:
-        items = data["sentences"]
-        if not isinstance(items, list):
-            raise ValueError("sentences ist keine Liste")
-        for x in items:
-            if not isinstance(x, dict):
-                raise ValueError("Eintrag in sentences ist kein Objekt")
-            if x.get("id") not in ids:
-                raise ValueError(f"unbekannte Satz-ID {x.get('id')!r}")
-            if x.get("verdict") not in VERDICTS:
-                raise ValueError(f"{x['id']}: verdict muss ok, contradiction oder new_fact sein")
-            for key in ("words", "reason"):
-                if not isinstance(x.get(key, ""), str):
-                    raise ValueError(f"{x['id']}: {key} ist kein Text")
-
-    return validate
 
 
 def verify_messages(
     src, record: dict, settings: TextSettings, prompts: dict, lang: str, only: list[str]
 ) -> tuple[str, str]:
-    """Enger Auftrag für eine Sprache: de mit den Zitaten jedes Satzes, fr und it mit dem
-    deutschen Satz. Ohne ganze Quelle: Gefragt ist nur, ob der Satz seinen Belegen
-    widerspricht oder etwas Neues behauptet."""
-    base = settings.base_language
-    facts = {x["id"]: x for x in record["facts"]}
-    where = sentence_ids(record, settings)
-    lines = []
-    for sid in only:
-        la, kind, n = where[sid]
-        s = record["texts"][la][kind][n - 1]
-        lines.append(f"[{sid}] {s['text']}")
-        if lang == base:
-            for i in s["facts"]:
-                x = facts.get(i)
-                lines.append(
-                    f"    Zitat ({x['field']}): «{x['quote']}»" if x else f"    {i}: kein Zitat"
-                )
-        else:
-            german = (record["texts"].get(base) or {}).get(kind) or []
-            de = german[n - 1]["text"] if n <= len(german) else "(fehlt)"
-            lines.append(f"    Deutscher Satz: {de}")
-    if lang == base:
-        user = f"Amtliche Angaben:\n{_official(src, base)}\n\nSätze:\n" + "\n".join(lines)
-        return prompts["verify"], user
-    rules = settings.raw["language_rules"][lang]
-    system = render(prompts["verify_translation"], language=rules["name"], lang=lang)
-    user = f"Amtliche Angaben:\n{_official(src, lang)}"
-    user += _glossary_block(src, [base, lang])
-    user += "\n\nSätze:\n" + "\n".join(lines)
-    return system, user
+    """Enger Auftrag für eine Sprache, wie im Lauf (generate.check_messages)."""
+    return check_messages(src, record, settings, only=only, lang=lang)
 
 
 def verify_check(
@@ -413,7 +344,7 @@ def verify_check(
             system, user = verify_messages(src, record, settings, prompts, lang, asked)
             try:
                 data, u = client.complete_json(
-                    model, system, user, verify_schema(asked), "verify", _verify_validator(asked)
+                    model, system, user, check_schema(asked), "check", _check_validator(asked)
                 )
             except ModelError as e:
                 usage.add(e.usage)
@@ -657,13 +588,45 @@ def details(
             if raw is not None:
                 item["raw"] = bool(raw.get(sid))
         out.append(item)
+    # Zu unveränderten Sätzen nur, was nichts aus den veränderten Sätzen wiedergeben kann
+    # (Messlauf 12.12.2026: 9 Begründungen zitierten veränderte Sätze im Log): Wörter nur,
+    # wenn sie im eigenen Satz stehen; die Begründung nur, wenn sie weder die ID eines
+    # veränderten Satzes noch ein Wort nennt, das nur im veränderten Satz steht (als ganzes
+    # Wort verglichen). Sonst bleibt nur die Art des Befunds.
+    original = set(_norm_words(" ".join(m["before"] for m in mutations)).split())
+    secret = {
+        w
+        for m in mutations
+        for w in _norm_words(" ".join(m["words"])).split()
+        if (len(w) >= 4 or any(c.isdigit() for c in w)) and w not in original
+    }
+    sids = {sid.casefold() for sid in injected}
+    where = sentence_ids(record, settings)
+
+    def own_text(sid: str) -> str:
+        lang, kind, n = where[sid]
+        return record["texts"][lang][kind][n - 1]["text"]
+
+    def safe(sid: str, fl: list[dict]) -> list[dict]:
+        out = []
+        for f in fl:
+            words, reason = f.get("words", ""), f.get("reason", "")
+            said = set(_norm_words(reason).split())
+            if not quoted_in_sentence(words, own_text(sid)):
+                out.append({"issue": f.get("issue"), "withheld": True})
+            elif said & secret or any(x in reason.casefold() for x in sids):
+                out.append({"issue": f.get("issue"), "words": words, "withheld": True})
+            else:
+                out.append(f)
+        return out
+
     seen = raw if raw is not None else flags
     for sid in sorted(seen):
         if sid in skip or sid in injected:
             continue
-        item = {"business": business, "sid": sid, "flags": flags.get(sid, [])}
+        item = {"business": business, "sid": sid, "flags": safe(sid, flags.get(sid, []))}
         if raw is not None:
-            item["raw"] = raw[sid]
+            item["raw"] = safe(sid, raw[sid])
         out.append(item)
     return out
 
@@ -690,7 +653,7 @@ def report(results: list[Result], label: str, mutations_total: int) -> str:
     for r in results:
         if r.raw is not None:
             lines.append(_tally_rows(f"{r.config.name} (roh)", r.raw))
-            lines.append(_tally_rows(f"{r.config.name} (nach 2. Meinung)", r.tally))
+            lines.append(_tally_rows(f"{r.config.name} (verbleibend)", r.tally))
         else:
             lines.append(_tally_rows(r.config.name, r.tally))
     lines += ["", "| Einstellung | Geschäfte | Aufrufe | Tokens ein/aus | CHF | Hinweis |"]
@@ -778,7 +741,7 @@ def run(
     for c in configs:
         if c.model.family in families:
             raise SystemExit(f"{c.name}: gleiche Modellfamilie wie ein schreibendes Modell")
-    prompts = prompts or load_prompts()
+    prompts = prompts or load_prompts(settings)
     lock = threading.Lock()
 
     def log(msg: str) -> None:
@@ -786,11 +749,15 @@ def run(
             print(msg, flush=True)
 
     share = max_chf / len(configs)
-    with ThreadPoolExecutor(max_workers=len(configs)) as pool:
-        futures = [
-            pool.submit(run_config, c, items, settings, prompts, share, log) for c in configs
-        ]
-        results = [f.result() for f in futures]
+    llm.DETAILS["enabled"] = False  # keine Antwort-Ausschnitte ins Log
+    try:
+        with ThreadPoolExecutor(max_workers=len(configs)) as pool:
+            futures = [
+                pool.submit(run_config, c, items, settings, prompts, share, log) for c in configs
+            ]
+            results = [f.result() for f in futures]
+    finally:
+        llm.DETAILS["enabled"] = True
     text = f"{head}\n\n" + report(results, label, len(mutations))
     (out_dir / "bericht.md").write_text(text, encoding="utf-8")
     (out_dir / "meldungen.json").write_text(
