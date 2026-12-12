@@ -89,7 +89,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Hinweis «Session läuft» (Freigabe 12.12.2026, Tafeln StandStartLaufend und StandStartLaufendMobil):
   Band `aside.live-band` direkt unter dem Hero, nur solange der Kopf der neusten Session eines Rats
   `status: provisional` hat (keine Uhrzeit-Logik), erscheint zusammen mit dem Inhalt darunter (kein
-  Springen). Wortlaut: fett «Die ‹Session› läuft.», dann «Woche n von w, bis ‹Ende›.» (Woche aus dem
+  Springen). Wortlaut: fett «Die ‹Session› läuft.» als eigene Zeile (fester Absatz), dann «Woche n von w, bis ‹Ende›.» (Woche aus dem
   Abruftag wie «Stand der Session») und «Ausgewertet bis Sitzungstag n (‹Tag›), die Zahlen ändern sich
   noch.» (n = Stelle von `lastSittingDay` in `sittingDays`; ohne `lastSittingDay` entfällt der Satz).
   Laufen beide Räte in derselben Session, ein Satz ohne Rat; ist der letzte Sitzungstag je Rat

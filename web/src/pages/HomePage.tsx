@@ -289,13 +289,12 @@ function LiveBand({ nrReport, srReport, href }: { nrReport: SessionHead | null; 
       <div className="wrap">
         <span className="live-dot" aria-hidden="true" />
         <p className="live-text">
-          {live.map((l, i) => {
+          {live.map((l) => {
             const title = sessionTitle(l.head, lang, m)
             const until = l.until?.kind === 'one' ? m.home.live.until(day(l.until.day), l.until.n) : l.until ? m.home.live.untilEach(l.until.days.map((d) => ({ council: d.council, day: day(d.day) }))) : null
             return (
               <span key={l.head.id}>
-                {i > 0 && ' '}
-                <strong>{l.council ? m.home.live.runningIn[l.council](title) : m.home.live.running(title)}</strong> {m.home.live.weekUntil(m.sessionPage.stateWeek(l.week, l.weeks), day(l.end))}
+                <strong>{l.council ? m.home.live.runningIn[l.council](title) : m.home.live.running(title)}</strong>{m.home.live.weekUntil(m.sessionPage.stateWeek(l.week, l.weeks), day(l.end))}
                 {until && ` ${until}`}
               </span>
             )
