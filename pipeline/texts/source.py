@@ -73,6 +73,13 @@ class BusinessSource:
     author: dict[str, str] = field(default_factory=dict)  # nur Kanton oder Kommission
     fields: dict[str, dict[str, str]] = field(default_factory=dict)  # Sprache -> Feld -> Text
     official_topics: list[str] = field(default_factory=list)
+    # Zuständige Behörde (federführendes Departement), amtliche Angabe pro Sprache
+    authority: dict[str, str] = field(default_factory=dict)
+    # Amtliche Bezeichnungen aus den Rohdaten: Sprache -> (Feld, Schlüssel) -> Begriff
+    # (official_terms). Nicht im Fingerabdruck: Sie ändern keine Quelle der Texte.
+    terms: dict[str, dict[tuple[str, str], dict]] = field(default_factory=dict)
+    # Begriffsliste dieses Geschäfts (glossary.for_source), gesetzt von load_sources
+    glossary: list[dict] = field(default_factory=list)
 
     @property
     def url(self) -> str:
@@ -104,6 +111,83 @@ def _author(b: dict) -> str | None:
     return None
 
 
+def _term(name, abbreviation=None) -> dict | None:
+    name = " ".join(str(name or "").split())
+    if not name:
+        return None
+    out = {"name": name}
+    abbr = " ".join(str(abbreviation or "").split())
+    if abbr and abbr != name:
+        out["abbreviation"] = abbr
+    return out
+
+
+def official_terms(payload: dict) -> dict[tuple[str, str], dict]:
+    """Amtliche Bezeichnungen eines Geschäfts in einer Sprache (Begriffsliste, docs/texte.md).
+
+    (Feld, Schlüssel) -> {"name", "abbreviation"}. Felder: Geschäftstyp (type), Untertyp
+    (subType), Antrag des Bundesrats (response.proposal), Urheberschaft (authors.canton,
+    authors.organ), zuständige Kommissionen (drafts.competentOrgans.organ) und ihr Rat
+    (organ.council), Departemente (drafts.competentAuthorities.authority) und Ämter
+    (drafts.competentOffices.office). Personen (z. B. adminAuthor) nie. Ohne Schlüssel oder
+    Namen kein Eintrag; kommt ein Schlüssel mehrfach vor, gilt das erste Vorkommen.
+    """
+    out: dict[tuple[str, str], dict] = {}
+
+    def add(name_of_field: str, key, name, abbreviation=None) -> None:
+        if key is None or str(key).strip() == "":
+            return
+        if term := _term(name, abbreviation):
+            out.setdefault((name_of_field, str(key)), term)
+
+    def add_item(name_of_field: str, x: dict, abbreviation: str = "abbreviation") -> None:
+        add(name_of_field, x.get("key"), x.get("name"), x.get(abbreviation))
+
+    def organ(o: dict, name_of_field: str) -> None:
+        add(name_of_field, o.get("id"), o.get("name"), o.get("shortName"))
+        council = o.get("council")
+        if isinstance(council, dict):
+            add_item("organ.council", council)
+
+    t = payload.get("type") or {}
+    add("type", t.get("key"), t.get("name"), t.get("abbreviation"))
+    st = payload.get("subType") or {}
+    add("subType", st.get("key"), st.get("name"))
+    proposal = (payload.get("response") or {}).get("proposal")
+    if isinstance(proposal, dict):
+        add("response.proposal", proposal.get("key"), proposal.get("name"))
+    authors = payload.get("authors") or {}
+    canton = authors.get("canton")
+    if isinstance(canton, dict):
+        add_item("authors.canton", canton)
+    for item in authors.get("organ") or []:
+        if isinstance(item, dict):
+            organ(_inner(item, "organ"), "authors.organ")
+    for draft in payload.get("drafts") or []:
+        if not isinstance(draft, dict):
+            continue
+        for item in draft.get("competentOrgans") or []:
+            if isinstance(item, dict):
+                organ(_inner(item, "organ"), "drafts.competentOrgans.organ")
+        for item in draft.get("competentAuthorities") or []:
+            x = (item or {}).get("authority") or {}
+            add_item("drafts.competentAuthorities.authority", x)
+        for item in draft.get("competentOffices") or []:
+            x = (item or {}).get("office") or {}
+            add_item("drafts.competentOffices.office", x)
+    return out
+
+
+def _authority(payload: dict) -> str | None:
+    """Federführendes Departement (competentAuthorities mit leading) des ersten Entwurfs."""
+    for draft in payload.get("drafts") or []:
+        for item in (draft or {}).get("competentAuthorities") or []:
+            x = (item or {}).get("authority") or {}
+            if (item or {}).get("leading") and x.get("name"):
+                return " ".join(str(x["name"]).split())
+    return None
+
+
 def load_business(
     folder: Path, business_id: int, langs: Iterable[str], fields: dict[str, str]
 ) -> BusinessSource:
@@ -132,6 +216,9 @@ def load_business(
         src.type_name[lang] = (b.get("type") or {}).get("name") or ""
         if author := _author(b):
             src.author[lang] = author
+        if authority := _authority(b):
+            src.authority[lang] = authority
+        src.terms[lang] = official_terms(b)
         texts = {"title": src.title[lang]}
         for name, path_in_payload in fields.items():
             value = _get(b, path_in_payload)
@@ -175,23 +262,54 @@ def session_business_ids(snapshots: Iterable[Path], session: int) -> set[int] | 
     return {bid for f in folders for bid in business_ids(f)}
 
 
+def business_terms(
+    folder: Path, business_id: int, langs: Iterable[str]
+) -> tuple[str, dict[str, dict[tuple[str, str], dict]]]:
+    """Downloaddatum und amtliche Bezeichnungen eines Geschäfts, ohne Quelltexte (für die
+    Begriffsliste über alle Geschäfte der Snapshots)."""
+    stamp = ""
+    terms: dict[str, dict[tuple[str, str], dict]] = {}
+    for lang in langs:
+        path = folder / "businesses" / f"{business_id}_{lang}.json"
+        if not path.exists():
+            continue
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+        stamp = stamp or envelope.get("downloaded_at", "")
+        terms[lang] = official_terms(envelope.get("payload") or {})
+    return stamp, terms
+
+
 def load_sources(
     snapshots: Iterable[Path],
     langs: Iterable[str],
     fields: dict[str, str],
     ids: set[int] | None = None,
+    glossary: bool = True,
 ) -> dict[int, BusinessSource]:
     """Geschäfte der Snapshots (nur ids, falls angegeben). Kommt ein Geschäft mehrfach vor,
-    gilt der neuste Abruf, wie beim Export über mehrere Sessionen (source.hash passt)."""
+    gilt der neuste Abruf, wie beim Export über mehrere Sessionen (source.hash passt).
+
+    glossary: Begriffsliste aus den amtlichen Bezeichnungen aller Geschäfte der Snapshots
+    (auch der nicht gewählten) und config/glossary.yaml; jedes Geschäft erhält seine
+    Einträge in src.glossary (glossary.for_source)."""
     langs = list(langs)
     out: dict[int, BusinessSource] = {}
+    others: dict[int, tuple[str, dict]] = {}
     for folder in snapshots:
         for bid in business_ids(folder):
             if ids is not None and bid not in ids:
+                if glossary:
+                    stamp, terms = business_terms(folder, bid, langs)
+                    if bid not in others or stamp > others[bid][0]:
+                        others[bid] = (stamp, terms)
                 continue
             src = load_business(folder, bid, langs, fields)
             if bid not in out or src.downloaded_at > out[bid].downloaded_at:
                 out[bid] = src
+    if glossary:
+        from .glossary import attach  # glossary importiert source
+
+        attach(out, others, langs)
     return out
 
 

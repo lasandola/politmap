@@ -286,7 +286,8 @@ def test_compare_with_api_models_checks_each_pair(api, raw, tmp_path, monkeypatc
 
 
 def _systems(log: list) -> list[str]:
-    """Art jedes Aufrufs an den nachgebauten Server: facts, texts oder check."""
+    """Art jedes Aufrufs an den nachgebauten Server: facts, texts, correct, translate,
+    confirm oder check."""
     kinds = []
     for body in log:
         system = body["messages"][0]["content"]
@@ -296,6 +297,10 @@ def _systems(log: list) -> list[str]:
             kinds.append("texts")
         elif "korrigierst nur" in system:
             kinds.append("correct")
+        elif "Du übersetzt" in system:
+            kinds.append("translate")
+        elif "zweite Meinung" in system:
+            kinds.append("confirm")
         else:
             kinds.append("check")
     return kinds
@@ -315,7 +320,7 @@ def test_run_checks_each_business_before_the_next(api, raw, tmp_path):
     assert result.generated == {20260001: "generated", 20260002: "budget", 20260003: "budget"}
     assert result.checked == {20260001: "checked", 20260002: "budget", 20260003: "budget"}
     # Reihenfolge: erst Schreiben und Prüfen des ersten Geschäfts, dann Schluss
-    assert _systems(log) == ["facts", "texts", "texts", "texts", "check"]
+    assert _systems(log) == ["facts", "texts", "translate", "translate", "check"]
     assert [p.stem for p in content.glob("*.yaml")] == ["20260001"]
     assert store.load(20260001, content)["checks"]["ai"]["model"]["key"] == "mistral-small-4"
     md = runner.summary_markdown(result, settings, content)
@@ -327,7 +332,7 @@ def test_run_checks_each_business_before_the_next(api, raw, tmp_path):
     again = runner.run(settings, sel, writer, checker, no_lms=True, content=content)
     assert again.generated[20260001] == "skipped" and again.checked[20260001] == "current"
     assert again.generated[20260002] == "generated" and again.checked[20260002] == "checked"
-    assert _systems(log) == ["facts", "texts", "texts", "texts", "check"]
+    assert _systems(log) == ["facts", "texts", "translate", "translate", "check"]
 
 
 def test_written_but_unchecked_texts_are_only_checked(api, raw, tmp_path):
@@ -359,6 +364,8 @@ def test_failed_check_counts_towards_budget(api, raw, tmp_path):
         if "Belegliste an" in body["messages"][0]["content"]:
             return res
         if "drei kurze Texte" in body["messages"][0]["content"]:
+            return res
+        if "Du übersetzt" in body["messages"][0]["content"]:
             return res
         data = res.json()
         data["choices"][0]["message"]["content"] = "kein JSON"

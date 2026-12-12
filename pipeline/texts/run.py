@@ -1,8 +1,9 @@
 """Auswahl der Geschäfte, Erzeugen und Prüfen in Serie, Zusammenfassung eines Laufs.
 
 `monitor texts run` (ein Commit oder Pull Request pro Lauf):
-Auswahl (Session, Geschäfte oder Anzahl), pro Geschäft Texte mit defaults.writer und
-sofort die KI-Prüfung mit defaults.checker, danach die regelbasierten Prüfungen und eine
+Auswahl (Session, Geschäfte, Prüfsatz oder Anzahl), pro Geschäft Texte mit defaults.writer
+und sofort die KI-Prüfung mit defaults.checker (mit zweiter Meinung und einer Korrektur
+bestätigter Befunde durch den Schreiber), danach die regelbasierten Prüfungen und eine
 Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
 dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Sie erscheinen nicht auf
 der Website. Der Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste
@@ -17,7 +18,7 @@ from ..paths import ROOT
 from . import store
 from .budget import Budget
 from .checks import apply_rule_checks, name_pattern, texts_hash
-from .generate import ai_check, decide, generate_record, lms_load, model_info, rule_fails
+from .generate import decide, generate_record, lms_load, model_info, review_record, rule_fails
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
 from .settings import Model, SetupError, TextSettings
 from .source import (
@@ -42,13 +43,27 @@ def select(
     session: int | None = None,
     ids: str | None = None,
     limit: int | None = None,
+    set_name: str | None = None,
 ) -> Selection:
     """Geschäfte für einen Lauf.
 
     session: nur Geschäfte mit Abstimmungen in dieser Session (beide Räte, ohne Duplikate).
     Die Quelle kommt aus dem neusten Abruf aller geladenen Snapshots, wie im Export.
     ids: Geschäftsnummern oder IDs mit Komma. limit: höchstens so viele (nach ID sortiert).
+    set_name: Prüfsatz aus config/texts.yaml (evaluation_sets), nicht mit session oder ids.
     """
+    if set_name:
+        if session is not None or ids:
+            raise SystemExit("--set nicht zusammen mit --session oder --ids")
+        entries = settings.evaluation_set(set_name)
+        sel = select(
+            settings, snapshots, ids=",".join(str(x["number"]) for x in entries), limit=limit
+        )
+        sessions = ", ".join(str(x) for x in sorted({x["session"] for x in entries}, reverse=True))
+        sel.label = f"Prüfsatz {set_name} ({len(entries)} Geschäfte, Sessionen {sessions})" + (
+            f", höchstens {limit}" if limit else ""
+        )
+        return sel
     snapshots = list(snapshots or find_snapshots())
     if not snapshots:
         raise SystemExit(
@@ -112,6 +127,8 @@ def _write_one(
     note = f" FEHLER: {record['error']}" if record.get("error") else ""
     if corr := record["generated"].get("correction"):
         note += f", korrigiert ({corr['changedSentences']} Sätze geändert)"
+    if held := (record["generated"].get("translation") or {}).get("skipped"):
+        note += f", nicht übersetzt ({held})"
     cost = f", CHF {u['chf']:.4f}" if "chf" in u else ""
     print(
         f"{label} {src.number} {record['checks']['status']}, "
@@ -140,10 +157,19 @@ def _check_state(
     if writer.get("family") == checker.family:
         print(f"{src.number}: geschrieben von {checker.family}, Prüfung braucht andere Familie")
         return "same_family"
+    if ((record.get("generated") or {}).get("translation") or {}).get("skipped"):
+        # Deutsche Fassung gesperrt, nicht übersetzt (untranslated_reason): nicht prüfen
+        return "untranslated"
     ai = (record.get("checks") or {}).get("ai")
     if ai and ai.get("textsHash") == texts_hash(record) and not force:
         return "current"
     return None
+
+
+def _usage_delta(after: dict | None, before: dict | None) -> dict:
+    a, b = after or {}, before or {}
+    keys = ("calls", "inputTokens", "outputTokens", "estimatedCalls")
+    return {k: int(a.get(k) or 0) - int(b.get(k) or 0) for k in keys}
 
 
 def _check_one(
@@ -157,20 +183,35 @@ def _check_one(
     names,
     content: Path,
     label: str,
+    writer: Model | None = None,
+    writer_client=None,
 ) -> str:
-    """KI-Prüfung eines Geschäfts. Ergebnis: checked oder failed. Auch gescheiterte
-    Versuche zählen zum Kostendeckel."""
+    """KI-Prüfung eines Geschäfts, mit zweiter Meinung und, falls writer angegeben, einer
+    Korrektur bestätigter Befunde (review_record). Ergebnis: checked oder failed. Auch
+    gescheiterte Versuche zählen zum Kostendeckel, der Korrekturauftrag beim Schreiber."""
+    written = dict((record.get("generated") or {}).get("usage") or {})
     try:
-        record = ai_check(src, record, settings, checker, client, info)
+        record = review_record(
+            src, record, settings, checker, client, info, writer, writer_client, names
+        )
     except ModelError as e:
         budget.add(checker, e.usage.as_dict(checker.price))
         print(f"{label} {src.number}: keine Prüfung ({e})")
         return "failed"
-    apply_rule_checks(record, settings, src, names)
     store.write(record, content)
     budget.add(checker, record["checks"]["ai"]["usage"])
-    n = len(record["checks"]["ai"]["findings"])
-    print(f"{label} {src.number}: {n} Befunde, Status {record['checks']['status']}")
+    if writer is not None:
+        budget.add(writer, _usage_delta(record["generated"].get("usage"), written))
+    ai = record["checks"]["ai"]
+    note = f", {len(ai['dismissed'])} verworfen (zweite Meinung)" if ai.get("dismissed") else ""
+    if over := (ai.get("confirm") or {}).get("overLimit"):
+        note += f", {over} ohne zweite Meinung (ai_check.max_confirm)"
+    if corr := record["generated"].get("aiCorrection"):
+        note += f", KI-Korrektur ({corr.get('changedSentences', 0)} Sätze geändert)"
+    print(
+        f"{label} {src.number}: {len(ai['findings'])} Befunde{note}, "
+        f"Status {record['checks']['status']}"
+    )
     return "checked"
 
 
@@ -257,7 +298,8 @@ def check_ai_many(
 ) -> dict[int, str]:
     """KI-Prüfung für die Auswahl. Ergebnis pro Geschäft: checked, failed (keine gültige
     Antwort), current (Prüfung aktuell), same_family, source_changed, no_text,
-    other_writer (nur bei only_writer) oder budget."""
+    untranslated (deutsche Fassung gesperrt, nicht übersetzt), other_writer (nur bei
+    only_writer) oder budget."""
     content = content or store.CONTENT
     out: dict[int, str] = {}
     todo = []
@@ -345,6 +387,7 @@ CHECKED_LABELS = {
     "same_family": "gleiche Modellfamilie",
     "source_changed": "Quelle geändert",
     "no_text": "ohne Text",
+    "untranslated": "nicht übersetzt (deutsche Fassung gesperrt)",
     "other_writer": "Text eines anderen Modells",
     "budget": "offen (Kostendeckel)",
 }
@@ -377,7 +420,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
     status: Counter = Counter()
     pub = publishable(sel, settings, content)
     direct_ids = {x["id"] for x in pub["publishable"]}
-    corrected = fixed = follow_ups = 0
+    corrected = fixed = follow_ups = ai_corrected = ai_fixed = confirmed = dismissed = 0
     for bid, src in sorted(sel.sources.items()):
         record = store.load(bid, content)
         if record is None:
@@ -392,10 +435,14 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         if result.generated.get(bid) == "generated" and record["generated"].get("correction"):
             corrected += 1
             fixed += not rule_fails(record)
-        if result.checked.get(bid) == "checked" and (record["checks"].get("ai") or {}).get(
-            "followUp"
-        ):
-            follow_ups += 1
+        ai = record["checks"].get("ai") or {}
+        if result.checked.get(bid) == "checked":
+            follow_ups += bool(ai.get("followUp"))
+            confirmed += (ai.get("confirm") or {}).get("confirmed", 0)
+            dismissed += len(ai.get("dismissed") or [])
+            if record["generated"].get("aiCorrection"):
+                ai_corrected += 1
+                ai_fixed += not ai.get("findings")
         fails = sorted(
             {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "fail"}
         )
@@ -424,6 +471,22 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
                 f"ohne Regelbefund fail {fixed}"
             ]
             if settings.correction_rounds
+            else []
+        ),
+        *(
+            [
+                f"- Zweite Meinung zu Befunden der KI-Prüfung: bestätigt {confirmed}, "
+                f"verworfen {dismissed}"
+            ]
+            if settings.check_confirm
+            else []
+        ),
+        *(
+            [
+                f"- KI-Korrektur (bestätigte KI-Befunde): {ai_corrected} Geschäfte korrigiert, "
+                f"danach ohne KI-Befund {ai_fixed}"
+            ]
+            if settings.ai_correction_rounds
             else []
         ),
         "- Status der Texte in der Auswahl: "
@@ -626,8 +689,20 @@ def _run_each(
                 result.checked[bid] = state
             else:
                 client, info = client_for(checker)
+                writer_client, _ = client_for(writer)
                 result.checked[bid] = _check_one(
-                    src, record, settings, checker, client, info, budget, names, content, label
+                    src,
+                    record,
+                    settings,
+                    checker,
+                    client,
+                    info,
+                    budget,
+                    names,
+                    content,
+                    label,
+                    writer,
+                    writer_client,
                 )
             budget.finish(start)
     finally:

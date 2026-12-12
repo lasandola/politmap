@@ -1,16 +1,19 @@
-"""Erzeugt die KI-Texte eines Geschäfts in drei Schritten.
+"""Erzeugt die KI-Texte eines Geschäfts (docs/texte.md, Ablauf).
 
 1. Belegliste: Fakten mit wörtlichen Zitaten aus der deutschen Quelle. Der Code prüft
    jedes Zitat gegen das Quellfeld; Fakten ohne gefundenes Zitat fallen weg.
-2. Texte pro Sprache (de, fr, it) aus derselben geprüften Belegliste. Jeder Satz nennt
-   seine Fakten.
-Danach laufen die regelbasierten Prüfungen (checks.py). Hat ein Text Befunde der Stufe
-fail, korrigiert das schreibende Modell einmal die betroffenen Sätze (correct_record), dann
-laufen alle Regeln neu.
-3. KI-Prüfung mit einem Modell einer anderen Familie (separat, siehe ai_check), mit einer
-   Nachfrage für Sätze ohne Urteil.
+2. Deutsche Texte aus der geprüften Belegliste. Jeder Satz nennt seine Fakten. Danach die
+   regelbasierten Prüfungen (checks.py); Befunde fail korrigiert das schreibende Modell
+   einmal (correct_record).
+3. Übersetzung der deutschen Fassung nach fr und it, Satz für Satz (translate_record).
+   Anzahl Sätze und Fakten übernimmt der Code aus der deutschen Fassung. Regelbefunde fail
+   in fr oder it lösen einmal eine neue Übersetzung der betroffenen Sätze aus.
+4. KI-Prüfung mit einem Modell einer anderen Familie (ai_check), mit Nachfrage für Sätze
+   ohne Urteil und einer zweiten Meinung zu jedem Befund. Bestätigte Befunde korrigiert
+   review_record einmal, danach Regeln und KI-Prüfung noch einmal.
 """
 
+import copy
 import hashlib
 import json
 import os
@@ -21,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 from ..paths import DATA
+from . import glossary as gloss
 from .checks import apply_rule_checks, texts_hash
 from .llm import AnswerPending, LlmClient, ModelError, Usage
 from .markers import clean_sentences
@@ -208,7 +212,17 @@ def _official(src: BusinessSource, lang: str) -> str:
     ]
     if src.author.get(lang):
         lines.append(f"Urheberschaft (amtlich): {src.author[lang]}")
+    if src.authority.get(lang):
+        lines.append(f"Zuständige Behörde (amtlich): {src.authority[lang]}")
     return "\n".join(lines)
+
+
+def _glossary_block(src: BusinessSource, langs: list[str]) -> str:
+    """Begriffsliste des Geschäfts für einen Auftrag, leer ohne Einträge."""
+    lines = gloss.prompt_block(src.glossary, langs)
+    if not lines:
+        return ""
+    return f"\n\nBegriffsliste (amtliche Bezeichnungen der Parlamentsdienste):\n{lines}"
 
 
 def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, str]:
@@ -332,7 +346,8 @@ def write_messages(
         ),
     )
     user = f"{_official(src, lang)}\n\nBelegliste (geprüft):\n{_belegliste(facts)}"
-    if lang != "de":
+    user += _glossary_block(src, [lang])
+    if lang != settings.base_language:
         limit = settings.raw["source"]["max_chars_per_field"]
         user += (
             f"\n\nAmtlicher Text in dieser Sprache, nur für Begriffe und Bezeichnungen:\n\n"
@@ -349,8 +364,11 @@ def generate_record(
     names=None,
     writer_info: dict | None = None,
 ) -> dict:
-    """Belegliste und Texte für ein Geschäft, mit regelbasierten Prüfungen."""
+    """Belegliste, deutsche Texte und Übersetzungen für ein Geschäft, mit regelbasierten
+    Prüfungen und höchstens einer Korrektur der deutschen Fassung und einer neuen
+    Übersetzung der Sätze mit Regelbefund (docs/texte.md, Ablauf)."""
     usage = Usage()
+    base = settings.base_language
     record: dict = {
         "id": src.id,
         "number": src.number,
@@ -362,7 +380,7 @@ def generate_record(
         "source": {
             "snapshot": src.snapshot,
             "downloadedAt": src.downloaded_at,
-            "fields": src.field_names("de"),
+            "fields": src.field_names(base),
             "hash": src.hash(),
             "url": src.url,
         },
@@ -374,6 +392,10 @@ def generate_record(
             "promptHash": settings.prompt_hash,
         },
     }
+    if src.glossary:
+        # Begriffsliste dieses Geschäfts mit Herkunft (P8); Grundlage von glossary_term
+        record["generated"]["glossaryVersion"] = gloss.version()
+        record["generated"]["glossary"] = gloss.record_entries(src.glossary)
     try:
         system, user = facts_messages(src, settings)
         data, u = client.complete_json(writer, system, user, FACTS_SCHEMA, "facts", _validate_facts)
@@ -396,33 +418,22 @@ def generate_record(
             record["rejectedFacts"] = rejected
         if len(facts) < settings.raw["facts"]["min"]:
             raise ModelError(f"nur {len(facts)} geprüfte Fakten")
-        pending: list = []
         fields = ["title", *settings.source_fields]
         markers = {"removed": 0, "split": 0}
-        for lang in settings.languages:
-            system, user = write_messages(src, facts, lang, settings)
-            try:
-                data, u = client.complete_json(
-                    writer, system, user, TEXTS_SCHEMA, "texts", _validate_texts
-                )
-            except AnswerPending as e:
-                # Ablauf «chat»: alle Sprachen auf einmal beauftragen
-                pending.extend(e.paths)
-                continue
-            usage.add(u)
-            record["texts"][lang] = {}
-            for kind in TEXT_KINDS:
-                items = [
-                    {"text": s["text"].strip(), "facts": [str(i) for i in s["facts"]]}
-                    for s in data[kind]
-                ]
-                # Belegmarken im Text (docs/texte.md, Belegmarken)
-                items, stats = clean_sentences(items, fields, settings.abbreviations(lang))
-                record["texts"][lang][kind] = items
-                for key in markers:
-                    markers[key] += stats[key]
-        if pending:
-            raise AnswerPending(pending)
+        system, user = write_messages(src, facts, base, settings)
+        data, u = client.complete_json(writer, system, user, TEXTS_SCHEMA, "texts", _validate_texts)
+        usage.add(u)
+        record["texts"][base] = {}
+        for kind in TEXT_KINDS:
+            items = [
+                {"text": s["text"].strip(), "facts": [str(i) for i in s["facts"]]}
+                for s in data[kind]
+            ]
+            # Belegmarken im Text (docs/texte.md, Belegmarken)
+            items, stats = clean_sentences(items, fields, settings.abbreviations(base))
+            record["texts"][base][kind] = items
+            for key in markers:
+                markers[key] += stats[key]
         if markers["removed"]:
             record["generated"]["markers"] = markers
     except ModelError as e:
@@ -430,11 +441,313 @@ def generate_record(
         record["error"] = str(e)
     record["generated"]["usage"] = usage.as_dict(writer.price)
     apply_rule_checks(record, settings, src, names)
-    if not record.get("error"):
-        correct_record(src, record, settings, writer, client, names, usage)
-        # Der Korrekturauftrag zählt zum Verbrauch des Schreibens (Kostendeckel)
+    if record.get("error"):
+        return record
+    # Korrektur der deutschen Fassung, dann Übersetzung; der Verbrauch zählt zum Schreiben
+    correct_record(src, record, settings, writer, client, names, usage, langs=[base])
+    held = untranslated_reason(record, settings)
+    if held:
+        # Deutsche Fassung bleibt gesperrt: keine Übersetzung, keine KI-Prüfung (Kosten)
+        record["generated"]["translation"] = {"from": base, "languages": [], "skipped": held}
         record["generated"]["usage"] = usage.as_dict(writer.price)
+        apply_rule_checks(record, settings, src, names)
+        return record
+    try:
+        translate_record(src, record, settings, writer, client, usage)
+    except ModelError as e:
+        usage.add(e.usage)
+        record["error"] = str(e)
+    else:
+        apply_rule_checks(record, settings, src, names)
+        retranslate_fails(src, record, settings, writer, client, names, usage)
+    record["generated"]["usage"] = usage.as_dict(writer.price)
+    apply_rule_checks(record, settings, src, names)
     return record
+
+
+# Übersetzung (docs/texte.md, Übersetzung)
+
+
+def untranslated_reason(record: dict, settings: TextSettings) -> str | None:
+    """Grund, die Übersetzung auszulassen: Mit Korrektur (correction.enabled) hat die deutsche
+    Fassung nach der Regelkorrektur noch Befunde fail (Regeln, Sprache de). Der Text bleibt
+    gesperrt, Übersetzung und KI-Prüfung würden nur kosten. None = übersetzen."""
+    if not settings.correction_rounds:
+        return None
+    base = settings.base_language
+    checks = sorted({x["check"] for x in rule_fails(record) if x.get("lang") == base})
+    if not checks:
+        return None
+    return f"deutsche Fassung nach der Korrektur mit Befund fail: {', '.join(checks)}"
+
+
+def translation_schema(ids: list[str]) -> dict:
+    """Schema der Übersetzung: pro ID genau ein Text. Fakten und Anzahl Sätze übernimmt der
+    Code aus der deutschen Fassung."""
+    return {
+        "type": "object",
+        "properties": {
+            "sentences": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string", "enum": list(ids)},
+                        "text": {"type": "string"},
+                    },
+                    "required": ["id", "text"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["sentences"],
+        "additionalProperties": False,
+    }
+
+
+def _translation_validator(ids: list[str]):
+    """Jede ID genau einmal, keine fremde, jeder Text nicht leer."""
+
+    def validate(data: dict) -> None:
+        items = data["sentences"]
+        if not isinstance(items, list):
+            raise ValueError("sentences ist keine Liste")
+        seen: set[str] = set()
+        for x in items:
+            if not isinstance(x, dict):
+                raise ValueError("Eintrag in sentences ist kein Objekt")
+            sid = x.get("id")
+            if sid not in ids:
+                raise ValueError(f"unbekannte Satz-ID {sid!r}")
+            if sid in seen:
+                raise ValueError(f"{sid} doppelt")
+            if not isinstance(x.get("text"), str) or not x["text"].strip():
+                raise ValueError(f"{sid}: Satz ohne Text")
+            seen.add(sid)
+        missing = [i for i in ids if i not in seen]
+        if missing:
+            raise ValueError(f"ohne Übersetzung: {', '.join(missing)}")
+
+    return validate
+
+
+def _base_id(sid: str, base: str) -> str:
+    """ID des deutschen Satzes zu einer Satz-ID der Übersetzung (fr.summary.2 -> de.summary.2)."""
+    return base + sid[sid.index(".") :]
+
+
+def _attribution_note(sentence: dict, record: dict, settings: TextSettings, lang: str) -> str:
+    """Hinweis im Übersetzungsauftrag, wenn der Satz eine Zuschreibung braucht."""
+    fields = set((settings.raw.get("attribution") or {}).get("fields") or [])
+    facts = {x["id"]: x for x in record.get("facts") or []}
+    if not any((facts.get(i) or {}).get("field") in fields for i in sentence.get("facts") or []):
+        return ""
+    phrases = (settings.raw.get("attribution") or {}).get("phrases") or []
+    example = next((p.get(lang) for p in phrases if p.get(lang)), None)
+    return f", Zuschreibung erhalten{f' («{example}»)' if example else ''}"
+
+
+def translation_messages(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    lang: str,
+    ids: list[str],
+    hints: dict[str, list[str]] | None = None,
+) -> tuple[str, str]:
+    """Auftrag zur Übersetzung der deutschen Sätze ids (IDs der Zielsprache) nach lang: amtliche
+    Angaben und amtlicher Text in der Zielsprache, Begriffsliste, jeder deutsche Satz mit ID.
+    hints: Befunde zu einer früheren Übersetzung eines Satzes (neue Übersetzung)."""
+    base = settings.base_language
+    rules = settings.raw["language_rules"][lang]
+    attribution = settings.raw.get("attribution") or {}
+    terms = settings.banned_terms(lang) + settings.loaded_terms(lang)
+    banned = "; ".join(
+        f"«{_readable(t['term'])}» ({t['instead']})" for t in terms if t.get("instead")
+    )
+    phrases = "; ".join(
+        f"«{p[base]}» -> «{p[lang]}»"
+        for p in attribution.get("phrases") or []
+        if p.get(base) and p.get(lang)
+    )
+    system = render(
+        settings.prompts["translate"],
+        language=rules["name"],
+        language_rules=rules["rules"],
+        teaser_max_chars=settings.limit("teaser", "max_chars"),
+        summary_max_chars=settings.limit("summary", "max_chars"),
+        easy_max_chars=settings.limit("summaryEasy", "max_chars"),
+        easy_max_words=settings.limit("summaryEasy", "max_words_per_sentence"),
+        attribution_phrases=phrases or "keine",
+        attribution_markers=", ".join((attribution.get("markers") or {}).get(lang) or [])
+        or "keine",
+        banned_terms=banned or "keine",
+    )
+    where = sentence_ids(record, settings)
+    lines = []
+    for sid in ids:
+        _, kind, n = where[_base_id(sid, base)]
+        s = record["texts"][base][kind][n - 1]
+        lines.append(f"[{sid}] ({kind}{_attribution_note(s, record, settings, lang)}) {s['text']}")
+    limit = settings.raw["source"]["max_chars_per_field"]
+    user = f"{_official(src, lang)}" + _glossary_block(src, [base, lang])
+    block = _source_block(src, lang, limit, with_title=False)
+    if block:
+        user += (
+            f"\n\nAmtlicher Text in der Zielsprache, nur für Begriffe und Bezeichnungen:\n\n{block}"
+        )
+    user += "\n\nDeutsche Sätze:\n" + "\n".join(lines)
+    if hints:
+        user += "\n\nBefunde zur bisherigen Übersetzung dieser Sätze:\n" + "\n".join(
+            f"- {sid}: {h}" for sid in ids for h in hints.get(sid, [])
+        )
+    user += f"\n\nZu übersetzen: {', '.join(ids)}"
+    return system, user
+
+
+def _translate(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client: LlmClient,
+    usage: Usage,
+    lang: str,
+    ids: list[str],
+    hints: dict[str, list[str]] | None = None,
+) -> dict[str, str]:
+    """Ein Übersetzungsauftrag: ID der Zielsprache -> Text. Der Verbrauch zählt zu usage,
+    auch bei einem Fehler (ModelError mit dem Verbrauch aller Versuche)."""
+    system, user = translation_messages(src, record, settings, lang, ids, hints)
+    try:
+        data, u = client.complete_json(
+            writer,
+            system,
+            user,
+            translation_schema(ids),
+            "translation",
+            _translation_validator(ids),
+        )
+    except ModelError as e:
+        usage.add(e.usage)
+        e.usage = Usage()  # schon gezählt
+        raise
+    usage.add(u)
+    return {x["id"]: x["text"].strip() for x in data["sentences"]}
+
+
+def _set_translation(record: dict, settings: TextSettings, sid: str, text: str) -> None:
+    """Setzt einen übersetzten Satz; die Fakten kommen aus dem deutschen Satz."""
+    lang, kind, n = sid.split(".")
+    base_sentence = record["texts"][settings.base_language][kind][int(n) - 1]
+    record["texts"][lang][kind][int(n) - 1] = {
+        "text": text,
+        "facts": list(base_sentence.get("facts") or []),
+    }
+
+
+def translate_record(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client: LlmClient,
+    usage: Usage,
+) -> None:
+    """Übersetzt die deutsche Fassung in jede weitere Sprache, ein Auftrag pro Sprache, Satz
+    für Satz. Anzahl Sätze und Fakten wie in der deutschen Fassung. Ablauf «chat»: fehlende
+    Antworten aller Sprachen auf einmal (AnswerPending)."""
+    base = settings.base_language
+    pending: list = []
+    for lang in settings.languages[1:]:
+        ids = [
+            f"{lang}.{kind}.{n}"
+            for kind in TEXT_KINDS
+            for n, _ in enumerate(record["texts"][base].get(kind) or [], start=1)
+        ]
+        try:
+            texts = _translate(src, record, settings, writer, client, usage, lang, ids)
+        except AnswerPending as e:
+            pending.extend(e.paths)
+            continue
+        record["texts"][lang] = {
+            kind: [dict(s) for s in record["texts"][base].get(kind) or []] for kind in TEXT_KINDS
+        }
+        for sid, text in texts.items():
+            _set_translation(record, settings, sid, text)
+    if pending:
+        raise AnswerPending(pending)
+    record["generated"]["translation"] = {"from": base, "languages": settings.languages[1:]}
+
+
+# Regeln, die eine neue Übersetzung nicht beheben kann: Sie kommen aus der deutschen Fassung
+# (Anzahl Sätze, Fakten) oder betreffen keinen Satz.
+NOT_BY_TRANSLATION = {
+    "missing_text",
+    "sentence_count",
+    "sentence_without_fact",
+    "unknown_fact",
+    "federal_council_position_missing",
+    "quote_not_found",
+}
+
+
+def _hint(x: dict, settings: TextSettings) -> str:
+    detail = x.get("detail", "")
+    hint = _term_hint(settings, x.get("lang"), detail)
+    return f"{x['check']} ({detail}{hint})"
+
+
+def retranslate_fails(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client: LlmClient,
+    names,
+    usage: Usage,
+) -> None:
+    """Regelbefunde fail in einer Übersetzung: einmal neu übersetzen, nur die betroffenen
+    Sätze (ein Befund zu einem ganzen Text gibt alle seine Sätze frei), mit den Befunden als
+    Hinweis. Festgehalten in generated.translation.correction (P8)."""
+    if not settings.correction_rounds:
+        return
+    base = settings.base_language
+    fails = [
+        x
+        for x in rule_fails(record)
+        if x.get("lang") not in (None, base) and x["check"] not in NOT_BY_TRANSLATION
+    ]
+    if not fails:
+        return
+    where = sentence_ids(record, settings)
+    targets: dict[str, list[str]] = {}
+    hints: dict[str, list[str]] = {}
+    for lang in settings.languages[1:]:
+        own = [x for x in fails if x.get("lang") == lang]
+        ids = correction_targets(own, where)
+        for x in own:
+            scope = correction_targets([x], where)
+            for sid in scope:
+                hints.setdefault(sid, []).append(_hint(x, settings))
+        if ids:
+            targets[lang] = ids
+    if not targets:
+        return
+    log: dict = {"before": [dict(x) for x in fails], "sentences": [], "changedSentences": 0}
+    for lang, ids in targets.items():
+        previous = {sid: record["texts"][lang][where[sid][1]][where[sid][2] - 1] for sid in ids}
+        try:
+            texts = _translate(src, record, settings, writer, client, usage, lang, ids, hints)
+        except ModelError as e:
+            log["error"] = str(e)
+            break
+        for sid, text in texts.items():
+            _set_translation(record, settings, sid, text)
+            log["sentences"].append(sid)
+            log["changedSentences"] += text != previous[sid].get("text")
+    record["generated"].setdefault("translation", {})["correction"] = log
+    apply_rule_checks(record, settings, src, names)
 
 
 # Korrekturrunde (docs/texte.md, Korrektur)
@@ -553,10 +866,15 @@ def correction_messages(
     settings: TextSettings,
     fails: list[dict],
     targets: list[str],
+    ai: bool = False,
 ) -> tuple[str, str]:
-    """Auftrag an den Schreiber: Belegliste, alle eigenen Sätze (alle Sprachen und Fassungen,
-    damit sie übereinstimmen), die Befunde und die IDs der Sätze, die er ändern darf."""
+    """Auftrag an den Schreiber: Belegliste, alle eigenen deutschen Sätze (alle Fassungen,
+    damit sie übereinstimmen), die Befunde und die IDs der Sätze, die er ändern darf.
+    ai: Befunde der KI-Prüfung (bestätigt); dann stehen unter jedem freigegebenen Satz die
+    Zitate seiner Fakten."""
+    base = settings.base_language
     attribution = settings.raw.get("attribution") or {}
+    rules = settings.raw["language_rules"][base]
     system = render(
         settings.prompts["correct"],
         teaser_max_chars=settings.limit("teaser", "max_chars"),
@@ -568,41 +886,90 @@ def correction_messages(
         easy_max_chars=settings.limit("summaryEasy", "max_chars"),
         easy_max_words=settings.limit("summaryEasy", "max_words_per_sentence"),
         attribution_fields=", ".join(attribution.get("fields") or []) or "keines",
-        attribution_markers="; ".join(
-            f"{lang}: {', '.join(words)}"
-            for lang, words in (attribution.get("markers") or {}).items()
-        )
+        attribution_markers=", ".join((attribution.get("markers") or {}).get(base) or [])
         or "keine",
-        language_rules="\n".join(
-            f"- {settings.raw['language_rules'][lang]['name']}: "
-            f"{settings.raw['language_rules'][lang]['rules']}"
-            for lang in settings.languages
-        ),
+        language_rules=f"- {rules['name']}: {rules['rules']}",
     )
+    facts = {x["id"]: x for x in record["facts"]}
     lines = []
     for sid, (lang, kind, n) in sentence_ids(record, settings).items():
+        if lang != base:
+            continue
         s = record["texts"][lang][kind][n - 1]
         lines.append(f"[{sid}] {s['text']}")
         lines.append(f"    Fakten: {', '.join(s.get('facts') or []) or 'keine'}")
+        if ai and sid in targets:
+            for i in s.get("facts") or []:
+                x = facts.get(i)
+                cited = f"Feld {x['field']}: «{x['quote']}»" if x else "nicht in der Belegliste"
+                lines.append(f"      {i}: {cited}")
     problems = []
     for x in fails:
         where = ".".join(str(x[k]) for k in ("lang", "text", "sentence") if x.get(k) is not None)
         if x.get("sentence") is None:
             where += " (ganzer Text)"
         hint = _term_hint(settings, x.get("lang"), x.get("detail", ""))
+        confirmed = f"; zweite Meinung: {x['confirmation']}" if x.get("confirmation") else ""
         if x["check"] in ("banned_term", "loaded_term") and hint:
             problems.append(f"- {where}: {x['check']} ({x.get('detail', '')}{hint})")
         else:
-            problems.append(f"- {where}: {x['check']} ({x.get('detail', '')})")
+            problems.append(f"- {where}: {x['check']} ({x.get('detail', '')}{confirmed})")
+    heading = "Befunde der KI-Prüfung (bestätigt)" if ai else "Befunde der Regelprüfung"
     user = (
-        f"{_official(src, 'de')}\n\nBelegliste (geprüft):\n{_belegliste(record['facts'])}\n\n"
-        "Deine Sätze:\n"
+        f"{_official(src, base)}\n\nBelegliste (geprüft):\n{_belegliste(record['facts'])}"
+        + _glossary_block(src, [base])
+        + "\n\nDeine Sätze:\n"
         + "\n".join(lines)
-        + "\n\nBefunde der Regelprüfung:\n"
+        + f"\n\n{heading}:\n"
         + "\n".join(problems)
         + f"\n\nÄndern darfst du nur diese Sätze: {', '.join(targets)}"
     )
     return system, user
+
+
+def _replace(
+    record: dict, lang: str, replace: dict[str, list[dict]], settings: TextSettings
+) -> tuple[int, dict[str, int], dict[str, list[int | None]]]:
+    """Ersetzt in einer Sprache jeden Satz aus replace (nach der Bereinigung der Belegmarken).
+    Ergebnis: Anzahl geänderter Sätze, entfernte Belegmarken und pro Text die Herkunft jedes
+    neuen Satzes (Nummer des alten Satzes, None für einen neuen oder geänderten)."""
+    fields = ["title", *settings.source_fields]
+    changed = 0
+    markers = {"removed": 0, "split": 0}
+    origins: dict[str, list[int | None]] = {}
+    for kind in TEXT_KINDS:
+        old = record["texts"].get(lang, {}).get(kind)
+        if not old:
+            continue
+        new, origin = [], []
+        for n, s in enumerate(old, start=1):
+            sid = f"{lang}.{kind}.{n}"
+            if sid not in replace:
+                new.append(s)
+                origin.append(n)
+                continue
+            items, stats = clean_sentences(replace[sid], fields, settings.abbreviations(lang))
+            for key in markers:
+                markers[key] += stats[key]
+            if items != [s]:
+                changed += 1
+                origin += [None] * len(items)
+            else:
+                origin.append(n)
+            new.extend(items)
+        record["texts"][lang][kind] = new
+        origins[kind] = origin
+    return changed, markers, origins
+
+
+def _replacements(data: dict) -> dict[str, list[dict]]:
+    return {
+        x["id"]: [
+            {"text": s["text"].strip(), "facts": list(dict.fromkeys(str(i) for i in s["facts"]))}
+            for s in x["replacement"]
+        ]
+        for x in data["sentences"]
+    }
 
 
 def apply_correction(
@@ -611,34 +978,14 @@ def apply_correction(
     """Setzt die Antwort ein: Jeder freigegebene Satz wird durch seine Sätze ersetzt (nach
     der Bereinigung der Belegmarken), alle übrigen bleiben unverändert. Ergebnis: Anzahl
     geänderter Sätze und entfernte Belegmarken."""
-    replace = {
-        x["id"]: [
-            {"text": s["text"].strip(), "facts": list(dict.fromkeys(str(i) for i in s["facts"]))}
-            for s in x["replacement"]
-        ]
-        for x in data["sentences"]
-    }
-    fields = ["title", *settings.source_fields]
+    replace = _replacements(data)
     changed = 0
     markers = {"removed": 0, "split": 0}
     for lang in settings.languages:
-        for kind in TEXT_KINDS:
-            old = record["texts"].get(lang, {}).get(kind)
-            if not old:
-                continue
-            new = []
-            for n, s in enumerate(old, start=1):
-                sid = f"{lang}.{kind}.{n}"
-                if sid not in replace:
-                    new.append(s)
-                    continue
-                items, stats = clean_sentences(replace[sid], fields, settings.abbreviations(lang))
-                for key in markers:
-                    markers[key] += stats[key]
-                if items != [s]:
-                    changed += 1
-                new.extend(items)
-            record["texts"][lang][kind] = new
+        n, stats, _ = _replace(record, lang, replace, settings)
+        changed += n
+        for key in markers:
+            markers[key] += stats[key]
     return changed, markers
 
 
@@ -650,18 +997,21 @@ def correct_record(
     client: LlmClient,
     names,
     usage: Usage,
+    langs: list[str] | None = None,
 ) -> None:
     """Korrekturrunde: Hat der Text Befunde der Regeln mit Stufe fail, korrigiert das
     schreibende Modell die betroffenen Sätze, höchstens correction.max_rounds Mal. Danach
     laufen alle Regeln neu. Festgehalten in generated.correction (P8); der Text vor der
     Korrektur wird nicht gespeichert, die Befunde reichen. Scheitert der Auftrag, bleibt der
-    Text unverändert (und gesperrt), der Verbrauch zählt."""
+    Text unverändert (und gesperrt), der Verbrauch zählt. langs: nur Befunde dieser Sprachen
+    (Standard: die deutsche Fassung, vor der Übersetzung)."""
+    langs = langs or [settings.base_language]
     rounds = changed = 0
     before: list[dict] | None = None
     error = None
     markers = {"removed": 0, "split": 0}
     for _ in range(settings.correction_rounds):
-        fails = rule_fails(record)
+        fails = [x for x in rule_fails(record) if x.get("lang") in langs]
         targets = correction_targets(fails, sentence_ids(record, settings))
         if not fails or not targets:
             break
@@ -716,8 +1066,10 @@ def sentence_ids(record: dict, settings: TextSettings) -> dict[str, tuple[str, s
 def check_messages(
     src: BusinessSource, record: dict, settings: TextSettings, only: list[str] | None = None
 ) -> tuple[str, str]:
-    """Auftrag an die KI-Prüfung: ganze deutsche Quelle (alle Felder), Belegliste und jeder
-    Satz mit seiner ID und den Zitaten seiner Fakten. only: nur diese Sätze (Nachfrage)."""
+    """Auftrag an die KI-Prüfung: ganze deutsche Quelle (alle Felder), amtlicher Text in den
+    übrigen Sprachen, Begriffsliste, Belegliste und jeder Satz mit seiner ID und den Zitaten
+    seiner Fakten. only: nur diese Sätze (Nachfrage)."""
+    base = settings.base_language
     limit = settings.raw["source"]["max_chars_per_field"]
     facts = {x["id"]: x for x in record["facts"]}
     texts = []
@@ -730,12 +1082,127 @@ def check_messages(
             x = facts.get(i)
             cited = f"Feld {x['field']}: «{x['quote']}»" if x else "nicht in der Belegliste"
             texts.append(f"    {i}: {cited}")
-    user = (
-        f"{_official(src, 'de')}\n\nAmtliche Quelle:\n\n{_source_block(src, 'de', limit)}\n\n"
-        f"Belegliste:\n{_belegliste(record['facts'])}\n\n"
+    user = f"{_official(src, base)}\n\nAmtliche Quelle:\n\n{_source_block(src, base, limit)}"
+    for lang in settings.languages[1:]:
+        if block := _source_block(src, lang, limit):
+            user += f"\n\nAmtlicher Text {lang} (für die amtlichen Bezeichnungen):\n\n{block}"
+    user += _glossary_block(src, settings.languages)
+    user += (
+        f"\n\nBelegliste:\n{_belegliste(record['facts'])}\n\n"
         "Zu prüfende Sätze, jeder mit den Zitaten seiner Fakten:\n" + "\n".join(texts)
     )
     return settings.prompts["check"], user
+
+
+CONFIRM_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "confirmed": {"type": "boolean"},
+        "words": {"type": "string"},
+        "reason": {"type": "string"},
+    },
+    "required": ["confirmed", "words", "reason"],
+    "additionalProperties": False,
+}
+
+
+def _confirm_validator(sentence: str):
+    """Antwort der zweiten Meinung: Ein bestätigter Befund zitiert Wörter aus dem Satz
+    (Zitatpflicht wie bei der KI-Prüfung)."""
+
+    def validate(data: dict) -> None:
+        if not isinstance(data.get("confirmed"), bool):
+            raise ValueError("confirmed muss true oder false sein")
+        if not isinstance(data.get("words"), str) or not isinstance(data.get("reason"), str):
+            raise ValueError("words und reason müssen Text sein")
+        if not data["reason"].strip():
+            raise ValueError("reason ist leer")
+        if data["confirmed"] and not quoted_in_sentence(data["words"], sentence):
+            raise ValueError("words steht nicht wörtlich im Satz")
+
+    return validate
+
+
+def confirm_messages(
+    src: BusinessSource, record: dict, settings: TextSettings, finding: dict
+) -> tuple[str, str]:
+    """Auftrag für die zweite Meinung zu einem Befund: Quelle (de, bei fr oder it auch in
+    dieser Sprache), Begriffsliste, der Satz mit den Zitaten seiner Fakten, bei fr oder it
+    die deutsche Fassung desselben Satzes, der Befund."""
+    base = settings.base_language
+    limit = settings.raw["source"]["max_chars_per_field"]
+    lang, kind, n = finding["lang"], finding["text"], finding["sentence"]
+    sentence = record["texts"][lang][kind][n - 1]
+    facts = {x["id"]: x for x in record["facts"]}
+    user = f"{_official(src, base)}\n\nAmtliche Quelle:\n\n{_source_block(src, base, limit)}"
+    if lang != base and (block := _source_block(src, lang, limit)):
+        user += f"\n\nAmtlicher Text {lang}:\n\n{block}"
+    user += _glossary_block(src, settings.languages)
+    user += f"\n\nZu beurteilender Satz {lang}.{kind}.{n}: {sentence['text']}"
+    for i in sentence.get("facts") or []:
+        x = facts.get(i)
+        cited = f"Feld {x['field']}: «{x['quote']}»" if x else "nicht in der Belegliste"
+        user += f"\n    {i}: {cited}"
+    german = (record["texts"].get(base) or {}).get(kind) or []
+    if lang != base and n <= len(german):
+        user += f"\n\nDeutsche Fassung desselben Satzes {base}.{kind}.{n}: {german[n - 1]['text']}"
+    issue = finding["check"].removeprefix("ai_")
+    user += f"\n\nBefund der ersten Prüfung: {issue}: {finding.get('detail', '')}"
+    return settings.prompts["confirm"], user
+
+
+def _confirm(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client: LlmClient,
+    findings: list[dict],
+    usage: Usage,
+) -> tuple[list[dict], list[dict], dict]:
+    """Zweite Meinung zu jedem Befund (ai_check.confirm). Ergebnis: bestätigte Befunde (mit
+    «confirmation»), verworfene (mit «reason») und Zählung. Ohne gültige Antwort bleibt ein
+    Befund bestehen (er sperrt), gekennzeichnet. Nicht gefragt wird zu Befunden ohne
+    Prüfgegenstand (Zitat nicht im Satz, Urteil «problem» ohne Befund) und über
+    ai_check.max_confirm hinaus: Diese Befunde bleiben und sperren (P8), gekennzeichnet."""
+    kept, dismissed = [], []
+    stats = {"asked": 0, "confirmed": 0, "dismissed": 0, "failed": 0}
+    limit = settings.check_max_confirm
+    for f in findings:
+        if f.get("unconfirmable"):
+            stats["notAsked"] = stats.get("notAsked", 0) + 1
+            kept.append({**f, "confirmation": f"nicht gestellt ({f['unconfirmable']})"})
+            continue
+        if limit is not None and stats["asked"] >= limit:
+            stats["overLimit"] = stats.get("overLimit", 0) + 1
+            kept.append({**f, "confirmation": "nicht gestellt (ai_check.max_confirm erreicht)"})
+            continue
+        stats["asked"] += 1
+        text = record["texts"][f["lang"]][f["text"]][f["sentence"] - 1]["text"]
+        system, user = confirm_messages(src, record, settings, f)
+        try:
+            data, u = client.complete_json(
+                checker, system, user, CONFIRM_SCHEMA, "confirm", _confirm_validator(text)
+            )
+        except ModelError as e:
+            usage.add(e.usage)
+            stats["failed"] += 1
+            kept.append({**f, "confirmation": "zweite Meinung ohne gültige Antwort"})
+            continue
+        usage.add(u)
+        reason = data["reason"].strip()
+        if data["confirmed"]:
+            stats["confirmed"] += 1
+            kept.append({**f, "confirmation": f"«{data['words'].strip()}»: {reason}"})
+        else:
+            stats["dismissed"] += 1
+            dismissed.append({**f, "reason": reason})
+    return kept, dismissed, stats
+
+
+# Befunde ohne Prüfgegenstand: keine zweite Meinung, sie sperren direkt (P8)
+UNQUOTED = "Zitat steht nicht im Satz"
+NO_FINDING = "Urteil «problem» ohne Angabe eines Befunds"
 
 
 def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
@@ -743,6 +1210,7 @@ def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
     for y in x["findings"]:
         if not quoted_in_sentence(y.get("words"), text):
             y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
+            y["unconfirmable"] = UNQUOTED
     found[x["id"]] += x["findings"]
     if x["verdict"] == "problem":
         problem.add(x["id"])
@@ -765,7 +1233,11 @@ def ai_check(
     gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert.
     Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
     (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde; ein
-    Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8)."""
+    Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8).
+    Mit ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
+    ai_check.max_confirm Aufrufe; nicht bestätigte Befunde stehen unter checks.ai.dismissed und
+    sperren nicht. Befunde mit Zitat, das nicht im Satz steht, und ai_other ohne Befund gehen
+    nicht in die zweite Meinung, sie sperren direkt."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
@@ -829,22 +1301,31 @@ def ai_check(
     for sid in ids:
         lang, kind, n = where[sid]
         items = found[sid] or (
-            [{"issue": "other", "explanation": "Urteil «problem» ohne Angabe eines Befunds"}]
+            [{"issue": "other", "explanation": NO_FINDING, "unconfirmable": NO_FINDING}]
             if sid in problem
             else []
         )
         for x in items:
             words = (x.get("words") or "").strip()
             detail = x["explanation"].strip()
-            findings.append(
-                {
-                    "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
-                    "lang": lang,
-                    "text": kind,
-                    "sentence": n,
-                    "detail": f"«{words}»: {detail}" if words else detail,
-                }
-            )
+            item = {
+                "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
+                "lang": lang,
+                "text": kind,
+                "sentence": n,
+                "detail": f"«{words}»: {detail}" if words else detail,
+            }
+            if x.get("unconfirmable"):
+                item["unconfirmable"] = x["unconfirmable"]
+            findings.append(item)
+    dismissed: list[dict] = []
+    confirm = None
+    if findings and settings.check_confirm:
+        findings, dismissed, confirm = _confirm(
+            src, record, settings, checker, client, findings, usage
+        )
+    # Kennzeichnung nur für die zweite Meinung, nicht gespeichert
+    findings = [{k: v for k, v in x.items() if k != "unconfirmable"} for x in findings]
     record.setdefault("checks", {})["ai"] = {
         "model": checker_info or checker.describe(),
         "date": date.today().isoformat(),
@@ -854,11 +1335,176 @@ def ai_check(
         "findings": findings,
         "usage": usage.as_dict(checker.price),
     }
+    if dismissed:
+        record["checks"]["ai"]["dismissed"] = dismissed
+    if confirm:
+        record["checks"]["ai"]["confirm"] = confirm
     if unquoted_total:
         follow_up["unquoted"] = unquoted_total
     if follow_up["rounds"]:
         record["checks"]["ai"]["followUp"] = follow_up
     return apply_rule_checks(record, settings, src)
+
+
+# Korrektur bestätigter Befunde der KI-Prüfung (docs/texte.md, Korrektur)
+
+
+def _merge_usage(a: dict | None, b: dict | None, price) -> dict:
+    total = Usage.from_dict(a)
+    total.add(Usage.from_dict(b))
+    return total.as_dict(price)
+
+
+def _correct_ai(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client: LlmClient,
+    findings: list[dict],
+    usage: Usage,
+) -> dict:
+    """Ein Korrekturauftrag für bestätigte Befunde: deutsche Sätze mit Befund korrigiert der
+    Schreiber (Zitate des Satzes, Befund, nichts Neues), danach werden die zugehörigen
+    Sätze in fr und it neu übersetzt; ein Befund nur in fr oder it gibt nur diesen Satz zur
+    neuen Übersetzung frei. Ergebnis: Protokoll (vorher: Texte der betroffenen Sätze)."""
+    base = settings.base_language
+    where = sentence_ids(record, settings)
+    flagged = [x for x in findings if x.get("lang") and x.get("text") and x.get("sentence")]
+    base_targets = correction_targets([x for x in flagged if x["lang"] == base], where)
+    log: dict = {"previous": {}, "changedSentences": 0, "retranslated": []}
+    for sid in base_targets:
+        lang, kind, n = where[sid]
+        log["previous"][sid] = record["texts"][lang][kind][n - 1]["text"]
+    origins = {
+        kind: list(range(1, len(record["texts"][base].get(kind) or []) + 1)) for kind in TEXT_KINDS
+    }
+    if base_targets:
+        fact_ids = [x["id"] for x in record["facts"]]
+        fails = [x for x in flagged if x["lang"] == base]
+        system, user = correction_messages(src, record, settings, fails, base_targets, ai=True)
+        data, u = client.complete_json(
+            writer,
+            system,
+            user,
+            correction_schema(base_targets, fact_ids),
+            "correction",
+            _correction_validator(base_targets, fact_ids),
+        )
+        usage.add(u)
+        changed, markers, new_origins = _replace(record, base, _replacements(data), settings)
+        origins |= new_origins
+        log["changedSentences"] = changed
+        if markers["removed"]:
+            old = record["generated"].get("markers") or {"removed": 0, "split": 0}
+            record["generated"]["markers"] = {k: old.get(k, 0) + markers[k] for k in markers}
+    hints: dict[str, list[str]] = {}
+    for lang in settings.languages[1:]:
+        own = {(x["text"], x["sentence"]): x for x in flagged if x["lang"] == lang}
+        ids = []
+        for kind in TEXT_KINDS:
+            old = record["texts"].get(lang, {}).get(kind) or []
+            new = []
+            for i, origin in enumerate(origins.get(kind) or [], start=1):
+                sid = f"{lang}.{kind}.{i}"
+                if origin is None or origin > len(old):
+                    new.append({"text": "", "facts": []})
+                    ids.append(sid)
+                    continue
+                new.append(old[origin - 1])
+                if (kind, origin) in own:
+                    x = own[(kind, origin)]
+                    ids.append(sid)
+                    log["previous"][sid] = old[origin - 1]["text"]
+                    hints.setdefault(sid, []).append(
+                        f"{x['check']} ({x.get('detail', '')}; zweite Meinung: "
+                        f"{x.get('confirmation', '')})"
+                    )
+            record["texts"].setdefault(lang, {})[kind] = new
+        if ids:
+            texts = _translate(src, record, settings, writer, client, usage, lang, ids, hints)
+            for sid, text in texts.items():
+                _set_translation(record, settings, sid, text)
+            log["retranslated"] += ids
+    return log
+
+
+def review_record(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    checker_client: LlmClient,
+    checker_info: dict | None = None,
+    writer: Model | None = None,
+    writer_client: LlmClient | None = None,
+    names=None,
+) -> dict:
+    """KI-Prüfung mit zweiter Meinung und höchstens einer Korrektur bestätigter Befunde
+    (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung. Korrigiert und
+    neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen geprüften oder
+    abgelehnten Text ändert kein Modell (wie decide).
+
+    Nach der Korrektur laufen Regeln und die ganze KI-Prüfung noch einmal (nicht, wenn die
+    Korrektur nichts geändert hat); was dann bestätigt bleibt, sperrt. Scheitert der
+    Korrekturauftrag oder liefert die zweite Prüfung kein gültiges Ergebnis, gelten wieder
+    die Texte und die Prüfung vor der Korrektur, mit dem Fehler in generated.aiCorrection.
+    Der Verbrauch des Schreibers zählt zu generated.usage, der des Prüfers (beide Prüfungen)
+    zu checks.ai.usage. ModelError der ersten Prüfung
+    geht an den Aufrufer."""
+    record = ai_check(src, record, settings, checker, checker_client, checker_info)
+    apply_rule_checks(record, settings, src, names)
+    first = record["checks"]["ai"]
+    gen = record.get("generated") or {}
+    if (
+        not first["findings"]
+        or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
+        or writer is None
+        or writer_client is None
+        or not settings.ai_correction_rounds
+        or gen.get("aiCorrection")
+        or record.get("error")
+    ):
+        return record
+    saved = copy.deepcopy(record["texts"])
+    saved_markers = copy.deepcopy(gen.get("markers"))
+    usage = Usage.from_dict(gen.get("usage"))
+    log: dict = {"rounds": 1, "before": [dict(x) for x in first["findings"]]}
+
+    def restore() -> None:
+        record["texts"] = saved
+        if saved_markers is None:
+            record["generated"].pop("markers", None)
+        else:
+            record["generated"]["markers"] = saved_markers
+
+    try:
+        log |= _correct_ai(src, record, settings, writer, writer_client, first["findings"], usage)
+    except ModelError as e:
+        usage.add(e.usage)
+        restore()
+        log["error"] = str(e)
+        record["generated"]["usage"] = usage.as_dict(writer.price)
+        record["generated"]["aiCorrection"] = log
+        return apply_rule_checks(record, settings, src, names)
+    record["generated"]["usage"] = usage.as_dict(writer.price)
+    record["generated"]["aiCorrection"] = log
+    if texts_hash(record) == first["textsHash"]:
+        # Nichts geändert: Die erste Prüfung gilt weiter, keine zweite
+        return apply_rule_checks(record, settings, src, names)
+    apply_rule_checks(record, settings, src, names)
+    try:
+        record = ai_check(src, record, settings, checker, checker_client, checker_info)
+    except ModelError as e:
+        restore()
+        log["error"] = f"zweite KI-Prüfung: {e}"
+        first["usage"] = _merge_usage(first["usage"], e.usage.as_dict(), checker.price)
+        record["checks"]["ai"] = first
+        return apply_rule_checks(record, settings, src, names)
+    second = record["checks"]["ai"]
+    second["usage"] = _merge_usage(first["usage"], second["usage"], checker.price)
+    second["rounds"] = 2
+    return apply_rule_checks(record, settings, src, names)
 
 
 def decide(

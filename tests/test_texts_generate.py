@@ -84,12 +84,14 @@ TEXTS = {
 
 def check_answer(user: str, findings: list[dict] | None = None) -> dict:
     """Antwort der KI-Prüfung: ein Urteil pro Satz-ID aus dem Auftrag. findings in der
-    gespeicherten Form (lang, text, sentence, issue, explanation) werden «problem»."""
+    gespeicherten Form (lang, text, sentence, issue, explanation, optional words) werden
+    «problem»."""
     out = []
     for sid in re.findall(r"^\[(\w+\.\w+\.\d+)\]", user, flags=re.MULTILINE):
         lang, kind, n = sid.split(".")
         hits = [
             {"issue": x["issue"], "explanation": x["explanation"]}
+            | ({"words": x["words"]} if "words" in x else {})
             for x in findings or []
             if (x["lang"], x["text"], x["sentence"]) == (lang, kind, int(n))
         ]
@@ -112,6 +114,44 @@ def correction_answer(user: str, fix=None) -> dict:
     return {"sentences": out}
 
 
+LANG_CODES = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}
+
+
+def translation_answer(system: str, user: str, texts=TEXTS) -> dict:
+    """Antwort auf einen Übersetzungsauftrag: für jede ID der Text an derselben Stelle in
+    texts (bei mehr Sätzen als dort der letzte)."""
+    lang = LANG_CODES[re.search(r"Zielsprache: (\w+)", system).group(1)]
+    ids = re.search(r"^Zu übersetzen: (.+)$", user, flags=re.MULTILINE).group(1).split(", ")
+    out = []
+    for sid in ids:
+        _, kind, n = sid.split(".")
+        items = texts[lang][kind]
+        out.append({"id": sid, "text": items[min(int(n), len(items)) - 1]["text"]})
+    return {"sentences": out}
+
+
+def confirm_answer(user: str, confirmed: bool = True) -> dict:
+    """Zweite Meinung: bestätigt mit dem ersten Wort des Satzes oder verworfen."""
+    text = re.search(r"^Zu beurteilender Satz [\w.]+: (.*)$", user, flags=re.MULTILINE).group(1)
+    words = text.split()[0] if confirmed else ""
+    return {"confirmed": confirmed, "words": words, "reason": "Attrappe"}
+
+
+def answer(system: str, user: str, texts=TEXTS, findings=None, fix=None, confirm=True) -> dict:
+    """Antwort der Attrappe je nach Auftrag (Systemprompt)."""
+    if "Belegliste an" in system:
+        return {"facts": FACTS}
+    if "drei kurze Texte" in system:
+        return texts[LANG_CODES[re.search(r"Sprache: (\w+)", system).group(1)]]
+    if "korrigierst nur" in system:
+        return correction_answer(user, fix)
+    if "Du übersetzt" in system:
+        return translation_answer(system, user, texts)
+    if "zweite Meinung" in system:
+        return confirm_answer(user, confirm)
+    return check_answer(user, findings)
+
+
 def fake_server(
     log: list,
     texts=TEXTS,
@@ -119,6 +159,7 @@ def fake_server(
     reject_schema=False,
     in_reasoning=False,
     fix=None,
+    confirm=True,
 ):
     """Antwortet je nach verlangtem Schema wie ein OpenAI-kompatibler Server."""
 
@@ -128,16 +169,7 @@ def fake_server(
         if reject_schema and "response_format" in body:
             return httpx.Response(400, json={"error": "response_format not supported"})
         system = body["messages"][0]["content"]
-        if "Belegliste an" in system:
-            content = {"facts": FACTS}
-        elif "drei kurze Texte" in system:
-            lang = re.search(r"Sprache: (\w+)", system).group(1)
-            code = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]
-            content = texts[code]
-        elif "korrigierst nur" in system:
-            content = correction_answer(body["messages"][1]["content"], fix)
-        else:
-            content = check_answer(body["messages"][1]["content"], findings)
+        content = answer(system, body["messages"][1]["content"], texts, findings, fix, confirm)
         # Denkspur vor der Antwort, wie bei Qwen
         text = "<think>überlegen</think>" + json.dumps(content, ensure_ascii=False)
         message = {"role": "assistant", "content": text}

@@ -35,6 +35,7 @@ politmap/
     rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
     topics.yaml        Themenfelder aus den amtlichen Sachbereichen
     texts.yaml         Modelle, Grenzen und Prüfungen der KI-Texte, prompts/ dazu
+    glossary.yaml      Begriffsliste der KI-Texte (amtliche Übersetzungen, eigene Version)
   content/businesses/  KI-Texte pro Geschäft, geprüft im Pull Request
   data/                nicht im Git: raw/, clean/, metrics/ als Parquet, monitor.duckdb
   web/                 React-App (Vite, TypeScript)

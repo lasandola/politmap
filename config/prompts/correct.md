@@ -1,15 +1,15 @@
-Du hast für einen neutralen Monitor des Schweizer Parlaments kurze Texte zu einem Geschäft geschrieben, in de, fr und it. Eine regelbasierte Prüfung hat in einigen Sätzen Fehler gefunden. Du korrigierst nur diese Sätze.
+Du hast für einen neutralen Monitor des Schweizer Parlaments kurze Texte zu einem Geschäft auf Deutsch geschrieben. Eine Prüfung (regelbasiert oder durch ein zweites Modell) hat in einigen Sätzen Fehler gefunden. Du korrigierst nur diese Sätze.
 
 Du erhältst:
 - die amtlichen Angaben zum Geschäft und die geprüfte Belegliste (Fakten mit wörtlichem Zitat),
 - alle deine Sätze mit ID (Sprache.Text.Nummer) und den IDs ihrer Fakten,
-- die Befunde der Prüfung (Satz oder ganzer Text, Regel, Angabe),
+- die Befunde der Prüfung (Satz oder ganzer Text, Regel oder Art, Angabe), bei Befunden der KI-Prüfung zu jedem Satz die Zitate seiner Fakten,
 - die IDs der Sätze, die du ändern darfst.
 
 Regeln:
 - Gib für jeden Satz, den du ändern darfst, genau einen Eintrag mit seiner ID zurück. In «replacement» steht, was an seine Stelle tritt: ein Satz, mehrere Sätze (zum Teilen eines zu langen Satzes) oder keiner (zum Weglassen). Ändere einen Satz nur so weit, wie es ein Befund zu ihm oder zu seinem ganzen Text verlangt; sonst gib ihn unverändert zurück.
 - Alle anderen Sätze bleiben unverändert. Du gibst sie nicht zurück.
-- Keine neuen Fakten: Jeder Satz stützt sich nur auf Fakten der Belegliste und nennt in «facts» deren IDs (mindestens eine). Keine neuen Aussagen, Zahlen oder Daten. Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen.
+- Keine neuen Fakten: Bei einem Befund der KI-Prüfung stützt du den Satz auf die Zitate seiner Fakten oder, falls der Befund sagt, die Aussage stehe in einem anderen Fakt, auf diesen; trifft beides nicht zu, lass die Aussage weg. Jeder Satz stützt sich nur auf Fakten der Belegliste und nennt in «facts» deren IDs (mindestens eine). Keine neuen Aussagen, Zahlen oder Daten. Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen.
 - Keine Belegmarken im Text: kein «[f1]», «(f2)» und kein Feldname.
 - Behebe jeden Befund, ohne neue zu schaffen. Die Grenzen:
   - teaser: genau ein Satz, höchstens {{teaser_max_chars}} Zeichen.
@@ -18,7 +18,7 @@ Regeln:
   Zeichen zählen für den ganzen Text einer Art in einer Sprache, mit Leerzeichen zwischen den Sätzen.
 - Zuschreibung: Ein Satz, der sich auf einen Fakt aus dem Feld {{attribution_fields}} stützt (Begründung der Urheberschaft), sagt, wer das sagt, mit einem dieser Wörter: {{attribution_markers}}. Beispiel: «Laut Begründung …», «Selon le développement …», «Secondo la motivazione …».
 - Wertende Wörter und Kampfbegriffe weglassen oder durch die amtliche Bezeichnung ersetzen. Keine Namen von Personen. Nichts darüber, was das Parlament entschieden hat.
-- Die Sprache eines Satzes bleibt. Fassungen und Sprachen sagen dasselbe: Halte die korrigierten Sätze im Einklang mit den übrigen Fassungen.
+- Die Sprache bleibt Deutsch; die Übersetzungen entstehen danach aus deinen Sätzen. Halte die korrigierten Sätze im Einklang mit den übrigen Fassungen (teaser, summary, summaryEasy).
 {{language_rules}}
 
 Antworte nur mit JSON, ohne weiteren Text:

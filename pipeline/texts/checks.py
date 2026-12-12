@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 
+from . import glossary as gloss
 from .markers import marker_pattern
 from .settings import TEXT_KINDS, TextSettings
 from .source import BusinessSource, normalize
@@ -422,6 +423,8 @@ def rule_findings(
                     )
                 )
 
+    f += glossary_findings(record, settings)
+
     if source is not None:
         for x in facts.values():
             field_text = (source.fields.get(x.get("lang", "de")) or {}).get(x.get("field"), "")
@@ -441,6 +444,43 @@ def rule_findings(
     elif not ai and record.get("texts"):
         f.append(_finding(settings, "ai_check_missing", "KI-Prüfung fehlt: monitor texts check-ai"))
     return f
+
+
+def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
+    """glossary_term: Ein Begriff der Begriffsliste des Geschäfts (generated.glossary) steht
+    im deutschen Satz, aber die fr- oder it-Fassung desselben Satzes (gleicher Text, gleiche
+    Nummer) nennt weder den amtlichen Namen noch die amtliche Abkürzung. Nur wenn beide
+    Fassungen gleich viele Sätze haben. Ein Befund pro Satz und Eintrag."""
+    entries = ((record.get("generated") or {}).get("glossary")) or []
+    if not entries:
+        return []
+    base = settings.languages[0]
+    limit = gloss.min_abbreviation_chars()
+    out = []
+    for lang in settings.languages[1:]:
+        for kind in TEXT_KINDS:
+            german, other = _sentences(record, base, kind), _sentences(record, lang, kind)
+            if not german or len(german) != len(other):
+                continue
+            for n, (a, b) in enumerate(zip(german, other, strict=True), start=1):
+                for e in entries:
+                    if not e.get(base) or not e.get(lang):
+                        continue
+                    if not gloss.mentions(a.get("text", ""), e[base], True, limit):
+                        continue
+                    if gloss.mentions(b.get("text", ""), e[lang], False, limit):
+                        continue
+                    out.append(
+                        _finding(
+                            settings,
+                            "glossary_term",
+                            f"«{gloss.show(e[base])}»: amtlich «{gloss.show(e[lang])}»",
+                            lang=lang,
+                            text=kind,
+                            sentence=n,
+                        )
+                    )
+    return out
 
 
 def ai_findings_as_rules(record: dict, settings: TextSettings) -> list[dict]:
