@@ -195,7 +195,8 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
             ) : legEvaluated && page === 'report' ? (
               <Link href={reportPath(lang, council, `leg${legislature}`)}>{m.scope.legislatureN(legislature)}</Link>
             ) : (
-              <button type="button" disabled title={m.scope.laterHint}>
+              // Liste: eine Session pro Seite (Legislatur zu gross); sonst noch nicht ausgewertet
+              <button type="button" disabled title={page === 'votes' && legEvaluated ? m.scope.votesLegHint : m.scope.laterHint}>
                 {m.scope.legislatureN(legislature)}
               </button>
             ))}

@@ -55,6 +55,7 @@ const de = {
     legislature: 'Legislatur',
     all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
+    votesLegHint: 'Die Liste zeigt die Abstimmungen einer Session. Die Legislatur steht auf der Ratsseite.',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
     timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,

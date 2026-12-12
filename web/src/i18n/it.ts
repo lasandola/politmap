@@ -55,6 +55,7 @@ const it: Messages = {
     legislature: 'Legislatura',
     all: 'Tutto',
     laterHint: 'Disponibile non appena saranno analizzate più sessioni.',
+    votesLegHint: 'L’elenco mostra le votazioni di una sessione. La legislatura si trova sulla pagina della Camera.',
     timeline: 'Linea del tempo: legislature e sessioni',
     timelineHint: 'Una casella sceglie una sessione. Tratteggiata: non ancora analizzata.',
     legislatureLabel: (n, years) => `${n}a legislatura · ${years}`,

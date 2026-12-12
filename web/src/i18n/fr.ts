@@ -52,6 +52,7 @@ const fr: Messages = {
     legislature: 'Législature',
     all: 'Tout',
     laterHint: 'Disponible dès que plusieurs sessions sont analysées.',
+    votesLegHint: 'La liste montre les votes d’une session. La législature figure sur la page du conseil.',
     timeline: 'Frise\u202f: législatures et sessions',
     timelineHint: 'Une case choisit une session. En pointillé\u202f: pas encore analysée.',
     legislatureLabel: (n, years) => `${n}e législature · ${years}`,
