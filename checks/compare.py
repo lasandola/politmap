@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .config import Tolerances
 from .findings import Findings
+from .majority_side import FIELD as MAJORITY_SIDE_FIELD
 from .patterns import FIELDS as PATTERN_FIELDS
 from .patterns import FIELDS_BY_KIND as PATTERN_FIELDS_BY_KIND
 
@@ -417,6 +418,8 @@ def compare_report(
     seen = set(expected) | {"groups", "axis", "orderStability", "excludedGroups"}
     # Muster und Massstab rechnet patterns.py nach
     seen |= set(PATTERN_FIELDS) | {f for fs in PATTERN_FIELDS_BY_KIND.values() for f in fs}
+    # Seite der Mehrheit rechnet majority_side.py nach
+    seen.add(MAJORITY_SIDE_FIELD)
     for key in sorted(set(actual) - seen - NOT_RECOMPUTED):
         findings.info(
             "P2",

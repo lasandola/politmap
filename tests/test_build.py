@@ -270,6 +270,9 @@ def test_council_index_with_legislature(built):
     assert leg["patterns"]["other"] == report["patterns"]["other"]
     assert leg["headline"] == report["headline"]
     assert leg["perSession"] == report["perSession"]
+    # Seite der Mehrheit als Kopie für die Startseite (Regeln 0.13.0)
+    assert report["majoritySide"] is not None
+    assert leg["majoritySide"] == report["majoritySide"]
     topics = {t["id"]: t["counts"] for t in index["topics"]}
     # Sachbereichsberichte zählen nicht selbst, nur Sessionen und Legislatur.
     assert set(topics["1"]) == {"nr-5215", "nr-5216", "nr-leg52"}
@@ -331,6 +334,21 @@ def test_index_patterns_without_patterns():
     from pipeline.export.session import _index_patterns
 
     assert _index_patterns({"id": "nr-leg52"}) == {}
+
+
+def test_majority_side_sessions_add_up(built):
+    # Gemeinsame Achse: Seiten in Session und Legislatur gleich, Anzahlen ergeben zusammen
+    # die Legislatur (Regeln 0.13.0)
+    _, reports, _, _ = built
+    leg = reports["nr-leg52"]["majoritySide"]
+    sessions = [reports[s]["majoritySide"] for s in ("nr-5215", "nr-5216")]
+    assert leg["counted"] == reports["nr-leg52"]["totals"]["counted"]
+    for key in ("left", "right", "even"):
+        assert leg[key]["count"] == sum(s[key]["count"] for s in sessions)
+    for key in ("left", "right"):
+        assert all(s[key]["groups"] == leg[key]["groups"] for s in sessions)
+        assert leg[key]["groups"]
+    assert "majoritySide" in reports["nr-leg52-t1"]
 
 
 def test_heads_are_reports_without_lists(built):

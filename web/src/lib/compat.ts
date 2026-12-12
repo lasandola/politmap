@@ -1,4 +1,4 @@
-import type { Headline, ReportHead, SessionReport } from '../data/types'
+import type { ReportHead, SessionReport } from '../data/types'
 import { displayOrderOf, sortForDisplay } from './groups'
 
 // Ältere Exporte (vor den Bau-PRs 20, 24 und 28) haben einzelne Felder noch nicht, etwa wenn
@@ -48,10 +48,7 @@ export { businessShardOf, legislatureBothOf, sessionBothOf } from './combined.ts
 // mit anderen Spalten liefert das Laden null; die Suche meldet dann, dass sie nicht bereit ist.
 export { searchIndexOf } from './search.ts'
 
-// Anteil der zwei Muster der Schlagzeile (headline.coverage, Regeln 0.12.0). Exporte davor haben
-// das Feld nicht: dann null, und die Seite nennt nur die Anzahlen je Muster (lib/hub.ts).
-export function headlineCoverage(headline: Headline | null | undefined): { count: number; share: number | null } | null {
-  const c = headline?.coverage
-  if (!c || typeof c.count !== 'number') return null
-  return { count: c.count, share: typeof c.share === 'number' ? c.share : null }
-}
+// Seite der Mehrheit im Rats-Index (legislatures[].majoritySide, Regeln 0.13.0): Prüfung in lib/hub.ts
+// (ohne Laufzeit-Abhängigkeiten, für die Node-Tests). Fehlt das Feld (ältere Exporte), null; die
+// Startseite zeigt dann nur den Rat mit Feld, ohne beide den Abschnitt nicht.
+export { majoritySideOf } from './hub.ts'

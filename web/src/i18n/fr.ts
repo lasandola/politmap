@@ -909,21 +909,9 @@ const fr: Messages = {
     get title() {
       return homeTexts.title
     },
-    toSession: (title) => `Voir la ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
-    lead: {
-      NR: (k, since) =>
-        k === 1
-          ? `des votes comptés au Conseil national depuis ${since} suivent le schéma le plus fréquent.`
-          : `des votes comptés au Conseil national depuis ${since} suivent l’un de ces ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas.`,
-      SR: (k, since) =>
-        k === 1
-          ? `des votes comptés au Conseil des États depuis ${since} suivent le schéma le plus fréquent.`
-          : `des votes comptés au Conseil des États depuis ${since} suivent l’un de ces ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas.`,
-    },
-    leadCountsText: {
-      NR: (counted, since, second) => `des ${counted} votes comptés au Conseil national depuis ${since} suivent le premier de ces schémas, ${second} le second.`,
-      SR: (counted, since, second) => `des ${counted} votes comptés au Conseil des États depuis ${since} suivent le premier de ces schémas, ${second} le second.`,
-    },
+    toSession: (title) => `Vers le bilan de la ${title.charAt(0).toLowerCase()}${title.slice(1)}`,
+    heroLead: (share, council, session, provisional, groups, tied) =>
+      `${share ? 'des ' : ''}votes comptés au ${council} durant la ${session.charAt(0).toLowerCase()}${session.slice(1)}${provisional ? ', jusqu’ici' : ''}\u202f: ${groups} ensemble dans la majorité${tied ? `, ${tied}` : ''}.`,
     latestCross: (session) => `des votes comptés au-delà des camps, ${session}`,
     latestCounted: (session) => `votes comptés, ${session}`,
     hemi: {
@@ -932,9 +920,10 @@ const fr: Messages = {
       shareLabel: 'des votes comptés',
       pause: 'Pause',
       play: 'Lecture',
-      pick: 'Choisir un schéma',
-      dot: (council, n, label) => `${council}, schéma ${n} : ${label}`,
-      live: (council, n, label, share) => `${council}, schéma ${n} : ${label}, ${share} des votes comptés.`,
+      pick: 'Choisir un conseil',
+      dot: (council, label) => `${council}\u202f: ${label}`,
+      live: (council, label, share) => `${council}\u202f: ${label}, ${share} des votes comptés.`,
+      until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, jusqu’au ${day}`,
       seatsAsOf: (council, session) => `${council} · sièges, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     },
     patternsTitle: (k, since) => `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} majorités les plus fréquentes depuis ${since}`,
@@ -950,6 +939,38 @@ const fr: Messages = {
     barsAria: (n) => `Part par session, ${n} sessions`,
     axis: { winter: (y) => `Hiver ${y}`, spring: (y) => `Printemps ${y}`, summer: (y) => `Été ${y}`, autumn: (y) => `Automne ${y}` },
     toReport: 'Vers le bilan',
+    sidesTitle: (since) => `Depuis ${since}\u202f: quel côté s’impose\u202f?`,
+    sidesSub: (sides, both) =>
+      `On compte si la majorité réunit proportionnellement plus de sièges d’un côté que de l’autre${
+        sides ? `\u202f: ${sides.left} d’un côté, ${sides.right} de l’autre.` : `. Les groupes de chaque côté figurent sur la carte${both ? ' de chaque conseil' : ''}.`
+      }${both ? ' Même calcul pour les deux conseils.' : ''}`,
+    sidesCounted: (n, since) => `${n} votes comptés depuis ${since}`,
+    sideMore: (groups) => `davantage avec\u202f: ${groups}`,
+    sideEven: (count, share) => `Équilibré\u202f: ${count} ${count === 1 ? 'vote' : 'votes'}${share ? ` (${share})` : ''}`,
+    sideUnit: (count) => (count === 1 ? 'vote' : 'votes'),
+    sideValue: (count, share) => `${count} ${count === 1 ? 'vote' : 'votes'}${share ? ` (${share})` : ''}`,
+    sidesAria: (council, left, leftValue, even, right, rightValue) =>
+      `${council}. Davantage avec\u202f: ${left}, ${leftValue}. Équilibré\u202f: ${even}. Davantage avec\u202f: ${right}, ${rightValue}.`,
+    sidesToLeg: (k, neutral, council) =>
+      `Les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}` : 'par conseil'} dans le bilan de la législature`,
+    goTitle: 'Bilans et votes',
+    goBoth: 'Bilan · les deux conseils',
+    goOne: (council) => `Bilan · ${council}`,
+    goSessionText: 'Les thèmes et les majorités les plus fréquents des deux conseils et, à la fin de la session, les décisions.',
+    goSession: 'Vers la session',
+    goLegText: (since, k, neutral, council) =>
+      `Depuis ${since}\u202f: les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}` : 'par conseil'} et leur fréquence, session par session.`,
+    goLeg: 'Vers la législature',
+    goVotes: 'Votes',
+    goVotesTitle: 'Tous les votes de la session',
+    goVotesTitleEach: 'Tous les votes de la dernière session, par conseil',
+    goVotesTextEach: (counts) =>
+      `${counts.map((c) => `${c.n} au ${c.council} durant la ${c.session.charAt(0).toLowerCase()}${c.session.slice(1)}${c.provisional ? ' (jusqu’ici)' : ''}`).join(' et ')}, par jour de séance et par objet, avec recherche.`,
+    goVotesText: (counts, provisional) =>
+      counts.length
+        ? `${provisional ? 'Jusqu’ici, ' : ''}${counts.map((c) => `${c.n} au ${c.council}`).join(' et ')}, par jour de séance et par objet, avec recherche.`
+        : 'Par jour de séance et par objet, avec recherche.',
+    goVotesOf: (session) => `, votes de la ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     seatsAsOf: (session) => `Répartition des sièges, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     oneSeats: (group, seats, more, majority) =>
       more ? `${group} : ${seats} sièges, plus de la moitié.` : `${group} : ${seats} sièges, moins de la moitié. Plus de la moitié, ce serait ${majority}.`,

@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .config import Rules
 from .findings import Findings
+from .majority_side import check_index_majority_side
 
 NAME = re.compile(r"^index-(?P<council>[a-z]+)\.json$")
 SESSION_KEYS = ("council", "title", "start", "end", "status", "legislature", "sessionType")
@@ -96,6 +97,7 @@ def check_index(
             c.same(f"{p}.counted", len(_counted(rep)), ref.get("counted"))
             if "axisBasis" in ref:
                 c.same(f"{p}.axisBasis", rep.get("axisBasis", rep["id"]), ref.get("axisBasis"))
+        check_index_majority_side(name, leg, reports.get(leg.get("id")), findings)
         if "id" in leg:
             _legislature(c, leg, reports.get(leg["id"]), number)
 

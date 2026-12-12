@@ -619,3 +619,100 @@ def test_index_with_single_report(legislature, tmp_path):
     findings = _verify(tmp_path, raw, {"nr-9999": reports["nr-9999"]}, index)
     assert "index_mismatch" not in findings.codes()
     assert "index_not_checked" in findings.codes("info")
+
+
+# --- Seite der Mehrheit (majoritySide, Regeln ab 0.13.0) auf der Ausgabe der Pipeline ---------
+
+
+def _ms_findings(findings):
+    return {(f.check, f.code, f.where) for f in findings.errors()}
+
+
+def test_majority_side_pipeline_output_passes(legislature, tmp_path):
+    """Jeder Bericht und der Index tragen majoritySide; die Nachrechnung (P2 aus den
+    Rohdaten, P4 aus dem Export) stimmt überein, Legislatur gleich Summe der Sessionen."""
+    raw, reports, index = legislature
+    for rid, rep in reports.items():
+        ms = rep["majoritySide"]
+        assert ms is not None and ms["counted"] == rep["totals"]["counted"], rid
+    assert _leg(index)["majoritySide"] == reports["nr-leg52"]["majoritySide"]
+    findings = _verify(tmp_path, raw, reports, index)
+    assert findings.ok, [f for f in findings.errors()][:5]
+    unknown = [f.where for f in findings.items if f.code == "not_recomputed"]
+    assert not [w for w in unknown if w.endswith("majoritySide")], unknown
+
+
+MAJORITY_SIDE_MANIPULATIONS = {
+    # (Bericht, Änderung, erwartete Befunde (Prüfung, Kennung, Pfad))
+    "count": ("nr-9999", lambda r: r["majoritySide"]["left"].update(
+        count=r["majoritySide"]["left"]["count"] + 1), {
+        ("P2", "majority_side_mismatch", "nr-9999: majoritySide.left.count"),
+        ("P4", "majority_side_mismatch", "nr-9999: majoritySide.left.count"),
+        ("P4", "majority_side_sum", "nr-9999: majoritySide.counted"),
+        ("P4", "scope_sum", "nr-leg52: majoritySide.left.count"),
+        ("P4", "head_mismatch", "nr-9999.head.json: majoritySide")}),
+    "groups": ("nr-leg52", lambda r: r["majoritySide"]["right"]["groups"].reverse(), {
+        ("P2", "majority_side_mismatch", "nr-leg52: majoritySide.right.groups"),
+        ("P4", "majority_side_mismatch", "nr-leg52: majoritySide.right.groups"),
+        ("P4", "majority_side_index",
+         "index-nr.json: legislatures[52].majoritySide.right.groups"),
+        ("P4", "head_mismatch", "nr-leg52.head.json: majoritySide")}),
+    "share": ("nr-leg52-t1", lambda r: r["majoritySide"]["even"].update(share=0.5), {
+        ("P2", "majority_side_mismatch", "nr-leg52-t1: majoritySide.even.share"),
+        ("P4", "majority_side_mismatch", "nr-leg52-t1: majoritySide.even.share")}),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", sorted(MAJORITY_SIDE_MANIPULATIONS))
+def test_majority_side_manipulated_fails(legislature, tmp_path, name):
+    raw, reports, index = legislature
+    rid, change, expected = MAJORITY_SIDE_MANIPULATIONS[name]
+    bad = copy.deepcopy(reports)
+    change(bad[rid])
+    export = tmp_path / "export"
+    export.mkdir()
+    for r, rep in bad.items():
+        (export / f"{r}.json").write_text(json.dumps(rep), encoding="utf-8")
+        if rep["kind"] in ("session", "legislature"):  # Kopie des echten Berichts
+            head = {k: v for k, v in reports[r].items() if k not in ("votes", "businesses")}
+            (export / f"{r}.head.json").write_text(json.dumps(head), encoding="utf-8")
+    (export / "index-nr.json").write_text(json.dumps(index), encoding="utf-8")
+    findings, _ = run([export], raw, None)
+    assert _ms_findings(findings) == expected
+
+
+def test_majority_side_p2_from_raw(legislature, tmp_path):
+    """Export in sich stimmig, aber das Zentrum steht links: nur die Nachrechnung aus den
+    Rohdaten (P2) sieht, dass auch majoritySide nicht stimmt."""
+    from checks.majority_side import expected_majority_side
+
+    raw, reports, _ = legislature
+    bad = copy.deepcopy(reports)
+    rep = bad["nr-9999"]
+    next(g for g in rep["groups"] if g["side"] == "center")["side"] = "left"
+    ms = expected_majority_side(rep["groups"], rep["votes"], rep["displayOrder"], False)
+    for part in ("left", "right", "even"):
+        ms[part]["share"] = float(ms[part]["share"])
+    rep["majoritySide"] = ms
+    findings = _verify(tmp_path, raw, bad)
+    codes = {(f.check, f.code) for f in findings.errors() if "majoritySide" in f.where}
+    assert ("P2", "majority_side_mismatch") in codes
+    assert ("P4", "majority_side_mismatch") not in codes
+
+
+def test_majority_side_without_raw_run(legislature, tmp_path):
+    """Ohne Rohdaten (Hook): gegen den Export; fehlt das Feld bei Regeln 0.13.0, Fehler."""
+    _, reports, _ = legislature
+    findings = _verify(tmp_path, None, reports)
+    assert findings.ok, [f for f in findings.errors()][:5]
+    bad = copy.deepcopy(reports)
+    bad["nr-9998"]["majoritySide"]["right"]["count"] -= 1
+    bad["nr-leg52-t2"].pop("majoritySide")
+    findings = _verify(tmp_path, None, bad)
+    assert _ms_findings(findings) == {
+        ("P4", "majority_side_mismatch", "nr-9998: majoritySide.right.count"),
+        ("P4", "majority_side_sum", "nr-9998: majoritySide.counted"),
+        ("P4", "scope_sum", "nr-leg52: majoritySide.right.count"),
+        ("P4", "missing_field", "nr-leg52-t2: majoritySide"),
+        ("P4", "schema_missing_key", "nr-leg52-t2: majoritySide"),
+    }
