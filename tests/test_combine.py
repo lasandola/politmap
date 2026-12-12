@@ -5,6 +5,8 @@ import json
 import pytest
 
 from pipeline.export.combine import (
+    SEARCH_COLUMNS,
+    SEARCH_LANGS,
     SHARDS,
     CombineError,
     combine,
@@ -171,7 +173,7 @@ def folder(tmp_path):
         ],
         downloaded="2026-10-06T08:00:00+00:00",
     )
-    # Legislatur, Kopfdatei und Sachbereich werden nicht gelesen
+    # Legislatur nur für legislature-52.json; Kopfdatei und Sachbereich werden nicht gelesen
     leg = _report("nr", 5299, [], []) | {"id": "nr-leg52", "kind": "legislature"}
     (tmp_path / "nr-leg52.json").write_text(json.dumps(leg), encoding="utf-8")
     (tmp_path / "nr-5215.head.json").write_text("{}", encoding="utf-8")
@@ -391,7 +393,7 @@ def test_write_deterministic_and_removes_old(folder):
     def snapshot():
         out = {}
         for p in sorted(folder.rglob("*.json")):
-            if p.name.startswith("session-") or p.parent.name == "businesses":
+            if p.name.startswith(("session-", "search-")) or p.parent.name == "businesses":
                 out[str(p.relative_to(folder))] = p.read_bytes()
         return out
 
@@ -400,7 +402,13 @@ def test_write_deterministic_and_removes_old(folder):
     assert snapshot() == first
     text = first["session-5215.json"].decode("utf-8")
     assert "Santé" in text and not text.endswith("\n")
-    assert sorted(k for k in first if not k.startswith("businesses")) == ["session-5215.json"]
+    assert sorted(k for k in first if not k.startswith("businesses")) == [
+        "search-de.json",
+        "search-fr.json",
+        "search-it.json",
+        "session-5215.json",
+    ]
+    assert (folder / "legislature-52.json").exists()
 
 
 def test_failure_writes_nothing(folder):
@@ -425,3 +433,297 @@ def test_unknown_topic_field_aborts(tmp_path):
     _write(tmp_path, _report("nr", 5215, votes, [_business(20260001, ["nofield"])]))
     with pytest.raises(CombineError, match="unbekanntem Themenfeld"):
         combine(tmp_path)
+
+
+# Legislatur beider Räte (legislature-<n>.json)
+LEG_TITLE = {"de": "52. Legislatur", "fr": "52e législature", "it": "52a legislatura"}
+
+
+def _leg(council, votes, businesses, **kw):
+    r = _report(council, 0, votes, businesses, title=LEG_TITLE, **kw)
+    return r | {
+        "id": f"{council}-leg52",
+        "kind": "legislature",
+        "sessionType": None,
+        "sessions": [],
+    }
+
+
+@pytest.fixture
+def leg_folder(folder):
+    """Session 5215 aus `folder`, dazu Session 5214 (nur SR) und beide Legislaturberichte."""
+    sr14 = _report(
+        "sr",
+        5214,
+        [
+            _vote(
+                1,
+                20260005,
+                "2026-06-10T09:00:00",
+                vote_type="final",
+                council="sr",
+                pos={"S": "no", "M-E": "yes"},
+            ),
+        ],  # fmt: skip
+        [_business(20260005, ["social"])],
+        title={
+            "de": "Sommersession 2026",
+            "fr": "Session d'été 2026",
+            "it": "Sessione estiva 2026",
+        },
+        start="2026-06-01",
+        end="2026-06-19",
+    )
+    other = _report("nr", 5101, [], [], title=TITLE) | {"legislature": 51}
+    nr = _leg(
+        "nr",
+        [
+            _vote(1, 20260001, "2026-09-15T09:00:00"),
+            _vote(2, 20260002, "2026-09-16T09:00:00", filtered=True),
+            _vote(3, None, "2026-09-16T10:00:00"),
+        ],
+        [_business(20260001, ["social", "health"]), _business(20260002, [])],
+        start="2023-12-04",
+        end="2026-10-02",
+    )
+    sr = _leg(
+        "sr",
+        [
+            _vote(1, 20260001, "2026-09-20T09:00:00", council="sr"),
+            _vote(2, 20260004, "2026-09-21T09:00:00", council="sr"),
+        ],
+        [_business(20260001, ["finance"]), _business(20260004, ["health"])],
+        status="provisional",
+        start="2023-12-05",
+        end="2026-10-01",
+    )
+    # Sachbereich der Legislatur und Kopfdatei bleiben aussen vor
+    (folder / "sr-leg52-t1231000.json").write_text(json.dumps(sr), encoding="utf-8")
+    (folder / "sr-leg52.head.json").write_text("{}", encoding="utf-8")
+    return _write(folder, sr14, other, nr, sr)
+
+
+def test_legislature_head_and_councils(leg_folder):
+    files = combine(leg_folder)
+    assert sorted(k for k in files if k.startswith("legislature-")) == ["legislature-52.json"]
+    d = files["legislature-52.json"]
+    assert (d["id"], d["kind"], d["legislature"]) == ("legislature-52", "legislatureBoth", 52)
+    assert d["title"] == LEG_TITLE
+    assert (d["start"], d["end"], d["status"]) == ("2023-12-04", "2026-10-02", "provisional")
+    assert d["reports"] == {"nr": "nr-leg52", "sr": "sr-leg52"}
+    assert list(d["source"]) == ["nr", "sr"] and d["topicFieldsVersion"] == "0.2.0"
+    assert d["councils"]["nr"]["businesses"] == 2  # gefiltert zählt, ohne Geschäft nicht
+    assert d["councils"]["sr"]["businesses"] == 2
+    assert d["councils"]["nr"]["topBusiness"]["number"] == "26.001"
+
+
+def test_legislature_counts_once_and_topics(leg_folder):
+    d = combine(leg_folder)["legislature-52.json"]
+    # 20260001 in beiden Räten zählt einmal
+    assert d["businesses"] == {"total": 3, "both": 1}
+    by_id = {f["id"]: f for f in d["topicFields"]}
+    assert [f["id"] for f in d["topicFields"]] == ["social", "health", "finance"]
+    assert all("items" not in f for f in d["topicFields"])
+    assert (by_id["health"]["businesses"], by_id["health"]["nr"], by_id["health"]["sr"]) == (
+        2,
+        1,
+        1,
+    )
+    assert (by_id["finance"]["businesses"], by_id["finance"]["nr"], by_id["finance"]["sr"]) == (
+        1,
+        0,
+        1,
+    )
+    assert d["withoutField"] == 1
+
+
+def test_legislature_sessions_and_finals(leg_folder):
+    files = combine(leg_folder)
+    d = files["legislature-52.json"]
+    # nur Sessionen der Legislatur 52, nach sessionId
+    assert [s["sessionId"] for s in d["sessions"]] == [5214, 5215]
+    s14, s15 = d["sessions"]
+    assert s14["councils"] == ["sr"] and s15["councils"] == ["nr", "sr"]
+    session = files["session-5215.json"]
+    assert s15["businesses"] == session["businesses"]["total"]
+    assert s15["finals"] == session["finalsSummary"]
+    assert s15["opposed"] == [e["opposed"] for e in session["finals"]]
+    assert s14["finals"] == {"entries": 1, "opposed": 1, "sr": 1}
+    assert d["finalsSummary"] == {
+        "entries": s14["finals"]["entries"] + s15["finals"]["entries"],
+        "opposed": s14["finals"]["opposed"] + s15["finals"]["opposed"],
+        "nr": s15["finals"]["nr"],
+        "sr": s14["finals"]["sr"] + s15["finals"]["sr"],
+    }
+
+
+def test_legislature_single_council(tmp_path):
+    votes = [_vote(1, 20260001, "2026-09-15T09:00:00")]
+    _write(tmp_path, _leg("nr", votes, [_business(20260001, [])]))
+    d = combine(tmp_path)["legislature-52.json"]
+    assert d["reports"] == {"nr": "nr-leg52"} and list(d["councils"]) == ["nr"]
+    assert d["businesses"] == {"total": 1, "both": 0}
+    assert d["sessions"] == [] and d["status"] == "final"
+    assert d["finalsSummary"] == {"entries": 0, "opposed": 0}
+
+
+def test_no_legislature_without_report(tmp_path):
+    _write(tmp_path, _report("nr", 5215, [], []))
+    assert not any(k.startswith("legislature-") for k in combine(tmp_path))
+
+
+def test_legislature_title_conflict_fails(leg_folder):
+    sr = json.loads((leg_folder / "sr-leg52.json").read_text(encoding="utf-8"))
+    _write(leg_folder, sr | {"title": {**LEG_TITLE, "it": "Altro"}})
+    with pytest.raises(CombineError, match="Legislatur 52: title"):
+        combine(leg_folder)
+
+
+def test_legislature_topic_version_conflict_fails(leg_folder):
+    sr = json.loads((leg_folder / "sr-leg52.json").read_text(encoding="utf-8"))
+    _write(leg_folder, sr | {"topicFields": {"version": "0.3.0", "fields": FIELDS}})
+    with pytest.raises(CombineError, match="Legislatur 52: Themenfelder"):
+        combine(leg_folder)
+
+
+def test_legislature_name_mismatch_fails(leg_folder):
+    nr = json.loads((leg_folder / "nr-leg52.json").read_text(encoding="utf-8"))
+    (leg_folder / "nr-leg52.json").write_text(json.dumps(nr | {"legislature": 51}), "utf-8")
+    with pytest.raises(CombineError, match="passt nicht zum Namen"):
+        combine(leg_folder)
+
+
+def test_legislature_missing_entry_fails(tmp_path):
+    _write(tmp_path, _leg("sr", [_vote(1, 20260009, "2026-09-15T09:00:00", council="sr")], []))
+    with pytest.raises(CombineError, match="keinen Eintrag"):
+        combine(tmp_path)
+
+
+def test_legislature_write_deterministic_and_removes_old(leg_folder):
+    keep = leg_folder / "legislature-52-notes.json"
+    keep.write_text("{}", encoding="utf-8")
+    (leg_folder / "legislature-49.json").write_text("{}", encoding="utf-8")
+    write_combined(leg_folder)
+    assert not (leg_folder / "legislature-49.json").exists()
+    assert keep.exists()  # passt nicht zum Muster, bleibt
+    first = (leg_folder / "legislature-52.json").read_bytes()
+    write_combined(leg_folder)
+    assert (leg_folder / "legislature-52.json").read_bytes() == first
+    text = first.decode("utf-8")
+    assert "législature" in text and not text.endswith("\n")
+
+
+def test_legislature_failure_writes_nothing(leg_folder):
+    write_combined(leg_folder)
+    before = (leg_folder / "legislature-52.json").read_bytes()
+    sr = json.loads((leg_folder / "sr-leg52.json").read_text(encoding="utf-8"))
+    _write(leg_folder, sr | {"title": {"de": "Andere"}})
+    with pytest.raises(CombineError):
+        write_combined(leg_folder)
+    assert (leg_folder / "legislature-52.json").read_bytes() == before
+
+
+# Suchindex search-<lang>.json ------------------------------------------------------------
+
+
+def _rows(doc):
+    return {row[0]: dict(zip(doc["columns"], row, strict=True)) for row in doc["businesses"]}
+
+
+def _multilingual(folder):
+    """NR 5214 und 5215 mit Titeln und Typen in drei Sprachen und einem Urheber."""
+    title = {"de": "Steuern  ", "fr": "Impôts", "it": "Imposte"}
+    label = {"de": "Motion", "fr": "Motion", "it": "Mozione"}
+    b = _business(20260001, ["health", "social"]) | {
+        "title": title,
+        "type": {"code": "MOTION", "label": label},
+        "author": {"de": "Mitglied Nationalrat"},
+        "urls": {"curiaVista": "https://example.org/x"},
+        "officialSummaryHtml": {"de": "<p>Zusammenfassung</p>"},
+    }
+    votes = [_vote(9, 20260001, "2026-06-02T09:00:00")]
+    summer = TITLE | {"de": "Sommer"}
+    old = _report("nr", 5214, votes, [b], downloaded="2026-06-20T08:00:00+00:00", title=summer)
+    _write(folder, old)
+    return title, label
+
+
+def test_search_files_and_head(folder):
+    files = combine(folder)
+    assert sorted(k for k in files if k.startswith("search-")) == [
+        f"search-{lang}.json" for lang in SEARCH_LANGS
+    ]
+    doc = files["search-fr.json"]
+    assert (doc["id"], doc["kind"], doc["lang"]) == ("search-fr", "search", "fr")
+    assert doc["columns"] == list(SEARCH_COLUMNS)
+    assert doc["sessions"] == {"nr": [5215], "sr": [5215]}
+    assert doc["source"]["sr"] == {
+        "name": "Parlamentsdienste",
+        "downloadedAt": "2026-10-06T08:00:00+00:00",
+        "rulesVersion": "0.11.0",
+    }
+    assert doc["topicFieldsVersion"] == "0.2.0"
+    assert doc["topicFields"][1] == {"id": "health", "label": "Santé"}
+    # Geschäfte mit Abstimmung (auch gefilterte), aufsteigend nach ID; ohne Geschäft nicht
+    assert [row[0] for row in doc["businesses"]] == [20260001, 20260002, 20260003, 20260004]
+
+
+def test_search_counts_per_report(folder):
+    _multilingual(folder)
+    rows = _rows(combine(folder)["search-de.json"])
+    # Reihenfolge der Schlüssel: Session, dann NR vor SR; alle Abstimmungen, auch gefilterte
+    assert list(rows[20260001]["votes"].items()) == [("nr-5214", 1), ("nr-5215", 2), ("sr-5215", 1)]
+    assert rows[20260002]["votes"] == {"nr-5215": 1}  # gefiltert zählt
+    assert rows[20260004]["votes"] == {"sr-5215": 1}
+    assert rows[20260001]["last"] == 5215
+    assert all(n > 0 for r in rows.values() for n in r["votes"].values())
+    # Summe je Geschäft wie totals.votes der Schale
+    shard = _business_of(combine(folder), 20260001)
+    assert sum(rows[20260001]["votes"].values()) == sum(
+        t["votes"] for t in shard["totals"].values()
+    )
+
+
+def test_search_entry_from_latest_report(folder):
+    rows = _rows(combine(folder)["search-de.json"])
+    # SR hat den jüngeren Abruf: Titel und Felder von dort, wie in businesses/<k>.json
+    assert rows[20260001]["title"] == "Neuer Titel"
+    assert rows[20260001]["topicFields"] == ["health", "finance"]
+    assert rows[20260001]["type"] == "Geschäft des Bundesrats"
+    assert rows[20260001]["number"] == "26.001"
+    # Sprache fehlt im Eintrag: null, kein Ersatz aus einer anderen Sprache
+    assert _rows(combine(folder)["search-it.json"])[20260001]["title"] is None
+
+
+def test_search_languages_unchanged_and_no_names(tmp_path):
+    title, label = _multilingual(tmp_path)
+    files = combine(tmp_path)
+    for lang in SEARCH_LANGS:
+        doc = files[f"search-{lang}.json"]
+        row = _rows(doc)[20260001]
+        assert row["title"] == title[lang]  # amtlich, unverändert (auch Leerzeichen)
+        assert row["type"] == label[lang]
+        assert row["last"] == 5214
+        text = json.dumps(doc, ensure_ascii=False)
+        assert "Mitglied" not in text and "author" not in text
+        assert "http" not in text and "Zusammenfassung" not in text
+
+
+def test_search_written_compact_and_replaced(folder):
+    (folder / "search-en.json").write_text("{}", encoding="utf-8")
+    (folder / "search-notes.json").write_text("{}", encoding="utf-8")
+    write_combined(folder)
+    assert not (folder / "search-en.json").exists()
+    assert (folder / "search-notes.json").exists()  # fremde Datei bleibt
+    text = (folder / "search-de.json").read_text(encoding="utf-8")
+    assert "\n" not in text and ", " not in text and not text.endswith("\n")
+    assert json.loads(text) == combine(folder)["search-de.json"]
+
+
+def test_search_topic_versions_conflict(folder):
+    old = _report("nr", 5214, [_vote(9, 20260001, "2026-06-02T09:00:00")],
+                  [_business(20260001, [])], title=TITLE | {"de": "Sommer"})  # fmt: skip
+    old["topicFields"] = {"version": "0.1.0", "fields": FIELDS}
+    _write(folder, old)
+    with pytest.raises(CombineError, match="Suchindex"):
+        combine(folder)

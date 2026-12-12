@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
+import type { CouncilKey, GroupCode, LocalizedText, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDay, formatFetched, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
@@ -127,21 +127,14 @@ export function SessionPage({ session }: { session: SessionBoth }) {
             <FinalsStat session={session} councils={councils} />
           )}
           <MostStat session={session} councils={councils} />
-          <article className="biz-card sx-stat">
-            <p className="field-label">{m.sessionPage.majLabel}</p>
-            <p className="kpi-value sx-kpi">{m.sessionPage.majValue}</p>
-            {councils.map((c) => (
-              <CouncilMajority key={c} council={session.councils[c]!} label={m.council[COUNCIL[c]]} />
-            ))}
-            <MajorityNote session={session} councils={councils} />
-          </article>
+          <MajorityStat session={session} councils={councils} />
         </div>
         {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
       </section>
 
       <Finals session={session} councils={councils} />
 
-      <Topics session={session} councils={councils} />
+      <Topics session={session} sub={m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)} />
 
       <section className="b-block" aria-labelledby="sx-councils-h">
         <div className="b-block-head">
@@ -151,31 +144,11 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           </div>
         </div>
         <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
-        <div className="sx-councils">
-          {councils.map((c) => {
-            const x = session.councils[c]!
-            const maj = councilMajority(x)
-            const t = maj ? m.sessionPage.majTogether(maj.count, maj.counted) : null
-            return (
-              <article key={c} className="biz-card sx-council">
-                <h3>{m.council[COUNCIL[c]]}</h3>
-                <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
-                <p className="field-label sx-council-label">{m.sessionPage.majLabel}</p>
-                <CouncilMajority council={x} />
-                {t && (
-                  <p className="sx-note">
-                    {t.before}
-                    <strong>{t.strong}</strong>
-                    {t.after}
-                  </p>
-                )}
-                <Link className="sx-cta" href={reportPath(lang, c, String(session.sessionId))}>
-                  {m.sessionPage.toCouncilCta[COUNCIL[c]]} →
-                </Link>
-              </article>
-            )
-          })}
-        </div>
+        <CouncilCards
+          session={session}
+          councils={councils}
+          cta={(c) => ({ href: reportPath(lang, c, String(session.sessionId)), label: m.sessionPage.toCouncilCta[COUNCIL[c]] })}
+        />
       </section>
     </main>
   )
@@ -213,6 +186,60 @@ interface Part {
   councils: CouncilKey[]
 }
 
+// Was Session- und Legislaturseite beider Räte gemeinsam haben (pages/LegislatureBothPage.tsx)
+interface Shared {
+  session: Pick<SessionBoth, 'councils'>
+  councils: CouncilKey[]
+}
+
+// Karten «Zu den Räten»: Anzahlen und häufigste Mehrheit je Rat, Knopf zur Seite des Rats
+export function CouncilCards({ session, councils, cta }: Shared & { cta: (c: CouncilKey) => { href: string; label: string } }) {
+  const { m } = useI18n()
+  return (
+    <div className="sx-councils">
+      {councils.map((c) => {
+        const x = session.councils[c]!
+        const maj = councilMajority(x)
+        const t = maj ? m.sessionPage.majTogether(maj.count, maj.counted) : null
+        const link = cta(c)
+        return (
+          <article key={c} className="biz-card sx-council">
+            <h3>{m.council[COUNCIL[c]]}</h3>
+            <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
+            <p className="field-label sx-council-label">{m.sessionPage.majLabel}</p>
+            <CouncilMajority council={x} />
+            {t && (
+              <p className="sx-note">
+                {t.before}
+                <strong>{t.strong}</strong>
+                {t.after}
+              </p>
+            )}
+            <Link className="sx-cta" href={link.href}>
+              {link.label} →
+            </Link>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
+// «Häufigste Mehrheit»: je Rat Zeichen und Kürzel, darunter die Anzahlen
+export function MajorityStat({ session, councils }: Shared) {
+  const { m } = useI18n()
+  return (
+    <article className="biz-card sx-stat">
+      <p className="field-label">{m.sessionPage.majLabel}</p>
+      <p className="kpi-value sx-kpi">{m.sessionPage.majValue}</p>
+      {councils.map((c) => (
+        <CouncilMajority key={c} council={session.councils[c]!} label={m.council[COUNCIL[c]]} />
+      ))}
+      <MajorityNote session={session} councils={councils} />
+    </article>
+  )
+}
+
 // Häufigste Mehrheit eines Rats: Musterzeichen mit den Kürzeln daneben (das Zeichen ist dekorativ)
 function CouncilMajority({ council, label }: { council: SessionBothCouncil; label?: string }) {
   const { lang, m } = useI18n()
@@ -237,7 +264,7 @@ function CouncilMajority({ council, label }: { council: SessionBothCouncil; labe
   )
 }
 
-function MajorityNote({ session, councils }: Part) {
+function MajorityNote({ session, councils }: Shared) {
   const { m } = useI18n()
   const parts = councils.flatMap((c) => {
     const maj = councilMajority(session.councils[c]!)
@@ -308,7 +335,7 @@ function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched
 }
 
 // «Am meisten abgestimmt»: topBusiness jedes Rats (gezählte Abstimmungen), Titel gekürzt mit Link
-function MostStat({ session, councils }: Part) {
+export function MostStat({ session, councils }: Shared) {
   const { lang, m } = useI18n()
   const tops = councils.flatMap((c) => {
     const t = session.councils[c]?.topBusiness
@@ -494,7 +521,7 @@ function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; counc
 }
 
 // «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen (Mehrfachzählung im Untertitel)
-function Topics({ session, councils }: Part) {
+export function Topics({ session, sub }: { session: { topicFields: { id: string; label: LocalizedText; businesses: number }[] }; sub: string }) {
   const { lang, m } = useI18n()
   const top = topTopics(session.topicFields, (f) => pick(f.label, lang), m.locale, TOPICS)
   if (!top.length) return null
@@ -504,7 +531,7 @@ function Topics({ session, councils }: Part) {
       <div className="b-block-head">
         <div>
           <h2 id="sx-topics-h">{m.sessionPage.topicsTitle}</h2>
-          <p className="b-sub">{m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)}</p>
+          <p className="b-sub">{sub}</p>
         </div>
       </div>
       <ol className="sx-topics">

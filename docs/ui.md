@@ -1,6 +1,6 @@
 # Gestaltung, Wortlaut und Responsiv
 
-Stand: 11. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+Stand: 12. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
 dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Leitlinien
@@ -75,17 +75,30 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 ## Navigation
 
 - Seitenstruktur (A52): Startseite `/{lang}/` mit langfristigen Aussagen beider Räte; Session-Seite
-  beider Räte `/{lang}/{session}/`; darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
+  StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
+  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat, Ratsschalter wie bisher auf der Startseite; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
   Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
   der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
 - Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
   und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).
-- Session-Seite beider Räte mit Auswahlband ohne Thema (A63): Session wählt eine andere Session-Seite,
-  Legislatur öffnet die Wahl Nationalrat oder Ständerat, weil es die Legislatur nur pro Rat gibt.
+- Seiten beider Räte mit Auswahlband ohne Thema (A63): Session öffnet die Zeitleiste zu den
+  Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
+  ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
+  (12.12.2026).
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
+- Suche im Kopf jeder Seite (12.12.2026, `layout/SiteSearch.tsx`, Logik `lib/search.ts`): Feld ab 961 px, darunter
+  Lupen-Knopf mit Vollbild-Dialog; Taste «/» setzt den Fokus. Der Index der Sprache (`search-<lang>.json`) lädt
+  erst beim ersten Fokus. Treffer gruppiert: Geschäfte (bis 4, «Alle n zeigen»), Abstimmungen (Knöpfe je Rat zur
+  gefilterten Liste der laufenden Legislatur), Seiten. Ohne Akzente und Gross/klein, alle Wörter, Nummer genau,
+  ein Tippfehler nur ohne andere Treffer. Markierung mit `.hit`, nie `<mark>`. Combobox mit Listboxen,
+  Esc schliesst und leert nicht. Nie Namen von Ratsmitgliedern.
+- Abstimmungsliste der Legislatur `/{lang}/{rat}/leg52/votes/`: nach Session gegliedert, neuste zuerst und offen,
+  Abschnitte laden beim Aufklappen, je 50 Abstimmungen. Filter `?q=` aus dem Suchindex, Sessionen ohne Treffer
+  ausgeblendet, die zwei neusten mit Treffern offen; gefilterte Ansichten `noindex`.
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
   `tools/qa/nav-check.cjs`.
 - Hero der Startseite: Anhalten/Abspielen als Symbol (zwei Balken, Dreieck, Name und Tooltip
@@ -104,7 +117,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Inhalt brauchen `min-width: 0`.
 - Feste Mindestbreiten (`minmax(380px, …)`, `min-width: 620px`) nur mit Media Query darunter.
 - Bewusst seitwärts scrollbar: Auswahlband am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
-- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640 px. Touch-Anpassungen mit
+- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640, 359 px (Kopf). Touch-Anpassungen mit
   `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
 - Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.
 
@@ -122,7 +135,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
   Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
   gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite.
+  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
+  Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.

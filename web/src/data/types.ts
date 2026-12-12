@@ -554,6 +554,41 @@ export interface SessionBothFinal {
   opposed: boolean // massgebliche (letzte) Schlussabstimmung mindestens eines Rats mit Gegenstimmen
 }
 
+// Legislatur beider Räte: public/data/sessions/legislature-<n>.json (docs/methode.md, Abschnitt
+// «Legislatur beider Räte»). Räte wie bei der Session-Datei, aus den Legislaturberichten; Sessionen
+// und Schlussabstimmungen aus den Session-Dateien derselben Rechnung. Muster bleiben pro Rat.
+export interface LegislatureBoth {
+  id: string // 'legislature-52'
+  kind: 'legislatureBoth'
+  legislature: number
+  title: LocalizedText
+  start: string // frühester Beginn der Legislaturberichte
+  end: string // spätestes Ende
+  status: Status // final nur, wenn alle Legislaturberichte final sind
+  reports: Partial<Record<CouncilKey, string>> // Rat -> Bericht-ID, z. B. 'nr-leg52'
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  topicFieldsVersion: string | null
+  councils: Partial<Record<CouncilKey, SessionBothCouncil>>
+  businesses: { total: number; both: number } // jedes Geschäft einmal; both: Abstimmungen in beiden Räten
+  topicFields: { id: string; label: LocalizedText; businesses: number; nr?: number; sr?: number }[] // ohne items
+  withoutField: number
+  sessions: LegislatureBothSession[] // nach sessionId
+  finalsSummary: { entries: number; opposed: number; nr?: number; sr?: number } // Summe über sessions
+}
+
+export interface LegislatureBothSession {
+  sessionId: number
+  title: LocalizedText
+  sessionType: string | null
+  start: string
+  end: string
+  status: Status
+  councils: CouncilKey[] // Räte mit Bericht in der Session, NR vor SR
+  businesses: number // businesses.total der Session-Datei
+  finals: { entries: number; opposed: number; nr?: number; sr?: number } // finalsSummary der Session-Datei
+  opposed: boolean[] // pro Erlass in der Folge von finals der Session-Datei
+}
+
 // Schale mit Geschäften über Räte und Sessionen: public/data/sessions/businesses/<k>.json,
 // k = businessId mod shards
 export interface BusinessShard {
@@ -603,3 +638,21 @@ export interface BusinessStation {
     groups?: BothVoteGroup[] // nur bei Schluss- und Gesamtabstimmungen
   }[]
 }
+
+// Suchindex pro Sprache (search-<lang>.json, monitor combine, docs/methode.md «Suchindex»). Keine
+// Kennzahl, nur Angaben aus den Berichten und Anzahlen. Zeilen statt Objekte (Grösse); die Spalten
+// nennt columns, das Frontend liest sie über SEARCH_COLUMNS in lib/search.ts.
+export interface SearchIndex {
+  id: string // search-<lang>
+  kind: 'search'
+  lang: Lang
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  sessions: Partial<Record<CouncilKey, number[]>> // Session-IDs pro Rat, aufsteigend
+  topicFieldsVersion: string | null
+  topicFields: { id: string; label: string | null }[]
+  columns: string[] // ["id", "number", "title", "type", "topicFields", "votes", "last"]
+  businesses: SearchRow[]
+}
+
+// [id, number, title, type, topicFields, votes (Bericht-ID -> Anzahl Abstimmungen), last (grösste Session-ID)]
+export type SearchRow = [number, string | null, string | null, string | null, string[], Record<string, number>, number]

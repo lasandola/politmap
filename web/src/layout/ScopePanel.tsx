@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { SessionReport } from '../data/types'
 import { useI18n } from '../i18n'
-import { type CouncilSlug, reportPath, sectionPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { activeTopic, topicFieldsOf, topicLabel, useTopicParam } from '../lib/topics'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -18,9 +18,10 @@ interface Props {
   report: SessionReport | null
   // Bilanz (Standard), Werkstatt oder Abstimmungsliste: gleiche Auswahl an allen Orten (7.12.2026).
   // Auf der Liste filtert das Thema die Zeilen, auf der Bilanz hebt es nur hervor.
-  // Session-Seite beider Räte (12.12.2026): nur Session und Legislatur, ohne Thema; die Legislatur
-  // wählt man pro Rat, weil die Räte nie zusammengezählt werden.
-  page?: 'report' | 'workshop' | 'votes' | 'session'
+  // Seiten beider Räte (12.12.2026): nur Session und Legislatur, ohne Thema. «Legislatur» führt auf die
+  // Legislatur beider Räte (/de/leg52/, scope 'leg52', page 'legislatureBoth'), Session öffnet die
+  // Zeitleiste zu den Session-Seiten.
+  page?: 'report' | 'workshop' | 'votes' | 'session' | 'legislatureBoth'
   // Rat im Band nur auf der Liste (Tafel ListeGruppiert); sonst steht er am Seitentitel (11.12.2026)
   withCouncil?: boolean
   // Zusätzliche Filter der Seite (Liste: Typ, Mehrheit, Suche) und ihr Text für die Zeile
@@ -28,7 +29,7 @@ interface Props {
   filterText?: string[]
 }
 
-type Pop = 'session' | 'legislature' | 'topic' | 'filters'
+type Pop = 'session' | 'topic' | 'filters'
 
 const Chevron = () => (
   <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="chev">
@@ -45,7 +46,8 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
   const [pop, setPop] = useState<Pop | null>(null)
   const [copied, setCopied] = useState(false)
   const [topicParam, setTopic] = useTopicParam()
-  const isSession = page === 'session'
+  // Seiten beider Räte: Session-Seite und Legislatur beider Räte
+  const isSession = page === 'session' || page === 'legislatureBoth'
   const hasTopics = !isSession && !!report && topicFieldsOf(report).length > 0
   const topic = report ? activeTopic(report, topicParam) : null
   const topicName = report && topic ? topicLabel(report, topic, lang) : null
@@ -130,12 +132,14 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
   const srIndex = useCouncilIndex('sr')
   const evaluatedIn = (c: CouncilSlug) => !!(c === 'nr' ? nrIndex : srIndex)?.legislatures.find((l) => l.number === legislature)?.id
   const legEvaluated = evaluatedIn(council)
+  // Legislatur beider Räte gibt es, sobald ein Rat die Legislatur ausgewertet hat (legislature-<n>.json)
+  const legBothEvaluated = evaluatedIn('nr') || evaluatedIn('sr')
   const pathFor = (c: CouncilSlug, sc: string) =>
     isSession ? sessionPagePath(lang, sc) : page === 'votes' ? sectionPath(lang, 'votes', c, sc) : page === 'workshop' ? workshopPath(lang, c, sc) : reportPath(lang, c, sc)
 
   // Rat wechseln: gleiche Session, sonst die neuste des anderen Rats
   const councilHref = (c: CouncilSlug) => {
-    if (isLeg) return reportPath(lang, c, scope)
+    if (isLeg) return pathFor(c, scope)
     const same = sessions.find((s) => s.id === `${c}-${scope}`)
     const latest = sessions.filter((s) => splitSessionId(s.id).council === c).at(-1)
     const target = same ?? latest
@@ -183,20 +187,26 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
             <Chevron />
           </button>
           {legislature != null &&
-            (isSession ? (
-              <button type="button" aria-expanded={pop === 'legislature'} onClick={() => toggle('legislature')}>
-                {m.scope.legislatureN(legislature)}
-                <Chevron />
-              </button>
+            (isSession && !isLeg ? (
+              legBothEvaluated ? (
+                <Link href={legislaturePagePath(lang, legislature)}>{m.scope.legislatureN(legislature)}</Link>
+              ) : (
+                <button type="button" disabled title={m.scope.laterHint}>
+                  {m.scope.legislatureN(legislature)}
+                </button>
+              )
             ) : isLeg ? (
               <span className="current" aria-current="page">
                 {m.scope.legislatureN(legislature)}
               </span>
             ) : legEvaluated && page === 'report' ? (
               <Link href={reportPath(lang, council, `leg${legislature}`)}>{m.scope.legislatureN(legislature)}</Link>
+            ) : page === 'votes' && own.some((s) => s.legislature === legislature) ? (
+              // Liste über die Legislatur, nach Session gegliedert (12.12.2026, Tafel ListeLegislatur)
+              <Link href={sectionPath(lang, 'votes', council, `leg${legislature}`)}>{m.scope.legislatureN(legislature)}</Link>
             ) : (
-              // Liste: eine Session pro Seite (Legislatur zu gross); sonst noch nicht ausgewertet
-              <button type="button" disabled title={page === 'votes' && legEvaluated ? m.scope.votesLegHint : m.scope.laterHint}>
+              // Noch nicht ausgewertet
+              <button type="button" disabled title={m.scope.laterHint}>
                 {m.scope.legislatureN(legislature)}
               </button>
             ))}
@@ -240,26 +250,6 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
               <PeriodField label={m.scope.period} hint={m.scope.timelineHint}>
                 {(width) => <Timeline sessions={own} selectedId={id} width={width} pathFor={pathFor} />}
               </PeriodField>
-            )}
-            {pop === 'legislature' && legislature != null && (
-              <div className="field">
-                <p className="field-label">{m.scope.legislatureN(legislature)}</p>
-                <div className="segmented" role="group" aria-label={m.scope.council}>
-                  {(['nr', 'sr'] as CouncilSlug[]).map((c) => {
-                    const label = m.council[c === 'nr' ? 'NR' : 'SR']
-                    return evaluatedIn(c) ? (
-                      <Link key={c} href={reportPath(lang, c, `leg${legislature}`)}>
-                        {label}
-                      </Link>
-                    ) : (
-                      <button key={c} type="button" disabled title={m.scope.laterHint}>
-                        {label}
-                      </button>
-                    )
-                  })}
-                </div>
-                <p className="hint">{m.scope.legislatureCouncilHint}</p>
-              </div>
             )}
             {pop === 'topic' && report && (
               <div className="field topics-field">

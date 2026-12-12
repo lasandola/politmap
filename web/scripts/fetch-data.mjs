@@ -90,10 +90,10 @@ for (const [council, { index, stamp }] of indexes) {
   writeFileSync(join(target, `index-${council}.json`), await asset(index.id))
   console.log(`index-${council}.json  Stand ${stamp}`)
 }
-// Abgeleitete Dateien beider Räte (session-<id>.json, businesses/) entstehen nicht hier,
+// Abgeleitete Dateien beider Räte (session-<id>.json, legislature-<n>.json, businesses/) entstehen nicht hier,
 // sondern in der Pipeline aus den geladenen Sessionsberichten.
 console.log(
-  'Hinweis: Sessionen beider Räte und Geschäftsseiten erzeugt im Repo-Wurzelordner\n' +
+  'Hinweis: Sessionen und Legislaturen beider Räte und Geschäftsseiten erzeugt im Repo-Wurzelordner\n' +
     '  uv run monitor combine --export web/public/data/sessions',
 )
 console.log(`Fertig. Jetzt \`npm run dev\` starten und http://localhost:5173/ öffnen.`)

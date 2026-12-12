@@ -2,7 +2,7 @@
 // häufigste Mehrheit und Themen der Session beider Räte. Zahlen erfunden. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../src/lib/sessionView.ts'
+import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, legSessionLine, legSessionsState, sessionWeek, topTopics } from '../src/lib/sessionView.ts'
 
 const groups = ['G', 'S', 'GL', 'M-E', 'RL', 'V'].map((code) => ({ code }))
 const vote = (yes, no, outcome, pos) => ({ id: String(yes), start: '2026-10-02T09:00:00', result: { yes, no, abstain: 0, outcome }, groups: Object.entries(pos).map(([group, position]) => ({ group, position })), opposed: false })
@@ -86,4 +86,19 @@ test('sessionWeek: Woche des Abruftags, auf die Session begrenzt', () => {
   assert.deepEqual(sessionWeek('2026-11-30', '2026-12-18', '2026-11-28'), { week: 1, weeks: 3 })
   // Sondersession, eine Woche
   assert.deepEqual(sessionWeek('2026-05-04', '2026-05-07', '2026-05-06'), { week: 1, weeks: 1 })
+})
+
+test('legSessionLine: Erlasse, laufend mit oder ohne Schlussabstimmungen, keine', () => {
+  const s = (status, entries, opposed, sessionType = 'ordentlich') => ({ status, end: '2026-12-18', sessionType, finals: { entries, opposed } })
+  assert.deepEqual(legSessionLine(s('final', 11, 8), 'SO'), { kind: 'finals', entries: 11, opposed: 8 })
+  assert.deepEqual(legSessionLine(s('provisional', 3, 0), 'SO'), { kind: 'finals', entries: 3, opposed: 0 })
+  assert.deepEqual(legSessionLine(s('provisional', 0, 0), 'SO'), { kind: 'running', end: '2026-12-18', finalsAtEnd: true })
+  assert.deepEqual(legSessionLine(s('provisional', 0, 0, 'SO'), 'SO'), { kind: 'running', end: '2026-12-18', finalsAtEnd: false })
+  assert.deepEqual(legSessionLine(s('final', 0, 0, 'SO'), 'SO'), { kind: 'none' })
+})
+
+test('legSessionsState: Anzahl und ob die letzte noch läuft', () => {
+  assert.deepEqual(legSessionsState([{ status: 'final' }, { status: 'provisional' }]), { count: 2, running: true })
+  assert.deepEqual(legSessionsState([{ status: 'provisional' }, { status: 'final' }]), { count: 2, running: false })
+  assert.deepEqual(legSessionsState([]), { count: 0, running: false })
 })

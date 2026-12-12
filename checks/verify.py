@@ -10,7 +10,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .businesses import check_committees
-from .combined import SHARD_DIR, check_combined, is_combined, load_derived, report_file_pattern
+from .combined import (
+    LEGISLATURE_BOTH,
+    SHARD_DIR,
+    check_combined,
+    is_combined,
+    is_search,
+    load_derived,
+    report_file_pattern,
+)
 from .compare import compare_report
 from .config import (
     Rules,
@@ -46,6 +54,7 @@ from .raw import NO_GROUP, Snapshot, check_one_session_per_vote, find_snapshot, 
 from .recompute import Basis, build_basis, expected_report
 from .reference import check_cases
 from .release import check_council_ids, check_release_tag
+from .search import check_search
 from .texts import check_quotes, check_texts
 from .topics import check_topic_fields_export, check_topic_fields_raw
 
@@ -57,7 +66,7 @@ def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> 
         files += sorted(p.glob("*.json")) if p.is_dir() else [p]
     reports = {}
     for f in files:
-        if is_head(f) or is_combined(f):
+        if is_head(f) or is_combined(f) or is_search(f):
             continue  # Kopfdateien und abgeleitete Dateien beider Räte prüfen eigene Module
         data = json.loads(f.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "votes" in data and "totals" in data:
@@ -94,10 +103,15 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
                     chosen.append(extra)
         skipped = [f for f in files if f not in chosen]
         derived = [f for f in skipped if is_combined(f)]
+        legs = [f for f in derived if LEGISLATURE_BOTH.match(f.name)]
+        search = [f for f in skipped if is_search(f)]
         reports = [
             f
             for f in skipped
-            if not is_head(f) and not INDEX_NAME.match(f.name) and not is_combined(f)
+            if not is_head(f)
+            and not INDEX_NAME.match(f.name)
+            and not is_combined(f)
+            and not is_search(f)
         ]
         sessions = [f for f in reports if session_file.match(f.name)]
         findings.info(
@@ -107,12 +121,15 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
             f"Schneller Modus: geprüft {', '.join(f.name for f in chosen) or 'nichts'}; "
             f"übersprungen {len(sessions)} ältere Sessionen, {len(reports) - len(sessions)} "
             f"weitere Berichte (Legislatur, Sachbereiche) und "
-            f"{len(skipped) - len(reports) - len(derived)} Kopf- und Indexdateien"
+            f"{len(skipped) - len(reports) - len(derived) - len(search)} Kopf- und Indexdateien"
             + (
-                f", dazu {len(derived)} Sessionen beider Räte und die Schalen businesses/"
+                f", dazu {len(derived) - len(legs)} Sessionen beider Räte"
+                + (f", {len(legs)} Legislaturen beider Räte" if legs else "")
+                + " und die Schalen businesses/"
                 if derived or (p / SHARD_DIR).is_dir()
                 else ""
             )
+            + (f", {len(search)} Dateien des Suchindex" if search else "")
             + ". Legislatur gleich Summe, Index gegen die übrigen Berichte, Dateien beider "
             "Räte und Massstab der Vorsessionen nur im vollen Lauf",
         )
@@ -444,7 +461,7 @@ def run(
     # schnellen Modus sind die Exporte einzelne Dateien und sie fallen weg
     derived = load_derived(list(exports))
     for p in exports:
-        if not p.is_dir() and is_combined(p):
+        if not p.is_dir() and (is_combined(p) or is_search(p)):
             findings.info("P4", "combined_not_checked", str(p),
                           "Datei beider Räte nur mit ihrem Ordner prüfbar")  # fmt: skip
     if not reports:
@@ -469,8 +486,19 @@ def run(
         findings,
         combined=_combined_documents(derived, by_path, current),
     )
+    combined_checked = []
     for d in derived:
-        check_combined(d, by_path, findings)
+        reps = check_combined(d, by_path, findings)
+        search = check_search(d, reps, findings)
+        if not d.empty:
+            combined_checked.append(
+                {
+                    "folder": str(d.folder),
+                    "sessions": len(d.sessions),
+                    "shards": len(d.shards),
+                    "search": search,
+                }
+            )
     verifier = Verifier(raw_root, rules, tol, findings, allow_old_rules, current)
     verifier.verify(reports)
     if rules_from_exports:
@@ -495,6 +523,7 @@ def run(
         "tolerances_version": tol.version,
         "schema_version": schema_version,
         "latest_session": latest_session,
+        "combined": combined_checked,
         "tag": tag,
         "reports": verifier.summaries
         or [{"id": r, "rulesVersion": reports[r]["source"].get("rulesVersion")} for r in reports],

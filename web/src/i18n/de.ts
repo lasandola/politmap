@@ -47,7 +47,6 @@ const de = {
     labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
     // Session-Seite beider Räte: nur der Zeitraum, ohne Thema (12.12.2026)
     labelPeriod: 'Auswahl: Zeitraum',
-    legislatureCouncilHint: 'Die Legislatur gibt es nur pro Rat; die Räte werden nie zusammengezählt.',
     council: 'Rat',
     councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',
@@ -55,7 +54,6 @@ const de = {
     legislature: 'Legislatur',
     all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
-    votesLegHint: 'Die Liste zeigt die Abstimmungen einer Session. Die Legislatur steht auf der Ratsseite.',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
     timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,
@@ -363,6 +361,71 @@ const de = {
     runUntil: (time: string) => `bis ${time}`,
     runShow: (n: number) => `Alle ${n} zeigen`,
     runHide: 'Zuklappen',
+  },
+  // Suche im Kopf (12.12.2026, Tafeln SucheKopf, SucheMobil, SucheFaelle)
+  search: {
+    label: 'Suche',
+    placeholder: 'Geschäft, Nummer, Thema',
+    open: 'Suche öffnen',
+    clear: 'Eingabe löschen',
+    cancel: 'Abbrechen',
+    results: 'Suchergebnisse',
+    loading: 'Suchindex wird geladen …',
+    error: 'Die Suche ist gerade nicht verfügbar. Bitte später erneut versuchen.',
+    businesses: 'Geschäfte',
+    votes: 'Abstimmungen',
+    pages: 'Seiten',
+    showAll: (n: number) => `Alle ${n} zeigen`,
+    showFewer: 'Weniger zeigen',
+    voteCount: (n: number) => (n === 1 ? '1 Abstimmung' : `${n} Abstimmungen`),
+    last: (session: string) => `zuletzt ${session}`,
+    votesNote: (n: number, leg: string) =>
+      `Alle Abstimmungen ${n === 1 ? 'zu diesem Geschäft' : `zu diesen ${n} Geschäften`} in der ${leg}, in der Abstimmungsliste gefiltert:`,
+    live: (b: number, v: number, p: number) =>
+      [b === 1 ? '1 Geschäft' : `${b} Geschäfte`, v === 1 ? '1 Abstimmung' : `${v} Abstimmungen`, p === 1 ? '1 Seite' : `${p} Seiten`].join(', '),
+    liveNone: 'Keine Treffer',
+    keyChoose: 'wählen',
+    keyOpen: 'öffnen',
+    keyClose: 'schliessen',
+    scope: (n: number, since: string) => `Durchsucht ${n} Geschäfte mit Abstimmung seit ${since}`,
+    none: (q: string, since: string) =>
+      `Keine Geschäfte zu «${q}» seit ${since}. Die Suche kennt nur Geschäfte, über die im Nationalrat oder Ständerat abgestimmt wurde.`,
+    curia: 'Zur Suche in Curia Vista',
+    curiaUrl: 'https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista',
+    sessionBoth: 'Session beider Räte',
+    councilPage: 'Bilanz und Abstimmungen',
+    legislaturePage: 'Bilanz der Legislatur',
+    votesListPage: 'Abstimmungsliste der Legislatur',
+    groupPage: (council: string) => `Fraktion im ${council}`,
+    topicPage: (where: string) => `Themenfeld · Bilanz ${where}`,
+    docs: {
+      method: 'Rechenregeln, Muster und Grenzen der Auswertung',
+      data: 'Quelle, Abrufe und Downloads',
+      about: 'Wer Politmap betreibt, Pilotbetrieb',
+      strategy: 'Was Politmap Medien und Organisationen anbietet',
+    },
+  },
+  // Abstimmungsliste über die Legislatur (12.12.2026, Tafeln ListeLegislatur, ListeLegislaturMobil)
+  votesLeg: {
+    // n als Text: Beim Laden steht dort ein Platzhalter (VotesLegPage)
+    title: (n: number | string, leg: string) => `Alle ${n} Abstimmungen der ${leg}`,
+    meta: (council: string, n: number, since: string) => `${council}, ${n === 1 ? '1 Session' : `${n} Sessionen`} seit ${since}`,
+    filter: 'In dieser Legislatur filtern',
+    placeholder: 'Geschäft, Nummer, Titel',
+    status: (v: number, total: number, b: number, s: number, sTotal: number) =>
+      `${v} von ${total} Abstimmungen, zu ${b === 1 ? '1 Geschäft' : `${b} Geschäften`}, in ${s} von ${sTotal} Sessionen`,
+    statusAll: (total: number, s: number) => `${total} Abstimmungen in ${s === 1 ? '1 Session' : `${s} Sessionen`}`,
+    hits: (n: number) => `${n} Treffer`,
+    of: (n: number) => `von ${n}`,
+    show: 'Zeigen',
+    hide: 'Zuklappen',
+    hidden: (n: number) => (n === 1 ? '1 weitere Session ohne Treffer ausgeblendet.' : `${n} weitere Sessionen ohne Treffer ausgeblendet.`),
+    loaded: (n: number, total: number) => `Die ersten ${n} von ${total} Abstimmungen sind geladen.`,
+    more: (n: number) => `Weitere ${n} laden`,
+    loading: 'Abstimmungen werden geladen …',
+    none: (q: string) => `Keine Abstimmung dieser Legislatur zu «${q}».`,
+    indexMissing: 'Der Filter braucht den Suchindex, der gerade nicht geladen werden kann.',
+    reset: 'Filter löschen',
   },
   detail: {
     back: 'Alle Abstimmungen',
@@ -1106,6 +1169,37 @@ const de = {
     councilMeta: (counted: number, businesses: number) =>
       `${counted === 1 ? '1 gezählte Abstimmung' : `${counted} gezählte Abstimmungen`} zu ${businesses === 1 ? '1 Geschäft' : `${businesses} Geschäften`}`,
     toCouncilCta: { NR: 'Zur Bilanz des Nationalrats', SR: 'Zur Bilanz des Ständerats' },
+  },
+  // Legislatur beider Räte (/de/leg52/, Tafel StandLegislaturBeide, 12.12.2026). Zahlen nur als Parameter.
+  legBoth: {
+    kicker: (from: string, to: string) => `Legislatur · beide Räte · ${from} bis ${to}`,
+    // Vorläufig: data.end ist nur das Ende der laufenden Session, darum nur der Beginn
+    kickerSince: (from: string) => `Legislatur · beide Räte · seit ${from}`,
+    lead: (total: string, nr: number, sr: number, both: number) =>
+      `Nationalrat und Ständerat haben in dieser Legislatur über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
+    leadOne: (council: string, total: string) => `Der ${council} hat in dieser Legislatur über ${total} abgestimmt.`,
+    sessions: (n: number, running: boolean) => (running ? `${n} ${n === 1 ? 'Session, sie läuft noch' : 'Sessionen, die letzte läuft noch'}` : n === 1 ? `${n} Session` : `${n} Sessionen`),
+    loading: 'Die Legislatur wird geladen …',
+    missing: 'Für diese Legislatur gibt es noch keine Übersicht beider Räte.',
+    missingTitle: 'Keine Übersicht zu dieser Legislatur',
+    statsTitle: 'Die Legislatur in drei Aussagen',
+    colsNote: 'Eine Zeile pro Session.',
+    colsNone: 'Strich: keine Schlussabstimmung.',
+    colsRunning: 'Strich mit Lücken: Die Session läuft noch.',
+    colsAria: (n: number, opposed: number, sessions: number) =>
+      `${n} Erlasse in der Schlussabstimmung, ${sessions} ${sessions === 1 ? 'Zeile' : 'Zeilen'} für die Sessionen; bei ${opposed} stimmte mindestens eine Fraktion dagegen`,
+    finalsNone: 'Bisher keine Schlussabstimmung in dieser Legislatur.',
+    finalsSub:
+      'Erlasse in der Schlussabstimmung beider Räte, Session für Session. Ein Kästchen pro Erlass, gefüllt: mindestens eine Fraktion stimmte dagegen. Die einzelnen Beschlüsse stehen auf der Seite der Session.',
+    finalsEmpty: 'Zu dieser Legislatur gibt es noch keine Session beider Räte.',
+    rowFinals: (erlasse: string, opposed: number) => (opposed === 0 ? `${erlasse}, bei keinem eine Fraktion dagegen` : `${erlasse}, bei ${opposed} mindestens eine Fraktion dagegen`),
+    rowNone: 'keine Schlussabstimmung',
+    rowRunning: (day: string, finals: boolean) => `läuft bis ${day}${finals ? ', Schlussabstimmungen am letzten Tag' : ''}`,
+    toSession: 'Zur Session',
+    topicsSub: (n: number, both: boolean) =>
+      `Anzahl Geschäfte mit Abstimmung${both ? ', beide Räte zusammen' : ''}: ${n} in dieser Legislatur. Ein Geschäft kann zu mehreren Themen gehören, die Zahlen ergeben zusammen deshalb mehr.`,
+    councilsSub: 'Mehrheiten bilden sich von Geschäft zu Geschäft. Die Legislatur jedes Rats zeigt, welche, Session für Session.',
+    toCouncilCta: { NR: 'Zur Legislatur des Nationalrats', SR: 'Zur Legislatur des Ständerats' },
   },
   businessPage: {
     loading: 'Das Geschäft wird geladen …',
