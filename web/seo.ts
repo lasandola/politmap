@@ -1,4 +1,5 @@
-// Dateien für Suchmaschinen und KI-Dienste, beim Bau aus den Indexdateien erzeugt: robots.txt, sitemap.xml,
+// Dateien für Suchmaschinen und KI-Dienste, beim Bau aus den Indexdateien erzeugt (dazu die Stapel der
+// Session-Stories aus stories-<id>.json): robots.txt, sitemap.xml,
 // sitemap-abstimmungen.xml, sitemap-geschaefte.xml und llms.txt (Vorlage seo/llms.md). Rechnet keine Kennzahl;
 // nennt nur Adressen und Titel. Seiten der Sessionen und Legislaturen beider Räte (/de/5216/, /de/leg52/) aus den
 // Indexdateien, sobald ihre Datei im Build liegt, Geschäfte
@@ -79,6 +80,12 @@ export function collectRoutes(dist: string): SiteRoutes {
         const [c, scope] = String(s.id).split('-')
         // Session beider Räte, sobald monitor combine ihre Datei geschrieben hat
         if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`)
+        // Stapel der Session-Stories (/de/5216/stories/<stapel>/), sobald ihre Datei im Build liegt
+        const storiesFile = join(dataDir, `stories-${scope}.json`)
+        if (existsSync(storiesFile)) {
+          const stacks = (JSON.parse(readFileSync(storiesFile, 'utf-8')) as { stacks?: { id?: string }[] }).stacks ?? []
+          for (const st of stacks) if (st.id && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(st.id)) sessions.add(`${scope}/stories/${st.id}/`)
+        }
         pages.push(`${c}/${scope}/`, `${c}/${scope}/votes/`, `${c}/${scope}/workshop/`)
         // Abstimmungs-IDs aus der Session-Datei, falls sie im Build liegt
         const file = join(dataDir, `${s.id}.json`)

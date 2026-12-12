@@ -1,6 +1,6 @@
-import { inDisplayOrder, legislatureBothOf, searchIndexOf, sessionBothOf } from '../lib/compat'
+import { inDisplayOrder, legislatureBothOf, searchIndexOf, sessionBothOf, storiesOf } from '../lib/compat'
 import { loadBusinessAcross } from '../lib/combined'
-import type { AggregateHead, BusinessAcross, Lang, LegislatureBoth, ScopeIndex, SearchIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
+import type { AggregateHead, BusinessAcross, Lang, LegislatureBoth, ScopeIndex, SearchIndex, SessionBoth, SessionHead, SessionIndex, SessionReport, Stories } from './types'
 
 const base = `${import.meta.env.BASE_URL}data/sessions`
 
@@ -114,6 +114,19 @@ export function loadSessionBoth(sessionId: string): Promise<SessionBoth | null> 
     p = optionalJson(`${base}/session-${sessionId}.json`).then(sessionBothOf)
     p.catch(() => bothSessions.delete(sessionId))
     bothSessions.set(sessionId, p)
+  }
+  return p
+}
+
+// Session-Stories (stories-<sessionId>.json); null ohne Datei (Exporte vor Regeln 0.14.0). Einmal pro Session.
+const storyFiles = new Map<string, Promise<Stories | null>>()
+
+export function loadStories(sessionId: string): Promise<Stories | null> {
+  let p = storyFiles.get(sessionId)
+  if (!p) {
+    p = optionalJson(`${base}/stories-${sessionId}.json`).then(storiesOf)
+    p.catch(() => storyFiles.delete(sessionId))
+    storyFiles.set(sessionId, p)
   }
   return p
 }

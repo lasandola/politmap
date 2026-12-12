@@ -44,6 +44,10 @@ export function inDisplayOrder<T extends Pick<SessionReport, 'groups' | 'display
 // eigenen Zustand statt abzustürzen.
 export { businessShardOf, legislatureBothOf, sessionBothOf } from './combined.ts'
 
+// Session-Stories (stories-<id>.json, Regeln 0.14.0): Prüfung und Darstellungsfolge in lib/stories.ts.
+// Ohne Datei (ältere Exporte) liefert das Laden null; Startseite und Session-Seite zeigen dann keine Stories.
+export { storiesOf } from './stories.ts'
+
 // Suchindex pro Sprache (search-<lang>.json): Prüfung der Spalten in lib/search.ts. Ohne Datei oder
 // mit anderen Spalten liefert das Laden null; die Suche meldet dann, dass sie nicht bereit ist.
 export { searchIndexOf } from './search.ts'

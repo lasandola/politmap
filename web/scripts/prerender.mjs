@@ -1,6 +1,7 @@
 // Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, die Session beider Räte
 // der neusten Session (Ziel von «Bilanz», 11.12.2026), die neuste Legislatur beider Räte (12.12.2026)
-// sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien). Ergebnis:
+// sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien), dazu die
+// Stapel der Session-Stories der neusten Session (/de/5216/stories/2026-12-10/, je Stapel drei Dateien). Ergebnis:
 // dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
 // JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
 //
@@ -81,6 +82,11 @@ for (const council of ['nr', 'sr']) {
 const newest = newestSession(Object.values(indexes))
 if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}.json`))) {
   pages.push({ path: `${newest.scope}/`, kind: 'sessionBoth', provisional: newest.provisional })
+  // Stapel der Session-Stories der neusten Session (Ziel der Kacheln ohne JavaScript); ohne Datei keine
+  const stories = readJson(join(dist, 'data', 'sessions', `stories-${newest.scope}.json`))
+  for (const st of stories?.kind === 'stories' ? (stories.stacks ?? []) : []) {
+    if (/^(\d{4}-\d{2}-\d{2}|sofar)$/.test(String(st.id))) pages.push({ path: `${newest.scope}/stories/${st.id}/`, kind: 'stories', provisional: stories.status !== 'final' })
+  }
 } else if (newest) {
   report(`session-${newest.scope}.json`, 'fehlt (monitor combine)')
 }

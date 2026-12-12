@@ -318,6 +318,32 @@ dann ab), werden `number`, `title`, `type` und `topicFields` der Zeile nicht ver
 | `search_format` | Nicht kompakt geschrieben (Einrückung, Leerzeichen, `\u`-Folgen, Zeilenumbruch am Ende) |
 | `search_totals` | Summe von `votes` ungleich der Summe von `totals.<rat>.votes` in der Schale |
 
+Session-Stories (`stories.py`, methode.md «Session-Stories», Regeln ab 0.14.0): Pro Session
+mit Berichten, die alle `sittingDays` (Liste) und `councilSeats.total` haben, eine Datei
+`stories-<id>.json`, nachgerechnet aus denselben Sessionsberichten mit `stories.quiet_below`,
+`stories.min_day_cards` und `scale.digits` aus `config/rules.yaml`. Geprüft werden Kopf (mit
+`rulesVersion` und `rules` gegen `config/rules.yaml`), Räte mit Sitzen in der Fraktionsfolge und
+`other`, Folge der Stapel (neuster Tag zuerst, dann «bisher») und pro Stapel Auswahl und Folge
+der Karten (Typ, Ausschnitt, Rat), dazu der Inhalt jeder Karte: Sitzungstag, Woche, Wochen,
+Themen pro Rat, gemeinsames Thema (grösste Summe, dann Feldfolge), Abstimmungen pro Geschäft,
+einzige Abstimmung, Gesamtabstimmung (jüngste mit Fraktion dagegen), knappste Abstimmung (exakter
+Bruch, «Rat wechselt ab»), Auffüllen mit «Themen bisher», häufigste Mehrheit bisher mit Anteil,
+Gleichstand, Band und `other`. Im Abstimmungsobjekt `groups`, `seatsWithoutGroup`,
+`groupSumsMatch` und `against`. Abstimmungen ohne Geschäft zählen nirgends. Dazu Reihenfolge der
+Schlüssel und Format (Einrückung ein Leerzeichen). Das Schema ist streng, wenn `rulesVersion` der
+Datei der aktuelle Regelstand ist.
+
+| Kennung | Befund |
+|---|---|
+| `stories_mismatch` | Angabe im Kopf, in einem Rat, einem Stapel oder einer Karte weicht ab, oder ein Feld steht nicht in der Methode (mit Pfad, Karten als `cards[<typ>/<ausschnitt>/<rat>]`) |
+| `stories_cards` | Auswahl oder Reihenfolge der Karten eines Stapels weicht ab |
+| `stories_stacks` | Stapel fehlen, sind zu viele oder in anderer Reihenfolge |
+| `stories_order` | Schlüssel in anderer Reihenfolge als in der Methode |
+| `stories_format` | Nicht im Format von `session-<id>.json` geschrieben |
+| `stories_forbidden` | Bedeutungstext (`meaningYes`, `meaningNo`) oder Schlüssel mit Personenbezug (`personKeys`), an jeder Stelle |
+| `stories_input` | Datei da, obwohl combine abbrechen müsste (Tag einer Abstimmung nicht in `sittingDays`, Geschäft ohne Eintrag mit Nummer, unbekanntes Themenfeld) |
+| `combined_missing` / `combined_orphan` | auch: Session mit passenden Berichten ohne Stories, Stories ohne passende Berichte |
+
 Pro Datei und Kennung stehen höchstens 20 Abweichungen im Bericht, dazu eine Zeile mit der
 Anzahl. Laufzeit über den Release leg52 beider Räte ohne Rohdaten: rund 1 s zusätzlich
 (insgesamt rund 8 s).

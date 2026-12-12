@@ -10,12 +10,13 @@
     "Kopfdateien <id>.head.json: derselbe Bericht ohne die Felder unter without.",
     "sessionBoth (session-<id>.json), legislatureBoth (legislature-<n>.json) und businessShard (businesses/<k>.json): Dateien beider Räte, docs/methode.md «Beide Räte zusammen».",
     "search (search-<lang>.json): Suchindex pro Sprache, Zeilen nach columns; die Spalten prüft checks/search.py.",
+    "stories (stories-<id>.json): Session-Stories, docs/methode.md «Session-Stories»; Inhalt und Auswahl jeder Karte prüft checks/stories.py.",
     "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.5.0",
+  "version": "1.6.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -24,7 +25,8 @@
     "sessionBoth": "SessionBoth",
     "legislatureBoth": "LegislatureBoth",
     "businessShard": "BusinessShard",
-    "search": "SearchIndex"
+    "search": "SearchIndex",
+    "stories": "Stories"
   },
   "heads": {
     "without": ["votes", "businesses"]
@@ -792,6 +794,130 @@
     },
     "SearchTopicField": {
       "required": {"id": "string", "label": "string|null"}
+    },
+    "Stories": {
+      "required": {
+        "id": "string",
+        "kind": "string",
+        "sessionId": "number",
+        "title": "#LocalizedText",
+        "legislature": "number",
+        "sessionType": "string|null",
+        "start": "string",
+        "end": "string",
+        "status": "string",
+        "reports": "{}string",
+        "source": "{}#BothSource",
+        "rulesVersion": "string",
+        "rules": "#StoriesRules",
+        "topicFieldsVersion": "string|null",
+        "topicFields": "[]#TopicFieldLabel",
+        "sittingDays": "[]string",
+        "councils": "{}#StoriesCouncil",
+        "stacks": "[]#StoriesStack"
+      }
+    },
+    "StoriesRules": {
+      "required": {"quietBelow": "number", "minDayCards": "number", "scaleDigits": "number"}
+    },
+    "StoriesCouncil": {
+      "required": {
+        "report": "string",
+        "status": "string",
+        "sittingDays": "[]string",
+        "displayOrder": "[]string",
+        "minVotes": "number",
+        "seats": "#StoriesSeats"
+      }
+    },
+    "StoriesSeats": {
+      "required": {"total": "number", "groups": "[]#StoriesSeatGroup", "other": "number"}
+    },
+    "StoriesSeatGroup": {
+      "required": {"code": "string", "abbr": "#LocalizedText", "seats": "number"}
+    },
+    "StoriesStack": {
+      "required": {"id": "string", "kind": "string", "date": "string", "cards": "[]#StoriesCard"}
+    },
+    "StoriesCard": {
+      "required": {"type": "string", "scope": "string"},
+      "optional": {
+        "sittingDay": "number",
+        "week": "number",
+        "weeks": "number",
+        "field": "string",
+        "council": "string",
+        "vote": "#StoriesVote",
+        "councils": "{}(#StoriesCardCouncil|[]string|number)"
+      }
+    },
+    "StoriesCardCouncil": {
+      "optional": {
+        "sitting": "boolean",
+        "votes": "number",
+        "businesses": "number",
+        "perBusiness": "[]#StoriesPerBusiness",
+        "counted": "number",
+        "minVotes": "number",
+        "belowMinimum": "boolean",
+        "top": "#StoriesTop|null",
+        "other": "#StoriesOther"
+      }
+    },
+    "StoriesPerBusiness": {
+      "required": {"businessId": "number", "votes": "number"}
+    },
+    "StoriesVote": {
+      "required": {
+        "id": "string",
+        "start": "string",
+        "businessId": "number",
+        "number": "string|null",
+        "title": "#LocalizedText|null",
+        "voteType": "string",
+        "subject": "#LocalizedText|null",
+        "draft": "#Draft|null",
+        "result": "#VoteResult",
+        "groups": "[]#StoriesVoteGroup",
+        "seatsWithoutGroup": "number",
+        "groupSumsMatch": "boolean",
+        "against": "[]string"
+      }
+    },
+    "StoriesVoteGroup": {
+      "required": {
+        "group": "string",
+        "yes": "number",
+        "no": "number",
+        "abstain": "number",
+        "absent": "number",
+        "position": "string"
+      }
+    },
+    "StoriesTop": {
+      "required": {
+        "index": "number",
+        "majority": "[]string",
+        "others": "[]string",
+        "count": "number",
+        "share": "number|null",
+        "tie": "boolean",
+        "scale": "#StoriesScale|null"
+      }
+    },
+    "StoriesScale": {
+      "required": {
+        "value": "number",
+        "min": "number",
+        "max": "number",
+        "median": "number",
+        "sessions": "number",
+        "basis": "string",
+        "position": "string|null"
+      }
+    },
+    "StoriesOther": {
+      "required": {"count": "number", "maxCount": "number"}
     }
   }
 }

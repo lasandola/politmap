@@ -10,7 +10,8 @@ Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session, `legislature-<
 Legislatur mit Legislaturbericht, die Geschäfte in `SHARDS` Schalen `businesses/<k>.json`
 (k = businessId mod SHARDS), damit die Website wenige Dateien hochlädt, und pro Sprache den
 Suchindex `search-<lang>.json` (Geschäfte mit Anzahl Abstimmungen je Sessionsbericht) für die
-Suche im Browser. Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+Suche im Browser, und pro Session die Kartenstapel `stories-<sessionId>.json` (export/stories.py).
+Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
 """
 
 import json
@@ -32,6 +33,7 @@ SHARDS = 64
 STATION_GROUP_TYPES = ("final", "overall")
 PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
 GROUP_KEYS = ("code", "abbr", "name", "seats")
+STORIES_OUT = re.compile(r"^stories-\d+\.json$")
 SEARCH_PREFIX = "search-"
 SEARCH_OUT = re.compile(r"^search-[a-z]{2}\.json$")
 # Sprachen der Oberfläche (wie export/session.py), ein Suchindex pro Sprache.
@@ -655,15 +657,22 @@ def combine(folder: Path) -> dict[str, dict]:
     by_session: dict[int, dict[str, dict]] = {}
     for r in reports:
         by_session.setdefault(_session_id(r), {})[_council(r)] = r
+    from .stories import STORIES_PREFIX, combine_stories
+
     out: dict[str, dict] = {}
     for sid in sorted(by_session):
         out[f"{SESSION_PREFIX}{sid}.json"] = combine_session(sid, by_session[sid])
+    for sid in sorted(by_session):
+        if (stories := combine_stories(sid, by_session[sid])) is not None:
+            out[f"{STORIES_PREFIX}{sid}.json"] = stories
 
     by_legislature: dict[int, dict[str, dict]] = {}
     for r in load_legislature_reports(folder):
         by_legislature.setdefault(int(r["legislature"]), {})[_council(r)] = r
     for leg in sorted(by_legislature):
-        sessions = [s for s in out.values() if s["legislature"] == leg]
+        sessions = [
+            s for s in out.values() if s["kind"] == "sessionBoth" and s["legislature"] == leg
+        ]
         out[f"{LEGISLATURE_PREFIX}{leg}.json"] = combine_legislature(
             leg, by_legislature[leg], sessions
         )
@@ -701,6 +710,9 @@ def write_combined(folder: Path) -> dict[str, dict]:
             old.unlink()
     for old in sorted(folder.glob(f"{LEGISLATURE_PREFIX}*.json")):
         if LEGISLATURE_OUT.match(old.name):
+            old.unlink()
+    for old in sorted(folder.glob("stories-*.json")):
+        if STORIES_OUT.match(old.name):
             old.unlink()
     for old in sorted(folder.glob(f"{SEARCH_PREFIX}*.json")):
         if SEARCH_OUT.match(old.name):
