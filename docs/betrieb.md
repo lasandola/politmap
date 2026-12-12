@@ -153,6 +153,8 @@ Zugang zum Editor für die Seitentexte, Ablauf in [inhalte.md](inhalte.md). Der 
 
 Texte pro Geschäft über die Schnittstelle von Infomaniak, dauerhaft und auch für neue Geschäfte (Entscheid 11.12.2026). Methode und Prüfungen: [texte.md](texte.md). Nach jedem Zeitplan-Lauf mit neuen Daten startet der Lauf von selbst (unten); von Hand für ältere Sessionen oder Nachholen.
 
+Der Workflow «Prüfer messen» (`pruefer-messen.yml`) nutzt dieselben Secrets, nur von Hand: Er misst die KI-Prüfung an Texten mit eingebauten Fehlern und schreibt nichts ins Repo ([texte-lokal.md](texte-lokal.md), Prüfer messen).
+
 **Einrichtung (einmalig, nur Projektleitung):**
 
 1. **Infomaniak:** Im Manager das Produkt AI Tools öffnen und die Produkt-ID notieren. Unter API-Token einen Token nur für AI Tools erstellen.

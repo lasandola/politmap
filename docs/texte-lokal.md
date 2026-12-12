@@ -149,6 +149,23 @@ Regel der Auswahl (12.12.2026): die 10 Geschäfte der Session 5216 aus dem Probe
 
 Ein zweiter Messlauf mit derselben Prompt-Version schreibt fehlerfreie Texte desselben Modells nicht neu (wie jeder Lauf); für einen Vergleich nach einer Änderung an den Prompts die Prompt-Version erhöhen oder lokal `--force` setzen.
 
+### Prüfer messen (Messsatz)
+
+Misst die KI-Prüfung an Texten mit eingebauten Fehlern (`pipeline/texts/evaluate.py`, 12.12.2026). Nach Messlauf 2 schwankte die Zahl der Befunde von Mistral Small 4 je nach Form des Auftrags um das Zehnfache, und wie viele echte Fehler die Prüfung findet, war nie gemessen.
+
+- **Grundlage:** fertige Texte eines Messlaufs am Prüfsatz (z. B. `refs/pull/25/head`, Messlauf 2), nur `content/businesses/` dieses Stands.
+- **Eingebaute Fehler:** pro Sprache und Geschäft `--per-language` Sätze (Standard 2), jede Art höchstens einmal, Auswahl fest nach SHA-256. Arten: `proposal` (Annahme und Ablehnung vertauscht), `actor` (Bundesrat, Ständerat, Nationalrat vertauscht), `direction` (erhöhen und senken usw.), `negation` (Verneinung weg), `number` (letzte Ziffer der ersten Zahl geändert), `addition` (Zusatz ohne Beleg, nur wenn keine andere Art passt). In fr und it nie ein Satz, dessen deutscher Satz verändert ist; diese fr- und it-Sätze zählen weder als Treffer noch als Fehlalarm. Die veränderten Texte sind Testdaten: Sie gehen nie nach `content/`.
+- **Einstellungen** `<Auftrag>:<Modell>`: `produktion` ist die KI-Prüfung wie im Lauf (mit zweiter Meinung; gezählt roh und danach), `eng` die enge Frage aus `config/prompts/messung/`: Widerspricht der Satz seinen Zitaten (fr, it: dem deutschen Satz) oder behauptet er eine neue Tatsache? Die Einstellungen laufen parallel, der Kostendeckel `--max-chf` gilt über alle zusammen.
+- **Ergebnis:** Treffer (Satz mit eingebautem Fehler gemeldet), genaue Treffer (die Meldung nennt die veränderten Wörter), Meldequote unveränderter Sätze (obere Grenze der Fehlalarme, die Texte können eigene Fehler haben), Sätze ohne Urteil, Kosten. Bericht `data/texts/messung/bericht.md`, eingebaute Fehler mit den veränderten Sätzen `fehler.json` (nur lokal), Meldungen `meldungen.json` (zu eingebauten Fehlern nur Satz-ID, Art und Ergebnis, nie Wörter daraus; zu unveränderten Sätzen Wörter und Begründung).
+
+```sh
+uv run python -m pipeline.texts messung --set pruefsatz --content <Ordner> --dry-run
+uv run --env-file .env python -m pipeline.texts messung --set pruefsatz --content <Ordner> \
+  --configs produktion:mistral-small-4,eng:mistral-small-4,eng:kimi-k2.6,eng:qwen-397b --max-chf 3
+```
+
+Im Workflow «Prüfer messen» (`.github/workflows/pruefer-messen.yml`, nur von Hand auf main): Eingaben `content_ref`, `set`, `configs`, `max_chf`, `per_language`, `dry_run`. Bericht in der Zusammenfassung, `meldungen.json` im Log, kein Artefakt: Die veränderten Sätze sind erfundene Aussagen zu echten Geschäften und erscheinen nie öffentlich (auch `--dry-run` zeigt nur Satz-ID und Art).
+
 ## 5. Texte prüfen
 
 Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Oben stehen Status und Texte, darunter die Belegliste, die Befunde und die Herkunft.
@@ -229,8 +246,9 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | --- | --- |
 | `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Kampfbegriffe, Prüfsatz |
 | `config/glossary.yaml` | Begriffsliste: eigene Einträge mit amtlichen Übersetzungen (die übrigen kommen aus den Rohdaten) |
-| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, check_translation, confirm) |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, check_translation, confirm); `messung/` nur für die Messung der Prüfer |
 | `config/topics.yaml` | Themenfelder |
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |
 | `data/texts/compare/` | Blindvergleiche, nur lokal |
+| `data/texts/messung/` | Messung der Prüfer, nur lokal |
