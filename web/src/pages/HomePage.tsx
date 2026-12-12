@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { ScopeIndex, SessionHead } from '../data/types'
-import { formatMonthYear, pct, useI18n } from '../i18n'
+import type { Group, GroupCode, MajoritySide, ScopeIndex, SessionHead } from '../data/types'
+import { formatDay, formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { displayOrderOf, orderedGroups } from '../lib/groups'
+import { majoritySideOf } from '../lib/compat'
+import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
+import { heroPattern, legPatternCount, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
-import { headlineCoverage } from '../lib/compat'
-import { heroItems, heroLead } from '../lib/hub'
-import { type CouncilSlug, sectionPath, workshopPath } from '../lib/route'
-import { sessionTitle } from '../lib/sessions'
+import { type CouncilSlug, legislaturePagePath, sectionPath, workshopPath } from '../lib/route'
+import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import type { Load } from '../lib/useReport'
 import { IntroStory } from '../viz/IntroStory'
 import { FraktionFigure, Nugget } from '../viz/Nugget'
 import { type HemiSlide, PatternHemicycle } from '../viz/PatternHemicycle'
-import { PatternTrend } from '../viz/PatternTrend'
+import { PatternGlyph } from '../viz/PatternGlyph'
 
 type Latest = { council: CouncilSlug; scope: string } | null
 
@@ -30,64 +30,58 @@ interface Props {
 type Legislature = ScopeIndex['legislatures'][number]
 type CouncilKey = 'NR' | 'SR'
 
-// Langfristige Aussagen eines Rats: Legislatur der neusten Session aus dem Index des Rats
-// (index-<rat>.json, aus dem Legislaturexport kopiert), Sitze aus dem Kopf der neusten Session
-interface CouncilHub {
-  council: CouncilKey
-  leg: Legislature
-  counted: number
-  patterns: NonNullable<Legislature['patterns']>
-  report: SessionHead
-  minVotes: number
+// Legislatur der neusten Session eines Rats aus dem Index des Rats (index-<rat>.json)
+function legOf(index: ScopeIndex | null | undefined, latestId: string | null): Legislature | null {
+  return index?.legislatures.find((l) => l.sessions.some((s) => s.id === latestId)) ?? index?.legislatures.at(-1) ?? null
 }
 
-function hubOf(council: CouncilKey, index: ScopeIndex | null | undefined, latestId: string | null, report: SessionHead | null): CouncilHub | null {
-  const leg = index?.legislatures.find((l) => l.sessions.some((s) => s.id === latestId)) ?? index?.legislatures.at(-1)
-  const patterns = leg?.patterns
-  if (!index || !leg || !report || !patterns?.items.length || !leg.counted) return null
-  return { council, leg, counted: leg.counted, patterns, report, minVotes: index.minVotes ?? report.minVotes }
-}
-
-// Startseite als Hub (A54, 11.12.2026; Tafeln IAHub, IAHubSR, IAHubMobil): langfristige Aussagen über
-// die Legislatur, für Erstbesuch und Wiederkehrende, beide Räte gleichwertig. Hero wie bisher auf der
-// Sandstein-Fläche: die Frage, ein Satz mit dem Anteil der gezeigten Muster des Rats im Halbrund, der
-// Session-Teaser (a.home-cta, zur Session beider Räte) und das Halbrund, das über je zwei Muster pro
-// Rat läuft, Nationalrat vor Ständerat, mit Knopf zum Anhalten. Darunter die häufigsten Mehrheiten der
-// Legislatur mit Schalter zwischen den Räten und dem Häppchen «Fraktion», dann die Grundsätze. Aussagen
-// zur einzelnen Session und Themen stehen nur auf der Session-Seite; der Sitzrechner in der Werkstatt.
-// Die Seite zählt nichts nach. Ohne Muster im Index (ältere Daten) zeigt der Hero die Kernzahl der
-// neusten Session.
+// Startseite als Wegweiser (Entscheid 12.12.2026, Karte «Wegweiser, Seiten mit Namen»; Tafeln
+// StandStartWegweiser und StandStartWegweiserMobil): Die Startseite weist den Weg, die Bilanz wertet aus.
+// Hero auf der Sandstein-Fläche: die Frage, ein Satz zum Rat im Halbrund, der Knopf zur Bilanz der
+// neusten Session (a.home-cta, zur Session beider Räte) und das Halbrund mit je Rat dem häufigsten
+// Muster der neusten Session (headline.first aus dem Kopf der Session), Nationalrat vor Ständerat. Kein
+// Häppchen im Hero. Darunter «Welche Seite setzt sich durch?» seit Beginn der Legislatur je Rat
+// (majoritySide aus dem Rats-Index, Regeln 0.13.0) mit dem Häppchen «Fraktion», dann drei Absprünge
+// (Session, Legislatur, Abstimmungen) und die Grundsätze. Die häufigsten Mehrheiten mit Verlauf stehen
+// auf der Legislatur beider Räte. Die Seite zählt nichts nach; ohne Muster im Kopf (ältere Daten) zeigt
+// der Hero die Kernzahl der neusten Session, ohne majoritySide entfällt der Rat bzw. der Abschnitt.
 export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, latest }: Props) {
   const { lang, m } = useI18n()
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
   const nrReport = nr?.state === 'ready' ? nr.data : null
   const srReport = sr?.state === 'ready' ? sr.data : null
-  const latestNrId = latest.nr ? `nr-${latest.nr.scope}` : null
-  const latestSrId = latest.sr ? `sr-${latest.sr.scope}` : null
-  const hubs = useMemo(
-    () => [hubOf('NR', nrIndex, latestNrId, nrReport), hubOf('SR', srIndex, latestSrId, srReport)].filter((x) => x !== null),
-    [nrIndex, srIndex, latestNrId, latestSrId, nrReport, srReport],
-  )
+  const nrLeg = useMemo(() => legOf(nrIndex, latest.nr ? `nr-${latest.nr.scope}` : null), [nrIndex, latest.nr])
+  const srLeg = useMemo(() => legOf(srIndex, latest.sr ? `sr-${latest.sr.scope}` : null), [srIndex, latest.sr])
 
-  // Hero: je Rat die zwei Muster der Schlagzeile der Legislatur; der Satz folgt dem Rat im Halbrund
+  // Hero: je Rat eine Folie mit dem häufigsten Muster der neusten Session; der Satz folgt dem Rat im Halbrund
+  const heroes = useMemo(
+    () =>
+      ([
+        ['NR', nrReport],
+        ['SR', srReport],
+      ] as const).flatMap(([council, report]) => {
+        const hero = heroPattern(report)
+        return report && hero ? [{ council, report, hero }] : []
+      }),
+    [nrReport, srReport],
+  )
   const slides = useMemo<HemiSlide[]>(
     () =>
-      hubs.flatMap((h) =>
-        heroItems(h.patterns.items, h.leg.headline).map((item, i) => ({
-          council: h.council,
-          seatsFrom: h.report,
-          item,
-          n: i + 1,
-          seatsNote: m.home.hemi.seatsAsOf(m.council[h.council], sessionTitle(h.report, lang, m)),
-        })),
-      ),
-    [hubs, lang, m],
+      heroes.map(({ council, report, hero }) => {
+        const title = sessionTitle(report, lang, m)
+        const day = isProvisional(report) ? report.lastSittingDay : undefined
+        return {
+          council,
+          seatsFrom: report,
+          item: hero.item,
+          seatsNote: day ? m.home.hemi.until(m.council[council], title, formatDay(day, m)) : m.home.hemi.seatsAsOf(m.council[council], title),
+        }
+      }),
+    [heroes, lang, m],
   )
   const [heroAt, setHeroAt] = useState(0)
-  const heroCouncil = slides[Math.min(heroAt, slides.length - 1)]?.council ?? 'NR'
-  const heroHub = hubs.find((h) => h.council === heroCouncil) ?? hubs[0]
-  const lead = heroHub ? heroLead(heroHub.patterns.items, heroHub.leg.headline, headlineCoverage(heroHub.leg.headline)) : null
+  const heroNow = heroes[Math.min(heroAt, heroes.length - 1)]
 
   let state: string | null = null
   if (failed) state = m.state.error
@@ -98,26 +92,25 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const loading = !state && (nrIndex === undefined || srIndex === undefined || !settled(nr) || !settled(sr))
 
   // Intro für den ersten Besuch in sieben Tafeln (A61): Sitze aus dem Kopf der neusten Session je Rat,
-  // Mehrheiten aus dem Rats-Index. Erst wenn beide Indexe geladen sind (oder fehlen), damit die Zahl
-  // der Tafeln während der Anzeige gleich bleibt. Erscheint einmal von selbst, danach über den Knopf im Hero.
+  // Mehrheiten der Legislatur aus dem Rats-Index. Erst wenn beide Indexe geladen sind (oder fehlen), damit
+  // die Zahl der Tafeln während der Anzeige gleich bleibt. Erscheint einmal von selbst, danach über den Knopf im Hero.
   const intro = useMemo(() => {
     if (!nrReport || !srReport || nrIndex === undefined || srIndex === undefined) return null
-    const council = (report: SessionHead, key: CouncilKey): IntroCouncil | null => {
+    const council = (report: SessionHead, leg: Legislature | null): IntroCouncil | null => {
       const hall = introHall(report, lang)
       if (!hall) return null
-      const hub = hubs.find((h) => h.council === key)
-      const patterns = hub ? introPatterns(hub.patterns.items) : null
+      const patterns = leg?.patterns?.items.length && leg.counted ? introPatterns(leg.patterns.items) : null
       return {
         hall,
         glyphGroups: orderedGroups(report),
         title: sessionTitle(report, lang, m),
         lastDay: report.lastSittingDay ?? report.sittingDays.at(-1) ?? null,
         source: report.source.name,
-        leg: hub && patterns ? { number: hub.leg.number, counted: hub.counted, provisional: hub.leg.status === 'provisional', patterns } : null,
+        leg: leg?.counted && patterns ? { number: leg.number, counted: leg.counted, provisional: leg.status === 'provisional', patterns } : null,
       }
     }
-    return introData(council(nrReport, 'NR'), council(srReport, 'SR'))
-  }, [nrReport, srReport, nrIndex, srIndex, hubs, lang, m])
+    return introData(council(nrReport, nrLeg), council(srReport, srLeg))
+  }, [nrReport, srReport, nrIndex, srIndex, nrLeg, srLeg, lang, m])
   const calcLinks = (['nr', 'sr'] as const).flatMap((c) => {
     const l = latest[c]
     return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilKey, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
@@ -130,20 +123,12 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   useEffect(() => {
     if (introOpen && introChoice === null) markIntroSeen()
   }, [introOpen, introChoice])
-  const seatsNote = m.intro.seatsAsOf([...new Set([nrReport, srReport].flatMap((r) => (r ? [sessionTitle(r, lang, m)] : [])))].join(', '))
 
-  // Häppchen «Fraktion» (9.12.2026, Ort seit A54 bei den Mustern): Sitze der jüngsten Session je Rat.
-  // Fehlt ein Rat, zeigt es nur den vorhandenen.
-  const nuggetHalls = useMemo(
-    () => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, lang)] : [])).filter((h) => h !== null),
-    [nrReport, srReport, lang],
-  )
-  const orderFrom = nrReport ?? srReport
-  const nuggetOrder = orderFrom ? displayOrderOf(orderFrom) : []
-
-  // Schalter der Muster darunter, unabhängig vom Hero; ohne Wahl der erste vorhandene Rat
-  const [picked, setPicked] = useState<CouncilKey>('NR')
-  const shown = hubs.find((h) => h.council === picked) ?? hubs[0]
+  // Legislatur für Abschnitt und Absprung: die der neusten Session, Nationalrat vor Ständerat
+  const leg = nrLeg ?? srLeg
+  const legNumber = nrReport?.legislature ?? srReport?.legislature ?? leg?.number ?? null
+  const legEvaluated = [nrLeg, srLeg].some((l) => l?.id && l.number === legNumber)
+  const legK = legPatternCount([nrLeg?.patterns, srLeg?.patterns])
 
   return (
     <main className="page home" id="main">
@@ -154,19 +139,20 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           <div className="kpis home-kpis" role="group" aria-label={m.home.title}>
             {state ? (
               <p className="state">{state}</p>
-            ) : lead && heroHub ? (
-              lead.share != null || lead.k === 1 ? (
-                <p className="home-lead">
-                  <span className="home-lead-value num">{lead.share != null ? pct(lead.share) : m.bilanz.of(lead.counts[0], heroHub.counted)}</span>{' '}
-                  <span className="home-lead-text">{m.home.lead[heroHub.council](lead.k, formatMonthYear(heroHub.leg.from, m))}</span>
-                </p>
-              ) : (
-                // Ohne Anteil aus dem Export (ältere Daten, unter minVotes): je Muster die eigene Anzahl, keine Summe
-                <p className="home-lead">
-                  <span className="home-lead-value num">{lead.counts[0]}</span>{' '}
-                  <span className="home-lead-text">{m.home.leadCountsText[heroHub.council](heroHub.counted, formatMonthYear(heroHub.leg.from, m), lead.counts[1])}</span>
-                </p>
-              )
+            ) : heroNow ? (
+              <p className="home-lead">
+                {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
+                <span className="home-lead-value num">{heroNow.hero.share != null ? pct(heroNow.hero.share) : m.bilanz.of(heroNow.hero.count, heroNow.hero.counted)}</span>{' '}
+                <span className="home-lead-text">
+                  {m.home.heroLead(
+                    heroNow.hero.share != null,
+                    m.council[heroNow.council],
+                    sessionTitle(heroNow.report, lang, m),
+                    isProvisional(heroNow.report),
+                    listJoin(abbrs(orderedGroups(heroNow.report), heroNow.hero.item.majority, lang), m),
+                  )}
+                </span>
+              </p>
             ) : nrReport ? (
               <LatestKpis report={nrReport} />
             ) : nr?.state === 'error' ? (
@@ -181,7 +167,8 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
             {/* Klasse home-cta: die Überwachung folgt diesem Link zur Bilanz (Deploy PR 78), nicht umbenennen.
                 Ziel seit 11.12.2026 die Session beider Räte der neusten Session (dort ebenfalls .kpis) */}
             <Link className="home-cta" href={reportHref}>
-              {newestTitle ? m.home.toSession(newestTitle) : m.home.toReport}{'\u00a0→'}
+              {newestTitle ? m.home.toSession(newestTitle) : m.home.toReport}
+              {' →'}
             </Link>
             {intro && (
               <button type="button" className="home-intro" onClick={() => setIntroOpen(true)}>
@@ -189,24 +176,53 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
               </button>
             )}
           </p>
-          {slides.length > 0 ? (
-            <PatternHemicycle slides={slides} onSlide={setHeroAt} />
-          ) : (
-            loading && <div className="phemi phemi-wait" aria-hidden="true" />
-          )}
+          {slides.length > 0 ? <PatternHemicycle slides={slides} onSlide={setHeroAt} /> : loading && <div className="phemi phemi-wait" aria-hidden="true" />}
         </div>
       </section>
       {introOpen && intro && <IntroStory data={intro} goHref={reportHref} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !loading && (
         <div className="wrap home-body">
-          {shown?.leg.perSession && (
-            <HubPatterns hub={shown} councils={hubs.map((h) => h.council)} onPick={setPicked}>
-              {nuggetHalls.length > 0 && (
-                <Nugget id="fraktion" figure={() => <FraktionFigure halls={nuggetHalls} order={nuggetOrder} seatsNote={seatsNote} />} />
+          <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legEvaluated && legNumber != null ? legislaturePagePath(lang, legNumber) : null} legK={legK} />
+
+          <section className="module home-go-block" aria-labelledby="home-go-h">
+            <div className="module-head">
+              <h2 id="home-go-h">{m.home.goTitle}</h2>
+            </div>
+            <div className="home-go">
+              {newestTitle && (
+                <article className="home-card home-go-card">
+                  <p className="home-go-kick">{m.home.goBoth}</p>
+                  <h3>
+                    <Link className="home-go-link" href={reportHref}>
+                      {newestTitle}
+                    </Link>
+                  </h3>
+                  <p className="home-go-text">{m.home.goSessionText}</p>
+                  <span className="home-go-arrow">
+                    {m.home.goSession}
+                    {' →'}
+                  </span>
+                </article>
               )}
-            </HubPatterns>
-          )}
+              {legEvaluated && legNumber != null && (
+                <article className="home-card home-go-card">
+                  <p className="home-go-kick">{m.home.goBoth}</p>
+                  <h3>
+                    <Link className="home-go-link" href={legislaturePagePath(lang, legNumber)}>
+                      {m.scope.legislatureN(legNumber)}
+                    </Link>
+                  </h3>
+                  {leg && <p className="home-go-text">{m.home.goLegText(formatMonthYear(leg.from, m), legK.k, legK.neutral)}</p>}
+                  <span className="home-go-arrow">
+                    {m.home.goLeg}
+                    {' →'}
+                  </span>
+                </article>
+              )}
+              <VotesCard nrReport={nrReport} srReport={srReport} latest={latest} />
+            </div>
+          </section>
 
           <section className="home-principles" aria-labelledby="home-principles-h">
             <h2 id="home-principles-h" className="visually-hidden">
@@ -235,40 +251,151 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   )
 }
 
-// Die häufigsten Mehrheiten der Legislatur eines Rats: Titel mit Beginn der Legislatur, Schalter
-// zwischen den Räten (Knöpfe mit aria-pressed, der Inhalt darunter wechselt an Ort), Satz zur
-// Abdeckung, Häppchen, Karten mit Verlauf pro Session und Hinweis zu den Balken
-function HubPatterns({ hub, councils, onPick, children }: { hub: CouncilHub; councils: CouncilKey[]; onPick: (c: CouncilKey) => void; children: React.ReactNode }) {
+// Welche Seite setzt sich durch? Je Rat eine Karte aus majoritySide der Legislatur im Rats-Index: Balken
+// (Breiten aus count / counted, nur Darstellung), je Seite Anteil, Musterzeichen und Fraktionen, darunter
+// ausgeglichen. Seiten nur mit Fraktionsnamen aus dem Export, ohne Etikett und ohne Zentrum (A34). Namen
+// und Zeichen aus dem Kopf der neusten Session des Rats. Fehlt das Feld bei beiden Räten, kein Abschnitt.
+function HomeSides({
+  nrLeg,
+  srLeg,
+  nrReport,
+  srReport,
+  legHref,
+  legK,
+}: {
+  nrLeg: Legislature | null
+  srLeg: Legislature | null
+  nrReport: SessionHead | null
+  srReport: SessionHead | null
+  legHref: string | null
+  legK: { k: number | null; neutral: boolean }
+}) {
   const { lang, m } = useI18n()
-  const { leg, patterns, counted } = hub
-  const perSession = leg.perSession ?? []
-  const k = patterns.items.length
-  const since = formatMonthYear(leg.from, m)
-  const id = perSession.at(-1)?.sessionId
-  const last = leg.sessions.find((x) => x.id === id)
-  const neutral = (patterns.other.maxCount ?? 0) >= (patterns.items.at(-1)?.count ?? 0)
+  const cards = (
+    [
+      ['NR', nrLeg, nrReport],
+      ['SR', srLeg, srReport],
+    ] as const
+  ).flatMap(([council, leg, report]) => {
+    const side = majoritySideOf(leg?.majoritySide)
+    return leg && side ? [{ council, leg, side, report }] : []
+  })
+  // Häppchen «Fraktion» (9.12.2026, seit dem Wegweiser in diesem Abschnitt): Sitze der neusten Session je Rat
+  const halls = useMemo(() => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, lang)] : [])).filter((h) => h !== null), [nrReport, srReport, lang])
+  if (!cards.length) return null
+
+  const orderFrom = nrReport ?? srReport
+  const order = orderFrom ? displayOrderOf(orderFrom) : []
+  const seatsNote = m.intro.seatsAsOf([...new Set([nrReport, srReport].flatMap((r) => (r ? [sessionTitle(r, lang, m)] : [])))].join(', '))
+  // Namen aus den Köpfen beider Räte (Fraktionen und nicht ausgewertete Fraktionen mit Kürzel)
+  const named: Pick<Group, 'code' | 'abbr'>[] = [nrReport, srReport].flatMap((r) => (r ? [...r.groups, ...r.excludedGroups.flatMap((g) => (g.abbr ? [{ code: g.code, abbr: g.abbr }] : []))] : []))
+  const names = (codes: GroupCode[]) => listJoin(codes.map((c) => pick(named.find((g) => g.code === c)?.abbr, lang) || c), m)
+  const sides = cards.map((c) => c.side)
+  const since = formatMonthYear(cards[0].leg.from, m)
   return (
-    <section id="patterns" className="module home-patterns" aria-labelledby="home-patterns-h">
+    <section className="module home-sides-block" aria-labelledby="home-sides-h">
       <div className="module-head">
-        <h2 id="home-patterns-h">{neutral ? m.home.patternsTitleNeutral(k, since) : m.home.patternsTitle(k, since)}</h2>
-        {councils.length > 1 && (
-          <div className="segmented home-council-pick" role="group" aria-label={m.scope.council}>
-            {councils.map((c) => (
-              <button key={c} type="button" aria-pressed={c === hub.council} onClick={() => onPick(c)}>
-                {m.council[c]}
-              </button>
-            ))}
-          </div>
-        )}
-        {patterns.coverage.share != null && <p className="module-sub">{m.home.patternsSub(pct(patterns.coverage.share), counted, since, k)}</p>}
+        <h2 id="home-sides-h">{m.home.sidesTitle(since)}</h2>
+        <p className="module-sub">{m.home.sidesSub(names(sideGroups(sides, 'left', order)), names(sideGroups(sides, 'right', order)))}</p>
       </div>
-      {children}
-      <PatternTrend key={hub.council} groups={orderedGroups(hub.report)} items={patterns.items} perSession={perSession} sessions={leg.sessions} counted={counted} />
-      <p className="note">
-        {m.home.barsNote(perSession.length, hub.minVotes, last ? sessionTitle(last, lang, m) : '', perSession.at(-1)?.status === 'provisional')}{' '}
-        {m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
-      </p>
+      {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
+      <div className="home-sides">
+        {cards.map(({ council, leg, side, report }) => (
+          <SideCard key={council} council={council} since={formatMonthYear(leg.from, m)} side={side} groups={report ? orderedGroups(report) : null} names={names} />
+        ))}
+      </div>
+      {legHref && (
+        <p className="home-sides-more">
+          <Link href={legHref}>
+            {m.home.sidesToLeg(legK.k, legK.neutral)}
+            {' →'}
+          </Link>
+        </p>
+      )}
     </section>
+  )
+}
+
+function SideCard({
+  council,
+  since,
+  side,
+  groups,
+  names,
+}: {
+  council: CouncilKey
+  since: string
+  side: MajoritySide
+  groups: Group[] | null
+  names: (codes: GroupCode[]) => string
+}) {
+  const { m } = useI18n()
+  const w = sideBar(side)
+  const value = (s: { count: number; share: number | null }) => m.home.sideValue(s.count, s.share != null ? pct(s.share) : null)
+  const big = (s: { count: number; share: number | null }) => (s.share != null ? pct(s.share) : String(s.count))
+  const left = names(side.left.groups)
+  const right = names(side.right.groups)
+  return (
+    <article className="home-card home-side-card">
+      <h3>{m.council[council]}</h3>
+      <p className="home-side-n">{m.home.sidesCounted(side.counted, since)}</p>
+      <div className="home-side-bar" role="img" aria-label={m.home.sidesAria(m.council[council], left, value(side.left), value(side.even), right, value(side.right))}>
+        {w.left > 0 && <span className="l" style={{ width: `${w.left}%` }} />}
+        {w.even > 0 && <span className="e" style={{ width: `${w.even}%` }} />}
+        {w.right > 0 && <span className="r" style={{ width: `${w.right}%` }} />}
+      </div>
+      <div className="home-side-legend">
+        {(
+          [
+            ['l', side.left, left],
+            ['r', side.right, right],
+          ] as const
+        ).map(([k, s, who]) => (
+          <div key={k} className={`home-side-${k}`}>
+            <span className="home-side-num num">{big(s)}</span>
+            {groups && <PatternGlyph groups={groups} majority={s.groups} oneRow />}
+            <span className="home-side-who">
+              <span className={`home-side-sw ${k}`} aria-hidden="true" />
+              {m.home.sideMore(who)}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="home-side-even">
+        <span className="home-side-sw e" aria-hidden="true" />
+        {m.home.sideEven(side.even.count, side.even.share != null ? pct(side.even.share) : null)}
+      </p>
+    </article>
+  )
+}
+
+// Alle Abstimmungen der Session: Anzahlen je Rat aus den Köpfen der neusten Sessionen (totals.votes),
+// Links auf die Abstimmungsliste der neusten Session des Rats
+function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | null; srReport: SessionHead | null; latest: Props['latest'] }) {
+  const { lang, m } = useI18n()
+  const links = (['nr', 'sr'] as const).flatMap((c) => {
+    const l = latest[c]
+    const report = c === 'nr' ? nrReport : srReport
+    return l ? [{ key: c, council: m.council[c === 'nr' ? 'NR' : 'SR'], href: sectionPath(lang, 'votes', l.council, l.scope), report }] : []
+  })
+  if (!links.length) return null
+  const reports = [nrReport, srReport].filter((r) => r !== null)
+  const counts = reports.map((r) => ({ council: m.council[r.council], n: r.totals.votes }))
+  return (
+    <article className="home-card home-go-card">
+      <p className="home-go-kick">{m.home.goVotes}</p>
+      <h3>{m.home.goVotesTitle}</h3>
+      <p className="home-go-text">{m.home.goVotesText(counts, reports.some(isProvisional))}</p>
+      <p className="home-go-two">
+        {links.map((l) => (
+          <Link key={l.key} href={l.href}>
+            {l.council}
+            {l.report && <span className="visually-hidden">{m.home.goVotesOf(sessionTitle(l.report, lang, m))}</span>}
+            {' →'}
+          </Link>
+        ))}
+      </p>
+    </article>
   )
 }
 
@@ -303,7 +430,7 @@ function HeroKpi({ value, label }: { value: string; label: string }) {
   )
 }
 
-// Rückfall ohne Muster im Index: Kernzahl und gezählte Abstimmungen der neusten Session
+// Rückfall ohne Muster im Kopf der Session: Kernzahl und gezählte Abstimmungen der neusten Session
 function LatestKpis({ report }: { report: SessionHead }) {
   const { lang, m } = useI18n()
   const cross = report.coalitionTypes.find((c) => c.type === 'cross_camp')

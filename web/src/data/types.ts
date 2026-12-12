@@ -215,6 +215,19 @@ export interface SessionReport {
   crossCampScale?: Scale | null // Massstab zum Anteil lagerübergreifend
   headline?: Headline | null // null: keine gezählte Abstimmung in einem Muster
   topBusiness?: { businessId: number; counted: number; tiedWith: number[] } | null
+  // Seite der Mehrheit (Regeln ab 0.13.0, docs/methode.md). Fehlt in älteren Exporten (lib/compat.ts).
+  majoritySide?: MajoritySide | null
+}
+
+// Seite der Mehrheit: wie oft bei der Mehrheit anteilig mehr Sitze der linken bzw. der rechten Seite
+// standen. Seiten nur nach ihren Fraktionen (groups[].side), das Zentrum gehört zu keiner Seite.
+// left.count + right.count + even.count = counted; share null unter minVotes. null, wenn eine Seite
+// keine Fraktion oder keine Sitze hat.
+export interface MajoritySide {
+  counted: number
+  left: { groups: GroupCode[]; count: number; share: number | null } // groups in displayOrder
+  right: { groups: GroupCode[]; count: number; share: number | null }
+  even: { count: number; share: number | null }
 }
 
 // Muster = Fraktionen in der Mehrheit einer gezählten Abstimmung (die übrigen waren
@@ -416,6 +429,7 @@ export interface ScopeIndex {
     }
     headline?: Headline | null
     perSession?: PatternSessionPoint[]
+    majoritySide?: MajoritySide | null // Regeln ab 0.13.0, nur mit Legislaturbericht
     sessions: (SessionRef & {
       legislature: number
       sessionType: string | null

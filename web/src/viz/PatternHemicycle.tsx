@@ -7,7 +7,8 @@ import { useWidth } from '../lib/useWidth'
 import { PatternGlyph } from './PatternGlyph'
 import { PlayPauseButton } from './PlayPauseButton'
 
-// Halbrund der Startseite: zeigt die Muster der Legislatur nacheinander. Gefüllt die Fraktionen der
+// Halbrund der Startseite: zeigt Muster nacheinander, seit dem Wegweiser (12.12.2026) je Rat das häufigste
+// Muster der neusten Session. Gefüllt die Fraktionen der
 // Mehrheit, umrandet die übrigen. Nur Sitze der ausgewerteten Fraktionen, keine übrigen Sitze (7.12.2026).
 //
 // Übergang (7.12.2026): Beim Wechsel läuft eine Welle über den Bogen, in die Richtung, in die
@@ -20,11 +21,11 @@ import { PlayPauseButton } from './PlayPauseButton'
 // Anzeige und Wechsel nie auseinanderlaufen. Halt bei Zeigen und Fokus, Knopf zum Anhalten als Symbol
 // wie im Intro (WCAG 2.2.2). Bei «Bewegung reduzieren» steht das erste Muster still, ohne Welle und
 // ohne Einblenden; wer abspielen drückt, sieht die Wechsel ohne Bewegung. Angesagt wird nur beim Wählen
-// (aria-live polite). Sitze aus dem neusten Session-Export, Muster und Anteile aus dem Index der
-// Legislatur; die Seite zählt nichts nach.
+// (aria-live polite). Sitze, Muster und Anteile aus dem Kopf der neusten Session des Rats; die Seite
+// zählt nichts nach.
 //
-// Beide Räte (Startseite als Hub, A54, 11.12.2026): Die Folge der Bilder (slides) läuft über die Muster
-// beider Räte, Nationalrat vor Ständerat. Die Punkte stehen pro Rat in einer Gruppe mit dem Namen des
+// Beide Räte (A54, 11.12.2026; Wegweiser 12.12.2026): Die Folge der Bilder (slides) läuft über beide
+// Räte, Nationalrat vor Ständerat, ein Bild je Rat. Die Punkte stehen pro Rat in einer Gruppe mit dem Namen des
 // Rats. Wechselt der Rat, ändert sich die Zahl der Sitze: Die Sitze erscheinen dann neu von links nach
 // rechts statt zu kippen. Die Höhe der Grafik richtet sich nach dem höchsten Halbrund, damit beim
 // Wechsel nichts springt. Automatisierte Browser (Vorrendern, Überwachung) spielen nicht von selbst
@@ -43,7 +44,6 @@ export interface HemiSlide {
   council: 'NR' | 'SR'
   seatsFrom: SessionHead // neuste Session des Rats: Sitze der Fraktionen
   item: Item
-  n: number // Nummer des Musters im Rat (1, 2, …)
   seatsNote: string
 }
 
@@ -258,7 +258,7 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
     show(i)
     setPlaying(false)
     const x = slides[i]
-    setAnnounce(m.home.hemi.live(m.council[x.council], x.n, nameOf(x), x.item.share != null ? pct(x.item.share) : `${x.item.count}`))
+    setAnnounce(m.home.hemi.live(m.council[x.council], nameOf(x), x.item.share != null ? pct(x.item.share) : `${x.item.count}`))
   }
   // Namen und Anteil wechseln, wenn die Welle die Mitte erreicht
   const swapDelay = wave ? SWEEP_MS * 0.45 : 0
@@ -334,7 +334,7 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
                     type="button"
                     className="phemi-dot"
                     aria-pressed={i === index}
-                    aria-label={m.home.hemi.dot(m.council[c], x.n, nameOf(x))}
+                    aria-label={m.home.hemi.dot(m.council[c], nameOf(x))}
                     onClick={() => choose(i)}
                   >
                     <span>

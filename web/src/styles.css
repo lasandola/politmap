@@ -1116,16 +1116,54 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .home .module { gap: 32px; border-top: 0; padding-top: 0; }
 .home .module-head { gap: 12px; max-width: 720px; }
 .home h2 { margin: 0; font: 500 36px/1.15 var(--serif); letter-spacing: -0.012em; text-wrap: pretty; }
-.home .home-patterns h2 { font-size: 44px; line-height: 1.1; }
+.home .home-sides-block h2 { font-size: 44px; line-height: 1.1; }
 .home .module-sub { font-size: 17px; line-height: 1.55; max-width: 680px; }
 .home .note { max-width: 760px; font-size: 14px; }
+
+/* Startseite als Wegweiser (12.12.2026, Tafeln StandStartWegweiser*): Karten weiss wie biz-card */
+.home-card { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
+.home-card h3 { margin: 0; font: 500 22px/1.25 var(--serif); letter-spacing: -0.005em; }
+/* Seite der Mehrheit: zwei gleich grosse Karten, am Handy untereinander. Balkenfarben je Seite mit
+   mindestens 3:1 zur Karte und zueinander (WCAG 1.4.11), hell und dunkel; ausgeglichen hohl mit Rand. */
+:root { --side-l: #1c1b19; --side-r: #857f73; }
+:root[data-theme='dark'] { --side-l: #ece8df; --side-r: #7d776c; }
+.home-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.home-side-n { margin: 0; font: 400 15px/1.4 var(--sans); color: var(--sec); }
+.home-side-bar { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
+.home-side-bar span { display: block; height: 100%; min-width: 3px; }
+.home-side-bar .l, .home-side-sw.l { background: var(--side-l); }
+.home-side-bar .r, .home-side-sw.r { background: var(--side-r); }
+.home-side-bar .e, .home-side-sw.e { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--sec); }
+.home-side-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.home-side-legend > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.home-side-legend > .home-side-r { align-items: flex-end; text-align: right; }
+.home-side-num { font: 500 28px/1 var(--serif); letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.home-side-card .pglyph { gap: 3px; }
+.home-side-card .pg-cell { width: 16px; height: 11px; border-radius: 2px; }
+.home-side-who { font: 500 14px/1.35 var(--sans); color: var(--ink); }
+.home-side-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.home-side-even { margin: 0; font: 400 14px/1.4 var(--sans); color: var(--sec); }
+.home-sides-more { margin: 0; }
+.home-sides-more a, .home-go-two a { display: inline-block; padding-block: 2px; font: 600 16px/1.4 var(--sans); color: var(--ink); text-underline-offset: 3px; }
+/* Absprünge: ganze Karte klickbar über den Link im Titel (Fläche ::after), Fokus am Kartenrand */
+.home-go { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.home-go-kick { margin: 0; font: 600 12px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sec); }
+.home-go-link { color: inherit; text-decoration: none; }
+.home-go-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.home-go-link:focus-visible { outline: none; }
+.home-go-card:has(.home-go-link:hover) { border-color: var(--muted-line); }
+.home-go-card:has(.home-go-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.home-go-text { margin: 0; font: 400 16px/1.45 var(--sans); color: var(--sec); }
+.home-go-arrow { margin-top: auto; font: 600 16px/1.4 var(--sans); color: var(--ink); }
+.home-go-card:has(.home-go-link:hover) .home-go-arrow { text-decoration: underline; text-underline-offset: 3px; }
+.home-go-two { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 720px) { .home-sides { grid-template-columns: minmax(0, 1fr); } }
 
 /* Muster der Legislatur: eine Karte pro Muster, gleiche Skala in allen Karten */
 .ptrend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .ptrend-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 16px; align-content: start; min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
 .ptrend-card .pglyph { justify-self: start; }
 .ptrend-head { display: flex; flex-direction: column; gap: 4px; }
-.home .ptrend-card h3 { margin: 0; font: 600 16px/1.35 var(--sans); }
 .ptrend-sub { margin: 0; font: 400 13.5px/1.4 var(--sans); color: var(--sec); }
 .ptrend-value { margin: 0; align-self: end; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font: 400 14px var(--sans); color: var(--sec); }
 .ptrend-value .num { font: 500 48px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
@@ -1134,11 +1172,6 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .ptrend-bar.last { fill: var(--ink); }
 .ptrend-empty { fill: none; stroke: var(--muted-line); stroke-width: 1; stroke-dasharray: 2 2; }
 .ptrend-axis { white-space: nowrap; margin: -8px 0 0; display: flex; justify-content: space-between; gap: 8px; font: 400 12px var(--sans); color: var(--sec); }
-
-/* Rat der Muster auf der Startseite: wie die übrigen Schalter, Fläche wie die Karten */
-.home .home-council-pick { background: var(--surface); }
-.home .home-council-pick button { font-size: 14px; min-height: 36px; padding: 6px 16px; }
-@media (max-width: 400px) { .home .home-council-pick { border-radius: 20px; } .home .home-council-pick button { padding: 6px 12px; } }
 
 /* Drei Grundsätze */
 .home-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; border-top: 1px solid var(--rule); padding-top: 40px; }
@@ -1437,7 +1470,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 }
 
 @media (max-width: 900px) {
-  .home .home-patterns h2 { font-size: 36px; }
+  .home .home-sides-block h2 { font-size: 36px; }
 }
 
 @media (max-width: 640px) {
@@ -1457,7 +1490,8 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .phemi-share { max-width: 96px; }
   .phemi-note { margin-left: 0; flex-basis: 100%; }
   .home-body { gap: 64px; padding-top: 56px; }
-  .home h2, .home .home-patterns h2 { font-size: 28px; }
+  .home h2, .home .home-sides-block h2 { font-size: 28px; }
+  .home-card { padding: 20px; }
   .home .module-sub { font-size: 15.5px; }
   .ptrend-card { padding: 20px; }
 }

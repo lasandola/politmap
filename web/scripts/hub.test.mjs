@@ -1,38 +1,84 @@
-// Probe für den Satz im Hero der Startseite (src/lib/hub.ts, A54): Muster und Anteil aus dem Export.
-// Aufruf: npm test. Zahlen erfunden, nur für die Probe.
+// Probe für die Startseite als Wegweiser (src/lib/hub.ts, 12.12.2026): Hero-Folie aus dem Kopf der
+// Session, Seite der Mehrheit aus dem Rats-Index. Aufruf: npm test. Zahlen erfunden, nur für die Probe.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { HERO_PATTERNS, heroItems, heroLead } from '../src/lib/hub.ts'
+import { heroPattern, legPatternCount, majoritySideOf, sideBar, sideGroups } from '../src/lib/hub.ts'
 
 const items = [
-  { index: 0, count: 40, share: 0.2778 },
-  { index: 1, count: 34, share: 0.2361 },
-  { index: 2, count: 30, share: 0.2083 },
+  { index: 0, majority: ['G', 'S'], others: ['RL', 'V'], type: 'one_camp', count: 40, share: 0.4 },
+  { index: 1, majority: ['RL', 'V'], others: ['G', 'S'], type: 'one_camp', count: 34, share: 0.34 },
+  { index: 2, majority: ['S', 'RL'], others: ['G', 'V'], type: 'cross_camp', count: 26, share: 0.26 },
 ]
-const headline = { first: 0, second: 1 }
+const head = (headline, its = items) => ({ totals: { votes: 110, counted: 100, filtered: 10 }, patterns: { items: its }, headline })
 
-test('Ohne Schlagzeile die ersten Muster in der Rangfolge des Exports', () => {
-  assert.deepEqual(heroItems(items), items.slice(0, HERO_PATTERNS))
-  assert.deepEqual(heroItems(items, null), items.slice(0, HERO_PATTERNS))
+test('Hero: Muster headline.first aus dem Kopf der Session, Anteil aus dem Export', () => {
+  assert.deepEqual(heroPattern(head({ first: 1 })), { item: items[1], share: 0.34, count: 34, counted: 100 })
+  // first ist der Index im Export, nicht die Stelle in der Liste
+  const shuffled = [items[2], items[0], items[1]]
+  assert.equal(heroPattern(head({ first: 2 }, shuffled))?.item, items[2])
 })
 
-test('Mit Schlagzeile genau deren zwei Muster', () => {
-  assert.deepEqual(heroItems(items, { first: 2, second: 0 }), [items[2], items[0]])
-  assert.deepEqual(heroItems(items, { first: 1, second: null }), [items[1]])
+test('Hero: Anteil null unter minVotes, die Anzahlen bleiben', () => {
+  const below = items.map((x) => ({ ...x, share: null }))
+  assert.deepEqual(heroPattern(head({ first: 0 }, below)), { item: below[0], share: null, count: 40, counted: 100 })
 })
 
-test('Anteil unverändert aus headline.coverage, keine Summe im Browser', () => {
-  // absichtlich nicht 74/144: die Seite übernimmt, was der Export sagt
-  assert.deepEqual(heroLead(items, headline, { count: 74, share: 0.5 }), { k: 2, share: 0.5, counts: [40, 34] })
+test('Hero: ohne Schlagzeile oder Muster keine Folie, kein eigenes «häufigstes»', () => {
+  assert.equal(heroPattern(head(null)), null)
+  assert.equal(heroPattern(head(undefined)), null)
+  assert.equal(heroPattern({ totals: { votes: 0, counted: 0, filtered: 0 } }), null)
+  assert.equal(heroPattern(head({ first: 7 })), null)
+  assert.equal(heroPattern(head({ first: 0 }, [{ ...items[0], count: 0 }])), null)
+  assert.equal(heroPattern(null), null)
 })
 
-test('Ohne Feld (ältere Exporte) oder unter minVotes: nur Anzahlen je Muster', () => {
-  assert.deepEqual(heroLead(items, headline, null), { k: 2, share: null, counts: [40, 34] })
-  assert.deepEqual(heroLead(items, undefined, null), { k: 2, share: null, counts: [40, 34] })
-  assert.deepEqual(heroLead([{ index: 0, count: 5, share: null }, { index: 1, count: 3, share: null }], headline, { count: 8, share: null }), { k: 2, share: null, counts: [5, 3] })
+const side = {
+  counted: 200,
+  left: { groups: ['G', 'S', 'GL'], count: 95, share: 0.475 },
+  right: { groups: ['RL', 'V'], count: 100, share: 0.5 },
+  even: { count: 5, share: 0.025 },
+}
+
+test('Seite der Mehrheit: vollständiges Feld unverändert übernommen', () => {
+  assert.deepEqual(majoritySideOf(side), side)
 })
 
-test('Ein Muster: dessen Anteil aus dem Export; keines: null', () => {
-  assert.deepEqual(heroLead(items.slice(0, 1), { first: 0, second: null }, null), { k: 1, share: 0.2778, counts: [40] })
-  assert.equal(heroLead([], headline, null), null)
+test('Seite der Mehrheit: Anteile null (unter minVotes) bleiben null, Anzahlen stehen', () => {
+  const below = { ...side, left: { ...side.left, share: null }, right: { ...side.right, share: null }, even: { count: 5, share: null } }
+  assert.deepEqual(majoritySideOf(below), below)
+})
+
+test('Seite der Mehrheit: fehlendes, null oder unvollständiges Feld ergibt null', () => {
+  assert.equal(majoritySideOf(undefined), null)
+  assert.equal(majoritySideOf(null), null)
+  assert.equal(majoritySideOf({ ...side, counted: 0 }), null)
+  assert.equal(majoritySideOf({ ...side, left: undefined }), null)
+  assert.equal(majoritySideOf({ ...side, right: { ...side.right, groups: [] } }), null)
+  assert.equal(majoritySideOf({ ...side, even: {} }), null)
+  assert.equal(majoritySideOf({ ...side, left: { ...side.left, count: '95' } }), null)
+})
+
+test('Balken: Breiten aus count / counted, zusammen 100', () => {
+  const w = sideBar(side)
+  assert.deepEqual(w, { left: 47.5, even: 2.5, right: 50 })
+  assert.equal(w.left + w.even + w.right, 100)
+})
+
+test('Fraktionen einer Seite über beide Räte in der Folge des Exports', () => {
+  const sr = { ...side, left: { ...side.left, groups: ['G', 'S'] } }
+  const order = ['G', 'S', 'GL', 'M-E', 'RL', 'V']
+  assert.deepEqual(sideGroups([side, sr], 'left', order), ['G', 'S', 'GL'])
+  assert.deepEqual(sideGroups([sr, side], 'left', order), ['G', 'S', 'GL'])
+  assert.deepEqual(sideGroups([null, sr], 'right', order), ['RL', 'V'])
+  assert.deepEqual(sideGroups([{ ...side, right: { ...side.right, groups: ['X', 'V'] } }], 'right', order), ['V', 'X'])
+  assert.deepEqual(sideGroups([null, null], 'left', order), [])
+})
+
+test('Anzahl Muster je Rat aus dem Index, nicht aus den Regeln', () => {
+  const p = (n, maxCount = 1) => ({ items: Array.from({ length: n }, () => ({ count: 10 })), other: { maxCount } })
+  assert.deepEqual(legPatternCount([p(4), p(4)]), { k: 4, neutral: false })
+  assert.deepEqual(legPatternCount([p(4), p(3)]), { k: null, neutral: false })
+  assert.deepEqual(legPatternCount([p(4), undefined]), { k: 4, neutral: false })
+  assert.deepEqual(legPatternCount([p(4, 10), p(4)]), { k: 4, neutral: true })
+  assert.deepEqual(legPatternCount([undefined, null]), { k: null, neutral: false })
 })
