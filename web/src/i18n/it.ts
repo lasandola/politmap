@@ -46,6 +46,8 @@ const it: Messages = {
     clearTopic: 'Togliere il tema',
     label: 'Selezione: periodo e tema',
     labelWithCouncil: 'Selezione: consiglio, periodo e tema',
+    labelPeriod: 'Selezione: periodo',
+    legislatureCouncilHint: 'La legislatura esiste solo per Camera; le due Camere non vengono mai sommate.',
     council: 'Consiglio',
     councilHint: 'Le due Camere non vengono mai sommate.',
     period: 'Periodo',

@@ -45,6 +45,9 @@ const de = {
     clearTopic: 'Thema aufheben',
     label: 'Auswahl: Zeitraum und Thema',
     labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
+    // Session-Seite beider Räte: nur der Zeitraum, ohne Thema (12.12.2026)
+    labelPeriod: 'Auswahl: Zeitraum',
+    legislatureCouncilHint: 'Die Legislatur gibt es nur pro Rat; die Räte werden nie zusammengezählt.',
     council: 'Rat',
     councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',

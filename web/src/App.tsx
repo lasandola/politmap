@@ -290,6 +290,13 @@ export default function App() {
             // Platz des Auswahlbands, bis der Index da ist (CLS)
             index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
           ))}
+        {route.page === 'session' &&
+          (index.state === 'ready' ? (
+            // council ohne Wirkung: im Modus «session» gelten die Sessionen beider Räte, die Legislatur wählt den Rat
+            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" />
+          ) : (
+            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
+          ))}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>

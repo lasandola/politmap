@@ -43,6 +43,8 @@ const fr: Messages = {
     clearTopic: 'Retirer le thème',
     label: 'Sélection\u202f: période et thème',
     labelWithCouncil: 'Sélection\u202f: conseil, période et thème',
+    labelPeriod: 'Sélection\u202f: période',
+    legislatureCouncilHint: 'La législature n’existe que par conseil\u202f; les deux conseils ne sont jamais additionnés.',
     council: 'Conseil',
     councilHint: 'Les deux conseils ne sont jamais additionnés.',
     period: 'Période',
