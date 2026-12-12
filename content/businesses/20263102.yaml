@@ -1,0 +1,406 @@
+# KI-Texte zu Geschäft 26.3102, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263102
+number: '26.3102'
+title:
+  de: Verbot der Islamischen Revolutionsgarde
+  fr: Interdire le Corps des gardiens de la révolution islamique
+  it: Divieto del Corpo delle guardie della rivoluzione islamica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Islamischen Revolutionsgarden als terroristische Organisation verbietet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, einen Gesetzesentwurf vorzulegen, um die Islamischen Revolutionsgarden (IRGC) als terroristische Organisation zu verbieten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    - text: Ein Organisationsverbot sei rechtlich nicht möglich, da kein entsprechender Beschluss der Vereinten Nationen vorliege.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will ein Verbot der Islamischen Revolutionsgarden.
+      facts: [f1]
+    - text: Diese Gruppe soll als terroristische Organisation gelten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    - text: Ein Verbot sei rechtlich nicht möglich.
+      facts: [f4]
+    - text: Die Gruppe untersteht bereits einer Vermögensperre.
+      facts: [f5]
+    - text: Der Bundesrat prüft die Aufnahme auf eine Beobachtungsliste.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral interdise le Corps des gardiens de la révolution islamique.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de présenter un projet de loi visant à interdire le Corps des gardiens de la révolution islamique (CGRI) en tant qu'organisation terroriste.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f3]
+    - text: Une interdiction d'organisation ne serait pas possible juridiquement, car il n'existe pas de décision correspondante des Nations Unies.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Motion veut l'interdiction du Corps des gardiens de la révolution islamique.
+      facts: [f1]
+    - text: Ce groupe doit être considéré comme une organisation terroriste.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f3]
+    - text: Une interdiction n'est pas possible juridiquement.
+      facts: [f4]
+    - text: Le groupe est déjà soumis à un gel des avoirs.
+      facts: [f5]
+    - text: Le Conseil fédéral examine son inscription sur une liste d'observation.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale vieti il Corpo delle guardie della rivoluzione islamica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare un disegno di legge per vietare il Corpo delle guardie della rivoluzione islamica (IRGC) in quanto organizzazione terroristica.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: Un divieto di organizzazioni non sarebbe possibile legalmente, poiché manca una decisione corrispondente delle Nazioni Unite.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole il divieto del Corpo delle guardie della rivoluzione islamica.
+      facts: [f1]
+    - text: Questo gruppo deve essere considerato un'organizzazione terroristica.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: Un divieto non è possibile legalmente.
+      facts: [f4]
+    - text: Il gruppo è già soggetto al blocco dei valori patrimoniali.
+      facts: [f5]
+    - text: Il Consiglio federale valuta l'inserimento in una lista d'osservazione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Gesetzesentwurf zur Verbotserklärung der Islamischen Revolutionsgarden (IRGC) als terroristische Organisation vorzulegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Gesetzesentwurf vorzulegen, der die Islamischen Revolutionsgarden (IRGC) als terroristische Organisation verbietet.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Verbot die Rechtsgrundlage schaffen würde, um Aktivitäten wie Propaganda, Überwachung und Geldflüsse der IRGC in der Schweiz zu unterbinden.
+  quote: Ein Verbot schafft die Rechtsgrundlage, um solche Aktivitäten auf Schweizer Boden – Propaganda, Überwachung, Geldflüsse – wirksam zu unterbinden und strafrechtlich zu verfolgen.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Organisationsverbot nach Art. 74 NDG nicht möglich, da kein Verbots- oder Sanktionsbeschluss der Vereinten Nationen vorliegt.
+  quote: Da im Fall des Korps der Islamischen Revolutionsgarde (IRGC) kein solcher vorliegt, ist ein Organisationsverbot nach Art. 74 NDG nicht möglich.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der IRGC bereits heute einer Vermögensperre untersteht.
+  quote: Der IRGC ist in der Schweiz im Rahmen der Verordnung über Massnahmen gegenüber der Islamischen Republik Iran (SR 946.231.143.6) sanktioniert. Dies bedeutet, dass der IRGC bereits heute der Vermögensperre untersteht.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat prüft die Aufnahme des IRGC auf die klassifizierte Beobachtungsliste nach Art. 72 NDG.
+  quote: Vor dem Hintergrund der Anfang 2026 erfolgten Aufnahme des IRGC auf die Terrorliste der Europäischen Union wird der Bundesrat im Rahmen der diesjährigen Überarbeitung der klassifizierten Beobachtungsliste nach Art. 72 NDG zudem die Aufnahme des IRGC auf ebendiese prüfen.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.3, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 84435f027bfc
+    sentences: 30
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Ein Organisationsverbot sei rechtlich nicht möglich, da kein entsprechender Beschluss der Vereinten Nationen vorliege.»: Der Satz steht so nicht in den Zitaten seiner Fakten. Der Bundesrat sagt nicht, dass ein Organisationsverbot rechtlich nicht möglich sei, sondern dass ein Organisationsverbot nach Art. 74 NDG nicht möglich sei, da kein UNO-Beschluss vorliegt. Der Satz ist zu allgemein formuliert.'
+      confirmation: '«Ein Organisationsverbot sei rechtlich nicht möglich, da kein entsprechender Beschluss der Vereinten Nationen vorliege.»: Der Satz steht wörtlich im Feld response, Zitat: «Da im Fall des Korps der Islamischen Revolutionsgarde (IRGC) kein solcher vorliegt, ist ein Organisationsverbot nach Art. 74 NDG nicht möglich.»'
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Eine Motion will ein Verbot der Islamischen Revolutionsgarden.»: Der Satz sagt, dass eine Motion ein Verbot will. Das steht so nicht im submittedText. Der submittedText sagt, dass der Bundesrat einen Gesetzesentwurf vorlegen soll, der die IRGC als terroristische Organisation verbietet. Der Bundesrat beantragt die Ablehnung der Motion.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Une interdiction d''organisation ne serait pas possible juridiquement, car il n''existe pas de décision correspondante des Nations Unies.»: Der deutsche Satz spricht von einem Organisationsverbot, der französische Satz von einem Verbot der Organisation.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une Motion veut l''interdiction du Corps des gardiens de la révolution islamique.»: Der deutsche Satz spricht von einem Verbot der Islamischen Revolutionsgarden, der französische Satz von einer Motion, die ein Verbot der CGRI will.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«La mozione chiede al Consiglio federale di presentare un disegno di legge per vietare il Corpo delle guardie della rivoluzione islamica (IRGC) in quanto organizzazione terroristica.»: Der Satz sagt nicht dasselbe wie der deutsche Satz. Der deutsche Satz spricht von einer konkreten Forderung (Gesetzesentwurf vorlegen), während der italienische Satz eine allgemeine Aussage trifft (die Motion fordert den Bundesrat auf, einen Gesetzesentwurf vorzulegen).'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Il Consiglio federale valuta l''inserimento in una lista d''osservazione.»: Der Satz sagt nicht dasselbe wie der deutsche Satz. Der deutsche Satz spricht von einer konkreten Prüfung (Der Bundesrat prüft die Aufnahme auf eine Beobachtungsliste), während der italienische Satz eine allgemeine Aussage trifft (Il Consiglio federale prüft die Aufnahme auf eine Beobachtungsliste).'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    usage:
+      inputTokens: 62803
+      outputTokens: 4524
+      seconds: 57.3
+      calls: 19
+      chf: 0.015954
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Eine Motion verlangt, dass der Bundesrat die Islamischen Revolutionsgarden als terroristische Organisation verbietet.»: Der Satz sagt, dass die Motion ein Verbot verlangt. Das steht so nicht im submittedText. Der submittedText sagt, dass der Bundesrat einen Gesetzesentwurf vorlegen soll, der die IRGC als terroristische Organisation verbietet. Der Bundesrat beantragt die Ablehnung der Motion.'
+      reason: Der Satz sagt, dass die Motion ein Verbot verlangt, während der submittedText nur von einem Gesetzesentwurf spricht, den der Bundesrat vorlegen soll. Der submittedText enthält keine direkte Aussage darüber, dass die Motion selbst ein Verbot verlangt.
+      evidence: Der Bundesrat wird beauftragt, dem Parlament einen Gesetzesentwurf vorzulegen, der die Islamischen Revolutionsgarden (IRGC) als terroristische Organisation verbietet.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Ein Verbot sei rechtlich nicht möglich.»: Der Satz sagt, dass ein Verbot rechtlich nicht möglich sei. Das steht so nicht im response. Der response sagt, dass ein Organisationsverbot nach Art. 74 NDG nicht möglich sei, da kein Beschluss der Vereinten Nationen vorliege. Der Satz ist also nicht korrekt, da er die Begründung weglässt.'
+      reason: Der Satz sagt, dass ein Verbot rechtlich nicht möglich sei, ohne die Begründung zu nennen. Der responseProposal sagt jedoch, dass ein Organisationsverbot nach Art. 74 NDG nicht möglich sei, da kein Beschluss der Vereinten Nationen vorliege. Der Satz ist also nicht korrekt, da er die Begründung weglässt.
+      evidence: Da im Fall des Korps der Islamischen Revolutionsgarde (IRGC) kein solcher vorliegt, ist ein Organisationsverbot nach Art. 74 NDG nicht möglich.
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Une Motion demande que le Conseil fédéral interdise le Corps des gardiens de la révolution islamique»: Der deutsche Satz sagt etwas anderes als der französische Teaser-Satz.'
+      reason: Der französische Satz sagt «Le Conseil fédéral est chargé de présenter au Parlement un projet de loi visant à interdire le Corps des gardiens de la révolution islamique (CGRI)», während der deutsche Satz «Der Bundesrat wird beauftragt, dem Parlament einen Gesetzesentwurf vorzulegen, der die Islamischen Revolutionsgarden als terroristische Organisation verbietet» lautet. Die Aussagen sind nicht deckungsgleich, da der französische Satz die IRGC als Organisation bezeichnet, die es zu verbieten gilt, während der deutsche Satz den Bundesrat als Akteur nennt, der einen Gesetzesentwurf vorlegen soll.
+      evidence: Der Bundesrat wird beauftragt, dem Parlament einen Gesetzesentwurf vorzulegen, der die Islamischen Revolutionsgarden (IRGC) als terroristische Organisation verbietet.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«La Motion demande au Conseil fédéral de présenter un projet de loi visant à interdire le Corps des gardiens de la révolution islamique (CGRI) en tant qu''organisation terroriste.»: Der deutsche Satz spricht von einem Gesetzesentwurf, der französische Satz von einem Gesetzesprojekt.'
+      reason: Der französische Satz spricht von einem Gesetzesprojekt ('projet de loi'), während der deutsche Satz von einem Gesetzesentwurf ('projet de loi') spricht. Beide Begriffe sind synonym und bedeuten dasselbe.
+      evidence: Ein Verbot der IRGC ist völkerrechtlich zulässig und sicherheitspolitisch notwendig
+    confirm:
+      asked: 6
+      confirmed: 1
+      dismissed: 4
+      failed: 1
+      overLimit: 4
+    followUp:
+      rounds: 1
+      sentences: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3c24884efe73cb3d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263102
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19015
+    outputTokens: 1726
+    seconds: 40.2
+    calls: 8
+    chf: 0.004493
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_other
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Urteil «problem» ohne Angabe eines Befunds
+      confirmation: nicht gestellt (Urteil «problem» ohne Angabe eines Befunds)
+    previous:
+      de.summary.1: Die Motion fordert einen Gesetzesentwurf, um die Islamischen Revolutionsgarden (IRGC) als terroristische Organisation zu verbieten.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

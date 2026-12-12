@@ -1,0 +1,403 @@
+# KI-Texte zu Geschäft 25.091, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250091
+number: '25.091'
+title:
+  de: Doppelbesteuerungsabkommen zwischen der Schweiz und Belgien. Änderung
+  fr: Convention de double imposition entre la Suisse et la Belgique. Modification
+  it: Convenzione tra la Svizzera e il Belgio per evitare le doppie imposizioni. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Doppelbesteuerungsabkommen zwischen der Schweiz und Belgien ändern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat hat die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen mit Belgien verabschiedet.
+      facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um und passt das DBA in einigen Punkten an die aktuelle Vertragspolitik beider Länder an.
+      facts: [f2, f4]
+    - text: Zudem enthält es eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des Abkommens zu verhindern.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Zusatzabkommen mit Belgien.
+      facts: [f1]
+    - text: Es geht um das Doppelbesteuerungsabkommen.
+      facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um.
+      facts: [f2]
+    - text: Es passt die Regeln an die aktuelle Politik beider Länder an.
+      facts: [f4]
+    - text: Eine neue Klausel soll Missbrauch verhindern.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la convention de double imposition entre la Suisse et la Belgique.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a adopté le message concernant l’avenant à la convention contre les doubles impositions (CDI) avec la Belgique.
+      facts: [f1]
+    - text: L’avenant met en œuvre des normes minimales et adapte la CDI sur certains points à la politique conventionnelle actuelle des deux pays.
+      facts: [f2, f4]
+    - text: En outre, il contient une clause anti-abus afin d'empêcher une utilisation abusive de la convention.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut un nouvel avenant avec la Belgique.
+      facts: [f1]
+    - text: Il s'agit de la convention de double imposition.
+      facts: [f1]
+    - text: L'avenant met en œuvre des normes minimales.
+      facts: [f2]
+    - text: Il adapte les règles à la politique actuelle des deux pays.
+      facts: [f4]
+    - text: Une nouvelle clause doit empêcher les abus.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la Convenzione per evitare le doppie imposizioni tra Svizzera e Belgio.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale ha licenziato il messaggio concernente l’Accordo aggiuntivo alla Convenzione per evitare le doppie imposizioni (CDI) con il Belgio.
+      facts: [f1]
+    - text: L’Accordo attua gli standard minimi e adegua la CDI in alcuni punti alla politica convenzionale di entrambi i Paesi.
+      facts: [f2, f4]
+    - text: Inoltre contiene una clausola antiabuso per prevenire un abuso della convenzione.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole un nuovo Accordo aggiuntivo con il Belgio.
+      facts: [f1]
+    - text: Riguarda la Convenzione per evitare le doppie imposizioni.
+      facts: [f1]
+    - text: L'accordo attua gli standard minimi.
+      facts: [f2]
+    - text: Adegua le regole all'attuale politica di entrambi i Paesi.
+      facts: [f4]
+    - text: Una nuova clausola dovrebbe prevenire l'abuso.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 26. November 2025 die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen dient der Umsetzung von Mindeststandards bei Doppelbesteuerungsabkommen.
+  quote: Das Abkommen setzt die Mindeststandards in Sachen Doppelbesteuerungsabkommen um.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Zusatzabkommen beinhaltet eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des DBA zu verhindern.
+  quote: Das Zusatzabkommen enthält insbesondere eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das DBA wird in bestimmten Punkten an die aktuelle Vertragspolitik der beiden Länder angepasst.
+  quote: Es passt das DBA zudem in einigen Punkten an die aktuelle Vertragspolitik beider Länder an.
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 4052a9311193
+    sentences: 27
+    findings:
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''avenant met en œuvre des normes minimales.»: Der Satz sagt «met en œuvre des normes minimales», während der deutsche Satz «setzt Mindeststandards um» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Une nouvelle clause doit empêcher les abus.»: Der Satz sagt «doit empêcher les abus», während der deutsche Satz «soll Missbrauch verhindern» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«l’Accordo aggiuntivo alla Convenzione per evitare le doppie imposizioni (CDI)»: Der Satz spricht von einem Zusatzabkommen zum DBA, während der deutsche Satz nur vom Zusatzabkommen zum DBA spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«L’Accordo attua gli standard minimi e adegua la CDI in alcuni punti alla politica convenzionale di entrambi i Paesi.»: Der Satz spricht von der Anpassung an die ''aktuelle Vertragspolitik'', während der deutsche Satz von der ''aktuelle Vertragspolitik beider Länder'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Inoltre contiene una clausola antiabuso per prevenire un abuso della convenzione.»: Der Satz spricht von ''Missbrauchsklausel'', während der deutsche Satz von ''Missbrauchsklausel'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Il Consiglio federale vuole un nuovo Accordo aggiuntivo con il Belgio.»: Der Satz spricht von einem ''neuen Zusatzabkommen'', während der deutsche Satz von einem ''neuen Zusatzabkommen'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Adegua le regole all''attuale politica di entrambi i Paesi.»: Der Satz spricht von ''regole'' und ''politica'', während der deutsche Satz von ''Regeln'' und ''Politik'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Una nuova clausola dovrebbe prevenire l''abuso.»: Der Satz spricht von ''Missbrauch verhindern'', während der deutsche Satz von ''Missbrauch verhindern'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    usage:
+      inputTokens: 44623
+      outputTokens: 5093
+      seconds: 83.0
+      calls: 25
+      chf: 0.012744
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Missbrauchsklausel»: Die Aussage im Satz ist zu allgemein formuliert. Die Quelle sagt, dass das Zusatzabkommen eine Missbrauchsklausel enthält, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird. Der Satz sagt nur ''Missbrauchsklausel'', ohne den Kontext der Quelle zu nennen.'
+      reason: Der Satz sagt nur 'Missbrauchsklausel', ohne den Kontext der Quelle zu nennen, obwohl die Aussage in der Quelle steht.
+      evidence: Das Zusatzabkommen enthält insbesondere eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Der Bundesrat will ein neues Zusatzabkommen mit Belgien.»: Der Satz geht über die Zitate hinaus. Die Quelle sagt, dass der Bundesrat die Botschaft zum Zusatzabkommen verabschiedet hat, nicht dass er ein neues Zusatzabkommen will. Zudem steht im Satz ''ein neues Zusatzabkommen'', während die Quelle nur von einem Zusatzabkommen spricht.'
+      reason: Der Befundssatz behauptet, der Bundesrat wolle 'ein neues Zusatzabkommen', während die amtliche Quelle nur von einem 'Zusatzabkommen' spricht. Zudem wird im Befundssatz eine Absicht ('will') unterstellt, die in den Zitaten nicht explizit enthalten ist.
+      evidence: Der Bundesrat hat an seiner Sitzung vom 26. November 2025 die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Le Conseil fédéral veut modifier la convention de double imposition entre la Suisse et la Belgique.»: Der Satz sagt «will ändern», während der deutsche Satz «will das Doppelbesteuerungsabkommen ... ändern» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      reason: Der Satz sagt «will das Abkommen ändern», während die Stelle «hat die Botschaft zum Zusatzabkommen ... verabschiedet» sagt. Der Befund ist bestätigt.
+      evidence: Der Bundesrat hat an seiner Sitzung vom 26. November 2025 die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«L’avenant met en œuvre des normes minimales et adapte la CDI sur certains points à la politique conventionnelle actuelle des deux pays.»: Der Satz sagt «des normes minimales et adapte la CDI sur certains points», während der deutsche Satz «setzt Mindeststandards um und passt das DBA ... an» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      reason: Der französische Satz sagt konkret 'met en œuvre les normes minimales', während der Befund 'L’avenant met en œuvre des normes minimales' beanstandet. Der französische Satz steht also im Widerspruch zum Befund.
+      evidence: L’avenant met en œuvre les normes minimales en matière de CDI.
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Le Conseil fédéral veut un nouvel avenant avec la Belgique.»: Der Satz sagt «veut un nouvel avenant», während der deutsche Satz «will ein neues Zusatzabkommen» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      reason: Der französische Satz sagt 'veut un nouvel avenant', was im Kontext des Geschäftes nicht wörtlich durch die amtliche Quelle gedeckt ist. Der deutsche Satz 'Der Bundesrat will ein neues Zusatzabkommen mit Belgien.' steht in der initialSituation und ist korrekt wiedergegeben. Der französische Satz ist zu allgemein formuliert und entspricht nicht der wörtlichen Aussage der amtlichen Quelle.
+      evidence: L’avenant à la CDI contient notamment une clause anti-abus qui se réfère au but principal d’un montage ou d’une transaction et garantit ainsi que la CDI n’est pas utilisée de manière abusive. Il adapte également certains points de la CDI à la politique conventionnelle actuelle des deux pays.
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il s''agit de la convention de double imposition.»: Der Satz sagt «Il s''agit de la convention», während der deutsche Satz «Es geht um das Doppelbesteuerungsabkommen» sagt. Der französische Satz ist zu allgemein und sagt nicht dasselbe aus.'
+      reason: Der Satz 'Il s'agit de la convention de double imposition.' bezieht sich auf die Umsetzung der Mindeststandards im Zusatzabkommen, während der deutsche Satz 'Es geht um das Doppelbesteuerungsabkommen.' allgemeiner formuliert ist und keine spezifische Aussage über die Mindeststandards oder die Umsetzung enthält. Daher sagt der französische Satz etwas anderes als die deutsche Fassung.
+      evidence: L’avenant met en œuvre les normes minimales en matière de CDI.
+    confirm:
+      asked: 6
+      confirmed: 0
+      dismissed: 6
+      failed: 0
+      overLimit: 8
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:35+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:b44b4d0c6096d5b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250091
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11415
+    outputTokens: 1543
+    seconds: 36.0
+    calls: 7
+    chf: 0.0029
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Der Bundesrat beantragt die Annahme eines Zusatzabkommens»: Der Bundesrat verabschiedet die Botschaft zum Zusatzabkommen, beantragt aber nicht dessen Annahme. Stattdessen hat er die Botschaft zum Zusatzabkommen verabschiedet.'
+      confirmation: '«Der Bundesrat beantragt die Annahme eines Zusatzabkommens zum Doppelbesteuerungsabkommen mit Belgien.»: Der Satz sagt aus, dass der Bundesrat die Annahme eines Zusatzabkommens beantragt, was im Befund als falsch beanstandet wird. Der Befund trifft zu, da der Bundesrat in der amtlichen initialSituation die Botschaft zum Zusatzabkommen verabschiedet, aber nicht dessen Annahme beantragt. Stattdessen hat er die Botschaft verabschiedet.'
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«und passt das bestehende Abkommen an die aktuelle Vertragspolitik beider Länder an»: Die Aussage steht so nicht in den Zitaten des Satzes. Die Quelle sagt: «Es passt das DBA zudem in einigen Punkten an die aktuelle Vertragspolitik beider Länder an.» Der Zusatz «in einigen Punkten» und die Verwendung von «bestehende Abkommen» statt «DBA» fehlt im Satz.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«demande l''adoption»: beantragt die Annahme (nicht ''beantragt die Annahme'') vs. ''demande l''adoption'''
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Il Consiglio federale vuole un nuovo Accordo aggiuntivo con il Belgio.»: Der Satz sagt etwas anderes aus als der deutsche Satz. Im deutschen Satz steht ''will ein neues Zusatzabkommen'', im italienischen Satz steht ''will ein neues Zusatzabkommen mit Belgien''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Una nuova clausola deve prevenire l''abuso.»: Der Satz sagt etwas anderes aus als der deutsche Satz. Im deutschen Satz steht ''Eine neue Klausel soll Missbrauch verhindern'', im italienischen Satz fehlt die Zuschreibung (''soll'') und die Formulierung ist unvollständig (''soll Missbrauch verhindern'' vs. ''soll Missbrauch verhindern'').'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.summary.1: Der Bundesrat beantragt die Annahme eines Zusatzabkommens zum Doppelbesteuerungsabkommen mit Belgien.
+      de.summary.2: Das Abkommen setzt Mindeststandards um und passt das bestehende Abkommen an die aktuelle Vertragspolitik beider Länder an.
+      it.summaryEasy.1: Il Consiglio federale vuole un nuovo Accordo aggiuntivo con il Belgio.
+      it.summaryEasy.5: Una nuova clausola deve prevenire l'abuso.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summary.2, it.summary.1, it.summary.2, it.summaryEasy.1, it.summaryEasy.5]

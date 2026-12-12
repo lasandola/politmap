@@ -15,58 +15,64 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
+    - text: Eine Motion verlangt die Einführung einer festen Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.
       facts: [f1]
     summary:
-    - text: Die Motion fordert eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente, um Prioritäten zu setzen und ineffiziente Strukturen abzubauen.
-      facts: [f1, f3]
-    - text: Der Bundesrat lehnt dies ab und beantragt die Ablehnung der Motion.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: Die Motion will eine feste Höchstgrenze für die Anzahl der Stellen beim Bund.
+    - text: Die Motion fordert den Bundesrat auf, eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einzuführen.
       facts: [f1]
-    - text: Laut Begründung sollen so Prioritäten gesetzt und Strukturen abgebaut werden.
+    - text: Laut Begründung soll der Bundesrat dadurch vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
       facts: [f3]
-    - text: Der Bundesrat lehnt dies ab.
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f5]
-    - text: Er beantragt die Ablehnung der Motion.
-      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Grenze für die Anzahl der Bundesangestellten.
+      facts: [f1]
+    - text: Laut Begründung soll der Bund so Prioritäten setzen.
+      facts: [f3]
+    - text: Laut Begründung sollen ineffiziente Strukturen abgebaut werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
   fr:
     teaser:
-    - text: Une Mo. demande l'instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
+    - text: Une Mo. demande l'instauration d'un plafond fixe pour le nombre d'EPT à la Confédération.
       facts: [f1]
     summary:
-    - text: Selon le développement, la Mo. demande un plafond fixe pour le nombre d'EPT afin d'établir des priorités et de supprimer les structures inefficaces.
-      facts: [f1, f3]
-    - text: Le Conseil fédéral refuse cela et propose le Rejet de la Mo.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: La Mo. veut un plafond fixe pour le nombre de postes à la Confédération.
+    - text: La Mo. demande au Conseil fédéral d'instaurer un plafond fixe pour le nombre d'EPT.
       facts: [f1]
-    - text: Selon le développement, cela doit permettre de fixer des priorités et de supprimer des structures.
+    - text: Selon le développement, le Conseil fédéral devrait ainsi établir davantage de priorités et supprimer les structures inefficaces.
       facts: [f3]
-    - text: Le Conseil fédéral refuse cela.
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
       facts: [f5]
-    - text: Il propose le Rejet de la Mo.
-      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut une limite fixe pour le nombre d'employés de la Confédération.
+      facts: [f1]
+    - text: Selon le développement, la Confédération doit ainsi fixer des priorités.
+      facts: [f3]
+    - text: Selon le développement, les structures inefficaces doivent être supprimées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
   it:
     teaser:
-    - text: Una mozione chiede l'introduzione di un limite massimo per il numero di ETP presso la Confederazione.
+    - text: Una mozione chiede l'introduzione di un limite massimo fisso per il numero di ETP presso la Confederazione.
       facts: [f1]
     summary:
-    - text: Secondo la motivazione, la mozione chiede un limite massimo fisso per il numero di ETP per definire le priorità e smantellare le strutture inefficienti.
-      facts: [f1, f3]
-    - text: Il Consiglio federale respinge tale richiesta e propone di respingere la mozione.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: La mozione vuole un limite massimo fisso per i posti al Bund.
+    - text: La mozione chiede al Consiglio federale di introdurre un limite massimo fisso per il numero di ETP.
       facts: [f1]
-    - text: Secondo la motivazione, servono priorità e meno strutture.
+    - text: Secondo la motivazione, il Consiglio federale dovrebbe così definire maggiormente le priorità e smantellare le strutture inefficienti.
       facts: [f3]
-    - text: Il Consiglio federale respinge la richiesta.
+    - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f5]
-    - text: Propone di respingere la mozione.
-      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un limite fisso per il numero di dipendenti federali.
+      facts: [f1]
+    - text: Secondo la motivazione, la Confederazione deve così definire le priorità.
+      facts: [f3]
+    - text: Secondo la motivazione, occorre smantellare le strutture inefficienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
 facts:
 - id: f1
   field: submittedText
@@ -81,66 +87,30 @@ facts:
 - id: f3
   field: statementOfReasons
   lang: de
-  statement: Laut der Begründung soll der Bundesrat durch eine fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
+  statement: Laut Begründung soll der Bundesrat durch eine fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
   quote: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
 - id: f4
   field: response
   lang: de
-  statement: Laut Bundesrat könnte eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Bundesverwaltung beeinträchtigen.
+  statement: Laut Bundesrat könnte eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
   quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
 - id: f5
-  field: response
-  lang: de
-  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
-  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
-- id: f6
   field: responseProposal
   lang: de
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: ok
-  rules: []
-  ai:
-    model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
-      endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 470f0f01e3e4
-    sentences: 21
-    findings: []
-    usage:
-      inputTokens: 16758
-      outputTokens: 1125
-      seconds: 12.7
-      calls: 4
-      chf: 0.004195
-      structuredOutput: json_schema
-    dismissed:
-    - check: ai_unsupported
-      lang: de
-      text: teaser
-      sentence: 1
-      detail: '«Eine Motion verlangt»: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur ''Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.'' Stattdessen sagt der Satz ''Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.'' (Quelle: submittedText)'
-      reason: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur 'Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.' Stattdessen sagt der Satz 'Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.' Der Befund ist damit nicht zutreffend, da der submittedText keine Aussage über die Motion selbst enthält, sondern nur über den Bundesrat.
-    - check: ai_unsupported
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«Selon le développement, la Mo. demande un plafond fixe pour le nombre d''EPT afin d''établir des priorités et de supprimer les structures inefficaces.»: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur ''Il Consiglio federale è incaricato di introdurre un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).'' Stattdessen sagt der Satz ''La Mo. chiede un plafond fixe per il numero di ETP per definire le priorità e smantellare le strutture inefficienti.'' (Quelle: submittedText)'
-      reason: Der Befund ist falsch. Der Satz in fr.summary.1 gibt korrekt die Aussage des submittedText wieder, da 'afin d’établir des priorités et de supprimer les structures inefficaces' und 'um Prioritäten zu setzen und ineffiziente Strukturen abzubauen' dieselbe Bedeutung haben. Die amtlichen Angaben und Quellen bestätigen dies.
-    confirm:
-      asked: 2
-      confirmed: 0
-      dismissed: 2
-      failed: 0
-    followUp:
-      rounds: 1
-      sentences: 4
-      unquoted: 1
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:23+00:00'
@@ -154,9 +124,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -286,32 +256,22 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9815
-    outputTokens: 1341
-    seconds: 24.4
+    inputTokens: 9804
+    outputTokens: 1246
+    seconds: 27.3
     calls: 5
-    chf: 0.002499
+    chf: 0.002459
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: sentence_count
-      level: fail
-      lang: de
-      text: summary
-      detail: 1 Sätze, erlaubt 2 bis 4
-    - check: federal_council_position_missing
-      level: fail
-      lang: de
-      text: summary
-      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
     - check: missing_attribution
       level: fail
       lang: de
       text: summaryEasy
-      sentence: 2
+      sentence: 3
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    changedSentences: 2
+    changedSentences: 1
   translation:
     from: de
     languages: [fr, it]

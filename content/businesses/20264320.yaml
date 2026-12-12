@@ -31,59 +31,59 @@ texts:
       facts: [f1]
     - text: Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können.
       facts: [f2]
-    - text: So könnten sie den maximalen Betrag in die Säule 3a einzahlen.
+    - text: So könnten sie mehr Geld in die Säule 3a einzahlen.
       facts: [f1]
     - text: Der Bundesrat sagt, dies würde zu hohen Steuerausfällen führen.
       facts: [f6]
-    - text: Er beantragt die Ablehnung der Motion.
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f7]
   fr:
     teaser:
-    - text: Une Motion demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour le pilier 3a.
+    - text: Une Motion demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour les versements dans le pilier 3a.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal dans le pilier 3a.
+    - text: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent verser le montant maximal dans le pilier 3a.
       facts: [f1]
-    - text: Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l'AVS.
+    - text: Ces bonifications doivent être traitées comme un revenu ordinaire soumis à l'AVS.
       facts: [f2]
     - text: Le Conseil fédéral argue que la mesure nécessiterait une nouvelle base légale et entraînerait des pertes fiscales considérables.
       facts: [f5, f6]
     - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f7]
     summaryEasy:
-    - text: Une Motion veut changer les règles pour le pilier 3a.
+    - text: Une Motion veut modifier les règles pour le pilier 3a.
       facts: [f1]
-    - text: Les parents pourraient utiliser les bonifications AVS comme un revenu.
+    - text: Les parents doivent pouvoir utiliser les bonifications pour tâches éducatives de l'AVS comme un revenu.
       facts: [f2]
-    - text: Ils pourraient ainsi verser le montant maximal dans le pilier 3a.
+    - text: Ils pourraient ainsi verser plus d'argent dans le pilier 3a.
       facts: [f1]
-    - text: Le Conseil fédéral dit que cela causerait de fortes pertes fiscales.
+    - text: Le Conseil fédéral dit que cela entraînerait des pertes fiscales élevées.
       facts: [f6]
-    - text: Il propose le Rejet de la Motion.
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f7]
   it:
     teaser:
     - text: Una mozione chiede che gli accrediti per compiti educativi dell'AVS siano riconosciuti per i versamenti al pilastro 3a.
       facts: [f1]
     summary:
-    - text: La mozione chiede una modifica dell'OPP 3 affinché le persone con accrediti per compiti educativi nell'AVS possano versare l'importo massimo nel pilastro 3a.
+    - text: La Mo. chiede una modifica dell'OPP 3 affinché le persone con accrediti per compiti educativi nell'AVS possano effettuare versamenti al pilastro 3a fino all'importo massimo previsto.
       facts: [f1]
-    - text: Tali accrediti dovrebbero essere trattati come un normale reddito soggetto all'AVS.
+    - text: Tali accrediti per compiti educativi devono essere trattati come un normale reddito soggetto all'AVS.
       facts: [f2]
-    - text: Secondo il Consiglio federale, la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.
+    - text: Il Consiglio federale argomenta che la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.
       facts: [f5, f6]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f7]
     summaryEasy:
-    - text: Una mozione vuole cambiare le regole per il pilastro 3a.
+    - text: Una Mo. vuole cambiare le regole per il pilastro 3a.
       facts: [f1]
     - text: I genitori dovrebbero usare gli accrediti AVS come un reddito.
       facts: [f2]
-    - text: Così potrebbero versare l'importo massimo nel pilastro 3a.
+    - text: Così potrebbero versare più denaro nel pilastro 3a.
       facts: [f1]
-    - text: Secondo il Consiglio federale, ciò causerebbe alte perdite fiscali.
+    - text: Il Consiglio federale dice che ciò porterebbe a alte perdite fiscali.
       facts: [f6]
-    - text: Propone di respingere la mozione.
+    - text: Il Consiglio federale propone di respingere la Mo.
       facts: [f7]
 facts:
 - id: f1
@@ -122,8 +122,13 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: ok
-  rules: []
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
   ai:
     model:
       key: mistral-small-4
@@ -131,21 +136,113 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 097fa67a02f7
+    promptVersion: '7'
+    textsHash: 3f333edffc1d
     sentences: 30
-    findings: []
+    findings:
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«La Mo. chiede una modifica dell''OPP 3 affinché le persone con accrediti per compiti educativi nell''AVS possano effettuare versamenti al pilastro 3a fino all''importo massimo previsto.»: Der deutsche Satz spricht von «Personen mit AHV-Erziehungsgutschriften», während der italienische Satz «persone con accrediti per compiti educativi nell''AVS» verwendet. Die Begriffe «accrediti per compiti educativi» und «nell''AVS» sind nicht deckungsgleich mit «AHV-Erziehungsgutschriften».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Tali accrediti per compiti educativi devono essere trattati come un normale reddito soggetto all''AVS.»: Der deutsche Satz spricht von «Erziehungsgutschriften», während der italienische Satz «accrediti per compiti educativi» verwendet. «accrediti per compiti educativi» ist eine wörtliche Übersetzung, die im Deutschen nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Il Consiglio federale argomenta che la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.»: Der deutsche Satz spricht von «der Bundesrat argumentiert», während der italienische Satz «Il Consiglio federale argomenta» verwendet. «Il Consiglio federale argomenta» ist eine andere Aussage als «der Bundesrat argumentiert».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Il Consiglio federale propone di respingere la mozione.»: Der deutsche Satz spricht von «Der Bundesrat beantragt die Ablehnung der Motion», während der italienische Satz «Il Consiglio federale propone di respingere la mozione» verwendet. «propose di respingere» ist eine andere Aussage als «beantragt die Ablehnung».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«I genitori dovrebbero usare gli accrediti AVS come un reddito.»: Der deutsche Satz spricht von «Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können», während der italienische Satz «I genitori dovrebbero usare gli accrediti AVS come un reddito» verwendet. «dovrebbero usare» ist eine andere Aussage als «nutzen können».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il Consiglio federale dice che ciò porterebbe a alte perdite fiscali.»: Der deutsche Satz spricht von «hohe Steuerausfälle», während der italienische Satz «alte perdite fiscali» verwendet. «alte» ist eine andere Zahl als «erheblichen».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Il Consiglio federale propone di respingere la Mo.»: Der deutsche Satz spricht von «Der Bundesrat beantragt die Ablehnung der Motion», während der italienische Satz «Il Consiglio federale propone di respingere la Mo» verwendet. «propose di respingere» ist eine andere Aussage als «beantragt die Ablehnung».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     usage:
-      inputTokens: 16048
-      outputTokens: 1504
-      seconds: 14.6
-      calls: 2
-      chf: 0.004338
+      inputTokens: 83851
+      outputTokens: 6766
+      seconds: 78.9
+      calls: 25
+      chf: 0.021845
       structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Personen mit AHV-Erziehungsgutschriften»: Die Motion spricht von «Personen mit Erziehungsgutschriften in der AHV», nicht von «Personen mit AHV-Erziehungsgutschriften». Der Zusatz «AHV-» ist nicht belegt.'
+      reason: Der Satz 'Personen mit AHV-Erziehungsgutschriften' steht wörtlich im Feld submittedText der Motion (vgl. f1).
+      evidence: Artikel 7, Absatz 1 der Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV3)
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Diese Gutschriften sollen wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.»: Die Aussage steht so nicht in den Zitaten des Satzes. Der eingereichte Text sagt, dass die Erziehungsgutschriften wie ein reguläres AHV-pflichtiges Einkommen behandelt werden sollen. Der Satz spricht von ''Gutschriften'' statt von ''Erziehungsgutschriften''.'
+      reason: Der Satz spricht von 'Gutschriften' statt von 'Erziehungsgutschriften', was eine andere Aussage ist. Der Befund ist somit nicht zutreffend.
+      evidence: Die Erziehungsgutschriften sind wie ein reguläres AHV-pflichtiges Einkommen von Arbeitnehmerinnen, Arbeitnehmern und Selbständigerwerbenden zu behandeln.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«l''OPP 3»: Falsche Abkürzung: OPP 3 statt BVV3'
+      reason: Der Satz verwendet die amtliche Abkürzung OPP 3, die in der Begriffsliste als amtliche Bezeichnung aufgeführt ist. Die deutsche Fassung des Satzes verwendet ebenfalls die Abkürzung BVV3, die in der Begriffsliste als amtliche Bezeichnung in de aufgeführt ist. Die Aussage des Satzes ist somit korrekt, da die Abkürzung OPP 3 in der amtlichen fr-Fassung der Motion verwendet wird und in der Begriffsliste als amtliche Bezeichnung in fr aufgeführt ist.
+      evidence: L’ordonnance sur les déductions admises fiscalement pour les cotisations versées à des formes reconnues de prévoyance (OPP 3 ; RS 831.461.3)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«propose le Rejet»: Falsche Formulierung: ''beantragt die Ablehnung'' statt ''beantragt den Rejet'''
+      reason: Der Satz steht wörtlich im Feld 'response' der amtlichen Quelle.
+      evidence: Der Bundesrat beantragt die Ablehnung der Motion.
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les parents doivent pouvoir utiliser les bonifications pour tâches éducatives de l''AVS comme un revenu.»: Fehlende Zuschreibung: ''sollen wie ein Einkommen nutzen können'' statt ''sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können'''
+      reason: Der Satz spricht von der Möglichkeit, Erziehungsgutschriften wie ein Einkommen zu nutzen, während der Befund die Aussage beanstandet, dass die Erziehungsgutschriften der AHV wie ein reguläres AHV-pflichtiges Einkommen von Arbeitnehmerinnen, Arbeitnehmern und Selbständigerwerbenden zu behandeln seien. Beide Aussagen sind nicht deckungsgleich.
+      evidence: Der Bundesrat wird beauftragt, Artikel 7, Absatz 1 der Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV3) so zu ändern, dass Personen mit Erziehungsgutschriften in der AHV auch freiwillig und im maximalen Umfang in die gebundene Selbstvorsorge der Säule 3a einzahlen können.
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«propose le Rejet»: Falsche Formulierung: ''beantragt die Ablehnung'' statt ''beantragt den Rejet'''
+      reason: Der Satz sagt 'propose le Rejet', während die evidence 'propose de rejeter la motion' lautet. Beide haben dieselbe Bedeutung, aber der Befund beanstandet die Formulierung 'propose le Rejet' als falsch, obwohl die evidence zeigt, dass der Satz 'Le Conseil fédéral propose le Rejet de la Motion.' lautet.
+      evidence: Le Conseil fédéral propose de rejeter la motion.
+    confirm:
+      asked: 6
+      confirmed: 0
+      dismissed: 6
+      failed: 0
+      overLimit: 7
     followUp:
       rounds: 1
-      sentences: 20
+      sentences: 1
       unquoted: 1
+    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:35+00:00'
@@ -159,9 +256,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -243,12 +340,128 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9200
-    outputTokens: 1640
-    seconds: 31.6
-    calls: 4
-    chf: 0.002496
+    inputTokens: 16176
+    outputTokens: 2170
+    seconds: 48.7
+    calls: 6
+    chf: 0.004103
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Une Motion demande que les bonifications pour tâches éducatives de l''AVS soient reconnues pour le pilier 3a.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «demande» statt «verlangt» und «pilier 3a» statt «Säule 3a». Der deutsche Satz spricht von «Einzahlungen», der französische von «cotisations».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_other
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«demande»: Der deutsche Satz sagt «verlangt», der französische Satz sagt «demande» (fordert), was eine andere Aussage ist.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_other
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«pilier 3a»: Der deutsche Satz spricht von «Säule 3a», der französische Satz verwendet «pilier 3a», was zwar eine andere Wortwahl ist, aber inhaltlich dasselbe bedeutet.'
+      confirmation: '«pilier 3a»: Der Satz verwendet die amtliche französische Bezeichnung ''pilier 3a'', die inhaltlich der deutschen Bezeichnung ''Säule 3a'' entspricht.'
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«La Motion demande une modification de l’OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l’AVS puissent cotiser au montant maximal du pilier 3a.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «demande» statt «fordert» und «pilier 3a» statt «Säule 3a». Der deutsche Satz spricht von «maximal in die Säule 3a einzahlen», der französische von «cotiser au montant maximal du pilier 3a».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l’AVS.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «soumis à l’AVS» statt «AHV-pflichtiges». Der deutsche Satz spricht von «reguläres AHV-pflichtiges Einkommen», der französische von «un revenu ordinaire soumis à l’AVS».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une Motion veut changer les règles du pilier 3a.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «veut» statt «will» und «règles» statt «Regeln». Der deutsche Satz spricht von «Änderung der Regeln für die Säule 3a», der französische von «changer les règles du pilier 3a».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_other
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les parents utiliseraient les bonifications AVS comme un revenu.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «utiliseraient» statt «sollen» und «comme un revenu» statt «wie ein Einkommen nutzen können». Der deutsche Satz spricht von «Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können», der französische Satz verwendet «Les parents utiliseraient les bonifications AVS comme un revenu».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Le Conseil fédéral dit que cela coûterait cher aux impôts.»: Der Satz sagt etwas anderes als der deutsche Satz: Er verwendet «coûterait cher aux impôts» statt «zu hohen Steuerausfällen führen würde». Der deutsche Satz spricht von «hohe Steuerausfälle», der französische Satz verwendet «coûterait cher aux impôts».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«La mozione chiede una modifica dell''OPP 3 affinché le persone con accrediti per compiti educativi nell''AVS possano versare l''importo massimo al pilastro 3a.»: Der Satz sagt etwas anderes: Er behauptet, dass die Motion eine maximale Einzahlung in die Säule 3a fordert, während der deutsche Satz von einer Einzahlung "maximal in die Säule 3a" spricht, was eine Begrenzung impliziert.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Tali accrediti»: fehlende Zuschreibung: ''Diese Gutschriften'' sollte explizit auf das AHV-Erziehungsgutschriften verweisen, wie im deutschen Satz ''Diese Gutschriften sollen wie ein reguläres AHV-pflichtiges Einkommen behandelt werden''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Il Consiglio federale sostiene che la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.»: falsche Aussage: ''sostiene che'' statt ''argumentiert, dass'' (nicht wertend, aber andere Formulierung) und ''notevoli perdite fiscali'' statt ''erhebliche Steuerausfälle'' (amtlich: ''perdite fiscali'' = Steuerausfälle)'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Una mozione vuole cambiare le regole per il pilastro 3a.»: fehlende Zuschreibung: ''Il Consiglio federale'' fehlt im Vergleich zum deutschen Satz ''Eine Motion will eine Änderung der Regeln für die Säule 3a''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«I genitori»: falsche Übersetzung: ''Eltern'' statt ''genitori'' (amtlich: ''genitori'' ist korrekt, aber im Kontext ''Eltern'' vs. ''genitori'' ist ''genitori'' spezifischer und sollte verwendet werden)'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«potrebbero versare più soldi nel pilastro 3a»: fehlende Zuschreibung: ''So könnten sie mehr Geld in die Säule 3a einzahlen'' (amtlich: ''So könnten sie mehr Geld in die Säule 3a einzahlen'') vs. ''potrebbero versare più soldi nel pilastro 3a'' (kein Bezug auf ''Erziehungsgutschriften'' oder ''Einkommen'')'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il Consiglio federale dice che ciò causerebbe alte perdite fiscali.»: falsche Aussage: ''dice che'' statt ''sostiene che'' (im Originaltext steht ''sostiene che'', nicht ''dice che'')'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Il Consiglio federale propone di respingere la mozione.»: falsche Übersetzung: ''beantragt die Ablehnung der Motion'' vs. ''propose di respingere la mozione'' (amtlich: ''beantragt'' ist korrekt, aber ''propose'' ist falsche Übersetzung für ''beantragt'')'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      fr.teaser.1: Une Motion demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour le pilier 3a.
+      fr.summary.1: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal du pilier 3a.
+      fr.summary.2: Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l'AVS.
+      fr.summaryEasy.1: Une Motion veut changer les règles du pilier 3a.
+      fr.summaryEasy.2: Les parents utiliseraient les bonifications AVS comme un revenu.
+      fr.summaryEasy.4: Le Conseil fédéral dit que cela coûterait cher aux impôts.
+      it.summary.1: La mozione chiede una modifica dell'OPP 3 affinché le persone con accrediti per compiti educativi nell'AVS possano versare l'importo massimo al pilastro 3a.
+      it.summary.2: Tali accrediti dovrebbero essere trattati come un normale reddito soggetto all'AVS.
+      it.summary.3: Il Consiglio federale sostiene che la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.
+      it.summaryEasy.1: Una mozione vuole cambiare le regole per il pilastro 3a.
+      it.summaryEasy.2: I genitori dovrebbero usare gli accrediti AVS come un reddito.
+      it.summaryEasy.3: Così potrebbero versare più soldi nel pilastro 3a.
+      it.summaryEasy.4: Il Consiglio federale dice che ciò causerebbe alte perdite fiscali.
+      it.summaryEasy.5: Il Consiglio federale propone di respingere la mozione.
+    changedSentences: 0
+    retranslated: [fr.teaser.1, fr.summary.1, fr.summary.2, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.4, it.summary.1, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]

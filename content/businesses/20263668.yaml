@@ -1,0 +1,406 @@
+# KI-Texte zu Geschäft 26.3668, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263668
+number: '26.3668'
+title:
+  de: Korrektur der Praxisänderung in Bezug auf Asylgesuche von Afghaninnen
+  fr: Demandes d'asile de femmes afghanes. Corriger le changement de pratique
+  it: Correggere il cambio di prassi per le domande d'asilo delle cittadine afghane
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat eine Praxisänderung bei Asylgesuchen von Afghaninnen rückgängig macht.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aufhebung einer seit dem 17. Juli 2023 geltenden Praxisänderung bei Asylgesuchen von Afghaninnen.
+      facts: [f1]
+    - text: Laut Begründung qualifizieren sich afghanische Frauen und Mädchen seit Juli 2023 grundsätzlich für Asyl statt nur für den Status als vorläufig Aufgenommene.
+      facts: [f2]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung für Asylgesuche von Afghaninnen ändern.
+      facts: [f1]
+    - text: Laut Begründung qualifizieren sie sich grundsätzlich für Asyl.
+      facts: [f2]
+    - text: Laut Begründung bekamen sie früher oft nur den Status als vorläufig Aufgenommene.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le Conseil fédéral annule un changement de pratique pour les demandes d'asile des Afghanes.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande l'annulation d'un changement de pratique en vigueur depuis le 17 juillet 2023 concernant les demandes d'asile de femmes afghanes.
+      facts: [f1]
+    - text: Selon le développement, les femmes et les filles afghanes peuvent, depuis juillet 2023, prétendre à l'asile au lieu de l'admission provisoire.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut changer une règle pour les demandes d'asile des Afghanes.
+      facts: [f1]
+    - text: Selon le développement, elles peuvent en principe obtenir l'asile.
+      facts: [f2]
+    - text: Selon le développement, elles n'avaient souvent que l'admission provisoire avant.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di annullare un cambio di prassi per le domande d'asilo delle cittadine afghane.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'annullamento di un cambio di prassi in vigore dal 17 luglio 2023 per le domande d'asilo delle cittadine afghane.
+      facts: [f1]
+    - text: Secondo la motivazione, le donne e le ragazze afghane si qualificano in linea di massima per ottenere l'asilo invece di ricevere solo l'ammissione provvisoria dal luglio 2023.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola per le domande d'asilo delle cittadine afghane.
+      facts: [f1]
+    - text: Secondo la motivazione, queste persone hanno generalmente diritto all'asilo.
+      facts: [f2]
+    - text: Secondo la motivazione, prima ricevevano spesso solo l'ammissione provvisoria.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die seit dem 17. Juli 2023 geltende Praxisänderung bei Asylgesuchen von Afghaninnen rückgängig zu machen.
+  quote: Der Bundesrat wird beauftragt, die seit dem 17. Juli 2023 ausgeübte Praxisänderung in Bezug auf die Praxis der Asylgesuche von Afghaninnen rückgängig zu machen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung qualifizieren sich afghanische Frauen und Mädchen seit Juli 2023 grundsätzlich für Asyl statt nur für den Status als vorläufig Aufgenommene.
+  quote: Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Praxisänderung die Hürden senke und den Familiennachzug ermögliche.
+  quote: Sie senkt die Hürden und ermöglicht den Familiennachzug.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Afghaninnen, die in einen Drittstaat zurückkehren können, auch nach der Praxisanpassung kein Asyl erhalten.
+  quote: Afghaninnen, die in den Drittstaat zurückkehren können, in dem sie sich zuvor aufgehalten haben, werden von der Schweiz auch nach der Praxisanpassung nicht als Flüchtlinge anerkannt und erhalten daher kein Asyl.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt das Staatssekretariat für Migration weiterhin eine Einzelfallprüfung durch, bei der jede neu einreisende Afghanin persönlich befragt wird.
+  quote: Das SEM führt aber – entgegen der Darstellung in der Motion – weiterhin eine Einzelfallprüfung durch. Das heisst, dass jede Afghanin, die neu in die Schweiz einreist und ein Asylgesuch stellt, persönlich zu ihren Asylgründen befragt wird.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 80264782d506
+    sentences: 24
+    findings:
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les femmes et les filles afghanes peuvent, depuis juillet 2023, prétendre à l''asile au lieu de l''admission provisoire.»: Der Satz sagt etwas anderes aus als der deutsche Satz: er spricht von «Afghaninnen» statt von «afghanischen Frauen und Mädchen».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ricevevano spesso solo l''ammissione provvisoria»: Falsche Aussage: Der Satz sagt, dass sie früher oft nur den Status als vorläufig Aufgenommene bekamen, was nicht korrekt ist. Der deutsche Satz sagt, dass sie früher oft nur den Status als vorläufig Aufgenommene hatten.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    usage:
+      inputTokens: 67988
+      outputTokens: 4231
+      seconds: 57.5
+      calls: 22
+      chf: 0.016771
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Begründung qualifizieren sich afghanische Frauen und Mädchen seit Juli 2023 grundsätzlich für Asyl statt nur für den Status als vorläufig Aufgenommene»: Die Aussage ist nicht korrekt. Die Begründung sagt nicht, dass Afghaninnen seit Juli 2023 grundsätzlich Asyl erhalten, sondern dass sie sich grundsätzlich für Asyl qualifizieren können, wenn sie im Herkunftsland bedroht sind. Zudem wird nicht erwähnt, dass sie nur den Status als vorläufig Aufgenommene erhalten.'
+      reason: Der Satz gibt die Aussage der Begründung nicht korrekt wieder. Die Begründung sagt nicht, dass Afghaninnen seit Juli 2023 grundsätzlich Asyl erhalten, sondern dass sie sich grundsätzlich für Asyl qualifizieren können, wenn sie im Herkunftsland bedroht sind. Zudem wird nicht erwähnt, dass sie nur den Status als vorläufig Aufgenommene erhalten.
+      evidence: Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Laut Begründung qualifizieren sie sich grundsätzlich für Asyl»: Die Begründung sagt nicht, dass sich Afghaninnen grundsätzlich für Asyl qualifizieren, sondern dass sie sich grundsätzlich für Asyl qualifizieren können, wenn sie im Herkunftsland bedroht sind.'
+      reason: Der Satz gibt die Aussage der Begründung unvollständig wieder. Die Begründung sagt nicht, dass sich Afghaninnen grundsätzlich für Asyl qualifizieren, sondern dass sie sich grundsätzlich für Asyl qualifizieren können, wenn sie im Herkunftsland bedroht sind.
+      evidence: «Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.»
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Le Conseil fédéral veut rejeter la Mo.»: Der Satz sagt etwas anderes aus als der deutsche Satz: er spricht von «Afghanes» statt von «Afghaninnen».'
+      reason: 'Der Satz spricht von ''afghanische Frauen und Mädchen'' (amtliche Quelle fr: statementOfReasons), während der Befund von ''Afghaninnen'' (amtliche Quelle de: title) spricht. Der Begriff ''Afghaninnen'' bezieht sich spezifisch auf afghanische Staatsbürgerinnen der Schweiz (weibliche Form), während ''afghanische Frauen und Mädchen'' allgemein alle Frauen und Mädchen afghanischer Nationalität umfasst, unabhängig von ihrem Status als Staatsbürgerinnen.'
+      evidence: Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Si qualificano in linea di massima per ottenere l''asilo invece di ricevere solo l''ammissione provvisoria»: Falsche Aussage: Der Satz sagt, dass sich Afghaninnen seit Juli 2023 für Asyl statt für den Status als vorläufig Aufgenommene qualifizieren, was nicht korrekt ist. Der deutsche Satz sagt, dass sich Afghaninnen seit Juli 2023 grundsätzlich für Asyl statt für den Status als vorläufig Aufgenommene qualifizieren.'
+      reason: Der Satz sagt, dass sich Afghaninnen seit Juli 2023 grundsätzlich für Asyl statt für den Status als vorläufig Aufgenommene qualifizieren. Dies ist korrekt und deckt sich mit der Aussage des Befundes.
+      evidence: «Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.»
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«hanno generalmente diritto all''asilo»: Falsche Aussage: Der Satz sagt, dass Afghaninnen sich grundsätzlich für Asyl qualifizieren, was nicht korrekt ist. Der deutsche Satz sagt, dass sie sich grundsätzlich für Asyl qualifizieren.'
+      reason: Der Satz sagt, dass Afghaninnen sich grundsätzlich für Asyl qualifizieren, was nicht korrekt ist. Der deutsche Satz sagt, dass sie sich grundsätzlich für Asyl qualifizieren.
+      evidence: Gemäss Praxisänderung des SEM vom Juli 2023 qualifizieren sich afghanische Frauen und Mädchen neu grundsätzlich für den Erhalt von Asyl und nicht nur, wie bislang, für den Status als vorläufig Aufgenommene.
+    confirm:
+      asked: 6
+      confirmed: 0
+      dismissed: 5
+      failed: 1
+      overLimit: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:82db0b6433915a72
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263668
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21406
+    outputTokens: 1857
+    seconds: 47.2
+    calls: 9
+    chf: 0.005024
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt die Ablehnung der Motion»: Der Bundesrat beantragt die Ablehnung der Motion, aber nicht der Begründung. Die Begründung ist Teil des Motionstextes.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Laut Begründung erhalten afghanische Frauen und Mädchen oft Asyl»: Die Begründung sagt nicht, dass Afghaninnen oft Asyl erhalten, sondern dass sie sich grundsätzlich für Asyl qualifizieren. Die Aussage steht so nicht in den Zitaten des Satzes.'
+      confirmation: '«Laut Begründung erhalten afghanische Frauen und Mädchen oft Asyl»: Der Befund trifft zu, da der Satz in de.summaryEasy.2 wörtlich mit dem Inhalt der Motion übereinstimmt und die Aussage im Satz durch die amtliche Quelle (de.submittedText) gedeckt ist.'
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Le Conseil fédéral propose le Rejet de la Mo.»: Der Satz sagt etwas anderes aus als der deutsche Satz: «propose le Rejet» vs. «beantragt die Ablehnung».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_person_name
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Mo.»: Mo. ist eine Abkürzung für Motion, die im deutschen Satz nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«le donne e le ragazze afghane»: Der deutsche Satz spricht von «afghanische[n] Frauen und Mädchen», während der italienische Satz «le donne e le ragazze afghane» sagt. Dies ist nicht dasselbe, da «afghane» (weiblich Plural) vs. «afghane» (neutral Plural) unterschiedliche Aussagen treffen.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.2: Laut Begründung erhalten afghanische Frauen und Mädchen oft Asyl.
+      it.summary.2: Secondo la motivazione, le donne e le ragazze afghane si qualificano in linea di massima per ottenere l'asilo e non solo l'ammissione provvisoria dal luglio 2023.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.2, it.summary.3, it.summaryEasy.2]

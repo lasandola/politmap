@@ -1,0 +1,460 @@
+# KI-Texte zu Geschäft 24.304, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240304
+number: '24.304'
+title:
+  de: Kostendeckende Tarife für versorgungsrelevante Spitäler
+  fr: Accès aux soins. Pour des tarifs hospitaliers qui couvrent les coûts des prestations
+  it: Tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen fordert kostendeckende Tarife für Spitäler.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen verlangt, dass Leistungen in der Tarifstruktur für Spitäler im Durchschnitt kostendeckend vergütet werden, insbesondere für versorgungsrelevante Spitäler.
+      facts: [f1]
+    - text: Zudem wird ein Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+      facts: [f2]
+    - text: Laut Begründung führen nicht kostendeckende Tarife bei vielen grossen öffentlichen Spitälern zu einer kritischen finanziellen Situation.
+      facts: [f3]
+    - text: Laut Begründung ergeben sich im ambulanten Bereich für diese Spitäler grosse Defizite durch notwendige, aber unrentable Leistungen.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Kanton St. Gallen fordert eine Anpassung der Spital-Tarife.
+      facts: [f1]
+    - text: Die Behandlungen in versorgungsrelevanten Spitälern sollen im Durchschnitt die Kosten decken.
+      facts: [f1]
+    - text: Die Tarife sollen auch an die Teuerung angepasst werden.
+      facts: [f2]
+    - text: Laut Begründung haben viele grosse öffentliche Spitäler finanzielle Probleme.
+      facts: [f3]
+    - text: Laut Begründung decken die Tarife die Kosten nicht.
+      facts: [f3]
+    - text: Laut Begründung gibt es im ambulanten Bereich grosse Verluste.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande des tarifs hospitaliers qui couvrent les coûts.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande que les prestations soient rémunérées en moyenne de manière à couvrir les coûts des hôpitaux, en particulier pour ceux essentiels aux soins.
+      facts: [f1]
+    - text: En outre, un mécanisme permettant d'adapter les tarifs au renchérissement est demandé.
+      facts: [f2]
+    - text: Selon le développement, des tarifs qui ne couvrent pas les coûts entraînent une situation financière critique pour de nombreux grands hôpitaux publics.
+      facts: [f3]
+    - text: Selon le développement, des prestations nécessaires mais non rentables entraînent d'importants déficits pour ces hôpitaux dans le domaine ambulatoire.
+      facts: [f6]
+    summaryEasy:
+    - text: Le canton de Saint-Gall demande d'adapter les tarifs hospitaliers.
+      facts: [f1]
+    - text: Les soins dans les hôpitaux essentiels doivent couvrir les coûts en moyenne.
+      facts: [f1]
+    - text: Les tarifs doivent aussi être adaptés au renchérissement.
+      facts: [f2]
+    - text: Selon le développement, beaucoup de grands hôpitaux publics ont des problèmes financiers.
+      facts: [f3]
+    - text: Selon le développement, les tarifs ne couvrent pas les coûts.
+      facts: [f3]
+    - text: Selon le développement, il y a de grandes pertes dans le domaine ambulatoire.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali.
+      facts: [f1]
+    summary:
+    - text: Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali siano remunerate in media a copertura dei costi, in particolare per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    - text: Viene inoltre richiesto un meccanismo per tenere conto del rincaro nell'adeguamento delle tariffe.
+      facts: [f2]
+    - text: Secondo la motivazione, tariffe che non coprono i costi portano a una situazione finanziaria critica per molti grandi ospedali pubblici.
+      facts: [f3]
+    - text: Secondo la motivazione, nel settore ambulatoriale si registrano per questi ospedali ampi deficit a causa di prestazioni necessarie ma non redditizie.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Cantone San Gallo chiede un adeguamento delle tariffe ospedaliere.
+      facts: [f1]
+    - text: Le cure negli ospedali rilevanti per l'assistenza sanitaria dovrebbero coprire i costi in media.
+      facts: [f1]
+    - text: Le tariffe devono essere adeguate anche al rincaro.
+      facts: [f2]
+    - text: Secondo la motivazione, molti grandi ospedali pubblici hanno problemi finanziari.
+      facts: [f3]
+    - text: Secondo la motivazione, le tariffe non coprono i costi.
+      facts: [f3]
+    - text: Secondo la motivazione, ci sono grandi perdite nel settore ambulatoriale.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, im Durchschnitt kostendeckend vergütet werden.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, dahingehend tätig zu werden, dass die erbrachten Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, welche Leistungsaufträge für regionale End- und Maximalversorgung wahrnehmen, sowie umfassende Vorhalteleistungen sicherstellen, im Durchschnitt kostendeckend vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Einführung eines Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+  quote: Es soll auch ein Mechanismus vorgesehen werden, welcher die Anpassung der Tarife an die Teuerung berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führen nicht kostendeckende Tarife bei vielen grossen öffentlichen Spitälern zu einer kritischen finanziellen Situation.
+  quote: Viele grosse öffentliche Spitäler in der Schweiz sehen sich aktuell mit einer kritischen finanziellen Situation konfrontiert, da die Tarife für die Behandlungen nicht kostendeckend sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Orientierung an kostengünstigen Spitälern problematisch ist, wenn Spitäler mit Aufträgen für End- und Maximalversorgung keine angemessene Vergütung erhalten.
+  quote: Eine solche Orientierung an den kostengünstigen Spitälern ist dann problematisch, wenn Spitäler, welche Leistungsaufträge für End- und Maximalversorgung wahrnehmen und umfassende Vorhalteleistungen erbringen, keine angemessene Vergütung für ihre spezifische Risiko- und Kostenstruktur erhalten.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird dargelegt, dass für grosse öffentliche Spitäler im ambulanten Bereich grosse Defizite durch die Erbringung notwendiger, aber unrentabler Leistungen entstehen.
+  quote: Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.4, Richtwert 60
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: importants
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: ffee6657d5dc
+    sentences: 33
+    findings:
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement, des tarifs qui ne couvrent pas les coûts entraînent une situation financière critique pour de nombreux grands hôpitaux publics.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Er behauptet, dass nicht kostendeckende Tarife zu einer kritischen finanziellen Situation führen, während der deutsche Satz sagt, dass sie bereits zu einer solchen Situation führen.'
+      confirmation: '««Selon le développement, des tarifs qui ne couvrent pas les coûts entraînent une situation financière critique pour de nombreux grands hôpitaux publics.»»: Der Satz steht wörtlich im französischen Feld ''statementOfReasons'' (Se fondant sur l’art. 49, al. 1, de la loi sur l’assurance-maladie (LAMal), le Grand Conseil du canton de Saint-Gall (SG) constate que de nombreux hôpitaux publics suisses sont confrontés à une situation financière critique parce que les tarifs des traitements ne couvrent pas leurs coûts. Les hôpitaux saint-gallois ne sont pas épargnés. Le renchérissement, que les tarifs ne reflètent que très tardivement, a aggravé une situation déjà précaire.'
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Selon le développement, des prestations nécessaires mais non rentables entraînent d''importants déficits pour ces hôpitaux dans le domaine ambulatoire.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Er behauptet, dass notwendige, aber unrentable Leistungen zu Defiziten führen, während der deutsche Satz sagt, dass sie bereits zu grossen Defiziten führen.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    usage:
+      inputTokens: 61822
+      outputTokens: 6252
+      seconds: 94.5
+      calls: 26
+      chf: 0.017053
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Laut Begründung decken die Tarife die Kosten nicht.»: Die Aussage steht so nicht in den Zitaten des Satzes. Der Satz behauptet eine allgemeine Aussage über Tarife, die im Zitat nicht enthalten ist. Stattdessen sagt die Quelle, dass die Tarife für Behandlungen nicht kostendeckend sind (Feld statementOfReasons: «Viele grosse öffentliche Spitäler in der Schweiz sehen sich aktuell mit einer kritischen finanziellen Situation konfrontiert, da die Tarife für die Behandlungen nicht kostendeckend sind.»).'
+      reason: Der Satz 'Laut Begründung decken die Tarife die Kosten nicht.' sagt etwas anderes aus als die Stelle 'da die Tarife für die Behandlungen nicht kostendeckend sind.' Der Satz spricht von 'Tarife' im Allgemeinen, während die Stelle sich auf 'Tarife für die Behandlungen' bezieht. Der Befund ist daher bestätigt.
+      evidence: Viele grosse öffentliche Spitäler in der Schweiz sehen sich aktuell mit einer kritischen finanziellen Situation konfrontiert, da die Tarife für die Behandlungen nicht kostendeckend sind.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Laut Begründung»: Der Satz gibt eine Einschätzung wieder, die nicht direkt im Feld statementOfReasons steht. Die Aussage steht so nicht in den Zitaten des Satzes, sondern ist eine Interpretation.'
+      reason: Der Satz 'Laut Begründung gibt es im ambulanten Bereich grosse Verluste.' sagt etwas anderes aus als das Zitat 'grosse Defizite ergeben'.
+      evidence: Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+    - check: ai_translation
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali.»: Der Satz sagt nicht dasselbe wie der deutsche Satz. Der deutsche Satz spricht von «kostendeckende Tarife», während der italienische Satz von «tariffe a copertura dei costi» spricht. Dies ist nicht dasselbe, da «tariffe a copertura dei costi»» impliziert, dass die Tarife die Kosten decken sollen, während «kostendeckende Tarife»» bereits eine Aussage über die Tarife selbst ist.'
+      reason: Der italienische Satz verwendet die Formulierung 'tariffe a copertura dei costi', was wörtlich 'Tarife zur Deckung der Kosten' bedeutet. Der deutsche Satz spricht von 'kostendeckende Tarife', was eine Aussage über die Tarife selbst ist ('kostendeckende Tarife' = 'Tarife, die kostendeckend sind'). Die beiden Formulierungen sind nicht synonym und drücken unterschiedliche Bedeutungen aus.
+      evidence: Fondandosi sull’articolo 160 capoverso 1 della Costituzione federale (Cost.) e sull’articolo 115 della legge sul Parlamento, il Cantone di San Gallo presenta la seguente iniziativa.
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Secondo la motivazione, ci sono grandi perdite nel settore ambulatoriale.»: Der Satz sagt etwas anderes aus als der deutsche Satz: «grandi perdite» statt «grosse Verluste».'
+      reason: Der Satz sagt nicht «grosse Verluste», sondern «grosse Defizite». Der Begriff «grosse Verluste» ist nicht wörtlich belegt, da der amtliche Text «grosse Defizite» verwendet.
+      evidence: «Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.»
+    confirm:
+      asked: 6
+      confirmed: 1
+      dismissed: 4
+      failed: 1
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte eine Revision der KVV, welche die Effizienzvorgabe von den 40 Prozent auf die 30 Prozent kostengünstigsten Akutspitäler senkt, finanzielle Konsequenzen für versorgungsrelevante Spitäler haben.
+  quote: Während man sich bis anhin bezüglich der Effizienzvorgabe an den 40 Prozent kostengünstigsten Akutspitälern orientiert hat, sollen es gemäss einer sich in der Vernehmlassung befindlichen Revision der KVV die 30 Prozent kostengünstigen sein. Dies wird für versorgungsrelevante Spitäler, welche die End- und Maximalversorgung sowie umfassende Vorhalteleistungen sicherstellen, zusätzlich substantielle finanzielle Konsequenzen haben.
+  reason: Zitat hat 431 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f82fc0735b1bc68
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240304
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 22172
+    outputTokens: 2901
+    seconds: 73.1
+    calls: 10
+    chf: 0.005595
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 4
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: importants
+      sentences: [fr.teaser.1, fr.summary.1, fr.summary.4, fr.summaryEasy.2]
+      changedSentences: 4
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«versorgungsrelevante Spitäler»: Der amtliche Titel verwendet die korrekte Bezeichnung «versorgungsrelevante Spitäler», aber der Satz sagt «versorgungsrelevante Spitäler» (Plural). Der title ist singularisch formuliert.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«grosse Defizite»: Der Satz sagt, dass grosse Defizite entstehen, aber die Quelle sagt, dass sich grosse Defizite ergeben. Der Satz ist nicht belegt, da er eine Wertung enthält, die nicht direkt aus der Quelle stammt.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Der Kanton St. Gallen will neue Regeln für Spital-Tarife.»: Der Satz sagt, dass der Kanton St. Gallen neue Regeln will, aber die Quelle sagt, dass der Kantonsrat St. Gallen eine Standesinitiative einreicht, die neue Regeln fordert. Der Satz ist nicht belegt, da er eine Wertung enthält, die nicht direkt aus der Quelle stammt.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement»: fehlt die Zuschreibung «laut Begründung»'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Selon le développement»: fehlt die Zuschreibung «laut Begründung»'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l''assistenza sanitaria.»: Der deutsche Satz spricht von «kostendeckende Tarife für versorgungsrelevante Spitäler», während der italienische Satz von «tariffe a copertura dei costi per gli ospedali rilevanti per l''assistenza sanitaria» spricht. Die italienische Version ist präziser, da sie explizit von «Tarife zur Kostendeckung» spricht, während der deutsche Satz nur allgemein von «kostendeckende Tarife» handelt. Der Befund ist daher «problem» mit der Erklärung, dass die italienische Version spezifischer ist als die deutsche.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali siano remunerate in media a copertura dei costi, in particolare per gli ospedali rilevanti per l''assistenza sanitaria.»: Der deutsche Satz spricht von «Leistungen in der Tarifstruktur für Spitäler im Durchschnitt kostendeckend vergütet werden», während der italienische Satz von «prestazioni nella struttura tariffaria degli ospedali» spricht. Der italienische Satz ist präziser, da er «Tarifstruktur für Spitäler» erwähnt, während der deutsche Satz allgemein von «Spitäler» spricht. Zudem fehlt im italienischen Satz die Zuschreibung «laut Begründung», die im deutschen Satz vorhanden ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Il Cantone San Gallo vuole nuove regole per le tariffe ospedaliere.»: Der deutsche Satz spricht von «will neue Regeln für Spital-Tarife», während der italienische Satz von «nuove regole per le tariffe ospedaliere» spricht. Der italienische Satz ist präziser, da er «Spital-Tarife» erwähnt, während der deutsche Satz allgemein von «Spital-Tarife» spricht. Zudem fehlt im italienischen Satz die Zuschreibung «laut Begründung», die im deutschen Satz vorhanden ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le cure negli ospedali rilevanti per l''assistenza sanitaria devono coprire i costi in media.»: Der deutsche Satz spricht von «Die Behandlungen in versorgungsrelevanten Spitälern sollen im Durchschnitt die Kosten decken», während der italienische Satz von «Le cure negli ospedali rilevanti per l''assistenza sanitaria devono coprire i costi in media» spricht. Der italienische Satz ist unvollständig, da er die Forderung («sollen») nicht enthält, die im deutschen Satz vorhanden ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.teaser.1: Der Kanton St. Gallen fordert kostendeckende Tarife für versorgungsrelevante Spitäler.
+      de.summary.4: Laut Begründung entstünden im ambulanten Bereich für diese Spitäler grosse Defizite durch notwendige, aber unrentable Leistungen.
+      de.summaryEasy.1: Der Kanton St. Gallen will neue Regeln für Spital-Tarife.
+      fr.summary.3: Selon le développement, des tarifs qui ne couvrent pas les coûts entraînent une situation financière critique pour de nombreux grands hôpitaux publics.
+      it.summary.1: Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali siano remunerate in media a copertura dei costi, in particolare per gli ospedali rilevanti per l'assistenza sanitaria.
+      it.summaryEasy.2: Le cure negli ospedali rilevanti per l'assistenza sanitaria devono coprire i costi in media.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summary.3, fr.summary.4, fr.summaryEasy.1, it.teaser.1, it.summary.1, it.summary.4, it.summaryEasy.1, it.summaryEasy.2]

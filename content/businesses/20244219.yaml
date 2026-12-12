@@ -1,0 +1,302 @@
+# KI-Texte zu Geschäft 24.4219, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244219
+number: '24.4219'
+title:
+  de: Anschubfinanzierung für Jungunternehmerinnen und Jungunternehmer
+  fr: Coup de pouce pour les jeunes entrepreneurs et entrepreneuses
+  it: Diamo una mano ai giovani imprenditori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung eines nationalen Fonds für zinsgünstige Kredite an junge Engagierte.
+      facts: [f1]
+    summary:
+    - text: Das Postulat sieht vor, neue Unternehmen, Start-ups und innovative Gruppen mit Projekten von hohem sozialen Nutzen zu fördern.
+      facts: [f2]
+    - text: Die Kredite sollen laut Begründung durch den Bund garantiert werden und einem reduzierten Zinssatz folgen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will Kredite für junge Leute mit neuen Firmen.
+      facts: [f1, f2]
+    - text: Laut Begründung sollen diese Kredite zinsgünstig sein.
+      facts: [f3]
+    - text: Laut Begründung soll der Bund diese garantieren.
+      facts: [f3]
+    - text: Das soll Projekten mit grossem Nutzen für die Gesellschaft helfen.
+      facts: [f2]
+    - text: Der Bundesrat will dieses Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'examiner la création d'un fonds national de prêts à bas taux d'intérêt.
+      facts: [f1]
+    summary:
+    - text: Le Po. prévoit de promouvoir les nouvelles entreprises, les start-up et les groupes innovants dont les projets ont une forte utilité sociale.
+      facts: [f2]
+    - text: Selon le développement, les crédits devraient être garantis par la Confédération et assortis d'un taux d'intérêt réduit.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut des crédits pour les jeunes avec des nouvelles entreprises.
+      facts: [f1, f2]
+    - text: Selon le développement, ces crédits doivent être à bas taux.
+      facts: [f3]
+    - text: Selon le développement, la Confédération doit les garantir.
+      facts: [f3]
+    - text: Cela doit aider les projets utiles pour la société.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter ce Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale di esaminare un fondo nazionale per prestiti a tasso agevolato ai giovani.
+      facts: [f1]
+    summary:
+    - text: Il Postulato prevede di promuovere nuove imprese, start-up e gruppi innovativi con progetti di elevata utilità sociale.
+      facts: [f2]
+    - text: Secondo la motivazione, i prestiti dovrebbero essere garantiti dalla Confederazione e seguire un tasso d'interesse ridotto.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato vuole prestiti per giovani con nuove imprese.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, questi prestiti devono avere tassi bassi.
+      facts: [f3]
+    - text: Secondo la motivazione, la Confederazione deve garantirli.
+      facts: [f3]
+    - text: Ciò deve aiutare progetti con grande utilità per la società.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere questo Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob ein nationaler Fonds für zinsgünstige Kredite an junge Engagierte machbar ist.
+  quote: Der Bundesrat wird beauftragt, die Machbarkeit eines nationalen Fonds zur Gewährung zinsgünstiger Kredite für junge Engagierte zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kredite sollen neue Unternehmen, Start-ups und innovative Gruppen mit Projekten von hohem sozialen Nutzen fördern.
+  quote: Mit diesem Kredit sollen neue Unternehmen, Start-ups und innovative Gruppen, die Projekte von hohem sozialen Nutzen für die Gesellschaft realisieren, gefördert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass die Kredite durch den Bund garantiert werden und einem reduzierten Zinssatz folgen, ähnlich wie bei landwirtschaftlichen Investitionskrediten.
+  quote: Mit einem nationalen Jugend- und Projektfonds könnten innovative Jungunternehmerinnen und -unternehmer von durch den Bund garantierten Krediten mit einem stark reduzierten Zinssatz nach dem Modell der landwirtschaftlichen Investitionskredite (BLW) profitieren, um ihre Projekte zu finanzieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Bei gemeinnützigen Projekten oder solchen mit hohem gesellschaftlichem Nutzen könnten die Zinsen gesenkt oder ganz entfallen.
+  quote: Wenn ein Projekt als gemeinnützig oder von hohem Nutzen für die Gesellschaft eingestuft wird, da es Lösungen für aktuelle Probleme beinhaltet (Ernährungs- und Energiesouveränität, ökologischer Wandel, Bildung usw.), könnte der Zinssatz gesenkt oder es könnten sogar keine Zinsen erhoben werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Zur Beurteilung der Kreditvergaben könnte der Bund eine Expertenkommission aus dem akademischen Umfeld und der Bevölkerung einsetzen.
+  quote: Um die Relevanz der Kreditvergaben zu beurteilen, könnte der Bund eine Expertenkommission – bestehend aus Persönlichkeiten aus dem akademischen Umfeld und der Bevölkerung – einsetzen und damit garantieren, dass für die Bürgerinnen und Bürger nur niedrige oder keine Kosten entstehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 7fa1f666decf
+    sentences: 27
+    findings:
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Le Po.»: Der deutsche Satz sagt «Das Postulat», nicht «Le Po.», was eine falsche Zuschreibung ist.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Un Postulato chiede al Consiglio federale di esaminare un fondo nazionale per prestiti a tasso agevolato ai giovani.»: Der deutsche Satz spricht von «prüfen», während der italienische Satz «esaminare» verwendet, was hier als problematisch eingestuft wird, da «prüfen» im Deutschen eine spezifischere Bedeutung hat (nämlich eine formelle Prüfungspflicht) als «esaminare» (was eher eine allgemeine Untersuchung bedeutet).'
+      confirmation: zweite Meinung ohne gültige Antwort
+    usage:
+      inputTokens: 65287
+      outputTokens: 4403
+      seconds: 60.7
+      calls: 22
+      chf: 0.01636
+      structuredOutput: json_schema
+    confirm:
+      asked: 2
+      confirmed: 0
+      dismissed: 0
+      failed: 2
+    followUp:
+      rounds: 2
+      sentences: 9
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:180b9ccbf472a06a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244219
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260047
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13875
+    outputTokens: 1545
+    seconds: 36.3
+    calls: 6
+    chf: 0.003393
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione, i prestiti dovrebbero essere garantiti dalla Confederazione e avere un tasso d''interesse ridotto.»: Der Satz sagt nicht dasselbe wie der deutsche Satz. Im deutschen Satz steht explizit ''durch den Bund garantiert'' und ''einem reduzierten Zinssatz folgen'', während der italienische Satz nur ''garantiti dalla Confederazione'' und ''un tasso d''interesse ridotto'' sagt. Der Ausdruck ''un tasso d''interesse ridotto'' ist mehrdeutig und könnte auch als ''ein niedriger Zinssatz'' interpretiert werden, was nicht zwingend ''reduziert'' im Sinne von ''vermindert'' bedeutet.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      it.summary.2: Secondo la motivazione, i prestiti dovrebbero essere garantiti dalla Confederazione e avere un tasso d'interesse ridotto.
+    changedSentences: 0
+    retranslated: [it.summary.2]

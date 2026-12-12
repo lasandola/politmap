@@ -1,0 +1,599 @@
+# KI-Texte zu Geschäft 24.447, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240447
+number: '24.447'
+title:
+  de: Drei statt fünf Minuten für die Behandlung von Vorstössen von Ratsmitgliedern und Fraktionen
+  fr: Trois minutes au lieu de cinq pour traiter les interventions et initiatives parlementaires
+  it: Tre minuti anziché cinque per trattare gli interventi e le iniziative parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Redezeit für die Behandlung von Vorstössen verkürzen.
+      facts: [f2, f4]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Redezeit für Vorstösse von Ratsmitgliedern und Fraktionen auf drei statt fünf Minuten zu kürzen.
+      facts: [f2, f4]
+    - text: Laut Begründung hat der Nationalrat Schwierigkeiten, Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+      facts: [f2]
+    - text: Laut Begründung führt die aktuelle Situation regelmässig zu kostenintensiven Sondersessionen.
+      facts: [f3]
+    - text: Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Redezeit für Vorstösse verkürzen.
+      facts: [f2, f4]
+    - text: Die Redezeit soll laut Begründung kürzer sein.
+      facts: [f2, f4]
+    - text: Laut Begründung schafft der Nationalrat die Behandlung oft nicht rechtzeitig.
+      facts: [f2]
+    - text: Das führt laut Begründung zu teuren Sondersessionen.
+      facts: [f3]
+    - text: Ein Test war laut Begründung erfolgreich.
+      facts: [f4]
+    - text: Laut Begründung können so mehr Vorstösse behandelt werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Selon le développement, une Iv.pa. veut réduire le temps de parole pour le traitement des interventions.
+      facts: [f2, f4]
+    summary:
+    - text: Une Iv.pa. demande de réduire à trois minutes, au lieu de cinq, le temps de parole pour les interventions des membres du Conseil et des groupes.
+      facts: [f2, f4]
+    - text: Selon le développement, le CN a des difficultés à traiter les interventions de catégorie IV dans le délai légal de deux ans.
+      facts: [f2]
+    - text: Selon le développement, la situation actuelle conduit régulièrement à des sessions spéciales coûteuses.
+      facts: [f3]
+    - text: Selon le développement, un projet pilote a montré qu'un temps de parole plus court permet de traiter plus d'interventions.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, une Iv.pa. veut réduire le temps de parole pour les interventions.
+      facts: [f2, f4]
+    - text: Le temps de parole doit être plus court selon le développement.
+      facts: [f2, f4]
+    - text: Selon le développement, le CN ne traite pas souvent les objets à temps.
+      facts: [f2]
+    - text: Cela conduit selon le développement à des sessions spéciales coûteuses.
+      facts: [f3]
+    - text: Un test a été réussi selon le développement.
+      facts: [f4]
+    - text: Selon le développement, on peut ainsi traiter plus d'interventions.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole ridurre il tempo di parola per la trattazione degli interventi.
+      facts: [f2, f4]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di ridurre a tre invece di cinque minuti il tempo di parola per gli interventi dei deputati e dei gruppi.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il Consiglio nazionale ha difficoltà a trattare gli interventi di categoria IV entro il termine legale di due anni.
+      facts: [f2]
+    - text: Secondo la motivazione, la situazione attuale porta regolarmente a sessioni speciali costose.
+      facts: [f3]
+    - text: Secondo la motivazione, un progetto pilota ha dimostrato che un tempo di parola più breve permette di trattare più interventi.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole ridurre il tempo di parola per gli interventi.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il tempo di parola deve essere più breve.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il Consiglio nazionale spesso non finisce i lavori in tempo.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò porta a sessioni speciali costose.
+      facts: [f3]
+    - text: Secondo la motivazione, un test ha avuto successo.
+      facts: [f4]
+    - text: Secondo la motivazione, così si possono trattare più interventi.
+      facts: [f4]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Nationalrat Schwierigkeiten hat, Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+  quote: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führt die aktuelle Situation dazu, dass regelmässig Sondersessionen einberufen werden müssen, was Kosten verursacht.
+  quote: Hinzu kommt jedes Jahr eine Sondersession (Art. 33d Abs. 1 Bst. b GRN), was zusätzliche Kosten verursacht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ein Pilotversuch aus dem Jahr 2020 habe gezeigt, dass durch die Verkürzung der Redezeit mehr Vorstösse behandelt werden können.
+  quote: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 62097b34fd76
+    sentences: 33
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.»: Der Satz enthält eine wertende Aussage («kann»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, aber nicht, dass es kann.'
+      confirmation: '«Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.»: Der Satz enthält eine wertende Aussage («kann»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, aber nicht, dass es tatsächlich umgesetzt wurde oder wird.'
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Eine parlamentarische Initiative will die Redezeit für Vorstösse verkürzen.»: Der Satz enthält eine wertende Aussage («will»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass eine parlamentarische Initiative vorliegt, aber nicht, dass sie will.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Die Redezeit soll laut Begründung kürzer sein.»: Der Satz enthält eine wertende Aussage («soll»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass die Redezeit kürzer ist, aber nicht, dass sie kürzer sein soll.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Begründung schafft der Nationalrat die Behandlung oft nicht rechtzeitig.»: Der Satz enthält eine wertende Aussage («schafft nicht rechtzeitig»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass der Nationalrat Mühe hat, die Vorstösse innerhalb der Frist zu behandeln, aber nicht, dass er sie nicht schafft.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das führt laut Begründung zu teuren Sondersessionen.»: Der Satz enthält eine wertende Aussage («teuren»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass Sondersessionen zusätzliche Kosten verursachen, aber nicht, dass sie teuer sind.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Ein Test war laut Begründung erfolgreich.»: Der Satz enthält eine wertende Aussage («war erfolgreich»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass der Pilotversuch erfolgreich war, aber nicht, dass er ein Test war oder dass er erfolgreich war.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Laut Begründung können so mehr Vorstösse behandelt werden.»: Der Satz enthält eine wertende Aussage («können so»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, mehr Vorstösse zu behandeln, aber nicht, dass sie so behandelt werden können.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Une Iv.pa. demande de réduire à trois minutes, au lieu de cinq, le temps de parole pour les interventions des membres du Conseil et des groupes.»: Der Satz sagt etwas anderes aus: Er erwähnt «membres du Conseil» und «groupes», was im deutschen Satz nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement, une Iv.pa. veut réduire le temps de parole pour les interventions.»: Der Satz erwähnt «les interventions des membres du Conseil et des groupes», was im deutschen Satz nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Un test a été réussi»: Der Satz sagt etwas anderes aus: «Un test a été réussi» statt «Ein Test war laut Begründung erfolgreich».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Un''iniziativa parlamentare chiede di ridurre a tre invece di cinque minuti il tempo di parola per gli interventi dei deputati e dei gruppi.»: Der deutsche Satz spricht von ''verkürzen'', während der italienische Satz von ''chiede di ridurre'' spricht, was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la situazione attuale porta regolarmente a sessioni speciali costose»: Der deutsche Satz spricht von ''kostenintensiven Sondersessionen'', während der italienische Satz von ''sessioni speciali costose'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«il tempo di parola deve essere più breve»: Der deutsche Satz spricht von ''soll laut Begründung kürzer sein'', während der italienische Satz von ''deve essere più breve'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il Consiglio nazionale spesso non finisce i lavori in tempo»: Der deutsche Satz spricht von ''die Behandlung oft nicht rechtzeitig schafft'', während der italienische Satz von ''spesso non finisce i lavori in tempo'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«ciò porta a sessioni speciali costose»: Der deutsche Satz spricht von ''kostenintensiven Sondersessionen'', während der italienische Satz von ''sessioni speciali costose'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«così si possono trattare più interventi»: Der deutsche Satz spricht von ''mehr Vorstösse behandelt werden'', während der italienische Satz von ''trattare più interventi'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    usage:
+      inputTokens: 38392
+      outputTokens: 5013
+      seconds: 58.2
+      calls: 17
+      chf: 0.011438
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Eine parlamentarische Initiative will die Redezeit für die Behandlung von Vorstössen verkürzen.»: Die Aussage ist zu allgemein und nicht wörtlich belegt. Der Satz bezieht sich auf die Behandlungsdauer von Vorstössen, aber nicht explizit auf die Verkürzung der Redezeit.'
+      reason: Der Satz behauptet, dass eine parlamentarische Initiative die Redezeit für die Behandlung von Vorstössen verkürzen will, was nicht direkt aus den zitierten amtlichen Quellen hervorgeht. Die erste Prüfung hat zwar einen Satz beanstandet, der sich auf die Behandlung von Vorstössen bezieht, aber nicht explizit auf die Verkürzung der Redezeit. Die zitierte Stelle spricht von einer möglichen Effizienzsteigerung durch die Behandlung von Vorstössen in kürzerer Zeit, nicht aber von einer parlamentarischen Initiative, die dies direkt beantragt.
+      evidence: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Eine parlamentarische Initiative verlangt, die Redezeit für Vorstösse von Ratsmitgliedern und Fraktionen auf drei statt fünf Minuten zu kürzen.»: Der Satz enthält eine wertende Aussage («will»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass eine parlamentarische Initiative vorliegt, aber nicht, dass sie verlangt oder will.'
+      reason: Der Satz sagt, dass eine parlamentarische Initiative verlangt, die Redezeit zu kürzen, während der Pilotversuch nur zeigt, dass es möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen. Dies ist nicht dasselbe wie ein Verlangen oder eine Forderung.
+      evidence: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Begründung hat der Nationalrat Schwierigkeiten, Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.»: Der Satz enthält eine wertende Aussage («hat Schwierigkeiten»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass der Nationalrat Mühe hat, aber nicht, dass er Schwierigkeiten hat.'
+      reason: Der Satz enthält eine wertende Aussage («hat Schwierigkeiten»), die so nicht in der Belegstelle steht. Die Belegstelle sagt nur, dass der Nationalrat «Mühe hat», aber nicht explizit, dass er «Schwierigkeiten» hat.
+      evidence: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Begründung führt die aktuelle Situation regelmässig zu kostenintensiven Sondersessionen.»: Der Satz enthält eine wertende Aussage («kostenintensiven»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass Sondersessionen zusätzliche Kosten verursachen, aber nicht, dass sie kostenintensiv sind.'
+      reason: Der Satz behauptet, dass die Sondersessionen regelmässig zu kostenintensiven Sondersessionen führen, was eine wertende Aussage ist. Die Belegstelle bestätigt lediglich, dass Sondersessionen zusätzliche Kosten verursachen, aber nicht, dass diese Kosten 'kostenintensiv' sind.
+      evidence: Hinzu kommt jedes Jahr eine Sondersession (Art. 33d Abs. 1 Bst. b GRN), was zusätzliche Kosten verursacht.
+    confirm:
+      asked: 6
+      confirmed: 1
+      dismissed: 4
+      failed: 1
+      overLimit: 14
+    followUp:
+      rounds: 1
+      sentences: 10
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Kürzung der Redezeit für bestimmte Vorstösse von fünf auf drei Minuten.
+  quote: Das Geschäftsreglement des Nationalrates (GRN) ist so zu ändern, dass für die Beratung von parlamentarischen Initativen (1. Phase) und von Vorstössen der Ratsmitglieder und Fraktionen, die auf separaten Listen aufgeführt sind (Motionen und Postulate), die Redezeit der Rednerinnen und Redner (Urheberin oder Urheber, Berichterstatterin oder Berichterstatter der Kommission, Sprecherin oder Sprecher der Kommissionsminderheit, Bundesrat, Ratsmitglied, das zuerst die Ablehnung beantragt hat) auf drei Minuten begrenzt ist, gegenüber fünf Minuten heute.
+  reason: Zitat hat 551 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:569e024dc6c416b0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240447
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22730
+    outputTokens: 3101
+    seconds: 80.9
+    calls: 10
+    chf: 0.005786
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 6
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.teaser.1, fr.summaryEasy.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.»: Der Satz enthält eine wertende Aussage («kann»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, aber nicht, dass es kann.'
+      confirmation: '«Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.»: Der Satz enthält eine wertende Aussage («kann»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, aber nicht, dass es tatsächlich umgesetzt wurde oder wird.'
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Eine parlamentarische Initiative will die Redezeit für Vorstösse verkürzen.»: Der Satz enthält eine wertende Aussage («will»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass eine parlamentarische Initiative vorliegt, aber nicht, dass sie will.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Die Redezeit soll laut Begründung kürzer sein.»: Der Satz enthält eine wertende Aussage («soll»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass die Redezeit kürzer ist, aber nicht, dass sie kürzer sein soll.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Begründung schafft der Nationalrat die Behandlung oft nicht rechtzeitig.»: Der Satz enthält eine wertende Aussage («schafft nicht rechtzeitig»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass der Nationalrat Mühe hat, die Vorstösse innerhalb der Frist zu behandeln, aber nicht, dass er sie nicht schafft.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das führt laut Begründung zu teuren Sondersessionen.»: Der Satz enthält eine wertende Aussage («teuren»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass Sondersessionen zusätzliche Kosten verursachen, aber nicht, dass sie teuer sind.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Ein Test war laut Begründung erfolgreich.»: Der Satz enthält eine wertende Aussage («war erfolgreich»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass der Pilotversuch erfolgreich war, aber nicht, dass er ein Test war oder dass er erfolgreich war.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Laut Begründung können so mehr Vorstösse behandelt werden.»: Der Satz enthält eine wertende Aussage («können so»), die so nicht in der Belegliste steht. Die Belegliste sagt nur, dass es möglich ist, mehr Vorstösse zu behandeln, aber nicht, dass sie so behandelt werden können.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Une Iv.pa. demande de réduire à trois minutes, au lieu de cinq, le temps de parole pour les interventions des membres du Conseil et des groupes.»: Der Satz sagt etwas anderes aus: Er erwähnt «membres du Conseil» und «groupes», was im deutschen Satz nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement, une Iv.pa. veut réduire le temps de parole pour les interventions.»: Der Satz erwähnt «les interventions des membres du Conseil et des groupes», was im deutschen Satz nicht vorkommt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Un test a été réussi»: Der Satz sagt etwas anderes aus: «Un test a été réussi» statt «Ein Test war laut Begründung erfolgreich».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Un''iniziativa parlamentare chiede di ridurre a tre invece di cinque minuti il tempo di parola per gli interventi dei deputati e dei gruppi.»: Der deutsche Satz spricht von ''verkürzen'', während der italienische Satz von ''chiede di ridurre'' spricht, was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la situazione attuale porta regolarmente a sessioni speciali costose»: Der deutsche Satz spricht von ''kostenintensiven Sondersessionen'', während der italienische Satz von ''sessioni speciali costose'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«il tempo di parola deve essere più breve»: Der deutsche Satz spricht von ''soll laut Begründung kürzer sein'', während der italienische Satz von ''deve essere più breve'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il Consiglio nazionale spesso non finisce i lavori in tempo»: Der deutsche Satz spricht von ''die Behandlung oft nicht rechtzeitig schafft'', während der italienische Satz von ''spesso non finisce i lavori in tempo'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«ciò porta a sessioni speciali costose»: Der deutsche Satz spricht von ''kostenintensiven Sondersessionen'', während der italienische Satz von ''sessioni speciali costose'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«così si possono trattare più interventi»: Der deutsche Satz spricht von ''mehr Vorstösse behandelt werden'', während der italienische Satz von ''trattare più interventi'' spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.summary.4: Laut Begründung habe ein Pilotversuch gezeigt, dass durch die kürzere Redezeit mehr Vorstösse behandelt werden können.
+      de.summaryEasy.1: Eine parlamentarische Initiative will die Redezeit für Vorstösse verkürzen.
+      de.summaryEasy.2: Die Redezeit soll laut Begründung kürzer sein.
+      de.summaryEasy.3: Laut Begründung schafft der Nationalrat die Behandlung oft nicht rechtzeitig.
+      de.summaryEasy.4: Das führt laut Begründung zu teuren Sondersessionen.
+      de.summaryEasy.5: Ein Test war laut Begründung erfolgreich.
+      de.summaryEasy.6: Laut Begründung können so mehr Vorstösse behandelt werden.
+      fr.summary.1: Une Iv.pa. demande de réduire à trois minutes, au lieu de cinq, le temps de parole pour les interventions des membres du Conseil et des groupes.
+      it.summary.1: Un'iniziativa parlamentare chiede di ridurre a tre invece di cinque minuti il tempo di parola per gli interventi dei deputati e dei gruppi.
+      it.summary.3: Secondo la motivazione, la situazione attuale porta regolarmente a sessioni speciali costose.
+    changedSentences: 7
+    retranslated: [fr.summary.1, fr.summary.4, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.1, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+    error: 'zweite KI-Prüfung: mistral-small-4: ohne Urteil: it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6'

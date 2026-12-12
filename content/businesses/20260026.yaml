@@ -1,0 +1,500 @@
+# KI-Texte zu Geschäft 26.026, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260026
+number: '26.026'
+title:
+  de: Mehrwertsteuer-Sondersatz für Beherbergungsleistungen
+  fr: Taux spécial de la TVA pour les prestations du secteur de l’hébergement
+  it: Aliquota speciale dell'IVA per le prestazioni nel settore alberghiero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat nimmt Stellung zur Verlängerung des Mehrwertsteuer-Sondersatzes für Beherbergungsleistungen.
+      facts: [f1, f2, f6]
+    summary:
+    - text: Für Beherbergungsleistungen gilt bis Ende 2027 ein befristeter Mehrwertsteuer-Sondersatz von 3,8 Prozent.
+      facts: [f1]
+    - text: Der Bundesrat schlägt eine Verlängerung dieses Sondersatzes bis Ende 2035 vor.
+      facts: [f3]
+    - text: Laut Bundesrat rechtfertigt die wirtschaftliche Lage der Branche keine weitere Subventionierung, weshalb er auf einen Antrag auf Zustimmung verzichtet.
+      facts: [f5, f6]
+    - text: Eine Fortführung hätte ab 2028 geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken zur Folge.
+      facts: [f4]
+    summaryEasy:
+    - text: Für Hotels und Pensionen gibt es eine tiefe Mehrwertsteuer von 3,8 Prozent.
+      facts: [f1]
+    - text: Diese Regel gilt bis Ende 2027.
+      facts: [f1]
+    - text: Der Bundesrat hält an einer Befristung der Verlängerung bis Ende 2035 fest.
+      facts: [f3]
+    - text: Der Bundesrat verzichtet auf einen Antrag auf Zustimmung.
+      facts: [f6]
+    - text: Laut Bundesrat rechtfertigt die Lage der Branche keine weitere Subventionierung.
+      facts: [f5]
+    - text: Dies hätte ab 2028 geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral se prononce sur la prolongation du taux spécial de TVA pour les prestations d’hébergement.
+      facts: [f1, f2, f6]
+    summary:
+    - text: Un taux spécial de TVA limité dans le temps de 3,8 % s'applique aux prestations du secteur de l’hébergement jusqu'à fin 2027.
+      facts: [f1]
+    - text: Le Conseil fédéral propose une prolongation de ce taux spécial jusqu'à fin 2035.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la situation économique de la branche ne justifie pas de subventionnement supplémentaire, c'est pourquoi il renonce à une demande d'approbation.
+      facts: [f5, f6]
+    - text: Une prolongation entraînerait, dès 2028, des pertes de recettes annuelles estimées à environ 300 millions de francs.
+      facts: [f4]
+    summaryEasy:
+    - text: Il existe une TVA basse de 3,8 % pour les hôtels et pensions.
+      facts: [f1]
+    - text: Cette règle gilt jusqu'à fin 2027.
+      facts: [f1]
+    - text: Le Conseil fédéral maintient une limitation de la prolongation jusqu'à fin 2035.
+      facts: [f3]
+    - text: Le Conseil fédéral renonce à une demande d'approbation.
+      facts: [f6]
+    - text: Selon le Conseil fédéral, la situation de la branche ne justifie pas de subventionnement supplémentaire.
+      facts: [f5]
+    - text: Cela entraînerait dès 2028 des pertes de recettes annuelles estimées à environ 300 millions de francs.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale si esprime sulla proroga dell'aliquota speciale IVA per le prestazioni nel settore alberghiero.
+      facts: [f1, f2, f6]
+    summary:
+    - text: Per le prestazioni nel settore alberghiero vige fino alla fine del 2027 un'aliquota speciale IVA limitata nel tempo del 3,8 per cento.
+      facts: [f1]
+    - text: Il Consiglio federale propone di prorogare questa aliquota speciale fino alla fine del 2035.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la situazione economica del settore non giustifica un ulteriore sovvenzionamento, motivo per cui rinuncia a chiedere l'approvazione.
+      facts: [f5, f6]
+    - text: Una prosecuzione comporterebbe, a partire dal 2028, minori entrate annuali stimate di circa 300 milioni di franchi.
+      facts: [f4]
+    summaryEasy:
+    - text: Per gli hotel e le pensioni c'è un'aliquota IVA bassa del 3,8 per cento.
+      facts: [f1]
+    - text: Questa regola vale fino alla fine del 2027.
+      facts: [f1]
+    - text: Il Consiglio federale mantiene la scadenza della proroga alla fine del 2035.
+      facts: [f3]
+    - text: Il Consiglio federale rinuncia a chiedere l'approvazione.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, la situazione del settore non giustifica un ulteriore sovvenzionamento.
+      facts: [f5]
+    - text: Ciò comporterebbe minori entrate annuali stimate di circa 300 milioni di franchi dal 2028.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Aktuell gilt für Beherbergungsleistungen ein befristeter Mehrwertsteuer-Sondersatz von 3,8 Prozent bis Ende 2027.
+  quote: Aktuell gilt für Beherbergungsleistungen ein Sondersatz von 3,8 Prozent. Er ist befristet bis Ende 2027.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Motion 24.3635 fordert eine Fortsetzung des Sondersatzes über das Jahr 2027 hinaus.
+  quote: Der Sondersatz für Beherbergungsleistungen soll gemäss der vom Parlament überwiesenen Motion 24.3635 «MWST-Sondersatz Planungssicherheit für den Tourismus» über 2027 hinaus fortgesetzt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine Befristung der Verlängerung des Sondersatzes bis Ende 2035 vor.
+  quote: Aufgrund der Ergebnisse hält er an einer Befristung der Verlängerung bis Ende 2035 fest.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Eine Fortführung des Sondersatzes würde ab 2028 zu geschätzten jährlichen Mindereinnahmen von etwa 300 Millionen Franken führen.
+  quote: Eine Fortführung des Sondersatzes hat ab 2028 jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat rechtfertigt die aktuelle wirtschaftliche Lage der Beherbergungsbranche keine weitere Subventionierung.
+  quote: Der Bundesrat anerkennt die wirtschaftliche Bedeutung des Tourismus, ist jedoch der Ansicht, dass die heutige wirtschaftliche Lage der Beherbergungsbranche, die in den letzten Jahren Rekordzahlen verzeichnet hat, eine weitere Subventionierung nicht mehr rechtfertigen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat verzichtet auf einen Antrag auf Zustimmung zur Vorlage.
+  quote: Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.
+checks:
+  status: fail
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '7'
+    textsHash: 13407f22313c
+    sentences: 33
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Der Bundesrat hält an einer Befristung der Verlängerung bis Ende 2035 fest.»: Der Satz ist korrekt, aber die Quelle sagt «Aufgrund der Ergebnisse hält er an einer Befristung der Verlängerung bis Ende 2035 fest.». Der Unterschied ist minimal und nicht meldepflichtig.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Laut Bundesrat rechtfertigt die Lage der Branche keine weitere Subventionierung.»: Der Satz spricht von einer Subventionierung, aber die Quelle sagt «eine weitere Fortführung des Sondersatzes». Die Aussage ist nicht belegt.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«une prolongation entraînerait, dès 2028, des pertes de recettes annuelles estimées à environ 300 millions de francs»: «Verzichtet auf einen Antrag auf Zustimmung» statt «eine Fortführung hätte ... Mindereinnahmen ... zur Folge».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Per gli hotel e le pensioni c''è un''aliquota IVA bassa del 3,8 per cento.»: Der Satz sagt etwas anderes als der deutsche Satz: «Per gli hotel e le pensioni» statt «Für Hotels und Pensionen», «c''è» statt «gibt es», «un''aliquota IVA bassa» statt «eine tiefe Mehrwertsteuer».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«minori entrate annuali stimate di circa 300 milioni di franchi dal 2028»: Der Satz spricht von «geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken ab 2028», während der italienische Satz «ab 2028 geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken» sagt, was den Zeitpunkt der Mindereinnahmen nicht korrekt wiedergibt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    usage:
+      inputTokens: 49892
+      outputTokens: 6399
+      seconds: 70.5
+      calls: 24
+      chf: 0.014778
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Der Bundesrat schlägt eine Verlängerung dieses Sondersatzes bis Ende 2035 vor.»: Der Bundesrat schlägt keine Verlängerung vor, sondern hält an einer Befristung der Verlängerung bis Ende 2035 fest. Der Satz ist nicht belegt.'
+      reason: Der Satz sagt, dass der Bundesrat eine Verlängerung vorschlägt, während die evidence zeigt, dass er keine Verlängerung vorschlägt, sondern an einer Befristung der Verlängerung festhält.
+      evidence: Aufgrund der Ergebnisse hält er an einer Befristung der Verlängerung bis Ende 2035 fest.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat rechtfertigt die wirtschaftliche Lage der Branche keine weitere Subventionierung, weshalb er auf einen Antrag auf Zustimmung verzichtet.»: Der Bundesrat verzichtet auf einen Antrag auf Zustimmung zur Vorlage, aber nicht zur Subventionierung. Die Aussage ist nicht belegt.'
+      reason: Der Satz sagt, der Bundesrat verzichte auf einen Antrag auf Zustimmung zur Vorlage, nicht zur Subventionierung. Die Stelle deckt dies, da sie wörtlich aus dem Feld initialSituation des Geschäfts 26.0226 stammt.
+      evidence: Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Für Hotels und Pensionen gibt es eine tiefe Mehrwertsteuer von 3,8 Prozent.»: Der Satz spricht von einer Mehrwertsteuer von 3,8 Prozent, aber die Quelle nennt einen Sondersatz von 3,8 Prozent. Die Aussage ist nicht belegt.'
+      reason: Der Satz spricht von einer Mehrwertsteuer von 3,8 Prozent, aber die Quelle nennt einen Sondersatz von 3,8 Prozent. Die Aussage ist nicht belegt.
+      evidence: «Aktuell gilt für Beherbergungsleistungen ein Sondersatz von 3,8 Prozent. Er ist befristet bis Ende 2027.»
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Dies hätte ab 2028 geschätzte jährliche Mindereinnahmen von rund 300 Millionen Franken.»: Der Satz spricht von «Mindereinnahmen», aber die Quelle sagt «jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge». Die Aussage ist nicht belegt.'
+      reason: Der Satz sagt dasselbe aus wie die Stelle in der amtlichen Quelle.
+      evidence: Eine Fortführung des Sondersatzes hat ab 2028 jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge.
+    confirm:
+      asked: 6
+      confirmed: 0
+      dismissed: 4
+      failed: 2
+      overLimit: 3
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8915fb02e87cd605
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260026
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14964
+    outputTokens: 2517
+    seconds: 54.2
+    calls: 7
+    chf: 0.004
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Eine Fortführung würde ab 2028 zu geschätzten jährlichen Mindereinnahmen von etwa 300 Millionen Franken führen.»: Der Satz ist nicht belegt, da die Aussage nicht direkt in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Eine Fortführung des Sondersatzes hat ab 2028 jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge.» Der Satz formuliert dies als Tatsache, obwohl es sich um eine Prognose handelt.'
+      confirmation: '«Eine Fortführung würde ab 2028 zu geschätzten jährlichen Mindereinnahmen von etwa 300 Millionen Franken führen.»: Der Satz formuliert die Aussage als Tatsache, obwohl es sich um eine Prognose handelt. Die amtliche Quelle im Feld initialSituation spricht von ''geschätzt rund 300 Millionen Franken'', was eine Schätzung und keine feststehende Tatsache ist.'
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Der Bundesrat schlägt vor, diese Regel bis Ende 2035 zu verlängern.»: Der Satz ist nicht belegt, da die Aussage nicht direkt in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Aufgrund der Ergebnisse hält er an einer Befristung der Verlängerung bis Ende 2035 fest.» Der Satz formuliert dies als Vorschlag, was nicht direkt aus den Zitaten hervorgeht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat will die Vorlage aber nicht offiziell beantragen.»: Der Satz ist nicht belegt, da die Aussage nicht direkt in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Der Bundesrat verzichtet darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.» Der Satz formuliert dies als Absicht, was nicht direkt aus den Zitaten hervorgeht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Er sagt, die Branche braucht keine weitere finanzielle Hilfe mehr.»: Der Satz ist nicht belegt, da die Aussage nicht direkt in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Der Bundesrat anerkennt die wirtschaftliche Bedeutung des Tourismus, ist jedoch der Ansicht, dass die heutige wirtschaftliche Lage der Beherbergungsbranche, die in den letzten Jahren Rekordzahlen verzeichnet hat, eine weitere Subventionierung nicht mehr rechtfertigen.» Der Satz formuliert dies als Aussage des Bundesrats, obwohl es sich um eine Einschätzung handelt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Der Staat würde ab 2028 jedes Jahr etwa 300 Millionen Franken weniger einnehmen.»: Der Satz ist nicht belegt, da die Aussage nicht direkt in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Eine Fortführung des Sondersatzes hat ab 2028 jährliche Mindereinnahmen in der Höhe von geschätzt rund 300 Millionen Franken zur Folge.» Der Satz verwendet die Formulierung «würde weniger einnehmen», was eine Prognose ist, und «jeder Jahr», was nicht direkt aus den Zitaten hervorgeht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le Conseil fédéral, la situation économique de la branche ne justifie plus de subventionnement, c''est pourquoi il renonce à proposer l''adoption du projet.»: Der deutsche Satz sagt explizit, dass der Bundesrat auf einen Antrag auf Zustimmung verzichtet, während der französische Satz allgemein formuliert ist und nicht klar auf den Verzicht eines Antrags hinweist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Un maintien entraînerait, dès 2028, des recettes inférieures estimées à environ 300 millions de francs par année.»: Der deutsche Satz spricht von Mindereinnahmen, der französische Satz von recettes inférieures (geringere Einnahmen), was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«L''État gagnerait environ 300 millions de francs de moins par an dès 2028.»: Der deutsche Satz spricht von Mindereinnahmen ab 2028, der französische Satz von recettes inférieures (geringere Einnahmen) ab 2028, was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo il Consiglio federale, la situazione economica del settore non giustifica più un ulteriore sovvenzionamento, motivo per cui rinuncia a chiedere l''approvazione del progetto.»: Der italienische Satz spricht von «sovvenzionamento» (Subventionierung), während der deutsche Satz «Subventionierung» verwendet. Zudem fehlt im italienischen Satz die explizite Zuschreibung «laut Bundesrat», die im deutschen Satz vorhanden ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Per hotel e pensioni c''è un''IVA bassa del 3,8 per cento.»: Der Satz sagt etwas anderes aus: Statt «tiefen Mehrwertsteuer» steht hier «IVA bassa».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il Consiglio federale non vuole però richiedere ufficialmente l''approvazione.»: Der Satz sagt etwas anderes aus: Statt «will die Vorlage aber nicht offiziell beantragen» steht hier «will die Vorlage nicht offiziell beantragen».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Dice che il settore non ha più bisogno di aiuti finanziari.»: Der Satz sagt etwas anderes aus: Statt «braucht keine weitere finanzielle Hilfe mehr» steht hier «non ha più bisogno di aiuti finanziari».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Lo Stato incasserebbe ogni anno circa 300 milioni di franchi in meno dal 2028.»: Der Satz sagt etwas anderes aus: Statt «der Staat würde ... weniger einnehmen» steht hier «lo Stato incasserebbe ... in meno».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.summary.4: Eine Fortführung würde ab 2028 zu geschätzten jährlichen Mindereinnahmen von etwa 300 Millionen Franken führen.
+      de.summaryEasy.3: Der Bundesrat schlägt vor, diese Regel bis Ende 2035 zu verlängern.
+      de.summaryEasy.4: Der Bundesrat will die Vorlage aber nicht offiziell beantragen.
+      de.summaryEasy.5: Er sagt, die Branche braucht keine weitere finanzielle Hilfe mehr.
+      de.summaryEasy.6: Der Staat würde ab 2028 jedes Jahr etwa 300 Millionen Franken weniger einnehmen.
+      fr.summary.3: Selon le Conseil fédéral, la situation économique de la branche ne justifie plus de subventionnement, c'est pourquoi il renonce à proposer l'adoption du projet.
+      it.summary.3: Secondo il Consiglio federale, la situazione economica del settore non giustifica più un ulteriore sovvenzionamento, motivo per cui rinuncia a chiedere l'approvazione del progetto.
+      it.summaryEasy.1: Per hotel e pensioni c'è un'IVA bassa del 3,8 per cento.
+    changedSentences: 5
+    retranslated: [fr.summary.3, fr.summary.4, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]

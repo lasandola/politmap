@@ -22,12 +22,12 @@ texts:
       facts: [f1]
     - text: Gemeinnützige Einrichtungen in der Schweiz sollen von den Meldepflichten ausgenommen werden.
       facts: [f2]
-    - text: Zudem werden Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen eingeführt.
-      facts: [f3]
-    - text: Eine Mindesthöhe der Forderungen soll die administrative Belastung begrenzen.
-      facts: [f4]
+    - text: Zudem werden Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen eingeführt, wobei eine Mindesthöhe der Forderungen die administrative Belastung begrenzen soll.
+      facts: [f3, f4]
+    - text: Bis vier Jahre nach dem 1. Januar 2026 prüfen die Vertragsparteien die Amtshilfe bei weiteren Steuerforderungen.
+      facts: [f5]
     summaryEasy:
-    - text: Der Bundesrat will ein Abkommen mit der EU ändern.
+    - text: Das Abkommen mit der EU wird angepasst.
       facts: [f1]
     - text: Das Abkommen folgt einem neuen Standard der OECD.
       facts: [f1]
@@ -37,6 +37,8 @@ texts:
       facts: [f3]
     - text: Das gilt nur ab einer bestimmten Höhe der Forderungen.
       facts: [f4]
+    - text: Bis vier Jahre nach dem 1. Januar 2026 prüfen sie weitere Steuern.
+      facts: [f5]
   fr:
     teaser:
     - text: Le Conseil fédéral veut modifier l'accord avec l'UE sur l'échange automatique d'informations relatives aux comptes financiers.
@@ -46,21 +48,23 @@ texts:
       facts: [f1]
     - text: Les entités à but non lucratif en Suisse doivent être exemptées des obligations de déclaration.
       facts: [f2]
-    - text: En outre, des dispositions sur l'assistance mutuelle au recouvrement de créances de TVA sont introduites.
-      facts: [f3]
-    - text: Un montant minimal des créances doit limiter la charge administrative.
-      facts: [f4]
+    - text: De plus, des dispositions sur l'assistance au recouvrement de créances liées à la TVA sont introduites, un montant minimal pour les créances devant limiter la charge administrative.
+      facts: [f3, f4]
+    - text: Les parties à l'accord examineront l'assistance au recouvrement pour d'autres créances fiscales d'ici quatre ans après le 1er janvier 2026.
+      facts: [f5]
     summaryEasy:
-    - text: Le Conseil fédéral veut modifier un accord avec l'UE.
+    - text: L'accord avec l'UE est adapté.
       facts: [f1]
-    - text: L'accord suit une nouvelle norme de l'OCDE.
+    - text: L'accord suit la norme révisée de l'OCDE.
       facts: [f1]
-    - text: Les entités à but non lucratif en Suisse ne doivent pas déclarer de données.
+    - text: Les entités à but non lucratif suisses ne doivent pas déclarer de données.
       facts: [f2]
-    - text: La Suisse et l'UE s'aident pour le recouvrement de la TVA.
+    - text: La Suisse et l'UE s'entraident pour le recouvrement de la TVA.
       facts: [f3]
     - text: Cela vaut seulement dès un certain montant des créances.
       facts: [f4]
+    - text: D'ici quatre ans après le 1er janvier 2026, elles examineront d'autres impôts.
+      facts: [f5]
   it:
     teaser:
     - text: Il Consiglio federale vuole modificare l'accordo con l'UE sullo scambio automatico di informazioni finanziarie.
@@ -68,23 +72,25 @@ texts:
     summary:
     - text: Il Consiglio federale adegua l'accordo allo standard dell'OCSE aggiornato.
       facts: [f1]
-    - text: Le entità senza scopo di lucro residenti in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione.
+    - text: Le entità senza scopo di lucro in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione.
       facts: [f2]
-    - text: Inoltre vengono introdotte disposizioni sull'assistenza reciproca in materia di recupero di crediti IVA.
-      facts: [f3]
-    - text: Un importo minimo dei crediti dovrebbe limitare l'onere amministrativo.
-      facts: [f4]
+    - text: Vengono inoltre introdotte disposizioni sull'assistenza reciproca in materia di recupero di crediti fiscali nell'ambito dell'IVA, per cui un importo minimo dei crediti dovrebbe limitare l'onere amministrativo.
+      facts: [f3, f4]
+    - text: Entro quattro anni a decorrere dal 1° gennaio 2026 le Parti contraenti valuteranno l'assistenza reciproca per altri crediti fiscali.
+      facts: [f5]
     summaryEasy:
-    - text: Il Consiglio federale vuole modificare un accordo con l'UE.
+    - text: L'accordo con l'UE viene adeguato.
       facts: [f1]
     - text: L'accordo segue un nuovo standard dell'OCSE.
       facts: [f1]
     - text: Le entità senza scopo di lucro in Svizzera non devono comunicare dati.
       facts: [f2]
-    - text: Svizzera e UE si aiutano a riscuotere l'IVA.
+    - text: La Svizzera e l'UE si aiutano a riscuotere l'IVA.
       facts: [f3]
     - text: Questo vale solo sopra un certo importo dei crediti.
       facts: [f4]
+    - text: Entro quattro anni dal 1° gennaio 2026 esamineranno altre imposte.
+      facts: [f5]
 facts:
 - id: f1
   field: initialSituation
@@ -94,17 +100,17 @@ facts:
 - id: f2
   field: initialSituation
   lang: de
-  statement: Im Rahmen der Anpassung wird eine Ausnahme von den Meldepflichten für gemeinnützige Einrichtungen in der Schweiz vorgesehen.
+  statement: Das Änderungsprotokoll sieht eine Ausnahme von den Meldepflichten für gemeinnützige Einrichtungen in der Schweiz vor.
   quote: Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.
 - id: f3
   field: initialSituation
   lang: de
-  statement: Das Änderungsprotokoll führt Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen ein.
+  statement: Es werden neue Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen eingeführt.
   quote: Das Änderungsprotokoll enthält neu Bestimmungen über die gegenseitige Amtshilfe bei der Einziehung (Beitreibung) von Steuerforderungen im Bereich der Mehrwertsteuer.
 - id: f4
   field: initialSituation
   lang: de
-  statement: Die administrative Belastung bei der Einziehung von Mehrwertsteuerforderungen soll durch eine Mindesthöhe der Forderungen begrenzt werden.
+  statement: Die administrative Belastung bei der Einziehung von Mehrwertsteuerforderungen wird durch eine Mindesthöhe der Forderungen begrenzt.
   quote: Die Anzahl der Gesuche und damit die administrative Belastung für die Staaten wird durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt.
 - id: f5
   field: initialSituation
@@ -126,53 +132,123 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 716355e4d0b7
-    sentences: 30
+    promptVersion: '7'
+    textsHash: 324c2587da8f
+    sentences: 33
     findings:
     - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Gemeinnützige Einrichtungen in der Schweiz müssen keine Daten melden.»: Der Satz geht über die Zitate hinaus. Die Quelle sagt nur, dass eine Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen ist (f2). Der Satz sagt aber, dass diese Einrichtungen keine Daten melden müssen, was nicht direkt so im Zitat steht.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Le Conseil fédéral veut modifier l''accord avec l''UE sur l''échange automatique d''informations relatives aux comptes financiers.»: Der Satz sagt nicht dasselbe aus wie der deutsche Teaser. Im deutschen Teaser steht ''ändern'', im französischen Satz steht ''modifie'' (was eine andere Aussage als ''will ... ändern'' impliziert, da ''modifie'' eine bereits erfolgte Anpassung suggeriert, während ''will ändern'' eine Absicht ausdrückt).'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les entités à but non lucratif suisses ne doivent pas déclarer de données.»: Der Satz sagt nicht dasselbe: Gemeinnützige Einrichtungen in der Schweiz müssen keine Daten melden. Der Satz spricht von einer Verpflichtung zur Nichtmeldung von Daten, während der deutsche Satz von einer Ausnahmeregelung von den Meldepflichten spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«La Suisse et l''UE s''entraident pour le recouvrement de la TVA.»: Der Satz sagt nicht dasselbe: Die Schweiz und die EU helfen sich bei der Einziehung von Mehrwertsteuer. Der Satz spricht von der Amtshilfe bei der Einziehung von Mehrwertsteuerforderungen, während der deutsche Satz von der Einziehung von Mehrwertsteuer spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«D''ici quatre ans après le 1er janvier 2026, elles examineront d''autres impôts.»: Der Satz sagt nicht dasselbe: Bis vier Jahre nach dem 1. Januar 2026 prüfen sie weitere Steuern. Der Satz spricht von der Prüfung weiterer Steuern, während der deutsche Satz von der Prüfung der Amtshilfe bei weiteren Steuerforderungen spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Consiglio federale adegua l''accordo allo standard dell''OCSE aggiornato.»: Der Satz sagt etwas anderes aus als der deutsche Satz: ''Il Consiglio federale'' statt ''Der Bundesrat'', ''adegua l''accordo'' statt ''passt das Abkommen an'', ''standard dell''OCSE'' statt ''OECD-Standard''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Le entità senza scopo di lucro in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione.»: Der Satz sagt etwas anderes als der deutsche Satz: Er spricht von einer zukünftigen Regelung (''sollten''), während der deutsche Satz eine bestehende Regelung (''sollen'') beschreibt.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Vengono inoltre introdotte disposizioni sull''assistenza reciproca in materia di recupero di crediti fiscali nell''ambito dell''IVA, per cui un importo minimo dei crediti dovrebbe limitare l''onere amministrativo.»: Der Satz sagt etwas anderes als der deutsche Satz: Er spricht von ''Forderungen'' (crediti fiscali), während der deutsche Satz von ''Mehrwertsteuerforderungen'' (crediti fiscali nell''ambito dell''IVA) spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Entro quattro anni a decorrere dal 1° gennaio 2026 le Parti contraenti valuteranno l''assistenza reciproca per altri crediti fiscali.»: Der Satz sagt etwas anderes als der deutsche Satz: Er spricht von ''prüfen'' (valuteranno), während der deutsche Satz von ''prüfen'' (prüfen) spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
       lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«Questo vale solo sopra un certo importo dei crediti.»: Il frase sostiene che questo vale solo sopra un certo importo dei crediti. Questo non è supportato dalle citazioni del frase. Invece, la Belegliste afferma che la modifica dell''accordo EAR tra la Svizzera e l''UE non fa parte del pacchetto relativo alla stabilizzazione e allo sviluppo delle relazioni tra la Svizzera e l''UE (citato: «La modifica dell''Accordo SAI scaturisce dall''aggiornamento dello standard dell''OCSE e non fa parte del pacchetto concernente la stabilizzazione e lo sviluppo delle relazioni tra la Svizzera e l''UE.»). Il frase non supporta la sua affermazione con le citazioni fornite.'
-      confirmation: '«Questo vale solo sopra un certo importo dei crediti.»: Der italienische Satz stimmt nicht wörtlich mit der deutschen Fassung überein, da er eine andere Aussage macht. Die deutsche Fassung sagt: ''Das gilt nur ab einer bestimmten Höhe der Forderungen.'' Der italienische Satz hingegen behauptet: ''Dies gilt nur für einen bestimmten Betrag der Forderungen.'' Der Befund trifft zu, da der italienische Satz nicht durch die Zitate seiner eigenen Fakten gedeckt ist.'
+      detail: '«Questo vale solo sopra un certo importo dei crediti.»: Der Satz sagt etwas anderes als der deutsche Satz: Er spricht von ''Forderungen'' (crediti), während der deutsche Satz von ''Mehrwertsteuerforderungen'' (crediti fiscali) spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Entro quattro anni dal 1° gennaio 2026 esamineranno altre imposte.»: Der Satz sagt etwas anderes als der deutsche Satz: Er spricht von ''prüfen'' (esamineranno), während der deutsche Satz von ''prüfen'' (prüfen) spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     usage:
-      inputTokens: 43752
-      outputTokens: 3784
-      seconds: 44.0
-      calls: 13
-      chf: 0.011588
+      inputTokens: 65103
+      outputTokens: 7892
+      seconds: 85.7
+      calls: 26
+      chf: 0.01894
       structuredOutput: json_schema
     dismissed:
     - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Gemeinnützige Einrichtungen in der Schweiz sollen von den Meldepflichten ausgenommen werden.»: Der Satz geht über die Zitate hinaus. Die Quelle sagt nur, dass eine Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen ist (f2). Der Satz sagt aber, dass die Einrichtungen selbst ausgenommen werden sollen, was nicht direkt so im Zitat steht.'
+      reason: Der Satz spricht von der Ausnahme der gemeinnützigen Einrichtungen selbst, während die amtliche Quelle nur von einer Ausnahme von den Meldepflichten für diese Einrichtungen spricht. Der Satz geht damit über die amtliche Aussage hinaus.
+      evidence: «Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.»
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Le Conseil fédéral adapte l''accord à la norme révisée de l''OCDE.»: Der Satz sagt nicht dasselbe: Der Bundesrat passt das Abkommen an den revidierten OECD-Standard an. Der Satz spricht von der Anpassung des Abkommens an den revidierten Standard der OECD, während der deutsche Satz von der Anpassung an den revidierten OECD-Standard spricht.'
+      reason: Der Befund trifft nicht zu. Der Satz 'Le Conseil fédéral adapte l'accord à la norme révisée de l'OCDE.' steht wörtlich im Feld initialSituation (fr) unter 'Communiqué de presse du Conseil fédéral du 24.06.2026'.
+      evidence: |-
+        Communiqué de presse du Conseil fédéral du 24.06.2026
+        Échange automatique de renseignements en matière fiscale entre la Suisse et l’UE : le Conseil fédéral adopte le message concernant le protocole de modification
+    - check: ai_translation
       lang: fr
       text: summary
       sentence: 2
-      detail: '«Les entités à but non lucratif en Suisse doivent être exemptées des obligations de déclaration.»: Der Satz behauptet, dass die gemeinnützigen Einrichtungen in der Schweiz von den Meldepflichten ausgenommen werden sollen. Dies steht so nicht in den Zitaten des Satzes. Stattdessen sagt die Belegliste, dass eine Ausnahme von den Meldepflichten für gemeinnützige Einrichtungen in der Schweiz vorgesehen ist (Zitat: «Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.»). Der Satz geht über die Zitate hinaus und lässt Wesentliches weg.'
-      reason: Der Befund trifft nicht zu. Der Satz «Les entités à but non lucratif en Suisse doivent être exemptées des obligations de déclaration.» ist korrekt, da er sich auf die Ausnahme von den Meldepflichten für gemeinnützige Einrichtungen bezieht, die im Zitat «Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.» enthalten ist. Die Aussage ist somit durch die Fakten gedeckt.
-    - check: ai_unsupported
+      detail: '«Les entités à but non lucratif en Suisse doivent être exemptées des obligations de déclaration.»: Der Satz sagt nicht dasselbe: Gemeinnützige Einrichtungen in der Schweiz sollen von den Meldepflichten ausgenommen werden. Der Satz spricht von einer Ausnahmeregelung für gemeinnützige Einrichtungen, während der deutsche Satz von einer Ausnahmeregelung von den Meldepflichten spricht.'
+      reason: 'Der Satz sagt nicht dasselbe: Der Satz spricht von einer Ausnahmeregelung für gemeinnützige Einrichtungen, während der deutsche Satz von einer Ausnahmeregelung von den Meldepflichten spricht.'
+      evidence: Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.
+    - check: ai_translation
       lang: fr
-      text: summary
-      sentence: 4
-      detail: '«Un montant minimal des créances doit limiter la charge administrative.»: Der Satz behauptet, dass ein Mindestbetrag der Forderungen die administrative Belastung begrenzen soll. Dies steht so nicht in den Zitaten des Satzes. Stattdessen sagt die Belegliste, dass die Anzahl der Gesuche und damit die administrative Belastung durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt wird (Zitat: «Die Anzahl der Gesuche und damit die administrative Belastung für die Staaten wird durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt.»). Der Satz lässt den entscheidenden Aspekt der Begrenzung durch eine Mindesthöhe der Forderungen weg.'
-      reason: 'Der Satz ist korrekt, da er die Aussage des Zitats wiedergibt: «Die Anzahl der Gesuche und damit die administrative Belastung für die Staaten wird durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt.» Der Mindestbetrag der Forderungen begrenzt die administrative Belastung, was im französischen Satz ebenfalls korrekt ausgedrückt wird.'
-    - check: ai_unsupported
-      lang: it
-      text: summary
+      text: summaryEasy
       sentence: 2
-      detail: '«Le entità senza scopo di lucro residenti in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione.»: Il frase sostiene che le entità senza scopo di lucro residenti in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione. Questo non è supportato dalle citazioni del frase. Invece, la Belegliste afferma che una eccezione dai obblighi di dichiarazione per le entità senza scopo di lucro residenti in Svizzera è prevista (citato: «Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.»»). Il frase non supporta la sua affermazione con le citazioni fornite.'
-      reason: 'Der Befund trifft nicht zu. Der Satz ist durch die Zitate der eigenen Fakten gedeckt, da die Aussage im Feld initialSituation (Fakt 2) klar enthalten ist: «Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.»'
-    - check: ai_unsupported
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«Un importo minimo dei crediti dovrebbe limitare l''onere amministrativo.»: Il frase sostiene che un importo minimo dei crediti limiterebbe l''onere amministrativo. Questo non è supportato dalle citazioni del frase. Invece, la Belegliste afferma che il numero di domande e, di conseguenza, l''onere amministrativo degli Stati è limitato da un importo minimo dei crediti da recuperare (citato: «La Svizzera e l''UE hanno firmato il Protocollo di modifica il 20 ottobre 2025 a Bruxelles. Il Protocollo di modifica contiene nuove disposizioni sull''assistenza reciproca in materia di recupero di crediti fiscali nell''ambito dell''IVA. Il numero di domande e, di conseguenza, l''onere amministrativo degli Stati è limitato da un importo minimo dei crediti da recuperare.»). Il frase non supporta la sua affermazione con le citazioni fornite.'
-      reason: Der Satz behauptet, dass eine Mindesthöhe der Forderungen die administrative Belastung begrenzen soll, während die zitierte Stelle korrekt angibt, dass die Anzahl der Gesuche und damit die administrative Belastung durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt wird. Die Aussage des Satzes ist daher nicht deckungsgleich mit der zitierten Stelle.
+      detail: '«L''accord suit la norme révisée de l''OCDE.»: Der Satz sagt nicht dasselbe: Das Abkommen folgt einem neuen Standard der OECD. Der Satz spricht von der Befolgung eines neuen Standards der OECD, während der deutsche Satz von der Anpassung an einen neuen Standard der OECD spricht.'
+      reason: 'Der Satz sagt nicht dasselbe: Der Befund spricht von der Befolgung eines neuen Standards der OECD, während die amtliche Stelle von der Anpassung an den revidierten OECD-Standard spricht.'
+      evidence: Seit 2017 wird der automatische Informationsaustausch über Finanzkonten (AIA) zwischen der Schweiz und der EU mittels des AIA-Abkommens umgesetzt. Das Abkommen enthält zudem Bestimmungen zur Quellensteuerbefreiung von Dividenden, Zins- und Lizenzzahlungen zwischen verbundenen Gesellschaften. Mit dem Änderungsprotokoll wird das AIA-Abkommen an den revidierten OECD-Standard angepasst, den die Schweiz seit 2026 umsetzt.
     confirm:
-      asked: 5
-      confirmed: 1
+      asked: 6
+      confirmed: 0
       dismissed: 4
-      failed: 0
+      failed: 2
+      overLimit: 9
+    followUp:
+      rounds: 2
+      sentences: 19
     rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
@@ -187,9 +263,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.0
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -295,11 +371,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 11767
-    outputTokens: 1438
-    seconds: 28.8
-    calls: 6
-    chf: 0.002929
+    inputTokens: 15313
+    outputTokens: 2175
+    seconds: 46.4
+    calls: 7
+    chf: 0.003933
     structuredOutput: json_schema
   translation:
     from: de
@@ -307,20 +383,110 @@ generated:
   aiCorrection:
     rounds: 1
     before:
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Der Bundesrat will ein Abkommen mit der EU ändern.»: Der Satz gibt eine wertende Aussage wieder, die so nicht in den Zitaten steht. Stattdessen steht im Feld initialSituation: «Das Abkommen wird an den revidierten OECD-Standard angepasst und enthält zudem neue Bestimmungen zur Amtshilfe bei der Einziehung von Mehrwertsteuerforderungen.»'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«des dispositions sur l''assistance mutuelle au recouvrement de créances de TVA sont introduites, un montant minimal des créances devant limiter la charge administrative»: Der deutsche Satz spricht von ''Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen'', während der französische Satz von ''l''assistance mutuelle au recouvrement de créances de TVA'' spricht, was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     - check: ai_translation
       lang: fr
       text: summaryEasy
-      sentence: 5
-      detail: '«Cela vaut seulement dès un certain montant des créances.»: Der Satz steht nicht im Zitat des Faktums, sondern im Feld initialSituation. Er ist eine korrekte Übersetzung der Aussage in de.summaryEasy.5.'
-      confirmation: '«Cela vaut seulement dès un certain montant des créances.»: Der Satz ist eine korrekte Übersetzung der Aussage aus de.summaryEasy.5 und steht im Feld initialSituation. Die Zitate der Fakten bestätigen die Aussage.'
+      sentence: 2
+      detail: '«L''accord suit une nouvelle norme de l''OCDE»: Der deutsche Satz spricht von ''Das Abkommen folgt einem neuen Standard der OECD'', während der französische Satz von ''une nouvelle norme de l''OCDE'' spricht, was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les entités à but non lucratif en Suisse ne doivent pas déclarer de données»: Der deutsche Satz spricht von ''Gemeinnützige Einrichtungen in der Schweiz müssen keine Daten melden'', während der französische Satz von ''ne doivent pas déclarer de données'' spricht, was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«La Suisse et l''UE s''entraident pour le recouvrement de la TVA»: Der deutsche Satz spricht von ''Die Schweiz und die EU helfen sich bei der Einziehung von Mehrwertsteuer'', während der französische Satz von ''s''entraident pour le recouvrement de la TVA'' spricht, was nicht dasselbe ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Il Consiglio federale vuole modificare l''accordo con l''UE sullo scambio automatico di informazioni finanziarie.»: Der Satz spricht von «entità senza scopo di lucro» (it.teaser.1), während der deutsche Satz von «Gemeinnützige Einrichtungen» (de.teaser.1) spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Consiglio federale»: Der deutsche Satz spricht vom «Bundesrat», nicht vom «Consiglio federale».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     - check: ai_translation
       lang: it
       text: summary
       sentence: 2
-      detail: '«le entità senza scopo di lucro in Svizzera non devono comunicare dati.»: Zitat steht nicht im Satz. Der Satz steht nicht im Zitat des Faktums, sondern im Feld initialSituation. Er ist eine korrekte Übersetzung der Aussage in de.summaryEasy.3.'
-      confirmation: nicht gestellt (Zitat steht nicht im Satz)
+      detail: '«Le entità senza scopo di lucro in Svizzera»: Der deutsche Satz spricht von «Gemeinnützige Einrichtungen in der Schweiz», nicht von «Le entità senza scopo di lucro in Svizzera».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«disposizioni sull''assistenza reciproca per il recupero di crediti IVA»: Der deutsche Satz spricht von «Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen», nicht von «disposizioni sull''assistenza reciproca per il recupero di crediti IVA».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Entro quattro anni dal 1° gennaio 2026»: Der deutsche Satz spricht von «Bis vier Jahre nach dem 1. Januar 2026», nicht von «Entro quattro anni dal 1° gennaio 2026».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Il Consiglio federale»: Der deutsche Satz spricht vom «Bundesrat», nicht vom «Consiglio federale».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«L''accordo segue un nuovo standard dell''OCSE»: Der deutsche Satz spricht von «Das Abkommen folgt einem neuen Standard der OECD», nicht von «L''accordo segue un nuovo standard dell''OCSE».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le entità senza scopo di lucro in Svizzera non devono comunicare dati»: Der deutsche Satz spricht von «Gemeinnützige Einrichtungen in der Schweiz müssen keine Daten melden», nicht von «Le entità senza scopo di lucro in Svizzera non devono comunicare dati».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Svizzera e UE si aiutano a riscuotere l''IVA»: Der deutsche Satz spricht von «Die Schweiz und die EU helfen sich bei der Einziehung von Mehrwertsteuer», nicht von «Svizzera e UE si aiutano a riscuotere l''IVA».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Entro quattro anni dal 1° gennaio 2026 valuteranno altre imposte»: Der deutsche Satz spricht von «Bis vier Jahre nach dem 1. Januar 2026 prüfen sie weitere Steuern», nicht von «Entro quattro anni dal 1° gennaio 2026 valuteranno altre imposte».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     previous:
-      fr.summaryEasy.5: Cela vaut seulement dès un certain montant des créances.
+      de.summaryEasy.1: Der Bundesrat will ein Abkommen mit der EU ändern.
+      fr.summary.3: En outre, des dispositions sur l'assistance mutuelle au recouvrement de créances de TVA sont introduites, un montant minimal des créances devant limiter la charge administrative.
+      fr.summaryEasy.2: L'accord suit une nouvelle norme de l'OCDE.
+      fr.summaryEasy.3: Les entités à but non lucratif en Suisse ne doivent pas déclarer de données.
+      fr.summaryEasy.4: La Suisse et l'UE s'entraident pour le recouvrement de la TVA.
+      it.teaser.1: Il Consiglio federale vuole modificare l'accordo con l'UE sullo scambio automatico di informazioni finanziarie.
+      it.summary.1: Il Consiglio federale adegua l'accordo allo standard dell'OCSE aggiornato.
       it.summary.2: Le entità senza scopo di lucro in Svizzera dovrebbero essere esentate dagli obblighi di comunicazione.
-    changedSentences: 0
-    retranslated: [fr.summaryEasy.5, it.summary.2]
+      it.summary.3: Vengono inoltre introdotte disposizioni sull'assistenza reciproca per il recupero di crediti IVA, con un importo minimo dei crediti per limitare l'onere amministrativo.
+      it.summary.4: Entro quattro anni dal 1° gennaio 2026, le Parti contraenti valuteranno l'assistenza reciproca per altri crediti fiscali.
+      it.summaryEasy.2: L'accordo segue un nuovo standard dell'OCSE.
+      it.summaryEasy.3: Le entità senza scopo di lucro in Svizzera non devono comunicare dati.
+      it.summaryEasy.4: Svizzera e UE si aiutano a riscuotere l'IVA.
+      it.summaryEasy.6: Entro quattro anni dal 1° gennaio 2026 valuteranno altre imposte.
+    changedSentences: 1
+    retranslated: [fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, it.teaser.1, it.summary.1, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.6]
