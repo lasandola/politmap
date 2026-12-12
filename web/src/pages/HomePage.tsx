@@ -7,6 +7,7 @@ import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
 import { heroPattern, legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
 import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
+import { liveSessions } from '../lib/live'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { type Load, useLegislatureBoth } from '../lib/useReport'
@@ -198,6 +199,10 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           {slides.length > 0 ? <PatternHemicycle slides={slides} onSlide={setHeroAt} /> : loading && <div className="phemi phemi-wait" aria-hidden="true" />}
         </div>
       </section>
+      {/* Hinweis «Session läuft» (Freigabe 12.12.2026, Tafeln StandStartLaufend und StandStartLaufendMobil):
+          nur solange die neuste Session vorläufig ist. Erscheint zusammen mit dem Inhalt darunter, damit
+          nichts nachträglich verschoben wird. Kein Häppchen im Band und keines direkt davor oder danach. */}
+      {!state && !bodyLoading && <LiveBand nrReport={nrReport} srReport={srReport} href={reportHref} />}
       {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !bodyLoading && (
@@ -267,6 +272,40 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
         </div>
       )}
     </main>
+  )
+}
+
+// Band unter dem Hero: je laufende Session ein Satz mit Session (fett), Woche und Ende, dazu der Stand
+// der Auswertung; ein Link zur Session beider Räte (nicht a.home-cta, an dem hängt die Überwachung).
+// Wahl der Räte und Sitzungstage in lib/live.ts.
+function LiveBand({ nrReport, srReport, href }: { nrReport: SessionHead | null; srReport: SessionHead | null; href: string }) {
+  const { lang, m } = useI18n()
+  const live = liveSessions(nrReport, srReport)
+  if (!live.length) return null
+  // Datum ohne Umbruch zwischen Tag und Monat
+  const day = (iso: string) => formatDay(iso, m).replace(/ /g, '\u00a0')
+  return (
+    <aside className="live-band" aria-label={m.home.live.aria}>
+      <div className="wrap">
+        <span className="live-dot" aria-hidden="true" />
+        <p className="live-text">
+          {live.map((l) => {
+            const title = sessionTitle(l.head, lang, m)
+            const until = l.until?.kind === 'one' ? m.home.live.until(day(l.until.day), l.until.n) : l.until ? m.home.live.untilEach(l.until.days.map((d) => ({ council: d.council, day: day(d.day) }))) : null
+            return (
+              <span key={l.head.id}>
+                <strong>{l.council ? m.home.live.runningIn[l.council](title) : m.home.live.running(title)}</strong>{m.home.live.weekUntil(m.sessionPage.stateWeek(l.week, l.weeks), day(l.end))}
+                {until && ` ${until}`}
+              </span>
+            )
+          })}
+        </p>
+        <Link className="live-cta" href={href}>
+          {m.home.live.cta}
+          {' →'}
+        </Link>
+      </div>
+    </aside>
   )
 }
 

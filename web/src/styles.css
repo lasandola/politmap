@@ -1033,7 +1033,8 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
    3.29:1. Nur dort; --hero-line bleibt für Linien und Ränder, die nichts bedienen. */
 :root { --intro-seg: #878072; }
 :root[data-theme='dark'] { --intro-seg: #77716a; }
-/* Einziger Farbakzent (7.12.2026): Lila aus der Richtung «Eintracht», nur für den Einstieg «Wie eine Mehrheit entsteht» */
+/* Einziger Farbakzent (7.12.2026): Lila aus der Richtung «Eintracht», für den Einstieg «Wie eine Mehrheit entsteht»;
+   als Grafikelement auch im Punkt des Hinweises «Session läuft» (12.12.2026) */
 :root { --accent-bg: #ece5f8; --accent: #5b2e8c; --accent-on: #ffffff; --accent-text: #5a4a72; }
 :root[data-theme='dark'] { --accent-bg: #2a2238; --accent: #c4aef0; --accent-on: #161513; --accent-text: #b9add0; }
 main.page.home { gap: 0; padding-block: 0 96px; }
@@ -1113,6 +1114,27 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .phemi .hemi-label, .phemi-dot, .phemi-dot > span { transition: none; }
   .phemi-swap { animation: none; }
 }
+
+/* Hinweis «Session läuft» unter dem Hero (Freigabe 12.12.2026, Tafeln StandStartLaufend und
+   StandStartLaufendMobil). Lila nur als Grafikelement (Punkt), nie als Fläche der Karte. Der Ring
+   pulsiert genau zweimal (unter 5 s, WCAG 2.2.2) und steht dann still; ohne Bewegung gar nicht. */
+.live-band { width: 100%; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.live-band .wrap { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding-block: 18px; }
+.live-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); animation: live-pulse 2.4s ease-in-out 2; }
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
+.live-text { flex: 1 1 320px; min-width: 0; margin: 0; font: 400 16px/1.45 var(--sans); color: var(--sec); text-wrap: pretty; }
+/* Fester Absatz nach dem fetten Satz (Leinwand-Kommentar 12.12.2026); je Rat ein eigener Block */
+.live-text > span { display: block; }
+.live-text > span + span { margin-top: 8px; }
+.live-text strong { display: block; color: var(--ink); font-weight: 600; }
+.live-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 999px; font: 600 16px/1.2 var(--sans); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.live-cta:hover { color: var(--ink); background: var(--bg); }
 
 /* Inhalt unter dem Hero */
 .home-body { display: flex; flex-direction: column; gap: 96px; padding-top: 96px; width: 100%; }
@@ -1496,6 +1518,10 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .phemi-share { max-width: 96px; }
   .phemi-note { margin-left: 0; flex-basis: 100%; }
   .home-body { gap: 64px; padding-top: 56px; }
+  /* Hinweis: Punkt neben dem Text, Link darunter in voller Zeile */
+  .live-band .wrap { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 16px 20px; }
+  .live-dot { align-self: start; margin-top: 6px; } /* auf der ersten Textzeile */
+  .live-cta { grid-column: 1 / -1; justify-self: start; }
   .home h2, .home .home-sides-block h2 { font-size: 28px; }
   .home-card { padding: 20px; }
   .home .module-sub { font-size: 15.5px; }
