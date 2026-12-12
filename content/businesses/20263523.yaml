@@ -1,0 +1,226 @@
+# KI-Texte zu Geschäft 26.3523, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263523
+number: '26.3523'
+title:
+  de: Mitfinanzierung von Sicherheitssystemen für den Schwerverkehr
+  fr: Cofinancement de l'installation de systèmes de sûreté pour les poids lourds
+  it: Cofinanziamento dell'installazione di dispositivi di sicurezza per i veicoli pesanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Mitfinanzierung von Sicherheitssystemen für bereits zugelassene Lastwagen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Schwerverkehrsabgabegesetzes, damit der Bund die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+      facts: [f1]
+    - text: Laut Begründung soll ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe dafür verwendet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes für die Schwerverkehrsabgabe.
+      facts: [f1]
+    - text: Der Bund soll die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent bezahlen.
+      facts: [f1]
+    - text: Laut Begründung soll das Geld aus der Schwerverkehrsabgabe kommen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la Confédération cofinance à 50% l'installation de systèmes de sûreté sur les poids lourds.
+      facts: [f1]
+    summary:
+    - text: Une motion demande de modifier la loi sur la redevance sur le trafic des poids lourds pour cofinancer à 50% l'installation de systèmes de sûreté sur des véhicules déjà en circulation.
+      facts: [f1]
+    - text: Le Conseil fédéral propose de rejeter cette motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut aider à payer des systèmes de sécurité pour les camions.
+      facts: [f1]
+    - text: La Confédération paierait 50% du coût pour les camions déjà utilisés.
+      facts: [f1]
+    - text: Selon le texte, l'argent viendrait d'une taxe sur les poids lourds.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter cette demande.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede il cofinanziamento di sistemi di sicurezza per i camion già in circolazione.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede di modificare la legge sul traffico pesante (LTTP) per finanziare fino al 50 per cento l'installazione di sistemi di sicurezza su camion già in circolazione.
+      facts: [f1]
+    - text: Secondo la motivazione, per questo scopo dovrebbe essere utilizzata una piccola parte delle entrate della LTTP.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che l'operazione apporti un valore aggiunto trascurabile e che i sistemi installati a posteriori siano meno affidabili di quelli di fabbrica.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un aiuto finanziario per i camion già in uso.
+      facts: [f1]
+    - text: Lo Stato dovrebbe pagare fino al 50 per cento di nuovi sistemi di sicurezza.
+      facts: [f1]
+    - text: Secondo la motivazione, i soldi dovrebbero venire dalla tassa sul traffico pesante.
+      facts: [f2]
+    - text: Il Consiglio federale dice che questi sistemi non sono abbastanza affidabili.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, il vantaggio per la sicurezza è molto piccolo.
+      facts: [f3]
+    - text: Il Consiglio federale propone di non accettare la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Schwerverkehrsabgabegesetzes, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+  quote: Der Bundesrat wird beauftragt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass der Bund die Nachrüstung von Lastwagen, die bereits in Verkehr sind, mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für diese Mitfinanzierung verwendet werden soll.
+  quote: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bringt die Nachrüstung aus Sicherheitsaspekten nur einen vernachlässigbaren Mehrwert, da viele Fahrzeuge bereits über Totwinkel-Assistenten verfügen.
+  quote: 'der Bundesrat dargelegt, dass die auch mit vorliegender Motion verlangte Nachrüstung aus Sicherheitsaspekten nur einen vernachlässigbaren Mehrwert bringt: Schwere Motorfahrzeuge sind durchschnittlich sieben bis acht Jahre im Einsatz.'
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass nachgerüstete Systeme sicherheitstechnisch nicht dieselbe Zuverlässigkeit aufweisen wie werkseitig integrierte Systeme.
+  quote: Hinzu kommt, dass nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit aufweisen, wie werkseitig in neue Lastwagen integrierte und kalibrierte Systeme.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 'de: [], fr: [''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f6''], fr: [''f1'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '4'
+    textsHash: 30bd84ecd973
+    sentences: 26
+    findings:
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 4
+      detail: Der Satz sagt «propose di respingere la mozione», während die Begründung «Ablehnung» und «Ablehnung der Motion» sagt.
+    usage:
+      inputTokens: 7774
+      outputTokens: 680
+      seconds: 13.7
+      calls: 2
+      chf: 0.002065
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die Gesamtkosten für die Nachrüstung der immatrikulierten Fahrzeugflotte auf rund 300 Millionen Franken.
+  quote: entsprechend der Stellungnahme zur Motion 25.4767 Storni schätzt der Bundesrat die Kosten für die Nachrüstung der bereits immatrikulierten Fahrzeugflotte auf rund 300 Millionen Franken.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d7a5f34cfef459ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263523
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 11818
+    outputTokens: 1883
+    seconds: 39.0
+    calls: 5
+    chf: 0.003117
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: sentence_count
+      level: fail
+      lang: fr
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: federal_council_position_missing
+      level: fail
+      lang: fr
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: too_long
+      level: fail
+      lang: it
+      text: teaser
+      detail: 125 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5

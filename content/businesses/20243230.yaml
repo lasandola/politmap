@@ -1,0 +1,232 @@
+# KI-Texte zu Geschäft 24.3230, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243230
+number: '24.3230'
+title:
+  de: Für eine harmonisierte und nationale Strategie des Wasserverbrauchs
+  fr: Pour une stratégie harmonisée et nationale de la consommation d'eau
+  it: Per una strategia nazionale armonizzata per il consumo idrico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Massnahmen für ein effizientes Trinkwassermanagement in den kantonalen Richtplänen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne zu integrieren.
+      facts: [f1]
+    - text: Laut Begründung könnten Echtzeitüberwachungssysteme Verluste im Verteilungsnetz und in Haushalten reduzieren.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will den Trinkwasserverbrauch besser steuern.
+      facts: [f1]
+    - text: Massnahmen sollen in die Richtpläne der Kantone kommen.
+      facts: [f1]
+    - text: Richtpläne sind Pläne für die Nutzung des Bodens.
+      facts: [f1]
+    - text: Laut Begründung könnten Überwachungssysteme Wasserverluste senken.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'intégrer des mesures de gestion de l'eau potable dans les plans directeurs cantonaux.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral intègre des mesures pour une gestion efficace de l'eau potable dans les exigences de contenu minimal des plans directeurs cantonaux.
+      facts: [f1]
+    - text: Selon la motivation, l'Office fédéral de l'environnement estime que le débit des eaux pourrait baisser jusqu'à 50% en été.
+      facts: [f3]
+    - text: Le Conseil fédéral considère que le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation d'eau ou les pertes du réseau.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut mieux gérer l'eau potable en Suisse.
+      facts: [f1]
+    - text: Elle demande d'ajouter des mesures dans les plans directeurs cantonaux.
+      facts: [f1]
+    - text: Les plans directeurs sont des documents de planification pour les cantons.
+      facts: [f1]
+    - text: Selon le développement, l'OFEV prévoit moins d'eau en été.
+      facts: [f3]
+    - text: Le Conseil fédéral pense que cet outil n'est pas adapté.
+      facts: [f5]
+    - text: Il propose donc de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di integrare misure per una gestione efficiente dell'acqua potabile nei piani direttori cantonali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale includa requisiti per una gestione efficiente dell'acqua potabile nei piani direttori cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, l'UFAM prevede un calo del deflusso idrico fino al 50 per cento in estate e sistemi di monitoraggio in tempo reale potrebbero ridurre le perdite.
+      facts: [f3, f4]
+    - text: Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto per ridurre i consumi o le perdite della rete e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede regole per usare meglio l'acqua potabile.
+      facts: [f1]
+    - text: Queste regole dovrebbero stare nei piani direttori cantonali.
+      facts: [f1]
+    - text: I piani direttori sono documenti che organizzano il territorio.
+      facts: [f1]
+    - text: Secondo la motivazione, l'UFAM stima meno acqua in estate.
+      facts: [f3]
+    - text: Secondo la motivazione, sistemi di controllo ridurrebbero gli sprechi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    - text: Secondo il Governo, il piano direttore non è lo strumento giusto.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne zu integrieren.
+  quote: Der Bundesrat wird beauftragt, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Bundesamt für Umwelt im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent prognostiziert.
+  quote: Das Bundesamt für Umwelt (BAFU) schätzt, dass die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent erleben könnte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten Echtzeitüberwachungssysteme dazu beitragen, Verluste im Verteilungsnetz und in Haushalten zu reduzieren.
+  quote: Systeme zur Echtzeitüberwachung des Verbrauchs könnten eine entscheidende Rolle bei der Reduzierung von Verlusten sowohl im Verteilungsnetz als auch in den Haushalten spielen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu senken.
+  quote: Der kantonale Richtplan ist allerdings nicht das richtige Instrument, um den Trinkwasserverbauch und die Verluste an Trinkwasser durch mangelnden Netzunterhalt zu reduzieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [], fr: [''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f4'', ''f6''], fr: [''f1'', ''f3'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [], it: [''50'', ''50 percent'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f4'', ''f6''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f4'', ''f6''], fr: [''f1'', ''f3'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f4'', ''f6''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '4'
+    textsHash: 561d82d35c8a
+    sentences: 31
+    findings: []
+    usage:
+      inputTokens: 6526
+      outputTokens: 754
+      seconds: 11.3
+      calls: 2
+      chf: 0.001871
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Umsetzungsmöglichkeiten werden Änderungen am Raumplanungsgesetz, an den Richtlinien des Bundesamtes für Raumentwicklung oder an der Gewässerschutzgesetzgebung vorgeschlagen.
+  quote: 'Dieses Ziel könnte beispielsweise verankert werden durch: 1. die Aufnahme eines neuen Artikels 8c über den «Inhalt des Richtplans im Bereich Wasser» in das Raumplanungsgesetz (RPG); und/oder 2. die Änderung der Richtlinien des Bundesamtes für Raumentwicklung (ARE) für die Erstellung der kantonalen Richtpläne; und/oder 3. die Änderung der Bundesgesetzgebung zum Gewässerschutz (Gewässerschutzgesetz [GSchG] und Gewässerschutzverordnung [GSchV]).'
+  reason: Zitat hat 446 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ad3b591f66315ad
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243230
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 9805
+    outputTokens: 1957
+    seconds: 36.1
+    calls: 5
+    chf: 0.002744
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4

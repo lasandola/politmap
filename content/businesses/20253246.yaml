@@ -1,0 +1,191 @@
+# KI-Texte zu Geschäft 25.3246, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253246
+number: '25.3246'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno (ETP) presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer fixen Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine fixe Obergrenze für die Anzahl der Personal-Vollzeitäquivalente (FTE) einführt.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f2]
+    - text: Laut Bundesrat stünde eine dauerhafte Plafonierung im Widerspruch zum aktuellen Führungsmodell des Bundes sowie zum Prinzip des Globalbudgets.
+      facts: [f3]
+    - text: Zudem befürchtet er, dass die Massnahme durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Mitarbeiter beim Bund.
+      facts: [f1]
+    - text: Die Mitarbeiter werden hier als Personal-Vollzeitäquivalente genannt.
+      facts: [f1]
+    - text: Der Bundesrat will diese Motion ablehnen.
+      facts: [f2]
+    - text: Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell.
+      facts: [f3]
+    - text: Er befürchtet, dass dann zu viele Arbeiten an externe Firmen gehen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande d'instaurer un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f2]
+    - text: Selon lui, un plafonnement durable des effectifs serait contraire au modèle de gestion actuel et au principe de l'enveloppe budgétaire.
+      facts: [f3]
+    - text: Le Conseil fédéral craint que cette mesure ne soit contournée par l'attribution de travaux à des tiers ou n'entrave l'exécution des tâches et les décisions politiques.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés à la Confédération.
+      facts: [f1]
+    - text: Le Conseil fédéral demande de refuser cette motion.
+      facts: [f2]
+    - text: Il estime qu'un plafond fixe ne convient pas au modèle de gestion actuel.
+      facts: [f3]
+    - text: Il craint que l'on donne alors le travail à des entreprises externes.
+      facts: [f4]
+    - text: Cela pourrait bloquer certaines tâches ou décisions politiques.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede un limite massimo fisso per il numero di collaboratori in ETP presso la Confederazione.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f2]
+    - text: Secondo l'Esecutivo, un limite fisso contrasterebbe con l'attuale modello di gestione e il principio del preventivo globale, rischiando di ostacolare l'adempimento dei compiti o decisioni politiche.
+      facts: [f3, f5]
+    - text: Il Consiglio federale teme inoltre che l'affidamento di compiti a terzi possa aggirare tale limite e causare maggiori spese.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di personale nell'Amministrazione federale.
+      facts: [f1]
+    - text: Il limite riguarda i collaboratori in equivalenti a tempo pieno (ETP).
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la richiesta.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un limite fisso danneggerebbe il lavoro dell'amministrazione.
+      facts: [f3, f5]
+    - text: Esiste inoltre il rischio di dare i compiti a ditte esterne.
+      facts: [f4]
+    - text: Questo potrebbe portare a costi più alti per lo Stato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine fixe Obergrenze für die Anzahl der Personal-Vollzeitäquivalente (FTE) einführen.
+  quote: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry Burkart im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f2
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat stünde eine dauerhafte Plafonierung des Personalbestands im Widerspruch zum aktuellen Führungsmodell des Bundes sowie zum Prinzip des Globalbudgets.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine Plafonierung durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
+  quote: Ausserdem könnte die Plafonierung durch Vergabe von Arbeiten an Dritte unterlaufen werden, was die angestrebten Einsparungen verhindern bzw. teilweise gar zu Mehrausgaben für den Bundeshaushalt führen könnte.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.1, Richtwert 60
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], fr: [''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '4'
+    textsHash: 1a78ce085ed6
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 4807
+      outputTokens: 689
+      seconds: 11.3
+      calls: 1
+      chf: 0.001478
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3d8566b89d1a7e88
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253246
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 10500
+    outputTokens: 1887
+    seconds: 33.6
+    calls: 5
+    chf: 0.002855
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: too_long
+      level: fail
+      lang: it
+      text: teaser
+      detail: 129 Zeichen, höchstens 120
+    changedSentences: 1
