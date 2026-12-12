@@ -66,18 +66,53 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Abrufe stehen nur auf der Seite Daten unter «Letzter Abruf», solange eine Session läuft (10.12.2026).
   Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
   Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
-- Hero der Startseite: Unter dem Halbrund «Sitze im Nationalrat, Wintersession …», der Rat kommt aus
-  dem gezeigten Export (10.12.2026).
+- Hero der Startseite: Unter dem Halbrund «Nationalrat · Sitze in der Wintersession …», während einer
+  laufenden Session «Nationalrat · Wintersession …, bis ‹letzter Sitzungstag›»; der Rat kommt aus dem
+  gezeigten Export (10.12.2026, 12.12.2026).
 - KI-Texte in eigener heller Karte, klar getrennt von amtlichen Daten und als ungeprüft gekennzeichnet (K12).
   Zusammenfassung und Einfache Sprache als Segment-Auswahl (beides sind Zusammenfassungen), kein Umschalter.
   Die Karte mit Departement, Kommission und Links heisst «Angaben zum Geschäft» (A57).
 
+## Startseite
+
+Entscheid 12.12.2026 (Karte «Wegweiser, Seiten mit Namen», Tafeln StandStartWegweiser und
+StandStartWegweiserMobil): Die Startseite ist Wegweiser, die Bilanz ist Auswertung. Seiten heissen mit
+Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «Bilanz».
+
+- Hero (Sandstein-Fläche, `h1` «Wer mit wem?»): je Rat eine Folie im Halbrund mit dem häufigsten Muster
+  der neusten Session (`headline.first` aus dem Kopf der Session), Nationalrat vor Ständerat, ein Punkt
+  je Rat. Der Satz folgt dem Rat im Halbrund: Anteil des Musters aus dem Export (unter der Mindestzahl
+  «x von y») «der gezählten Abstimmungen im Nationalrat in der Wintersession 2026, bisher: … gemeinsam
+  in der Mehrheit», bei Gleichstand auf Platz 1 mit «…, gleichauf mit einem weiteren Muster» wie im Kopf
+  der Session. Knopf `a.home-cta` «Zur Bilanz der ‹Session› →» und der Einstieg ins Intro. Am Handy
+  und Tablet Titel, Satz, Knöpfe, dann das Halbrund (Tafel StandStartWegweiserMobil). Kein Häppchen im Hero. Ohne Muster im Kopf (ältere Daten) die Kernzahl der neusten Session.
+- «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur; der Titel ist per Karte
+  entschieden, 12.12.2026, bewusste Ausnahme zu «Keine Siegersprache»): je Rat eine weisse Karte,
+  beide gleich gross (am Handy untereinander), aus `majoritySide` im Rats-Index. Balken links,
+  ausgeglichen (hohl), rechts mit Breiten aus `count / counted` (Darstellung), darunter je Seite Anteil,
+  Musterzeichen nur mit der oberen Zeile und «mehr mit: ‹Fraktionen›» (Namen aus dem Export, ungebeugt,
+  darum mit Doppelpunkt), dann «Ausgeglichen: n Abstimmungen». Unter der Mindestzahl die Anzahl mit
+  Einheit («12 Abstimmungen») und kein Balken. Der Untertitel nennt die Fraktionen nur, wenn die Seiten
+  in allen gezeigten Räten gleich sind (im Ständerat fehlt sonst etwa eine nicht ausgewertete Fraktion),
+  «Beide Räte gleich gerechnet» nur bei zwei Karten. Leere Zellen im Zeichen mit `--cell-line` (≥ 3:1). Seiten nur nach ihren Fraktionen, kein
+  Etikett wie «links» oder «bürgerlich» im sichtbaren Text (A34), das Zentrum erscheint nicht. Balken mit
+  `role="img"` und allen Werten im `aria-label`; Farben `--side-l` und `--side-r`, je mindestens 3:1 zur
+  Karte und zueinander, hell und dunkel. Häppchen «Fraktion» unter dem Untertitel, darunter der Link zu den
+  häufigsten Mehrheiten in der Bilanz der Legislatur. Ohne Feld bei beiden Räten kein Abschnitt, bei
+  einem nur der vorhandene Rat.
+- «Bilanzen und Abstimmungen»: drei weisse Karten, Session und Legislatur ganz klickbar über den Link im
+  Titel (Fokusring am Kartenrand), Abstimmungen mit zwei Links je Rat auf die Liste der neusten Session.
+  Anzahlen nur aus den Köpfen der Sessionen; sind die neusten Sessionen der Räte verschieden, nennt die
+  Karte je Rat die Session. «Legislatur» und der Link unter den Seiten führen nur dann auf `/{lang}/leg{n}/`,
+  wenn `legislature-<n>.json` da ist, sonst auf die Legislatur des Rats (Nationalrat vor Ständerat).
+- Danach die Grundsätze. Lila nur als Linie oder Grafikelement (Häppchen ausgenommen).
+
 ## Navigation
 
-- Seitenstruktur (A52): Startseite `/{lang}/` mit langfristigen Aussagen beider Räte; Session-Seite
+- Seitenstruktur (A52): Startseite `/{lang}/` als Wegweiser (12.12.2026, siehe «Startseite»); Session-Seite
   beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
   StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
-  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat, Ratsschalter wie bisher auf der Startseite; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
   Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
   der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
@@ -131,7 +166,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
 - Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
-  untereinander (A55). Orte: «Fraktion» auf der Startseite, «Session» unter den drei Aussagen und
+  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite setzt sich durch?»), «Session» unter den drei Aussagen und
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
   Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
   gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf

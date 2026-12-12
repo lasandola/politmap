@@ -5,7 +5,8 @@
 
 # 0.12.0: Schlagzeile mit Anteil der zwei genannten Muster (headline.coverage), keine Schwelle
 # geändert.
-version: "0.12.0"
+# 0.13.0: Seite der Mehrheit (majority_side, Exportfeld majoritySide), keine Schwelle geändert.
+version: "0.13.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -100,6 +101,17 @@ camps:
   # Nur zum Vergleich (Variante «breites Zentrum» der Supervision): Fraktionen, die höchstens
   # diesen Anteil der Achsenspannweite von der sitzgewichteten Achsenmitte entfernt sind.
   broad_center_shares: [0.15, 0.25, 0.35]
+
+majority_side:
+  # Entscheid 12.12.2026 (Karte «Wegweiser, Seiten mit Namen»): Welche Seite setzt sich durch?
+  # Seiten wie bei camps: links und rechts des Zentrums auf der Achse der axisBasis, das Zentrum
+  # gehört zu keiner Seite, ausgeschlossene Fraktionen zählen nicht. Gezählt werden die gezählten
+  # Abstimmungen (nicht gefiltert). Seiten heissen nur nach ihren Fraktionen (A34).
+  # basis seat_share: pro Abstimmung der Anteil der Sitze einer Seite, deren Fraktion bei der
+  # Mehrheit steht (Sitze aus groups[].seats); der grössere Anteil gewinnt.
+  basis: seat_share
+  # tie even: gleicher Anteil beider Seiten (exakt) zählt als «ausgeglichen».
+  tie: even
 
 example_vote:
   # Beispielabstimmung für die Grafiken (freigegeben mit PR C, 6.12.2026): die jüngste
