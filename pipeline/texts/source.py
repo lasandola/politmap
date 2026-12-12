@@ -40,7 +40,7 @@ def normalize(text: str) -> str:
     wenn seine Vergleichsform in der Vergleichsform des Quellfelds steht.
     """
     s = unicodedata.normalize("NFC", text)
-    s = re.sub(r"[    ​­]", " ", s)
+    s = re.sub("[\u00a0\u2000-\u200b\u202f\u205f\u3000\u00ad]", " ", s)
     s = re.sub(r"[’‘`´]", "'", s)
     s = re.sub(r"[«»“”„‹›]", '"', s)
     s = re.sub(r"[‐‑‒–—]", "-", s)
