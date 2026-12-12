@@ -1553,7 +1553,8 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
    --hero-bg, Balken, Segmente und Kästchenrand --intro-seg (3:1 zur Fläche), Linien --hero-line. */
 .bk-head { gap: 0; }
 .bk-head .guide-wrap { margin-top: 26px; }
-.bk-h1 { margin: 12px 0 0; font: 500 30px/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+/* Seitentitel der Bilanzseiten so gross wie die übrigen Seitentitel (Fraktion, Begleitseiten), 12.12.2026 */
+.bk-h1 { margin: 8px 0 0; font: 500 48px/1.1 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
 .bk-core { margin: 6px 0 0; font: 400 17px/1.45 var(--sans); color: var(--hero-text); }
 .bk-head > .bk-lead { margin-top: 22px; }
 .bk { margin-top: 22px; min-width: 0; }
@@ -1662,7 +1663,7 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
   .bk-swipe { transition: none; transform: none !important; }
 }
 @media (max-width: 759px) {
-  .bk-h1 { margin-top: 6px; font-size: 21px; }
+  .bk-h1 { margin-top: 6px; font-size: 32px; line-height: 1.15; }
   .bk-core { margin-top: 4px; font-size: 15px; }
   .bk { margin-top: 12px; }
   .bk-deck { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; padding: 14px 20px 12px; }

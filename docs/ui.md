@@ -17,6 +17,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 - Schriften: Inter (`--sans`) für Text und Bedienung; Source Serif 4 (`--serif`, 500) nur für Seiten-
   und Abschnittstitel, Kennzahlen, Ergebnisse und die Wortmarke (A13). Nur lokale Schriften, nur Latein.
+- Seitentitel (h1) der Bilanz-, Fraktions- und Begleitseiten gleich gross: 48 px, am Handy 32 px
+  (`.bk-h1`, `.group-head h1`, `.doc-hero h1`). Ausnahmen: Startseite (Hero), Abstimmung und Liste.
 - Farbrichtung «Sandstein»: warme Töne, der Hero hebt sich über eine eigene Fläche (`--hero-bg`) und
   grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`). Lila als Fläche nur für Häppchen (und den bestehenden Einstieg «Wie eine Mehrheit entsteht»), sonst nur als Linie oder Grafikelement, etwa die Route der Reise (A56).
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
