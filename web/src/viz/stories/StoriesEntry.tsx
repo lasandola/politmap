@@ -1,6 +1,6 @@
 import { type MouseEvent, useState } from 'react'
 import type { Stories, StoryStack } from '../../data/types'
-import { formatDay, formatDayLong, useI18n } from '../../i18n'
+import { formatDayLong, useI18n } from '../../i18n'
 import { Link } from '../../layout/Link'
 import { zurichDay } from '../../lib/schedule'
 import { sessionPagePath, storiesPath } from '../../lib/route'
@@ -9,8 +9,8 @@ import { cardTone, entryStacks, isRunning } from '../../lib/stories'
 import { Bundeshaus } from './Bundeshaus'
 import { StoryViewer } from './StoryViewer'
 
-// Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): während der Session ein Hinweis
-// «Die … läuft», dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
+// Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): auf der Startseite die Zeile «Die Session
+// in Karten» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
 // und die Kacheln (neuster Tag, «bisher», ältere Tage; nach der Session zuerst «bisher»). Jede Kachel ist
 // ein echter Link auf die Seite mit allen Karten des Stapels; mit JavaScript öffnet sie den Betrachter.
 // Gesehen merkt sich nur die offene Seite (kein Browser-Speicher, wie die zuletzt angesehene Session,
@@ -18,7 +18,7 @@ import { StoryViewer } from './StoryViewer'
 
 const seen = new Set<string>()
 
-export function StoriesEntry({ stories, home = false }: { stories: Stories; home?: boolean }) {
+export function StoriesEntry({ stories, home = false, more = home }: { stories: Stories; home?: boolean; more?: boolean }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<StoryStack | null>(null)
   const [, setTick] = useState(0)
@@ -28,8 +28,6 @@ export function StoriesEntry({ stories, home = false }: { stories: Stories; home
   const stacks = entryStacks(stories.stacks, running)
   if (!stacks.length) return null
   const title = sessionTitle(stories, lang, m)
-  const overview = stories.stacks.find((s) => s.kind === 'day')?.cards.find((c) => c.type === 'overview')
-  const lastDay = stories.sittingDays.at(-1)
   const key = (s: StoryStack) => `${stories.sessionId}/${s.id}`
 
   const onTile = (e: MouseEvent<HTMLAnchorElement>, s: StoryStack) => {
@@ -41,15 +39,9 @@ export function StoriesEntry({ stories, home = false }: { stories: Stories; home
 
   return (
     <section className={`st-entry${home ? ' home' : ''}`} aria-labelledby={`st-entry-h-${stories.sessionId}`}>
-      {running && overview?.type === 'overview' && lastDay && (
-        <p className="st-live">
-          <span className="st-live-dot" aria-hidden="true" />
-          <span>
-            <strong>{m.stories.running(title)}</strong>{' '}
-            {m.stories.runningMore(overview.week, overview.weeks, formatDay(stories.end, m), overview.sittingDay, formatDay(lastDay, m))}
-          </span>
-        </p>
-      )}
+      {/* Startseite: Zeile direkt unter dem Hinweis «Session läuft» (lib/live.ts), der Woche und Stand nennt;
+          ausserhalb der Session steht der Einstieg als Rückblick an derselben Stelle */}
+      {home && <p className="st-entry-line">{m.stories.inCards}</p>}
       <div className="st-entry-head">
         <p className="st-entry-kick">{title}</p>
         <h2 id={`st-entry-h-${stories.sessionId}`} className="st-entry-h">
@@ -88,7 +80,7 @@ export function StoriesEntry({ stories, home = false }: { stories: Stories; home
           )
         })}
       </ul>
-      {home && (
+      {more && (
         <p className="st-entry-more">
           <Link href={sessionPagePath(lang, stories.sessionId)}>
             {m.stories.toOverview}

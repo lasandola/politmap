@@ -209,11 +209,18 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           nur solange die neuste Session vorläufig ist. Erscheint zusammen mit dem Inhalt darunter, damit
           nichts nachträglich verschoben wird. Kein Häppchen im Band und keines direkt davor oder danach. */}
       {!state && !bodyLoading && <LiveBand nrReport={nrReport} srReport={srReport} href={reportHref} />}
+      {/* Session-Stories direkt unter dem Hinweis (während der Session) bzw. unter dem Hero (Rückblick der
+          letzten Session), vor dem ersten Abschnitt mit Häppchen («Fraktion» steht unter dessen Kopf) */}
+      {!state && !bodyLoading && storiesData && (
+        <div className="wrap home-stories">
+          {/* Während der Session führt schon der Hinweis darüber zur Session-Übersicht: kein zweiter Link */}
+          <StoriesEntry stories={storiesData} home more={liveSessions(nrReport, srReport).length === 0} />
+        </div>
+      )}
       {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !bodyLoading && (
         <div className="wrap home-body">
-          {storiesData && <StoriesEntry stories={storiesData} home />}
           <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} />
 
           <section className="module home-go-block" aria-labelledby="home-go-h">

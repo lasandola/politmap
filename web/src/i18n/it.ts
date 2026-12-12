@@ -1194,9 +1194,7 @@ const it: Messages = {
   },
   stories: {
     title: 'Giorno per giorno a Palazzo federale',
-    running: (session) => `La ${session.charAt(0).toLowerCase()}${session.slice(1)} è in corso.`,
-    runningMore: (week, weeks, end, day, last) =>
-      `Settimana ${week} di ${weeks}, fino al ${end}. Dati fino al ${day}° giorno di seduta (${last}), le cifre possono ancora cambiare.`,
+    inCards: 'La sessione in schede',
     tiles: 'Pile della sessione',
     tileSofar: (done) => (done ? 'Sessione' : 'Finora'),
     tileName: (day, n, seen) => `${day}: ${n} schede${seen ? ', viste' : ''}`,

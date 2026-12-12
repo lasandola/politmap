@@ -1275,9 +1275,8 @@ const de = {
   // Bedingung (lib/stories.ts), Zahlen nur als Parameter. Wortlaut über cms.
   stories: {
     title: 'Tag für Tag im Bundeshaus',
-    running: (session: string): string => `Die ${session} läuft.`,
-    runningMore: (week: number, weeks: number, end: string, day: number, last: string): string =>
-      `Woche ${week} von ${weeks}, bis ${end}. Ausgewertet bis Sitzungstag ${day} (${last}), die Zahlen ändern sich noch.`,
+    // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)
+    inCards: 'Die Session in Karten',
     tiles: 'Stapel der Session',
     tileSofar: (done: boolean): string => (done ? 'Session' : 'Bisher'),
     tileName: (day: string, n: number, seen: boolean): string => `${day}: ${n} Karten${seen ? ', gesehen' : ''}`,
@@ -1324,7 +1323,7 @@ const de = {
       `${council}: ${votes} gezählte ${votes === 1 ? 'Abstimmung' : 'Abstimmungen'} zu ${businesses} ${businesses === 1 ? 'Geschäft' : 'Geschäften'}`,
     diff: (d: string, one: boolean): string => (one ? 'Eine Stimme Unterschied' : `${d.charAt(0).toUpperCase()}${d.slice(1)} Stimmen Unterschied`),
     diffNone: 'Gleich viele Ja wie Nein',
-    only: (group: string, side: 'against' | 'for', mostly: boolean): string => `Nur die ${group}${mostly ? ' mehrheitlich' : ''} ${side === 'against' ? 'dagegen' : 'dafür'}`,
+    only: (group: string, side: 'against' | 'for', mostly: boolean): string => `Nur die Fraktion ${group}${mostly ? ' mehrheitlich' : ''} ${side === 'against' ? 'dagegen' : 'dafür'}`,
     groups: (groups: string, side: 'against' | 'for', mostly: boolean): string => `${groups}${mostly ? ' mehrheitlich' : ''} ${side === 'against' ? 'dagegen' : 'dafür'}`,
     all: { accepted: 'Alle Fraktionen dafür', rejected: 'Alle Fraktionen dagegen' },
     outcomeTitle: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },

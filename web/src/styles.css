@@ -3173,9 +3173,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 /* Einstieg auf Startseite und Session-Seite (Tafel StoriesEinstieg) */
 .st-entry { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 8px; min-width: 0; }
 .st-entry-wait { min-height: 1px; }
-.st-live { display: flex; align-items: flex-start; gap: 10px; margin: 0; font: 400 15px/1.5 var(--sans); color: var(--sec); }
-.st-live strong { color: var(--ink); font-weight: 600; }
-.st-live-dot { flex: none; width: 12px; height: 12px; margin: 6px 2px 0 4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg); }
+.st-entry-line { margin: 0; font: 600 16px/1.4 var(--sans); color: var(--ink); }
 .st-entry-head {
   position: relative; overflow: hidden; min-height: 200px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--st-edge);
   background: var(--st-ov); color: var(--st-ov-ink);
@@ -3202,7 +3200,9 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tile-label { font: 500 11.5px/1.2 var(--sans); }
 .st-entry-more { margin: 0; font: 600 14px var(--sans); }
 .st-entry-more a { display: inline-flex; align-items: center; min-height: 44px; }
-.home-body > .st-entry:first-child { margin-top: 8px; }
+/* Startseite: eigener Block direkt unter dem Hinweis «Session läuft» bzw. dem Hero */
+.home-stories { width: 100%; min-width: 0; }
+.home-stories > .st-entry { margin: 28px 0 0; }
 @media (min-width: 700px) {
   .st-entry-head { min-height: 220px; padding: 24px 28px; }
   .st-entry-h { font-size: 38px; }

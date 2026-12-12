@@ -1188,9 +1188,7 @@ const fr: Messages = {
   },
   stories: {
     title: 'Jour après jour au Palais fédéral',
-    running: (session) => `La ${session.charAt(0).toLowerCase()}${session.slice(1)} est en cours.`,
-    runningMore: (week, weeks, end, day, last) =>
-      `Semaine ${week} sur ${weeks}, jusqu’au ${end}. Données jusqu’au ${day === 1 ? '1er' : `${day}e`} jour de séance (${last}), les chiffres peuvent encore changer.`,
+    inCards: 'La session en cartes',
     tiles: 'Piles de la session',
     tileSofar: (done) => (done ? 'Session' : 'Jusqu’ici'),
     tileName: (day, n, seen) => `${day}\u202f: ${n} cartes${seen ? ', vues' : ''}`,
