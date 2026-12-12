@@ -17,6 +17,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 - Schriften: Inter (`--sans`) für Text und Bedienung; Source Serif 4 (`--serif`, 500) nur für Seiten-
   und Abschnittstitel, Kennzahlen, Ergebnisse und die Wortmarke (A13). Nur lokale Schriften, nur Latein.
+- Seitentitel (h1) der Bilanz-, Fraktions- und Begleitseiten gleich gross: 48 px, am Handy 32 px
+  (`.bk-h1`, `.group-head h1`, `.doc-hero h1`). Ausnahmen: Startseite (Hero), Abstimmung und Liste.
 - Farbrichtung «Sandstein»: warme Töne, der Hero hebt sich über eine eigene Fläche (`--hero-bg`) und
   grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`). Lila als Fläche nur für Häppchen (und den bestehenden Einstieg «Wie eine Mehrheit entsteht»), sonst nur als Linie oder Grafikelement, etwa die Route der Reise (A56).
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
@@ -79,6 +81,9 @@ Entscheid 12.12.2026 (Karte «Wegweiser, Seiten mit Namen», Tafeln StandStartWe
 StandStartWegweiserMobil): Die Startseite ist Wegweiser, die Bilanz ist Auswertung. Seiten heissen mit
 Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «Bilanz».
 
+- Hero gleich hoch für beide Räte: Satz, Antwort und Vermerk aller Folien liegen im selben Feld übereinander
+  (`.home-lead-stack`, `.phemi-stack`, `.phemi-note`), nur die aktuelle sichtbar; die Grafik hat die Höhe des
+  höchsten Halbrunds. Beim Wechsel Nationalrat/Ständerat springt nichts, auf keiner Breite.
 - Hero (Sandstein-Fläche, `h1` «Wer mit wem?»): je Rat eine Folie im Halbrund mit dem häufigsten Muster
   der neusten Session (`headline.first` aus dem Kopf der Session), Nationalrat vor Ständerat, ein Punkt
   je Rat. Der Satz folgt dem Rat im Halbrund: Anteil des Musters aus dem Export (unter der Mindestzahl

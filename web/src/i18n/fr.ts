@@ -1189,8 +1189,10 @@ const fr: Messages = {
   },
   stories: {
     title: 'Jour après jour au Palais fédéral',
-    inCards: 'La session en cartes',
+    inCards: 'La session en 60 secondes',
+    playNow: 'Regarder maintenant',
     tiles: 'Piles de la session',
+    tilesAll: 'Afficher tous les jours',
     tileSofar: (done) => (done ? 'Session' : 'Jusqu’ici'),
     tileName: (day, n, seen) => `${day}\u202f: ${n} cartes${seen ? ', vues' : ''}`,
     tileSofarName: (done, n, seen) => `${done ? 'Toute la session' : 'Jusqu’ici dans cette session'}\u202f: ${n} cartes${seen ? ', vues' : ''}`,

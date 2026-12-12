@@ -1063,6 +1063,10 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .home-kpis .state { margin: 0; font: 400 15px var(--sans); color: var(--sec); }
 /* Platzhalter beim Laden, ungefähr so hoch wie Satz und Halbrund (CLS) */
 .home-lead-wait { min-height: 150px; }
+/* Sätze und Vermerke beider Räte übereinander, nur der aktuelle sichtbar: der Hero bleibt beim Ratswechsel gleich hoch */
+.home-lead-stack { display: grid; }
+.home-lead-stack > .home-lead { grid-area: 1 / 1; }
+.home-lead-ghost, .phemi-ghost { visibility: hidden; }
 .phemi-wait { min-height: 480px; }
 
 /* Halbrund mit den Mustern der Legislatur. Die Wechsel animiert PatternHemicycle (Web Animations):
@@ -1075,6 +1079,9 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 /* Oben bündig: Kicker und Prozentzahl im gleichen optischen Abstand zur Linie (7.12.2026) */
 .phemi-answer { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; border-top: 1px solid var(--hero-line); padding-top: 18px; min-height: 92px; }
 .phemi-who { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.phemi-stack { display: grid; min-width: 0; }
+.phemi-stack > * { grid-area: 1 / 1; }
+.phemi-stack:not(.phemi-who-stack) { flex: none; justify-items: end; }
 .phemi-kicker { margin: 0; font: 600 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sec); }
 .phemi-label { display: flex; align-items: center; gap: 14px; font: 600 19px/1.3 var(--sans); }
 .phemi-label .pglyph { gap: 3px; }
@@ -1107,7 +1114,8 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 .phemi-play::before { content: ''; position: absolute; inset: 4px; border-radius: 999px; border: 1px solid var(--intro-seg); transition: border-color 150ms ease; }
 .phemi-play:hover::before { border-color: var(--ink); }
 .phemi-play:focus-visible { outline-offset: -2px; }
-.phemi-note { font: 400 12.5px var(--sans); color: var(--sec); margin-left: auto; }
+.phemi-note { display: grid; font: 400 12.5px var(--sans); color: var(--sec); margin-left: auto; }
+.phemi-note > span { grid-area: 1 / 1; }
 /* Bewegung reduziert: keine Welle (im Skript), kein Einblenden, kein Wachsen der Punkte. Der Fortschritt
    bleibt, er läuft nur, wenn jemand selbst auf Abspielen drückt. */
 @media (prefers-reduced-motion: reduce) {
@@ -1553,7 +1561,8 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
    --hero-bg, Balken, Segmente und Kästchenrand --intro-seg (3:1 zur Fläche), Linien --hero-line. */
 .bk-head { gap: 0; }
 .bk-head .guide-wrap { margin-top: 26px; }
-.bk-h1 { margin: 12px 0 0; font: 500 30px/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+/* Seitentitel der Bilanzseiten so gross wie die übrigen Seitentitel (Fraktion, Begleitseiten), 12.12.2026 */
+.bk-h1 { margin: 8px 0 0; font: 500 48px/1.1 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
 .bk-core { margin: 6px 0 0; font: 400 17px/1.45 var(--sans); color: var(--hero-text); }
 .bk-head > .bk-lead { margin-top: 22px; }
 .bk { margin-top: 22px; min-width: 0; }
@@ -1662,7 +1671,7 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
   .bk-swipe { transition: none; transform: none !important; }
 }
 @media (max-width: 759px) {
-  .bk-h1 { margin-top: 6px; font-size: 21px; }
+  .bk-h1 { margin-top: 6px; font-size: 32px; line-height: 1.15; }
   .bk-core { margin-top: 4px; font-size: 15px; }
   .bk { margin-top: 12px; }
   .bk-deck { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; padding: 14px 20px 12px; }
@@ -3167,8 +3176,8 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 /* Einstieg auf Startseite und Session-Seite (Tafel StoriesEinstieg) */
 .st-entry, .st-entry-wait { --st-entry-head: 200px; }
 .st-entry { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 8px; min-width: 0; }
-/* Platz des Einstiegs, solange die Stories laden (Session-Seite): Kopf + Abstand + Kacheln mit Rand, gleiche Ränder */
-.st-entry-wait { min-height: calc(var(--st-entry-head) + 14px + 132px); margin: 28px 0 8px; }
+/* Platz des Einstiegs, solange die Stories laden (Session-Seite): Kopf + Abstand + eine Reihe Kacheln mit Rand */
+.st-entry-wait { min-height: calc(var(--st-entry-head) + 14px + 122px); margin: 28px 0 8px; }
 .st-entry-line { margin: 0; font: 600 16px/1.4 var(--sans); color: var(--ink); }
 .st-entry-head {
   position: relative; overflow: hidden; min-height: var(--st-entry-head); padding: 18px 20px; border-radius: 18px; border: 1px solid var(--st-edge);
@@ -3177,11 +3186,20 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-entry-kick { position: relative; z-index: 1; margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--st-ov-acc); }
 .st-entry-h { position: relative; z-index: 1; margin: 0; max-width: 9.5em; font: 500 30px/1.12 var(--serif); color: var(--st-ov-ink); text-wrap: balance; }
 .st-entry-bh { position: absolute; right: 12px; bottom: 0; width: min(190px, 50%); height: auto; color: var(--st-ov-acc); --bh-sw: 0.75px; }
-.st-tiles { list-style: none; margin: 0 -10px; padding: 10px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: thin; }
-.st-tiles li { flex: none; }
+/* Kacheln umbrechen statt seitwärts scrollen: nichts wird angeschnitten (Sar, 12.12.2026). Innenrand 5 px
+   = Ring der Kachel (3 + 2 px), so schliessen Ring und Kopf links und rechts bündig ab. */
+.st-tiles { list-style: none; margin: 0; padding: 5px; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 14px; }
+.st-tiles li { min-width: 0; }
+.st-tiles-all { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid var(--cell-line); border-radius: 999px; background: transparent; color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
+@media (max-width: 699px) { .st-tiles:not(.all) .st-tile-extra { display: none; } }
+@media (min-width: 700px) {
+  .st-tiles-all { display: none; }
+  /* Desktop: eine ganze Session (bis 15 Sitzungstage + «bisher») passt in eine Reihe */
+  .st-tiles { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+}
 .st-tile {
-  /* Höhe 112 px + Rand der Liste 2 × 10 px = 132 px (Platzhalter .st-entry-wait) */
-  display: flex; flex-direction: column; justify-content: space-between; width: 78px; height: 112px; padding: 10px 10px 9px; border-radius: 12px;
+  /* Höhe 112 px + Rand der Liste 2 × 5 px = 122 px (Platzhalter .st-entry-wait) */
+  display: flex; flex-direction: column; justify-content: space-between; width: 100%; max-width: 96px; height: 112px; padding: 10px 10px 9px; border-radius: 12px;
   text-decoration: none; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
 }
 .st-tile.seen { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--muted-line); }
@@ -3190,11 +3208,28 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tile.tone-sofar { background: var(--st-bi); color: var(--st-bi-sec); }
 .st-tile.tone-topic { background: var(--st-tp); color: var(--st-tp-sec); }
 .st-tile.tone-result { background: var(--st-rs); color: var(--st-rs-sec); }
-.st-tile-segs { display: block; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 9px); opacity: 0.7; }
 .st-tile-day { font: 500 30px/1 var(--serif); color: var(--st-ov-acc); }
 .st-tile.tone-sofar .st-tile-day, .st-tile.tone-sofar .st-tile-clock { color: var(--st-bi-acc); }
 .st-tile-clock { display: flex; }
 .st-tile-label { font: 500 11.5px/1.2 var(--sans); }
+/* Anklickbar machen (Sar, 12.12.2026): Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
+.st-tile { position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.st-tile:hover { transform: translateY(-3px); }
+.st-tile-play {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--st-ov-acc); color: var(--st-ov);
+}
+.st-tile.tone-sofar .st-tile-play { background: var(--st-bi-acc); color: var(--st-bi); }
+.st-play-ico { fill: currentColor; }
+.st-tile-play .st-play-ico { width: 11px; height: 11px; margin-left: 1px; }
+.st-entry-play {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px 0 14px;
+  border-radius: 999px; background: var(--st-ov-acc); color: var(--st-ov); font: 600 15px var(--sans); text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.st-entry-play:hover { transform: translateY(-2px); }
+.st-entry-play:focus-visible { outline: 3px solid var(--st-ov-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .st-tile, .st-entry-play { transition: none; } .st-tile:hover, .st-entry-play:hover { transform: none; } }
 .st-entry-more { margin: 0; font: 600 14px var(--sans); }
 .st-entry-more a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Startseite: eigener Block direkt unter dem Hinweis «Session läuft» bzw. dem Hero */

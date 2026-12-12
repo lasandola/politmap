@@ -9,18 +9,21 @@ import { cardTone, entryStacks, isRunning } from '../../lib/stories'
 import { LazyBundeshaus, LazyViewer } from './lazy'
 
 // Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): auf der Startseite die Zeile «Die Session
-// in Karten» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
+// in 60 Sekunden» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
 // und die Kacheln (neuster Tag, «bisher», ältere Tage; nach der Session zuerst «bisher»). Jede Kachel ist
 // ein echter Link auf die Seite mit allen Karten des Stapels; mit JavaScript öffnet sie den Betrachter.
 // Gesehen merkt sich nur die offene Seite (kein Browser-Speicher, wie die zuletzt angesehene Session,
 // Supervision AX1): ungesehen mit lila Rahmen.
 
 const seen = new Set<string>()
+// Schmale Bildschirme: zwei Reihen à vier Kacheln, der Rest hinter «Alle Tage zeigen» (ab 700 px alle)
+const TILES_FOLDED = 8
 
 export function StoriesEntry({ stories, home = false, more = home }: { stories: Stories; home?: boolean; more?: boolean }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<StoryStack | null>(null)
   const [, setTick] = useState(0)
+  const [all, setAll] = useState(false)
   const [today] = useState(() => zurichDay(new Date()))
   const running = isRunning(stories, today)
   const done = !running
@@ -46,19 +49,25 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         <h2 id={`st-entry-h-${stories.sessionId}`} className="st-entry-h">
           {m.stories.title}
         </h2>
+        <a className="st-entry-play" href={storiesPath(lang, stories.sessionId, stacks[0].id)} onClick={(e) => onTile(e, stacks[0])}>
+          <PlayIcon />
+          {m.stories.playNow}
+        </a>
         <LazyBundeshaus className="st-entry-bh" />
       </div>
-      <ul className="st-tiles" aria-label={m.stories.tiles}>
-        {stacks.map((s) => {
+      <ul id={`st-tiles-${stories.sessionId}`} className={`st-tiles${all ? ' all' : ''}`} aria-label={m.stories.tiles}>
+        {stacks.map((s, i) => {
           const tone = cardTone(s.cards[0])
           const was = seen.has(key(s))
           const [, mm, dd] = s.date.split('-')
           const month = new Intl.DateTimeFormat(m.locale, { month: 'short' }).format(new Date(`${s.date}T12:00:00`))
           const name = s.kind === 'sofar' ? m.stories.tileSofarName(done, s.cards.length, was) : m.stories.tileName(formatDayLong(s.date, m), s.cards.length, was)
           return (
-            <li key={s.id}>
+            <li key={s.id} className={i >= TILES_FOLDED ? 'st-tile-extra' : undefined}>
               <a className={`st-tile tone-${tone}${was ? ' seen' : ''}`} href={storiesPath(lang, stories.sessionId, s.id)} onClick={(e) => onTile(e, s)} aria-label={name}>
-                <span className="st-tile-segs" aria-hidden="true" />
+                <span className="st-tile-play" aria-hidden="true">
+                  <PlayIcon />
+                </span>
                 {s.kind === 'sofar' ? (
                   <span className="st-tile-clock" aria-hidden="true">
                     <svg viewBox="0 0 16 16" width="22" height="22" focusable="false">
@@ -79,6 +88,11 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
           )
         })}
       </ul>
+      {stacks.length > TILES_FOLDED && !all && (
+        <button type="button" className="st-tiles-all" aria-expanded={false} aria-controls={`st-tiles-${stories.sessionId}`} onClick={() => setAll(true)}>
+          {m.stories.tilesAll}
+        </button>
+      )}
       {more && (
         <p className="st-entry-more">
           <Link href={sessionPagePath(lang, stories.sessionId)}>
@@ -99,5 +113,14 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         />
       )}
     </section>
+  )
+}
+
+// Abspielzeichen: zeigt, dass Kopf und Kacheln die Stories öffnen (Sar, 12.12.2026)
+function PlayIcon() {
+  return (
+    <svg className="st-play-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M5 3.2v9.6L12.6 8z" />
+    </svg>
   )
 }
