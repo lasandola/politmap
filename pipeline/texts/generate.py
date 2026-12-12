@@ -9,8 +9,8 @@
    Anzahl Sätze und Fakten übernimmt der Code aus der deutschen Fassung. Regelbefunde fail
    in fr oder it lösen einmal eine neue Übersetzung der betroffenen Sätze aus.
 4. KI-Prüfung mit einem Modell einer anderen Familie (ai_check), mit Nachfrage für Sätze
-   ohne Urteil und einer zweiten Meinung zu jedem Befund. Bestätigte Befunde korrigiert
-   review_record einmal, danach Regeln und KI-Prüfung noch einmal.
+   ohne Urteil (mit ai_check.confirm auch einer zweiten Meinung zu jedem Befund). Die
+   Befunde korrigiert review_record einmal, danach Regeln und KI-Prüfung noch einmal.
 """
 
 import copy
@@ -1270,7 +1270,7 @@ def confirm_evidence(
     german = (record["texts"].get(base) or {}).get(kind) or []
     if lang != base and n <= len(german):
         corpus.append(german[n - 1]["text"])
-    if finding.get("check") != "ai_unsupported":
+    if finding.get("check") not in ("ai_unsupported", "ai_new_fact"):
         for la in langs:
             corpus += [t[:limit] for t in src.fields.get(la, {}).values() if t]
         corpus.append(gloss.prompt_block(src.glossary, settings.languages) or "")
@@ -1384,21 +1384,21 @@ def ai_check(
 ) -> dict:
     """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende.
 
-    Ein Auftrag pro Sprache: die deutsche Fassung gegen Quelle und Zitate, fr und it je
-    gegen den deutschen Satz (check_messages). Jeder Satz bekommt ein Urteil. Fehlen in der
-    Antwort Urteile oder nennt ein Befund in words Wörter, die nicht im Satz stehen (dieses
-    Urteil wird verworfen), folgen höchstens ai_check.follow_up_rounds Nachfragen nur mit
-    diesen Sätzen; die Urteile werden zusammengeführt. In der letzten Runde bleibt ein Befund
-    mit falschem Zitat stehen, gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die
-    Nachfrage keines mehr liefert. Fehlen danach noch Urteile, gilt das Geschäft als nicht
-    geprüft (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde;
-    ein Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben
-    (P8). Mit ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells,
-    höchstens ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen
-    Stelle aus Quelle oder Belegen, die der Code nachprüft (_confirm_validator); verworfene
-    Befunde stehen unter checks.ai.dismissed und sperren nicht. Befunde mit Zitat, das nicht
-    im Satz steht, und ai_other ohne Befund gehen nicht in die zweite Meinung, sie sperren
-    direkt."""
+    Ein Auftrag pro Sprache mit einer engen Frage (Widerspruch oder neue Tatsache?): die deutschen
+    Sätze gegen die Zitate ihrer Fakten und die amtlichen Angaben, fr und it je gegen den deutschen
+    Satz (check_messages). Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile oder nennt
+    ein Befund in words Wörter, die nicht im Satz stehen (dieses Urteil wird verworfen), folgen
+    höchstens ai_check.follow_up_rounds Nachfragen nur mit diesen Sätzen; die Urteile werden
+    zusammengeführt. In der letzten Runde bleibt ein Befund mit falschem Zitat stehen,
+    gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert. Fehlen
+    danach noch Urteile, gilt das Geschäft als nicht geprüft (ModelError, der Verbrauch aller
+    Aufrufe zählt). Gespeichert werden die Urteile contradiction und new_fact als Befunde
+    (ai_contradiction, ai_new_fact); ein Urteil ok ist kein Befund, auch mit Wörtern oder Grund. Mit
+    ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
+    ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen Stelle aus Quelle oder
+    Belegen, die der Code nachprüft (_confirm_validator); verworfene Befunde stehen unter
+    checks.ai.dismissed und sperren nicht. Befunde mit Zitat, das nicht im Satz steht, und ai_other
+    ohne Befund gehen nicht in die zweite Meinung, sie sperren direkt."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")

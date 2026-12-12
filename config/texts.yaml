@@ -35,7 +35,7 @@
 #        Texte und ändern prompt_version nicht.
 # 0.12.0 KI-Prüfung mit Kimi K2.6 und einer engen Frage pro Satz (Messung 12.12.2026: findet
 #        98 % der eingebauten Fehler, meldet 5 % der übrigen Sätze; Mistral wie bisher 56 % und
-#        28 %). de mit den Zitaten des Satzes statt der ganzen Quelle. Keine zweite Meinung mehr,
+#        28 % der beurteilten). de mit den Zitaten des Satzes statt der ganzen Quelle. Keine zweite Meinung mehr,
 #        jeder Befund geht an die Korrektur. Die Aufträge der Messung werden check.md und
 #        check_translation.md (Ordner messung/ entfällt). Prompts 8.
 version: "0.12.0"
@@ -475,7 +475,8 @@ models:
     price_chf_per_mtok: {input: 0.80, output: 3.60}
   kimi-k2.6:
     label: "Kimi K2.6 (Moonshot AI)"
-    # Prüfer messen (Messsatz). Ohne Denkspur («instant»), Temperatur laut Modellkarte 0.6.
+    # Prüfer seit 0.12.0 (defaults.checker). Ohne Denkspur («instant»), Temperatur laut
+    # Modellkarte 0.6 für diese Betriebsart; die Urteile sind darum nicht ganz wiederholbar.
     endpoint: infomaniak
     model: moonshotai/Kimi-K2.6
     family: kimi

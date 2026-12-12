@@ -161,7 +161,7 @@ Misst die KI-Prüfung an Texten mit eingebauten Fehlern (`pipeline/texts/evaluat
 ```sh
 uv run python -m pipeline.texts messung --set pruefsatz --content <Ordner> --dry-run
 uv run --env-file .env python -m pipeline.texts messung --set pruefsatz --content <Ordner> \
-  --configs produktion:mistral-small-4,eng:mistral-small-4,eng:kimi-k2.6,eng:qwen-397b --max-chf 3
+  --configs produktion:kimi-k2.6,eng:kimi-k2.6 --max-chf 3
 ```
 
 Im Workflow «Prüfer messen» (`.github/workflows/pruefer-messen.yml`, nur von Hand auf main): Eingaben `content_ref`, `set`, `configs`, `max_chf`, `per_language`, `dry_run`. Bericht in der Zusammenfassung, `meldungen.json` im Log, kein Artefakt: Die veränderten Sätze sind erfundene Aussagen zu echten Geschäften und erscheinen nie öffentlich (auch `--dry-run` zeigt nur Satz-ID und Art).

@@ -183,6 +183,43 @@ def test_score_counts_hits_precise_and_clean(record):
     assert t.by_type == {"actor": [1, 1], "number": [1, 0]}
 
 
+def test_details_withhold_anything_from_changed_sentences(record):
+    _, rec = record
+    where = ev.sentence_ids(rec, SETTINGS)
+    clean = next(s for s in where if s.startswith("de.") and s != "de.summary.1")
+    lang, kind, n = where[clean]
+    own = rec["texts"][lang][kind][n - 1]["text"].split()[0]
+    before = rec["texts"]["de"]["summary"][0]["text"]
+    muts = [
+        {
+            "sid": "de.summary.1",
+            "type": "number",
+            "before": before + " 2024",
+            "after": "x",
+            "words": ["4", "Zwölfjahresfrist"],
+        }
+    ]
+    flags = {
+        "de.summary.1": [{"issue": "contradiction", "words": "x", "reason": "geheim"}],
+        clean: [
+            {"issue": "new_fact", "words": own, "reason": "Steht nicht im Zitat."},
+            {"issue": "new_fact", "words": own, "reason": "Die Zwölfjahresfrist fehlt."},
+            {"issue": "new_fact", "words": own, "reason": "4 Jahre wie in de.summary.1."},
+            {"issue": "new_fact", "words": "Zwölfjahresfrist", "reason": "fehlt"},
+        ],
+    }
+    out = ev.details(rec, muts, flags, None, [], SETTINGS)
+    injected = next(x for x in out if x["sid"] == "de.summary.1")
+    assert set(injected) == {"business", "sid", "injected", "result", "precise"}
+    got = next(x for x in out if x["sid"] == clean)["flags"]
+    assert got[0]["reason"] == "Steht nicht im Zitat."
+    assert got[1] == {"issue": "new_fact", "words": own, "withheld": True}
+    assert got[2] == {"issue": "new_fact", "words": own, "withheld": True}
+    assert got[3] == {"issue": "new_fact", "withheld": True}
+    text = json.dumps(out, ensure_ascii=False)
+    assert "Zwölfjahresfrist" not in text and "geheim" not in text
+
+
 def test_run_end_to_end(record, tmp_path, monkeypatch):
     src, rec = record
     content = tmp_path / "content"

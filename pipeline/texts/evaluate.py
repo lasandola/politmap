@@ -14,8 +14,9 @@ Meldungen (meldungen.json). meldungen.json enthält zu eingebauten Fehlern nur S
 Ergebnis, nie den veränderten Satz oder Wörter daraus: Die Datei steht im öffentlichen Log.
 
 Prüfaufträge:
-- produktion: die KI-Prüfung wie im Lauf (generate.ai_check), mit zweiter Meinung. Gezählt
-  werden die Rohbefunde (vor der zweiten Meinung) und die verbleibenden.
+- produktion: die KI-Prüfung wie im Lauf (generate.ai_check), mit Nachfrage und, mit
+  ai_check.confirm, zweiter Meinung. Gezählt werden die Rohbefunde (vor einer zweiten
+  Meinung) und die verbleibenden.
 - eng: nur die enge Frage pro Satz (Widerspruch oder neue Tatsache?), ohne zweite Meinung,
   Nachfrage und Korrektur. Seit texts.yaml 0.12.0 ist das die Frage der KI-Prüfung im Lauf
   (config/prompts/check.md, check_translation.md); produktion rechnet zusätzlich wie der Lauf.
@@ -587,31 +588,45 @@ def details(
             if raw is not None:
                 item["raw"] = bool(raw.get(sid))
         out.append(item)
-    # Wörter aus den veränderten Sätzen, die im Original nicht stehen: Eine Meldung, die sie
-    # nennt (z. B. ein Befund mit Zitat aus einem anderen Satz), kommt ohne Wörter und Begründung
-    # in die Datei (Messlauf 12.12.2026: 9 solche Stellen im Log).
-    original = " ".join(m["before"] for m in mutations).casefold()
+    # Zu unveränderten Sätzen nur, was nichts aus den veränderten Sätzen wiedergeben kann
+    # (Messlauf 12.12.2026: 9 Begründungen zitierten veränderte Sätze im Log): Wörter nur,
+    # wenn sie im eigenen Satz stehen; die Begründung nur, wenn sie weder die ID eines
+    # veränderten Satzes noch ein Wort nennt, das nur im veränderten Satz steht (als ganzes
+    # Wort verglichen). Sonst bleibt nur die Art des Befunds.
+    original = set(_norm_words(" ".join(m["before"] for m in mutations)).split())
     secret = {
         w
         for m in mutations
-        for w in m["words"]
+        for w in _norm_words(" ".join(m["words"])).split()
         if (len(w) >= 4 or any(c.isdigit() for c in w)) and w not in original
     }
+    sids = {sid.casefold() for sid in injected}
+    where = sentence_ids(record, settings)
 
-    def safe(fl: list[dict]) -> list[dict]:
+    def own_text(sid: str) -> str:
+        lang, kind, n = where[sid]
+        return record["texts"][lang][kind][n - 1]["text"]
+
+    def safe(sid: str, fl: list[dict]) -> list[dict]:
         out = []
         for f in fl:
-            said = set(_norm_words(f"{f.get('words', '')} {f.get('reason', '')}").split())
-            out.append({"issue": f.get("issue"), "withheld": True} if said & secret else f)
+            words, reason = f.get("words", ""), f.get("reason", "")
+            said = set(_norm_words(reason).split())
+            if not quoted_in_sentence(words, own_text(sid)):
+                out.append({"issue": f.get("issue"), "withheld": True})
+            elif said & secret or any(x in reason.casefold() for x in sids):
+                out.append({"issue": f.get("issue"), "words": words, "withheld": True})
+            else:
+                out.append(f)
         return out
 
     seen = raw if raw is not None else flags
     for sid in sorted(seen):
         if sid in skip or sid in injected:
             continue
-        item = {"business": business, "sid": sid, "flags": safe(flags.get(sid, []))}
+        item = {"business": business, "sid": sid, "flags": safe(sid, flags.get(sid, []))}
         if raw is not None:
-            item["raw"] = safe(raw[sid])
+            item["raw"] = safe(sid, raw[sid])
         out.append(item)
     return out
 
@@ -638,7 +653,7 @@ def report(results: list[Result], label: str, mutations_total: int) -> str:
     for r in results:
         if r.raw is not None:
             lines.append(_tally_rows(f"{r.config.name} (roh)", r.raw))
-            lines.append(_tally_rows(f"{r.config.name} (nach 2. Meinung)", r.tally))
+            lines.append(_tally_rows(f"{r.config.name} (verbleibend)", r.tally))
         else:
             lines.append(_tally_rows(r.config.name, r.tally))
     lines += ["", "| Einstellung | Geschäfte | Aufrufe | Tokens ein/aus | CHF | Hinweis |"]

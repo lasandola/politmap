@@ -28,7 +28,7 @@ on:
       configs:
         description: "Einstellungen <produktion|eng>:<Modell> mit Komma"
         required: true
-        default: "produktion:mistral-small-4,eng:mistral-small-4,eng:kimi-k2.6,eng:qwen-397b"
+        default: "produktion:kimi-k2.6"
       max_chf:
         description: "Kostendeckel in CHF über alle Einstellungen"
         required: true

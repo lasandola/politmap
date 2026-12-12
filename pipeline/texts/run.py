@@ -186,7 +186,7 @@ def _check_one(
     writer: Model | None = None,
     writer_client=None,
 ) -> str:
-    """KI-Prüfung eines Geschäfts, mit zweiter Meinung und, falls writer angegeben, einer
+    """KI-Prüfung eines Geschäfts und, falls writer angegeben, einer
     Korrektur der Befunde (review_record). Ergebnis: checked oder failed. Auch
     gescheiterte Versuche zählen zum Kostendeckel, der Korrekturauftrag beim Schreiber."""
     written = dict((record.get("generated") or {}).get("usage") or {})
