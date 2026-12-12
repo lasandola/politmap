@@ -229,7 +229,7 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | --- | --- |
 | `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Kampfbegriffe, Prüfsatz |
 | `config/glossary.yaml` | Begriffsliste: eigene Einträge mit amtlichen Übersetzungen (die übrigen kommen aus den Rohdaten) |
-| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, confirm) |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, check_translation, confirm) |
 | `config/topics.yaml` | Themenfelder |
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |

@@ -13,7 +13,7 @@ import yaml
 from ..paths import CONFIG
 
 PROMPTS = CONFIG / "prompts"
-PROMPT_FILES = ("facts", "write", "check", "correct", "translate", "confirm")
+PROMPT_FILES = ("facts", "write", "check", "check_translation", "correct", "translate", "confirm")
 TEXT_KINDS = ("teaser", "summary", "summaryEasy")
 
 

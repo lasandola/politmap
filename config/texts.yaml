@@ -27,7 +27,10 @@
 #        amtlichen Texten in fr und it, zweite Meinung zu jedem Befund (ai_check.confirm) und
 #        einer Korrektur bestätigter Befunde (correction.ai_rounds). Prüfsatz für Messläufe
 #        (evaluation_sets). Prompts 6.
-version: "0.10.0"
+# 0.11.0 KI-Prüfung pro Sprache (fr und it gegen den deutschen Satz), zweite Meinung verwirft
+#        nur mit wörtlicher Stelle aus der Grundlage, Korrektur mit Auftrag pro Regel und
+#        Pflicht zur Änderung, alle Leerzeichenarten als Tausendertrenner. Prompts 7.
+version: "0.11.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -36,7 +39,9 @@ version: "0.10.0"
 # 6: Übersetzung (translate), zweite Meinung (confirm), Begriffsliste, einfache Sprache ohne
 #    Erklärungen aus Vorwissen (write), amtliche Angaben als Beleg (check), Korrektur auch
 #    für Befunde der KI-Prüfung (correct).
-prompt_version: "6"
+# 7: Prüfung pro Sprache (check, neu check_translation), evidence in der zweiten Meinung
+#    (confirm), Auftrag pro Regel und keine unveränderten Sätze (correct).
+prompt_version: "7"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]

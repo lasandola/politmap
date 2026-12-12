@@ -131,10 +131,13 @@ def translation_answer(system: str, user: str, texts=TEXTS) -> dict:
 
 
 def confirm_answer(user: str, confirmed: bool = True) -> dict:
-    """Zweite Meinung: bestätigt mit dem ersten Wort des Satzes oder verworfen."""
+    """Zweite Meinung: bestätigt mit dem ersten Wort des Satzes oder verworfen, mit dem
+    amtlichen Titel als Stelle aus der Grundlage."""
     text = re.search(r"^Zu beurteilender Satz [\w.]+: (.*)$", user, flags=re.MULTILINE).group(1)
     words = text.split()[0] if confirmed else ""
-    return {"confirmed": confirmed, "words": words, "reason": "Attrappe"}
+    title = re.search(r"^Amtlicher Titel: (.*)$", user, flags=re.MULTILINE).group(1)
+    evidence = "" if confirmed else title
+    return {"confirmed": confirmed, "words": words, "evidence": evidence, "reason": "Attrappe"}
 
 
 def answer(system: str, user: str, texts=TEXTS, findings=None, fix=None, confirm=True) -> dict:

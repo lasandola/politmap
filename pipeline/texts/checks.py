@@ -17,7 +17,10 @@ from .source import BusinessSource, normalize
 
 SOURCE_CHECKS = {"quote_not_found", "person_name"}
 
-_NUMBER = re.compile(r"\d+(?:[’'    ]\d{3}(?!\d))*(?:[.,]\d+)*")
+# Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
+# Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
+_GROUP = "\u2019' \u00a0\u2000-\u200a\u202f"
+_NUMBER = re.compile(rf"\d+(?:[{_GROUP}]\d{{3}}(?!\d))*(?:[.,]\d+)*")
 _WORD = re.compile(r"[^\W_]+(?:['’-][^\W_]+)*")
 _VOWELS = {
     "de": "aeiouyäöü",
@@ -73,7 +76,7 @@ def number_set(text: str) -> set[str]:
     """Zahlen in Vergleichsform: ohne Tausendertrennzeichen, Komma als Punkt."""
     out = set()
     for raw in _NUMBER.findall(text):
-        n = re.sub(r"[’'    ]", "", raw).replace(",", ".")
+        n = re.sub(f"[{_GROUP}]", "", raw).replace(",", ".")
         head, _, tail = n.partition(".")
         out.add((head.lstrip("0") or "0") + (f".{tail}" if tail else ""))
     return out

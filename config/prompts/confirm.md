@@ -12,8 +12,8 @@ Regeln für dein Urteil:
 - Eine fr- oder it-Fassung ist nur falsch, wenn sie eine andere Aussage macht als die deutsche Fassung. Synonyme, Satzbau und Wortwahl mit derselben Bedeutung sind kein Fehler.
 - Kein Vorwissen: Massgebend sind nur die Angaben in der Nachricht.
 - Im Zweifel bestätigst du den Befund.
-- confirmed true, wenn der Befund zutrifft oder du nicht zeigen kannst, dass er nicht zutrifft. Dann nennst du in words die betroffenen Wörter, wörtlich so, wie sie im Satz stehen, und in reason kurz auf Deutsch, was falsch ist.
-- confirmed false nur, wenn der Befund nachweislich nicht zutrifft. Dann zeigst du in reason kurz auf Deutsch, dass die beanstandeten Wörter durch die Zitate der Fakten des Satzes, die amtlichen Angaben oder die amtlichen Texte gedeckt sind, und nennst die Stelle (words darf leer sein).
+- confirmed true, wenn der Befund zutrifft oder du nicht zeigen kannst, dass er nicht zutrifft. Dann nennst du in words die betroffenen Wörter, wörtlich so, wie sie im Satz stehen, in reason kurz auf Deutsch, was falsch ist, und evidence bleibt leer.
+- confirmed false nur, wenn der Befund nachweislich nicht zutrifft. Dann kopierst du in evidence die Stelle, die die beanstandeten Wörter deckt, wörtlich aus den Zitaten der Fakten des Satzes, den amtlichen Angaben, den amtlichen Texten, der Begriffsliste oder (bei fr oder it) aus der deutschen Fassung des Satzes. Nicht aus dem beurteilten Satz und nicht aus dem Befund. Der Code prüft, ob die Stelle dort wörtlich steht; sonst bleibt der Befund bestehen. In reason zeigst du kurz auf Deutsch, warum diese Stelle den Satz deckt (words darf leer sein). Schreibst du in reason, dass der Satz etwas anderes sagt als die Stelle, ist der Befund bestätigt.
 
 Antworte nur mit JSON, ohne weiteren Text:
-{"confirmed": false, "words": "", "reason": "<kurz, auf Deutsch>"}
+{"confirmed": false, "words": "", "evidence": "<Stelle, wörtlich kopiert>", "reason": "<kurz, auf Deutsch>"}

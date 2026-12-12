@@ -84,6 +84,13 @@ def test_number_formats():
     assert number_set("Art. 5") == {"5"}
 
 
+def test_every_kind_of_space_separates_thousands():
+    """Messlauf 12.12.2026 (26.022): Zitat mit «50 000» und U+2005 als Trenner."""
+    for space in ("\u00a0", "\u2005", "\u2007", "\u2009", "\u200a", "\u202f"):
+        assert number_set(f"bis 50{space}000 Franken") == {"50000"}
+    assert number_set("1\u2005234\u2005567") == {"1234567"}
+
+
 def test_date_parts_count_as_belegt():
     r = record()
     r["facts"][0]["quote"] = "Medienmitteilung des Bundesrates vom 05.06.2026"
