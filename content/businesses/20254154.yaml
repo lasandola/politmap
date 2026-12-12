@@ -1,0 +1,266 @@
+# KI-Texte zu Geschäft 25.4154, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254154
+number: '25.4154'
+title:
+  de: Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund
+  fr: Instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération
+  it: Introduzione di un limite massimo per il numero di collaboratori in equivalenti a tempo pieno presso l'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführt.
+      facts: [f1]
+    - text: Laut Begründung soll der Bundesrat dadurch vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
+      facts: [f3]
+    - text: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung beeinträchtigen könnten.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten.
+      facts: [f1]
+    - text: Laut Begründung stieg die Zahl der Angestellten von 32 000 (2007) auf 39 000 (2024).
+      facts: [f2]
+    - text: Laut Begründung soll der Bund so Prioritäten setzen und ineffiziente Strukturen abbauen.
+      facts: [f3]
+    - text: Der Bundesrat lehnt die Grenze ab.
+      facts: [f5]
+    - text: Er befürchtet, dass die Arbeit der Verwaltung darunter leiden könnte.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un plafond fixe pour le nombre d'équivalents plein temps à la Confédération.
+      facts: [f1]
+    summary:
+    - text: Selon la motivation, le nombre d'employés est passé de quelque 32 000 équivalents plein temps en 2007 à 39 000 en 2024.
+      facts: [f2]
+    - text: Selon le développement, l'objectif serait de fixer des priorités et de supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral estime qu'un tel plafonnement pourrait nuire à l'exécution des tâches de l'administration.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut limiter le nombre d'employés à la Confédération.
+      facts: [f1]
+    - text: Selon le texte, le nombre d'employés est passé de 32 000 en 2007 à 39 000 en 2024.
+      facts: [f2]
+    - text: Selon le texte, le but est de supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral pense que cela pourrait gêner le travail de l'administration.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose de refuser cette demande.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di collaboratori in ETP.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'introduzione di un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP) nell'Amministrazione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero di impiegati è passato da circa 32 000 ETP nel 2007 a 39 000 ETP nel 2024.
+      facts: [f2]
+    - text: Secondo la motivazione, il limite servirebbe a definire le priorità e a smantellare le strutture inefficienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché strumenti rigidi potrebbero ostacolare l'adempimento dei compiti.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede un limite massimo di personale nell'Amministrazione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, il personale è passato da 32 000 (2007) a 39 000 ETP (2024).
+      facts: [f2]
+    - text: ETP significa equivalenti a tempo pieno.
+      facts: [f1]
+    - text: Secondo la motivazione, il limite servirebbe a eliminare strutture inefficienti.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, un limite rigido potrebbe bloccare il lavoro.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführen.
+  quote: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten im Jahr 2007 auf 39 000 im Jahr 2024 gestiegen ist.
+  quote: In den letzten 20 Jahren ist die Anzahl der Bundesangestellten von etwa 32 000 Vollzeitäquivalenten (FTE) im Jahr 2007 auf 39 000 im Jahr 2024 gestiegen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Bundesrat durch eine fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
+  quote: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine dauerhafte Plafonierung des Personalbestands die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+  quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
+  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: sentence_too_long
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, höchstens 15
+  - check: sentence_too_long
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, höchstens 15
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [], fr: [''2007'', ''2024'', ''32000'', ''39000'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f4'', ''f5'', ''f6''], fr: [''f2'', ''f3'', ''f4'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [], it: [''2007'', ''2024'', ''32000'', ''39000'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f3'', ''f4'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f5'', ''f6'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f6''], it: [''f1'', ''f2'', ''f3'', ''f5'', ''f6'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '4'
+    textsHash: 2046bf450105
+    sentences: 32
+    findings: []
+    usage:
+      inputTokens: 4915
+      outputTokens: 770
+      seconds: 13.0
+      calls: 1
+      chf: 0.001561
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cab01220b57f7ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254154
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 10852
+    outputTokens: 2129
+    seconds: 37.6
+    calls: 5
+    chf: 0.003022
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_too_long
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 18 Wörter, höchstens 15
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: too_long
+      level: fail
+      lang: fr
+      text: teaser
+      detail: 124 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: sentence_too_long
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: 17 Wörter, höchstens 15
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 8

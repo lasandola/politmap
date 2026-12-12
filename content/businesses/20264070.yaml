@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 26.4070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264070
+number: '26.4070'
+title:
+  de: Moratorium jetzt. Keine plafonderhöhenden Mehrausgaben im Personalbereich 2028-2031
+  fr: Un moratoire, tout de suite. Pas de dépenses supplémentaires en matière de personnel nécessitant un relèvement du plafond des dépenses concerné pour la période 2028-2031
+  it: Moratoria subito. Nessuna uscita supplementare che aumenti il limite di spesa nel settore del personale nel periodo 2028–2031
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat von 2028 bis 2031 keine plafonderhöhenden Mehrausgaben im Personalbereich beantragt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt.
+      facts: [f1]
+    - text: Ausnahmen seien nur bei ausserordentlichen, exogenen Gründen zulässig und müssten in der Budgetbotschaft transparent dargelegt werden.
+      facts: [f2, f3]
+    - text: Laut Begründung war das Wachstum im Personalbereich der letzten Jahre übermässig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot für höhere Personalkosten von 2028 bis 2031.
+      facts: [f1]
+    - text: Das bedeutet, das Budget für Personal darf nicht steigen.
+      facts: [f1]
+    - text: Ausnahmen gibt es nur bei besonderen Gründen von aussen.
+      facts: [f2]
+    - text: Die Begründung sagt, dass die Personalkosten in den letzten Jahren zu stark gestiegen sind.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un moratoire sur les dépenses de personnel nécessitant un relèvement du plafond jusqu'en 2031.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral ne sollicite pas de dépenses supplémentaires en matière de personnel nécessitant un relèvement du plafond pour le budget 2028 et le plan financier 2029-2031.
+      facts: [f1]
+    - text: Des exceptions seraient possibles pour des motifs exceptionnels exogènes et devraient être justifiées dans le message sur le budget.
+      facts: [f2, f3]
+    - text: Selon la Commission des finances du Conseil des États, la croissance du personnel a été excessive ces dernières années.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de limiter les dépenses pour le personnel.
+      facts: [f1]
+    - text: Le Conseil fédéral ne devrait pas demander d'argent supplémentaire pour le personnel jusqu'en 2031.
+      facts: [f1]
+    - text: Des exceptions sont possibles pour des raisons extérieures exceptionnelles.
+      facts: [f2]
+    - text: Selon le texte, la croissance du personnel a été trop forte.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de refuser cette demande.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di non aumentare il limite di spesa per il personale tra il 2028 e il 2031.
+      facts: [f1]
+    summary:
+    - text: Una mozione della Commissione delle finanze del Consiglio degli Stati chiede che il Consiglio federale non proponga uscite supplementari che aumentino il limite di spesa nel settore del personale per il periodo 2028–2031.
+      facts: [f1]
+    - text: Eccezioni sarebbero ammesse solo per motivi esogeni straordinari e dovrebbero essere giustificate in modo trasparente nel messaggio sul preventivo.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la crescita del personale degli ultimi anni è stata eccessiva.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché limiterebbe il margine di manovra nell'adempimento dei compiti.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione chiede di bloccare l'aumento delle spese per il personale.
+      facts: [f1]
+    - text: Questo blocco dovrebbe durare dal 2028 al 2031.
+      facts: [f1]
+    - text: Eccezioni sono possibili solo per motivi esterni straordinari.
+      facts: [f2]
+    - text: Secondo la motivazione, il personale è cresciuto troppo.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la proposta.
+      facts: [f7]
+    - text: Secondo il Consiglio federale, la misura limiterebbe troppo il suo lavoro.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im Voranschlag 2028 sowie im Finanzplan 2029-2031 keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragen.
+  quote: Der Bundesrat wird beauftragt, im Entwurf zum Voranschlag 2028 bzw. im Finanzplan 2029-2031 (und in den zugehörigen Voranschlagsentwürfen) dem Parlament keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget zu beantragen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ausnahmen von dieser Vorgabe sind nur bei ausserordentlichen, exogenen Gründen zulässig.
+  quote: Ausnahmen sind nur bei Vorliegen ausserordentlicher, exogener Gründe möglich.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Einhaltung der Vorgabe oder die Begründung von Ausnahmen soll transparent in der Budgetbotschaft dargelegt werden.
+  quote: Der Nachweis der Erfüllung dieser Vorgabe bzw. die Begründung allfälliger Ausnahmen werden in der Budgetbotschaft nachgelagert zum Nachweis der Einhaltung der Schuldenbremse transparent dargelegt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Wachstum im Personalbereich der letzten Jahre übermässig war und gebremst werden muss.
+  quote: Das Wachstum im Personalbereich in den letzten Jahren war übermässig und muss zwingend wirksam gebremst und zurückgebunden werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Moratorium den Handlungsspielraum des Bundesrates und der eidgenössischen Räte bei der Aufgabenerfüllung einschränken.
+  quote: Eine zusätzliche Vorgabe wie das vorgeschlagene Moratorium würde dieses System verkomplizieren und den Handlungsspielraum der eidgenössischen Räte und des Bundesrates bei der Aufgabenerfüllung einschränken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Teuerungsausgleich für das Personal unter diesem Moratorium kaum ohne Stellenabbau realisierbar wäre.
+  quote: So könnte zum Beispiel nur dann ein Teuerungsausgleich von 1,0 Prozent gewährt werden, wenn im Gleichschritt rund 350 Stellen abgebaut würden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: too_long
+    level: fail
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, höchstens 120
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 'de: [''2028'', ''2031''], fr: [''2031'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''2028'', ''2029'', ''2031''], it: [''2028'', ''2031'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f7''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f7'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''2028'', ''2031''], fr: [''2031'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f4'', ''f7''], it: [''f1'', ''f2'', ''f4'', ''f5'', ''f7'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '4'
+    textsHash: 760a9ee5d33a
+    sentences: 31
+    findings:
+    - check: ai_translation
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: Der Satz behauptet, dass eine Motion ein Verbot für höhere Personalkosten verlangt, während die Motion tatsächlich verlangt, dass der Bundesrat keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt.
+    - check: ai_translation
+      lang: de
+      text: summary
+      sentence: 1
+      detail: Der Satz behauptet, dass die Motion ein Verbot für höhere Personalkosten verlangt, während die Motion tatsächlich verlangt, dass der Bundesrat keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt.
+    - check: ai_unattributed
+      lang: de
+      text: summary
+      sentence: 4
+      detail: Der Satz stellt die Begründung als Tatsache dar, ohne sie als solche zu kennzeichnen.
+    - check: ai_translation
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: Der Satz behauptet, dass eine Motion ein Verbot für höhere Personalkosten verlangt, während die Motion tatsächlich verlangt, dass der Bundesrat keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt.
+    - check: ai_unattributed
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: Der Satz stellt die Begründung als Tatsache dar, ohne sie als solche zu kennzeichnen.
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: Der Satz behauptet, dass die Motion ein Verbot für höhere Personalkosten verlangt, während die Motion tatsächlich verlangt, dass der Bundesrat keine plafonderhöhenden Mehrausgaben im Personalbereich gegenüber dem Vorjahresbudget beantragt.
+    usage:
+      inputTokens: 8079
+      outputTokens: 1076
+      seconds: 18.8
+      calls: 2
+      chf: 0.002423
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:802c1e9919b36565
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264070
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.8.0
+  promptVersion: '4'
+  promptHash: a4e76dcafd2c
+  usage:
+    inputTokens: 11977
+    outputTokens: 2213
+    seconds: 39.3
+    calls: 5
+    chf: 0.003281
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: too_long
+      level: fail
+      lang: de
+      text: teaser
+      detail: 125 Zeichen, höchstens 120
+    - check: missing_attribution
+      level: fail
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
