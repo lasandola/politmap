@@ -1,0 +1,395 @@
+# KI-Texte zu Geschäft 19.320, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20190320
+number: '19.320'
+title:
+  de: Die skandalöse Entwicklung der Medikamentenpreise stoppen
+  fr: Stopper une évolution scandaleuse des prix des médicaments
+  it: Arrestare un'evoluzione scandalosa dei prezzi dei medicamenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt neue Rechtsbestimmungen zur Senkung der Medikamentenpreise.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt neue Rechtsbestimmungen, damit das Bundesamt für Gesundheit den Anstieg der Medikamentenpreise stoppen und diese langfristig senken kann.
+      facts: [f1]
+    - text: In der Begründung wird auf eine Gewinnspanne der Pharmaunternehmen von 85 Prozent bei Krebsmedikamenten verwiesen.
+      facts: [f2]
+    - text: Laut WHO seien Preissenkungen für den Zugang zu Medikamenten und die Stabilität der Gesundheitssysteme notwendig.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Jura will tiefere Preise für Medikamente.
+      facts: [f1]
+    - text: Das Bundesamt für Gesundheit soll die Preise senken.
+      facts: [f1]
+    - text: Laut Begründung ist die Gewinnspanne bei Krebsmedikamenten hoch.
+      facts: [f2]
+    - text: Laut Begründung liegt die Gewinnspanne der Pharmafirmen dort bei 85 Prozent.
+      facts: [f2]
+    - text: Laut Begründung sagt die WHO, dass tiefere Preise nötig sind.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Jura demande de nouvelles bases légales pour baisser le prix des médicaments.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande de nouvelles bases légales pour que l'OFSP puisse stopper la hausse des prix des médicaments et les baisser à long terme.
+      facts: [f1]
+    - text: Le développement fait référence à une marge bénéficiaire de 85 % pour les entreprises pharmaceutiques concernant les médicaments contre le cancer.
+      facts: [f2]
+    - text: Selon l'OMS, des baisses de prix sont nécessaires pour l'accès aux médicaments et la stabilité des systèmes de santé.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Jura veut des prix plus bas pour les médicaments.
+      facts: [f1]
+    - text: L'OFSP doit baisser les prix.
+      facts: [f1]
+    - text: Selon le développement, la marge bénéficiaire des médicaments contre le cancer est élevée.
+      facts: [f2]
+    - text: Selon le développement, la marge des firmes pharma y est de 85 %.
+      facts: [f2]
+    - text: Selon le développement, l'OMS dit que des prix plus bas sont nécessaires.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Canton Giura chiede nuove basi legali per ridurre i prezzi dei medicamenti.
+      facts: [f1]
+    summary:
+    - text: Il Canton Giura chiede nuove basi legali affinché l'Ufficio federale della sanità pubblica possa arrestare l'aumento dei prezzi dei medicamenti e ridurli a lungo termine.
+      facts: [f1]
+    - text: Secondo la motivazione, i margini di profitto delle aziende farmaceutiche per i medicamenti contro il cancro sono dell'85 per cento.
+      facts: [f2]
+    - text: Secondo la motivazione, l'OMS ritiene che riduzioni dei prezzi siano necessarie per l'accesso ai medicamenti e la stabilità dei sistemi sanitari.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Canton Giura vuole prezzi più bassi per i medicamenti.
+      facts: [f1]
+    - text: L'Ufficio federale della sanità pubblica deve ridurre i prezzi.
+      facts: [f1]
+    - text: Secondo la motivazione, il profitto dei farmaci contro il cancro è alto.
+      facts: [f2]
+    - text: Secondo la motivazione, il margine di profitto delle case farmaceutiche è dell'85 per cento.
+      facts: [f2]
+    - text: Secondo la motivazione, l'OMS dice che servono prezzi più bassi.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlament des Kantons Jura fordert neue Rechtsbestimmungen, damit das Bundesamt für Gesundheit den Anstieg der Medikamentenpreise stoppen und diese langfristig senken kann.
+  quote: fordert das Parlament des Kantons Jura die eidgenössischen Räte auf, neue Rechtsbestimmungen zu erlassen, auf deren Grundlage das Bundesamt für Gesundheit (BAG) den Anstieg der Medikamentenpreise stoppen und die Preise langfristig auf ein vernünftiges Niveau senken kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Preise für Krebsmedikamente stark angestiegen sind und die Gewinnspanne der Pharmaunternehmen in diesem Bereich bei 85 Prozent liege.
+  quote: Wissenschaftliche Studien, Expertenberichte und Finanzanalysen haben ergeben, dass die Gewinnspanne der Pharmaunternehmen bei Krebsmedikamenten 85 Prozent beträgt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Zahlen des Krankenversichererverbands Curafutura stiegen die rückvergüteten Beträge für Krebsmedikamente innerhalb von fünf Jahren um 54 Prozent an.
+  quote: Gemäss unveröffentlichten Zahlen des Krankenversichererverbands Curafutura ist der gemäss KVG rückvergütete Betrag für Krebsmedikamente innert fünf Jahren von jährlich 603 Millionen auf 931 Millionen Franken angestiegen, d.h. um 54 Prozent.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Weltgesundheitsorganisation (WHO) vertritt die Ansicht, dass Preissenkungen für den Zugang zu Medikamenten und die Stabilität der Gesundheitssysteme notwendig sind.
+  quote: Die WHO ist der Ansicht, dass eine Preissenkung im Hinblick auf einen breiten Zugang zu den Medikamenten, auf die finanzielle Stabilität der Gesundheitssysteme und auf künftige Innovationen unerlässlich ist.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: In der Schweiz ist das Bundesamt für Gesundheit (BAG) für die Aushandlung und Genehmigung der Medikamentenpreise zuständig.
+  quote: In der Schweiz werden die Medikamentenpreise vom Bundesamt für Gesundheit (BAG) ausgehandelt und genehmigt.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '8'
+    textsHash: d673459f1ed8
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«contro il cancro»: Der deutsche Satz sagt nicht explizit, dass die 85 Prozent bei Krebsmedikamenten gelten, sondern nur ''bei Krebsmedikamenten'' als Kontext, nicht als direkte Zuordnung zur Gewinnspanne. Die Übersetzung macht daraus ''per i medicamenti contro il cancro'' als direkten Bezug.'
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«delle case farmaceutiche»: Der deutsche Satz sagt ''die Gewinnspanne der Pharmafirmen dort bei 85 Prozent'', wobei ''dort'' sich auf Krebsmedikamente bezieht. Die Übersetzung lässt ''dort'' weg und behauptet pauschal, der Gewinn der Pharmafirmen sei 85 Prozent, ohne den Bezug zu Krebsmedikamenten.'
+    usage:
+      inputTokens: 9687
+      outputTokens: 1937
+      seconds: 8.4
+      calls: 6
+      chf: 0.011623
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:36+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:09ba94616be16014
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20190320
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.12.0
+  promptVersion: '8'
+  promptHash: 5f30db24351d
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17466
+    outputTokens: 1974
+    seconds: 22.6
+    calls: 8
+    chf: 0.004283
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«stark gestiegene Preise für Krebsmedikamente»: Das Zitat erwähnt eine Gewinnspanne von 85 Prozent bei Krebsmedikamenten, nicht stark gestiegene Preise für Krebsmedikamente.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Preise für Krebsmedikamente stark gestiegen»: Das Zitat erwähnt eine Gewinnspanne von 85 Prozent bei Krebsmedikamenten, nicht gestiegene Preise.'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dans ce domaine»: Der deutsche Satz sagt nicht explizit ''in diesem Bereich'', sondern lässt den Bezug durch den Kontext offen.'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut WHO'', nicht ''Laut Begründung/WHO''.'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die französische Übersetzung fügt ''Selon le développement'' hinzu, was dem deutschen ''Laut Begründung'' entspricht – aber der deutsche Satz hat zusätzlich ''sagt die WHO'', während die französische Version dies als ''l''OMS dit'' wiedergibt. Prüfung: Der deutsche Satz lautet ''Laut Begründung sagt die WHO'', die französische Version lautet ''Selon le développement, l''OMS dit''. Dies entspricht sich inhaltlich. Kein Befund.'
+    previous:
+      de.summary.2: In der Begründung wird auf stark gestiegene Preise für Krebsmedikamente und eine Gewinnspanne der Pharmaunternehmen von 85 Prozent in diesem Bereich verwiesen.
+      de.summaryEasy.3: Laut Begründung sind Preise für Krebsmedikamente stark gestiegen.
+      fr.summary.3: Selon le développement, l'OMS estime que des baisses de prix sont nécessaires pour l'accès aux médicaments et la stabilité des systèmes de santé.
+      fr.summaryEasy.5: Selon le développement, l'OMS dit que des prix plus bas sont nécessaires.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.5, it.summary.2, it.summaryEasy.3]

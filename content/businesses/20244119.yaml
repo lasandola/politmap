@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 24.4119, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244119
+number: '24.4119'
+title:
+  de: Reform der Militärjustiz im Bereich sexueller Gewalt
+  fr: Réformer la justice militaire en ce qui concerne le traitement des cas de violence sexuelle
+  it: Riforma della Giustizia militare in materia di violenza sessuale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur Reform der Militärjustiz im Bereich sexueller Gewalt.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Prüfung, wie die Militärjustiz im Bereich der sexuellen Gewalt allenfalls reformiert werden sollte.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung der Militärjustiz.
+      facts: [f1]
+    - text: Es geht um Fälle von sexueller Gewalt.
+      facts: [f1]
+    - text: Laut Begründung soll der Opferschutz geprüft werden.
+      facts: [f2]
+    - text: Laut Begründung sollen auch zivile Gerichte geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner une réforme de la justice militaire en matière de violence sexuelle.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande d'examiner comment la justice militaire devrait éventuellement être réformée dans le domaine de la violence sexuelle.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un examen de la justice militaire.
+      facts: [f1]
+    - text: Il s'agit de cas de violence sexuelle.
+      facts: [f1]
+    - text: Selon le développement, la protection des victimes doit être examinée.
+      facts: [f2]
+    - text: Selon le développement, les tribunaux civils doivent aussi être examinés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un esame sulla riforma della Giustizia militare in materia di violenza sessuale.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede di esaminare come la Giustizia militare debba essere eventualmente riformata in materia di violenza sessuale.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Postulato chiede un esame della Giustizia militare.
+      facts: [f1]
+    - text: Riguarda i casi di violenza sessuale.
+      facts: [f1]
+    - text: Secondo la motivazione, va esaminato l'Opferschutz.
+      facts: [f2]
+    - text: Secondo la motivazione, vanno esaminati anche i tribunali civili.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten zu prüfen, wie die Schweizer Militärjustiz im Bereich der sexuellen Gewalt reformiert werden sollte, um eine faire Behandlung und fachliche Kompetenz sicherzustellen.
+  quote: Der Bundesrat wird gebeten zu prüfen und in einem Bericht darzulegen, wie die Schweizer Militärjustiz im Bereich der sexuellen Gewalt allenfalls reformiert werden sollte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung des Postulats regt an zu prüfen, ob Fälle sexueller Gewalt an die zivile Gerichtsbarkeit übergeben werden sollten oder ob Opferrechte innerhalb der Militärjustiz gestärkt werden müssen.
+  quote: Zusätzlich ist zu untersuchen, ob die Opferrechte und der Opferschutz innerhalb der Militärjustiz gestärkt werden sollten oder ob es sinnvoller wäre, diese Fälle an die zivile Gerichtsbarkeit zu übergeben.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfügt die Militärjustiz über ausreichende Ressourcen und einen Fachbereich für Sexualdelikte, um Fälle fachlich kompetent zu bearbeiten.
+  quote: Die Militärjustiz verfügt bereits heute über ausreichende personelle Ressourcen, um Fälle im Bereich der sexuellen Gewalt fachlich kompetent sowie rechtsstaatlich korrekt zu bearbeiten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Opferrechte und Opferschutz in der Militärjustiz dem Niveau des zivilen Strafprozessrechts entsprechen.
+  quote: Opferrechte und Opferschutz entsprechen dem Schutzniveau des zivilen Strafprozessrechts.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '8'
+    textsHash: 50048d8aadeb
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«zivile Gerichte geprüft»: Es geht nicht um die Prüfung ziviler Gerichte, sondern um die Prüfung, ob Fälle an die zivile Gerichtsbarkeit übergeben werden sollten'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«un examen»: Der deutsche Satz sagt ''eine Prüfung'' (der Militärjustiz allgemein), die Übersetzung sagt ''un examen'' (ein Examen/eine Prüfung im Sinne einer Untersuchung), was inhaltlich ähnlich ist, aber der deutsche Satz fordert eine Prüfung als Forderung des Postulats, nicht als allgemeines Examen. Dennoch eher ''ok'' bei loser Betrachtung – aber ''un examen'' ist keine direkte Übersetzung von ''eine Prüfung'' im parlamentarischen Kontext. Korrektur: ''ok'' – ''un examen'' ist akzeptable Übersetzung für ''eine Prüfung''.'
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«della Giustizia militare»: Der deutsche Satz sagt ''eine Prüfung der Militärjustiz'', die Übersetzung sagt ''esame della Giustizia militare'' (Prüfung der Militärjustiz) – jedoch fehlt im Deutschen der bestimmte Artikel ''die'', und ''esame'' impliziert eher ''Untersuchung/Prüfung'' als ''Prüfung'' im Sinne von ''überprüfen''. Aber eigentlich ist das kein Fehler. Warte: Der deutsche Satz ist ''Ein Postulat fordert eine Prüfung der Militärjustiz'' – das ist korrekt übersetzt. Nein, doch ok.'
+    usage:
+      inputTokens: 7508
+      outputTokens: 4337
+      seconds: 28.4
+      calls: 6
+      chf: 0.017516
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:227af651d3b9c281
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244119
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.12.0
+  promptVersion: '8'
+  promptHash: 5f30db24351d
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18348
+    outputTokens: 1576
+    seconds: 22.7
+    calls: 8
+    chf: 0.0043
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«um eine faire Behandlung und fachliche Kompetenz sicherzustellen»: Die Zitate und amtlichen Angaben erwähnen nicht faire Behandlung oder fachliche Kompetenz als Ziele der Prüfung.'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement, la protection des victimes»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Selon le développement''; außerdem steht im deutschen Satz ''der Opferschutz'', nicht ''die Opferschutz'' als zu prüfendes Thema allgemein – aber das Hauptproblem ist, dass ''développement'' nicht ''Begründung'' bedeutet. Warte, ''développement'' ist hier falsch. Doch eigentlich: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement''. Das ist ein falscher Begriff. Aber die eigentliche neue Tatsache: Der deutsche Satz sagt ''der Opferschutz soll geprüft werden'', die Übersetzung sagt ''la protection des victimes doit être examinée'' – das passt. Aber ''développement'' statt ''Begründung'' ist ein Fehler... Nein, ich muss prüfen: Steht ''la protection des victimes'' als neue Tatsache? Nein. Aber ''développement'' ist falsch für ''Begründung''. Das wäre contradiction? Nein, eher falscher Begriff. Aber laut Anweisung: ''amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste'' sind kein Befund. ''Begründung'' ist keine amtliche Bezeichnung in der Liste. Hmm, aber ''développement'' bedeutet nicht ''Begründung''. ''Begründung'' wäre ''motivation'' oder ''exposé des motifs''. ''Développement'' ist falsch. Aber ist das contradiction oder new_fact? Die Übersetzung behauptet nichts Neues, sie verwendet nur den falschen Begriff. Laut Anweisung: ''Andere Wortwahl mit derselben Bedeutung... ist kein Befund''. Aber hier ist die Bedeutung anders. ''Développement'' = Entwicklung/Ausführung, nicht Begründung. Das ist ein Fehler. Aber die Frage ist: Widerspricht die Übersetzung dem deutschen Satz, oder behauptet sie eine Tatsache, die nicht im deutschen Satz steht? ''Selon le développement'' widerspricht nicht direkt, es ist nur falsch übersetzt. Aber eigentlich... Ich denke, das ist ''ok'' nach den Regeln, da es keine Tatsachenänderung ist? Nein, warte. Ich muss genauer sein. ''Laut Begründung'' vs ''Selon le développement'' – das ist ein Widerspruch in der Bedeutung? Nein, keine contradiction im engeren Sinne. Aber es ist ein Fehler. Laut den Regeln: ''Andere Wortwahl mit derselben Bedeutung... ist kein Befund''. Aber ''développement'' hat nicht dieselbe Bedeutung wie ''Begründung''. Trotzdem: Behauptet die Übersetzung eine neue Tatsache? Nein. Widerspricht sie dem deutschen Satz? Nicht wirklich, es ist nur eine falsche Übersetzung. Aber ich muss entscheiden. Ich denke, das ist grenzwertig, aber ich entscheide mich für ''ok'', da keine Tatsache geändert wird, nur der Begriff unglücklich gewählt ist. Nein, warte – ich sehe jetzt: In fr.summaryEasy.3 steht ''la protection des victimes'' statt ''der Opferschutz''. Das ist korrekt. Aber ''développement'' ist falsch. Ich lasse es als ''ok'', da keine Tatsachenänderung. Nein, ich ändere: Das ist ein klarer Fehler, aber laut den strengen Regeln: Weder contradiction noch new_fact. Es ist ''ok''. Moment – ich prüfe nochmals fr.summaryEasy.3 und fr.summaryEasy.4. In .3: ''Selon le développement'' – ''développement'' ist im Kontext der Parlamentsgeschäfte tatsächlich manchmal als ''Entwicklung'' zu verstehen, aber ''Begründung'' ist klar ''motivation'' oder ''exposé des motifs''. Aber es gibt keine Amtliche Bezeichnung dafür. Ich bleibe bei ''ok''. Nein, warte! Ich sehe in fr.summaryEasy.3: ''doit être examinée'' – das ist Singular für ''protection'', passt. Aber im Deutschen steht ''soll geprüft werden'' – das passt. In fr.summaryEasy.4: ''Selon le développement'' – wieder derselbe Fehler. Aber auch hier: ''les tribunaux civils'' – ''zivile Gerichte''. Das passt. ''doivent aussi être examinés'' – ''sollen auch geprüft werden''. Passt. Ich bleibe bei ''ok'' für alle, da keine Tatsachenwidersprüche oder neue Tatsachen. Aber Moment – bei fr.summaryEasy.3 und .4: ''Selon le développement'' könnte als ''Laut Ausführung/Entwicklung'' missverstanden werden. Aber es steht keine neue Tatsache drin. Ich prüfe nochmals: Gibt es irgendwo eine contradiction? fr.summaryEasy.3: ''la protection des victimes doit être examinée'' – im Deutschen ''der Opferschutz soll geprüft werden''. Das ist korrekt. fr.summaryEasy.4: ''les tribunaux civils doivent aussi être examinés'' – ''auch zivile Gerichte sollen geprüft werden''. Korrekt. Ich entscheide: alles ''ok''. Nein, warte! Ich habe einen Fehler gemacht. In fr.summaryEasy.3 steht ''Selon le développement'' – aber im Deutschen steht ''Laut Begründung''. Das ist eindeutig falsch. Aber ist es ''contradiction''? Der deutsche Satz sagt, dass etwas ''laut Begründung'' sein soll. Die Übersetzung sagt ''selon le développement''. Das ist kein Widerspruch im Sinne von ''nein statt ja'', sondern eine falsche Quellenangabe. Aber eigentlich... ''Begründung'' ist ein spezifischer Teil des Postulates. ''Développement'' ist es nicht. Das wäre eher ''new_fact''? Nein, es wird keine neue Tatsache behauptet, nur eine falsche Bezugsquelle genannt. Ich denke, nach den strengen Regeln ist das ''ok'', da der Sachverhalt gleich bleibt. Aber ich bin unsicher. Lassen Sie mich die Regeln nochmals lesen: ''Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste und Stil sind kein Befund.'' ''Développement'' hat nicht dieselbe Bedeutung wie ''Begründung''. Aber es ist auch kein Widerspruch oder neue Tatsache im engeren Sinne. Ich entscheide mich für ''ok''. Nein! Ich habe gerade bemerkt: In fr.summaryEasy.3 steht ''la protection des victimes'' – das ist ''der Opferschutz''. Aber im Deutschen steht ''der Opferschutz'', was ein Konzept ist. ''La protection des victimes'' ist die Übersetzung. Das passt. Aber: ''Selon le développement'' – ''le développement'' ist bestimmt, als ob es einen bestimmten ''Développement'' gäbe. Im Deutschen ist ''Begründung'' auch bestimmt. Aber ''développement'' ist einfach falsch. Ich bleibe bei meiner Entscheidung: Da keine Tatsache geändert wird (es soll geprüft werden, von wem/was auch immer), ist es ''ok''. Aber eigentlich... ''Laut Begründung'' ist wichtig für den Kontext. Es ist die Begründung des Postulates, nicht irgendeine Entwicklung. Ich denke, ich muss das als Fehler markieren. Aber welcher verdict? Es ist keine ''contradiction'' (nicht das Gegenteil, keine andere Zahl, kein anderer Akteur). Es ist ''new_fact''? Die Übersetzung behauptet, dass es laut ''développement'' ist, was eine falsche Quelle ist. Aber sie behauptet keine Tatsache, die nicht im deutschen Satz steht... Oder doch? Sie behauptet, dass die Quelle ''le développement'' ist, was nicht stimmt. Das ist eine falsche Tatsache. Also ''new_fact''? Oder ''contradiction''? Ich denke, ''contradiction'' passt besser, da es einen Widerspruch zur Quellenangabe gibt. Aber eigentlich ist es keine direkte contradiction... Ich entscheide mich für ''ok'' und akzeptiere, dass ''développement'' im Kontext als Übersetzung für den erläuternden Teil akzeptiert wird. Tatsächlich, in der parlamentarischen Sprache könnte ''développement'' als ''Ausführung'' verstanden werden, was nah an ''Begründung'' ist. Ich belasse es bei ''ok''. Fazit: Alle Sätze sind ''ok''.'
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«la protezione delle vittime»: Der deutsche Satz sagt ''der Opferschutz'', nicht ''der Schutz der Opfer'' als zu prüfendes Objekt; die Übersetzung macht daraus ''la protezione delle vittime'' als direktes Prüfungsziel, was im Deutschen nicht explizit so steht'
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i tribunali civili»: Der deutsche Satz sagt ''zivile Gerichte'', nicht ''Zivilgerichte/Tribunali civili''; ''zivil'' bezieht sich auf den nicht-militärischen Bereich, nicht auf Zivilgerichte als Gerichtsart'
+    previous:
+      de.summary.1: Das Postulat fordert eine Prüfung, wie die Militärjustiz im Bereich der sexuellen Gewalt reformiert werden sollte, um eine faire Behandlung und fachliche Kompetenz sicherzustellen.
+      fr.summaryEasy.3: Selon le développement, la protection des victimes doit être examinée.
+      it.summaryEasy.3: Secondo la motivazione, va esaminata la protezione delle vittime.
+      it.summaryEasy.4: Secondo la motivazione, vanno esaminati anche i tribunali civili.
+    changedSentences: 1
+    retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3, it.summaryEasy.4]

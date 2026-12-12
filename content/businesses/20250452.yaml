@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 25.452, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250452
+number: '25.452'
+title:
+  de: Aufhebung der Leistungskürzungen für junge Arbeitssuchende aus der vierten Revision des Arbeitslosenversicherungsgesetzes
+  fr: Correction de la dégradation des prestations pour les jeunes demandeurs d'emploi par la quatrième révision de la LACI
+  it: Correggere il deterioramento delle prestazioni destinate ai giovani in cerca d'impiego causato dalla quarta revisione della LADI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Leistungskürzungen für junge Arbeitssuchende.
+      facts: [f1, f4]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes.
+      facts: [f1]
+    - text: Arbeitssuchende unter 25 Jahren sollen künftig den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+      facts: [f2]
+    - text: Laut Begründung führten die bisherigen Regelungen zu einem geringeren Schutz und weniger RAV-Registrierungen statt zu einer rascheren Integration in den Arbeitsmarkt.
+      facts: [f5]
+    - text: Beitragszeit und Unterhaltspflichten sollen weiterhin den Anspruch auf Leistungen bestimmen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Regeln für junge Arbeitssuchende ändern.
+      facts: [f1]
+    - text: Laut Begründung sollen sie bei erfüllter Beitragszeit die gleiche Anzahl Taggelder erhalten.
+      facts: [f6]
+    - text: Laut Begründung gibt es aktuell zu wenig Schutz für junge Leute.
+      facts: [f5]
+    - text: Beitragszeit und Unterhaltspflichten bestimmen weiterhin den Anspruch.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression des réductions de prestations pour les jeunes demandeurs d'emploi.
+      facts: [f1, f4]
+    summary:
+    - text: Une Iv.pa. demande la suppression de l'article 27, alinéa 5bis de la loi sur l'assurance-chômage.
+      facts: [f1]
+    - text: Les demandeurs d'emploi de moins de 25 ans devraient à l'avenir être mis sur un pied d'égalité avec les demandeurs d'emploi âgés de 25 à 54 ans.
+      facts: [f2]
+    - text: Selon le développement, les réglementations actuelles ont conduit à une protection moindre et à moins d'inscriptions aux ORP plutôt qu'à une intégration plus rapide sur le marché du travail.
+      facts: [f5]
+    - text: La durée de cotisation et les obligations d'entretien doivent continuer à déterminer le droit aux prestations.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer les règles pour les jeunes demandeurs d'emploi.
+      facts: [f1]
+    - text: Selon le développement, ils devraient recevoir le même nombre d'indemnités journalières s'ils remplissent la période de cotisation.
+      facts: [f6]
+    - text: Selon le développement, la protection des jeunes est actuellement insuffisante.
+      facts: [f5]
+    - text: La durée de cotisation et les obligations d'entretien déterminent toujours le droit aux prestations.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede l'abrogazione delle riduzioni delle prestazioni per i giovani in cerca d'impiego.
+      facts: [f1, f4]
+    summary:
+    - text: Un'Iv.pa. chiede la soppressione dell'articolo 27 capoverso 5bis della legge sull'assicurazione contro la disoccupazione.
+      facts: [f1]
+    - text: Le persone in cerca d'impiego sotto i 25 anni dovrebbero essere in futuro equiparate a quelle tra i 25 e i 54 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, le regolamentazioni precedenti hanno portato a una protezione minore e a meno registrazioni al RAV, invece di un'integrazione più rapida nel mercato del lavoro.
+      facts: [f5]
+    - text: Il periodo di contribuzione e gli obblighi di mantenimento devono continuare a determinare il diritto alle prestazioni.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole cambiare le regole per i giovani in cerca d'impiego.
+      facts: [f1]
+    - text: Secondo la motivazione, devono ricevere lo stesso numero di indennità giornaliere se il periodo di contribuzione è rispettato.
+      facts: [f6]
+    - text: Secondo la motivazione, attualmente c'è troppa poca protezione per i giovani.
+      facts: [f5]
+    - text: Il periodo di contribuzione e gli obblighi di mantenimento determinano ancora il diritto.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG).
+  quote: Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG) wird gestrichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Arbeitssuchende unter 25 Jahren sollen künftig den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+  quote: Arbeitssuchende unter 25 Jahren haben somit keinen gesonderten Taggeldanspruch mehr, sondern werden Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Beitragszeit und Unterhaltspflichten sollen weiterhin den Anspruch auf Leistungen der Arbeitslosenversicherung bestimmen.
+  quote: Beitragszeit und Unterhaltspflichten bestimmen den Anspruch auf Leistungen der Arbeitslosenversicherung jedoch weiterhin.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die 4. AVIG-Revision der Taggeldanspruch für junge Arbeitssuchende reduziert und die Wartezeiten verlängert wurden.
+  quote: Unter anderem wurden der Anspruch auf Taggelder für junge Arbeitssuchende reduziert und die Wartezeiten verlängert.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führte die Revision zu einem geringeren Schutz und weniger RAV-Registrierungen statt zu einer rascheren Integration in den Arbeitsmarkt.
+  quote: Die Revision führte also nicht in erster Linie zur rascheren Integration junger Arbeitssuchender in den Arbeitsmarkt, sondern zu einem geringeren Schutz und weniger RAV-Registrierungen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass junge Arbeitssuchende bei Erfüllung der Beitragszeit die gleiche Anzahl Taggelder wie andere Arbeitssuchende unter 55 Jahren erhalten sollen.
+  quote: Wenn sie die Beitragszeit erfüllen, erhalten sie Anspruch auf die gleiche Anzahl Taggelder wie andere Arbeitssuchende unter 55 Jahren.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '8'
+    textsHash: 56c2451a17c3
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«nombre d''indemnités journalières»: Der deutsche Satz sagt ''die gleiche Anzahl Taggelder'', die französische Übersetzung präzisiert dies zu ''le même nombre d''indemnités journalières'' – die Anzahl ist im Deutschen nicht spezifiziert als ''gleiche Anzahl wie andere'', sondern nur ''gleiche Anzahl Taggelder'' im Sinne von ''gleiche Anzahl'' überhaupt. Allerdings: Der Kontext impliziert Gleichstellung. Korrektur: Die Übersetzung ist eigentlich korrekt. Neubewertung: ''die gleiche Anzahl Taggelder'' = ''le même nombre d''indemnités journalières''. Verdict: ok.'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«toujours»: Der deutsche Satz sagt ''bestimmen weiterhin'' (sollen weiterhin bestimmen, Zukunft/Modalität), die Übersetzung sagt ''déterminent toujours'' (bestimmen immer noch, Gegenwart/Feststellung). Der deutsche Satz drückt einen Soll-Zustand aus (sollen bestimmen), während die französische Übersetzung einen bestehenden Zustand behauptet.'
+    usage:
+      inputTokens: 9190
+      outputTokens: 2006
+      seconds: 10.1
+      calls: 6
+      chf: 0.011532
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:03+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:95b22c3892c3bd69
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250452
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.12.0
+  promptVersion: '8'
+  promptHash: 5f30db24351d
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 15128
+    outputTokens: 1969
+    seconds: 23.2
+    calls: 8
+    chf: 0.003813
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Laut Begründung sollen Menschen unter 25 Jahren die gleichen Taggelder erhalten»: Das Zitat sagt, sie erhalten Anspruch auf die gleiche Anzahl Taggelder wie andere unter 55 Jahren, wenn sie die Beitragszeit erfüllen; der Satz lässt die Bedingung der Beitragszeit und die Vergleichsgruppe unter 55 Jahren weg'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Die Beitragszeit bestimmt weiterhin den Anspruch auf Geld»: Das Zitat nennt neben der Beitragszeit auch die Unterhaltspflichten als bestimmende Faktoren; der Satz lässt die Unterhaltspflichten weg'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«doivent être mis»: Der deutsche Satz sagt ''sollen ... gleichgestellt werden'' (Soll-Vorschrift), die Übersetzung sagt ''doivent être mis'' (Müssen/Vernflichtung, Indikativ statt Konjunktiv der Zukunft)'
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«meno iscrizioni agli URC»: Der deutsche Satz sagt ''weniger RAV-Registrierungen'', nicht ''URC'' (URC ist nicht die offizielle italienische Abkürzung für RAV).'
+    previous:
+      de.summaryEasy.2: Laut Begründung sollen Menschen unter 25 Jahren die gleichen Taggelder erhalten.
+      de.summaryEasy.4: Die Beitragszeit bestimmt weiterhin den Anspruch auf Geld.
+      fr.summary.2: Les demandeurs d'emploi de moins de 25 ans doivent être mis sur un pied d'égalité avec ceux âgés de 25 à 54 ans.
+      it.summary.3: Secondo la motivazione, le norme attuali hanno portato a una protezione minore e a meno iscrizioni agli URC invece che a un reinserimento più rapido nel mercato del lavoro.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, fr.summaryEasy.4, it.summary.3, it.summaryEasy.2, it.summaryEasy.4]

@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.304, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240304
+number: '24.304'
+title:
+  de: Kostendeckende Tarife für versorgungsrelevante Spitäler
+  fr: Accès aux soins. Pour des tarifs hospitaliers qui couvrent les coûts des prestations
+  it: Tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen fordert kostendeckende Tarife für versorgungsrelevante Spitäler.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen verlangt, dass Leistungen in der Tarifstruktur für Spitäler im Durchschnitt kostendeckend vergütet werden, insbesondere für versorgungsrelevante Spitäler.
+      facts: [f1]
+    - text: Zudem wird ein Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+      facts: [f2]
+    - text: Laut Begründung befinden sich viele grosse öffentliche Spitäler in einer kritischen finanziellen Lage, da die Behandlungstarife nicht kostendeckend seien.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will neue Regeln für die Bezahlung von Spitälern.
+      facts: [f1]
+    - text: Die Tarife sollen die Kosten der Spitäler im Durchschnitt decken.
+      facts: [f1]
+    - text: Die Tarife sollen auch an die Teuerung angepasst werden.
+      facts: [f2]
+    - text: Laut Begründung haben viele grosse öffentliche Spitäler finanzielle Probleme.
+      facts: [f3]
+    - text: Laut Begründung sind die Tarife nicht kostendeckend.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande des tarifs couvrant les coûts pour les hôpitaux essentiels aux soins.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande que les prestations soient rémunérées dans la structure tarifaire de manière à couvrir en moyenne les coûts des hôpitaux, en particulier pour les hôpitaux importants pour le système de santé.
+      facts: [f1]
+    - text: Un mécanisme permettant d'adapter les tarifs au renchérissement est également demandé.
+      facts: [f2]
+    - text: Selon le développement, de nombreux grands hôpitaux publics se trouvent dans une situation financière critique car les tarifs des traitements ne couvrent pas les coûts.
+      facts: [f3]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut de nouvelles règles pour payer les hôpitaux.
+      facts: [f1]
+    - text: Les tarifs doivent couvrir les coûts des hôpitaux en moyenne.
+      facts: [f1]
+    - text: Les tarifs doivent aussi être adaptés au renchérissement.
+      facts: [f2]
+    - text: Selon le développement, beaucoup de grands hôpitaux publics ont des problèmes financiers.
+      facts: [f3]
+    - text: Selon le développement, les tarifs ne couvrent pas les coûts.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali siano remunerate in media a copertura dei costi, in particolare per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    - text: Viene inoltre richiesto un meccanismo per tenere conto del rincaro nell'adeguamento delle tariffe.
+      facts: [f2]
+    - text: Secondo la motivazione, molti grandi ospedali pubblici si trovano in una situazione finanziaria critica poiché le tariffe di trattamento non coprono i costi.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Cantone San Gallo vuole nuove regole per il pagamento degli ospedali.
+      facts: [f1]
+    - text: Le tariffe devono coprire i costi degli ospedali in media.
+      facts: [f1]
+    - text: Le tariffe devono essere adeguate anche al rincaro.
+      facts: [f2]
+    - text: Secondo la motivazione, molti grandi ospedali pubblici hanno problemi finanziari.
+      facts: [f3]
+    - text: Secondo la motivazione, le tariffe non coprono i costi.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, im Durchschnitt kostendeckend vergütet werden.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, dahingehend tätig zu werden, dass die erbrachten Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, welche Leistungsaufträge für regionale End- und Maximalversorgung wahrnehmen, sowie umfassende Vorhalteleistungen sicherstellen, im Durchschnitt kostendeckend vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Einführung eines Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+  quote: Es soll auch ein Mechanismus vorgesehen werden, welcher die Anpassung der Tarife an die Teuerung berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung befinden sich viele grosse öffentliche Spitäler in einer kritischen finanziellen Lage, da die Behandlungstarife nicht kostendeckend sind.
+  quote: Viele grosse öffentliche Spitäler in der Schweiz sehen sich aktuell mit einer kritischen finanziellen Situation konfrontiert, da die Tarife für die Behandlungen nicht kostendeckend sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Orientierung an kostengünstigen Spitälern problematisch ist, wenn Spitäler mit Aufträgen für End- und Maximalversorgung keine angemessene Vergütung erhalten.
+  quote: Eine solche Orientierung an den kostengünstigen Spitälern ist dann problematisch, wenn Spitäler, welche Leistungsaufträge für End- und Maximalversorgung wahrnehmen und umfassende Vorhalteleistungen erbringen, keine angemessene Vergütung für ihre spezifische Risiko- und Kostenstruktur erhalten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte eine geplante Revision der KVV, welche die Effizienzvorgabe auf die 30 Prozent kostengünstigsten Akutspitäler senkt, finanzielle Konsequenzen für versorgungsrelevante Spitäler haben.
+  quote: Während man sich bis anhin bezüglich der Effizienzvorgabe an den 40 Prozent kostengünstigsten Akutspitälern orientiert hat, sollen es gemäss einer sich in der Vernehmlassung befindlichen Revision der KVV die 30 Prozent kostengünstigen sein.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung gibt an, dass für grosse öffentliche Spitäler im ambulanten Bereich grosse Defizite durch das Angebot notwendiger, aber unrentabler Leistungen entstehen.
+  quote: Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: importants
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '8'
+    textsHash: 11786b59ad6f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9610
+      outputTokens: 1549
+      seconds: 6.8
+      calls: 6
+      chf: 0.010413
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f82fc0735b1bc68
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240304
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.12.0
+  promptVersion: '8'
+  promptHash: 5f30db24351d
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 14005
+    outputTokens: 1862
+    seconds: 19.3
+    calls: 7
+    chf: 0.003546
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importants
+      sentences: [fr.teaser.1, fr.summary.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en particulier pour ceux qui sont essentiels aux soins»: Der deutsche Satz sagt ''insbesondere für versorgungsrelevante Spitäler'' bezüglich der kostendeckenden Vergütung, nicht bezüglich der Krankenhäuser selbst. Die französische Formulierung suggeriert, dass besonders jene Spitäler, die wesentlich für die Versorgung sind, kostendeckende Tarife erhalten sollen, was eine Einschränkung darstellt, die im Deutschen nicht so steht.'
+    previous:
+      fr.summary.1: Le canton de Saint-Gall demande que les prestations soient rémunérées en moyenne de manière à couvrir les coûts des hôpitaux, en particulier pour ceux qui sont essentiels aux soins.
+    changedSentences: 0
+    retranslated: [fr.summary.1]
