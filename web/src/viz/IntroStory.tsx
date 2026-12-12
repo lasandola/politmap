@@ -7,7 +7,6 @@ import { Link } from '../layout/Link'
 import { groupColor } from '../lib/groups'
 import { EXPLODE_PAD, type HallGeom, type IntroCouncil, type IntroData, type IntroSlide, type TripForm, UNIT, hallGeoms, tripLayout } from '../lib/intro'
 import { useSwipe } from '../lib/useSwipe'
-import { PatternGlyph } from './PatternGlyph'
 
 // Intro für den ersten Besuch in sieben Tafeln (A61; Spec «Intro in sieben Plakat-Tafeln», Tafeln
 // ITDesktop, ITMobil, ITDunkel, ITFranz, ITQuer). Vollflächiger Dialog über der Startseite, als Portal
@@ -172,7 +171,7 @@ export function IntroStory({ data, calcLinks, onClose }: Props) {
           ? `${m.intro.dayOf(formatDay(nr.lastDay, m, true), m.council.NR)}, ${m.intro.dayOf(formatDay(sr.lastDay, m, true), m.council.SR)}`
           : null
     const votes = nr.leg ? m.intro.votesNote(nr.leg.number, until, !!(nr.leg.provisional || sr.leg?.provisional)) : ''
-    return (s: IntroSlide) => (s === 'trip' ? m.intro.schema : s === 'mix' || s === 'rows' ? `${votes} ${source}` : `${seats} ${source}`)
+    return (s: IntroSlide) => (s === 'trip' ? m.intro.schema : s === 'rows' ? m.intro.patNote : s === 'mix' ? `${votes} ${source}` : `${seats} ${source}`)
   }, [nr, sr, m])
 
   const mode: Mode = slide === 'alone' ? 'm3' : slide === 'chambers' || slide === 'trip' ? 'm1' : 'm4'
@@ -220,7 +219,7 @@ export function IntroStory({ data, calcLinks, onClose }: Props) {
             <HallsLayer councils={data.councils} mode={mode} on={layerOn('chambers', 'alone', 'blocks')} />
             {slides.includes('trip') && <TripLayer on={slide === 'trip'} />}
             {slides.includes('mix') && <MixLayer councils={data.councils} on={slide === 'mix'} />}
-            {slides.includes('rows') && <RowsLayer councils={data.councils} on={slide === 'rows'} />}
+            {slides.includes('rows') && <PatternLayer councils={data.councils} on={slide === 'rows'} />}
             <GoLayer councils={data.councils} on={slide === 'go'} goRef={goRef} calcLinks={calcLinks} onClose={onClose} onAgain={() => go(0)} />
           </div>
         </div>
@@ -460,45 +459,93 @@ function MixLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
   )
 }
 
-// Tafel 6: dieselben Mehrheiten als Musterzeichen mit Anzahl, Rat als Titel; Kürzel nur über der
-// ersten Zeile je Rat (luftiger, 12.12.2026)
-function RowsLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
+// Tafel 6 (Schema, 12.12.2026): erklärt das Musterzeichen. Die Sitze jedes Rats fliegen in ein
+// Kästchen pro Fraktion über einer Linie, dann springen einzelne Fraktionen unter die Linie, zuletzt
+// erscheinen die Kürzel und Ja/Nein. Beispiel ist die häufigste Mehrheit der Legislatur je Rat; die
+// Tafel zeigt keine Anzahl. Ohne Bewegung (reduzierte Bewegung, Leinwand) steht das Endbild da.
+const PT = { w: 24, h: 15, gx: 5, gy: 3 }
+
+function patLayout(geom: HallGeom, codes: GroupCode[]) {
+  const gw = codes.length * PT.w + (codes.length - 1) * PT.gx
+  const x0 = (geom.W - gw) / 2
+  // Kästchen unten in der Halbrunde (zwischen den Flügeln), darunter Platz für die Kürzel
+  const y1 = geom.H - 2 * PT.h - 2 * PT.gy - 20
+  const ly = y1 + PT.h + PT.gy
+  const y2 = ly + PT.gy
+  const tiles = new Map(codes.map((c, i) => [c, { x: x0 + i * (PT.w + PT.gx), cx: x0 + i * (PT.w + PT.gx) + PT.w / 2 }]))
+  return { x0, gw, y1, ly, y2, drop: y2 - y1, tiles }
+}
+
+function PatternLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
   const { m } = useI18n()
-  const L = councils[0].leg!.number
-  const label = m.intro.aria.rows(
-    L,
+  const geoms = useMemo(() => hallGeoms(councils.map((c) => c.hall)), [councils])
+  const label = m.intro.aria.pat(
     councils
-      .map((c) =>
-        m.intro.aria.rowsC(
-          m.council[c.hall.council],
-          m.intro.rowsHead(c.leg!.counted),
-          c.leg!.patterns.map((p) => m.intro.aria.rowsI(listJoin(namesOf(c, p.majority), m), p.count)).join('; '),
-        ),
-      )
+      .map((c) => {
+        const maj = c.leg!.patterns[0].majority
+        const yes = c.hall.groups.filter((g) => maj.includes(g.code)).map((g) => g.abbr)
+        const no = c.hall.groups.filter((g) => !maj.includes(g.code)).map((g) => g.abbr)
+        return m.intro.aria.patC(m.council[c.hall.council], listJoin(yes, m), listJoin(no, m))
+      })
       .join(' '),
   )
+  const pct = (v: number, of: number) => `${((100 * v) / of).toFixed(2)}%`
   return (
-    <Layer on={on} className="it-rows" label={label}>
-      <div className="r-wrap">
-        {councils.map((c) => (
-          <div key={c.hall.council} className="r-block">
-            <p className="r-head">
-              <span className="r-council">{m.council[c.hall.council]}</span>
-              <span className="r-sub">{m.intro.rowsHead(c.leg!.counted)}</span>
-            </p>
-            {c.leg!.patterns.map((p, j) => (
-              <div key={j} className={`r-row s${j}`}>
-                <PatternGlyph groups={c.glyphGroups} majority={p.majority} size="intro" labels />
-                <p className="r-cnt">
-                  <span className="r-num num">{p.count}</span>
-                  <span className="r-unit">{m.intro.times}</span>
-                </p>
+    <Layer on={on} className="it-pat" label={label}>
+      <div className="p-wrap">
+        {councils.map((c, i) => {
+          const geom = geoms[i]
+          const codes = c.hall.groups.map((g) => g.code)
+          const maj = c.leg!.patterns[0].majority
+          const L = patLayout(geom, codes)
+          const style = { '--bw': geom.W / UNIT, '--bh': geom.H / UNIT } as CSSProperties
+          return (
+            <div key={c.hall.council} className="p-block" style={{ '--top': ((L.y1 - 14) / UNIT).toFixed(3) } as CSSProperties}>
+              <p className="c-head">{m.council[c.hall.council]}</p>
+              <div className="p-fig">
+                <svg className="it-hall" viewBox={`0 0 ${geom.W.toFixed(1)} ${geom.H.toFixed(1)}`} style={style} aria-hidden="true">
+                  {geom.seats.map((s) => {
+                    const t = s.code ? L.tiles.get(s.code) : undefined
+                    const st = {
+                      '--c': s.code ? groupColor(s.code) : undefined,
+                      '--tx': `${t ? (t.cx - s.x).toFixed(1) : 0}px`,
+                      '--ty': `${t ? (L.y1 + PT.h / 2 - s.y).toFixed(1) : 0}px`,
+                      '--d': `${(0.04 * s.row + 0.015 * (s.i % 9)).toFixed(3)}s`,
+                    } as CSSProperties
+                    return <circle key={s.i} className={s.code ? 'seat g' : 'seat n'} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={geom.r.toFixed(2)} style={st} />
+                  })}
+                  {codes.map((code) => {
+                    const t = L.tiles.get(code)!
+                    return [L.y1, L.y2].map((y) => <rect key={`${code}-${y}`} className="pt-slot" x={t.x.toFixed(1)} y={y.toFixed(1)} width={PT.w} height={PT.h} rx="3" />)
+                  })}
+                  <line className="pt-line" x1={(L.x0 - 3).toFixed(1)} x2={(L.x0 + L.gw + 3).toFixed(1)} y1={L.ly.toFixed(1)} y2={L.ly.toFixed(1)} />
+                  {codes.map((code, k) => {
+                    const t = L.tiles.get(code)!
+                    const down = !maj.includes(code)
+                    return (
+                      <g key={code} className={down ? 'pt-drop' : undefined} style={{ '--dy': `${L.drop.toFixed(1)}px`, '--k': k } as CSSProperties}>
+                        <rect className="pt-cell" x={t.x.toFixed(1)} y={L.y1.toFixed(1)} width={PT.w} height={PT.h} rx="3" style={{ fill: groupColor(code) }} />
+                      </g>
+                    )
+                  })}
+                </svg>
+                <span className="pt-lab pt-yes" style={{ right: pct(geom.W - L.x0 + 6, geom.W), top: pct(L.y1 + PT.h / 2, geom.H) }}>
+                  {m.intro.yes}
+                </span>
+                <span className="pt-lab pt-no" style={{ right: pct(geom.W - L.x0 + 6, geom.W), top: pct(L.y2 + PT.h / 2, geom.H) }}>
+                  {m.intro.no}
+                </span>
+                {c.hall.groups.map((g, k) => (
+                  <span key={g.code} className={`pt-lab pt-name${k % 2 ? ' pt-odd' : ''}`} style={{ left: pct(L.tiles.get(g.code)!.cx, geom.W), top: pct(L.y2 + PT.h + 3, geom.H) }}>
+                    {g.abbr}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
-        ))}
+            </div>
+          )
+        })}
       </div>
-      <p className="r-key">{m.intro.glyphCap}</p>
+      <p className="p-key">{m.intro.patKey}</p>
     </Layer>
   )
 }

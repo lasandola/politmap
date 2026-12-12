@@ -1,4 +1,4 @@
-import type { Group, GroupCode, Lang, PatternItem, SessionHead } from '../data/types'
+import type { GroupCode, Lang, PatternItem, SessionHead } from '../data/types'
 import { arcPoints } from './arc.ts'
 import { hallSeats } from './hall.ts'
 
@@ -9,7 +9,7 @@ import { hallSeats } from './hall.ts'
 //   3 alone     Keine Fraktion hat allein mehr als die Hälfte. Farben, Sitzleisten mit Hälfte-Marke.
 //   4 blocks    Keine festen Mehrheiten. Jede Fraktion rückt als Block nach aussen.
 //   5 mix       Mehrheiten von Geschäft zu Geschäft. Die drei häufigsten Mehrheiten je Rat.
-//   6 rows      Politmap zeigt, wer mit wem stimmte. Dieselben als Musterzeichen mit Anzahl.
+//   6 rows      Politmap zeigt, wer mit wem stimmte. Schema: Sitze werden zu Kästchen, Ja oben, Nein unten.
 //   7 go        Jetzt selbst ansehen. Knopf «Los geht’s» schliesst das Intro, die Startseite bleibt.
 //
 // Keine neue Rechnung, alle Zahlen aus den Exporten (Datenintegrität A43): Sitze, Mehrheitsmarke und
@@ -49,7 +49,6 @@ export interface IntroLegislature {
 
 export interface IntroCouncil {
   hall: IntroHall
-  glyphGroups: Pick<Group, 'code' | 'abbr'>[] // Spalten der Musterzeichen: Fraktionen des Rats aus groups
   title: string // Sessionstitel in der Sprache der Seite (Stand der Sitze)
   lastDay: string | null // letzter Sitzungstag der Session (Stand der Abstimmungen)
   source: string // source.name
