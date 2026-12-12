@@ -101,6 +101,24 @@ export function formatDayShort(iso: string, m: Messages): { weekday: string; dat
   }
 }
 
+// Abrufzeit kurz für den Datenstand im Kopf, z. B. «12.12.2026, 07:01» (Zürcher Zeit, de/fr/it gleich)
+export function formatFetched(iso: string): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('de-CH', {
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+      timeZone: 'Europe/Zurich',
+    })
+      .formatToParts(new Date(iso))
+      .map((p) => [p.type, p.value]),
+  )
+  return `${parts.day}.${parts.month}.${parts.year}, ${parts.hour}:${parts.minute}`
+}
+
 export function formatDateTime(iso: string, m: Messages): string {
   return new Intl.DateTimeFormat(m.locale, {
     day: 'numeric',
