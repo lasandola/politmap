@@ -176,6 +176,31 @@ def test_overload_is_retried(source, infomaniak_env):  # noqa: F811
         generate_record(src, SETTINGS, writer, down)
 
 
+def test_dropped_connection_is_retried(source, infomaniak_env):  # noqa: F811
+    _, src = source
+    writer = SETTINGS.model("gemma-4-31b")
+    inner = fake_server([]).handler
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+        return inner(request)
+
+    client = ChatClient(writer.endpoint, transport=httpx.MockTransport(handler), retry_wait=0)
+    record = generate_record(src, SETTINGS, writer, client)
+    assert "error" not in record
+    assert len(calls) == 1 + 4
+
+    def always(request):
+        raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+
+    down = ChatClient(writer.endpoint, transport=httpx.MockTransport(always), retry_wait=0)
+    with pytest.raises(EndpointError, match="Verbindung getrennt"):
+        generate_record(src, SETTINGS, writer, down)
+
+
 def test_unreachable_server_stops_the_run(source):  # noqa: F811
     _, src = source
     writer = SETTINGS.model("qwen-27b")
