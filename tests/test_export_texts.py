@@ -63,6 +63,11 @@ def test_export_record_shape():
     assert out["teaser"]["de"][1] == {"text": "teaser zwei.", "facts": []}
     assert out["review"] == {"status": "unreviewed", "date": None, "languages": []}  # ohne note
     assert out["checks"] == {"status": "warn", "aiCheck": False, "warnings": ["ai_check_missing"]}
+    # Hinweise der KI-Prüfung (fr, it: Art sperrt nicht) erscheinen als Warnung ai_note
+    noted = _record()
+    noted["checks"]["rules"] = []
+    noted["checks"]["ai"] = {"findings": [], "notes": [{"check": "ai_contradiction"}]}
+    assert export_record(noted, SOURCE)[0]["checks"]["warnings"] == ["ai_note"]
     assert out["generated"] == {
         "date": "2026-12-06",
         "model": "m",

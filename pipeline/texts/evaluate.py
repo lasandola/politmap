@@ -342,9 +342,15 @@ def verify_check(
             if not asked:
                 break
             system, user = verify_messages(src, record, settings, prompts, lang, asked)
+            kinds = lang != settings.base_language
             try:
                 data, u = client.complete_json(
-                    model, system, user, check_schema(asked), "check", _check_validator(asked)
+                    model,
+                    system,
+                    user,
+                    check_schema(asked, kinds),
+                    "check",
+                    _check_validator(asked, kinds),
                 )
             except ModelError as e:
                 usage.add(e.usage)
@@ -353,7 +359,9 @@ def verify_check(
             for x in data["sentences"]:
                 if x["id"] not in asked:
                     continue
-                if x["verdict"] != "ok":
+                # fr und it: nur Arten, die im Lauf sperren (ai_check.blocking_kinds)
+                blocks = not kinds or x.get("kind") in settings.check_blocking_kinds
+                if x["verdict"] != "ok" and blocks:
                     la, kind, n = where[x["id"]]
                     text = record["texts"][la][kind][n - 1]["text"]
                     flags.setdefault(x["id"], []).append(

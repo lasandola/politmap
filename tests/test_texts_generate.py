@@ -8,7 +8,15 @@ import pytest
 
 from pipeline.texts import store
 from pipeline.texts.checks import name_pattern, texts_hash
-from pipeline.texts.generate import ai_check, decide, generate_record, lms_key, verify_facts
+from pipeline.texts.generate import (
+    _check_validator,
+    ai_check,
+    check_schema,
+    decide,
+    generate_record,
+    lms_key,
+    verify_facts,
+)
 from pipeline.texts.llm import ChatClient, parse_json
 from pipeline.texts.settings import load_text_settings
 from pipeline.texts.source import load_sources, member_names
@@ -93,6 +101,7 @@ def check_answer(user: str, findings: list[dict] | None = None) -> dict:
         hits = [
             {"issue": x["issue"], "explanation": x["explanation"]}
             | ({"words": x["words"]} if "words" in x else {})
+            | ({"kind": x["kind"]} if "kind" in x else {})
             for x in findings or []
             if (x["lang"], x["text"], x["sentence"]) == (lang, kind, int(n))
         ]
@@ -103,6 +112,8 @@ def check_answer(user: str, findings: list[dict] | None = None) -> dict:
 # Urteil der engen Prüfung aus einem Befund der inneren Form: unsupported wird new_fact,
 # jede andere Angabe contradiction (gespeichert als ai_new_fact, ai_contradiction)
 WIRE_VERDICT = {"unsupported": "new_fact", "new_fact": "new_fact"}
+# fr und it: Art der Abweichung (seit 0.13.0); alle hier gewählten Arten sperren
+WIRE_KIND = {"number": "number", "unsupported": "addition", "new_fact": "addition"}
 
 
 def wire(content):
@@ -119,18 +130,21 @@ def wire(content):
             out.append(x)
             continue
         f = (x["findings"] or [{}])[0]
+        translated = not str(x["id"]).startswith("de.")
         if x["verdict"] == "ok" and not x["findings"]:
-            out.append({"id": x["id"], "verdict": "ok", "words": "", "reason": ""})
+            item = {"id": x["id"], "verdict": "ok", "words": "", "reason": ""}
+            out.append(item | ({"kind": "none"} if translated else {}))
             continue
         verdict = WIRE_VERDICT.get(f.get("issue"), "contradiction")
-        out.append(
-            {
-                "id": x["id"],
-                "verdict": x["verdict"] if x["verdict"] not in ("ok", "problem") else verdict,
-                "words": f.get("words", ""),
-                "reason": f.get("explanation", ""),
-            }
-        )
+        item = {
+            "id": x["id"],
+            "verdict": x["verdict"] if x["verdict"] not in ("ok", "problem") else verdict,
+            "words": f.get("words", ""),
+            "reason": f.get("explanation", ""),
+        }
+        if translated:
+            item["kind"] = f.get("kind") or WIRE_KIND.get(f.get("issue"), "subject")
+        out.append(item)
     return {**content, "sentences": out}
 
 
@@ -339,6 +353,50 @@ def test_ai_check_needs_other_family_and_records_findings(source):
     clean = ChatClient(checker.endpoint, transport=fake_server([], findings=[]))
     record = ai_check(src, record, SETTINGS, checker, clean)
     assert record["checks"]["status"] == "ok", record["checks"]["rules"]
+
+
+def test_translation_findings_block_only_factual_kinds(source):
+    _, src = source
+    writer = SETTINGS.model("apertus-8b")
+    record = generate_record(
+        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([]))
+    )
+    checker = SETTINGS.model("qwen-27b")
+    wording = {
+        "lang": "fr",
+        "text": "summary",
+        "sentence": 2,
+        "issue": "translation",
+        "kind": "wording",
+        "words": "recevraient",
+        "explanation": "Konditional statt «sollen».",
+    }
+    client = ChatClient(checker.endpoint, transport=fake_server([], findings=[wording]))
+    record = ai_check(src, record, SETTINGS, checker, client)
+    ai = record["checks"]["ai"]
+    assert ai["findings"] == []
+    assert [(x["check"], x["kind"]) for x in ai["notes"]] == [("ai_contradiction", "wording")]
+    assert record["checks"]["status"] == "warn"  # Hinweis, sperrt nicht
+
+    actor = wording | {"kind": "actor", "explanation": "Ständerat statt Bundesrat."}
+    client = ChatClient(checker.endpoint, transport=fake_server([], findings=[actor]))
+    record = ai_check(src, record, SETTINGS, checker, client)
+    ai = record["checks"]["ai"]
+    assert [x["kind"] for x in ai["findings"]] == ["actor"]
+    assert "notes" not in ai
+    assert record["checks"]["status"] == "fail"
+
+
+def test_translation_check_needs_a_kind():
+    validate = _check_validator(["fr.teaser.1"], kinds=True)
+    with pytest.raises(ValueError, match="kind"):
+        validate({"sentences": [{"id": "fr.teaser.1", "verdict": "contradiction", "kind": "none"}]})
+    validate({"sentences": [{"id": "fr.teaser.1", "verdict": "ok", "kind": "none"}]})
+    item = check_schema(["fr.teaser.1"], kinds=True)["properties"]["sentences"]["items"]
+    assert "kind" in item["required"]
+    assert (
+        "kind" not in check_schema(["de.teaser.1"])["properties"]["sentences"]["items"]["required"]
+    )
 
 
 def test_decide_never_overwrites_reviewed_texts(source, tmp_path):

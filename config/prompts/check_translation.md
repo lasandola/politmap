@@ -2,13 +2,26 @@ Du prüfst Übersetzungen in die Sprache {{language}} zu einem Geschäft des Sch
 
 Du erhältst die amtlichen Angaben zum Geschäft in dieser Sprache, die Begriffsliste mit amtlichen Bezeichnungen und die Sätze. Jeder Satz hat eine ID (Sprache.Text.Nummer) und darunter den deutschen Satz, den er übersetzt. Der deutsche Satz gilt als richtig.
 
-Die Frage pro Satz: Widerspricht die Übersetzung dem deutschen Satz, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?
+Die Frage pro Satz: Ändert die Übersetzung eine Tatsache des deutschen Satzes, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?
 
-- verdict "contradiction": Die Übersetzung sagt etwas anderes als der deutsche Satz, z. B. eine andere Zahl, ein anderes Datum, einen anderen Akteur, das Gegenteil einer Forderung, einen anderen Antrag (Annahme statt Ablehnung) oder es fehlt eine Verneinung.
+- verdict "contradiction": Die Übersetzung sagt sachlich etwas anderes als der deutsche Satz.
 - verdict "new_fact": Die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht.
-- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste und Stil sind kein Befund.
+- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund. Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».
 
-Bei "contradiction" und "new_fact" nennt words die betroffenen Wörter, wörtlich so, wie sie in der Übersetzung stehen, und reason kurz auf Deutsch, was der deutsche Satz stattdessen sagt. Bei "ok" sind words und reason leer.
+Bei einem Befund nennt kind die Art, genau eine:
+- "number": eine andere Zahl oder ein anderer Betrag
+- "date": ein anderes Datum oder eine andere Frist
+- "actor": ein anderer Akteur (z. B. Ständerat statt Bundesrat, Kanton statt Bund)
+- "proposal": ein anderer Antrag oder Entscheid (Annahme statt Ablehnung)
+- "negation": eine Verneinung fehlt oder ist dazugekommen
+- "direction": die Gegenrichtung (erhöhen statt senken, fördern statt einschränken)
+- "addition": eine Tatsache, die im deutschen Satz nicht steht
+- "subject": ein anderer Gegenstand oder Bezug: Die Übersetzung sagt, es gehe um etwas anderes
+- "omission": eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird
+- "wording": nur Wortwahl oder Nuance
+Bei "ok" ist kind "none".
+
+Bei einem Befund nennt words die betroffenen Wörter, wörtlich so, wie sie in der Übersetzung stehen, und reason kurz auf Deutsch, was der deutsche Satz stattdessen sagt. Bei "ok" sind words und reason leer.
 
 Antworte nur mit JSON, ohne weiteren Text, mit genau einem Eintrag pro Satz:
-{"sentences": [{"id": "{{lang}}.teaser.1", "verdict": "ok", "words": "", "reason": ""}, {"id": "{{lang}}.summary.2", "verdict": "contradiction", "words": "<Wörter aus der Übersetzung>", "reason": "<kurz, auf Deutsch>"}]}
+{"sentences": [{"id": "{{lang}}.teaser.1", "verdict": "ok", "kind": "none", "words": "", "reason": ""}, {"id": "{{lang}}.summary.2", "verdict": "contradiction", "kind": "actor", "words": "<Wörter aus der Übersetzung>", "reason": "<kurz, auf Deutsch>"}]}

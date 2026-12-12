@@ -15,7 +15,7 @@ from .markers import marker_pattern
 from .settings import TEXT_KINDS, TextSettings
 from .source import BusinessSource, normalize
 
-SOURCE_CHECKS = {"quote_not_found", "person_name"}
+SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word"}
 
 # Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
 # Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
@@ -446,6 +446,7 @@ def rule_findings(
                         lang=x.get("lang"),
                     )
                 )
+        f += german_word_findings(record, settings, source)
 
     ai = (record.get("checks") or {}).get("ai")
     if ai and ai.get("textsHash") != texts_hash(record):
@@ -453,6 +454,71 @@ def rule_findings(
     elif not ai and record.get("texts"):
         f.append(_finding(settings, "ai_check_missing", "KI-Prüfung fehlt: monitor texts check-ai"))
     return f
+
+
+def german_word_findings(
+    record: dict, settings: TextSettings, source: BusinessSource
+) -> list[dict]:
+    """german_word: Ein Wort aus dem deutschen Satz steht unübersetzt in der fr- oder
+    it-Fassung desselben Satzes (Messlauf 3 vom 12.12.2026: «prüfen», «il Bund»). Gezählt
+    wird ein Wort mit mindestens german_word.min_chars Buchstaben, das in beiden Sätzen
+    steht (ohne Gross-/Kleinschreibung), nicht in den Rohdaten dieser Sprache (Titel und
+    Felder), nicht in der Begriffsliste des Geschäfts in dieser Sprache und nicht unter
+    german_word.ignore, und das deutsch aussieht: mit ä, ö, ü oder ß, oder in beiden Sätzen
+    gross geschrieben, nicht am Satzanfang, und ohne eine Endung aus german_word.endings (ein
+    gross geschriebenes Nomen mitten im Satz ist in fr und it ein Name, und Namen stehen in
+    den Rohdaten). Nur bei gleich vielen Sätzen."""
+    cfg = settings.raw.get("german_word") or {}
+    min_chars = int(cfg.get("min_chars", 3))
+    endings = tuple(str(x).casefold() for x in cfg.get("endings") or [])
+    ignore = cfg.get("ignore") or {}
+    entries = ((record.get("generated") or {}).get("glossary")) or []
+    base = settings.languages[0]
+    out = []
+    for lang in settings.languages[1:]:
+        official = [source.title, source.type_name, source.author, source.authority]
+        known = " ".join(
+            [x.get(lang, "") for x in official]
+            + list((source.fields.get(lang) or {}).values())
+            + [gloss.show(e[lang]) for e in entries if e.get(lang)]
+        )
+        known_words = {w.casefold() for w in _WORD.findall(normalize(known))}
+        known_words |= {str(w).casefold() for w in ignore.get(lang) or []}
+        for kind in TEXT_KINDS:
+            german, other = _sentences(record, base, kind), _sentences(record, lang, kind)
+            if not german or len(german) != len(other):
+                continue
+            for n, (a, b) in enumerate(zip(german, other, strict=True), start=1):
+                de_words = _WORD.findall(normalize(a.get("text", "")))
+                umlaut, nouns = set(), set()
+                for i, w in enumerate(de_words):
+                    c = w.casefold()
+                    if len(c) < min_chars or not c.isalpha() or c in known_words:
+                        continue
+                    if any(ch in c for ch in "äöüß"):
+                        umlaut.add(c)
+                    elif i and w[0].isupper() and not c.endswith(endings):
+                        nouns.add(c)
+                found = sorted(
+                    {
+                        w
+                        for i, w in enumerate(_WORD.findall(normalize(b.get("text", ""))))
+                        if w.casefold() in umlaut
+                        or (i and w[0].isupper() and w.casefold() in nouns)
+                    }
+                )
+                if found:
+                    out.append(
+                        _finding(
+                            settings,
+                            "german_word",
+                            f"Deutsches Wort in der Übersetzung: {', '.join(found)}",
+                            lang=lang,
+                            text=kind,
+                            sentence=n,
+                        )
+                    )
+    return out
 
 
 def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
@@ -493,8 +559,11 @@ def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
 
 
 def ai_findings_as_rules(record: dict, settings: TextSettings) -> list[dict]:
+    """Befunde der KI-Prüfung (ai_finding) und Hinweise (ai_note: fr und it, Art der
+    Abweichung sperrt nicht, ai_check.blocking_kinds) mit ihrer Stufe."""
     ai = (record.get("checks") or {}).get("ai") or {}
-    return [{**x, "level": settings.level("ai_finding")} for x in ai.get("findings") or []]
+    out = [{**x, "level": settings.level("ai_finding")} for x in ai.get("findings") or []]
+    return out + [{**x, "level": settings.level("ai_note")} for x in ai.get("notes") or []]
 
 
 def status(record: dict, settings: TextSettings) -> str:

@@ -28,7 +28,7 @@ from . import glossary as gloss
 from .checks import apply_rule_checks, number_set, quote_numbers, texts_hash
 from .llm import AnswerPending, LlmClient, ModelError, Usage
 from .markers import clean_sentences, marker_pattern
-from .settings import TEXT_KINDS, Model, TextSettings, render
+from .settings import TEXT_KINDS, TRANSLATION_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
 from .store import new_review
 
@@ -92,9 +92,17 @@ ISSUES = (
 )
 
 
-def check_schema(ids: list[str]) -> dict:
+def check_schema(ids: list[str], kinds: bool = False) -> dict:
     """Schema der KI-Prüfung: genau ein Urteil pro Satz, mit den IDs der zu prüfenden Sätze.
-    «ok» mit leeren words und reason heisst: kein Befund."""
+    «ok» mit leeren words und reason heisst: kein Befund. kinds: fr und it, mit der Art der
+    Abweichung (TRANSLATION_KINDS, bei «ok» "none")."""
+    item: dict = {
+        "id": {"type": "string", "enum": list(ids)},
+        "verdict": {"type": "string", "enum": list(VERDICTS)},
+    }
+    if kinds:
+        item["kind"] = {"type": "string", "enum": ["none", *TRANSLATION_KINDS]}
+    item |= {"words": {"type": "string"}, "reason": {"type": "string"}}
     return {
         "type": "object",
         "properties": {
@@ -102,13 +110,8 @@ def check_schema(ids: list[str]) -> dict:
                 "type": "array",
                 "items": {
                     "type": "object",
-                    "properties": {
-                        "id": {"type": "string", "enum": list(ids)},
-                        "verdict": {"type": "string", "enum": list(VERDICTS)},
-                        "words": {"type": "string"},
-                        "reason": {"type": "string"},
-                    },
-                    "required": ["id", "verdict", "words", "reason"],
+                    "properties": item,
+                    "required": list(item),
                     "additionalProperties": False,
                 },
             }
@@ -144,9 +147,10 @@ def _validate_texts(data: dict) -> None:
                 raise ValueError(f"{kind}: Satz ohne facts-Liste")
 
 
-def _check_validator(ids: list[str]):
-    """Prüft die Antwort der KI-Prüfung: keine fremden IDs, jedes Urteil vollständig.
-    Fehlende Urteile sind kein Fehler der Antwort: Für sie folgt eine Nachfrage (ai_check)."""
+def _check_validator(ids: list[str], kinds: bool = False):
+    """Prüft die Antwort der KI-Prüfung: keine fremden IDs, jedes Urteil vollständig, mit
+    kinds bei einem Befund eine Art aus TRANSLATION_KINDS. Fehlende Urteile sind kein Fehler
+    der Antwort: Für sie folgt eine Nachfrage (ai_check)."""
 
     def validate(data: dict) -> None:
         items = data["sentences"]
@@ -163,6 +167,11 @@ def _check_validator(ids: list[str]):
             for key in ("words", "reason"):
                 if not isinstance(x.get(key, ""), str):
                     raise ValueError(f"{x['id']}: {key} ist kein Text")
+            if kinds and x["verdict"] != "ok" and x.get("kind") not in TRANSLATION_KINDS:
+                raise ValueError(
+                    f"{x['id']}: kind muss bei einem Befund eines von "
+                    f"{', '.join(TRANSLATION_KINDS)} sein"
+                )
 
     return validate
 
@@ -176,6 +185,8 @@ def _as_findings(x: dict) -> dict:
         "words": x.get("words") or "",
         "explanation": (x.get("reason") or "").strip(),
     }
+    if x.get("kind") in TRANSLATION_KINDS:
+        finding["kind"] = x["kind"]
     return {"id": x["id"], "verdict": "problem", "findings": [finding]}
 
 
@@ -1429,9 +1440,15 @@ def ai_check(
                 )
             else:
                 system, user = check_messages(src, record, settings, lang=lang)
+            kinds = lang != settings.base_language
             try:
                 data, u = client.complete_json(
-                    checker, system, user, check_schema(asked), "check", _check_validator(asked)
+                    checker,
+                    system,
+                    user,
+                    check_schema(asked, kinds),
+                    "check",
+                    _check_validator(asked, kinds),
                 )
             except ModelError as e:
                 usage.add(e.usage)
@@ -1485,9 +1502,20 @@ def ai_check(
                 "sentence": n,
                 "detail": f"«{words}»: {detail}" if words else detail,
             }
+            if x.get("kind"):
+                item["kind"] = x["kind"]
             if x.get("unconfirmable"):
                 item["unconfirmable"] = x["unconfirmable"]
             findings.append(item)
+    # fr und it: Nur Sachfehler sperren (ai_check.blocking_kinds), Wortwahl und Auslassungen
+    # sind Hinweise. Ein Befund mit Zitat, das nicht im Satz steht, sperrt immer (P8).
+    blocking = settings.check_blocking_kinds
+
+    def is_note(x: dict) -> bool:
+        return bool(x.get("kind")) and x["kind"] not in blocking and not x.get("unconfirmable")
+
+    notes = [x for x in findings if is_note(x)]
+    findings = [x for x in findings if not is_note(x)]
     dismissed: list[dict] = []
     confirm = None
     if findings and settings.check_confirm:
@@ -1505,6 +1533,8 @@ def ai_check(
         "findings": findings,
         "usage": usage.as_dict(checker.price),
     }
+    if notes:
+        record["checks"]["ai"]["notes"] = notes
     if dismissed:
         record["checks"]["ai"]["dismissed"] = dismissed
     if confirm:

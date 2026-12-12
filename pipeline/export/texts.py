@@ -75,6 +75,7 @@ def export_record(
             "aiCheck": bool(checks.get("ai")),
             "warnings": sorted(
                 {x["check"] for x in checks.get("rules") or [] if x.get("level") == "warn"}
+                | ({"ai_note"} if (checks.get("ai") or {}).get("notes") else set())
             ),
         },
         "generated": {
