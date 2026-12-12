@@ -187,7 +187,7 @@ def test_correction_prompt_names_limits_from_config(source):
     words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
     assert f"höchstens {words} Wörter" in system
     assert "statementOfReasons" in system and "laut" in system
-    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "4"
+    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "5"
 
 
 def test_missing_attribution_is_corrected(tmp_path):
@@ -323,9 +323,11 @@ def test_missing_verdicts_are_asked_again(source):
     record, _ = _write(source)
     log: list = []
 
+    words = record["texts"]["de"]["summary"][0]["text"].split()[0]
+
     def drop(s):
         s[1]["verdict"] = "problem"
-        s[1]["findings"] = [{"issue": "other", "explanation": "x"}]
+        s[1]["findings"] = [{"issue": "other", "words": words, "explanation": "x"}]
         del s[2:4]
 
     r = ai_check(source, record, SETTINGS, CHECKER, _checker(drop, log))
@@ -337,6 +339,48 @@ def test_missing_verdicts_are_asked_again(source):
     assert ai["followUp"] == {"rounds": 1, "sentences": 2}
     assert ai["sentences"] == 15 and ai["usage"]["calls"] == 2
     assert [(x["lang"], x["text"], x["sentence"]) for x in ai["findings"]] == [("de", "summary", 1)]
+
+
+def _with_finding(words):
+    def rewrite(s):
+        s[1]["verdict"] = "problem"
+        s[1]["findings"] = [{"issue": "translation", "words": words, "explanation": "x"}]
+
+    return rewrite
+
+
+def test_finding_with_words_not_in_sentence_is_asked_again(source):
+    """Prüfervergleich 12.12.2026: Befund zitiert einen Satz, der nicht im Text steht."""
+    record, _ = _write(source)
+    log: list = []
+    r = ai_check(source, record, SETTINGS, CHECKER, _checker(_with_finding("steht nirgends"), log))
+    ai = r["checks"]["ai"]
+    assert len(log) == 2 and "[de.summary.1]" in log[1] and "[de.teaser.1]" not in log[1]
+    assert ai["followUp"] == {"rounds": 1, "sentences": 1, "unquoted": 1}
+    assert ai["findings"] == []  # die Nachfrage ergab «ok»
+
+
+def test_finding_quoted_from_sentence_counts(source):
+    record, _ = _write(source)
+    first = record["texts"]["de"]["summary"][0]["text"]
+    words = " ".join(first.upper().split()[:2])  # Gross-/Kleinschreibung zählt nicht
+    log: list = []
+    r = ai_check(source, record, SETTINGS, CHECKER, _checker(_with_finding(words), log))
+    ai = r["checks"]["ai"]
+    assert len(log) == 1 and "followUp" not in ai
+    assert [x["check"] for x in ai["findings"]] == ["ai_translation"]
+    assert ai["findings"][0]["detail"].startswith(f"«{words}»: ")
+
+
+def test_unquoted_finding_in_last_round_still_blocks(source):
+    record, _ = _write(source)
+    off = settings_with(lambda r: r["ai_check"].update(follow_up_rounds=0))
+    log: list = []
+    r = ai_check(source, record, off, CHECKER, _checker(_with_finding("steht nirgends"), log))
+    (f,) = r["checks"]["ai"]["findings"]
+    assert len(log) == 1 and f["check"] == "ai_translation"
+    assert "Zitat steht nicht im Satz" in f["detail"]
+    assert r["checks"]["status"] == "fail"
 
 
 def test_still_missing_after_follow_up_is_not_checked(source):

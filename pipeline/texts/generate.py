@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -92,9 +93,10 @@ def check_schema(ids: list[str]) -> dict:
         "type": "object",
         "properties": {
             "issue": {"type": "string", "enum": list(ISSUES)},
+            "words": {"type": "string"},
             "explanation": {"type": "string"},
         },
-        "required": ["issue", "explanation"],
+        "required": ["issue", "words", "explanation"],
         "additionalProperties": False,
     }
     return {
@@ -168,8 +170,26 @@ def _check_validator(ids: list[str]):
                     raise ValueError(f"{x['id']}: Eintrag in findings ist kein Objekt")
                 if not isinstance(y.get("issue"), str) or not isinstance(y.get("explanation"), str):
                     raise ValueError(f"{x['id']}: Befund ohne issue oder explanation")
+                if not isinstance(y.get("words", ""), str):
+                    raise ValueError(f"{x['id']}: words ist kein Text")
 
     return validate
+
+
+_QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "`": "'", "\u00a0": " ", "\u202f": " "})
+
+
+def _norm_words(text: str) -> str:
+    t = unicodedata.normalize("NFC", text).translate(_QUOTE_CHARS).casefold()
+    t = re.sub(r"\s+", " ", t)
+    return t.strip(" «»\"'„“”‹›.,;:!?()[]…-")
+
+
+def quoted_in_sentence(words: str | None, sentence: str) -> bool:
+    """Steht das Zitat eines Befunds (words) im geprüften Satz? Gross-/Kleinschreibung,
+    Leerraum, Apostrophe und Satzzeichen am Rand zählen nicht. Leer oder fehlend: nein."""
+    w = _norm_words(words or "")
+    return bool(w) and w in _norm_words(sentence)
 
 
 def _source_block(src: BusinessSource, lang: str, limit: int, with_title: bool = True) -> str:
@@ -745,14 +765,17 @@ def ai_check(
     usage = Usage()
     asked = ids
     follow_up = {"rounds": 0, "sentences": 0}
-    for attempt in range(1 + settings.check_follow_up_rounds):
+    unquoted_total = 0
+    rounds = 1 + settings.check_follow_up_rounds
+    for attempt in range(rounds):
         if attempt:
             follow_up["rounds"] += 1
             follow_up["sentences"] += len(asked)
             system, user = check_messages(src, record, settings, only=asked)
             user += (
-                "\n\nNachfrage: In der ersten Antwort fehlte für diese Sätze ein Urteil. "
-                "Gib für jeden genau ein Urteil ab."
+                "\n\nNachfrage: In der ersten Antwort fehlte für diese Sätze ein Urteil, oder "
+                "ein Befund nannte in words Wörter, die nicht im Satz stehen. Gib für jeden Satz "
+                "genau ein Urteil ab. Zitiere in words nur Wörter, die wörtlich im Satz stehen."
             )
         else:
             system, user = check_messages(src, record, settings)
@@ -765,11 +788,24 @@ def ai_check(
             e.usage = usage  # alle Aufrufe dieses Geschäfts zählen zum Kostendeckel
             raise
         usage.add(u)
+        last = attempt == rounds - 1
+        retry: set[str] = set()
         for x in data["sentences"]:
+            lang, kind, n = where[x["id"]]
+            text = record["texts"][lang][kind][n - 1]["text"]
+            unquoted = [y for y in x["findings"] if not quoted_in_sentence(y.get("words"), text)]
+            if unquoted and not last:
+                # Befund mit Wörtern, die nicht im Satz stehen: Urteil verwerfen und nachfragen.
+                # In der letzten Runde bleibt er stehen und sperrt (P8), gekennzeichnet.
+                retry.add(x["id"])
+                unquoted_total += len(unquoted)
+                continue
+            for y in unquoted:
+                y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
             found[x["id"]] += x["findings"]
             if x["verdict"] == "problem":
                 problem.add(x["id"])
-        judged = {x["id"] for x in data["sentences"]}
+        judged = {x["id"] for x in data["sentences"]} - retry
         asked = [i for i in asked if i not in judged]
         if not asked:
             break
@@ -784,13 +820,15 @@ def ai_check(
             else []
         )
         for x in items:
+            words = (x.get("words") or "").strip()
+            detail = x["explanation"].strip()
             findings.append(
                 {
                     "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
                     "lang": lang,
                     "text": kind,
                     "sentence": n,
-                    "detail": x["explanation"].strip(),
+                    "detail": f"«{words}»: {detail}" if words else detail,
                 }
             )
     record.setdefault("checks", {})["ai"] = {
@@ -802,6 +840,8 @@ def ai_check(
         "findings": findings,
         "usage": usage.as_dict(checker.price),
     }
+    if unquoted_total:
+        follow_up["unquoted"] = unquoted_total
     if follow_up["rounds"]:
         record["checks"]["ai"]["followUp"] = follow_up
     return apply_rule_checks(record, settings, src)

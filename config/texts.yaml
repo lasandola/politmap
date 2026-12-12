@@ -17,12 +17,16 @@
 # 0.8.0: Korrekturrunde: Der Schreiber korrigiert Befunde der Regeln (fail) einmal pro
 #        Geschäft (correction), die KI-Prüfung wird für fehlende Urteile einmal nachgefragt
 #        (ai_check.follow_up_rounds). Prompts 4 (correct).
-version: "0.8.0"
+# 0.9.0: Prüfervergleich (12.12.2026): Länge mit Zielwert und Grenze (max_* ist der Zielwert
+#        im Auftrag, gesperrt wird erst über limit_*; dazwischen over_target als Hinweis).
+#        KI-Prüfung: translation nur bei anderer Aussage, jeder Befund zitiert die Wörter aus
+#        dem Satz (words), sonst Nachfrage. Prompts 5.
+version: "0.9.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
 # 4: Korrekturauftrag an den Schreiber (correct).
-prompt_version: "4"
+prompt_version: "5"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -62,10 +66,20 @@ facts:
   quote_min_chars: 15
   quote_max_chars: 400
 
+# max_chars und max_words_per_sentence sind die Zielwerte im Schreib- und Korrekturauftrag.
+# Gesperrt wird erst über limit_chars und limit_words_per_sentence (too_long,
+# sentence_too_long); zwischen Zielwert und Grenze geht der Text online, mit dem Hinweis
+# over_target bzw. sentence_over_target (Entscheid 12.12.2026: Ziel 120, Grenze 150).
 limits:
-  teaser: {max_chars: 120, min_sentences: 1, max_sentences: 1}
-  summary: {max_chars: 600, min_sentences: 2, max_sentences: 4}
-  summaryEasy: {max_chars: 600, min_sentences: 2, max_sentences: 8, max_words_per_sentence: 15}
+  teaser: {max_chars: 120, limit_chars: 150, min_sentences: 1, max_sentences: 1}
+  summary: {max_chars: 600, limit_chars: 750, min_sentences: 2, max_sentences: 4}
+  summaryEasy:
+    max_chars: 600
+    limit_chars: 750
+    min_sentences: 2
+    max_sentences: 8
+    max_words_per_sentence: 15
+    limit_words_per_sentence: 18
 
 # Einheiten bei Zahlen: Zahl samt Einheit muss so in einem Zitat oder im Titel stehen
 # (Supervision T1). Muster pro Einheit über alle Sprachen, Gross-/Kleinschreibung egal.
@@ -94,9 +108,11 @@ checks:
     number_not_in_quotes: fail    # Zahl im Text steht in keinem Zitat und keinem Titel
     unit_not_in_quotes: fail      # Zahl samt Einheit (Mio., Mrd., %) steht so in keinem Zitat
     federal_council_position_missing: fail  # Vorstoss: Antrag des Bundesrats fehlt in summary
-    too_long: fail
+    too_long: fail                # über limit_chars
+    over_target: warn             # über dem Zielwert max_chars, unter der Grenze
     sentence_count: fail
-    sentence_too_long: fail       # einfache Sprache: Wörter pro Satz
+    sentence_too_long: fail       # einfache Sprache: Wörter pro Satz über der Grenze
+    sentence_over_target: warn    # einfache Sprache: über dem Zielwert, unter der Grenze
     banned_term: fail             # wertendes Wort
     loaded_term: fail             # Kampfbegriff
     person_name: fail             # Nachname eines Ratsmitglieds aus den Rohdaten

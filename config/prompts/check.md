@@ -16,10 +16,12 @@ Gib für jeden Satz genau ein Urteil ab, mit seiner ID. Teile Sätze nicht weite
   - evaluative: wertende Wörter, Motive, Prognosen oder Kampfbegriffe.
   - person_name: Name einer Person.
   - decision: Aussage darüber, was das Parlament entschieden hat oder wie abgestimmt wurde.
-  - translation: Die französische oder italienische Fassung sagt etwas anderes als die deutsche.
+  - translation: Die französische oder italienische Fassung macht eine andere Aussage als die deutsche: eine andere Zahl, ein anderer Akteur, eine andere Forderung, ein anderer Antrag, oder sie lässt Inhalt weg oder fügt Inhalt hinzu.
   - other: anderer Grund, in der Erklärung genau benennen.
 
-Melde nur echte Probleme, keine Stilvorlieben. In explanation (kurz, auf Deutsch): welche Wörter des Satzes falsch sind und was die Quelle stattdessen sagt. Einen korrekten Satz meldest du nicht als Befund.
+Kein Befund «translation» sind: amtliche Bezeichnungen und Abkürzungen der Zielsprache (z. B. OFSP, UFSP, EPT, ETP, EMS, CN, CE), Synonyme, eine andere Wortwahl mit derselben Bedeutung (z. B. «propose» oder «demande» für «beantragt»), ein anderer Satzbau oder eine andere Reihenfolge. Vergleiche die Fassungen nur auf ihre Aussage.
+
+Melde nur echte Probleme, keine Stilvorlieben. Jeder Befund nennt in words die betroffenen Wörter, wörtlich so, wie sie im geprüften Satz stehen (nicht aus der Quelle, nicht aus einer anderen Fassung). Fehlt etwas, zitiere die Wörter, nach denen es fehlt. In explanation (kurz, auf Deutsch): was an diesen Wörtern falsch ist und was die Quelle stattdessen sagt. Einen korrekten Satz meldest du nicht als Befund.
 
 Antworte nur mit JSON, ohne weiteren Text, mit einem Eintrag pro Satz:
-{"sentences": [{"id": "de.teaser.1", "verdict": "ok", "findings": []}, {"id": "fr.summary.2", "verdict": "problem", "findings": [{"issue": "translation", "explanation": "<kurz, auf Deutsch>"}]}]}
+{"sentences": [{"id": "de.teaser.1", "verdict": "ok", "findings": []}, {"id": "fr.summary.2", "verdict": "problem", "findings": [{"issue": "translation", "words": "<Wörter aus dem Satz>", "explanation": "<kurz, auf Deutsch>"}]}]}
