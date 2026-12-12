@@ -94,14 +94,32 @@ def test_date_parts_count_as_belegt():
 
 def test_lengths_and_sentence_counts():
     r = record()
-    r["texts"]["de"]["teaser"] = [sentence("x" * 121)]
+    limit = SETTINGS.limit("teaser", "limit_chars")
+    r["texts"]["de"]["teaser"] = [sentence("x" * (limit + 1))]
     r["texts"]["fr"]["summary"] = [sentence("Un seul.")]
-    long_easy = " ".join(["Wort"] * 16) + "."
+    words = SETTINGS.limit("summaryEasy", "limit_words_per_sentence")
+    long_easy = " ".join(["Wort"] * (words + 1)) + "."
     r["texts"]["it"]["summaryEasy"][0]["text"] = long_easy
     found = checks_of(r)
     assert ("too_long", "de", "teaser") in found
     assert ("sentence_count", "fr", "summary") in found
     assert ("sentence_too_long", "it", "summaryEasy") in found
+
+
+def test_over_target_but_under_limit_is_only_a_hint():
+    """Entscheid 12.12.2026: Ziel 120 Zeichen, gesperrt erst über 150."""
+    r = record()
+    target = SETTINGS.limit("teaser", "max_chars")
+    assert target < SETTINGS.limit("teaser", "limit_chars")
+    r["texts"]["de"]["teaser"] = [sentence("x" * (target + 1))]
+    words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
+    r["texts"]["it"]["summaryEasy"][0]["text"] = " ".join(["Wort"] * (words + 1)) + "."
+    found = checks_of(r)
+    assert ("over_target", "de", "teaser") in found
+    assert ("sentence_over_target", "it", "summaryEasy") in found
+    assert ("too_long", "de", "teaser") not in found
+    assert ("sentence_too_long", "it", "summaryEasy") not in found
+    assert SETTINGS.level("over_target") == SETTINGS.level("sentence_over_target") == "warn"
 
 
 def test_missing_and_unknown_facts():

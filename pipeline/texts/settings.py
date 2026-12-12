@@ -258,8 +258,21 @@ def load_text_settings(
     path: Path = CONFIG / "texts.yaml", prompts_dir: Path = PROMPTS
 ) -> TextSettings:
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    _check_limits(raw.get("limits") or {})
     prompts = {n: (prompts_dir / f"{n}.md").read_text(encoding="utf-8") for n in PROMPT_FILES}
     return TextSettings(raw=raw, prompts=prompts)
+
+
+def _check_limits(limits: dict) -> None:
+    """Die Grenze (limit_*) darf nicht unter dem Zielwert (max_*) liegen, sonst gäbe es den
+    Hinweis über dem Zielwert nie und der Auftrag verlangte mehr als die Prüfung erlaubt."""
+    for kind, values in limits.items():
+        for target, limit in (
+            ("max_chars", "limit_chars"),
+            ("max_words_per_sentence", "limit_words_per_sentence"),
+        ):
+            if target in values and limit in values and values[limit] < values[target]:
+                raise ValueError(f"limits.{kind}: {limit} ist kleiner als {target}")
 
 
 def render(template: str, **values: Any) -> str:

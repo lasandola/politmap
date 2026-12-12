@@ -187,7 +187,7 @@ def test_correction_prompt_names_limits_from_config(source):
     words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
     assert f"höchstens {words} Wörter" in system
     assert "statementOfReasons" in system and "laut" in system
-    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "4"
+    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "5"
 
 
 def test_missing_attribution_is_corrected(tmp_path):
@@ -323,9 +323,11 @@ def test_missing_verdicts_are_asked_again(source):
     record, _ = _write(source)
     log: list = []
 
+    words = record["texts"]["de"]["summary"][0]["text"].split()[0]
+
     def drop(s):
         s[1]["verdict"] = "problem"
-        s[1]["findings"] = [{"issue": "other", "explanation": "x"}]
+        s[1]["findings"] = [{"issue": "other", "words": words, "explanation": "x"}]
         del s[2:4]
 
     r = ai_check(source, record, SETTINGS, CHECKER, _checker(drop, log))
@@ -337,6 +339,98 @@ def test_missing_verdicts_are_asked_again(source):
     assert ai["followUp"] == {"rounds": 1, "sentences": 2}
     assert ai["sentences"] == 15 and ai["usage"]["calls"] == 2
     assert [(x["lang"], x["text"], x["sentence"]) for x in ai["findings"]] == [("de", "summary", 1)]
+
+
+def _with_finding(words):
+    def rewrite(s):
+        s[1]["verdict"] = "problem"
+        s[1]["findings"] = [{"issue": "translation", "words": words, "explanation": "x"}]
+
+    return rewrite
+
+
+def test_finding_with_words_not_in_sentence_is_asked_again(source):
+    """Prüfervergleich 12.12.2026: Befund zitiert einen Satz, der nicht im Text steht."""
+    record, _ = _write(source)
+    log: list = []
+    r = ai_check(source, record, SETTINGS, CHECKER, _checker(_with_finding("steht nirgends"), log))
+    ai = r["checks"]["ai"]
+    assert len(log) == 2 and "[de.summary.1]" in log[1] and "[de.teaser.1]" not in log[1]
+    assert ai["followUp"] == {"rounds": 1, "sentences": 1, "unquoted": 1}
+    assert ai["findings"] == []  # die Nachfrage ergab «ok»
+
+
+def test_finding_quoted_from_sentence_counts(source):
+    record, _ = _write(source)
+    first = record["texts"]["de"]["summary"][0]["text"]
+    words = " ".join(first.upper().split()[:2])  # Gross-/Kleinschreibung zählt nicht
+    log: list = []
+    r = ai_check(source, record, SETTINGS, CHECKER, _checker(_with_finding(words), log))
+    ai = r["checks"]["ai"]
+    assert len(log) == 1 and "followUp" not in ai
+    assert [x["check"] for x in ai["findings"]] == ["ai_translation"]
+    assert ai["findings"][0]["detail"].startswith(f"«{words}»: ")
+
+
+def test_unquoted_finding_in_last_round_still_blocks(source):
+    record, _ = _write(source)
+    off = settings_with(lambda r: r["ai_check"].update(follow_up_rounds=0))
+    log: list = []
+    r = ai_check(source, record, off, CHECKER, _checker(_with_finding("steht nirgends"), log))
+    (f,) = r["checks"]["ai"]["findings"]
+    assert len(log) == 1 and f["check"] == "ai_translation"
+    assert "Zitat steht nicht im Satz" in f["detail"]
+    assert r["checks"]["status"] == "fail"
+
+
+def test_quoted_in_sentence_compares_whole_words():
+    from pipeline.texts.generate import quoted_in_sentence
+
+    assert quoted_in_sentence('"Gesetz"', "Das «Gesetz» gilt.")
+    assert quoted_in_sentence("E-ID", "Die E\u2011ID kommt.")
+    assert quoted_in_sentence("Bundesrat, beantragt", "Der Bundesrat beantragt Ablehnung.")
+    assert quoted_in_sentence("L'OFSP", "Selon l’OFSP, rien.")
+    assert not quoted_in_sentence("ab", "Der Bundesrat beantragt Ablehnung.")
+    assert not quoted_in_sentence("", "Satz.") and not quoted_in_sentence(None, "Satz.")
+
+
+def test_discarded_verdict_without_new_one_is_kept_marked(source):
+    """Review PR 10: Liefert die Nachfrage kein Urteil, bleibt das verworfene gekennzeichnet."""
+    record, _ = _write(source)
+    log: list = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        user = body["messages"][1]["content"]
+        log.append(user)
+        data = check_answer(user)
+        if len(log) == 1:
+            _with_finding("steht nirgends")(data["sentences"])
+        else:
+            data["sentences"] = []
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": json.dumps(data)}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
+    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    (f,) = r["checks"]["ai"]["findings"]
+    assert len(log) == 2 and "Zitat steht nicht im Satz" in f["detail"]
+    assert r["checks"]["status"] == "fail"
+
+
+def test_limit_below_target_is_rejected(tmp_path):
+    from pipeline.texts.settings import CONFIG, PROMPTS, load_text_settings
+
+    text = (CONFIG / "texts.yaml").read_text(encoding="utf-8")
+    bad = tmp_path / "texts.yaml"
+    bad.write_text(text.replace("limit_chars: 150", "limit_chars: 100"), encoding="utf-8")
+    with pytest.raises(ValueError, match="limit_chars ist kleiner als max_chars"):
+        load_text_settings(bad, PROMPTS)
 
 
 def test_still_missing_after_follow_up_is_not_checked(source):

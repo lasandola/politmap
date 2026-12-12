@@ -151,11 +151,11 @@ checks:
     text: summaryEasy
     sentence: 2
     detail: renforc
-  - check: too_long
-    level: fail
+  - check: over_target
+    level: warn
     lang: it
     text: summary
-    detail: 629 Zeichen, höchstens 600
+    detail: 629 Zeichen, Ziel 600
   - check: caution_term
     level: warn
     lang: it

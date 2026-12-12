@@ -92,9 +92,10 @@ def check_schema(ids: list[str]) -> dict:
         "type": "object",
         "properties": {
             "issue": {"type": "string", "enum": list(ISSUES)},
+            "words": {"type": "string"},
             "explanation": {"type": "string"},
         },
-        "required": ["issue", "explanation"],
+        "required": ["issue", "words", "explanation"],
         "additionalProperties": False,
     }
     return {
@@ -168,8 +169,25 @@ def _check_validator(ids: list[str]):
                     raise ValueError(f"{x['id']}: Eintrag in findings ist kein Objekt")
                 if not isinstance(y.get("issue"), str) or not isinstance(y.get("explanation"), str):
                     raise ValueError(f"{x['id']}: Befund ohne issue oder explanation")
+                if not isinstance(y.get("words", ""), str):
+                    raise ValueError(f"{x['id']}: words ist kein Text")
 
     return validate
+
+
+def _norm_words(text: str) -> str:
+    # Vereinheitlichung wie bei den Belegzitaten, dann ohne Gross-/Kleinschreibung und
+    # Satzzeichen: Verglichen werden nur Wörter und Zahlen, mit Wortgrenzen.
+    t = normalize(text).casefold()
+    return " ".join(re.findall(r"\w+", t))
+
+
+def quoted_in_sentence(words: str | None, sentence: str) -> bool:
+    """Steht das Zitat eines Befunds (words) im geprüften Satz? Verglichen werden die Wörter
+    in ihrer Reihenfolge, ohne Gross-/Kleinschreibung, Leerraum und Satzzeichen, nur ganze
+    Wörter («ab» steht nicht in «Ablehnung»). Leer oder fehlend: nein."""
+    w = _norm_words(words or "")
+    return bool(w) and f" {w} " in f" {_norm_words(sentence)} "
 
 
 def _source_block(src: BusinessSource, lang: str, limit: int, with_title: bool = True) -> str:
@@ -720,6 +738,16 @@ def check_messages(
     return settings.prompts["check"], user
 
 
+def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
+    """Übernimmt ein Urteil; Befunde, deren Wörter nicht im Satz stehen, gekennzeichnet."""
+    for y in x["findings"]:
+        if not quoted_in_sentence(y.get("words"), text):
+            y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
+    found[x["id"]] += x["findings"]
+    if x["verdict"] == "problem":
+        problem.add(x["id"])
+
+
 def ai_check(
     src: BusinessSource,
     record: dict,
@@ -730,9 +758,12 @@ def ai_check(
 ) -> dict:
     """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende.
 
-    Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile, folgen höchstens
-    ai_check.follow_up_rounds Nachfragen nur mit den fehlenden Sätzen; die Urteile werden
-    zusammengeführt. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
+    Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile oder nennt ein Befund in
+    words Wörter, die nicht im Satz stehen (dieses Urteil wird verworfen), folgen höchstens
+    ai_check.follow_up_rounds Nachfragen nur mit diesen Sätzen; die Urteile werden
+    zusammengeführt. In der letzten Runde bleibt ein Befund mit falschem Zitat stehen,
+    gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert.
+    Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
     (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde; ein
     Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8)."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
@@ -745,14 +776,18 @@ def ai_check(
     usage = Usage()
     asked = ids
     follow_up = {"rounds": 0, "sentences": 0}
-    for attempt in range(1 + settings.check_follow_up_rounds):
+    unquoted_total = 0
+    held: dict[str, dict] = {}  # verworfene Urteile, falls die Nachfrage keines liefert
+    rounds = 1 + settings.check_follow_up_rounds
+    for attempt in range(rounds):
         if attempt:
             follow_up["rounds"] += 1
             follow_up["sentences"] += len(asked)
             system, user = check_messages(src, record, settings, only=asked)
             user += (
-                "\n\nNachfrage: In der ersten Antwort fehlte für diese Sätze ein Urteil. "
-                "Gib für jeden genau ein Urteil ab."
+                "\n\nNachfrage: In der ersten Antwort fehlte für diese Sätze ein Urteil, oder "
+                "ein Befund nannte in words Wörter, die nicht im Satz stehen. Gib für jeden Satz "
+                "genau ein Urteil ab. Zitiere in words nur Wörter, die wörtlich im Satz stehen."
             )
         else:
             system, user = check_messages(src, record, settings)
@@ -765,14 +800,29 @@ def ai_check(
             e.usage = usage  # alle Aufrufe dieses Geschäfts zählen zum Kostendeckel
             raise
         usage.add(u)
+        last = attempt == rounds - 1
+        retry: set[str] = set()
         for x in data["sentences"]:
-            found[x["id"]] += x["findings"]
-            if x["verdict"] == "problem":
-                problem.add(x["id"])
-        judged = {x["id"] for x in data["sentences"]}
+            lang, kind, n = where[x["id"]]
+            text = record["texts"][lang][kind][n - 1]["text"]
+            unquoted = [y for y in x["findings"] if not quoted_in_sentence(y.get("words"), text)]
+            if unquoted and not last:
+                # Befund mit Wörtern, die nicht im Satz stehen: Urteil verwerfen und nachfragen.
+                # In der letzten Runde bleibt er stehen und sperrt (P8), gekennzeichnet.
+                retry.add(x["id"])
+                held[x["id"]] = x
+                unquoted_total += len(unquoted)
+                continue
+            _take_verdict(x, text, found, problem)
+            held.pop(x["id"], None)
+        judged = {x["id"] for x in data["sentences"]} - retry
         asked = [i for i in asked if i not in judged]
         if not asked:
             break
+    for sid in [i for i in asked if i in held]:
+        lang, kind, n = where[sid]
+        _take_verdict(held[sid], record["texts"][lang][kind][n - 1]["text"], found, problem)
+        asked.remove(sid)
     if asked:
         raise ModelError(f"{checker.key}: ohne Urteil: {', '.join(asked)}", usage)
     findings = []
@@ -784,13 +834,15 @@ def ai_check(
             else []
         )
         for x in items:
+            words = (x.get("words") or "").strip()
+            detail = x["explanation"].strip()
             findings.append(
                 {
                     "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
                     "lang": lang,
                     "text": kind,
                     "sentence": n,
-                    "detail": x["explanation"].strip(),
+                    "detail": f"«{words}»: {detail}" if words else detail,
                 }
             )
     record.setdefault("checks", {})["ai"] = {
@@ -802,6 +854,8 @@ def ai_check(
         "findings": findings,
         "usage": usage.as_dict(checker.price),
     }
+    if unquoted_total:
+        follow_up["unquoted"] = unquoted_total
     if follow_up["rounds"]:
         record["checks"]["ai"]["followUp"] = follow_up
     return apply_rule_checks(record, settings, src)

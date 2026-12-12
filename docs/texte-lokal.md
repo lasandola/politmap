@@ -145,7 +145,8 @@ Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Ob
    | `ai_check_missing`, `ai_check_outdated` | `check-ai` laufen lassen (auch nach Änderungen von Hand) |
    | `person_name` | Ein Name eines Ratsmitglieds. Entfernen, oder bei Fehlalarm notieren. |
    | `banned_term`, `loaded_term`, `caution_term` | wertendes Wort, Kampfbegriff oder Wort mit möglicher Wertung |
-   | `too_long`, `sentence_too_long` | Grenze aus dem Datenvertrag überschritten |
+   | `too_long`, `sentence_too_long` | Grenze (`limit_*` in `config/texts.yaml`) überschritten |
+   | `over_target`, `sentence_over_target` | nur Hinweis: über dem Zielwert, unter der Grenze |
    | `ai_unsupported`, `ai_translation` usw. | Befund der KI-Prüfung, Erklärung unter `detail` |
    | `quote_not_found` | Zitat steht nicht in der Quelle (Quelle geändert oder von Hand bearbeitet) |
 

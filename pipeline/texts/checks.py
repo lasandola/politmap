@@ -245,12 +245,23 @@ def rule_findings(
             numbers_by_kind[kind][lang] = number_set(plain_joined) | unit_pairs(plain_joined, units)
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
-            if max_chars and len(joined) > max_chars:
+            limit_chars = settings.limit(kind, "limit_chars", max_chars)
+            if limit_chars and len(joined) > limit_chars:
                 f.append(
                     _finding(
                         settings,
                         "too_long",
-                        f"{len(joined)} Zeichen, höchstens {max_chars}",
+                        f"{len(joined)} Zeichen, höchstens {limit_chars} (Ziel {max_chars})",
+                        lang=lang,
+                        text=kind,
+                    )
+                )
+            elif max_chars and len(joined) > max_chars:
+                f.append(
+                    _finding(
+                        settings,
+                        "over_target",
+                        f"{len(joined)} Zeichen, Ziel {max_chars}",
                         lang=lang,
                         text=kind,
                     )
@@ -267,6 +278,7 @@ def rule_findings(
                     )
                 )
             max_words = settings.limit(kind, "max_words_per_sentence")
+            limit_words = settings.limit(kind, "limit_words_per_sentence", max_words)
             for n, s in enumerate(sentences, start=1):
                 raw = s.get("text", "")
                 text = unmarked(raw)
@@ -313,12 +325,22 @@ def rule_findings(
                             **where,
                         )
                     )
-                if max_words and len(words(text)) > max_words:
+                n_words = len(words(text))
+                if limit_words and n_words > limit_words:
                     f.append(
                         _finding(
                             settings,
                             "sentence_too_long",
-                            f"{len(words(text))} Wörter, höchstens {max_words}",
+                            f"{n_words} Wörter, höchstens {limit_words} (Ziel {max_words})",
+                            **where,
+                        )
+                    )
+                elif max_words and n_words > max_words:
+                    f.append(
+                        _finding(
+                            settings,
+                            "sentence_over_target",
+                            f"{n_words} Wörter, Ziel {max_words}",
                             **where,
                         )
                     )
