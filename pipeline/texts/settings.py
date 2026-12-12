@@ -257,6 +257,13 @@ class TextSettings:
         return bool((self.raw.get("ai_check") or {}).get("confirm"))
 
     @property
+    def check_max_confirm(self) -> int | None:
+        """Höchstzahl der Aufrufe für die zweite Meinung pro Geschäft und Prüfung
+        (ai_check.max_confirm), None = ohne Grenze. Weitere Befunde bleiben und sperren."""
+        value = (self.raw.get("ai_check") or {}).get("max_confirm")
+        return None if value is None else max(int(value), 0)
+
+    @property
     def base_language(self) -> str:
         """Ausgangssprache: Die Texte entstehen auf Deutsch, die übrigen sind Übersetzungen."""
         return self.languages[0]

@@ -137,8 +137,10 @@ def test_correction_cannot_add_facts(source):
     assert corr["changedSentences"] == 0
     assert record["texts"]["de"]["teaser"][0]["text"] == LONG_TEASER.strip()
     assert record["checks"]["status"] == "fail"
-    # Beide Versuche zählen: Belegliste, 3 Sprachen, 2 Korrekturversuche
-    assert record["generated"]["usage"]["calls"] == 6
+    # Beide Versuche zählen: Belegliste, Texte, 2 Korrekturversuche; die deutsche Fassung
+    # bleibt gesperrt, darum keine Übersetzung (Review R4)
+    assert record["generated"]["usage"]["calls"] == 4
+    assert record["generated"]["translation"]["skipped"].endswith("fail: too_long")
     assert "error" not in record
 
 
@@ -467,11 +469,18 @@ def test_discarded_verdict_without_new_one_is_kept_marked(source):
     client = ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
     r = ai_check(source, record, SETTINGS, CHECKER, client)
     (f,) = r["checks"]["ai"]["findings"]
-    checks = [u for u in log if "Befund der ersten Prüfung" not in u]
-    assert len(checks) == 2 and "Zitat steht nicht im Satz" in f["detail"]
-    # Die zweite Meinung lieferte keine gültige Antwort: Der Befund bleibt und sperrt
-    assert f["confirmation"] == "zweite Meinung ohne gültige Antwort"
-    assert r["checks"]["ai"]["confirm"] == {"asked": 1, "confirmed": 0, "dismissed": 0, "failed": 1}
+    assert len(log) == 2 and "Zitat steht nicht im Satz" in f["detail"]
+    # Nichts zu prüfen: keine zweite Meinung, der Befund sperrt direkt (Review R2)
+    assert not [u for u in log if "Befund der ersten Prüfung" in u]
+    assert f["confirmation"] == "nicht gestellt (Zitat steht nicht im Satz)"
+    assert "unconfirmable" not in f
+    assert r["checks"]["ai"]["confirm"] == {
+        "asked": 0,
+        "confirmed": 0,
+        "dismissed": 0,
+        "failed": 0,
+        "notAsked": 1,
+    }
     assert r["checks"]["status"] == "fail"
 
 
@@ -641,6 +650,7 @@ def test_dismissed_ai_finding_does_not_block(api, raw, tmp_path):  # noqa: F811
         "sentence": 1,
         "issue": "translation",
         "explanation": "OFSP ist falsch.",
+        "words": TEXTS["fr"]["summary"][0]["text"].split()[0],
     }
     api["transport"] = fake_server(log, findings=[finding], confirm=False)
     sel = runner.select(SETTINGS, raw, ids="20260001")
@@ -748,3 +758,152 @@ def test_failed_second_check_restores_texts(source):
     assert r["generated"]["aiCorrection"]["error"].startswith("zweite KI-Prüfung")
     assert r["checks"]["ai"]["textsHash"] == texts_hash(r)
     assert r["checks"]["status"] == "fail"
+
+
+# Review-Befunde zur zweiten Meinung und Korrektur (R1 bis R4)
+
+
+def _problem_checker(log, findings, confirm=None):
+    """Prüfer mit festen Befunden in de.teaser.1 (findings: Liste für das Urteil) und einer
+    Antwort der zweiten Meinung confirm(user) (Standard: bestätigt)."""
+
+    def handler(request):
+        body = json.loads(request.content)
+        system, user = body["messages"][0]["content"], body["messages"][1]["content"]
+        if "zweite Meinung" in system:
+            log.append("confirm")
+            content = (confirm or confirm_answer)(user)
+        elif "verdict" in system:
+            log.append("check")
+            content = check_answer(user)
+            content["sentences"][0] = {
+                "id": "de.teaser.1",
+                "verdict": "problem",
+                "findings": findings,
+            }
+        else:
+            log.append("write")
+            content = answer(system, user)
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+        )
+
+    return httpx.MockTransport(handler)
+
+
+QUOTED = {"issue": "unsupported", "words": "Gemeinden", "explanation": "x"}
+
+
+@pytest.mark.parametrize("status", ["reviewed", "rejected"])
+def test_reviewed_text_is_not_corrected(source, status):
+    """R1: Einen von Menschen geprüften Text korrigiert und übersetzt kein Modell neu."""
+    from pipeline.texts.generate import review_record
+
+    record, _ = _write(source)
+    record["review"]["status"] = status
+    texts = json.loads(json.dumps(record["texts"]))
+    log: list = []
+    transport = _problem_checker(log, [QUOTED])
+    client = ChatClient(CHECKER.endpoint, transport=transport)
+    writer_client = ChatClient(WRITER.endpoint, transport=transport)
+    r = review_record(source, record, SETTINGS, CHECKER, client, None, WRITER, writer_client)
+    assert log == ["check", "confirm"]
+    assert r["texts"] == texts and "aiCorrection" not in r["generated"]
+    assert r["checks"]["status"] == "fail"
+
+
+def test_problem_without_finding_blocks_without_second_opinion(source):
+    """R2: Urteil «problem» ohne Befund: nichts zu prüfen, sperrt direkt."""
+    record, _ = _write(source)
+    log: list = []
+    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, []))
+    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    (f,) = r["checks"]["ai"]["findings"]
+    assert log == ["check"]
+    assert f["check"] == "ai_other" and f["sentence"] == 1
+    assert f["confirmation"] == "nicht gestellt (Urteil «problem» ohne Angabe eines Befunds)"
+    assert r["checks"]["ai"]["confirm"]["notAsked"] == 1
+    assert r["checks"]["status"] == "fail"
+
+
+def test_dismissal_needs_a_reason(source):
+    """R2: Verwerfen ohne Begründung ist ungültig; ohne gültige Antwort bleibt der Befund."""
+    record, _ = _write(source)
+    log: list = []
+
+    def empty(user):
+        return {"confirmed": False, "words": "", "reason": " "}
+
+    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, [QUOTED], empty))
+    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    (f,) = r["checks"]["ai"]["findings"]
+    assert log == ["check", "confirm", "confirm"]  # zweiter Versuch mit dem Fehler
+    assert f["confirmation"] == "zweite Meinung ohne gültige Antwort"
+    assert "dismissed" not in r["checks"]["ai"] and r["checks"]["status"] == "fail"
+
+
+def test_confirm_prompt_confirms_in_doubt():
+    """R2: Im Zweifel bestätigen, verwerfen nur mit Nachweis."""
+    prompt = SETTINGS.prompts["confirm"]
+    assert "Im Zweifel bestätigst du" in prompt
+    assert "nachweislich nicht zutrifft" in prompt
+    assert "nicht begründen kannst" not in prompt
+
+
+def test_second_opinion_is_limited(source):
+    """R3: höchstens ai_check.max_confirm Aufrufe, weitere Befunde sperren."""
+    record, _ = _write(source)
+    assert SETTINGS.check_max_confirm == 6
+    one = settings_with(lambda r: r["ai_check"].update(max_confirm=1))
+    log: list = []
+    second = {"issue": "other", "words": "Gemeinden", "explanation": "y"}
+    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, [QUOTED, second]))
+    r = ai_check(source, record, one, CHECKER, client)
+    ai = r["checks"]["ai"]
+    assert log == ["check", "confirm"]
+    assert [x["confirmation"] for x in ai["findings"]] == [
+        "«Gemeinden»: Attrappe",
+        "nicht gestellt (ai_check.max_confirm erreicht)",
+    ]
+    assert ai["confirm"] == {
+        "asked": 1,
+        "confirmed": 1,
+        "dismissed": 0,
+        "failed": 0,
+        "overLimit": 1,
+    }
+    assert r["checks"]["status"] == "fail"
+
+
+def test_blocked_german_text_is_not_translated_or_checked(api, raw, tmp_path):  # noqa: F811
+    """R4: Bleibt die deutsche Fassung nach der Korrektur gesperrt, keine Übersetzung und
+    keine KI-Prüfung; der nächste Lauf prüft auch nicht."""
+    log: list = []
+    api["transport"] = fake_server(log, texts=_texts(_long_teaser))  # Korrektur ändert nichts
+    sel = runner.select(SETTINGS, raw, ids="20260001")
+    writer, checker = SETTINGS.model("gemma-4-31b"), SETTINGS.model("mistral-small-4")
+    content = tmp_path / "content"
+    result = runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
+    assert _systems(log) == ["facts", "texts", "correct"]
+    assert result.checked[20260001] == "untranslated"
+    record = store.load(20260001, content)
+    assert record["generated"]["translation"] == {
+        "from": "de",
+        "languages": [],
+        "skipped": "deutsche Fassung nach der Korrektur mit Befund fail: too_long",
+    }
+    assert set(record["texts"]) == {"de"} and record["checks"]["status"] == "fail"
+    assert record["generated"]["usage"]["calls"] == 3
+    md = runner.summary_markdown(result, SETTINGS, content)
+    assert "nicht übersetzt (deutsche Fassung gesperrt) 1" in md
+    log.clear()
+    again = runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
+    assert log == [] and again.checked[20260001] == "untranslated"
+
+
+def test_blocked_german_text_is_translated_without_correction(source):
+    """R4 gilt nur mit Korrektur: Ohne correction.enabled bleibt es bei der Übersetzung."""
+    off = settings_with(lambda r: r["correction"].update(enabled=False))
+    record, log = _write(source, settings=off, texts=_texts(_long_teaser))
+    assert _systems(log).count("translate") == 2
+    assert "skipped" not in record["generated"]["translation"]

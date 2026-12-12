@@ -11,8 +11,9 @@ Regeln für dein Urteil:
 - Amtliche Bezeichnungen und Abkürzungen aus dem amtlichen Text in fr oder it und aus der Begriffsliste sind korrekt.
 - Eine fr- oder it-Fassung ist nur falsch, wenn sie eine andere Aussage macht als die deutsche Fassung. Synonyme, Satzbau und Wortwahl mit derselben Bedeutung sind kein Fehler.
 - Kein Vorwissen: Massgebend sind nur die Angaben in der Nachricht.
-- confirmed true nur, wenn der Befund zutrifft. Dann nennst du in words die betroffenen Wörter, wörtlich so, wie sie im Satz stehen, und in reason kurz auf Deutsch, was falsch ist.
-- confirmed false, wenn der Befund nicht zutrifft oder du ihn mit den Angaben nicht begründen kannst. Dann nennst du in reason kurz auf Deutsch, warum (words darf leer sein).
+- Im Zweifel bestätigst du den Befund.
+- confirmed true, wenn der Befund zutrifft oder du nicht zeigen kannst, dass er nicht zutrifft. Dann nennst du in words die betroffenen Wörter, wörtlich so, wie sie im Satz stehen, und in reason kurz auf Deutsch, was falsch ist.
+- confirmed false nur, wenn der Befund nachweislich nicht zutrifft. Dann zeigst du in reason kurz auf Deutsch, dass die beanstandeten Wörter durch die Zitate der Fakten des Satzes, die amtlichen Angaben oder die amtlichen Texte gedeckt sind, und nennst die Stelle (words darf leer sein).
 
 Antworte nur mit JSON, ohne weiteren Text:
 {"confirmed": false, "words": "", "reason": "<kurz, auf Deutsch>"}

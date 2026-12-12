@@ -84,12 +84,14 @@ TEXTS = {
 
 def check_answer(user: str, findings: list[dict] | None = None) -> dict:
     """Antwort der KI-Prüfung: ein Urteil pro Satz-ID aus dem Auftrag. findings in der
-    gespeicherten Form (lang, text, sentence, issue, explanation) werden «problem»."""
+    gespeicherten Form (lang, text, sentence, issue, explanation, optional words) werden
+    «problem»."""
     out = []
     for sid in re.findall(r"^\[(\w+\.\w+\.\d+)\]", user, flags=re.MULTILINE):
         lang, kind, n = sid.split(".")
         hits = [
             {"issue": x["issue"], "explanation": x["explanation"]}
+            | ({"words": x["words"]} if "words" in x else {})
             for x in findings or []
             if (x["lang"], x["text"], x["sentence"]) == (lang, kind, int(n))
         ]

@@ -178,10 +178,14 @@ correction:
 # den fehlenden Sätzen. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft.
 # confirm: Zu jedem Befund fragt der Lauf dasselbe Prüfmodell ein zweites Mal, nur zu
 # diesem Satz (config/prompts/confirm.md). Nicht bestätigte Befunde sperren nicht, sie stehen
-# mit Grund unter checks.ai.dismissed.
+# mit Grund unter checks.ai.dismissed. Keine zweite Meinung zu Befunden ohne Prüfgegenstand
+# (Zitat nicht im Satz, Urteil «problem» ohne Befund): Sie sperren direkt.
+# max_confirm: höchstens so viele Aufrufe der zweiten Meinung pro Geschäft und Prüfung
+# (Kosten); weitere Befunde bleiben bestehen und sperren.
 ai_check:
   follow_up_rounds: 1
   confirm: true
+  max_confirm: 6
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/

@@ -445,6 +445,13 @@ def generate_record(
         return record
     # Korrektur der deutschen Fassung, dann Übersetzung; der Verbrauch zählt zum Schreiben
     correct_record(src, record, settings, writer, client, names, usage, langs=[base])
+    held = untranslated_reason(record, settings)
+    if held:
+        # Deutsche Fassung bleibt gesperrt: keine Übersetzung, keine KI-Prüfung (Kosten)
+        record["generated"]["translation"] = {"from": base, "languages": [], "skipped": held}
+        record["generated"]["usage"] = usage.as_dict(writer.price)
+        apply_rule_checks(record, settings, src, names)
+        return record
     try:
         translate_record(src, record, settings, writer, client, usage)
     except ModelError as e:
@@ -459,6 +466,19 @@ def generate_record(
 
 
 # Übersetzung (docs/texte.md, Übersetzung)
+
+
+def untranslated_reason(record: dict, settings: TextSettings) -> str | None:
+    """Grund, die Übersetzung auszulassen: Mit Korrektur (correction.enabled) hat die deutsche
+    Fassung nach der Regelkorrektur noch Befunde fail (Regeln, Sprache de). Der Text bleibt
+    gesperrt, Übersetzung und KI-Prüfung würden nur kosten. None = übersetzen."""
+    if not settings.correction_rounds:
+        return None
+    base = settings.base_language
+    checks = sorted({x["check"] for x in rule_fails(record) if x.get("lang") == base})
+    if not checks:
+        return None
+    return f"deutsche Fassung nach der Korrektur mit Befund fail: {', '.join(checks)}"
 
 
 def translation_schema(ids: list[str]) -> dict:
@@ -1142,10 +1162,21 @@ def _confirm(
 ) -> tuple[list[dict], list[dict], dict]:
     """Zweite Meinung zu jedem Befund (ai_check.confirm). Ergebnis: bestätigte Befunde (mit
     «confirmation»), verworfene (mit «reason») und Zählung. Ohne gültige Antwort bleibt ein
-    Befund bestehen (er sperrt), gekennzeichnet."""
+    Befund bestehen (er sperrt), gekennzeichnet. Nicht gefragt wird zu Befunden ohne
+    Prüfgegenstand (Zitat nicht im Satz, Urteil «problem» ohne Befund) und über
+    ai_check.max_confirm hinaus: Diese Befunde bleiben und sperren (P8), gekennzeichnet."""
     kept, dismissed = [], []
     stats = {"asked": 0, "confirmed": 0, "dismissed": 0, "failed": 0}
+    limit = settings.check_max_confirm
     for f in findings:
+        if f.get("unconfirmable"):
+            stats["notAsked"] = stats.get("notAsked", 0) + 1
+            kept.append({**f, "confirmation": f"nicht gestellt ({f['unconfirmable']})"})
+            continue
+        if limit is not None and stats["asked"] >= limit:
+            stats["overLimit"] = stats.get("overLimit", 0) + 1
+            kept.append({**f, "confirmation": "nicht gestellt (ai_check.max_confirm erreicht)"})
+            continue
         stats["asked"] += 1
         text = record["texts"][f["lang"]][f["text"]][f["sentence"] - 1]["text"]
         system, user = confirm_messages(src, record, settings, f)
@@ -1169,11 +1200,17 @@ def _confirm(
     return kept, dismissed, stats
 
 
+# Befunde ohne Prüfgegenstand: keine zweite Meinung, sie sperren direkt (P8)
+UNQUOTED = "Zitat steht nicht im Satz"
+NO_FINDING = "Urteil «problem» ohne Angabe eines Befunds"
+
+
 def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
     """Übernimmt ein Urteil; Befunde, deren Wörter nicht im Satz stehen, gekennzeichnet."""
     for y in x["findings"]:
         if not quoted_in_sentence(y.get("words"), text):
             y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
+            y["unconfirmable"] = UNQUOTED
     found[x["id"]] += x["findings"]
     if x["verdict"] == "problem":
         problem.add(x["id"])
@@ -1197,8 +1234,10 @@ def ai_check(
     Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
     (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde; ein
     Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8).
-    Mit ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells; nicht
-    bestätigte Befunde stehen unter checks.ai.dismissed und sperren nicht."""
+    Mit ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
+    ai_check.max_confirm Aufrufe; nicht bestätigte Befunde stehen unter checks.ai.dismissed und
+    sperren nicht. Befunde mit Zitat, das nicht im Satz steht, und ai_other ohne Befund gehen
+    nicht in die zweite Meinung, sie sperren direkt."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
@@ -1262,28 +1301,31 @@ def ai_check(
     for sid in ids:
         lang, kind, n = where[sid]
         items = found[sid] or (
-            [{"issue": "other", "explanation": "Urteil «problem» ohne Angabe eines Befunds"}]
+            [{"issue": "other", "explanation": NO_FINDING, "unconfirmable": NO_FINDING}]
             if sid in problem
             else []
         )
         for x in items:
             words = (x.get("words") or "").strip()
             detail = x["explanation"].strip()
-            findings.append(
-                {
-                    "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
-                    "lang": lang,
-                    "text": kind,
-                    "sentence": n,
-                    "detail": f"«{words}»: {detail}" if words else detail,
-                }
-            )
+            item = {
+                "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
+                "lang": lang,
+                "text": kind,
+                "sentence": n,
+                "detail": f"«{words}»: {detail}" if words else detail,
+            }
+            if x.get("unconfirmable"):
+                item["unconfirmable"] = x["unconfirmable"]
+            findings.append(item)
     dismissed: list[dict] = []
     confirm = None
     if findings and settings.check_confirm:
         findings, dismissed, confirm = _confirm(
             src, record, settings, checker, client, findings, usage
         )
+    # Kennzeichnung nur für die zweite Meinung, nicht gespeichert
+    findings = [{k: v for k, v in x.items() if k != "unconfirmable"} for x in findings]
     record.setdefault("checks", {})["ai"] = {
         "model": checker_info or checker.describe(),
         "date": date.today().isoformat(),
@@ -1399,7 +1441,9 @@ def review_record(
     names=None,
 ) -> dict:
     """KI-Prüfung mit zweiter Meinung und höchstens einer Korrektur bestätigter Befunde
-    (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung.
+    (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung. Korrigiert und
+    neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen geprüften oder
+    abgelehnten Text ändert kein Modell (wie decide).
 
     Nach der Korrektur laufen Regeln und die ganze KI-Prüfung noch einmal (nicht, wenn die
     Korrektur nichts geändert hat); was dann bestätigt bleibt, sperrt. Scheitert der
@@ -1414,6 +1458,7 @@ def review_record(
     gen = record.get("generated") or {}
     if (
         not first["findings"]
+        or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
         or writer is None
         or writer_client is None
         or not settings.ai_correction_rounds

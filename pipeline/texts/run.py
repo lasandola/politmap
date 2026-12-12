@@ -127,6 +127,8 @@ def _write_one(
     note = f" FEHLER: {record['error']}" if record.get("error") else ""
     if corr := record["generated"].get("correction"):
         note += f", korrigiert ({corr['changedSentences']} Sätze geändert)"
+    if held := (record["generated"].get("translation") or {}).get("skipped"):
+        note += f", nicht übersetzt ({held})"
     cost = f", CHF {u['chf']:.4f}" if "chf" in u else ""
     print(
         f"{label} {src.number} {record['checks']['status']}, "
@@ -155,6 +157,9 @@ def _check_state(
     if writer.get("family") == checker.family:
         print(f"{src.number}: geschrieben von {checker.family}, Prüfung braucht andere Familie")
         return "same_family"
+    if ((record.get("generated") or {}).get("translation") or {}).get("skipped"):
+        # Deutsche Fassung gesperrt, nicht übersetzt (untranslated_reason): nicht prüfen
+        return "untranslated"
     ai = (record.get("checks") or {}).get("ai")
     if ai and ai.get("textsHash") == texts_hash(record) and not force:
         return "current"
@@ -199,6 +204,8 @@ def _check_one(
         budget.add(writer, _usage_delta(record["generated"].get("usage"), written))
     ai = record["checks"]["ai"]
     note = f", {len(ai['dismissed'])} verworfen (zweite Meinung)" if ai.get("dismissed") else ""
+    if over := (ai.get("confirm") or {}).get("overLimit"):
+        note += f", {over} ohne zweite Meinung (ai_check.max_confirm)"
     if corr := record["generated"].get("aiCorrection"):
         note += f", KI-Korrektur ({corr.get('changedSentences', 0)} Sätze geändert)"
     print(
@@ -291,7 +298,8 @@ def check_ai_many(
 ) -> dict[int, str]:
     """KI-Prüfung für die Auswahl. Ergebnis pro Geschäft: checked, failed (keine gültige
     Antwort), current (Prüfung aktuell), same_family, source_changed, no_text,
-    other_writer (nur bei only_writer) oder budget."""
+    untranslated (deutsche Fassung gesperrt, nicht übersetzt), other_writer (nur bei
+    only_writer) oder budget."""
     content = content or store.CONTENT
     out: dict[int, str] = {}
     todo = []
@@ -379,6 +387,7 @@ CHECKED_LABELS = {
     "same_family": "gleiche Modellfamilie",
     "source_changed": "Quelle geändert",
     "no_text": "ohne Text",
+    "untranslated": "nicht übersetzt (deutsche Fassung gesperrt)",
     "other_writer": "Text eines anderen Modells",
     "budget": "offen (Kostendeckel)",
 }
