@@ -1279,6 +1279,7 @@ const de = {
     // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)
     inCards: 'Die Session in Karten',
     tiles: 'Stapel der Session',
+    tilesAll: 'Alle Tage zeigen',
     tileSofar: (done: boolean): string => (done ? 'Session' : 'Bisher'),
     tileName: (day: string, n: number, seen: boolean): string => `${day}: ${n} Karten${seen ? ', gesehen' : ''}`,
     tileSofarName: (done: boolean, n: number, seen: boolean): string => `${done ? 'Die ganze Session' : 'Bisher in dieser Session'}: ${n} Karten${seen ? ', gesehen' : ''}`,

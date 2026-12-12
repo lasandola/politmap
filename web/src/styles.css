@@ -3167,8 +3167,8 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 /* Einstieg auf Startseite und Session-Seite (Tafel StoriesEinstieg) */
 .st-entry, .st-entry-wait { --st-entry-head: 200px; }
 .st-entry { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 8px; min-width: 0; }
-/* Platz des Einstiegs, solange die Stories laden (Session-Seite): Kopf + Abstand + Kacheln mit Rand, gleiche Ränder */
-.st-entry-wait { min-height: calc(var(--st-entry-head) + 14px + 132px); margin: 28px 0 8px; }
+/* Platz des Einstiegs, solange die Stories laden (Session-Seite): Kopf + Abstand + eine Reihe Kacheln mit Rand */
+.st-entry-wait { min-height: calc(var(--st-entry-head) + 14px + 122px); margin: 28px 0 8px; }
 .st-entry-line { margin: 0; font: 600 16px/1.4 var(--sans); color: var(--ink); }
 .st-entry-head {
   position: relative; overflow: hidden; min-height: var(--st-entry-head); padding: 18px 20px; border-radius: 18px; border: 1px solid var(--st-edge);
@@ -3177,11 +3177,20 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-entry-kick { position: relative; z-index: 1; margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--st-ov-acc); }
 .st-entry-h { position: relative; z-index: 1; margin: 0; max-width: 9.5em; font: 500 30px/1.12 var(--serif); color: var(--st-ov-ink); text-wrap: balance; }
 .st-entry-bh { position: absolute; right: 12px; bottom: 0; width: min(190px, 50%); height: auto; color: var(--st-ov-acc); --bh-sw: 0.75px; }
-.st-tiles { list-style: none; margin: 0 -10px; padding: 10px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: thin; }
-.st-tiles li { flex: none; }
+/* Kacheln umbrechen statt seitwärts scrollen: nichts wird angeschnitten (Sar, 12.12.2026). Innenrand 5 px
+   = Ring der Kachel (3 + 2 px), so schliessen Ring und Kopf links und rechts bündig ab. */
+.st-tiles { list-style: none; margin: 0; padding: 5px; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 14px; }
+.st-tiles li { min-width: 0; }
+.st-tiles-all { align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid var(--cell-line); border-radius: 999px; background: transparent; color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
+@media (max-width: 699px) { .st-tiles:not(.all) .st-tile-extra { display: none; } }
+@media (min-width: 700px) {
+  .st-tiles-all { display: none; }
+  /* Desktop: eine ganze Session (bis 15 Sitzungstage + «bisher») passt in eine Reihe */
+  .st-tiles { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+}
 .st-tile {
-  /* Höhe 112 px + Rand der Liste 2 × 10 px = 132 px (Platzhalter .st-entry-wait) */
-  display: flex; flex-direction: column; justify-content: space-between; width: 78px; height: 112px; padding: 10px 10px 9px; border-radius: 12px;
+  /* Höhe 112 px + Rand der Liste 2 × 5 px = 122 px (Platzhalter .st-entry-wait) */
+  display: flex; flex-direction: column; justify-content: space-between; width: 100%; max-width: 96px; height: 112px; padding: 10px 10px 9px; border-radius: 12px;
   text-decoration: none; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
 }
 .st-tile.seen { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--muted-line); }

@@ -1197,6 +1197,7 @@ const it: Messages = {
     title: 'Giorno per giorno a Palazzo federale',
     inCards: 'La sessione in schede',
     tiles: 'Pile della sessione',
+    tilesAll: 'Mostra tutti i giorni',
     tileSofar: (done) => (done ? 'Sessione' : 'Finora'),
     tileName: (day, n, seen) => `${day}: ${n} schede${seen ? ', viste' : ''}`,
     tileSofarName: (done, n, seen) => `${done ? 'Tutta la sessione' : 'Finora in questa sessione'}: ${n} schede${seen ? ', viste' : ''}`,
