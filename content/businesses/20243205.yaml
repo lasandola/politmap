@@ -29,48 +29,48 @@ texts:
     summaryEasy:
     - text: Eine Motion will den Trinkwasserverbrauch besser steuern.
       facts: [f1]
-    - text: Dafür sollen Regeln in die kantonalen Richtpläne kommen.
+    - text: Der Bundesrat soll Regeln für die kantonalen Richtpläne machen.
       facts: [f1]
     - text: Laut Begründung erwartet das Bundesamt für Umwelt im Sommer weniger Wasser.
       facts: [f3]
-    - text: Die Menge könnte laut Begründung um bis zu 50 Prozent sinken.
+    - text: Laut Begründung könnte die Wassermenge um bis zu 50 Prozent sinken.
       facts: [f3]
-    - text: Der Bundesrat findet die Richtpläne dafür nicht geeignet.
+    - text: Der Bundesrat findet die Richtpläne nicht passend für dieses Ziel.
       facts: [f4]
-    - text: Er beantragt die Ablehnung der Motion.
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f5]
   fr:
     teaser:
     - text: La Motion demande des mesures pour une gestion efficace de la consommation d'eau potable dans les plans directeurs cantonaux.
       facts: [f1]
     summary:
-    - text: La Motion demande que le Conseil fédéral intègre des mesures visant à la gestion efficace de l'eau potable parmi les exigences de contenu minimal des plans directeurs cantonaux.
+    - text: La Motion demande que le Conseil fédéral intègre des mesures pour une gestion efficace de la consommation d'eau potable parmi les exigences de contenu minimal des plans directeurs cantonaux.
       facts: [f1]
     - text: Selon le développement, l'Office fédéral de l'environnement (OFEV) prévoit une baisse du débit des eaux pouvant atteindre 50 % en été.
       facts: [f3]
     - text: Le Conseil fédéral considère que le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation d'eau potable ou les pertes dues au manque d'entretien du réseau.
       facts: [f4]
-    - text: Le Conseil fédéral propose le rejet de la Motion.
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f5]
     summaryEasy:
     - text: Une Motion veut mieux gérer la consommation d'eau potable.
       facts: [f1]
-    - text: Des règles doivent être intégrées aux plans directeurs cantonaux.
+    - text: Le Conseil fédéral doit créer des règles pour les plans directeurs cantonaux.
       facts: [f1]
     - text: Selon le développement, l'Office fédéral de l'environnement (OFEV) prévoit moins d'eau en été.
       facts: [f3]
-    - text: La quantité pourrait baisser jusqu'à 50 % selon le développement.
+    - text: Selon le développement, la quantité d'eau pourrait baisser jusqu'à 50 %.
       facts: [f3]
-    - text: Le Conseil fédéral juge les plans directeurs inadaptés pour cela.
+    - text: Le Conseil fédéral juge les plans directeurs inadaptés pour cet objectif.
       facts: [f4]
-    - text: Il propose le rejet de la Motion.
+    - text: Le Conseil fédéral demande le Rejet de la Motion.
       facts: [f5]
   it:
     teaser:
     - text: La mozione chiede misure per una gestione efficiente del consumo di acqua potabile nei piani direttori cantonali.
       facts: [f1]
     summary:
-    - text: La mozione chiede che il Consiglio federale integri misure per una gestione efficiente del consumo di acqua potabile nei requisiti minimi dei piani direttori cantonali.
+    - text: La Mo. chiede che il Consiglio federale integri misure per una gestione efficiente del consumo di acqua potabile nei requisiti minimi del contenuto dei piani direttori cantonali.
       facts: [f1]
     - text: Secondo la motivazione, l'Ufficio federale dell'ambiente (UFAM) prevede per l'estate un calo della quantità d'acqua fino al 50%.
       facts: [f3]
@@ -81,15 +81,15 @@ texts:
     summaryEasy:
     - text: Una mozione vuole gestire meglio il consumo di acqua potabile.
       facts: [f1]
-    - text: Per questo servono regole nei piani direttori cantonali.
+    - text: Il Consiglio federale deve stabilire regole per i piani direttori cantonali.
       facts: [f1]
     - text: Secondo la motivazione, l'Ufficio federale dell'ambiente (UFAM) prevede meno acqua in estate.
       facts: [f3]
-    - text: Secondo la motivazione, la quantità potrebbe scendere fino al 50%.
+    - text: Secondo la motivazione, la quantità d'acqua potrebbe scendere fino al 50%.
       facts: [f3]
-    - text: Il Consiglio federale ritiene i piani direttori non adatti.
+    - text: Il Consiglio federale ritiene i piani direttori non adatti a questo obiettivo.
       facts: [f4]
-    - text: Propone di respingere la mozione.
+    - text: Il Consiglio federale chiede di respingere la Mo.
       facts: [f5]
 facts:
 - id: f1
@@ -113,7 +113,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: warn
+  status: fail
   rules:
   - check: over_target
     level: warn
@@ -127,56 +127,53 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 5db519c47f67
+    promptVersion: '7'
+    textsHash: 6010d3a86657
     sentences: 33
-    findings: []
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Der Bundesrat soll Regeln für die kantonalen Richtpläne machen.»: Der Motionär verlangt die Aufnahme von Massnahmen in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne, nicht die Erstellung von Regeln durch den Bundesrat.'
+      confirmation: zweite Meinung ohne gültige Antwort
     usage:
-      inputTokens: 21992
-      outputTokens: 1833
-      seconds: 22.0
-      calls: 6
-      chf: 0.005773
+      inputTokens: 54521
+      outputTokens: 4350
+      seconds: 55.8
+      calls: 20
+      chf: 0.014167
       structuredOutput: json_schema
     dismissed:
     - check: ai_unsupported
       lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«Eine Motion will den Trinkwasserverbrauch besser steuern.»: Der Satz behauptet, die Motion wolle den Trinkwasserverbrauch besser steuern, während der eingereichte Text des Vorstosses den Bundesrat als Adressaten nennt. Die Aussage ist nicht belegt.'
-      reason: Der Satz ist falsch, da die Motion selbst den Trinkwasserverbrauch besser steuern will, nicht der Bundesrat. Der Bundesrat wird lediglich beauftragt, Massnahmen dafür zu ergreifen. Der Befund ist daher nicht korrekt.
-    - check: ai_unsupported
-      lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«La Motion demande des mesures pour une gestion efficace de la consommation d''eau potable dans les plans directeurs cantonaux.»: Der Satz behauptet, die Motion verlange Massnahmen, während der eingereichte Text des Vorstosses den Bundesrat als Adressaten nennt. Die Aussage ist nicht belegt.'
-      reason: Der Befund trifft nicht zu. Der Satz 'La Motion demande des mesures pour une gestion efficace de la consommation d'eau potable dans les plans directeurs cantonaux.' behauptet, dass die Motion Massnahmen für eine effiziente Bewirtschaftung des Trinkwassers in den kantonalen Richtplänen verlangt. Dies ist korrekt, da der Motionstext (submittedText) explizit Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in den kantonalen Richtplänen fordert. Der Bundesrat als Adressat ist nicht relevant für die Aussage, dass die Motion dies verlangt, da der Motionstext selbst dies als Ziel formuliert.
-    - check: ai_unsupported
-      lang: fr
+      detail: '«Eine Motion will den Trinkwasserverbrauch besser steuern.»: Der Satz spricht von einer Steuerung des Trinkwasserverbrauchs durch die Motion, aber der Motionär verlangt nur die Aufnahme von Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne.'
+      reason: Der Satz im submittedText spricht explizit von Massnahmen für ein effizientes Management des Trinkwasserverbrauchs, nicht von einer Steuerung des Trinkwasserverbrauchs. Der Motionär fordert die Integration dieser Massnahmen in die kantonalen Richtpläne, nicht die direkte Steuerung durch die Motion selbst.
+      evidence: Der Bundesrat wird beauftragt, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen.
+    - check: ai_translation
+      lang: it
       text: summary
-      sentence: 1
-      detail: '«La Motion demande que le Conseil fédéral intègre des mesures visant à la gestion efficace de l''eau potable parmi les exigences de contenu minimal des plans directeurs cantonaux.»: Der Satz behauptet, die Motion verlange, dass der Bundesrat Massnahmen integriere, während der eingereichte Text des Vorstosses den Bundesrat als Adressaten nennt. Die Aussage ist nicht belegt.'
-      reason: Der Satz behauptet, die Motion verlange eine Integration in die kantonalen Richtpläne, während der Motionstext den Bundesrat als Adressaten nennt und ihn beauftragt, Massnahmen in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufzunehmen. Die Aussage ist nicht belegt, da der Motionstext selbst den Bundesrat als Adressaten nennt und nicht die Motion als Ganzes.
-    - check: ai_unsupported
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«Une Motion veut mieux gérer la consommation d''eau potable»: Der Satz behauptet, die Motion wolle die Wasserverbrauch besser managen, was nicht im Zitat steht. Die Motion verlangt aber, dass der Bundesrat Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen für den Mindestinhalt der kantonalen Richtpläne aufnimmt.'
-      reason: Der Satz ist durch den amtlichen Text der Motion gedeckt. Die Motion verlangt zwar nicht direkt, dass der Bundesrat die Anforderungen an die Richtpläne anpasst, aber sie beauftragt den Bundesrat, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Anforderungen aufzunehmen. Dies impliziert, dass die Motion selbst den Trinkwasserverbrauch besser steuern will, indem sie den Bundesrat dazu auffordert, entsprechende Massnahmen zu ergreifen.
+      sentence: 3
+      detail: '«Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto per ridurre il consumo di acqua potabile o le perdite dovute a carenze nella manutenzione della rete.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Der Bundesrat hält den kantonalen Richtplan für kein geeignetes Instrument, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu reduzieren.'
+      reason: Der italienische Satz sagt aus, dass der kantonale Richtplan nicht geeignet ist, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu reduzieren. Dies stimmt mit der deutschen Fassung überein, die ebenfalls besagt, dass der kantonale Richtplan kein geeignetes Instrument für diese Reduktion ist. Der Befund trifft daher nicht zu.
+      evidence: Der Bundesrat hält den kantonalen Richtplan für kein geeignetes Instrument, um den Trinkwasserverbrauch oder Verluste durch mangelnden Netzunterhalt zu reduzieren.
     confirm:
-      asked: 4
+      asked: 3
       confirmed: 0
-      dismissed: 4
-      failed: 0
+      dismissed: 2
+      failed: 1
     followUp:
       rounds: 1
-      sentences: 2
-      unquoted: 2
+      sentences: 1
+      unquoted: 1
+    rounds: 2
 rejectedFacts:
 - id: f2
   field: submittedText
   lang: de
-  statement: Als Umsetzungsmöglichkeiten werden unter anderem die Aufnahme eines neuen Artikels in das Raumplanungsgesetz oder Änderungen der Gewässerschutzgesetzgebung genannt.
+  statement: Als Umsetzungsmöglichkeiten werden Änderungen am Raumplanungsgesetz, an den Richtlinien des Bundesamtes für Raumentwicklung oder an der Gewässerschutzgesetzgebung vorgeschlagen.
   quote: 'Dieses Ziel könnte beispielsweise verankert werden durch: 1. die Aufnahme eines neuen Artikels 8c über den «Inhalt des Richtplans im Bereich Wasser» in das Raumplanungsgesetz (RPG); und/oder 2. die Änderung der Richtlinien des Bundesamtes für Raumentwicklung (ARE) für die Erstellung der kantonalen Richtpläne; und/oder 3. die Änderung der Bundesgesetzgebung zum Gewässerschutz (Gewässerschutzgesetz [GSchG] und Gewässerschutzverordnung [GSchV]).'
   reason: Zitat hat 446 Zeichen
 source:
@@ -192,9 +189,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.1
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -312,11 +309,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9886
-    outputTokens: 1742
-    seconds: 28.3
-    calls: 5
-    chf: 0.002674
+    inputTokens: 15080
+    outputTokens: 1985
+    seconds: 23.4
+    calls: 7
+    chf: 0.00381
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -337,3 +334,44 @@ generated:
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«La Motion demande que le Conseil fédéral intègre des mesures visant à la gestion efficace de l''eau potable parmi les exigences de contenu minimal des plans directeurs cantonaux.»: Der deutsche Satz spricht von «Massnahmen für ein effizientes Management des Trinkwasserverbrauchs», während der französische Satz von «Massnahmen zur effizienten Verwaltung des Trinkwasserverbrauchs» spricht. Der Begriff «Management» ist nicht gleichbedeutend mit «Verwaltung».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Le Conseil fédéral propose le Rejet de la Motion.»: Der deutsche Satz spricht von «Der Bundesrat beantragt die Ablehnung der Motion», während der französische Satz von «Le Conseil fédéral schlägt die Ablehnung der Motion vor» spricht. «beantragt» ist nicht gleichbedeutend mit «schlägt vor».'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«La mozione chiede che il Consiglio federale integri misure per una gestione efficiente del consumo di acqua potabile nei requisiti minimi dei piani direttori cantonali.»: Der Satz sagt etwas anderes als der deutsche Satz: Er erwähnt nicht die Motion selbst, sondern eine Zusammenfassung der Motion.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, l''Ufficio federale dell''ambiente (UFAM) prevede meno acqua in estate.»: Der Satz sagt etwas anderes als der deutsche Satz: Er erwähnt nicht den Rückgang der Wassermenge, sondern nur weniger Wasser.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Il Consiglio federale propone di respingere la mozione.»: Der Satz sagt etwas anderes als der deutsche Satz: Er erwähnt nicht die Ablehnung der Motion, sondern schlägt vor, sie abzulehnen.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      fr.summary.1: La Motion demande que le Conseil fédéral intègre des mesures visant à la gestion efficace de l'eau potable parmi les exigences de contenu minimal des plans directeurs cantonaux.
+      fr.summaryEasy.6: Le Conseil fédéral propose le Rejet de la Motion.
+      it.summary.1: La mozione chiede che il Consiglio federale integri misure per una gestione efficiente del consumo di acqua potabile nei requisiti minimi dei piani direttori cantonali.
+      it.summaryEasy.3: Secondo la motivazione, l'Ufficio federale dell'ambiente (UFAM) prevede meno acqua in estate.
+      it.summaryEasy.6: Il Consiglio federale propone di respingere la mozione.
+    changedSentences: 0
+    retranslated: [fr.summary.1, fr.summaryEasy.6, it.summary.1, it.summaryEasy.3, it.summaryEasy.6]

@@ -15,63 +15,69 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
+    - text: Eine Motion verlangt die Einführung einer festen Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.
       facts: [f1]
     summary:
-    - text: Die Motion fordert eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente, um Prioritäten zu setzen und ineffiziente Strukturen abzubauen.
-      facts: [f1, f3]
-    - text: Der Bundesrat lehnt dies ab und beantragt die Ablehnung der Motion.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: Die Motion will eine feste Höchstgrenze für die Anzahl der Stellen beim Bund.
+    - text: Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführt.
       facts: [f1]
-    - text: Laut Begründung sollen so Prioritäten gesetzt und Strukturen abgebaut werden.
+    - text: Laut Begründung soll der Bundesrat dadurch vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.
       facts: [f3]
-    - text: Der Bundesrat lehnt dies ab.
-      facts: [f5]
-    - text: Er beantragt die Ablehnung der Motion.
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten.
+      facts: [f1]
+    - text: Laut Begründung soll der Bund so Prioritäten setzen.
+      facts: [f3]
+    - text: Laut Begründung soll der Bundesrat ineffiziente Strukturen abbauen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
   fr:
     teaser:
-    - text: Une Mo. demande l'instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
+    - text: Une Mo. demande l'instauration d'un plafond fixe pour le nombre d'EPT à la Confédération.
       facts: [f1]
     summary:
-    - text: Selon le développement, la Mo. demande un plafond fixe pour le nombre d'EPT afin d'établir des priorités et de supprimer les structures inefficaces.
-      facts: [f1, f3]
-    - text: Le Conseil fédéral refuse cela et propose le Rejet de la Mo.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: La Mo. veut un plafond fixe pour le nombre de postes à la Confédération.
+    - text: La Mo. demande que le Conseil fédéral instaure un plafond fixe pour le nombre d'EPT.
       facts: [f1]
-    - text: Selon le développement, cela doit permettre de fixer des priorités et de supprimer des structures.
+    - text: Selon le développement, le Conseil fédéral devrait ainsi établir davantage de priorités et supprimer les structures inefficaces.
       facts: [f3]
-    - text: Le Conseil fédéral refuse cela.
-      facts: [f5]
-    - text: Il propose le Rejet de la Mo.
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut un plafond fixe pour le nombre d'employés de la Confédération.
+      facts: [f1]
+    - text: Selon le développement, la Confédération doit ainsi fixer des priorités.
+      facts: [f3]
+    - text: Selon le développement, le Conseil fédéral doit supprimer les structures inefficaces.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
       facts: [f6]
   it:
     teaser:
-    - text: Una mozione chiede l'introduzione di un limite massimo per il numero di ETP presso la Confederazione.
+    - text: Una mozione chiede l'introduzione di un limite massimo fisso per il numero di ETP presso la Confederazione.
       facts: [f1]
     summary:
-    - text: Secondo la motivazione, la mozione chiede un limite massimo fisso per il numero di ETP per definire le priorità e smantellare le strutture inefficienti.
-      facts: [f1, f3]
-    - text: Il Consiglio federale respinge tale richiesta e propone di respingere la mozione.
-      facts: [f5, f6]
-    summaryEasy:
-    - text: La mozione vuole un limite massimo fisso per i posti al Bund.
+    - text: La mozione chiede che il Consiglio federale introduca un limite massimo fisso per il numero di equivalenti a tempo pieno (ETP).
       facts: [f1]
-    - text: Secondo la motivazione, servono priorità e meno strutture.
+    - text: Secondo la motivazione, il Consiglio federale dovrebbe così definire maggiormente le priorità e smantellare le strutture inefficienti.
       facts: [f3]
-    - text: Il Consiglio federale respinge la richiesta.
-      facts: [f5]
-    - text: Propone di respingere la mozione.
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un limite massimo fisso per il numero di dipendenti federali.
+      facts: [f1]
+    - text: Secondo la motivazione, la Confederazione dovrebbe così definire le priorità.
+      facts: [f3]
+    - text: Secondo la motivazione, il Consiglio federale dovrebbe smantellare le strutture inefficienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
 facts:
 - id: f1
   field: submittedText
   lang: de
-  statement: Die Motion fordert den Bundesrat auf, eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einzuführen.
+  statement: Der Bundesrat soll eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführen.
   quote: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
 - id: f2
   field: statementOfReasons
@@ -91,16 +97,26 @@ facts:
 - id: f5
   field: response
   lang: de
-  statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
-  quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
+  statement: Der Bundesrat befürchtet, dass eine Plafonierung durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
+  quote: Ausserdem könnte die Plafonierung durch Vergabe von Arbeiten an Dritte unterlaufen werden, was die angestrebten Einsparungen verhindern bzw. teilweise gar zu Mehrausgaben für den Bundeshaushalt führen könnte.
 - id: f6
   field: responseProposal
   lang: de
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: ok
-  rules: []
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
   ai:
     model:
       key: mistral-small-4
@@ -108,39 +124,131 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 470f0f01e3e4
-    sentences: 21
-    findings: []
+    promptVersion: '7'
+    textsHash: 14444771b1eb
+    sentences: 24
+    findings:
+    - check: ai_translation
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Une Mo. demande l''instauration d''un plafond fixe pour le nombre d''EPT à la Confédération.»: Der deutsche Satz sagt "verlangt", der französische sagt "demande" (fordert), was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement, le Conseil fédéral devrait ainsi établir davantage de priorités et supprimer les structures inefficaces.»: Der deutsche Satz sagt "Laut Begründung soll der Bundesrat vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.", der französische Satz sagt "sollte... einrichten", was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une Mo. veut un plafond fixe pour le nombre d''employés de la Confédération.»: Der deutsche Satz sagt "Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten.", der französische sagt "will eine feste Höchstgrenze", was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement, le Conseil fédéral doit supprimer les structures inefficaces.»: Der deutsche Satz sagt "Laut Begründung soll der Bundesrat ineffiziente Strukturen abbauen.", der französische sagt "muss... abbauen", was eine andere Aussage ist.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione, il Consiglio federale dovrebbe così definire maggiormente le priorità e smantellare le strutture inefficienti.»: Der deutsche Satz sagt ''vermehrt Prioritäten setzen'', der italienische sagt ''definire maggiormente le priorità'' (Prioritäten stärker definieren). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione, la Confederazione dovrebbe così definire le priorità.»: Der deutsche Satz sagt ''soll der Bund so Prioritäten setzen'', der italienische sagt ''dovrebbe così definire le priorità'' (soll so die Prioritäten definieren). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, il Consiglio federale dovrebbe smantellare le strutture inefficienti.»: Der deutsche Satz sagt ''soll der Bundesrat ineffiziente Strukturen abbauen'', der italienische sagt ''dovrebbe smantellare le strutture inefficienti'' (soll die Strukturen abbauen). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, il Consiglio federale dovrebbe smantellare le strutture inefficienti.»: Der deutsche Satz sagt ''soll der Bundesrat ineffiziente Strukturen abbauen'', der italienische sagt ''dovrebbe smantellare le strutture inefficienti'' (soll die Strukturen abbauen). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, il Consiglio federale dovrebbe smantellare le strutture inefficienti.»: Der deutsche Satz sagt ''soll der Bundesrat ineffiziente Strukturen abbauen'', der italienische sagt ''dovrebbe smantellare le strutture inefficienti'' (soll die ineffizienten Strukturen abbauen). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, il Consiglio federale dovrebbe smantellare le strutture inefficienti.»: Der deutsche Satz sagt ''soll der Bundesrat ineffiziente Strukturen abbauen'', der italienische sagt ''dovrebbe smantellare le strutture inefficienti'' (soll die Strukturen abbauen). Zudem fehlt im italienischen Satz die Zuschreibung ''laut Begründung''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     usage:
-      inputTokens: 16758
-      outputTokens: 1125
-      seconds: 12.7
-      calls: 4
-      chf: 0.004195
+      inputTokens: 54021
+      outputTokens: 5815
+      seconds: 82.1
+      calls: 22
+      chf: 0.015165
       structuredOutput: json_schema
     dismissed:
     - check: ai_unsupported
       lang: de
       text: teaser
       sentence: 1
-      detail: '«Eine Motion verlangt»: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur ''Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.'' Stattdessen sagt der Satz ''Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.'' (Quelle: submittedText)'
-      reason: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur 'Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.' Stattdessen sagt der Satz 'Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.' Der Befund ist damit nicht zutreffend, da der submittedText keine Aussage über die Motion selbst enthält, sondern nur über den Bundesrat.
+      detail: '«Eine Motion verlangt die Einführung einer festen Obergrenze für die Anzahl der Personal-Vollzeitäquivalente beim Bund.»: Der Satz gibt die Urheberschaft des Geschäfts nicht korrekt wieder. Der Geschäftstyp ist Motion, die Urheberschaft ist nicht angegeben. Der Satz sollte stattdessen z. B. «Der Bundesrat wird beauftragt» oder «Ein Ratsmitglied wird beauftragt» lauten.'
+      reason: Der Satz gibt die Urheberschaft des Geschäfts nicht korrekt wieder. Der Geschäftstyp ist Motion, aber der Satz spricht von einer Motion als Urheberin, was falsch ist. Der Satz sollte stattdessen z. B. «Der Bundesrat wird beauftragt» oder «Ein Ratsmitglied wird beauftragt» lauten.
+      evidence: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
     - check: ai_unsupported
-      lang: fr
+      lang: de
       text: summary
       sentence: 1
-      detail: '«Selon le développement, la Mo. demande un plafond fixe pour le nombre d''EPT afin d''établir des priorités et de supprimer les structures inefficaces.»: Der Satz gibt eine Aussage über die Motion wieder, die so nicht im submittedText steht. Im submittedText steht nur ''Il Consiglio federale è incaricato di introdurre un limite massimo fisso per il numero di collaboratori in equivalenti a tempo pieno (ETP).'' Stattdessen sagt der Satz ''La Mo. chiede un plafond fixe per il numero di ETP per definire le priorità e smantellare le strutture inefficienti.'' (Quelle: submittedText)'
-      reason: Der Befund ist falsch. Der Satz in fr.summary.1 gibt korrekt die Aussage des submittedText wieder, da 'afin d’établir des priorités et de supprimer les structures inefficaces' und 'um Prioritäten zu setzen und ineffiziente Strukturen abzubauen' dieselbe Bedeutung haben. Die amtlichen Angaben und Quellen bestätigen dies.
+      detail: '«Die Motion verlangt, dass der Bundesrat eine feste Obergrenze für die Anzahl der Personal-Vollzeitäquivalente einführt.»: Der Satz gibt die Aussage der Motion nicht korrekt wieder. Die Motion verlangt, dass der Bundesrat eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführt. Der Satz sollte stattdessen z. B. «Der Bundesrat wird beauftragt» lauten.'
+      reason: Der Satz gibt den Inhalt des Feldes 'submittedText' wörtlich wieder, das als Beleg für die Aussage über die Motion gilt.
+      evidence: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Begründung soll der Bundesrat dadurch vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen.»: Der Satz gibt die Aussage der Begründung nicht korrekt wieder. Die Begründung sagt, dass der Bundesrat durch die fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen soll, ohne die Funktionalität zu gefährden. Der Satz sollte stattdessen z. B. «Der Bundesrat soll vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen» lauten.'
+      reason: Der Satz gibt die Aussage der Begründung nicht korrekt wieder, da er die Einschränkung "ohne die Funktionalität zu gefährden" weglässt.
+      evidence: ohne die Funktionalität zu gefährden
+    - check: ai_unattributed
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Eine Motion will eine feste Höchstgrenze für die Anzahl der Bundesangestellten.»: Der Satz gibt eine Einschätzung wieder, die so nicht in den Fakten steht. Die Motion verlangt die Einführung einer fixen Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE).'
+      reason: Der Satz gibt eine Einschätzung wieder, die so nicht in den Fakten steht. Die Motion verlangt die Einführung einer fixen Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE), nicht für die Anzahl der Bundesangestellten.
+      evidence: Der Bundesrat wird beauftragt, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Laut Begründung soll der Bund so Prioritäten setzen.»: Der Satz gibt die Aussage der Begründung nicht korrekt wieder. Die Begründung sagt, dass der Bundesrat durch die fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen soll, ohne die Funktionalität zu gefährden. Der Satz sollte stattdessen z. B. «Der Bundesrat soll vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen» lauten.'
+      reason: Der Befund trifft zu, da der Satz 'Laut Begründung soll der Bund so Prioritäten setzen.' die Aussage der Begründung falsch wiedergibt. Die Begründung spricht explizit davon, dass der Bundesrat durch die fixe Obergrenze Prioritäten setzen und ineffiziente Strukturen abbauen soll, nicht der Bund selbst.
+      evidence: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Begründung soll der Bundesrat ineffiziente Strukturen abbauen.»: Der Satz gibt die Aussage der Begründung nicht korrekt wieder. Die Begründung sagt, dass der Bundesrat durch die fixe Obergrenze vermehrt Prioritäten setzen und ineffiziente Strukturen abbauen soll, ohne die Funktionalität zu gefährden. Der Satz sollte stattdessen z. B. «Der Bundesrat soll ineffiziente Strukturen abbauen» lauten.'
+      reason: Der Befund ist falsch, da der Satz die Aussage der Begründung korrekt wiedergibt. Der Befund der ersten Prüfung ist daher nicht zutreffend.
+      evidence: Mit einer fixen Obergrenze für FTE wird der Bundesrat aufgefordert, in der Bundesverwaltung vermehrt Prioritäten zu setzen und ineffiziente Strukturen abbauen, ohne die Funktionalität zu gefährden.
     confirm:
-      asked: 2
+      asked: 6
       confirmed: 0
-      dismissed: 2
+      dismissed: 6
       failed: 0
+      overLimit: 10
     followUp:
       rounds: 1
-      sentences: 4
-      unquoted: 1
+      sentences: 3
+      unquoted: 3
+    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:23+00:00'
@@ -154,9 +262,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.1
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -286,32 +394,75 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9815
-    outputTokens: 1341
-    seconds: 24.4
-    calls: 5
-    chf: 0.002499
+    inputTokens: 16864
+    outputTokens: 1607
+    seconds: 19.8
+    calls: 8
+    chf: 0.004016
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: sentence_count
-      level: fail
-      lang: de
-      text: summary
-      detail: 1 Sätze, erlaubt 2 bis 4
-    - check: federal_council_position_missing
-      level: fail
-      lang: de
-      text: summary
-      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
     - check: missing_attribution
       level: fail
       lang: de
       text: summaryEasy
-      sentence: 2
+      sentence: 3
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    changedSentences: 2
+    changedSentences: 1
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_unsupported
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Begründung sollen ineffiziente Strukturen abgebaut werden»: Die Begründung sagt, dass der Bundesrat ineffiziente Strukturen abbauen soll, nicht der Bund selbst. Zudem fehlt der Zusatz ''ohne die Funktionalität zu gefährden'', der in der Begründung enthalten ist.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement, le Conseil fédéral devrait ainsi établir davantage de priorités et supprimer les structures inefficaces.»: Der französische Satz sagt "soll" statt "will" und "soll" statt "beantragt".'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«il faut supprimer les structures inefficaces.»: Der französische Satz sagt "soll" statt "will".'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbe così definire maggiormente le priorità»: Der deutsche Satz sagt «soll vermehrt Prioritäten setzen», nicht «soll so definieren, vermehrt Prioritäten setzen».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«un limite massimo fisso per il numero di dipendenti federali»: Der deutsche Satz sagt «eine feste Höchstgrenze», nicht «un limite massimo fisso». Zudem wird im deutschen Satz «Bundesangestellten» verwendet, während der italienische Satz von «dipendenti federali» spricht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la Confederazione deve così definire le priorità»: Der deutsche Satz sagt «der Bund soll so Prioritäten setzen», nicht «la Confederazione deve così definire le priorità». Zudem fehlt «Laut Begründung».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«occorre smantellare le strutture inefficienti»: Der deutsche Satz sagt «sollen ineffiziente Strukturen abgebaut werden», nicht «occorre smantellare le strutture inefficienti». Zudem fehlt «Laut Begründung».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      de.summaryEasy.3: Laut Begründung sollen ineffiziente Strukturen abgebaut werden.
+      fr.summary.2: Selon le développement, le Conseil fédéral devrait ainsi établir davantage de priorités et supprimer les structures inefficaces.
+      it.summary.2: Secondo la motivazione, il Consiglio federale dovrebbe così definire maggiormente le priorità e smantellare le strutture inefficienti.
+      it.summaryEasy.1: Una mozione vuole un limite massimo fisso per il numero di dipendenti federali.
+      it.summaryEasy.2: Secondo la motivazione, la Confederazione deve così definire le priorità.
+    changedSentences: 1
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3]

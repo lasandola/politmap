@@ -15,57 +15,25 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine parlamentarische Initiative will die gemeinsame elterliche Sorge für unverheiratete Eltern ab der Geburt.
+    - text: Eine parlamentarische Initiative will die gemeinsame elterliche Sorge ab der Geburt für unverheiratete Eltern einführen.
       facts: [f4]
     summary:
-    - text: Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge dem Vater und der Mutter gemeinsam zusteht, bis eine entsprechende Erklärung vorliegt.
-      facts: [f1]
-    - text: Laut Begründung soll die gemeinsame elterliche Sorge unabhängig vom Familienstand der Eltern ab der Geburt anerkannt werden.
-      facts: [f4]
-    summaryEasy:
-    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz.
-      facts: [f1]
-    - text: Laut Initiative sollen unverheiratete Eltern ab der Geburt gemeinsam sorgen.
-      facts: [f4]
-    - text: Gemäss Begründung steht die Sorge aktuell zuerst nur der Mutter zu.
-      facts: [f3]
-    - text: Die KESB darf laut Begründung die alleinige Sorge weiterhin anordnen.
+    - text: Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge ab der Geburt unabhängig vom Familienstand gemeinsam zusteht.
+      facts: [f1, f4]
+    - text: Laut Begründung steht die Sorge bei unverheirateten Eltern aktuell bis zu einer gemeinsamen Erklärung oder einem Entscheid der Kindesschutzbehörde allein der Mutter zu.
+      facts: [f2, f3]
+    - text: Laut Begründung soll die Kindesschutzbehörde weiterhin befugt bleiben, die alleinige Sorge wieder einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
       facts: [f5]
-  fr:
-    teaser:
-    - text: Selon le développement, une Iv.pa. veut l'autorité parentale conjointe dès la naissance pour les parents non mariés.
-      facts: [f4]
-    summary:
-    - text: Une Iv.pa. demande une modification du Code civil afin que l'autorité parentale revienne conjointement au père et à la mère jusqu'au dépôt d'une déclaration correspondante.
-      facts: [f1]
-    - text: Selon le développement, l'autorité parentale conjointe devrait être reconnue dès la naissance, indépendamment de l'état civil des parents.
-      facts: [f4]
     summaryEasy:
-    - text: Une Iv.pa. veut modifier la loi.
+    - text: Eine parlamentarische Initiative will eine Änderung des Gesetzes.
       facts: [f1]
-    - text: Selon l'initiative, les parents non mariés doivent avoir l'autorité conjointe dès la naissance.
+    - text: Laut Begründung sollen Eltern ab der Geburt gemeinsam sorgen.
       facts: [f4]
-    - text: Selon le développement, seule la mère a l'autorité au début.
+    - text: Dies gilt auch für nicht verheiratete Eltern.
+      facts: [f4]
+    - text: Laut Begründung steht die Sorge oft zuerst der Mutter zu.
       facts: [f3]
-    - text: L'APE peut toujours ordonner l'autorité exclusive selon le développement.
-      facts: [f5]
-  it:
-    teaser:
-    - text: Un'Iv.pa. vuole l'autorità parentale congiunta dalla nascita per i genitori non coniugati, secondo la motivazione.
-      facts: [f4]
-    summary:
-    - text: Un'Iv.pa. richiede una modifica del Codice civile affinché l'autorità parentale spetti congiuntamente al padre e alla madre fino a quando non sia presentata la relativa dichiarazione.
-      facts: [f1]
-    - text: Secondo la motivazione, l'autorità parentale congiunta dovrebbe essere riconosciuta dalla nascita, indipendentemente dallo stato civile dei genitori.
-      facts: [f4]
-    summaryEasy:
-    - text: Un'Iv.pa. vuole cambiare la legge.
-      facts: [f1]
-    - text: Secondo l'iniziativa, i genitori non coniugati devono avere l'autorità parentale congiunta dalla nascita.
-      facts: [f4]
-    - text: Secondo la motivazione, attualmente l'autorità parentale spetta prima solo alla madre.
-      facts: [f3]
-    - text: Secondo la motivazione, l'APM può continuare a ordinare l'autorità parentale esclusiva.
+    - text: Die Behörde darf die alleinige Sorge laut Begründung wieder einführen.
       facts: [f5]
 facts:
 - id: f1
@@ -76,12 +44,12 @@ facts:
 - id: f2
   field: statementOfReasons
   lang: de
-  statement: Laut Begründung müssen unverheiratete Eltern derzeit eine gemeinsame Erklärung abgeben, um die gemeinsame elterliche Sorge zu begründen.
+  statement: Die Begründung führt an, dass bei Kindern unverheirateter Eltern derzeit eine gemeinsame Erklärung nötig ist, um die gemeinsame elterliche Sorge zu begründen.
   quote: Bei Kindern unverheirateter Eltern müssen die Eltern eine gemeinsame Erklärung abgeben, um die gemeinsame elterliche Sorge zu begründen.
 - id: f3
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass die Sorge aktuell bis zu einer gemeinsamen Erklärung oder einem Entscheid der KESB allein der Mutter zukommt.
+  statement: Laut Begründung steht die Sorge aktuell bis zur gemeinsamen Erklärung oder zum Entscheid der Kindesschutzbehörde allein der Mutter zu.
   quote: Allerdings steht gemäss dem Gesetz bis zur gemeinsamen Erklärung oder bis zum Entscheid der KESB die Sorge allein der Mutter zu (Art. 298a Abs. 5 ZGB).
 - id: f4
   field: statementOfReasons
@@ -91,68 +59,56 @@ facts:
 - id: f5
   field: statementOfReasons
   lang: de
-  statement: Die KESB soll weiterhin die Befugnis behalten, die alleinige Sorge einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
+  statement: Die Kindesschutzbehörde soll weiterhin befugt bleiben, die alleinige Sorge wieder einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
   quote: Die KESB wäre weiterhin befugt, in Fällen, in denen ein Elternteil für die Übernahme der elterlichen Sorge nicht in Frage kommt, wieder die alleinige Sorge einzuführen.
 checks:
-  status: warn
+  status: fail
   rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 44.2, Richtwert 60
-  - check: readability
-    level: warn
+    detail: Lesbarkeit 55.5, Richtwert 60
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
     lang: fr
     text: summaryEasy
-    detail: Lesbarkeit 59.3, Richtwert 60
-  - check: readability
-    level: warn
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
     lang: it
     text: summaryEasy
-    detail: Lesbarkeit 54.6, Richtwert 60
-  ai:
-    model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
-      endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 301479056be0
-    sentences: 21
-    findings: []
-    usage:
-      inputTokens: 12325
-      outputTokens: 1215
-      seconds: 13.1
-      calls: 4
-      chf: 0.003376
-      structuredOutput: json_schema
-    dismissed:
-    - check: ai_unsupported
-      lang: fr
-      text: teaser
-      sentence: 1
-      detail: '«Selon le développement, une Iv.pa. veut l''autorité parentale conjointe dès la naissance pour les parents non mariés.»: Der Satz behauptet, dass die Initiative dies «selon le développement» will, was nicht direkt aus den Zitaten der Initiative hervorgeht. Die Initiative schlägt vor, dass die gemeinsame elterliche Sorge ab der Geburt anerkannt wird, aber nicht explizit, dass dies für unverheiratete Eltern gelten soll. Der Satz ist daher nicht korrekt belegt.'
-      reason: Der Satz ist falsch, da er eine Aussage macht, die nicht direkt aus den Zitaten der Initiative hervorgeht. Die Initiative schlägt vor, dass die gemeinsame elterliche Sorge ab der Geburt anerkannt wird, aber nicht explizit, dass dies für unverheiratete Eltern gelten soll. Der Satz behauptet, dass die Initiative dies «selon le développement» will, was nicht in den Zitaten der Initiative steht.
-    - check: ai_unsupported
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«Une Iv.pa. demande une modification du Code civil afin que l''autorité parentale revienne conjointement au père et à la mère jusqu''au dépôt d''une déclaration correspondante.»: Der Satz behauptet, dass die Initiative eine Änderung des Gesetzes verlangt («demande une modification du Code civil»), was nicht direkt aus den Zitaten der Initiative hervorgeht. Die Initiative schlägt vor, dass die gemeinsame elterliche Sorge ab der Geburt anerkannt wird, aber nicht explizit, dass dies eine Änderung des Gesetzes erfordert.'
-      reason: 'Der Satz ist durch die amtlichen Angaben (Geschäftstyp: Parlamentarische Initiative) und die Begriffsliste (amtliche Bezeichnung: «Initiative parlementaire (Iv.pa.)») gedeckt.'
-    - check: ai_unsupported
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«Un''Iv.pa. vuole l''autorità parentale congiunta dalla nascita per i genitori non coniugati, secondo la motivazione.»: Der Satz behauptet, dass die Initiative dies «secondo la motivazione» will, was nicht direkt aus den Zitaten der Initiative hervorgeht. Die Initiative schlägt vor, dass die gemeinsame elterliche Sorge ab der Geburt anerkannt wird, aber nicht explizit, dass dies für unverheiratete Eltern gelten soll.'
-      reason: Der Satz ist durch die Zitate der Initiative und die amtlichen Angaben gedeckt. Die Initiative schlägt vor, dass die gemeinsame elterliche Sorge ab der Geburt anerkannt wird, unabhängig davon, ob die Eltern verheiratet sind oder nicht. Zudem wird in der Begriffsliste bestätigt, dass 'Iv.pa.' die amtliche Bezeichnung für 'Iniziativa parlamentare' ist.
-    confirm:
-      asked: 3
-      confirmed: 0
-      dismissed: 3
-      failed: 0
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:16+00:00'
@@ -166,9 +122,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.1
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -244,20 +200,21 @@ generated:
       name: Dipartimento federale di giustizia e polizia (DFGP)
       abbreviation: DFGP
   usage:
-    inputTokens: 10636
-    outputTokens: 1499
-    seconds: 28.4
-    calls: 6
-    chf: 0.002727
+    inputTokens: 4953
+    outputTokens: 1010
+    seconds: 12.2
+    calls: 3
+    chf: 0.001395
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: sentence_count
+    - check: missing_attribution
       level: fail
       lang: de
       text: summary
-      detail: 1 Sätze, erlaubt 2 bis 4
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
     - check: missing_attribution
       level: fail
       lang: de
@@ -276,17 +233,14 @@ generated:
       text: summaryEasy
       sentence: 4
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    changedSentences: 4
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
   translation:
     from: de
-    languages: [fr, it]
-    correction:
-      before:
-      - check: missing_attribution
-        level: fail
-        lang: fr
-        text: teaser
-        sentence: 1
-        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-      sentences: [fr.teaser.1]
-      changedSentences: 1
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution'

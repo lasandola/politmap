@@ -18,67 +18,49 @@ texts:
     - text: Der Bundesrat will die gesetzliche Grundlage für ein rasches Reagieren bei Tierseuchen verbessern.
       facts: [f1]
     summary:
-    - text: Der Bundesrat will eine gesetzliche Grundlage schaffen, um in Notsituationen bei Tierseuchen rasch und rechtssicher reagieren zu können.
+    - text: Der Bundesrat will eine gesetzliche Grundlage schaffen, um in Notsituationen bei Tierseuchen rasch und rechtssicher zu reagieren.
       facts: [f1]
-    - text: Die Vorlage sieht vor, dass unter bestimmten Bedingungen nicht zugelassene Impfstoffe und immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche verwendet werden dürfen.
+    - text: Unter bestimmten Bedingungen sollen nicht zugelassene Impfstoffe zur Vorbeugung oder Eindämmung einer Seuche erlaubt werden.
       facts: [f2]
-    - text: Dies ist nur zulässig, wenn keine zugelassenen Alternativen in der Schweiz oder im Ausland verfügbar sind.
-      facts: [f3]
-    - text: In Ausnahmefällen können Impfungen behördlich angeordnet werden, um eine Seuche einzudämmen.
-      facts: [f6]
     summaryEasy:
-    - text: Der Bundesrat will bei Tierseuchen schneller reagieren können.
+    - text: Der Bundesrat will ein neues Gesetz gegen Tierseuchen.
       facts: [f1]
-    - text: Nicht zugelassene Impfstoffe sollen in Notfällen erlaubt sein.
+    - text: Es soll in Notsituationen rascher reagiert werden.
+      facts: [f1]
+    - text: Bestimmte nicht zugelassene Impfstoffe sollen dann erlaubt sein.
       facts: [f2]
-    - text: Das gilt nur, wenn es keine zugelassenen Alternativen gibt.
-      facts: [f3]
-    - text: In Ausnahmefällen kann der Staat Impfungen anordnen.
-      facts: [f6]
   fr:
     teaser:
     - text: Le Conseil fédéral veut améliorer la base légale pour réagir rapidement en cas d'épizooties.
       facts: [f1]
     summary:
-    - text: Le Conseil fédéral veut créer une base légale pour pouvoir réagir rapidement et de manière conforme au droit dans les situations d'urgence en cas d'épizooties.
+    - text: Le Conseil fédéral veut créer une base légale pour réagir rapidement et de manière conforme au droit dans les situations d'urgence en cas d'épizooties.
       facts: [f1]
-    - text: Le projet prévoit que, sous certaines conditions, des vaccins et d'autres médicaments vétérinaires immunologiques non autorisés puissent être utilisés pour prévenir ou enrayer une épizootie.
+    - text: Sous certaines conditions, des vaccins non autorisés devraient être permis pour prévenir ou endiguer une épizootie.
       facts: [f2]
-    - text: Ceci n'est admissible que si aucune alternative autorisée n'est disponible en Suisse ou à l'étranger.
-      facts: [f3]
-    - text: Dans des cas exceptionnels, des vaccinations peuvent être ordonnées par les autorités pour enrayer une épizootie.
-      facts: [f6]
     summaryEasy:
-    - text: Le Conseil fédéral veut réagir plus vite en cas d'épizooties.
+    - text: Le Conseil fédéral veut une nouvelle loi contre les épizooties.
       facts: [f1]
-    - text: Des vaccins non autorisés seraient permis en cas d'urgence.
+    - text: Il faut réagir plus vite en cas d'urgence.
+      facts: [f1]
+    - text: Certains vaccins non autorisés seraient alors permis.
       facts: [f2]
-    - text: Cela vaut seulement s'il n'y a pas d'alternatives autorisées.
-      facts: [f3]
-    - text: L'État peut ordonner des vaccinations dans des cas exceptionnels.
-      facts: [f6]
   it:
     teaser:
     - text: Il Consiglio federale vuole migliorare la base legale per reagire rapidamente alle epizoozie.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale vuole creare una base legale per poter reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.
+    - text: Il Consiglio federale vuole creare una base legale per reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.
       facts: [f1]
-    - text: La proposta prevede che, a determinate condizioni, possano essere utilizzati vaccini e medicamenti veterinari immunologici non omologati per prevenire o contenere un'epizoozia.
+    - text: A determinate condizioni, dovrebbero essere consentiti vaccini non omologati per prevenire o contenere un'epizoozia.
       facts: [f2]
-    - text: Ciò è consentito solo se non sono disponibili alternative omologate in Svizzera o all'estero.
-      facts: [f3]
-    - text: In casi eccezionali, le autorità possono ordinare le vaccinazioni per contenere un'epizoozia.
-      facts: [f6]
     summaryEasy:
-    - text: Il Consiglio federale vuole reagire più velocemente alle epizoozie.
+    - text: Il Consiglio federale vuole una nuova legge contro le epizoozie.
       facts: [f1]
-    - text: I vaccini non omologati dovrebbero essere permessi nelle emergenze.
+    - text: Si vuole reagire più rapidamente nelle situazioni di emergenza.
+      facts: [f1]
+    - text: Alcuni vaccini non omologati dovrebbero essere permessi.
       facts: [f2]
-    - text: Questo vale solo se non ci sono alternative omologate.
-      facts: [f3]
-    - text: In casi eccezionali lo Stato può ordinare le vaccinazioni.
-      facts: [f6]
 facts:
 - id: f1
   field: initialSituation
@@ -111,13 +93,13 @@ facts:
   statement: Impfungen erfolgen grundsätzlich eigenverantwortlich, können aber in Ausnahmefällen behördlich angeordnet werden, um eine Seuche einzudämmen.
   quote: In Ausnahmefällen kann eine Impfung jedoch behördlich angeordnet werden, wenn dies die einzige Möglichkeit ist, eine Tierseuche einzudämmen oder einem Ausbruch vorzubeugen.
 checks:
-  status: warn
+  status: fail
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 49.5, Richtwert 60
+    detail: Lesbarkeit 55.3, Richtwert 60
   - check: caution_term
     level: warn
     lang: fr
@@ -137,54 +119,89 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: e8b765f90ffb
-    sentences: 27
-    findings: []
+    promptVersion: '7'
+    textsHash: 450b45f3a8d0
+    sentences: 18
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Der Bundesrat will eine gesetzliche Grundlage schaffen»: Die Aussage steht so nicht in den Zitaten des Satzes. Das Zitat sagt: «Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.»'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«des vaccins non autorisés devraient être permis»: sollten nicht zugelassene Impfstoffe zur Vorbeugung oder Eindämmung einer Seuche erlaubt werden'
+      confirmation: '«des vaccins non autorisés devraient être permis»: Der Satz stimmt wörtlich mit der deutschen Fassung des amtlichen Textes überein. Die Aussage, dass nicht zugelassene Impfstoffe unter bestimmten Bedingungen erlaubt sein sollen, ist durch die amtliche Quelle gedeckt.'
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Le Conseil fédéral veut une nouvelle loi contre les épizooties»: Der Satz spricht von einem neuen Gesetz, der deutsche Satz von einem neuen Gesetz gegen Tierseuchen.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il faut réagir plus vite en cas d''urgence»: Der Satz spricht von einer Reaktion, der deutsche Satz von einer Reaktion in Notsituationen.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Certains vaccins non autorisés seraient alors permis»: Der Satz spricht von vaccins non autorisés, der deutsche Satz von Impfstoffen.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Consiglio federale vuole creare una base legale per reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Er spricht von «reagire rapidamente e con certezza del diritto» statt von «rasch und rechtssicher zu reagieren».'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
     usage:
-      inputTokens: 21987
-      outputTokens: 1657
-      seconds: 18.7
-      calls: 6
-      chf: 0.00564
+      inputTokens: 64093
+      outputTokens: 4740
+      seconds: 64.4
+      calls: 26
+      chf: 0.016374
       structuredOutput: json_schema
     dismissed:
     - check: ai_unsupported
       lang: de
-      text: summary
-      sentence: 2
-      detail: '«nicht zugelassene Impfstoffe und immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche verwendet werden dürfen»: Der Satz behauptet, dass die Impfstoffe verwendet werden dürfen, während das Zitat nur von deren Inverkehrbringen spricht. Der Satz geht über die Aussage des Zitats hinaus.'
-      reason: Der Satz ist korrekt, da die Aussage durch die Fakten des Satzes gedeckt ist. Die Vorlage regelt das Inverkehrbringen von nicht zugelassenen Impfstoffen und immunologischen Tierarzneimitteln, was impliziert, dass diese auch verwendet werden dürfen.
-    - check: ai_translation
-      lang: fr
-      text: teaser
+      text: summaryEasy
       sentence: 1
-      detail: '«Le Conseil fédéral veut améliorer la base légale pour réagir rapidement en cas d''épizooties.»: Der Satz spricht von einer Verbesserung der gesetzlichen Grundlage, während das Zitat nur von der Schaffung einer Grundlage spricht. Der Satz geht über die Aussage des Zitats hinaus.'
-      reason: Der Satz spricht von einer Verbesserung der gesetzlichen Grundlage, während das Zitat nur von der Schaffung einer Grundlage spricht. Der Satz geht über die Aussage des Zitats hinaus.
+      detail: '«Der Bundesrat will ein neues Gesetz gegen Tierseuchen»: Die Aussage steht so nicht in den Zitaten des Satzes. Das Zitat sagt: «Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.»'
+      reason: Der Satz sagt, dass der Bundesrat ein neues Gesetz will, während das Zitat nur von der Schaffung einer gesetzlichen Grundlage spricht, ohne explizit zu erwähnen, dass es sich um ein neues Gesetz handelt.
+      evidence: Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.
     - check: ai_unsupported
-      lang: fr
-      text: summary
+      lang: de
+      text: summaryEasy
       sentence: 2
-      detail: '«des vaccins et d''autres médicaments vétérinaires immunologiques non autorisés puissent être utilisés»: Der Satz geht über die Zitate des Satzes hinaus und fügt eigene Aussagen hinzu, die nicht durch die Zitate belegt sind. Stattdessen sagt die Zitate: «Künftig soll es im Fall von Tierseuchen unter bestimmten Bedingungen erlaubt sein, nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche in Verkehr zu bringen.»'
-      reason: Der Befund ist falsch. Die Aussage des Satzes ist durch die amtliche Quelle (initialSituation) gedeckt. Die Zitate sprechen von der Verwendung nicht zugelassener Impfstoffe und immunologischer Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche, was inhaltlich mit der Aussage des Satzes übereinstimmt.
+      detail: '«Es soll in Notsituationen rascher reagiert werden»: Die Aussage steht so nicht in den Zitaten des Satzes. Das Zitat sagt: «Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.»'
+      reason: Der Befund sagt, dass der Satz etwas anderes aussagt als die Stelle. Dies ist nicht korrekt. Der Satz 'Es soll in Notsituationen rascher reagiert werden' ist eine sinngemässe Zusammenfassung der Aussage in der Stelle 'Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann'. Daher ist der Befund nicht zutreffend.
+      evidence: Ziel ist es, eine gesetzliche Grundlage zu schaffen, damit in Notsituationen bei Tierseuchen rasch und rechtssicher reagiert werden kann.
     - check: ai_unsupported
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«des vaccinations peuvent être ordonnées par les autorités pour enrayer une épizootie»: Der Satz geht über die Zitate des Satzes hinaus und fügt eigene Aussagen hinzu, die nicht durch die Zitate belegt sind. Stattdessen sagt die Zitate: «In Ausnahmefällen kann eine Impfung jedoch behördlich angeordnet werden, wenn dies die einzige Möglichkeit ist, eine Tierseuche einzudämmen oder einem Ausbruch vorzubeugen.»'
-      reason: 'Der Satz ist durch die amtliche Quelle (initialSituation) gedeckt, da dort steht: «In Ausnahmefällen kann eine Impfung jedoch behördlich angeordnet werden, wenn dies die einzige Möglichkeit ist, eine Tierseuche einzudämmen oder einem Ausbruch vorzubeugen.»'
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Bestimmte nicht zugelassene Impfstoffe sollen dann erlaubt sein»: Die Aussage steht so nicht in den Zitaten des Satzes. Das Zitat sagt: «Künftig soll es im Fall von Tierseuchen unter bestimmten Bedingungen erlaubt sein, nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche in Verkehr zu bringen.»'
+      reason: Der Satz 'Bestimmte nicht zugelassene Impfstoffe sollen dann erlaubt sein.' sagt etwas anderes aus als die Stelle 'nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche in Verkehr zu bringen.'.
+      evidence: Künftig soll es im Fall von Tierseuchen unter bestimmten Bedingungen erlaubt sein, nicht zugelassene Impfstoffe und andere immunologische Tierarzneimittel zur Vorbeugung oder Eindämmung einer Seuche in Verkehr zu bringen.
     confirm:
-      asked: 4
-      confirmed: 0
-      dismissed: 4
-      failed: 0
+      asked: 6
+      confirmed: 1
+      dismissed: 3
+      failed: 2
+      overLimit: 3
     followUp:
-      rounds: 1
-      sentences: 2
-      unquoted: 2
+      rounds: 2
+      sentences: 4
+      unquoted: 1
+    rounds: 2
 source:
-  snapshot: parl_ws/nr/session_5216/20261212T123113Z
-  downloadedAt: '2026-12-12T12:32:27+00:00'
+  snapshot: parl_ws/nr/session_5216/20261212T193056Z
+  downloadedAt: '2026-12-12T19:32:08+00:00'
   fields: [title, initialSituation]
   hash: sha256:02952a6e2fe4b198
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260046
@@ -195,9 +212,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.11.1
+  promptVersion: '7'
+  promptHash: 5f21ac91b6ac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -327,12 +344,59 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 8047
-    outputTokens: 1579
-    seconds: 27.3
-    calls: 4
-    chf: 0.002241
+    inputTokens: 14316
+    outputTokens: 1436
+    seconds: 19.1
+    calls: 7
+    chf: 0.003438
     structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summaryEasy
+      detail: 1 Sätze, erlaubt 2 bis 8
+    changedSentences: 2
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_translation
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«vaccins non autorisés»: bezieht sich auf nicht zugelassene Impfstoffe, nicht auf nicht zugelassene Impfstoffe'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Consiglio federale vuole creare una base legale per reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Er spricht von ''reagire rapidamente e con certezza del diritto'' statt von ''rasch und rechtssicher zu reagieren''.'
+      confirmation: zweite Meinung ohne gültige Antwort
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Il Consiglio federale vuole creare una base legale per reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.»: Der deutsche Satz sagt nur «Der Bundesrat will eine gesetzliche Grundlage schaffen, um in Notsituationen bei Tierseuchen rasch und rechtssicher zu reagieren.» Der italienische Satz fügt «in situazioni di emergenza» hinzu, was im deutschen Satz nicht steht.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    - check: ai_translation
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«In quei casi, certi vaccini non omologati dovrebbero essere permessi.»: Der Satz sagt etwas anderes aus als der deutsche Satz: Er spricht von ''certi vaccini non omologati'' statt von ''Bestimmte nicht zugelassene Impfstoffe''.'
+      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+    previous:
+      fr.summary.2: Sous certaines conditions, des vaccins non autorisés devraient être permis pour prévenir ou enrayer une épizootie.
+      it.summary.1: Il Consiglio federale vuole creare una base legale per reagire rapidamente e con certezza del diritto in situazioni di emergenza in caso di epizoozie.
+      it.summaryEasy.3: In quei casi, certi vaccini non omologati dovrebbero essere permessi.
+    changedSentences: 0
+    retranslated: [fr.summary.2, it.summary.1, it.summaryEasy.3]
