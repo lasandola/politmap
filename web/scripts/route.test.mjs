@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
+import { businessPath, legislaturePagePath, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -38,4 +38,15 @@ test('Pfadfunktionen passen zu parseRoute', () => {
   assert.equal(reportPath('de', 'sr', '5216'), '/de/sr/5216/')
   assert.equal(withLang('/de/business/20260041/', 'fr'), '/fr/business/20260041/')
   assert.equal(withLang('/de/5216/', 'it'), '/it/5216/')
+})
+
+test('Legislatur beider Räte: /de/leg52/, Ratsseite der Legislatur bleibt', () => {
+  assert.deepEqual(parseRoute('/de/leg52/'), { page: 'legislatureBoth', lang: 'de', legislature: '52' })
+  assert.deepEqual(parseRoute('/it/leg51'), { page: 'legislatureBoth', lang: 'it', legislature: '51' })
+  assert.equal(parseRoute('/de/leg52/votes/').page, 'notFound')
+  assert.equal(parseRoute('/de/leg5/').page, 'notFound')
+  assert.deepEqual(parseRoute('/de/nr/leg52/'), { page: 'report', lang: 'de', council: 'nr', scope: 'leg52' })
+  assert.equal(legislaturePagePath('fr', 52), '/fr/leg52/')
+  assert.deepEqual(parseRoute(legislaturePagePath('de', '52')), { page: 'legislatureBoth', lang: 'de', legislature: '52' })
+  assert.equal(withLang('/de/leg52/', 'fr'), '/fr/leg52/')
 })

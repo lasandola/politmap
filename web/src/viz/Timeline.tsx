@@ -17,7 +17,8 @@ interface Props {
 // Ausgewertete Sessionen sind wählbar, die übrigen gestrichelt.
 export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
   const { lang, m } = useI18n()
-  const legs = [...new Set([...sessions.map((s) => s.legislature), legislatureOf(selectedId)])].sort()
+  // Legislatur gewählt (selectedId wie nr-leg52): keine Session hervorgehoben, keine zusätzliche Legislatur
+  const legs = [...new Set([...sessions.map((s) => s.legislature), legislatureOf(selectedId)])].filter(Number.isFinite).sort()
   const cals = legs.map((n) => ({ n, ...legislatureCalendar(n) }))
   const total = cals.reduce((s, c) => s + c.slots.length, 0)
   const W = Math.max(240, width)

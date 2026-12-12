@@ -72,15 +72,19 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 ## Navigation
 
 - Seitenstruktur (A52): Startseite `/{lang}/` mit langfristigen Aussagen beider Räte; Session-Seite
-  beider Räte `/{lang}/{session}/`; darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
+  StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
+  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
   Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
   der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
 - Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
   und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).
-- Session-Seite beider Räte mit Auswahlband ohne Thema (A63): Session wählt eine andere Session-Seite,
-  Legislatur öffnet die Wahl Nationalrat oder Ständerat, weil es die Legislatur nur pro Rat gibt.
+- Seiten beider Räte mit Auswahlband ohne Thema (A63): Session öffnet die Zeitleiste zu den
+  Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
+  ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
+  (12.12.2026).
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
@@ -119,7 +123,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
   Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
   gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite.
+  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Zwei Räte» bei «Zu
+  den Räten» (wie die Session-Seite).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.

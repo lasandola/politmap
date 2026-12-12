@@ -8,6 +8,7 @@ import type { Lang } from '../data/types'
 //   /{lang}/{rat}/{zeitraum}/workshop/   Werkstatt: alle Kennzahlen für Fachleute (neue Vision)
 //   /{lang}/{rat}/{zeitraum}/group/{code}/ eine Fraktion: mit wem sie stimmte (Vision PR 4), Code klein, z. B. m-e
 //   /{lang}/{sessionId}/                 Session beider Räte, z. B. /de/5216/ (11.12.2026)
+//   /{lang}/leg{n}/                      Legislatur beider Räte, z. B. /de/leg52/ (12.12.2026)
 //   /{lang}/business/{businessId}/       ein Geschäft über Räte und Sessionen, z. B. /de/business/20260041/
 //   /{lang}/                             Startseite
 //   /{lang}/method/, /data/, /about/     Begleitseiten
@@ -25,6 +26,7 @@ export type Route =
   | { page: 'workshop'; lang: Lang; council: CouncilSlug; scope: string }
   | { page: 'group'; lang: Lang; council: CouncilSlug; scope: string; group: string }
   | { page: 'session'; lang: Lang; sessionId: string }
+  | { page: 'legislatureBoth'; lang: Lang; legislature: string }
   | { page: 'business'; lang: Lang; businessId: string }
   | { page: 'later'; lang: Lang; section: Section; council?: CouncilSlug; scope?: string }
   | { page: 'notFound'; lang: Lang }
@@ -48,6 +50,7 @@ export function parseRoute(pathname: string): Route {
     return parts.length === 2 ? { page: 'later', lang, section: a } : { page: 'notFound', lang }
   }
   if (/^\d{4}$/.test(a) && parts.length === 2) return { page: 'session', lang, sessionId: a }
+  if (/^leg\d{2}$/.test(a) && parts.length === 2) return { page: 'legislatureBoth', lang, legislature: a.slice(3) }
   if (a === 'business' && parts.length === 3 && /^[1-9]\d{0,11}$/.test(b)) return { page: 'business', lang, businessId: b }
   if ((a === 'nr' || a === 'sr') && b && /^(\d{4}|leg\d{2}|all)$/.test(b)) {
     if (!c) return { page: 'report', lang, council: a, scope: b }
@@ -66,6 +69,11 @@ export function reportPath(lang: Lang, council: CouncilSlug, scope: string): str
 // Session beider Räte, Ziel von «Bilanz» im Kopf und von a.home-cta (11.12.2026)
 export function sessionPagePath(lang: Lang, scope: string | number): string {
   return `${base}${lang}/${scope}/`
+}
+
+// Legislatur beider Räte (12.12.2026), Ziel von «Legislatur» im Auswahlband der Session-Seite
+export function legislaturePagePath(lang: Lang, legislature: string | number): string {
+  return `${base}${lang}/leg${legislature}/`
 }
 
 export function businessPath(lang: Lang, businessId: string | number): string {

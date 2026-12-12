@@ -1,6 +1,6 @@
-import { inDisplayOrder, sessionBothOf } from '../lib/compat'
+import { inDisplayOrder, legislatureBothOf, sessionBothOf } from '../lib/compat'
 import { loadBusinessAcross } from '../lib/combined'
-import type { AggregateHead, BusinessAcross, ScopeIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
+import type { AggregateHead, BusinessAcross, LegislatureBoth, ScopeIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
 
 const base = `${import.meta.env.BASE_URL}data/sessions`
 
@@ -114,6 +114,19 @@ export function loadSessionBoth(sessionId: string): Promise<SessionBoth | null> 
     p = optionalJson(`${base}/session-${sessionId}.json`).then(sessionBothOf)
     p.catch(() => bothSessions.delete(sessionId))
     bothSessions.set(sessionId, p)
+  }
+  return p
+}
+
+// Legislatur beider Räte (legislature-<n>.json); null ohne Datei. Einmal pro Legislatur.
+const bothLegislatures = new Map<string, Promise<LegislatureBoth | null>>()
+
+export function loadLegislatureBoth(legislature: string): Promise<LegislatureBoth | null> {
+  let p = bothLegislatures.get(legislature)
+  if (!p) {
+    p = optionalJson(`${base}/legislature-${legislature}.json`).then(legislatureBothOf)
+    p.catch(() => bothLegislatures.delete(legislature))
+    bothLegislatures.set(legislature, p)
   }
   return p
 }

@@ -1,6 +1,7 @@
 // Dateien für Suchmaschinen und KI-Dienste, beim Bau aus den Indexdateien erzeugt: robots.txt, sitemap.xml,
 // sitemap-abstimmungen.xml, sitemap-geschaefte.xml und llms.txt (Vorlage seo/llms.md). Rechnet keine Kennzahl;
-// nennt nur Adressen und Titel. Seiten der Sessionen beider Räte (/de/5216/) aus den Indexdateien, Geschäfte
+// nennt nur Adressen und Titel. Seiten der Sessionen und Legislaturen beider Räte (/de/5216/, /de/leg52/) aus den
+// Indexdateien, sobald ihre Datei im Build liegt, Geschäfte
 // (/de/business/<id>/) aus den Schalen businesses/<k>.json (monitor combine, docs/methode.md).
 // Dazu die Liste aller bekannten Adressen, die auch route-shells in vite.config.ts braucht.
 
@@ -69,6 +70,8 @@ export function collectRoutes(dist: string): SiteRoutes {
   for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {
       const council = String(leg.id ?? '').split('-')[0] || String(index.council ?? '').toLowerCase()
+      // Legislatur beider Räte, sobald monitor combine ihre Datei geschrieben hat
+      if (existsSync(join(dataDir, `legislature-${leg.number}.json`))) sessions.add(`leg${leg.number}/`)
       if (council) pages.push(`${council}/leg${leg.number}/`)
       for (const s of leg.sessions ?? []) {
         const [c, scope] = String(s.id).split('-')
@@ -160,6 +163,14 @@ export function llmsBilanzen(dist: string): string {
   if (newest && existsSync(join(dataDir, `session-${newest.scope}.json`))) {
     const st = newest.status === 'final' ? 'abgeschlossen' : 'vorläufig'
     lines.push(`- [${newest.title?.de ?? newest.scope}, beide Räte](${url('de', `${newest.scope}/`)}): Session beider Räte, ${st}`)
+  }
+  // Legislaturen beider Räte, je einmal
+  const legNumbers = [...new Set(readIndexes(dataDir).flatMap((i) => (i.legislatures ?? []).map((l) => l.number)))].sort((a, b) => a - b)
+  for (const n of legNumbers) {
+    const file = join(dataDir, `legislature-${n}.json`)
+    if (!existsSync(file)) continue
+    const st = (JSON.parse(readFileSync(file, 'utf-8')) as { status?: string }).status === 'final' ? 'abgeschlossen' : 'laufend, Zahlen vorläufig'
+    lines.push(`- [${n}. Legislatur, beide Räte](${url('de', `leg${n}/`)}): Legislatur beider Räte, ${st}`)
   }
   for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {

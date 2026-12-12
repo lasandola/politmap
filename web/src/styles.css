@@ -2511,6 +2511,7 @@ main.page.legislature { gap: 64px; }
 .sx-council h3 { margin: 0; font: 500 28px/1.15 var(--serif); }
 .sx-council-label { margin-top: 4px; }
 .sx-cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 14px var(--sans); }
+.home-patterns-more { margin: 16px 0 0; }
 .sx-cta:hover { color: var(--bg); opacity: 0.88; }
 @media (max-width: 1100px) {
   .sx-stat .sx-kpi { font-size: 38px; }
@@ -2538,6 +2539,40 @@ main.page.legislature { gap: 64px; }
   .scope .segmented button, .scope .segmented a, .scope .segmented span.current { font-size: 12.5px; padding: 6px 7px; }
   .scope .segmented button[aria-expanded] { gap: 4px; }
   .scope .segmented { flex: none; max-width: none; }
+}
+
+/* Legislatur beider Räte (12.12.2026, Tafeln StandLegislaturBeide und StandLegislaturBeideMobil): Bausteine
+   der Session-Seite, dazu die Säulen pro Session und die Liste Session für Session (lx-*) */
+.lx-cols { display: flex; flex-direction: column; gap: 3px; margin: 4px 0 2px; max-width: 100%; overflow: hidden; }
+.lx-col { display: flex; gap: 2px; height: 7px; align-items: center; }
+.lx-col .vc-small { width: 7px; height: 7px; border-radius: 1.5px; flex: none; }
+.lx-col .vc-small.one { box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* Session ohne Erlass: nur ein kurzer Strich */
+.lx-col:empty::before { content: ''; width: 14px; height: 2px; background: var(--muted-line); }
+.lx-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.lx-rows li { border-bottom: 1px solid var(--rule); }
+.lx-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 340px) auto; gap: 16px; align-items: center; min-height: 44px; padding: 12px 4px; color: var(--ink); text-decoration: none; }
+.lx-row:hover { color: var(--ink); background: var(--surface); }
+.lx-row:hover .lx-go { text-decoration: underline; text-underline-offset: 3px; }
+.lx-sn { font: 600 16px/1.3 var(--sans); min-width: 0; }
+.lx-sq { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.lx-st { font: 400 14px/1.4 var(--sans); color: var(--sec); min-width: 0; }
+.lx-go { font: 600 14px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+@media (max-width: 900px) {
+  .lx-row { grid-template-columns: 180px minmax(0, 1fr) auto; row-gap: 6px; }
+  .lx-sn { grid-column: 1; grid-row: 1; }
+  .lx-sq { grid-column: 2; grid-row: 1; }
+  .lx-st { grid-column: 2; grid-row: 2; }
+  .lx-go { grid-column: 3; grid-row: 1; }
+  .lx-sq:empty { display: none; }
+  .lx-sq:empty + .lx-st { grid-row: 1; }
+}
+@media (max-width: 640px) {
+  .lx-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .lx-sn { grid-column: 1; grid-row: 1; }
+  .lx-go { grid-column: 2; grid-row: 1; }
+  .lx-sq { grid-column: 1 / -1; grid-row: 2; }
+  .lx-st, .lx-sq:empty + .lx-st { grid-column: 1 / -1; grid-row: 3; }
 }
 
 /* Geschäft über Räte und Sessionen (11.12.2026, Tafeln IAGeschaeft und IAGeschaeftMobil). Lila nur als

@@ -6,7 +6,7 @@ import { displayOrderOf, orderedGroups } from '../lib/groups'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
 import { headlineCoverage } from '../lib/compat'
 import { heroItems, heroLead } from '../lib/hub'
-import { type CouncilSlug, sectionPath, workshopPath } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, sectionPath, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import type { Load } from '../lib/useReport'
@@ -267,6 +267,12 @@ function HubPatterns({ hub, councils, onPick, children }: { hub: CouncilHub; cou
       <p className="note">
         {m.home.barsNote(perSession.length, hub.minVotes, last ? sessionTitle(last, lang, m) : '', perSession.at(-1)?.status === 'provisional')}{' '}
         {m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
+      </p>
+      {/* Absprung auf die Legislatur beider Räte (Sar, Leinwand IAHub, 12.12.2026) */}
+      <p className="home-patterns-more">
+        <Link className="sx-cta" href={legislaturePagePath(lang, leg.number)}>
+          {m.home.toLegislature(leg.number)}{'\u00a0→'}
+        </Link>
       </p>
     </section>
   )
