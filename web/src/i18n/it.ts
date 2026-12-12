@@ -6,8 +6,9 @@ import type { Messages } from './de'
 // Übersetzung: Entwurf, vor Veröffentlichung durch Muttersprachige prüfen.
 // «nel 27 %», aber «nell’81 %», «nell’8 %», «nell’11 %», «nell’1 %» (Zahl beginnt gesprochen mit Vokal)
 const nel = (share: string, cap = false) => `${cap ? 'N' : 'n'}${/^(8|11?(?!\d))/.test(share) ? 'ell’' : 'el '}`
-// «fino al 18 dicembre», aber «fino all’8 dicembre», «fino all’11 dicembre» (wie nel)
-const al = (day: string) => (/^(8|11?(?!\d))/.test(day) ? 'all’' : 'al ')
+// «fino al 18 dicembre», aber «fino all’8 dicembre», «fino all’11 dicembre»; der Monatserste
+// bleibt «al 1» (gesprochen «primo»), anders als bei nel
+const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
 
 const homeTexts = localize(home, 'it', 'home')
 const nuggetTexts = localize(nuggets, 'it', 'nuggets')
@@ -924,7 +925,7 @@ const it: Messages = {
       pick: 'Scegliere la Camera',
       dot: (council, label) => `${council}: ${label}`,
       live: (council, label, share) => `${council}: ${label}, ${share} delle votazioni contate.`,
-      until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, fino a${/^(8|11?(?!\d))/.test(day) ? 'll’' : 'l '}${day}`,
+      until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, fino ${al(day)}${day}`,
       seatsAsOf: (council, session) => `${council} · seggi, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     },
     // Hinweis «Session läuft» (Freigabe 12.12.2026)

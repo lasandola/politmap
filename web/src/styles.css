@@ -1517,6 +1517,7 @@ main.page.home { gap: 0; padding-block: 0 96px; }
   .home-body { gap: 64px; padding-top: 56px; }
   /* Hinweis: Punkt neben dem Text, Link darunter in voller Zeile */
   .live-band .wrap { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 16px 20px; }
+  .live-dot { align-self: start; margin-top: 6px; } /* auf der ersten Textzeile */
   .live-cta { grid-column: 1 / -1; justify-self: start; }
   .home h2, .home .home-sides-block h2 { font-size: 28px; }
   .home-card { padding: 20px; }

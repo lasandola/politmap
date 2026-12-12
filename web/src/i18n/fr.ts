@@ -935,9 +935,9 @@ const fr: Messages = {
         SR: (session) => `Au Conseil des États, la ${session.charAt(0).toLowerCase()}${session.slice(1)} est en cours.`,
       },
       weekUntil: (week, end) => `${week}, jusqu’au ${end}.`,
-      until: (day, n) => `Évalué jusqu’au ${n == null ? day : `${n}${n === 1 ? 'er' : 'e'} jour de séance (${day})`}, les chiffres vont encore changer.`,
+      until: (day, n) => `Analyse jusqu’au ${n == null ? day : `${n}${n === 1 ? 'er' : 'e'} jour de séance (${day})`}\u202f; les chiffres vont encore changer.`,
       untilEach: (days) =>
-        `Évalué jusqu’au ${days.map((d) => `${d.day} ${d.council === 'NR' ? 'au Conseil national' : 'au Conseil des États'}`).join(' et jusqu’au ')}, les chiffres vont encore changer.`,
+        `Analyse jusqu’au ${days.map((d) => `${d.day} ${d.council === 'NR' ? 'au Conseil national' : 'au Conseil des États'}`).join(' et jusqu’au ')}\u202f; les chiffres vont encore changer.`,
       cta: 'Vers l’aperçu de la session',
     },
     patternsTitle: (k, since) => `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} majorités les plus fréquentes depuis ${since}`,

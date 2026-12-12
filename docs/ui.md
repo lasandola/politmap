@@ -95,7 +95,9 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Laufen beide Räte in derselben Session, ein Satz ohne Rat; ist der letzte Sitzungstag je Rat
   verschieden, nennt der Satz beide Tage ohne Nummer («bis 8. Dezember im Nationalrat und 10. Dezember
   im Ständerat»), keiner wird bevorzugt. Läuft nur in einem Rat eine Session (oder je Rat eine andere),
-  «Im Nationalrat läuft die …» mit dem Stand dieses Rats. Link «Zur Session-Übersicht →» zur Session
+  «Im Nationalrat läuft die …» mit dem Stand dieses Rats. Hat bei gleicher Session nur ein Rat einen
+  letzten Sitzungstag, nennt der Satz diesen Rat («… bis 10. Dezember im Ständerat»). Bei verschiedenen
+  Sessionen je Rat führt der eine Link zur neusten Session (selten, bewusst so). Link «Zur Session-Übersicht →» zur Session
   beider Räte (nicht `a.home-cta`), am Handy unter dem Text, mindestens 44 px hoch. Fläche `--surface`
   mit Linie unten; der Punkt in `--accent` ist das einzige Lila (Grafikelement, nie Fläche). Sein Ring
   pulsiert sanft genau zwei Durchläufe à 2.4 s (unter 5 s, WCAG 2.2.2) und steht dann still, bei
