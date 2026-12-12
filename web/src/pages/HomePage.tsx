@@ -10,8 +10,9 @@ import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSe
 import { liveSessions } from '../lib/live'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
-import { type Load, useLegislatureBoth } from '../lib/useReport'
+import { type Load, useLegislatureBoth, useStories } from '../lib/useReport'
 import { IntroStory } from '../viz/IntroStory'
+import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { FraktionFigure, Nugget } from '../viz/Nugget'
 import { type HemiSlide, PatternHemicycle } from '../viz/PatternHemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
@@ -26,6 +27,7 @@ interface Props {
   reportHref: string // Session beider Räte der neusten Session (Ziel von «Bilanz» und a.home-cta)
   newestTitle: string | null
   latest: { nr: Latest; sr: Latest }
+  storiesScope: string | null // neuste Session: Session-Stories (stories-<id>.json), während und nach der Session
 }
 
 type Legislature = ScopeIndex['legislatures'][number]
@@ -46,7 +48,7 @@ function legOf(index: ScopeIndex | null | undefined, latestId: string | null): L
 // (Session, Legislatur, Abstimmungen) und die Grundsätze. Die häufigsten Mehrheiten mit Verlauf stehen
 // auf der Legislatur beider Räte. Die Seite zählt nichts nach; ohne Muster im Kopf (ältere Daten) zeigt
 // der Hero die Kernzahl der neusten Session, ohne majoritySide entfällt der Rat bzw. der Abschnitt.
-export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, latest }: Props) {
+export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, latest, storiesScope }: Props) {
   const { lang, m } = useI18n()
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
@@ -146,7 +148,11 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           : null
   const legK = legPatternCount(legTarget?.patterns ?? [])
   const legCouncil = legTarget?.council ? m.council[legTarget.council] : null
-  const bodyLoading = loading || legBoth?.state === 'loading'
+  // Session-Stories der neusten Session (Tafel StoriesEinstieg): während der Session die Tage, danach
+  // der Rückblick; ohne Datei (ältere Exporte) kein Einstieg. Der Inhalt unter dem Hero wartet auf die Antwort.
+  const stories = useStories(storiesScope)
+  const storiesData = stories?.state === 'ready' ? stories.data : null
+  const bodyLoading = loading || legBoth?.state === 'loading' || stories?.state === 'loading'
 
   return (
     <main className="page home" id="main">
@@ -203,6 +209,14 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           nur solange die neuste Session vorläufig ist. Erscheint zusammen mit dem Inhalt darunter, damit
           nichts nachträglich verschoben wird. Kein Häppchen im Band und keines direkt davor oder danach. */}
       {!state && !bodyLoading && <LiveBand nrReport={nrReport} srReport={srReport} href={reportHref} />}
+      {/* Session-Stories direkt unter dem Hinweis (während der Session) bzw. unter dem Hero (Rückblick der
+          letzten Session), vor dem ersten Abschnitt mit Häppchen («Fraktion» steht unter dessen Kopf) */}
+      {!state && !bodyLoading && storiesData && (
+        <div className="wrap home-stories">
+          {/* Während der Session führt schon der Hinweis darüber zur Session-Übersicht: kein zweiter Link */}
+          <StoriesEntry stories={storiesData} home more={liveSessions(nrReport, srReport).length === 0} />
+        </div>
+      )}
       {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !bodyLoading && (

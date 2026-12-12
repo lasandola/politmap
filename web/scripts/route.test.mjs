@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, carriedSearch, legislaturePagePath, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
+import { businessPath, carriedSearch, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -58,4 +58,12 @@ test('Listenfilter ?q= bleibt nur beim Sprachwechsel auf derselben Seite', () =>
   assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee', '/de/nr/leg52/votes/'), '')
   // andere Seite: Filter weg, Darstellung bleibt
   assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee&theme=dark', '/fr/nr/leg52/'), 'theme=dark')
+})
+
+test('Stapel der Session-Stories: /de/5216/stories/<Tag oder sofar>/', () => {
+  assert.deepEqual(parseRoute('/de/5216/stories/2026-12-10/'), { page: 'stories', lang: 'de', sessionId: '5216', stack: '2026-12-10' })
+  assert.deepEqual(parseRoute(storiesPath('it', 5216, 'sofar')), { page: 'stories', lang: 'it', sessionId: '5216', stack: 'sofar' })
+  assert.equal(parseRoute('/de/5216/stories/').page, 'notFound')
+  assert.equal(parseRoute('/de/5216/stories/morgen/').page, 'notFound')
+  assert.equal(parseRoute('/de/5216/stories/2026-12-10/x/').page, 'notFound')
 })

@@ -6,7 +6,9 @@
 # 0.12.0: Schlagzeile mit Anteil der zwei genannten Muster (headline.coverage), keine Schwelle
 # geändert.
 # 0.13.0: Seite der Mehrheit (majority_side, Exportfeld majoritySide), keine Schwelle geändert.
-version: "0.13.0"
+# 0.14.0: Session-Stories (stories, Exportdatei stories-<sessionId>.json), keine Schwelle einer
+# bestehenden Kennzahl geändert.
+version: "0.14.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -161,3 +163,15 @@ scale:
   # Einordnung (höher, tiefer, im Rahmen) auch für die laufende Session; die Website sagt
   # dann «bisher … vorläufig» (Supervision BR3, Vision-Thread).
   position_while_provisional: true
+
+stories:
+  # Entscheid 12.12.2026 (Stories, Gestaltung freigegeben): Kartenstapel pro Sitzungstag in
+  # stories-<sessionId>.json, nur aus den Sessionsberichten beider Räte (docs/methode.md,
+  # «Session-Stories»). Muster und Anteile nur ab filter.min_counted_votes gezählten
+  # Abstimmungen (im Bericht minVotes), hier nicht doppelt. Zahlwörter und Anzeigedauer pro
+  # Karte sind Oberfläche (web), nicht hier.
+  # Ein Rat «tagt kaum» an einem Tag mit weniger gezählten Abstimmungen: keine Vergleichs- und
+  # Ergebniskarten aus diesem Rat, seine Themen kommen aus der Session bisher.
+  quiet_below: 5
+  # Weniger Tageskarten (ohne Einordnung und Bisher-Karten): auffüllen mit «Themen bisher».
+  min_day_cards: 3

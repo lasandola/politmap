@@ -32,6 +32,8 @@ LEGISLATURE_BOTH = re.compile(r"^legislature-(?P<leg>\d+)\.json$")
 SHARD_FILE = re.compile(r"^(?P<k>\d+)\.json$")
 # Suchindex: combine entfernt alle search-<zwei Kleinbuchstaben>.json und schreibt de, fr, it
 SEARCH_FILE = re.compile(r"^search-(?P<lang>[a-z]{2})\.json$")
+# Session-Stories (methode.md «Session-Stories»), geprüft in stories.py
+STORIES_FILE = re.compile(r"^stories-(?P<session>\d+)\.json$")
 SHARD_DIR = "businesses"
 SHARDS = 64  # Anzahl Schalen, fest in docs/methode.md (Dateiformat, keine Schwelle)
 WITH_GROUPS = ("final", "overall")  # nur diese Abstimmungen tragen in den Stationen groups
@@ -45,6 +47,10 @@ def is_combined(path: Path) -> bool:
 
 def is_search(path: Path) -> bool:
     return bool(SEARCH_FILE.match(path.name))
+
+
+def is_stories(path: Path) -> bool:
+    return bool(STORIES_FILE.match(path.name))
 
 
 def report_file_pattern() -> re.Pattern:
@@ -72,16 +78,26 @@ class Derived:
     others: list[Path] = field(default_factory=list)  # fremde Dateien unter businesses/
     # Suchindex: Sprache -> (Datei, Inhalt, Text); der Text für die Prüfung des Formats
     search: dict[str, tuple[Path, object, str]] = field(default_factory=dict)
+    # Session-Stories: Session-ID -> (Datei, Inhalt, Text); der Text für die Prüfung des Formats
+    stories: dict[int, tuple[Path, object, str]] = field(default_factory=dict)
 
     @property
     def empty(self) -> bool:
-        return not (self.sessions or self.legislatures or self.shards or self.others or self.search)
+        return not (
+            self.sessions
+            or self.legislatures
+            or self.shards
+            or self.others
+            or self.search
+            or self.stories
+        )
 
     def documents(self) -> list[tuple[str, object]]:
         out = [(p.name, doc) for _, (p, doc) in sorted(self.sessions.items())]
         out += [(p.name, doc) for _, (p, doc) in sorted(self.legislatures.items())]
         out += [(f"{SHARD_DIR}/{p.name}", doc) for p, doc in self._shard_docs()]
         out += [(p.name, doc) for _, (p, doc, _) in sorted(self.search.items())]
+        out += [(p.name, doc) for _, (p, doc, _) in sorted(self.stories.items())]
         return out
 
     def _shard_docs(self) -> list[tuple[Path, object]]:
@@ -117,6 +133,11 @@ def load_derived(paths: list[Path]) -> list[Derived]:
             if m:
                 text = f.read_text(encoding="utf-8")
                 d.search[m["lang"]] = (f, json.loads(text), text)
+        for f in sorted(p.glob("stories-*.json")):
+            m = STORIES_FILE.match(f.name)
+            if m:
+                text = f.read_text(encoding="utf-8")
+                d.stories[int(m["session"])] = (f, json.loads(text), text)
         sub = p / SHARD_DIR
         if sub.is_dir():
             for f in sorted(sub.iterdir()):

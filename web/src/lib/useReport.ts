@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { loadAggregate, loadBusiness, loadLegislatureBoth, loadSession, loadSessionBoth, loadSessionHead } from '../data/load'
-import type { AggregateHead, BusinessAcross, LegislatureBoth, SessionBoth, SessionHead, SessionReport } from '../data/types'
+import { loadAggregate, loadBusiness, loadLegislatureBoth, loadSession, loadSessionBoth, loadSessionHead, loadStories } from '../data/load'
+import type { AggregateHead, BusinessAcross, LegislatureBoth, SessionBoth, SessionHead, SessionReport, Stories } from '../data/types'
 
 export type Load<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
 
@@ -87,4 +87,9 @@ const loadBusinessById = (id: string) => loadBusiness(Number(id))
 // Geschäft über Räte und Sessionen (Geschäftsseite); data = null, wenn es nicht enthalten ist
 export function useBusiness(businessId: string | null): Load<BusinessAcross | null> | null {
   return useLoad(businessId, loadBusinessById)
+}
+
+// Session-Stories (Startseite, Session-Seite, Seite eines Stapels); data = null ohne Datei
+export function useStories(sessionId: string | null): Load<Stories | null> | null {
+  return useLoad(sessionId, loadStories)
 }
