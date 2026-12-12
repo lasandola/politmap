@@ -13,7 +13,7 @@ import yaml
 from ..paths import CONFIG
 
 PROMPTS = CONFIG / "prompts"
-PROMPT_FILES = ("facts", "write", "check", "correct")
+PROMPT_FILES = ("facts", "write", "check", "correct", "translate", "confirm")
 TEXT_KINDS = ("teaser", "summary", "summaryEasy")
 
 
@@ -243,6 +243,32 @@ class TextSettings:
         Eine zweite Korrektur ist nicht vorgesehen (Entscheid 11.12.2026, docs/texte.md)."""
         c = self.raw.get("correction") or {}
         return min(int(c.get("max_rounds") or 0), 1) if c.get("enabled") else 0
+
+    @property
+    def ai_correction_rounds(self) -> int:
+        """Korrekturen pro Geschäft für bestätigte Befunde der KI-Prüfung
+        (correction.ai_rounds), 0 = keine. Höchstens 1, wie bei den Regelbefunden."""
+        c = self.raw.get("correction") or {}
+        return min(int(c.get("ai_rounds") or 0), 1) if c.get("enabled") else 0
+
+    @property
+    def check_confirm(self) -> bool:
+        """Zweite Meinung zu jedem Befund der KI-Prüfung (ai_check.confirm)."""
+        return bool((self.raw.get("ai_check") or {}).get("confirm"))
+
+    @property
+    def base_language(self) -> str:
+        """Ausgangssprache: Die Texte entstehen auf Deutsch, die übrigen sind Übersetzungen."""
+        return self.languages[0]
+
+    def evaluation_set(self, name: str) -> list[dict]:
+        """Feste Liste von Geschäften für Messläufe (evaluation_sets.<name>.businesses)."""
+        sets = self.raw.get("evaluation_sets") or {}
+        if name not in sets:
+            raise SystemExit(
+                f"Prüfsatz «{name}» fehlt in config/texts.yaml. Bekannt: {sorted(sets)}"
+            )
+        return [dict(x) for x in sets[name]["businesses"]]
 
     @property
     def check_follow_up_rounds(self) -> int:

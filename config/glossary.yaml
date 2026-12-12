@@ -1,0 +1,40 @@
+# Begriffsliste mit amtlichen Übersetzungen für die KI-Texte (docs/texte.md, Begriffsliste).
+#
+# Eigene Datei mit eigener Version, weil sie keine Kennzahl des Monitors verändert. Jede
+# Änderung erhöht die Version; sie steht in jeder erzeugten Datei (generated.glossaryVersion).
+#
+# Die meisten Einträge kommen nicht von hier, sondern aus den Rohdaten der Parlamentsdienste:
+# Geschäftstyp, Antrag des Bundesrats, zuständige Kommissionen, Räte, Departemente und Ämter,
+# Urheberschaft (Kanton, Kommission), pro Sprache mit amtlichem Namen und Abkürzung
+# (pipeline/texts/glossary.py). Hier stehen nur Einträge, die in den Rohdaten nicht als eigenes
+# Feld vorkommen, und nur gesicherte: Jeder Eintrag nennt unter «evidence», wo die drei Fassungen
+# in den Rohdaten stehen. Keine erfundenen oder geschätzten Übersetzungen.
+#
+# Später: Ergänzung aus TERMDAT der Bundeskanzlei und dem Parlamentswörterbuch. Beide sind nur
+# aus GitHub Actions erreichbar, nicht aus der lokalen Umgebung; die Ergänzung ist ein eigener
+# Schritt mit Herkunft pro Eintrag.
+
+# 0.1.0: Struktur, Bundesrat, Nationalrat, Ständerat (12.12.2026).
+version: "0.1.0"
+
+match:
+  # Abkürzungen kürzer als das zählen beim Suchen in der deutschen Quelle und im deutschen
+  # Satz nicht (z. B. «SR» ist auch die Systematische Rechtssammlung). Der Name zählt immer.
+  min_abbreviation_chars: 3
+
+entries:
+  - key: bundesrat
+    de: {name: "Bundesrat"}
+    fr: {name: "Conseil fédéral"}
+    it: {name: "Consiglio federale"}
+    evidence: "type.name GESCHAEFTDESBUNDESRA: «Geschäft des Bundesrats», «Objet du Conseil fédéral», «Oggetto del Consiglio federale»"
+  - key: nationalrat
+    de: {name: "Nationalrat", abbreviation: "NR"}
+    fr: {name: "Conseil national", abbreviation: "CN"}
+    it: {name: "Consiglio nazionale", abbreviation: "CN"}
+    evidence: "drafts.competentOrgans.organ.council 1311000"
+  - key: staenderat
+    de: {name: "Ständerat", abbreviation: "SR"}
+    fr: {name: "Conseil des États", abbreviation: "CE"}
+    it: {name: "Consiglio degli Stati", abbreviation: "CS"}
+    evidence: "drafts.competentOrgans.organ.council 1311001"
