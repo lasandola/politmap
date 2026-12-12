@@ -282,7 +282,8 @@ def verify_facts(
             reason = f"Zitat hat {len(quote)} Zeichen"
         elif x["id"] in seen:
             reason = "ID doppelt"
-        elif names is not None and (names.search(quote) or names.search(x["statement"])):
+        named = names is not None and bool(names.search(quote) or names.search(x["statement"]))
+        if named and not reason:
             reason = NAME_IN_FACT
         item = {
             "id": x["id"],
@@ -291,8 +292,9 @@ def verify_facts(
             "statement": x["statement"].strip(),
             "quote": quote,
         }
-        if reason == NAME_IN_FACT:
-            # Ohne Zitat und Aussage gespeichert: Die Datei ist öffentlich
+        if named:
+            # Ohne Zitat und Aussage gespeichert, was auch immer der Grund ist: Die Datei ist
+            # öffentlich
             rejected.append({**item, "statement": "", "quote": "", "reason": reason})
         elif reason:
             rejected.append({**item, "reason": reason})
@@ -322,7 +324,12 @@ def _facts_problems(
     lines = []
     if len(facts) < settings.raw["facts"]["min"] and rejected:
         lines.append("Diese Zitate wurden verworfen:")
-        lines += [f"- {x['id']}: {x['reason']}: «{x['quote']}»" for x in rejected]
+        lines += [
+            f"- {x['id']} (Feld {x['field']}): {x['reason']}"
+            if x["reason"] == NAME_IN_FACT or not x["quote"]
+            else f"- {x['id']}: {x['reason']}: «{x['quote']}»"
+            for x in rejected
+        ]
         lines.append("Zitiere Zeichen für Zeichen aus dem genannten Feld.")
     if needs_position(src) and not any(x["field"] in POSITION_FIELDS for x in facts):
         lines.append(
