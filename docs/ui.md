@@ -74,7 +74,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Seitenstruktur (A52): Startseite `/{lang}/` mit langfristigen Aussagen beider Räte; Session-Seite
   beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
   StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
-  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat, Ratsschalter wie bisher auf der Startseite; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
   Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
   der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
@@ -123,8 +123,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
   Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
   gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
-  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Zwei Räte» bei «Zu
-  den Räten» (wie die Session-Seite).
+  der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
+  Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.

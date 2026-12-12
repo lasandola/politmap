@@ -887,7 +887,6 @@ const it: Messages = {
     },
     barsAria: (n) => `Quota per sessione, ${n} sessioni`,
     axis: { winter: (y) => `Inverno ${y}`, spring: (y) => `Primavera ${y}`, summer: (y) => `Estate ${y}`, autumn: (y) => `Autunno ${y}` },
-    toLegislature: (n: number) => `Al bilancio della ${n}a legislatura`,
     toReport: 'Al bilancio',
     seatsAsOf: (session) => `Ripartizione dei seggi, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
     oneSeats: (group, seats, more, majority) =>
@@ -1038,6 +1037,7 @@ const it: Messages = {
   },
   legBoth: {
     kicker: (from, to) => `Legislatura · entrambe le Camere · ${from} – ${to}`,
+    kickerSince: (from) => `Legislatura · entrambe le Camere · dal ${from}`,
     lead: (total, nr, sr, both) =>
       `Il Consiglio nazionale e il Consiglio degli Stati hanno votato in questa legislatura su ${total}: ${nr} nel Consiglio nazionale, ${sr} nel Consiglio degli Stati, di cui ${both} in entrambi.`,
     leadOne: (council, total) => `Il ${council} ha votato in questa legislatura su ${total}.`,
@@ -1047,6 +1047,8 @@ const it: Messages = {
     missingTitle: 'Nessuna panoramica per questa legislatura',
     statsTitle: 'La legislatura in tre constatazioni',
     colsNote: 'Una riga per sessione.',
+    colsNone: 'Trattino: nessuna votazione finale.',
+    colsRunning: 'Tratteggio: la sessione è ancora in corso.',
     colsAria: (n, opposed, sessions) =>
       `${n} atti in votazione finale, ${sessions} ${sessions === 1 ? 'riga' : 'righe'} per le sessioni; in ${opposed} casi almeno un gruppo ha votato contro`,
     finalsNone: 'Finora nessuna votazione finale in questa legislatura.',

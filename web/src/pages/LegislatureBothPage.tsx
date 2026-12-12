@@ -9,12 +9,14 @@ import { type CouncilSlug, reportPath, sessionPagePath } from '../lib/route'
 import { legSessionLine, legSessionsState } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { LegislaturNugget, RaeteNugget } from '../viz/NuggetPlaces'
+import { LegislaturePatterns } from '../viz/LegislaturePatterns'
 import { CouncilCards, MajorityStat, MostStat, Topics } from './SessionPage'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
 // Legislatur beider Räte (/de/leg52/, Tafeln StandLegislaturBeide und StandLegislaturBeideMobil,
-// 12.12.2026): Kopf, drei Aussagen mit Häppchen «Legislatur», Beschlüsse Session für Session, häufigste
+// 12.12.2026): Kopf, drei Aussagen mit Häppchen «Legislatur», die häufigsten Mehrheiten je Rat mit
+// Häppchen «Fraktion», Beschlüsse Session für Session, häufigste
 // Themen, die Räte mit Häppchen «Zwei Räte». Gleiche Bausteine wie die Session-Seite. Alle Zahlen aus
 // legislature-<n>.json; Muster und Mehrheiten bleiben pro Rat.
 export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
@@ -42,7 +44,7 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
     <main className="page bilanz session-page leg-both-page wrap" id="main">
       <section className="b-head bk-head" aria-labelledby="s-h">
         <Breadcrumbs items={[{ label: title }]} />
-        <p className="kicker sx-kicker">{m.legBoth.kicker(formatDay(data.start, m, true), formatDay(data.end, m, true))}</p>
+        <p className="kicker sx-kicker">{provisional ? m.legBoth.kickerSince(formatDay(data.start, m, true)) : m.legBoth.kicker(formatDay(data.start, m, true), formatDay(data.end, m, true))}</p>
         <h1 id="s-h" className="bk-h1">
           {title}
         </h1>
@@ -91,6 +93,8 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
         </div>
         {councils.length > 0 && <LegislaturNugget council={COUNCIL[councils[0]]} legislature={data.legislature} />}
       </section>
+
+      <LegislaturePatterns legislature={data.legislature} reports={data.reports} />
 
       <Sessions data={data} />
 
@@ -148,7 +152,7 @@ function Boxes({ opposed }: { opposed: boolean[] }) {
   return opposed.map((o, i) => <span key={i} className={`vc vc-small ${o ? 'cross' : 'one'}`} />)
 }
 
-// «Schlussabstimmungen»: Anzahl Erlasse, eine Zeile pro Session (Sar, Leinwand 12.12.: horizontal), je Erlass ein Kästchen
+// «Schlussabstimmungen»: Anzahl Erlasse, eine Zeile pro Session (Leinwand 12.12.: horizontal), je Erlass ein Kästchen
 function FinalsStat({ data, councils }: { data: LegislatureBoth; councils: CouncilKey[] }) {
   const { lang, m } = useI18n()
   const { entries, opposed } = data.finalsSummary
@@ -156,6 +160,9 @@ function FinalsStat({ data, councils }: { data: LegislatureBoth; councils: Counc
     const n = data.finalsSummary[c]
     return n != null ? [m.sessionPage.finalsIn[COUNCIL[c]](n)] : []
   })
+  // Zeile ohne Kästchen: Strich für eine abgeschlossene Session ohne Schlussabstimmung, gestrichelt
+  // für die laufende Session (Schlussabstimmungen können noch folgen)
+  const kinds = data.sessions.map((s) => (s.opposed.length ? 'boxes' : legSessionLine(s, SESSION_TYPE_SPECIAL).kind === 'running' ? 'running' : 'none'))
   return (
     <article className="biz-card sx-stat">
       <p className="field-label">{m.sessionPage.finalsLabel}</p>
@@ -163,14 +170,16 @@ function FinalsStat({ data, councils }: { data: LegislatureBoth; councils: Counc
       {entries > 0 ? (
         <>
           <div className="lx-cols" role="img" aria-label={m.legBoth.colsAria(entries, opposed, data.sessions.length)}>
-            {data.sessions.map((s) => (
-              <span key={s.sessionId} className="lx-col" title={sessionTitle(s, lang, m)}>
+            {data.sessions.map((s, i) => (
+              <span key={s.sessionId} className={`lx-col${s.opposed.length ? '' : ` ${kinds[i]}`}`} title={sessionTitle(s, lang, m)}>
                 <Boxes opposed={s.opposed} />
               </span>
             ))}
           </div>
           <p className="sx-note">
-            {m.sessionPage.finalsNote(listJoin(per, m))} {m.legBoth.colsNote} {m.sessionPage.finalsOpposed(opposed)}
+            {m.sessionPage.finalsNote(listJoin(per, m))} {m.legBoth.colsNote}
+            {kinds.includes('none') && ` ${m.legBoth.colsNone}`}
+            {kinds.includes('running') && ` ${m.legBoth.colsRunning}`} {m.sessionPage.finalsOpposed(opposed)}
           </p>
         </>
       ) : (

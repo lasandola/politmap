@@ -2511,7 +2511,6 @@ main.page.legislature { gap: 64px; }
 .sx-council h3 { margin: 0; font: 500 28px/1.15 var(--serif); }
 .sx-council-label { margin-top: 4px; }
 .sx-cta { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 14px var(--sans); }
-.home-patterns-more { margin: 16px 0 0; }
 .sx-cta:hover { color: var(--bg); opacity: 0.88; }
 @media (max-width: 1100px) {
   .sx-stat .sx-kpi { font-size: 38px; }
@@ -2543,12 +2542,21 @@ main.page.legislature { gap: 64px; }
 
 /* Legislatur beider Räte (12.12.2026, Tafeln StandLegislaturBeide und StandLegislaturBeideMobil): Bausteine
    der Session-Seite, dazu die Säulen pro Session und die Liste Session für Session (lx-*) */
-.lx-cols { display: flex; flex-direction: column; gap: 3px; margin: 4px 0 2px; max-width: 100%; overflow: hidden; }
-.lx-col { display: flex; gap: 2px; height: 7px; align-items: center; }
+.lx-cols { display: flex; flex-direction: column; gap: 3px; margin: 4px 0 2px; max-width: 100%; min-width: 0; }
+/* Viele Erlasse in einer Session: die Zeile bricht um, nichts wird gekappt */
+.lx-col { display: flex; flex-wrap: wrap; gap: 2px; min-height: 7px; align-items: center; min-width: 0; }
 .lx-col .vc-small { width: 7px; height: 7px; border-radius: 1.5px; flex: none; }
 .lx-col .vc-small.one { box-shadow: inset 0 0 0 1.5px var(--ink); }
 /* Session ohne Erlass: nur ein kurzer Strich */
-.lx-col:empty::before { content: ''; width: 14px; height: 2px; background: var(--muted-line); }
+.lx-col.none::before { content: ''; width: 14px; height: 2px; background: var(--sec); }
+/* Laufende Session ohne Schlussabstimmung: gestrichelt (Form, nicht nur Farbe); --sec ≥ 3:1 hell und dunkel */
+.lx-col.running::before { content: ''; width: 20px; height: 2px; background: repeating-linear-gradient(90deg, var(--sec) 0 3px, transparent 3px 6px); }
+/* .lx-patterns: die häufigsten Mehrheiten (viz/LegislaturePatterns.tsx), Karten wie auf der Startseite */
+.lx-patterns .ptrend-card h3 { margin: 0; font: 600 16px/1.35 var(--sans); }
+.lx-patterns .sx-note { max-width: 760px; }
+.lx-patterns .lx-council-pick { background: var(--surface); }
+.lx-patterns .lx-council-pick button { font-size: 14px; min-height: 36px; padding: 6px 16px; }
+@media (max-width: 400px) { .lx-patterns .lx-council-pick { border-radius: 20px; } .lx-patterns .lx-council-pick button { padding: 6px 12px; } }
 .lx-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .lx-rows li { border-bottom: 1px solid var(--rule); }
 .lx-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 340px) auto; gap: 16px; align-items: center; min-height: 44px; padding: 12px 4px; color: var(--ink); text-decoration: none; }

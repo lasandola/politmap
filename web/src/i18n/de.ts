@@ -954,7 +954,6 @@ const de = {
     barsAria: (n: number) => `Anteil pro Session, ${n} Sessionen`,
     // Achse unter den Balken: Jahreszeit und Jahr aus dem Startdatum, sonst nur das Jahr
     axis: { winter: (y: number) => `Winter ${y}`, spring: (y: number) => `Frühjahr ${y}`, summer: (y: number) => `Sommer ${y}`, autumn: (y: number) => `Herbst ${y}` },
-    toLegislature: (n: number) => `Zur Bilanz der ${n}. Legislatur`,
     toReport: 'Zur Bilanz',
     seatsAsOf: (session: string) => `Sitzverteilung in der ${session}`,
     oneSeats: (group: string, seats: number, more: boolean, majority: number): string =>
@@ -1108,6 +1107,8 @@ const de = {
   // Legislatur beider Räte (/de/leg52/, Tafel StandLegislaturBeide, 12.12.2026). Zahlen nur als Parameter.
   legBoth: {
     kicker: (from: string, to: string) => `Legislatur · beide Räte · ${from} bis ${to}`,
+    // Vorläufig: data.end ist nur das Ende der laufenden Session, darum nur der Beginn
+    kickerSince: (from: string) => `Legislatur · beide Räte · seit ${from}`,
     lead: (total: string, nr: number, sr: number, both: number) =>
       `Nationalrat und Ständerat haben in dieser Legislatur über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
     leadOne: (council: string, total: string) => `Der ${council} hat in dieser Legislatur über ${total} abgestimmt.`,
@@ -1117,6 +1118,8 @@ const de = {
     missingTitle: 'Keine Übersicht zu dieser Legislatur',
     statsTitle: 'Die Legislatur in drei Aussagen',
     colsNote: 'Eine Zeile pro Session.',
+    colsNone: 'Strich: keine Schlussabstimmung.',
+    colsRunning: 'Gestrichelt: Die Session läuft noch.',
     colsAria: (n: number, opposed: number, sessions: number) =>
       `${n} Erlasse in der Schlussabstimmung, ${sessions} ${sessions === 1 ? 'Zeile' : 'Zeilen'} für die Sessionen; bei ${opposed} stimmte mindestens eine Fraktion dagegen`,
     finalsNone: 'Bisher keine Schlussabstimmung in dieser Legislatur.',
