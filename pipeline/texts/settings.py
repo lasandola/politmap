@@ -13,7 +13,7 @@ import yaml
 from ..paths import CONFIG
 
 PROMPTS = CONFIG / "prompts"
-PROMPT_FILES = ("facts", "write", "check", "correct", "translate", "confirm")
+PROMPT_FILES = ("facts", "write", "check", "check_translation", "correct", "translate", "confirm")
 TEXT_KINDS = ("teaser", "summary", "summaryEasy")
 
 
@@ -262,6 +262,12 @@ class TextSettings:
         (ai_check.max_confirm), None = ohne Grenze. Weitere Befunde bleiben und sperren."""
         value = (self.raw.get("ai_check") or {}).get("max_confirm")
         return None if value is None else max(int(value), 0)
+
+    @property
+    def check_min_evidence_words(self) -> int:
+        """Mindestzahl Wörter der Stelle, mit der die zweite Meinung einen Befund verwirft
+        (ai_check.min_evidence_words, Standard 1)."""
+        return max(int((self.raw.get("ai_check") or {}).get("min_evidence_words", 1)), 1)
 
     @property
     def base_language(self) -> str:

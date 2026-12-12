@@ -250,7 +250,8 @@ def test_check_verdicts(source):  # noqa: F811
                 text = json.dumps(data, ensure_ascii=False)
                 return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
             data = check_answer(body["messages"][1]["content"])
-            rewrite(data["sentences"])
+            if data["sentences"][0]["id"].startswith("de."):
+                rewrite(data["sentences"])
             text = json.dumps(data, ensure_ascii=False)
             return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
 

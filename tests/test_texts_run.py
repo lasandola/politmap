@@ -162,8 +162,8 @@ def test_run_writes_summary_and_keeps_other_writers(api, raw, tmp_path):
     assert "erzeugt 2" in md and "übersprungen (schon vorhanden) 1" in md
     assert "geprüft 2" in md
     assert "Status der Texte in der Auswahl: ok 2, warn 1" in md
-    # gemma 2 × 4 × (100, 50) Tokens, mistral 2 × (100, 50): 0.00032 + 0.000115 CHF
-    assert "CHF 0.0004 von" in md and "von höchstens CHF 10.0000" in md
+    # gemma 2 × 4 × (100, 50) Tokens, mistral 2 × 3 Sprachen × (100, 50): 0.00032 + 0.000345
+    assert "CHF 0.0007 von" in md and "von höchstens CHF 10.0000" in md
     assert "Kostendeckel erreicht" not in md and "Abbruch" not in md
     assert "geheim-test" not in md
 
@@ -310,8 +310,8 @@ def test_run_checks_each_business_before_the_next(api, raw, tmp_path):
     """Kostendeckel mitten im Lauf: Jeder geschriebene Text hat seine KI-Prüfung (R1)."""
     log: list = []
     api["transport"] = fake_server(log)
-    # Schreiben 0.00016 + Prüfen 0.0000575 CHF pro Geschäft: Platz für eines, nicht für zwei
-    settings = settings_with(lambda r: r["budget"].update(max_chf_per_run=0.0003))
+    # Schreiben 0.00016 + Prüfen 3 × 0.0000575 CHF pro Geschäft: Platz für eines, nicht zwei
+    settings = settings_with(lambda r: r["budget"].update(max_chf_per_run=0.0004))
     sel = runner.select(settings, raw, session=5216)
     writer, checker = settings.model("gemma-4-31b"), settings.model("mistral-small-4")
     content = tmp_path / "content"
@@ -320,7 +320,8 @@ def test_run_checks_each_business_before_the_next(api, raw, tmp_path):
     assert result.generated == {20260001: "generated", 20260002: "budget", 20260003: "budget"}
     assert result.checked == {20260001: "checked", 20260002: "budget", 20260003: "budget"}
     # Reihenfolge: erst Schreiben und Prüfen des ersten Geschäfts, dann Schluss
-    assert _systems(log) == ["facts", "texts", "translate", "translate", "check"]
+    one = ["facts", "texts", "translate", "translate", "check", "check", "check"]
+    assert _systems(log) == one
     assert [p.stem for p in content.glob("*.yaml")] == ["20260001"]
     assert store.load(20260001, content)["checks"]["ai"]["model"]["key"] == "mistral-small-4"
     md = runner.summary_markdown(result, settings, content)
@@ -332,7 +333,7 @@ def test_run_checks_each_business_before_the_next(api, raw, tmp_path):
     again = runner.run(settings, sel, writer, checker, no_lms=True, content=content)
     assert again.generated[20260001] == "skipped" and again.checked[20260001] == "current"
     assert again.generated[20260002] == "generated" and again.checked[20260002] == "checked"
-    assert _systems(log) == ["facts", "texts", "translate", "translate", "check"]
+    assert _systems(log) == one
 
 
 def test_written_but_unchecked_texts_are_only_checked(api, raw, tmp_path):
@@ -354,7 +355,7 @@ def test_written_but_unchecked_texts_are_only_checked(api, raw, tmp_path):
     assert after["texts"] == written["texts"] and after["generated"] == written["generated"]
     assert after["checks"]["ai"]["model"]["key"] == "mistral-small-4"
     # Zwei Geschäfte geschrieben und geprüft, das dritte nur geprüft
-    assert _systems(log).count("facts") == 2 and _systems(log).count("check") == 3
+    assert _systems(log).count("facts") == 2 and _systems(log).count("check") == 9
 
 
 def test_failed_check_counts_towards_budget(api, raw, tmp_path):

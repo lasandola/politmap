@@ -281,12 +281,21 @@ def test_glossary_term_finding(tmp_path):
 
 def test_check_and_confirm_prompts_have_all_languages(tmp_path):
     src, record = _record(tmp_path)
+    # de: gegen Quelle und Zitate, ohne fr und it
     system, user = check_messages(src, record, SETTINGS)
-    assert "Amtlicher Text fr (für die amtlichen Bezeichnungen):" in user
-    assert "Amtlicher Text it (für die amtlichen Bezeichnungen):" in user
-    assert "Le Conseil fédéral a adopté" in user and "Il 5 giugno 2026" in user
-    assert "| fr: Commission de la sécurité sociale" in user and "| it: Commissione" in user
+    assert "Amtlicher Text fr" not in user and "[fr." not in user and "[de.teaser.1]" in user
     assert "zuständige Behörde" in system and "Begriffsliste" in system
+    assert "translation" not in system
+    # fr: jeder Satz gegen den deutschen Satz, amtlicher Text fr nur für Bezeichnungen
+    system, user = check_messages(src, record, SETTINGS, lang="fr")
+    assert "Fassung in Französisch (Schweiz)" in system and "{{" not in system
+    assert '"id": "fr.teaser.1"' in system and "deutschen Satz" in system
+    assert "Amtlicher Text fr (nur für die amtlichen Bezeichnungen):" in user
+    assert "Le Conseil fédéral a adopté" in user and "Il 5 giugno 2026" not in user
+    assert "Amtliche Quelle:" not in user and "Belegliste" not in user
+    assert "| fr: Commission de la sécurité sociale" in user and "| it: Commissione" not in user
+    assert "[fr.summary.2] Les communes recevraient" in user and "[de." not in user
+    assert "    Deutscher Satz de.summary.2: Gemeinden sollen" in user
     finding = {
         "check": "ai_translation",
         "lang": "fr",
@@ -318,10 +327,11 @@ def test_confirmed_finding_must_quote_the_sentence(tmp_path):
             content = {"confirmed": True, "words": "steht nirgends", "reason": "x"}
         else:
             content = answer(system, user)
-            content["sentences"][0]["verdict"] = "problem"
-            content["sentences"][0]["findings"] = [
-                {"issue": "other", "words": "Gemeinden", "explanation": "x"}
-            ]
+            if content["sentences"][0]["id"] == "de.teaser.1":
+                content["sentences"][0]["verdict"] = "problem"
+                content["sentences"][0]["findings"] = [
+                    {"issue": "other", "words": "Gemeinden", "explanation": "x"}
+                ]
         return httpx.Response(
             200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
         )

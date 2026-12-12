@@ -17,7 +17,10 @@ from .source import BusinessSource, normalize
 
 SOURCE_CHECKS = {"quote_not_found", "person_name"}
 
-_NUMBER = re.compile(r"\d+(?:[’'    ]\d{3}(?!\d))*(?:[.,]\d+)*")
+# Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
+# Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
+_GROUP = "\u2019' \u00a0\u2000-\u200a\u202f"
+_NUMBER = re.compile(rf"\d+(?:[{_GROUP}]\d{{3}}(?!\d))*(?:[.,]\d+)*")
 _WORD = re.compile(r"[^\W_]+(?:['’-][^\W_]+)*")
 _VOWELS = {
     "de": "aeiouyäöü",
@@ -73,7 +76,7 @@ def number_set(text: str) -> set[str]:
     """Zahlen in Vergleichsform: ohne Tausendertrennzeichen, Komma als Punkt."""
     out = set()
     for raw in _NUMBER.findall(text):
-        n = re.sub(r"[’'    ]", "", raw).replace(",", ".")
+        n = re.sub(f"[{_GROUP}]", "", raw).replace(",", ".")
         head, _, tail = n.partition(".")
         out.add((head.lstrip("0") or "0") + (f".{tail}" if tail else ""))
     return out
@@ -85,6 +88,16 @@ def _number_parts(text: str) -> set[str]:
     for n in number_set(text):
         out.add(n)
         out |= {p.lstrip("0") or "0" for p in n.split(".")}
+    return out
+
+
+def quote_numbers(record: dict) -> set[str]:
+    """Belegte Zahlen: aus allen Zitaten der Belegliste und dem amtlichen Titel."""
+    out: set[str] = set()
+    for x in record.get("facts") or []:
+        out |= _number_parts(x.get("quote", ""))
+    for t in (record.get("title") or {}).values():
+        out |= _number_parts(t or "")
     return out
 
 
@@ -193,11 +206,7 @@ def rule_findings(
     """Alle regelbasierten Befunde. Ohne source und names fehlen SOURCE_CHECKS."""
     f: list[dict] = []
     facts = {x["id"]: x for x in record.get("facts") or []}
-    allowed_numbers: set[str] = set()
-    for x in facts.values():
-        allowed_numbers |= _number_parts(x.get("quote", ""))
-    for t in (record.get("title") or {}).values():
-        allowed_numbers |= _number_parts(t or "")
+    allowed_numbers = quote_numbers(record)
     units = settings.units
     allowed_units: set[str] = set()
     for text in [x.get("quote", "") for x in facts.values()] + list(
