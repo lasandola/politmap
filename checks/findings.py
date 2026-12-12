@@ -85,6 +85,7 @@ def combined_line(c: dict) -> str:
     return (
         f"Dateien beider Räte in {c['folder']}: {c['sessions']} Sessionen, "
         f"{c['shards']} Schalen, {search}"
+        + (f", {len(c['stories'])} Session-Stories" if c.get("stories") else "")
     )
 
 

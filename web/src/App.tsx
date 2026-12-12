@@ -8,14 +8,18 @@ import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
 import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
+import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
-import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth } from './lib/useReport'
+import { isRunning } from './lib/stories'
+import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStories } from './lib/useReport'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
 import { PageLinksContext } from './pages/doc/links'
 import { ReportPage } from './pages/ReportPage'
 import { SessionMissing, SessionPage } from './pages/SessionPage'
+import { StoriesMissing, StoriesPage } from './pages/StoriesPage'
+import { stackPageTitle } from './viz/stories/helpers'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
@@ -89,6 +93,13 @@ export default function App() {
   // Legislatur beider Räte (12.12.2026)
   const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' ? route.legislature : null)
   const legBothData = legBoth?.state === 'ready' ? legBoth.data : null
+  // Seite eines Stapels der Session-Stories (12.12.2026)
+  const storiesLoad = useStories(route.page === 'stories' ? route.sessionId : null)
+  const storiesData = storiesLoad?.state === 'ready' ? storiesLoad.data : null
+  // Sessiontitel für die Brotkrumen und den Titel eines fehlenden Stapels, aus dem Index
+  const storiesSession = route.page === 'stories' && index.state === 'ready' ? index.data.find((s) => splitSessionId(s.id).scope === route.sessionId) : undefined
+  const storiesSessionName = storiesSession ? sessionTitle(storiesSession, lang, m) : null
+
   const bothData = both?.state === 'ready' ? both.data : null
   const businessData = business?.state === 'ready' ? business.data : null
 
@@ -112,6 +123,12 @@ export default function App() {
     if (route.page === 'session') {
       const missing = both?.state === 'ready' && !bothData
       document.title = [bothData ? sessionTitle(bothData, lang, m) : missing ? m.sessionPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
+    if (route.page === 'stories') {
+      document.title = storiesData
+        ? stackPageTitle(storiesData, storiesData.stacks.find((x) => x.id === route.stack), !isRunning(storiesData, zurichDay(new Date())), lang, m)
+        : [m.stories.title, storiesSessionName, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (route.page === 'legislatureBoth') {
@@ -146,7 +163,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state])
+  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state, storiesData, storiesSessionName])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -155,7 +172,8 @@ export default function App() {
     !(legScope && (!aggregate || aggregate.state === 'loading')) &&
     both?.state !== 'loading' &&
     business?.state !== 'loading' &&
-    legBoth?.state !== 'loading'
+    legBoth?.state !== 'loading' &&
+    storiesLoad?.state !== 'loading'
   useEffect(() => {
     if (titleReady && !(route.page === 'home' && route.lang === null)) trackPage(path, document.title)
   }, [path, route, titleReady])
@@ -203,12 +221,14 @@ export default function App() {
     strategy: sectionPath(lang, 'strategy'),
     report: reportHref,
   }
-  const active = route.page === 'session' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
+  const active = route.page === 'session' || route.page === 'stories' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
 
   // Quelle im Fuss der Seiten beider Räte: Abruf des Rats mit dem jüngsten Stand bzw. des Berichts,
   // aus dem die Angaben zum Geschäft stammen
   const bothFetched = bothData ? latestDownload(bothData) : null
   const bothSource = bothData ? Object.values(bothData.source).find((x) => x.downloadedAt === bothFetched) : undefined
+  const storiesFetched = storiesData ? latestDownload(storiesData) : null
+  const storiesSource = storiesData ? Object.values(storiesData.source).find((x) => x.downloadedAt === storiesFetched) : undefined
   const legBothFetched = legBothData ? latestDownload(legBothData) : null
   const legBothSource = legBothData ? Object.values(legBothData.source).find((x) => x.downloadedAt === legBothFetched) : undefined
   const businessStation = businessData?.stations.filter((x) => x.report === businessData.source.report).at(-1)
@@ -230,6 +250,7 @@ export default function App() {
         empty={index.state === 'ready' && !latestNr && !latestSr}
         reportHref={reportHref}
         newestTitle={newest ? sessionTitle(newest, lang, m) : null}
+        storiesScope={newestScope}
         latest={{ nr: latestNr ? splitSessionId(latestNr.id) : null, sr: latestSr ? splitSessionId(latestSr.id) : null }}
       />
     )
@@ -248,6 +269,18 @@ export default function App() {
           sessionId={route.sessionId}
           councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id === sessionId(c, route.sessionId)))}
         />
+      )
+  else if (route.page === 'stories')
+    body =
+      !storiesLoad || storiesLoad.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.stories.page.loading}</p>
+      ) : storiesLoad.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : storiesLoad.data ? (
+        // Vorgerendert und in der Sitemap nur die Stapel der neusten Session (web/seo.ts); ältere ohne Index
+        <StoriesPage key={`${route.sessionId}-${route.stack}`} stories={storiesLoad.data} stackId={route.stack} noindex={!!newestScope && newestScope !== route.sessionId} />
+      ) : (
+        <StoriesMissing key={route.sessionId} sessionId={route.sessionId} stackId={route.stack} sessionName={storiesSessionName} />
       )
   else if (route.page === 'legislatureBoth')
     body =
@@ -363,7 +396,7 @@ export default function App() {
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>
-        <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
+        <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
       </PageLinksContext.Provider>
     </I18nContext.Provider>
   )

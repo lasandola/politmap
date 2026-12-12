@@ -30,9 +30,10 @@ export function pick(text: LocalizedText | null | undefined, lang: Lang): string
   return text[lang] ?? text.de
 }
 
-// Prozent mit geschütztem Leerzeichen, wie in Schweizer Medien üblich
-export function pct(share: number): string {
-  return `${Math.round(share * 100)} %`
+// Prozent mit geschütztem Leerzeichen, wie in Schweizer Medien üblich; mit Katalog das Zeichen der
+// Sprache (fr: schmales geschütztes Leerzeichen U+202F)
+export function pct(share: number, m?: Pick<Messages, 'punct'>): string {
+  return `${Math.round(share * 100)}${m ? m.punct.percent : ' %'}`
 }
 
 // Zwei Nachkommastellen mit Komma (de, fr, it)

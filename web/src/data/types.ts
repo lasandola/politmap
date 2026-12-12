@@ -670,3 +670,146 @@ export interface SearchIndex {
 
 // [id, number, title, type, topicFields, votes (Bericht-ID -> Anzahl Abstimmungen), last (grösste Session-ID)]
 export type SearchRow = [number, string | null, string | null, string | null, string[], Record<string, number>, number]
+
+// Session-Stories (stories-<sessionId>.json, monitor combine, docs/methode.md «Session-Stories»,
+// ab Regeln 0.14.0). Pro Karte nur Daten und ein Typ; die Sätze baut die Website aus festen
+// Vorlagen (Vorlagenschlüssel = type + scope). Räte ohne Bericht fehlen überall.
+export type StoryScope = 'day' | 'sofar' // day: nur der Tag; sofar: alle Tage bis zum Stapeltag
+
+export interface Stories {
+  id: string // stories-<sessionId>
+  kind: 'stories'
+  sessionId: number
+  title: LocalizedText
+  legislature: number
+  sessionType: string | null
+  start: string
+  end: string
+  status: Status
+  reports: Partial<Record<CouncilKey, string>>
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  rulesVersion: string // config/rules.yaml beim combine
+  rules: { quietBelow: number; minDayCards: number; scaleDigits: number }
+  topicFieldsVersion: string | null
+  topicFields: { id: string; label: LocalizedText }[] // feste Folge der Themenfelder
+  sittingDays: string[] // Vereinigung beider Räte, aufsteigend
+  councils: Partial<Record<CouncilKey, StoriesCouncil>>
+  stacks: StoryStack[] // neuster Tag zuerst, zuletzt «bisher»
+}
+
+export interface StoriesCouncil {
+  report: string
+  status: Status
+  sittingDays: string[]
+  displayOrder: GroupCode[]
+  minVotes: number | null
+  // groups in displayOrder (nur ausgewertete Fraktionen); other: übrige Sitze, nur Anzahl
+  seats: { total: number; groups: { code: GroupCode; abbr: LocalizedText; seats: number }[]; other: number }
+}
+
+export interface StoryStack {
+  id: string // 'JJJJ-MM-TT' oder 'sofar'
+  kind: StoryScope
+  date: string // Tag des Stapels; bei «bisher» der letzte Sitzungstag
+  cards: StoryCard[]
+}
+
+export type StoryCard =
+  | StoryOverview
+  | StoryTopics
+  | StoryTopicBoth
+  | StoryVotes
+  | StoryVoteCard
+  | StoryPattern
+
+export interface StoryOverview {
+  type: 'overview'
+  scope: StoryScope
+  sittingDay: number // Stelle in sittingDays, ab 1
+  week: number
+  weeks: number
+  councils: Partial<Record<CouncilKey, { sitting: boolean }>>
+}
+
+export interface StoryTopics {
+  type: 'topics'
+  scope: StoryScope // sofar = «Themen bisher»
+  councils: Partial<Record<CouncilKey, string[]>> // Feld-IDs in der Folge von topicFields
+}
+
+export interface StoryTopicBoth {
+  type: 'topicBoth'
+  scope: StoryScope
+  field: string
+  councils: Partial<Record<CouncilKey, number>> // Anzahl Geschäfte mit dem Feld
+}
+
+export interface StoryVotes {
+  type: 'votes'
+  scope: StoryScope
+  councils: Partial<
+    Record<CouncilKey, { votes: number; businesses: number; perBusiness: { businessId: number; votes: number }[] }>
+  >
+}
+
+export interface StoryVoteCard {
+  type: 'onlyVote' | 'closest' | 'overallVote'
+  scope: StoryScope
+  council: CouncilKey
+  vote: StoryVote
+}
+
+export interface StoryVote {
+  id: string
+  start: string
+  businessId: number
+  number: string
+  title: LocalizedText // amtlich, unverändert
+  voteType: VoteType
+  subject: LocalizedText | null
+  draft: { number: string | null; title: LocalizedText | null } | null
+  result: {
+    yes: number
+    no: number
+    abstain: number
+    absent: number
+    president: number
+    outcome: 'accepted' | 'rejected' | 'undetermined'
+    qualifiedMajority: boolean
+  }
+  // nur ausgewertete Fraktionen, in displayOrder
+  groups: { group: GroupCode; yes: number; no: number; abstain: number; absent: number; position: Position | null }[]
+  seatsWithoutGroup: number // nur Anzahl, nie ihre Stimme
+  groupSumsMatch: boolean // false: «Säulen: nur Stimmen der Fraktionen»
+  against: GroupCode[] // Fraktionen mit Position gegen das Ergebnis
+}
+
+export interface StoryPattern {
+  type: 'pattern'
+  scope: 'sofar'
+  councils: Partial<Record<CouncilKey, StoryPatternCouncil>>
+}
+
+export interface StoryPatternCouncil {
+  counted: number
+  minVotes: number | null
+  belowMinimum: boolean
+  top: {
+    index: number
+    majority: GroupCode[]
+    others: GroupCode[]
+    count: number
+    share: number | null // null unter minVotes
+    tie: boolean
+    scale: {
+      value: number
+      min: number
+      max: number
+      median: number
+      sessions: number
+      basis: 'legislature' | 'previous_legislature'
+      position: 'above' | 'below' | 'within' | null
+    } | null
+  } | null
+  other: { count: number; maxCount: number }
+}

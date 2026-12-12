@@ -173,6 +173,18 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
 - Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.
 
+## Session-Stories
+
+- Karten pro Sitzungstag (Einstieg auf Startseite und Session-Seite, Betrachter, Seite je Stapel). Eine
+  volle Fläche je Kartentyp, hell und dunkel gleich, ausser «Bisher»: Einordnung Aubergine `#2b1745`
+  (freigegebene Ausnahme zur Lila-Regel A56, nur für die Stories), «Worum es ging» Petrol `#0f3b3a`,
+  «Wie es ausging» Nachtblau `#12203a`, «Bisher» gebrochenes Weiss `#f6f1e6` (dunkel `#1f1e1b`).
+  Dunkel bekommen alle Karten einen Rand von 1 px in `#ffffff1f`; das Band früherer Sessionen ist dunkel
+  `#757062`. Werte als `--st-*` in `styles.css`.
+- Betrachter: Handy Vollbild hoch, Tablet und Desktop hoch 9:16, ab 900 px Fensterbreite (Querformat,
+  mindestens 600 px hoch) quer 16:9 mit Bild links und Aussage rechts; Karten unter 880 px Breite mit
+  kleineren Abständen (Container Query).
+
 ## Learning Nuggets (Häppchen)
 
 - Kurze Erklärungen zu Grundfragen des Parlaments neben der Grafik, die die Frage aufwirft (A45).

@@ -13,10 +13,11 @@ import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDispl
 import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
 import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
-import { useReportHead } from '../lib/useReport'
+import { useReportHead, useStories } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { TopicIcon } from '../viz/Topics'
+import { StoriesEntry } from '../viz/stories/StoriesEntry'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -70,6 +71,8 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     return d ? [{ council: m.council[COUNCIL[c]], date: d }] : []
   })
   const stand = standLine(dates, m)
+  // Session-Stories dieser Session (12.12.2026); ohne Datei kein Einstieg
+  const stories = useStories(String(session.sessionId))
 
   // Kopf zur Laufzeit (nur die neuste Session ist vorgerendert; deren Kopf bleibt, lib/pageHead.ts).
   // Beschreibung wie beim Vorrendern: der Satz unter dem Titel, vorläufig mit Status und Abrufzeit.
@@ -113,6 +116,12 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           )}
         </p>
       </section>
+
+      {stories?.state === 'loading' ? (
+        <div className="st-entry-wait" aria-busy="true" />
+      ) : (
+        stories?.state === 'ready' && stories.data && <StoriesEntry stories={stories.data} />
+      )}
 
       <section className="b-block" aria-labelledby="sx-stats-h">
         <div className="b-block-head">
