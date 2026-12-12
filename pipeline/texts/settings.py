@@ -264,6 +264,12 @@ class TextSettings:
         return None if value is None else max(int(value), 0)
 
     @property
+    def check_min_evidence_words(self) -> int:
+        """Mindestzahl Wörter der Stelle, mit der die zweite Meinung einen Befund verwirft
+        (ai_check.min_evidence_words, Standard 1)."""
+        return max(int((self.raw.get("ai_check") or {}).get("min_evidence_words", 1)), 1)
+
+    @property
     def base_language(self) -> str:
         """Ausgangssprache: Die Texte entstehen auf Deutsch, die übrigen sind Übersetzungen."""
         return self.languages[0]

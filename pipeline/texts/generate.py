@@ -25,9 +25,9 @@ from pathlib import Path
 
 from ..paths import DATA
 from . import glossary as gloss
-from .checks import apply_rule_checks, number_set, texts_hash
+from .checks import apply_rule_checks, number_set, quote_numbers, texts_hash
 from .llm import AnswerPending, LlmClient, ModelError, Usage
-from .markers import clean_sentences
+from .markers import clean_sentences, marker_pattern
 from .settings import TEXT_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
 from .store import new_review
@@ -861,11 +861,22 @@ def _correction_validator(
 
 
 def _check_changed(sid: str, replacement: list[dict], wanted: dict) -> None:
-    """Ein Satz mit eigenem Befund muss sich ändern; Zahlen ohne Beleg müssen weg."""
-    texts = [s["text"] for s in replacement]
-    if len(texts) == 1 and normalize(texts[0]) == normalize(wanted["text"]):
+    """Ein Satz mit eigenem Befund muss sich ändern (Text oder Fakten; Belegmarken zählen
+    nicht); eine Zahl ohne Beleg darf nur bleiben, wenn sie nun in einem Zitat oder im
+    amtlichen Titel steht (wie die Regel number_not_in_quotes)."""
+    strip = wanted.get("strip")
+
+    def clean(text: str) -> str:
+        return strip.sub(" ", text) if strip else text
+
+    texts = [clean(s["text"]) for s in replacement]
+    same_facts = len(replacement) == 1 and sorted(replacement[0].get("facts") or []) == sorted(
+        wanted.get("facts") or []
+    )
+    if same_facts and normalize(texts[0]) == normalize(clean(wanted["text"])):
         raise ValueError(f"{sid}: unverändert, der Befund verlangt eine Änderung")
-    left = sorted(set().union(*(number_set(t) for t in texts)) & set(wanted.get("numbers") or []))
+    found = set().union(*(number_set(t) for t in texts))
+    left = sorted(found & set(wanted.get("numbers") or []) - set(wanted.get("allowed") or []))
     if left:
         raise ValueError(f"{sid}: Zahl ohne Beleg steht noch im Satz: {', '.join(left)}")
 
@@ -894,20 +905,30 @@ def _sentence_numbers(x: dict) -> list[str]:
     return [n.strip() for n in x.get("detail", "").partition(":")[2].split(",") if n.strip()]
 
 
-def must_change(record: dict, fails: list[dict], targets: list[str]) -> dict[str, dict]:
-    """Freigegebene Sätze mit eigenem Befund (nicht nur einem Befund zum ganzen Text)."""
+def must_change(
+    record: dict, fails: list[dict], targets: list[str], settings: TextSettings | None = None
+) -> dict[str, dict]:
+    """Freigegebene Sätze mit eigenem Befund (nicht nur einem Befund zum ganzen Text): Text und
+    Fakten bisher, Zahlen ohne Beleg, die belegten Zahlen (Zitate, amtlicher Titel) und mit
+    settings das Muster der Belegmarken."""
     out: dict[str, dict] = {}
+    allowed = sorted(quote_numbers(record))
+    strip = marker_pattern(["title", *settings.source_fields]) if settings else None
     for x in fails:
         if x.get("sentence") is None or not x.get("lang") or not x.get("text"):
             continue
         sid = f"{x['lang']}.{x['text']}.{x['sentence']}"
         if sid not in targets:
             continue
+        sentence = record["texts"][x["lang"]][x["text"]][x["sentence"] - 1]
         item = out.setdefault(
             sid,
             {
-                "text": record["texts"][x["lang"]][x["text"]][x["sentence"] - 1]["text"],
+                "text": sentence["text"],
+                "facts": list(sentence.get("facts") or []),
                 "numbers": [],
+                "allowed": allowed,
+                "strip": strip,
             },
         )
         item["numbers"] += _sentence_numbers(x)
@@ -1090,7 +1111,9 @@ def correct_record(
                 user,
                 correction_schema(targets, fact_ids),
                 "correction",
-                _correction_validator(targets, fact_ids, must_change(record, fails, targets)),
+                _correction_validator(
+                    targets, fact_ids, must_change(record, fails, targets, settings)
+                ),
             )
         except ModelError as e:
             usage.add(e.usage)
@@ -1193,17 +1216,20 @@ CONFIRM_SCHEMA = {
 _ELLIPSIS = re.compile(r"\s*(?:…|\.\.\.|\[…\])\s*")
 
 
-def _evidence_found(evidence: str, corpus: list[str]) -> bool:
-    """Steht die Stelle wörtlich (Vergleichsform, ohne Gross- und Kleinschreibung) in einem
-    Stück der Grundlage? Auslassungspunkte trennen Teile, jeder Teil muss vorkommen."""
-    pool = [normalize(c).casefold() for c in corpus if c]
-    parts = [p for p in _ELLIPSIS.split(evidence.strip()) if p.strip()]
-    if not parts or not any(re.search(r"[^\W_]", p) for p in parts):
+def _evidence_found(evidence: str, corpus: list[str], min_words: int = 1) -> bool:
+    """Steht die Stelle wörtlich in einem Stück der Grundlage? Verglichen werden ganze Wörter
+    in ihrer Reihenfolge wie bei words (ohne Gross-/Kleinschreibung und Satzzeichen).
+    Auslassungspunkte trennen Teile, jeder Teil muss vorkommen; zusammen mindestens
+    min_words Wörter (ai_check.min_evidence_words)."""
+    pool = [f" {_norm_words(c)} " for c in corpus if c]
+    parts = [_norm_words(p) for p in _ELLIPSIS.split(evidence.strip())]
+    parts = [p for p in parts if p]
+    if not parts or sum(len(p.split()) for p in parts) < max(min_words, 1):
         return False
-    return all(any(normalize(p).casefold() in c for c in pool) for p in parts)
+    return all(any(f" {p} " in c for c in pool) for p in parts)
 
 
-def _confirm_validator(sentence: str, corpus: list[str] | None = None):
+def _confirm_validator(sentence: str, corpus: list[str] | None = None, min_words: int = 1):
     """Antwort der zweiten Meinung: Ein bestätigter Befund zitiert Wörter aus dem Satz
     (Zitatpflicht wie bei der KI-Prüfung). Ein verworfener Befund nennt in evidence die
     Stelle, die den Satz deckt, wörtlich aus der Grundlage (confirm_evidence). Fehlt sie oder
@@ -1220,10 +1246,11 @@ def _confirm_validator(sentence: str, corpus: list[str] | None = None):
         if data["confirmed"] and not quoted_in_sentence(data["words"], sentence):
             raise ValueError("words steht nicht wörtlich im Satz")
         if not data["confirmed"] and corpus is not None:
-            if not _evidence_found(data.get("evidence") or "", corpus):
+            if not _evidence_found(data.get("evidence") or "", corpus, min_words):
                 raise ValueError(
-                    "evidence steht nicht wörtlich in den Zitaten, den amtlichen Angaben, "
-                    "der Quelle, der Begriffsliste oder im deutschen Satz"
+                    f"evidence (mindestens {min_words} Wörter) steht nicht wörtlich in den "
+                    "Zitaten, den amtlichen Angaben, der Quelle, der Begriffsliste oder im "
+                    "deutschen Satz"
                 )
 
     return validate
@@ -1232,21 +1259,27 @@ def _confirm_validator(sentence: str, corpus: list[str] | None = None):
 def confirm_evidence(
     src: BusinessSource, record: dict, settings: TextSettings, finding: dict
 ) -> list[str]:
-    """Grundlage, aus der eine Verwerfung zitieren darf: Zitate der Fakten des Satzes,
-    amtliche Angaben und Quelle (de, bei fr oder it auch in dieser Sprache), Begriffsliste,
-    bei fr oder it der deutsche Satz. Nicht dazu gehören der Satz selbst und der Befund."""
+    """Grundlage, aus der eine Verwerfung zitieren darf, so wie sie im Auftrag steht: Zitate
+    der Fakten des Satzes, amtliche Angaben (de, bei fr oder it auch diese Sprache), bei fr
+    oder it der deutsche Satz, dazu Quellfelder (gekürzt wie im Auftrag) und Begriffsliste.
+    Bei «unsupported» (Beleg passt nicht) nur Zitate, amtliche Angaben und deutscher Satz:
+    Eine Stelle aus einem anderen Feld ist genau das, was der Befund beanstandet. Nicht dazu
+    gehören der beurteilte Satz und der Befund."""
     base = settings.base_language
+    limit = settings.raw["source"]["max_chars_per_field"]
     lang, kind, n = finding["lang"], finding["text"], finding["sentence"]
     sentence = record["texts"][lang][kind][n - 1]
     facts = {x["id"]: x for x in record["facts"]}
+    langs = list(dict.fromkeys([base, lang]))
     corpus = [facts[i]["quote"] for i in sentence.get("facts") or [] if i in facts]
-    for la in dict.fromkeys([base, lang]):
-        corpus.append(_official(src, la))
-        corpus += [t for t in src.fields.get(la, {}).values() if t]
-    corpus.append(gloss.prompt_block(src.glossary, settings.languages) or "")
+    corpus += [_official(src, la) for la in langs]
     german = (record["texts"].get(base) or {}).get(kind) or []
     if lang != base and n <= len(german):
         corpus.append(german[n - 1]["text"])
+    if finding.get("check") != "ai_unsupported":
+        for la in langs:
+            corpus += [t[:limit] for t in src.fields.get(la, {}).values() if t]
+        corpus.append(gloss.prompt_block(src.glossary, settings.languages) or "")
     return [c for c in corpus if c]
 
 
@@ -1262,8 +1295,10 @@ def confirm_messages(
     sentence = record["texts"][lang][kind][n - 1]
     facts = {x["id"]: x for x in record["facts"]}
     user = f"{_official(src, base)}\n\nAmtliche Quelle:\n\n{_source_block(src, base, limit)}"
-    if lang != base and (block := _source_block(src, lang, limit)):
-        user += f"\n\nAmtlicher Text {lang}:\n\n{block}"
+    if lang != base:
+        user += f"\n\nAmtliche Angaben {lang}:\n{_official(src, lang)}"
+        if block := _source_block(src, lang, limit):
+            user += f"\n\nAmtlicher Text {lang}:\n\n{block}"
     user += _glossary_block(src, settings.languages)
     user += f"\n\nZu beurteilender Satz {lang}.{kind}.{n}: {sentence['text']}"
     for i in sentence.get("facts") or []:
@@ -1307,7 +1342,8 @@ def _confirm(
         stats["asked"] += 1
         text = record["texts"][f["lang"]][f["text"]][f["sentence"] - 1]["text"]
         system, user = confirm_messages(src, record, settings, f)
-        validator = _confirm_validator(text, confirm_evidence(src, record, settings, f))
+        corpus = confirm_evidence(src, record, settings, f)
+        validator = _confirm_validator(text, corpus, settings.check_min_evidence_words)
         try:
             data, u = client.complete_json(
                 checker, system, user, CONFIRM_SCHEMA, "confirm", validator
@@ -1529,7 +1565,9 @@ def _correct_ai(
             user,
             correction_schema(base_targets, fact_ids),
             "correction",
-            _correction_validator(base_targets, fact_ids, must_change(record, fails, base_targets)),
+            _correction_validator(
+                base_targets, fact_ids, must_change(record, fails, base_targets, settings)
+            ),
         )
         usage.add(u)
         changed, markers, new_origins = _replace(record, base, _replacements(data), settings)

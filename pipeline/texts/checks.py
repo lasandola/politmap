@@ -91,6 +91,16 @@ def _number_parts(text: str) -> set[str]:
     return out
 
 
+def quote_numbers(record: dict) -> set[str]:
+    """Belegte Zahlen: aus allen Zitaten der Belegliste und dem amtlichen Titel."""
+    out: set[str] = set()
+    for x in record.get("facts") or []:
+        out |= _number_parts(x.get("quote", ""))
+    for t in (record.get("title") or {}).values():
+        out |= _number_parts(t or "")
+    return out
+
+
 def words(text: str) -> list[str]:
     return _WORD.findall(text)
 
@@ -196,11 +206,7 @@ def rule_findings(
     """Alle regelbasierten Befunde. Ohne source und names fehlen SOURCE_CHECKS."""
     f: list[dict] = []
     facts = {x["id"]: x for x in record.get("facts") or []}
-    allowed_numbers: set[str] = set()
-    for x in facts.values():
-        allowed_numbers |= _number_parts(x.get("quote", ""))
-    for t in (record.get("title") or {}).values():
-        allowed_numbers |= _number_parts(t or "")
+    allowed_numbers = quote_numbers(record)
     units = settings.units
     allowed_units: set[str] = set()
     for text in [x.get("quote", "") for x in facts.values()] + list(

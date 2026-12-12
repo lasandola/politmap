@@ -3,6 +3,7 @@ nur mit einer Stelle aus der Grundlage, Korrektur mit klarem Auftrag und Pflicht
 Änderung."""
 
 import json
+import re
 
 import httpx
 import pytest
@@ -30,6 +31,24 @@ def test_evidence_must_stand_in_the_corpus():
     assert _evidence_found("LE CONSEIL fédéral … la motion", corpus)  # Teile mit Auslassung
     assert not _evidence_found("propose d'accepter", corpus)
     assert not _evidence_found("", corpus) and not _evidence_found(" … ", corpus)
+    # Review: ganze Wörter, Mindestzahl Wörter
+    assert not _evidence_found("r", corpus) and not _evidence_found("e … d", corpus)
+    assert not _evidence_found("propose de", corpus, min_words=3)
+    assert _evidence_found("Conseil fédéral propose", corpus, min_words=3)
+
+
+def test_unsupported_may_only_be_dismissed_with_own_quotes(tmp_path):
+    """Review: «Beleg passt nicht» lässt sich nicht mit einem anderen Feld verwerfen."""
+    src, record = _record(tmp_path)
+    finding = {"check": "ai_unsupported", "lang": "de", "text": "summary", "sentence": 2}
+    own = confirm_evidence(src, record, SETTINGS, finding)
+    full = confirm_evidence(src, record, SETTINGS, {**finding, "check": "ai_other"})
+    assert len(own) < len(full)
+    quotes = {
+        record["facts"][int(i[1:]) - 1]["quote"]
+        for i in record["texts"]["de"]["summary"][1]["facts"]
+    }
+    assert quotes <= set(own)
 
 
 def test_corpus_holds_quotes_source_glossary_and_german_sentence(tmp_path):
@@ -90,7 +109,7 @@ def test_dismissal_without_valid_evidence_keeps_the_finding(tmp_path, evidence):
     r = ai_check(src, record, SETTINGS, CHECKER, _client(log, _dismiss(evidence)))
     (f,) = r["checks"]["ai"]["findings"]
     assert len(log) == 2  # Nachfrage mit dem Fehler
-    assert "evidence steht nicht wörtlich" in log[1]
+    assert "steht nicht wörtlich in den Zitaten" in log[1]
     assert f["confirmation"] == "zweite Meinung ohne gültige Antwort"
     assert "dismissed" not in r["checks"]["ai"] and r["checks"]["status"] == "fail"
 
@@ -124,12 +143,18 @@ def test_correction_names_the_task_per_rule(tmp_path):
 
 
 def test_correction_must_change_flagged_sentence():
-    wanted = {"text": "Im Oktober 2023 kam der Bericht.", "numbers": ["2023"]}
+    wanted = {"text": "Im Oktober 2023 kam der Bericht.", "facts": ["f1"], "numbers": ["2023"]}
     with pytest.raises(ValueError, match="unverändert"):
-        _check_changed("de.summary.2", [{"text": "Im Oktober 2023 kam der Bericht."}], wanted)
+        same = [{"text": "Im Oktober\u00a02023 kam der Bericht. [f1]", "facts": ["f1"]}]
+        _check_changed("de.summary.2", same, {**wanted, "strip": re.compile(r"\[f\d\]")})
     with pytest.raises(ValueError, match="Zahl ohne Beleg steht noch im Satz: 2023"):
         _check_changed("de.summary.2", [{"text": "2023 kam ein Bericht."}], wanted)
-    _check_changed("de.summary.2", [{"text": "Dann kam der Bericht."}], wanted)
+    _check_changed("de.summary.2", [{"text": "Dann kam der Bericht.", "facts": ["f1"]}], wanted)
+    # Review: gleicher Wortlaut mit anderem Fakt ist eine Änderung; belegte Zahl darf bleiben
+    other = [{"text": "Im Oktober 2023 kam der Bericht.", "facts": ["f3"]}]
+    with pytest.raises(ValueError, match="Zahl ohne Beleg"):
+        _check_changed("de.summary.2", other, wanted)
+    _check_changed("de.summary.2", other, {**wanted, "allowed": ["2023"]})
     _check_changed("de.summary.2", [], wanted)  # Weglassen ist erlaubt
     validate = _correction_validator(["de.summary.2"], ["f1"], {"de.summary.2": wanted})
     with pytest.raises(ValueError, match="unverändert"):

@@ -191,6 +191,8 @@ ai_check:
   follow_up_rounds: 1
   confirm: true
   max_confirm: 6
+  # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
+  min_evidence_words: 3
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
