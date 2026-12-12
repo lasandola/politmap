@@ -3200,11 +3200,28 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tile.tone-sofar { background: var(--st-bi); color: var(--st-bi-sec); }
 .st-tile.tone-topic { background: var(--st-tp); color: var(--st-tp-sec); }
 .st-tile.tone-result { background: var(--st-rs); color: var(--st-rs-sec); }
-.st-tile-segs { display: block; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 9px); opacity: 0.7; }
 .st-tile-day { font: 500 30px/1 var(--serif); color: var(--st-ov-acc); }
 .st-tile.tone-sofar .st-tile-day, .st-tile.tone-sofar .st-tile-clock { color: var(--st-bi-acc); }
 .st-tile-clock { display: flex; }
 .st-tile-label { font: 500 11.5px/1.2 var(--sans); }
+/* Anklickbar machen (Sar, 12.12.2026): Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
+.st-tile { position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.st-tile:hover { transform: translateY(-3px); }
+.st-tile-play {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--st-ov-acc); color: var(--st-ov);
+}
+.st-tile.tone-sofar .st-tile-play { background: var(--st-bi-acc); color: var(--st-bi); }
+.st-play-ico { fill: currentColor; }
+.st-tile-play .st-play-ico { width: 11px; height: 11px; margin-left: 1px; }
+.st-entry-play {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px 0 14px;
+  border-radius: 999px; background: var(--st-ov-acc); color: var(--st-ov); font: 600 15px var(--sans); text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.st-entry-play:hover { transform: translateY(-2px); }
+.st-entry-play:focus-visible { outline: 3px solid var(--st-ov-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .st-tile, .st-entry-play { transition: none; } .st-tile:hover, .st-entry-play:hover { transform: none; } }
 .st-entry-more { margin: 0; font: 600 14px var(--sans); }
 .st-entry-more a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Startseite: eigener Block direkt unter dem Hinweis «Session läuft» bzw. dem Hero */
