@@ -8,7 +8,10 @@ wird, wie viele eingebaute Fehler sie meldet (Trefferquote) und wie viele unver�
 (Meldequote, obere Grenze der Fehlalarme: die Texte können eigene Fehler haben).
 
 Die veränderten Texte sind Testdaten. Sie werden nie nach content/ geschrieben und nie
-veröffentlicht. Es wird nichts gespeichert ausser dem Bericht unter data/texts/messung/.
+veröffentlicht. Gespeichert wird nur unter data/texts/messung/ (nicht im Git): Bericht
+(bericht.md), eingebaute Fehler mit den veränderten Sätzen (fehler.json, nur lokal) und die
+Meldungen (meldungen.json). meldungen.json enthält zu eingebauten Fehlern nur Satz-ID, Art und
+Ergebnis, nie den veränderten Satz oder Wörter daraus: Die Datei steht im öffentlichen Log.
 
 Prüfaufträge:
 - produktion: die KI-Prüfung wie im Lauf (generate.ai_check), mit zweiter Meinung. Gezählt
@@ -60,6 +63,8 @@ _SWAPS: dict[str, dict[str, list[tuple[str, str]]]] = {
             (r"\ble rejet\b", "l'acceptation"),
             (r"\bdu rejet\b", "de l'acceptation"),
             (r"\bau rejet\b", "à l'acceptation"),
+            (r"\bde l['’]acceptation\b", "du rejet"),
+            (r"\bà l['’]acceptation\b", "au rejet"),
             (r"\bl['’]acceptation\b", "le rejet"),
             (r"\bacceptation\b", "rejet"),
             (r"\brejet\b", "acceptation"),
@@ -71,6 +76,8 @@ _SWAPS: dict[str, dict[str, list[tuple[str, str]]]] = {
         "it": [
             (r"\bl['’]accoglimento\b", "il respingimento"),
             (r"\bdell['’]accoglimento\b", "del respingimento"),
+            (r"\ball['’]accoglimento\b", "al respingimento"),
+            (r"\bal respingimento\b", "all'accoglimento"),
             (r"\bil respingimento\b", "l'accoglimento"),
             (r"\bla reiezione\b", "l'accoglimento"),
             (r"\bdella reiezione\b", "dell'accoglimento"),
@@ -175,7 +182,8 @@ _ADDITION = {
     "it": ", in particolare per le famiglie e le piccole imprese",
 }
 TYPES = ("proposal", "actor", "direction", "negation", "number", "addition")
-_NUMBER = re.compile(r"(?<![\w])\d+(?:[.,'’   ]\d+)*(?![\w])")
+# Gewöhnliches Leerzeichen nur vor einer Dreiergruppe («50 000»), «2025 2026» sind zwei Zahlen
+_NUMBER = re.compile(r"(?<![\w])\d+(?:[.,'’\u00a0\u202f]\d+| \d{3}(?!\d))*(?![\w])")
 _END = re.compile(r"([.!?…]+[»”\"]?)\s*$")
 
 
@@ -202,16 +210,20 @@ def mutate(text: str, kind: str, lang: str) -> str | None:
         return text[: m.start()] + new + text[m.end() :]
     best = None
     for pattern, repl in _SWAPS[kind].get(lang, []):
-        m = re.search(pattern, text)
+        m = re.search(pattern, text, flags=re.IGNORECASE)
         if m and (best is None or m.start() < best[0].start()):
             best = (m, repl)
     if best is None:
         return None
     m, repl = best
     new = _case_like(m.group(0), m.expand(repl))
+    if "’" in text:
+        new = new.replace("'", "’")  # Apostroph wie im Satz
     out = text[: m.start()] + new + text[m.end() :]
-    # Verneinung weg am Satzanfang: nächstes Wort gross
-    return re.sub(r"\s{2,}", " ", out) if out != text else None
+    if m.start() == 0 and not new:
+        out = out[:1].upper() + out[1:]  # Verneinung am Satzanfang weg: nächstes Wort gross
+    out = re.sub(r"\s{2,}", " ", out)
+    return out if out != text else None
 
 
 def changed_words(before: str, after: str) -> list[str]:
@@ -487,7 +499,9 @@ class Tally:
 
 
 def _precise(flags: list[dict], words: list[str]) -> bool:
-    wanted = set(words)
+    """Nennt eine Meldung ein verändertes Wort? Nur Wörter mit mindestens 4 Zeichen oder
+    einer Ziffer zählen («und», «für» allein wären kein Nachweis)."""
+    wanted = {w for w in words if len(w) >= 4 or any(c.isdigit() for c in w)}
     return any(wanted & set(_norm_words(f.get("words", "")).split()) for f in flags)
 
 
@@ -578,61 +592,80 @@ def run_config(
     budget = Budget(max_chf, settings.min_reserve_share)
     client = make_client(config.model.endpoint)
     try:
-        for src, record, mutations in items:
-            if budget.exhausted():
-                res.stopped = f"Kostendeckel {max_chf:.2f} CHF nach {res.businesses} Geschäften"
-                break
-            start = budget.start()
-            work = apply(record, mutations, settings)
-            if config.mode == "eng":
-                flags, usage, missing = verify_check(
-                    src, work, settings, prompts, config.model, client
-                )
-                raw = None
-            else:
-                raw, flags, usage, missing = production_check(
-                    src, work, settings, config.model, client
-                )
-            res.usage.add(usage)
-            budget.add(config.model, usage.as_dict())
-            budget.finish(start)
-            res.businesses += 1
-            res.tally.add(score(work, mutations, flags, missing, settings))
-            if raw is not None and res.raw is not None:
-                res.raw.add(score(work, mutations, raw, missing, settings))
-            injected = {m["sid"]: m for m in mutations}
-            skip = affected(mutations, settings)
-            for sid, fl in sorted(flags.items()):
-                if sid in skip:
-                    continue
-                m = injected.get(sid)
-                res.details.append(
-                    {
-                        "business": record.get("number") or record["id"],
-                        "sid": sid,
-                        "injected": m["type"] if m else None,
-                        "flags": fl,
-                    }
-                )
-            for m in mutations:
-                if not flags.get(m["sid"]) and m["sid"] not in missing:
-                    res.details.append(
-                        {
-                            "business": record.get("number") or record["id"],
-                            "sid": m["sid"],
-                            "injected": m["type"],
-                            "missed": m["after"],
-                        }
-                    )
-            log(
-                f"{config.name} {record.get('number')}: {len(flags)} Sätze gemeldet, "
-                f"{len(missing)} ohne Urteil, CHF {budget.spent:.4f}"
-            )
+        _run_items(res, budget, client, items, settings, prompts, max_chf, log)
+    except Exception as e:  # eine Einstellung bricht ab, die übrigen laufen weiter
+        res.stopped = f"Abbruch nach {res.businesses} Geschäften: {type(e).__name__}: {e}"
+        log(f"{config.name}: {res.stopped}")
     finally:
         close = getattr(client, "close", None)
         if close:
             close()
     return res
+
+
+def _run_items(res, budget, client, items, settings, prompts, max_chf, log) -> None:
+    config = res.config
+    for src, record, mutations in items:
+        if budget.exhausted():
+            res.stopped = f"Kostendeckel {max_chf:.2f} CHF nach {res.businesses} Geschäften"
+            break
+        start = budget.start()
+        work = apply(record, mutations, settings)
+        if config.mode == "eng":
+            flags, usage, missing = verify_check(src, work, settings, prompts, config.model, client)
+            raw = None
+        else:
+            raw, flags, usage, missing = production_check(src, work, settings, config.model, client)
+        res.usage.add(usage)
+        budget.add(config.model, usage.as_dict())
+        budget.finish(start)
+        res.businesses += 1
+        res.tally.add(score(work, mutations, flags, missing, settings))
+        if raw is not None and res.raw is not None:
+            res.raw.add(score(work, mutations, raw, missing, settings))
+        res.details += details(record, mutations, flags, raw, missing, settings)
+        log(
+            f"{config.name} {record.get('number')}: {len(flags)} Sätze gemeldet, "
+            f"{len(missing)} ohne Urteil, CHF {budget.spent:.4f}"
+        )
+
+
+def details(
+    record: dict,
+    mutations: list[dict],
+    flags: dict[str, list[dict]],
+    raw: dict[str, list[dict]] | None,
+    missing: list[str],
+    settings: TextSettings,
+) -> list[dict]:
+    """Einzelheiten pro Satz für meldungen.json (steht im öffentlichen Log). Zu Sätzen mit
+    eingebautem Fehler nur ID, Art und Ergebnis (gemeldet, genau, roh), nie Wörter oder
+    Begründung: Sie könnten den veränderten Satz wiedergeben. Zu unveränderten Sätzen die
+    Meldungen mit Wörtern und Begründung (produktion: auch die verworfenen Rohbefunde)."""
+    business = record.get("number") or record["id"]
+    injected = {m["sid"]: m for m in mutations}
+    skip = affected(mutations, settings)
+    out = []
+    for m in mutations:
+        sid = m["sid"]
+        item = {"business": business, "sid": sid, "injected": m["type"]}
+        if sid in missing:
+            item["result"] = "ohne Urteil"
+        else:
+            item["result"] = "gemeldet" if flags.get(sid) else "übersehen"
+            item["precise"] = bool(flags.get(sid)) and _precise(flags[sid], m["words"])
+            if raw is not None:
+                item["raw"] = bool(raw.get(sid))
+        out.append(item)
+    seen = raw if raw is not None else flags
+    for sid in sorted(seen):
+        if sid in skip or sid in injected:
+            continue
+        item = {"business": business, "sid": sid, "flags": flags.get(sid, [])}
+        if raw is not None:
+            item["raw"] = raw[sid]
+        out.append(item)
+    return out
 
 
 def _tally_rows(name: str, t: Tally) -> str:
@@ -737,9 +770,14 @@ def run(
     )
     print(head)
     if dry_run:
+        # Nur ID und Art: Die veränderten Sätze stehen in fehler.json (nur lokal)
         for m in mutations:
-            print(f"{m['business']} {m['sid']} {m['type']}: {m['after']}")
+            print(f"{m['business']} {m['sid']} {m['type']}")
         return head
+    families = {((r.get("generated") or {}).get("writer") or {}).get("family") for _, r, _ in items}
+    for c in configs:
+        if c.model.family in families:
+            raise SystemExit(f"{c.name}: gleiche Modellfamilie wie ein schreibendes Modell")
     prompts = prompts or load_prompts()
     lock = threading.Lock()
 

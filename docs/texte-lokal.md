@@ -156,7 +156,7 @@ Misst die KI-Prüfung an Texten mit eingebauten Fehlern (`pipeline/texts/evaluat
 - **Grundlage:** fertige Texte eines Messlaufs am Prüfsatz (z. B. `refs/pull/25/head`, Messlauf 2), nur `content/businesses/` dieses Stands.
 - **Eingebaute Fehler:** pro Sprache und Geschäft `--per-language` Sätze (Standard 2), jede Art höchstens einmal, Auswahl fest nach SHA-256. Arten: `proposal` (Annahme und Ablehnung vertauscht), `actor` (Bundesrat, Ständerat, Nationalrat vertauscht), `direction` (erhöhen und senken usw.), `negation` (Verneinung weg), `number` (letzte Ziffer der ersten Zahl geändert), `addition` (Zusatz ohne Beleg, nur wenn keine andere Art passt). In fr und it nie ein Satz, dessen deutscher Satz verändert ist; diese fr- und it-Sätze zählen weder als Treffer noch als Fehlalarm. Die veränderten Texte sind Testdaten: Sie gehen nie nach `content/`.
 - **Einstellungen** `<Auftrag>:<Modell>`: `produktion` ist die KI-Prüfung wie im Lauf (mit zweiter Meinung; gezählt roh und danach), `eng` die enge Frage aus `config/prompts/messung/`: Widerspricht der Satz seinen Zitaten (fr, it: dem deutschen Satz) oder behauptet er eine neue Tatsache? Die Einstellungen laufen parallel, der Kostendeckel `--max-chf` gilt über alle zusammen.
-- **Ergebnis:** Treffer (Satz mit eingebautem Fehler gemeldet), genaue Treffer (die Meldung nennt die veränderten Wörter), Meldequote unveränderter Sätze (obere Grenze der Fehlalarme, die Texte können eigene Fehler haben), Sätze ohne Urteil, Kosten. Bericht `data/texts/messung/bericht.md`, eingebaute Fehler `fehler.json`, alle Meldungen `meldungen.json`.
+- **Ergebnis:** Treffer (Satz mit eingebautem Fehler gemeldet), genaue Treffer (die Meldung nennt die veränderten Wörter), Meldequote unveränderter Sätze (obere Grenze der Fehlalarme, die Texte können eigene Fehler haben), Sätze ohne Urteil, Kosten. Bericht `data/texts/messung/bericht.md`, eingebaute Fehler mit den veränderten Sätzen `fehler.json` (nur lokal), Meldungen `meldungen.json` (zu eingebauten Fehlern nur Satz-ID, Art und Ergebnis, nie Wörter daraus; zu unveränderten Sätzen Wörter und Begründung).
 
 ```sh
 uv run python -m pipeline.texts messung --set pruefsatz --content <Ordner> --dry-run
@@ -164,7 +164,7 @@ uv run --env-file .env python -m pipeline.texts messung --set pruefsatz --conten
   --configs produktion:mistral-small-4,eng:mistral-small-4,eng:kimi-k2.6,eng:qwen-397b --max-chf 3
 ```
 
-Im Workflow «Prüfer messen» (`.github/workflows/pruefer-messen.yml`, nur von Hand auf main): Eingaben `content_ref`, `set`, `configs`, `max_chf`, `per_language`, `dry_run`. Bericht in der Zusammenfassung, Einzelheiten im Log und als Artefakt.
+Im Workflow «Prüfer messen» (`.github/workflows/pruefer-messen.yml`, nur von Hand auf main): Eingaben `content_ref`, `set`, `configs`, `max_chf`, `per_language`, `dry_run`. Bericht in der Zusammenfassung, `meldungen.json` im Log, kein Artefakt: Die veränderten Sätze sind erfundene Aussagen zu echten Geschäften und erscheinen nie öffentlich (auch `--dry-run` zeigt nur Satz-ID und Art).
 
 ## 5. Texte prüfen
 

@@ -52,6 +52,12 @@ SETTINGS = load_text_settings()
         ("negation", "fr", "Il ne veut pas changer.", "Il veut changer."),
         ("number", "de", "Bis zu 1'500 Franken.", "Bis zu 1'501 Franken."),
         ("number", "fr", "En 2029.", "En 2028."),
+        ("number", "de", "Von 2025 2026 an.", "Von 2026 2026 an."),
+        ("number", "fr", "Avec 50 000 francs.", "Avec 50 001 francs."),
+        ("proposal", "fr", "Le rejet de la motion.", "L'acceptation de la motion."),
+        ("proposal", "fr", "Il renonce à l’acceptation.", "Il renonce au rejet."),
+        ("proposal", "it", "Grazie all’accoglimento.", "Grazie al respingimento."),
+        ("negation", "de", "Nicht alle zahlen.", "Alle zahlen."),
         (
             "addition",
             "de",
@@ -193,12 +199,48 @@ def test_run_end_to_end(record, tmp_path, monkeypatch):
     assert (out / "bericht.md").exists()
     faults = json.loads((out / "fehler.json").read_text(encoding="utf-8"))
     details = json.loads((out / "meldungen.json").read_text(encoding="utf-8"))["eng:qwen-27b"]
-    hit = {d["sid"] for d in details if d.get("flags")}
     words = ("Ständerat", "Familien", "famiglie", "familles")
     caught = {m["sid"] for m in faults if any(w in m["after"] for w in words)}
-    assert caught and caught <= hit
-    missed = {d["sid"] for d in details if d.get("missed")}
-    assert missed == {m["sid"] for m in faults} - caught
+    result = {d["sid"]: d["result"] for d in details if "injected" in d}
+    assert caught and all(result[sid] == "gemeldet" for sid in caught)
+    assert {sid for sid, r in result.items() if r == "übersehen"} == {
+        m["sid"] for m in faults
+    } - caught
+    # Nichts aus den veränderten Sätzen in meldungen.json (öffentliches Log)
+    public = (out / "meldungen.json").read_text(encoding="utf-8")
+    for m in faults:
+        assert m["after"] not in public
+        for w in ev.changed_words(m["before"], m["after"]):
+            if len(w) >= 4 and w not in m["before"].casefold():
+                assert w not in public.casefold(), w
+
+
+def test_run_refuses_checker_of_writer_family(record, tmp_path):
+    src, rec = record
+    content = tmp_path / "content"
+    store.write(rec, content)
+    configs = ev.parse_configs(SETTINGS, "eng:apertus-70b")  # Schreiber: apertus-8b
+    with pytest.raises(SystemExit, match="Modellfamilie"):
+        ev.run(SETTINGS, {src.id: src}, "Test", content, configs, 1.0, out_dir=tmp_path / "o")
+
+
+def test_failing_config_does_not_stop_the_others(record, tmp_path, monkeypatch):
+    src, rec = record
+    content = tmp_path / "content"
+    store.write(rec, content)
+
+    def client_for(endpoint):
+        return ChatClient(endpoint, transport=verify_server([]))
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("kaputt")
+
+    monkeypatch.setattr(ev, "make_client", client_for)
+    monkeypatch.setattr(ev, "production_check", broken)
+    configs = ev.parse_configs(SETTINGS, "eng:qwen-27b,produktion:qwen-27b")
+    text = ev.run(SETTINGS, {src.id: src}, "Test", content, configs, 1.0, out_dir=tmp_path / "o")
+    assert "Abbruch nach 0 Geschäften: RuntimeError" in text
+    assert "| eng:qwen-27b | 1 |" in text
 
 
 def test_parse_configs_rejects_unknown_mode():

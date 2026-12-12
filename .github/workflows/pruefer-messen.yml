@@ -2,8 +2,8 @@ name: Prüfer messen
 
 # Messung der KI-Prüfung an Texten mit eingebauten Fehlern (Messsatz, docs/texte-lokal.md).
 # Nur Start von Hand (workflow_dispatch) auf main. Schreibt nichts ins Repo, öffnet keinen Pull
-# Request: Bericht in der Zusammenfassung, Einzelheiten (eingebaute Fehler, Meldungen) im Log
-# und als Artefakt für 7 Tage.
+# Request, kein Artefakt: Bericht in der Zusammenfassung, Meldungen im Log (zu eingebauten
+# Fehlern nur Satz-ID, Art und Ergebnis, nie der veränderte Satz).
 #
 # - Grundlage (content_ref): fertige Texte eines Messlaufs, z. B. refs/pull/25/head (Texte des
 #   zweiten Messlaufs am Prüfsatz). Gelesen wird nur content/businesses/ dieses Stands.
@@ -11,7 +11,7 @@ name: Prüfer messen
 #   ist die KI-Prüfung wie im Lauf (mit zweiter Meinung), eng die enge Frage aus
 #   config/prompts/messung/. Kostendeckel max_chf über alle zusammen.
 # - dry_run: nur die eingebauten Fehler zeigen, ohne Aufruf eines Modells (ohne Kosten).
-# - Die Meldungen der Modelle stehen nur im Log und im Artefakt, nicht in der Zusammenfassung.
+# - Die Meldungen der Modelle stehen nur im Log, nicht in der Zusammenfassung.
 # - Die Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID sieht nur der Schritt «Messen».
 
 on:
@@ -114,20 +114,16 @@ jobs:
                 --summary "$RUNNER_TEMP/bericht.md")
           [ "$DRY_RUN" != true ] || args+=(--dry-run)
           uv run python -m pipeline.texts "${args[@]}"
+      # Ins öffentliche Log nur Bericht und meldungen.json: Zu eingebauten Fehlern stehen dort
+      # nur Satz-ID, Art und Ergebnis. fehler.json (die veränderten Sätze) bleibt auf dem Runner,
+      # kein Artefakt: Erfundene Aussagen zu echten Geschäften werden nie veröffentlicht.
       - name: Zusammenfassung
         if: always()
         run: |
           [ -f "$RUNNER_TEMP/bericht.md" ] && cat "$RUNNER_TEMP/bericht.md" >> "$GITHUB_STEP_SUMMARY"
-          for f in data/texts/messung/fehler.json data/texts/messung/meldungen.json; do
-            [ -f "$f" ] || continue
+          f=data/texts/messung/meldungen.json
+          if [ -f "$f" ]; then
             echo "::group::$f"
             cat "$f"
             echo "::endgroup::"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: messung-${{ github.run_id }}
-          path: data/texts/messung/
-          retention-days: 7
-          if-no-files-found: ignore
+          fi
