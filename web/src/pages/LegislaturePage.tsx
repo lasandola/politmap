@@ -51,7 +51,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
   }
   const axisOf = (id: string) => {
     const s = ref(id)
-    const season = s ? seasonOf(s.start) : null
+    const season = s ? seasonOf(s) : null
     return s ? (season ? m.home.axis[season](Number(s.start.slice(0, 4))) : s.start.slice(0, 4)) : id
   }
   const perSession = report.perSession ?? []
