@@ -294,6 +294,8 @@ def _systems(log: list) -> list[str]:
             kinds.append("facts")
         elif "drei kurze Texte" in system:
             kinds.append("texts")
+        elif "korrigierst nur" in system:
+            kinds.append("correct")
         else:
             kinds.append("check")
     return kinds
