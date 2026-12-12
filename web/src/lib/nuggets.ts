@@ -515,7 +515,8 @@ export function kommissionSchema(nr: number, sr: number): KomSchema | null {
 // Beschriftungen als HTML. Jede Session als Balken in echter Dauer, Ende inklusive. Alle Daten als
 // UTC-Tage (Date.UTC), damit keine Zeitzone einen Tag verschiebt.
 
-export const SESSION_TYPE_SPECIAL = '1861003' // sessionType der Schnittstelle: Sondersession; sonst ordentlich
+import { SESSION_TYPE_SPECIAL } from './season.ts'
+export { SESSION_TYPE_SPECIAL }
 const DAY = 86_400_000
 
 export interface DatedSession {

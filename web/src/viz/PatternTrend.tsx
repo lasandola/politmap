@@ -15,7 +15,7 @@ interface Props {
   groups: Group[] // in Darstellungsfolge
   items: Item[]
   perSession: PatternSessionPoint[]
-  sessions: SessionRef[] // Titel der Sessionen
+  sessions: (SessionRef & { sessionType?: string | null })[] // Titel und Art der Sessionen
   counted: number
 }
 
@@ -34,7 +34,7 @@ export function PatternTrend({ groups, items, perSession, sessions, counted }: P
   const axisOf = (id: string) => {
     const s = sessions.find((x) => x.id === id)
     if (!s) return id
-    const season = seasonOf(s.start)
+    const season = seasonOf(s)
     const year = Number(s.start.slice(0, 4))
     return season ? m.home.axis[season](year) : String(year)
   }
