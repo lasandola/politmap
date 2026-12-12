@@ -1278,6 +1278,7 @@ const de = {
     title: 'Tag für Tag im Bundeshaus',
     // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)
     inCards: 'Die Session in 60 Sekunden',
+    playNow: 'Jetzt ansehen',
     tiles: 'Stapel der Session',
     tilesAll: 'Alle Tage zeigen',
     tileSofar: (done: boolean): string => (done ? 'Session' : 'Bisher'),
