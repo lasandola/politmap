@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 25.091, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250091
+number: '25.091'
+title:
+  de: Doppelbesteuerungsabkommen zwischen der Schweiz und Belgien. Änderung
+  fr: Convention de double imposition entre la Suisse et la Belgique. Modification
+  it: Convenzione tra la Svizzera e il Belgio per evitare le doppie imposizioni. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Doppelbesteuerungsabkommen zwischen der Schweiz und Belgien ändern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Annahme eines Zusatzabkommens zum Doppelbesteuerungsabkommen mit Belgien.
+      facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um und passt das bestehende Abkommen an die aktuelle Vertragspolitik beider Länder an.
+      facts: [f2, f4]
+    - text: Laut Bundesrat soll eine enthaltene Missbrauchsklausel verhindern, dass das Abkommen missbräuchlich in Anspruch genommen wird.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will ein Zusatzabkommen mit Belgien.
+      facts: [f1]
+    - text: Es geht um das Doppelbesteuerungsabkommen.
+      facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um.
+      facts: [f2]
+    - text: Es passt die Regeln an die aktuelle Politik beider Länder an.
+      facts: [f4]
+    - text: Eine Klausel soll Missbrauch verhindern.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la convention de double imposition entre la Suisse et la Belgique.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande l'adoption d'un avenant à la convention contre les doubles impositions avec la Belgique.
+      facts: [f1]
+    - text: L'avenant met en œuvre des normes minimales et adapte la convention existante à la politique conventionnelle actuelle des deux pays.
+      facts: [f2, f4]
+    - text: Selon le Conseil fédéral, une clause anti-abus contenue dans le texte doit empêcher que la convention ne soit utilisée de manière abusive.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut un avenant avec la Belgique.
+      facts: [f1]
+    - text: Il s'agit de la convention de double imposition.
+      facts: [f1]
+    - text: L'avenant met en œuvre des normes minimales.
+      facts: [f2]
+    - text: Il adapte les règles à la politique actuelle des deux pays.
+      facts: [f4]
+    - text: Une clause doit empêcher les abus.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la Convenzione per evitare le doppie imposizioni tra Svizzera e Belgio.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone l'accettazione di un Accordo aggiuntivo alla Convenzione per evitare le doppie imposizioni con il Belgio.
+      facts: [f1]
+    - text: L'accordo attua gli standard minimi e adegua la convenzione esistente all'attuale politica convenzionale di entrambi i Paesi.
+      facts: [f2, f4]
+    - text: Secondo il Consiglio federale, una clausola antiabuso contenuta nell'accordo deve impedire l'uso abusivo della convenzione.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole un Accordo aggiuntivo con il Belgio.
+      facts: [f1]
+    - text: Riguarda la Convenzione per evitare le doppie imposizioni.
+      facts: [f1]
+    - text: L'accordo attua gli standard minimi.
+      facts: [f2]
+    - text: Adegua le regole all'attuale politica di entrambi i Paesi.
+      facts: [f4]
+    - text: Una clausola deve impedire l'abuso.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 26. November 2025 die Botschaft zum Zusatzabkommen zum Doppelbesteuerungsabkommen (DBA) mit Belgien verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen dient der Umsetzung von Mindeststandards bei Doppelbesteuerungsabkommen.
+  quote: Das Abkommen setzt die Mindeststandards in Sachen Doppelbesteuerungsabkommen um.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Zusatzabkommen beinhaltet eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des DBA zu verhindern.
+  quote: Das Zusatzabkommen enthält insbesondere eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das DBA wird in bestimmten Punkten an die aktuelle Vertragspolitik der beiden Länder angepasst.
+  quote: Es passt das DBA zudem in einigen Punkten an die aktuelle Vertragspolitik beider Länder an.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.9, Richtwert 60
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '6'
+    textsHash: 52742a4b4db2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9221
+      outputTokens: 1050
+      seconds: 12.0
+      calls: 3
+      chf: 0.002632
+      structuredOutput: json_schema
+    dismissed:
+    - check: ai_translation
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«convenzione esistente»: Die italienische Fassung verwendet «convenzione esistente» (bestehende Konvention), während die amtliche Begründung in it «la Convenzione per evitare le doppie imposizioni (CDI) con il Belgio» (die CDI mit Belgien) lautet. Die Aussage ist nicht falsch, aber die Formulierung weicht von der Quelle ab.'
+      reason: Die Aussage ist korrekt, da der Satz sowohl die Umsetzung der Mindeststandards als auch die Anpassung an die aktuelle Vertragspolitik beider Länder abdeckt. Die Formulierung 'convenzione esistente' ist eine sinngemässe Übersetzung von 'bestehende Konvention' und entspricht dem Inhalt des Satzes.
+    confirm:
+      asked: 1
+      confirmed: 0
+      dismissed: 1
+      failed: 0
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:35+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:b44b4d0c6096d5b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250091
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.10.0
+  promptVersion: '6'
+  promptHash: ed7aee9ce51e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 5897
+    outputTokens: 1180
+    seconds: 23.0
+    calls: 4
+    chf: 0.001651
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
