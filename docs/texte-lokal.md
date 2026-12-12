@@ -106,9 +106,9 @@ uv run python -m pipeline.texts run --session 5216 --summary data/texts/lauf.md 
   --publishable data/texts/direkt.json
 ```
 
-- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` und prüft sofort mit `defaults.checker`, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
+- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (mit zweiter Meinung zu jedem Befund); bestätigte Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
 - `--publishable` schreibt die Liste der Geschäfte, die direkt online dürfen (JSON, Regel und Format in [texte.md](texte.md), Direkte Veröffentlichung).
-- Andere Auswahl: `--ids 26.046,26.4050` oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
+- Andere Auswahl: `--ids 26.046,26.4050`, `--set pruefsatz` (unten) oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
 - Exit-Code 0 auch bei Texten mit `fail` (sie erscheinen nicht auf der Website) und bei erreichtem Kostendeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
 - Ein abgebrochener Lauf lässt sich einfach neu starten. Geschäfte mit fehlerfreiem Text und aktueller KI-Prüfung werden übersprungen. Geschriebene, noch nicht KI-geprüfte Texte werden nur geprüft, nicht neu geschrieben. Geschäfte mit `error` werden neu geschrieben (das kostet erneut).
 - Fehlerfreie Texte eines anderen Modells (z. B. die Texte aus dem Chat) bleiben stehen und werden nicht neu geprüft. Neu schreiben: `--replace-writer`. Geprüfte Texte werden nie überschrieben; ändert sich die Quelle, steht beim Text `source_changed`.
@@ -128,7 +128,26 @@ uv run monitor texts status                                    # Übersicht
 - `generate` nimmt `defaults.writer`, `check-ai` `defaults.checker`. Lokal: `--model qwen-27b` bzw. `--model apertus-8b`.
 - `generate` schreibt Texte eines anderen Modells neu (anders als `run`), geprüfte nie. `--force` erzeugt auch Texte desselben Modells neu, zum Beispiel nach einer Änderung an den Prompts.
 - Nach `generate` steht bei jedem Text der Hinweis `ai_check_missing`, bis `check-ai` gelaufen ist.
-- `generate` (wie `run` und `compare`) lässt Befunde fail der Regeln einmal vom schreibenden Modell korrigieren; was davor stand, steht unter `generated.correction` (docs/texte.md, Korrektur).
+- `generate` (wie `run` und `compare`) lässt Befunde fail der Regeln in der deutschen Fassung einmal vom schreibenden Modell korrigieren und Sätze in fr oder it mit Befund fail einmal neu übersetzen; was davor stand, steht unter `generated.correction` und `generated.translation.correction` (docs/texte.md, Korrektur und Übersetzung).
+- `check-ai` prüft mit zweiter Meinung, korrigiert aber nicht (dafür fehlt das schreibende Modell). Die Korrektur bestätigter KI-Befunde (`generated.aiCorrection`) macht nur `run`, und nur wenn nicht beide Modelle in LM Studio laufen.
+
+### Prüfsatz für Messläufe
+
+Ein fester Satz von 30 Geschäften (`evaluation_sets.pruefsatz` in `config/texts.yaml`), um Änderungen an Prompts, Regeln und Modellen über Läufe hinweg zu vergleichen:
+
+```sh
+uv run python -m pipeline.texts download --legislature 52
+uv run --env-file .env monitor texts run --set pruefsatz --summary data/texts/pruefsatz.md
+```
+
+Im Workflow «KI-Texte»: `mode` run, `publish` pr, `set` pruefsatz, `session` leer ([betrieb.md](betrieb.md), KI-Texte). Ein Lauf für alle 30 Geschäfte, ein Pull Request.
+
+Regel der Auswahl (12.12.2026): die 10 Geschäfte der Session 5216 aus dem Probelauf vom 11.12.2026 (24.3230, 25.3246, 25.4154, 26.023, 26.059, 26.3523, 26.4070, 26.4121, 26.4184, 26.4320), dazu je 10 aus den Sessionen 5215 und 5214. Kandidaten sind die Geschäfte im Snapshot des Nationalrats der Session (Release `nr-leg52`), deren Ausgangslage (`businessSummary.initialSituation`) oder eingereichter Text (`texts.submittedText`) in de, fr und it nach Entfernen von Markup und Leerraum nicht leer ist, ohne Geschäfte, die schon im Prüfsatz stehen (Reihenfolge 5216, 5215, 5214). Pro Session nach Geschäftstyp (`type.key`): 3 `GESCHAEFTDESBUNDESRA`, 3 `MOTION`, 2 `POSTULAT`, 1 `PARLAMENTARISCHEINIT`, 1 `STANDESINITIATIVE`; innerhalb eines Typs die ersten nach dem SHA-256 (hexadezimal, aufsteigend) der Zeichenfolge «<Session>:<Geschäfts-ID>», z. B. «5215:20260022». Ergebnis:
+
+- 5215: 26.022, 26.029, 26.040 (Bundesrat), 24.4494, 26.3668, 26.3272 (Motion), 25.4599, 26.3136 (Postulat), 25.452 (parlamentarische Initiative), 19.320 (Standesinitiative)
+- 5214: 26.033, 26.026, 25.091 (Bundesrat), 25.4776, 24.3717, 26.3102 (Motion), 24.4219, 24.4119 (Postulat), 24.447 (parlamentarische Initiative), 24.304 (Standesinitiative)
+
+Ein zweiter Messlauf mit derselben Prompt-Version schreibt fehlerfreie Texte desselben Modells nicht neu (wie jeder Lauf); für einen Vergleich nach einer Änderung an den Prompts die Prompt-Version erhöhen oder lokal `--force` setzen.
 
 ## 5. Texte prüfen
 
@@ -208,8 +227,9 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 
 | Pfad | Inhalt |
 | --- | --- |
-| `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Begriffsliste |
-| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, check) |
+| `config/texts.yaml` | Modelle, Server, Grenzen, Prüfungen, Kampfbegriffe, Prüfsatz |
+| `config/glossary.yaml` | Begriffsliste: eigene Einträge mit amtlichen Übersetzungen (die übrigen kommen aus den Rohdaten) |
+| `config/prompts/` | Aufträge an die Modelle (facts, write, correct, translate, check, confirm) |
 | `config/topics.yaml` | Themenfelder |
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |
