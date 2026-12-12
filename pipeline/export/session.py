@@ -23,6 +23,7 @@ from ..paths import CONFIG
 from ..schedule import export_info, load_schedule
 from ..sources.parl_ws import SOURCE_NAME
 from ..texts.topics import TopicFields, load_topic_fields
+from .majority_side import majority_side
 
 LANGS = ("de", "fr", "it")
 ZURICH = ZoneInfo("Europe/Zurich")
@@ -419,11 +420,14 @@ def build_report(
         # Amtliche Zusammenfassungen stehen in der Bilanz der Session (Dateigrösse).
         for b in report["businesses"].values():
             b.pop("officialSummaryHtml", None)
-    return apply_minimum(
+    report = apply_minimum(
         report,
         rules.get("filter", "min_counted_votes"),
         rules.get("filter", "min_businesses"),
     )
+    # Seite der Mehrheit (Regeln 0.13.0), nach apply_minimum: braucht belowMinimum
+    report["majoritySide"] = majority_side(report, rules)
+    return report
 
 
 def unity_counts(counted: list[dict], groups: list[str]) -> list[dict]:
@@ -885,6 +889,9 @@ def council_index(target_dir: Path, council: str, rules: Rules) -> dict:
         else:  # Legislatur als Ganzes
             leg |= {"id": r["id"], "status": r["status"], "counted": len(counted)}
             leg |= _index_patterns(r)
+            # Seite der Mehrheit für die Startseite (Regeln 0.13.0), fehlt in älteren Exporten
+            if "majoritySide" in r:
+                leg["majoritySide"] = r["majoritySide"]
         businesses = r.get("businesses") or {}
         for v in counted:
             b = businesses.get(str(v.get("businessId"))) or {}

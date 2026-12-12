@@ -68,6 +68,21 @@ Zur Einordnung rechnet die Pipeline Alternativen mit:
 
 Mit den Daten bis 3.12.2026 ergibt die Hauptdefinition 57 % lagerübergreifende Mehrheiten. Zählt das Zentrum nach rechts, sind es 74 %, nach links 84 %, zu beiden Seiten 100 %. Das breite Zentrum schwankt je nach Parameter zwischen 57 % und 5 %, weil wegen der grossen SVP-Fraktion zuerst die FDP und erst dann die GLP ins Zentrum rückt.
 
+## Seite der Mehrheit
+
+Entscheid vom 12.12.2026 (Karte «Wegweiser, Seiten mit Namen»), ab Regeln 0.13.0 (`majority_side` in `config/rules.yaml`): Pro Ausschnitt steht, wie oft sich die linke und wie oft die rechte Seite durchsetzte (`majoritySide`). Die Seiten heissen nur nach ihren Fraktionen, ohne Etiketten. Das Zentrum gehört zu keiner Seite.
+
+- Gezählt werden die gezählten Abstimmungen des Ausschnitts, also alle mit `filtered` = false. Das ist dieselbe Menge wie `totals.counted` und wie bei den Mustern: ohne fast einstimmige Abstimmungen (`near_unanimous`) und ohne Gleichstand (`tie`). Gezählte Abstimmungen haben immer `coalitionType` `cross_camp` oder `one_camp`.
+- Seiten aus `groups[].side` des Berichts, also aus der Achse der `axisBasis` (bei `monitor build` die Legislatur, wie bei «lagerübergreifend»): linke Seite = Fraktionen mit `side` = `left`, rechte Seite = Fraktionen mit `side` = `right`. Die Fraktion mit `side` = `center` zählt zu keiner Seite. Ausgeschlossene Fraktionen (`excludedGroups`) und Fraktionslose stehen nicht in `groups` und zählen nicht, auch wenn ihr Code in einer Mehrheit stünde.
+- Sitze: `groups[].seats` des Berichts. L = Summe der Sitze der linken Fraktionen, R = Summe der Sitze der rechten Fraktionen.
+- Mehrheit einer Abstimmung: die Fraktionen mit `inMajority` = true (in kompakten Abstimmungen von Legislatur und Sachbereich das Feld `majority`, dieselbe Menge).
+- Pro Abstimmung: l = Summe der Sitze der linken Fraktionen in der Mehrheit, r = ebenso rechts. Anteil links = l / L, Anteil rechts = r / R. Ist l / L grösser, zählt die Abstimmung für die linke Seite, ist r / R grösser, für die rechte. Sind beide Anteile gleich (`tie` = `even`), zählt sie als ausgeglichen, auch wenn keine Seite in der Mehrheit steht (zum Beispiel das Zentrum allein). Verglichen wird exakt, ohne Rundung: l × R gegen r × L.
+- Export: `majoritySide` = `{counted, left: {groups, count, share}, right: {groups, count, share}, even: {count, share}}`. `counted` = `totals.counted`, `groups` = Codes der Fraktionen der Seite in der festen Fraktionsfolge (`displayOrder`), `count` = Anzahl Abstimmungen der Seite bzw. ausgeglichen; `left.count + right.count + even.count = counted`. `share` = `count / counted`, wie die übrigen Anteile im Export auf 4 Stellen kaufmännisch gerundet (ROUND_HALF_UP aus dem exakten Bruch). Unter der Mindestzahl gezählter Abstimmungen (`belowMinimum`) ist `share` überall null, die Anzahlen stehen.
+- Hat eine Seite keine Fraktion oder zusammen keine Sitze (L = 0 oder R = 0), ist `majoritySide` null.
+- Gilt für Session, Legislatur und Sachbereich (mit gemeinsamer Achse ergeben die Sessionen zusammen die Legislatur) und steht als Kopie in der Kopfdatei und im Rats-Index (`legislatures[].majoritySide`, nur im Eintrag mit Legislaturbericht). Exporte mit Regeln vor 0.13.0 haben das Feld nicht.
+
+Mit den Exporten vom 11.12.2026 (Legislatur 52, gleiche Achse): Nationalrat 4047 gezählte Abstimmungen, links (Grüne, SP, GLP) 1939, rechts (FDP, SVP) 2067, ausgeglichen 41; Ständerat 1554, links (Grüne, SP) 661, rechts (FDP, SVP) 827, ausgeglichen 66.
+
 ## Keine Gewichte
 
 Entscheid vom 6.12.2026: Jede Abstimmung zählt gleich. Die Kernzahl wird zusätzlich getrennt nach Abstimmungstyp ausgewiesen, jeweils mit Anzahl. Den Typ bestimmt der Gegenstand (`vote_types`): Schlussabstimmung, Gesamtabstimmung, Eintreten oder Rückweisung, Ordnungsantrag, alles andere gilt als Detail.
