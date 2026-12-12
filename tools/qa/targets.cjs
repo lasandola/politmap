@@ -1,6 +1,6 @@
 const { chromium, devices } = require('playwright');
 const base = process.argv[2] || 'http://localhost:4173';
-const pages=['/de/','/de/nr/5216/','/de/nr/5216/votes/','/de/nr/5216/votes/39015/','/de/nr/5216/workshop/','/de/nr/leg52/','/de/nr/5216/group/s/','/de/method/','/de/about/'];
+const pages=['/de/','/de/5216/','/de/leg52/','/de/nr/5216/','/de/nr/5216/votes/','/de/nr/5216/votes/39015/','/de/nr/5216/workshop/','/de/nr/leg52/','/de/nr/5216/group/s/','/de/method/','/de/about/'];
 (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['iPhone 13'] });
 for (const u of pages) { const p = await ctx.newPage(); await p.goto(base+u, { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
 const r = await p.evaluate(() => { const m = new Map();

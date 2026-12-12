@@ -117,3 +117,26 @@ export function sessionWeek(start: string, end: string, day: string): { week: nu
   const raw = Math.floor(Math.round((ms(day) - ms(start)) / DAY) / 7) + 1
   return { week: Math.min(weeks, Math.max(1, raw)), weeks }
 }
+
+// Legislatur beider Räte (/de/leg52/, Tafel StandLegislaturBeide, 12.12.2026): Zeile einer Session in
+// «Was das Parlament beschlossen hat». Mit Erlassen: Anzahl und davon mit Gegenstimmen. Ohne Erlass:
+// läuft die Session noch (vorläufig), folgen die Schlussabstimmungen am letzten Tag (ausser bei
+// Sondersessionen, finalsAtEnd = false); sonst gab es keine Schlussabstimmung.
+export type LegSessionLine =
+  | { kind: 'finals'; entries: number; opposed: number }
+  | { kind: 'running'; end: string; finalsAtEnd: boolean }
+  | { kind: 'none' }
+
+export function legSessionLine(
+  s: { status: string; end: string; sessionType: string | null; finals: { entries: number; opposed: number } },
+  specialType: string,
+): LegSessionLine {
+  if (s.finals.entries > 0) return { kind: 'finals', entries: s.finals.entries, opposed: s.finals.opposed }
+  if (s.status === 'provisional') return { kind: 'running', end: s.end, finalsAtEnd: s.sessionType !== specialType }
+  return { kind: 'none' }
+}
+
+// Stand der Sessionen im Datenstatus: Anzahl, und ob die letzte noch läuft (vorläufig)
+export function legSessionsState(sessions: readonly { status: string }[]): { count: number; running: boolean } {
+  return { count: sessions.length, running: sessions.at(-1)?.status === 'provisional' }
+}

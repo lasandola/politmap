@@ -47,7 +47,6 @@ const it: Messages = {
     label: 'Selezione: periodo e tema',
     labelWithCouncil: 'Selezione: consiglio, periodo e tema',
     labelPeriod: 'Selezione: periodo',
-    legislatureCouncilHint: 'La legislatura esiste solo per Camera; le due Camere non vengono mai sommate.',
     council: 'Consiglio',
     councilHint: 'Le due Camere non vengono mai sommate.',
     period: 'Periodo',
@@ -1036,6 +1035,35 @@ const it: Messages = {
     councilMeta: (counted, businesses) =>
       `${counted === 1 ? '1 votazione contata' : `${counted} votazioni contate`} su ${businesses === 1 ? '1 oggetto' : `${businesses} oggetti`}`,
     toCouncilCta: { NR: 'Al bilancio del Consiglio nazionale', SR: 'Al bilancio del Consiglio degli Stati' },
+  },
+  legBoth: {
+    kicker: (from, to) => `Legislatura · entrambe le Camere · ${from} – ${to}`,
+    kickerSince: (from) => `Legislatura · entrambe le Camere · dal ${from}`,
+    lead: (total, nr, sr, both) =>
+      `Il Consiglio nazionale e il Consiglio degli Stati hanno votato in questa legislatura su ${total}: ${nr} nel Consiglio nazionale, ${sr} nel Consiglio degli Stati, di cui ${both} in entrambi.`,
+    leadOne: (council, total) => `Il ${council} ha votato in questa legislatura su ${total}.`,
+    sessions: (n, running) => (running ? `${n} ${n === 1 ? 'sessione, ancora in corso' : 'sessioni, l’ultima è ancora in corso'}` : n === 1 ? `${n} sessione` : `${n} sessioni`),
+    loading: 'Caricamento della legislatura …',
+    missing: 'Per questa legislatura non c’è ancora una panoramica delle due Camere.',
+    missingTitle: 'Nessuna panoramica per questa legislatura',
+    statsTitle: 'La legislatura in tre constatazioni',
+    colsNote: 'Una riga per sessione.',
+    colsNone: 'Trattino: nessuna votazione finale.',
+    colsRunning: 'Trattino interrotto: la sessione è ancora in corso.',
+    colsAria: (n, opposed, sessions) =>
+      `${n} atti in votazione finale, ${sessions} ${sessions === 1 ? 'riga' : 'righe'} per le sessioni; in ${opposed} casi almeno un gruppo ha votato contro`,
+    finalsNone: 'Finora nessuna votazione finale in questa legislatura.',
+    finalsSub:
+      'Atti in votazione finale di entrambe le Camere, sessione per sessione. Una casella per atto, piena: almeno un gruppo ha votato contro. Le singole decisioni sono nella pagina della sessione.',
+    finalsEmpty: 'Per questa legislatura non c’è ancora una sessione delle due Camere.',
+    rowFinals: (erlasse, opposed) => (opposed === 0 ? `${erlasse}, nessun gruppo contrario` : `${erlasse}, in ${opposed} casi almeno un gruppo contrario`),
+    rowNone: 'nessuna votazione finale',
+    rowRunning: (day, finals) => `in corso fino al ${day}${finals ? ', votazioni finali l’ultimo giorno' : ''}`,
+    toSession: 'Alla sessione',
+    topicsSub: (n, both) =>
+      `Numero di oggetti con votazione${both ? ', entrambe le Camere insieme' : ''}: ${n} in questa legislatura. Un oggetto può appartenere a più temi, per questo il totale è più alto.`,
+    councilsSub: 'Le maggioranze si formano di oggetto in oggetto. La legislatura di ogni Camera mostra quali, sessione per sessione.',
+    toCouncilCta: { NR: 'Alla legislatura del Consiglio nazionale', SR: 'Alla legislatura del Consiglio degli Stati' },
   },
   businessPage: {
     loading: 'Caricamento dell’oggetto …',

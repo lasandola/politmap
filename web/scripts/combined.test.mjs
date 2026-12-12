@@ -2,7 +2,7 @@
 // und Vorbereiten der Session beider Räte (session-<id>.json). Zahlen erfunden. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SHARDS_GUESS, businessShardOf, councilsOf, inOrder, latestDownload, loadBusinessAcross, sessionBothOf, shardOf } from '../src/lib/combined.ts'
+import { SHARDS_GUESS, businessShardOf, councilsOf, inOrder, latestDownload, legislatureBothOf, loadBusinessAcross, sessionBothOf, shardOf } from '../src/lib/combined.ts'
 
 const entry = (id) => ({ businessId: id, source: { name: 'Q', report: 'nr-5216' }, business: { id, number: '26.041', title: { de: 'T', fr: 'T', it: 'T' }, type: null, topicFields: [] }, topicFields: [], groups: {}, totals: {}, stations: [] })
 const shardFile = (k, shards, ids) => ({ id: `businesses-${k}`, kind: 'businessShard', shard: k, shards, businesses: Object.fromEntries(ids.map((id) => [String(id), entry(id)])) })
@@ -89,4 +89,27 @@ test('inOrder: Codes ausserhalb der Folge in Dateifolge dahinter', () => {
 test('latestDownload vergleicht Zeitpunkte, nicht Text', () => {
   const s = { source: { nr: { downloadedAt: '2026-12-11T16:00:00+01:00' }, sr: { downloadedAt: '2026-12-11T15:30:00+00:00' } } }
   assert.equal(latestDownload(s), '2026-12-11T15:30:00+00:00')
+})
+
+test('legislatureBothOf: kind prüfen, Fraktionen in Darstellungsfolge, fehlende Listen leer', () => {
+  assert.equal(legislatureBothOf({ kind: 'sessionBoth', legislature: 52 }), null)
+  assert.equal(legislatureBothOf({ kind: 'legislatureBoth' }), null)
+  assert.equal(legislatureBothOf(null), null)
+  const council = { report: 'nr-leg52', displayOrder: ['G', 'S', 'V'], groups: [{ code: 'V' }, { code: 'X' }, { code: 'G' }, { code: 'S' }] }
+  const l = legislatureBothOf({
+    id: 'legislature-52',
+    kind: 'legislatureBoth',
+    legislature: 52,
+    councils: { nr: council },
+    source: { nr: { name: 'Q', downloadedAt: '2026-12-12T06:01:49+00:00', rulesVersion: '0' } },
+    sessions: [{ sessionId: 5201, finals: { entries: 2, opposed: 1 }, opposed: [true, false] }, { sessionId: 5203 }],
+  })
+  assert.deepEqual(l.councils.nr.groups.map((g) => g.code), ['G', 'S', 'V', 'X'])
+  assert.deepEqual(councilsOf(l), ['nr'])
+  assert.equal(latestDownload(l), '2026-12-12T06:01:49+00:00')
+  assert.deepEqual(l.topicFields, [])
+  assert.deepEqual(l.finalsSummary, { entries: 0, opposed: 0 })
+  assert.deepEqual(l.sessions[1].opposed, [])
+  assert.deepEqual(l.sessions[1].finals, { entries: 0, opposed: 0 })
+  assert.deepEqual(l.sessions[1].councils, [])
 })

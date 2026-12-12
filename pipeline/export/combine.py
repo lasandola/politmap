@@ -2,12 +2,14 @@
 
 Regeln: docs/methode.md, Abschnitt «Beide Räte zusammen». Es entsteht keine neue Kennzahl:
 Die Dateien zählen, paaren und übernehmen nur, was in den Berichten `<rat>-<sessionId>.json`
-(kind = session) steht. Kopfdateien, Legislatur- und Sachbereichsberichte bleiben aussen vor,
-Rohdaten auch. Nur Standardbibliothek, damit der Schritt beim Website-Bau schnell bleibt.
+(kind = session) und `<rat>-leg<n>.json` (kind = legislature) steht. Kopfdateien und
+Sachbereichsberichte bleiben aussen vor, Rohdaten auch. Nur Standardbibliothek, damit der Schritt
+beim Website-Bau schnell bleibt.
 
-Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session und die Geschäfte in
-`SHARDS` Schalen `businesses/<k>.json` (k = businessId mod SHARDS), damit die Website wenige
-Dateien hochlädt. Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session, `legislature-<n>.json` pro
+Legislatur mit Legislaturbericht und die Geschäfte in `SHARDS` Schalen `businesses/<k>.json`
+(k = businessId mod SHARDS), damit die Website wenige Dateien hochlädt. Gleiche Eingabe gibt
+Byte für Byte dieselbe Ausgabe.
 """
 
 import json
@@ -20,6 +22,8 @@ from ..councils import councils
 
 SESSION_PREFIX = "session-"
 SESSION_OUT = re.compile(r"^session-\d+\.json$")
+LEGISLATURE_PREFIX = "legislature-"
+LEGISLATURE_OUT = re.compile(r"^legislature-\d+\.json$")
 BUSINESS_DIR = "businesses"
 # Dateiformat, keine Regel: feste Zahl der Schalen, jede Schale nennt sie selbst (`shards`).
 SHARDS = 64
@@ -93,27 +97,56 @@ def load_session_reports(folder: Path) -> list[dict]:
     return sorted(reports, key=lambda r: (_session_id(r), order.index(_council(r))))
 
 
+def load_legislature_reports(folder: Path) -> list[dict]:
+    """Alle Legislaturberichte `<rat>-leg<n>.json` (kind = legislature), nach Legislatur und Rat.
+
+    Sachbereichsberichte (`<rat>-leg<n>-t….json`) und Kopfdateien (`.head.json`) passen nicht
+    zum Muster. Bricht ab, wenn Dateiname, `id`, `council` oder `legislature` nicht passen.
+    """
+    order = _council_order()
+    name = re.compile(rf"^({'|'.join(map(re.escape, order))})-leg(\d+)\.json$")
+    reports = []
+    for path in sorted(folder.glob("*.json")):
+        m = name.match(path.name)
+        if not m:
+            continue
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(report, dict) or report.get("kind") != "legislature":
+            continue
+        if (
+            report.get("id") != path.stem
+            or str(report.get("council", "")).lower() != m[1]
+            or str(report.get("legislature")) != str(int(m[2]))
+        ):
+            raise CombineError(
+                f"{path.name}: Bericht {report.get('id')} (Rat {report.get('council')}, "
+                f"Legislatur {report.get('legislature')}) passt nicht zum Namen"
+            )
+        reports.append(report)
+    return sorted(reports, key=lambda r: (int(r["legislature"]), order.index(_council(r))))
+
+
 def _council(report: dict) -> str:
     return str(report["council"]).lower()
 
 
-def _same(reports: dict[str, dict], key: str, sid: int):
-    """Wert, der in allen Berichten einer Session gleich sein muss (Titel, Legislatur, Art)."""
+def _same(reports: dict[str, dict], key: str, sid: int, scope: str = "Session"):
+    """Wert, der in allen Berichten einer Session (oder Legislatur) gleich sein muss."""
     values = {c: r.get(key) for c, r in reports.items()}
     distinct = {_dump(v) for v in values.values()}
     if len(distinct) > 1:
-        raise CombineError(f"Session {sid}: {key} widersprüchlich: {values}")
+        raise CombineError(f"{scope} {sid}: {key} widersprüchlich: {values}")
     return next(iter(values.values()))
 
 
-def _topic_version(reports: dict[str, dict], sid: int | None) -> str | None:
+def _topic_version(reports: dict[str, dict], sid: int | None, scope: str = "Session") -> str | None:
     versions = {
         c: (r.get("topicFields") or {}).get("version")
         for c, r in reports.items()
         if (r.get("topicFields") or {}).get("version") is not None
     }
     if len(set(versions.values())) > 1:
-        raise CombineError(f"Session {sid}: Themenfelder in verschiedenen Versionen: {versions}")
+        raise CombineError(f"{scope} {sid}: Themenfelder in verschiedenen Versionen: {versions}")
     return next(iter(versions.values()), None)
 
 
@@ -357,6 +390,90 @@ def _finals(
     return out
 
 
+def combine_legislature(leg: int, reports: dict[str, dict], sessions: list[dict]) -> dict:
+    """Eine Legislatur, beide Räte. reports: Rat (klein) -> Legislaturbericht; sessions: die
+    Sessionen beider Räte (session-<id>.json als dict) mit `legislature` = leg."""
+    order = [c for c in _council_order() if c in reports]
+    reports = {c: reports[c] for c in order}
+    scope = "Legislatur"
+    title = _same(reports, "title", leg, scope)
+    by_business = {c: _votes_by_business(r) for c, r in reports.items()}
+    all_ids = sorted({b for votes in by_business.values() for b in votes})
+    # Vollständigkeit wie bei den Sessionen: jedes Geschäft mit Abstimmung hat einen Eintrag
+    for c in order:
+        for bid, votes in by_business[c].items():
+            _business_entry(reports[c], bid, min(votes, key=_vote_key))
+    fields_of = {
+        bid: _fields_of({c: reports[c] for c in order if bid in by_business[c]}, bid)
+        for bid in all_ids
+    }
+    topic_fields = []
+    for f in _field_list(reports):
+        per_council = {}
+        for c in order:
+            own = reports[c].get("businesses") or {}
+            per_council[c] = sum(
+                1
+                for b in by_business[c]
+                if f["id"] in ((own.get(str(b)) or {}).get("topicFields") or [])
+            )
+        topic_fields.append(
+            {
+                "id": f["id"],
+                "label": f["label"],
+                "businesses": sum(1 for b in all_ids if f["id"] in fields_of[b]),
+            }
+            | per_council
+        )
+    both = (
+        sum(1 for b in all_ids if all(b in by_business[c] for c in order)) if len(order) > 1 else 0
+    )
+
+    session_list = []
+    for s in sorted(sessions, key=lambda s: s["sessionId"]):
+        if s.get("legislature") != leg:
+            raise CombineError(f"Legislatur {leg}: {s['id']} gehört zu {s.get('legislature')}")
+        session_list.append(
+            {
+                "sessionId": s["sessionId"],
+                "title": s["title"],
+                "sessionType": s["sessionType"],
+                "start": s["start"],
+                "end": s["end"],
+                "status": s["status"],
+                "councils": list(s["reports"]),
+                "businesses": s["businesses"]["total"],
+                "finals": dict(s["finalsSummary"]),
+                "opposed": [e["opposed"] for e in s["finals"]],
+            }
+        )
+    with_sessions = [c for c in _council_order() if any(c in s["councils"] for s in session_list)]
+    return {
+        "id": f"{LEGISLATURE_PREFIX}{leg}",
+        "kind": "legislatureBoth",
+        "legislature": leg,
+        "title": title,
+        "start": min(r["start"] for r in reports.values()),
+        "end": max(r["end"] for r in reports.values()),
+        "status": "final"
+        if all(r["status"] == "final" for r in reports.values())
+        else "provisional",
+        "reports": {c: r["id"] for c, r in reports.items()},
+        "source": {c: _source(r) for c, r in reports.items()},
+        "topicFieldsVersion": _topic_version(reports, leg, scope),
+        "councils": {c: _council_block(r, by_business[c]) for c, r in reports.items()},
+        "businesses": {"total": len(all_ids), "both": both},
+        "topicFields": topic_fields,
+        "withoutField": sum(1 for b in all_ids if not fields_of[b]),
+        "sessions": session_list,
+        "finalsSummary": {
+            "entries": sum(s["finals"]["entries"] for s in session_list),
+            "opposed": sum(s["finals"]["opposed"] for s in session_list),
+        }
+        | {c: sum(s["finals"].get(c, 0) for s in session_list) for c in with_sessions},
+    }
+
+
 def _compact(v: dict) -> dict:
     """Abstimmung einer Station; Positionen der Fraktionen nur bei Schluss- und
     Gesamtabstimmungen (sonst verlinkt die Seite auf die Abstimmung)."""
@@ -457,6 +574,15 @@ def combine(folder: Path) -> dict[str, dict]:
     for sid in sorted(by_session):
         out[f"{SESSION_PREFIX}{sid}.json"] = combine_session(sid, by_session[sid])
 
+    by_legislature: dict[int, dict[str, dict]] = {}
+    for r in load_legislature_reports(folder):
+        by_legislature.setdefault(int(r["legislature"]), {})[_council(r)] = r
+    for leg in sorted(by_legislature):
+        sessions = [s for s in out.values() if s["legislature"] == leg]
+        out[f"{LEGISLATURE_PREFIX}{leg}.json"] = combine_legislature(
+            leg, by_legislature[leg], sessions
+        )
+
     per_business: dict[int, list[tuple[str, dict, list[dict]]]] = {}
     for r in reports:
         for bid, votes in _votes_by_business(r).items():
@@ -486,6 +612,9 @@ def write_combined(folder: Path) -> dict[str, dict]:
     files = combine(folder)
     for old in sorted(folder.glob(f"{SESSION_PREFIX}*.json")):
         if SESSION_OUT.match(old.name):
+            old.unlink()
+    for old in sorted(folder.glob(f"{LEGISLATURE_PREFIX}*.json")):
+        if LEGISLATURE_OUT.match(old.name):
             old.unlink()
     if (folder / BUSINESS_DIR).is_dir():
         shutil.rmtree(folder / BUSINESS_DIR)

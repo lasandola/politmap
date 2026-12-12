@@ -44,7 +44,6 @@ const fr: Messages = {
     label: 'Sélection\u202f: période et thème',
     labelWithCouncil: 'Sélection\u202f: conseil, période et thème',
     labelPeriod: 'Sélection\u202f: période',
-    legislatureCouncilHint: 'La législature n’existe que par conseil\u202f; les deux conseils ne sont jamais additionnés.',
     council: 'Conseil',
     councilHint: 'Les deux conseils ne sont jamais additionnés.',
     period: 'Période',
@@ -1037,6 +1036,35 @@ const fr: Messages = {
     councilMeta: (counted, businesses) =>
       `${counted === 1 ? '1 vote compté' : `${counted} votes comptés`} sur ${businesses === 1 ? '1 objet' : `${businesses} objets`}`,
     toCouncilCta: { NR: 'Vers le bilan du Conseil national', SR: 'Vers le bilan du Conseil des États' },
+  },
+  legBoth: {
+    kicker: (from, to) => `Législature · deux conseils · ${from} – ${to}`,
+    kickerSince: (from) => `Législature · deux conseils · depuis le ${from}`,
+    lead: (total, nr, sr, both) =>
+      `Le Conseil national et le Conseil des États ont voté sur ${total} durant cette législature\u202f: ${nr} au Conseil national, ${sr} au Conseil des États, dont ${both} dans les deux.`,
+    leadOne: (council, total) => `Le ${council} a voté sur ${total} durant cette législature.`,
+    sessions: (n, running) => (running ? `${n} ${n === 1 ? 'session, encore en cours' : 'sessions, la dernière est encore en cours'}` : n === 1 ? `${n} session` : `${n} sessions`),
+    loading: 'Chargement de la législature …',
+    missing: 'Il n’existe pas encore de vue d’ensemble des deux conseils pour cette législature.',
+    missingTitle: 'Pas de vue d’ensemble pour cette législature',
+    statsTitle: 'La législature en trois constats',
+    colsNote: 'Une ligne par session.',
+    colsNone: 'Trait\u202f: pas de vote final.',
+    colsRunning: 'Trait interrompu\u202f: la session est encore en cours.',
+    colsAria: (n, opposed, sessions) =>
+      `${n} actes au vote final, ${sessions} ${sessions === 1 ? 'ligne' : 'lignes'} pour les sessions\u202f; au moins un groupe s’est opposé à ${opposed} d’entre eux`,
+    finalsNone: 'Pas encore de vote final durant cette législature.',
+    finalsSub:
+      'Actes soumis au vote final des deux conseils, session par session. Une case par acte, pleine\u202f: au moins un groupe s’y est opposé. Le détail des décisions figure sur la page de la session.',
+    finalsEmpty: 'Il n’y a pas encore de session des deux conseils pour cette législature.',
+    rowFinals: (erlasse, opposed) => (opposed === 0 ? `${erlasse}, aucun groupe contre` : `${erlasse}, au moins un groupe contre dans ${opposed} cas`),
+    rowNone: 'pas de vote final',
+    rowRunning: (day, finals) => `en cours jusqu’au ${day}${finals ? ', votes finaux le dernier jour' : ''}`,
+    toSession: 'Vers la session',
+    topicsSub: (n, both) =>
+      `Nombre d’objets ayant fait l’objet d’un vote${both ? ', deux conseils réunis' : ''}\u202f: ${n} durant cette législature. Un objet peut relever de plusieurs thèmes, c’est pourquoi le total est plus élevé.`,
+    councilsSub: 'Les majorités se forment d’objet en objet. La législature de chaque conseil montre lesquelles, session par session.',
+    toCouncilCta: { NR: 'Vers la législature du Conseil national', SR: 'Vers la législature du Conseil des États' },
   },
   businessPage: {
     loading: 'Chargement de l’objet …',

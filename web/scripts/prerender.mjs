@@ -1,6 +1,6 @@
 // Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, die Session beider Räte
-// der neusten Session (Ziel von «Bilanz», 11.12.2026) sowie die Bilanz der neusten Legislatur und der
-// neusten Session pro Rat, je de/fr/it (30 Dateien). Ergebnis:
+// der neusten Session (Ziel von «Bilanz», 11.12.2026), die neuste Legislatur beider Räte (12.12.2026)
+// sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien). Ergebnis:
 // dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
 // JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
 //
@@ -84,6 +84,13 @@ if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}
 } else if (newest) {
   report(`session-${newest.scope}.json`, 'fehlt (monitor combine)')
 }
+// Legislatur beider Räte der neusten Legislatur (monitor combine); Status aus der Datei, nicht aus dem Text
+const newestLeg = Math.max(...Object.values(indexes).map((i) => i.legislatures?.at(-1)?.number ?? -Infinity))
+if (Number.isFinite(newestLeg)) {
+  const legBoth = readJson(join(dist, 'data', 'sessions', `legislature-${newestLeg}.json`))
+  if (legBoth) pages.push({ path: `leg${newestLeg}/`, kind: 'legislatureBoth', provisional: legBoth.status !== 'final' })
+  else report(`legislature-${newestLeg}.json`, 'fehlt (monitor combine)')
+}
 // Für das Dataset der Daten-Seite: Zeitraum und Downloads
 const legs = Object.values(indexes).flatMap((i) => i.legislatures ?? [])
 const from = legs.map((l) => l.from).filter(Boolean).sort()[0]
@@ -141,7 +148,7 @@ for (const lang of LANGS) {
       }
     })
     await page.close()
-    if ((p.kind === 'home' || p.kind === 'session' || p.kind === 'sessionBoth') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
+    if ((p.kind === 'home' || p.kind === 'session' || p.kind === 'sessionBoth' || p.kind === 'legislatureBoth') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
     if (!r.inner || r.busy) errors.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
     if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (vorläufig, Abrufzeit) nicht gefunden')
     if (errors.length) {
