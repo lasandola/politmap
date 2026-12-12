@@ -73,6 +73,8 @@ export function collectRoutes(dist: string): SiteRoutes {
       // Legislatur beider Räte, sobald monitor combine ihre Datei geschrieben hat
       if (existsSync(join(dataDir, `legislature-${leg.number}.json`))) sessions.add(`leg${leg.number}/`)
       if (council) pages.push(`${council}/leg${leg.number}/`)
+      // Alle Abstimmungen der Legislatur, nach Session gegliedert (12.12.2026), wie die Sessionslisten
+      if (council && (leg.sessions ?? []).length) pages.push(`${council}/leg${leg.number}/votes/`)
       for (const s of leg.sessions ?? []) {
         const [c, scope] = String(s.id).split('-')
         // Session beider Räte, sobald monitor combine ihre Datei geschrieben hat

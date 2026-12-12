@@ -3,6 +3,7 @@ import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
 import { BrandMark } from './BrandMark'
 import { Link } from './Link'
+import { SiteSearch } from './SiteSearch'
 import { ThemeToggle } from './ThemeToggle'
 
 interface Props {
@@ -56,6 +57,7 @@ export function Header({ path, homeHref, reportHref, votesHref, active }: Props)
           ))}
         </nav>
         <div className="header-tools">
+          <SiteSearch />
           <div className="lang-switch" role="group" aria-label={m.languages}>
             {LANGS.map((l) => (
               <Link

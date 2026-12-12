@@ -139,7 +139,7 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
 
   // Rat wechseln: gleiche Session, sonst die neuste des anderen Rats
   const councilHref = (c: CouncilSlug) => {
-    if (isLeg) return reportPath(lang, c, scope)
+    if (isLeg) return pathFor(c, scope)
     const same = sessions.find((s) => s.id === `${c}-${scope}`)
     const latest = sessions.filter((s) => splitSessionId(s.id).council === c).at(-1)
     const target = same ?? latest
@@ -201,9 +201,12 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
               </span>
             ) : legEvaluated && page === 'report' ? (
               <Link href={reportPath(lang, council, `leg${legislature}`)}>{m.scope.legislatureN(legislature)}</Link>
+            ) : page === 'votes' && own.some((s) => s.legislature === legislature) ? (
+              // Liste über die Legislatur, nach Session gegliedert (12.12.2026, Tafel ListeLegislatur)
+              <Link href={sectionPath(lang, 'votes', council, `leg${legislature}`)}>{m.scope.legislatureN(legislature)}</Link>
             ) : (
-              // Liste: eine Session pro Seite (Legislatur zu gross); sonst noch nicht ausgewertet
-              <button type="button" disabled title={page === 'votes' && legEvaluated ? m.scope.votesLegHint : m.scope.laterHint}>
+              // Noch nicht ausgewertet
+              <button type="button" disabled title={m.scope.laterHint}>
                 {m.scope.legislatureN(legislature)}
               </button>
             ))}

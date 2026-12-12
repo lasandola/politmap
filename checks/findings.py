@@ -79,6 +79,15 @@ def console_line(f: Finding) -> str:
     return f"{line} (erwartet {_short(f.expected)}, im Export {_short(f.actual)})"
 
 
+def combined_line(c: dict) -> str:
+    """Geprüfte Dateien beider Räte eines Ordners, eine Zeile für Log und Bericht."""
+    search = ", ".join(c.get("search") or []) or "kein Suchindex"
+    return (
+        f"Dateien beider Räte in {c['folder']}: {c['sessions']} Sessionen, "
+        f"{c['shards']} Schalen, {search}"
+    )
+
+
 def write_report(findings: Findings, meta: dict, out_dir: Path) -> tuple[Path, Path]:
     """Prüfbericht als JSON (maschinenlesbar) und Markdown (für Menschen) schreiben."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -126,6 +135,8 @@ def render_markdown(data: dict) -> str:
             lines.append(f"- {label}: {data[key]}")
     if data.get("latest_session"):
         lines.append("- Schneller Modus: nur der neuste Sessionsbericht pro Rat")
+    for c in data.get("combined", []):
+        lines.append(f"- {combined_line(c)}")
     for rep in data.get("reports", []):
         lines.append(
             f"- Bilanz {rep['id']}: Snapshot {rep.get('snapshot')}, "

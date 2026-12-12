@@ -1,6 +1,6 @@
 # Gestaltung, Wortlaut und Responsiv
 
-Stand: 11. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+Stand: 12. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
 dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Leitlinien
@@ -90,6 +90,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   (12.12.2026).
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
+- Suche im Kopf jeder Seite (12.12.2026, `layout/SiteSearch.tsx`, Logik `lib/search.ts`): Feld ab 961 px, darunter
+  Lupen-Knopf mit Vollbild-Dialog; Taste «/» setzt den Fokus. Der Index der Sprache (`search-<lang>.json`) lädt
+  erst beim ersten Fokus. Treffer gruppiert: Geschäfte (bis 4, «Alle n zeigen»), Abstimmungen (Knöpfe je Rat zur
+  gefilterten Liste der laufenden Legislatur), Seiten. Ohne Akzente und Gross/klein, alle Wörter, Nummer genau,
+  ein Tippfehler nur ohne andere Treffer. Markierung mit `.hit`, nie `<mark>`. Combobox mit Listboxen,
+  Esc schliesst und leert nicht. Nie Namen von Ratsmitgliedern.
+- Abstimmungsliste der Legislatur `/{lang}/{rat}/leg52/votes/`: nach Session gegliedert, neuste zuerst und offen,
+  Abschnitte laden beim Aufklappen, je 50 Abstimmungen. Filter `?q=` aus dem Suchindex, Sessionen ohne Treffer
+  ausgeblendet, die zwei neusten mit Treffern offen; gefilterte Ansichten `noindex`.
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
   `tools/qa/nav-check.cjs`.
 - Hero der Startseite: Anhalten/Abspielen als Symbol (zwei Balken, Dreieck, Name und Tooltip
@@ -108,7 +117,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Inhalt brauchen `min-width: 0`.
 - Feste Mindestbreiten (`minmax(380px, …)`, `min-width: 620px`) nur mit Media Query darunter.
 - Bewusst seitwärts scrollbar: Auswahlband am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
-- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640 px. Touch-Anpassungen mit
+- Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640, 359 px (Kopf). Touch-Anpassungen mit
   `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
 - Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.
 

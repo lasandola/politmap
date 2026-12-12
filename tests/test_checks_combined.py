@@ -24,6 +24,7 @@ from checks.combined import (
 )
 from checks.export_schema import check_export_schema
 from checks.findings import Findings
+from checks.search import check_search, compact, expected_search_files
 from checks.verify import latest_session_files, load_exports, run
 
 OLD = "0.0.1"  # älterer Regelstand: Schema der Berichte nur als Hinweis (Berichte sind minimal)
@@ -187,24 +188,33 @@ def _materialize(value):
     if isinstance(value, dict):
         return {k: (open_values.get(k, "offen") if v is SKIP else _materialize(v))
                 for k, v in value.items()}  # fmt: skip
-    if isinstance(value, list):
-        return [_materialize(v) for v in value]
+    if isinstance(value, list):  # Zeilen des Suchindex: offene Spalte als null
+        return [None if v is SKIP else _materialize(v) for v in value]
     return value
 
 
 def _write(path: Path, doc: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    if path.name.startswith("search-"):  # Suchindex ohne Einrückung (methode.md)
+        path.write_text(compact(doc), encoding="utf-8")
+    else:
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def write_derived(folder: Path) -> None:
+    """Alle abgeleiteten Dateien (beide Räte, Suchindex) aus den Berichten im Ordner."""
+    by_path: dict[Path, dict] = {}
+    load_exports([folder], by_path)
+    files = {**expected_files(folder, by_path), **expected_search_files(folder, by_path)}
+    for name, doc in files.items():
+        _write(folder / name, _materialize(doc))
 
 
 @pytest.fixture
 def export(tmp_path: Path) -> Path:
     for rid, rep in _reports().items():
         _write(tmp_path / f"{rid}.json", rep)
-    by_path: dict[Path, dict] = {}
-    load_exports([tmp_path], by_path)
-    for name, doc in expected_files(tmp_path, by_path).items():
-        _write(tmp_path / name, _materialize(doc))
+    write_derived(tmp_path)
     return tmp_path
 
 
@@ -217,7 +227,7 @@ def check(folder: Path) -> Findings:
     load_exports([folder], by_path)
     f = Findings()
     for d in load_derived([folder]):
-        _check_combined(d, by_path, f)
+        check_search(d, _check_combined(d, by_path, f), f)
     return f
 
 
@@ -525,10 +535,7 @@ def test_headline_coverage_copied(tmp_path, change):
     reports["nr-5216"]["headline"] = copy.deepcopy(HEADLINE)
     for rid, rep in reports.items():
         _write(tmp_path / f"{rid}.json", rep)
-    by_path: dict[Path, dict] = {}
-    load_exports([tmp_path], by_path)
-    for name, doc in expected_files(tmp_path, by_path).items():
-        _write(tmp_path / name, _materialize(doc))
+    write_derived(tmp_path)
     assert _load(tmp_path, "session-5216.json")["councils"]["nr"]["headline"] == HEADLINE
     assert check(tmp_path).ok
     f = Findings()
@@ -578,10 +585,7 @@ def _leg_reports() -> dict[str, dict]:
 def leg_export(tmp_path: Path) -> Path:
     for rid, rep in _leg_reports().items():
         _write(tmp_path / f"{rid}.json", rep)
-    by_path: dict[Path, dict] = {}
-    load_exports([tmp_path], by_path)
-    for name, doc in expected_files(tmp_path, by_path).items():
-        _write(tmp_path / name, _materialize(doc))
+    write_derived(tmp_path)
     return tmp_path
 
 
@@ -671,10 +675,7 @@ def test_legislature_one_council(tmp_path):
     reports.pop("sr-leg52")
     for rid, rep in reports.items():
         _write(tmp_path / f"{rid}.json", rep)
-    by_path: dict[Path, dict] = {}
-    load_exports([tmp_path], by_path)
-    for name, doc in expected_files(tmp_path, by_path).items():
-        _write(tmp_path / name, _materialize(doc))
+    write_derived(tmp_path)
     d = _load(tmp_path, "legislature-52.json")
     assert d["businesses"] == {"total": 3, "both": 0} and list(d["councils"]) == ["nr"]
     assert list(d["source"]) == ["nr"] and "sr" not in d["topicFields"][0]

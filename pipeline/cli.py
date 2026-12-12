@@ -191,11 +191,12 @@ def _combine(folder: Path) -> None:
         raise SystemExit(f"combine: {e}") from None
     sessions = sum(1 for k in files if k.startswith("session-"))
     legislatures = sum(1 for k in files if k.startswith("legislature-"))
+    searches = sum(1 for k in files if k.startswith("search-"))
     shards = [v for k, v in files.items() if k.startswith("businesses/")]
     businesses = sum(len(v["businesses"]) for v in shards)
     print(
         f"combine: {sessions} Sessionen, {legislatures} Legislaturen, {businesses} Geschäfte, "
-        f"{len(shards)} Schalen, {folder}"
+        f"{len(shards)} Schalen, {searches} Suchindexe, {folder}"
     )
 
 
@@ -246,7 +247,10 @@ def main() -> None:
     )
     combine_ = sub.add_parser(
         "combine",
-        help="Beide Räte zusammenfassen: session-<id>.json, legislature-<n>.json, businesses/",
+        help=(
+            "Beide Räte zusammenfassen: session-<id>.json, legislature-<n>.json, businesses/, "
+            "search-<lang>.json"
+        ),
     )
     combine_.add_argument(
         "--export", type=Path, default=WEB_DATA, help="Ordner mit den Sessionsberichten"

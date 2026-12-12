@@ -1,6 +1,8 @@
 """Abgeleitete Dateien beider Räte (P4): session-<id>.json, legislature-<n>.json und
 businesses/<k>.json.
 
+Den Suchindex search-<lang>.json lädt dieses Modul mit, geprüft wird er in search.py.
+
 Grundlage ist allein docs/methode.md, Abschnitt «Beide Räte zusammen» (mit «Legislatur beider
 Räte»). Die Dateien zählen, paaren und übernehmen nur, was in den Sessionsberichten
 `<rat>-<sessionId>.json` und den Legislaturberichten `<rat>-leg<n>.json` desselben Ordners
@@ -28,6 +30,8 @@ from .findings import Findings
 SESSION_BOTH = re.compile(r"^session-(?P<session>\d+)\.json$")
 LEGISLATURE_BOTH = re.compile(r"^legislature-(?P<leg>\d+)\.json$")
 SHARD_FILE = re.compile(r"^(?P<k>\d+)\.json$")
+# Suchindex: combine entfernt alle search-<zwei Kleinbuchstaben>.json und schreibt de, fr, it
+SEARCH_FILE = re.compile(r"^search-(?P<lang>[a-z]{2})\.json$")
 SHARD_DIR = "businesses"
 SHARDS = 64  # Anzahl Schalen, fest in docs/methode.md (Dateiformat, keine Schwelle)
 WITH_GROUPS = ("final", "overall")  # nur diese Abstimmungen tragen in den Stationen groups
@@ -37,6 +41,10 @@ SKIP = object()  # Methode legt den Wert nicht fest: nicht vergleichen
 
 def is_combined(path: Path) -> bool:
     return bool(SESSION_BOTH.match(path.name) or LEGISLATURE_BOTH.match(path.name))
+
+
+def is_search(path: Path) -> bool:
+    return bool(SEARCH_FILE.match(path.name))
 
 
 def report_file_pattern() -> re.Pattern:
@@ -62,15 +70,18 @@ class Derived:
     legislatures: dict[int, tuple[Path, object]] = field(default_factory=dict)
     shards: dict[str, tuple[Path, object]] = field(default_factory=dict)  # Dateiname -> Inhalt
     others: list[Path] = field(default_factory=list)  # fremde Dateien unter businesses/
+    # Suchindex: Sprache -> (Datei, Inhalt, Text); der Text für die Prüfung des Formats
+    search: dict[str, tuple[Path, object, str]] = field(default_factory=dict)
 
     @property
     def empty(self) -> bool:
-        return not (self.sessions or self.legislatures or self.shards or self.others)
+        return not (self.sessions or self.legislatures or self.shards or self.others or self.search)
 
     def documents(self) -> list[tuple[str, object]]:
         out = [(p.name, doc) for _, (p, doc) in sorted(self.sessions.items())]
         out += [(p.name, doc) for _, (p, doc) in sorted(self.legislatures.items())]
         out += [(f"{SHARD_DIR}/{p.name}", doc) for p, doc in self._shard_docs()]
+        out += [(p.name, doc) for _, (p, doc, _) in sorted(self.search.items())]
         return out
 
     def _shard_docs(self) -> list[tuple[Path, object]]:
@@ -101,6 +112,11 @@ def load_derived(paths: list[Path]) -> list[Derived]:
             m = LEGISLATURE_BOTH.match(f.name)
             if m:
                 d.legislatures[int(m["leg"])] = (f, _read(f))
+        for f in sorted(p.glob("search-*.json")):
+            m = SEARCH_FILE.match(f.name)
+            if m:
+                text = f.read_text(encoding="utf-8")
+                d.search[m["lang"]] = (f, json.loads(text), text)
         sub = p / SHARD_DIR
         if sub.is_dir():
             for f in sorted(sub.iterdir()):
@@ -740,7 +756,8 @@ def _leg_inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> dict[int,
     return by_leg
 
 
-def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findings) -> None:
+def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findings) -> list[Rep]:
+    """Session-Dateien und Schalen prüfen. Gibt die gelesenen Berichte zurück (für search.py)."""
     folder = derived.folder
     if derived.empty:
         pattern = report_file_pattern()
@@ -748,8 +765,9 @@ def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findin
         if len({m["council"] for n in names if (m := pattern.match(n))}) >= 2:
             findings.info("P4", "combined_absent", str(folder),
                           "Berichte beider Räte, aber keine abgeleiteten Dateien "
-                          "(session-<id>.json, businesses/): nicht geprüft")  # fmt: skip
-        return
+                          "(session-<id>.json, businesses/, search-<lang>.json): "
+                          "nicht geprüft")  # fmt: skip
+        return []
     out = _Out(findings, str(folder))
     reps = _inputs(folder, by_path, out)
     by_leg = _leg_inputs(folder, by_path, out)
@@ -762,6 +780,7 @@ def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findin
     _check_sessions(derived, by_session, sessions, findings, set(councils))
     _check_legislatures(derived, by_leg, sessions, findings, set(councils))
     _check_shards(derived, reps, findings, councils)
+    return reps
 
 
 def _check_legislatures(

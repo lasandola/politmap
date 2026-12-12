@@ -24,8 +24,8 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schema" / "export.json"
 BASIC = ("string", "number", "boolean", "null", "object", "array", "any")
 SAMPLES = 3  # konkrete Fundstellen pro Meldung
 # Arten, die keine Berichte sind: eigener Weg durch check_export_schema
-OTHER_KINDS = ("index", "sessionBoth", "legislatureBoth", "businessShard")
-COMBINED_KINDS = ("sessionBoth", "legislatureBoth", "businessShard")
+OTHER_KINDS = ("index", "sessionBoth", "legislatureBoth", "businessShard", "search")
+COMBINED_KINDS = ("sessionBoth", "legislatureBoth", "businessShard", "search")
 
 
 def load_schema(path: Path = SCHEMA_PATH) -> dict:

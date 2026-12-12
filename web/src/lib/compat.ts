@@ -44,6 +44,10 @@ export function inDisplayOrder<T extends Pick<SessionReport, 'groups' | 'display
 // eigenen Zustand statt abzustürzen.
 export { businessShardOf, legislatureBothOf, sessionBothOf } from './combined.ts'
 
+// Suchindex pro Sprache (search-<lang>.json): Prüfung der Spalten in lib/search.ts. Ohne Datei oder
+// mit anderen Spalten liefert das Laden null; die Suche meldet dann, dass sie nicht bereit ist.
+export { searchIndexOf } from './search.ts'
+
 // Anteil der zwei Muster der Schlagzeile (headline.coverage, Regeln 0.12.0). Exporte davor haben
 // das Feld nicht: dann null, und die Seite nennt nur die Anzahlen je Muster (lib/hub.ts).
 export function headlineCoverage(headline: Headline | null | undefined): { count: number; share: number | null } | null {

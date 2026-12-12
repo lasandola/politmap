@@ -46,7 +46,14 @@ export function usePageHead(head: PageHead | null) {
     const site = `${location.origin}${import.meta.env.BASE_URL}`.replace(/\/+$/, '')
     const url = `${site}/${head.lang}/${head.path}`
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([data-page-head])')
-    if (canonical && new URL(canonical.href, location.href).pathname === new URL(url).pathname) return
+    if (canonical && new URL(canonical.href, location.href).pathname === new URL(url).pathname) {
+      // Vorgerenderte Seite mit Filter (?q=): nur noindex ergänzen, der Rest stimmt schon
+      if (!head.noindex || document.head.querySelector('meta[name="robots"]')) return
+      const robots = el('meta', { name: 'robots', content: 'noindex' })
+      robots.setAttribute('data-page-head', '')
+      document.head.appendChild(robots)
+      return () => robots.remove()
+    }
     const removed = [...document.head.querySelectorAll<HTMLElement>(OWN)].map((node) => ({ node, next: node.nextSibling }))
     for (const r of removed) r.node.remove()
     const added: HTMLElement[] = [

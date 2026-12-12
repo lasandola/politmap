@@ -1,6 +1,6 @@
-import { inDisplayOrder, legislatureBothOf, sessionBothOf } from '../lib/compat'
+import { inDisplayOrder, legislatureBothOf, searchIndexOf, sessionBothOf } from '../lib/compat'
 import { loadBusinessAcross } from '../lib/combined'
-import type { AggregateHead, BusinessAcross, LegislatureBoth, ScopeIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
+import type { AggregateHead, BusinessAcross, Lang, LegislatureBoth, ScopeIndex, SearchIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
 
 const base = `${import.meta.env.BASE_URL}data/sessions`
 
@@ -148,4 +148,18 @@ function fetchShard(k: number): Promise<unknown> {
 
 export function loadBusiness(businessId: number): Promise<BusinessAcross | null> {
   return loadBusinessAcross(businessId, fetchShard, shardCount)
+}
+
+// Suchindex einer Sprache (search-<lang>.json, monitor combine); null ohne Datei. Erst beim ersten
+// Fokus auf die Suche oder auf einer gefilterten Legislaturliste geladen, danach im Speicher.
+const searchIndexes = new Map<Lang, Promise<SearchIndex | null>>()
+
+export function loadSearchIndex(lang: Lang): Promise<SearchIndex | null> {
+  let p = searchIndexes.get(lang)
+  if (!p) {
+    p = optionalJson(`${base}/search-${lang}.json`).then(searchIndexOf)
+    p.catch(() => searchIndexes.delete(lang))
+    searchIndexes.set(lang, p)
+  }
+  return p
 }
