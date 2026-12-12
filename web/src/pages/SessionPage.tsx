@@ -8,7 +8,9 @@ import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
-import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, topTopics } from '../lib/sessionView'
+import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../lib/sessionView'
+import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
+import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
@@ -55,6 +57,11 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   // «Bis Sitzungstag …» je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite
   const nrHead = useReportHead(session.reports.nr ?? null)
   const srHead = useReportHead(session.reports.sr ?? null)
+  const sittingDays: Partial<Record<CouncilKey, number>> = {}
+  for (const c of councils) {
+    const head = c === 'nr' ? nrHead : srHead
+    if (head?.state === 'ready' && head.data.sittingDays) sittingDays[c] = head.data.sittingDays.length
+  }
   const until = councils.flatMap((c) => {
     const head = c === 'nr' ? nrHead : srHead
     const t = head?.state === 'ready' ? untilText(head.data, m) : null
@@ -119,7 +126,11 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           </div>
         </div>
         <div className="sx-stats">
-          <FinalsStat session={session} councils={councils} />
+          {provisional && session.finalsSummary.entries === 0 && fetched ? (
+            <StateStat session={session} councils={councils} fetched={fetched} sittingDays={sittingDays} />
+          ) : (
+            <FinalsStat session={session} councils={councils} />
+          )}
           <MostStat session={session} councils={councils} />
           <article className="biz-card sx-stat">
             <p className="field-label">{m.sessionPage.majLabel}</p>
@@ -268,6 +279,35 @@ function FinalsStat({ session, councils }: Part) {
       ) : (
         <p className="sx-note">{m.sessionPage.finalsNone}</p>
       )}
+    </article>
+  )
+}
+
+// «Stand der Session»: statt «Schlussabstimmungen», solange die Session läuft und noch kein Erlass
+// in der Schlussabstimmung war (die findet am letzten Tag statt). Woche des Abrufs von allen
+// Kalenderwochen der Session (lib/sessionView.ts), ein Kästchen pro Woche, begonnene gefüllt.
+// Abstimmungen aus totals.votes, Sitzungstage aus der Kopfdatei des Berichts (sonst ohne Tage).
+function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched: string; sittingDays: Partial<Record<CouncilKey, number>> }) {
+  const { m } = useI18n()
+  const { week, weeks } = sessionWeek(session.start, session.end, zurichDay(new Date(fetched)))
+  const parts = councils
+    .filter((c) => session.councils[c]?.totals)
+    .map((c, i) => (i === 0 ? m.sessionPage.stateFirst : m.sessionPage.stateNext)[COUNCIL[c]](session.councils[c]!.totals.votes, sittingDays[c] ?? null))
+  // Sondersessionen haben in der Regel keine Schlussabstimmungen: dann ohne diesen Zusatz
+  const finalsAtEnd = session.sessionType !== SESSION_TYPE_SPECIAL
+  return (
+    <article className="biz-card sx-stat">
+      <p className="field-label">{m.sessionPage.stateLabel}</p>
+      <p className="kpi-value sx-kpi">{m.sessionPage.stateWeek(week, weeks)}</p>
+      <div className="sx-sq" role="img" aria-label={m.sessionPage.stateAria(week, weeks)}>
+        {Array.from({ length: weeks }, (_, i) => (
+          <span key={i} className={`vc vc-small ${i < week ? 'cross' : 'one'}`} />
+        ))}
+      </div>
+      <p className="sx-note">
+        {parts.length > 0 && `${m.sessionPage.stateVotes(parts.join(', '))} `}
+        {m.sessionPage.stateEnd(formatDay(session.end, m, true), finalsAtEnd)}
+      </p>
     </article>
   )
 }

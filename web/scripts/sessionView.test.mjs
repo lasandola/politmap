@@ -2,7 +2,7 @@
 // häufigste Mehrheit und Themen der Session beider Räte. Zahlen erfunden. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, topTopics } from '../src/lib/sessionView.ts'
+import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../src/lib/sessionView.ts'
 
 const groups = ['G', 'S', 'GL', 'M-E', 'RL', 'V'].map((code) => ({ code }))
 const vote = (yes, no, outcome, pos) => ({ id: String(yes), start: '2026-10-02T09:00:00', result: { yes, no, abstain: 0, outcome }, groups: Object.entries(pos).map(([group, position]) => ({ group, position })), opposed: false })
@@ -77,4 +77,13 @@ test('topTopics: ohne leere Felder, nach Anzahl, dann Bezeichnung', () => {
     ['c', 'b', 'a'],
   )
   assert.equal(topTopics(f, (x) => x.l, 'de-CH', 1).length, 1)
+})
+
+test('sessionWeek: Woche des Abruftags, auf die Session begrenzt', () => {
+  assert.deepEqual(sessionWeek('2026-11-30', '2026-12-18', '2026-12-12'), { week: 2, weeks: 3 })
+  assert.deepEqual(sessionWeek('2026-11-30', '2026-12-18', '2026-12-14'), { week: 3, weeks: 3 })
+  assert.deepEqual(sessionWeek('2026-11-30', '2026-12-18', '2026-12-21'), { week: 3, weeks: 3 })
+  assert.deepEqual(sessionWeek('2026-11-30', '2026-12-18', '2026-11-28'), { week: 1, weeks: 3 })
+  // Sondersession, eine Woche
+  assert.deepEqual(sessionWeek('2026-05-04', '2026-05-07', '2026-05-06'), { week: 1, weeks: 1 })
 })

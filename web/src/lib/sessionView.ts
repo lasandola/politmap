@@ -106,3 +106,14 @@ export function topTopics<T extends { businesses: number }>(fields: readonly T[]
 export function sessionCouncils(s: Pick<SessionBoth, 'councils'>): CouncilKey[] {
   return COUNCILS.filter((c) => s.councils[c] != null)
 }
+
+// «Stand der Session» (laufende Session ohne Schlussabstimmung): Kalenderwochen ab dem ersten
+// Sessionstag. weeks = ceil((end − start + 1 Tag) / 7); week = Woche des Abruftags (Zürcher Tag,
+// 'YYYY-MM-DD'), auf 1..weeks begrenzt. Reine Tagesrechnung in UTC, ohne Zeitzone.
+export function sessionWeek(start: string, end: string, day: string): { week: number; weeks: number } {
+  const ms = (d: string) => Date.parse(`${d}T00:00:00Z`)
+  const DAY = 86_400_000
+  const weeks = Math.max(1, Math.ceil((Math.round((ms(end) - ms(start)) / DAY) + 1) / 7))
+  const raw = Math.floor(Math.round((ms(day) - ms(start)) / DAY) / 7) + 1
+  return { week: Math.min(weeks, Math.max(1, raw)), weeks }
+}
