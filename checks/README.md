@@ -45,7 +45,8 @@ uv run python -m checks verify --export web/public/data/sessions --latest-sessio
   Hinweis `latest_session_only` (auch in der Konsole). Prüfungen über mehrere Berichte ergeben
   dann nur Hinweise: Index gegen nicht mitgeprüfte Berichte (`index_not_checked`), Legislatur
   gleich Summe der Sessionen und Kopfdateien fallen für die übersprungenen Berichte weg.
-  Die Dateien beider Räte (`session-<id>.json`, `businesses/`) prüft nur der volle Lauf.
+  Die Dateien beider Räte (`session-<id>.json`, `businesses/`, `search-<lang>.json`) prüft nur
+  der volle Lauf.
   Nur ohne `--raw` und `--tag`: Die Nachrechnung einer Session mit Legislaturachse und der
   Massstab der Vorsessionen brauchen die Rohdaten der ganzen Legislatur (Nationalrat rund
   85 s und 450 MB). Einzeln angegebene Dateien prüft der Modus wie angegeben. Laufzeit über
@@ -61,7 +62,7 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. | `raw.py`, `businesses.py`, `texts.py`, `topics.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `businesses/<k>.json`) aus den Sessionsberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `export_schema.py`, `schema/export.json` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessionsberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -147,7 +148,7 @@ eine Warnung.
 Schema des Exports (P4, `export_schema.py`, `schema/export.json`): Allowlist der
 Exportschlüssel. Das Schema nennt für Sessionsbericht, Legislatur, Sachbereich, Kopfdatei
 (Bericht ohne `heads.without`), `index-<rat>.json` und die Dateien beider Räte (Arten
-`sessionBoth` und `businessShard`, streng, wenn ein Sessionsbericht des Ordners mit den
+`sessionBoth`, `businessShard` und `search`, streng, wenn ein Sessionsbericht des Ordners mit den
 aktuellen Regeln rechnet) die Pflichtfelder (`required`) und die
 erlaubten Felder (`optional`) auf oberster Ebene und in den verschachtelten Objekten (u. a.
 `source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Scale`, `headline`), je mit Typ
@@ -256,7 +257,32 @@ nicht in `businesses` führt), wird er nicht verglichen.
 | `business_shard_mismatch` | Angabe zu einem Geschäft oder Kopf der Schale weicht ab (mit Pfad) |
 | `business_shard_stations` | Stationen eines Geschäfts fehlen, zu viele oder in anderer Reihenfolge |
 | `combined_absent` | Hinweis: Berichte beider Räte, aber keine Dateien beider Räte |
-| `combined_not_checked` | Hinweis: Datei beider Räte einzeln angegeben, nur mit ihrem Ordner prüfbar |
+| `combined_not_checked` | Hinweis: Datei beider Räte oder Suchindex einzeln angegeben, nur mit ihrem Ordner prüfbar |
+
+Suchindex (`search.py`, methode.md «Suchindex»): Pro Sprache de, fr, it eine Datei
+`search-<lang>.json`, nachgerechnet aus denselben Sessionsberichten über alle Sessionen des
+Ordners. Geprüft werden Kopf (`id`, `kind`, `lang`), `source` und `sessions` pro Rat (jüngster
+Bericht des Rats, bei gleichem Abruf die höhere Session-ID), `topicFieldsVersion` (verschiedene
+Versionen im Ordner sind `combined_input`), `topicFields` mit der Bezeichnung in der Sprache aus
+dem jüngsten Bericht über beide Räte, `columns` und jede Zeile: Menge und Folge der Geschäfte,
+`number`, `title`, `type` und `topicFields` aus dem jüngsten Bericht mit Abstimmungen zum
+Geschäft (fehlende Sprache null, kein Ersatz), `votes` pro Bericht mit allen Abstimmungen (auch
+gefilterte, nie 0) und `last`. Felder ausserhalb der Methode (z. B. `author`) und zusätzliche
+Spalten sind Fehler. Dazu die Reihenfolge der Schlüssel, das Format ohne Einrückung und die
+Summe von `votes` gegen `totals.<rat>.votes` der Schale. Sind Dateien beider Räte da, müssen
+genau die drei Sprachen da sein. Der Lauf meldet die geprüften Dateien in der Konsole und im
+Prüfbericht (`combined`). Fehlt der Eintrag in `businesses` des jüngsten Berichts (combine bricht
+dann ab), werden `number`, `title`, `type` und `topicFields` der Zeile nicht verglichen.
+
+| Kennung | Befund |
+|---|---|
+| `search_missing` | Dateien beider Räte da, aber `search-de.json`, `search-fr.json` oder `search-it.json` fehlt |
+| `search_orphan` | Suchindex in einer anderen Sprache (`search-<xx>.json`) |
+| `search_mismatch` | Angabe im Kopf oder in einer Zeile weicht ab, Feld oder Spalte nicht in der Methode (mit Pfad) |
+| `search_rows` | Geschäft fehlt, ohne Abstimmung, doppelt, Zeilen nicht nach `businessId` aufsteigend, Zeile ohne Zahl als ID |
+| `search_order` | Schlüssel in anderer Reihenfolge (Kopf, `source`, `sessions`, `votes` nach Session-ID, NR vor SR) |
+| `search_format` | Nicht kompakt geschrieben (Einrückung, Leerzeichen, `\u`-Folgen, Zeilenumbruch am Ende) |
+| `search_totals` | Summe von `votes` ungleich der Summe von `totals.<rat>.votes` in der Schale |
 
 Pro Datei und Kennung stehen höchstens 20 Abweichungen im Bericht, dazu eine Zeile mit der
 Anzahl. Laufzeit über den Release leg52 beider Räte ohne Rohdaten: rund 1 s zusätzlich

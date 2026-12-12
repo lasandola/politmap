@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from .findings import console_line
+from .findings import combined_line, console_line
 from .verify import run
 
 
@@ -50,7 +50,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.latest_session and (args.raw or args.tag):
         parser.error("--latest-session prüft ohne Rohdaten und ohne Release-Tag (--raw, --tag)")
-    findings, _ = run(
+    findings, meta = run(
         args.export,
         args.raw,
         args.out,
@@ -65,6 +65,8 @@ def main() -> int:
     for f in findings.items:
         if f.severity != "info" or f.code == "latest_session_only":
             print(console_line(f))
+    for c in meta.get("combined", []):
+        print(combined_line(c))
     print(
         f"Ergebnis: {'bestanden' if findings.ok else 'NICHT bestanden'} "
         f"({counts['error']} Fehler, {counts['warning']} Warnungen)"

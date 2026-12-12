@@ -9,19 +9,21 @@
     "patterns: Schlüssel nach regulärem Ausdruck (z. B. broad_0.25 aus rules.yaml camps.broad_center_shares).",
     "Kopfdateien <id>.head.json: derselbe Bericht ohne die Felder unter without.",
     "sessionBoth (session-<id>.json) und businessShard (businesses/<k>.json): Dateien beider Räte, docs/methode.md «Beide Räte zusammen».",
+    "search (search-<lang>.json): Suchindex pro Sprache, Zeilen nach columns; die Spalten prüft checks/search.py.",
     "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.2.0",
+  "version": "1.3.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
     "topic": "TopicReport",
     "index": "ScopeIndex",
     "sessionBoth": "SessionBoth",
-    "businessShard": "BusinessShard"
+    "businessShard": "BusinessShard",
+    "search": "SearchIndex"
   },
   "heads": {
     "without": ["votes", "businesses"]
@@ -722,6 +724,22 @@
         "pattern": "number|null"
       },
       "optional": {"groups": "[]#BothVoteGroup"}
+    },
+    "SearchIndex": {
+      "required": {
+        "id": "string",
+        "kind": "string",
+        "lang": "string",
+        "source": "{}#BothSource",
+        "sessions": "{}[]number",
+        "topicFieldsVersion": "string|null",
+        "topicFields": "[]#SearchTopicField",
+        "columns": "[]string",
+        "businesses": "[][]any"
+      }
+    },
+    "SearchTopicField": {
+      "required": {"id": "string", "label": "string|null"}
     }
   }
 }
