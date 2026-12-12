@@ -79,6 +79,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
 - Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
   und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).
+- Session-Seite beider Räte mit Auswahlband ohne Thema (A63): Session wählt eine andere Session-Seite,
+  Legislatur öffnet die Wahl Nationalrat oder Ständerat, weil es die Legislatur nur pro Rat gibt.
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit

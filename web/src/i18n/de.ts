@@ -45,6 +45,9 @@ const de = {
     clearTopic: 'Thema aufheben',
     label: 'Auswahl: Zeitraum und Thema',
     labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
+    // Session-Seite beider Räte: nur der Zeitraum, ohne Thema (12.12.2026)
+    labelPeriod: 'Auswahl: Zeitraum',
+    legislatureCouncilHint: 'Die Legislatur gibt es nur pro Rat; die Räte werden nie zusammengezählt.',
     council: 'Rat',
     councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',
@@ -52,6 +55,7 @@ const de = {
     legislature: 'Legislatur',
     all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
+    votesLegHint: 'Die Liste zeigt die Abstimmungen einer Session. Die Legislatur steht auf der Ratsseite.',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
     timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,

@@ -147,6 +147,9 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + var(--scope-h, 0px) + 16
 .scope .segmented button, .scope .segmented a { font-size: 14px; min-height: 34px; padding: 6px 16px; }
 .scope .segmented .current { background: var(--ink); color: var(--bg); font-weight: 600; gap: 6px; }
 .scope .segmented .current:hover { background: var(--ink); opacity: 0.9; }
+/* Session-Seite: Legislatur öffnet die Wahl des Rats (12.12.2026); Pfeil wie bei der Session */
+.scope .segmented button[aria-expanded] { gap: 6px; }
+.scope-pop .segmented { align-self: flex-start; flex-wrap: wrap; border-radius: 20px; }
 .scope-pill {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 500 14px var(--sans); white-space: nowrap;
@@ -2531,6 +2534,10 @@ main.page.legislature { gap: 64px; }
   .sx-c .pglyph { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
   .sx-c .sx-res { grid-column: 2; grid-row: 1; }
   .sx-none { grid-column: 1 / -1; }
+  /* Schmalste Handys: Band mit Session und Legislatur passt ohne Verschieben (Review 12.12.2026) */
+  .scope .segmented button, .scope .segmented a, .scope .segmented span.current { font-size: 12.5px; padding: 6px 7px; }
+  .scope .segmented button[aria-expanded] { gap: 4px; }
+  .scope .segmented { flex: none; max-width: none; }
 }
 
 /* Geschäft über Räte und Sessionen (11.12.2026, Tafeln IAGeschaeft und IAGeschaeftMobil). Lila nur als
