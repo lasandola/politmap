@@ -2,7 +2,8 @@
 
 Ein Befund hat eine Stufe aus config/texts.yaml: fail (Text erscheint nicht ohne
 menschliche Prüfung) oder warn (Hinweis für das Review).
-Zitate und Personennamen brauchen die Rohdaten (SOURCE_CHECKS), alles andere prüft
+Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
+(SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
 """
 
@@ -482,7 +483,13 @@ def german_word_findings(
             + list((source.fields.get(lang) or {}).values())
             + [gloss.show(e[lang]) for e in entries if e.get(lang)]
         )
-        known_words = {w.casefold() for w in _WORD.findall(normalize(known))}
+        # Auch die Teile von «l'Ukraine» oder «COVID-19» gelten als bekannt
+        known_words = {
+            part.casefold()
+            for w in _WORD.findall(normalize(known))
+            for part in [w, *re.split(r"['’-]", w)]
+            if part
+        }
         known_words |= {str(w).casefold() for w in ignore.get(lang) or []}
         for kind in TEXT_KINDS:
             german, other = _sentences(record, base, kind), _sentences(record, lang, kind)
@@ -588,7 +595,7 @@ def apply_rule_checks(
     found = rule_findings(record, settings, source, names)
     kept = []
     if source is None:
-        kept += [x for x in previous if x["check"] == "quote_not_found"]
+        kept += [x for x in previous if x["check"] in ("quote_not_found", "german_word")]
     if names is None:
         kept += [x for x in previous if x["check"] == "person_name"]
     checks["rules"] = kept + found

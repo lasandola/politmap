@@ -378,6 +378,17 @@ def test_translation_findings_block_only_factual_kinds(source):
     assert [(x["check"], x["kind"]) for x in ai["notes"]] == [("ai_contradiction", "wording")]
     assert record["checks"]["status"] == "warn"  # Hinweis, sperrt nicht
 
+    # Immer sperren: neue Tatsache, Zitat nicht im Satz, Deutsch
+    for blocked in (
+        wording | {"issue": "new_fact"},
+        wording | {"words": "steht nicht im Satz"},
+        wording | {"lang": "de", "words": "sollen"},
+    ):
+        client = ChatClient(checker.endpoint, transport=fake_server([], findings=[blocked]))
+        record = ai_check(src, record, SETTINGS, checker, client)
+        assert len(record["checks"]["ai"]["findings"]) == 1, blocked
+        assert "notes" not in record["checks"]["ai"]
+
     actor = wording | {"kind": "actor", "explanation": "Ständerat statt Bundesrat."}
     client = ChatClient(checker.endpoint, transport=fake_server([], findings=[actor]))
     record = ai_check(src, record, SETTINGS, checker, client)

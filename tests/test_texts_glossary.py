@@ -7,7 +7,12 @@ import pytest
 
 from pipeline.texts import glossary as gloss
 from pipeline.texts import run as runner
-from pipeline.texts.checks import german_word_findings, glossary_findings, rule_findings
+from pipeline.texts.checks import (
+    apply_rule_checks,
+    german_word_findings,
+    glossary_findings,
+    rule_findings,
+)
 from pipeline.texts.generate import (
     _translation_validator,
     check_messages,
@@ -296,6 +301,19 @@ def test_german_word_finding(tmp_path):
     src.fields["fr"]["initialSituation"] = src.fields["fr"].get("initialSituation", "") + " Bund"
     found = german_word_findings(record, SETTINGS, src)
     assert [x["detail"] for x in found] == ["Deutsches Wort in der Übersetzung: prüfen"]
+    # Ohne Rohdaten bleibt der Befund aus dem letzten Lauf stehen (wie quote_not_found)
+    apply_rule_checks(record, SETTINGS, src)
+    assert record["checks"]["status"] == "fail"
+    apply_rule_checks(record, SETTINGS, None)
+    assert [x["check"] for x in record["checks"]["rules"] if x["level"] == "fail"] == [
+        "german_word"
+    ]
+    # Teile von Wörtern mit Apostroph oder Bindestrich in den Rohdaten sind bekannt
+    texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, la Ukraine reçoit du Covid."
+    texts["de"]["summary"][0]["text"] = "Laut Bundesrat erhält die Ukraine Covid."
+    src, record = _record(tmp_path / "a", texts)
+    src.fields["fr"]["initialSituation"] = "Aide à l'Ukraine pendant la COVID-19."
+    assert german_word_findings(record, SETTINGS, src) == []
     # Klein geschrieben mitten im Satz und ohne Umlaut: gewöhnliches Wort, kein Befund
     texts["de"]["summary"][0]["text"] = "Laut Bundesrat soll das Budget sinken."
     texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, le budget doit baisser."

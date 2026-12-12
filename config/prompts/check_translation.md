@@ -17,7 +17,7 @@ Bei einem Befund nennt kind die Art, genau eine:
 - "direction": die Gegenrichtung (erhöhen statt senken, fördern statt einschränken)
 - "addition": eine Tatsache, die im deutschen Satz nicht steht
 - "subject": ein anderer Gegenstand oder Bezug: Die Übersetzung sagt, es gehe um etwas anderes
-- "omission": eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird
+- "omission": eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird. Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art "actor"; fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject".
 - "wording": nur Wortwahl oder Nuance
 Bei "ok" ist kind "none".
 

@@ -1508,11 +1508,19 @@ def ai_check(
                 item["unconfirmable"] = x["unconfirmable"]
             findings.append(item)
     # fr und it: Nur Sachfehler sperren (ai_check.blocking_kinds), Wortwahl und Auslassungen
-    # sind Hinweise. Ein Befund mit Zitat, das nicht im Satz steht, sperrt immer (P8).
+    # sind Hinweise. Immer sperren: Deutsch, ein Befund new_fact (neue Tatsache, P8) und ein
+    # Befund mit Zitat, das nicht im Satz steht.
     blocking = settings.check_blocking_kinds
+    base = settings.base_language
 
     def is_note(x: dict) -> bool:
-        return bool(x.get("kind")) and x["kind"] not in blocking and not x.get("unconfirmable")
+        return (
+            x["lang"] != base
+            and x["check"] == "ai_contradiction"
+            and bool(x.get("kind"))
+            and x["kind"] not in blocking
+            and not x.get("unconfirmable")
+        )
 
     notes = [x for x in findings if is_note(x)]
     findings = [x for x in findings if not is_note(x)]

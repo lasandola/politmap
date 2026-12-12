@@ -180,7 +180,7 @@ def _check(args, settings) -> None:
         store.write(record)
         counts[record["checks"]["status"]] += 1
         if src is None:
-            counts["ohne Rohdaten (Zitate und Namen aus dem letzten Lauf)"] += 1
+            counts["ohne Rohdaten (Zitate, Namen und deutsche Wörter aus dem letzten Lauf)"] += 1
     print(dict(counts) or "Keine Dateien in content/businesses/")
 
 
