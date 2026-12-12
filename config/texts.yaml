@@ -30,7 +30,10 @@
 # 0.11.0 KI-Prüfung pro Sprache (fr und it gegen den deutschen Satz), zweite Meinung verwirft
 #        nur mit wörtlicher Stelle aus der Grundlage, Korrektur mit Auftrag pro Regel und
 #        Pflicht zur Änderung, alle Leerzeichenarten als Tausendertrenner. Prompts 7.
-version: "0.11.0"
+# 0.12.0 Zurück zur KI-Prüfung aller Sprachen in einem Auftrag und zur zweiten Meinung ohne
+#        Belegstelle wie 0.10.0 (Messlauf 2 am Prüfsatz: 0 von 30). Tausendertrenner und
+#        Korrektur aus 0.11.0 bleiben. Prompts 8.
+version: "0.12.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -41,7 +44,8 @@ version: "0.11.0"
 #    für Befunde der KI-Prüfung (correct).
 # 7: Prüfung pro Sprache (check, neu check_translation), evidence in der zweiten Meinung
 #    (confirm), Auftrag pro Regel und keine unveränderten Sätze (correct).
-prompt_version: "7"
+# 8: check und confirm wieder wie Prompts 6, correct wie Prompts 7.
+prompt_version: "8"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -191,8 +195,6 @@ ai_check:
   follow_up_rounds: 1
   confirm: true
   max_confirm: 6
-  # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
-  min_evidence_words: 3
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
