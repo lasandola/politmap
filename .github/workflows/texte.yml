@@ -310,7 +310,9 @@ jobs:
             if [ "$session" = set ]; then
               summary="$RUNNER_TEMP/zusammenfassung-set.md"
               list="$RUNNER_TEMP/direkt-set.json"
-              args=(run --set "$SET" --no-lms --summary "$summary" --publishable "$list")
+              # --force: Ein Messlauf schreibt jedes Mal neu, auch bei gleicher Prompt-Version
+              # (geprüfte Texte bleiben unberührt, decide in pipeline/texts/generate.py).
+              args=(run --set "$SET" --force --no-lms --summary "$summary" --publishable "$list")
               [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
               check=(check --set "$SET")
               what="Prüfsatz $SET"

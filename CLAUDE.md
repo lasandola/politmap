@@ -32,7 +32,7 @@ und werden nach Zeitplan neu gerechnet und nur mit grünem Prüfbericht veröffe
   auch nicht in Code, Kommentaren oder Doku.
 - Schwellen und Gewichte nur in `config/rules.yaml`, nie im Code; bei Änderung die Version erhöhen.
   Eigene Versionen, nicht nach `rules.yaml` verschieben: `topics.yaml` (Version gehört in den Export),
-  `texts.yaml` mit `prompts/`, `checks.yaml`, `schedule.yaml` (alle drei ändern keine Kennzahl).
+  `texts.yaml` mit `prompts/` und `glossary.yaml`, `checks.yaml`, `schedule.yaml` (ändern keine Kennzahl).
 - Rohdaten nie verändern. Quelle und Downloaddatum bis in die Website durchreichen. Amtliche Titel
   unverändert, keine redaktionellen Schlagzeilen: Sätze entstehen aus den Daten.
 - `checks/` importiert und liest nichts aus `pipeline/`. Eine Regeländerung betrifft immer
