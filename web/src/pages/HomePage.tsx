@@ -164,20 +164,26 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
             {state ? (
               <p className="state">{state}</p>
             ) : heroNow ? (
-              <p className="home-lead">
-                {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
-                <span className="home-lead-value num">{heroNow.hero.share != null ? pct(heroNow.hero.share) : m.bilanz.of(heroNow.hero.count, heroNow.hero.counted)}</span>{' '}
-                <span className="home-lead-text">
-                  {m.home.heroLead(
-                    heroNow.hero.share != null,
-                    m.council[heroNow.council],
-                    sessionTitle(heroNow.report, lang, m),
-                    isProvisional(heroNow.report),
-                    listJoin(abbrs(orderedGroups(heroNow.report), heroNow.hero.item.majority, lang), m),
-                    heroNow.hero.tied > 0 ? m.sessionPage.majTied(heroNow.hero.tied) : null,
-                  )}
-                </span>
-              </p>
+              // Die Sätze aller Räte im selben Feld übereinander, nur der des Rats im Halbrund sichtbar: der
+              // Hero ist so hoch wie der längste Satz und behält beim Ratswechsel seine Höhe
+              <div className="home-lead-stack">
+                {heroes.map((h) => (
+                  <p key={h.council} className={`home-lead${h === heroNow ? '' : ' home-lead-ghost'}`} aria-hidden={h === heroNow ? undefined : true}>
+                    {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
+                    <span className="home-lead-value num">{h.hero.share != null ? pct(h.hero.share) : m.bilanz.of(h.hero.count, h.hero.counted)}</span>{' '}
+                    <span className="home-lead-text">
+                      {m.home.heroLead(
+                        h.hero.share != null,
+                        m.council[h.council],
+                        sessionTitle(h.report, lang, m),
+                        isProvisional(h.report),
+                        listJoin(abbrs(orderedGroups(h.report), h.hero.item.majority, lang), m),
+                        h.hero.tied > 0 ? m.sessionPage.majTied(h.hero.tied) : null,
+                      )}
+                    </span>
+                  </p>
+                ))}
+              </div>
             ) : nrReport ? (
               <LatestKpis report={nrReport} />
             ) : nr?.state === 'error' ? (
