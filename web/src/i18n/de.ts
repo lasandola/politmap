@@ -1119,7 +1119,7 @@ const de = {
     statsTitle: 'Die Legislatur in drei Aussagen',
     colsNote: 'Eine Zeile pro Session.',
     colsNone: 'Strich: keine Schlussabstimmung.',
-    colsRunning: 'Gestrichelt: Die Session läuft noch.',
+    colsRunning: 'Strich mit Lücken: Die Session läuft noch.',
     colsAria: (n: number, opposed: number, sessions: number) =>
       `${n} Erlasse in der Schlussabstimmung, ${sessions} ${sessions === 1 ? 'Zeile' : 'Zeilen'} für die Sessionen; bei ${opposed} stimmte mindestens eine Fraktion dagegen`,
     finalsNone: 'Bisher keine Schlussabstimmung in dieser Legislatur.',

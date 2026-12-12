@@ -1049,7 +1049,7 @@ const fr: Messages = {
     statsTitle: 'La législature en trois constats',
     colsNote: 'Une ligne par session.',
     colsNone: 'Trait\u202f: pas de vote final.',
-    colsRunning: 'Trait en pointillé\u202f: la session est encore en cours.',
+    colsRunning: 'Trait interrompu\u202f: la session est encore en cours.',
     colsAria: (n, opposed, sessions) =>
       `${n} actes au vote final, ${sessions} ${sessions === 1 ? 'ligne' : 'lignes'} pour les sessions\u202f; au moins un groupe s’est opposé à ${opposed} d’entre eux`,
     finalsNone: 'Pas encore de vote final durant cette législature.',

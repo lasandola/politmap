@@ -1048,7 +1048,7 @@ const it: Messages = {
     statsTitle: 'La legislatura in tre constatazioni',
     colsNote: 'Una riga per sessione.',
     colsNone: 'Trattino: nessuna votazione finale.',
-    colsRunning: 'Tratteggio: la sessione è ancora in corso.',
+    colsRunning: 'Trattino interrotto: la sessione è ancora in corso.',
     colsAria: (n, opposed, sessions) =>
       `${n} atti in votazione finale, ${sessions} ${sessions === 1 ? 'riga' : 'righe'} per le sessioni; in ${opposed} casi almeno un gruppo ha votato contro`,
     finalsNone: 'Finora nessuna votazione finale in questa legislatura.',
