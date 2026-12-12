@@ -14,7 +14,7 @@
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.2.0",
+  "version": "1.3.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -98,7 +98,8 @@
         "patterns": "#Patterns",
         "crossCampScale": "#Scale|null",
         "headline": "#Headline|null",
-        "topBusiness": "#TopBusiness|null"
+        "topBusiness": "#TopBusiness|null",
+        "majoritySide": "#MajoritySide|null"
       }
     },
     "SessionReport": {
@@ -346,6 +347,17 @@
     "HeadlineCoverage": {
       "required": {"count": "number", "share": "number|null"}
     },
+    "MajoritySide": {
+      "required": {
+        "counted": "number",
+        "left": "#MajoritySideGroup",
+        "right": "#MajoritySideGroup",
+        "even": "#CountShare"
+      }
+    },
+    "MajoritySideGroup": {
+      "required": {"groups": "[]string", "count": "number", "share": "number|null"}
+    },
     "TopBusiness": {
       "required": {"businessId": "number", "counted": "number", "tiedWith": "[]number"}
     },
@@ -539,7 +551,8 @@
         "patterns": "#IndexPatterns",
         "headline": "#Headline|null",
         "topBusiness": "#TopBusiness|null",
-        "perSession": "[]#PatternSessionPoint"
+        "perSession": "[]#PatternSessionPoint",
+        "majoritySide": "#MajoritySide|null"
       }
     },
     "IndexPatterns": {
