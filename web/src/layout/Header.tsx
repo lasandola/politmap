@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
+import { BrandMark } from './BrandMark'
 import { Link } from './Link'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -39,7 +40,8 @@ export function Header({ path, homeHref, reportHref, votesHref, active }: Props)
       <div className="wrap">
         <div className="brand-group">
           <Link className="brand" href={homeHref}>
-            <span className="brand-name">{m.brand}</span>
+            <BrandMark className="brand-mark" />
+            <BrandName name={m.brand} />
           </Link>
           {/* Pilotbetrieb kennzeichnen (7.12.2026); führt zur Erklärung auf «Über uns» */}
           <Link className="pilot-badge" href={`${sectionPath(lang, 'about')}#pilot`} title={m.pilot.title}>
@@ -72,5 +74,19 @@ export function Header({ path, homeHref, reportHref, votesHref, active }: Props)
         </div>
       </div>
     </header>
+  )
+}
+
+// Wortmarke (N9): der i-Punkt ist derselbe kippende Sitz in Akzentfarbe. Der Punkt liegt per CSS
+// über dem Punkt des i, der Name bleibt im Text unverändert (Screenreader, Lesemodus, Suche).
+function BrandName({ name }: { name: string }) {
+  const i = name.indexOf('i')
+  if (i < 0) return <span className="brand-name">{name}</span>
+  return (
+    <span className="brand-name">
+      {name.slice(0, i)}
+      <span className="brand-i">i</span>
+      {name.slice(i + 1)}
+    </span>
   )
 }

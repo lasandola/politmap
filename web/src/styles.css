@@ -106,8 +106,12 @@ button { font: inherit; color: inherit; }
 /* Kopf */
 .site-header { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20; }
 .site-header .wrap { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; padding-block: 10px; }
-.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
-.brand-name { font: 600 21px var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.brand { display: flex; align-items: baseline; gap: 0.28em; text-decoration: none; color: var(--ink); font-size: 21px; }
+.brand-name { font: 600 1em var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+/* Logo N9: Marke so hoch wie die Versalien, auf der Grundlinie der Wortmarke */
+.brand-mark { flex: none; height: 0.86em; width: auto; aspect-ratio: 112 / 72; align-self: baseline; }
+.brand-i { position: relative; }
+.brand-i::after { content: ''; position: absolute; left: 50%; width: 0.156em; height: 0.156em; margin-left: -0.095em; border-radius: 50%; background: var(--accent); top: 0.325em; }
 .brand-group { display: flex; align-items: center; gap: 10px; }
 /* Pilotbetrieb: eigene, ruhige Plakette (Umriss gestrichelt), nicht wie ein Datenstatus */
 .pilot-badge { font: 500 11px var(--sans); letter-spacing: 0.02em; color: var(--sec); text-decoration: none; border: 1px dashed var(--muted-line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
@@ -692,7 +696,7 @@ button.mrow:hover { background: var(--surface); }
   .scope-meta { margin-left: 0; flex-wrap: nowrap; white-space: nowrap; }
   .site-header .wrap { gap: 4px 16px; }
   .brand-group { gap: 6px; }
-  .brand-name { font-size: 19px; }
+  .brand { font-size: 19px; }
   .pilot-badge { font-size: 10.5px; padding: 1px 6px; }
   .header-tools { gap: 4px; }
   .lang-switch a { padding: 6px 4px; }
