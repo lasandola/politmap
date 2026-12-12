@@ -993,6 +993,22 @@ const de = {
       // Laufende Session: bis zum letzten Sitzungstag mit Daten
       until: (council: string, session: string, day: string) => `${council} · ${session}, bis ${day}`,
     },
+    // Hinweis «Session läuft» unter dem Hero (Freigabe 12.12.2026), nur solange die neuste Session
+    // vorläufig ist (lib/live.ts). Woche wie sessionPage.stateWeek, Tage aus dem Export.
+    live: {
+      aria: 'Laufende Session',
+      running: (session: string) => `Die ${session} läuft.`,
+      runningIn: {
+        NR: (session: string) => `Im Nationalrat läuft die ${session}.`,
+        SR: (session: string) => `Im Ständerat läuft die ${session}.`,
+      },
+      weekUntil: (week: string, end: string) => `${week}, bis ${end}.`,
+      until: (day: string, n: number | null) => `Ausgewertet bis ${n == null ? day : `Sitzungstag ${n} (${day})`}, die Zahlen ändern sich noch.`,
+      // Je Rat ein anderer letzter Sitzungstag: beide Tage, ohne Nummer
+      untilEach: (days: { council: 'NR' | 'SR'; day: string }[]) =>
+        `Ausgewertet bis ${days.map((d) => `${d.day} im ${d.council === 'NR' ? 'Nationalrat' : 'Ständerat'}`).join(' und ')}, die Zahlen ändern sich noch.`,
+      cta: 'Zur Session-Übersicht',
+    },
     // Rat am Schalter darunter (A54, 11.12.2026), darum ohne Rat im Titel
     patternsTitle: (k: number, since: string) => `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} häufigsten Mehrheiten seit ${since}`,
     // Kam eine übrige Zusammensetzung gleich oft vor wie das letzte Muster (other.maxCount), nicht «häufigsten»

@@ -86,6 +86,21 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   in der Mehrheit», bei Gleichstand auf Platz 1 mit «…, gleichauf mit einem weiteren Muster» wie im Kopf
   der Session. Knopf `a.home-cta` «Zur Bilanz der ‹Session› →» und der Einstieg ins Intro. Am Handy
   und Tablet Titel, Satz, Knöpfe, dann das Halbrund (Tafel StandStartWegweiserMobil). Kein Häppchen im Hero. Ohne Muster im Kopf (ältere Daten) die Kernzahl der neusten Session.
+- Hinweis «Session läuft» (Freigabe 12.12.2026, Tafeln StandStartLaufend und StandStartLaufendMobil):
+  Band `aside.live-band` direkt unter dem Hero, nur solange der Kopf der neusten Session eines Rats
+  `status: provisional` hat (keine Uhrzeit-Logik), erscheint zusammen mit dem Inhalt darunter (kein
+  Springen). Wortlaut: fett «Die ‹Session› läuft.», dann «Woche n von w, bis ‹Ende›.» (Woche aus dem
+  Abruftag wie «Stand der Session») und «Ausgewertet bis Sitzungstag n (‹Tag›), die Zahlen ändern sich
+  noch.» (n = Stelle von `lastSittingDay` in `sittingDays`; ohne `lastSittingDay` entfällt der Satz).
+  Laufen beide Räte in derselben Session, ein Satz ohne Rat; ist der letzte Sitzungstag je Rat
+  verschieden, nennt der Satz beide Tage ohne Nummer («bis 8. Dezember im Nationalrat und 10. Dezember
+  im Ständerat»), keiner wird bevorzugt. Läuft nur in einem Rat eine Session (oder je Rat eine andere),
+  «Im Nationalrat läuft die …» mit dem Stand dieses Rats. Link «Zur Session-Übersicht →» zur Session
+  beider Räte (nicht `a.home-cta`), am Handy unter dem Text, mindestens 44 px hoch. Fläche `--surface`
+  mit Linie unten; der Punkt in `--accent` ist das einzige Lila (Grafikelement, nie Fläche). Sein Ring
+  pulsiert sanft genau zwei Durchläufe à 2.4 s (unter 5 s, WCAG 2.2.2) und steht dann still, bei
+  `prefers-reduced-motion: reduce` gar nicht. Kein Häppchen im Band und keines direkt davor oder danach.
+  Logik in `lib/live.ts`, Probe `scripts/live.test.mjs`.
 - «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur; der Titel ist per Karte
   entschieden, 12.12.2026, bewusste Ausnahme zu «Keine Siegersprache»): je Rat eine weisse Karte,
   beide gleich gross (am Handy untereinander), aus `majoritySide` im Rats-Index. Balken links,
