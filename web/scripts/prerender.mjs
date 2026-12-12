@@ -1,5 +1,6 @@
-// Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot sowie die Bilanz der
-// neusten Legislatur und der neusten Session pro Rat, je de/fr/it (27 Dateien). Ergebnis:
+// Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, die Session beider Räte
+// der neusten Session (Ziel von «Bilanz», 11.12.2026) sowie die Bilanz der neusten Legislatur und der
+// neusten Session pro Rat, je de/fr/it (30 Dateien). Ergebnis:
 // dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
 // JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
 //
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { createServer } from 'node:http'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
-import { LANGS, bilanzDescription, clip, pageHtml } from './prerender-head.mjs'
+import { LANGS, bilanzDescription, clip, newestSession, pageHtml } from './prerender-head.mjs'
 
 const args = process.argv.slice(2)
 const opt = (name) => {
@@ -76,6 +77,13 @@ for (const council of ['nr', 'sr']) {
   const session = leg.sessions?.at(-1)
   if (session) pages.push({ path: `${council}/${String(session.id).split('-')[1]}/`, kind: 'session', provisional: session.status !== 'final' })
 }
+// Session beider Räte der neusten Session (monitor combine); fehlt ihre Datei, gilt das wie eine fehlende Seite
+const newest = newestSession(Object.values(indexes))
+if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}.json`))) {
+  pages.push({ path: `${newest.scope}/`, kind: 'sessionBoth', provisional: newest.provisional })
+} else if (newest) {
+  report(`session-${newest.scope}.json`, 'fehlt (monitor combine)')
+}
 // Für das Dataset der Daten-Seite: Zeitraum und Downloads
 const legs = Object.values(indexes).flatMap((i) => i.legislatures ?? [])
 const from = legs.map((l) => l.from).filter(Boolean).sort()[0]
@@ -124,8 +132,8 @@ for (const lang of LANGS) {
         kpis: text('.kpis'),
         busy: !!root?.querySelector('[aria-busy="true"], .state'),
         stateText: text('.state'),
-        // Satz für die Beschreibung: Startseite, Sessionsbilanz (erste Folie, PLAN M3.10), Legislatur
-        lead: text('.home-lead') || text('.bk-lead') || text('.b-headline h1'),
+        // Satz für die Beschreibung: Startseite, Session beider Räte, Sessionsbilanz (erste Folie, PLAN M3.10), Legislatur
+        lead: text('.home-lead') || text('.sx-lead') || text('.bk-lead') || text('.b-headline h1'),
         firstP,
         badge: text('.data-status .badge'),
         asOf,
@@ -133,7 +141,7 @@ for (const lang of LANGS) {
       }
     })
     await page.close()
-    if ((p.kind === 'home' || p.kind === 'session') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
+    if ((p.kind === 'home' || p.kind === 'session' || p.kind === 'sessionBoth') && !/\d/.test(r.kpis)) errors.push('Kennzahlen ohne Ziffer')
     if (!r.inner || r.busy) errors.push(`kein fertiger Inhalt${r.stateText ? ` («${r.stateText}»)` : ''}`)
     if (p.provisional && !(r.badge && r.asOf)) errors.push('Datenstand (vorläufig, Abrufzeit) nicht gefunden')
     if (errors.length) {

@@ -18,7 +18,7 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Schriften: Inter (`--sans`) für Text und Bedienung; Source Serif 4 (`--serif`, 500) nur für Seiten-
   und Abschnittstitel, Kennzahlen, Ergebnisse und die Wortmarke (A13). Nur lokale Schriften, nur Latein.
 - Farbrichtung «Sandstein»: warme Töne, der Hero hebt sich über eine eigene Fläche (`--hero-bg`) und
-  grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`).
+  grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`). Lila als Fläche nur für Häppchen (und den bestehenden Einstieg «Wie eine Mehrheit entsteht»), sonst nur als Linie oder Grafikelement, etwa die Route der Reise (A56).
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
 - Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband sticky
   darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
@@ -29,7 +29,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Feste Folge in allen Grafiken, Legenden und Sätzen, beide Räte: Grüne, SP, GLP, Mitte, FDP, SVP (A17).
   Die Folge kommt aus dem Export (`displayOrder`); die Achsengrafik «Für Fachleute» bleibt positionsgetreu.
 - Farben angelehnt an die Parteifarben (`--g-<Code>`, A2, A23). Nur als Fläche, nie als Text, und an
-  jeder Fraktionsmarke das Kürzel (Farbsehschwäche).
+  jeder Fraktionsmarke das Kürzel (Farbsehschwäche). Grüne, GLP und SVP unterscheiden sich in
+  Helligkeit und Farbton; neue Farben gegen alle sieben Flächen prüfen, normal und mit
+  Farbsehschwäche, ≥ 3:1 zu `--hero-bg` und `--bg`.
 - Muster heissen nur nach den Fraktionen, mit Zeichen (Mehrheit oben, übrige unten); keine Etiketten
   wie «bürgerlich» (A34). Lagerübergreifend gefüllt, ein Lager umrandet, gleich stark (A35).
 - Geschlossenheit und Zugehörigkeit zu Mustern nur als Anzahl, nie als Erfolgsquote; keine Ranglisten
@@ -64,18 +66,29 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Hero der Startseite: Unter dem Halbrund «Sitze im Nationalrat, Wintersession …», der Rat kommt aus
   dem gezeigten Export (10.12.2026).
 - KI-Texte in eigener heller Karte, klar getrennt von amtlichen Daten und als ungeprüft gekennzeichnet (K12).
+  Zusammenfassung und Einfache Sprache als Segment-Auswahl (beides sind Zusammenfassungen), kein Umschalter.
+  Die Karte mit Departement, Kommission und Links heisst «Angaben zum Geschäft» (A57).
 
 ## Navigation
 
+- Seitenstruktur (A52): Startseite `/{lang}/` mit langfristigen Aussagen beider Räte; Session-Seite
+  beider Räte `/{lang}/{session}/`; darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
+  Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
+  der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
+- Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
+- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
+  und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).
 - Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
   `tools/qa/nav-check.cjs`.
 - Hero der Startseite: Anhalten/Abspielen als Symbol (zwei Balken, Dreieck, Name und Tooltip
   wechseln mit dem Zustand, `viz/PlayPauseButton.tsx`), sichtbar ein Kreis von 36 px, Trefferfläche
-  44 × 44 px. Das Intro blättert nie von selbst und hat keinen Abspielknopf (A46); die Segmente zeigen
+  44 × 44 px. Das Intro (sieben Tafeln, A61) blättert nie von selbst und hat keinen Abspielknopf (A46); Wechsel über
+  Weiter, Zurück, Segmente, Pfeiltasten und Wischen (wie der Bilanz-Kopf, `lib/useSwipe.ts`). Die Segmente zeigen
   erledigte Schritte gefüllt. Die Fortschrittssegmente des Intros sind Knöpfe («Schritt 2
-  von 4: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
+  von 7: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
 
@@ -99,6 +112,12 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Bild links, Text rechts, sobald die Karte selbst mindestens 680 px breit ist (Container Query auf
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
+- Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
+  untereinander (A55). Orte: «Fraktion» auf der Startseite, «Session» unter den drei Aussagen und
+  «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
+  Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
+  gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
+  der Fraktionsseite.
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,
   Schemata neutral und als Schema beschriftet. Bewegung einmal beim Öffnen, unter 3 s, bei
   reduzierter Bewegung sofort das Endbild.
@@ -106,13 +125,13 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   gleich starke graue Spuren für die Räte, Lila nur für die gefahrene Route, Haken und «Gesetz»;
   Kästchen = Abstimmung, gestrichelt = nicht in den Abstimmungsdaten. Bühne ohne viewBox, damit die
   Beschriftungen bei jeder Breite 12 bis 13 px bleiben.
-- Kommissionen (Häppchen «Kommission», Abstimmung bei «Worum es geht»): zwei getrennte, gleich starke
+- Kommissionen (Häppchen «Kommission», Abstimmung im Abschnitt «Das Geschäft»): zwei getrennte, gleich starke
   Spalten, aus jedem Halbrund setzen sich neutrale Punkte an einen eigenen Tisch mit Schloss, die
   kleinere Gruppe wird hohl, zwei Antrags-Pillen (● Mehrheit, ○ Minderheit) führen lila nur in den
   eigenen Rat zurück; Ratsgrössen aus den Daten, Kommissionsgrössen als Schema-Konstanten.
-- Zeit als Streifen (Welle 3): «Session» am Ende des Bilanz-Kopfs (unter der Kennzahlenzeile, nie in
+- Zeit als Streifen (Welle 3): «Session» auf der Session-Seite unter den drei Aussagen (nie in
   `.kpis`), zwölf Monate bis zum Monat, in dem die gezeigte Session endet (bei wenig Daten ab der
-  frühesten, nie über die jüngste hinaus); «Legislatur» am Ende des Kopfs der Legislaturseite, Achse
+  frühesten, nie über die jüngste hinaus); «Legislatur» im Musterabschnitt der Legislaturseite, Achse
   vom Beginn der Legislatur bis zur nächsten Wahl (`TERM_YEARS`, BV Art. 145). Beide nur aus dem
   Rats-Index, ohne Index kein Häppchen. Balken und Kästchen in echter Dauer (mindestens 5 px; auf der
   Legislaturachse bleiben bis zum nächsten Kästchen immer 3 px frei, das geht vor, `LEG_BOX`),

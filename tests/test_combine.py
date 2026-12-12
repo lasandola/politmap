@@ -105,7 +105,14 @@ def _report(council, sid, votes, businesses, *, downloaded="2026-10-05T08:00:00+
             "other": {"count": 0, "combinations": 0, "maxCount": 0},
             "coverage": {"count": 1, "share": None, "scale": None},
         },  # fmt: skip
-        "headline": {"first": 0, "second": None, "close": False, "tie": False, "tiedWith": []},
+        "headline": {
+            "first": 0,
+            "second": None,
+            "close": False,
+            "tie": False,
+            "tiedWith": [],
+            "coverage": None,
+        },
         "topBusiness": {"businessId": businesses[0]["id"], "counted": 1, "tiedWith": []}
         if businesses
         else None,

@@ -30,6 +30,7 @@ from .invariants import check_report, check_scopes, min_businesses
 from .patterns import (
     PatternBasis,
     PatternChecker,
+    check_headline_coverage,
     facts_from_votes,
     pattern_basis,
     pattern_rules,
@@ -197,6 +198,9 @@ class Verifier:
             if self.raw_root is not None:
                 names = self._recompute(rep, reports, rules, topics_current)
             check_report(rep, rules, self.tol, seats, self.f, self.allow_old_rules, names or None)
+            if pattern_rules(rules) is not None:  # Muster ab Regeln 0.11.0
+                strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
+                check_headline_coverage(rep, strict, self.f, self.tol.share)
             check_texts(rep, self.f)
         check_scopes(reports, self.f)
         for job in self.pattern_jobs:

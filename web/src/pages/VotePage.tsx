@@ -4,20 +4,23 @@ import { dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '
 import { DataStatus } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
-import { type CouncilSlug, reportPath, sectionPath, votePath } from '../lib/route'
+import { type CouncilSlug, businessPath, sectionPath, votePath } from '../lib/route'
 import { coalitionSentence } from '../lib/sentences'
 import { sessionTitle } from '../lib/sessions'
 import { chronological, committeeNames, localizedUrl, sidesOf, subjectText, voteKind } from '../lib/votes'
 import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
+import { aiSentences, aiTextsOf } from '../lib/aiTexts'
+import { businessTopics } from '../lib/topics'
 import { useReportHead } from '../lib/useReport'
 import { Hemicycle } from '../viz/Hemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SameBusiness } from '../viz/SameBusiness'
 import { VoteUsual } from '../viz/VoteUsual'
-import { AiSummary, AiTeaser } from '../viz/AiText'
-import { KommissionFigure, Nugget } from '../viz/Nugget'
+import { AiSummary } from '../viz/AiText'
+import { KommissionFigure, MajorityFigure, Nugget } from '../viz/Nugget'
 import { TopicPills } from '../viz/Topics'
 
 // Schwelle aus den mitgelieferten Regeln lesen, nie fest im Code
@@ -52,9 +55,11 @@ function singleLanguage(t: LocalizedText | null | undefined): boolean {
   return !!t && !!t.de && t.de === t.fr && t.fr === t.it
 }
 
-// Abstimmung im Detail nach der neuen Vision (PR 4): Ergebnissatz mit Musterzeichen, Kasten
-// «Ist das gewöhnlich?», Halbrund daneben, Tabelle eingeklappt, Abstimmungen zum selben
-// Geschäft als Strang und amtlicher Kontext mit KI-Text
+// Abstimmung im Detail (A57, Tafeln StandAbstimmung und StandAbstimmungMobil): schlanker Kopf mit
+// Ergebnissatz und Sitzbild, darunter «Das Geschäft» (Themen, KI-Karte, Häppchen «Kommission») und
+// «Wer mit wem, und ist das gewöhnlich?» (Begründung, Vergleich mit den Mustern, Häppchen
+// «Mehrheit»), dann die Tabelle mit dem Datenstand, Abstimmungen zum selben Geschäft und die
+// amtlichen Angaben mit dem Link zur Geschäftsseite. Nie zwei Häppchen direkt untereinander.
 export function VotePage({ report, council, scope, voteId }: Props) {
   const { lang, m } = useI18n()
   const index = useCouncilIndex(council)
@@ -122,6 +127,12 @@ export function VotePage({ report, council, scope, voteId }: Props) {
   const meaningNo = pick(vote.meaningNo, lang)
   const meaningOriginal = (!meaningYes || singleLanguage(vote.meaningYes)) && (!meaningNo || singleLanguage(vote.meaningNo))
   const leg = index?.legislatures.find((l) => l.sessions.some((x) => x.id === report.id))
+  const hasTopics = businessTopics(report, vote.businessId).length > 0
+  const aiTexts = aiTextsOf(business)
+  const hasAi = !!aiTexts && (['teaser', 'summary', 'summaryEasy'] as const).some((f) => aiSentences(aiTexts, f, lang))
+  const hasFacts = topicNames.length > 0 || !!responsible || committees.length > 0 || !!url || vote.businessId != null
+  // Häppchen «Mehrheit»: Sitze des Rats aus dem Bericht; ältere Exporte ohne Sitze zeigen es nicht
+  const seatsTotal = (report as Partial<SessionReport>).councilSeats?.total ?? null
 
   const otherReport = otherHead?.state === 'ready' ? otherHead.data : null
   const kom = otherReport
@@ -143,12 +154,14 @@ export function VotePage({ report, council, scope, voteId }: Props) {
     <main className="page wrap vote-page" id="main">
       <Breadcrumbs
         items={[
-          { label: m.crumbs.report(m.council[report.council], sessionTitle(report, lang, m)), href: reportPath(lang, council, scope) },
+          ...councilCrumbs(lang, m, report, council, scope),
           { label: m.nav.votes, href: listHref },
           { label: `${vote.business.number} ${m.voteType[vote.voteType]}` },
         ]}
       />
 
+      {/* Kopf entschlackt (A57, Tafeln StandAbstimmung): Datum, Ergebnis, Geschäft, Bedeutung von Ja
+          und Nein, daneben das Sitzbild. Kein Häppchen im Kopf. */}
       <section className="vote-top">
         <div className="vote-lead-text">
           <p className="kicker">
@@ -160,18 +173,14 @@ export function VotePage({ report, council, scope, voteId }: Props) {
               .filter(Boolean)
               .join(' · ')}
           </p>
-          <p className="vote-business">
-            <strong>{pick(vote.business.title, lang)}</strong>
-            {(subject || m.voteType[vote.voteType]) && <span>{[subject, m.voteType[vote.voteType]].filter(Boolean).join(' · ')}</span>}
-          </p>
-          {/* KI-Kurzfassung direkt beim amtlichen Titel (7.12.2026): erst Titel und Geschäft verstehen,
-              dann das Ergebnis. Eigene Karte mit Kennzeichnung, getrennt von den amtlichen Angaben. */}
-          <AiTeaser business={business} more="#context" />
-          <TopicPills report={report} businessId={vote.businessId} max={12} />
           <div className="vote-headline">
             {o !== 'undetermined' && sides.majority.length > 0 && <PatternGlyph groups={groups} majority={sides.majority} labels />}
             <h1>{headline}</h1>
           </div>
+          <p className="vote-business">
+            <strong>{pick(vote.business.title, lang)}</strong>
+            {(subject || m.voteType[vote.voteType]) && <span>{[subject, m.voteType[vote.voteType]].filter(Boolean).join(' · ')}</span>}
+          </p>
           {(meaningYes || meaningNo) && (
             <div className="vote-meaning-box">
               <dl className="vote-meaning">
@@ -192,20 +201,35 @@ export function VotePage({ report, council, scope, voteId }: Props) {
             </div>
           )}
           {vote.result.qualifiedMajority && vote.result.required != null && <p className="note">{m.detail.qualified(vote.result.required)}</p>}
-          <VoteUsual report={report} vote={vote} leg={leg} />
-          <div className="why">
-            <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
-            <p>
-              {why} {narrowText && `${narrowText} `}
-              <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
-            </p>
-          </div>
-          <DataStatus report={report} compact />
         </div>
         <section className="vote-seats" aria-labelledby="seats-h">
           <h2 id="seats-h">{m.detail.seatsTitle}</h2>
           <Hemicycle key={vote.id} vote={vote} groups={report.groups} />
         </section>
+      </section>
+
+      {/* Das Geschäft: Themen, KI-Karte zum Aufklappen, Häppchen «Kommission». Fehlt alles, entfällt der Abschnitt. */}
+      {(hasTopics || hasAi || committees.length > 0) && (
+        <section className="vote-sec" aria-labelledby="biz-h">
+          <h2 id="biz-h">{m.detail.businessTitle}</h2>
+          {hasTopics && <TopicPills report={report} businessId={vote.businessId} max={12} />}
+          <AiSummary key={vote.businessId ?? vote.id} business={business} collapsible />
+          {committees.length > 0 && <Nugget id="kommission" figure={() => (kom ? <KommissionFigure nr={kom.nr} sr={kom.sr} seatsNote={kom.seatsNote} /> : null)} />}
+        </section>
+      )}
+
+      {/* Wer mit wem: Begründung der Einordnung, Gewöhnlichkeit, Häppchen «Mehrheit» (von der Startseite, A57) */}
+      <section className="vote-sec" aria-labelledby="usual-h">
+        <h2 id="usual-h">{m.detail.usualSection}</h2>
+        <div className="why">
+          <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
+          <p>
+            {why} {narrowText && `${narrowText} `}
+            <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
+          </p>
+        </div>
+        <VoteUsual report={report} vote={vote} leg={leg} />
+        {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
       </section>
 
       <details className="vote-table-box">
@@ -299,59 +323,68 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           {vote.result.president > 0 && ` ${m.detail.presidentNote(vote.result.president)}`}
         </p>
       </details>
+      <DataStatus report={report} compact />
 
-      <div className="vote-context-grid">
-        <SameBusiness report={report} vote={vote} council={council} scope={scope} />
-      <section className="vote-context" id="context" aria-labelledby="context-h">
-        <div className="module-head">
-          <h2 id="context-h">{m.detail.context}</h2>
+      {hasFacts && (
+        <div className="vote-context-grid">
+          <SameBusiness report={report} vote={vote} council={council} scope={scope} />
+          <section className="vote-context" id="context" aria-labelledby="context-h">
+            <div className="module-head">
+              <h2 id="context-h">{m.detail.context}</h2>
+            </div>
+            {(topicNames.length > 0 || responsible || committees.length > 0) && (
+              <dl className="facts">
+                {topicNames.length > 0 && (
+                  <>
+                    <dt>{m.topics.official}</dt>
+                    <dd>
+                      {topicNames.join(', ')}
+                      {(business?.topicFields?.length ?? 0) > 0 && <span className="facts-hint">{m.topics.officialHint}</span>}
+                    </dd>
+                  </>
+                )}
+                {responsible && (
+                  <>
+                    <dt>{m.vote.responsible}</dt>
+                    <dd>{responsible}</dd>
+                  </>
+                )}
+                {committees.length > 0 && (
+                  <>
+                    <dt>{m.vote.committees(committees.length)}</dt>
+                    <dd>
+                      {committees.length === 1 ? (
+                        committees[0]
+                      ) : (
+                        <ul className="facts-list">
+                          {committees.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            )}
+            <div className="vote-context-links">
+              {/* Geschäftsseite beider Räte (/{lang}/business/{id}/), Wortlaut wie auf der Session-Seite */}
+              {vote.businessId != null && (
+                <p className="same-all">
+                  <Link href={businessPath(lang, vote.businessId)}>{m.sessionPage.toBusiness} →</Link>
+                </p>
+              )}
+              {url && (
+                <p>
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {m.vote.businessLink}
+                  </a>
+                </p>
+              )}
+            </div>
+          </section>
         </div>
-        <AiSummary business={business} />
-        {(topicNames.length > 0 || responsible || committees.length > 0) && (
-          <dl className="facts">
-            {topicNames.length > 0 && (
-              <>
-                <dt>{m.topics.official}</dt>
-                <dd>
-                  {topicNames.join(', ')}
-                  {(business?.topicFields?.length ?? 0) > 0 && <span className="facts-hint">{m.topics.officialHint}</span>}
-                </dd>
-              </>
-            )}
-            {responsible && (
-              <>
-                <dt>{m.vote.responsible}</dt>
-                <dd>{responsible}</dd>
-              </>
-            )}
-            {committees.length > 0 && (
-              <>
-                <dt>{m.vote.committees(committees.length)}</dt>
-                <dd>
-                  {committees.length === 1 ? (
-                    committees[0]
-                  ) : (
-                    <ul className="facts-list">
-                      {committees.map((c) => (
-                        <li key={c}>{c}</li>
-                      ))}
-                    </ul>
-                  )}
-                </dd>
-              </>
-            )}
-          </dl>
-        )}
-        {committees.length > 0 && <Nugget id="kommission" figure={() => (kom ? <KommissionFigure nr={kom.nr} sr={kom.sr} seatsNote={kom.seatsNote} /> : null)} />}
-        {url && (
-          <p>
-            <a href={url} target="_blank" rel="noreferrer">
-              {m.vote.businessLink}
-            </a>
-          </p>
-        )}
-      </section>
-      </div>
+      )}
 
       <nav className="pager" aria-label={m.votes.open}>
         {prev ? (

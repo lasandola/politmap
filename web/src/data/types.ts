@@ -264,6 +264,9 @@ export interface Headline {
   close: boolean | null // zweites «knapp dahinter»; null unter minVotes oder ohne zweites
   tie: boolean // erstes und zweites gleich viele Abstimmungen (auch unter minVotes)
   tiedWith?: number[] // alle weiteren Muster (index) gleichauf mit dem ersten, nach Rang
+  // Anteil von first und second zusammen (Regeln 0.12.0): count = Summe ihrer Anzahlen, share
+  // null unter minVotes; null ohne second. Fehlt in älteren Exporten (lib/compat.ts).
+  coverage?: { count: number; share: number | null } | null
 }
 
 export interface PatternSessionPoint {
@@ -473,4 +476,130 @@ export interface VoteSummary {
   filtered: boolean
   filterReason?: 'near_unanimous' | 'tie'
   pattern?: number | null // index in patterns.items; null: nicht gezählt oder übrige
+}
+
+// Beide Räte zusammen (docs/methode.md, Abschnitt «Beide Räte zusammen»; monitor combine).
+// Die Dateien zählen, paaren und übernehmen nur, was in den geprüften Berichten steht. Ein Rat
+// ohne Bericht fehlt in den Objekten pro Rat (er zählt nicht als null). Rat klein, NR vor SR.
+export type CouncilKey = 'nr' | 'sr'
+
+// Ergebnis einer Abstimmung in den Dateien beider Räte (ohne Abwesende und Präsidium)
+export interface BothVoteResult {
+  yes: number
+  no: number
+  abstain: number
+  outcome: 'accepted' | 'rejected' | 'undetermined'
+}
+
+export interface BothVoteGroup {
+  group: GroupCode
+  position: Position
+}
+
+// Session beider Räte: public/data/sessions/session-<sessionId>.json
+export interface SessionBoth {
+  id: string // 'session-5216'
+  kind: 'sessionBoth'
+  sessionId: number
+  title: LocalizedText
+  legislature: number
+  sessionType: string | null
+  start: string // frühester Beginn der Berichte
+  end: string // spätestes Ende
+  status: Status // final nur, wenn alle Berichte final sind
+  reports: Partial<Record<CouncilKey, string>> // Rat -> Bericht-ID, z. B. 'nr-5216'
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  topicFieldsVersion: string | null
+  councils: Partial<Record<CouncilKey, SessionBothCouncil>>
+  businesses: { total: number; both: number } // jedes Geschäft einmal; both: Abstimmungen in beiden Räten
+  // Reihenfolge wie in den Berichten (topics.yaml); nr/sr fehlen, wenn der Rat keinen Bericht hat.
+  // Ein Geschäft kann zu mehreren Feldern gehören: zusammen mehr als businesses.total.
+  topicFields: { id: string; label: LocalizedText; businesses: number; nr?: number; sr?: number; items: number[] }[]
+  withoutField: number
+  finals: SessionBothFinal[] // Schlussabstimmungen, über beide Räte gepaart
+  finalsSummary: { entries: number; opposed: number; nr?: number; sr?: number }
+}
+
+export interface SessionBothCouncil {
+  report: string
+  status: Status
+  start: string
+  end: string
+  totals: { votes: number; counted: number; filtered: number }
+  businesses: number // Geschäfte mit Abstimmung im Bericht
+  // Beim Laden in die Darstellungsfolge gebracht (lib/compat.ts), im Export wie im Bericht
+  groups: { code: GroupCode; abbr: LocalizedText; name: LocalizedText; seats: number }[]
+  displayOrder: GroupCode[]
+  minVotes: number
+  belowMinimum: boolean
+  headline: Headline | null
+  // Muster des Berichts ohne Band (Massstab)
+  patterns: {
+    items: Omit<PatternItem, 'scale'>[]
+    coverage: { count: number; share: number | null }
+    other: { count: number; combinations: number; maxCount: number }
+  } | null
+  topBusiness: { businessId: number; counted: number; tiedWith: number[]; number: string | null; title: LocalizedText | null } | null
+}
+
+export interface SessionBothFinal {
+  businessId: number
+  number: string | null
+  title: LocalizedText
+  type: { code: string | null; label: LocalizedText | null } | null
+  draft: { number: string | null; title: LocalizedText | null } | null
+  topicFields: string[]
+  // Rat ohne Schlussabstimmung im Paar fehlt
+  votes: Partial<Record<CouncilKey, { id: string; start: string; result: BothVoteResult; groups: BothVoteGroup[]; opposed: boolean }[]>>
+  opposed: boolean // massgebliche (letzte) Schlussabstimmung mindestens eines Rats mit Gegenstimmen
+}
+
+// Schale mit Geschäften über Räte und Sessionen: public/data/sessions/businesses/<k>.json,
+// k = businessId mod shards
+export interface BusinessShard {
+  id: string // 'businesses-<k>'
+  kind: 'businessShard'
+  shard: number
+  shards: number
+  businesses: Record<string, BusinessAcross> // Schlüssel = businessId als Zeichenkette
+}
+
+// Ein Geschäft über Räte und Sessionen
+export interface BusinessAcross {
+  businessId: number
+  source: { name: string; report: string } // jüngster Bericht mit Abstimmungen zum Geschäft
+  // Eintrag aus diesem Bericht, unverändert; number und type können fehlen (null)
+  business: Omit<Business, 'number' | 'type' | 'officialTopics' | 'urls'> & {
+    number: string | null
+    type: Business['type'] | null
+    officialTopics?: string[]
+    urls?: Business['urls']
+  }
+  topicFields: { id: string; label: LocalizedText }[]
+  groups: Partial<Record<CouncilKey, { code: GroupCode; abbr: LocalizedText }[]>> // Folge nach displayOrder
+  totals: Partial<Record<CouncilKey, { votes: number; counted: number }>>
+  stations: BusinessStation[] // nach Beginn, NR vor SR
+}
+
+export interface BusinessStation {
+  report: string
+  council: CouncilKey
+  sessionId: number
+  title: LocalizedText
+  start: string
+  end: string
+  status: Status
+  downloadedAt: string
+  votes: {
+    id: string
+    start: string
+    voteType: VoteType
+    subject: LocalizedText | null
+    draft: { number: string | null; title: LocalizedText | null } | null
+    result: BothVoteResult
+    filtered: boolean
+    coalitionType: CoalitionType
+    pattern: number | null
+    groups?: BothVoteGroup[] // nur bei Schluss- und Gesamtabstimmungen
+  }[]
 }

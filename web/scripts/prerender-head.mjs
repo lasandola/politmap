@@ -139,3 +139,16 @@ export function bilanzDescription(lead, status, { headline = true } = {}) {
   const part = fit(short)
   return `${part.endsWith('…') ? text : part}${short}`
 }
+
+// Neuste Session über beide Räte aus den Indexdateien (grösster Beginn, bei Gleichstand höhere
+// Session-ID), für die vorgerenderte Session-Seite (/de/5216/). Vorläufig, solange ein Rat sie nicht
+// abgeschlossen hat. Gleiche Regel wie newestSession in web/seo.ts und «Bilanz» in der App.
+export function newestSession(indexes) {
+  const all = indexes.flatMap((i) => (i?.legislatures ?? []).flatMap((l) => l.sessions ?? []))
+  const withScope = all.map((s) => ({ s, scope: String(s.id).split('-')[1] ?? '' })).filter((x) => /^\d{4}$/.test(x.scope))
+  withScope.sort((a, b) => String(a.s.start ?? '').localeCompare(String(b.s.start ?? '')) || a.scope.localeCompare(b.scope))
+  const last = withScope.at(-1)
+  if (!last) return null
+  const same = withScope.filter((x) => x.scope === last.scope)
+  return { scope: last.scope, provisional: !same.every((x) => x.s.status === 'final') }
+}

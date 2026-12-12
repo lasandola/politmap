@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { loadAggregate, loadSession, loadSessionHead } from '../data/load'
-import type { AggregateHead, SessionHead, SessionReport } from '../data/types'
+import { loadAggregate, loadBusiness, loadSession, loadSessionBoth, loadSessionHead } from '../data/load'
+import type { AggregateHead, BusinessAcross, SessionBoth, SessionHead, SessionReport } from '../data/types'
 
 export type Load<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
 
@@ -53,4 +53,33 @@ export function useAggregate(id: string | null): Load<AggregateHead> | null {
   }, [id])
   if (!id) return null
   return res?.id === id ? res.load : { state: 'loading' }
+}
+
+// Datei laden; ohne Schlüssel nichts. Wechselt der Schlüssel, gilt bis zum Laden wieder «loading».
+function useLoad<T>(key: string | null, load: (key: string) => Promise<T>): Load<T> | null {
+  const [res, setRes] = useState<{ key: string; load: Load<T> } | null>(null)
+  useEffect(() => {
+    if (!key) return
+    let alive = true
+    load(key)
+      .then((data) => alive && setRes({ key, load: { state: 'ready', data } }))
+      .catch(() => alive && setRes({ key, load: { state: 'error' } }))
+    return () => {
+      alive = false
+    }
+  }, [key, load])
+  if (!key) return null
+  return res?.key === key ? res.load : { state: 'loading' }
+}
+
+// Session beider Räte (Session-Seite); data = null, wenn die Datei fehlt (älterer Datenstand)
+export function useSessionBoth(sessionId: string | null): Load<SessionBoth | null> | null {
+  return useLoad(sessionId, loadSessionBoth)
+}
+
+const loadBusinessById = (id: string) => loadBusiness(Number(id))
+
+// Geschäft über Räte und Sessionen (Geschäftsseite); data = null, wenn es nicht enthalten ist
+export function useBusiness(businessId: string | null): Load<BusinessAcross | null> | null {
+  return useLoad(businessId, loadBusinessById)
 }

@@ -4,14 +4,15 @@ import { formatDayLong, pick, useI18n, voteSubline } from '../i18n'
 import { DataStatus } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { councilCrumbs } from '../lib/crumbs'
 import { orderedGroups } from '../lib/groups'
-import { type CouncilSlug, reportPath, votePath } from '../lib/route'
-import { sessionTitle } from '../lib/sessions'
+import { type CouncilSlug, votePath } from '../lib/route'
 import { VOTE_TYPES, businessPositions, businessRuns, chronological, patternOfVote, subjectText, voteKind } from '../lib/votes'
 import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
 import { MajorityPattern, PatternLegend } from '../viz/MajorityPattern'
 import { TopicPills } from '../viz/Topics'
+import { VoteCell } from '../viz/VoteCell'
 import { ScopePanel } from '../layout/ScopePanel'
 import type { IndexedSession } from '../viz/Timeline'
 
@@ -20,8 +21,9 @@ type Kind = 'cross' | 'one' | 'undetermined' | 'filtered'
 const KINDS: Kind[] = ['cross', 'one', 'undetermined', 'filtered']
 const kindOf = (v: VoteSummary): Kind => (v.filtered ? 'filtered' : voteKind(v))
 
-// Liste aller Abstimmungen einer Session, nach Sitzungstag gruppiert. Jede Zeile führt
-// zum Abstimmungsdetail und trägt das Mehrheitsmuster (V1).
+// Liste aller Abstimmungen einer Session, nach Sitzungstag gruppiert, darin aufeinanderfolgende
+// Abstimmungen zum selben Geschäft zugeklappt (A58). Jede Zeile führt zum Abstimmungsdetail und
+// trägt das Mehrheitsmuster (V1). Rat bleibt im Auswahlband, wie die Tafel ListeGruppiert zeigt.
 export function VotesPage({
   report,
   council,
@@ -38,6 +40,8 @@ export function VotesPage({
   const [kind, setKind] = useState<Kind | null>(null)
   // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert
   const [query, setQuery] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
+  // Gruppen nach Geschäft: offen oder zu, Schlüssel = erste Abstimmung der Gruppe
+  const [openRuns, setOpenRuns] = useState<Record<string, boolean>>({})
   const [topicParam, setTopic] = useTopicParam()
   const topic = activeTopic(report, topicParam)
   const groups = useMemo(() => orderedGroups(report), [report])
@@ -111,9 +115,9 @@ export function VotesPage({
 
   return (
     <>
-      <ScopePanel sessions={sessions} council={council} scope={scope} report={report} page="votes" filters={filters} filterText={filterText} />
+      <ScopePanel sessions={sessions} council={council} scope={scope} report={report} page="votes" withCouncil filters={filters} filterText={filterText} />
     <main className="page wrap" id="main">
-      <Breadcrumbs items={[{ label: m.crumbs.report(m.council[report.council], sessionTitle(report, lang, m)), href: reportPath(lang, council, scope) }, { label: m.nav.votes }]} />
+      <Breadcrumbs items={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]} />
       {/* Kopf schlank (7.12.2026): Titel, Datenstand, eine Zeile mit Anzahl und «So lesen»;
           Erklärungen nur im Aufklapper, damit die Liste auch mobil gleich sichtbar ist */}
       <section className="lead list-lead">
@@ -168,6 +172,7 @@ export function VotesPage({
               const n = run.items.length
               const rows = run.items.map((v, j) => {
                 const k = voteKind(v)
+                // In einer Gruppe steht oben die Zusammenfassung; die Linie läuft von ihr bis zur letzten Zeile
                 const pos = n > 1 ? j + 1 : 0
                 const at = positions.get(v.id)
                 // Themenfelder einmal pro Geschäft und Tag, nicht an jeder Abstimmung
@@ -177,7 +182,7 @@ export function VotesPage({
                   <li key={v.id}>
                     <Link
                       className={`vote-row${pos ? ' linked' : ''}`}
-                      data-pos={pos ? (pos === 1 ? 'first' : pos === n ? 'last' : 'mid') : undefined}
+                      data-pos={pos ? (pos === n ? 'last' : 'mid') : undefined}
                       href={votePath(lang, council, scope, v.id)}
                     >
                       {pos > 0 && <span className="thread" aria-hidden="true" />}
@@ -204,15 +209,55 @@ export function VotesPage({
                   </li>
                 )
               })
-              // Ein Strang bleibt eine Folge einzelner Karten; die Liste darum hält ihn nur für die Linie zusammen
-              return n > 1 ? (
-                <li key={`run-${run.items[0].id}`} className="run">
-                  <ol className="run-list" aria-label={m.thread.run(n, run.businessNumber)}>
+              if (n < 2) return rows
+              // Gruppe nach Geschäft (A58, Tafeln ListeGruppiert): zugeklappt eine Zusammenfassung mit
+              // Zeitraum, Anzahl je Art (nur die Zeilen darunter, keine neue Kennzahl) und den Kästchen in
+              // der Folge der Abstimmungen. Bei einer Suche offen, damit die Treffer sichtbar sind.
+              const key = run.items[0].id
+              const open = openRuns[key] ?? q !== ''
+              const listId = `run-${key}`
+              const byKind = KINDS.map((kd) => ({ kd, n: run.items.filter((v) => kindOf(v) === kd).length })).filter((x) => x.n > 0)
+              const first = run.items[0]
+              return (
+                <li key={`run-${key}`} className="run">
+                  <div className="run-sum" data-open={open}>
+                    <span className="thread" aria-hidden="true" />
+                    <span className="vr-time">
+                      {first.start.slice(11, 16)}
+                      <span className="run-pos">{m.votes.runUntil(run.items[n - 1].start.slice(11, 16))}</span>
+                    </span>
+                    <span className="vr-main">
+                      <span className="vr-title">
+                        <span className="vr-num">{first.business.number}</span> <strong>{pick(first.business.title, lang)}</strong>
+                      </span>
+                      <span className="vr-sub">
+                        <strong>{m.votes.runCount(n)}</strong>
+                        {m.votes.runRest(byKind.map((x) => m.votes.runKind[x.kd](x.n)).join(', '))}
+                      </span>
+                      <span className="run-strand" aria-hidden="true">
+                        {run.items.map((v) => (
+                          <VoteCell key={v.id} vote={v} size="small" />
+                        ))}
+                      </span>
+                      <TopicPills report={report} businessId={first.businessId} />
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-outline run-toggle"
+                      aria-expanded={open}
+                      aria-controls={listId}
+                      onClick={() => setOpenRuns((o) => ({ ...o, [key]: !open }))}
+                    >
+                      {open ? m.votes.runHide : m.votes.runShow(n)}
+                      <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 4l4 4 4-4" fill="none" strokeWidth="1.6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <ol className="run-list" id={listId} aria-label={m.thread.run(n, run.businessNumber)} hidden={!open}>
                     {rows}
                   </ol>
                 </li>
-              ) : (
-                rows
               )
             })}
           </ol>

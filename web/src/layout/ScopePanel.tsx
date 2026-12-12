@@ -1,16 +1,13 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { SessionReport } from '../data/types'
-import { listJoin, useI18n } from '../i18n'
-import { abbrs, orderedGroups } from '../lib/groups'
-import { patternsOf, usePatternParam } from '../lib/patterns'
+import { useI18n } from '../i18n'
 import { type CouncilSlug, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { activeTopic, topicFieldsOf, topicLabel, useTopicParam } from '../lib/topics'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useWidth } from '../lib/useWidth'
 import { type IndexedSession, Timeline } from '../viz/Timeline'
-import { PatternGlyph } from '../viz/PatternGlyph'
 import { TopicFilter } from '../viz/Topics'
 import { Link } from './Link'
 
@@ -22,6 +19,8 @@ interface Props {
   // Bilanz (Standard), Werkstatt oder Abstimmungsliste: gleiche Auswahl an allen Orten (7.12.2026).
   // Auf der Liste filtert das Thema die Zeilen, auf der Bilanz hebt es nur hervor.
   page?: 'report' | 'workshop' | 'votes'
+  // Rat im Band nur auf der Liste (Tafel ListeGruppiert); sonst steht er am Seitentitel (11.12.2026)
+  withCouncil?: boolean
   // Zusätzliche Filter der Seite (Liste: Typ, Mehrheit, Suche) und ihr Text für die Zeile
   filters?: ReactNode
   filterText?: string[]
@@ -35,24 +34,20 @@ const Chevron = () => (
   </svg>
 )
 
-// Auswahl als schmales Band (neue Vision): Rat | Zeitraum (Session ▾ | Legislatur) | Thema ▾,
-// fixiert unter dem Kopf, weil sie alle Grafiken darunter bestimmt. Session, Thema und Filter
-// öffnen ein Feld darunter, das beim Scrollen von selbst schliesst (7.12.2026).
-export function ScopePanel({ sessions, council, scope, report, page = 'report', filters, filterText = [] }: Props) {
+// Auswahl als schmales Band (neue Vision): Zeitraum (Session ▾ | Legislatur) | Thema ▾, auf der
+// Liste davor der Rat, fixiert unter dem Kopf, weil sie alle Grafiken darunter bestimmt. Session,
+// Thema und Filter öffnen ein Feld darunter, das beim Scrollen von selbst schliesst (7.12.2026).
+// Seit 11.12.2026 ohne Rat am Seitentitel (CouncilSwitch) und ohne gewähltes Muster.
+export function ScopePanel({ sessions, council, scope, report, page = 'report', withCouncil = false, filters, filterText = [] }: Props) {
   const { lang, m } = useI18n()
   const [pop, setPop] = useState<Pop | null>(null)
   const [copied, setCopied] = useState(false)
   const [topicParam, setTopic] = useTopicParam()
-  const [patternParam, setPattern] = usePatternParam()
   const hasTopics = !!report && topicFieldsOf(report).length > 0
   const topic = report ? activeTopic(report, topicParam) : null
   const topicName = report && topic ? topicLabel(report, topic, lang) : null
   const ref = useRef<HTMLElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
-
-  // Hervorgehobenes Muster der Bilanz: steht im Band, damit es auch beim Scrollen sichtbar bleibt
-  const patterns = report && page === 'report' ? patternsOf(report) : null
-  const picked = patterns && patternParam != null ? patterns.items.find((it) => it.index === patternParam) : undefined
 
   // Offen schliesst das Feld, sobald man die Seite scrollt. Was die Auswahl selbst auslöst (Filter
   // wählen, tippen), verschiebt die Seite auch: das zählt nicht. Mit der Tastatur im Feld bleibt es
@@ -154,8 +149,9 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
   const topicButton = topicName ? (page === 'votes' ? topicName : m.scope.topicHighlighted(topicName)) : m.scope.allTopicsPill
 
   return (
-    <section className={`scope${stuck ? ' stuck' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={m.scope.label} onPointerDown={touch} onKeyDown={touch}>
+    <section className={`scope${stuck ? ' stuck' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={withCouncil ? m.scope.labelWithCouncil : m.scope.label} onPointerDown={touch} onKeyDown={touch}>
       <div className="wrap scope-row" ref={barRef}>
+        {withCouncil && (
         <div className="segmented" role="group" aria-label={m.scope.council}>
           {(['nr', 'sr'] as CouncilSlug[]).map((c) => {
             const href = councilHref(c)
@@ -171,6 +167,7 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
             )
           })}
         </div>
+        )}
         <div className="segmented" role="group" aria-label={m.scope.period}>
           <button type="button" className={isLeg ? undefined : 'current'} aria-expanded={pop === 'session'} onClick={() => toggle('session')}>
             <span className="visually-hidden">{`${m.scope.session}${m.punct.colon}`}</span>
@@ -217,18 +214,6 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
         </div>
       </div>
 
-        {/* Angetipptes Muster der Bilanz (7.12.2026): bleibt im mitlaufenden Band sichtbar, mit Knopf zum Aufheben */}
-        {picked && report && (
-          <div className="wrap scope-sel">
-          <span className="scope-chip" aria-live="polite">
-            <PatternGlyph groups={orderedGroups(report)} majority={picked.majority} size="mini" />
-            <span>{m.patterns.selected(listJoin(abbrs(report.groups, picked.majority, lang), m))}</span>
-            <button type="button" className="scope-x" aria-label={m.patterns.clearLabel} title={m.patterns.clearLabel} onClick={() => setPattern(null)}>
-              <CloseIcon />
-            </button>
-          </span>
-          </div>
-        )}
 
       {/* Offenes Feld: Seite leicht abgedunkelt, damit der Blick beim Filter bleibt (7.12.2026).
           Kopf und Band bleiben hell; ein Klick daneben schliesst das Feld (pointerdown oben). */}

@@ -1,5 +1,7 @@
 // Dateien für Suchmaschinen und KI-Dienste, beim Bau aus den Indexdateien erzeugt: robots.txt, sitemap.xml,
-// sitemap-abstimmungen.xml und llms.txt (Vorlage seo/llms.md). Rechnet keine Kennzahl; nennt nur Adressen und Titel.
+// sitemap-abstimmungen.xml, sitemap-geschaefte.xml und llms.txt (Vorlage seo/llms.md). Rechnet keine Kennzahl;
+// nennt nur Adressen und Titel. Seiten der Sessionen beider Räte (/de/5216/) aus den Indexdateien, Geschäfte
+// (/de/business/<id>/) aus den Schalen businesses/<k>.json (monitor combine, docs/methode.md).
 // Dazu die Liste aller bekannten Adressen, die auch route-shells in vite.config.ts braucht.
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -14,6 +16,7 @@ const DOC_PAGES = ['method', 'data', 'about', 'strategy']
 interface IndexSession {
   id: string
   title?: Record<string, string>
+  start?: string
   status?: string
 }
 interface IndexLegislature {
@@ -23,15 +26,30 @@ interface IndexLegislature {
   status?: string
   sessions?: IndexSession[]
 }
-interface CouncilIndex {
+export interface CouncilIndex {
   council?: string
   legislatures?: IndexLegislature[]
 }
 
-/** Adressen ohne Sprachpräfix: pages = Seiten mit eigenem Inhalt, votes = je eine Abstimmung. */
+/** Adressen ohne Sprachpräfix: pages = Seiten mit eigenem Inhalt, votes = je eine Abstimmung, businesses = je ein
+ * Geschäft. Für Geschäfte entstehen keine Hüllen (Dateizahl beim Upload), .htaccess liefert index.html aus. */
 export interface SiteRoutes {
   pages: string[]
   votes: string[]
+  businesses: string[]
+}
+
+/** IDs aller Geschäfte aus den Schalen (businesses/<k>.json), aufsteigend; ohne Schalen leer. */
+export function businessIds(dataDir: string): number[] {
+  const dir = join(dataDir, 'businesses')
+  if (!existsSync(dir)) return []
+  const ids = new Set<number>()
+  for (const f of readdirSync(dir).filter((x) => /^\d+\.json$/.test(x))) {
+    const shard = JSON.parse(readFileSync(join(dir, f), 'utf-8')) as { kind?: string; businesses?: Record<string, unknown> }
+    if (shard.kind !== 'businessShard') continue
+    for (const id of Object.keys(shard.businesses ?? {})) if (/^[1-9]\d*$/.test(id)) ids.add(Number(id))
+  }
+  return [...ids].sort((a, b) => a - b)
 }
 
 function readIndexes(dataDir: string): CouncilIndex[] {
@@ -47,12 +65,15 @@ export function collectRoutes(dist: string): SiteRoutes {
   const dataDir = join(dist, 'data', 'sessions')
   const pages = ['', ...DOC_PAGES.map((p) => `${p}/`)]
   const votes: string[] = []
+  const sessions = new Set<string>()
   for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {
       const council = String(leg.id ?? '').split('-')[0] || String(index.council ?? '').toLowerCase()
       if (council) pages.push(`${council}/leg${leg.number}/`)
       for (const s of leg.sessions ?? []) {
         const [c, scope] = String(s.id).split('-')
+        // Session beider Räte, sobald monitor combine ihre Datei geschrieben hat
+        if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`)
         pages.push(`${c}/${scope}/`, `${c}/${scope}/votes/`, `${c}/${scope}/workshop/`)
         // Abstimmungs-IDs aus der Session-Datei, falls sie im Build liegt
         const file = join(dataDir, `${s.id}.json`)
@@ -61,7 +82,8 @@ export function collectRoutes(dist: string): SiteRoutes {
       }
     }
   }
-  return { pages: [...new Set(pages)], votes: [...new Set(votes)] }
+  const businesses = businessIds(dataDir).map((id) => `business/${id}/`)
+  return { pages: [...new Set([...pages, ...[...sessions].sort()])], votes: [...new Set(votes)], businesses }
 }
 
 const url = (lang: string, path: string) => `${SITE_URL}/${lang}/${path}`
@@ -90,14 +112,18 @@ export function pagesSitemap(routes: SiteRoutes): string {
   return sitemap(entries)
 }
 
-/** Abstimmungsseiten ohne Sprachverweise, sonst wird die Datei mehrere MB gross. */
-export function votesSitemap(routes: SiteRoutes): string {
+/** Abstimmungs- und Geschäftsseiten ohne Sprachverweise, sonst wird die Datei mehrere MB gross. */
+export function flatSitemap(paths: string[]): string {
   const entries: string[] = []
-  for (const path of routes.votes) for (const lang of LANGS) entries.push(`  <url><loc>${url(lang, path)}</loc></url>`)
+  for (const path of paths) for (const lang of LANGS) entries.push(`  <url><loc>${url(lang, path)}</loc></url>`)
   return sitemap(entries)
 }
 
-export function robots(withVotes: boolean): string {
+export function votesSitemap(routes: SiteRoutes): string {
+  return flatSitemap(routes.votes)
+}
+
+export function robots(withVotes: boolean, withBusinesses = false): string {
   return [
     '# Politmap: Regeln für Crawler. Entsteht beim Bau der Website (web/seo.ts).',
     '# Alle Seiten und Daten dürfen gelesen werden, auch von Suchmaschinen und KI-Diensten.',
@@ -107,15 +133,35 @@ export function robots(withVotes: boolean): string {
     '',
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     ...(withVotes ? [`Sitemap: ${SITE_URL}/sitemap-abstimmungen.xml`] : []),
+    ...(withBusinesses ? [`Sitemap: ${SITE_URL}/sitemap-geschaefte.xml`] : []),
     '',
   ].join('\n')
+}
+
+/** Neuste Session über beide Räte (grösster Beginn, bei Gleichstand höhere Session-ID); vorläufig, solange
+ * ein Rat sie nicht abgeschlossen hat. */
+export function newestSession(indexes: CouncilIndex[]): { scope: string; title?: Record<string, string>; status: string } | null {
+  const all = indexes.flatMap((i) => (i.legislatures ?? []).flatMap((l) => l.sessions ?? []))
+  const withScope = all.map((s) => ({ s, scope: String(s.id).split('-')[1] ?? '' })).filter((x) => /^\d{4}$/.test(x.scope))
+  withScope.sort((a, b) => (a.s.start ?? '').localeCompare(b.s.start ?? '') || a.scope.localeCompare(b.scope))
+  const last = withScope.at(-1)
+  if (!last) return null
+  const same = withScope.filter((x) => x.scope === last.scope)
+  return { scope: last.scope, title: last.s.title, status: same.every((x) => x.s.status === 'final') ? 'final' : 'provisional' }
 }
 
 /** Liste der Bilanzen für llms.txt: pro Rat die Legislaturen und die neuste Session, Titel auf Deutsch. */
 export function llmsBilanzen(dist: string): string {
   const lines: string[] = []
   const name: Record<string, string> = { nr: 'Nationalrat', sr: 'Ständerat' }
-  for (const index of readIndexes(join(dist, 'data', 'sessions'))) {
+  const dataDir = join(dist, 'data', 'sessions')
+  // Neuste Session beider Räte (Ziel von «Bilanz»), falls ihre Datei im Build liegt
+  const newest = newestSession(readIndexes(dataDir))
+  if (newest && existsSync(join(dataDir, `session-${newest.scope}.json`))) {
+    const st = newest.status === 'final' ? 'abgeschlossen' : 'vorläufig'
+    lines.push(`- [${newest.title?.de ?? newest.scope}, beide Räte](${url('de', `${newest.scope}/`)}): Session beider Räte, ${st}`)
+  }
+  for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {
       const council = String(leg.id ?? '').split('-')[0] || String(index.council ?? '').toLowerCase()
       if (!council) continue
@@ -133,12 +179,13 @@ export function llmsBilanzen(dist: string): string {
   return lines.join('\n')
 }
 
-/** Schreibt robots.txt, sitemap.xml, sitemap-abstimmungen.xml (falls Abstimmungen bekannt) und llms.txt nach dist/. */
+/** Schreibt robots.txt, sitemap.xml, sitemap-abstimmungen.xml und sitemap-geschaefte.xml (falls bekannt) und llms.txt nach dist/. */
 export function writeSeoFiles(dist: string, llmsTemplate: string): SiteRoutes {
   const routes = collectRoutes(dist)
   writeFileSync(join(dist, 'sitemap.xml'), pagesSitemap(routes))
   if (routes.votes.length) writeFileSync(join(dist, 'sitemap-abstimmungen.xml'), votesSitemap(routes))
-  writeFileSync(join(dist, 'robots.txt'), robots(routes.votes.length > 0))
+  if (routes.businesses.length) writeFileSync(join(dist, 'sitemap-geschaefte.xml'), flatSitemap(routes.businesses))
+  writeFileSync(join(dist, 'robots.txt'), robots(routes.votes.length > 0, routes.businesses.length > 0))
   const bilanzen = llmsBilanzen(dist) || '- Noch keine Bilanz im Build.'
   writeFileSync(join(dist, 'llms.txt'), llmsTemplate.replaceAll('{{SITE}}', SITE_URL).replace('{{BILANZEN}}', bilanzen))
   return routes

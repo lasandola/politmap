@@ -1,0 +1,41 @@
+// Probe für src/lib/route.ts: Adressen der Session beider Räte und der Geschäfte (11.12.2026)
+// neben den bisherigen Adressen. Aufruf: npm test.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { businessPath, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
+
+test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
+  assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
+  assert.deepEqual(parseRoute('/fr/5201'), { page: 'session', lang: 'fr', sessionId: '5201' })
+  assert.equal(parseRoute('/de/521/').page, 'notFound')
+  assert.equal(parseRoute('/de/52160/').page, 'notFound')
+  assert.equal(parseRoute('/de/5216/votes/').page, 'notFound')
+})
+
+test('Geschäft: /business/<id>/ nur mit Ziffern ohne führende Null', () => {
+  assert.deepEqual(parseRoute('/it/business/20260041/'), { page: 'business', lang: 'it', businessId: '20260041' })
+  assert.equal(parseRoute('/de/business/').page, 'notFound')
+  assert.equal(parseRoute('/de/business/0123/').page, 'notFound')
+  assert.equal(parseRoute('/de/business/26.041/').page, 'notFound')
+  assert.equal(parseRoute('/de/business/20260041/x/').page, 'notFound')
+})
+
+test('bisherige Adressen bleiben', () => {
+  assert.deepEqual(parseRoute('/de/nr/5216/'), { page: 'report', lang: 'de', council: 'nr', scope: '5216' })
+  assert.deepEqual(parseRoute('/de/sr/leg52/'), { page: 'report', lang: 'de', council: 'sr', scope: 'leg52' })
+  assert.deepEqual(parseRoute('/de/nr/5216/votes/39015/'), { page: 'vote', lang: 'de', council: 'nr', scope: '5216', voteId: '39015' })
+  assert.deepEqual(parseRoute('/de/'), { page: 'home', lang: 'de' })
+  assert.deepEqual(parseRoute('/'), { page: 'home', lang: null })
+  assert.equal(parseRoute('/rm/5216/').page, 'notFound')
+})
+
+test('Pfadfunktionen passen zu parseRoute', () => {
+  assert.equal(sessionPagePath('de', '5216'), '/de/5216/')
+  assert.equal(sessionPagePath('fr', 5216), '/fr/5216/')
+  assert.equal(businessPath('it', 20260041), '/it/business/20260041/')
+  assert.deepEqual(parseRoute(sessionPagePath('de', 5215)), { page: 'session', lang: 'de', sessionId: '5215' })
+  assert.deepEqual(parseRoute(businessPath('fr', '20190464')), { page: 'business', lang: 'fr', businessId: '20190464' })
+  assert.equal(reportPath('de', 'sr', '5216'), '/de/sr/5216/')
+  assert.equal(withLang('/de/business/20260041/', 'fr'), '/fr/business/20260041/')
+  assert.equal(withLang('/de/5216/', 'it'), '/it/5216/')
+})

@@ -7,10 +7,11 @@ import { groupColor } from '../lib/groups'
 // tragen nur einen feinen Rand. Die Farbe trägt nur die Fraktion, nie eine Wertung; ein Zentrum
 // ist nicht markiert. Der Text daneben nennt die Fraktionen, darum ist das Zeichen dekorativ.
 
-type Size = 'head' | 'row' | 'mini'
+// intro: Tafel 6 des Intros (Kürzel immer dabei, Grösse je Bildschirmform in styles.css)
+type Size = 'head' | 'row' | 'mini' | 'intro'
 
 interface Props {
-  groups: Group[] // in Darstellungsfolge
+  groups: readonly Pick<Group, 'code' | 'abbr'>[] // in Darstellungsfolge
   majority: GroupCode[]
   size?: Size
   // Kürzel unter den Spalten (Kopf der Bilanz), weil FDP und SVP nur über die Farbe kaum zu trennen sind

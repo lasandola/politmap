@@ -1,5 +1,6 @@
-import { inDisplayOrder } from '../lib/compat'
-import type { AggregateHead, ScopeIndex, SessionHead, SessionIndex, SessionReport } from './types'
+import { inDisplayOrder, sessionBothOf } from '../lib/compat'
+import { loadBusinessAcross } from '../lib/combined'
+import type { AggregateHead, BusinessAcross, ScopeIndex, SessionBoth, SessionHead, SessionIndex, SessionReport } from './types'
 
 const base = `${import.meta.env.BASE_URL}data/sessions`
 
@@ -92,4 +93,46 @@ async function fetchCouncilIndex(council: 'nr' | 'sr'): Promise<ScopeIndex | nul
   // Ohne Datei liefert der Entwicklungsserver index.html statt 404
   if (!res.headers.get('content-type')?.includes('json')) return null
   return res.json()
+}
+
+// JSON einer abgeleiteten Datei (monitor combine) oder null, wenn es sie nicht gibt: Der Server
+// antwortet mit 404, der Entwicklungsserver mit index.html. Andere Fehler werfen.
+async function optionalJson(url: string): Promise<unknown> {
+  const res = await request(url)
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`${url} nicht ladbar: ${res.status}`)
+  if (!res.headers.get('content-type')?.includes('json')) return null
+  return res.json()
+}
+
+// Session beider Räte (session-<sessionId>.json); null ohne Datei. Einmal pro Session.
+const bothSessions = new Map<string, Promise<SessionBoth | null>>()
+
+export function loadSessionBoth(sessionId: string): Promise<SessionBoth | null> {
+  let p = bothSessions.get(sessionId)
+  if (!p) {
+    p = optionalJson(`${base}/session-${sessionId}.json`).then(sessionBothOf)
+    p.catch(() => bothSessions.delete(sessionId))
+    bothSessions.set(sessionId, p)
+  }
+  return p
+}
+
+// Geschäft über Räte und Sessionen aus seiner Schale (businesses/<k>.json); null ohne Schalen oder
+// wenn das Geschäft fehlt. Jede Schale wird höchstens einmal geladen.
+const shards = new Map<number, Promise<unknown>>()
+const shardCount: { shards: number | null } = { shards: null }
+
+function fetchShard(k: number): Promise<unknown> {
+  let p = shards.get(k)
+  if (!p) {
+    p = optionalJson(`${base}/businesses/${k}.json`)
+    p.catch(() => shards.delete(k))
+    shards.set(k, p)
+  }
+  return p
+}
+
+export function loadBusiness(businessId: number): Promise<BusinessAcross | null> {
+  return loadBusinessAcross(businessId, fetchShard, shardCount)
 }

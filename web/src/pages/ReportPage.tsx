@@ -1,13 +1,16 @@
 import { type ReactNode, useEffect } from 'react'
 import type { SessionReport } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { DataStatus } from '../layout/DataStatus'
 import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
 import { available } from '../lib/compat'
-import { orderedGroups } from '../lib/groups'
+import { councilCrumbs } from '../lib/crumbs'
+import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf, usePatternParam } from '../lib/patterns'
-import { navigate, sectionPath, splitSessionId, workshopPath } from '../lib/route'
+import { groupPath, navigate, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { activeTopic, useTopicParam } from '../lib/topics'
 import { useReveal } from '../lib/useReveal'
@@ -17,7 +20,6 @@ import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { CompareBars } from '../viz/CompareBars'
 import { GuidedIntro } from '../viz/GuidedIntro'
-import { SessionNugget } from '../viz/NuggetPlaces'
 import { Nugget, ReiseFigure } from '../viz/Nugget'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
@@ -41,8 +43,9 @@ function Kpi({ value, label, children, note }: { value: string; label: string; c
 }
 
 // Bilanz einer Session nach der neuen Vision (7.12.2026): Kopf als Folienfolge mit fester
-// Faktenzeile (PLAN M3.10, 11.12.2026), die vier Muster, Entscheide nach Geschäft, Ablauf.
-// Alle Detailgrafiken stehen in der Werkstatt.
+// Faktenzeile (PLAN M3.10, 11.12.2026), die vier Muster, Entscheide nach Geschäft, Ablauf, die
+// Fraktionen (Tafel IARat, 11.12.2026). Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie
+// im Kopf: «Session» steht auf der Session-Seite, hier nur «Reise» bei den Geschäften.
 export function ReportPage({ report }: { report: SessionReport }) {
   const { lang, m } = useI18n()
   const patterns = patternsOf(report)
@@ -92,10 +95,15 @@ export function ReportPage({ report }: { report: SessionReport }) {
   return (
     <main className="page bilanz wrap" id="main">
       <section className="b-head bk-head" aria-labelledby="b-h">
+        <Breadcrumbs items={councilCrumbs(lang, m, report, councilSlug, scope)} />
         <DataStatus report={report} />
-        <h1 id="b-h" className="bk-h1">
-          {m.bilanz.kicker(council, title)}
-        </h1>
+        {/* Rat am Titel (11.12.2026, Tafel IARat), nicht mehr im Auswahlband */}
+        <div className="ia-title">
+          <h1 id="b-h" className="bk-h1">
+            {m.bilanz.kicker(council, title)}
+          </h1>
+          <CouncilSwitch council={councilSlug} scope={scope} />
+        </div>
         {counted > 0 && <p className="bk-core">{m.deck.core}</p>}
         {counted > 0 ? (
           <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={leg?.patterns?.items ?? null} />
@@ -149,7 +157,6 @@ export function ReportPage({ report }: { report: SessionReport }) {
             </Disclosure>
           </div>
         )}
-        <SessionNugget report={report} />
       </section>
 
       {patterns && (
@@ -204,6 +211,28 @@ export function ReportPage({ report }: { report: SessionReport }) {
         </div>
         <SessionFlow report={report} selected={selected} topic={topic} />
       </section>
+
+      {groups.length > 0 && (
+        <section id="groups" className="b-block" aria-labelledby="groups-h">
+          <div className="b-block-head">
+            <div>
+              <h2 id="groups-h">{m.bilanz.groupsTitle}</h2>
+              <p className="b-sub">{m.bilanz.groupsSub}</p>
+            </div>
+          </div>
+          <ul className="ia-groups">
+            {groups.map((g) => (
+              <li key={g.code}>
+                <Link href={groupPath(lang, councilSlug, scope, g.code)}>
+                  <span className="ia-sw" style={{ background: groupColor(g.code) }} aria-hidden="true" />
+                  {pick(g.abbr, lang)}
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="b-block b-more">
         <Link className="workshop-teaser" href={workshop}>

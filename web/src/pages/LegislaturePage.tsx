@@ -1,20 +1,19 @@
-import type { AggregateHead, ScopeIndex } from '../data/types'
-import { formatMonthYear, pct, useI18n } from '../i18n'
+import type { AggregateHead } from '../data/types'
+import { formatMonthYear, pct, pick, useI18n } from '../i18n'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { DataStatus } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
-import { orderedGroups } from '../lib/groups'
+import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
-import { type CouncilSlug, groupPath, reportPath } from '../lib/route'
+import { type CouncilSlug, groupPath, workshopPath } from '../lib/route'
 import { seasonOf, sessionTitle } from '../lib/sessions'
-import { useCouncilIndex } from '../lib/useCouncilIndex'
-import { useReportHead } from '../lib/useReport'
-import { headlineItems, headlineText, useHeadline } from '../lib/useHeadline'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { CrossTrend } from '../viz/CrossTrend'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
-import type { IndexedSession } from '../viz/Timeline'
-import { PatternGlyph } from '../viz/PatternGlyph'
 import { PatternSessions } from '../viz/PatternSessions'
+import { SessionDeck } from '../viz/SessionDeck'
+import type { IndexedSession } from '../viz/Timeline'
 import { TopicCounts } from '../viz/TopicCounts'
 import { UnityBars } from '../viz/UnityBars'
 
@@ -25,25 +24,25 @@ interface Props {
   sessions: IndexedSession[] // beide Räte, für Titel der Sessionen
 }
 
-// Legislatur als Zeitraum der Bilanz (Vision PR 4): Schlagzeile aus Vorlage, die Muster Session für
-// Session (V9), lagerübergreifend pro Session mit Linie der Legislatur und Spannweite aus dem Export,
-// der andere Rat als Hinweis, Themenfelder nur als Anzahl, Fraktionspaare und Geschlossenheit.
-// Alle Werte aus dem Legislaturexport (Verlauf perSession) und dem Index des anderen Rats.
+// Legislatur als Zeitraum der Bilanz, an Session- und Ratsseite angeglichen (Tafel IALegislatur,
+// A59): Rat am Titel, Kopf als Folien wie die Ratsseite (häufigstes Muster, zweithäufigstes,
+// lagerübergreifend, je mit Anteilbalken und Balken pro Session), feste Faktenzeile. Darunter die
+// Muster Session für Session mit dem Häppchen «Legislatur» (nie im Kopf), Geschlossenheit,
+// lagerübergreifend pro Session und Themenfelder, Fraktionspaare, die Fraktionen und die Werkstatt.
+// Keine Geschäftsübersicht (A52). Alle Werte aus dem Legislaturexport (perSession, scale).
 export function LegislaturePage({ report, council, scope, sessions }: Props) {
   const { lang, m } = useI18n()
   const groups = orderedGroups(report)
   const patterns = patternsOf(report)
-  const headline = useHeadline(report, patterns)
   const k = patterns?.items.length ?? 0
   const counted = report.totals.counted
   const provisional = report.status === 'provisional'
-  const legLabel = m.scope.legislatureN(report.legislature ?? Number(scope.slice(3)))
+  const legNumber = report.legislature ?? Number(scope.slice(3))
+  const legLabel = m.scope.legislatureN(legNumber)
+  const council_ = m.council[report.council]
   const period = provisional
     ? m.legislature.since(formatMonthYear(report.start, m))
     : m.legislature.span(formatMonthYear(report.start, m), formatMonthYear(report.end, m))
-
-  const h = report.headline
-  const headGlyphs = headlineItems(h, patterns?.items ?? [])
 
   const ref = (id: string) => sessions.find((s) => s.id === id)
   const titleOf = (id: string) => {
@@ -56,50 +55,67 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
     return s ? (season ? m.home.axis[season](Number(s.start.slice(0, 4))) : s.start.slice(0, 4)) : id
   }
   const perSession = report.perSession ?? []
+  const nSessions = report.sessions?.length ?? perSession.length
   const lastPoint = perSession.at(-1)
   const darkNote = lastPoint ? m.legislature.dark(titleOf(lastPoint.sessionId), lastPoint.status === 'provisional') : ''
   const cross = report.coalitionTypes.find((c) => c.type === 'cross_camp')
   const crossShare = report.belowMinimum ? null : (cross?.share ?? null)
   const crossScale = report.crossCampScale ?? null
 
-  const other: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
-  const otherIndex = useCouncilIndex(other)
-  const otherLeg = otherIndex?.legislatures.find((l) => l.number === report.legislature)
-
   return (
     <main className="page legislature wrap" id="main">
-      <section className="b-head" aria-labelledby="leg-h">
+      <section className="b-head bk-head" aria-labelledby="leg-h">
+        <Breadcrumbs items={[{ label: m.crumbs.report(council_, legLabel) }]} />
         <DataStatus report={report} />
-        <p className="kicker">{m.legislature.kicker(m.council[report.council], legLabel, period)}</p>
-        <div className="b-headline">
-          <h1 id="leg-h">{headline}</h1>
-          {headGlyphs.length > 0 && (
-            <div className="b-glyphs">
-              {headGlyphs.map((it) => (
-                <PatternGlyph key={it.index} groups={groups} majority={it.majority} size="head" labels />
-              ))}
-            </div>
-          )}
+        {/* Rat am Titel (Tafel IALegislatur), nicht im Auswahlband */}
+        <div className="ia-title">
+          <h1 id="leg-h" className="bk-h1">
+            {m.bilanz.kicker(council_, legLabel)}
+          </h1>
+          <CouncilSwitch council={council} scope={scope} />
         </div>
-        <p className="b-top-business">
-          {m.legislature.lead(report.sessions?.length ?? perSession.length, counted)}{' '}
-          {patterns?.coverage.share != null && !report.belowMinimum ? m.legislature.leadCoverage(pct(patterns.coverage.share), k) : ''}
+        {counted > 0 && <p className="bk-core">{m.deck.core}</p>}
+        {counted > 0 ? (
+          <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={null} mode="legislature" />
+        ) : (
+          <h2 className="bk-h bk-lead">{m.bilanz.headlineNone}</h2>
+        )}
+        {/* Faktenzeile fest ausserhalb der Folien */}
+        <p className="lg-facts">
+          {nSessions > 0 && (
+            <span>
+              <strong className="num">{nSessions}</strong> {m.legislature.sessionsN(nSessions)}
+            </span>
+          )}
+          <span>
+            <strong className="num">{counted}</strong> {m.bilanz.counted}
+          </span>
+          <span>{period}</span>
         </p>
-        <LegislaturNugget council={report.council} legislature={report.legislature ?? Number(scope.slice(3))} />
       </section>
 
       {patterns && perSession.length > 0 && (
-        <section className="leg-card" aria-labelledby="leg-patterns-h">
+        <section id="patterns" className="leg-card" aria-labelledby="leg-patterns-h">
           <div className="module-head">
             <h2 id="leg-patterns-h">{m.legislature.patternsTitle(k)}</h2>
             <p className="module-sub">{m.legislature.patternsSub}</p>
           </div>
+          {/* Häppchen «Legislatur» bei den Mustern, nie im Kopf (Tafel IALegislatur) */}
+          <LegislaturNugget council={report.council} legislature={legNumber} />
           <PatternSessions groups={groups} items={patterns.items} perSession={perSession} titleOf={titleOf} axisOf={axisOf} />
           <p className="note">
             {darkNote} {m.legislature.dashed(report.minVotes)} {m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
           </p>
         </section>
       )}
+
+      <section className="leg-card" aria-labelledby="leg-unity-h">
+        <div className="module-head">
+          <h2 id="leg-unity-h">{m.legislature.unityTitle}</h2>
+          <p className="module-sub">{m.legislature.unitySub}</p>
+        </div>
+        <UnityBars report={report} />
+      </section>
 
       <div className="leg-grid">
         {perSession.length > 0 && (
@@ -139,65 +155,36 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
         )}
       </section>
 
-      <section className="leg-card" aria-labelledby="leg-unity-h">
-        <div className="module-head">
-          <h2 id="leg-unity-h">{m.legislature.unityTitle}</h2>
-          <p className="module-sub">{m.legislature.unitySub}</p>
-        </div>
-        <UnityBars report={report} />
+      {groups.length > 0 && (
+        <section id="groups" className="b-block" aria-labelledby="leg-groups-h">
+          <div className="b-block-head">
+            <div>
+              <h2 id="leg-groups-h">{m.bilanz.groupsTitle}</h2>
+              <p className="b-sub">{m.bilanz.groupsSub}</p>
+            </div>
+          </div>
+          <ul className="ia-groups">
+            {groups.map((g) => (
+              <li key={g.code}>
+                <Link href={groupPath(lang, council, scope, g.code)}>
+                  <span className="ia-sw" style={{ background: groupColor(g.code) }} aria-hidden="true" />
+                  {pick(g.abbr, lang)}
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="b-block b-more">
+        <Link className="workshop-teaser" href={workshopPath(lang, council, scope)}>
+          <span className="wt-kicker">{m.workshopTeaser.kicker}</span>
+          <span className="wt-title">{m.workshopTeaser.titleLeg}</span>
+          <span className="wt-text">{m.workshopTeaser.text}</span>
+          <span className="wt-cta">{m.workshopTeaser.cta} →</span>
+        </Link>
       </section>
-
-      {otherLeg && otherIndex && <OtherCouncil leg={otherLeg} index={otherIndex} council={other} />}
     </main>
-  )
-}
-
-// Der andere Rat derselben Legislatur: Schlagzeile aus seinem Index, Fraktionsnamen aus seiner
-// jüngsten Session. Link zu seiner Legislatur.
-function OtherCouncil({
-  leg,
-  index,
-  council,
-}: {
-  leg: ScopeIndex['legislatures'][number]
-  index: ScopeIndex
-  council: CouncilSlug
-}) {
-  const { lang, m } = useI18n()
-  const counted = leg.counted ?? 0
-  // Namen und Folge der Fraktionen aus dem anderen Rat selbst (jüngste Session der Legislatur),
-  // nicht aus diesem Export: dem Ständerat fehlt die GLP (Supervision BX2). Bis sie geladen
-  // sind, nur die Anzahl.
-  const latest = leg.sessions.at(-1)?.id ?? null
-  const otherLoad = useReportHead(latest)
-  const otherGroups = otherLoad?.state === 'ready' ? otherLoad.data.groups : null
-  const text = leg.patterns && otherGroups
-    ? headlineText(
-        {
-          counted,
-          minVotes: index.minVotes,
-          belowMinimum: counted < index.minVotes,
-          provisional: leg.status === 'provisional',
-          headline: leg.headline,
-          items: leg.patterns.items,
-          otherMaxCount: leg.patterns.other.maxCount,
-          groups: otherGroups,
-        },
-        lang,
-        m,
-      )
-    : null
-  const name = m.council[council === 'nr' ? 'NR' : 'SR']
-  return (
-    <aside className="leg-other" aria-labelledby="leg-other-h">
-      <p className="kicker" id="leg-other-h">
-        {m.legislature.otherTitle(name, m.scope.legislatureN(leg.number))}
-      </p>
-      <p className="leg-other-headline">{text ?? m.legislature.otherCounted(counted)}</p>
-      <p className="note">{m.legislature.otherNote}</p>
-      <p className="leg-more">
-        <Link href={reportPath(lang, council, `leg${leg.number}`)}>{m.legislature.toOther(name)} →</Link>
-      </p>
-    </aside>
   )
 }

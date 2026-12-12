@@ -5,7 +5,11 @@ import { Link } from './Link'
 
 // Pflichtangaben gemäss Bedingungen der Parlamentsdienste: Quelle, Downloaddatum,
 // keine amtliche Publikation. Dazu Methode, Daten, Strategie, Über uns und Datenschutz.
-export function Footer({ source }: { source?: SourceInfo }) {
+// Seiten beider Räte (Session, Geschäft) haben nicht alle Angaben eines Berichts: Regeln und
+// Rohdaten-Stand stehen dann nur, wenn vorhanden.
+type FooterSource = Pick<SourceInfo, 'name' | 'downloadedAt'> & Partial<Pick<SourceInfo, 'rulesVersion' | 'snapshot'>>
+
+export function Footer({ source }: { source?: FooterSource }) {
   const { lang, m } = useI18n()
   return (
     <footer className="site-footer">
@@ -25,8 +29,10 @@ export function Footer({ source }: { source?: SourceInfo }) {
         </p>
         {source && (
           <p className="footer-source">
-            {m.footer.source(source.name, formatDateTime(source.downloadedAt, m), source.rulesVersion)}{' '}
-            {m.footer.snapshot(source.snapshot)}
+            {source.rulesVersion
+              ? m.footer.source(source.name, formatDateTime(source.downloadedAt, m), source.rulesVersion)
+              : m.footer.sourceShort(source.name, formatDateTime(source.downloadedAt, m))}
+            {source.snapshot && ` ${m.footer.snapshot(source.snapshot)}`}
           </p>
         )}
       </div>
