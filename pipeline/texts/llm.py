@@ -85,6 +85,19 @@ class Usage:
         ):
             self.structured = other.structured
 
+    @classmethod
+    def from_dict(cls, data: dict | None) -> "Usage":
+        """Verbrauch aus einer gespeicherten Angabe (as_dict), z. B. generated.usage."""
+        d = data or {}
+        return cls(
+            input_tokens=int(d.get("inputTokens") or 0),
+            output_tokens=int(d.get("outputTokens") or 0),
+            seconds=float(d.get("seconds") or 0.0),
+            calls=int(d.get("calls") or 0),
+            structured=d.get("structuredOutput"),
+            estimated_calls=int(d.get("estimatedCalls") or 0),
+        )
+
     def as_dict(self, price: Price | None = None) -> dict:
         out: dict = {
             "inputTokens": self.input_tokens,

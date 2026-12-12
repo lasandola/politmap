@@ -76,13 +76,15 @@ const de = {
   status: {
     provisional: 'Vorläufig',
     final: 'Abgeschlossen',
-    until: (day: number, date: string) => `Bis Sitzungstag ${day} (${date})`,
-    untilTime: (day: number, date: string, time: string) => `Sitzungstag ${day} (${date}), Abstimmungen bis ${time} Uhr`,
-    // Abruf am letzten Sitzungstag, ohne Abstimmungszeiten (Kopfdatei, Session-Seite): der Tag ist womöglich nicht zu Ende
-    onDay: (day: number, date: string) => `Sitzungstag ${day} (${date})`,
-    // Session-Seite: Datenstand je Rat, nach dem Doppelpunkt klein («bis», Nomen bleiben gross)
-    inCouncil: (council: string, until: string) => `${council}: ${until.replace(/^Bis /, 'bis ')}`,
-    asOf: 'Daten abgerufen am',
+    // Datenstand im Kopf (Kurzform 12.12.2026): bis wann die Daten reichen und wann sie
+    // abgerufen wurden. Abruf am letzten Sitzungstag: mit der Zeit der letzten Abstimmung (Supervision AL1)
+    stand: (date: string) => `Stand ${date}`,
+    standTime: (date: string, time: string) => `${date}, ${time} Uhr`,
+    // Session-Seite, Räte mit verschiedenem Stand: «Stand Nationalrat 10. Dezember, Ständerat 9. Dezember»
+    standCouncils: (parts: string[]) => `Stand ${parts.join(', ')}`,
+    inCouncil: (council: string, date: string) => `${council} ${date}`,
+    fetched: (time: string) => `abgerufen ${time}`,
+    fetchedStart: (time: string) => `Abgerufen ${time}`,
     updates: (times: string) => `Während der Session geplante Abrufe: ${times} Uhr`,
   },
   lead: {

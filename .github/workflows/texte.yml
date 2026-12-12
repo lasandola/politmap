@@ -28,6 +28,10 @@ name: KI-Texte
 #     lösen keine CI aus: Die Prüfungen laufen darum hier vor dem Push. Solange ein Pull
 #     Request texte/… offen ist, startet kein neuer Lauf mit pr (er würde dieselben Geschäfte
 #     noch einmal schreiben und bezahlen).
+# - set: Prüfsatz aus config/texts.yaml (evaluation_sets, z. B. pruefsatz) für Messläufe, in
+#   einem Aufruf über alle seine Sessionen (`pipeline.texts run --set`), nur mit mode run und
+#   publish pr, ohne session, ids und max_new. Sessionen und Legislatur liest der Schritt
+#   «Prüfsatz lesen» aus der Konfiguration (Rohdaten, Bezeichnung, Branch).
 # - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
 #   kein Commit, kein Pull Request.
 # - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
@@ -46,6 +50,9 @@ on:
         required: false
       limit:
         description: "Höchstens so viele Geschäfte (optional, nur mit einer Session)"
+        required: false
+      set:
+        description: "run: Prüfsatz aus config/texts.yaml (z. B. pruefsatz) statt session; nur mit publish pr"
         required: false
       max_new:
         description: "run ohne ids: höchstens so viele Geschäfte ohne Text im ganzen Lauf (optional, Zeitplan: TEXTE_MAX_NEW)"
@@ -86,8 +93,8 @@ jobs:
       pull-requests: read  # offene Pull Requests mit KI-Texten erkennen
     outputs:
       changed: ${{ steps.patch.outputs.changed }}
-      label: ${{ steps.inputs.outputs.label }}
-      slug: ${{ steps.inputs.outputs.slug }}
+      label: ${{ steps.set.outputs.label || steps.inputs.outputs.label }}
+      slug: ${{ steps.set.outputs.slug || steps.inputs.outputs.slug }}
       publish: ${{ steps.inputs.outputs.publish }}
       failed: ${{ steps.texte.outputs.failed }}
     steps:
@@ -98,6 +105,7 @@ jobs:
           IDS: ${{ inputs.ids }}
           LIMIT: ${{ inputs.limit }}
           MAX_NEW: ${{ inputs.max_new }}
+          SET: ${{ inputs.set }}
           MODE: ${{ inputs.mode }}
           PUBLISH: ${{ inputs.publish }}
           MODELS: ${{ inputs.models }}
@@ -118,7 +126,13 @@ jobs:
           SESSIONS=$(printf '%s\n' "${list[@]}" | sed '/^$/d' | sort -ru | tr '\n' ' ')
           SESSIONS=${SESSIONS% }
           count=$(wc -w <<<"$SESSIONS")
-          [ "$MODE" != run ] || [ "$count" -ge 1 ] || fail "session fehlt (für run Pflicht)"
+          [ -z "$SET" ] || [[ "$SET" =~ ^[a-z][a-z0-9_-]{0,39}$ ]] || fail "set: Name eines Prüfsatzes aus config/texts.yaml, z. B. pruefsatz"
+          if [ -n "$SET" ]; then
+            [ "$MODE" = run ] || fail "set nur mit mode run"
+            [ "$PUBLISH" = pr ] || fail "set nur mit publish pr (Messlauf, Merge nur mit Freigabe)"
+            [ "$count" -eq 0 ] && [ -z "$IDS$MAX_NEW" ] || fail "set nicht zusammen mit session, ids oder max_new"
+          fi
+          [ "$MODE" != run ] || [ "$count" -ge 1 ] || [ -n "$SET" ] || fail "session fehlt (für run Pflicht)"
           [ "$MODE" != compare ] || [ "$count" -le 1 ] || fail "compare: höchstens eine Session"
           [ "$count" -le 1 ] || [ -z "$IDS$LIMIT" ] || fail "ids und limit nur mit einer Session"
           [ -z "$IDS" ] || [[ "$IDS" =~ ^[0-9]+(\.[0-9]+)?(,[0-9]+(\.[0-9]+)?)*$ ]] || fail "ids: Geschäftsnummern oder IDs mit Komma, z. B. 26.046,20260047"
@@ -144,6 +158,7 @@ jobs:
             echo "ids=$IDS"
             echo "limit=$LIMIT"
             echo "max_new=$MAX_NEW"
+            echo "set=$SET"
             echo "publish=$PUBLISH"
             echo "models=$MODELS"
             echo "n=$N"
@@ -167,6 +182,28 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
+      # Prüfsatz: Sessionen, Legislatur, Bezeichnung und Branch aus config/texts.yaml. Nur eine
+      # Legislatur pro Prüfsatz (die Rohdaten liegen dann in data/raw).
+      - name: Prüfsatz lesen
+        id: set
+        if: steps.inputs.outputs.set != ''
+        env:
+          SET: ${{ steps.inputs.outputs.set }}
+        run: |
+          uv run python - "$SET" >> "$GITHUB_OUTPUT" <<'PY'
+          import sys
+          from pipeline.texts.settings import load_text_settings
+          name = sys.argv[1]
+          entries = load_text_settings().evaluation_set(name)
+          sessions = sorted({int(x["session"]) for x in entries}, reverse=True)
+          legislatures = sorted({s // 100 for s in sessions})
+          if len(legislatures) != 1:
+              sys.exit(f"Prüfsatz {name}: Sessionen aus mehreren Legislaturen")
+          print(f"sessions={' '.join(map(str, sessions))}")
+          print(f"legislatures={legislatures[0]}")
+          print(f"label=Prüfsatz {name} (Sessionen {', '.join(map(str, sessions))})")
+          print(f"slug={'-'.join(map(str, sessions))}")
+          PY
       # Pro Legislatur die ganze Legislatur, nicht nur die Session: Die Quelle eines Geschäfts
       # kommt aus dem neusten Abruf, wie im Export (docs/texte-lokal.md). Sonst passt source.hash
       # nicht. Mehrere Legislaturen liegen getrennt unter $RUNNER_TEMP/raw/<n>, die letzte in
@@ -175,7 +212,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MONITOR_REPO: ${{ github.repository }}
-          LEGISLATURES: ${{ steps.inputs.outputs.legislatures }}
+          LEGISLATURES: ${{ steps.set.outputs.legislatures || steps.inputs.outputs.legislatures }}
         run: |
           if [ -z "$LEGISLATURES" ]; then
             uv run python -m pipeline.texts download
@@ -205,7 +242,8 @@ jobs:
           INFOMANIAK_API_KEY: ${{ secrets.INFOMANIAK_API_KEY }}
           INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
           SESSIONS: ${{ steps.inputs.outputs.sessions }}
-          LEGISLATURES: ${{ steps.inputs.outputs.legislatures }}
+          LEGISLATURES: ${{ steps.set.outputs.legislatures || steps.inputs.outputs.legislatures }}
+          SET: ${{ steps.inputs.outputs.set }}
           IDS: ${{ steps.inputs.outputs.ids }}
           LIMIT: ${{ steps.inputs.outputs.limit }}
           MAX_NEW: ${{ steps.inputs.outputs.max_new }}
@@ -264,24 +302,40 @@ jobs:
           skipped=""
           failed=false
           : > "$RUNNER_TEMP/zusammenfassung.md"
-          for session in $SESSIONS; do
+          # Prüfsatz: ein Aufruf für alle seine Geschäfte (Einheit «set»), sonst eine pro Session.
+          units=$SESSIONS
+          [ -z "$SET" ] || units=set
+          for session in $units; do
             if [ -n "$stop" ]; then skipped="${skipped:+$skipped, }$session"; continue; fi
-            use_legislature "$((10#$session / 100))"
-            ids=$IDS
-            if [ -n "$MAX_NEW" ] && [ -z "$IDS" ]; then
-              if [ "$remaining" -le 0 ]; then
-                skipped="${skipped:+$skipped, }$session"
-                continue
+            if [ "$session" = set ]; then
+              summary="$RUNNER_TEMP/zusammenfassung-set.md"
+              list="$RUNNER_TEMP/direkt-set.json"
+              # --force: Ein Messlauf schreibt jedes Mal neu, auch bei gleicher Prompt-Version
+              # (geprüfte Texte bleiben unberührt, decide in pipeline/texts/generate.py).
+              args=(run --set "$SET" --force --no-lms --summary "$summary" --publishable "$list")
+              [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+              check=(check --set "$SET")
+              what="Prüfsatz $SET"
+            else
+              use_legislature "$((10#$session / 100))"
+              ids=$IDS
+              if [ -n "$MAX_NEW" ] && [ -z "$IDS" ]; then
+                if [ "$remaining" -le 0 ]; then
+                  skipped="${skipped:+$skipped, }$session"
+                  continue
+                fi
+                out=$(select_ids "$session" "$remaining")
+                read -r used ids <<<"$out"
+                remaining=$((remaining - used))
               fi
-              out=$(select_ids "$session" "$remaining")
-              read -r used ids <<<"$out"
-              remaining=$((remaining - used))
+              summary="$RUNNER_TEMP/zusammenfassung-$session.md"
+              list="$RUNNER_TEMP/direkt-$session.json"
+              args=(run --session "$session" --no-lms --summary "$summary" --publishable "$list")
+              [ -z "$ids" ] || args+=(--ids "$ids")
+              [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+              check=(check --session "$session")
+              what="Session $session"
             fi
-            summary="$RUNNER_TEMP/zusammenfassung-$session.md"
-            list="$RUNNER_TEMP/direkt-$session.json"
-            args=(run --session "$session" --no-lms --summary "$summary" --publishable "$list")
-            [ -z "$ids" ] || args+=(--ids "$ids")
-            [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
             # Ein technischer Fehler (Exit ≠ 0) bricht hier noch nicht ab: Fertige Geschäfte
             # sind gespeichert und werden nach den Prüfungen übernommen. Der Job wird am Ende
             # rot (Schritt «Lauf-Fehler melden»).
@@ -292,7 +346,7 @@ jobs:
             if [ -f "$summary" ]; then
               cat "$summary" >> "$RUNNER_TEMP/zusammenfassung.md"
             else
-              echo "## KI-Texte Session $session: Lauf ohne Zusammenfassung (Exit $rc), Details im Log" >> "$RUNNER_TEMP/zusammenfassung.md"
+              echo "## KI-Texte $what: Lauf ohne Zusammenfassung (Exit $rc), Details im Log" >> "$RUNNER_TEMP/zusammenfassung.md"
             fi
             echo >> "$RUNNER_TEMP/zusammenfassung.md"
             [ ! -f "$list" ] || record_list "$list"
@@ -302,7 +356,7 @@ jobs:
             elif [ -f "$summary" ] && grep -q 'Kostendeckel erreicht' "$summary"; then
               stop="Kostendeckel erreicht"
             fi
-            uv run python -m pipeline.texts check --session "$session"
+            uv run python -m pipeline.texts "${check[@]}"
           done
           if [ -n "$skipped" ]; then
             why=${stop:-"höchstens $MAX_NEW Geschäfte ohne Text erreicht"}

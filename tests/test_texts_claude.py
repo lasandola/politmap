@@ -2,7 +2,6 @@
 
 import dataclasses
 import json
-import re
 from types import SimpleNamespace
 
 import anthropic
@@ -12,7 +11,7 @@ import pytest
 from pipeline.texts.generate import ai_check, generate_record
 from pipeline.texts.llm import AnswerPending, ChatClient, ClaudeClient, FileClient, make_client
 from pipeline.texts.settings import load_text_settings
-from tests.test_texts_generate import FACTS, TEXTS, check_answer, source  # noqa: F401 (Fixture)
+from tests.test_texts_generate import FACTS, TEXTS, answer, check_answer, source  # noqa: F401
 
 SETTINGS = load_text_settings()
 WRITER = SETTINGS.model("claude-haiku")
@@ -51,14 +50,7 @@ class FakeClaude:
             raise self.error
         if self.answers:
             return self.answers.pop(0)
-        system = request["system"]
-        if "Belegliste an" in system:
-            return _answer({"facts": FACTS})
-        if "drei kurze Texte" in system:
-            lang = re.search(r"Sprache: (\w+)", system).group(1)
-            code = {"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]
-            return _answer(TEXTS[code])
-        return _answer(check_answer(request["messages"][0]["content"]))
+        return _answer(answer(request["system"], request["messages"][0]["content"]))
 
 
 def _status_error(cls, status, message):
@@ -154,14 +146,12 @@ def _answer_all(folder, texts=TEXTS):
     """Beantwortet alle offenen Aufträge so, wie es Claude im Chat täte."""
     for path in sorted((folder / "pending").glob("*.md")):
         body = path.read_text(encoding="utf-8")
-        if body.startswith("# Auftrag facts"):
-            content = {"facts": FACTS}
-        else:
-            lang = re.search(r"Sprache: (\w+)", body).group(1)
-            content = texts[{"Deutsch": "de", "Französisch": "fr", "Italienisch": "it"}[lang]]
-        answer = folder / "answers" / f"{path.stem}.json"
-        answer.parent.mkdir(parents=True, exist_ok=True)
-        answer.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+        system = body.split("## System\n\n", 1)[1].split("\n\n## Eingabe\n\n", 1)[0]
+        user = body.split("\n\n## Eingabe\n\n", 1)[1].split("\n\n## Schema\n\n", 1)[0]
+        content = answer(system, user, texts)
+        target = folder / "answers" / f"{path.stem}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
 
 
 def test_chat_workflow_uses_files_and_same_checks(source, tmp_path):  # noqa: F811
@@ -179,13 +169,20 @@ def test_chat_workflow_uses_files_and_same_checks(source, tmp_path):  # noqa: F8
     assert e.value.paths[0].read_text(encoding="utf-8").startswith("# Auftrag facts")
     _answer_all(folder)
 
-    # Runde 2: alle drei Sprachen auf einmal
+    # Runde 2: deutsche Texte
     with pytest.raises(AnswerPending) as e:
         generate_record(src, SETTINGS, writer, client)
-    assert len(e.value.paths) == 3
+    assert len(e.value.paths) == 1
+    assert e.value.paths[0].read_text(encoding="utf-8").startswith("# Auftrag texts")
     _answer_all(folder)
 
-    # Runde 3: fertig, mit denselben Prüfungen wie bei einem Server
+    # Runde 3: beide Übersetzungen auf einmal
+    with pytest.raises(AnswerPending) as e:
+        generate_record(src, SETTINGS, writer, client)
+    assert len(e.value.paths) == 2
+    _answer_all(folder)
+
+    # Runde 4: fertig, mit denselben Prüfungen wie bei einem Server
     record = generate_record(src, SETTINGS, writer, client)
     assert "error" not in record
     assert record["rejectedFacts"][0]["id"] == "f4"  # Zitat nicht in der Quelle

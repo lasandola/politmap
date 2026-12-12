@@ -43,6 +43,9 @@ def register(sub: argparse._SubParsersAction) -> None:
         )
         p.add_argument("--ids", help="Geschäfte, mit Komma getrennt, z. B. 20260046 oder 26.046")
         p.add_argument("--limit", type=int, help="höchstens so viele Geschäfte")
+        p.add_argument(
+            "--set", help="Prüfsatz aus config/texts.yaml (evaluation_sets), z. B. pruefsatz"
+        )
 
     gen = actions.add_parser("generate", help="Belegliste und Texte erzeugen")
     selection(gen)
@@ -109,6 +112,7 @@ def _selection(args, settings) -> runner.Selection:
         session=getattr(args, "session", None),
         ids=args.ids,
         limit=getattr(args, "limit", None),
+        set_name=getattr(args, "set", None),
     )
 
 
@@ -141,7 +145,7 @@ def _cost_line(budget: Budget) -> None:
 
 
 def _check(args, settings) -> None:
-    if args.session or args.ids or args.limit:
+    if args.session or args.ids or args.limit or args.set:
         sel = _selection(args, settings)
         names = runner.names_for(sel.snapshots, settings)
         print(dict(runner.check_rules(sel, settings, names)) or "Keine Texte in der Auswahl")

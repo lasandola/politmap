@@ -75,11 +75,12 @@ const it: Messages = {
   status: {
     provisional: 'Provvisorio',
     final: 'Conclusa',
-    until: (day, date) => `Fino al giorno di seduta ${day} (${date})`,
-    untilTime: (day, date, time) => `Giorno di seduta ${day} (${date}), votazioni fino alle ${time}`,
-    onDay: (day, date) => `Giorno di seduta ${day} (${date})`,
-    inCouncil: (council, until) => `${council}: ${until.charAt(0).toLowerCase()}${until.slice(1)}`,
-    asOf: 'Dati scaricati il',
+    stand: (date) => `Stato al ${date}`,
+    standTime: (date, time) => `${date}, ore ${time}`,
+    standCouncils: (parts) => `Stato: ${parts.join(', ')}`,
+    inCouncil: (council, date) => `${council} al ${date}`,
+    fetched: (time) => `scaricato il ${time}`,
+    fetchedStart: (time) => `Scaricato il ${time}`,
     updates: (times) => `Scaricamenti previsti durante la sessione: ${times}`,
   },
   lead: {
