@@ -86,6 +86,23 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   in der Mehrheit», bei Gleichstand auf Platz 1 mit «…, gleichauf mit einem weiteren Muster» wie im Kopf
   der Session. Knopf `a.home-cta` «Zur Bilanz der ‹Session› →» und der Einstieg ins Intro. Am Handy
   und Tablet Titel, Satz, Knöpfe, dann das Halbrund (Tafel StandStartWegweiserMobil). Kein Häppchen im Hero. Ohne Muster im Kopf (ältere Daten) die Kernzahl der neusten Session.
+- Hinweis «Session läuft» (Freigabe 12.12.2026, Tafeln StandStartLaufend und StandStartLaufendMobil):
+  Band `aside.live-band` direkt unter dem Hero, nur solange der Kopf der neusten Session eines Rats
+  `status: provisional` hat (keine Uhrzeit-Logik), erscheint zusammen mit dem Inhalt darunter (kein
+  Springen). Wortlaut: fett «Die ‹Session› läuft.» als eigene Zeile (fester Absatz), dann «Woche n von w, bis ‹Ende›.» (Woche aus dem
+  Abruftag wie «Stand der Session») und «Ausgewertet bis Sitzungstag n (‹Tag›), die Zahlen ändern sich
+  noch.» (n = Stelle von `lastSittingDay` in `sittingDays`; ohne `lastSittingDay` entfällt der Satz).
+  Laufen beide Räte in derselben Session, ein Satz ohne Rat; ist der letzte Sitzungstag je Rat
+  verschieden, nennt der Satz beide Tage ohne Nummer («bis 8. Dezember im Nationalrat und 10. Dezember
+  im Ständerat»), keiner wird bevorzugt. Läuft nur in einem Rat eine Session (oder je Rat eine andere),
+  «Im Nationalrat läuft die …» mit dem Stand dieses Rats. Hat bei gleicher Session nur ein Rat einen
+  letzten Sitzungstag, nennt der Satz diesen Rat («… bis 10. Dezember im Ständerat»). Bei verschiedenen
+  Sessionen je Rat führt der eine Link zur neusten Session (selten, bewusst so). Link «Zur Session-Übersicht →» zur Session
+  beider Räte (nicht `a.home-cta`), am Handy unter dem Text, mindestens 44 px hoch. Fläche `--surface`
+  mit Linie unten; der Punkt in `--accent` ist das einzige Lila (Grafikelement, nie Fläche). Sein Ring
+  pulsiert sanft genau zwei Durchläufe à 2.4 s (unter 5 s, WCAG 2.2.2) und steht dann still, bei
+  `prefers-reduced-motion: reduce` gar nicht. Kein Häppchen im Band und keines direkt davor oder danach.
+  Logik in `lib/live.ts`, Probe `scripts/live.test.mjs`.
 - «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur; der Titel ist per Karte
   entschieden, 12.12.2026, bewusste Ausnahme zu «Keine Siegersprache»): je Rat eine weisse Karte,
   beide gleich gross (am Handy untereinander), aus `majoritySide` im Rats-Index. Balken links,
@@ -114,8 +131,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
   als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
-  Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
-  der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
+  Geschäftsübersicht. «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
+  der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
 - Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
   und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).

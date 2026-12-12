@@ -1,0 +1,129 @@
+name: Prüfer messen
+
+# Messung der KI-Prüfung an Texten mit eingebauten Fehlern (Messsatz, docs/texte-lokal.md).
+# Nur Start von Hand (workflow_dispatch) auf main. Schreibt nichts ins Repo, öffnet keinen Pull
+# Request, kein Artefakt: Bericht in der Zusammenfassung, Meldungen im Log (zu eingebauten
+# Fehlern nur Satz-ID, Art und Ergebnis, nie der veränderte Satz).
+#
+# - Grundlage (content_ref): fertige Texte eines Messlaufs, z. B. refs/pull/25/head (Texte des
+#   zweiten Messlaufs am Prüfsatz). Gelesen wird nur content/businesses/ dieses Stands.
+# - configs: Einstellungen <produktion|eng>:<Modell> mit Komma, parallel gerechnet. produktion
+#   ist die KI-Prüfung wie im Lauf (mit Nachfrage), eng nur die enge Frage; beide mit
+#   config/prompts/check.md und check_translation.md. Kostendeckel max_chf über alle zusammen.
+# - dry_run: nur die eingebauten Fehler zeigen, ohne Aufruf eines Modells (ohne Kosten).
+# - Die Meldungen der Modelle stehen nur im Log, nicht in der Zusammenfassung.
+# - Die Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID sieht nur der Schritt «Messen».
+
+on:
+  workflow_dispatch:
+    inputs:
+      content_ref:
+        description: "Stand mit den Texten (Branch, Tag, Commit oder refs/pull/<n>/head)"
+        required: true
+        default: "refs/pull/25/head"
+      set:
+        description: "Prüfsatz aus config/texts.yaml"
+        required: true
+        default: "pruefsatz"
+      configs:
+        description: "Einstellungen <produktion|eng>:<Modell> mit Komma"
+        required: true
+        default: "produktion:kimi-k2.6"
+      max_chf:
+        description: "Kostendeckel in CHF über alle Einstellungen"
+        required: true
+        default: "3"
+      per_language:
+        description: "Eingebaute Fehler pro Sprache und Geschäft"
+        required: true
+        default: "2"
+      dry_run:
+        description: "Nur eingebaute Fehler zeigen, kein Modell aufrufen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefer-messen
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Eingaben prüfen
+        env:
+          CONTENT_REF: ${{ inputs.content_ref }}
+          SET: ${{ inputs.set }}
+          CONFIGS: ${{ inputs.configs }}
+          MAX_CHF: ${{ inputs.max_chf }}
+          PER_LANGUAGE: ${{ inputs.per_language }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$CONTENT_REF" =~ ^[A-Za-z0-9._/-]{1,100}$ ]] || fail "content_ref: Branch, Tag, Commit oder refs/pull/<n>/head"
+          [[ "$SET" =~ ^[a-z][a-z0-9_-]{0,39}$ ]] || fail "set: Name eines Prüfsatzes"
+          key='(produktion|eng):[a-z0-9][a-z0-9._-]*'
+          [[ "${CONFIGS// /}" =~ ^$key(,$key)*$ ]] || fail "configs: <produktion|eng>:<Modell> mit Komma"
+          [[ "$MAX_CHF" =~ ^[0-9]{1,2}(\.[0-9]{1,2})?$ ]] || fail "max_chf: Zahl, z. B. 3"
+          [[ "$PER_LANGUAGE" =~ ^[1-5]$ ]] || fail "per_language: 1 bis 5"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Texte der Grundlage holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.content_ref }}
+          path: grundlage
+          sparse-checkout: content/businesses
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Rohdaten aus den Releases laden
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MONITOR_REPO: ${{ github.repository }}
+          SET: ${{ inputs.set }}
+        run: |
+          leg=$(uv run python - "$SET" <<'PY'
+          import sys
+          from pipeline.texts.settings import load_text_settings
+          entries = load_text_settings().evaluation_set(sys.argv[1])
+          legislatures = sorted({int(x["session"]) // 100 for x in entries})
+          if len(legislatures) != 1:
+              sys.exit("Prüfsatz mit Sessionen aus mehreren Legislaturen")
+          print(legislatures[0])
+          PY
+          )
+          uv run python -m pipeline.texts download --legislature "$leg"
+      - name: Messen
+        env:
+          INFOMANIAK_API_KEY: ${{ secrets.INFOMANIAK_API_KEY }}
+          INFOMANIAK_PRODUCT_ID: ${{ secrets.INFOMANIAK_PRODUCT_ID }}
+          SET: ${{ inputs.set }}
+          CONFIGS: ${{ inputs.configs }}
+          MAX_CHF: ${{ inputs.max_chf }}
+          PER_LANGUAGE: ${{ inputs.per_language }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(messung --set "$SET" --content grundlage/content/businesses --configs "${CONFIGS// /}"
+                --max-chf "$MAX_CHF" --per-language "$PER_LANGUAGE" --out data/texts/messung
+                --summary "$RUNNER_TEMP/bericht.md")
+          [ "$DRY_RUN" != true ] || args+=(--dry-run)
+          uv run python -m pipeline.texts "${args[@]}"
+      # Ins öffentliche Log nur Bericht und meldungen.json: Zu eingebauten Fehlern stehen dort
+      # nur Satz-ID, Art und Ergebnis. fehler.json (die veränderten Sätze) bleibt auf dem Runner,
+      # kein Artefakt: Erfundene Aussagen zu echten Geschäften werden nie veröffentlicht.
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/bericht.md" ] && cat "$RUNNER_TEMP/bericht.md" >> "$GITHUB_STEP_SUMMARY"
+          f=data/texts/messung/meldungen.json
+          if [ -f "$f" ]; then
+            echo "::group::$f"
+            cat "$f"
+            echo "::endgroup::"
+          fi

@@ -9,8 +9,8 @@
    Anzahl Sätze und Fakten übernimmt der Code aus der deutschen Fassung. Regelbefunde fail
    in fr oder it lösen einmal eine neue Übersetzung der betroffenen Sätze aus.
 4. KI-Prüfung mit einem Modell einer anderen Familie (ai_check), mit Nachfrage für Sätze
-   ohne Urteil und einer zweiten Meinung zu jedem Befund. Bestätigte Befunde korrigiert
-   review_record einmal, danach Regeln und KI-Prüfung noch einmal.
+   ohne Urteil (mit ai_check.confirm auch einer zweiten Meinung zu jedem Befund). Die
+   Befunde korrigiert review_record einmal, danach Regeln und KI-Prüfung noch einmal.
 """
 
 import copy
@@ -73,7 +73,14 @@ TEXTS_SCHEMA = {
     "required": list(TEXT_KINDS),
     "additionalProperties": False,
 }
+# Befunde der KI-Prüfung (seit 0.12.0 eine enge Frage pro Satz, Messung 12.12.2026):
+# contradiction widerspricht den Zitaten (fr, it: dem deutschen Satz), new_fact behauptet eine
+# Tatsache, die dort nicht steht. Gespeichert als ai_contradiction, ai_new_fact. Die übrigen
+# Namen stehen in Dateien früherer Prüfungen (bis 0.11.0).
+VERDICTS = ("ok", "contradiction", "new_fact")
 ISSUES = (
+    "contradiction",
+    "new_fact",
     "unsupported",
     "number",
     "unattributed",
@@ -83,25 +90,11 @@ ISSUES = (
     "translation",
     "other",
 )
-VERDICTS = ("ok", "problem")
 
 
 def check_schema(ids: list[str]) -> dict:
-    """Schema der KI-Prüfung: ein Urteil pro Satz, mit den IDs der zu prüfenden Sätze.
-
-    «ok» mit leerer Liste heisst: kein Befund. So muss das Modell keinen Befund erfinden,
-    um einen Satz zu beurteilen (erster Lauf 11.12.2026: Befunde mit «Der Satz ist korrekt»).
-    """
-    finding = {
-        "type": "object",
-        "properties": {
-            "issue": {"type": "string", "enum": list(ISSUES)},
-            "words": {"type": "string"},
-            "explanation": {"type": "string"},
-        },
-        "required": ["issue", "words", "explanation"],
-        "additionalProperties": False,
-    }
+    """Schema der KI-Prüfung: genau ein Urteil pro Satz, mit den IDs der zu prüfenden Sätze.
+    «ok» mit leeren words und reason heisst: kein Befund."""
     return {
         "type": "object",
         "properties": {
@@ -112,9 +105,10 @@ def check_schema(ids: list[str]) -> dict:
                     "properties": {
                         "id": {"type": "string", "enum": list(ids)},
                         "verdict": {"type": "string", "enum": list(VERDICTS)},
-                        "findings": {"type": "array", "items": finding},
+                        "words": {"type": "string"},
+                        "reason": {"type": "string"},
                     },
-                    "required": ["id", "verdict", "findings"],
+                    "required": ["id", "verdict", "words", "reason"],
                     "additionalProperties": False,
                 },
             }
@@ -165,18 +159,24 @@ def _check_validator(ids: list[str]):
             if x.get("id") not in ids:
                 raise ValueError(f"unbekannte Satz-ID {x.get('id')!r}")
             if x.get("verdict") not in VERDICTS:
-                raise ValueError(f"{x['id']}: verdict muss ok oder problem sein")
-            if not isinstance(x.get("findings"), list):
-                raise ValueError(f"{x['id']}: findings ist keine Liste")
-            for y in x["findings"]:
-                if not isinstance(y, dict):
-                    raise ValueError(f"{x['id']}: Eintrag in findings ist kein Objekt")
-                if not isinstance(y.get("issue"), str) or not isinstance(y.get("explanation"), str):
-                    raise ValueError(f"{x['id']}: Befund ohne issue oder explanation")
-                if not isinstance(y.get("words", ""), str):
-                    raise ValueError(f"{x['id']}: words ist kein Text")
+                raise ValueError(f"{x['id']}: verdict muss ok, contradiction oder new_fact sein")
+            for key in ("words", "reason"):
+                if not isinstance(x.get(key, ""), str):
+                    raise ValueError(f"{x['id']}: {key} ist kein Text")
 
     return validate
+
+
+def _as_findings(x: dict) -> dict:
+    """Urteil der engen Prüfung in der inneren Form (verdict ok/problem, findings)."""
+    if x["verdict"] == "ok":
+        return {"id": x["id"], "verdict": "ok", "findings": []}
+    finding = {
+        "issue": x["verdict"],
+        "words": x.get("words") or "",
+        "explanation": (x.get("reason") or "").strip(),
+    }
+    return {"id": x["id"], "verdict": "problem", "findings": [finding]}
 
 
 def _norm_words(text: str) -> str:
@@ -953,7 +953,7 @@ def correction_messages(
 ) -> tuple[str, str]:
     """Auftrag an den Schreiber: Belegliste, alle eigenen deutschen Sätze (alle Fassungen,
     damit sie übereinstimmen), die Befunde und die IDs der Sätze, die er ändern darf.
-    ai: Befunde der KI-Prüfung (bestätigt); dann stehen unter jedem freigegebenen Satz die
+    ai: Befunde der KI-Prüfung; dann stehen unter jedem freigegebenen Satz die
     Zitate seiner Fakten."""
     base = settings.base_language
     attribution = settings.raw.get("attribution") or {}
@@ -998,7 +998,7 @@ def correction_messages(
             problems.append(f"- {where}: {x['check']} ({x.get('detail', '')}{hint})")
         else:
             problems.append(f"- {where}: {x['check']} ({x.get('detail', '')}{confirmed}){todo}")
-    heading = "Befunde der KI-Prüfung (bestätigt)" if ai else "Befunde der Regelprüfung"
+    heading = "Befunde der KI-Prüfung" if ai else "Befunde der Regelprüfung"
     user = (
         f"{_official(src, base)}\n\nBelegliste (geprüft):\n{_belegliste(record['facts'])}"
         + _glossary_block(src, [base])
@@ -1156,47 +1156,41 @@ def check_messages(
     only: list[str] | None = None,
     lang: str | None = None,
 ) -> tuple[str, str]:
-    """Auftrag an die KI-Prüfung für eine Sprache (Standard: die deutsche Fassung).
+    """Auftrag an die KI-Prüfung für eine Sprache (Standard: die deutsche Fassung), eine enge
+    Frage pro Satz: Widerspruch oder neue Tatsache?
 
-    de: ganze deutsche Quelle (alle Felder), Begriffsliste, Belegliste und jeder deutsche Satz
-    mit seiner ID und den Zitaten seiner Fakten. fr, it: amtliche Angaben und amtlicher Text in
-    dieser Sprache (nur für Bezeichnungen), Begriffsliste, jeder Satz mit seiner ID und darunter
-    der deutsche Satz, den er übersetzt. only: nur diese Sätze (Nachfrage)."""
+    de (config/prompts/check.md): amtliche Angaben und jeder deutsche Satz mit seiner ID und
+    den wörtlichen Zitaten seiner Fakten, ohne die ganze Quelle. fr, it
+    (check_translation.md): amtliche Angaben dieser Sprache, Begriffsliste und jeder Satz mit
+    ID und darunter dem deutschen Satz. only: nur diese Sätze (Nachfrage)."""
     base = settings.base_language
     lang = lang or base
-    limit = settings.raw["source"]["max_chars_per_field"]
     facts = {x["id"]: x for x in record["facts"]}
     where = sentence_ids(record, settings)
-    texts = []
+    lines = []
     for sid, (la, kind, n) in where.items():
         if la != lang or (only is not None and sid not in only):
             continue
         s = record["texts"][la][kind][n - 1]
-        texts.append(f"[{sid}] {s['text']}")
-        if lang != base:
+        lines.append(f"[{sid}] {s['text']}")
+        if lang == base:
+            for i in s["facts"]:
+                x = facts.get(i)
+                lines.append(
+                    f"    Zitat ({x['field']}): «{x['quote']}»" if x else f"    {i}: kein Zitat"
+                )
+        else:
             german = (record["texts"].get(base) or {}).get(kind) or []
             de = german[n - 1]["text"] if n <= len(german) else "(fehlt)"
-            texts.append(f"    Deutscher Satz {base}.{kind}.{n}: {de}")
-            continue
-        for i in s["facts"]:
-            x = facts.get(i)
-            cited = f"Feld {x['field']}: «{x['quote']}»" if x else "nicht in der Belegliste"
-            texts.append(f"    {i}: {cited}")
+            lines.append(f"    Deutscher Satz: {de}")
     if lang == base:
-        user = f"{_official(src, base)}\n\nAmtliche Quelle:\n\n{_source_block(src, base, limit)}"
-        user += _glossary_block(src, [base])
-        user += (
-            f"\n\nBelegliste:\n{_belegliste(record['facts'])}\n\n"
-            "Zu prüfende Sätze, jeder mit den Zitaten seiner Fakten:\n" + "\n".join(texts)
-        )
+        user = f"Amtliche Angaben:\n{_official(src, base)}\n\nSätze:\n" + "\n".join(lines)
         return settings.prompts["check"], user
     rules = settings.raw["language_rules"][lang]
     system = render(settings.prompts["check_translation"], language=rules["name"], lang=lang)
-    user = _official(src, lang)
-    if block := _source_block(src, lang, limit):
-        user += f"\n\nAmtlicher Text {lang} (nur für die amtlichen Bezeichnungen):\n\n{block}"
+    user = f"Amtliche Angaben:\n{_official(src, lang)}"
     user += _glossary_block(src, [base, lang])
-    user += "\n\nZu prüfende Sätze, jeder mit dem deutschen Satz:\n" + "\n".join(texts)
+    user += "\n\nSätze:\n" + "\n".join(lines)
     return system, user
 
 
@@ -1276,7 +1270,7 @@ def confirm_evidence(
     german = (record["texts"].get(base) or {}).get(kind) or []
     if lang != base and n <= len(german):
         corpus.append(german[n - 1]["text"])
-    if finding.get("check") != "ai_unsupported":
+    if finding.get("check") not in ("ai_unsupported", "ai_new_fact"):
         for la in langs:
             corpus += [t[:limit] for t in src.fields.get(la, {}).values() if t]
         corpus.append(gloss.prompt_block(src.glossary, settings.languages) or "")
@@ -1390,21 +1384,21 @@ def ai_check(
 ) -> dict:
     """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende.
 
-    Ein Auftrag pro Sprache: die deutsche Fassung gegen Quelle und Zitate, fr und it je
-    gegen den deutschen Satz (check_messages). Jeder Satz bekommt ein Urteil. Fehlen in der
-    Antwort Urteile oder nennt ein Befund in words Wörter, die nicht im Satz stehen (dieses
-    Urteil wird verworfen), folgen höchstens ai_check.follow_up_rounds Nachfragen nur mit
-    diesen Sätzen; die Urteile werden zusammengeführt. In der letzten Runde bleibt ein Befund
-    mit falschem Zitat stehen, gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die
-    Nachfrage keines mehr liefert. Fehlen danach noch Urteile, gilt das Geschäft als nicht
-    geprüft (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde;
-    ein Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben
-    (P8). Mit ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells,
-    höchstens ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen
-    Stelle aus Quelle oder Belegen, die der Code nachprüft (_confirm_validator); verworfene
-    Befunde stehen unter checks.ai.dismissed und sperren nicht. Befunde mit Zitat, das nicht
-    im Satz steht, und ai_other ohne Befund gehen nicht in die zweite Meinung, sie sperren
-    direkt."""
+    Ein Auftrag pro Sprache mit einer engen Frage (Widerspruch oder neue Tatsache?): die deutschen
+    Sätze gegen die Zitate ihrer Fakten und die amtlichen Angaben, fr und it je gegen den deutschen
+    Satz (check_messages). Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile oder nennt
+    ein Befund in words Wörter, die nicht im Satz stehen (dieses Urteil wird verworfen), folgen
+    höchstens ai_check.follow_up_rounds Nachfragen nur mit diesen Sätzen; die Urteile werden
+    zusammengeführt. In der letzten Runde bleibt ein Befund mit falschem Zitat stehen,
+    gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert. Fehlen
+    danach noch Urteile, gilt das Geschäft als nicht geprüft (ModelError, der Verbrauch aller
+    Aufrufe zählt). Gespeichert werden die Urteile contradiction und new_fact als Befunde
+    (ai_contradiction, ai_new_fact); ein Urteil ok ist kein Befund, auch mit Wörtern oder Grund. Mit
+    ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
+    ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen Stelle aus Quelle oder
+    Belegen, die der Code nachprüft (_confirm_validator); verworfene Befunde stehen unter
+    checks.ai.dismissed und sperren nicht. Befunde mit Zitat, das nicht im Satz steht, und ai_other
+    ohne Befund gehen nicht in die zweite Meinung, sie sperren direkt."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
@@ -1446,7 +1440,7 @@ def ai_check(
             usage.add(u)
             last = attempt == rounds - 1
             retry: set[str] = set()
-            for x in data["sentences"]:
+            for x in map(_as_findings, data["sentences"]):
                 la, kind, n = where[x["id"]]
                 text = record["texts"][la][kind][n - 1]["text"]
                 unquoted = [
@@ -1522,7 +1516,7 @@ def ai_check(
     return apply_rule_checks(record, settings, src)
 
 
-# Korrektur bestätigter Befunde der KI-Prüfung (docs/texte.md, Korrektur)
+# Korrektur der Befunde der KI-Prüfung (docs/texte.md, Korrektur)
 
 
 def _merge_usage(a: dict | None, b: dict | None, price) -> dict:
@@ -1540,7 +1534,7 @@ def _correct_ai(
     findings: list[dict],
     usage: Usage,
 ) -> dict:
-    """Ein Korrekturauftrag für bestätigte Befunde: deutsche Sätze mit Befund korrigiert der
+    """Ein Korrekturauftrag für die Befunde der KI-Prüfung: deutsche Sätze mit Befund korrigiert der
     Schreiber (Zitate des Satzes, Befund, nichts Neues), danach werden die zugehörigen
     Sätze in fr und it neu übersetzt; ein Befund nur in fr oder it gibt nur diesen Satz zur
     neuen Übersetzung frei. Ergebnis: Protokoll (vorher: Texte der betroffenen Sätze)."""
@@ -1594,10 +1588,11 @@ def _correct_ai(
                     x = own[(kind, origin)]
                     ids.append(sid)
                     log["previous"][sid] = old[origin - 1]["text"]
-                    hints.setdefault(sid, []).append(
-                        f"{x['check']} ({x.get('detail', '')}; zweite Meinung: "
-                        f"{x.get('confirmation', '')})"
+                    second = (
+                        f"; zweite Meinung: {x['confirmation']}" if x.get("confirmation") else ""
                     )
+                    detail = x.get("detail", "")
+                    hints.setdefault(sid, []).append(f"{x['check']} ({detail}{second})")
             record["texts"].setdefault(lang, {})[kind] = new
         if ids:
             texts = _translate(src, record, settings, writer, client, usage, lang, ids, hints)
@@ -1618,13 +1613,13 @@ def review_record(
     writer_client: LlmClient | None = None,
     names=None,
 ) -> dict:
-    """KI-Prüfung mit zweiter Meinung und höchstens einer Korrektur bestätigter Befunde
-    (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung. Korrigiert und
-    neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen geprüften oder
-    abgelehnten Text ändert kein Modell (wie decide).
+    """KI-Prüfung (mit ai_check.confirm samt zweiter Meinung) und höchstens einer Korrektur
+    der Befunde (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung.
+    Korrigiert und neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen
+    geprüften oder abgelehnten Text ändert kein Modell (wie decide).
 
     Nach der Korrektur laufen Regeln und die ganze KI-Prüfung noch einmal (nicht, wenn die
-    Korrektur nichts geändert hat); was dann bestätigt bleibt, sperrt. Scheitert der
+    Korrektur nichts geändert hat); was dann an Befunden bleibt, sperrt. Scheitert der
     Korrekturauftrag oder liefert die zweite Prüfung kein gültiges Ergebnis, gelten wieder
     die Texte und die Prüfung vor der Korrektur, mit dem Fehler in generated.aiCorrection.
     Der Verbrauch des Schreibers zählt zu generated.usage, der des Prüfers (beide Prüfungen)

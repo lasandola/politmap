@@ -6,6 +6,9 @@ import type { Messages } from './de'
 // Übersetzung: Entwurf, vor Veröffentlichung durch Muttersprachige prüfen.
 // «nel 27 %», aber «nell’81 %», «nell’8 %», «nell’11 %», «nell’1 %» (Zahl beginnt gesprochen mit Vokal)
 const nel = (share: string, cap = false) => `${cap ? 'N' : 'n'}${/^(8|11?(?!\d))/.test(share) ? 'ell’' : 'el '}`
+// «fino al 18 dicembre», aber «fino all’8 dicembre», «fino all’11 dicembre»; der Monatserste
+// bleibt «al 1» (gesprochen «primo»), anders als bei nel
+const al = (day: string) => (/^(8|11)(?!\d)/.test(day) ? 'all’' : 'al ')
 
 const homeTexts = localize(home, 'it', 'home')
 const nuggetTexts = localize(nuggets, 'it', 'nuggets')
@@ -757,7 +760,7 @@ const it: Messages = {
     open: 'In breve: chi decide?',
     skip: 'Salta l’introduzione',
     go: 'Iniziamo',
-    toSession: 'All’ultima sessione, entrambe le Camere',
+    toHome: 'Alla pagina iniziale',
     again: 'Rivedi',
     back: 'Indietro',
     next: 'Avanti',
@@ -922,8 +925,22 @@ const it: Messages = {
       pick: 'Scegliere la Camera',
       dot: (council, label) => `${council}: ${label}`,
       live: (council, label, share) => `${council}: ${label}, ${share} delle votazioni contate.`,
-      until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, fino a${/^(8|11?(?!\d))/.test(day) ? 'll’' : 'l '}${day}`,
+      until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, fino ${al(day)}${day}`,
       seatsAsOf: (council, session) => `${council} · seggi, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
+    },
+    // Hinweis «Session läuft» (Freigabe 12.12.2026)
+    live: {
+      aria: 'Sessione in corso',
+      running: (session) => `La ${session.charAt(0).toLowerCase()}${session.slice(1)} è in corso.`,
+      runningIn: {
+        NR: (session) => `Nel Consiglio nazionale è in corso la ${session.charAt(0).toLowerCase()}${session.slice(1)}.`,
+        SR: (session) => `Nel Consiglio degli Stati è in corso la ${session.charAt(0).toLowerCase()}${session.slice(1)}.`,
+      },
+      weekUntil: (week, end) => `${week}, fino ${al(end)}${end}.`,
+      until: (day, n) => `Analisi fino ${n == null ? `${al(day)}${day}` : `${/^(8|11)$/.test(String(n)) ? 'all’' : 'al '}${n}° giorno di seduta (${day})`}, le cifre cambieranno ancora.`,
+      untilEach: (days) =>
+        `Analisi fino ${days.map((d) => `${al(d.day)}${d.day} ${d.council === 'NR' ? 'nel Consiglio nazionale' : 'nel Consiglio degli Stati'}`).join(' e fino ')}, le cifre cambieranno ancora.`,
+      cta: 'Alla panoramica della sessione',
     },
     patternsTitle: (k, since) => `Le ${['', '', 'due', 'tre', 'quattro'][k] ?? k} maggioranze più frequenti da ${since}`,
     patternsTitleNeutral: (k, since) => `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi da ${since}`,

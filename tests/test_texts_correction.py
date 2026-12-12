@@ -28,6 +28,7 @@ from tests.test_texts_generate import (
     correction_answer,
     fake_server,
     motion_snapshot,
+    wire,
 )
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
 from tests.texts_fixtures import write_snapshot
@@ -41,6 +42,10 @@ def settings_with(change) -> TextSettings:
     raw_ = json.loads(json.dumps(SETTINGS.raw))
     change(raw_)
     return TextSettings(raw=raw_, prompts=SETTINGS.prompts)
+
+
+# Zweite Meinung: seit texts.yaml 0.12.0 aus, der Code bleibt (ai_check.confirm)
+CONFIRM = settings_with(lambda r: r["ai_check"].update(confirm=True))
 
 
 @pytest.fixture
@@ -201,7 +206,7 @@ def test_correction_prompt_names_limits_from_config(source):
     words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
     assert f"höchstens {words} Wörter" in system
     assert "statementOfReasons" in system and "laut" in system
-    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "7"
+    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "8"
 
 
 def test_missing_attribution_is_corrected(tmp_path):
@@ -308,7 +313,7 @@ def test_missing_attribution_is_corrected(tmp_path):
                 ]
             }
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
     client = ChatClient(WRITER.endpoint, transport=httpx.MockTransport(handler))
@@ -356,7 +361,7 @@ def _checker(rewrite, log):
             data = check_answer(user)
             if len(log) == 1:
                 rewrite(data["sentences"])
-        text = json.dumps(data, ensure_ascii=False)
+        text = json.dumps(wire(data), ensure_ascii=False)
         return httpx.Response(
             200,
             json={
@@ -388,8 +393,8 @@ def test_missing_verdicts_are_asked_again(source):
     assert "[de.teaser.1]" not in log[1] and "Nachfrage" in log[1]
     assert "[fr.teaser.1]" in log[2] and "[de." not in log[2] and "[it.teaser.1]" in log[3]
     assert ai["followUp"] == {"rounds": 1, "sentences": 2}
-    # Vier Prüfaufträge und eine zweite Meinung zum Befund
-    assert ai["sentences"] == 15 and ai["usage"]["calls"] == 5
+    # Vier Prüfaufträge, keine zweite Meinung (ai_check.confirm aus)
+    assert ai["sentences"] == 15 and ai["usage"]["calls"] == 4 and "confirm" not in ai
     assert [(x["lang"], x["text"], x["sentence"]) for x in ai["findings"]] == [("de", "summary", 1)]
 
 
@@ -420,7 +425,7 @@ def test_finding_quoted_from_sentence_counts(source):
     r = ai_check(source, record, SETTINGS, CHECKER, _checker(_with_finding(words), log))
     ai = r["checks"]["ai"]
     assert len(log) == 3 and "followUp" not in ai
-    assert [x["check"] for x in ai["findings"]] == ["ai_translation"]
+    assert [x["check"] for x in ai["findings"]] == ["ai_contradiction"]
     assert ai["findings"][0]["detail"].startswith(f"«{words}»: ")
 
 
@@ -430,7 +435,7 @@ def test_unquoted_finding_in_last_round_still_blocks(source):
     log: list = []
     r = ai_check(source, record, off, CHECKER, _checker(_with_finding("steht nirgends"), log))
     (f,) = r["checks"]["ai"]["findings"]
-    assert len(log) == 3 and f["check"] == "ai_translation"
+    assert len(log) == 3 and f["check"] == "ai_contradiction"
     assert "Zitat steht nicht im Satz" in f["detail"]
     assert r["checks"]["status"] == "fail"
 
@@ -463,13 +468,13 @@ def test_discarded_verdict_without_new_one_is_kept_marked(source):
         return httpx.Response(
             200,
             json={
-                "choices": [{"message": {"content": json.dumps(data)}}],
+                "choices": [{"message": {"content": json.dumps(wire(data))}}],
                 "usage": {"prompt_tokens": 10, "completion_tokens": 5},
             },
         )
 
     client = ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
-    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    r = ai_check(source, record, CONFIRM, CHECKER, client)
     (f,) = r["checks"]["ai"]["findings"]
     assert len(log) == 4 and "Nachfrage" in log[1] and "Zitat steht nicht im Satz" in f["detail"]
     # Nichts zu prüfen: keine zweite Meinung, der Befund sperrt direkt (Review R2)
@@ -506,7 +511,7 @@ def test_still_missing_after_follow_up_is_not_checked(source):
         log.append(user)
         data = check_answer(user)
         data["sentences"] = [x for x in data["sentences"] if x["id"] != "it.teaser.1"]
-        text = json.dumps(data)
+        text = json.dumps(wire(data))
         return httpx.Response(
             200,
             json={
@@ -565,8 +570,8 @@ def test_run_corrects_before_ai_check_and_counts_costs(api, raw, tmp_path):  # n
     assert "danach ohne Regelbefund fail 1" in md
 
 
-def test_confirmed_ai_finding_is_corrected_once(api, raw, tmp_path):  # noqa: F811
-    """Massnahme E: bestätigter Befund in de -> Korrektur, neue Übersetzung, neue Prüfung."""
+def test_ai_finding_is_corrected_once(api, raw, tmp_path):  # noqa: F811
+    """Massnahme E: Befund in de -> Korrektur, neue Übersetzung, neue Prüfung."""
     log: list = []
     fixed = "Der Bundesrat will das Testgesetz anpassen."
     finding = {
@@ -602,7 +607,9 @@ def test_confirmed_ai_finding_is_corrected_once(api, raw, tmp_path):  # noqa: F8
         return httpx.Response(
             200,
             json={
-                "choices": [{"message": {"content": json.dumps(content, ensure_ascii=False)}}],
+                "choices": [
+                    {"message": {"content": json.dumps(wire(content), ensure_ascii=False)}}
+                ],
                 "usage": {"prompt_tokens": 100, "completion_tokens": 50},
             },
         )
@@ -621,7 +628,6 @@ def test_confirmed_ai_finding_is_corrected_once(api, raw, tmp_path):  # noqa: F8
         "check",
         "check",
         "check",
-        "confirm",
         "correct",
         "translate",
         "translate",
@@ -633,29 +639,28 @@ def test_confirmed_ai_finding_is_corrected_once(api, raw, tmp_path):  # noqa: F8
     corr = record["generated"]["aiCorrection"]
     assert corr["rounds"] == 1 and corr["changedSentences"] == 1
     assert [(x["check"], x["lang"], x["sentence"]) for x in corr["before"]] == [
-        ("ai_unsupported", "de", 1)
+        ("ai_new_fact", "de", 1)
     ]
-    assert corr["before"][0]["confirmation"] == "«Der»: Attrappe"
     assert corr["previous"] == {"de.summary.1": TEXTS["de"]["summary"][0]["text"]}
     assert corr["retranslated"] == ["fr.summary.1", "it.summary.1"]
     assert record["texts"]["de"]["summary"][0] == {"text": fixed, "facts": ["f1"]}
-    # Korrekturauftrag: Zitate des Satzes, Befund mit zweiter Meinung
-    user = log[8]["messages"][1]["content"]
-    assert "Befunde der KI-Prüfung (bestätigt):" in user
+    # Korrekturauftrag: Zitate des Satzes und Befund
+    user = log[7]["messages"][1]["content"]
+    assert "Befunde der KI-Prüfung:" in user
     assert "      f1: Feld initialSituation: «Der Bundesrat hat am 5. Juni 2026" in user
     assert "Ändern darfst du nur diese Sätze: de.summary.1" in user
     # Neu übersetzt wird nur der geänderte Satz
-    assert "Zu übersetzen: fr.summary.1\n" in log[9]["messages"][1]["content"] + "\n"
+    assert "Zu übersetzen: fr.summary.1\n" in log[8]["messages"][1]["content"] + "\n"
     ai = record["checks"]["ai"]
     assert ai["findings"] == [] and ai["rounds"] == 2 and ai["textsHash"]
-    assert ai["usage"]["calls"] == 7  # zwei Prüfungen je drei Sprachen, eine zweite Meinung
+    assert ai["usage"]["calls"] == 6  # zwei Prüfungen je drei Sprachen
     assert record["checks"]["status"] != "fail"
-    # Kosten: Schreiben 4 + Korrektur 3 Aufrufe, Prüfen 7
+    # Kosten: Schreiben 4 + Korrektur 3 Aufrufe, Prüfen 6
     assert result.budget.per_model["gemma-4-31b"].calls == 7
-    assert result.budget.per_model["mistral-small-4"].calls == 7
+    assert result.budget.per_model["mistral-small-4"].calls == 6
     assert record["generated"]["usage"]["calls"] == 7
     md = runner.summary_markdown(result, SETTINGS, content)
-    assert "KI-Korrektur (bestätigte KI-Befunde): 1 Geschäfte korrigiert" in md
+    assert "KI-Korrektur (KI-Befunde): 1 Geschäfte korrigiert" in md
 
 
 def test_dismissed_ai_finding_does_not_block(api, raw, tmp_path):  # noqa: F811
@@ -669,23 +674,23 @@ def test_dismissed_ai_finding_does_not_block(api, raw, tmp_path):  # noqa: F811
         "words": TEXTS["fr"]["summary"][0]["text"].split()[0],
     }
     api["transport"] = fake_server(log, findings=[finding], confirm=False)
-    sel = runner.select(SETTINGS, raw, ids="20260001")
-    writer, checker = SETTINGS.model("gemma-4-31b"), SETTINGS.model("mistral-small-4")
+    sel = runner.select(CONFIRM, raw, ids="20260001")
+    writer, checker = CONFIRM.model("gemma-4-31b"), CONFIRM.model("mistral-small-4")
     content = tmp_path / "content"
-    runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
+    runner.run(CONFIRM, sel, writer, checker, no_lms=True, content=content)
     assert "correct" not in _systems(log)
     record = store.load(20260001, content)
     ai = record["checks"]["ai"]
     assert ai["findings"] == [] and ai["confirm"]["dismissed"] == 1
     (d,) = ai["dismissed"]
     assert (d["check"], d["lang"], d["sentence"], d["reason"]) == (
-        "ai_translation",
+        "ai_contradiction",
         "fr",
         1,
         "Attrappe",
     )
     assert record["checks"]["status"] != "fail" and "aiCorrection" not in record["generated"]
-    assert runner.publish_reasons(record, sel.sources[20260001], SETTINGS) == []
+    assert runner.publish_reasons(record, sel.sources[20260001], CONFIRM) == []
 
 
 def test_ai_correction_only_once(api, raw, tmp_path):  # noqa: F811
@@ -710,7 +715,7 @@ def test_ai_correction_only_once(api, raw, tmp_path):  # noqa: F811
         else:
             content = answer(system, user)
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
     api["transport"] = httpx.MockTransport(handler)
@@ -769,7 +774,7 @@ def test_failed_second_check_restores_texts(source):
         else:
             content = answer(system, user, fix=lambda sid, s: [{"text": "Neu.", "facts": ["f2"]}])
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
     client = ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
@@ -807,7 +812,7 @@ def _problem_checker(log, findings, confirm=None):
             log.append("write")
             content = answer(system, user)
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
     return httpx.MockTransport(handler)
@@ -829,22 +834,8 @@ def test_reviewed_text_is_not_corrected(source, status):
     client = ChatClient(CHECKER.endpoint, transport=transport)
     writer_client = ChatClient(WRITER.endpoint, transport=transport)
     r = review_record(source, record, SETTINGS, CHECKER, client, None, WRITER, writer_client)
-    assert log == ["check", "check", "check", "confirm"]
-    assert r["texts"] == texts and "aiCorrection" not in r["generated"]
-    assert r["checks"]["status"] == "fail"
-
-
-def test_problem_without_finding_blocks_without_second_opinion(source):
-    """R2: Urteil «problem» ohne Befund: nichts zu prüfen, sperrt direkt."""
-    record, _ = _write(source)
-    log: list = []
-    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, []))
-    r = ai_check(source, record, SETTINGS, CHECKER, client)
-    (f,) = r["checks"]["ai"]["findings"]
     assert log == ["check", "check", "check"]
-    assert f["check"] == "ai_other" and f["sentence"] == 1
-    assert f["confirmation"] == "nicht gestellt (Urteil «problem» ohne Angabe eines Befunds)"
-    assert r["checks"]["ai"]["confirm"]["notAsked"] == 1
+    assert r["texts"] == texts and "aiCorrection" not in r["generated"]
     assert r["checks"]["status"] == "fail"
 
 
@@ -857,7 +848,7 @@ def test_dismissal_needs_a_reason(source):
         return {"confirmed": False, "words": "", "reason": " "}
 
     client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, [QUOTED], empty))
-    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    r = ai_check(source, record, CONFIRM, CHECKER, client)
     (f,) = r["checks"]["ai"]["findings"]
     # drei Sprachen, dann zweiter Versuch der zweiten Meinung mit dem Fehler
     assert log == ["check", "check", "check", "confirm", "confirm"]
@@ -877,20 +868,18 @@ def test_second_opinion_is_limited(source):
     """R3: höchstens ai_check.max_confirm Aufrufe, weitere Befunde sperren."""
     record, _ = _write(source)
     assert SETTINGS.check_max_confirm == 6
-    one = settings_with(lambda r: r["ai_check"].update(max_confirm=1))
+    none = settings_with(lambda r: r["ai_check"].update(confirm=True, max_confirm=0))
     log: list = []
-    second = {"issue": "other", "words": "Gemeinden", "explanation": "y"}
-    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, [QUOTED, second]))
-    r = ai_check(source, record, one, CHECKER, client)
+    client = ChatClient(CHECKER.endpoint, transport=_problem_checker(log, [QUOTED]))
+    r = ai_check(source, record, none, CHECKER, client)
     ai = r["checks"]["ai"]
-    assert log == ["check", "check", "check", "confirm"]
+    assert log == ["check", "check", "check"]
     assert [x["confirmation"] for x in ai["findings"]] == [
-        "«Gemeinden»: Attrappe",
-        "nicht gestellt (ai_check.max_confirm erreicht)",
+        "nicht gestellt (ai_check.max_confirm erreicht)"
     ]
     assert ai["confirm"] == {
-        "asked": 1,
-        "confirmed": 1,
+        "asked": 0,
+        "confirmed": 0,
         "dismissed": 0,
         "failed": 0,
         "overLimit": 1,

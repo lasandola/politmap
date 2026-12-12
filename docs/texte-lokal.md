@@ -106,7 +106,7 @@ uv run python -m pipeline.texts run --session 5216 --summary data/texts/lauf.md 
   --publishable data/texts/direkt.json
 ```
 
-- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (mit zweiter Meinung zu jedem Befund); bestätigte Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
+- `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (enge Frage pro Satz, `docs/texte.md` Punkt 5); Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
 - `--publishable` schreibt die Liste der Geschäfte, die direkt online dürfen (JSON, Regel und Format in [texte.md](texte.md), Direkte Veröffentlichung).
 - Andere Auswahl: `--ids 26.046,26.4050`, `--set pruefsatz` (unten) oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
 - Exit-Code 0 auch bei Texten mit `fail` (sie erscheinen nicht auf der Website) und bei erreichtem Kostendeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
@@ -129,7 +129,7 @@ uv run monitor texts status                                    # Übersicht
 - `generate` schreibt Texte eines anderen Modells neu (anders als `run`), geprüfte nie. `--force` erzeugt auch Texte desselben Modells neu, zum Beispiel nach einer Änderung an den Prompts.
 - Nach `generate` steht bei jedem Text der Hinweis `ai_check_missing`, bis `check-ai` gelaufen ist.
 - `generate` (wie `run` und `compare`) lässt Befunde fail der Regeln in der deutschen Fassung einmal vom schreibenden Modell korrigieren und Sätze in fr oder it mit Befund fail einmal neu übersetzen; was davor stand, steht unter `generated.correction` und `generated.translation.correction` (docs/texte.md, Korrektur und Übersetzung).
-- `check-ai` prüft mit zweiter Meinung, korrigiert aber nicht (dafür fehlt das schreibende Modell). Die Korrektur bestätigter KI-Befunde (`generated.aiCorrection`) macht nur `run`, und nur wenn nicht beide Modelle in LM Studio laufen.
+- `check-ai` prüft wie `run`, korrigiert aber nicht (dafür fehlt das schreibende Modell). Die Korrektur der KI-Befunde (`generated.aiCorrection`) macht nur `run`, und nur wenn nicht beide Modelle in LM Studio laufen.
 
 ### Prüfsatz für Messläufe
 
@@ -148,6 +148,23 @@ Regel der Auswahl (12.12.2026): die 10 Geschäfte der Session 5216 aus dem Probe
 - 5214: 26.033, 26.026, 25.091 (Bundesrat), 25.4776, 24.3717, 26.3102 (Motion), 24.4219, 24.4119 (Postulat), 24.447 (parlamentarische Initiative), 24.304 (Standesinitiative)
 
 Ein zweiter Messlauf mit derselben Prompt-Version schreibt fehlerfreie Texte desselben Modells nicht neu (wie jeder Lauf); für einen Vergleich nach einer Änderung an den Prompts die Prompt-Version erhöhen oder lokal `--force` setzen.
+
+### Prüfer messen (Messsatz)
+
+Misst die KI-Prüfung an Texten mit eingebauten Fehlern (`pipeline/texts/evaluate.py`, 12.12.2026). Nach Messlauf 2 schwankte die Zahl der Befunde von Mistral Small 4 je nach Form des Auftrags um das Zehnfache, und wie viele echte Fehler die Prüfung findet, war nie gemessen.
+
+- **Grundlage:** fertige Texte eines Messlaufs am Prüfsatz (z. B. `refs/pull/25/head`, Messlauf 2), nur `content/businesses/` dieses Stands.
+- **Eingebaute Fehler:** pro Sprache und Geschäft `--per-language` Sätze (Standard 2), jede Art höchstens einmal, Auswahl fest nach SHA-256. Arten: `proposal` (Annahme und Ablehnung vertauscht), `actor` (Bundesrat, Ständerat, Nationalrat vertauscht), `direction` (erhöhen und senken usw.), `negation` (Verneinung weg), `number` (letzte Ziffer der ersten Zahl geändert), `addition` (Zusatz ohne Beleg, nur wenn keine andere Art passt). In fr und it nie ein Satz, dessen deutscher Satz verändert ist; diese fr- und it-Sätze zählen weder als Treffer noch als Fehlalarm. Die veränderten Texte sind Testdaten: Sie gehen nie nach `content/`.
+- **Einstellungen** `<Auftrag>:<Modell>`: `produktion` ist die KI-Prüfung wie im Lauf (mit Nachfrage, mit `ai_check.confirm` auch zweiter Meinung; gezählt roh und danach), `eng` nur die enge Frage ohne Nachfrage. Beide nutzen seit 0.12.0 dieselben Aufträge (`config/prompts/check.md`, `check_translation.md`): Widerspricht der Satz seinen Zitaten (fr, it: dem deutschen Satz) oder behauptet er eine neue Tatsache? Die Messung vom 12.12.2026 (Grundlage für 0.12.0) lief noch mit der breiten Prüfung als `produktion`. Die Einstellungen laufen parallel, der Kostendeckel `--max-chf` gilt über alle zusammen.
+- **Ergebnis:** Treffer (Satz mit eingebautem Fehler gemeldet), genaue Treffer (die Meldung nennt die veränderten Wörter), Meldequote unveränderter Sätze (obere Grenze der Fehlalarme, die Texte können eigene Fehler haben), Sätze ohne Urteil, Kosten. Bericht `data/texts/messung/bericht.md`, eingebaute Fehler mit den veränderten Sätzen `fehler.json` (nur lokal), Meldungen `meldungen.json` (zu eingebauten Fehlern nur Satz-ID, Art und Ergebnis, nie Wörter daraus; zu unveränderten Sätzen Wörter und Begründung).
+
+```sh
+uv run python -m pipeline.texts messung --set pruefsatz --content <Ordner> --dry-run
+uv run --env-file .env python -m pipeline.texts messung --set pruefsatz --content <Ordner> \
+  --configs produktion:kimi-k2.6,eng:kimi-k2.6 --max-chf 3
+```
+
+Im Workflow «Prüfer messen» (`.github/workflows/pruefer-messen.yml`, nur von Hand auf main): Eingaben `content_ref`, `set`, `configs`, `max_chf`, `per_language`, `dry_run`. Bericht in der Zusammenfassung, `meldungen.json` im Log, kein Artefakt: Die veränderten Sätze sind erfundene Aussagen zu echten Geschäften und erscheinen nie öffentlich (auch `--dry-run` zeigt nur Satz-ID und Art).
 
 ## 5. Texte prüfen
 
@@ -234,3 +251,4 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | `content/businesses/` | Texte pro Geschäft, im Git |
 | `data/raw/` | Rohdaten, nur lokal |
 | `data/texts/compare/` | Blindvergleiche, nur lokal |
+| `data/texts/messung/` | Messung der Prüfer, nur lokal |

@@ -758,7 +758,7 @@ const fr: Messages = {
     open: 'En bref : qui décide ?',
     skip: 'Passer l’intro',
     go: 'C’est parti',
-    toSession: 'Vers la dernière session, les deux conseils',
+    toHome: 'Vers la page d’accueil',
     again: 'Revoir',
     back: 'Retour',
     next: 'Suivant',
@@ -925,6 +925,20 @@ const fr: Messages = {
       live: (council, label, share) => `${council}\u202f: ${label}, ${share} des votes comptés.`,
       until: (council, session, day) => `${council} · ${session.charAt(0).toLowerCase()}${session.slice(1)}, jusqu’au ${day}`,
       seatsAsOf: (council, session) => `${council} · sièges, ${session.charAt(0).toLowerCase()}${session.slice(1)}`,
+    },
+    // Hinweis «Session läuft» (Freigabe 12.12.2026)
+    live: {
+      aria: 'Session en cours',
+      running: (session) => `La ${session.charAt(0).toLowerCase()}${session.slice(1)} est en cours.`,
+      runningIn: {
+        NR: (session) => `Au Conseil national, la ${session.charAt(0).toLowerCase()}${session.slice(1)} est en cours.`,
+        SR: (session) => `Au Conseil des États, la ${session.charAt(0).toLowerCase()}${session.slice(1)} est en cours.`,
+      },
+      weekUntil: (week, end) => `${week}, jusqu’au ${end}.`,
+      until: (day, n) => `Analyse jusqu’au ${n == null ? day : `${n}${n === 1 ? 'er' : 'e'} jour de séance (${day})`}\u202f; les chiffres vont encore changer.`,
+      untilEach: (days) =>
+        `Analyse jusqu’au ${days.map((d) => `${d.day} ${d.council === 'NR' ? 'au Conseil national' : 'au Conseil des États'}`).join(' et jusqu’au ')}\u202f; les chiffres vont encore changer.`,
+      cta: 'Vers l’aperçu de la session',
     },
     patternsTitle: (k, since) => `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} majorités les plus fréquentes depuis ${since}`,
     patternsTitleNeutral: (k, since) => `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas depuis ${since}`,

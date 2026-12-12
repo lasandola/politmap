@@ -100,6 +100,24 @@ def register(sub: argparse._SubParsersAction) -> None:
     cmp_.add_argument("--seed", type=int, help="Zufallszahl (Standard: defaults.compare_seed)")
     cmp_.add_argument("--no-lms", action="store_true")
 
+    mess = actions.add_parser(
+        "messung", help="KI-Prüfung an Texten mit eingebauten Fehlern messen (Messsatz)"
+    )
+    selection(mess)
+    mess.add_argument(
+        "--content", type=Path, default=store.CONTENT, help="Ordner mit den Texten (Grundlage)"
+    )
+    mess.add_argument(
+        "--configs",
+        default="produktion:kimi-k2.6",
+        help="Einstellungen <produktion|eng>:<Modell> mit Komma",
+    )
+    mess.add_argument("--max-chf", type=float, default=3.0, help="Kostendeckel über alle")
+    mess.add_argument("--per-language", type=int, default=2, help="Fehler pro Sprache")
+    mess.add_argument("--out", type=Path, help="Ordner für Bericht und Einzelheiten")
+    mess.add_argument("--summary", type=Path, help="Bericht zusätzlich in diese Datei")
+    mess.add_argument("--dry-run", action="store_true", help="nur die eingebauten Fehler zeigen")
+
     res = actions.add_parser("compare-result", help="Schlüssel auflösen und Bewertungen auswerten")
     res.add_argument("--run", type=Path, required=True, help="Ordner unter data/texts/compare/")
     res.add_argument("--ratings", type=Path, required=True, help="heruntergeladene Bewertungen")
@@ -252,6 +270,32 @@ def _compare(args, settings) -> None:
         raise SystemExit("Kein Modell lieferte einen Text: Endpunkt und Modellnamen prüfen.")
 
 
+def _messung(args, settings) -> None:
+    from . import evaluate
+
+    if settings.max_chf_per_run is not None and args.max_chf > settings.max_chf_per_run:
+        raise SystemExit(
+            f"--max-chf {args.max_chf} über budget.max_chf_per_run ({settings.max_chf_per_run})"
+        )
+    sel = _selection(args, settings)
+    configs = [] if args.dry_run else evaluate.parse_configs(settings, args.configs)
+    text = evaluate.run(
+        settings,
+        sel.sources,
+        sel.label,
+        args.content,
+        configs,
+        args.max_chf,
+        per_language=args.per_language,
+        out_dir=args.out,
+        dry_run=args.dry_run,
+    )
+    if args.summary:
+        args.summary.parent.mkdir(parents=True, exist_ok=True)
+        args.summary.write_text(text, encoding="utf-8")
+    print(text)
+
+
 def _compare_result(args) -> None:
     ratings = json.loads(args.ratings.read_text(encoding="utf-8"))
     report = compare.summarize(args.run, ratings)
@@ -293,3 +337,5 @@ def run(args: argparse.Namespace) -> None:
         _topics(args, settings)
     elif command == "compare":
         _compare(args, settings)
+    elif command == "messung":
+        _messung(args, settings)

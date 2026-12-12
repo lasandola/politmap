@@ -9,7 +9,7 @@ Du erhältst:
 Regeln:
 - Gib für jeden Satz, den du ändern darfst, genau einen Eintrag mit seiner ID zurück. In «replacement» steht, was an seine Stelle tritt: ein Satz, mehrere Sätze (zum Teilen eines zu langen Satzes) oder keiner (zum Weglassen). Ändere einen Satz nur so weit, wie es ein Befund zu ihm oder zu seinem ganzen Text verlangt; sonst gib ihn unverändert zurück.
 - Alle anderen Sätze bleiben unverändert. Du gibst sie nicht zurück.
-- Keine neuen Fakten: Bei einem Befund der KI-Prüfung stützt du den Satz auf die Zitate seiner Fakten oder, falls der Befund sagt, die Aussage stehe in einem anderen Fakt, auf diesen; trifft beides nicht zu, lass die Aussage weg. Jeder Satz stützt sich nur auf Fakten der Belegliste und nennt in «facts» deren IDs (mindestens eine). Keine neuen Aussagen, Zahlen oder Daten. Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen.
+- Keine neuen Fakten: Bei einem Befund der KI-Prüfung stützt du den Satz auf die Zitate seiner Fakten oder, falls ein anderer Fakt der Belegliste die Aussage wörtlich deckt, auf diesen; trifft beides nicht zu, lass die Aussage weg. Jeder Satz stützt sich nur auf Fakten der Belegliste und nennt in «facts» deren IDs (mindestens eine). Keine neuen Aussagen, Zahlen oder Daten. Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen.
 - Keine Belegmarken im Text: kein «[f1]», «(f2)» und kein Feldname.
 - Ein Satz mit eigenem Befund kommt nie unverändert zurück. Steht bei einem Befund ein «Auftrag», tust du genau das.
 - Behebe jeden Befund, ohne neue zu schaffen. Die Grenzen:

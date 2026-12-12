@@ -30,7 +30,15 @@
 # 0.11.0 KI-Prüfung pro Sprache (fr und it gegen den deutschen Satz), zweite Meinung verwirft
 #        nur mit wörtlicher Stelle aus der Grundlage, Korrektur mit Auftrag pro Regel und
 #        Pflicht zur Änderung, alle Leerzeichenarten als Tausendertrenner. Prompts 7.
-version: "0.11.0"
+# 0.11.1 Prüfer messen (12.12.2026): Modelle kimi-k2.6 und qwen-397b mit Preis, ohne Denkspur.
+#        Die Aufträge der Messung (config/prompts/messung/) gehören nicht zu den Prompts der
+#        Texte und ändern prompt_version nicht.
+# 0.12.0 KI-Prüfung mit Kimi K2.6 und einer engen Frage pro Satz (Messung 12.12.2026: findet
+#        98 % der eingebauten Fehler, meldet 5 % der übrigen Sätze; Mistral wie bisher 56 % und
+#        28 % der beurteilten). de mit den Zitaten des Satzes statt der ganzen Quelle. Keine zweite Meinung mehr,
+#        jeder Befund geht an die Korrektur. Die Aufträge der Messung werden check.md und
+#        check_translation.md (Ordner messung/ entfällt). Prompts 8.
+version: "0.12.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -41,7 +49,8 @@ version: "0.11.0"
 #    für Befunde der KI-Prüfung (correct).
 # 7: Prüfung pro Sprache (check, neu check_translation), evidence in der zweiten Meinung
 #    (confirm), Auftrag pro Regel und keine unveränderten Sätze (correct).
-prompt_version: "7"
+# 8: KI-Prüfung als enge Frage, Widerspruch oder neue Tatsache (check, check_translation).
+prompt_version: "8"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -187,9 +196,11 @@ correction:
 # (Zitat nicht im Satz, Urteil «problem» ohne Befund): Sie sperren direkt.
 # max_confirm: höchstens so viele Aufrufe der zweiten Meinung pro Geschäft und Prüfung
 # (Kosten); weitere Befunde bleiben bestehen und sperren.
+# Seit 0.12.0 ohne zweite Meinung (confirm: false): In der Messung vom 12.12.2026 verwarf sie
+# 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
 ai_check:
   follow_up_rounds: 1
-  confirm: true
+  confirm: false
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
   min_evidence_words: 3
@@ -453,12 +464,26 @@ models:
     price_chf_per_mtok: {input: 0.70, output: 2.50}
   qwen-397b:
     label: "Qwen3.5 397B-A17B (Alibaba Qwen)"
-    # Ohne Preis nicht verwendbar (Kostendeckel): vor Gebrauch price_chf_per_mtok eintragen.
+    # Prüfer messen (Messsatz). Ohne Denkspur: Sie zählt zu den Ausgabe-Tokens und füllte bei
+    # qwen-27b-api die Grenze von 5000 (Prüfervergleich 12.12.2026).
     endpoint: infomaniak
     model: Qwen/Qwen3.5-397B-A17B-FP8
     family: qwen
     temperature: 0.2
-    max_tokens: 4096
+    max_tokens: 5000
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
+    price_chf_per_mtok: {input: 0.80, output: 3.60}
+  kimi-k2.6:
+    label: "Kimi K2.6 (Moonshot AI)"
+    # Prüfer seit 0.12.0 (defaults.checker). Ohne Denkspur («instant»), Temperatur laut
+    # Modellkarte 0.6 für diese Betriebsart; die Urteile sind darum nicht ganz wiederholbar.
+    endpoint: infomaniak
+    model: moonshotai/Kimi-K2.6
+    family: kimi
+    temperature: 0.6
+    max_tokens: 5000
+    extra_body: {chat_template_kwargs: {thinking: false}}
+    price_chf_per_mtok: {input: 0.60, output: 3.00}
   claude-chat:
     label: "Claude Opus 5.5 (Anthropic)"
     # Historisch: Claude im Chat (Ablauf «chat», MVP). Schrieb die 26 Texte der
@@ -483,7 +508,8 @@ defaults:
   # Schreiber und Prüfer müssen aus verschiedenen Familien stammen, sonst überspringt
   # check-ai alles und `run` bricht ab. Lokal auf dem Mac: --model qwen-27b usw.
   writer: gemma-4-31b
-  checker: mistral-small-4
+  # Seit 0.12.0 Kimi K2.6 (Messung der Prüfer 12.12.2026), bis dahin mistral-small-4.
+  checker: kimi-k2.6
   # Blindvergleich: Anzahl Geschäfte und Zufallszahl für Auswahl und Reihenfolge.
   compare_sample: 20
   compare_seed: 2026

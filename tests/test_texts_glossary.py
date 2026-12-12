@@ -16,9 +16,9 @@ from pipeline.texts.generate import (
     translation_messages,
 )
 from pipeline.texts.llm import ChatClient
-from pipeline.texts.settings import load_text_settings
+from pipeline.texts.settings import TextSettings, load_text_settings
 from pipeline.texts.source import load_sources, official_terms
-from tests.test_texts_generate import TEXTS, answer, fake_server
+from tests.test_texts_generate import TEXTS, answer, fake_server, wire
 from tests.texts_fixtures import write_snapshot
 
 SETTINGS = load_text_settings()
@@ -281,21 +281,19 @@ def test_glossary_term_finding(tmp_path):
 
 def test_check_and_confirm_prompts_have_all_languages(tmp_path):
     src, record = _record(tmp_path)
-    # de: gegen Quelle und Zitate, ohne fr und it
+    # de: enge Frage gegen die Zitate des Satzes und die amtlichen Angaben, ohne fr und it
     system, user = check_messages(src, record, SETTINGS)
-    assert "Amtlicher Text fr" not in user and "[fr." not in user and "[de.teaser.1]" in user
-    assert "zuständige Behörde" in system and "Begriffsliste" in system
-    assert "translation" not in system
-    # fr: jeder Satz gegen den deutschen Satz, amtlicher Text fr nur für Bezeichnungen
+    assert "[fr." not in user and "[de.teaser.1]" in user and "    Zitat (" in user
+    assert "Amtliche Angaben:" in user and "Amtliche Quelle:" not in user
+    assert "Widerspricht" in system and "new_fact" in system and "zuständige Behörde" in system
+    # fr: jeder Satz gegen den deutschen Satz, mit Begriffsliste, ohne amtlichen Text
     system, user = check_messages(src, record, SETTINGS, lang="fr")
-    assert "Fassung in Französisch (Schweiz)" in system and "{{" not in system
+    assert "Sprache Französisch (Schweiz)" in system and "{{" not in system
     assert '"id": "fr.teaser.1"' in system and "deutschen Satz" in system
-    assert "Amtlicher Text fr (nur für die amtlichen Bezeichnungen):" in user
-    assert "Le Conseil fédéral a adopté" in user and "Il 5 giugno 2026" not in user
-    assert "Amtliche Quelle:" not in user and "Belegliste" not in user
+    assert "Le Conseil fédéral a adopté" not in user and "Belegliste" not in user
     assert "| fr: Commission de la sécurité sociale" in user and "| it: Commissione" not in user
     assert "[fr.summary.2] Les communes recevraient" in user and "[de." not in user
-    assert "    Deutscher Satz de.summary.2: Gemeinden sollen" in user
+    assert "    Deutscher Satz: Gemeinden sollen" in user
     finding = {
         "check": "ai_translation",
         "lang": "fr",
@@ -333,13 +331,17 @@ def test_confirmed_finding_must_quote_the_sentence(tmp_path):
                     {"issue": "other", "words": "Gemeinden", "explanation": "x"}
                 ]
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
+    confirm = TextSettings(
+        raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "confirm": True}},
+        prompts=SETTINGS.prompts,
+    )
     r = ai_check(
         src,
         record,
-        SETTINGS,
+        confirm,
         checker,
         ChatClient(checker.endpoint, transport=httpx.MockTransport(handler)),
     )

@@ -18,7 +18,8 @@ from pipeline.texts.generate import (
     must_change,
 )
 from pipeline.texts.llm import ChatClient
-from tests.test_texts_generate import check_answer
+from pipeline.texts.settings import TextSettings
+from tests.test_texts_generate import check_answer, wire
 from tests.test_texts_glossary import SETTINGS, _record
 
 CHECKER = SETTINGS.model("qwen-27b")
@@ -65,6 +66,13 @@ def test_corpus_holds_quotes_source_glossary_and_german_sentence(tmp_path):
     assert not any("Le Conseil fédéral a adopté" in c for c in de)
 
 
+# Zweite Meinung: seit texts.yaml 0.12.0 aus, der Code bleibt (ai_check.confirm)
+CONFIRM = TextSettings(
+    raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "confirm": True}},
+    prompts=SETTINGS.prompts,
+)
+
+
 def _client(log, confirm):
     def handler(request):
         body = json.loads(request.content)
@@ -79,7 +87,7 @@ def _client(log, confirm):
                 content["sentences"][0]["verdict"] = "problem"
                 content["sentences"][0]["findings"] = [{**FINDING, "words": words}]
         return httpx.Response(
-            200, json={"choices": [{"message": {"content": json.dumps(content)}}]}
+            200, json={"choices": [{"message": {"content": json.dumps(wire(content))}}]}
         )
 
     return ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
@@ -93,7 +101,7 @@ def test_dismissal_with_german_sentence_as_evidence(tmp_path):
     src, record = _record(tmp_path)
     german = record["texts"]["de"]["teaser"][0]["text"]
     log: list = []
-    r = ai_check(src, record, SETTINGS, CHECKER, _client(log, _dismiss(german)))
+    r = ai_check(src, record, CONFIRM, CHECKER, _client(log, _dismiss(german)))
     ai = r["checks"]["ai"]
     assert len(log) == 1 and ai["findings"] == []
     (d,) = ai["dismissed"]
@@ -106,7 +114,7 @@ def test_dismissal_without_valid_evidence_keeps_the_finding(tmp_path, evidence):
     if evidence == "SENTENCE":  # aus dem beurteilten Satz selbst: zählt nicht
         evidence = record["texts"]["fr"]["teaser"][0]["text"]
     log: list = []
-    r = ai_check(src, record, SETTINGS, CHECKER, _client(log, _dismiss(evidence)))
+    r = ai_check(src, record, CONFIRM, CHECKER, _client(log, _dismiss(evidence)))
     (f,) = r["checks"]["ai"]["findings"]
     assert len(log) == 2  # Nachfrage mit dem Fehler
     assert "steht nicht wörtlich in den Zitaten" in log[1]

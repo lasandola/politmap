@@ -198,8 +198,9 @@ def test_model_limits_and_prices_are_enforced():
     too_long = _settings_with(lambda r: r["models"]["gemma-4-31b"].update(max_tokens=8000))
     with pytest.raises(SystemExit, match="5000"):
         too_long.model("gemma-4-31b")
+    no_price = _settings_with(lambda r: r["models"]["qwen-397b"].pop("price_chf_per_mtok"))
     with pytest.raises(SystemExit, match="Preis fehlt"):
-        SETTINGS.model("qwen-397b")
+        no_price.model("qwen-397b")
 
 
 def test_api_models_and_defaults():
@@ -208,6 +209,8 @@ def test_api_models_and_defaults():
         "mistral-small-4": ("mistralai/Mistral-Small-4-119B-2603", "mistral", 0.20, 0.75),
         "qwen-27b-api": ("Qwen/Qwen3.8-27B-FP8", "qwen", 0.40, 3.00),
         "apertus-70b": ("swiss-ai/Apertus-v1.5-70B", "apertus", 0.70, 2.50),
+        "qwen-397b": ("Qwen/Qwen3.5-397B-A17B-FP8", "qwen", 0.80, 3.60),
+        "kimi-k2.6": ("moonshotai/Kimi-K2.6", "kimi", 0.60, 3.00),
     }
     for key, (model_id, family, price_in, price_out) in expected.items():
         m = SETTINGS.model(key)
@@ -215,7 +218,7 @@ def test_api_models_and_defaults():
         assert (m.price.input, m.price.output) == (price_in, price_out)
     writer = SETTINGS.model(SETTINGS.default("writer"))
     checker = SETTINGS.model(SETTINGS.default("checker"))
-    assert writer.key == "gemma-4-31b" and checker.key == "mistral-small-4"
+    assert writer.key == "gemma-4-31b" and checker.key == "kimi-k2.6"
     assert writer.family != checker.family
     assert SETTINGS.max_chf_per_run == 10
     # Vorerst nur Hinweise (wechseln mit dem Neuschreiben des Bestands)
