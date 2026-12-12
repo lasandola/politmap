@@ -306,18 +306,45 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
         </svg>
       </div>
 
+      {/* Antwort aller Folien im selben Feld übereinander (unsichtbar bis auf die aktuelle): die Zeile ist so
+          hoch wie die längste, auch wenn Namen am schmalen Handy umbrechen, und der Hero springt nicht */}
       <div className="phemi-answer">
-        <div key={`w${view.seq}`} className="phemi-who phemi-swap" style={{ '--d': `${swapDelay}ms` } as CSSProperties}>
-          <p className="phemi-kicker">{m.home.hemi.inMajority}</p>
-          <div className="phemi-label">
-            <PatternGlyph groups={groups} majority={item.majority} size="row" />
-            <span>{label}</span>
-          </div>
+        <div className="phemi-stack phemi-who-stack">
+          {slides.map((x, i) =>
+            i === index ? (
+              <div key={`w${view.seq}`} className="phemi-who phemi-swap" style={{ '--d': `${swapDelay}ms` } as CSSProperties}>
+                <p className="phemi-kicker">{m.home.hemi.inMajority}</p>
+                <div className="phemi-label">
+                  <PatternGlyph groups={groups} majority={item.majority} size="row" />
+                  <span>{label}</span>
+                </div>
+              </div>
+            ) : (
+              <div key={`g${i}`} className="phemi-who phemi-ghost" aria-hidden="true">
+                <p className="phemi-kicker">{m.home.hemi.inMajority}</p>
+                <div className="phemi-label">
+                  <PatternGlyph groups={orderedGroups(x.seatsFrom)} majority={x.item.majority} size="row" />
+                  <span>{nameOf(x)}</span>
+                </div>
+              </div>
+            ),
+          )}
         </div>
-        <p key={`s${view.seq}`} className="phemi-share phemi-swap" style={{ '--d': `${swapDelay + 80}ms` } as CSSProperties}>
-          <span className="phemi-pct num">{share ?? item.count}</span>
-          <span>{share ? m.home.hemi.shareLabel : ''}</span>
-        </p>
+        <div className="phemi-stack">
+          {slides.map((x, i) =>
+            i === index ? (
+              <p key={`s${view.seq}`} className="phemi-share phemi-swap" style={{ '--d': `${swapDelay + 80}ms` } as CSSProperties}>
+                <span className="phemi-pct num">{share ?? item.count}</span>
+                <span>{share ? m.home.hemi.shareLabel : ''}</span>
+              </p>
+            ) : (
+              <p key={`g${i}`} className="phemi-share phemi-ghost" aria-hidden="true">
+                <span className="phemi-pct num">{x.item.share != null ? pct(x.item.share) : x.item.count}</span>
+                <span>{x.item.share != null ? m.home.hemi.shareLabel : ''}</span>
+              </p>
+            ),
+          )}
+        </div>
       </div>
 
       <div className="phemi-controls">
@@ -357,7 +384,15 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
         {k > 1 && (
           <PlayPauseButton playing={playing} onClick={() => setPlaying((p) => !p)} className="phemi-play" labels={m.home.hemi} />
         )}
-        <span className="phemi-note">{slide.seatsNote}</span>
+        {/* Alle Vermerke im selben Feld übereinander, nur der aktuelle sichtbar: die Zeile umbricht für jeden
+            Rat gleich, und der Hero behält beim Wechsel seine Höhe */}
+        <span className="phemi-note">
+          {slides.map((x, i) => (
+            <span key={i} className={i === index ? undefined : 'phemi-ghost'} aria-hidden={i === index ? undefined : true}>
+              {x.seatsNote}
+            </span>
+          ))}
+        </span>
       </div>
       <p className="visually-hidden" aria-live="polite">
         {announce}

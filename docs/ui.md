@@ -81,6 +81,9 @@ Entscheid 12.12.2026 (Karte «Wegweiser, Seiten mit Namen», Tafeln StandStartWe
 StandStartWegweiserMobil): Die Startseite ist Wegweiser, die Bilanz ist Auswertung. Seiten heissen mit
 Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «Bilanz».
 
+- Hero gleich hoch für beide Räte: Satz, Antwort und Vermerk aller Folien liegen im selben Feld übereinander
+  (`.home-lead-stack`, `.phemi-stack`, `.phemi-note`), nur die aktuelle sichtbar; die Grafik hat die Höhe des
+  höchsten Halbrunds. Beim Wechsel Nationalrat/Ständerat springt nichts, auf keiner Breite.
 - Hero (Sandstein-Fläche, `h1` «Wer mit wem?»): je Rat eine Folie im Halbrund mit dem häufigsten Muster
   der neusten Session (`headline.first` aus dem Kopf der Session), Nationalrat vor Ständerat, ein Punkt
   je Rat. Der Satz folgt dem Rat im Halbrund: Anteil des Musters aus dem Export (unter der Mindestzahl
