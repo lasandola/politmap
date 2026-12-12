@@ -129,7 +129,15 @@ def run_pairs(
         info = model_info(pair.checker)
         try:
             for bid, record in sorted(records.items()):
-                if record.get("error") or not record.get("texts") or budget.exhausted():
+                untranslated = ((record.get("generated") or {}).get("translation") or {}).get(
+                    "skipped"
+                )
+                if (
+                    record.get("error")
+                    or not record.get("texts")
+                    or untranslated
+                    or budget.exhausted()
+                ):
                     continue
                 try:
                     record = ai_check(chosen[bid], record, settings, pair.checker, client, info)

@@ -1,5 +1,6 @@
 import type { CouncilKey, LegislatureBoth, LegislatureBothSession } from '../data/types'
-import { formatDateTime, formatDay, listJoin, pick, useI18n } from '../i18n'
+import { formatDay, formatFetched, listJoin, pick, useI18n } from '../i18n'
+import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
@@ -37,7 +38,7 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
     lang,
     path: `leg${data.legislature}/`,
     title: [title, m.brand].join(' · '),
-    description: provisional && fetched ? `${lead} (${badge}, ${m.status.asOf} ${formatDateTime(fetched, m)})` : lead,
+    description: provisional && fetched ? `${lead} (${badge}, ${m.status.fetched(formatFetched(fetched))})` : lead,
   })
 
   return (
@@ -63,19 +64,15 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
           </p>
         </div>
         <p className="data-status">
-          <span className="badge status">{badge}</span>
+          <StatusBadge provisional={provisional} />{' '}
           <span>
             {state.count > 0 && (
               <>
                 {m.legBoth.sessions(state.count, state.running)}
-                {fetched && <span aria-hidden="true"> · </span>}
+                {fetched && <Sep />}
               </>
             )}
-            {fetched && (
-              <>
-                {m.status.asOf} <time dateTime={fetched}>{formatDateTime(fetched, m)}</time>
-              </>
-            )}
+            {fetched && fetchedParts(state.count > 0 ? m.status.fetched : m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}
           </span>
         </p>
       </section>

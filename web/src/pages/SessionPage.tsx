@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { CouncilKey, GroupCode, LocalizedText, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
-import { formatDateTime, formatDay, listJoin, pick, useI18n } from '../i18n'
+import { formatDay, formatFetched, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { untilText } from '../lib/dataStatus'
+import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
+import { standDate, standLine } from '../lib/dataStatus'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
@@ -54,7 +55,8 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   const provisional = session.status === 'provisional'
   const badge = provisional ? m.status.provisional : m.status.final
 
-  // «Bis Sitzungstag …» je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite
+  // Stand je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite. Gleicher Stand in
+  // beiden Räten: nur einmal genannt (12.12.2026)
   const nrHead = useReportHead(session.reports.nr ?? null)
   const srHead = useReportHead(session.reports.sr ?? null)
   const sittingDays: Partial<Record<CouncilKey, number>> = {}
@@ -62,11 +64,12 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     const head = c === 'nr' ? nrHead : srHead
     if (head?.state === 'ready' && head.data.sittingDays) sittingDays[c] = head.data.sittingDays.length
   }
-  const until = councils.flatMap((c) => {
+  const dates = councils.flatMap((c) => {
     const head = c === 'nr' ? nrHead : srHead
-    const t = head?.state === 'ready' ? untilText(head.data, m) : null
-    return t ? [m.status.inCouncil(m.council[COUNCIL[c]], t)] : []
+    const d = head?.state === 'ready' ? standDate(head.data, m) : null
+    return d ? [{ council: m.council[COUNCIL[c]], date: d }] : []
   })
+  const stand = standLine(dates, m)
 
   // Kopf zur Laufzeit (nur die neuste Session ist vorgerendert; deren Kopf bleibt, lib/pageHead.ts).
   // Beschreibung wie beim Vorrendern: der Satz unter dem Titel, vorläufig mit Status und Abrufzeit.
@@ -74,7 +77,7 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     lang,
     path: `${session.sessionId}/`,
     title: [title, m.brand].join(' · '),
-    description: provisional && fetched ? `${lead} (${badge}, ${m.status.asOf} ${formatDateTime(fetched, m)})` : lead,
+    description: provisional && fetched ? `${lead} (${badge}, ${m.status.fetched(formatFetched(fetched))})` : lead,
   })
 
   return (
@@ -100,20 +103,12 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           </p>
         </div>
         <p className="data-status">
-          <span className="badge status">{badge}</span>
-          {(until.length > 0 || fetched) && (
+          <StatusBadge provisional={provisional} />{' '}
+          {(stand || fetched) && (
             <span>
-              {until.map((t) => (
-                <span key={t}>
-                  {t}
-                  <span aria-hidden="true"> · </span>
-                </span>
-              ))}
-              {fetched && (
-                <>
-                  {m.status.asOf} <time dateTime={fetched}>{formatDateTime(fetched, m)}</time>
-                </>
-              )}
+              {stand}
+              {stand && fetched && <Sep />}
+              {fetched && fetchedParts(stand ? m.status.fetched : m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}
             </span>
           )}
         </p>

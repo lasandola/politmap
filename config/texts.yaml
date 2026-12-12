@@ -21,12 +21,22 @@
 #        im Auftrag, gesperrt wird erst über limit_*; dazwischen over_target als Hinweis).
 #        KI-Prüfung: translation nur bei anderer Aussage, jeder Befund zitiert die Wörter aus
 #        dem Satz (words), sonst Nachfrage. Prompts 5.
-version: "0.9.0"
+# 0.10.0: Übersetzen statt neu schreiben: Die Texte entstehen auf Deutsch, fr und it sind
+#        Übersetzungen Satz für Satz (Anzahl Sätze und Fakten aus de). Begriffsliste mit
+#        amtlichen Übersetzungen (config/glossary.yaml, Prüfung glossary_term). KI-Prüfung mit
+#        amtlichen Texten in fr und it, zweite Meinung zu jedem Befund (ai_check.confirm) und
+#        einer Korrektur bestätigter Befunde (correction.ai_rounds). Prüfsatz für Messläufe
+#        (evaluation_sets). Prompts 6.
+version: "0.10.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
 # 4: Korrekturauftrag an den Schreiber (correct).
-prompt_version: "5"
+# 5: translation nur bei anderer Aussage, words aus dem Satz (check).
+# 6: Übersetzung (translate), zweite Meinung (confirm), Begriffsliste, einfache Sprache ohne
+#    Erklärungen aus Vorwissen (write), amtliche Angaben als Beleg (check), Korrektur auch
+#    für Befunde der KI-Prüfung (correct).
+prompt_version: "6"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -131,6 +141,9 @@ checks:
     # nach K18 ohne menschliche Freigabe online, eine nicht zugeschriebene Begründung wäre
     # eine Falschangabe (P8). ai_check_missing folgt mit dem Neuschreiben des Bestands.
     missing_attribution: fail
+    # Begriff der Begriffsliste im deutschen Satz, aber in der fr- oder it-Fassung desselben
+    # Satzes weder der amtliche Name noch die amtliche Abkürzung (config/glossary.yaml)
+    glossary_term: warn
 
 # Sätze, die sich auf Fakten aus diesen Feldern stützen, geben wieder, was die Urheber
 # sagen. Sie brauchen in jeder Fassung und Sprache eine Zuschreibung (Wortanfang, ohne
@@ -141,20 +154,38 @@ attribution:
     de: [laut, gemäss, begründung, motion, postulat, initiative, urheber, verlangt, fordert]
     fr: [selon, d'après, développement, motion, postulat, initiative, auteur, demande, texte]
     it: [secondo, motivazione, mozione, postulato, iniziativa, autore, chiede, testo]
+  # Wendungen der Zuschreibung, wie sie die Übersetzung wiedergibt (Auftrag translate)
+  phrases:
+    - {de: "laut Begründung", fr: "selon le développement", it: "secondo la motivazione"}
+    - {de: "laut Bundesrat", fr: "selon le Conseil fédéral", it: "secondo il Consiglio federale"}
 
-# Korrekturrunde (docs/texte.md, Korrektur): Hat ein Text nach den Regelprüfungen Befunde
-# der Stufe fail (nur Regeln, nicht ai_*), bekommt das schreibende Modell einen Auftrag
-# (config/prompts/correct.md), nur die betroffenen Sätze zu ändern, mit Fakten nur aus der
-# Belegliste. Danach laufen alle Regeln neu, dann die KI-Prüfung. Befunde der KI-Prüfung
-# lösen keine Korrektur aus. max_rounds: höchstens so viele Korrekturaufträge pro Geschäft.
+# Korrektur (docs/texte.md, Korrektur): Hat die deutsche Fassung nach den Regelprüfungen
+# Befunde der Stufe fail (nur Regeln, nicht ai_*), bekommt das schreibende Modell einen
+# Auftrag (config/prompts/correct.md), nur die betroffenen Sätze zu ändern, mit Fakten nur aus
+# der Belegliste. Danach folgt die Übersetzung; Regelbefunde fail in fr oder it lösen einmal
+# eine neue Übersetzung nur der betroffenen Sätze aus. max_rounds: höchstens so viele
+# Korrekturaufträge der deutschen Fassung pro Geschäft (der Code begrenzt auf 1).
+# ai_rounds: höchstens so viele Korrekturen für bestätigte Befunde der KI-Prüfung pro Geschäft
+# (der Code begrenzt auf 1): deutsche Sätze korrigiert der Schreiber, die zugehörigen fr- und
+# it-Sätze werden neu übersetzt; danach Regeln und KI-Prüfung noch einmal. enabled: false
+# schaltet beide aus.
 correction:
   enabled: true
   max_rounds: 1
+  ai_rounds: 1
 
 # KI-Prüfung: Fehlen in der Antwort Urteile, folgen höchstens so viele Nachfragen nur mit
 # den fehlenden Sätzen. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft.
+# confirm: Zu jedem Befund fragt der Lauf dasselbe Prüfmodell ein zweites Mal, nur zu
+# diesem Satz (config/prompts/confirm.md). Nicht bestätigte Befunde sperren nicht, sie stehen
+# mit Grund unter checks.ai.dismissed. Keine zweite Meinung zu Befunden ohne Prüfgegenstand
+# (Zitat nicht im Satz, Urteil «problem» ohne Befund): Sie sperren direkt.
+# max_confirm: höchstens so viele Aufrufe der zweiten Meinung pro Geschäft und Prüfung
+# (Kosten); weitere Befunde bleiben bestehen und sperren.
 ai_check:
   follow_up_rounds: 1
+  confirm: true
+  max_confirm: 6
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
@@ -459,3 +490,48 @@ budget:
   # nächste Lauf wiederholt: docs/texte.md (Kostendeckel).
   max_chf_per_run: 10
   min_reserve_share: 0.01
+
+# Prüfsätze für Messläufe: feste Listen von Geschäften, gerechnet mit
+# `monitor texts run --set <Name>` oder im Workflow KI-Texte mit der Eingabe set
+# (docs/texte-lokal.md, Prüfsatz). Die Session steht nur zur Auswahl der Rohdaten und zur
+# Nachvollziehbarkeit dabei; die Quelle kommt wie bei jeder Auswahl aus dem neusten Abruf.
+evaluation_sets:
+  pruefsatz:
+    # Regel (12.12.2026): 10 Geschäfte der Session 5216 aus dem Probelauf vom 11.12.2026,
+    # dazu je 10 aus den Sessionen 5215 und 5214. Kandidaten sind die Geschäfte im Snapshot
+    # des Nationalrats der Session (Release nr-leg52), deren Ausgangslage oder eingereichter
+    # Text in de, fr und it nicht leer ist, ohne Geschäfte, die schon im Prüfsatz stehen.
+    # Pro Session nach Geschäftstyp: 3 Geschäfte des Bundesrats, 3 Motionen, 2 Postulate,
+    # 1 parlamentarische Initiative, 1 Standesinitiative; innerhalb eines Typs die ersten
+    # nach SHA-256 (hexadezimal, aufsteigend) von «<Session>:<Geschäfts-ID>».
+    businesses:
+      - {number: "24.3230", session: 5216}
+      - {number: "25.3246", session: 5216}
+      - {number: "25.4154", session: 5216}
+      - {number: "26.023", session: 5216}
+      - {number: "26.059", session: 5216}
+      - {number: "26.3523", session: 5216}
+      - {number: "26.4070", session: 5216}
+      - {number: "26.4121", session: 5216}
+      - {number: "26.4184", session: 5216}
+      - {number: "26.4320", session: 5216}
+      - {number: "26.022", session: 5215}
+      - {number: "26.029", session: 5215}
+      - {number: "26.040", session: 5215}
+      - {number: "24.4494", session: 5215}
+      - {number: "26.3668", session: 5215}
+      - {number: "26.3272", session: 5215}
+      - {number: "25.4599", session: 5215}
+      - {number: "26.3136", session: 5215}
+      - {number: "25.452", session: 5215}
+      - {number: "19.320", session: 5215}
+      - {number: "26.033", session: 5214}
+      - {number: "26.026", session: 5214}
+      - {number: "25.091", session: 5214}
+      - {number: "25.4776", session: 5214}
+      - {number: "24.3717", session: 5214}
+      - {number: "26.3102", session: 5214}
+      - {number: "24.4219", session: 5214}
+      - {number: "24.4119", session: 5214}
+      - {number: "24.447", session: 5214}
+      - {number: "24.304", session: 5214}

@@ -59,7 +59,10 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Legende «nicht gezählt (fast einstimmig oder Stimmengleichheit)».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
-- Datenstand auf Bilanz und Abstimmungen: Status, «bis Sitzungstag …» und Abrufzeit. Die geplanten
+- Datenstand auf Bilanz und Abstimmungen, kurz (12.12.2026): Symbol und Status in der Kapsel, «Stand
+  ‹letzter Sitzungstag›» (am Sitzungstag selbst mit der Zeit der letzten Abstimmung) und «abgerufen
+  ‹TT.MM.JJJJ, hh:mm›». Haben beide Räte denselben Stand, steht er auf der Session-Seite nur einmal,
+  sonst «Stand Nationalrat …, Ständerat …». Abstimmungsseite nur die Abrufzeit. Die geplanten
   Abrufe stehen nur auf der Seite Daten unter «Letzter Abruf», solange eine Session läuft (10.12.2026).
   Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
   Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).

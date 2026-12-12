@@ -335,8 +335,9 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
 .badge.undetermined { color: var(--ink); border: 1px dashed var(--sec); padding: 3px 10px; font-weight: 500; }
 .badge.status { color: var(--ink); border: 1px solid var(--muted-line); padding: 3px 10px; font-weight: 500; }
 .data-status { margin: 0; font: 400 14px/1.6 var(--sans); color: var(--sec); }
-.data-status .badge { display: inline-block; margin-right: 8px; }
-.data-status time { white-space: nowrap; }
+.data-status .badge { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; vertical-align: 1px; }
+.status-icon { flex: none; margin-left: -3px; }
+.data-status time, .data-fetched { white-space: nowrap; }
 
 /* Nach Typ */
 .type-rows { display: flex; flex-direction: column; max-width: 900px; }

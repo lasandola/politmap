@@ -20,7 +20,14 @@ from pipeline.texts.settings import load_text_settings
 from pipeline.texts.source import load_sources
 from tests.test_texts_checks import record as rule_record
 from tests.test_texts_checks import sentence
-from tests.test_texts_generate import TEXTS, check_answer, fake_server, motion_snapshot, source  # noqa: F401
+from tests.test_texts_generate import (  # noqa: F401
+    TEXTS,
+    check_answer,
+    confirm_answer,
+    fake_server,
+    motion_snapshot,
+    source,
+)
 
 SETTINGS = load_text_settings()
 FIELDS = ["title", *SETTINGS.source_fields]
@@ -238,6 +245,10 @@ def test_check_verdicts(source):  # noqa: F811
     def answer(rewrite):
         def handler(request):
             body = json.loads(request.content)
+            if "zweite Meinung" in body["messages"][0]["content"]:
+                data = confirm_answer(body["messages"][1]["content"])
+                text = json.dumps(data, ensure_ascii=False)
+                return httpx.Response(200, json={"choices": [{"message": {"content": text}}]})
             data = check_answer(body["messages"][1]["content"])
             rewrite(data["sentences"])
             text = json.dumps(data, ensure_ascii=False)
