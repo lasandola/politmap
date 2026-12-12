@@ -3212,16 +3212,16 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tile.tone-sofar .st-tile-day, .st-tile.tone-sofar .st-tile-clock { color: var(--st-bi-acc); }
 .st-tile-clock { display: flex; }
 .st-tile-label { font: 500 11.5px/1.2 var(--sans); }
-/* Anklickbar machen (Sar, 12.12.2026): Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
+/* Anklickbar machen (Sar, 12.12.2026): dezentes Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
 .st-tile { position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .st-tile:hover { transform: translateY(-3px); }
 .st-tile-play {
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--st-ov-acc); color: var(--st-ov);
+  display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid currentColor; color: var(--st-ov-sec);
 }
-.st-tile.tone-sofar .st-tile-play { background: var(--st-bi-acc); color: var(--st-bi); }
+.st-tile.tone-sofar .st-tile-play { color: var(--st-bi-sec); }
 .st-play-ico { fill: currentColor; }
-.st-tile-play .st-play-ico { width: 11px; height: 11px; margin-left: 1px; }
+.st-tile-play .st-play-ico { width: 8px; height: 8px; margin-left: 1px; }
 .st-entry-play {
   position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px 0 14px;
   border-radius: 999px; background: var(--st-ov-acc); color: var(--st-ov); font: 600 15px var(--sans); text-decoration: none;
