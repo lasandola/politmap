@@ -114,8 +114,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
   als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Legislatur ohne
-  Geschäftsübersicht. «Bilanz» im Kopf, `a.home-cta` und «Los geht’s» im Intro führen zur Session-Seite
-  der neusten Session; fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
+  Geschäftsübersicht. «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
+  der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
 - Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
   und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).

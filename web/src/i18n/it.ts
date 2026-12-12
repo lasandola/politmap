@@ -757,7 +757,7 @@ const it: Messages = {
     open: 'In breve: chi decide?',
     skip: 'Salta l’introduzione',
     go: 'Iniziamo',
-    toSession: 'All’ultima sessione, entrambe le Camere',
+    toHome: 'Alla pagina iniziale',
     again: 'Rivedi',
     back: 'Indietro',
     next: 'Avanti',

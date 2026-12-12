@@ -198,7 +198,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           {slides.length > 0 ? <PatternHemicycle slides={slides} onSlide={setHeroAt} /> : loading && <div className="phemi phemi-wait" aria-hidden="true" />}
         </div>
       </section>
-      {introOpen && intro && <IntroStory data={intro} goHref={reportHref} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
+      {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
       {!state && !bodyLoading && (
         <div className="wrap home-body">
