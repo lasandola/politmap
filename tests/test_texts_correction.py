@@ -383,6 +383,56 @@ def test_unquoted_finding_in_last_round_still_blocks(source):
     assert r["checks"]["status"] == "fail"
 
 
+def test_quoted_in_sentence_compares_whole_words():
+    from pipeline.texts.generate import quoted_in_sentence
+
+    assert quoted_in_sentence('"Gesetz"', "Das «Gesetz» gilt.")
+    assert quoted_in_sentence("E-ID", "Die E\u2011ID kommt.")
+    assert quoted_in_sentence("Bundesrat, beantragt", "Der Bundesrat beantragt Ablehnung.")
+    assert quoted_in_sentence("L'OFSP", "Selon l’OFSP, rien.")
+    assert not quoted_in_sentence("ab", "Der Bundesrat beantragt Ablehnung.")
+    assert not quoted_in_sentence("", "Satz.") and not quoted_in_sentence(None, "Satz.")
+
+
+def test_discarded_verdict_without_new_one_is_kept_marked(source):
+    """Review PR 10: Liefert die Nachfrage kein Urteil, bleibt das verworfene gekennzeichnet."""
+    record, _ = _write(source)
+    log: list = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        user = body["messages"][1]["content"]
+        log.append(user)
+        data = check_answer(user)
+        if len(log) == 1:
+            _with_finding("steht nirgends")(data["sentences"])
+        else:
+            data["sentences"] = []
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": json.dumps(data)}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = ChatClient(CHECKER.endpoint, transport=httpx.MockTransport(handler))
+    r = ai_check(source, record, SETTINGS, CHECKER, client)
+    (f,) = r["checks"]["ai"]["findings"]
+    assert len(log) == 2 and "Zitat steht nicht im Satz" in f["detail"]
+    assert r["checks"]["status"] == "fail"
+
+
+def test_limit_below_target_is_rejected(tmp_path):
+    from pipeline.texts.settings import CONFIG, PROMPTS, load_text_settings
+
+    text = (CONFIG / "texts.yaml").read_text(encoding="utf-8")
+    bad = tmp_path / "texts.yaml"
+    bad.write_text(text.replace("limit_chars: 150", "limit_chars: 100"), encoding="utf-8")
+    with pytest.raises(ValueError, match="limit_chars ist kleiner als max_chars"):
+        load_text_settings(bad, PROMPTS)
+
+
 def test_still_missing_after_follow_up_is_not_checked(source):
     record, _ = _write(source)
     log: list = []

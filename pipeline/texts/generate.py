@@ -17,7 +17,6 @@ import os
 import re
 import shutil
 import subprocess
-import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -176,20 +175,19 @@ def _check_validator(ids: list[str]):
     return validate
 
 
-_QUOTE_CHARS = str.maketrans({"’": "'", "‘": "'", "`": "'", "\u00a0": " ", "\u202f": " "})
-
-
 def _norm_words(text: str) -> str:
-    t = unicodedata.normalize("NFC", text).translate(_QUOTE_CHARS).casefold()
-    t = re.sub(r"\s+", " ", t)
-    return t.strip(" «»\"'„“”‹›.,;:!?()[]…-")
+    # Vereinheitlichung wie bei den Belegzitaten, dann ohne Gross-/Kleinschreibung und
+    # Satzzeichen: Verglichen werden nur Wörter und Zahlen, mit Wortgrenzen.
+    t = normalize(text).casefold()
+    return " ".join(re.findall(r"\w+", t))
 
 
 def quoted_in_sentence(words: str | None, sentence: str) -> bool:
-    """Steht das Zitat eines Befunds (words) im geprüften Satz? Gross-/Kleinschreibung,
-    Leerraum, Apostrophe und Satzzeichen am Rand zählen nicht. Leer oder fehlend: nein."""
+    """Steht das Zitat eines Befunds (words) im geprüften Satz? Verglichen werden die Wörter
+    in ihrer Reihenfolge, ohne Gross-/Kleinschreibung, Leerraum und Satzzeichen, nur ganze
+    Wörter («ab» steht nicht in «Ablehnung»). Leer oder fehlend: nein."""
     w = _norm_words(words or "")
-    return bool(w) and w in _norm_words(sentence)
+    return bool(w) and f" {w} " in f" {_norm_words(sentence)} "
 
 
 def _source_block(src: BusinessSource, lang: str, limit: int, with_title: bool = True) -> str:
@@ -740,6 +738,16 @@ def check_messages(
     return settings.prompts["check"], user
 
 
+def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
+    """Übernimmt ein Urteil; Befunde, deren Wörter nicht im Satz stehen, gekennzeichnet."""
+    for y in x["findings"]:
+        if not quoted_in_sentence(y.get("words"), text):
+            y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
+    found[x["id"]] += x["findings"]
+    if x["verdict"] == "problem":
+        problem.add(x["id"])
+
+
 def ai_check(
     src: BusinessSource,
     record: dict,
@@ -750,9 +758,12 @@ def ai_check(
 ) -> dict:
     """KI-Prüfung mit einem Modell einer anderen Familie als das schreibende.
 
-    Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile, folgen höchstens
-    ai_check.follow_up_rounds Nachfragen nur mit den fehlenden Sätzen; die Urteile werden
-    zusammengeführt. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
+    Jeder Satz bekommt ein Urteil. Fehlen in der Antwort Urteile oder nennt ein Befund in
+    words Wörter, die nicht im Satz stehen (dieses Urteil wird verworfen), folgen höchstens
+    ai_check.follow_up_rounds Nachfragen nur mit diesen Sätzen; die Urteile werden
+    zusammengeführt. In der letzten Runde bleibt ein Befund mit falschem Zitat stehen,
+    gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert.
+    Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft
     (ModelError, der Verbrauch aller Aufrufe zählt). Gespeichert werden die Befunde; ein
     Urteil «problem» ohne Befund wird als ai_other festgehalten, Befunde bei «ok» bleiben (P8)."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
@@ -766,6 +777,7 @@ def ai_check(
     asked = ids
     follow_up = {"rounds": 0, "sentences": 0}
     unquoted_total = 0
+    held: dict[str, dict] = {}  # verworfene Urteile, falls die Nachfrage keines liefert
     rounds = 1 + settings.check_follow_up_rounds
     for attempt in range(rounds):
         if attempt:
@@ -798,17 +810,19 @@ def ai_check(
                 # Befund mit Wörtern, die nicht im Satz stehen: Urteil verwerfen und nachfragen.
                 # In der letzten Runde bleibt er stehen und sperrt (P8), gekennzeichnet.
                 retry.add(x["id"])
+                held[x["id"]] = x
                 unquoted_total += len(unquoted)
                 continue
-            for y in unquoted:
-                y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
-            found[x["id"]] += x["findings"]
-            if x["verdict"] == "problem":
-                problem.add(x["id"])
+            _take_verdict(x, text, found, problem)
+            held.pop(x["id"], None)
         judged = {x["id"] for x in data["sentences"]} - retry
         asked = [i for i in asked if i not in judged]
         if not asked:
             break
+    for sid in [i for i in asked if i in held]:
+        lang, kind, n = where[sid]
+        _take_verdict(held[sid], record["texts"][lang][kind][n - 1]["text"], found, problem)
+        asked.remove(sid)
     if asked:
         raise ModelError(f"{checker.key}: ohne Urteil: {', '.join(asked)}", usage)
     findings = []
