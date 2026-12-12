@@ -9,7 +9,7 @@ import { hallSeats } from './hall.ts'
 //   3 alone     Keine Fraktion hat allein mehr als die Hälfte. Farben, Sitzleisten mit Hälfte-Marke.
 //   4 blocks    Keine festen Mehrheiten. Jede Fraktion rückt als Block nach aussen.
 //   5 mix       Mehrheiten von Geschäft zu Geschäft. Die drei häufigsten Mehrheiten je Rat.
-//   6 rows      Politmap zeigt, wer mit wem stimmte. Dieselben als Musterzeichen mit Anzahl.
+//   6 rows      Politmap zeigt, wer mit wem stimmte. Schema: Sitze werden zu Kästchen, Ja oben, Nein unten.
 //   7 go        Jetzt selbst ansehen. Knopf «Los geht’s» schliesst das Intro, die Startseite bleibt.
 //
 // Keine neue Rechnung, alle Zahlen aus den Exporten (Datenintegrität A43): Sitze, Mehrheitsmarke und

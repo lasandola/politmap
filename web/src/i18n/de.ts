@@ -841,9 +841,10 @@ const de = {
       `Die ${k ? `${['', '', 'zwei', 'drei'][k] ?? k} ` : ''}häufigsten Mehrheiten der ${legislature}. Legislatur`,
     legOn: 'in der Mehrheit',
     legOff: 'die übrigen',
-    rowsHead: (n: number) => `${n} ${n === 1 ? 'Abstimmung' : 'Abstimmungen'}`,
-    times: 'Mal',
-    glyphCap: 'Oben in der Mehrheit, unten die übrigen',
+    yes: 'Ja',
+    no: 'Nein',
+    patKey: 'Beispiel einer Abstimmung: oben die Mehrheit',
+    patNote: 'Schema, vereinfacht: So zeichnet Politmap jede Abstimmung.',
     calc: 'Mehrheitsrechner in der Werkstatt',
     // Fusszeile: Stand und Quelle der gezeigten Zahlen
     inText: (session: string) => session,
@@ -861,9 +862,9 @@ const de = {
       blocksC: (council: string, list: string) => `${council}: ${list}.`,
       mix: (cap: string, parts: string) => `${cap}, gefüllt in der Mehrheit, blass die übrigen. ${parts}`,
       mixC: (council: string, list: string) => `${council}: ${list}`,
-      rows: (legislature: number, parts: string) => `Musterzeichen mit Anzahl, ${legislature}. Legislatur. ${parts}`,
-      rowsC: (council: string, counted: string, list: string) => `${council}, ${counted}: ${list}.`,
-      rowsI: (names: string, n: number) => `${names} ${n} Mal`,
+      pat: (parts: string) =>
+        `Schema einer Abstimmung: Die Sitze jedes Rats werden zu einem Kästchen pro Fraktion über einer Linie. Wer Nein sagt, rückt unter die Linie. ${parts}`,
+      patC: (council: string, yes: string, no: string) => `${council}: Ja ${yes}; Nein ${no}.`,
     },
     // Häppchen und Startseite (viz/Nugget.tsx, NuggetPlaces.tsx)
     caption: (council: string, seats: number) => `${council} · ${seats} Sitze`,
