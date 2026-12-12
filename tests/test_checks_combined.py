@@ -546,3 +546,209 @@ def test_headline_coverage_copied(tmp_path, change):
     f = check(tmp_path)
     hits = [x for x in f.errors() if x.code == "session_both_mismatch" and "headline" in x.where]
     assert hits, [(x.code, x.where) for x in f.items]
+
+
+# Legislatur beider Räte (legislature-<n>.json) -----------------------------------------------
+
+
+def _leg_report(council: str, reports: list[dict], businesses: dict, downloaded: str,
+                status: str = "provisional") -> dict:  # fmt: skip
+    """Legislaturbericht aus Sessionsberichten desselben Rats (nur Felder, die combine liest)."""
+    rep = _report(council, 0, [v for r in reports for v in r["votes"]], businesses, downloaded,
+                  status=status, start=min(r["start"] for r in reports),
+                  end=max(r["end"] for r in reports))  # fmt: skip
+    rep.update(id=f"{council}-leg52", kind="legislature", title=_t("52. Legislatur"))
+    rep["sessions"] = [r["id"] for r in reports]
+    rep.pop("sessionType")
+    return rep
+
+
+def _leg_reports() -> dict[str, dict]:
+    reports = _reports()
+    nr = _leg_report(
+        "nr", [reports["nr-5215"], reports["nr-5216"]],
+        {"100": _entry(100, "24.500", "Legislatur NR", ["social"]),
+         "101": _entry(101, "25.1000", "Hunderttausend", []),
+         "102": _entry(102, "25.082", "Zweiundachtzig", ["health", "social"])},
+        "2026-12-11T10:00:00+00:00", status="final",
+    )  # fmt: skip
+    sr = _leg_report(
+        "sr", [reports["sr-5216"]],
+        {"100": _entry(100, "24.500", "Legislatur SR", ["health"]),
+         "164": _entry(164, "26.001", "Ohne Feld", [])},
+        "2026-12-11T09:00:00+00:00",
+    )  # fmt: skip
+    return {**reports, nr["id"]: nr, sr["id"]: sr}
+
+
+@pytest.fixture
+def leg_export(tmp_path: Path) -> Path:
+    for rid, rep in _leg_reports().items():
+        _write(tmp_path / f"{rid}.json", rep)
+    write_derived(tmp_path)
+    return tmp_path
+
+
+def test_legislature_by_hand(leg_export):
+    d = _load(leg_export, "legislature-52.json")
+    assert (d["id"], d["kind"], d["legislature"]) == ("legislature-52", "legislatureBoth", 52)
+    assert "sessionType" not in d
+    assert d["title"] == _t("52. Legislatur")
+    assert (d["start"], d["end"]) == ("2026-09-08", "2026-12-18")
+    assert d["status"] == "provisional"  # SR-Bericht vorläufig
+    assert d["reports"] == {"nr": "nr-leg52", "sr": "sr-leg52"}
+    assert d["source"]["sr"]["downloadedAt"] == "2026-12-11T09:00:00+00:00"
+    assert d["topicFieldsVersion"] == "0.2.0"
+    assert list(d["councils"]) == ["nr", "sr"]
+    assert d["councils"]["nr"]["businesses"] == 3 and d["councils"]["sr"]["businesses"] == 2
+    assert d["councils"]["nr"]["report"] == "nr-leg52"
+    assert d["councils"]["nr"]["topBusiness"]["title"] == _t("Legislatur NR")
+    # 100, 101, 102, 164; nur 100 in beiden Räten: total = 3 + 2 - 1
+    assert d["businesses"] == {"total": 4, "both": 1}
+    social, health = d["topicFields"]
+    assert social == {"id": "social", "label": _t("Sozial"), "businesses": 2, "nr": 2, "sr": 0}
+    assert health == {"id": "health", "label": _t("Gesundheit"), "businesses": 2, "nr": 1,
+                      "sr": 1}  # fmt: skip
+    assert d["withoutField"] == 2  # 101 und 164
+    assert [s["sessionId"] for s in d["sessions"]] == [5215, 5216]
+    s15, s16 = d["sessions"]
+    assert s15["councils"] == ["nr"] and s16["councils"] == ["nr", "sr"]
+    assert s15["finals"] == {"entries": 0, "opposed": 0, "nr": 0}
+    assert s16["finals"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
+    assert s16["opposed"] == [True, True, True, True, False, False]
+    assert s16["businesses"] == 4 and s15["businesses"] == 1
+    assert s16["status"] == "provisional" and s15["status"] == "final"
+    assert d["finalsSummary"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
+
+
+def test_legislature_clean_passes(leg_export):
+    f = check(leg_export)
+    assert f.ok and not f.items, [(x.code, x.where, x.message) for x in f.items]
+
+
+LEG_MUTATIONS = [
+    (_set(["businesses", "total"], 5), "legislature_both_mismatch"),
+    (_set(["businesses", "both"], 0), "legislature_both_mismatch"),
+    (_set(["legislature"], "52"), "legislature_both_mismatch"),
+    (_set(["status"], "final"), "legislature_both_mismatch"),
+    (_set(["end"], "2026-12-17"), "legislature_both_mismatch"),
+    (_set(["reports"], {"sr": "sr-leg52", "nr": "nr-leg52"}), "legislature_both_mismatch"),
+    (_set(["source", "nr", "rulesVersion"], "9.9.9"), "legislature_both_mismatch"),
+    (_set(["topicFieldsVersion"], None), "legislature_both_mismatch"),
+    (_set(["councils", "sr", "businesses"], 3), "legislature_both_mismatch"),
+    (_set(["councils", "nr", "totals", "counted"], 0), "legislature_both_mismatch"),
+    (_set(["councils", "nr", "patterns", "other", "maxCount"], 1), "legislature_both_mismatch"),
+    (_set(["councils", "nr", "topBusiness", "title"], _t("x")), "legislature_both_mismatch"),
+    (lambda d: d["councils"].pop("sr"), "legislature_both_mismatch"),
+    (_set(["topicFields", 1, "businesses"], 3), "legislature_both_mismatch"),
+    (_set(["topicFields", 0, "sr"], 1), "legislature_both_mismatch"),
+    (_set(["topicFields", 0, "items"], [100, 102]), "legislature_both_mismatch"),
+    (_set(["withoutField"], 1), "legislature_both_mismatch"),
+    (lambda d: d.update(sessionType="1861001"), "legislature_both_mismatch"),
+    (_set(["sessions", 1, "businesses"], 3), "legislature_both_mismatch"),
+    (_set(["sessions", 1, "councils"], ["sr", "nr"]), "legislature_both_mismatch"),
+    (_set(["sessions", 1, "finals", "opposed"], 3), "legislature_both_mismatch"),
+    (lambda d: d["sessions"][0]["finals"].pop("nr"), "legislature_both_mismatch"),
+    (_set(["sessions", 1, "opposed", 4], True), "legislature_both_mismatch"),
+    (lambda d: d["sessions"][1]["opposed"].pop(), "legislature_both_mismatch"),
+    (_set(["sessions", 0, "status"], "provisional"), "legislature_both_mismatch"),
+    (_set(["finalsSummary", "entries"], 7), "legislature_both_mismatch"),
+    (_set(["finalsSummary", "sr"], 3), "legislature_both_mismatch"),
+    (lambda d: d["sessions"].reverse(), "legislature_both_sessions"),
+    (lambda d: d["sessions"].pop(0), "legislature_both_sessions"),
+    (lambda d: d.pop("sessions"), "legislature_both_sessions"),
+]
+
+
+@pytest.mark.parametrize(("fn", "code"), LEG_MUTATIONS)
+def test_legislature_mutation_turns_red(leg_export, fn, code):
+    _mutate(leg_export, "legislature-52.json", fn)
+    f = check(leg_export)
+    assert code in f.codes("error"), [(x.code, x.where) for x in f.items]
+    hit = next(x for x in f.items if x.code == code)
+    assert hit.expected is not None or hit.actual is not None
+
+
+def test_legislature_one_council(tmp_path):
+    """Nur ein Legislaturbericht: both = 0, nur dieser Rat; Sessionen beider Räte bleiben."""
+    reports = _leg_reports()
+    reports.pop("sr-leg52")
+    for rid, rep in reports.items():
+        _write(tmp_path / f"{rid}.json", rep)
+    write_derived(tmp_path)
+    d = _load(tmp_path, "legislature-52.json")
+    assert d["businesses"] == {"total": 3, "both": 0} and list(d["councils"]) == ["nr"]
+    assert list(d["source"]) == ["nr"] and "sr" not in d["topicFields"][0]
+    assert d["finalsSummary"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
+    assert check(tmp_path).ok
+
+
+def test_legislature_sessions_by_report_field(leg_export):
+    """Massgeblich ist legislature der Sessionsberichte, nicht sessions der Legislaturberichte."""
+    _mutate(leg_export, "nr-5215.json", _set(["legislature"], 51))
+    f = check(leg_export)
+    hits = [x for x in f.errors() if x.code == "legislature_both_sessions"]
+    assert hits and (hits[0].expected, hits[0].actual) == ("[5216]", "[5215, 5216]")
+
+
+def test_legislature_missing_and_orphan(leg_export):
+    (leg_export / "legislature-52.json").rename(leg_export / "legislature-53.json")
+    f = check(leg_export)
+    assert {Path(x.where).name for x in f.items if x.code == "combined_missing"} == {
+        "legislature-52.json"
+    }
+    assert {Path(x.where).name for x in f.items if x.code == "combined_orphan"} == {
+        "legislature-53.json"
+    }
+
+
+def test_legislature_without_leg_report_no_file(export):
+    """Ohne Legislaturbericht keine Datei, auch mit Sessionsberichten der Legislatur."""
+    assert not (export / "legislature-52.json").exists()
+    _write(export / "legislature-52.json", {})
+    assert "combined_orphan" in check(export).codes("error")
+
+
+@pytest.mark.parametrize(
+    ("name", "fn"),
+    [
+        ("sr-leg52.json", _set(["title"], _t("andere"))),
+        ("sr-leg52.json", _set(["topicFields", "version"], "0.1.0")),
+        ("sr-leg52.json", _set(["legislature"], 51)),
+        ("sr-leg52.json", _set(["id"], "sr-leg53")),
+        ("sr-leg52.json", _set(["council"], "NR")),
+        ("nr-leg52.json", lambda d: d["votes"][0].update(start="kein Datum")),
+    ],
+)
+def test_legislature_inputs(leg_export, name, fn):
+    _mutate(leg_export, name, fn)
+    assert "combined_input" in check(leg_export).codes("error")
+
+
+def test_legislature_file_not_a_report(leg_export):
+    by_path: dict[Path, dict] = {}
+    reports = load_exports([leg_export], by_path)
+    assert "legislature-52" not in reports
+    f = Findings()
+    latest_session_files([leg_export], f)
+    hint = next(x for x in f.items if x.code == "latest_session_only")
+    assert "2 Sessionen beider Räte, 1 Legislaturen beider Räte" in hint.message
+
+
+def test_schema_accepts_legislature_file(leg_export):
+    doc = _load(leg_export, "legislature-52.json")
+    f = Findings()
+    check_export_schema({}, {}, {}, "x", f, combined=[("legislature-52.json", doc, True)])
+    assert not f.items, [(x.code, x.where) for x in f.items]
+    for change, code in [
+        (lambda d: d.update(extra=1), "schema_unknown_key"),
+        (lambda d: d["topicFields"][0].update(items=[100]), "schema_unknown_key"),
+        (lambda d: d["sessions"][0].update(memberId=1), "schema_person_key"),
+        (lambda d: d.pop("sessions"), "schema_missing_key"),
+        (lambda d: d["sessions"][1]["opposed"].__setitem__(0, 1), "schema_type"),
+    ]:
+        bad = copy.deepcopy(doc)
+        change(bad)
+        f = Findings()
+        check_export_schema({}, {}, {}, "x", f, combined=[("legislature-52.json", bad, True)])
+        assert code in f.codes("error"), code

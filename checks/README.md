@@ -62,7 +62,7 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. | `raw.py`, `businesses.py`, `texts.py`, `topics.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessionsberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile und Verlauf, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -148,7 +148,7 @@ eine Warnung.
 Schema des Exports (P4, `export_schema.py`, `schema/export.json`): Allowlist der
 Exportschlüssel. Das Schema nennt für Sessionsbericht, Legislatur, Sachbereich, Kopfdatei
 (Bericht ohne `heads.without`), `index-<rat>.json` und die Dateien beider Räte (Arten
-`sessionBoth`, `businessShard` und `search`, streng, wenn ein Sessionsbericht des Ordners mit den
+`sessionBoth`, `legislatureBoth`, `businessShard` und `search`, streng, wenn ein Sessionsbericht des Ordners mit den
 aktuellen Regeln rechnet) die Pflichtfelder (`required`) und die
 erlaubten Felder (`optional`) auf oberster Ebene und in den verschachtelten Objekten (u. a.
 `source`, `groups[]`, `votes[]`, `businesses{}`, `patterns`, `Scale`, `headline`), je mit Typ
@@ -222,9 +222,9 @@ Startseite und Legislaturbilanz laden nur `<id>.head.json`: derselbe Bericht ohn
 
 ## Dateien beider Räte
 
-`monitor combine` fasst beim Bau der Website die Sessionsberichte beider Räte zusammen:
-`session-<id>.json` (Art `sessionBoth`) und die Geschäfte in den Schalen `businesses/<k>.json`
-(Art `businessShard`). Grundlage der Prüfung (`combined.py`) ist allein `docs/methode.md`,
+`monitor combine` fasst beim Bau der Website die Sessions- und Legislaturberichte beider Räte
+zusammen: `session-<id>.json` (Art `sessionBoth`), `legislature-<n>.json` (Art
+`legislatureBoth`) und die Geschäfte in den Schalen `businesses/<k>.json` (Art `businessShard`). Grundlage der Prüfung (`combined.py`) ist allein `docs/methode.md`,
 Abschnitt «Beide Räte zusammen». Aus den Sessionsberichten `<rat>-<id>.json` desselben Ordners
 (Rat aus `config/councils.yaml`, Art `session`) wird jede Datei ein zweites Mal ausgerechnet
 und Feld für Feld verglichen, Typen streng (`true` ist nicht `1`); Felder, die die Methode
@@ -237,6 +237,15 @@ für `business` und `source`, Stationen mit Reihenfolge und Inhalt, `groups` nur
 und Gesamtabstimmungen, `groups` und `totals` pro Rat. In jeder Zuordnung nach Rat steht NR
 vor SR.
 
+`legislature-<n>.json` (Abschnitt «Legislatur beider Räte») wird aus den Legislaturberichten
+`<rat>-leg<n>.json` (Art `legislature`, nicht die Sachbereiche) und den nachgerechneten
+Session-Dateien gerechnet: Kopf ohne `sessionType`, `councils` wie bei der Session, aber aus dem
+Legislaturbericht, `businesses` (`both` = in allen Legislaturberichten, 0 mit nur einem),
+Themenfelder ohne `items`, `withoutField`, `sessions` (alle Sessionen, deren Berichte
+`legislature` = n tragen, aufsteigend; je Kopf, Räte, `businesses`, `finals` und die Liste
+`opposed` der Paare) und `finalsSummary` als Summe über `sessions`. Eine Datei pro Legislatur
+mit Legislaturbericht, keine ohne.
+
 Fehlen die Dateien ganz, ist das kein Fehler: Der Pipeline-Lauf eines Rats prüft ohne
 `combine` (Hinweis `combined_absent`, wenn Berichte beider Räte da sind). Sind welche da,
 müssen sie vollständig sein: jede Session mit Bericht hat ihre Datei, alle Schalen sind da,
@@ -248,10 +257,12 @@ nicht in `businesses` führt), wird er nicht verglichen.
 
 | Kennung | Befund |
 |---|---|
-| `combined_input` | Berichte erfüllen die Voraussetzungen von `combine` nicht (Bericht doppelt, Dateiname passt nicht zu `id` und `council`, Titel, Legislatur, Sessionsart oder Version der Themenfelder einer Session weichen ab, Bericht nicht lesbar) |
-| `combined_missing` | Session mit Bericht ohne `session-<id>.json`, oder eine Schale 0 bis 63 fehlt |
-| `combined_orphan` | `session-<id>.json` ohne Bericht, Datei unter `businesses/`, die keine Schale ist |
+| `combined_input` | Berichte erfüllen die Voraussetzungen von `combine` nicht (Bericht doppelt, Dateiname passt nicht zu `id` und `council`, Titel, Legislatur, Sessionsart oder Version der Themenfelder einer Session weichen ab, Bericht nicht lesbar; beim Legislaturbericht `legislature` ungleich `<n>`, Titel oder Version der Themenfelder der Legislaturberichte weichen ab) |
+| `combined_missing` | Session mit Bericht ohne `session-<id>.json`, Legislatur mit Legislaturbericht ohne `legislature-<n>.json`, oder eine Schale 0 bis 63 fehlt |
+| `combined_orphan` | `session-<id>.json` ohne Bericht, `legislature-<n>.json` ohne Legislaturbericht, Datei unter `businesses/`, die keine Schale ist |
 | `session_both_mismatch` | Angabe in `session-<id>.json` weicht von der Nachrechnung ab (mit Pfad) |
+| `legislature_both_mismatch` | Angabe in `legislature-<n>.json` weicht von der Nachrechnung ab (mit Pfad, Sessionen als `sessions[<id>]`) |
+| `legislature_both_sessions` | Sessionen in `legislature-<n>.json` fehlen, sind zu viele oder nicht aufsteigend |
 | `session_both_finals` | Paarung (Geschäft, Erlass) oder Reihenfolge der Schlussabstimmungen weicht ab |
 | `business_shard_assignment` | Geschäft in falscher Schale, doppelt, fehlt, ohne Abstimmung, Schlüssel nicht aufsteigend |
 | `business_shard_mismatch` | Angabe zu einem Geschäft oder Kopf der Schale weicht ab (mit Pfad) |

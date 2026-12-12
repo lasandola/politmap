@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .businesses import check_committees
 from .combined import (
+    LEGISLATURE_BOTH,
     SHARD_DIR,
     check_combined,
     is_combined,
@@ -97,6 +98,7 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
                     chosen.append(extra)
         skipped = [f for f in files if f not in chosen]
         derived = [f for f in skipped if is_combined(f)]
+        legs = [f for f in derived if LEGISLATURE_BOTH.match(f.name)]
         search = [f for f in skipped if is_search(f)]
         reports = [
             f
@@ -116,7 +118,9 @@ def latest_session_files(paths: list[Path], findings: Findings) -> list[Path]:
             f"weitere Berichte (Legislatur, Sachbereiche) und "
             f"{len(skipped) - len(reports) - len(derived) - len(search)} Kopf- und Indexdateien"
             + (
-                f", dazu {len(derived)} Sessionen beider Räte und die Schalen businesses/"
+                f", dazu {len(derived) - len(legs)} Sessionen beider Räte"
+                + (f", {len(legs)} Legislaturen beider Räte" if legs else "")
+                + " und die Schalen businesses/"
                 if derived or (p / SHARD_DIR).is_dir()
                 else ""
             )

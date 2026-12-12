@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { ScopePanel } from '../layout/ScopePanel'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import { type CouncilSlug, reportPath, splitSessionId, useSearchParam } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, reportPath, splitSessionId, useSearchParam } from '../lib/route'
 import { searchBusinesses, votesByReport } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -148,10 +148,13 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
   if (!own.length) return <p className="state wrap">{m.state.notFound}</p>
 
   const panel = <ScopePanel sessions={sessions} council={council} scope={scope} report={null} page="votes" withCouncil />
-  // Pfad wie im Entwurf ListeLegislatur: Startseite › Legislatur › Rat › Abstimmungen. Eine Seite der
-  // Legislatur beider Räte gibt es nicht; «Legislatur» führt darum zur Bilanz der Legislatur des Rats.
+  // Pfad wie im Entwurf ListeLegislatur: Startseite › Legislatur beider Räte › Rat › Abstimmungen
   const legHref = leg?.id ? reportPath(lang, council, scope) : undefined
-  const crumbs = [{ label: legName, href: legHref }, { label: councilName }, { label: m.nav.votes }]
+  const crumbs = [
+    { label: legName, href: legislaturePagePath(lang, scope.slice(3)) },
+    { label: councilName, href: legHref },
+    { label: m.nav.votes },
+  ]
   if (heads.state === 'error')
     return (
       <>

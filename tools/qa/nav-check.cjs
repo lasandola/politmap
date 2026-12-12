@@ -6,7 +6,8 @@
 // Version 2 (7.12.2026): Die Seiten werden nicht mehr fest aufgezählt, sondern aus Kopf und Fuss
 // der Startseite gesammelt. Neue Seiten (z. B. Angebot) und eine eigene Startseite statt der
 // Weiterleitung auf die Bilanz sind damit ohne Anpassung abgedeckt. Dazu kommen immer eine
-// Abstimmung (aus der Liste der Abstimmungen) und eine unbekannte Adresse (404).
+// Abstimmung (aus der Liste der Abstimmungen), die Legislatur beider Räte (aus dem Auswahlband der
+// Session-Seite, 12.12.2026) und eine unbekannte Adresse (404).
 const { chromium } = require('playwright');
 
 const base = (process.argv[2] || 'http://localhost:4173').replace(/\/$/, '');
@@ -53,6 +54,17 @@ const ownLinks = () =>
         if (seenUrls.has(href)) continue;
         seenUrls.add(href);
         pages.push([label, href, await visit(href)]);
+        // Von der Session beider Räte (Ziel von «Bilanz») aus die Legislatur beider Räte im Auswahlband
+        if (/^\/[a-z]{2}\/\d{4}\/$/.test(new URL(href).pathname)) {
+          const legHref = await p.evaluate(() => {
+            const a = Array.from(document.querySelectorAll('.scope a')).find((x) => /^\/[a-z]{2}\/leg\d+\/$/.test(new URL(x.href).pathname));
+            return a ? a.href : null;
+          });
+          if (legHref && !seenUrls.has(legHref)) {
+            seenUrls.add(legHref);
+            pages.push(['Legislatur', legHref, await visit(legHref)]);
+          }
+        }
         // Von der Liste der Abstimmungen aus eine einzelne Abstimmung dazunehmen
         if (/\/votes\/?$/.test(new URL(href).pathname)) {
           const voteHref = await p.evaluate(() => {

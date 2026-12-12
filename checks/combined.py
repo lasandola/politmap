@@ -1,15 +1,18 @@
-"""Abgeleitete Dateien beider Räte (P4): session-<id>.json und businesses/<k>.json.
+"""Abgeleitete Dateien beider Räte (P4): session-<id>.json, legislature-<n>.json und
+businesses/<k>.json.
 
 Den Suchindex search-<lang>.json lädt dieses Modul mit, geprüft wird er in search.py.
 
-Grundlage ist allein docs/methode.md, Abschnitt «Beide Räte zusammen». Die Dateien zählen,
-paaren und übernehmen nur, was in den Sessionsberichten `<rat>-<sessionId>.json` desselben
-Ordners steht. Die Prüfung rechnet sie aus diesen Berichten ein zweites Mal aus und vergleicht
-Feld für Feld. Die Berichte selbst prüfen P2 und P4.
+Grundlage ist allein docs/methode.md, Abschnitt «Beide Räte zusammen» (mit «Legislatur beider
+Räte»). Die Dateien zählen, paaren und übernehmen nur, was in den Sessionsberichten
+`<rat>-<sessionId>.json` und den Legislaturberichten `<rat>-leg<n>.json` desselben Ordners
+steht. Die Prüfung rechnet sie aus diesen Berichten ein zweites Mal aus und vergleicht Feld für
+Feld. Die Berichte selbst prüfen P2 und P4.
 
 Fehlen die abgeleiteten Dateien ganz, ist das kein Fehler (der Lauf eines Rats prüft ohne
-combine). Sind welche da, müssen sie vollständig sein: jede Session mit Bericht hat ihre Datei,
-alle Schalen 0 bis shards-1 sind da, keine Datei ohne Bericht.
+combine). Sind welche da, müssen sie vollständig sein: jede Session mit Bericht und jede
+Legislatur mit Legislaturbericht hat ihre Datei, alle Schalen 0 bis shards-1 sind da, keine
+Datei ohne Bericht.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ from .export_schema import json_type
 from .findings import Findings
 
 SESSION_BOTH = re.compile(r"^session-(?P<session>\d+)\.json$")
+LEGISLATURE_BOTH = re.compile(r"^legislature-(?P<leg>\d+)\.json$")
 SHARD_FILE = re.compile(r"^(?P<k>\d+)\.json$")
 # Suchindex: combine entfernt alle search-<zwei Kleinbuchstaben>.json und schreibt de, fr, it
 SEARCH_FILE = re.compile(r"^search-(?P<lang>[a-z]{2})\.json$")
@@ -36,7 +40,7 @@ SKIP = object()  # Methode legt den Wert nicht fest: nicht vergleichen
 
 
 def is_combined(path: Path) -> bool:
-    return bool(SESSION_BOTH.match(path.name))
+    return bool(SESSION_BOTH.match(path.name) or LEGISLATURE_BOTH.match(path.name))
 
 
 def is_search(path: Path) -> bool:
@@ -48,6 +52,12 @@ def report_file_pattern() -> re.Pattern:
     return re.compile(rf"^(?P<council>{names})-(?P<session>\d+)\.json$")
 
 
+def legislature_file_pattern() -> re.Pattern:
+    """Legislaturbericht <rat>-leg<n>.json (nicht die Sachbereiche <rat>-leg<n>-t….json)."""
+    names = "|".join(re.escape(c) for c in council_slugs())
+    return re.compile(rf"^(?P<council>{names})-leg(?P<leg>\d+)\.json$")
+
+
 # Laden ------------------------------------------------------------------------------------
 
 
@@ -57,6 +67,7 @@ class Derived:
 
     folder: Path
     sessions: dict[int, tuple[Path, object]] = field(default_factory=dict)
+    legislatures: dict[int, tuple[Path, object]] = field(default_factory=dict)
     shards: dict[str, tuple[Path, object]] = field(default_factory=dict)  # Dateiname -> Inhalt
     others: list[Path] = field(default_factory=list)  # fremde Dateien unter businesses/
     # Suchindex: Sprache -> (Datei, Inhalt, Text); der Text für die Prüfung des Formats
@@ -64,10 +75,11 @@ class Derived:
 
     @property
     def empty(self) -> bool:
-        return not (self.sessions or self.shards or self.others or self.search)
+        return not (self.sessions or self.legislatures or self.shards or self.others or self.search)
 
     def documents(self) -> list[tuple[str, object]]:
         out = [(p.name, doc) for _, (p, doc) in sorted(self.sessions.items())]
+        out += [(p.name, doc) for _, (p, doc) in sorted(self.legislatures.items())]
         out += [(f"{SHARD_DIR}/{p.name}", doc) for p, doc in self._shard_docs()]
         out += [(p.name, doc) for _, (p, doc, _) in sorted(self.search.items())]
         return out
@@ -96,6 +108,10 @@ def load_derived(paths: list[Path]) -> list[Derived]:
             m = SESSION_BOTH.match(f.name)
             if m:
                 d.sessions[int(m["session"])] = (f, _read(f))
+        for f in sorted(p.glob("legislature-*.json")):
+            m = LEGISLATURE_BOTH.match(f.name)
+            if m:
+                d.legislatures[int(m["leg"])] = (f, _read(f))
         for f in sorted(p.glob("search-*.json")):
             m = SEARCH_FILE.match(f.name)
             if m:
@@ -368,6 +384,92 @@ def _pair_key(f: object) -> tuple:
     return (f.get("businessId"), _pair_draft(f)) if isinstance(f, dict) else (None, None)
 
 
+# Erwartete Legislatur-Datei ---------------------------------------------------------------
+
+
+def _is_number(value: object, n: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value == n
+
+
+def _session_entry(s: dict) -> dict:
+    """Eintrag in sessions[] aus der (nachgerechneten) Session-Datei."""
+    return {
+        "sessionId": s["sessionId"],
+        "title": s["title"],
+        "sessionType": s["sessionType"],
+        "start": s["start"],
+        "end": s["end"],
+        "status": s["status"],
+        "councils": list(s["reports"]),
+        "businesses": s["businesses"]["total"],
+        "finals": dict(s["finalsSummary"]),
+        "opposed": [f["opposed"] for f in s["finals"]],
+    }
+
+
+def expected_legislature(n: int, reps: list[Rep], sessions: dict[int, dict]) -> dict:
+    """legislature-<n>.json aus den Legislaturberichten (Kopf, Räte, Geschäfte, Themenfelder)
+    und den nachgerechneten Session-Dateien mit legislature = n (Sessionen, Schlüsse)."""
+    reps = sorted(reps, key=lambda r: r.rank)
+    first = reps[0].doc
+    fields = reps[0].fields()
+    union: dict[int, set[str]] = {}
+    present: dict[int, int] = {}
+    for r in reps:
+        for bid in r.by_business:
+            union.setdefault(bid, set()).update(r.entry_fields(bid))
+            present[bid] = present.get(bid, 0) + 1
+    topic_fields = []
+    for f in fields:
+        fid = f.get("id")
+        item = {"id": fid, "label": f.get("label")}
+        item["businesses"] = sum(fid in ids for ids in union.values())
+        for r in reps:
+            item[r.council] = sum(fid in r.entry_fields(b) for b in r.by_business)
+        topic_fields.append(item)
+
+    entries = [
+        _session_entry(s)
+        for sid, s in sorted(sessions.items())
+        if _is_number(s.get("legislature"), n)
+    ]
+    summary = {
+        "entries": sum(e["finals"]["entries"] for e in entries),
+        "opposed": sum(e["finals"]["opposed"] for e in entries),
+    }
+    for c in council_slugs():
+        if any(c in e["councils"] for e in entries):
+            summary[c] = sum(e["finals"].get(c, 0) for e in entries)
+    tf_version = (first.get("topicFields") or {}).get("version")
+    return {
+        "id": f"legislature-{n}",
+        "kind": "legislatureBoth",
+        "legislature": n,
+        "title": first.get("title"),
+        "start": min((r.doc.get("start") for r in reps), key=date.fromisoformat),
+        "end": max((r.doc.get("end") for r in reps), key=date.fromisoformat),
+        "status": "final" if all(r.doc.get("status") == "final" for r in reps) else "provisional",
+        "reports": {r.council: r.id for r in reps},
+        "source": {
+            r.council: {
+                k: (r.doc.get("source") or {}).get(k)
+                for k in ("name", "downloadedAt", "rulesVersion")
+            }
+            for r in reps
+        },
+        "topicFieldsVersion": tf_version,
+        "councils": {r.council: _council_summary(r) for r in reps},
+        "businesses": {
+            "total": len(present),
+            "both": sum(k == len(reps) for k in present.values()) if len(reps) >= 2 else 0,
+        },
+        "topicFields": topic_fields,
+        "withoutField": sum(not ids for ids in union.values()),
+        "sessions": entries,
+        "finalsSummary": summary,
+    }
+
+
 # Erwartete Geschäfte (Schalen) ------------------------------------------------------------
 
 
@@ -547,7 +649,10 @@ def expected_files(folder: Path, by_path: dict[Path, dict]) -> dict[str, dict]:
         by_session.setdefault(r.session, []).append(r)
         for bid in r.by_business:
             by_business.setdefault(bid, []).append(r)
-    out = {f"session-{sid}.json": expected_session(sid, g) for sid, g in by_session.items()}
+    sessions = {sid: expected_session(sid, g) for sid, g in by_session.items()}
+    out = {f"session-{sid}.json": doc for sid, doc in sessions.items()}
+    for n, group in _leg_inputs(folder, by_path, _Out(Findings(), str(folder))).items():
+        out[f"legislature-{n}.json"] = expected_legislature(n, group, sessions)
     councils = council_slugs()
     for k in range(SHARDS):
         bids = sorted(b for b in by_business if b % SHARDS == k)
@@ -604,6 +709,53 @@ def _inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> list[Rep]:
     return reps
 
 
+def _leg_inputs(folder: Path, by_path: dict[Path, dict], out: _Out) -> dict[int, list[Rep]]:
+    """Legislaturberichte <rat>-leg<n>.json mit kind = legislature, nach Legislatur."""
+    pattern = legislature_file_pattern()
+    slugs = council_slugs()
+    by_leg: dict[int, list[Rep]] = {}
+    seen: dict[str, Path] = {}
+    for path, doc in sorted(by_path.items()):
+        m = pattern.match(path.name)
+        if path.parent != folder or not m or doc.get("kind") != "legislature":
+            continue
+        council, n = m["council"], int(m["leg"])
+        rid = doc.get("id")
+        if rid in seen:
+            out.error("combined_input", path.name, "Legislaturbericht doppelt im Ordner",
+                      expected=seen[rid].name, actual=rid)  # fmt: skip
+        seen[rid] = path
+        if rid != path.stem or str(doc.get("council", "")).lower() != council:
+            out.error("combined_input", path.name, "Dateiname passt nicht zu id und council",
+                      expected=path.stem, actual=f"{rid} ({doc.get('council')})")  # fmt: skip
+        if not _is_number(doc.get("legislature"), n):
+            out.error("combined_input", path.name, "legislature passt nicht zum Dateinamen",
+                      expected=n, actual=_short(doc.get("legislature")))  # fmt: skip
+        try:
+            by_leg.setdefault(n, []).append(_rep(path, doc, council, slugs.index(council), n))
+        except (KeyError, TypeError, ValueError) as exc:
+            out.error("combined_input", path.name, "Legislaturbericht nicht lesbar für combine",
+                      expected="start, id und source.downloadedAt lesbar",
+                      actual=f"{type(exc).__name__}: {exc}")  # fmt: skip
+    for n, group in sorted(by_leg.items()):
+        base = group[0].doc
+        for r in group[1:]:
+            pairs = (
+                ("title", base.get("title"), r.doc.get("title")),
+                (
+                    "topicFields.version",
+                    (base.get("topicFields") or {}).get("version"),
+                    (r.doc.get("topicFields") or {}).get("version"),
+                ),
+            )
+            for key, e, a in pairs:
+                if e != a:
+                    out.error("combined_input", f"Legislatur {n}: {key}",
+                              "Legislaturberichte weichen voneinander ab (combine bricht ab)",
+                              expected=_short(e), actual=_short(a))  # fmt: skip
+    return by_leg
+
+
 def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findings) -> list[Rep]:
     """Session-Dateien und Schalen prüfen. Gibt die gelesenen Berichte zurück (für search.py)."""
     folder = derived.folder
@@ -618,17 +770,84 @@ def check_combined(derived: Derived, by_path: dict[Path, dict], findings: Findin
         return []
     out = _Out(findings, str(folder))
     reps = _inputs(folder, by_path, out)
+    by_leg = _leg_inputs(folder, by_path, out)
     out.close()
     councils = council_slugs()
     by_session: dict[int, list[Rep]] = {}
     for r in reps:
         by_session.setdefault(r.session, []).append(r)
-    _check_sessions(derived, by_session, findings, set(councils))
+    sessions = {sid: expected_session(sid, g) for sid, g in by_session.items()}
+    _check_sessions(derived, by_session, sessions, findings, set(councils))
+    _check_legislatures(derived, by_leg, sessions, findings, set(councils))
     _check_shards(derived, reps, findings, councils)
     return reps
 
 
-def _check_sessions(derived: Derived, by_session: dict, findings: Findings, councils: set) -> None:
+def _check_legislatures(
+    derived: Derived, by_leg: dict, sessions: dict[int, dict], findings: Findings, councils: set
+) -> None:
+    for n in sorted(set(by_leg) - set(derived.legislatures)):
+        findings.error("P4", "combined_missing", f"{derived.folder}/legislature-{n}.json",
+                       "Legislatur mit Legislaturbericht ohne abgeleitete Datei",
+                       expected=sorted(r.id for r in by_leg[n]), actual="fehlt")  # fmt: skip
+    for n in sorted(set(derived.legislatures) - set(by_leg)):
+        path, _ = derived.legislatures[n]
+        findings.error("P4", "combined_orphan", str(path),
+                       "Abgeleitete Datei ohne Legislaturbericht im Ordner",
+                       expected="kein Legislaturbericht", actual=path.name)  # fmt: skip
+    for n in sorted(set(by_leg) & set(derived.legislatures)):
+        path, doc = derived.legislatures[n]
+        out = _Out(findings, path.name)
+        if not isinstance(doc, dict):
+            out.error("legislature_both_mismatch", "", "Datei ist kein Objekt", "object",
+                      json_type(doc))  # fmt: skip
+            continue
+        exp = expected_legislature(n, by_leg[n], sessions)
+        _compare_legislature(exp, doc, out, councils)
+        out.close()
+
+
+def _compare_legislature(exp: dict, act: dict, out: _Out, councils: set) -> None:
+    items: list = []
+    diff(
+        {k: v for k, v in exp.items() if k != "sessions"},
+        {k: v for k, v in act.items() if k != "sessions"},
+        "",
+        items,
+        councils,
+    )
+    out.diffs("legislature_both_mismatch", items)
+    if "sessions" not in act:
+        out.error("legislature_both_sessions", "sessions", "fehlt im Export",
+                  expected=[e["sessionId"] for e in exp["sessions"]], actual="fehlt")  # fmt: skip
+        return
+    entries = act["sessions"]
+    if not isinstance(entries, list):
+        out.error("legislature_both_sessions", "sessions", "Keine Liste", "array",
+                  json_type(entries))  # fmt: skip
+        return
+    exp_ids = [e["sessionId"] for e in exp["sessions"]]
+    act_ids = [e.get("sessionId") if isinstance(e, dict) else None for e in entries]
+    if exp_ids != act_ids:
+        message = (
+            "Reihenfolge der Sessionen (aufsteigend nach sessionId)"
+            if sorted(map(str, exp_ids)) == sorted(map(str, act_ids))
+            else "Sessionen (Session-Dateien mit dieser Legislatur) weichen ab"
+        )
+        out.error("legislature_both_sessions", "sessions", message, _short(exp_ids),
+                  _short(act_ids))  # fmt: skip
+    found = {e.get("sessionId"): e for e in entries if isinstance(e, dict)}
+    items = []
+    for e in exp["sessions"]:
+        sid = e["sessionId"]
+        if sid in found:
+            diff(e, found[sid], f"sessions[{sid}]", items, councils)
+    out.diffs("legislature_both_mismatch", items)
+
+
+def _check_sessions(
+    derived: Derived, by_session: dict, sessions: dict, findings: Findings, councils: set
+) -> None:
     for sid in sorted(set(by_session) - set(derived.sessions)):
         findings.error("P4", "combined_missing", f"{derived.folder}/session-{sid}.json",
                        "Session mit Bericht ohne abgeleitete Datei",
@@ -646,7 +865,7 @@ def _check_sessions(derived: Derived, by_session: dict, findings: Findings, coun
                 "session_both_mismatch", "", "Datei ist kein Objekt", "object", json_type(doc)
             )
             continue
-        exp = expected_session(sid, by_session[sid])
+        exp = sessions[sid]
         _compare_session(exp, doc, out, councils)
         out.close()
 

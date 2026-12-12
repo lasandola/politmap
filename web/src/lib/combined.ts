@@ -1,4 +1,4 @@
-import type { BusinessAcross, BusinessShard, CouncilKey, GroupCode, SessionBoth } from '../data/types'
+import type { BusinessAcross, BusinessShard, CouncilKey, GroupCode, LegislatureBoth, SessionBoth, SessionBothCouncil } from '../data/types'
 
 // Dateien beider Räte (docs/methode.md, «Beide Räte zusammen»): Session-Datei und Schalen der
 // Geschäfte. Reine Helfer ohne React und ohne Laufzeit-Abhängigkeiten, damit die Node-Tests
@@ -29,16 +29,22 @@ const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 // Session-Datei prüfen und für die Darstellung vorbereiten. null, wenn es keine Session-Datei ist
 // (anderes kind, kein Objekt). Fehlende Listen (ältere oder unvollständige Dateien) werden leer,
 // damit die Seite die betroffenen Teile ausblendet statt abzustürzen.
-export function sessionBothOf(raw: unknown): SessionBoth | null {
-  if (!isObject(raw) || raw.kind !== 'sessionBoth' || typeof raw.sessionId !== 'number') return null
-  const s = raw as unknown as SessionBoth
-  const councils: SessionBoth['councils'] = {}
+// Räte einer Datei beider Räte: Fraktionen in die Darstellungsfolge (displayOrder des Rats)
+function councilsInOrder(raw: Partial<Record<CouncilKey, SessionBothCouncil>> | undefined): Partial<Record<CouncilKey, SessionBothCouncil>> {
+  const councils: Partial<Record<CouncilKey, SessionBothCouncil>> = {}
   for (const c of COUNCILS) {
-    const x = s.councils?.[c]
+    const x = raw?.[c]
     if (!x) continue
     const order = x.displayOrder ?? []
     councils[c] = { ...x, groups: order.length ? inOrder(x.groups ?? [], order) : [...(x.groups ?? [])] }
   }
+  return councils
+}
+
+export function sessionBothOf(raw: unknown): SessionBoth | null {
+  if (!isObject(raw) || raw.kind !== 'sessionBoth' || typeof raw.sessionId !== 'number') return null
+  const s = raw as unknown as SessionBoth
+  const councils = councilsInOrder(s.councils)
   return {
     ...s,
     reports: s.reports ?? {},
@@ -46,6 +52,28 @@ export function sessionBothOf(raw: unknown): SessionBoth | null {
     councils,
     topicFields: s.topicFields ?? [],
     finals: s.finals ?? [],
+    finalsSummary: s.finalsSummary ?? { entries: 0, opposed: 0 },
+  }
+}
+
+// Legislatur beider Räte (legislature-<n>.json) prüfen und vorbereiten, wie sessionBothOf. null, wenn
+// es keine solche Datei ist. Fehlende Listen werden leer; Sessionen ohne opposed bekommen eine leere Liste.
+export function legislatureBothOf(raw: unknown): LegislatureBoth | null {
+  if (!isObject(raw) || raw.kind !== 'legislatureBoth' || typeof raw.legislature !== 'number') return null
+  const s = raw as unknown as LegislatureBoth
+  return {
+    ...s,
+    reports: s.reports ?? {},
+    source: s.source ?? {},
+    councils: councilsInOrder(s.councils),
+    businesses: s.businesses ?? { total: 0, both: 0 },
+    topicFields: s.topicFields ?? [],
+    sessions: (s.sessions ?? []).map((x) => ({
+      ...x,
+      councils: x.councils ?? [],
+      finals: x.finals ?? { entries: 0, opposed: 0 },
+      opposed: Array.isArray(x.opposed) ? x.opposed : [],
+    })),
     finalsSummary: s.finalsSummary ?? { entries: 0, opposed: 0 },
   }
 }

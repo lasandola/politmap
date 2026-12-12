@@ -38,11 +38,11 @@ export function inDisplayOrder<T extends Pick<SessionReport, 'groups' | 'display
   return { ...report, groups: sortForDisplay(report.groups, displayOrderOf(report)) }
 }
 
-// Dateien beider Räte (session-<id>.json, businesses/<k>.json): Prüfung und Darstellungsfolge in
+// Dateien beider Räte (session-<id>.json, legislature-<n>.json, businesses/<k>.json): Prüfung und Darstellungsfolge in
 // lib/combined.ts (dort ohne Laufzeit-Abhängigkeiten, für die Node-Tests). Fehlt eine Datei, weil
 // der Datenstand älter ist als `monitor combine`, liefert das Laden null und die Seite zeigt einen
 // eigenen Zustand statt abzustürzen.
-export { businessShardOf, sessionBothOf } from './combined.ts'
+export { businessShardOf, legislatureBothOf, sessionBothOf } from './combined.ts'
 
 // Suchindex pro Sprache (search-<lang>.json): Prüfung der Spalten in lib/search.ts. Ohne Datei oder
 // mit anderen Spalten liefert das Laden null; die Suche meldet dann, dass sie nicht bereit ist.

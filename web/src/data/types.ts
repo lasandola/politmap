@@ -554,6 +554,41 @@ export interface SessionBothFinal {
   opposed: boolean // massgebliche (letzte) Schlussabstimmung mindestens eines Rats mit Gegenstimmen
 }
 
+// Legislatur beider Räte: public/data/sessions/legislature-<n>.json (docs/methode.md, Abschnitt
+// «Legislatur beider Räte»). Räte wie bei der Session-Datei, aus den Legislaturberichten; Sessionen
+// und Schlussabstimmungen aus den Session-Dateien derselben Rechnung. Muster bleiben pro Rat.
+export interface LegislatureBoth {
+  id: string // 'legislature-52'
+  kind: 'legislatureBoth'
+  legislature: number
+  title: LocalizedText
+  start: string // frühester Beginn der Legislaturberichte
+  end: string // spätestes Ende
+  status: Status // final nur, wenn alle Legislaturberichte final sind
+  reports: Partial<Record<CouncilKey, string>> // Rat -> Bericht-ID, z. B. 'nr-leg52'
+  source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
+  topicFieldsVersion: string | null
+  councils: Partial<Record<CouncilKey, SessionBothCouncil>>
+  businesses: { total: number; both: number } // jedes Geschäft einmal; both: Abstimmungen in beiden Räten
+  topicFields: { id: string; label: LocalizedText; businesses: number; nr?: number; sr?: number }[] // ohne items
+  withoutField: number
+  sessions: LegislatureBothSession[] // nach sessionId
+  finalsSummary: { entries: number; opposed: number; nr?: number; sr?: number } // Summe über sessions
+}
+
+export interface LegislatureBothSession {
+  sessionId: number
+  title: LocalizedText
+  sessionType: string | null
+  start: string
+  end: string
+  status: Status
+  councils: CouncilKey[] // Räte mit Bericht in der Session, NR vor SR
+  businesses: number // businesses.total der Session-Datei
+  finals: { entries: number; opposed: number; nr?: number; sr?: number } // finalsSummary der Session-Datei
+  opposed: boolean[] // pro Erlass in der Folge von finals der Session-Datei
+}
+
 // Schale mit Geschäften über Räte und Sessionen: public/data/sessions/businesses/<k>.json,
 // k = businessId mod shards
 export interface BusinessShard {

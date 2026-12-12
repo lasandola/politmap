@@ -47,7 +47,6 @@ const de = {
     labelWithCouncil: 'Auswahl: Rat, Zeitraum und Thema',
     // Session-Seite beider Räte: nur der Zeitraum, ohne Thema (12.12.2026)
     labelPeriod: 'Auswahl: Zeitraum',
-    legislatureCouncilHint: 'Die Legislatur gibt es nur pro Rat; die Räte werden nie zusammengezählt.',
     council: 'Rat',
     councilHint: 'Die Räte werden nie zusammengezählt.',
     period: 'Zeitraum',
@@ -1170,6 +1169,37 @@ const de = {
     councilMeta: (counted: number, businesses: number) =>
       `${counted === 1 ? '1 gezählte Abstimmung' : `${counted} gezählte Abstimmungen`} zu ${businesses === 1 ? '1 Geschäft' : `${businesses} Geschäften`}`,
     toCouncilCta: { NR: 'Zur Bilanz des Nationalrats', SR: 'Zur Bilanz des Ständerats' },
+  },
+  // Legislatur beider Räte (/de/leg52/, Tafel StandLegislaturBeide, 12.12.2026). Zahlen nur als Parameter.
+  legBoth: {
+    kicker: (from: string, to: string) => `Legislatur · beide Räte · ${from} bis ${to}`,
+    // Vorläufig: data.end ist nur das Ende der laufenden Session, darum nur der Beginn
+    kickerSince: (from: string) => `Legislatur · beide Räte · seit ${from}`,
+    lead: (total: string, nr: number, sr: number, both: number) =>
+      `Nationalrat und Ständerat haben in dieser Legislatur über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
+    leadOne: (council: string, total: string) => `Der ${council} hat in dieser Legislatur über ${total} abgestimmt.`,
+    sessions: (n: number, running: boolean) => (running ? `${n} ${n === 1 ? 'Session, sie läuft noch' : 'Sessionen, die letzte läuft noch'}` : n === 1 ? `${n} Session` : `${n} Sessionen`),
+    loading: 'Die Legislatur wird geladen …',
+    missing: 'Für diese Legislatur gibt es noch keine Übersicht beider Räte.',
+    missingTitle: 'Keine Übersicht zu dieser Legislatur',
+    statsTitle: 'Die Legislatur in drei Aussagen',
+    colsNote: 'Eine Zeile pro Session.',
+    colsNone: 'Strich: keine Schlussabstimmung.',
+    colsRunning: 'Strich mit Lücken: Die Session läuft noch.',
+    colsAria: (n: number, opposed: number, sessions: number) =>
+      `${n} Erlasse in der Schlussabstimmung, ${sessions} ${sessions === 1 ? 'Zeile' : 'Zeilen'} für die Sessionen; bei ${opposed} stimmte mindestens eine Fraktion dagegen`,
+    finalsNone: 'Bisher keine Schlussabstimmung in dieser Legislatur.',
+    finalsSub:
+      'Erlasse in der Schlussabstimmung beider Räte, Session für Session. Ein Kästchen pro Erlass, gefüllt: mindestens eine Fraktion stimmte dagegen. Die einzelnen Beschlüsse stehen auf der Seite der Session.',
+    finalsEmpty: 'Zu dieser Legislatur gibt es noch keine Session beider Räte.',
+    rowFinals: (erlasse: string, opposed: number) => (opposed === 0 ? `${erlasse}, bei keinem eine Fraktion dagegen` : `${erlasse}, bei ${opposed} mindestens eine Fraktion dagegen`),
+    rowNone: 'keine Schlussabstimmung',
+    rowRunning: (day: string, finals: boolean) => `läuft bis ${day}${finals ? ', Schlussabstimmungen am letzten Tag' : ''}`,
+    toSession: 'Zur Session',
+    topicsSub: (n: number, both: boolean) =>
+      `Anzahl Geschäfte mit Abstimmung${both ? ', beide Räte zusammen' : ''}: ${n} in dieser Legislatur. Ein Geschäft kann zu mehreren Themen gehören, die Zahlen ergeben zusammen deshalb mehr.`,
+    councilsSub: 'Mehrheiten bilden sich von Geschäft zu Geschäft. Die Legislatur jedes Rats zeigt, welche, Session für Session.',
+    toCouncilCta: { NR: 'Zur Legislatur des Nationalrats', SR: 'Zur Legislatur des Ständerats' },
   },
   businessPage: {
     loading: 'Das Geschäft wird geladen …',
