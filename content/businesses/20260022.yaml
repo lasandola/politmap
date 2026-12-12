@@ -1,0 +1,392 @@
+# KI-Texte zu Geschäft 26.022, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260022
+number: '26.022'
+title:
+  de: Bundesgesetz über die Unterstützung der Opfer der Brandkatastrophe von Crans-Montana vom 1. Januar 2026
+  fr: Loi fédérale sur le soutien aux victimes de l'incendie de Crans-Montana du 1er janvier 2026
+  it: Legge federale sul sostegno alle vittime dell’incendio di Crans-Montana del 1° gennaio 2026
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana finanziell unterstützen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu gewähren.
+      facts: [f1]
+    - text: Laut Bundesrat sollen Personen diesen Beitrag erhalten, die auch den Soforthilfebeitrag des Kantons Wallis beziehen.
+      facts: [f2]
+    - text: Zudem schlägt der Bundesrat einen unter der Leitung und auf Kosten des Bundes geführten runden Tisch für aussergerichtliche Vergleichslösungen vor, an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann.
+      facts: [f3, f4]
+    - text: Für kantonale Opferhilfeleistungen sieht der Bundesrat eine Beteiligung von 8,5 Millionen Franken vor.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana unterstützen.
+      facts: [f1]
+    - text: Schwerverletzte und Angehörige von Toten sollen einmalig 50 000 Franken erhalten.
+      facts: [f1]
+    - text: Das Geld bekommen Personen, die auch Hilfe vom Kanton Wallis erhalten.
+      facts: [f2]
+    - text: Der Bund will einen runden Tisch für Lösungen ohne Gericht finanzieren.
+      facts: [f3]
+    - text: Dafür will der Bund maximal 20 Millionen Franken zahlen.
+      facts: [f4]
+    - text: Zudem will der Bund 8,5 Millionen Franken für kantonale Hilfeleistungen geben.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut soutenir financièrement les victimes de la catastrophe d'incendie de Crans-Montana.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'octroyer une contribution de solidarité unique de 50 000 francs aux victimes gravement blessées et aux proches des personnes décédées.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ce montant doit être versé aux personnes qui bénéficient également de l'aide financière d'urgence du canton du Valais (VS).
+      facts: [f2]
+    - text: De plus, le Conseil fédéral propose une table ronde dirigée et financée par la Confédération pour élaborer des transactions extrajudiciaires, auxquelles la Confédération peut participer pour un montant maximal de 20 millions de francs.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral prévoit une participation de 8,5 millions de francs pour les prestations cantonales d'aide aux victimes.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut soutenir les victimes de l'incendie de Crans-Montana.
+      facts: [f1]
+    - text: Les blessés graves et les proches des morts recevraient 50 000 francs une fois.
+      facts: [f1]
+    - text: Cet argent est pour les personnes qui reçoivent aussi l'aide du canton du Valais (VS).
+      facts: [f2]
+    - text: La Confédération veut financer une table ronde pour des solutions sans tribunal.
+      facts: [f3]
+    - text: Pour cela, la Confédération veut payer maximum 20 millions de francs.
+      facts: [f4]
+    - text: La Confédération veut aussi donner 8,5 millions de francs pour l'aide cantonale.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostenere finanziariamente le vittime dell'incendio di Crans-Montana.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende versare un contributo unico di solidarietà di 50 000 franchi ai feriti gravi e alle famiglie delle persone decedute.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questo contributo dovrebbe essere versato alle persone che ricevono anche il contributo di aiuto immediato del Canton Vallese (VS).
+      facts: [f2]
+    - text: Inoltre, il Consiglio federale propone l'istituzione di una tavola rotonda, diretta e finanziata dalla Confederazione, per trovare soluzioni stragiudiziali, a cui la Confederazione può contribuire con un massimo di 20 milioni di franchi.
+      facts: [f3, f4]
+    - text: Per le prestazioni di aiuto alle vittime fornite dai Cantoni, il Consiglio federale prevede una partecipazione di 8,5 milioni di franchi.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sostenere le vittime dell'incendio di Crans-Montana.
+      facts: [f1]
+    - text: I feriti gravi e i parenti dei morti devono ricevere una volta sola 50 000 franchi.
+      facts: [f1]
+    - text: Ricevono i soldi le persone che ricevono aiuto anche dal Canton Vallese (VS).
+      facts: [f2]
+    - text: La Confederazione vuole finanziare una tavola rotonda per soluzioni senza tribunale.
+      facts: [f3]
+    - text: Per questo la Confederazione vuole pagare al massimo 20 milioni di franchi.
+      facts: [f4]
+    - text: Inoltre la Confederazione vuole dare 8,5 milioni di franchi per l'aiuto dei Cantoni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener der Brandkatastrophe von Crans-Montana einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu gewähren.
+  quote: Die schwerverletzten Opfer sowie die Angehörigen der Verstorbenen der Brandkatastrophe von Crans-Montana sollen vom Bund einen einmaligen Solidaritätsbeitrag von 50 000 Franken erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der Solidaritätsbeitrag Personen erhalten, die auch den Soforthilfebeitrag des Kantons Wallis beziehen, insbesondere Verstorbene und Personen mit stationärem Spitalaufenthalt.
+  quote: Der Solidaritätsbeitrag soll denselben anspruchsberechtigten Personen ausbezahlt werden, die den Soforthilfebeitrag des Kantons Wallis erhalten. Grundsätzlich ist dies jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt die Einrichtung eines vom Bund geleiteten und finanzierten runden Tisches vor, um die Erarbeitung aussergerichtlicher Vergleichslösungen zu unterstützen.
+  quote: Der Bundesrat schlägt weiter vor, dass ein runder Tisch unter der Leitung und auf Kosten des Bundes die Opfer, ihre Angehörigen, die Versicherungen sowie weitere leistungspflichtige Personen und betroffene Behörden bei der Erarbeitung einer Vergleichslösung unterstützen soll.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im geplanten Bundesgesetz ist vorgesehen, dass der Bund sich mit maximal 20 Millionen Franken an aussergerichtlichen Vergleichslösungen beteiligen kann.
+  quote: Im neuen Bundesgesetz ist ausserdem vorgesehen, dass sich der Bundesrat an den aussergerichtlichen Vergleichslösungen mit einem Betrag von maximal 20 Millionen Franken beteiligen könnte.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Zur Unterstützung der kantonalen Opferhilfeleistungen schlägt der Bundesrat eine Beteiligung des Bundes in Höhe von 8,5 Millionen Franken vor.
+  quote: Aus Solidarität mit den Kantonen schlägt der Bundesrat vor, dass sich der Bund mit 8,5 Millionen Franken an diesen ausserordentlichen Ausgaben beteiligt.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 679 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 685 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '9'
+    textsHash: 05c3dba27a21
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Die Zitate sagen, der Solidaritätsbeitrag soll denselben Personen ausbezahlt werden, die den Soforthilfebeitrag des Kantons Wallis erhalten; die Zuschreibung «Laut Bundesrat» ist irreführend, da es sich um den Gesetzestext handelt, nicht um eine bloss Behauptung des Bundesrats.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«kantonale Opferhilfeleistungen»: Die Zitate sprechen von «ausserordentlichen Ausgaben» der Kantone, nicht spezifisch von «kantonalen Opferhilfeleistungen».'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«qui bénéficient également de l''aide financière d''urgence»: Der deutsche Satz sagt nur ''den Soforthilfebeitrag beziehen'', nicht explizit ''finanzielle Nothilfe'' oder ''bénéficier de l''aide financière d''urgence'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«finanziata dalla Confederazione»: Der deutsche Satz sagt ''auf Kosten des Bundes'', nicht ''finanziert von der Confederazione'' – die Übersetzung fügt explizit ''finanziert'' hinzu, was über ''auf Kosten'' hinausgeht und eine zusätzliche Tatsache behauptet'
+      kind: addition
+    usage:
+      inputTokens: 12604
+      outputTokens: 2691
+      seconds: 18.7
+      calls: 6
+      chf: 0.015635
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:24+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:a029be05c519bfc9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260022
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16866
+    outputTokens: 2094
+    seconds: 29.4
+    calls: 7
+    chf: 0.004211
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' geführt werden, nicht ''vom Bund geleitet'' im Sinne einer eigenen Leitung durch den Bund – die Formulierung ist zwar ähnlich, aber ''vom Bund geleitet'' suggeriert eine direkte Bundesführung, während ''unter der Leitung des Bundes'' eine von ihm gestellte Leitung bedeutet. Zudem fehlt ''auf Kosten des Bundes''.'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«dirigée par la Confédération»: Der deutsche Satz sagt ''vom Bund geleitet'', was dasselbe bedeutet; aber ''propose une table ronde dirigée'' statt ''schlägt ... vor'' ist unauffällig. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt «Laut Bundesrat», die Übersetzung macht daraus «Secondo il Consiglio federale» (Meinung/Ansicht des Bundesrates statt Zuschreibung als Quelle). Allerdings: Die entscheidende Abweichung ist, dass der deutsche Satz «sollen Personen diesen Beitrag erhalten» einen Vorschlag/Gebot enthält, während «spetta» (steht zu) eine objektive Feststellung über Anspruchsberechtigung ist – dies ändert die Aussagequalität. Korrektur: Die eigentliche Abweichung ist «spetta» (steht zu/ist zustehend) statt «sollen erhalten» (soll gewährt werden) – der deutsche Satz drückt einen Willen/Vorschlag aus, die Übersetzung einen bestehenden Anspruch.'
+      kind: actor
+    previous:
+      de.summary.3: Zudem schlägt der Bundesrat einen vom Bund geleiteten runden Tisch für aussergerichtliche Vergleichslösungen vor, an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann.
+      it.summary.2: Secondo il Consiglio federale, questo contributo spetta a chi riceve anche il contributo di aiuto immediato del Canton Vallese (VS).
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.2, it.summary.3]

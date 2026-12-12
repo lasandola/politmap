@@ -18,9 +18,9 @@ texts:
     - text: Eine Motion verlangt, dass AHV-Erziehungsgutschriften für Einzahlungen in die Säule 3a anerkannt werden.
       facts: [f1]
     summary:
-    - text: Die Motion fordert eine Änderung der BVV3, damit Personen mit AHV-Erziehungsgutschriften maximal in die Säule 3a einzahlen können.
+    - text: Die Motion fordert eine Änderung der BVV3, damit Personen mit AHV-Erziehungsgutschriften im maximalen Umfang in die Säule 3a einzahlen können.
       facts: [f1]
-    - text: Diese Gutschriften sollen wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
+    - text: Dabei sollen diese Gutschriften wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
       facts: [f2]
     - text: Der Bundesrat argumentiert, dass die Massnahme eine neue gesetzliche Grundlage erfordern und zu erheblichen Steuerausfällen führen würde.
       facts: [f5, f6]
@@ -29,9 +29,9 @@ texts:
     summaryEasy:
     - text: Eine Motion will eine Änderung der Regeln für die Säule 3a.
       facts: [f1]
-    - text: Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können.
+    - text: Erziehungsgutschriften sollen wie ein Einkommen behandelt werden.
       facts: [f2]
-    - text: So könnten sie den maximalen Betrag in die Säule 3a einzahlen.
+    - text: So könnten sie mehr Geld in die Säule 3a einzahlen.
       facts: [f1]
     - text: Der Bundesrat sagt, dies würde zu hohen Steuerausfällen führen.
       facts: [f6]
@@ -42,7 +42,7 @@ texts:
     - text: Une Motion demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour le pilier 3a.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal dans le pilier 3a.
+    - text: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au pilier 3a à hauteur du montant maximal.
       facts: [f1]
     - text: Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l'AVS.
       facts: [f2]
@@ -51,13 +51,13 @@ texts:
     - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f7]
     summaryEasy:
-    - text: Une Motion veut changer les règles pour le pilier 3a.
+    - text: Une Motion veut changer les règles du pilier 3a.
       facts: [f1]
-    - text: Les parents pourraient utiliser les bonifications AVS comme un revenu.
+    - text: Les bonifications pour tâches éducatives doivent être traitées comme un revenu.
       facts: [f2]
-    - text: Ils pourraient ainsi verser le montant maximal dans le pilier 3a.
+    - text: Ils pourraient ainsi verser plus d'argent dans le pilier 3a.
       facts: [f1]
-    - text: Le Conseil fédéral dit que cela causerait de fortes pertes fiscales.
+    - text: Le Conseil fédéral dit que cela coûterait cher en impôts.
       facts: [f6]
     - text: Il propose le Rejet de la Motion.
       facts: [f7]
@@ -66,22 +66,22 @@ texts:
     - text: Una mozione chiede che gli accrediti per compiti educativi dell'AVS siano riconosciuti per i versamenti al pilastro 3a.
       facts: [f1]
     summary:
-    - text: La mozione chiede una modifica dell'OPP 3 affinché le persone con accrediti per compiti educativi nell'AVS possano versare l'importo massimo nel pilastro 3a.
+    - text: La mozione chiede una modifica dell'OPP 3 affinché le persone con accrediti per compiti educativi nell'AVS possano effettuare versamenti al pilastro 3a fino all'importo massimo previsto.
       facts: [f1]
     - text: Tali accrediti dovrebbero essere trattati come un normale reddito soggetto all'AVS.
       facts: [f2]
-    - text: Secondo il Consiglio federale, la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.
+    - text: Il Consiglio federale sostiene che la misura richiederebbe una nuova base legale e porterebbe a notevoli perdite fiscali.
       facts: [f5, f6]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f7]
     summaryEasy:
     - text: Una mozione vuole cambiare le regole per il pilastro 3a.
       facts: [f1]
-    - text: I genitori dovrebbero usare gli accrediti AVS come un reddito.
+    - text: Gli accrediti per compiti educativi devono essere trattati come un reddito.
       facts: [f2]
-    - text: Così potrebbero versare l'importo massimo nel pilastro 3a.
+    - text: Così potrebbero versare più soldi nel pilastro 3a.
       facts: [f1]
-    - text: Secondo il Consiglio federale, ciò causerebbe alte perdite fiscali.
+    - text: Il Consiglio federale dice che ciò causerebbe alte perdite fiscali.
       facts: [f6]
     - text: Propone di respingere la mozione.
       facts: [f7]
@@ -126,26 +126,27 @@ checks:
   rules: []
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 097fa67a02f7
+    promptVersion: '9'
+    textsHash: 0e65a538ade0
     sentences: 30
     findings: []
     usage:
-      inputTokens: 16048
-      outputTokens: 1504
-      seconds: 14.6
-      calls: 2
-      chf: 0.004338
+      inputTokens: 13142
+      outputTokens: 2122
+      seconds: 10.9
+      calls: 8
+      chf: 0.014251
       structuredOutput: json_schema
     followUp:
-      rounds: 1
-      sentences: 20
-      unquoted: 1
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:35+00:00'
@@ -159,9 +160,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -243,12 +244,30 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9200
-    outputTokens: 1640
-    seconds: 31.6
-    calls: 4
-    chf: 0.002496
+    inputTokens: 16252
+    outputTokens: 1759
+    seconds: 22.5
+    calls: 7
+    chf: 0.003954
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Eltern»: Die Zitate sprechen von ''Personen mit Erziehungsgutschriften'', nicht spezifisch von Eltern.'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les parents utiliseraient les bonifications AVS comme un revenu»: Der deutsche Satz sagt, Eltern sollen Erziehungsgutschriften wie ein Einkommen nutzen können, nicht dass sie die Gutschriften als Einkommen verwenden würden. Die Übersetzung suggeriert fälschlich, die Gutschriften selbst seien das Einkommen, und lässt ''können'' weg.'
+      kind: subject
+    previous:
+      de.summaryEasy.2: Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

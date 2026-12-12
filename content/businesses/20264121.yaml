@@ -18,39 +18,43 @@ texts:
     - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Massnahmen zur Raumluftqualität in Schulen sowie Alters- und Pflegeheimen.
       facts: [f1]
     summary:
-    - text: Das Postulat fordert eine Prüfung von Zielwerten für die Luftqualität sowie eines Bundesprogramms zur finanziellen Unterstützung von Lüftungsanlagen.
+    - text: Das Postulat verlangt einen Bericht über Massnahmen für eine ausreichende Raumluftqualität in Schulen sowie Alters- und Pflegeheimen.
+      facts: [f1]
+    - text: Dabei sollen Zielwerte für die CO²-Konzentration und den Luftwechsel sowie finanzielle Unterstützung für Lüftungsanlagen geprüfen werden.
       facts: [f2, f3]
-    - text: Laut Begründung war die Luftqualität in rund zwei Dritteln der Schweizer Schulen laut einer Studie des BAG unzureichend.
-      facts: [f4]
+    - text: Laut Bundesrat liegt die Zuständigkeit für Gesundheitsschutz in Gebäuden bei den Kantonen und Gemeinden.
+      facts: [f5]
     - text: Der Bundesrat beantragt die Ablehnung des Postulates.
       facts: [f7]
     summaryEasy:
-    - text: Ein Postulat will die Luft in Schulen und Heimen verbessern.
+    - text: Ein Postulat fordert einen Bericht zur Luft in Schulen und Heimen.
       facts: [f1]
-    - text: Der Bundesrat soll über feste Zielwerte für die Luft berichten.
-      facts: [f2]
-    - text: Er soll prüfen, ob der Bund Geld für Lüftungsanlagen gibt.
-      facts: [f3]
+    - text: Es geht um bessere Luftwerte und Geld für Lüftungsanlagen.
+      facts: [f2, f3]
+    - text: Laut Bundesrat entscheiden Kantone und Gemeinden über den Gesundheitsschutz in Gebäuden.
+      facts: [f5]
     - text: Der Bundesrat beantragt die Ablehnung.
       facts: [f7]
   fr:
     teaser:
-    - text: Un Po. demande au Conseil fédéral un rapport sur la qualité de l'air intérieur dans les écoles et les EMS.
+    - text: Un Po. demande au Conseil fédéral un rapport sur des mesures pour la qualité de l'air intérieur dans les écoles et les EMS.
       facts: [f1]
     summary:
-    - text: Le Po. demande l'examen de valeurs cibles pour la qualité de l'air ainsi que d'un programme fédéral de soutien financier pour les systèmes de ventilation.
+    - text: Le Po. demande un rapport sur les mesures permettant de garantir une qualité suffisante de l'air intérieur dans les écoles et les EMS.
+      facts: [f1]
+    - text: Des valeurs cibles pour la concentration de CO₂ et le renouvellement de l'air ainsi qu'un soutien financier pour les systèmes de ventilation doivent être examinés.
       facts: [f2, f3]
-    - text: Selon le développement, la qualité de l'air était insuffisante dans environ deux tiers des écoles suisses d'après une étude de l'OFSP.
-      facts: [f4]
+    - text: Selon le Conseil fédéral, la compétence en matière de protection de la santé dans les bâtiments relève des cantons et des communes.
+      facts: [f5]
     - text: Le Conseil fédéral propose le Rejet du Po.
       facts: [f7]
     summaryEasy:
-    - text: Un Po. veut améliorer l'air dans les écoles et les EMS.
+    - text: Un Po. demande un rapport sur l'air dans les écoles et les EMS.
       facts: [f1]
-    - text: Le Conseil fédéral doit rapporter sur des valeurs cibles pour l'air.
-      facts: [f2]
-    - text: Il doit examiner un soutien financier pour les ventilations.
-      facts: [f3]
+    - text: Il s'agit de meilleures valeurs d'air et d'argent pour les ventilations.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, la protection de la santé dans les bâtiments relève des cantons et des communes.
+      facts: [f5]
     - text: Le Conseil fédéral propose le Rejet.
       facts: [f7]
   it:
@@ -58,19 +62,21 @@ texts:
     - text: Un Postulato chiede al Consiglio federale un rapporto sulle misure per la qualità dell'aria nelle scuole e nelle case di cura.
       facts: [f1]
     summary:
-    - text: Il Postulato chiede di esaminare i valori di riferimento per la qualità dell'aria e di istituire un programma federale per il sostegno finanziario agli impianti di ventilazione.
+    - text: Il Postulato richiede un rapporto sulle misure per garantire una qualità dell'aria sufficiente nelle scuole e nelle case di cura.
+      facts: [f1]
+    - text: In tale contesto devono essere esaminati i valori target per la concentrazione di CO₂ e il ricambio d'aria, nonché il sostegno finanziario per gli impianti di ventilazione.
       facts: [f2, f3]
-    - text: Secondo la motivazione, secondo uno studio dell'UFSP, la qualità dell'aria in circa due terzi delle scuole svizzere era insufficiente.
-      facts: [f4]
+    - text: Secondo il Consiglio federale, la competenza per la tutela della salute negli edifici spetta ai Cantoni e ai Comuni.
+      facts: [f5]
     - text: Il Consiglio federale propone di respingere il Postulato.
       facts: [f7]
     summaryEasy:
-    - text: Un Postulato vuole migliorare l'aria nelle scuole e nelle case di cura.
+    - text: Un Postulato chiede un rapporto sull'aria nelle scuole e nelle case di cura.
       facts: [f1]
-    - text: Il Consiglio federale deve riferire su valori fissi per l'aria.
-      facts: [f2]
-    - text: Deve prüfen se il Bund dia soldi per gli impianti di ventilazione.
-      facts: [f3]
+    - text: Si tratta di valori dell'aria migliori e fondi per la ventilazione.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, la tutela della salute negli edifici spetta ai Cantoni e ai Comuni.
+      facts: [f5]
     - text: Il Consiglio federale propone di respingere.
       facts: [f7]
 facts:
@@ -82,17 +88,17 @@ facts:
 - id: f2
   field: submittedText
   lang: de
-  statement: Der Bericht soll prüfen, ob Zielwerte für die Raumluftqualität, insbesondere bezüglich CO₂-Konzentration und Luftwechsel, gemeinsam mit Kantonen und Gemeinden festgelegt werden können.
-  quote: 'Zielwerte und regelmässige Messungen: die Möglichkeit, gemeinsam mit den Kantonen und Gemeinden Zielwerte oder Mindestanforderungen für die Raumluftqualität in Schulräumen und Alters- und Pflegeheimen festzulegen, insbesondere in Bezug auf den Luftwechsel und die CO₂-Konzentration;'
+  statement: Der Bericht soll die Festlegung von Zielwerten für die Raumluftqualität, insbesondere bezüglich CO₂-Konzentration und Luftwechsel, prüfen.
+  quote: die Möglichkeit, gemeinsam mit den Kantonen und Gemeinden Zielwerte oder Mindestanforderungen für die Raumluftqualität in Schulräumen und Alters- und Pflegeheimen festzulegen, insbesondere in Bezug auf den Luftwechsel und die CO₂-Konzentration
 - id: f3
   field: submittedText
   lang: de
-  statement: Es soll die Möglichkeit eines Bundesprogramms zur finanziellen Unterstützung für den Einbau oder die Modernisierung von Lüftungsanlagen geprüft werden.
-  quote: 'Finanzierung: die Möglichkeit, gemeinsam mit den Kantonen ein Bundesprogramm zur finanziellen Unterstützung des Einbaus oder der Modernisierung von Lüftungsanlagen in Schulen und Alters- und Pflegeheimen einzurichten'
+  statement: Es soll geprüft werden, ob ein Bundesprogramm zur finanziellen Unterstützung für Lüftungsanlagen eingerichtet oder in das bestehende Gebäudeprogramm integriert werden kann.
+  quote: die Möglichkeit, gemeinsam mit den Kantonen ein Bundesprogramm zur finanziellen Unterstützung des Einbaus oder der Modernisierung von Lüftungsanlagen in Schulen und Alters- und Pflegeheimen einzurichten, wobei zu prüfen ist, ob diese Unterstützung in das Gebäudeprogramm oder in ein spezifisches Programm des Bundes integriert werden kann
 - id: f4
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass laut einer Studie des BAG die Luftqualität in etwa zwei Dritteln der Schweizer Schulen unzureichend war.
+  statement: Die Begründung führt an, dass laut einer Studie des BAG die Luftqualität in etwa zwei Dritteln der Schweizer Schulen ungenügend war.
   quote: Laut einer Studie des BAG war die Luftqualität in rund zwei Dritteln der Schweizer Schulen unzureichend.
 - id: f5
   field: response
@@ -110,57 +116,105 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: warn
+  status: fail
   rules:
   - check: over_target
     level: warn
     lang: de
     text: teaser
     detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
   - check: over_target
     level: warn
     lang: it
     text: teaser
     detail: 126 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: a24fab30857e
-    sentences: 24
-    findings: []
-    usage:
-      inputTokens: 26129
-      outputTokens: 1012
-      seconds: 13.4
-      calls: 4
-      chf: 0.005985
-      structuredOutput: json_schema
-    dismissed:
-    - check: ai_translation
+    promptVersion: '9'
+    textsHash: 60f765b2a991
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Dabei sollen»: Die Zitate sagen ''die Möglichkeit ... zu prüfen'', nicht dass dies geschehen ''soll''. Das Postulat schlägt Prüfung vor, verlangt keine Pflicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Es geht um»: Die Zitate sagen ''die Möglichkeit ... zu prüfen'', nicht dass dies der Inhalt/Gegenstand des Postulats ist. Es wird als Option zur Prüfung aufgezeigt, nicht als Ziel.'
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«doivent être examinés»: Der deutsche Satz sagt ''sollen geprüft werden'' (Subjunktiv/irreal), nicht ''doivent être examinés'' (müssen geprüft werden). Zudem fehlt ''dabei'' als Bezug zum vorherigen Satz, was die Übersetzung als selbstständige Aussage erscheinen lässt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt ''Laut Bundesrat'', was eine direkte Zuschreibung ist. ''Selon'' ist schwächer und bedeutet ''dem Bundesrat zufolge'', was eine andere Nuance der Quellenangabe ist.'
+      kind: actor
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Le Conseil fédéral doit rapporter sur des valeurs cibles pour l''air.»: Der Satz behauptet, der Bundesrat müsse über Zielwerte berichten, obwohl im submittedText nur steht, dass der Bundesrat einen Bericht vorlegen soll, der prüft, ob Zielwerte festgelegt werden können. Zudem wird im Satz ''l''air'' (die Luft) verwendet, während im submittedText ''Raumluftqualität'' steht.'
-      reason: Der Satz behauptet, der Bundesrat müsse über Zielwerte berichten, während im submittedText nur steht, dass der Bundesrat prüfen soll, ob Zielwerte festgelegt werden können. Zudem ist 'l'air' zu allgemein, da im submittedText spezifisch von 'Raumluftqualität' die Rede ist.
-    - check: ai_translation
+      detail: '«Il s''agit de»: Der deutsche Satz sagt ''Es geht um'', was ein allgemeines Thema nennt. ''Il s''agit de'' ist stärker und impliziert, dass dies der konkrete Inhalt/Gegenstand ist, was eine andere Nuance ist. Zudem fehlt ''Zielwerte''/''valeurs cibles'' vollständig; stattdessen steht ''meilleures valeurs d''air'' (bessere Luftwerte), was sachlich anders ist.'
+      kind: subject
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 3
-      detail: '«Il doit examiner un soutien financier pour les ventilations.»: Der Satz behauptet, der Bundesrat müsse ein finanzielles Unterstützungsprogramm prüfen, obwohl im submittedText steht, dass die Möglichkeit eines Bundesprogramms zur finanziellen Unterstützung geprüft werden soll. Zudem wird im Satz ''soutien financier'' (finanzielle Unterstützung) verwendet, während im submittedText ''finanzielle Unterstützung'' steht.'
-      reason: Der Satz ist durch den submittedText gedeckt, da dieser die Prüfung der Möglichkeit eines Bundesprogramms zur finanziellen Unterstützung des Einbaus oder der Modernisierung von Lüftungsanlagen in Schulen und Alters- und Pflegeheimen vorsieht. Die Aussage ist korrekt.
-    confirm:
-      asked: 2
-      confirmed: 0
-      dismissed: 2
-      failed: 0
-    followUp:
-      rounds: 1
-      sentences: 4
+      detail: '«la protection de la santé dans les bâtiments relève des cantons et des communes»: Der deutsche Satz sagt ''entscheiden Kantone und Gemeinden über den Gesundheitsschutz in Gebäuden'' (aktive Entscheidungsgewalt), während die Übersetzung ''relève de'' (untersteht/fällt in die Zuständigkeit) sagt, was eine passive Zuständigkeitszuweisung ohne den Akt des Entscheidens ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«devono essere esaminati»: Der deutsche Satz sagt ''sollen geprüft werden'', nicht ''müssen geprüft werden''. Die Übersetzung fügt eine Verpflichtung hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«la tutela della salute negli edifici spetta»: Der deutsche Satz sagt ''entscheiden über den Gesundheitsschutz'', die Übersetzung sagt ''die Gesundheitsschutz obliegt/steht zu''. ''Spettare'' bedeutet Zuständigkeit haben, nicht entscheiden.'
+      kind: actor
+    usage:
+      inputTokens: 10203
+      outputTokens: 2779
+      seconds: 20.8
+      calls: 6
+      chf: 0.014459
+      structuredOutput: json_schema
+    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:34+00:00'
@@ -174,9 +228,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -234,12 +288,70 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 10392
-    outputTokens: 1541
-    seconds: 29.9
-    calls: 4
-    chf: 0.002695
+    inputTokens: 19877
+    outputTokens: 1860
+    seconds: 27.7
+    calls: 7
+    chf: 0.004719
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: Gesundheitsschutz'
+      sentences: [fr.summaryEasy.3]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«la qualité de l''air intérieur»: Der deutsche Satz verlangt einen Bericht über Massnahmen zur Raumluftqualität, nicht nur über die Raumluftqualität selbst; «Massnahmen» fehlt'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''air»: Der deutsche Satz sagt «Luft», aber der Kontext «Luft in Schulen und Heimen» impliziert Raumluftqualität; zudem fehlt «Massnahmen» im Vergleich zum deutschen Originalsatz dieser Stufe'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«meilleures valeurs d''air»: Der deutsche Satz sagt «bessere Luftwerte», nicht «meilleures valeurs d''air»; «Luftwerte» ist unklar, aber «meilleures valeurs d''air» suggeriert bessere Werte der Luft selbst, nicht Zielwerte für Luftqualität'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les cantons et les communes décident»: Der deutsche Satz sagt, die Zuständigkeit liegt bei Kantonen und Gemeinden, nicht dass sie entscheiden; «décident» ist stärker als «Zuständigkeit liegt bei»'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbero essere esaminati»: Der deutsche Satz sagt «sollen geprüft werden» (sollen), die Übersetzung sagt «dovrebbero essere esaminati» (sollten/ müssten geprüft werden), was eine andere Modalität ausdrückt. Allerdings ist dies nach den Regeln Stil/Zeitform/Modus. Korrektur: Die Übersetzung enthält keine neue Tatsache, «dovrebbero» entspricht dem Moduswechsel. Neubewertung: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«decidono»: Der deutsche Satz sagt, die Zuständigkeit «liegt bei» den Kantonen und Gemeinden, die Übersetzung sagt, sie «entscheiden», was eine aktive Entscheidungsgewalt statt der Zuständigkeit impliziert.'
+      kind: direction
+    previous:
+      fr.teaser.1: Un Po. demande au Conseil fédéral un rapport sur la qualité de l'air intérieur dans les écoles et les EMS.
+      fr.summaryEasy.1: Un Po. demande un rapport sur l'air dans les écoles et les EMS.
+      fr.summaryEasy.2: Il s'agit de meilleures valeurs d'air et d'argent pour la ventilation.
+      fr.summaryEasy.3: Selon le Conseil fédéral, les cantons et les communes décident de la protection de la santé dans les bâtiments.
+      it.summary.2: In tale contesto dovrebbero essere esaminati i valori di riferimento per la concentrazione di CO₂ e il ricambio d'aria, nonché il sostegno finanziario per gli impianti di ventilazione.
+      it.summaryEasy.3: Secondo il Consiglio federale, Cantoni e Comuni decidono sulla salute negli edifici.
+    changedSentences: 0
+    retranslated: [fr.teaser.1, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

@@ -1,0 +1,230 @@
+# KI-Texte zu Geschäft 26.3136, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263136
+number: '26.3136'
+title:
+  de: Zusammenspiel von Invalidenversicherung und Bildungssystem bei der Unterstützung von Kindern mit Behinderungen
+  fr: Accompagnement des enfants en situation de handicap. Interactions entre l'assurance-invalidité et le système éducatif
+  it: Interazione tra l'assicurazione invalidità e il sistema di formazione nel sostegno ai bambini con disabilità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Rolle der Invalidenversicherung bei der Unterstützung von Kindern mit Behinderungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Rolle der Invalidenversicherung bei der Unterstützung von Kindern mit Behinderungen im schulischen Kontext.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Unterstützung von Kindern mit Behinderungen in der Schule.
+      facts: [f1]
+    - text: Der Bericht soll die Rolle der Invalidenversicherung untersuchen.
+      facts: [f1, f2]
+    - text: Auch die Zusammenarbeit mit den Kantonen soll geprüft werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Postulat demande un rapport sur le rôle de l'assurance-invalidité dans le soutien aux enfants handicapés.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande au Conseil fédéral un rapport sur le rôle de l'assurance-invalidité dans le soutien aux enfants handicapés en milieu scolaire.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'Adoption du Postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit du soutien aux enfants handicapés à l'école.
+      facts: [f1]
+    - text: Le rapport doit examiner le rôle de l'assurance-invalidité.
+      facts: [f1, f2]
+    - text: La collaboration avec les cantons doit aussi être examinée.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'Adoption du Postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un Postulato chiede un rapporto sul ruolo dell'assicurazione invalidità nel sostegno ai bambini con disabilità.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale un rapporto sul ruolo dell'assicurazione invalidità nel sostegno dei bambini con disabilità in ambito scolastico.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere il Postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda il sostegno ai bambini con disabilità a scuola.
+      facts: [f1]
+    - text: Il rapporto deve esaminare il ruolo dell'assicurazione invalidità.
+      facts: [f1, f2]
+    - text: Deve essere verificata anche la collaborazione con i Cantoni.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere il Postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Rolle der Invalidenversicherung bei der Unterstützung von Kindern mit Behinderungen im schulischen Kontext sowie Möglichkeiten zur Verbesserung der Zusammenarbeit mit Kantonen und anderen Akteuren darlegen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht darzulegen, welche Rolle die Invalidenversicherung (IV) bei der Unterstützung von Kindern mit Behinderungen im schulischen Kontext spielt und wie die Zusammenarbeit zwischen Invalidenversicherung, Kantonen und weiteren Akteuren verbessert werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll untersuchen, welche IV-Leistungen die Teilnahme von Kindern mit Behinderungen am Volksschulunterricht ermöglichen.
+  quote: Welche Leistungen der Invalidenversicherung tragen heute dazu bei, dass Kinder mit Behinderungen am Unterricht der Volksschule teilnehmen können?
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll analysiert werden, wo Koordinations- oder Zuständigkeitsprobleme in der Rechtsordnung und Praxis bei der Unterstützung im schulischen Umfeld bestehen.
+  quote: Wo bestehen in der Rechtsordnung und in der Praxis Koordinations- oder Zuständigkeitsprobleme bei der Unterstützung von Kindern mit Behinderungen im schulischen Umfeld?
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass kantonale Bildungssysteme und bundesrechtliche Sozialversicherungssysteme in der Praxis unmittelbar aufeinandertreffen.
+  quote: In der Praxis treffen damit kantonale Bildungssysteme und bundesrechtlich geregelte Sozialversicherungssysteme unmittelbar aufeinander.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 47.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '9'
+    textsHash: ea68c64f1890
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4611
+      outputTokens: 729
+      seconds: 4.8
+      calls: 3
+      chf: 0.004954
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7eed1f41b6a439e6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263136
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8237
+    outputTokens: 1241
+    seconds: 17.4
+    calls: 5
+    chf: 0.002144
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: sentence_count
+      level: fail
+      lang: de
+      text: summary
+      detail: 1 Sätze, erlaubt 2 bis 4
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

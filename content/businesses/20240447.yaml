@@ -1,0 +1,442 @@
+# KI-Texte zu Geschäft 24.447, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240447
+number: '24.447'
+title:
+  de: Drei statt fünf Minuten für die Behandlung von Vorstössen von Ratsmitgliedern und Fraktionen
+  fr: Trois minutes au lieu de cinq pour traiter les interventions et initiatives parlementaires
+  it: Tre minuti anziché cinque per trattare gli interventi e le iniziative parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Redezeit für die Behandlung von Vorstössen von fünf auf drei Minuten verkürzen.
+      facts: [f2, f4]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Redezeit für Vorstösse von Ratsmitgliedern und Fraktionen zu verkürzen.
+      facts: [f2, f4]
+    - text: Laut Begründung hat der Nationalrat Mühe, alle Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+      facts: [f2]
+    - text: Laut Begründung seien am Ende der Sessionen regelmässig zwischen 800 und 1000 Beratungsgegenstände hängig.
+      facts: [f3]
+    - text: Laut Begründung habe ein Pilotversuch gezeigt, dass durch eine kürzere Redezeit mehr Vorstösse behandelt werden können.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Redezeit für Vorstösse verkürzen.
+      facts: [f2, f4]
+    - text: Laut Begründung soll die Redezeit kürzer sein.
+      facts: [f2, f4]
+    - text: Laut Begründung schafft der Nationalrat dies oft nicht.
+      facts: [f2]
+    - text: Laut Begründung sind oft 800 bis 1000 Themen offen.
+      facts: [f3]
+    - text: Laut Begründung gab es einen Pilotversuch.
+      facts: [f4]
+    - text: Laut Begründung konnten so mehr Vorstösse behandelt werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Selon le développement, une Iv.pa. veut réduire le temps de parole pour le traitement des interventions de cinq à trois minutes.
+      facts: [f2, f4]
+    summary:
+    - text: Une Iv.pa. demande de réduire le temps de parole pour les interventions des membres du Conseil et des groupes.
+      facts: [f2, f4]
+    - text: Selon le développement, le CN a des difficultés à traiter toutes les interventions de catégorie IV dans le délai légal de deux ans.
+      facts: [f2]
+    - text: Selon le développement, il y a régulièrement entre 800 et 1000 objets en suspens à la fin des sessions.
+      facts: [f3]
+    - text: Selon le développement, un projet pilote a montré qu'un temps de parole plus court permet de traiter plus d'interventions.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, une Iv.pa. veut réduire le temps de parole pour les interventions.
+      facts: [f2, f4]
+    - text: Selon le développement, le temps de parole doit être plus court.
+      facts: [f2, f4]
+    - text: Selon le développement, le CN n'y arrive souvent pas.
+      facts: [f2]
+    - text: Selon le développement, il y a souvent 800 à 1000 thèmes ouverts.
+      facts: [f3]
+    - text: Selon le développement, il y a eu un projet pilote.
+      facts: [f4]
+    - text: Selon le développement, plus d'interventions ont pu être traitées.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Secondo la motivazione, un'Iv.pa. vuole ridurre il tempo di parola per gli interventi da cinque a tre minuti.
+      facts: [f2, f4]
+    summary:
+    - text: Un'Iv.pa. chiede di ridurre il tempo di parola per gli interventi dei deputati e dei gruppi.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il CN ha difficoltà a trattare tutti gli interventi di categoria IV entro il termine legale di due anni.
+      facts: [f2]
+    - text: Secondo la motivazione, alla fine delle sessioni sono regolarmente in sospeso tra gli 800 e i 1000 oggetti.
+      facts: [f3]
+    - text: Secondo la motivazione, un progetto pilota ha dimostrato che un tempo di parola più breve permette di trattare più interventi.
+      facts: [f4]
+    summaryEasy:
+    - text: Secondo la motivazione, un'Iv.pa. vuole ridurre il tempo di parola per gli interventi.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il tempo di parola deve essere più breve.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, il CN spesso non ce la fa.
+      facts: [f2]
+    - text: Secondo la motivazione, spesso ci sono 800-1000 temi aperti.
+      facts: [f3]
+    - text: Secondo la motivazione c'è stato un progetto pilota.
+      facts: [f4]
+    - text: Secondo la motivazione, così si possono trattare più interventi.
+      facts: [f4]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Nationalrat Schwierigkeiten hat, alle Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+  quote: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die aktuelle Situation dazu, dass am Ende der Sessionen regelmässig zwischen 800 und 1000 Beratungsgegenstände hängig sind.
+  quote: Nach Auskunft der Parlamentsdienste sind am Ende der Sessionen regelmässig zwischen 800 und 1000 Beratungsgegenstände hängig.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf einen Pilotversuch aus dem Jahr 2020, bei dem die Verkürzung der Redezeit dazu führte, dass mehr Vorstösse behandelt werden konnten.
+  quote: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '9'
+    textsHash: c92b4875f2a2
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«le traitement des interventions»: Der deutsche Satz sagt «die Behandlung von Vorstössen», nicht «die Behandlung von Interventionen»'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«objets en suspens»: Der deutsche Satz sagt «Beratungsgegenstände hängig», nicht «offene Objekte»'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«plus d''interventions ont pu être traitées»: Der deutsche Satz sagt «konnten so mehr Vorstösse behandelt werden», nicht dass es tatsächlich passiert ist; «ont pu être traitées» suggeriert, dass es geschah'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«il CN»: Der deutsche Satz sagt «der Nationalrat», nicht «il CN» – aber das ist die amtliche Abkürzung laut Begriffsliste, also ok für actor? Nein, der deutsche Satz sagt explizit «der Nationalrat», und «il CN» ist die Übersetzung laut Begriffsliste. Warte – «CN» steht für Consiglio nazionale = Nationalrat. Das ist korrekt laut Begriffsliste. Aber der deutsche Satz sagt «der Nationalrat», nicht «CN». Das ist nur Abkürzung vs. ausgeschrieben – laut Anweisung sind amtliche Bezeichnungen und Abkürzungen kein Befund. Also ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«oggetti»: Der deutsche Satz sagt «Beratungsgegenstände», nicht allgemein «oggetti» (Gegenstände/Objekte). Aber «Beratungsgegenstände» sind spezifisch parlamentarische Geschäfte, «oggetti» ist zu allgemein. Warte – ist das eine Tatsachenänderung? «Beratungsgegenstände» vs. «oggetti» – das ist eher eine ungenaue Übersetzung, aber keine Tatsachenänderung. Laut Anweisung: «Andere Wortwahl mit derselben Bedeutung» ist ok. Aber hat «oggetti» dieselbe Bedeutung? Eher nicht genau. Dennoch, keine Tatsachenänderung. Ich prüfe nochmal: Der deutsche Satz sagt «Beratungsgegenstände», der italienische «oggetti». Das ist ein anderer Gegenstand/Bezug? «subject» wäre, wenn die Übersetzung sagt, es gehe um etwas anderes. Hier sind es immer noch die gleichen Dinge, nur ungenau übersetzt. Laut Anweisung: «Andere Wortwahl mit derselben Bedeutung... sind kein Befund». Also ok.'
+      kind: subject
+    usage:
+      inputTokens: 14406
+      outputTokens: 8577
+      seconds: 247.0
+      calls: 8
+      chf: 0.034375
+      structuredOutput: none
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Kürzung der Redezeit für die Beratung von parlamentarischen Initiativen sowie Motionen und Postulaten von fünf auf drei Minuten.
+  quote: Das Geschäftsreglement des Nationalrates (GRN) ist so zu ändern, dass für die Beratung von parlamentarischen Initativen (1. Phase) und von Vorstössen der Ratsmitglieder und Fraktionen, die auf separaten Listen aufgeführt sind (Motionen und Postulate), die Redezeit der Rednerinnen und Redner (Urheberin oder Urheber, Berichterstatterin oder Berichterstatter der Kommission, Sprecherin oder Sprecher der Kommissionsminderheit, Bundesrat, Ratsmitglied, das zuerst die Ablehnung beantragt hat) auf drei Minuten begrenzt ist, gegenüber fünf Minuten heute.
+  reason: Zitat hat 551 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:569e024dc6c416b0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240447
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19842
+    outputTokens: 2286
+    seconds: 34.7
+    calls: 10
+    chf: 0.004883
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 7
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.teaser.1, fr.summaryEasy.1, it.teaser.1, it.summaryEasy.1]
+      changedSentences: 4
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«erfolgreich»: Das Zitat sagt, der Pilotversuch habe etwas ''gezeigt'', aber nicht, dass er ''erfolgreich'' war.'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«thèmes»: Der deutsche Satz sagt ''Beratungsgegenstände'' bzw. ''Themen'', die Übersetzung sagt ''thèmes'' (Themen), aber im Kontext der amtlichen Angaben sind es ''objets'' (Gegenstände/Objekte). Jedoch: ''Themen'' ist keine genaue Übersetzung von ''Beratungsgegenstände''. Warte – der deutsche Satz in summaryEasy.4 lautet ''800 bis 1000 Themen offen'', und die Übersetzung sagt ''800 à 1000 thèmes sont souvent ouverts''. Das ist inhaltlich gleich. Aber: Der ursprüngliche deutsche Satz in summary.3 lautet ''zwischen 800 und 1000 Beratungsgegenstände hängig''. ''Themen'' ist eine Vereinfachung, aber die Frage ist, ob die Übersetzung eine Tatsache ändert. ''Thèmes'' für ''Themen'' ist korrekt. Aber: Der deutsche Satz sagt ''offen'', die Übersetzung sagt ''ouverts'' – das ist korrekt. Allerdings: Im Deutschen steht ''hängig'' (pending), im Französischen ''en suspens'' (pending). In summaryEasy.4 steht ''offen'' und ''ouverts''. Das ist inhaltlich gleich. Aber warte – ich muss prüfen: Ist ''souvent'' (oft) im Französischen korrekt für ''regelmässig'' (regelmässig)? ''souvent'' bedeutet ''häufig'', ''regelmässig'' bedeutet ''regelmässig''. Das ist eine leichte Nuance, aber keine geänderte Tatsache. Verdict: ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«été réussi»: Der deutsche Satz sagt nur, ein Test war erfolgreich (''war ein Test erfolgreich''). Die Übersetzung sagt ''un test a été réussi'' (ein Test wurde bestanden/geschafft). ''Erfolgreich'' beschreibt den Ausgang, ''été réussi'' impliziert, dass jemand den Test bestanden hat. Aber eigentlich ist das inhaltlich ähnlich. Warte: Der deutsche Satz in summary.4 sagt ''ein Pilotversuch habe gezeigt, dass durch eine kürzere Redezeit mehr Vorstösse behandelt werden können''. In summaryEasy.5 steht ''Laut Begründung war ein Test erfolgreich''. Die Übersetzung sagt ''un test a été réussi''. ''Erfolgreich sein'' vs. ''réussi'' – ''réussi'' bedeutet ''gelingen/geschafft''. Aber der deutsche Satz sagt nicht, dass der Test ''bestanden'' wurde, sondern dass er erfolgreich war. Das ist inhaltlich gleich. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«ha avuto successo»: Der deutsche Satz sagt nur, dass ein Test erfolgreich war (''war ein Test erfolgreich''), was auf ein positives Ergebnis hindeutet, aber nicht dass der Test selbst ''Erfolg hatte'' im Sinne eines allgemeinen Erfolgs. Die italienische Formulierung ''ha avuto successo'' ist stärker und behauptet einen umfassenderen Erfolg. Allerdings: ''erfolgreich war'' = ''hatte Erfolg'' ist semantisch äquivalent. Neubewertung: ok'
+      kind: addition
+    previous:
+      de.summaryEasy.5: Laut Begründung war ein Test erfolgreich.
+      fr.summaryEasy.4: Selon le développement, 800 à 1000 thèmes sont souvent ouverts.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, fr.summaryEasy.5, it.summaryEasy.5]

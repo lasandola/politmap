@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 25.452, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250452
+number: '25.452'
+title:
+  de: Aufhebung der Leistungskürzungen für junge Arbeitssuchende aus der vierten Revision des Arbeitslosenversicherungsgesetzes
+  fr: Correction de la dégradation des prestations pour les jeunes demandeurs d'emploi par la quatrième révision de la LACI
+  it: Correggere il deterioramento delle prestazioni destinate ai giovani in cerca d'impiego causato dalla quarta revisione della LADI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Leistungskürzungen für junge Arbeitssuchende.
+      facts: [f1, f4]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes.
+      facts: [f1]
+    - text: Arbeitssuchende unter 25 Jahren sollen den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+      facts: [f2]
+    - text: Laut Begründung führten die bisherigen Kürzungen zu einem geringeren Schutz statt zu einer rascheren Integration in den Arbeitsmarkt.
+      facts: [f5]
+    - text: Laut Begründung wird die Aufhebung aufgrund der verbesserten Finanzlage der Arbeitslosenversicherung vorgeschlagen.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Leistungskürzungen für junge Arbeitssuchende aufheben.
+      facts: [f1, f4]
+    - text: Menschen unter 25 Jahren sollen die gleichen Rechte wie Personen bis 54 Jahre haben.
+      facts: [f2]
+    - text: Laut Begründung schützt das Gesetz junge Menschen aktuell zu wenig.
+      facts: [f5]
+    - text: Laut Begründung hat die Versicherung nun mehr Geld.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression des réductions de prestations pour les jeunes demandeurs d'emploi.
+      facts: [f1, f4]
+    summary:
+    - text: Une Iv.pa. demande la suppression de l'article 27, alinéa 5bis de la loi sur l'assurance-chômage.
+      facts: [f1]
+    - text: Les demandeurs d'emploi de moins de 25 ans doivent être mis sur un pied d'égalité avec ceux âgés de 25 à 54 ans.
+      facts: [f2]
+    - text: Selon le développement, les réductions précédentes ont conduit à une protection moindre plutôt qu'à une intégration plus rapide sur le marché du travail.
+      facts: [f5]
+    - text: Selon le développement, la suppression est proposée en raison de l'amélioration de la situation financière de l'assurance-chômage.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Iv.pa. veut supprimer les réductions de prestations pour les jeunes demandeurs d'emploi, selon le développement.
+      facts: [f1, f4]
+    - text: Les personnes de moins de 25 ans doivent avoir les mêmes droits que les personnes jusqu'à 54 ans.
+      facts: [f2]
+    - text: Selon le développement, la loi protège actuellement trop peu les jeunes.
+      facts: [f5]
+    - text: Selon le développement, l'assurance a maintenant plus d'argent.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede l'abrogazione delle riduzioni delle prestazioni per i giovani in cerca d'impiego.
+      facts: [f1, f4]
+    summary:
+    - text: Un'Iv.pa. chiede la soppressione dell'articolo 27 capoverso 5bis della legge sull'assicurazione contro la disoccupazione.
+      facts: [f1]
+    - text: Le persone in cerca d'impiego sotto i 25 anni devono essere equiparate a quelle tra i 25 e i 54 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, le riduzioni finora effettuate hanno portato a una protezione minore invece che a un reinserimento più rapido nel mercato del lavoro.
+      facts: [f5]
+    - text: Secondo la motivazione, l'abrogazione è proposta a causa del miglioramento della situazione finanziaria dell'assicurazione contro la disoccupazione.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, un'Iniziativa parlamentare vuole revocare le riduzioni delle prestazioni per i giovani in cerca d'impiego.
+      facts: [f1, f4]
+    - text: Le persone sotto i 25 anni dovrebbero avere gli stessi diritti di chi ha fino a 54 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, la legge protegge troppo poco i giovani.
+      facts: [f5]
+    - text: Secondo la motivazione, l'assicurazione ha ora più soldi.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG).
+  quote: Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG) wird gestrichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Arbeitssuchende unter 25 Jahren sollen künftig den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+  quote: Arbeitssuchende unter 25 Jahren haben somit keinen gesonderten Taggeldanspruch mehr, sondern werden Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Anspruch auf Leistungen der Arbeitslosenversicherung soll weiterhin durch die Beitragszeit und Unterhaltspflichten bestimmt werden.
+  quote: Beitragszeit und Unterhaltspflichten bestimmen den Anspruch auf Leistungen der Arbeitslosenversicherung jedoch weiterhin.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die 4. AVIG-Revision die Taggeldansprüche für junge Arbeitssuchende reduziert und die Wartezeiten verlängert wurden.
+  quote: Unter anderem wurden der Anspruch auf Taggelder für junge Arbeitssuchende reduziert und die Wartezeiten verlängert.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führte die Revision zu einem geringeren Schutz und weniger RAV-Registrierungen statt zu einer rascheren Integration in den Arbeitsmarkt.
+  quote: Die Revision führte also nicht in erster Linie zur rascheren Integration junger Arbeitssuchender in den Arbeitsmarkt, sondern zu einem geringeren Schutz und weniger RAV-Registrierungen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Leistungskürzungen aufgrund der verbesserten Finanzlage der Arbeitslosenversicherung aufzuheben.
+  quote: Dank der deutlichen Verbesserung der Finanzlage der Arbeitslosenversicherung ist die Leistungskürzung für junge Arbeitssuchende aufzuheben.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '9'
+    textsHash: 6382edf74f14
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung; die Übersetzung fügt ''laut Begründung'' hinzu.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«personnes jusqu''à 54 ans»: Der deutsche Satz sagt ''Personen bis 54 Jahre'', die Übersetzung sagt ''ceux âgés de 25 à 54 ans'' bzw. ''personnes jusqu''à 54 ans'' – aber ''Menschen unter 25 Jahren sollen die gleichen Rechte wie Personen bis 54 Jahre haben'' impliziert alle bis 54, während die Übersetzung impliziert Gleichstellung mit einer bestimmten Gruppe bis 54; jedoch ist hier die französische Version ''personnes jusqu''à 54 ans'' näher am Deutschen. Warte, die französische Übersetzung ist ''Les personnes de moins de 25 ans doivent avoir les mêmes droits que les personnes jusqu''à 54 ans.'' Das entspricht ''Personen bis 54 Jahre''. Aber der deutsche Originalsatz für summaryEasy.2 ist ''Menschen unter 25 Jahren sollen die gleichen Rechte wie Personen bis 54 Jahre haben.'' – das ist ok. Korrektur: Beim Überprüfen von fr.summary.2 vs fr.summaryEasy.2: fr.summary.2 hat ''ceux âgés de 25 à 54 ans'' (25-54), was dem deutschen ''zwischen 25 und 54 Jahren'' entspricht. fr.summaryEasy.2 hat ''personnes jusqu''à 54 ans'', was dem deutschen ''Personen bis 54 Jahre'' entspricht. Beides ist ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«chi ha fino a 54 anni»: Der deutsche Satz sagt ''Personen bis 54 Jahre'', die Übersetzung sagt ''chi ha fino a 54 anni'' (wer bis 54 Jahre hat), was impliziert, dass die 54-jährigen Personen selbst die Rechte haben, während ''Personen bis 54 Jahre'' sich auf die Vergleichsgruppe bezieht, deren Rechte die unter 25-Jährigen erhalten sollen. Die Formulierung ''chi ha'' (wer hat) stellt die 54-Jährigen als aktive Rechteträger dar, nicht als Vergleichsgruppe. Zudem suggeriert ''chi ha fino a 54 anni'' eher Personen, die bis zu 54 Jahre alt sind, was semantisch näher an ''bis 54'' ist, aber die Struktur ''gli stessi diritti di chi ha'' legt eine andere grammatikalische Beziehung nahe als ''die gleichen Rechte wie Personen bis 54 Jahre''.'
+      kind: actor
+    usage:
+      inputTokens: 12803
+      outputTokens: 3086
+      seconds: 21.1
+      calls: 8
+      chf: 0.01694
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:03+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:95b22c3892c3bd69
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250452
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 17120
+    outputTokens: 1896
+    seconds: 26.2
+    calls: 9
+    chf: 0.004182
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [it.summaryEasy.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«erhöhen»: Die Initiative will Art. 27 Abs. 5bis AVIG streichen, was Leistungskürzungen aufhebt, nicht erhöht.'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«jusqu''à 54 ans»: Der deutsche Satz sagt ''bis 54 Jahre'', die Übersetzung sagt ''jusqu''à 54 ans'' – beides bedeutet ''bis einschliesslich 54''. Prüfung: ''Personen bis 54 Jahre'' vs. ''personnes jusqu''à 54 ans'' – beides ist äquivalent. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«fino a 54»: Der deutsche Satz sagt «bis 54 Jahre», die Übersetzung sagt «fino a 54» (bis zu 54), was im Kontext «finché non ne ha 54» bedeuten kann; jedoch ist «fino a 54» als «bis zu 54» korrekt. Neubewertung: Der deutsche Satz sagt «Personen bis 54 Jahre», die Übersetzung «chi ne ha fino a 54» – beides bedeutet ≤54. Aber: Der deutsche Satz sagt «wie Personen bis 54 Jahre», die Übersetzung «gli stessi diritti di chi ne ha fino a 54». Prüfung: «fino a 54» = bis 54, korrekt. Warte – der deutsche Originalsatz in summary.2 sagt «zwischen 25 und 54 Jahren», hier in summaryEasy.2 steht «bis 54». Das ist korrekt übersetzt. Aber: der deutsche Satz sagt «die gleichen Rechte», der italienische sagt «gli stessi diritti» – korrekt. Verdict ok.'
+      kind: direction
+    previous:
+      de.summaryEasy.1: Eine parlamentarische Initiative will die Leistungen für junge Arbeitssuchende erhöhen.
+      fr.summaryEasy.2: Les moins de 25 ans doivent avoir les mêmes droits que les personnes jusqu'à 54 ans.
+      it.summaryEasy.2: Chi ha meno di 25 anni deve avere gli stessi diritti di chi ne ha fino a 54.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.2, it.summaryEasy.1, it.summaryEasy.2]

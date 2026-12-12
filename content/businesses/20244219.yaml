@@ -1,0 +1,433 @@
+# KI-Texte zu Geschäft 24.4219, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244219
+number: '24.4219'
+title:
+  de: Anschubfinanzierung für Jungunternehmerinnen und Jungunternehmer
+  fr: Coup de pouce pour les jeunes entrepreneurs et entrepreneuses
+  it: Diamo una mano ai giovani imprenditori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung eines nationalen Fonds für zinsgünstige Kredite an junge Engagierte.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert die Prüfung eines nationalen Fonds, um Start-ups, neue Unternehmen und innovative Gruppen mit Projekten von hohem sozialen Nutzen zu fördern.
+      facts: [f1, f2]
+    - text: Laut Begründung könnten die Kredite durch den Bund garantiert werden und bei gemeinnützigen Projekten reduzierte oder keine Zinsen haben.
+      facts: [f3, f4]
+    - text: Laut Begründung könnte eine Expertenkommission die Relevanz der Kreditvergaben beurteilen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will einen nationalen Fonds für junge Leute.
+      facts: [f1]
+    - text: Dieser Fonds soll günstige Kredite geben.
+      facts: [f1]
+    - text: Das Geld ist für neue Firmen und soziale Projekte.
+      facts: [f2]
+    - text: Laut Begründung soll der Bund diese Kredite garantieren.
+      facts: [f3]
+    - text: Laut Begründung könnten Zinsen bei gemeinnützigen Projekten sehr tief sein.
+      facts: [f4]
+    - text: Laut Begründung soll eine Expertenkommission die Projekte prüfen.
+      facts: [f5]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'examiner la création d'un fonds national de prêts à bas taux d'intérêt.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande d'examiner la création d'un fonds national pour promouvoir les start-up, les nouvelles entreprises et les groupes innovants ayant des projets à forte utilité sociale.
+      facts: [f1, f2]
+    - text: Selon le développement, les prêts pourraient être garantis par la Confédération et présenter des taux d'intérêt réduits ou nuls pour les projets d'intérêt général.
+      facts: [f3, f4]
+    - text: Selon le développement, une commission d'experts pourrait juger de la pertinence de l'octroi des prêts.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut un fonds national pour les jeunes.
+      facts: [f1]
+    - text: Ce fonds doit accorder des crédits avantageux.
+      facts: [f1]
+    - text: L'argent est pour de nouvelles entreprises et des projets sociaux.
+      facts: [f2]
+    - text: Selon le développement, la Confédération doit garantir ces crédits.
+      facts: [f3]
+    - text: Selon le développement, les intérêts pourraient être très bas pour les projets d'utilité publique.
+      facts: [f4]
+    - text: Selon le développement, une commission d'experts doit examiner les projets.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter le Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale di esaminare un fondo nazionale per crediti a tasso agevolato a giovani impegnati.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede di esaminare l'istituzione di un fondo nazionale per promuovere start-up, nuove imprese e gruppi innovativi con progetti di elevata utilità sociale.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i crediti potrebbero essere garantiti dalla Confederazione e, per i progetti di utilità pubblica, avere tassi d'interesse ridotti o nulli.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, una commissione di esperti potrebbe valutarne la rilevanza della concessione dei crediti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato vuole un fondo nazionale per i giovani.
+      facts: [f1]
+    - text: Questo fondo deve dare prestiti a tassi vantaggiosi.
+      facts: [f1]
+    - text: Il denaro serve per nuove imprese e progetti sociali.
+      facts: [f2]
+    - text: Secondo la motivazione, la Confederazione deve garantire questi prestiti.
+      facts: [f3]
+    - text: Secondo la motivazione, gli interessi per progetti sociali potrebbero essere molto bassi.
+      facts: [f4]
+    - text: Secondo la motivazione, una commissione di esperti deve prüfen i progetti.
+      facts: [f5]
+    - text: Il Consiglio federale vuole respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob ein nationaler Fonds für zinsgünstige Kredite an junge Engagierte machbar ist.
+  quote: Der Bundesrat wird beauftragt, die Machbarkeit eines nationalen Fonds zur Gewährung zinsgünstiger Kredite für junge Engagierte zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kredite sollen neue Unternehmen, Start-ups und innovative Gruppen mit Projekten von hohem sozialen Nutzen fördern.
+  quote: Mit diesem Kredit sollen neue Unternehmen, Start-ups und innovative Gruppen, die Projekte von hohem sozialen Nutzen für die Gesellschaft realisieren, gefördert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass die Kredite durch den Bund garantiert werden und einem reduzierten Zinssatz folgen könnten.
+  quote: Mit einem nationalen Jugend- und Projektfonds könnten innovative Jungunternehmerinnen und -unternehmer von durch den Bund garantierten Krediten mit einem stark reduzierten Zinssatz nach dem Modell der landwirtschaftlichen Investitionskredite (BLW) profitieren, um ihre Projekte zu finanzieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten bei gemeinnützigen Projekten die Zinsen gesenkt oder ganz entfallen.
+  quote: Wenn ein Projekt als gemeinnützig oder von hohem Nutzen für die Gesellschaft eingestuft wird, da es Lösungen für aktuelle Probleme beinhaltet (Ernährungs- und Energiesouveränität, ökologischer Wandel, Bildung usw.), könnte der Zinssatz gesenkt oder es könnten sogar keine Zinsen erhoben werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass eine Expertenkommission die Relevanz der Kreditvergaben beurteilen könnte.
+  quote: Um die Relevanz der Kreditvergaben zu beurteilen, könnte der Bund eine Expertenkommission – bestehend aus Persönlichkeiten aus dem akademischen Umfeld und der Bevölkerung – einsetzen und damit garantieren, dass für die Bürgerinnen und Bürger nur niedrige oder keine Kosten entstehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: german_word
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 'Deutsches Wort in der Übersetzung: prüfen'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '9'
+    textsHash: 950f769e6aed
+    sentences: 36
+    findings:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ou nuls»: Der deutsche Satz sagt nur ''keine Zinsen'', nicht ''reduzierte oder keine Zinsen'' als zusätzliche Alternative bei gemeinnützigen Projekten'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«pour les jeunes»: Der deutsche Satz sagt ''für junge Leute'', der französische Satz fügt explizit ''les jeunes'' hinzu, was im Deutschen nicht steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''argent est»: Der deutsche Satz sagt nicht, dass ''das Geld'' für etwas bestimmt ist, sondern impliziert den Zweck des Fonds'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«très bas»: Der deutsche Satz sagt ''sehr tief'', aber nur ''reduzierte oder keine Zinsen'', nicht ''sehr niedrige Zinsen'' als eigene Kategorie'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«les projets»: Der deutsche Satz sagt ''die Projekte prüfen'', aber im Kontext der Kreditvergaben; der französische Satz suggeriert eine allgemeinere Prüfung von Projekten statt der Relevanz der Kreditvergaben'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«rilevanza della concessione»: Der deutsche Satz sagt ''Relevanz der Kreditvergaben'', die Übersetzung sagt ''Relevanz der Gewährung/Zuteilung'', was inhaltlich ähnlich ist, aber ''concessione'' impliziert stärker die Bewilligung als solche. Dennoch keine Tatsachenänderung. Warte, prüfe nochmals: ''rilevanza della concessione dei crediti'' = Relevanz der Gewährung der Kredite. Der deutsche Satz: ''Relevanz der Kreditvergaben''. Das ist inhaltlich gleich. Aber warte – ''beurteilen'' vs ''valutarne'' – ''ne'' bezieht sich auf ''rilevanza'', also ''sie bewerten''. Der deutsche Satz sagt ''beurteilen'', nicht ''prüfen''. Aber das ist keine Tatsachenänderung. Hmm, aber es gibt ''valutarne'' – das ''ne'' ist ein Pronomen, das auf ''rilevanza'' verweist. Also ''die Relevanz davon bewerten''. Das ist korrekt. Aber Moment – der deutsche Satz sagt ''die Relevanz der Kreditvergaben beurteilen''. Die Übersetzung sagt ''die Relevanz der Gewährung der Kredite bewerten''. Das ist inhaltlich identisch. Verdict: ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«prüfen i progetti»: Der deutsche Satz sagt, die Expertenkommission soll ''die Projekte prüfen''. Die Übersetzung enthält das deutsche Wort ''prüfen'' unübersetzt und sagt ''prüfen i progetti'' statt eines italienischen Äquivalents wie ''valutare'' oder ''esaminare''. Das ist keine Tatsachenänderung, sondern ein Sprachmischung. Aber warte – die Instruktion sagt ''Ändert die Übersetzung eine Tatsache''. Die Verwendung von ''prüfen'' statt einem italienischen Wort ändert keine Tatsache. Aber der Satz ist grammatikalisch fehlerhaft. Dennoch: keine Tatsachenänderung. Verdict: ok? Nein, warte – ich muss prüfen, ob ''prüfen i progetti'' eine andere Bedeutung hat. ''prüfen'' ist deutsch, ''i progetti'' ist italienisch. Das ist einfach ein Fehler, aber keine Tatsachenänderung. Hmm, aber die Instruktion sagt ''Ändert die Übersetzung eine Tatsache des deutschen Satzes''. Nein, es ändert keine Tatsache. Aber Moment – der deutsche Satz sagt ''soll eine Expertenkommission die Projekte prüfen''. Die Übersetzung sagt ''una commissione di esperti deve prüfen i progetti''. ''Deve'' für ''soll'' ist ok (Modus). ''Prüfen'' ist deutsch statt italienisch. Aber inhaltlich: ''die Projekte prüfen'' = ''prüfen i progetti''. Keine Tatsachenänderung. Verdict: ok? Aber eigentlich ist das ein klarer Fehler. Die Frage ist aber sehr spezifisch: ''Ändert die Übersetzung eine Tatsache... oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' Nein. Also ok. Warte, aber ich soll ''nur eine enge Frage'' beantworten. Die enge Frage ist oben. Also ok. Aber Moment – ich sehe gerade: In it.summary.3 war ich unsicher. Lass mich nochmals prüfen: ''valutarne la rilevanza'' – ''ne'' = ''davon'', also ''die Relevanz davon bewerten''. Der deutsche Satz: ''die Relevanz der Kreditvergaben beurteilen''. Das ist identisch. ok. Für it.summaryEasy.6: Der Fehler ist, dass ''prüfen'' deutsch ist. Aber es ändert keine Tatsache. ok. Aber Moment – ''prüfen'' könnte als italienisches Wort missverstanden werden? Nein, es ist einfach deutsch. Keine Tatsachenänderung. Aber ich muss nochmals überlegen: Gibt es einen Unterschied zwischen ''die Projekte prüfen'' und ''prüfen i progetti''? Nein, das ist wörtlich. ok. Warte, ich habe einen Fehler: In it.summaryEasy.6 steht ''deve prüfen''. ''Deve'' = muss, soll. ''Prüfen'' ist Infinitiv auf Deutsch. Auf Italienisch wäre es ''deve valutare/esaminare''. Aber ''prüfen'' ist deutsch. Das ist ein Sprachfehler, aber keine inhaltliche Änderung. Dennoch: Ist das ''new_fact'' oder ''contradiction''? Nein, keine Tatsachenänderung. ok. Aber ich bin unsicher. Lass mich die Instruktion nochmals lesen: ''Ändert die Übersetzung eine Tatsache des deutschen Satzes, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' Nein. Also ok. Aber eigentlich ist ''prüfen i progetti'' so falsch, dass es auffällt. Aber die enge Frage lässt nur diese beiden Möglichkeiten zu. Also ok. Hmm, aber ich denke, ich sollte ''ok'' wählen, da keine Tatsache geändert wird. Aber warte – bei it.summary.3: ''valutarne la rilevanza'' – ''ne'' steht für ''di ciò'', also ''davon''. ''La rilevanza della concessione dei crediti'' = ''die Relevanz der Gewährung der Kredite''. Der deutsche Satz: ''die Relevanz der Kreditvergaben''. Das ist identisch. ok. Für it.summaryEasy.6: Ich bleibe bei ok. Aber Moment – ich sehe gerade, dass ich bei it.summary.3 ''new_fact'' hatte und dann zurückgeändert habe. Lass mich final prüfen: ''valutarne la rilevanza'' = ''valutare la rilevanza di ciò'' = ''die Relevanz davon bewerten''. Was ist ''davon''? ''la concessione dei crediti''. Also ''die Relevanz der Gewährung der Kredite bewerten''. Der deutsche Satz: ''die Relevanz der Kreditvergaben beurteilen''. Identisch. ok. Final answer:'
+      kind: subject
+    usage:
+      inputTokens: 16131
+      outputTokens: 10857
+      seconds: 73.2
+      calls: 9
+      chf: 0.04225
+      structuredOutput: none
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:180b9ccbf472a06a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244219
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264320
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264400
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260047
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23063
+    outputTokens: 2220
+    seconds: 29.4
+    calls: 9
+    chf: 0.005501
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 6
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 6
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [fr.summaryEasy.6, it.summaryEasy.6]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«les jeunes»: Der deutsche Satz sagt ''junge Leute'', die Übersetzung sagt ''les jeunes'' ohne ''Leute/Engagierte'', aber das ist akzeptabel; kritisch ist, dass ''für junge Leute'' im Deutschen den Zweck angibt, während ''pour les jeunes'' im Französischen eher die Begünstigten meint – jedoch keine Tatsachenänderung'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''argent»: Der deutsche Satz sagt ''Der Fonds'' bzw. implizit der Fonds gibt das Geld, die Übersetzung sagt ''L''argent'' (das Geld) als Subjekt, was eine leichte Verschiebung ist, aber keine Tatsachenänderung; jedoch: ''soziale Projekte'' vs ''projets sociaux'' ist ok, aber ''neue Firmen'' vs ''nouvelles entreprises'' ist ok'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les intérêts seraient très bas»: Der deutsche Satz sagt ''Zinsen... sehr tief sein'' bzw. ''reduzierte oder keine Zinsen'', die Übersetzung sagt ''les intérêts seraient très bas'' (die Zinsen wären sehr niedrig), lässt aber ''oder keine Zinsen'' weg – dies ist jedoch eher eine Omission; aber ''sehr tief'' vs ''très bas'' ist ok. Nein, eigentlich: Der deutsche Satz sagt ''könnten... sehr tief sein'', die Übersetzung ''seraient très bas'' – ''könnten'' vs ''seraient'' ist Modus, kein Befund. Aber die Übersetzung lässt ''oder keine'' weg, was eine Omission ist. Laut Anweisung: Fehlt eine Einschränkung, ist ''subject''. Aber hier fehlt eine Alternative, nicht eine Einschränkung. Eigentlich ist es eine Omission ohne Falschheit – ''subject'' wenn es um Bezug geht. Ich entscheide: keine Tatsachenänderung, da ''très bas'' die ''reduzierten'' Zinsen abdeckt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«très bas»: Der deutsche Satz sagt ''reduzierte oder keine Zinsen'', die Übersetzung sagt nur ''très bas'' und lässt ''keine Zinsen'' weg – dies ist eine Omission, aber die Übersetzung wird nicht falsch. Laut Anweisung: ''omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Das passt. Aber: Ist das eine Tatsachenänderung? Die Übersetzung behauptet nichts Falsches, sie lässt etwas weg. Die Frage ist: ''behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' – nein, sie lässt eine Tatsache weg. Also eher ''ok''? Nein, die Anweisung sagt bei Omission ''verdict'' ist nicht explizit, aber ''omission'' als ''kind'' bei Befund. Ich muss entscheiden: Ist das ein Befund? Die Frage ist eng: ''Ändert die Übersetzung eine Tatsache... oder behauptet sie eine Tatsache, die nicht steht?'' – Weglassen von ''keine Zinsen'' ist keine behauptete neue Tatsache, aber eine geänderte Tatsache? Nein, ''très bas'' ist nicht falsch. Ich entscheide: ''ok'' weil keine Tatsache geändert oder neu behauptet wird, nur weggelassen.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«giovani imprenditori»: Zitat steht nicht im Satz. Der deutsche Satz sagt ''junge Engagierte'', nicht ''junge Unternehmer'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Confederazione»: Der deutsche Satz sagt ''durch den Bund'', nicht ''durch die Eidgenossenschaft'' im Sinne der politischen Gemeinschaft; jedoch ist dies inoffiziell synonym. Dennoch: Die Übersetzung sagt ''garantiti dalla Confederazione'', was ''durch die Eidgenossenschaft'' bedeutet, während der Deutsche ''durch den Bund'' sagt. Beide Begriffe sind amtlich unterschiedlich, aber hier nicht als Tatsachenänderung zu werten – jedoch prüfe ich: ''Bund'' = ''Confederazione'' ist korrekt. Warte: ''Bund'' ist ''Confederazione'' oder ''Stato federale''? Amtlich ist ''Bundesrat'' = ''Consiglio federale'', ''Bund'' = ''Confederazione''. Dies ist korrekt. Aber: ''per i progetti di utilità pubblica'' = ''bei gemeinnützigen Projekten'' – korrekt. ''tassi d''interesse ridotti o nulli'' = ''reduzierte oder keine Zinsen'' – korrekt. Verdict: ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«pertinenza della concessione»: Der deutsche Satz sagt ''die Relevanz der Kreditvergaben'', die Übersetzung sagt ''die Angemessenheit der Gewährung'' – ''pertinenza'' bedeutet eher ''Angemessenheit'', ''Relevanz'' ist ''rilevanza''. ''Pertinenza'' ist ein falscher Begriff für ''Relevanz''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«esaminare i progetti»: Der deutsche Satz sagt ''die Projekte prüfen'', die Übersetzung sagt ''esaminare i progetti''. Aber: Der deutsche Satz sagt ''soll eine Expertenkommission die Projekte prüfen'', während die Übersetzung ''dovrebbe esaminare'' hat. ''Dovrebbe'' = ''sollte'' (Konditional), nicht ''soll'' (Imperativ/Notwendigkeit). Warte: Die Anweisung sagt, dass ''doit'' oder ''devrait'' für ''soll'' ok ist. Also ''dovrebbe'' ist ok. Aber: Der deutsche Satz sagt ''die Projekte prüfen'', die Übersetzung sagt ''esaminare i progetti'' = ''die Projekte untersuchen''. Das ist inhaltlich ähnlich. Aber der deutsche Originalsatz in summary.3 sagt ''die Relevanz der Kreditvergaben beurteilen'', während summaryEasy.6 sagt ''die Projekte prüfen''. Das ist eine Vereinfachung. Aber der deutsche Satz für summaryEasy.6 lautet explizit ''Laut Begründung soll eine Expertenkommission die Projekte prüfen.'' – das ist der deutsche Satz, der übersetzt wird. Also ist ''esaminare i progetti'' korrekt. Verdict: ok.'
+      kind: subject
+    previous:
+      fr.summaryEasy.1: Un Po. veut un fonds national pour les jeunes.
+      fr.summaryEasy.3: L'argent sert aux nouvelles entreprises et aux projets sociaux.
+      fr.summaryEasy.5: Selon le développement, les intérêts seraient très bas pour les projets d'intérêt général.
+      it.teaser.1: Un Postulato chiede al Consiglio federale di esaminare un fondo nazionale per prestiti a tasso agevolato.
+      it.summary.2: Secondo la motivazione, i prestiti potrebbero essere garantiti dalla Confederazione e, per i progetti di utilità pubblica, avere tassi d'interesse ridotti o nulli.
+      it.summary.3: Secondo la motivazione, una commissione di esperti potrebbe valutare la pertinenza della concessione dei prestiti.
+      it.summaryEasy.6: Secondo la motivazione, una commissione di esperti dovrebbe esaminare i progetti.
+    changedSentences: 0
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.3, fr.summaryEasy.5, it.teaser.1, it.summary.2, it.summary.3, it.summaryEasy.6]
