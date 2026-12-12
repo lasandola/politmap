@@ -136,7 +136,7 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
       // und nicht auf dem Anhalten-Knopf selbst (der schaltet schon, sonst doppelt). Bei «Bewegung reduzieren»
       // gibt es nichts anzuhalten: Knöpfe tun, was sie sagen.
       const t = e.target as HTMLElement
-      if (reduced || t.closest('a, .play-pause')) return
+      if (reduced || t.closest('a, .play-pause, .st-topic-more')) return
       e.preventDefault()
       dispatch({ t: 'toggle' })
     } else if (e.key === 'Tab') {

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { CouncilKey, GroupCode, Stories, StoryCard, StoryPatternCouncil, StoryStack, StoryVote } from '../../data/types'
 import { formatDay, listJoin, pct, pick, useI18n, voteSubline } from '../../i18n'
 import type { Messages } from '../../i18n'
@@ -222,10 +222,13 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
                     {on ? m.stories.seats(name(c), sc.seats.total) : name(c)}
                     {!on && <span className="st-off">{m.stories.notSitting(sofar || x.stack.date < x.today)}</span>}
                   </p>
+                  {/* Sar, 12.12.2026: einfach, ohne Kürzel und Legende; Sitze ohne Fraktion grau am Ende des Bogens */}
                   <StoryHall
-                    seats={councilSeats(sc)}
-                    labels={sc.seats.groups.map((g) => ({ code: g.code, text: pick(g.abbr, lang) }))}
-                    front={[{ mark: 'other', n: sc.seats.other, text: m.stories.other }]}
+                    seats={[...councilSeats(sc), ...Array.from({ length: sc.seats.other }, () => ({ code: null, mark: 'fill' as const }))]}
+                    labels={[]}
+                    front={[]}
+                    showLabels={false}
+                    arcAll
                     dim={!on}
                     label={m.stories.hallAria(name(c), sc.seats.total, parts, sc.seats.other)}
                   />
@@ -250,39 +253,9 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
         title: m.stories.topics(sofar, done),
         figure: (
           <div className={`st-topics${one ? ' one' : ''}`}>
-            {rows.map(({ c, ids }) => {
-              const max = one ? 6 : 4
-              const shown = ids.length > max ? ids.slice(0, max - 1) : ids
-              const rest = ids.slice(shown.length)
-              return (
-                <div key={c} className="st-topic-row">
-                  <p className="st-label">{name(c)}</p>
-                  <ul className="st-topic-grid" aria-label={m.stories.topicsAria(name(c), listJoin(ids.map(label), m))}>
-                    {shown.map((id) => (
-                      <li key={id} className="st-topic">
-                        <span className="st-topic-c">
-                          <TopicIcon id={id} />
-                        </span>
-                        <span className="st-topic-n" lang={lang}>
-                          {label(id)}
-                        </span>
-                      </li>
-                    ))}
-                    {rest.length > 0 && (
-                      <li className="st-topic more">
-                        <span className="st-topic-c" aria-hidden="true">
-                          {m.stories.more(rest.length)}
-                        </span>
-                        <span className="st-topic-n">
-                          {m.stories.moreLabel}
-                          <span className="visually-hidden">{`${m.punct.colon}${listJoin(rest.map(label), m)}`}</span>
-                        </span>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-              )
-            })}
+            {rows.map(({ c, ids }) => (
+              <TopicRow key={c} council={name(c)} ids={ids} size={one ? 6 : 4} label={label} />
+            ))}
           </div>
         ),
       }
@@ -441,11 +414,11 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
         key,
         note: (
           <div className="st-note">
-            <p className="st-line" title={full}>
+            <p className="st-biz">
               {vote.number} {full}
             </p>
             {subline && (
-              <p className="st-line" title={subline}>
+              <p className="st-line st-line-2" title={subline}>
                 {subline}
               </p>
             )}
@@ -556,4 +529,53 @@ function verdictTitle(v: StoryVote, abbr: (c: GroupCode) => string, m: Messages)
 
 function weekdayDay(iso: string, m: Messages): string {
   return new Intl.DateTimeFormat(m.locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${iso}T12:00:00`))
+}
+
+// Themen einer Reihe (Sar, 12.12.2026): Der letzte Platz «+n» blättert zu den nächsten Themen, bis alle
+// gezeigt sind; danach «Von vorn». Vorleser bekommen die ganze Liste im aria-label der Liste.
+function TopicRow({ council, ids, size, label }: { council: string; ids: string[]; size: number; label: (id: string) => string }) {
+  const { lang, m } = useI18n()
+  const [page, setPage] = useState(0)
+  const paged = ids.length > size
+  const per = paged ? size - 1 : size
+  const pages = Math.ceil(ids.length / per)
+  const shown = ids.slice(page * per, page * per + per)
+  const rest = ids.length - (page + 1) * per
+  return (
+    <div className="st-topic-row">
+      <p className="st-label">{council}</p>
+      <ul className="st-topic-grid" aria-label={m.stories.topicsAria(council, listJoin(ids.map(label), m))}>
+        {shown.map((id) => (
+          <li key={id} className="st-topic">
+            <span className="st-topic-c">
+              <TopicIcon id={id} />
+            </span>
+            <span className="st-topic-n" lang={lang}>
+              {label(id)}
+            </span>
+          </li>
+        ))}
+        {paged && (
+          <li className="st-topic more">
+            <button
+              type="button"
+              className="st-topic-more"
+              onClick={(e) => {
+                e.stopPropagation()
+                setPage((p) => (p + 1) % pages)
+              }}
+              aria-label={rest > 0 ? m.stories.topicsNext(rest) : m.stories.topicsFirst}
+            >
+              <span className="st-topic-c" aria-hidden="true">
+                {rest > 0 ? m.stories.more(rest) : '↺'}
+              </span>
+              <span className="st-topic-n" aria-hidden="true">
+                {rest > 0 ? m.stories.moreLabel : m.stories.topicsFirstShort}
+              </span>
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  )
 }

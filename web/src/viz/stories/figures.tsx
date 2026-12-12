@@ -26,13 +26,14 @@ interface HallProps {
   className?: string
   label: string
   showLabels?: boolean
+  arcAll?: boolean // auch Sitze ohne Fraktion im Bogen (grau, am Ende)
   labelSize?: number // Schrift der Kürzel in Einheiten der Grafik (kleine Halbrunde grösser, damit sie lesbar bleibt)
 }
 
 // Halbrund: Sitze der Fraktionen im Bogen (Winkel von links nach rechts), Kürzel aussen in der Mitte
 // des Sektors; Sitze ohne ausgewertete Fraktion und Präsidium vorne in der Mitte, beschriftet
-export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT }: HallProps) {
-  const arc = seats.filter((s) => s.code !== null)
+export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT, arcAll = false }: HallProps) {
+  const arc = arcAll ? seats : seats.filter((s) => s.code !== null)
   // Rand für die Kürzel an den Bogenenden: nach der Länge des ersten und letzten Kürzels
   const charW = labelSize * 0.62
   const ends = labels.length ? [labels[0].text.length, labels[labels.length - 1].text.length] : [0]

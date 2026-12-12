@@ -3051,6 +3051,9 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-conn { stroke: var(--c-sec); stroke-width: 1.4; }
 .st-note { flex: none; margin-top: 6px; min-width: 0; }
 .st-line { margin: 0; font: 400 11.5px/1.4 var(--sans); color: var(--c-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Geschäft auf Ergebniskarten ganz lesbar (Sar, 12.12.2026), Entwurf höchstens zwei Zeilen */
+.st-biz { margin: 0 0 4px; font: 500 13px/1.4 var(--sans); color: var(--c-ink); text-wrap: pretty; overflow-wrap: break-word; }
+.st-line.st-line-2 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .st-key { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 0; font: 400 11px/1.35 var(--sans); color: var(--c-sec); }
 .st-key-mark { flex: none; margin-right: -3px; }
 .st-key-box { display: inline-block; width: 10px; height: 10px; border-radius: 1.5px; background: var(--c-ink); }
@@ -3075,18 +3078,24 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-off { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink) 14%, transparent); color: var(--c-ink); text-transform: none; letter-spacing: 0; font-weight: 500; }
 
 /* Themen: Zeichen in runder Fläche, keine Anzahlen */
-.st-topics { width: 100%; align-self: flex-start; display: flex; flex-direction: column; gap: 12px; }
-.st-topic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 6px; }
+.st-topics { width: 100%; align-self: flex-start; display: flex; flex-direction: column; gap: 24px; }
+.st-topic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 8px; }
 .st-topics.one .st-topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.st-topic { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; }
+.st-topic { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; }
 .st-topic-c {
-  display: flex; align-items: center; justify-content: center; flex: none; width: min(64px, 10cqh, 17cqw); aspect-ratio: 1; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex: none; width: min(84px, 12.5cqh, 21cqw); aspect-ratio: 1; border-radius: 50%;
   background: var(--c-circle); color: var(--c-ink); font: 500 min(20px, 3.2cqh) var(--serif);
 }
 .st-topic-c .topic-icon { width: 50%; height: 50%; color: var(--c-ink); }
 .st-topic.more .st-topic-c { background: transparent; border: 1.5px dashed var(--c-dash); }
+.st-topic-more {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 12px;
+  background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.st-topic-more:hover .st-topic-c { border-style: solid; }
+.st-topic-more:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
 .st-topic-n {
-  font: 500 11.5px/1.25 var(--sans); color: var(--c-ink); hyphens: auto; overflow-wrap: break-word; max-width: 100%;
+  font: 500 12.5px/1.25 var(--sans); color: var(--c-ink); hyphens: auto; overflow-wrap: break-word; max-width: 100%;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
 .st-topicboth-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
@@ -3128,7 +3137,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-quer .st-topicboth-wrap .st-svg { max-width: 460px; }
 .st-quer .st-topics { flex-direction: row; gap: 32px; }
 .st-quer .st-topic-row { flex: 1 1 0; min-width: 0; }
-.st-quer .st-topic-c { width: min(72px, 13cqh, 8cqw); }
+.st-quer .st-topic-c { width: min(88px, 15cqh, 9cqw); }
 .st-quer .st-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .st-quer .st-foot-row { justify-content: flex-start; }
 .st-quer .st-src { text-align: right; }
