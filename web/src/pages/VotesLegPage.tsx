@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { ScopePanel } from '../layout/ScopePanel'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import { type CouncilSlug, reportPath, splitSessionId } from '../lib/route'
+import { type CouncilSlug, reportPath, splitSessionId, useSearchParam } from '../lib/route'
 import { searchBusinesses, votesByReport } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -19,7 +19,8 @@ import { VoteDays } from './VoteDays'
 // zugeklappt, die neuste offen; ein Abschnitt lädt beim Aufklappen den Sessionsbericht und zeigt die
 // Abstimmungen wie die Liste einer Session, in Portionen. Mit Filter (?q=, teilbar) kommen die Treffer
 // je Session aus dem Suchindex (votes je Bericht-ID); Sessionen ohne Treffer sind ausgeblendet, die
-// zwei neusten mit Treffern offen. Anzahlen je Session aus den Kopfdateien (totals.votes).
+// zwei neusten mit Treffern offen. Anzahlen je Session aus den Kopfdateien (totals.votes): Titel, Filter
+// und Abschnitte stehen sofort aus dem Index, die Anzahlen kommen mit Platzhaltern gleicher Grösse nach.
 
 const PORTION = 50
 const OPEN_WITH_FILTER = 2
@@ -37,6 +38,17 @@ function loadReport(id: string): Promise<SessionReport> {
 }
 
 type Res<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
+
+// Platzhalter für eine nachgeladene Zahl im Satz (Titel), wird nie angezeigt
+const SLOT = '\u2063'
+
+// Lade-Platzhalter in einer Textzeile: trägt einen unsichtbaren Text etwa der späteren Länge, damit die
+// Zeile beim Nachladen weder springt noch anders umbricht
+const Skel = ({ text }: { text: string }) => (
+  <span className="ls-skel-text" aria-hidden="true">
+    {text}
+  </span>
+)
 
 const Chevron = () => (
   <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -68,19 +80,21 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
 
   const [openSec, setOpenSec] = useState<Record<string, boolean>>({})
   const [limits, setLimits] = useState<Record<string, number>>({})
-  // Filter in der Adresse (?q=), damit die Ansicht teilbar ist
-  const [query, setQueryState] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
+  // Filter immer aus der Adresse (?q=): teilbar, beim Sprachwechsel und Zurück dieselbe Ansicht
+  const [query, setQueryParam] = useSearchParam('q')
+  const [touched, setTouched] = useState(false)
   const setQuery = (v: string) => {
-    setQueryState(v)
-    // Neue Eingabe: Abschnitte wieder nach Standard offen, Portionen von vorn
-    setOpenSec({})
-    setLimits({})
-    const url = new URL(location.href)
-    if (v.trim()) url.searchParams.set('q', v.trim())
-    else url.searchParams.delete('q')
-    history.replaceState(history.state, '', url)
+    setTouched(true)
+    setQueryParam(v)
   }
   const q = query.trim()
+  // Neuer Filter (Eingabe oder Adresse): Abschnitte wieder nach Standard offen, Portionen von vorn
+  const [prevQ, setPrevQ] = useState(q)
+  if (prevQ !== q) {
+    setPrevQ(q)
+    setOpenSec({})
+    setLimits({})
+  }
 
   // Suchindex erst mit Filter
   const [index, setIndex] = useState<{ lang: string; res: Res<SearchIndex | null> } | null>(null)
@@ -129,53 +143,78 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
   // Gefilterte Ansicht nicht in Suchmaschinen (die Liste wird nicht vorgerendert)
   usePageHead(q ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: legName, noindex: true } : null)
 
+  // Legislatur ohne Sessionen in diesem Rat (z. B. /de/nr/leg51/votes/): wie jede unbekannte Adresse
+  if (!own.length) return <p className="state wrap">{m.state.notFound}</p>
+
   const panel = <ScopePanel sessions={sessions} council={council} scope={scope} report={null} page="votes" withCouncil />
-  const crumbs = [{ label: m.crumbs.report(councilName, legName), href: leg?.id ? reportPath(lang, council, scope) : undefined }, { label: m.nav.votes }]
-  if (heads.state !== 'ready')
+  // Pfad wie im Entwurf ListeLegislatur: Startseite › Legislatur › Rat › Abstimmungen. Eine Seite der
+  // Legislatur beider Räte gibt es nicht; «Legislatur» führt darum zur Bilanz der Legislatur des Rats.
+  const legHref = leg?.id ? reportPath(lang, council, scope) : undefined
+  const crumbs = [{ label: legName, href: legHref }, { label: councilName }, { label: m.nav.votes }]
+  if (heads.state === 'error')
     return (
       <>
         {panel}
         <main className="page wrap" id="main">
           <Breadcrumbs items={crumbs} />
-          {heads.state === 'loading' ? (
-            <p className="state" aria-busy="true">
-              {m.votesLeg.loading}
-            </p>
-          ) : (
-            <p className="state">{m.state.error}</p>
-          )}
+          <p className="state">{m.state.error}</p>
         </main>
       </>
     )
 
-  const totalOf = (id: string) => heads.data.get(id)?.totals.votes ?? 0
+  const headData = heads.state === 'ready' ? heads.data : null
+  const totalOf = (id: string) => headData?.get(id)?.totals.votes ?? 0
   const total = own.reduce((a, s) => a + totalOf(s.id), 0)
-  const fetched = [...heads.data.values()].map((h) => h.source.downloadedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1)
+  const fetched = headData ? [...headData.values()].map((h) => h.source.downloadedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1) : undefined
   const status = leg?.status ?? (own.some((s) => s.status === 'provisional') ? 'provisional' : 'final')
   const hitVotes = [...perReport.values()].reduce((a, x) => a + x.votes, 0)
+  const titleParts = m.votesLeg.title(headData ? total : SLOT, legName).split(SLOT)
+  // Für die Platzhalter: gezählte Abstimmungen aus dem Index (höchstens so viele wie alle), Abrufzeit wie
+  // zu Beginn der neusten Session; nur für die Breite, nie angezeigt
+  const approx = own.reduce((a, s) => a + s.counted, 0)
+  const approxFetched = own.at(-1)?.start
 
+  // Statuszeile: sichtbar sofort, für Screenreader wie im Kopf verzögert (400 ms) und erst nach einer
+  // Eingabe oder mit Filter aus der Adresse
   let statusLine: React.ReactNode
-  if (!q) statusLine = m.votesLeg.statusAll(total, own.length)
-  else if (indexRes?.state === 'loading') statusLine = <span aria-busy="true">{m.search.loading}</span>
-  else if (!searchIndex) statusLine = m.votesLeg.indexMissing
-  else if (!visible.length) statusLine = m.votesLeg.none(q)
-  else statusLine = m.votesLeg.status(hitVotes, total, found.size, visible.length, own.length)
+  let statusText = ''
+  if (!q) {
+    statusText = headData ? m.votesLeg.statusAll(total, own.length) : ''
+    statusLine = headData ? statusText : <Skel text={m.votesLeg.statusAll(approx, own.length)} />
+  } else if (indexRes?.state === 'loading') {
+    statusText = m.search.loading
+    statusLine = statusText
+  } else if (!searchIndex) statusLine = statusText = m.votesLeg.indexMissing
+  else if (!visible.length) statusLine = statusText = m.votesLeg.none(q)
+  else if (!headData) statusLine = <Skel text={m.votesLeg.status(hitVotes, approx, found.size, visible.length, own.length)} />
+  else statusLine = statusText = m.votesLeg.status(hitVotes, total, found.size, visible.length, own.length)
+  const liveText = q || touched ? statusText : ''
 
   return (
     <>
       {panel}
       <main className="page wrap ls-page" id="main">
         <Breadcrumbs items={crumbs} />
-        <section className="lead list-lead">
-          <h1>{m.votesLeg.title(total, legName)}</h1>
+        <section className="lead list-lead" aria-busy={headData ? undefined : 'true'}>
+          <h1>
+            {titleParts.length === 2 ? (
+              <>
+                {titleParts[0]}
+                <Skel text={'0'.repeat(String(approx).length)} />
+                {titleParts[1]}
+              </>
+            ) : (
+              titleParts.join('')
+            )}
+          </h1>
           <p className="data-status">
             <span className="badge status">{status === 'provisional' ? m.status.provisional : m.status.final}</span>
             <span>
               {own[0] && m.votesLeg.meta(councilName, own.length, formatMonthYear(own[0].start, m))}
-              {fetched && (
+              {(fetched || !headData) && (
                 <>
                   <span aria-hidden="true"> · </span>
-                  {m.status.asOf} <time dateTime={fetched}>{formatDateTime(fetched, m)}</time>
+                  {m.status.asOf} {fetched ? <time dateTime={fetched}>{formatDateTime(fetched, m)}</time> : approxFetched ? <Skel text={formatDateTime(`${approxFetched}T12:00:00`, m)} /> : null}
                 </>
               )}
             </span>
@@ -200,9 +239,10 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
               </button>
             )}
           </div>
-          <p className="list-status ls-status" aria-live="polite">
+          <p className="list-status ls-status" aria-busy={statusLine && !statusText ? 'true' : undefined}>
             {statusLine}
           </p>
+          <LiveStatus text={liveText} />
         </div>
 
         {(!q || searchIndex) && visible.length > 0 && (
@@ -274,11 +314,13 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
                     <h2 id={hid}>{sessionTitle(s, lang, m)}</h2>
                     {filtering && hit ? (
                       <span className="ls-meta">
-                        <span className="ls-hit">{m.votesLeg.hits(hit.votes)}</span> <span className="ls-n">{m.votesLeg.of(n)}</span>
+                        <span className="ls-hit">{m.votesLeg.hits(hit.votes)}</span> <span className="ls-n">{headData ? m.votesLeg.of(n) : <Skel text={m.votesLeg.of(s.counted)} />}</span>
                       </span>
                     ) : (
                       <span className="ls-meta">
-                        <span className="ls-n">{m.votes.dayCount(n)}</span>
+                        <span className="ls-n" aria-busy={headData ? undefined : 'true'}>
+                          {headData ? m.votes.dayCount(n) : <Skel text={m.votes.dayCount(s.counted)} />}
+                        </span>
                       </span>
                     )}
                   </div>
@@ -298,5 +340,19 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
         )}
       </main>
     </>
+  )
+}
+
+// Hinweis für Screenreader, 400 ms nach der letzten Änderung (wie die Suche im Kopf)
+function LiveStatus({ text }: { text: string }) {
+  const [live, setLive] = useState('')
+  useEffect(() => {
+    const t = setTimeout(() => setLive(text), 400)
+    return () => clearTimeout(t)
+  }, [text])
+  return (
+    <span className="visually-hidden" role="status" aria-live="polite">
+      {live}
+    </span>
   )
 }

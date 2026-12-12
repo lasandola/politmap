@@ -88,7 +88,7 @@ function pageEntries(data: Data, lang: Lang, m: Messages): PageEntry[] {
     for (const leg of [...(data.councils[c]?.legislatures ?? [])].reverse()) {
       const legName = m.scope.legislatureN(leg.number)
       if (leg.id) out.push({ label: `${legName} · ${name}`, sub: m.search.legislaturePage, href: reportPath(lang, c, `leg${leg.number}`), icon: 'doc' })
-      if (leg.sessions.length) out.push({ label: `${m.nav.votes} · ${legName} · ${name}`, sub: m.search.councilPage, href: sectionPath(lang, 'votes', c, `leg${leg.number}`), icon: 'list' })
+      if (leg.sessions.length) out.push({ label: `${m.nav.votes} · ${legName} · ${name}`, sub: m.search.votesListPage, href: sectionPath(lang, 'votes', c, `leg${leg.number}`), icon: 'list' })
     }
   }
   for (const c of COUNCILS) {
@@ -269,7 +269,8 @@ export function SiteSearch() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  // Dialog: Fokus ins Feld, Seite dahinter ruht; beim Schliessen zurück auf den Knopf
+  // Dialog: Fokus ins Feld, Seite dahinter ruht; beim Schliessen zurück auf den Knopf (ausser eine
+  // Navigation hat ihn geschlossen oder der Fokus steht schon anderswo)
   useEffect(() => {
     if (!sheet) return
     const root = document.documentElement
@@ -277,9 +278,11 @@ export function SiteSearch() {
     root.style.overflow = 'hidden'
     sheetInputRef.current?.focus()
     const button = buttonRef.current
+    const sheetEl = sheetRef.current
     return () => {
       root.style.overflow = prev
-      if (button && document.activeElement === document.body) button.focus()
+      const at = document.activeElement
+      if (button && (!at || at === document.body || sheetEl?.contains(at))) button.focus()
     }
   }, [sheet])
 
@@ -303,13 +306,11 @@ export function SiteSearch() {
         e.preventDefault()
         go(target.href)
       }
-    } else if (e.key === 'Escape') {
+    } else if (e.key === 'Escape' && !sheet) {
+      // Im Dialog schliesst onSheetKey
       e.preventDefault()
-      if (sheet) close()
-      else {
-        setDismissed(true)
-        setActive(-1)
-      }
+      setDismissed(true)
+      setActive(-1)
     }
   }
 
@@ -318,8 +319,13 @@ export function SiteSearch() {
     if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: 'nearest' })
   }, [activeId])
 
-  // Dialog: Tab bleibt im Dialog
+  // Dialog: Esc schliesst ihn von überall (Fokus zurück auf die Lupe), Tab bleibt im Dialog
   const onSheetKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      close()
+      return
+    }
     if (e.key !== 'Tab' || !sheetRef.current) return
     const items = [...sheetRef.current.querySelectorAll<HTMLElement>('input, button, a[href]')].filter((x) => x.offsetParent)
     if (!items.length) return
@@ -582,9 +588,12 @@ export function SiteSearch() {
       <button type="button" className="search-btn" ref={buttonRef} aria-label={m.search.open} title={m.search.open} aria-haspopup="dialog" aria-expanded={sheet} onClick={openSheet}>
         <SearchIcon />
       </button>
-      <span className="visually-hidden" role="status" aria-live="polite">
-        {live}
-      </span>
+      {/* Bei offenem Dialog steht die Statuszeile im Dialog (aria-modal blendet alles andere aus) */}
+      {!sheet && (
+        <span className="visually-hidden" role="status" aria-live="polite">
+          {live}
+        </span>
+      )}
       {panelOpen && createPortal(<div className="s-dim" aria-hidden="true" onMouseDown={() => setDismissed(true)} />, document.body)}
       {sheet &&
         createPortal(
@@ -596,6 +605,9 @@ export function SiteSearch() {
               </button>
             </div>
             <div className="s-sheet-body">{results(true)}</div>
+            <span className="visually-hidden" role="status" aria-live="polite">
+              {live}
+            </span>
           </div>,
           document.body,
         )}

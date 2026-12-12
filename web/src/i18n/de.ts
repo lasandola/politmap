@@ -394,6 +394,7 @@ const de = {
     sessionBoth: 'Session beider Räte',
     councilPage: 'Bilanz und Abstimmungen',
     legislaturePage: 'Bilanz der Legislatur',
+    votesListPage: 'Abstimmungsliste der Legislatur',
     groupPage: (council: string) => `Fraktion im ${council}`,
     topicPage: (where: string) => `Themenfeld · Bilanz ${where}`,
     docs: {
@@ -405,7 +406,8 @@ const de = {
   },
   // Abstimmungsliste über die Legislatur (12.12.2026, Tafeln ListeLegislatur, ListeLegislaturMobil)
   votesLeg: {
-    title: (n: number, leg: string) => `Alle ${n} Abstimmungen der ${leg}`,
+    // n als Text: Beim Laden steht dort ein Platzhalter (VotesLegPage)
+    title: (n: number | string, leg: string) => `Alle ${n} Abstimmungen der ${leg}`,
     meta: (council: string, n: number, since: string) => `${council}, ${n === 1 ? '1 Session' : `${n} Sessionen`} seit ${since}`,
     filter: 'In dieser Legislatur filtern',
     placeholder: 'Geschäft, Nummer, Titel',

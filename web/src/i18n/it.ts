@@ -382,6 +382,7 @@ const it: Messages = {
     sessionBoth: 'Sessione delle due Camere',
     councilPage: 'Bilancio e votazioni',
     legislaturePage: 'Bilancio della legislatura',
+    votesListPage: 'Elenco delle votazioni della legislatura',
     groupPage: (council) => `Gruppo nel ${council}`,
     topicPage: (where) => `Ambito tematico · bilancio ${where}`,
     docs: {

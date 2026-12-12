@@ -382,6 +382,7 @@ const fr: Messages = {
     sessionBoth: 'Session des deux conseils',
     councilPage: 'Bilan et votes',
     legislaturePage: 'Bilan de la législature',
+    votesListPage: 'Liste des votes de la législature',
     groupPage: (council) => `Groupe au ${council}`,
     topicPage: (where) => `Domaine thématique · bilan ${where}`,
     docs: {

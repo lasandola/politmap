@@ -2767,8 +2767,10 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 }
 /* Touch: Trefferflächen ab 44 px, Bild unverändert */
 @media (pointer: coarse) {
-  .search-btn::after, .s-clear::after { content: ''; position: absolute; inset: -4px; }
+  /* Lupe und «Eingabe löschen» je 44 × 44 px (inset ab der Innenkante, ohne Rahmen); die Sprachlinks liegen darüber, damit die Fläche nur freien Platz belegt */
+  .search-btn::after, .s-clear::after { content: ''; position: absolute; inset: -5px; }
   .s-clear::after { inset: -8px; }
+  .lang-switch a { position: relative; }
   .s-opt.s-row, .s-opt.s-biz { min-height: 44px; }
   .s-chip { min-height: 44px; }
   .s-all { position: relative; }
@@ -2805,6 +2807,9 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .ls-more { display: flex; justify-content: center; padding: 12px 0 6px; }
 .ls-skelrow { display: grid; grid-template-columns: 52px 1fr 120px; gap: 16px; align-items: center; padding: 14px 6px; border-bottom: 1px solid var(--rule); }
 .ls-skel { height: 12px; border-radius: 6px; background: var(--track); }
+/* Platzhalter für nachgeladene Zahlen im Text (Titel, Statuszeile, Abschnitte): Fläche mit unsichtbarem
+   Text derselben Länge, bricht um wie der spätere Text */
+.ls-skel-text { color: transparent; background: var(--track); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; user-select: none; }
 .ls-hidden { margin: 16px 0 0; font: 400 14px var(--sans); color: var(--sec); }
 @media (max-width: 640px) {
   .list-filter { flex-basis: 100%; min-width: 0; }
@@ -2820,12 +2825,26 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 @media (prefers-reduced-motion: reduce) {
   .ls-toggle svg { transition: none; }
 }
-/* Sehr schmal (unter 360 px): Lupe, Sprachen und Thema bleiben neben dem Namen in einer Zeile */
-@media (max-width: 359px) {
+/* Schmal mit Touch: Sprachlinks seitlich enger (Höhe bleibt), damit Lupe, Sprachen und Thema neben dem
+   Namen Platz haben; breit bleibt jeder Link mindestens 24 px */
+@media (max-width: 399px) {
   .site-header .wrap { column-gap: 8px; }
+}
+@media (max-width: 399px) and (pointer: coarse) {
+  .lang-switch a { padding-inline: 4px; }
+}
+/* Sehr schmal (unter 360 px): Lupe, Sprachen und Thema bleiben neben dem Namen in einer Zeile, auch mit
+   den längeren Plaketten auf Französisch und Italienisch */
+@media (max-width: 359px) {
   .header-tools { gap: 2px; }
   .lang-switch a { padding-inline: 3px; }
   .search-btn, .theme-toggle { width: 32px; height: 32px; }
   .brand { font-size: 18px; }
-  .brand-group { gap: 5px; }
+  .brand-group { gap: 4px; }
+}
+@media (max-width: 339px) {
+  .pilot-badge { font-size: 10px; padding-inline: 4px; letter-spacing: 0; }
+}
+@media (max-width: 359px) and (pointer: coarse) {
+  .search-btn::after { inset: -7px; }
 }

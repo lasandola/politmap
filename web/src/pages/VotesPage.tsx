@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { councilCrumbs } from '../lib/crumbs'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import type { CouncilSlug } from '../lib/route'
+import { type CouncilSlug, useSearchParam } from '../lib/route'
 import { textMatches } from '../lib/search'
 import { KINDS, type Kind, VOTE_TYPES, businessPositions, chronological, kindOf } from '../lib/votes'
 import { aiTeaserText } from '../lib/aiTexts'
@@ -33,8 +33,9 @@ export function VotesPage({
   const { lang, m } = useI18n()
   const [type, setType] = useState<VoteType | null>(null)
   const [kind, setKind] = useState<Kind | null>(null)
-  // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert
-  const [query, setQuery] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
+  // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert. Die Eingabe
+  // steht in der Adresse, damit sie beim Sprachwechsel bleibt und noindex zur Anzeige passt
+  const [query, setQuery] = useSearchParam('q')
   // Gruppen nach Geschäft: offen oder zu, Schlüssel = erste Abstimmung der Gruppe
   const [openRuns, setOpenRuns] = useState<Record<string, boolean>>({})
   const [topicParam, setTopic] = useTopicParam()
@@ -46,7 +47,7 @@ export function VotesPage({
   const q = query.trim()
   // Gefilterte Ansicht (?q=) nicht in Suchmaschinen; die Liste wird nicht vorgerendert, darum hier
   usePageHead(
-    new URLSearchParams(location.search).get('q')
+    q
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )

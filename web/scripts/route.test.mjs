@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
+import { businessPath, carriedSearch, parseRoute, reportPath, sessionPagePath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -38,4 +38,13 @@ test('Pfadfunktionen passen zu parseRoute', () => {
   assert.equal(reportPath('de', 'sr', '5216'), '/de/sr/5216/')
   assert.equal(withLang('/de/business/20260041/', 'fr'), '/fr/business/20260041/')
   assert.equal(withLang('/de/5216/', 'it'), '/it/5216/')
+})
+
+test('Listenfilter ?q= bleibt nur beim Sprachwechsel auf derselben Seite', () => {
+  assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee&theme=dark', '/fr/nr/leg52/votes/'), 'q=armee&theme=dark')
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?q=armee', '/it/nr/5216/votes/'), 'q=armee')
+  // gleiche Seite, gleiche Sprache (z. B. Kopf «Abstimmungen»): Filter weg
+  assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee', '/de/nr/leg52/votes/'), '')
+  // andere Seite: Filter weg, Darstellung bleibt
+  assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee&theme=dark', '/fr/nr/leg52/'), 'theme=dark')
 })

@@ -110,19 +110,47 @@ export function splitSessionId(id: string): { council: CouncilSlug; scope: strin
 
 export const NAV_EVENT = 'monitor:navigate'
 
+// Parameter, die ein Link ohne eigene mitnimmt: Darstellungsparameter (?theme=, ?embed=) immer; der
+// Listenfilter ?q= gehört nur zu seiner Liste (Suche, 12.12.2026) und bleibt nur beim Wechsel der
+// Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen
+export function carriedSearch(fromPath: string, fromSearch: string, toPath: string): string {
+  const keep = new URLSearchParams(fromSearch)
+  const samePage = withLang(fromPath, 'de') === withLang(toPath, 'de')
+  if (!samePage || parseRoute(fromPath).lang === parseRoute(toPath).lang) keep.delete('q')
+  return keep.toString()
+}
+
 export function navigate(href: string, replace = false) {
   const url = new URL(href, location.href)
-  // Darstellungsparameter (?theme=, ?embed=) bleiben beim Navigieren erhalten; der Listenfilter ?q=
-  // gehört nur zu seiner Liste (Suche, 12.12.2026) und wandert nicht mit
-  if (!url.search && location.search) {
-    const keep = new URLSearchParams(location.search)
-    keep.delete('q')
-    url.search = keep.toString()
-  }
+  if (!url.search && location.search) url.search = carriedSearch(location.pathname, location.search, url.pathname)
   if (replace) history.replaceState(null, '', url)
   else history.pushState(null, '', url)
   window.dispatchEvent(new Event(NAV_EVENT))
   if (!replace && !url.hash) window.scrollTo(0, 0)
+}
+
+// Ein Parameter der Adresse als Zustand (z. B. der Listenfilter ?q=): Eingaben schreiben ihn ohne neuen
+// Verlaufseintrag in die Adresse, Navigation und Zurück lesen ihn neu, damit Anzeige und Adresse gleich bleiben
+export function useSearchParam(name: string): [string, (v: string) => void] {
+  const read = () => new URLSearchParams(location.search).get(name) ?? ''
+  const [value, setValue] = useState(read)
+  useEffect(() => {
+    const update = () => setValue(new URLSearchParams(location.search).get(name) ?? '')
+    window.addEventListener('popstate', update)
+    window.addEventListener(NAV_EVENT, update)
+    return () => {
+      window.removeEventListener('popstate', update)
+      window.removeEventListener(NAV_EVENT, update)
+    }
+  }, [name])
+  const set = (v: string) => {
+    setValue(v)
+    const url = new URL(location.href)
+    if (v.trim()) url.searchParams.set(name, v.trim())
+    else url.searchParams.delete(name)
+    history.replaceState(history.state, '', url)
+  }
+  return [value, set]
 }
 
 export function useLocationPath(): string {

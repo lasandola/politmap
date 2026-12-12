@@ -70,6 +70,9 @@ export default function App() {
           ? `${sessionRoute.council}-leg${legOfSession}`
           : null
       : null
+  // Abstimmungsliste einer Legislatur ohne Sessionen in diesem Rat: nicht gefunden (wie andere unbekannte Adressen)
+  const legVotesMissing =
+    route.page === 'votes' && !!legScope && index.state === 'ready' && !index.data.some((s) => splitSessionId(s.id).council === route.council && s.legislature === Number(legScope.slice(3)))
   const aggregate = useAggregate(legId)
   const agg = aggregate?.state === 'ready' ? aggregate.data : null
   // Begleitseiten (Methode, Daten, Über uns, Strategie) und Startseite: Quelle und Abruf im Fuss aus der neusten Bilanz
@@ -114,6 +117,10 @@ export default function App() {
       return
     }
     // Abstimmungsliste der Legislatur (12.12.2026): Titel ohne Daten, Rat und Legislatur aus der Adresse
+    if (legVotesMissing) {
+      document.title = m.brand
+      return
+    }
     if (legScope && route.page === 'votes') {
       document.title = [m.nav.votes, m.council[route.council === 'nr' ? 'NR' : 'SR'], m.scope.legislatureN(Number(legScope.slice(3))), m.brand].join(' · ')
       return
@@ -128,7 +135,7 @@ export default function App() {
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
     if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
     document.title = [...parts, m.brand].join(' · ')
-  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state])
+  }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing])
 
   // Besuchszählung (nur mit Matomo-Werten beim Bau): ein Aufruf pro Seite, sobald der Titel
   // feststeht, also nach dem Laden der Session. Die Adresse ohne Sprache leitet nur weiter.
@@ -194,7 +201,7 @@ export default function App() {
   const businessSource = businessData && businessStation ? { name: businessData.source.name, downloadedAt: businessStation.downloadedAt } : undefined
 
   let body: React.ReactNode
-  if (route.page === 'notFound') body = <p className="state wrap">{m.state.notFound}</p>
+  if (route.page === 'notFound' || legVotesMissing) body = <p className="state wrap">{m.state.notFound}</p>
   else if (docSection === 'method') body = <MethodPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'data') body = <DataPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'about') body = <AboutPage />
