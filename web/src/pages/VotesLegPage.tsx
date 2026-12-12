@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { loadSearchIndex, loadSession, loadSessionHead } from '../data/load'
 import type { SearchIndex, SessionHead, SessionReport } from '../data/types'
-import { formatDateTime, formatMonthYear, useI18n } from '../i18n'
+import { formatFetched, formatMonthYear, useI18n } from '../i18n'
+import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { ScopePanel } from '../layout/ScopePanel'
 import { orderedGroups } from '../lib/groups'
@@ -208,13 +209,16 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
             )}
           </h1>
           <p className="data-status">
-            <span className="badge status">{status === 'provisional' ? m.status.provisional : m.status.final}</span>
+            <StatusBadge provisional={status === 'provisional'} />{' '}
             <span>
               {own[0] && m.votesLeg.meta(councilName, own.length, formatMonthYear(own[0].start, m))}
               {(fetched || !headData) && (
                 <>
-                  <span aria-hidden="true"> · </span>
-                  {m.status.asOf} {fetched ? <time dateTime={fetched}>{formatDateTime(fetched, m)}</time> : approxFetched ? <Skel text={formatDateTime(`${approxFetched}T12:00:00`, m)} /> : null}
+                  <Sep />
+                  {fetchedParts(
+                    m.status.fetched,
+                    fetched ? <time dateTime={fetched}>{formatFetched(fetched)}</time> : approxFetched ? <Skel text={formatFetched(`${approxFetched}T12:00:00`)} /> : null,
+                  )}
                 </>
               )}
             </span>
