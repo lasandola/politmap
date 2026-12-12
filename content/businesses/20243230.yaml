@@ -15,10 +15,10 @@ review:
 texts:
   de:
     teaser:
-    - text: Die Motion verlangt Massnahmen für ein effizientes Trinkwassermanagement in den kantonalen Richtplänen.
+    - text: Die Motion verlangt Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in den kantonalen Richtplänen.
       facts: [f1]
     summary:
-    - text: Die Motion fordert, Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne zu integrieren.
+    - text: Die Motion fordert, dass Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne integriert werden.
       facts: [f1]
     - text: Laut Begründung könnten Echtzeitüberwachungssysteme Verluste im Verteilungsnetz und in Haushalten reduzieren.
       facts: [f4]
@@ -51,11 +51,11 @@ texts:
     summaryEasy:
     - text: Une motion veut mieux gérer l'eau potable en Suisse.
       facts: [f1]
-    - text: Elle demande d'ajouter des mesures dans les plans directeurs cantonaux.
+    - text: Elle demande d'ajouter des règles dans les plans directeurs cantonaux.
       facts: [f1]
     - text: Les plans directeurs sont des documents de planification pour les cantons.
       facts: [f1]
-    - text: Selon le développement, l'OFEV prévoit moins d'eau en été.
+    - text: Selon le texte, l'OFEN prévoit moins d'eau en été.
       facts: [f3]
     - text: Le Conseil fédéral pense que cet outil n'est pas adapté.
       facts: [f5]
@@ -66,26 +66,26 @@ texts:
     - text: Una mozione chiede di integrare misure per una gestione efficiente dell'acqua potabile nei piani direttori cantonali.
       facts: [f1]
     summary:
-    - text: La mozione chiede che il Consiglio federale includa requisiti per una gestione efficiente dell'acqua potabile nei piani direttori cantonali.
+    - text: La mozione chiede che il Consiglio federale includa misure per una gestione efficiente dell'acqua potabile tra i requisiti minimi dei piani direttori cantonali.
       facts: [f1]
-    - text: Secondo la motivazione, l'UFAM prevede un calo del deflusso idrico fino al 50 per cento in estate e sistemi di monitoraggio in tempo reale potrebbero ridurre le perdite.
+    - text: Secondo la motivazione, l'UFAM stima un calo del deflusso idrico fino al 50 per cento in estate e i sistemi di monitoraggio in tempo reale potrebbero ridurre le perdite.
       facts: [f3, f4]
-    - text: Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto per ridurre i consumi o le perdite della rete e propone di respingere la mozione.
+    - text: Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto per ridurre i consumi o le perdite di rete e ne propone il respingimento.
       facts: [f5, f6]
     summaryEasy:
-    - text: Una mozione chiede regole per usare meglio l'acqua potabile.
+    - text: Una mozione chiede di gestire meglio l'acqua potabile.
       facts: [f1]
-    - text: Queste regole dovrebbero stare nei piani direttori cantonali.
+    - text: Le misure dovrebbero entrare nei piani direttori cantonali.
       facts: [f1]
     - text: I piani direttori sono documenti che organizzano il territorio.
       facts: [f1]
-    - text: Secondo la motivazione, l'UFAM stima meno acqua in estate.
+    - text: Secondo la motivazione, l'acqua potrebbe diminuire del 50 per cento in estate.
       facts: [f3]
-    - text: Secondo la motivazione, sistemi di controllo ridurrebbero gli sprechi.
+    - text: Secondo la motivazione, sistemi di controllo potrebbero ridurre gli sprechi.
       facts: [f4]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
-    - text: Secondo il Governo, il piano direttore non è lo strumento giusto.
+    - text: Secondo il Consiglio federale, il piano direttore non è lo strumento giusto.
       facts: [f5]
 facts:
 - id: f1
@@ -146,6 +146,11 @@ checks:
     lang: fr
     text: summaryEasy
     detail: 'de: [''f1'', ''f4'', ''f6''], fr: [''f1'', ''f3'', ''f5'', ''f6'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [], it: [''50'', ''50 percent'']'
   - check: facts_differ_between_languages
     level: warn
     lang: it
@@ -158,16 +163,16 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '4'
-    textsHash: 561d82d35c8a
+    promptVersion: '5'
+    textsHash: 96637f0ad5e1
     sentences: 31
     findings: []
     usage:
-      inputTokens: 6526
+      inputTokens: 6948
       outputTokens: 754
       seconds: 11.3
       calls: 2
-      chf: 0.001871
+      chf: 0.001955
       structuredOutput: json_schema
     followUp:
       rounds: 1
@@ -192,15 +197,15 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.8.0
-  promptVersion: '4'
-  promptHash: a4e76dcafd2c
+  configVersion: 0.9.0
+  promptVersion: '5'
+  promptHash: 4a41a105a862
   usage:
-    inputTokens: 9805
-    outputTokens: 1957
-    seconds: 36.1
+    inputTokens: 9816
+    outputTokens: 1772
+    seconds: 57.9
     calls: 5
-    chf: 0.002744
+    chf: 0.002672
     structuredOutput: json_schema
   correction:
     rounds: 1

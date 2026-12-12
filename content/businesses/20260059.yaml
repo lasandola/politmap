@@ -1,0 +1,220 @@
+# KI-Texte zu Geschäft 26.059, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260059
+number: '26.059'
+title:
+  de: Abkommen zwischen der Schweiz und der Europäischen Union über den automatischen Informationsaustausch über Finanzkonten. Änderung
+  fr: Accord entre la Confédération suisse et l'Union européenne sur l'échange automatique d'informations relatives aux comptes financiers. Modification
+  it: Accordo tra la Confederazione Svizzera e l’Unione europea sullo scambio automatico di informazioni finanziarie. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Abkommen mit der EU über den automatischen Informationsaustausch über Finanzkonten ändern.
+      facts: [f1]
+    summary:
+    - text: Das Änderungsprotokoll passt das Abkommen an den revidierten OECD-Standard an.
+      facts: [f1]
+    - text: Es führt Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen ein.
+      facts: [f3]
+    - text: Eine Mindesthöhe der Forderungen soll die administrative Belastung begrenzen.
+      facts: [f4]
+    - text: Für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck ist eine Ausnahme von den Meldepflichten vorgesehen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit der EU ändern.
+      facts: [f1]
+    - text: Es geht um den Austausch von Informationen über Finanzkonten.
+      facts: [f1]
+    - text: Das Abkommen folgt einem Standard der OECD.
+      facts: [f1]
+    - text: Die Schweiz und die EU helfen sich bei der Einziehung von Mehrwertsteuer.
+      facts: [f3]
+    - text: Das gilt nur ab einer bestimmten Höhe der Forderungen.
+      facts: [f4]
+    - text: Gemeinnützige Einrichtungen in der Schweiz müssen oft keine Daten melden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose de modifier l'accord avec l'UE sur l'échange automatique d'informations relatives aux comptes financiers.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut adapter l'accord à la norme révisée de l'OCDE.
+      facts: [f1]
+    - text: Le protocole prévoit une exception aux obligations de déclaration pour les entités à but non lucratif suisses.
+      facts: [f2]
+    - text: Il introduit l'assistance au recouvrement de créances liées à la TVA, avec un montant minimal pour limiter la charge administrative.
+      facts: [f3, f4]
+    - text: Les parties examineront jusqu'à quatre ans après le 1er janvier 2026 l'assistance pour d'autres créances fiscales.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier un accord avec l'Union européenne.
+      facts: [f1]
+    - text: Cet accord concerne l'échange d'informations sur les comptes financiers.
+      facts: [f1]
+    - text: L'accord suit une nouvelle norme internationale de l'OCDE.
+      facts: [f1]
+    - text: Les organisations à but non lucratif en Suisse ne doivent pas déclarer leurs données.
+      facts: [f2]
+    - text: L'accord aide aussi à récupérer l'argent de la TVA.
+      facts: [f3]
+    - text: Un montant minimum est fixé pour limiter le travail administratif.
+      facts: [f4]
+    - text: D'autres impôts seront examinés d'ici quatre ans après le 1er janvier 2026.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone di modificare l'accordo con l'UE sullo scambio automatico di informazioni finanziarie.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole adeguare l'accordo allo standard aggiornato dell'OCSE.
+      facts: [f1]
+    - text: Il protocollo di modifica prevede l'esenzione dagli obblighi di comunicazione per le entità senza scopo di lucro residenti in Svizzera.
+      facts: [f2]
+    - text: Sono introdotte nuove norme sull'assistenza reciproca per il recupero di crediti d'imposta sul valore aggiunto, con un importo minimo per limitare l'onere amministrativo.
+      facts: [f3, f4]
+    - text: Entro quattro anni dal 1° gennaio 2026 le parti valuteranno l'assistenza per altri crediti fiscali.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare l'accordo con l'UE sulle informazioni finanziarie.
+      facts: [f1]
+    - text: L'accordo deve seguire le nuove regole dell'OCSE.
+      facts: [f1]
+    - text: Le organizzazioni senza scopo di lucro in Svizzera non devono inviare queste informazioni.
+      facts: [f2]
+    - text: L'accordo aiuta a recuperare i crediti dell'imposta sul valore aggiunto (IVA).
+      facts: [f3]
+    - text: Esiste un importo minimo per ridurre il lavoro amministrativo.
+      facts: [f4]
+    - text: Entro quattro anni dal 1° gennaio 2026 si valuteranno altre tasse.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll passt das Abkommen zwischen der Schweiz und der EU an den revidierten OECD-Standard an.
+  quote: Das Abkommen wird an den revidierten OECD-Standard angepasst und enthält zudem neue Bestimmungen zur Amtshilfe bei der Einziehung von Mehrwertsteuerforderungen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck ist eine Ausnahme von den Meldepflichten vorgesehen.
+  quote: Dabei wird auch die Ausnahme von den Meldepflichten für in der Schweiz ansässige Einrichtungen mit gemeinnützigem Zweck vorgesehen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll führt Bestimmungen zur gegenseitigen Amtshilfe bei der Beitreibung von Mehrwertsteuerforderungen ein.
+  quote: Das Änderungsprotokoll enthält neu Bestimmungen über die gegenseitige Amtshilfe bei der Einziehung (Beitreibung) von Steuerforderungen im Bereich der Mehrwertsteuer.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die administrative Belastung bei der Einziehung von Mehrwertsteuerforderungen soll durch eine Mindesthöhe der Forderungen begrenzt werden.
+  quote: Die Anzahl der Gesuche und damit die administrative Belastung für die Staaten wird durch eine Mindesthöhe der zu vollstreckenden Forderungen begrenzt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vertragsparteien prüfen bis vier Jahre nach dem 1. Januar 2026 die Amtshilfe bei der Einziehung weiterer Steuerforderungen.
+  quote: Schliesslich wurde vereinbart, dass die Vertragsparteien innerhalb von vier Jahren ab dem 1. Januar 2026 Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen prüfen werden.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [], fr: [''1'', ''2026'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [], it: [''1'', ''2026'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summary
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [], fr: [''1'', ''2026'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], fr: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  - check: numbers_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [], it: [''1'', ''2026'']'
+  - check: facts_differ_between_languages
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 'de: [''f1'', ''f2'', ''f3'', ''f4''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'']'
+  ai:
+    model:
+      key: mistral-small-4
+      model: mistralai/Mistral-Small-4-119B-2603
+      family: mistral
+      endpoint: infomaniak
+    date: '2026-12-12'
+    promptVersion: '5'
+    textsHash: 3792a1349145
+    sentences: 34
+    findings:
+    - check: ai_unsupported
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Der Bundesrat will das Abkommen mit der EU über den automatischen Informationsaustausch über Finanzkonten ändern.»: Der Satz gibt eine Absicht des Bundesrats wieder, die so nicht in den Zitaten steht. Die Zitate beziehen sich auf das Abkommen selbst, nicht auf eine Absicht.'
+    usage:
+      inputTokens: 4785
+      outputTokens: 901
+      seconds: 10.0
+      calls: 1
+      chf: 0.001633
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261212T060043Z
+  downloadedAt: '2026-12-12T06:01:30+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:45e448686fbff1e5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260059
+generated:
+  date: '2026-12-12'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.9.0
+  promptVersion: '5'
+  promptHash: 4a41a105a862
+  usage:
+    inputTokens: 6850
+    outputTokens: 1517
+    seconds: 41.5
+    calls: 4
+    chf: 0.001977
+    structuredOutput: json_schema

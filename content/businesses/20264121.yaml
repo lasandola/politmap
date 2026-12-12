@@ -22,25 +22,27 @@ texts:
       facts: [f1]
     - text: Es soll geprüft werden, ob ein Bundesprogramm zur finanziellen Unterstützung von Lüftungsanlagen eingerichtet oder integriert werden kann.
       facts: [f3]
+    - text: Laut Bundesrat liegt die Zuständigkeit für Sicherheit, Hygiene und Gesundheitsschutz in Gebäuden bei den Kantonen und Gemeinden.
+      facts: [f5]
     - text: Der Bundesrat beantragt die Ablehnung des Postulates.
       facts: [f7]
     summaryEasy:
-    - text: Ein Postulat fordert einen Bericht über die Luftqualität in Gebäuden.
+    - text: Ein Postulat fordert einen Bericht über die Luftqualität in Schulen und Pflegeheimen.
       facts: [f1]
-    - text: Es geht um Schulen sowie Alters- und Pflegeheime.
-      facts: [f1]
-    - text: Geprüft werden soll eine finanzielle Hilfe für Lüftungsanlagen.
+    - text: Es geht um finanzielle Hilfe für bessere Lüftungsanlagen.
       facts: [f3]
-    - text: Der Bundesrat will das Postulat ablehnen.
+    - text: Laut Bundesrat sind die Kantone und Gemeinden für die Hygiene in Gebäuden zuständig.
+      facts: [f5]
+    - text: Der Bundesrat beantragt, das Postulat abzulehnen.
       facts: [f7]
   fr:
     teaser:
     - text: Un postulat demande un rapport sur la qualité de l'air intérieur dans les écoles et les EMS.
       facts: [f1]
     summary:
-    - text: Ce postulat demande au Conseil fédéral un rapport sur les mesures pour garantir une qualité d'air suffisante dans les écoles et les établissements médico-sociaux (EMS).
+    - text: Ce postulat demande au Conseil fédéral un rapport sur les mesures pour garantir une qualité d'air suffisante dans les écoles et les EMS.
       facts: [f1]
-    - text: Il s'agit notamment d'examiner un soutien financier pour les systèmes de ventilation via le Programme Bâtiments ou un programme spécifique.
+    - text: Il s'agit notamment d'examiner un soutien financier pour les systèmes de ventilation via le Programme Bâtiments.
       facts: [f3]
     - text: Selon le Conseil fédéral, la compétence en matière d'hygiène et de santé dans les bâtiments revient aux cantons et aux communes.
       facts: [f5]
@@ -49,37 +51,39 @@ texts:
     summaryEasy:
     - text: Un texte demande un rapport sur l'air intérieur dans les écoles et les EMS.
       facts: [f1]
-    - text: Il veut savoir si la Confédération peut payer des systèmes de ventilation.
+    - text: L'air était insuffisant dans environ deux tiers des écoles selon l'OFSP.
+      facts: [f4]
+    - text: Le texte propose une aide financière pour installer des ventilations.
       facts: [f3]
-    - text: Le Conseil fédéral dit que les cantons et les communes sont responsables.
+    - text: Le Conseil fédéral dit que les cantons et communes sont responsables.
       facts: [f5]
-    - text: Il n'y a pas de base légale pour payer selon ce seul critère.
+    - text: Il n'y a pas de base légale pour une aide basée seulement sur la qualité de l'air.
       facts: [f6]
     - text: Le Conseil fédéral propose de refuser cette demande.
       facts: [f7]
   it:
     teaser:
-    - text: Un postulato chiede un rapporto su misure per garantire la qualità dell'aria nelle scuole e nelle case di cura.
+    - text: Un postulato chiede un rapporto su misure per garantire una qualità dell'aria sufficiente in scuole e case di cura.
       facts: [f1]
     summary:
-    - text: Il postulato chiede al Consiglio federale un rapporto su misure per garantire una qualità dell'aria sufficiente nelle scuole e nelle case di cura.
-      facts: [f1]
-    - text: Si chiede di valutare un programma federale per sostenere finanziariamente l'installazione o l'ammodernamento di sistemi di ventilazione.
-      facts: [f3]
-    - text: Secondo il Consiglio federale, la competenza per l'igiene e la salute negli edifici spetta a Cantoni e Comuni e non esiste una base legale per incentivi basati solo sulla qualità dell'aria.
+    - text: Il postulato chiede al Consiglio federale un rapporto su misure per garantire una qualità dell'aria sufficiente nelle scuole e nelle case di cura, includendo l'esame di un programma di sostegno finanziario per i sistemi di ventilazione.
+      facts: [f1, f3]
+    - text: Secondo una studio dell'UFSP, la qualità dell'aria in circa due terzi delle scuole svizzere era insufficiente.
+      facts: [f4]
+    - text: Il Consiglio federale rileva che la competenza in materia di igiene e salute negli edifici spetta a Cantoni e Comuni e che manca una base legale per incentivi basati solo sulla qualità dell'aria.
       facts: [f5, f6]
     - text: Il Consiglio federale propone di respingere il postulato.
       facts: [f7]
     summaryEasy:
-    - text: Un postulato chiede un rapporto sulla qualità dell'aria nelle scuole e nelle case di cura.
+    - text: Un postulato chiede un rapporto sulla qualità dell'aria in scuole e case di cura.
       facts: [f1]
-    - text: Si chiede se lo Stato possa pagare l'installazione di nuovi sistemi di ventilazione.
+    - text: Si chiede se lo Stato possa dare soldi per nuovi sistemi di ventilazione.
       facts: [f3]
-    - text: Secondo il Consiglio federale, di questo si occupano i Cantoni e i Comuni.
+    - text: Secondo l'UFSP, l'aria è insufficiente in circa due terzi delle scuole.
+      facts: [f4]
+    - text: Il Consiglio federale dice che di questo si occupano Cantoni e Comuni.
       facts: [f5]
-    - text: Il Consiglio federale dice che non c'è una legge per dare questi soldi.
-      facts: [f6]
-    - text: Il Consiglio federale propone di rifiutare la richiesta.
+    - text: Il Consiglio federale propone di respingere la richiesta.
       facts: [f7]
 facts:
 - id: f1
@@ -90,12 +94,12 @@ facts:
 - id: f3
   field: submittedText
   lang: de
-  statement: Es soll geprüft werden, ob ein Bundesprogramm zur finanziellen Unterstützung von Lüftungsanlagen eingerichtet oder in das bestehende Gebäudeprogramm integriert werden kann.
+  statement: Es soll geprüft werden, ob ein Bundesprogramm zur finanziellen Unterstützung von Lüftungsanlagen eingerichtet oder in das Gebäudeprogramm integriert werden kann.
   quote: 'Finanzierung: die Möglichkeit, gemeinsam mit den Kantonen ein Bundesprogramm zur finanziellen Unterstützung des Einbaus oder der Modernisierung von Lüftungsanlagen in Schulen und Alters- und Pflegeheimen einzurichten, wobei zu prüfen ist, ob diese Unterstützung in das Gebäudeprogramm oder in ein spezifisches Programm des Bundes integriert werden kann, anstatt ein neues Programm zu schaffen'
 - id: f4
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass laut einer Studie des BAG die Luftqualität in etwa zwei Dritteln der Schweizer Schulen unzureichend war.
+  statement: Die Begründung führt an, dass laut einer Studie des BAG die Luftqualität in etwa zwei Dritteln der Schweizer Schulen ungenügend war.
   quote: Laut einer Studie des BAG war die Luftqualität in rund zwei Dritteln der Schweizer Schulen unzureichend.
 - id: f5
   field: response
@@ -105,7 +109,7 @@ facts:
 - id: f6
   field: response
   lang: de
-  statement: Der Bundesrat gibt an, dass für eine Förderung von Anlagen allein aufgrund der Innenraumluftqualität keine gesetzliche Grundlage bestehe.
+  statement: Der Bundesrat gibt an, dass für eine Förderung ausschliesslich aufgrund der Innenraumluftqualität keine gesetzliche Grundlage bestehe.
   quote: Für eine Förderung allein nach dem Kriterium der Innenraumluftqualität hat der Bund keine gesetzliche Grundlage.
 - id: f7
   field: responseProposal
@@ -113,33 +117,39 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 51.3, Richtwert 60
-  - check: facts_differ_between_languages
+    detail: Lesbarkeit 47.2, Richtwert 60
+  - check: sentence_over_target
     level: warn
     lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
     text: summary
-    detail: 'de: [''f1'', ''f3'', ''f7''], fr: [''f1'', ''f3'', ''f5'', ''f7'']'
+    detail: 601 Zeichen, Ziel 600
   - check: facts_differ_between_languages
     level: warn
     lang: it
     text: summary
-    detail: 'de: [''f1'', ''f3'', ''f7''], it: [''f1'', ''f3'', ''f5'', ''f6'', ''f7'']'
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f7''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'', ''f7'']'
   - check: facts_differ_between_languages
     level: warn
     lang: fr
     text: summaryEasy
-    detail: 'de: [''f1'', ''f3'', ''f7''], fr: [''f1'', ''f3'', ''f5'', ''f6'', ''f7'']'
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f7''], fr: [''f1'', ''f3'', ''f4'', ''f5'', ''f6'', ''f7'']'
   - check: facts_differ_between_languages
     level: warn
     lang: it
     text: summaryEasy
-    detail: 'de: [''f1'', ''f3'', ''f7''], it: [''f1'', ''f3'', ''f5'', ''f6'', ''f7'']'
+    detail: 'de: [''f1'', ''f3'', ''f5'', ''f7''], it: [''f1'', ''f3'', ''f4'', ''f5'', ''f7'']'
   ai:
     model:
       key: mistral-small-4
@@ -147,27 +157,20 @@ checks:
       family: mistral
       endpoint: infomaniak
     date: '2026-12-12'
-    promptVersion: '4'
-    textsHash: 37cb15a79f7d
-    sentences: 28
-    findings:
-    - check: ai_unsupported
-      lang: de
-      text: summary
-      sentence: 3
-      detail: Der Satz spricht von «Lüftungsanlagen», während die Quelle von «Raumluftqualität» spricht. Der Fokus des Postulats liegt auf der Raumluftqualität, nicht auf der Finanzierung von Lüftungsanlagen.
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: Der Satz spricht von «compétence en matière d'hygiène et de santé dans les bâtiments», während die Quelle von «Sicherheit, Hygiene und Gesundheitsschutz in Gebäuden» spricht.
+    promptVersion: '5'
+    textsHash: 91c9ee4bf2d0
+    sentences: 30
+    findings: []
     usage:
-      inputTokens: 5360
-      outputTokens: 865
-      seconds: 16.1
-      calls: 1
-      chf: 0.001721
+      inputTokens: 9405
+      outputTokens: 763
+      seconds: 9.7
+      calls: 2
+      chf: 0.002453
       structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 6
 rejectedFacts:
 - id: f2
   field: submittedText
@@ -188,13 +191,13 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.8.0
-  promptVersion: '4'
-  promptHash: a4e76dcafd2c
+  configVersion: 0.9.0
+  promptVersion: '5'
+  promptHash: 4a41a105a862
   usage:
-    inputTokens: 10269
-    outputTokens: 1751
-    seconds: 29.3
+    inputTokens: 10260
+    outputTokens: 1830
+    seconds: 54.0
     calls: 4
-    chf: 0.002754
+    chf: 0.002784
     structuredOutput: json_schema
