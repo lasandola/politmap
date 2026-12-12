@@ -7,7 +7,9 @@ Rohdaten auch. Nur Standardbibliothek, damit der Schritt beim Website-Bau schnel
 
 Ausgabe im selben Ordner: `session-<sessionId>.json` pro Session und die Geschäfte in
 `SHARDS` Schalen `businesses/<k>.json` (k = businessId mod SHARDS), damit die Website wenige
-Dateien hochlädt. Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+Dateien hochlädt, und pro Sprache den Suchindex `search-<lang>.json` (Geschäfte mit
+Anzahl Abstimmungen je Bericht) für die Suche im Browser. Gleiche Eingabe gibt Byte für Byte
+dieselbe Ausgabe.
 """
 
 import json
@@ -27,6 +29,13 @@ SHARDS = 64
 STATION_GROUP_TYPES = ("final", "overall")
 PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
 GROUP_KEYS = ("code", "abbr", "name", "seats")
+SEARCH_PREFIX = "search-"
+SEARCH_OUT = re.compile(r"^search-[a-z]{2}\.json$")
+# Sprachen der Oberfläche (wie export/session.py), ein Suchindex pro Sprache.
+SEARCH_LANGS = ("de", "fr", "it")
+# Dateiformat, keine Regel: Spalten einer Zeile in `businesses` des Suchindex. Zeilen statt
+# Objekte, weil der Index ganz geladen wird und die Schlüssel sonst rund ein Viertel ausmachen.
+SEARCH_COLUMNS = ("id", "number", "title", "type", "topicFields", "votes", "last")
 
 
 class CombineError(ValueError):
@@ -41,6 +50,11 @@ def _council_order() -> list[str]:
 def _dump(data: object) -> str:
     """Wie write_report: eingerückt mit einem Leerzeichen, Umlaute unverändert."""
     return json.dumps(data, ensure_ascii=False, indent=1)
+
+
+def _dump_compact(data: object) -> str:
+    """Suchindex: ohne Einrückung und Leerzeichen, Umlaute unverändert."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 def _natural(value: str | None) -> tuple:
@@ -447,6 +461,78 @@ def combine_business(bid: int, stations_in: list[tuple[str, dict, list[dict]]]) 
     }
 
 
+def _latest_report(reports: list[dict]) -> dict:
+    """Jüngster Abruf; Gleichstand: höhere Session-ID (ein Rat, darum keine Ratsfolge)."""
+    return min(reports, key=lambda r: (-_downloaded(r).timestamp(), -_session_id(r)))
+
+
+def _lang(value: dict | None, lang: str):
+    return None if value is None else value.get(lang)
+
+
+def combine_search(
+    reports: list[dict], per_business: dict[int, list[tuple[str, dict, list[dict]]]]
+) -> dict[str, dict]:
+    """Suchindex pro Sprache: {Dateiname: Inhalt}. reports in der Folge von
+    load_session_reports, per_business: Geschäft -> (Rat, Bericht, Abstimmungen) in derselben
+    Folge. Angaben zum Geschäft aus dem jüngsten Bericht wie in businesses/<k>.json."""
+    order = _council_order()
+    versions = {
+        r["id"]: (r.get("topicFields") or {}).get("version")
+        for r in reports
+        if (r.get("topicFields") or {}).get("version") is not None
+    }
+    if len(set(versions.values())) > 1:
+        raise CombineError(f"Suchindex: Themenfelder in verschiedenen Versionen: {versions}")
+    by_council = {c: [r for r in reports if _council(r) == c] for c in order}
+    by_council = {c: rs for c, rs in by_council.items() if rs}
+    newest = {c: _latest_report(rs) for c, rs in by_council.items()}
+    fields_from = _latest([(c, r) for c, r in newest.items()])[1] if newest else {}
+    field_list = (fields_from.get("topicFields") or {}).get("fields") or []
+
+    rows = []
+    for bid in sorted(per_business):
+        stations = per_business[bid]
+        _, chosen = _latest([(c, r) for c, r, _ in stations])
+        entry = _business_entry(chosen, bid, min(stations[0][2], key=_vote_key))
+        rows.append(
+            (
+                bid,
+                entry,
+                {r["id"]: len(votes) for _, r, votes in stations},
+                max(_session_id(r) for _, r, _ in stations),
+            )
+        )
+
+    out = {}
+    for lang in SEARCH_LANGS:
+        out[f"{SEARCH_PREFIX}{lang}.json"] = {
+            "id": f"{SEARCH_PREFIX}{lang}",
+            "kind": "search",
+            "lang": lang,
+            "source": {c: _source(r) for c, r in newest.items()},
+            "sessions": {c: [_session_id(r) for r in rs] for c, rs in by_council.items()},
+            "topicFieldsVersion": next(iter(versions.values()), None),
+            "topicFields": [
+                {"id": f["id"], "label": _lang(f.get("label"), lang)} for f in field_list
+            ],
+            "columns": list(SEARCH_COLUMNS),
+            "businesses": [
+                [
+                    bid,
+                    entry["number"],
+                    _lang(entry.get("title"), lang),
+                    _lang((entry.get("type") or {}).get("label"), lang),
+                    list(entry.get("topicFields") or []),
+                    votes,
+                    last,
+                ]
+                for bid, entry, votes, last in rows
+            ],
+        }
+    return out
+
+
 def combine(folder: Path) -> dict[str, dict]:
     """Alle abgeleiteten Dateien als {relativer Pfad: Inhalt}, ohne zu schreiben."""
     reports = load_session_reports(folder)
@@ -473,6 +559,7 @@ def combine(folder: Path) -> dict[str, dict]:
             "shards": SHARDS,
             "businesses": businesses,
         }
+    out |= combine_search(reports, per_business)
     return out
 
 
@@ -487,10 +574,14 @@ def write_combined(folder: Path) -> dict[str, dict]:
     for old in sorted(folder.glob(f"{SESSION_PREFIX}*.json")):
         if SESSION_OUT.match(old.name):
             old.unlink()
+    for old in sorted(folder.glob(f"{SEARCH_PREFIX}*.json")):
+        if SEARCH_OUT.match(old.name):
+            old.unlink()
     if (folder / BUSINESS_DIR).is_dir():
         shutil.rmtree(folder / BUSINESS_DIR)
     for rel, data in files.items():
         path = folder / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(_dump(data), encoding="utf-8")
+        dump = _dump_compact if SEARCH_OUT.match(rel) else _dump
+        path.write_text(dump(data), encoding="utf-8")
     return files

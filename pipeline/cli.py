@@ -189,10 +189,14 @@ def _combine(folder: Path) -> None:
         files = write_combined(folder)
     except CombineError as e:
         raise SystemExit(f"combine: {e}") from None
-    sessions = sum(1 for k in files if not k.startswith("businesses/"))
+    sessions = sum(1 for k in files if k.startswith("session-"))
+    searches = sum(1 for k in files if k.startswith("search-"))
     shards = [v for k, v in files.items() if k.startswith("businesses/")]
     businesses = sum(len(v["businesses"]) for v in shards)
-    print(f"combine: {sessions} Sessionen, {businesses} Geschäfte, {len(shards)} Schalen, {folder}")
+    print(
+        f"combine: {sessions} Sessionen, {businesses} Geschäfte, {len(shards)} Schalen, "
+        f"{searches} Suchindexe, {folder}"
+    )
 
 
 def main() -> None:
@@ -241,7 +245,8 @@ def main() -> None:
         help="data/last_run.json eines build: alle Berichte vergleichen",
     )
     combine_ = sub.add_parser(
-        "combine", help="Beide Räte zusammenfassen: session-<id>.json und businesses/"
+        "combine",
+        help="Beide Räte zusammenfassen: session-<id>.json, businesses/, search-<lang>.json",
     )
     combine_.add_argument(
         "--export", type=Path, default=WEB_DATA, help="Ordner mit den Sessionsberichten"

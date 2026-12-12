@@ -5,6 +5,8 @@ import json
 import pytest
 
 from pipeline.export.combine import (
+    SEARCH_COLUMNS,
+    SEARCH_LANGS,
     SHARDS,
     CombineError,
     combine,
@@ -391,7 +393,7 @@ def test_write_deterministic_and_removes_old(folder):
     def snapshot():
         out = {}
         for p in sorted(folder.rglob("*.json")):
-            if p.name.startswith("session-") or p.parent.name == "businesses":
+            if p.name.startswith(("session-", "search-")) or p.parent.name == "businesses":
                 out[str(p.relative_to(folder))] = p.read_bytes()
         return out
 
@@ -400,7 +402,12 @@ def test_write_deterministic_and_removes_old(folder):
     assert snapshot() == first
     text = first["session-5215.json"].decode("utf-8")
     assert "Santé" in text and not text.endswith("\n")
-    assert sorted(k for k in first if not k.startswith("businesses")) == ["session-5215.json"]
+    assert sorted(k for k in first if not k.startswith("businesses")) == [
+        "search-de.json",
+        "search-fr.json",
+        "search-it.json",
+        "session-5215.json",
+    ]
 
 
 def test_failure_writes_nothing(folder):
@@ -425,3 +432,109 @@ def test_unknown_topic_field_aborts(tmp_path):
     _write(tmp_path, _report("nr", 5215, votes, [_business(20260001, ["nofield"])]))
     with pytest.raises(CombineError, match="unbekanntem Themenfeld"):
         combine(tmp_path)
+
+
+# Suchindex search-<lang>.json ------------------------------------------------------------
+
+
+def _rows(doc):
+    return {row[0]: dict(zip(doc["columns"], row, strict=True)) for row in doc["businesses"]}
+
+
+def _multilingual(folder):
+    """NR 5214 und 5215 mit Titeln und Typen in drei Sprachen und einem Urheber."""
+    title = {"de": "Steuern  ", "fr": "Impôts", "it": "Imposte"}
+    label = {"de": "Motion", "fr": "Motion", "it": "Mozione"}
+    b = _business(20260001, ["health", "social"]) | {
+        "title": title,
+        "type": {"code": "MOTION", "label": label},
+        "author": {"de": "Mitglied Nationalrat"},
+        "urls": {"curiaVista": "https://example.org/x"},
+        "officialSummaryHtml": {"de": "<p>Zusammenfassung</p>"},
+    }
+    votes = [_vote(9, 20260001, "2026-06-02T09:00:00")]
+    summer = TITLE | {"de": "Sommer"}
+    old = _report("nr", 5214, votes, [b], downloaded="2026-06-20T08:00:00+00:00", title=summer)
+    _write(folder, old)
+    return title, label
+
+
+def test_search_files_and_head(folder):
+    files = combine(folder)
+    assert sorted(k for k in files if k.startswith("search-")) == [
+        f"search-{lang}.json" for lang in SEARCH_LANGS
+    ]
+    doc = files["search-fr.json"]
+    assert (doc["id"], doc["kind"], doc["lang"]) == ("search-fr", "search", "fr")
+    assert doc["columns"] == list(SEARCH_COLUMNS)
+    assert doc["sessions"] == {"nr": [5215], "sr": [5215]}
+    assert doc["source"]["sr"] == {
+        "name": "Parlamentsdienste",
+        "downloadedAt": "2026-10-06T08:00:00+00:00",
+        "rulesVersion": "0.11.0",
+    }
+    assert doc["topicFieldsVersion"] == "0.2.0"
+    assert doc["topicFields"][1] == {"id": "health", "label": "Santé"}
+    # Geschäfte mit Abstimmung (auch gefilterte), aufsteigend nach ID; ohne Geschäft nicht
+    assert [row[0] for row in doc["businesses"]] == [20260001, 20260002, 20260003, 20260004]
+
+
+def test_search_counts_per_report(folder):
+    _multilingual(folder)
+    rows = _rows(combine(folder)["search-de.json"])
+    # Reihenfolge der Schlüssel: Session, dann NR vor SR; alle Abstimmungen, auch gefilterte
+    assert list(rows[20260001]["votes"].items()) == [("nr-5214", 1), ("nr-5215", 2), ("sr-5215", 1)]
+    assert rows[20260002]["votes"] == {"nr-5215": 1}  # gefiltert zählt
+    assert rows[20260004]["votes"] == {"sr-5215": 1}
+    assert rows[20260001]["last"] == 5215
+    assert all(n > 0 for r in rows.values() for n in r["votes"].values())
+    # Summe je Geschäft wie totals.votes der Schale
+    shard = _business_of(combine(folder), 20260001)
+    assert sum(rows[20260001]["votes"].values()) == sum(
+        t["votes"] for t in shard["totals"].values()
+    )
+
+
+def test_search_entry_from_latest_report(folder):
+    rows = _rows(combine(folder)["search-de.json"])
+    # SR hat den jüngeren Abruf: Titel und Felder von dort, wie in businesses/<k>.json
+    assert rows[20260001]["title"] == "Neuer Titel"
+    assert rows[20260001]["topicFields"] == ["health", "finance"]
+    assert rows[20260001]["type"] == "Geschäft des Bundesrats"
+    assert rows[20260001]["number"] == "26.001"
+    # Sprache fehlt im Eintrag: null, kein Ersatz aus einer anderen Sprache
+    assert _rows(combine(folder)["search-it.json"])[20260001]["title"] is None
+
+
+def test_search_languages_unchanged_and_no_names(tmp_path):
+    title, label = _multilingual(tmp_path)
+    files = combine(tmp_path)
+    for lang in SEARCH_LANGS:
+        doc = files[f"search-{lang}.json"]
+        row = _rows(doc)[20260001]
+        assert row["title"] == title[lang]  # amtlich, unverändert (auch Leerzeichen)
+        assert row["type"] == label[lang]
+        assert row["last"] == 5214
+        text = json.dumps(doc, ensure_ascii=False)
+        assert "Mitglied" not in text and "author" not in text
+        assert "http" not in text and "Zusammenfassung" not in text
+
+
+def test_search_written_compact_and_replaced(folder):
+    (folder / "search-en.json").write_text("{}", encoding="utf-8")
+    (folder / "search-notes.json").write_text("{}", encoding="utf-8")
+    write_combined(folder)
+    assert not (folder / "search-en.json").exists()
+    assert (folder / "search-notes.json").exists()  # fremde Datei bleibt
+    text = (folder / "search-de.json").read_text(encoding="utf-8")
+    assert "\n" not in text and ", " not in text and not text.endswith("\n")
+    assert json.loads(text) == combine(folder)["search-de.json"]
+
+
+def test_search_topic_versions_conflict(folder):
+    old = _report("nr", 5214, [_vote(9, 20260001, "2026-06-02T09:00:00")],
+                  [_business(20260001, [])], title=TITLE | {"de": "Sommer"})  # fmt: skip
+    old["topicFields"] = {"version": "0.1.0", "fields": FIELDS}
+    _write(folder, old)
+    with pytest.raises(CombineError, match="Suchindex"):
+        combine(folder)
