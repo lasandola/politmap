@@ -170,6 +170,7 @@ Texte pro Geschäft über die Schnittstelle von Infomaniak, dauerhaft und auch f
 | `session` | Session-ID, z. B. `5216`, oder mehrere mit Leerzeichen oder Komma, z. B. `5214,5215,5216`: Sie laufen nacheinander im selben Lauf, die neuste zuerst. Bei `run` Pflicht; bei `compare` höchstens eine, leer = alle Sessionen des neusten Release |
 | `ids`, `limit` | optional, nur mit einer Session: nur diese Geschäfte (Nummern oder IDs mit Komma) bzw. höchstens so viele |
 | `max_new` | optional, nur `run` ohne `ids`: höchstens so viele Geschäfte ohne Text im ganzen Lauf, neuste zuerst; Sessionen danach beginnen nicht |
+| `set` | optional, nur `run` mit `publish: pr`, statt `session`, ohne `ids` und `max_new`: Prüfsatz aus `config/texts.yaml` (`evaluation_sets`, z. B. `pruefsatz`, 30 Geschäfte aus drei Sessionen) in einem Aufruf von `pipeline.texts run --set`. Sessionen und Legislatur liest der Schritt «Prüfsatz lesen» aus der Konfiguration (eine Legislatur pro Prüfsatz); Branch `texte/<Sessionen>-<Zeitstempel>`, Titel «Inhalte: KI-Texte Prüfsatz <Name> (Sessionen …)». `limit` geht auch. Für Messläufe ([texte-lokal.md](texte-lokal.md), Prüfsatz) |
 | `models`, `n` | nur `compare`: Paare Schreiber:Prüfer mit Komma, z. B. `gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b`; Anzahl Geschäfte (Standard 20) |
 
 Reihenfolge: zuerst der Probelauf (`compare`, 20 Geschäfte), dann die vergangenen Sessionen der 52. Legislatur mit `run` (eine oder mehrere pro Lauf, siehe Grenzen unten), danach übernimmt der Zeitplan jede neue Session.
