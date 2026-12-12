@@ -2314,7 +2314,12 @@ main.page.legislature { gap: 64px; }
 .pt-cell { transform-box: fill-box; transform-origin: center; }
 .pt-drop { transform: translateY(var(--dy)); }
 .pt-lab { position: absolute; font: 500 10px/1.1 var(--sans); color: var(--hero-text); }
-.pt-name { width: 13%; transform: translateX(-50%); text-align: center; }
+/* Kürzel mit der Grafik skaliert (8 bis 13 px), Breite eines Kästchens samt Abstand */
+.pt-name { width: 14%; transform: translateX(-50%); text-align: center; font-size: clamp(8px, calc(var(--R) * 0.08), 13px); }
+/* Im Endbild rückt der Ratstitel an die Kästchen (die Halbrunde ist weg) */
+.it-pat .c-head { transform: translateY(calc(var(--R) * var(--top, 0))); }
+.it-pat.on .c-head { animation: pt-head 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 1500ms both; }
+@keyframes pt-head { from { transform: none; } }
 .pt-yes, .pt-no { transform: translateY(-50%); font-weight: 600; color: var(--ink); white-space: nowrap; }
 .p-key { margin: 10px 0 0; font: 400 11.5px/1.3 var(--sans); color: var(--hero-text); text-align: center; }
 .it-pat.on .seat { animation: pt-fly 900ms cubic-bezier(0.5, 0, 0.2, 1) calc(500ms + var(--d, 0s)) both; }
@@ -2326,7 +2331,6 @@ main.page.legislature { gap: 64px; }
 @keyframes pt-fly { 0%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.5); } }
 @keyframes pt-in { from { opacity: 0; transform: scale(0.2); } }
 @keyframes pt-drop { from { transform: none; } to { transform: translateY(var(--dy)); } }
-/* Kürzel stehen in jeder Zeile (gleiche Spaltenbreiten), sichtbar nur in der ersten */
 
 /* Tafel 7: die Halbrunde aus Tafel 1, klein; Knopf «Los geht’s» schliesst das Intro (Startseite) */
 .it-go { --R: max(36px, min(70px, calc((100cqw - 24px) / 2 / 2.17))); }
@@ -2363,7 +2367,9 @@ main.page.legislature { gap: 64px; }
 /* Kurze Fläche hochkant (z. B. 390 × 664, 320 × 568): Leisten und Zeilen enger */
 @media (max-width: 759px) {
 @container intro-main (max-height: 560px) {
-  .it-pat { --R: max(60px, min(140px, calc((100cqw - 8px) / 2.12), calc((100cqh - 330px) / 2 / 1.06))); }
+  .it-pat { --R: max(60px, min(140px, calc((100cqw - 8px) / 2.12), calc((100cqh - 290px) / 2 / 1.06))); }
+  .pt-name { width: auto; white-space: nowrap; }
+  .pt-odd { margin-top: 1.3em; }
   .p-wrap { gap: 6px; }
   .p-key { margin-top: 4px; }
   .k-rows { row-gap: 1px; }
@@ -2378,6 +2384,8 @@ main.page.legislature { gap: 64px; }
 }
 /* Sehr kurz (320 × 568): Bilder kleiner, Abstände enger; passt es trotzdem nicht, scrollt die Fläche */
 @container intro-main (max-height: 480px) {
+  .it-pat { --R: max(60px, min(120px, calc((100cqw - 8px) / 2.12), calc((100cqh - 250px) / 2 / 1.06))); }
+  .p-key { display: none; }
   .it-h { font-size: 23px; }
   .it-stage { margin-top: 10px; }
   .it-mix { --R: 34px; }
@@ -2425,7 +2433,7 @@ main.page.legislature { gap: 64px; }
   .it-pat { --R: max(60px, min(176px, calc((100cqw - 64px) / 2 / 2.12), calc((100cqh - 300px) / 1.06))); }
   .p-wrap { flex-direction: row; justify-content: center; align-items: flex-start; gap: 64px; }
   .p-block { gap: 8px; }
-  .pt-lab { font-size: 13px; }
+  .pt-yes, .pt-no { font-size: 13px; }
   .p-key { margin-top: 18px; font-size: 13px; }
   .it-go { --R: max(60px, min(120px, calc((100cqw - 48px) / 2 / 2.17), calc((100cqh - 470px) / 1.1))); }
   .g-halls { gap: 48px; }
@@ -2473,12 +2481,22 @@ main.page.legislature { gap: 64px; }
   .it-pat { --R: max(36px, min(94px, calc((100cqw - 20px) / 2 / 2.12), calc((100cqh - 60px) / 1.06))); }
   .p-wrap { flex-direction: row; justify-content: center; align-items: flex-start; gap: 20px; }
   .pt-lab { font-size: 9.5px; }
+  .pt-name { width: auto; white-space: nowrap; }
+  .pt-odd { margin-top: 1.3em; }
   .p-key { margin-top: 6px; }
   .it-go { --R: max(36px, min(66px, calc((100cqw - 24px) / 2 / 2.17))); }
   .it-gobtn { margin-top: 16px; }
   .it-again { margin-top: 4px; }
 }
 
+/* Quer am kleinen Handy (schmale Bühne): Räte untereinander, ohne Schlüsselzeile (die Fusszeile nennt das Schema) */
+@media (orientation: landscape) and (max-height: 500px) {
+  @container intro-stage (max-width: 460px) {
+    .it-pat { --R: max(60px, min(110px, calc((100cqw - 40px) / 2.12))); }
+    .p-wrap { flex-direction: column; align-items: center; gap: 0; }
+    .p-key { display: none; }
+  }
+}
 /* Desktop-Form auf schmaler Bühne (Tablet hochkant): Räte näher zusammen */
 @media (min-width: 760px) {
   @container intro-stage (max-width: 800px) {

@@ -103,7 +103,6 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
       const patterns = leg?.patterns?.items.length && leg.counted ? introPatterns(leg.patterns.items) : null
       return {
         hall,
-        glyphGroups: orderedGroups(report),
         title: sessionTitle(report, lang, m),
         lastDay: report.lastSittingDay ?? report.sittingDays.at(-1) ?? null,
         source: report.source.name,

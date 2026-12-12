@@ -1,4 +1,4 @@
-import type { Group, GroupCode, Lang, PatternItem, SessionHead } from '../data/types'
+import type { GroupCode, Lang, PatternItem, SessionHead } from '../data/types'
 import { arcPoints } from './arc.ts'
 import { hallSeats } from './hall.ts'
 
@@ -49,7 +49,6 @@ export interface IntroLegislature {
 
 export interface IntroCouncil {
   hall: IntroHall
-  glyphGroups: Pick<Group, 'code' | 'abbr'>[] // Spalten der Musterzeichen: Fraktionen des Rats aus groups
   title: string // Sessionstitel in der Sprache der Seite (Stand der Sitze)
   lastDay: string | null // letzter Sitzungstag der Session (Stand der Abstimmungen)
   source: string // source.name

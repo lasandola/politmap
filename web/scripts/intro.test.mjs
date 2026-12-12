@@ -16,7 +16,6 @@ const srRep = report('SR', 46, 24, [['G', 3], ['S', 7], ['M-E', 15], ['RL', 12],
 const pats = (...counts) => counts.map((count, i) => ({ majority: [['G', 'S'], ['V', 'RL'], ['M-E'], ['GL']][i], count }))
 const council = (rep, patterns, number = 52) => ({
   hall: introHall(rep, 'de'),
-  glyphGroups: rep.groups,
   title: 'Wintersession',
   lastDay: '2026-12-08',
   source: 'Quelle',

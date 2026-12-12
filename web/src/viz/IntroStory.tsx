@@ -463,7 +463,7 @@ function MixLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean }) {
 // Kästchen pro Fraktion über einer Linie, dann springen einzelne Fraktionen unter die Linie, zuletzt
 // erscheinen die Kürzel und Ja/Nein. Beispiel ist die häufigste Mehrheit der Legislatur je Rat; die
 // Tafel zeigt keine Anzahl. Ohne Bewegung (reduzierte Bewegung, Leinwand) steht das Endbild da.
-const PT = { w: 22, h: 15, gx: 4, gy: 3 }
+const PT = { w: 24, h: 15, gx: 5, gy: 3 }
 
 function patLayout(geom: HallGeom, codes: GroupCode[]) {
   const gw = codes.length * PT.w + (codes.length - 1) * PT.gx
@@ -500,7 +500,7 @@ function PatternLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean 
           const L = patLayout(geom, codes)
           const style = { '--bw': geom.W / UNIT, '--bh': geom.H / UNIT } as CSSProperties
           return (
-            <div key={c.hall.council} className="p-block">
+            <div key={c.hall.council} className="p-block" style={{ '--top': ((L.y1 - 14) / UNIT).toFixed(3) } as CSSProperties}>
               <p className="c-head">{m.council[c.hall.council]}</p>
               <div className="p-fig">
                 <svg className="it-hall" viewBox={`0 0 ${geom.W.toFixed(1)} ${geom.H.toFixed(1)}`} style={style} aria-hidden="true">
@@ -535,8 +535,8 @@ function PatternLayer({ councils, on }: { councils: IntroCouncil[]; on: boolean 
                 <span className="pt-lab pt-no" style={{ right: pct(geom.W - L.x0 + 6, geom.W), top: pct(L.y2 + PT.h / 2, geom.H) }}>
                   {m.intro.no}
                 </span>
-                {c.hall.groups.map((g) => (
-                  <span key={g.code} className="pt-lab pt-name" style={{ left: pct(L.tiles.get(g.code)!.cx, geom.W), top: pct(L.y2 + PT.h + 3, geom.H) }}>
+                {c.hall.groups.map((g, k) => (
+                  <span key={g.code} className={`pt-lab pt-name${k % 2 ? ' pt-odd' : ''}`} style={{ left: pct(L.tiles.get(g.code)!.cx, geom.W), top: pct(L.y2 + PT.h + 3, geom.H) }}>
                     {g.abbr}
                   </span>
                 ))}
