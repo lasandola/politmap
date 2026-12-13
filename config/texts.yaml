@@ -44,6 +44,7 @@
 # 0.14.0 fr und it: Befunde der KI-Prüfung nur noch als Hinweis (ai_check.blocking_languages,
 #        Messlauf 4 vom 12.12.2026: von 70 Befunden 4 berechtigt). In fr und it sperren nur
 #        Regeln; numbers_differ_between_languages neu fail, Jahre als Abschnitte verglichen.
+#        Länge nur markieren: too_long, sentence_count, sentence_too_long warn (Entscheid 13.12.2026).
 version: "0.14.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
@@ -140,10 +141,10 @@ checks:
     number_not_in_quotes: fail    # Zahl im Text steht in keinem Zitat und keinem Titel
     unit_not_in_quotes: fail      # Zahl samt Einheit (Mio., Mrd., %) steht so in keinem Zitat
     federal_council_position_missing: fail  # Vorstoss: Antrag des Bundesrats fehlt in summary
-    too_long: fail                # über limit_chars
+    too_long: warn                # über limit_chars (seit 0.14.0 nur markiert)
     over_target: warn             # über dem Zielwert max_chars, unter der Grenze
-    sentence_count: fail
-    sentence_too_long: fail       # einfache Sprache: Wörter pro Satz über der Grenze
+    sentence_count: warn          # seit 0.14.0 nur markiert
+    sentence_too_long: warn       # einfache Sprache: Wörter pro Satz über der Grenze (0.14.0)
     sentence_over_target: warn    # einfache Sprache: über dem Zielwert, unter der Grenze
     banned_term: fail             # wertendes Wort
     loaded_term: fail             # Kampfbegriff
@@ -194,7 +195,10 @@ attribution:
 # ai_rounds: höchstens so viele Korrekturen für bestätigte Befunde der KI-Prüfung pro Geschäft
 # (der Code begrenzt auf 1): deutsche Sätze korrigiert der Schreiber, die zugehörigen fr- und
 # it-Sätze werden neu übersetzt; danach Regeln und KI-Prüfung noch einmal. enabled: false
-# schaltet beide aus.
+# schaltet beide aus. Seit 0.14.0 korrigiert ai_rounds nur Befunde in de (fr und it sind
+# Hinweise). Messlauf 4: Von 24 Befunden der ersten Prüfung in de waren 14 berechtigt, 7
+# Grenzfälle, 3 falsch; die Korrektur hat sie fast alle behoben. Längenbefunde sind seit 0.14.0
+# warn und lösen keine Korrektur mehr aus.
 correction:
   enabled: true
   max_rounds: 1

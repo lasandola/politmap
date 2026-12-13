@@ -33,7 +33,12 @@ from tests.test_texts_generate import (
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
 from tests.texts_fixtures import write_snapshot
 
-SETTINGS = load_text_settings()
+PRODUCTION = load_text_settings()
+# Die Mechanik der Korrektur wie bis 0.13.0: Längenbefunde fail. Seit 0.14.0 nur markiert
+# (test_production_length_is_only_marked), der Code bleibt.
+_raw = json.loads(json.dumps(PRODUCTION.raw))
+_raw["checks"]["levels"].update(too_long="fail", sentence_count="fail", sentence_too_long="fail")
+SETTINGS = TextSettings(raw=_raw, prompts=PRODUCTION.prompts)
 WRITER = SETTINGS.model("apertus-8b")
 CHECKER = SETTINGS.model("qwen-27b")
 
@@ -922,3 +927,11 @@ def test_blocked_german_text_is_translated_without_correction(source):
     record, log = _write(source, settings=off, texts=_texts(_long_teaser))
     assert _systems(log).count("translate") == 2
     assert "skipped" not in record["generated"]["translation"]
+
+
+def test_production_length_is_only_marked():
+    """Seit 0.14.0: Länge nur markiert (Entscheid 13.12.2026), KI-Korrektur in de bleibt."""
+    for check in ("too_long", "sentence_count", "sentence_too_long"):
+        assert PRODUCTION.level(check) == "warn"
+    assert PRODUCTION.ai_correction_rounds == 1
+    assert PRODUCTION.correction_rounds == 1
