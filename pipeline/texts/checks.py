@@ -83,18 +83,65 @@ def number_set(text: str) -> set[str]:
     return out
 
 
-_YEAR_RANGE = re.compile(r"(?<!\d)((?:19|20)\d\d)\s?[-\u2013]\s?((?:19|20)\d\d)(?!\d)")
+_YEAR = r"(?:19|20)\d\d"
+_DASHES = "\\-\u2010-\u2014"
+_YEAR_RANGE = re.compile(rf"(?<![\d.])({_YEAR})\s?[{_DASHES}]\s?({_YEAR})(?![\d.]?\d)")
+# «2027 bis 2029», «von 2027 bis 2029», «de 2027 à 2029», «dal 2027 al 2029»; mit «und»,
+# «et», «e», «a» nur nach «zwischen», «entre», «tra», «fra», «da»
+_YEAR_RANGE_WORDS = re.compile(
+    rf"(?:\b(?:von|vom|de|du|dal|dall'|da)\s+(?:il\s+|l')?)?({_YEAR})\s+"
+    rf"(?:bis|à|au|al|jusqu'en)\s+(?:il\s+|l')?({_YEAR})(?!\d)"
+    rf"|\b(?:zwischen|entre|tra|fra|da)\s+(?:il\s+|l')?({_YEAR})\s+(?:und|et|e|a)\s+"
+    rf"(?:il\s+|l')?({_YEAR})(?!\d)",
+    re.IGNORECASE,
+)
+_YEAR_ALONE = re.compile(rf"(?<![\d.,'\u2019])({_YEAR})(?![\d]|[.,]\d)")
 
 
-def year_range_parts(text: str) -> set[str]:
-    """Jahre innerhalb einer Spanne wie 2029-2031 oder 2028–2031, damit «2028 sowie 2029–2031»
-    und «2028–2031» beim Vergleich der Sprachen dieselben Zahlen haben."""
-    out = set()
-    for a, b in _YEAR_RANGE.findall(text):
-        first, last = int(a), int(b)
-        if 0 < last - first <= 30:
-            out |= {str(y) for y in range(first, last + 1)}
-    return out
+def year_intervals(text: str) -> set[str]:
+    """Jahre und Jahresspannen als Abschnitte, für den Vergleich der Sprachen. Eine Spanne
+    («2029-2031», «von 2029 bis 2031», «de 2029 à 2031») ist ein Abschnitt, ein einzelnes
+    Jahr auch. Nur direkt anschliessende Abschnitte werden zusammengelegt: «2028 sowie
+    2029–2031» gleicht «2028–2031»; ein Jahr innerhalb einer Spanne bleibt eigens stehen,
+    damit «ab 2030, 2028–2031» nicht «dès 2029, 2028–2031» gleicht."""
+    return _years(text)[0]
+
+
+def _years(text: str) -> tuple[set[str], list[tuple[int, int]]]:
+    """Abschnitte und die Stellen im Text, an denen Jahre stehen."""
+    parts: list[tuple[int, int]] = []
+    taken: list[tuple[int, int]] = []
+    for pattern in (_YEAR_RANGE_WORDS, _YEAR_RANGE):
+        for m in pattern.finditer(text):
+            if any(a <= m.start() < b for a, b in taken):
+                continue
+            years = [g for g in m.groups() if g]
+            first, last = int(years[0]), int(years[1])
+            if 0 < last - first <= 30:
+                parts.append((first, last))
+                taken.append(m.span())
+    for m in _YEAR_ALONE.finditer(text):
+        if not any(a <= m.start() < b for a, b in taken):
+            year = int(m.group(1))
+            parts.append((year, year))
+            taken.append(m.span())
+    merged: list[tuple[int, int]] = []
+    for first, last in sorted(set(parts)):
+        if merged and first == merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], last)
+        else:
+            merged.append((first, last))
+    return {str(a) if a == b else f"{a}\u2013{b}" for a, b in merged}, taken
+
+
+def numbers_for_comparison(text: str, units: dict[str, str]) -> set[str]:
+    """Zahlen eines Textes für numbers_differ_between_languages: Jahre als Abschnitte
+    (year_intervals), die übrigen Zahlen wie number_set, dazu Zahl samt Einheit."""
+    intervals, spans = _years(text)
+    rest = text
+    for a, b in spans:
+        rest = rest[:a] + " " * (b - a) + rest[b:]
+    return number_set(rest) | unit_pairs(text, units) | intervals
 
 
 def _number_parts(text: str) -> set[str]:
@@ -269,11 +316,7 @@ def rule_findings(
                     )
                 )
             plain_joined = unmarked(joined)
-            numbers_by_kind[kind][lang] = (
-                number_set(plain_joined)
-                | unit_pairs(plain_joined, units)
-                | year_range_parts(plain_joined)
-            )
+            numbers_by_kind[kind][lang] = numbers_for_comparison(plain_joined, units)
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
             limit_chars = settings.limit(kind, "limit_chars", max_chars)

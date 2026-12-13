@@ -10,7 +10,7 @@ from pipeline.texts.checks import (
     status,
     texts_hash,
     unit_pairs,
-    year_range_parts,
+    year_intervals,
 )
 from pipeline.texts.settings import load_text_settings
 from pipeline.texts.source import html_to_text, normalize
@@ -355,13 +355,19 @@ def test_status_and_kept_source_findings():
 def test_numbers_differ_between_languages_is_fail_and_counts_year_ranges():
     """Seit 0.14.0 fail: In fr und it sperrt keine KI-Prüfung mehr."""
     assert SETTINGS.level("numbers_differ_between_languages") == "fail"
-    assert year_range_parts("von 2029-2031") == {"2029", "2030", "2031"}
-    assert year_range_parts("2028–2031") == {"2028", "2029", "2030", "2031"}
-    assert year_range_parts("2031-2028 und 1500-2000") == set()
+    assert year_intervals("2028 sowie 2029-2031") == {"2028\u20132031"}
+    assert year_intervals("de 2027 à 2029") == year_intervals("2027–2029")
+    assert year_intervals("dal 2027 al 2029") == {"2027\u20132029"}
+    assert year_intervals("zwischen 2027 und 2029") == year_intervals("2027 bis 2029")
+    # Ein Jahr innerhalb einer Spanne bleibt stehen: ein falsches Jahr fällt auf
+    assert year_intervals("Ab 2030, Etappe 2028–2031") != year_intervals("Dès 2029, 2028–2031")
+    assert year_intervals("bis 2040 und 2050") == {"2040", "2050"}
+    assert year_intervals("2031-2028") == {"2028", "2031"}
+    assert year_intervals("Geschäft 24.4219 vom 1. Januar 2026") == {"2026"}
     r = record()
     r["facts"][0]["quote"] = "Voranschlag 2028 und Finanzplan 2029-2031"
     r["texts"]["de"]["summary"][1]["text"] = "Im Voranschlag 2028 und im Finanzplan 2029-2031."
-    r["texts"]["fr"]["summary"][1]["text"] = "Pour la période 2028–2031."
+    r["texts"]["fr"]["summary"][1]["text"] = "Pour la période de 2028 à 2031."
     r["texts"]["it"]["summary"][1]["text"] = "Fino al 2031."
     found = {
         x["lang"]: x
@@ -370,7 +376,7 @@ def test_numbers_differ_between_languages_is_fail_and_counts_year_ranges():
     }
     assert "fr" not in found
     assert found["it"]["level"] == "fail"
-    assert found["it"]["detail"] == "nur de: ['2028', '2029', '2030'], nur it: []"
+    assert found["it"]["detail"] == "nur de: ['2028–2031'], nur it: ['2031']"
 
 
 def test_old_translation_findings_become_notes_only_for_current_checker():

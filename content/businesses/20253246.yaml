@@ -80,11 +80,6 @@ texts:
     - text: Teme che troppi compiti vadano a ditte esterne.
       facts: [f4]
 facts:
-- id: f1
-  field: submittedText
-  lang: de
-  statement: Die Motion fordert den Bundesrat auf, eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
-  quote: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry Burkart im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
 - id: f2
   field: responseProposal
   lang: de
@@ -108,10 +103,60 @@ facts:
 checks:
   status: fail
   rules:
-  - check: person_name
+  - check: unknown_fact
     level: fail
     lang: de
-    detail: Fakt f1 nennt ein Ratsmitglied
+    text: teaser
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: it
+    text: summary
+    sentence: 1
+    detail: unbekannte Fakten f1
+  - check: unknown_fact
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: unbekannte Fakten f1
   - check: german_word
     level: fail
     lang: it
@@ -255,9 +300,9 @@ checks:
       lang: de
       text: summary
       sentence: 1
-      detail: '«Eine Motion verlangt, dass der Bundesrat eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführt.»: Der Satz sagt, dass die Motion eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) verlangt, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry Burkart eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Bundesrat ist also nicht der Urheber der Forderung, sondern soll nur beauftragt werden, diese umzusetzen. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.'
-      reason: Der Satz sagt, dass die Motion eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) verlangt, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry Burkart eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Bundesrat ist also nicht der Urheber der Forderung, sondern soll nur beauftragt werden, diese umzusetzen. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.
-      evidence: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry Burkart im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+      detail: '«Eine Motion verlangt, dass der Bundesrat eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführt.»: Der Satz sagt, dass die Motion eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) verlangt, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry (Name) eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Bundesrat ist also nicht der Urheber der Forderung, sondern soll nur beauftragt werden, diese umzusetzen. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.'
+      reason: Der Satz sagt, dass die Motion eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) verlangt, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry (Name) eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Bundesrat ist also nicht der Urheber der Forderung, sondern soll nur beauftragt werden, diese umzusetzen. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.
+      evidence: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry (Name) im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
     - check: ai_unsupported
       lang: de
       text: summary
@@ -269,9 +314,9 @@ checks:
       lang: de
       text: summaryEasy
       sentence: 1
-      detail: '«Eine Motion will eine feste Höchstzahl für die Stellen beim Bund.»: Der Satz sagt, dass die Motion eine feste Höchstzahl für die Stellen beim Bund will, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry Burkart eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.'
-      reason: Der Satz sagt, dass eine Motion eine feste Höchstzahl für die Stellen beim Bund will, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry Burkart eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.
-      evidence: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry Burkart im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
+      detail: '«Eine Motion will eine feste Höchstzahl für die Stellen beim Bund.»: Der Satz sagt, dass die Motion eine feste Höchstzahl für die Stellen beim Bund will, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry (Name) eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.'
+      reason: Der Satz sagt, dass eine Motion eine feste Höchstzahl für die Stellen beim Bund will, aber im Feld submittedText steht, dass der Bundesrat gemäss der Forderung von FDP-Parteipräsident Thierry (Name) eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einführen soll. Der Satz ist daher nicht belegt, da er die Urheberschaft falsch darstellt.
+      evidence: Der Bundesrat wird beauftragt, gemäss der Forderung von FDP-Parteipräsident Thierry (Name) im Sonntagsblick vom 16. März 2025 eine fixe Obergrenze für die Anzahl Personal-Vollzeitäquivalente (FTE) einzuführen.
     confirm:
       asked: 6
       confirmed: 1
@@ -282,6 +327,13 @@ checks:
       rounds: 2
       sentences: 12
       unquoted: 5
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
 source:
   snapshot: parl_ws/sr/session_5216/20261212T060043Z
   downloadedAt: '2026-12-12T06:01:22+00:00'

@@ -43,7 +43,7 @@
 #        vom 12.12.2026). Neue Regel german_word. Prompts 9.
 # 0.14.0 fr und it: Befunde der KI-Prüfung nur noch als Hinweis (ai_check.blocking_languages,
 #        Messlauf 4 vom 12.12.2026: von 70 Befunden 4 berechtigt). In fr und it sperren nur
-#        Regeln; numbers_differ_between_languages neu fail, Jahresspannen zählen als Jahre.
+#        Regeln; numbers_differ_between_languages neu fail, Jahre als Abschnitte verglichen.
 version: "0.14.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
@@ -157,7 +157,7 @@ checks:
     ai_check_missing: warn        # KI-Prüfung noch nicht gelaufen
     ai_check_outdated: fail       # Texte nach der KI-Prüfung geändert
     # fail seit 0.14.0: In fr und it sperrt keine KI-Prüfung mehr, eine andere Zahl als im
-    # deutschen Text wäre eine Falschangabe (P8). Spannen wie 2028–2031 zählen jedes Jahr.
+    # deutschen Text wäre eine Falschangabe (P8). Jahre als Abschnitte (2028 + 2029–2031 = 2028–2031).
     numbers_differ_between_languages: fail
     facts_differ_between_languages: warn
     readability: warn
