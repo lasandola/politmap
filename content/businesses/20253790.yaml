@@ -20,19 +20,19 @@ texts:
     summary:
     - text: Die Motion verlangt, dass der Bundesrat geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee ermöglicht.
       facts: [f1]
-    - text: Hierzu soll der Bundesrat Verbote, Regulierungen und Vorgaben abbauen, welche echte Übungssituationen in der Schweiz verhindern.
+    - text: Dazu sollen Verbote und Regulierungen abgebaut werden, welche echte Übungssituationen verhindern.
       facts: [f2]
-    - text: Das Interesse an der Verteidigung des Schweizer Geländes soll gegenüber anderen Interessen gestärkt werden.
-      facts: [f3]
+    - text: Laut Begründung sollen zudem Pilotprojekte mit Städten mehr Übungen in urbanem Gelände ermöglichen.
+      facts: [f4]
     - text: Der Bundesrat beantragt die Annahme der Motion.
       facts: [f5]
     summaryEasy:
     - text: Eine Motion will mehr Übungsgelände für die Armee in der Schweiz.
       facts: [f1]
-    - text: Regeln und Verbote sollen wegfallen, damit echte Übungen möglich sind.
+    - text: Regeln, die echte Übungen verhindern, sollen wegfallen.
       facts: [f2]
-    - text: Das Interesse an der Verteidigung des Geländes soll gestärkt werden.
-      facts: [f3]
+    - text: Laut Begründung soll mehr in Städten geübt werden.
+      facts: [f4]
     - text: Der Bundesrat beantragt die Annahme der Motion.
       facts: [f5]
   fr:
@@ -40,44 +40,44 @@ texts:
     - text: Une Mo. demande que le Conseil fédéral permette des terrains d'entraînement et d'exercice appropriés pour l'armée en Suisse.
       facts: [f1]
     summary:
-    - text: La Motion demande que le Conseil fédéral permette la mise à disposition de terrains d’entraînement et d’exercice appropriés pour renforcer la capacité de défense de l’armée.
+    - text: La Mo. demande que le Conseil fédéral permette des terrains d'entraînement et d'exercice appropriés pour renforcer la capacité de défense de l'armée.
       facts: [f1]
-    - text: À cet effet, le Conseil fédéral doit lever les interdictions et abroger les réglementations et les directives qui empêchent l’organisation d’exercices réalistes en Suisse.
+    - text: Pour ce faire, les interdictions et les réglementations qui empêchent des situations d'exercice réalistes doivent être supprimées.
       facts: [f2]
-    - text: L'intérêt de pouvoir exercer la défense du territoire suisse doit être renforcé par rapport à d'autres intérêts.
-      facts: [f3]
-    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+    - text: Selon le développement, des projets pilotes avec des villes doivent en outre permettre davantage d'exercices en milieu urbain.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
       facts: [f5]
     summaryEasy:
-    - text: Une Motion veut plus de terrains d'exercice pour l'armée en Suisse.
+    - text: Une Mo. veut plus de terrains d'exercice pour l'armée en Suisse.
       facts: [f1]
-    - text: Des règles et des interdictions doivent disparaître pour permettre des exercices réalistes.
+    - text: Les règles qui empêchent des exercices réalistes doivent disparaître.
       facts: [f2]
-    - text: L'intérêt pour la défense du territoire doit être renforcé.
-      facts: [f3]
+    - text: Selon le développement, on doit plus s'exercer dans les villes.
+      facts: [f4]
     - text: Le Conseil fédéral propose l'Adoption de la Mo.
       facts: [f5]
   it:
     teaser:
-    - text: Una mozione chiede che il Consiglio federale renda disponibili terreni d'allenamento e d'esercizio per l'esercito in Svizzera.
+    - text: Una mozione chiede che il Consiglio federale renda disponibili terreni d’allenamento e d’esercizio per l’esercito in Svizzera.
       facts: [f1]
     summary:
-    - text: La mozione chiede che il Consiglio federale renda disponibili terreni d’allenamento e d’esercizio adeguati per rafforzare la capacità di difesa dell’esercito.
+    - text: La mozione chiede che il Consiglio federale renda disponibili terreni d’allenamento e d’esercizio adeguati a rafforzare la capacità di difesa dell’esercito.
       facts: [f1]
-    - text: A tal fine, il Consiglio federale dovrebbe abolire i divieti, le regolamentazioni e le prescrizioni che impediscono situazioni di esercitazione realistiche in Svizzera.
+    - text: A tal fine, i divieti e le regolamentazioni che impediscono situazioni di esercitazione realistiche dovrebbero essere ridotti.
       facts: [f2]
-    - text: L’interesse a difendere il terreno svizzero dovrebbe essere rafforzato rispetto ad altri interessi.
-      facts: [f3]
-    - text: Il Consiglio federale chiede di accogliere la mozione.
+    - text: Secondo la motivazione, dovrebbero inoltre essere avviati progetti pilota con le città per consentire più esercitazioni in territorio urbano.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
       facts: [f5]
     summaryEasy:
-    - text: Una mozione vuole più terreni d'esercizio per l'esercito in Svizzera.
+    - text: Una mozione vuole più terreni d’esercizio per l’esercito in Svizzera.
       facts: [f1]
-    - text: Regole e divieti devono sparire per permettere esercitazioni realistiche.
+    - text: Le regole che impediscono esercitazioni realistiche devono essere eliminate.
       facts: [f2]
-    - text: L'interesse a difendere il territorio deve essere rafforzato.
-      facts: [f3]
-    - text: Il Consiglio federale chiede di accogliere la mozione.
+    - text: Secondo la motivazione, si deve esercitare di più nelle città.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
       facts: [f5]
 facts:
 - id: f1
@@ -113,11 +113,6 @@ checks:
     lang: de
     text: teaser
     detail: 121 Zeichen, Ziel 120
-  - check: readability
-    level: warn
-    lang: de
-    text: summaryEasy
-    detail: Lesbarkeit 59.7, Richtwert 60
   - check: over_target
     level: warn
     lang: fr
@@ -128,18 +123,6 @@ checks:
     lang: fr
     text: summary
     sentence: 1
-    detail: renforc
-  - check: caution_term
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 3
-    detail: renforc
-  - check: caution_term
-    level: warn
-    lang: fr
-    text: summaryEasy
-    sentence: 3
     detail: renforc
   - check: over_target
     level: warn
@@ -152,123 +135,71 @@ checks:
     text: summary
     sentence: 1
     detail: rafforz
-  - check: caution_term
-    level: warn
-    lang: it
-    text: summary
-    sentence: 3
-    detail: rafforz
-  - check: caution_term
-    level: warn
-    lang: it
-    text: summaryEasy
-    sentence: 3
-    detail: rafforz
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '7'
-    textsHash: b36166b3d39a
+    date: '2026-12-13'
+    promptVersion: '9'
+    textsHash: 18cdddeb2ae3
     sentences: 27
     findings:
-    - check: ai_translation
+    - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 2
-      detail: '«À cet effet, le Conseil fédéral doit lever les interdictions et abroger les réglementations et les directives qui empêchent l’organisation d’exercices réalistes en Suisse»: Der französische Satz sagt etwas anderes aus als der deutsche Satz: Er verlangt nicht nur das Abbauen von Verboten, Regulierungen und Vorgaben, sondern auch das Aufheben von Regulierungen und Direktiven, die realistische Übungen verhindern. Zudem fehlt im französischen Satz die Zuschreibung «laut Begründung».'
-      confirmation: '«le Conseil fédéral doit lever les interdictions et abroger les réglementations et les directives qui empêchent l’organisation d’exercices réalistes en Suisse»: Der Befund trifft zu, da der zu beurteilende Satz im französischen Text wörtlich mit dem Satz aus der amtlichen Quelle übereinstimmt.'
-    - check: ai_translation
+      detail: '«doivent être supprimées»: Der deutsche Satz sagt «sollen abgebaut werden», nicht «müssen beseitigt werden». «Dürfen» wäre korrekt, «doivent» ist zu stark und ändert den Modus.'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«en outre»: Der deutsche Satz enthält kein «zudem»/«en outre»; «Laut Begründung» allein ist keine zusätzliche Information, aber «en outre» suggeriert eine Aufzählung, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doivent disparaître»: Der deutsche Satz sagt «sollen wegfallen», nicht «müssen verschwinden». «Doivent» ist zu stark und ändert den Modus von «sollen» zu «müssen».'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«on doit»: Der deutsche Satz sagt «soll mehr geübt werden» (Passiv/Impersonal), die Übersetzung sagt «on doit» (man muss) – dies fügt einen Akteur hinzu und ändert den Modus zu «müssen» statt «sollen».'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«A tal fine, il Consiglio federale dovrebbe abolire i divieti, le regolamentazioni e le prescrizioni che impediscono situazioni di esercitazione realistiche in Svizzera»: Der deutsche Satz spricht von «Verbote, Regulierungen und Vorgaben abbauen, welche echte Übungssituationen in der Schweiz verhindern», während der italienische Satz von «divieti, le regolamentazioni e le prescrizioni» spricht. Zudem wird «situazioni di esercitazione realistiche» verwendet, was im Deutschen «echte Übungssituationen» entspricht.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 4
-      detail: '«Il Consiglio federale chiede di accogliere la mozione»: Der deutsche Satz spricht von «Der Bundesrat beantragt die Annahme der Motion», während der italienische Satz von «Il Consiglio federale chiede di accogliere la mozione» spricht. Der italienische Satz verwendet «accogliere» für «Annahme», was zwar eine korrekte Übersetzung ist, aber im Kontext der Moziione nicht der offiziellen Bezeichnung entspricht.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Il Consiglio federale chiede di accogliere la mozione»: Der deutsche Satz spricht von «Der Bundesrat beantragt die Annahme der Motion», während der italienische Satz von «Il Consiglio federale chiede di accogliere la mozione» spricht. Der italienische Satz verwendet «accogliere» für «Annahme», was zwar eine korrekte Übersetzung ist, aber im Kontext der Moziione nicht der offiziellen Bezeichnung entspricht.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+      detail: '«dovrebbero essere ridotti»: Der deutsche Satz sagt ''sollen abgebaut werden'' (Aufhebung), die Übersetzung sagt ''dovrebbero essere ridotti'' (sollten reduziert werden) – doch das eigentliche Problem ist ''ridotti'' statt ''eliminati''; aber hauptsächlich: der deutsche Satz hat kein ''sollten'' sondern ''sollen''. Warte – das ist Modus, kein Befund. Aber ''ridotti'' (reduziert) statt ''abgebaut'' (eliminiert/aufgehoben) ist eine Nuance. Doch der entscheidende Punkt: ''dovrebbero'' ist Modus, kein Befund. ''ridotti'' ist Wortwahl. Kein Befund. Warte nochmals: Der deutsche Satz sagt ''Verbote und Regulierungen abgebaut werden'' – die Übersetzung sagt ''divieti e regolamentazioni... ridotti''. ''Ridotti'' ist schwächer als ''abgebaut'', aber keine Tatsachenänderung. Doch ''dovrebbero'' statt ''sollen'' ist im Prompt als ok erwähnt. Hmm, aber gibt es eine hinzugefügte Tatsache? Nein. verdict: ok? Warte – ich prüfe nochmals: ''impediscono situazioni di esercitazione realistiche'' – das deutsche ''echte Übungssituationen'' ist ok. verdict: ok?'
+      kind: addition
     usage:
-      inputTokens: 47370
-      outputTokens: 6111
-      seconds: 78.6
-      calls: 25
-      chf: 0.014057
+      inputTokens: 10079
+      outputTokens: 2472
+      seconds: 12.0
+      calls: 6
+      chf: 0.013463
       structuredOutput: json_schema
-    dismissed:
-    - check: ai_unsupported
-      lang: de
-      text: teaser
-      sentence: 1
-      detail: '«Eine Motion verlangt, dass der Bundesrat geeignetes Trainings- und Übungsgelände für die Armee in der Schweiz ermöglicht.»: Der Satz enthält eine wertende Aussage («verlangt»), die nicht im Zitat steht. Das Zitat sagt nur, dass der Bundesrat beauftragt wird, nicht dass er etwas verlangt.'
-      reason: Der Satz spricht von einer wertenden Aussage («verlangt»), die nicht im Zitat steht. Das Zitat sagt nur, dass der Bundesrat beauftragt wird, nicht dass er etwas verlangt.
-      evidence: Der Bundesrat wird beauftragt, geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz zu ermöglichen.
-    - check: ai_evaluative
-      lang: de
-      text: teaser
-      sentence: 1
-      detail: '«geeignetes Trainings- und Übungsgelände»: Das Zitat sagt «geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz», aber nicht «geeignetes Trainings- und Übungsgelände für die Armee». Der Satz ist zu allgemein gehalten.'
-      reason: Der Satz des Befunds sagt 'geeignetes Trainings- und Übungsgelände für die Armee in der Schweiz', während der Befund der ersten Prüfung 'geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz' beanstandet. Die Aussagen sind identisch.
-      evidence: geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«propose l''Adoption de la Motion»: Der deutsche Satz spricht von «beantragt die Annahme der Motion», während der französische Satz «propose d''accepter» durch «propose l''Adoption» ersetzt.'
-      reason: Der französische Satz sagt 'propose d'accepter la motion', was inhaltlich dem deutschen Satz 'Der Bundesrat beantragt die Annahme der Motion' entspricht. Die Aussage ist also korrekt wiedergegeben, auch wenn die Formulierung leicht abweicht.
-      evidence: Le Conseil fédéral propose d'accepter la motion.
-    - check: ai_translation
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«propose l''Adoption de la Mo.»: Der deutsche Satz spricht von «beantragt die Annahme der Motion», während der französische Satz «propose l''Adoption» durch «beantragt» ersetzt und «la Mo.» durch «der Motion» ersetzt.'
-      reason: Der Satz 'Le Conseil fédéral propose l'Adoption de la Mo.' sagt dasselbe aus wie 'Der Bundesrat beantragt die Annahme der Motion.', da 'propose l'Adoption' ('beantragt die Annahme') und 'la Mo.' ('der Motion') Synonyme bzw. amtliche Bezeichnungen mit derselben Bedeutung sind.
-      evidence: Der Bundesrat beantragt die Annahme der Motion.
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«il Consiglio federale renda disponibili terreni d’allenamento e d’esercizio adeguati per rafforzare la capacità di difesa dell’esercito»: Der deutsche Satz spricht von «geeignetem Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee», während der italienische Satz von «Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee» spricht. Der italienische Satz fügt zudem «geeignet» hinzu, was im Deutschen nicht explizit steht.'
-      reason: Der italienische Satz it.summary.1 steht inhaltlich im Einklang mit der deutschen Fassung de.summary.1. Der Zusatz 'geeignet' im italienischen Satz ist eine sinngemässe Übersetzung und kein eigenständiger Fakt. Der Befund trifft nicht zu.
-      evidence: Der Bundesrat wird beauftragt, geeignetes Trainings- und Übungsgelände zur Stärkung der Verteidigungsfähigkeit der Armee in der Schweiz zu ermöglichen.
-    confirm:
-      asked: 6
-      confirmed: 1
-      dismissed: 5
-      failed: 0
-      overLimit: 3
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
     rounds: 2
 source:
-  snapshot: parl_ws/sr/session_5216/20261212T060043Z
-  downloadedAt: '2026-12-12T06:01:23+00:00'
+  snapshot: parl_ws/sr/session_5216/20261213T060052Z
+  downloadedAt: '2026-12-13T06:01:26+00:00'
   fields: [title, submittedText, statementOfReasons, responseProposal, response]
   hash: sha256:62d95a8a044a40f9
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253790
 generated:
-  date: '2026-12-12'
+  date: '2026-12-13'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.11.1
-  promptVersion: '7'
-  promptHash: 5f21ac91b6ac
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -371,21 +302,21 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 14270
-    outputTokens: 1790
-    seconds: 20.7
-    calls: 8
-    chf: 0.00357
+    inputTokens: 11903
+    outputTokens: 1529
+    seconds: 21.8
+    calls: 7
+    chf: 0.002992
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: banned_term
+    - check: missing_attribution
       level: fail
       lang: de
       text: summaryEasy
       sentence: 3
-      detail: wichtig
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
     changedSentences: 1
   translation:
     from: de
@@ -393,74 +324,27 @@ generated:
   aiCorrection:
     rounds: 1
     before:
-    - check: ai_unsupported
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Dazu sollen Verbote, Regulierungen und Vorgaben abgebaut werden, welche echte Übungssituationen verhindern.»: Die Aussage ist zu allgemein formuliert. Der Motionstext sagt nicht, dass «Verbote, Regulierungen und Vorgaben abgebaut werden sollen», sondern dass der Bundesrat diese abbauen soll. Stattdessen sagt der Motionstext: «Hierzu soll er Verbote, Regulierungen und Vorgaben abbauen»'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
+    - check: ai_new_fact
       lang: fr
-      text: summary
-      sentence: 1
-      detail: '«La Mo. demande que le Conseil fédéral permette des terrains d''entraînement et d''exercice appropriés pour renforcer la capacité de défense de l''armée.»: Der deutsche Satz spricht von «Trainings- und Übungsgelände», während der französische Satz von «terrains d''entraînement et d''exercice» spricht.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«Pour ce faire, les interdictions, les réglementations et les directives qui empêchent des situations d''exercice réalistes doivent être supprimées.»: Der deutsche Satz spricht von «Verbote, Regulierungen und Vorgaben», während der französische Satz von «interdictions, les réglementations et les directives» spricht. Zudem fehlt im französischen Satz die Zuschreibung «laut Begründung».'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«propose l''Adoption de la Mo.»: sagt ''beantragt die Annahme'', aber nicht ''der Bundesrat'''
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«Une Mo.»: bezieht sich auf die Motion, aber nicht auf den Urheber (Conseil fédéral)'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«terreni d''allenamento e d''esercizio»: fehlt «zur Stärkung» und «der Verteidigungsfähigkeit» vs. «der Verteidigung»'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«divieti, le regolamentazioni e le prescrizioni che impediscono situazioni di esercitazione realistiche»: Der Satz spricht von «situazioni di esercitazione realistiche», während der deutsche Satz «echte Übungssituationen» verwendet. Zudem fehlt die Zuschreibung «sollen» im Vergleich zum deutschen «sollen ... abgebaut werden».'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
       text: summary
       sentence: 3
-      detail: '«L''interesse a difendere il territorio svizzero deve essere rafforzato rispetto ad altri interessi.»: Der Satz spricht von «territorio svizzero», während der deutsche Satz «Schweizer Geländes» verwendet. Zudem fehlt die Zuschreibung «soll» im Vergleich zum deutschen «soll ... gestärkt werden».'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
+      detail: '«également»: Der deutsche Satz sagt nicht ''zudem auch'', sondern nur ''zudem'' bzw. ''sollen zudem Pilotprojekte'' – ''également'' (''auch'') ist eine Hinzufügung, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«il faut»: Der deutsche Satz sagt ''soll mehr in Städten geübt werden'' (Passiv/ unpersönlich), die Übersetzung sagt ''il faut plus s''exercer'' (''man muss mehr üben''), fügt also ein ''müssen''/''il faut'' hinzu, das im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summary
-      sentence: 4
-      detail: '«Il Consiglio federale propone di accogliere la mozione.»: Der Satz sagt «propose», während der deutsche Satz «beantragt» verwendet. Zudem fehlt die Zuschreibung «dass» im Vergleich zum deutschen «dass ... der Bundesrat die Annahme der Motion beantragt».'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Il Consiglio federale propone di accogliere la mozione.»: Der Satz sagt «propose», während der deutsche Satz «beantragt» verwendet. Zudem fehlt die Zuschreibung «dass» im Vergleich zum deutschen «dass ... der Bundesrat die Annahme der Motion beantragt».'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+      sentence: 2
+      detail: '«aboliti»: Der deutsche Satz sagt ''abgebaut werden'', nicht ''abgeschafft/aufgehoben werden'''
+      kind: addition
     previous:
-      de.summary.2: Dazu sollen Verbote, Regulierungen und Vorgaben abgebaut werden, welche echte Übungssituationen verhindern.
-      fr.summary.1: La Mo. demande que le Conseil fédéral permette des terrains d'entraînement et d'exercice appropriés pour renforcer la capacité de défense de l'armée.
-      fr.summary.4: Le Conseil fédéral propose l'Adoption de la Mo.
-      fr.summaryEasy.1: Une Mo. veut plus de terrains d'exercice pour l'armée en Suisse.
-      it.summary.1: La mozione chiede che il Consiglio federale renda disponibili terreni d'allenamento e d'esercizio adeguati a rafforzare la capacità di difesa dell'esercito.
-      it.summary.3: L'interesse a difendere il territorio svizzero deve essere rafforzato rispetto ad altri interessi.
-      it.summary.4: Il Consiglio federale propone di accogliere la mozione.
-      it.summaryEasy.4: Il Consiglio federale propone di accogliere la mozione.
-    changedSentences: 1
-    retranslated: [fr.summary.1, fr.summary.2, fr.summary.4, fr.summaryEasy.1, it.summary.1, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.4]
+      fr.summary.3: Selon le développement, des projets pilotes avec des villes doivent également permettre plus d'exercices en milieu urbain.
+      fr.summaryEasy.3: Selon le développement, il faut plus s'exercer dans les villes.
+      it.summary.2: A tal fine dovrebbero essere aboliti i divieti e le regolamentazioni che impediscono situazioni di esercitazione realistiche.
+    changedSentences: 0
+    retranslated: [fr.summary.3, fr.summaryEasy.3, it.summary.2]

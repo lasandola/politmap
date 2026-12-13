@@ -15,64 +15,70 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine Motion verlangt eine Mitfinanzierung durch den Bund für Sicherheitssysteme in bestehenden Lastwagen.
+    - text: Eine Motion verlangt, dass der Bund die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanziert.
       facts: [f1]
     summary:
-    - text: Die Motion verlangt, dass der Bund die Nachrüstung von bereits im Verkehr befindlichen Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
+    - text: Die Motion verlangt eine Gesetzesänderung, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
       facts: [f1]
-    - text: Laut Begründung soll ein Teil der Einnahmen aus der Schwerverkehrsabgabe dafür verwendet werden.
+    - text: Ein Teil der Einnahmen aus der Schwerverkehrsabgabe soll laut Begründung für diese Finanzierung verwendet werden.
       facts: [f2]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
-      facts: [f3]
+      facts: [f6]
     summaryEasy:
-    - text: Eine Motion will Geld für Sicherheitssysteme in Lastwagen.
+    - text: Eine Motion will eine Änderung des Gesetzes.
       facts: [f1]
-    - text: Der Bund soll die Hälfte der Kosten für die Nachrüstung bezahlen.
+    - text: Der Bund soll die Nachrüstung von Lastwagen mit Sicherheitssystemen mitbezahlen.
+      facts: [f1]
+    - text: Der Bund soll 50 Prozent der Kosten übernehmen.
       facts: [f1]
     - text: Laut Begründung soll das Geld aus der Schwerverkehrsabgabe kommen.
       facts: [f2]
     - text: Der Bundesrat will die Motion ablehnen.
-      facts: [f3]
+      facts: [f6]
   fr:
     teaser:
-    - text: Une Motion demande un cofinancement par la Confédération pour des systèmes de sûreté dans les camions existants.
+    - text: Une Motion demande que la Confédération cofinance à 50 % l'installation de systèmes de sûreté sur les poids lourds.
       facts: [f1]
     summary:
-    - text: La Motion demande que la Confédération puisse cofinancer à hauteur de 50% l'installation de systèmes de sûreté sur des poids lourds déjà en circulation.
+    - text: La Motion demande une modification de la loi afin que la Confédération puisse cofinancer à 50 % l'installation de systèmes de sûreté sur des poids lourds déjà en circulation.
       facts: [f1]
-    - text: Selon le développement, une partie des recettes de la redevance sur le trafic des poids lourds liée aux prestations devrait être utilisée à cet effet.
+    - text: Une partie des recettes de la redevance sur le trafic des poids lourds liée aux prestations doit être utilisée pour ce financement, selon le développement.
       facts: [f2]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
-      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
     summaryEasy:
-    - text: Une motion veut des fonds pour des systèmes de sûreté dans les camions.
+    - text: Une Motion veut changer la loi.
       facts: [f1]
-    - text: La Confédération doit payer la moitié des coûts pour l'installation.
+    - text: La Confédération doit aider à payer des systèmes de sûreté pour les camions.
       facts: [f1]
-    - text: Selon le développement, l'argent doit venir de la LRPL.
+    - text: La Confédération doit payer 50 % des coûts.
+      facts: [f1]
+    - text: L'argent doit venir de la LRPL, selon le développement.
       facts: [f2]
-    - text: Le Conseil fédéral veut rejeter la motion.
-      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
   it:
     teaser:
-    - text: Una mozione chiede il cofinanziamento della Confederazione per i sistemi di sicurezza nei camion esistenti.
+    - text: Una mozione chiede che la Confederazione cofinanzi al 50% l'installazione di sistemi di sicurezza sui camion.
       facts: [f1]
     summary:
-    - text: La mozione chiede che la Confederazione possa cofinanziare al 50 per cento l'installazione di sistemi di sicurezza su camion già in circolazione.
+    - text: La mozione chiede una modifica legislativa affinché la Confederazione possa cofinanziare al 50% l'installazione di sistemi di sicurezza su veicoli pesanti già in circolazione.
       facts: [f1]
-    - text: Secondo la motivazione, una parte dei proventi della tassa sul traffico pesante dovrebbe essere utilizzata a tale scopo.
+    - text: Secondo la motivazione, una parte dei proventi della tassa sul traffico pesante dovrebbe essere utilizzata per questo finanziamento.
       facts: [f2]
     - text: Il Consiglio federale propone di respingere la mozione.
-      facts: [f3]
+      facts: [f6]
     summaryEasy:
-    - text: Una mozione vuole fondi per i sistemi di sicurezza nei camion.
+    - text: Una mozione vuole cambiare la legge.
       facts: [f1]
-    - text: La Confederazione dovrebbe pagare la metà dei costi per l'installazione.
+    - text: La Confederazione deve contribuire ai costi dei sistemi di sicurezza per i camion.
       facts: [f1]
-    - text: Secondo la motivazione, i soldi dovrebbero provenire dalla tassa sul traffico pesante.
+    - text: La Confederazione deve coprire il 50% dei costi.
+      facts: [f1]
+    - text: Secondo la motivazione, i soldi devono venire dalla tassa sul traffico pesante.
       facts: [f2]
     - text: Il Consiglio federale vuole respingere la mozione.
-      facts: [f3]
+      facts: [f6]
 facts:
 - id: f1
   field: submittedText
@@ -82,147 +88,91 @@ facts:
 - id: f2
   field: statementOfReasons
   lang: de
-  statement: Die Begründung sieht vor, dass ein Teil der Einnahmen aus der Schwerverkehrsabgabe für diese Mitfinanzierung verwendet werden soll.
+  statement: Die Begründung sieht vor, dass ein Teil der Einnahmen aus der Schwerverkehrsabgabe für diese Mitfinanzierung verwendet wird.
   quote: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
 - id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bringen nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht die gleiche Zuverlässigkeit wie werkseitig integrierte Systeme.
+  quote: Hinzu kommt, dass nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit aufweisen, wie werkseitig in neue Lastwagen integrierte und kalibrierte Systeme.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine 50-prozentige Beteiligung den finanziellen Spielraum für den Ausbau der Bahninfrastruktur einschränken würde.
+  quote: Eine Beteiligung des Bundes in Höhe von 50 Prozent würde die Einlagen in den Bahninfrastrukturfonds (BIF) um rund 100 Millionen Franken sowie die Beiträge an die Kantone um rund 50 Millionen Franken reduzieren. Dies würde den finanziellen Spielraum des Bundes beim Ausbau der Bahninfrastruktur beschränken.
+- id: f6
   field: responseProposal
   lang: de
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
-- id: f4
-  field: response
-  lang: de
-  statement: Laut Bundesrat bringt die Nachrüstung aus Sicherheitsaspekten nur einen vernachlässigbaren Mehrwert, da viele Fahrzeuge bereits über Totwinkel-Assistenten verfügen.
-  quote: 'der Bundesrat dargelegt, dass die auch mit vorliegender Motion verlangte Nachrüstung aus Sicherheitsaspekten nur einen vernachlässigbaren Mehrwert bringt: Schwere Motorfahrzeuge sind durchschnittlich sieben bis acht Jahre im Einsatz.'
-- id: f5
-  field: response
-  lang: de
-  statement: Der Bundesrat gibt an, dass nachgerüstete Systeme sicherheitstechnisch nicht dieselbe Zuverlässigkeit aufweisen wie werkseitig integrierte Systeme.
-  quote: Hinzu kommt, dass nachgerüstete Systeme aus sicherheitstechnischer Sicht nicht dieselbe Zuverlässigkeit aufweisen, wie werkseitig in neue Lastwagen integrierte und kalibrierte Systeme.
-- id: f6
-  field: response
-  lang: de
-  statement: Laut Bundesrat könnte eine Beschränkung der Massnahme auf in der Schweiz zugelassene Fahrzeuge das Diskriminierungsverbot im Landverkehrsabkommen mit der EU verletzen.
-  quote: Würde die Massnahme zudem ausschliesslich auf in der Schweiz zugelassene Fahrzeuge beschränkt, könnte dies im Hinblick auf das im Landverkehrsabkommen mit der EU verankerte Diskriminierungsverbot problematisch sein.
 checks:
   status: fail
-  rules: []
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '7'
-    textsHash: 1db08e741f1c
-    sentences: 24
+    date: '2026-12-13'
+    promptVersion: '9'
+    textsHash: 4698f5331f67
+    sentences: 27
     findings:
-    - check: ai_translation
+    - check: ai_new_fact
       lang: fr
       text: summary
-      sentence: 3
-      detail: '«Le Conseil fédéral propose le Rejet de la Motion.»: Der Satz sagt etwas anderes als der deutsche Satz: Der deutsche Satz spricht von einer Ablehnung, der französische von einer Ablehnung der Motion.'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
+      sentence: 2
+      detail: '«liée aux prestations»: Der deutsche Satz sagt nur ''Schwerverkehrsabgabe'', nicht ''leistungsabhängige Schwerverkehrsabgabe'' (LRPL).'
+      kind: addition
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«Le Conseil fédéral veut rejeter la motion.»: Der Satz sagt etwas anderes als der deutsche Satz: Der deutsche Satz spricht von einer Ablehnung der Motion, der französische von einer Ablehnung durch den Bundesrat.'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«Secondo la motivazione»: fehlt die Zuschreibung «laut Begründung»'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«Il Consiglio federale propone di respingere la mozione»: sagt etwas anderes als «Der Bundesrat beantragt die Ablehnung der Motion» (Antrag vs. Begründung)'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«Una mozione vuole fondi per i sistemi di sicurezza nei camion»: sagt etwas anderes als «Eine Motion will Geld für Sicherheitssysteme in Lastwagen» (Motion vs. Motion, Geld vs. fondi)'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
+      detail: '«LRPL»: Der deutsche Satz sagt ''Schwerverkehrsabgabe'', nicht ''leistungsabhängige Schwerverkehrsabgabe'' (LRPL).'
+      kind: addition
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 2
-      detail: '«La Confederazione dovrebbe pagare la metà dei costi per l''installazione»: sagt etwas anderes als «Der Bund soll die Hälfte der Kosten für die Nachrüstung bezahlen» (Confederazione vs. Bund, installazione vs. Nachrüstung)'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Il Consiglio federale vuole respingere la mozione»: sagt etwas anderes als «Der Bundesrat will die Motion ablehnen» (Antrag vs. Begründung)'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+      detail: '«deve contribuire ai costi»: Der deutsche Satz sagt ''mitbezahlen'', nicht ''muss beitragen''; ''deve'' fügt eine stärkere Verpflichtung hinzu, die im Deutschen nicht steht'
+      kind: addition
     usage:
-      inputTokens: 111275
-      outputTokens: 4992
-      seconds: 76.0
-      calls: 28
-      chf: 0.025999
+      inputTokens: 10418
+      outputTokens: 1802
+      seconds: 7.0
+      calls: 6
+      chf: 0.011657
       structuredOutput: json_schema
-    dismissed:
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«La Motion demande que la Confédération puisse cofinancer à hauteur de 50% l''installation de systèmes de sûreté sur des poids lourds déjà en circulation.»: Der Satz sagt etwas anderes als der deutsche Satz: Der deutsche Satz spricht von einer Nachrüstung, der französische von einer Installation in bestehenden Fahrzeugen.'
-      reason: Der Befund ist falsch, da der französische Satz ('La Motion demande que la Confédération puisse cofinancer à hauteur de 50% l'installation de systèmes de sûreté sur des poids lourds déjà en circulation.') dieselbe Aussage trifft wie der deutsche Satz ('Die Motion verlangt, dass der Bund die Nachrüstung von bereits im Verkehr befindlichen Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.'). Beide Fassungen sprechen von der Mitfinanzierung der Nachrüstung von Sicherheitssystemen für bereits im Verkehr befindliche Lastwagen, wobei der französische Begriff 'installation de systèmes de sûreté' dem deutschen 'Nachrüstung von Lastwagen [...] mit Sicherheitssystemen' entspricht. Der Satz ist somit korrekt.
-      evidence: Der Bundesrat wird beauftragt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass der Bund die Nachrüstung von Lastwagen, die bereits in Verkehr sind, mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«Selon le développement, une partie des recettes de la redevance sur le trafic des poids lourds liée aux prestations devrait être utilisée à cet effet.»: Der Satz sagt etwas anderes als der deutsche Satz: Der deutsche Satz spricht von der Verwendung eines Teils der Einnahmen, der französische Satz von einer Verwendung eines Teils der Einnahmen.'
-      reason: Der französische Satz spricht von der Verwendung eines Teils der Einnahmen, während der deutsche Satz explizit die Motion als Urheberin der Forderung nennt. Der Befund ist daher nicht zutreffend.
-      evidence: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«camion già in circolazione»: bezieht sich auf bestehende Lastwagen, nicht auf Lastwagen im Verkehr (wie im deutschen Satz)'
-      reason: Der Befund trifft nicht zu, da der Satz in der italienischen Fassung wörtlich mit «camion già in circolazione» (bestehende Lastwagen) korrekt auf «Lastwagen, die bereits in Verkehr sind» (Lastwagen, die bereits im Verkehr befindlich sind) referenziert. Der Begriff «in circolazione» in der italienischen Fassung entspricht der amtlichen Bezeichnung «in Verkehr» in der deutschen Fassung und ist somit korrekt.
-      evidence: 'All’articolo 1 capoverso 1 la LTTP dispone quanto segue: "La tassa sul traffico pesante commisurata alle prestazioni (tassa) deve far sì che, a lungo termine, il traffico pesante copra i costi d’infrastruttura ad esso imputabili e quelli a carico della collettività, in quanto esso non compensi già tali costi con altre prestazioni o tasse."'
-    confirm:
-      asked: 6
-      confirmed: 0
-      dismissed: 3
-      failed: 3
-      overLimit: 4
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
     rounds: 2
 rejectedFacts:
-- id: f7
+- id: f4
   field: response
   lang: de
   statement: ''
   quote: ''
-  reason: Zitat steht nicht wörtlich im Feld
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
 source:
-  snapshot: parl_ws/sr/session_5216/20261212T060043Z
-  downloadedAt: '2026-12-12T06:01:31+00:00'
+  snapshot: parl_ws/sr/session_5216/20261213T060052Z
+  downloadedAt: '2026-12-13T06:01:34+00:00'
   fields: [title, submittedText, statementOfReasons, responseProposal, response]
   hash: sha256:d7a5f34cfef459ff
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263523
 generated:
-  date: '2026-12-12'
+  date: '2026-12-13'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.11.1
-  promptVersion: '7'
-  promptHash: 5f21ac91b6ac
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -328,11 +278,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 18350
-    outputTokens: 1794
-    seconds: 21.1
-    calls: 7
-    chf: 0.004388
+    inputTokens: 14699
+    outputTokens: 1563
+    seconds: 19.2
+    calls: 6
+    chf: 0.003565
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -340,78 +290,23 @@ generated:
     - check: missing_attribution
       level: fail
       lang: de
-      text: summary
-      sentence: 2
-      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    - check: missing_attribution
-      level: fail
-      lang: de
       text: summaryEasy
-      sentence: 3
+      sentence: 4
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    changedSentences: 2
+    changedSentences: 1
   translation:
     from: de
     languages: [fr, it]
   aiCorrection:
     rounds: 1
     before:
-    - check: ai_translation
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«Selon le développement»: Der deutsche Satz sagt «laut Begründung», nicht «Selon le développement».'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«Une Motion veut de l''argent pour des systèmes de sûreté dans les camions.»: Der deutsche Satz sagt «Eine Motion will Geld für Sicherheitssysteme in Lastwagen», nicht «de l''argent».'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: fr
-      text: summaryEasy
-      sentence: 4
-      detail: '«Le Conseil fédéral veut rejeter la Motion.»: Der deutsche Satz sagt «Der Bundesrat will die Motion ablehnen», nicht «want rejeter».'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«Il Consiglio federale propone di respingere la mozione.»: Der Satz sagt etwas anderes aus als der deutsche Satz. Der deutsche Satz lautet: «Der Bundesrat will die Motion ablehnen.»'
-      confirmation: zweite Meinung ohne gültige Antwort
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«Una mozione chiede soldi per i sistemi di sicurezza nei camion.»: Der deutsche Satz spricht von «sollen», der italienische von «will» Geld für Sicherheitssysteme in Lastwagen.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«La Confederazione deve pagare metà dei costi per l''installazione.»: Der deutsche Satz spricht von «soll das Geld aus der Schwerverkehrsabgabe kommen», der italienische Satz lässt diesen wichtigen Teil weg.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Secondo la motivazione, i soldi devono venire dalla tassa sul traffico pesante.»: Der deutsche Satz spricht von «Laut Begründung», der italienische Satz von «Secondo la motivazione» – beide sind korrekt, aber der italienische Satz lässt «i soldi» weg, was im deutschen Satz steht.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Il Consiglio federale vuole respingere la mozione.»: Der deutsche Satz spricht von «der Bundesrat will die Motion ablehnen», der italienische Satz von «Il Consiglio federale» – der Akteur ist falsch zugeordnet, da es sich um den «Bundesrat» handelt.'
-      confirmation: nicht gestellt (ai_check.max_confirm erreicht)
+      detail: '«devrait»: Der deutsche Satz sagt ''soll'', nicht ''devrait/sollte''.'
+      kind: addition
     previous:
-      fr.summary.2: Selon le développement, une partie des recettes de la LRPL devrait être utilisée à cet effet.
-      fr.summaryEasy.1: Une Motion veut de l'argent pour des systèmes de sûreté dans les camions.
-      fr.summaryEasy.4: Le Conseil fédéral veut rejeter la Motion.
-      it.summary.3: Il Consiglio federale propone di respingere la mozione.
-      it.summaryEasy.1: Una mozione chiede soldi per i sistemi di sicurezza nei camion.
-      it.summaryEasy.2: La Confederazione deve pagare metà dei costi per l'installazione.
-      it.summaryEasy.3: Secondo la motivazione, i soldi devono venire dalla tassa sul traffico pesante.
-      it.summaryEasy.4: Il Consiglio federale vuole respingere la mozione.
+      fr.summary.2: Une partie des recettes de la LRPL devrait être utilisée à cet effet, selon le développement.
     changedSentences: 0
-    retranslated: [fr.summary.2, fr.summaryEasy.1, fr.summaryEasy.4, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4]
+    retranslated: [fr.summary.2]

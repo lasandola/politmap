@@ -15,25 +15,57 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine parlamentarische Initiative will die gemeinsame elterliche Sorge ab der Geburt für unverheiratete Eltern einführen.
+    - text: Eine parlamentarische Initiative will die gemeinsame elterliche Sorge ab der Geburt für unverheiratete Eltern.
       facts: [f4]
     summary:
-    - text: Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge ab der Geburt unabhängig vom Familienstand gemeinsam zusteht.
-      facts: [f1, f4]
-    - text: Laut Begründung steht die Sorge bei unverheirateten Eltern aktuell bis zu einer gemeinsamen Erklärung oder einem Entscheid der Kindesschutzbehörde allein der Mutter zu.
-      facts: [f2, f3]
-    - text: Laut Begründung soll die Kindesschutzbehörde weiterhin befugt bleiben, die alleinige Sorge wieder einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
-      facts: [f5]
-    summaryEasy:
-    - text: Eine parlamentarische Initiative will eine Änderung des Gesetzes.
+    - text: Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge dem Vater und der Mutter gemeinsam zusteht, bis eine entsprechende Erklärung vorliegt.
       facts: [f1]
-    - text: Laut Begründung sollen Eltern ab der Geburt gemeinsam sorgen.
+    - text: Laut Begründung soll die gemeinsame elterliche Sorge ab der Geburt unabhängig vom Familienstand der Eltern anerkannt werden.
       facts: [f4]
-    - text: Dies gilt auch für nicht verheiratete Eltern.
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Laut Begründung sollen unverheiratete Eltern ab der Geburt die gemeinsame Sorge haben.
       facts: [f4]
-    - text: Laut Begründung steht die Sorge oft zuerst der Mutter zu.
+    - text: Laut Begründung steht die Sorge aktuell zuerst allein der Mutter zu.
       facts: [f3]
-    - text: Die Behörde darf die alleinige Sorge laut Begründung wieder einführen.
+    - text: Laut Begründung darf die KESB die alleinige Sorge in Ausnahmen einführen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut l'autorité parentale conjointe dès la naissance pour les parents non mariés, selon le développement.
+      facts: [f4]
+    summary:
+    - text: Une Iv.pa. demande une modification du Code civil afin que l'autorité parentale revienne conjointement au père et à la mère jusqu'au dépôt d'une déclaration correspondante.
+      facts: [f1]
+    - text: Selon le développement, l'autorité parentale conjointe devrait être reconnue dès la naissance, indépendamment de l'état civil des parents.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier la loi.
+      facts: [f1]
+    - text: Selon le développement, les parents non mariés doivent avoir la garde conjointe dès la naissance.
+      facts: [f4]
+    - text: Selon le développement, la garde revient actuellement d'abord seule à la mère.
+      facts: [f3]
+    - text: Selon le développement, l'APE peut établir la garde exclusive dans des cas exceptionnels.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole l'autorità parentale congiunta dalla nascita per i genitori non coniugati.
+      facts: [f4]
+    summary:
+    - text: Un'iniziativa parlamentare richiede una modifica del Codice civile affinché l'autorità parentale spetti congiuntamente al padre e alla madre fino a quando non sia stata presentata la relativa dichiarazione.
+      facts: [f1]
+    - text: Secondo la motivazione, l'autorità parentale congiunta dovrebbe essere riconosciuta dalla nascita, indipendentemente dallo stato civile dei genitori.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una modifica della legge.
+      facts: [f1]
+    - text: Secondo la motivazione, i genitori non coniugati dovrebbero avere la sorge congiunta dalla nascita.
+      facts: [f4]
+    - text: Secondo la motivazione, attualmente la sorge spetta prima solo alla madre.
+      facts: [f3]
+    - text: Secondo la motivazione, l'APM può stabilire l'autorità parentale esclusiva in casi eccezionali.
       facts: [f5]
 facts:
 - id: f1
@@ -59,72 +91,78 @@ facts:
 - id: f5
   field: statementOfReasons
   lang: de
-  statement: Die Kindesschutzbehörde soll weiterhin befugt bleiben, die alleinige Sorge wieder einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
+  statement: Die Kindesschutzbehörde soll weiterhin befugt sein, die alleinige Sorge einzuführen, falls ein Elternteil nicht für die Sorge in Frage kommt.
   quote: Die KESB wäre weiterhin befugt, in Fällen, in denen ein Elternteil für die Übernahme der elterlichen Sorge nicht in Frage kommt, wieder die alleinige Sorge einzuführen.
 checks:
   status: fail
   rules:
-  - check: missing_attribution
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 3
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 55.5, Richtwert 60
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summaryEasy
-    detail: Text fehlt
-  - check: ai_check_missing
+    detail: Lesbarkeit 48.3, Richtwert 60
+  - check: readability
     level: warn
-    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
-  ai: null
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-13'
+    promptVersion: '9'
+    textsHash: a8f223863187
+    sentences: 21
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«eine Änderung des Zivilgesetzbuches»: Das Zitat erwähnt keine Änderung des Zivilgesetzbuches, sondern nur, dass die elterliche Sorge gemeinsam zusteht.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«in Ausnahmen»: Das Zitat sagt ''in Fällen, in denen ein Elternteil für die Übernahme der elterlichen Sorge nicht in Frage kommt'', nicht allgemein ''in Ausnahmen''.'
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''APE»: Der deutsche Satz sagt KESB, nicht APE (Autorité parentale conjointe/gemeinsame elterliche Sorge)'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«APM»: Der deutsche Satz sagt KESB, nicht APM. APM steht für ''autorità parentale congiunta'', nicht für die Kindes- und Erwachsenenschutzbehörde.'
+      kind: actor
+    usage:
+      inputTokens: 9476
+      outputTokens: 1679
+      seconds: 13.2
+      calls: 6
+      chf: 0.010723
+      structuredOutput: json_schema
+    rounds: 2
 source:
-  snapshot: parl_ws/sr/session_5216/20261212T060043Z
-  downloadedAt: '2026-12-12T06:01:16+00:00'
+  snapshot: parl_ws/sr/session_5216/20261213T060052Z
+  downloadedAt: '2026-12-13T06:01:20+00:00'
   fields: [title, submittedText, statementOfReasons]
   hash: sha256:2a88543aba66a1e4
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240419
 generated:
-  date: '2026-12-12'
+  date: '2026-12-13'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.11.1
-  promptVersion: '7'
-  promptHash: 5f21ac91b6ac
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -200,21 +238,20 @@ generated:
       name: Dipartimento federale di giustizia e polizia (DFGP)
       abbreviation: DFGP
   usage:
-    inputTokens: 4953
-    outputTokens: 1010
-    seconds: 12.2
-    calls: 3
-    chf: 0.001395
+    inputTokens: 14556
+    outputTokens: 1601
+    seconds: 23.8
+    calls: 8
+    chf: 0.003552
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: missing_attribution
+    - check: sentence_count
       level: fail
       lang: de
       text: summary
-      sentence: 3
-      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      detail: 1 Sätze, erlaubt 2 bis 4
     - check: missing_attribution
       level: fail
       lang: de
@@ -233,14 +270,31 @@ generated:
       text: summaryEasy
       sentence: 4
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    - check: missing_attribution
-      level: fail
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
-    changedSentences: 5
+    changedSentences: 4
   translation:
     from: de
-    languages: []
-    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution'
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Kindesschutzbehörde»: Das Zitat spricht von der KESB, nicht von der Kindesschutzbehörde allgemein. Die KESB ist die Kindes- und Erwachsenenschutzbehörde, nicht nur Kindesschutzbehörde.'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''APE»: Der deutsche Satz sagt ''Kindesschutzbehörde'', nicht ''APE'' (Autorité parentale? APE ist nicht in den amtlichen Angaben).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«APM»: Der deutsche Satz sagt ''Kindesschutzbehörde'', nicht ''Autorità parentale mista'' (APM). Die APM ist ein anderes Gremium (Autorità parentale mista = Gemischte Elternbehörde), nicht die Kindesschutzbehörde (Autorità per la protezione del minore / Kinder- und Erwachsenenschutzbehörde).'
+      kind: actor
+    previous:
+      de.summaryEasy.4: Laut Begründung darf die Kindesschutzbehörde die alleinige Sorge in Ausnahmen einführen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

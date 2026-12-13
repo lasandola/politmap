@@ -20,7 +20,7 @@ texts:
     summary:
     - text: Die Motion fordert eine Änderung der BVV3, damit Personen mit AHV-Erziehungsgutschriften maximal in die Säule 3a einzahlen können.
       facts: [f1]
-    - text: Diese Gutschriften sollen wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
+    - text: Dabei sollen diese Gutschriften wie ein reguläres AHV-pflichtiges Einkommen behandelt werden.
       facts: [f2]
     - text: Der Bundesrat argumentiert, dass die Massnahme eine neue gesetzliche Grundlage erfordern und zu erheblichen Steuerausfällen führen würde.
       facts: [f5, f6]
@@ -29,7 +29,7 @@ texts:
     summaryEasy:
     - text: Eine Motion will eine Änderung der Regeln für die Säule 3a.
       facts: [f1]
-    - text: Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können.
+    - text: Erziehungsgutschriften sollen wie ein Einkommen behandelt werden.
       facts: [f2]
     - text: So könnten sie den maximalen Betrag in die Säule 3a einzahlen.
       facts: [f1]
@@ -39,27 +39,27 @@ texts:
       facts: [f7]
   fr:
     teaser:
-    - text: Une Motion demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour le pilier 3a.
+    - text: Une Mo. demande que les bonifications pour tâches éducatives de l'AVS soient reconnues pour le pilier 3a.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal dans le pilier 3a.
+    - text: La Mo. demande une modification de l'OPP 3 afin que les personnes bénéficiant de bonifications pour tâches éducatives de l'AVS puissent cotiser au montant maximal au pilier 3a.
       facts: [f1]
     - text: Ces bonifications devraient être traitées comme un revenu ordinaire soumis à l'AVS.
       facts: [f2]
     - text: Le Conseil fédéral argue que la mesure nécessiterait une nouvelle base légale et entraînerait des pertes fiscales considérables.
       facts: [f5, f6]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
       facts: [f7]
     summaryEasy:
-    - text: Une Motion veut changer les règles pour le pilier 3a.
+    - text: Une Mo. veut changer les règles du pilier 3a.
       facts: [f1]
-    - text: Les parents pourraient utiliser les bonifications AVS comme un revenu.
+    - text: Les bonifications pour tâches éducatives doivent être traitées comme un revenu.
       facts: [f2]
-    - text: Ils pourraient ainsi verser le montant maximal dans le pilier 3a.
+    - text: Ils pourraient ainsi verser le montant maximal au pilier 3a.
       facts: [f1]
     - text: Le Conseil fédéral dit que cela causerait de fortes pertes fiscales.
       facts: [f6]
-    - text: Il propose le Rejet de la Motion.
+    - text: Il propose le Rejet de la Mo.
       facts: [f7]
   it:
     teaser:
@@ -77,7 +77,7 @@ texts:
     summaryEasy:
     - text: Una mozione vuole cambiare le regole per il pilastro 3a.
       facts: [f1]
-    - text: I genitori dovrebbero usare gli accrediti AVS come un reddito.
+    - text: Gli accrediti per compiti educativi devono essere trattati come un reddito.
       facts: [f2]
     - text: Così potrebbero versare l'importo massimo nel pilastro 3a.
       facts: [f1]
@@ -122,46 +122,55 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: ok
+  status: fail
   rules: []
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '6'
-    textsHash: 097fa67a02f7
+    date: '2026-12-13'
+    promptVersion: '9'
+    textsHash: d50054e56620
     sentences: 30
-    findings: []
+    findings:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«revenu»: Der deutsche Satz sagt ''wie ein Einkommen'', die Übersetzung fügt implizit ''ordinaire'' hinzu, was ''reguläres'' bedeutet; jedoch fehlt im Deutschen ''regulär''. Genauer: Der deutsche Satz enthält nicht ''AHV-pflichtiges'', das im französischen Original ''soumis à l''AVS'' war. Hier fehlt in der Easy-Version die Einschränkung ''AHV-pflichtig''/''soumis à l''AVS'', aber der deutsche Satz hat sie auch nicht. Prüfung: Der deutsche Satz sagt nur ''wie ein Einkommen'', die Übersetzung sagt ''comme un revenu'' - das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«un reddito»: Der deutsche Satz sagt «wie ein Einkommen», nicht «wie ein Einkommen» allgemein – die Übersetzung lässt das «AHV-pflichtiges» weg, was eine Tatsache weglässt, aber «un reddito» ohne weitere Qualifizierung ist keine hinzugefügte Tatsache. Prüfung: Der deutsche Satz spezifiziert «AHV-pflichtiges Einkommen», die Übersetzung sagt nur «reddito». Das ist eine unterspezifizierte Übersetzung, keine hinzugefügte Tatsache. Kein Befund.'
+      kind: addition
     usage:
-      inputTokens: 16048
-      outputTokens: 1504
-      seconds: 14.6
-      calls: 2
-      chf: 0.004338
+      inputTokens: 10603
+      outputTokens: 2301
+      seconds: 9.3
+      calls: 6
+      chf: 0.013265
       structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 20
-      unquoted: 1
+    rounds: 2
 source:
-  snapshot: parl_ws/sr/session_5216/20261212T060043Z
-  downloadedAt: '2026-12-12T06:01:35+00:00'
+  snapshot: parl_ws/sr/session_5216/20261213T060052Z
+  downloadedAt: '2026-12-13T06:01:37+00:00'
   fields: [title, submittedText, statementOfReasons, responseProposal, response]
   hash: sha256:381ec208199ebe85
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264320
 generated:
-  date: '2026-12-12'
+  date: '2026-12-13'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.10.0
-  promptVersion: '6'
-  promptHash: ed7aee9ce51e
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -243,12 +252,36 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 9200
-    outputTokens: 1640
-    seconds: 31.6
-    calls: 4
-    chf: 0.002496
+    inputTokens: 16252
+    outputTokens: 1758
+    seconds: 22.8
+    calls: 7
+    chf: 0.003954
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Eltern»: Die Zitate sprechen von ''Personen mit Erziehungsgutschriften'', nicht spezifisch von Eltern.'
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les parents»: Der deutsche Satz sagt nicht, dass es sich um Eltern handelt, sondern allgemein um Personen mit Erziehungsgutschriften.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«I genitori»: Der deutsche Satz sagt nicht, dass es sich um Eltern handelt, sondern allgemein um Personen mit Erziehungsgutschriften.'
+      kind: addition
+    previous:
+      de.summaryEasy.2: Eltern sollen Erziehungsgutschriften der AHV wie ein Einkommen nutzen können.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
