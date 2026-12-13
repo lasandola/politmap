@@ -18,11 +18,16 @@ from pipeline.texts.generate import (
     verify_facts,
 )
 from pipeline.texts.llm import ChatClient, parse_json
-from pipeline.texts.settings import load_text_settings
+from pipeline.texts.settings import TextSettings, load_text_settings
 from pipeline.texts.source import load_sources, member_names
 from tests.texts_fixtures import write_snapshot
 
 SETTINGS = load_text_settings()
+# fr und it sperren wie vor 0.14.0 (ai_check.blocking_languages), für die Regeln dahinter
+ALL_LANGS = TextSettings(
+    raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "blocking_languages": None}},
+    prompts=SETTINGS.prompts,
+)
 
 FACTS = [
     {
@@ -342,7 +347,7 @@ def test_ai_check_needs_other_family_and_records_findings(source):
         "explanation": "fr sagt «recevraient», de «sollen erhalten».",
     }
     client = ChatClient(checker.endpoint, transport=fake_server([], findings=[finding]))
-    record = ai_check(src, record, SETTINGS, checker, client)
+    record = ai_check(src, record, ALL_LANGS, checker, client)
     ai = record["checks"]["ai"]
     assert ai["model"]["key"] == "qwen-27b"
     assert ai["findings"][0]["check"] == "ai_contradiction"
@@ -351,7 +356,7 @@ def test_ai_check_needs_other_family_and_records_findings(source):
     assert not any(x["check"] == "ai_check_missing" for x in record["checks"]["rules"])
 
     clean = ChatClient(checker.endpoint, transport=fake_server([], findings=[]))
-    record = ai_check(src, record, SETTINGS, checker, clean)
+    record = ai_check(src, record, ALL_LANGS, checker, clean)
     assert record["checks"]["status"] == "ok", record["checks"]["rules"]
 
 
@@ -405,7 +410,7 @@ def test_translation_findings_block_only_factual_kinds(source):
         "explanation": "Konditional statt «sollen».",
     }
     client = ChatClient(checker.endpoint, transport=fake_server([], findings=[wording]))
-    record = ai_check(src, record, SETTINGS, checker, client)
+    record = ai_check(src, record, ALL_LANGS, checker, client)
     ai = record["checks"]["ai"]
     assert ai["findings"] == []
     assert [(x["check"], x["kind"]) for x in ai["notes"]] == [("ai_contradiction", "wording")]
@@ -418,16 +423,55 @@ def test_translation_findings_block_only_factual_kinds(source):
         wording | {"lang": "de", "words": "sollen"},
     ):
         client = ChatClient(checker.endpoint, transport=fake_server([], findings=[blocked]))
-        record = ai_check(src, record, SETTINGS, checker, client)
+        record = ai_check(src, record, ALL_LANGS, checker, client)
         assert len(record["checks"]["ai"]["findings"]) == 1, blocked
         assert "notes" not in record["checks"]["ai"]
 
     actor = wording | {"kind": "actor", "explanation": "Ständerat statt Bundesrat."}
     client = ChatClient(checker.endpoint, transport=fake_server([], findings=[actor]))
-    record = ai_check(src, record, SETTINGS, checker, client)
+    record = ai_check(src, record, ALL_LANGS, checker, client)
     ai = record["checks"]["ai"]
     assert [x["kind"] for x in ai["findings"]] == ["actor"]
     assert "notes" not in ai
+    assert record["checks"]["status"] == "fail"
+
+
+def test_translation_findings_are_only_notes_since_0_14(source):
+    """Seit 0.14.0 sperrt in fr und it kein Befund der KI-Prüfung, auch kein Sachfehler,
+    keine neue Tatsache und kein falsches Zitat; in de sperrt jeder Befund."""
+    assert SETTINGS.check_blocking_languages == {"de"}
+    _, src = source
+    writer = SETTINGS.model("apertus-8b")
+    record = generate_record(
+        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([]))
+    )
+    checker = SETTINGS.model("qwen-27b")
+    actor = {
+        "lang": "fr",
+        "text": "summary",
+        "sentence": 2,
+        "issue": "translation",
+        "kind": "actor",
+        "words": "recevraient",
+        "explanation": "Ständerat statt Bundesrat.",
+    }
+    for finding in (
+        actor,
+        actor | {"issue": "new_fact", "kind": "addition"},
+        actor | {"words": "steht nicht im Satz"},
+        actor | {"lang": "it", "words": "riceverebbero"},
+    ):
+        client = ChatClient(checker.endpoint, transport=fake_server([], findings=[finding]))
+        record = ai_check(src, record, SETTINGS, checker, client)
+        ai = record["checks"]["ai"]
+        assert ai["findings"] == [], finding
+        assert len(ai["notes"]) == 1
+        assert record["checks"]["status"] == "warn"
+
+    german = actor | {"lang": "de", "words": "sollen"}
+    client = ChatClient(checker.endpoint, transport=fake_server([], findings=[german]))
+    record = ai_check(src, record, SETTINGS, checker, client)
+    assert len(record["checks"]["ai"]["findings"]) == 1
     assert record["checks"]["status"] == "fail"
 
 

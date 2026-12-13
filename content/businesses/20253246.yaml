@@ -107,7 +107,23 @@ facts:
   quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
 checks:
   status: fail
-  rules: []
+  rules:
+  - check: person_name
+    level: fail
+    lang: de
+    detail: Fakt f1 nennt ein Ratsmitglied
+  - check: german_word
+    level: fail
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Deutsches Wort in der Übersetzung: Bund'
+  - check: german_word
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Deutsches Wort in der Übersetzung: Bund'
   ai:
     model:
       key: mistral-small-4

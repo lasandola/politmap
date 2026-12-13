@@ -309,7 +309,14 @@ def test_production_check_counts_raw_and_kept_findings(record):
     }
     # Mit zweiter Meinung (seit 0.12.0 im Lauf aus): verworfene Befunde zählen nur roh
     confirm_on = TextSettings(
-        raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "confirm": True}},
+        raw={
+            **SETTINGS.raw,
+            "ai_check": {
+                **SETTINGS.raw["ai_check"],
+                "confirm": True,
+                "blocking_languages": ["de", "fr", "it"],
+            },
+        },
         prompts=SETTINGS.prompts,
     )
     for confirm, kept_expected in ((True, 1), (False, 0)):

@@ -45,7 +45,10 @@ def settings_with(change) -> TextSettings:
 
 
 # Zweite Meinung: seit texts.yaml 0.12.0 aus, der Code bleibt (ai_check.confirm)
-CONFIRM = settings_with(lambda r: r["ai_check"].update(confirm=True))
+# und nur erreichbar, wenn auch fr und it sperren (ai_check.blocking_languages, seit 0.14.0 nur de)
+CONFIRM = settings_with(
+    lambda r: r["ai_check"].update(confirm=True, blocking_languages=["de", "fr", "it"])
+)
 
 
 @pytest.fixture

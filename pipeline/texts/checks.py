@@ -83,6 +83,20 @@ def number_set(text: str) -> set[str]:
     return out
 
 
+_YEAR_RANGE = re.compile(r"(?<!\d)((?:19|20)\d\d)\s?[-\u2013]\s?((?:19|20)\d\d)(?!\d)")
+
+
+def year_range_parts(text: str) -> set[str]:
+    """Jahre innerhalb einer Spanne wie 2029-2031 oder 2028–2031, damit «2028 sowie 2029–2031»
+    und «2028–2031» beim Vergleich der Sprachen dieselben Zahlen haben."""
+    out = set()
+    for a, b in _YEAR_RANGE.findall(text):
+        first, last = int(a), int(b)
+        if 0 < last - first <= 30:
+            out |= {str(y) for y in range(first, last + 1)}
+    return out
+
+
 def _number_parts(text: str) -> set[str]:
     """Zahlen und ihre Teile (Daten wie 05.06.2026 auch als 5, 6, 2026)."""
     out = set()
@@ -255,7 +269,11 @@ def rule_findings(
                     )
                 )
             plain_joined = unmarked(joined)
-            numbers_by_kind[kind][lang] = number_set(plain_joined) | unit_pairs(plain_joined, units)
+            numbers_by_kind[kind][lang] = (
+                number_set(plain_joined)
+                | unit_pairs(plain_joined, units)
+                | year_range_parts(plain_joined)
+            )
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
             limit_chars = settings.limit(kind, "limit_chars", max_chars)
@@ -421,7 +439,7 @@ def rule_findings(
                     _finding(
                         settings,
                         "numbers_differ_between_languages",
-                        f"{base}: {sorted(a)}, {lang}: {sorted(b)}",
+                        f"nur {base}: {sorted(a - b)}, nur {lang}: {sorted(b - a)}",
                         lang=lang,
                         text=kind,
                     )
@@ -586,8 +604,9 @@ def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
 
 
 def ai_findings_as_rules(record: dict, settings: TextSettings) -> list[dict]:
-    """Befunde der KI-Prüfung (ai_finding) und Hinweise (ai_note: fr und it, Art der
-    Abweichung sperrt nicht, ai_check.blocking_kinds) mit ihrer Stufe."""
+    """Befunde der KI-Prüfung (ai_finding) und Hinweise (ai_note: Sprache ohne Sperre,
+    ai_check.blocking_languages, oder Art ohne Sperre, ai_check.blocking_kinds) mit ihrer
+    Stufe."""
     ai = (record.get("checks") or {}).get("ai") or {}
     out = [{**x, "level": settings.level("ai_finding")} for x in ai.get("findings") or []]
     return out + [{**x, "level": settings.level("ai_note")} for x in ai.get("notes") or []]
@@ -620,5 +639,19 @@ def apply_rule_checks(
         kept += [x for x in previous if x["check"] == "person_name"]
     checks["rules"] = kept + found
     checks.setdefault("ai", None)
+    # Befunde früherer Läufe in Sprachen ohne Sperre (ai_check.blocking_languages, seit 0.14.0
+    # fr und it) werden Hinweise, wie im Lauf (generate.ai_check). Nur, wenn das heutige
+    # Prüfmodell (defaults.checker) geprüft hat: Die deutsche Prüfung eines früheren Modells
+    # war schwächer (Messung vom 12.12.2026), solche Texte bleiben gesperrt bis zur neuen
+    # Prüfung (P8).
+    ai = checks.get("ai") or {}
+    langs = settings.check_blocking_languages
+    current = (ai.get("model") or {}).get("key") == settings.default("checker")
+    moved = [
+        x for x in ai.get("findings") or [] if current and x.get("lang") and x["lang"] not in langs
+    ]
+    if moved:
+        ai["findings"] = [x for x in ai["findings"] if x not in moved]
+        ai["notes"] = (ai.get("notes") or []) + moved
     checks["status"] = status(record, settings)
     return record

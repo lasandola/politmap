@@ -132,25 +132,20 @@ checks:
     text: teaser
     detail: 125 Zeichen, Ziel 120
   - check: numbers_differ_between_languages
-    level: warn
+    level: fail
     lang: fr
     text: teaser
-    detail: 'de: [''2028'', ''2031''], fr: [''2031'']'
-  - check: numbers_differ_between_languages
-    level: warn
-    lang: it
-    text: summary
-    detail: 'de: [''2028'', ''2029'', ''2031''], it: [''2028'', ''2031'']'
+    detail: 'nur de: [''2028''], nur fr: []'
   - check: facts_differ_between_languages
     level: warn
     lang: it
     text: summary
     detail: 'de: [''f1'', ''f2'', ''f3'', ''f4'', ''f7''], it: [''f1'', ''f2'', ''f3'', ''f4'', ''f5'', ''f7'']'
   - check: numbers_differ_between_languages
-    level: warn
+    level: fail
     lang: fr
     text: summaryEasy
-    detail: 'de: [''2028'', ''2031''], fr: [''2031'']'
+    detail: 'nur de: [''2028''], nur fr: []'
   - check: facts_differ_between_languages
     level: warn
     lang: it

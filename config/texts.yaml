@@ -41,7 +41,10 @@
 # 0.13.0 fr und it: Befund mit Art der Abweichung (kind), nur Sachfehler sperren
 #        (ai_check.blocking_kinds), Wortwahl und Auslassungen als Hinweis ai_note (Messlauf 3
 #        vom 12.12.2026). Neue Regel german_word. Prompts 9.
-version: "0.13.0"
+# 0.14.0 fr und it: Befunde der KI-Prüfung nur noch als Hinweis (ai_check.blocking_languages,
+#        Messlauf 4 vom 12.12.2026: von 70 Befunden 4 berechtigt). In fr und it sperren nur
+#        Regeln; numbers_differ_between_languages neu fail, Jahresspannen zählen als Jahre.
+version: "0.14.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -146,14 +149,16 @@ checks:
     loaded_term: fail             # Kampfbegriff
     person_name: fail             # Nachname eines Ratsmitglieds aus den Rohdaten
     ai_finding: fail              # Befund der KI-Prüfung
-    ai_note: warn                 # Hinweis der KI-Prüfung (fr, it: Art sperrt nicht, 0.13.0)
+    ai_note: warn                 # Hinweis der KI-Prüfung (fr, it: seit 0.14.0 jeder Befund)
     german_word: fail             # fr, it: unübersetztes deutsches Wort (0.13.0)
     # MVP: ohne KI-Prüfung durch eine zweite Modellfamilie (6.12.2026, Karte).
     # Regelprüfungen und menschliches Review bleiben. Wechselt auf fail, sobald der Bestand
     # (26 Texte aus dem Chat) über Infomaniak neu geschrieben ist (eigener Schritt).
     ai_check_missing: warn        # KI-Prüfung noch nicht gelaufen
     ai_check_outdated: fail       # Texte nach der KI-Prüfung geändert
-    numbers_differ_between_languages: warn
+    # fail seit 0.14.0: In fr und it sperrt keine KI-Prüfung mehr, eine andere Zahl als im
+    # deutschen Text wäre eine Falschangabe (P8). Spannen wie 2028–2031 zählen jedes Jahr.
+    numbers_differ_between_languages: fail
     facts_differ_between_languages: warn
     readability: warn
     caution_term: warn
@@ -211,6 +216,12 @@ ai_check:
   # (omission) und Wortwahl (wording) sind Hinweise für das Review (checks.ai.notes, warn).
   # Messlauf 3 vom 12.12.2026: 18 von 28 Befunden in fr und it waren Wortwahl.
   blocking_kinds: [number, date, actor, proposal, negation, direction, addition, subject]
+  # Sprachen, in denen ein Befund der KI-Prüfung sperrt (0.14.0). In den übrigen ist jeder
+  # Befund ein Hinweis (checks.ai.notes, ai_note, warn), geht nicht an die Korrektur und
+  # bleibt für das Review sichtbar; blocking_kinds gilt dann nicht. Messlauf 4 vom
+  # 12.12.2026: in fr und it 70 Befunde, 4 berechtigt (klein oder schon von Regeln erfasst),
+  # 6 Grenzfälle, 60 falsch. Ohne diese Sperre wären 15 statt 5 von 30 Geschäften frei.
+  blocking_languages: [de]
   confirm: false
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)

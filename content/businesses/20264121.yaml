@@ -110,7 +110,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: warn
+  status: fail
   rules:
   - check: over_target
     level: warn
@@ -122,6 +122,12 @@ checks:
     lang: it
     text: teaser
     detail: 126 Zeichen, Ziel 120
+  - check: german_word
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Deutsches Wort in der Übersetzung: Bund, prüfen'
   ai:
     model:
       key: mistral-small-4

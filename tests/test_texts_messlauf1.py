@@ -67,8 +67,16 @@ def test_corpus_holds_quotes_source_glossary_and_german_sentence(tmp_path):
 
 
 # Zweite Meinung: seit texts.yaml 0.12.0 aus, der Code bleibt (ai_check.confirm)
+# und nur erreichbar, wenn auch fr und it sperren (ai_check.blocking_languages, seit 0.14.0 nur de)
 CONFIRM = TextSettings(
-    raw={**SETTINGS.raw, "ai_check": {**SETTINGS.raw["ai_check"], "confirm": True}},
+    raw={
+        **SETTINGS.raw,
+        "ai_check": {
+            **SETTINGS.raw["ai_check"],
+            "confirm": True,
+            "blocking_languages": ["de", "fr", "it"],
+        },
+    },
     prompts=SETTINGS.prompts,
 )
 
