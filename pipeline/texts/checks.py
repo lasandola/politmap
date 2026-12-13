@@ -195,7 +195,9 @@ def name_pattern(names: set[str], ignore: list[str] | None = None) -> re.Pattern
     if not names:
         return None
     alternation = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
-    return re.compile(rf"(?<![\w])(?:{alternation})(?![\w])")
+    # Auch mit Genitiv-s («des …s»); checks/ sucht Vor- und Nachname als Teilstring und kennt
+    # person_name_ignore nicht
+    return re.compile(rf"(?<![\w])(?:{alternation})s?(?![\w])")
 
 
 def rule_findings(
@@ -379,8 +381,11 @@ def rule_findings(
                     f.append(_finding(settings, "loaded_term", ", ".join(hits), **where))
                 if hits := _term_hits(settings.caution_terms(lang), plain, plain_title):
                     f.append(_finding(settings, "caution_term", ", ".join(hits), **where))
-                if names is not None and (m := names.search(text)):
-                    f.append(_finding(settings, "person_name", m.group(0), **where))
+                if names is not None and names.search(text):
+                    # Ohne den Namen im Detail: Die Datei ist öffentlich
+                    f.append(
+                        _finding(settings, "person_name", "Satz nennt ein Ratsmitglied", **where)
+                    )
             if kind == "summary" and needs_position:
                 cited = {i for s in sentences for i in s.get("facts") or []}
                 if not cited & position_facts:
@@ -434,6 +439,21 @@ def rule_findings(
                 )
 
     f += glossary_findings(record, settings)
+
+    if names is not None:
+        # Auch in Zitat und Aussage eines Fakts (die Website zeigt das Zitat beim Satz) und
+        # eines verworfenen Fakts (rejectedFacts, in der öffentlichen Datei)
+        for x in [*facts.values(), *(record.get("rejectedFacts") or [])]:
+            m = names.search(x.get("quote", "")) or names.search(x.get("statement", ""))
+            if m:
+                f.append(
+                    _finding(
+                        settings,
+                        "person_name",
+                        f"Fakt {x['id']} nennt ein Ratsmitglied",
+                        lang=x.get("lang"),
+                    )
+                )
 
     if source is not None:
         for x in facts.values():

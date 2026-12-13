@@ -254,10 +254,15 @@ def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, st
     return system, user
 
 
+NAME_IN_FACT = "Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen"
+
+
 def verify_facts(
-    facts: list[dict], src: BusinessSource, settings: TextSettings
+    facts: list[dict], src: BusinessSource, settings: TextSettings, names=None
 ) -> tuple[list[dict], list[dict]]:
-    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld."""
+    """Teilt die Fakten in geprüfte und verworfene. Geprüft = Zitat steht wörtlich im Feld
+    und nennt (mit names) kein Ratsmitglied: Die Website zeigt das Zitat beim Satz, und Namen
+    einzelner Ratsmitglieder erscheinen nicht im Export (12.12.2026, 25.3246)."""
     cfg = settings.raw["facts"]
     ok, rejected = [], []
     seen: set[str] = set()
@@ -277,6 +282,9 @@ def verify_facts(
             reason = f"Zitat hat {len(quote)} Zeichen"
         elif x["id"] in seen:
             reason = "ID doppelt"
+        named = names is not None and bool(names.search(quote) or names.search(x["statement"]))
+        if named and not reason:
+            reason = NAME_IN_FACT
         item = {
             "id": x["id"],
             "field": x["field"],
@@ -284,7 +292,11 @@ def verify_facts(
             "statement": x["statement"].strip(),
             "quote": quote,
         }
-        if reason:
+        if named:
+            # Ohne Zitat und Aussage gespeichert, was auch immer der Grund ist: Die Datei ist
+            # öffentlich
+            rejected.append({**item, "statement": "", "quote": "", "reason": reason})
+        elif reason:
             rejected.append({**item, "reason": reason})
         else:
             seen.add(x["id"])
@@ -312,7 +324,12 @@ def _facts_problems(
     lines = []
     if len(facts) < settings.raw["facts"]["min"] and rejected:
         lines.append("Diese Zitate wurden verworfen:")
-        lines += [f"- {x['id']}: {x['reason']}: «{x['quote']}»" for x in rejected]
+        lines += [
+            f"- {x['id']} (Feld {x['field']}): {x['reason']}"
+            if x["reason"] == NAME_IN_FACT or not x["quote"]
+            else f"- {x['id']}: {x['reason']}: «{x['quote']}»"
+            for x in rejected
+        ]
         lines.append("Zitiere Zeichen für Zeichen aus dem genannten Feld.")
     if needs_position(src) and not any(x["field"] in POSITION_FIELDS for x in facts):
         lines.append(
@@ -411,7 +428,7 @@ def generate_record(
         system, user = facts_messages(src, settings)
         data, u = client.complete_json(writer, system, user, FACTS_SCHEMA, "facts", _validate_facts)
         usage.add(u)
-        facts, rejected = verify_facts(data["facts"], src, settings)
+        facts, rejected = verify_facts(data["facts"], src, settings, names)
         problems = _facts_problems(facts, rejected, src, settings)
         if problems:
             data, u = client.complete_json(
@@ -423,7 +440,7 @@ def generate_record(
                 _validate_facts,
             )
             usage.add(u)
-            facts, rejected = verify_facts(data["facts"], src, settings)
+            facts, rejected = verify_facts(data["facts"], src, settings, names)
         record["facts"] = facts
         if rejected:
             record["rejectedFacts"] = rejected
