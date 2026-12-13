@@ -200,3 +200,61 @@ def check_release(tag: str, folder: Path) -> list[str]:
     if not any(p.name.startswith(f"{council}-") for p in files):
         errors.append(f"{tag}: keine Berichte für {council.upper()}")
     return errors
+
+
+# Alte Dateien in assets/ bleiben so viele Tage nach dem letzten Upload, zu dem sie gehörten.
+# Offene Tabs laden Teile des Programms erst beim Seitenwechsel nach (Lazy Chunks); wären die
+# alten Dateien sofort weg, bliebe die Seite leer (12.12.2026). Betrieb, keine Rechenregel.
+ASSET_KEEP_DAYS = 7
+# Nur solche Namen werden geführt oder gelöscht; alles andere bleibt unberührt.
+ASSET_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._-]*$")
+
+
+def prune_assets(
+    listing: list[str],
+    index: str,
+    local: list[str],
+    now: int,
+    keep_days: int = ASSET_KEEP_DAYS,
+) -> tuple[str, list[str], list[str]]:
+    """Welche alten Dateien in assets/ auf dem Server weg dürfen (deploy/upload.sh).
+
+    listing: Ausgabe von `cls -1` in assets/ auf dem Server. index: bisheriges Verzeichnis
+    .politmap-assets mit Zeilen «<Unix-Zeit> <Name>», wann eine Datei zuletzt zu einem
+    hochgeladenen Stand gehörte. local: Namen in assets/ des aktuellen Stands.
+
+    Namen des aktuellen Stands bekommen `now`, ebenso Namen auf dem Server ohne Eintrag (sie
+    zählen erst ab heute). Gelöscht wird, was älter als keep_days ist und nicht zum aktuellen
+    Stand gehört. Ordner («name/»), Punktdateien und andere Namen bleiben immer und kommen nicht
+    ins Verzeichnis. Unlesbare Zeilen im Verzeichnis werden übergangen: Die Datei bekommt dann
+    `now` und bleibt länger, nie kürzer. Ohne lokale Namen (falscher Ordner) bricht es ab.
+
+    Gibt das neue Verzeichnis, die zu löschenden Namen und die übergangenen Zeilen zurück.
+    """
+    current = {name for name in local if ASSET_NAME.match(name)}
+    if not current:
+        raise ValueError("assets/ des aktuellen Stands ist leer")
+    on_server = {line.strip() for line in listing}
+    on_server = {name for name in on_server if ASSET_NAME.match(name)}
+    seen: dict[str, int] = {}
+    skipped = []
+    for line in index.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split(" ")
+        if len(parts) != 2 or not parts[0].isdigit() or not ASSET_NAME.match(parts[1]):
+            skipped.append(line)
+            continue
+        seen[parts[1]] = max(int(parts[0]), seen.get(parts[1], 0))
+    cutoff = now - keep_days * 86400
+    stamps = {name: now for name in current}
+    delete = []
+    for name in sorted(on_server - current):
+        # Eintrag aus der Zukunft (Uhr falsch gestellt) zählt als jetzt.
+        stamp = min(seen.get(name, now), now)
+        if stamp < cutoff:
+            delete.append(name)
+        else:
+            stamps[name] = stamp
+    text = "".join(f"{stamps[name]} {name}\n" for name in sorted(stamps))
+    return text, delete, skipped

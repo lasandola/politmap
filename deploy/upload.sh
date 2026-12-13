@@ -2,7 +2,8 @@
 # Lädt die gebaute Website auf das Hosting (Workflow «Website», docs/betrieb.md).
 #
 #   deploy/upload.sh <Ordner> full     ganze Website: zuerst assets/, dann der Rest, zuletzt
-#                                      löschen, was nicht mehr dazugehört
+#                                      löschen, was nicht mehr dazugehört; alte Dateien in
+#                                      assets/ erst nach ASSET_KEEP_DAYS (deploy/site.py)
 #   deploy/upload.sh <Ordner> status   nur data/status.json (Lauf ohne neue Daten)
 #
 # Umgebung: METANET_HOST, METANET_USER, METANET_PATH (Web-Ordner auf dem Server),
@@ -20,11 +21,19 @@
 #       METANET_TLS_FINGERPRINT (optional) lässt genau dieses eine Zertifikat zu, wenn sein
 #       Name nicht zum Server passt. METANET_PATH «/» ist erlaubt, wenn das Konto nur die
 #       Website sieht.
+# Alte Dateien in assets/ (leere Seite in offenen Tabs, 12.12.2026): Offene Tabs
+# laden Teile des Programms erst beim Seitenwechsel nach. Darum löscht mirror in assets/ nie.
+# Das Verzeichnis .politmap-assets im Ziel hält fest, wann eine Datei zuletzt zu einem
+# hochgeladenen Stand gehörte; `python3 -m deploy assets` bestimmt daraus, was älter als
+# ASSET_KEEP_DAYS ist, und nur das wird gelöscht. Scheitert dabei etwas, bleibt alles liegen
+# (Warnung im Lauf), der Upload gilt trotzdem als gelungen.
+#
 # sftp: Schlüssel in ~/.ssh/deploy, bekannter Host-Key in ~/.ssh/known_hosts; ein fremder
 #       Host-Key bricht den Upload ab.
 set -euo pipefail
 
 src=${1:?Ordner fehlt}
+repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 mode=${2:-full}
 : "${METANET_HOST:?METANET_HOST fehlt}" "${METANET_USER:?METANET_USER fehlt}"
 remote=${METANET_PATH:?METANET_PATH fehlt}
@@ -90,8 +99,12 @@ lftp_run() {
 }
 
 marker=.politmap-deploy
+assets_index=.politmap-assets
 # Nie löschen: Zertifikats-Prüfung von Let's Encrypt, Dateien des Hosters, die Marke.
 keep="--exclude ^\.well-known/ --exclude ^cgi-bin/ --exclude ^\.politmap-deploy\$"
+# Beim Upload zusätzlich nie: assets/ (räumt prune_assets auf) und dessen Verzeichnis.
+# guard_target vergleicht ohne diese Ausnahmen, damit der erste Upload alles Fremde zeigt.
+keep_upload="$keep --exclude ^assets/ --exclude ^\.politmap-assets\$"
 
 guard_target() {
   local listing dry deletions
@@ -125,18 +138,63 @@ guard_target() {
   exit 1
 }
 
+# Alte Dateien in assets/ löschen, die seit ASSET_KEEP_DAYS zu keinem Stand mehr gehören.
+# Nie fatal: Jeder Fehler ergibt eine Warnung, und nichts wird gelöscht.
+prune_assets() {
+  local work listing top old new names quoted n cmd
+  work=$(mktemp -d)
+  listing="$work/listing" old="$work/old" new="$work/new"
+  warn() { echo "::warning::Alte Dateien in assets/ nicht aufgeräumt: $1. Nichts gelöscht."; }
+  if ! lftp_run "cd '$remote/assets'; cls -1" > "$listing"; then
+    warn "Liste von assets/ nicht lesbar"; rm -rf "$work"; return 0
+  fi
+  if ! top=$(lftp_run "cd '${remote:-/}'; cls -1"); then
+    warn "Zielordner nicht lesbar"; rm -rf "$work"; return 0
+  fi
+  if grep -qx "$assets_index" <<<"$top"; then
+    if ! lftp_run "get '$remote/$assets_index' -o '$old'" || [ ! -f "$old" ]; then
+      warn "$assets_index nicht lesbar"; rm -rf "$work"; return 0
+    fi
+  else
+    : > "$old"
+  fi
+  # Nur deploy/ und python3 ohne uv im Job «upload»: deploy/ braucht nur die Standardbibliothek.
+  if ! names=$(PYTHONPATH="$repo" python3 -m deploy assets "$listing" "$old" "$src/assets" --out "$new"); then
+    warn "Auswertung gescheitert"; rm -rf "$work"; return 0
+  fi
+  # Namen sind geprüft (nur Buchstaben, Ziffern, . _ -, kein Punkt oder Strich am Anfang); trotzdem quoten.
+  quoted="" n=0
+  while read -r name; do
+    [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9._-]*$ ]] || { warn "unerwarteter Name"; rm -rf "$work"; return 0; }
+    quoted="$quoted '$name'" n=$((n + 1))
+  done < <(grep -v '^$' <<<"$names" || true)
+  # Zuerst das Verzeichnis, dann löschen: Scheitert das Löschen, bekommen die Dateien beim
+  # nächsten Upload einen neuen Eintrag und bleiben länger, nie kürzer.
+  cmd="put '$new' -o '$remote/$assets_index'"
+  [ "$n" -eq 0 ] || cmd="$cmd; cd '$remote/assets'; rm$quoted"
+  if ! lftp_run "$cmd"; then
+    warn "Verzeichnis schreiben oder Löschen gescheitert"; rm -rf "$work"; return 0
+  fi
+  echo "assets/: $n alte Datei(en) gelöscht (älter als die Frist in deploy/site.py)"
+  rm -rf "$work"
+}
+
 case "$mode" in
   full)
     guard_target
     # 1. Neue Dateien mit Hash im Namen. Die alten bleiben, bis die Seiten umgestellt sind.
     lftp_run "mirror -R --no-perms --parallel=4 '$src/assets' '$remote/assets'"
-    # 2. Seiten, Daten und Server-Regeln; danach löschen, was nicht mehr zum Stand gehört.
-    lftp_run "mirror -R --no-perms --parallel=4 --delete $keep '$src' '${remote:-/}'"
+    # 2. Seiten, Daten und Server-Regeln; danach löschen, was nicht mehr zum Stand gehört,
+    #    ausser in assets/ (Schritt 4).
+    lftp_run "mirror -R --no-perms --parallel=4 --delete $keep_upload '$src' '${remote:-/}'"
     # 3. Marke: dieser Ordner gehört der Website, künftige Uploads dürfen hier löschen.
     stamp=$(mktemp)
     date -u +%Y-%m-%dT%H:%M:%SZ > "$stamp"
     lftp_run "put '$stamp' -o '$remote/$marker'"
     rm -f "$stamp"
+    # 4. Alte Dateien in assets/. Nach der Marke: Der Stand ist vollständig online und markiert,
+    #    das Aufräumen ist Zusatz und darf scheitern, ohne den Upload rot zu machen.
+    prune_assets
     ;;
   status)
     lftp_run "mkdir -p -f '$remote/data'; put -O '$remote/data' '$src/data/status.json'"

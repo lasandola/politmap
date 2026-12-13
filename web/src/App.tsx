@@ -7,6 +7,7 @@ import { Header } from './layout/Header'
 import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
+import { orReload } from './lib/reload'
 import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
@@ -25,14 +26,14 @@ import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
 
 // Begleitseiten mit Texten in drei Sprachen erst bei Bedarf laden
-const MethodPage = lazy(() => import('./pages/MethodPage').then((x) => ({ default: x.MethodPage })))
-const DataPage = lazy(() => import('./pages/DataPage').then((x) => ({ default: x.DataPage })))
-const AboutPage = lazy(() => import('./pages/AboutPage').then((x) => ({ default: x.AboutPage })))
-const StrategyPage = lazy(() => import('./pages/StrategyPage').then((x) => ({ default: x.StrategyPage })))
-const LegislaturePage = lazy(() => import('./pages/LegislaturePage').then((x) => ({ default: x.LegislaturePage })))
-const GroupPage = lazy(() => import('./pages/GroupPage').then((x) => ({ default: x.GroupPage })))
-const VotesLegPage = lazy(() => import('./pages/VotesLegPage').then((x) => ({ default: x.VotesLegPage })))
-const WorkshopPage = lazy(() => import('./pages/WorkshopPage').then((x) => ({ default: x.WorkshopPage })))
+const MethodPage = lazy(() => orReload(import('./pages/MethodPage')).then((x) => ({ default: x.MethodPage })))
+const DataPage = lazy(() => orReload(import('./pages/DataPage')).then((x) => ({ default: x.DataPage })))
+const AboutPage = lazy(() => orReload(import('./pages/AboutPage')).then((x) => ({ default: x.AboutPage })))
+const StrategyPage = lazy(() => orReload(import('./pages/StrategyPage')).then((x) => ({ default: x.StrategyPage })))
+const LegislaturePage = lazy(() => orReload(import('./pages/LegislaturePage')).then((x) => ({ default: x.LegislaturePage })))
+const GroupPage = lazy(() => orReload(import('./pages/GroupPage')).then((x) => ({ default: x.GroupPage })))
+const VotesLegPage = lazy(() => orReload(import('./pages/VotesLegPage')).then((x) => ({ default: x.VotesLegPage })))
+const WorkshopPage = lazy(() => orReload(import('./pages/WorkshopPage')).then((x) => ({ default: x.WorkshopPage })))
 
 function useIndexes(): Load<IndexedSession[]> {
   const [res, setRes] = useState<Load<IndexedSession[]>>({ state: 'loading' })

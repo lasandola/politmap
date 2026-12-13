@@ -7,11 +7,17 @@ uv run python -m deploy shells <dist>               Kopien von index.html entfer
 uv run python -m deploy redaktion <dist> <editor> <zugang>  Redaktionszugang nach dist/redaktion/
 uv run python -m deploy check-release <Tag> <Ordner> Inhalt passt zum Rat im Tag
 uv run python -m deploy status <Tag> … --out <Datei> --commit … --fingerprint … --trigger …
+python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
+                                                    alte Dateien in assets/ (upload.sh)
+
+Der Unterbefehl assets läuft im Job «upload» nur mit dem Ordner deploy/ und python3 ohne uv:
+deploy/ braucht darum nur die Standardbibliothek.
 """
 
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from .site import (
@@ -19,6 +25,7 @@ from .site import (
     apply_csp,
     check_release,
     fingerprint,
+    prune_assets,
     prune_shells,
     select_releases,
     status,
@@ -50,6 +57,12 @@ def main() -> int:
     s.add_argument("--fingerprint", required=True)
     s.add_argument("--trigger", required=True)
     s.add_argument("--checked-at", default=None)
+    a = sub.add_parser("assets", help="Alte Dateien in assets/ bestimmen (Namen auf stdout)")
+    a.add_argument("listing", type=Path, help="Ausgabe von cls -1 in assets/ auf dem Server")
+    a.add_argument("index", type=Path, help="bisheriges Verzeichnis .politmap-assets")
+    a.add_argument("assets", type=Path, help="assets/ des aktuellen Stands")
+    a.add_argument("--out", type=Path, required=True, help="neues Verzeichnis")
+    a.add_argument("--now", type=int, default=None, help="Unix-Zeit (Standard: jetzt)")
     args = parser.parse_args()
 
     if args.command == "select":
@@ -77,6 +90,22 @@ def main() -> int:
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    elif args.command == "assets":
+        # Strenges Lesen: Ein unlesbares Verzeichnis bricht ab, upload.sh löscht dann nichts.
+        try:
+            listing = args.listing.read_bytes().decode("utf-8").splitlines()
+            index = args.index.read_bytes().decode("utf-8")
+            local = [p.name for p in args.assets.iterdir() if p.is_file()]
+            now = int(time.time()) if args.now is None else args.now
+            text, delete, skipped = prune_assets(listing, index, local, now)
+        except (OSError, UnicodeDecodeError, ValueError) as error:
+            print(f"deploy assets: {error}", file=sys.stderr)
+            return 1
+        for line in skipped:
+            print(f"::warning::.politmap-assets: Zeile übergangen: {line[:80]!r}", file=sys.stderr)
+        args.out.write_text(text, encoding="utf-8")
+        if delete:
+            print("\n".join(delete))
     return 0
 
 

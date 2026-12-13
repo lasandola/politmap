@@ -1,6 +1,6 @@
 # Betrieb: Website, Sicherheit, Wartung
 
-Stand: 11. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
+Stand: 12. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
 
 ## Ablauf
 
@@ -8,7 +8,7 @@ Stand: 11. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Uplo
 2. Danach startet der Workflow **Website** (`deploy.yml`). Er nimmt pro Rat und Legislatur den neusten Release `daten-<rat>-leg<n>-*`, der mit Code aus `main` gerechnet wurde. Session-Releases aus `run` zählen nie (Achse der Legislatur, Entscheid 6.12.2026). Testläufe von anderen Branches gehen nie online.
 3. Er prüft genau diese Dateien noch einmal mit `checks/` gegen ihre Rohdaten. Bei einem Fehler bricht er ab, und online bleibt der letzte gute Stand.
 4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`.
-5. Er lädt per FTPS (verschlüsseltes FTP) hoch: zuerst die Dateien mit Hash im Namen, dann Seiten und Daten, zuletzt löscht er, was nicht mehr dazugehört. Jede Datei kommt erst unter temporärem Namen an und wird dann umbenannt.
+5. Er lädt per FTPS (verschlüsseltes FTP) hoch: zuerst die Dateien mit Hash im Namen, dann Seiten und Daten, zuletzt löscht er, was nicht mehr dazugehört. Jede Datei kommt erst unter temporärem Namen an und wird dann umbenannt. Alte Dateien in `assets/` bleiben 7 Tage nach dem letzten Upload, zu dem sie gehörten (siehe unten, «Alte Dateien in assets/»).
 6. Ein **Rauchtest** prüft, dass die Website genau den gebauten Stand ausliefert: Programm, alle Daten Byte für Byte, Schutz-Header, Umleitung auf HTTPS.
 
 Ohne Änderung (gleiche Releases, gleicher Code) lädt ein Zeitplan-Lauf nur `data/status.json` neu, damit `checkedAt` den letzten erfolgreichen Prüflauf zeigt. Pushes auf `main` mit Änderungen in `web/` oder `deploy/` bauen die Website ebenfalls neu.
@@ -55,6 +55,14 @@ Schutz vor dem Löschen fremder Dateien (Supervision BC1):
 - Enthält der Zielordner `httpdocs/` oder `logs/`, ist es der ganze Webspace: Abbruch, immer.
 - Nach jedem vollen Upload liegt im Ziel die Marke `.politmap-deploy` (wird nie ausgeliefert). Fehlt sie und liegen im Ordner Dateien, die nicht zur Website gehören (z. B. die Startseite von Plesk), bricht der erste Upload ab und listet sie im Lauf. Nichts wird hochgeladen oder gelöscht; der Lauf ist damit zugleich ein Verbindungstest.
 - Gehören die gelisteten Dateien weg: Actions → Website → Run workflow mit «ziel_leeren». Nur dieser eine Lauf darf sie löschen, danach gilt die Marke.
+
+Alte Dateien in `assets/` (12.12.2026): Offene Tabs laden Teile des Programms erst beim Seitenwechsel nach. Wären die Dateien des vorherigen Stands sofort weg, bliebe die Seite dort leer. Darum:
+
+- Das Löschen nach dem Upload lässt `assets/` und das Verzeichnis `.politmap-assets` aus (wird nie ausgeliefert, wie alle Punktdateien).
+- In `.politmap-assets` steht pro Datei in `assets/`, wann sie zuletzt zu einem hochgeladenen Stand gehörte (Zeilen «Unix-Zeit Name»). Nach dem Upload bestimmt `python3 -m deploy assets` die Dateien, die seit mehr als `ASSET_KEEP_DAYS` (7, in `deploy/site.py`) zu keinem Stand gehören, und nur die werden gelöscht. Dateien ohne Eintrag zählen ab dem ersten Upload, der sie sieht. Ordner, Punktdateien, Namen mit `-` am Anfang und Namen mit anderen Zeichen als Buchstaben, Ziffern, `.`, `_`, `-` bleiben immer.
+- Scheitert dabei etwas (Liste, Verzeichnis unlesbar, Auswertung), steht eine Warnung im Lauf, nichts wird gelöscht, und der Upload gilt trotzdem als gelungen. Bleibt die Warnung bei jedem Lauf («Auswertung gescheitert»), `.politmap-assets` per FTP löschen: Danach zählen alle Dateien ab dem nächsten Upload, gelöscht wird frühestens 7 Tage später.
+- Ein Rollback lädt die Dateien des alten Stands wieder hoch; die des neueren bleiben 7 Tage.
+- Beim ersten Upload mit «ziel_leeren» zeigt die Liste auch fremde Dateien in `assets/`; sie werden nicht sofort gelöscht, sondern nach 7 Tagen.
 
 Das Passwort ist nur im Job «upload» sichtbar. Dieser Job nutzt keine fremden Actions und nicht den API-Schlüssel von ws.parl.ch. Das FTP-Konto erreicht nur den Ordner der Website (Entscheid 7.12.2026). Die Hosting-Secrets liegen im Environment `hosting`, das nur Läufe auf `main` erhalten; Workflows aus fremden Pull Requests sehen keine Secrets.
 

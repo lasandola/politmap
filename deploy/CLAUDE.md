@@ -16,6 +16,9 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
 - Einen laufenden Upload nie abbrechen. Vor dem Upload darf ein Push-Lauf abgebrochen werden.
 - Upload per FTPS lädt jede Datei einzeln (etwa 1 s): Dateizahl klein halten, byte-gleiche Kopien
   von `index.html` entfernt `deploy shells`. Neue vorgerenderte Seiten vorher hier abstimmen.
+- `assets/` löscht nie `mirror`, sondern `prune_assets` in `upload.sh` nach `ASSET_KEEP_DAYS`
+  (offene Tabs laden alte Lazy Chunks nach). `deploy/` nur mit Standardbibliothek: der Job
+  «upload» hat nur `deploy/` und `python3` ohne uv.
 - Überwachung und Rauchtest hängen an `.kpis` (mindestens eine Ziffer) und `a.home-cta` in `web/`.
 - Alle Jobs laufen auf `ubuntu-latest`; kein eigener Runner (öffentliches Repo: fremder Code aus Pull Requests).
 - Actions per SHA pinnen, `persist-credentials: false`, Rechte `contents: read`, Eingaben über `env`.
