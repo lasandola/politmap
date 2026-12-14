@@ -163,7 +163,7 @@ export default function App() {
     if (data && route.page === 'votes') parts.unshift(m.nav.votes)
     if (data && route.page === 'workshop') parts.unshift(m.workshop.title)
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
-    if (v) parts.unshift(voteLabel(v, lang, m.voteType[v.voteType]))
+    if (v) parts.unshift(voteLabel(v, m.voteType[v.voteType]))
     document.title = [...parts, m.brand].join(' · ')
   }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state, storiesData, storiesSessionName])
 

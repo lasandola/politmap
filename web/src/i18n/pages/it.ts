@@ -473,7 +473,7 @@ const pages: PageMessages = {
       evaluated: (council, sessions) => `Analizzato in ${council}: ${sessions}.`,
       timelineHint: 'Una casella è una sessione ordinaria. Piena: analizzata; tratteggiata: non ancora analizzata.',
       more: (srSince) => [
-        `L’interfaccia non attribuisce le votazioni del Consiglio degli Stati ad alcuna sessione. Le attribuiamo tramite la data: una votazione appartiene a una sessione se cade tra il suo primo e il suo ultimo giorno. Nelle sessioni analizzate${srSince != null ? ` dal ${srSince}` : ''} ogni votazione cade in esattamente una sessione.`,
+        `L’interfaccia non attribuisce le votazioni del Consiglio degli Stati ad alcuna sessione. Le attribuiamo tramite la data: una votazione appartiene a una sessione se cade tra il suo primo e il suo ultimo giorno. ${srSince != null ? `Dal ${srSince} ogni` : 'Ogni'} votazione del Consiglio degli Stati cade in esattamente una sessione.`,
         'Se un seggio è vacante, ci sono meno voti individuali che seggi. La verifica avviene quindi rispetto al risultato dell’interfaccia, non al numero di seggi.',
         'Per alcune votazioni l’interfaccia non fornisce un oggetto con numero. Contano come tutte le altre, ma compaiono senza link a Curia Vista.',
       ],

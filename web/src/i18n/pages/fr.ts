@@ -474,7 +474,7 @@ const pages: PageMessages = {
       evaluated: (council, sessions) => `Analysé au ${council}\u202f: ${sessions}.`,
       timelineHint: 'Une case correspond à une session ordinaire. Pleine\u202f: analysée\u202f; en pointillé\u202f: pas encore analysée.',
       more: (srSince) => [
-        `L’interface n’attribue les votes du Conseil des États à aucune session. Nous les attribuons par la date\u202f: un vote appartient à une session s’il se situe entre son premier et son dernier jour. Dans les sessions analysées${srSince != null ? ` depuis ${srSince}` : ''}, chaque vote tombe dans exactement une session.`,
+        `L’interface n’attribue les votes du Conseil des États à aucune session. Nous les attribuons par la date\u202f: un vote appartient à une session s’il se situe entre son premier et son dernier jour. ${srSince != null ? `Depuis ${srSince}, chaque` : 'Chaque'} vote du Conseil des États tombe dans exactement une session.`,
         'Lorsqu’un siège est vacant, il y a moins de voix individuelles que de sièges. La vérification se fait donc par rapport au résultat de l’interface, pas au nombre de sièges.',
         'Pour certains votes, l’interface ne fournit pas d’objet avec numéro. Ils comptent comme tous les autres, mais apparaissent sans lien vers Curia Vista.',
       ],

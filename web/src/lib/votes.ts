@@ -11,11 +11,11 @@ export function businessRef(business: Pick<VoteSummary['business'], 'number' | '
   return business.number ?? pick(business.title, lang).trim()
 }
 
-// Kurzbezeichnung mit Abstimmungstyp (Seitentitel, Brotkrumen), ohne Doppel, wenn Titel und Typ gleich
-// lauten (Ordnungsantrag ohne Geschäft)
-export function voteLabel(v: Pick<VoteSummary, 'business'>, lang: Lang, typeLabel: string): string {
-  const ref = businessRef(v.business, lang)
-  return ref.toLowerCase() === typeLabel.toLowerCase() ? ref : `${ref} ${typeLabel}`
+// Kurzbezeichnung mit Abstimmungstyp (Seitentitel, Brotkrumen). Ohne Geschäftsnummer nur der Typ:
+// Der amtliche Titel solcher Abstimmungen ist oft nur ein Platzhalter der Schnittstelle (it
+// «(Italienisch:) Ordnungsantrag»); er steht unverändert im Seiteninhalt.
+export function voteLabel(v: Pick<VoteSummary, 'business'>, typeLabel: string): string {
+  return v.business.number ? `${v.business.number} ${typeLabel}` : typeLabel
 }
 
 // Nummer und Titel zusammen; ohne Nummer nur der Titel

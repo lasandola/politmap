@@ -482,7 +482,7 @@ const pages = {
       timelineHint: 'Ein Feld ist eine ordentliche Session. Gefüllt: ausgewertet, gestrichelt: noch nicht ausgewertet.',
       // srSince: Jahr der frühesten ausgewerteten Session des Ständerats (Index), null ohne Ständerat
       more: (srSince: number | null) => [
-        `Die Schnittstelle ordnet Abstimmungen des Ständerats keiner Session zu. Wir ordnen sie über das Datum zu: Eine Abstimmung gehört zur Session, wenn sie zwischen deren erstem und letztem Tag liegt. In den ausgewerteten Sessionen${srSince != null ? ` seit ${srSince}` : ''} fällt jede Abstimmung in genau eine Session.`,
+        `Die Schnittstelle ordnet Abstimmungen des Ständerats keiner Session zu. Wir ordnen sie über das Datum zu: Eine Abstimmung gehört zur Session, wenn sie zwischen deren erstem und letztem Tag liegt. ${srSince != null ? `Seit ${srSince} fällt` : 'Dabei fällt'} jede Abstimmung des Ständerats in genau eine Session.`,
         'Ist ein Sitz vakant, gibt es weniger Einzelstimmen als Sitze. Geprüft wird darum gegen das Resultat der Schnittstelle, nicht gegen die Sitzzahl.',
         'Bei manchen Abstimmungen liefert die Schnittstelle kein Geschäft mit Nummer. Sie zählen wie alle anderen, erscheinen aber ohne Link auf Curia Vista.',
       ],
