@@ -73,7 +73,10 @@ Die Seite blendet fehlende Abschnitte aus, statt abzustürzen, und ein solcher F
 sonst unbemerkt. Bei älteren Releases mit anderem Regelstand ist es nur ein Hinweis.
 
 Feste Folge der Fraktionen (E-A17): Führt der Export `displayOrder`, muss jede ausgewertete
-Fraktion darin stehen. Laufen die gerechneten Seiten entlang dieser Folge nicht links, Zentrum,
+Fraktion darin stehen. Folge und Codes kommen nur aus `config/` (`display.group_order`, ab
+Regeln 0.14.1 mit den früheren Codes BD, C, CE, M-CEB); im Prüfcode steht kein Fraktionscode,
+nur die Fraktionslosen der Schnittstelle (`raw.NO_GROUP`). Codes der Folge ohne Fraktion im
+Bericht lösen keinen Befund aus (`tests/test_checks_order.py`). Laufen die gerechneten Seiten entlang dieser Folge nicht links, Zentrum,
 rechts (z. B. anderes Zentrum in einem Sachbereich), meldet die Prüfung eine Warnung
 (`display_order_sides`): Die Grafik legte sonst eine andere Lage nahe als die Rechnung.
 
@@ -219,6 +222,18 @@ das ein Fehler statt eines Tracebacks, und die übrigen Dateien werden weiter ge
 |---|---|
 | `checks_skipped` | Datei übersprungen, mit Pfad und Typ des ersten sperrenden Schemabefunds (`nr-5216: totals.counted`, erwartet `number`, im Export `string`) und der Liste, was nicht lief; auch pro Ordner, dessen Dateien beider Räte darum nicht nachgerechnet werden. Hinweis, wenn das Schema den Befund als Fehler meldet; Fehler, wenn er nur ein Hinweis ist (älterer oder nicht lesbarer Regelstand), damit das Überspringen den Bericht nie grün macht. Steht auch in der Konsole |
 | `check_aborted` | Prüfung an einer unerwarteten Struktur abgebrochen (TypeError, KeyError, AttributeError, ValueError, IndexError, ArithmeticError), mit Prüfcode und Zeile, z. B. `TypeError in invariants.py:238` |
+
+## Achsengrundlage, Sitze und kleine Sessionen
+
+Mindestgrösse der Fraktionen (`group_position.min_members`) und Sitze kommen aus der letzten
+Session der Achsengrundlage (bei eigener Achse der Session selbst), nicht aus der ganzen
+Legislatur (`recompute.group_members`, `seats_at_last_vote`). Fraktionen ohne Einzelstimme in
+dieser Session stehen nicht in `excludedGroups`. Letzte Abstimmung: grösstes `start`, dann
+grösste `id` als Zahl (`recompute.vote_order`, dieselbe Ordnung für die Abstimmungen eines
+Ausschnitts). Sessionen ohne oder mit wenigen gezählten Abstimmungen prüft die Nachrechnung
+ohne Abbruch: alle Anzahlen, unter `filter.min_counted_votes` kein Anteil und kein Band; ohne
+Einzelstimmen in der letzten Session bleibt keine Fraktion (`tests/test_checks_small.py`, die
+Tests mit abgeleiteten echten Berichten laufen nur mit lokalen Exporten und Rohdaten).
 
 ## Unabhängigkeit
 

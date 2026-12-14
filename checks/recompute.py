@@ -138,6 +138,8 @@ def classify(raw: RawVote, rules: Rules, council: str, groups: list[str]) -> Vot
 def classical_mds(agree: np.ndarray) -> tuple[np.ndarray, float]:
     """Erste Dimension der klassischen MDS auf der Distanz 1 − Übereinstimmung."""
     n = agree.shape[0]
+    if n == 0:
+        return np.zeros(0), 0.0  # keine Fraktion: keine Achse (Session ohne Einzelstimmen)
     d2 = (1.0 - np.nan_to_num(agree, nan=0.0)) ** 2
     j = np.eye(n) - np.ones((n, n)) / n
     b = -0.5 * j @ d2 @ j
@@ -159,7 +161,7 @@ class Basis:
     coords: dict[str, float]
     explained: float
     seats: dict[str, int]
-    center: str
+    center: str | None  # None ohne Fraktion
     center_ambiguous: bool
     side: dict[str, str]
     center_bootstrap: dict[str, float]
@@ -169,7 +171,9 @@ class Basis:
 
 
 def _positions_matrix(votes: list[Vote], groups: list[str]) -> np.ndarray:
-    return np.array([[CODE[v.groups[g].position] for g in groups] for v in votes], dtype=np.int8)
+    rows = [[CODE[v.groups[g].position] for g in groups] for v in votes]
+    # Auch ohne Abstimmung zweidimensional (0 × Fraktionen), sonst bricht die Matrix ab
+    return np.array(rows, dtype=np.int8).reshape(len(votes), len(groups))
 
 
 def _agreement_from(pos: np.ndarray, weights: np.ndarray | None = None) -> np.ndarray:
@@ -187,7 +191,9 @@ def _oriented(x: np.ndarray, groups: list[str], positive: str) -> np.ndarray:
     return x
 
 
-def _median_group(order: list[str], seats: dict[str, int]) -> tuple[str, bool]:
+def _median_group(order: list[str], seats: dict[str, int]) -> tuple[str | None, bool]:
+    if not order:
+        return None, False  # keine Fraktion, kein Zentrum
     total = sum(seats[g] for g in order)
     acc = 0
     for g in order:
@@ -197,28 +203,50 @@ def _median_group(order: list[str], seats: dict[str, int]) -> tuple[str, bool]:
     return order[-1], False
 
 
+def vote_order(r: RawVote) -> tuple[str, int]:
+    """Ordnung der Abstimmungen eines Rats (methode.md): `start`, dann `id` als Zahl."""
+    return (r.start, int(r.id))
+
+
 def seats_at_last_vote(seats_from: list[RawVote], order: list[str]) -> dict[str, int]:
     """Sitze = Fraktionsmitglieder in der letzten Abstimmung (Einzelstimmen pro Fraktion).
 
+    Letzte Abstimmung: grösstes `start`, bei gleichem Beginn die grösste `id` als Zahl.
     Nicht verschiedene Mitglieder über eine Session zählen: Bei einer Nachfolge mitten in der
     Session (7.12.2026 in der FDP-Fraktion des Nationalrats) kämen sonst beide hinzu, bei einem
-    Fraktionswechsel zählte die Person in zwei Fraktionen.
+    Fraktionswechsel zählte die Person in zwei Fraktionen. Ohne Abstimmung (Session ohne
+    Abstimmungen) hat keine Fraktion einen Sitz.
     """
-    last = max(seats_from, key=lambda r: r.start)
+    if not seats_from:
+        return dict.fromkeys(order, 0)
+    last = max(seats_from, key=vote_order)
     return {g: sum(last.groups.get(g, Counter()).values()) for g in order}
+
+
+def group_members(members_from: list[RawVote]) -> dict[str, int]:
+    """Verschiedene Mitglieder pro Fraktion in den Einzelstimmen (ohne Fraktionslose).
+
+    Grundlage ist die letzte Session der Achsengrundlage, nicht die ganze Legislatur: Sonst
+    kämen Nachfolgerinnen und Nachfolger zu den Ausgeschiedenen hinzu (methode.md, Daten).
+    Fraktionen ohne Einzelstimme in dieser Session fehlen ganz, auch in `excludedGroups`.
+    """
+    members: dict[str, set[int]] = {}
+    for r in members_from:
+        for g, ids in r.members.items():
+            if g is not None:
+                members.setdefault(g, set()).update(ids)
+    return {g: len(ids) for g, ids in members.items()}
 
 
 def build_basis(
     basis_id: str, council: str, raws: list[RawVote], rules: Rules, seats_from: list[RawVote]
 ) -> tuple[Basis, list[Vote]]:
-    members: dict[str, set[int]] = {}
-    for r in raws:
-        for g, ids in r.members.items():
-            if g is not None:
-                members.setdefault(g, set()).update(ids)
+    """Achsengrundlage. raws: alle Abstimmungen der Grundlage (Achse, Zentrum); seats_from:
+    die Abstimmungen ihrer letzten Session (Mindestgrösse der Fraktionen und Sitze)."""
+    members = group_members(seats_from)
     min_members = rules.min_members(council)
-    eligible = sorted(g for g, ids in members.items() if len(ids) >= min_members)
-    excluded = {g: len(ids) for g, ids in members.items() if len(ids) < min_members}
+    eligible = sorted(g for g, n in members.items() if n >= min_members)
+    excluded = {g: n for g, n in members.items() if n < min_members}
 
     votes = [classify(r, rules, council, eligible) for r in raws]
     counted = [v for v in votes if v.filter_reason(rules.min_minority_share) is None]
@@ -325,7 +353,7 @@ def expected_report(
     groups = basis.groups
     minimum = rules.min_counted_votes
     main = rules.min_minority_share
-    scope_votes = sorted(scope_votes, key=lambda v: v.raw.start)
+    scope_votes = sorted(scope_votes, key=lambda v: vote_order(v.raw))
     counted = [v for v in scope_votes if v.filter_reason(main) is None]
     below = len(counted) < minimum
     winners = {v.id: _winners(v, groups) for v in scope_votes}
@@ -553,7 +581,7 @@ def _example_vote(
     if best is None:
         # Gleich häufig, und die Regel legt keine Reihenfolge fest (DI-B6).
         return {"ambiguous": [list(t[0]) for t in tops], "count": top_count}
-    matching = sorted((v for v in eligible if key(v) == best), key=lambda v: (v.raw.start, v.id))
+    matching = sorted((v for v in eligible if key(v) == best), key=lambda v: vote_order(v.raw))
     preferred = [v for v in matching if v.vote_type in rule.get("vote_types", [])]
     fallback = not preferred
     if fallback and not rule.get("fallback_any_type"):
