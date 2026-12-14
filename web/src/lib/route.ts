@@ -130,11 +130,15 @@ export const NAV_EVENT = 'monitor:navigate'
 
 // Parameter, die ein Link ohne eigene mitnimmt: Darstellungsparameter (?theme=, ?embed=) immer; der
 // Listenfilter ?q= gehört nur zu seiner Liste (Suche, 12.12.2026) und bleibt nur beim Wechsel der
-// Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen
+// Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen. Ebenso die
+// Reihenfolge ?order= der Sessionsliste (14.12.2026)
 export function carriedSearch(fromPath: string, fromSearch: string, toPath: string): string {
   const keep = new URLSearchParams(fromSearch)
   const samePage = withLang(fromPath, 'de') === withLang(toPath, 'de')
-  if (!samePage || parseRoute(fromPath).lang === parseRoute(toPath).lang) keep.delete('q')
+  if (!samePage || parseRoute(fromPath).lang === parseRoute(toPath).lang) {
+    keep.delete('q')
+    keep.delete('order')
+  }
   return keep.toString()
 }
 

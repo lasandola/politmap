@@ -58,6 +58,9 @@ test('Listenfilter ?q= bleibt nur beim Sprachwechsel auf derselben Seite', () =>
   assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee', '/de/nr/leg52/votes/'), '')
   // andere Seite: Filter weg, Darstellung bleibt
   assert.equal(carriedSearch('/de/nr/leg52/votes/', '?q=armee&theme=dark', '/fr/nr/leg52/'), 'theme=dark')
+  // Reihenfolge der Liste wie der Filter: nur beim Sprachwechsel auf derselben Seite
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?order=new', '/fr/nr/5216/votes/'), 'order=new')
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?order=new', '/de/nr/5216/votes/39324/'), '')
 })
 
 test('Stapel der Session-Stories: /de/5216/stories/<Tag oder sofar>/', () => {

@@ -2163,6 +2163,9 @@ main.page.legislature { gap: 64px; }
 .list-lead { margin-bottom: 4px; }
 .list-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; margin: 0 0 12px; }
 .list-bar .list-status { margin: 0; }
+.list-order { align-self: center; margin-left: auto; flex-wrap: nowrap; }
+@media (max-width: 640px) { .list-order { margin-left: 0; } }
+@media (max-width: 380px) { .list-order button { padding: 6px 10px; } }
 .list-howto { max-width: 640px; }
 .list-howto[open] { flex-basis: 100%; max-width: none; }
 

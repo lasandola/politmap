@@ -14,6 +14,7 @@ interface Props {
   council: CouncilSlug
   scope: string // Session der Abstimmungen (Ziel der Zeilen)
   votes: VoteSummary[] // gefiltert, in Zeitfolge
+  newestFirst?: boolean // Tage und Abstimmungen absteigend (Umschalter der Sessionsliste, 14.12.2026)
   groups: Group[]
   positions: Map<string, { i: number; n: number }>
   openRuns: Record<string, boolean>
@@ -26,10 +27,13 @@ interface Props {
 // Abstimmungen nach Sitzungstag, darin aufeinanderfolgende Abstimmungen zum selben Geschäft
 // zugeklappt (A58). Jede Zeile führt zum Abstimmungsdetail und trägt das Mehrheitsmuster (V1).
 // Gemeinsam für die Liste einer Session und die Abschnitte der Legislaturliste (12.12.2026).
-export function VoteDays({ report, council, scope, votes, groups, positions, openRuns, setOpenRuns, runsOpen, mark, level = 2 }: Props) {
+export function VoteDays({ report, council, scope, votes, groups, positions, openRuns, setOpenRuns, runsOpen, mark, level = 2, newestFirst = false }: Props) {
   const { lang, m } = useI18n()
   const H = level === 2 ? 'h2' : 'h3'
-  const days = report.sittingDays.map((day, i) => ({ day, votes: votes.filter((v) => v.sittingDay === i + 1) })).filter((d) => d.votes.length > 0)
+  const byDay = report.sittingDays.map((day, i) => ({ day, votes: votes.filter((v) => v.sittingDay === i + 1) })).filter((d) => d.votes.length > 0)
+  // Neuste zuerst: Tage und Zeilen umgekehrt. Gruppen nach Geschäft bleiben dieselben, weil sie nur
+  // direkt aufeinanderfolgende Abstimmungen bündeln; ihre Zusammenfassung zeigt weiter die Zeitfolge.
+  const days = newestFirst ? byDay.map((d) => ({ day: d.day, votes: [...d.votes].reverse() })).reverse() : byDay
   const title = (text: string) =>
     mark
       ? markParts(text, markRanges(text, mark)).map(([s, hit], i) =>
@@ -56,7 +60,7 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
             // In einer Gruppe steht oben die Zusammenfassung; die Linie läuft von ihr bis zur letzten Zeile
             const pos = n > 1 ? j + 1 : 0
             const at = positions.get(v.id)
-            // Themenfelder einmal pro Geschäft und Tag, nicht an jeder Abstimmung
+            // Themenfelder einmal pro Geschäft und Tag, an der obersten Zeile (je nach Reihenfolge)
             const firstOfBusiness = v.businessId != null && votes.find((x) => x.businessId === v.businessId) === v
             const subject = voteSubline(v.draft, subjectText(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang, m)
             return (
@@ -90,18 +94,20 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
           // Gruppe nach Geschäft (A58, Tafeln ListeGruppiert): zugeklappt eine Zusammenfassung mit
           // Zeitraum, Anzahl je Art (nur die Zeilen darunter, keine neue Kennzahl) und den Kästchen in
           // der Folge der Abstimmungen.
-          const key = run.items[0].id
+          // Zeitfolge unabhängig von der Reihenfolge der Liste: Schlüssel, Zeitraum und Kästchen
+          const timed = newestFirst ? [...run.items].reverse() : run.items
+          const key = timed[0].id
           const open = openRuns[key] ?? runsOpen
           const listId = `run-${report.id}-${key}`
           const byKind = KINDS.map((kd) => ({ kd, n: run.items.filter((v) => kindOf(v) === kd).length })).filter((x) => x.n > 0)
-          const first = run.items[0]
+          const first = timed[0]
           return (
             <li key={`run-${key}`} className="run">
               <div className="run-sum" data-open={open}>
                 <span className="thread" aria-hidden="true" />
                 <span className="vr-time">
                   {first.start.slice(11, 16)}
-                  <span className="run-pos">{m.votes.runUntil(run.items[n - 1].start.slice(11, 16))}</span>
+                  <span className="run-pos">{m.votes.runUntil(timed[n - 1].start.slice(11, 16))}</span>
                 </span>
                 <span className="vr-main">
                   <span className="vr-title">
@@ -112,7 +118,7 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
                     {m.votes.runRest(byKind.map((x) => m.votes.runKind[x.kd](x.n)).join(', '))}
                   </span>
                   <span className="run-strand" aria-hidden="true">
-                    {run.items.map((v) => (
+                    {timed.map((v) => (
                       <VoteCell key={v.id} vote={v} size="small" />
                     ))}
                   </span>
