@@ -36,6 +36,10 @@ export function VotesPage({
   // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert. Die Eingabe
   // steht in der Adresse, damit sie beim Sprachwechsel bleibt und noindex zur Anzeige passt
   const [query, setQuery] = useSearchParam('q')
+  // Reihenfolge (14.12.2026): ohne Angabe älteste zuerst wie bisher, ?order=new neuste zuerst. In der
+  // Adresse, damit sie beim Sprachwechsel bleibt
+  const [order, setOrder] = useSearchParam('order')
+  const newestFirst = order === 'new'
   // Gruppen nach Geschäft: offen oder zu, Schlüssel = erste Abstimmung der Gruppe
   const [openRuns, setOpenRuns] = useState<Record<string, boolean>>({})
   const [topicParam, setTopic] = useTopicParam()
@@ -47,7 +51,7 @@ export function VotesPage({
   const q = query.trim()
   // Gefilterte Ansicht (?q=) nicht in Suchmaschinen; die Liste wird nicht vorgerendert, darum hier
   usePageHead(
-    q
+    q || newestFirst
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )
@@ -148,6 +152,14 @@ export function VotesPage({
             </button>
           )}
         </p>
+        <div className="list-order segmented small" role="radiogroup" aria-label={m.votes.order}>
+          <button type="button" role="radio" aria-checked={!newestFirst} onClick={() => setOrder('')}>
+            {m.votes.orderOld}
+          </button>
+          <button type="button" role="radio" aria-checked={newestFirst} onClick={() => setOrder('new')}>
+            {m.votes.orderNew}
+          </button>
+        </div>
         <details className="b-howto list-howto">
           <summary>{m.patterns.howTo}</summary>
           <p>{m.votes.intro}</p>
@@ -170,6 +182,7 @@ export function VotesPage({
         openRuns={openRuns}
         setOpenRuns={setOpenRuns}
         runsOpen={q !== ''}
+        newestFirst={newestFirst}
       />
     </main>
     </>

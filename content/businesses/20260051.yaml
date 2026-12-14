@@ -18,72 +18,66 @@ texts:
     - text: Der Bundesrat will die Mehrwertsteuer erhöhen, um Rüstungsausgaben der Armee zu finanzieren.
       facts: [f1, f2]
     summary:
-    - text: Der Bundesrat plant, ab 2028 den Normalsatz der Mehrwertsteuer um 0,5 Prozentpunkte und den Sondersatz um 0,3 Prozentpunkte für 12 Jahre zu erhöhen.
+    - text: Der Bundesrat beantragt, ab 2028 den Normalsatz der Mehrwertsteuer befristet um 0,5 Prozentpunkte und den Sondersatz um 0,3 Prozentpunkte zu erhöhen.
       facts: [f4]
     - text: Die Mehreinnahmen sollen ausschliesslich für prioritäre Rüstungsausgaben der Armee verwendet werden.
       facts: [f2]
     summaryEasy:
     - text: Der Bundesrat will die Mehrwertsteuer erhöhen.
       facts: [f1]
-    - text: Das Geld ist für die Armee.
+    - text: Das Geld soll für die Armee sein.
       facts: [f2]
-    - text: Die Erhöhung gilt für 12 Jahre ab 2028.
+    - text: Die Erhöhung soll ab 2028 für 12 Jahre gelten.
       facts: [f4]
-    - text: Der Normalsatz steigt um 0,5 Prozentpunkte.
+    - text: Der Normalsatz soll um 0,5 Prozentpunkte steigen.
       facts: [f4]
-    - text: Der Sondersatz steigt um 0,3 Prozentpunkte.
+    - text: Der Sondersatz soll um 0,3 Prozentpunkte steigen.
       facts: [f4]
-    - text: Der reduzierte Satz bleibt gleich.
-      facts: [f5]
   fr:
     teaser:
     - text: Le Conseil fédéral veut augmenter la TVA pour financer des dépenses d’armement de l’armée.
       facts: [f1, f2]
     summary:
-    - text: Le Conseil fédéral prévoit, dès 2028, d'augmenter le taux normal de la TVA de 0,5 point de pourcentage et le taux spécial de 0,3 point de pourcentage pendant 12 ans.
+    - text: Le Conseil fédéral demande d'augmenter, dès 2028, le taux normal de la TVA de 0,5 point de pourcentage et le taux spécial de 0,3 point de pourcentage, de manière limitée dans le temps.
       facts: [f4]
     - text: Les recettes supplémentaires doivent être exclusivement consacrées aux dépenses d’armement prioritaires de l’armée.
       facts: [f2]
     summaryEasy:
     - text: Le Conseil fédéral veut augmenter la TVA.
       facts: [f1]
-    - text: L'argent est pour l'armée.
+    - text: L'argent doit servir pour l'armée.
       facts: [f2]
-    - text: L'augmentation dure 12 ans dès 2028.
+    - text: L'augmentation doit durer 12 ans dès 2028.
       facts: [f4]
-    - text: Le taux normal augmente de 0,5 point de pourcentage.
+    - text: Le taux normal doit augmenter de 0,5 point de pourcentage.
       facts: [f4]
-    - text: Le taux spécial augmente de 0,3 point de pourcentage.
+    - text: Le taux spécial doit augmenter de 0,3 point de pourcentage.
       facts: [f4]
-    - text: Le taux réduit reste inchangé.
-      facts: [f5]
   it:
     teaser:
     - text: Il Consiglio federale vuole aumentare l'IVA per finanziare le uscite per l'armamento dell'esercito.
       facts: [f1, f2]
     summary:
-    - text: Il Consiglio federale intende aumentare, a partire dal 2028 e per 12 anni, l'aliquota normale dell'IVA di 0,5 punti percentuali e l'aliquota speciale di 0,3 punti percentuali.
+    - text: Il Consiglio federale propone di aumentare l'aliquota normale dell'IVA di 0,5 punti percentuali e l'aliquota speciale di 0,3 punti percentuali a partire dal 2028, a tempo determinato.
       facts: [f4]
-    - text: Le entrate supplementari dovranno essere destinate esclusivamente alle uscite prioritarie per l'armamento dell'esercito.
+    - text: Le entrate supplementari devono essere destinate esclusivamente alle uscite prioritarie per l'armamento dell'esercito.
       facts: [f2]
     summaryEasy:
     - text: Il Consiglio federale vuole aumentare l'IVA.
       facts: [f1]
-    - text: Il denaro è per l'esercito.
+    - text: Il denaro deve servire per l'esercito.
       facts: [f2]
-    - text: L'aumento vale per 12 anni dal 2028.
+    - text: L'aumento deve valere per 12 anni dal 2028.
       facts: [f4]
-    - text: L'aliquota normale sale di 0,5 punti percentuali.
+    - text: L'aliquota normale deve aumentare di 0,5 punti percentuali.
       facts: [f4]
-    - text: L'aliquota speciale sale di 0,3 punti percentuali.
+    - text: L'aliquota speciale deve aumentare di 0,3 punti percentuali.
       facts: [f4]
-    - text: L'aliquota ridotta resta invariata.
-      facts: [f5]
 facts:
 - id: f1
   field: initialSituation
   lang: de
-  statement: Der Bundesrat plant, die Mehrwertsteuer für 12 Jahre um 0,5 Prozentpunkte zu erhöhen, um die Sicherheit und Verteidigung der Schweiz zu stärken.
+  statement: Der Bundesrat beabsichtigt, die Mehrwertsteuer für 12 Jahre um 0,5 Prozentpunkte zu erhöhen, um die Sicherheit und Verteidigung der Schweiz zu stärken.
   quote: Aufgrund der verschärften Sicherheitslage will der Bundesrat die Sicherheit und Verteidigung der Schweiz stärken und dazu die Mehrwertsteuer während 12 Jahren um 0,5 Prozentpunkte erhöhen.
 - id: f2
   field: initialSituation
@@ -98,108 +92,63 @@ facts:
 - id: f4
   field: initialSituation
   lang: de
-  statement: Die geplante Erhöhung sieht vor, dass ab 2028 der Normalsatz um 0,5 Prozentpunkte und der Sondersatz um 0,3 Prozentpunkte steigt.
+  statement: Der Bundesrat schlägt vor, ab 2028 den Normalsatz befristet um 0,5 Prozentpunkte und den Sondersatz um 0,3 Prozentpunkte zu erhöhen.
   quote: Der Bundesrat will diesen Mehrbedarf durch eine Erhöhung der Mehrwertsteuer ab 2028 für die Dauer von 12 Jahren decken. Der Normalsatz soll befristet um 0,5 Prozentpunkte und der Sondersatz um 0,3 Prozentpunkte steigen.
 - id: f5
   field: initialSituation
   lang: de
-  statement: Der reduzierte Mehrwertsteuersatz soll nicht erhöht werden, um Haushalte mit tiefen Einkommen zu entlasten.
-  quote: Der reduzierte Mehrwertsteuersatz, welcher beispielsweise auf Lebensmittel oder Medikamenten erhoben wird, wird nicht erhöht. Dadurch werden insbesondere Haushalte mit tiefen Einkommen weniger belastet.
+  statement: Zur Verwaltung der Mittel ist die Einrichtung eines verschuldungsfähigen Rüstungsfonds vorgesehen, dessen Mittelverwendung durch das Parlament entschieden wird.
+  quote: Zur effizienten und flexiblen Verwendung der Mittel ist die Schaffung eines Rüstungsfonds vorgesehen. In diesen Fonds fliessen sämtliche Mehreinnahmen aus der befristeten Mehrwertsteuererhöhung sowie ein Teil des ordentlichen Armeebudgets. Während der Laufzeit des Fonds können sämtliche Rüstungsbeschaffungen daraus finanziert werden. Das Parlament entscheidet über die Mittelverwendung des Fonds.
 - id: f6
   field: initialSituation
   lang: de
-  statement: Es ist die Schaffung eines Rüstungsfonds vorgesehen, in den die Mehreinnahmen der Mehrwertsteuer sowie Teile des ordentlichen Armeebudgets fliessen.
-  quote: In diesen Fonds fliessen sämtliche Mehreinnahmen aus der befristeten Mehrwertsteuererhöhung sowie ein Teil des ordentlichen Armeebudgets.
-- id: f7
-  field: initialSituation
-  lang: de
-  statement: Der geplante Rüstungsfonds soll eine maximale Verschuldung von 6 Milliarden Franken ermöglichen, die bis zum Ende der Steuererhöhung abgebaut werden muss.
+  statement: Die maximale Verschuldung des geplanten Rüstungsfonds ist auf 6 Milliarden Franken begrenzt.
   quote: Die Verschuldung ist auf maximal 6 Milliarden Franken begrenzt und muss bis zum Ende der befristeten Mehrwertsteuererhöhung wieder abgebaut sein.
 checks:
-  status: ok
+  status: warn
   rules: []
   ai:
     model:
-      key: mistral-small-4
-      model: mistralai/Mistral-Small-4-119B-2603
-      family: mistral
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
       endpoint: infomaniak
-    date: '2026-12-12'
-    promptVersion: '7'
-    textsHash: 02b9872f2e90
-    sentences: 27
+    date: '2026-12-13'
+    promptVersion: '9'
+    textsHash: 49fed70e92a5
+    sentences: 24
     findings: []
     usage:
-      inputTokens: 32672
-      outputTokens: 2086
-      seconds: 33.6
-      calls: 10
-      chf: 0.008099
+      inputTokens: 10562
+      outputTokens: 1924
+      seconds: 8.7
+      calls: 6
+      chf: 0.012109
       structuredOutput: json_schema
-    dismissed:
-    - check: ai_unsupported
-      lang: de
-      text: teaser
-      sentence: 1
-      detail: '«Rüstungsausgaben der Armee»: Der Satz sagt, dass die Mehrwertsteuererhöhung zur Finanzierung der Rüstungsausgaben der Armee dienen soll. Die Zitate belegen jedoch nur, dass die Mehreinnahmen für prioritäre Rüstungsausgaben der Armee verwendet werden sollen, nicht aber, dass die Erhöhung selbst der Finanzierung dient. Der Satz geht über die Zitate hinaus.'
-      reason: Der Satz sagt, dass die Mehrwertsteuererhöhung selbst der Finanzierung der Rüstungsausgaben dient. Die amtliche Quelle belegt jedoch nur, dass die Mehreinnahmen aus der Mehrwertsteuererhöhung für Rüstungsausgaben verwendet werden sollen. Der Satz geht damit über die Zitate hinaus.
-      evidence: Die dadurch erzielten Mehreinnahmen werden ausschliesslich für prioritäre Rüstungsausgaben der Armee eingesetzt.
-    - check: ai_unsupported
-      lang: de
+    rounds: 2
+    notes:
+    - check: ai_new_fact
+      lang: fr
       text: summaryEasy
       sentence: 2
-      detail: '«Das Geld»: Der Satz sagt, dass das Geld für die Armee bestimmt ist. Die Zitate belegen jedoch nur, dass die Mehreinnahmen für prioritäre Rüstungsausgaben der Armee eingesetzt werden, nicht aber, dass das Geld selbst der Armee gehört. Der Satz geht über die Zitate hinaus.'
-      reason: Der Satz sagt, dass das Geld selbst der Armee gehört, während die Zitate nur von Mehreinnahmen sprechen, die für Rüstungsausgaben der Armee eingesetzt werden.
-      evidence: Die dadurch erzielten Mehreinnahmen werden ausschliesslich für prioritäre Rüstungsausgaben der Armee eingesetzt.
-    - check: ai_translation
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«le taux normal de la TVA»: Der deutsche Satz spricht von "Normalsatz der Mehrwertsteuer", nicht von "taux normal de la TVA".'
-      reason: 'Der Satz in der fr-Fassung sagt etwas anderes als die Stelle in der fr-Fassung des initialSituation-Felds: Er spricht von einer Erhöhung des Normalsatzes um 0,5 Punkte und des Sondersatzes um 0,3 Punkte, während die Stelle von einer Erhöhung des Normalsatzes um 0,5 Punkte und des Sondersatzes um 0,3 Punkte spricht.'
-      evidence: Der Normalsatz soll befristet um 0,5 Prozentpunkte und der Sondersatz um 0,3 Prozentpunkte steigen.
-    - check: ai_translation
-      lang: fr
-      text: summaryEasy
-      sentence: 6
-      detail: '«Le taux réduit reste inchangé.»: Der deutsche Satz spricht von "reduziertem Satz", nicht von "taux réduit".'
-      reason: Der Satz in der fr-Fassung ('Le taux réduit, prélevé entre autres sur les denrées alimentaires et les médicaments, resterait inchangé') entspricht wörtlich der Aussage in der deutschen Fassung ('Der reduzierte Mehrwertsteuersatz, welcher beispielsweise auf Lebensmittel oder Medikamenten erhoben wird, wird nicht erhöht'). Der Befund der ersten Prüfung ist daher nicht zutreffend.
-      evidence: Der reduzierte Mehrwertsteuersatz, welcher beispielsweise auf Lebensmittel oder Medikamenten erhoben wird, wird nicht erhöht.
-    - check: ai_translation
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«Il Consiglio federale intende aumentare, a partire dal 2028 e per 12 anni, l''aliquota normale dell''IVA di 0,5 punti percentuali e l''aliquota speciale di 0,3 punti percentuali.»: Der deutsche Satz spezifiziert die Dauer der Erhöhung («für 12 Jahre»), während der italienische Satz nur «per 12 anni» erwähnt, ohne die explizite Verbindung zur Dauer der Erhöhung.'
-      reason: Der italienische Satz sagt zwar «a partire dal 2028 e per 12 anni», aber er bezieht sich auf den gesamten Mehrbedarf und nicht explizit auf die Dauer der Erhöhung der Mehrwertsteuer. Die deutsche Fassung präzisiert dies mit «für die Dauer von 12 Jahren».
-      evidence: Der Bundesrat will diesen Mehrbedarf durch eine Erhöhung der Mehrwertsteuer ab 2028 für die Dauer von 12 Jahren decken. Der Normalsatz soll befristet um 0,5 Prozentpunkte und der Sondersatz um 0,3 Prozentpunkte steigen.
-    - check: ai_translation
-      lang: it
-      text: summaryEasy
-      sentence: 6
-      detail: '«L''aliquota ridotta resta invariata.»: Der deutsche Satz sagt «Der reduzierte Satz bleibt gleich», während der italienische Satz «L''aliquota ridotta resta invariata» übersetzt. «Invariata» ist eine andere Aussage als «gleich».'
-      reason: Der italienische Satz sagt 'L'aliquota ridotta resta invariata', was wörtlich 'Der reduzierte Mehrwertsteuersatz bleibt unverändert' bedeutet. Der deutsche Satz sagt 'Der reduzierte Satz bleibt gleich', was nicht exakt dasselbe ist, da 'gleich' nicht zwingend 'unverändert' bedeutet. Der Befund trifft nicht zu, da der italienische Satz mit 'resta invariata' eine andere Aussage macht als der deutsche Satz mit 'bleibt gleich'.
-      evidence: Der reduzierte Mehrwertsteuersatz, welcher beispielsweise auf Lebensmittel oder Medikamenten erhoben wird, wird nicht erhöht.
-    confirm:
-      asked: 6
-      confirmed: 0
-      dismissed: 6
-      failed: 0
+      detail: '«L''argent»: Der deutsche Satz sagt ''Das Geld'', nicht ''L''argent'' als bestimmter Artikel; aber eigentlich ist der Befund, dass ''Das Geld'' im Deutschen unbestimmt ist, während ''L''argent'' im Französischen generisch ist. Kein Befund nach Anweisung, da keine Tatsachenänderung.'
+      kind: addition
 source:
-  snapshot: parl_ws/nr/session_5216/20261212T193056Z
-  downloadedAt: '2026-12-12T19:32:09+00:00'
+  snapshot: parl_ws/nr/session_5216/20261213T060116Z
+  downloadedAt: '2026-12-13T06:02:27+00:00'
   fields: [title, initialSituation]
   hash: sha256:886fac2b93d4ad2f
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260051
 generated:
-  date: '2026-12-12'
+  date: '2026-12-13'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.11.1
-  promptVersion: '7'
-  promptHash: 5f21ac91b6ac
+  configVersion: 0.13.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -341,11 +290,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 11052
-    outputTokens: 1642
-    seconds: 18.6
-    calls: 5
-    chf: 0.002867
+    inputTokens: 13781
+    outputTokens: 1662
+    seconds: 20.3
+    calls: 6
+    chf: 0.003421
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -359,3 +308,30 @@ generated:
   translation:
     from: de
     languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«dès 2028 et pour une durée limitée»: Der deutsche Satz nennt nur ''ab 2028'' und ''befristet'', aber nicht ''dès 2028 et pour une durée limitée'' als zusammenhängende Formulierung; ''dès 2028'' ist korrekt, aber ''pour une durée limitée'' ist keine explizite Zeitangabe im Deutschen'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«L''argent»: Der deutsche Satz sagt ''Das Geld'', nicht ''L''argent'' als unbestimmter Begriff; die Übersetzung verallgemeinert ''Mehreinnahmen'' zu ''L''argent'', was eine andere Nuance ist'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«12 ans»: Der deutsche Satz enthält keine Zahl ''12'', sondern nur ''für 12 Jahre'' – doch ''12 ans'' ist korrekt übersetzt. Warte: Der deutsche Satz sagt ''für 12 Jahre'', also ist ''12 ans'' korrekt. Nein, ''12 Jahre'' ist im Deutschen, ''12 ans'' im Französischen – das ist korrekt. Aber: Der deutsche Satz ist ''Die Erhöhung soll ab 2028 für 12 Jahre gelten.'' – ''12 ans'' ist korrekt. Doch ''dès 2028'' ist ''ab 2028''. Verdict: ok.'
+      kind: addition
+    previous:
+      fr.summary.1: Le Conseil fédéral demande d'augmenter, dès 2028 et pour une durée limitée, le taux normal de la TVA de 0,5 point de pourcentage et le taux spécial de 0,3 point de pourcentage.
+      fr.summaryEasy.2: L'argent doit servir pour l'armée.
+      fr.summaryEasy.3: L'augmentation doit durer 12 ans dès 2028.
+    changedSentences: 0
+    retranslated: [fr.summary.1, fr.summaryEasy.2, fr.summaryEasy.3]

@@ -45,6 +45,11 @@ export const ldJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c')
 // Strukturierte Daten (schema.org): Startseite WebSite + Organization, Daten-Seite Dataset.
 // Organization nur mit Name und Adresse. CC BY 4.0 gilt nur für die eigenen Auswertungen, nicht für
 // Daten und amtliche Texte der Parlamentsdienste (Supervision CF3, wie Daten-Seite und llms.txt).
+// Seite der Quelle mit ihren Nutzungsbedingungen (Quelle nennen, Daten nicht verändern)
+const SOURCE_URL = 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services'
+
+// Google prüft auch das verschachtelte Dataset der Quelle: description ist Pflicht, creator und
+// license werden empfohlen (Search Console, 14.12.2026).
 export function jsonLd({ kind, lang, url, description, site, coverage, downloads, brand }) {
   if ((kind === 'home' || kind === 'data') && !brand) throw new Error('Markenname fehlt (og:site_name in index.html)')
   const org = { '@type': 'Organization', '@id': `${site}/#org`, name: brand, url: `${site}/` }
@@ -69,7 +74,11 @@ export function jsonLd({ kind, lang, url, description, site, coverage, downloads
         isBasedOn: {
           '@type': 'Dataset',
           name: 'Open Data Web Services der Parlamentsdienste der Bundesversammlung',
-          url: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+          description: 'Open-Data-Webservice ws.parl.ch der Parlamentsdienste der Bundesversammlung, Bern: Quelle der Einzelstimmen im Nationalrat und im Ständerat.',
+          url: SOURCE_URL,
+          creator: { '@type': 'Organization', name: 'Parlamentsdienste der Bundesversammlung', url: 'https://www.parlament.ch/' },
+          // Keine benannte Lizenz: Es gelten die Nutzungsbedingungen auf der Seite der Quelle
+          license: SOURCE_URL,
           conditionsOfAccess: 'Bedingungen der Parlamentsdienste; nicht unter CC BY 4.0',
         },
         spatialCoverage: 'Schweiz',
