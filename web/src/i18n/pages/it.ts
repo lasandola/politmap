@@ -472,9 +472,9 @@ const pages: PageMessages = {
       },
       evaluated: (council, sessions) => `Analizzato in ${council}: ${sessions}.`,
       timelineHint: 'Una casella è una sessione ordinaria. Piena: analizzata; tratteggiata: non ancora analizzata.',
-      more: [
-        'L’interfaccia non attribuisce le votazioni del Consiglio degli Stati ad alcuna sessione. Le attribuiamo tramite la data: una votazione appartiene a una sessione se cade tra il suo primo e il suo ultimo giorno. Dal 2022 ogni votazione cade in esattamente una sessione.',
-        'Con seggi vacanti ci sono meno voti individuali che seggi, a volte 199 in Consiglio nazionale, 44 o 45 in Consiglio degli Stati. La verifica avviene quindi rispetto al risultato dell’interfaccia, non al numero di seggi.',
+      more: (srSince) => [
+        `L’interfaccia non attribuisce le votazioni del Consiglio degli Stati ad alcuna sessione. Le attribuiamo tramite la data: una votazione appartiene a una sessione se cade tra il suo primo e il suo ultimo giorno. Nelle sessioni analizzate${srSince != null ? ` dal ${srSince}` : ''} ogni votazione cade in esattamente una sessione.`,
+        'Se un seggio è vacante, ci sono meno voti individuali che seggi. La verifica avviene quindi rispetto al risultato dell’interfaccia, non al numero di seggi.',
         'Per alcune votazioni l’interfaccia non fornisce un oggetto con numero. Contano come tutte le altre, ma compaiono senza link a Curia Vista.',
       ],
     },
@@ -509,7 +509,8 @@ const pages: PageMessages = {
           ['P', 'presidenza', 'non conta per alcun gruppo'],
         ],
         unknown: 'Un codice sconosciuto interrompe l’elaborazione, invece di contare in modo sbagliato in silenzio.',
-        sums: 'Per ogni votazione i voti individuali devono corrispondere, codice per codice, al risultato indicato dall’interfaccia stessa. Non ci sono mai più voti individuali che seggi (200 o 46). Altrimenti l’elaborazione si interrompe e nulla viene pubblicato.',
+        sums: (nr, sr) =>
+          `Per ogni votazione i voti individuali devono corrispondere, codice per codice, al risultato indicato dall’interfaccia stessa. Non ci sono mai più voti individuali che seggi${nr != null && sr != null ? ` (${nr} o ${sr})` : ''}. Altrimenti l’elaborazione si interrompe e nulla viene pubblicato.`,
         final: 'Un bilancio è concluso solo se il download è avvenuto dopo l’ultimo giorno di sessione (ora di Zurigo). Prima è provvisorio.',
         checks:
           'Il secondo programma non condivide codice con l’analisi. Ricalcola dai dati grezzi la cifra chiave, la classificazione di ogni votazione e le posizioni dei gruppi, e verifica regole come «nessuna quota sotto il minimo» e «ogni citazione di un testo IA figura alla lettera nella fonte». Un errore blocca una pubblicazione automatica.',

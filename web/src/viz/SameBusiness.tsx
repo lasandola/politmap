@@ -2,7 +2,7 @@ import type { SessionReport, VoteSummary } from '../data/types'
 import { pick, useI18n, voteSubline } from '../i18n'
 import { Link } from '../layout/Link'
 import { type CouncilSlug, sectionPath, votePath } from '../lib/route'
-import { chronological, subjectText } from '../lib/votes'
+import { businessRef, chronological, subjectText } from '../lib/votes'
 import { CellLegend, VoteCell } from './VoteCell'
 
 const WINDOW = 7
@@ -26,7 +26,7 @@ export function SameBusiness({ report, vote, council, scope }: Props) {
   const at = list.findIndex((v) => v.id === vote.id)
   const start = Math.max(0, Math.min(at - 3, list.length - WINDOW))
   const shown = list.slice(start, start + WINDOW)
-  const listHref = `${sectionPath(lang, 'votes', council, scope)}?q=${encodeURIComponent(vote.business.number)}`
+  const listHref = `${sectionPath(lang, 'votes', council, scope)}?q=${encodeURIComponent(businessRef(vote.business, lang))}`
   return (
     <section className="same-business" aria-labelledby="same-h">
       <div className="same-head">

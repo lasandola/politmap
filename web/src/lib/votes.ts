@@ -5,6 +5,24 @@ export const VOTE_TYPES: VoteType[] = ['final', 'overall', 'entry', 'detail', 'p
 
 export const isKeyVote = (v: VoteSummary) => v.voteType === 'final' || v.voteType === 'overall'
 
+// Kurzbezeichnung des Geschäfts einer Abstimmung: die Nummer, ohne Nummer (Abstimmung ohne Geschäft,
+// z. B. Ordnungsantrag) der amtliche Titel, wie ihn die Schnittstelle liefert
+export function businessRef(business: Pick<VoteSummary['business'], 'number' | 'title'>, lang: Lang): string {
+  return business.number ?? pick(business.title, lang).trim()
+}
+
+// Kurzbezeichnung mit Abstimmungstyp (Seitentitel, Brotkrumen), ohne Doppel, wenn Titel und Typ gleich
+// lauten (Ordnungsantrag ohne Geschäft)
+export function voteLabel(v: Pick<VoteSummary, 'business'>, lang: Lang, typeLabel: string): string {
+  const ref = businessRef(v.business, lang)
+  return ref.toLowerCase() === typeLabel.toLowerCase() ? ref : `${ref} ${typeLabel}`
+}
+
+// Nummer und Titel zusammen; ohne Nummer nur der Titel
+export function businessLine(business: Pick<VoteSummary['business'], 'number' | 'title'>, lang: Lang): string {
+  return [business.number, pick(business.title, lang).trim()].filter(Boolean).join(' ')
+}
+
 // Gegenstand als Untertitel, oder leer, wenn er nur den Abstimmungstyp nennt («Gesamtabstimmung»,
 // «Vote sur l'ensemble», gleich in welcher Sprache). Geprüft mit den Typmustern aus rules.yaml
 // (vote_types, im Export) und der Bezeichnung in der Oberflächensprache.
@@ -96,7 +114,7 @@ export function committeeNames(business: Business | undefined, lang: Lang): stri
 // Strang. Jede bleibt eine eigene Karte, eine Linie links verbindet sie (7.12.2026).
 export interface Run<T> {
   items: T[]
-  businessNumber: string
+  businessNumber: string | null // null ohne Geschäftsnummer: dann businessRef(items[0].business)
 }
 export function businessRuns<T extends Pick<VoteSummary, 'businessId' | 'business'>>(votes: T[]): Run<T>[] {
   const runs: Run<T>[] = []

@@ -5,7 +5,7 @@ import { Link } from '../layout/Link'
 import { NameList } from '../layout/NameList'
 import { abbrs, orderedGroups } from '../lib/groups'
 import { splitSessionId, votePath } from '../lib/route'
-import { businessPositions, businessRuns, isKeyVote, patternOfVote, sidesOf, subjectText, voteKind } from '../lib/votes'
+import { businessPositions, businessRef, businessRuns, isKeyVote, patternOfVote, sidesOf, subjectText, voteKind } from '../lib/votes'
 import { AiTeaser } from './AiText'
 import { MajorityPattern } from './MajorityPattern'
 
@@ -67,7 +67,7 @@ export function KeyVotes({ report }: { report: SessionReport }) {
                 </div>
                 <div className="key-main">
                   <p className="meta">
-                    {v.business.number} · {pick(v.business.type, lang)}
+                    {[v.business.number, pick(v.business.type, lang)].filter(Boolean).join(' · ')}
                   </p>
                   <Link className="title" href={votePath(lang, council, scope, v.id)}>
                     {pick(v.business.title, lang)}
@@ -92,7 +92,7 @@ export function KeyVotes({ report }: { report: SessionReport }) {
             )
           })
           return n > 1 ? (
-            <div key={`run-${run.items[0].id}`} className="run" role="group" aria-label={m.thread.run(n, run.businessNumber)}>
+            <div key={`run-${run.items[0].id}`} className="run" role="group" aria-label={m.thread.run(n, run.businessNumber ?? businessRef(run.items[0].business, lang))}>
               {cards}
             </div>
           ) : (

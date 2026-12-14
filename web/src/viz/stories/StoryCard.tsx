@@ -415,7 +415,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
         note: (
           <div className="st-note">
             <p className="st-biz">
-              {vote.number} {full}
+              {[vote.number, full].filter(Boolean).join(' ')}
             </p>
             {subline && (
               <p className="st-line st-line-2" title={subline}>
