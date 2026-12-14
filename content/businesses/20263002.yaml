@@ -173,6 +173,19 @@ checks:
       text: summaryEasy
       sentence: 6
       detail: '«Der Bundesrat will»: Der Zitatgeber ist nicht angegeben; das Zitat stammt aus der Antwort des Bundesrats, aber der Satz behauptet fälschlich, der Bundesrat wolle selbst die Ablehnung. Die amtlichen Angaben nennen nur die Kommission als Urheberschaft der Motion.'
+    usage:
+      inputTokens: 16358
+      outputTokens: 3322
+      seconds: 15.4
+      calls: 9
+      chf: 0.019781
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -197,18 +210,6 @@ checks:
       sentence: 5
       detail: '«oggi»: Der deutsche Satz sagt ''fehlen heute Informationen'', die Übersetzung fügt ''oggi'' (heute) hinzu, was im Deutschen steht – kein Befund. Aber: Der deutsche Satz sagt ''Informationen für Anpassungen'', die Übersetzung sagt ''informazioni per adattare'' – ok. Prüfung: ''heute'' ist im Deutschen, ''oggi'' entspricht. Kein Befund.'
       kind: addition
-    usage:
-      inputTokens: 16358
-      outputTokens: 3322
-      seconds: 15.4
-      calls: 9
-      chf: 0.019781
-      structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:34+00:00'

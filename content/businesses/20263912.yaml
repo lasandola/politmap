@@ -135,6 +135,15 @@ checks:
       text: summaryEasy
       sentence: 2
       detail: '«laut Begründung»: Die Begründung erklärt nur, was Suspendierungsklauseln sind und warum sie schädlich sind, nicht dass die Schweiz sie nicht mehr nutzen soll. Der Auftrag, keine Klauseln mehr aufzunehmen, steht nur im submittedText.'
+    usage:
+      inputTokens: 10764
+      outputTokens: 2251
+      seconds: 9.7
+      calls: 6
+      chf: 0.013211
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -147,14 +156,6 @@ checks:
       sentence: 1
       detail: '«riguarda le clausole nei trattati sulla sicurezza»: Der deutsche Satz sagt, die Motion will Regeln ändern, nicht dass sie nur ''betrifft'' oder ''geht um'' Klauseln'
       kind: subject
-    usage:
-      inputTokens: 10764
-      outputTokens: 2251
-      seconds: 9.7
-      calls: 6
-      chf: 0.013211
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:34+00:00'

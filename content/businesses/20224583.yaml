@@ -138,12 +138,6 @@ checks:
       text: summaryEasy
       sentence: 3
       detail: '«Lebensmittel sollen, wenn möglich, ein Mindesthaltbarkeitsdatum bekommen»: Der Satz lässt den entscheidenden Zusatz «statt mit dem Verbrauchsdatum VD» weg und suggeriert eine allgemeine Einführung des MHD, während das Zitat die Ersetzung des bestehenden Verbrauchsdatums durch MHD/MHD+ fordert.'
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«derrate alimentari»: Der deutsche Satz sagt ''Lebensmittel'', die Übersetzung sagt ''derrate alimentari'' (Nahrungsmittel/Vorräte), was einen anderen Gegenstand bezeichnet als die allgemeinen Lebensmittel'
-      kind: subject
     usage:
       inputTokens: 10174
       outputTokens: 1883
@@ -152,6 +146,13 @@ checks:
       chf: 0.011753
       structuredOutput: json_schema
     rounds: 2
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«derrate alimentari»: Der deutsche Satz sagt ''Lebensmittel'', die Übersetzung sagt ''derrate alimentari'' (Nahrungsmittel/Vorräte), was einen anderen Gegenstand bezeichnet als die allgemeinen Lebensmittel'
+      kind: subject
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:19+00:00'

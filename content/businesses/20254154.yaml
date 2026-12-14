@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -123,7 +123,16 @@ checks:
     promptVersion: '9'
     textsHash: 39b887fdeac8
     sentences: 27
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10744
+      outputTokens: 1761
+      seconds: 6.8
+      calls: 6
+      chf: 0.011729
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -136,14 +145,6 @@ checks:
       sentence: 2
       detail: '«le personnel coûte»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung lässt diese Zuschreibung weg und stellt es als Fakt dar'
       kind: actor
-    usage:
-      inputTokens: 10744
-      outputTokens: 1761
-      seconds: 6.8
-      calls: 6
-      chf: 0.011729
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:27+00:00'

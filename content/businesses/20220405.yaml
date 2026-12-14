@@ -124,7 +124,7 @@ facts:
   statement: Der Bundesrat hat dem vorgeschlagenen Entwurf zur Änderung des Landwirtschaftsgesetzes zugestimmt.
   quote: An seiner Sitzung vom 22. April 2026 hat der Bundesrat dem Entwurf zur Änderung des Landwirtschaftsgesetzes zugestimmt, wie er im Bericht der WAK-N zur parlamentarischen Initiative «Einführung einer Klimareserve für Schweizer Weine» vorgeschlagen wurde.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -153,7 +153,16 @@ checks:
     promptVersion: '9'
     textsHash: 50dac048a49e
     sentences: 36
-    findings:
+    findings: []
+    usage:
+      inputTokens: 12096
+      outputTokens: 2985
+      seconds: 25.7
+      calls: 6
+      chf: 0.016213
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -166,14 +175,6 @@ checks:
       sentence: 3
       detail: '«plus élevée»: Der deutsche Satz sagt nur ''höhere Ernte'', nicht explizit ''plus élevée'' (höher als etwas). Die französische Übersetzung impliziert einen Vergleich, der im Deutschen nicht steht; allerdings ist im Kontext klar, dass ''höher'' relativ zur kantonalen Quote gemeint ist. Bei genauer Betrachtung: Der deutsche Satz ist elliptisch (''höhere Ernte'' = höher als ohne Reserve), die französische Version ebenfalls. Nach erneuter Prüfung: ''höhere Ernte'' und ''récolte plus élevée'' sind gleichbedeutend, beide implizieren einen Vergleich ohne ihn explizit zu nennen.'
       kind: addition
-    usage:
-      inputTokens: 12096
-      outputTokens: 2985
-      seconds: 25.7
-      calls: 6
-      chf: 0.016213
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:19+00:00'

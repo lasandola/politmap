@@ -361,9 +361,10 @@ def verify_check(
                     continue
                 la, kind, n = where[x["id"]]
                 text = record["texts"][la][kind][n - 1]["text"]
-                # fr und it: nur, was im Lauf sperrt (generate.ai_check: Arten unter
-                # ai_check.blocking_kinds, new_fact und Befunde mit falschem Zitat)
-                blocks = (
+                # Nur, was im Lauf sperrt (generate.ai_check): Sprache unter
+                # ai_check.blocking_languages, in fr und it dann Arten unter
+                # ai_check.blocking_kinds, new_fact und Befunde mit falschem Zitat
+                blocks = la in settings.check_blocking_languages and (
                     not kinds
                     or x["verdict"] == "new_fact"
                     or x.get("kind") in settings.check_blocking_kinds

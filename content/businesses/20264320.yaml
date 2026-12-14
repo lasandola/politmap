@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -134,7 +134,16 @@ checks:
     promptVersion: '9'
     textsHash: d50054e56620
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10603
+      outputTokens: 2301
+      seconds: 9.3
+      calls: 6
+      chf: 0.013265
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -147,14 +156,6 @@ checks:
       sentence: 2
       detail: '«un reddito»: Der deutsche Satz sagt «wie ein Einkommen», nicht «wie ein Einkommen» allgemein – die Übersetzung lässt das «AHV-pflichtiges» weg, was eine Tatsache weglässt, aber «un reddito» ohne weitere Qualifizierung ist keine hinzugefügte Tatsache. Prüfung: Der deutsche Satz spezifiziert «AHV-pflichtiges Einkommen», die Übersetzung sagt nur «reddito». Das ist eine unterspezifizierte Übersetzung, keine hinzugefügte Tatsache. Kein Befund.'
       kind: addition
-    usage:
-      inputTokens: 10603
-      outputTokens: 2301
-      seconds: 9.3
-      calls: 6
-      chf: 0.013265
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:37+00:00'

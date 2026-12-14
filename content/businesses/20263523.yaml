@@ -106,7 +106,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -123,7 +123,16 @@ checks:
     promptVersion: '9'
     textsHash: 4698f5331f67
     sentences: 27
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10418
+      outputTokens: 1802
+      seconds: 7.0
+      calls: 6
+      chf: 0.011657
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -142,14 +151,6 @@ checks:
       sentence: 2
       detail: '«deve contribuire ai costi»: Der deutsche Satz sagt ''mitbezahlen'', nicht ''muss beitragen''; ''deve'' fügt eine stärkere Verpflichtung hinzu, die im Deutschen nicht steht'
       kind: addition
-    usage:
-      inputTokens: 10418
-      outputTokens: 1802
-      seconds: 7.0
-      calls: 6
-      chf: 0.011657
-      structuredOutput: json_schema
-    rounds: 2
 rejectedFacts:
 - id: f4
   field: response

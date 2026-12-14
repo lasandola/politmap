@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -138,7 +138,16 @@ checks:
     promptVersion: '9'
     textsHash: 7bb74ea1c756
     sentences: 27
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10301
+      outputTokens: 2147
+      seconds: 12.4
+      calls: 6
+      chf: 0.012622
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -157,14 +166,6 @@ checks:
       sentence: 1
       detail: '«di non aumentare le spese»: Der deutsche Satz sagt ''Verbot für höhere Ausgaben'', nicht ''nicht erhöhen''; die Übersetzung lässt das Verbotselement fallen und formuliert als bloßes Nicht-Erhöhen'
       kind: addition
-    usage:
-      inputTokens: 10301
-      outputTokens: 2147
-      seconds: 12.4
-      calls: 6
-      chf: 0.012622
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:36+00:00'

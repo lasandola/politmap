@@ -108,7 +108,7 @@ facts:
   statement: Der Bundesrat strebt an, die Anzahl der ausserparlamentarischen Kommissionen per 1. Januar 2028 um mehr als 16 Prozent zu reduzieren.
   quote: Durch die beschlossenen und die dem Parlament unterbreiteten Auflösungen könnte die Zahl der ausserparlamentarischen Kommissionen per 1. Januar 2028 um mehr als 16 Prozent reduziert werden.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
@@ -130,7 +130,16 @@ checks:
     promptVersion: '9'
     textsHash: b11b87fe9093
     sentences: 21
-    findings:
+    findings: []
+    usage:
+      inputTokens: 8947
+      outputTokens: 1664
+      seconds: 7.6
+      calls: 6
+      chf: 0.01036
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -149,14 +158,6 @@ checks:
       sentence: 2
       detail: '«nuovi»: Der deutsche Satz sagt ''zu zwei Gruppen'', nicht ''zu zwei neuen Gruppen'''
       kind: addition
-    usage:
-      inputTokens: 8947
-      outputTokens: 1664
-      seconds: 7.6
-      calls: 6
-      chf: 0.01036
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:33+00:00'

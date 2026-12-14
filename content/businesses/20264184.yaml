@@ -135,6 +135,15 @@ checks:
       text: summaryEasy
       sentence: 3
       detail: '«Es geht um»: Der Satz behauptet, es gehe nur um Kosten für Staat und private Haushalte, aber die Zitate verlangen auch die Darstellung von Auswirkungen auf Kantone, Gemeinden, Sozial- und Vorsorgewerke, Gesundheits- und Pflegewesen sowie Unternehmen und die Volkswirtschaft.'
+    usage:
+      inputTokens: 12039
+      outputTokens: 3137
+      seconds: 23.8
+      calls: 7
+      chf: 0.016634
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -159,14 +168,6 @@ checks:
       sentence: 2
       detail: '«fino al 2050»: Der deutsche Satz nennt auch 2040 (»bis 2050« umfasst nicht explizit 2040 als Zwischenjahr)'
       kind: omission
-    usage:
-      inputTokens: 12039
-      outputTokens: 3137
-      seconds: 23.8
-      calls: 7
-      chf: 0.016634
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:36+00:00'

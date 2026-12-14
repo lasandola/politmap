@@ -106,7 +106,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -145,7 +145,16 @@ checks:
     promptVersion: '9'
     textsHash: 18cdddeb2ae3
     sentences: 27
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10079
+      outputTokens: 2472
+      seconds: 12.0
+      calls: 6
+      chf: 0.013463
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -176,14 +185,6 @@ checks:
       sentence: 2
       detail: '«dovrebbero essere ridotti»: Der deutsche Satz sagt ''sollen abgebaut werden'' (Aufhebung), die Übersetzung sagt ''dovrebbero essere ridotti'' (sollten reduziert werden) – doch das eigentliche Problem ist ''ridotti'' statt ''eliminati''; aber hauptsächlich: der deutsche Satz hat kein ''sollten'' sondern ''sollen''. Warte – das ist Modus, kein Befund. Aber ''ridotti'' (reduziert) statt ''abgebaut'' (eliminiert/aufgehoben) ist eine Nuance. Doch der entscheidende Punkt: ''dovrebbero'' ist Modus, kein Befund. ''ridotti'' ist Wortwahl. Kein Befund. Warte nochmals: Der deutsche Satz sagt ''Verbote und Regulierungen abgebaut werden'' – die Übersetzung sagt ''divieti e regolamentazioni... ridotti''. ''Ridotti'' ist schwächer als ''abgebaut'', aber keine Tatsachenänderung. Doch ''dovrebbero'' statt ''sollen'' ist im Prompt als ok erwähnt. Hmm, aber gibt es eine hinzugefügte Tatsache? Nein. verdict: ok? Warte – ich prüfe nochmals: ''impediscono situazioni di esercitazione realistiche'' – das deutsche ''echte Übungssituationen'' ist ok. verdict: ok?'
       kind: addition
-    usage:
-      inputTokens: 10079
-      outputTokens: 2472
-      seconds: 12.0
-      calls: 6
-      chf: 0.013463
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:26+00:00'

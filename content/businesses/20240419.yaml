@@ -127,6 +127,15 @@ checks:
       text: summaryEasy
       sentence: 4
       detail: '«in Ausnahmen»: Das Zitat sagt ''in Fällen, in denen ein Elternteil für die Übernahme der elterlichen Sorge nicht in Frage kommt'', nicht allgemein ''in Ausnahmen''.'
+    usage:
+      inputTokens: 9476
+      outputTokens: 1679
+      seconds: 13.2
+      calls: 6
+      chf: 0.010723
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
@@ -139,14 +148,6 @@ checks:
       sentence: 4
       detail: '«APM»: Der deutsche Satz sagt KESB, nicht APM. APM steht für ''autorità parentale congiunta'', nicht für die Kindes- und Erwachsenenschutzbehörde.'
       kind: actor
-    usage:
-      inputTokens: 9476
-      outputTokens: 1679
-      seconds: 13.2
-      calls: 6
-      chf: 0.010723
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:20+00:00'

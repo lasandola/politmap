@@ -151,6 +151,15 @@ checks:
       text: summary
       sentence: 2
       detail: '«Bundesamt für Umwelt»: Das Zitat nennt ''Bundesamt für Umwelt (BAFU)'', nicht ''Bundesamt für Umwelt'' als vollständigen Namen; zudem ist die Zuschreibung im Zitat anders formuliert als im Satz.'
+    usage:
+      inputTokens: 11284
+      outputTokens: 2927
+      seconds: 22.7
+      calls: 6
+      chf: 0.015551
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -175,14 +184,6 @@ checks:
       sentence: 3
       detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung fügt die Zuordnung «Secondo la motivazione» hinzu, die im deutschen Satz nicht steht. Zwar ist «motivazione» die amtliche Bezeichnung für «Begründung», aber der deutsche Satz sagt «Laut Begründung», nicht «Gemäss der Begründung der Motion» oder ähnlich. Die Einleitung «Secondo la motivazione» suggeriert eine stärkere Zuordnung als im deutschen Original.'
       kind: actor
-    usage:
-      inputTokens: 11284
-      outputTokens: 2927
-      seconds: 22.7
-      calls: 6
-      chf: 0.015551
-      structuredOutput: json_schema
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: submittedText

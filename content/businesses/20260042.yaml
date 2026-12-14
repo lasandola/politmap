@@ -162,6 +162,15 @@ checks:
       text: summary
       sentence: 3
       detail: '«Luftfahrt»: Die Zitate nennen Cell-Broadcast-Alarmierung, nicht Luftfahrt. Die 0,7 Millionen betreffen eine nicht näher spezifizierte Korrektur, nicht Luftfahrt.'
+    usage:
+      inputTokens: 13474
+      outputTokens: 6299
+      seconds: 37.7
+      calls: 7
+      chf: 0.026981
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -216,14 +225,6 @@ checks:
       sentence: 4
       detail: '«in occasione di grandi eventi»: Der deutsche Satz sagt ''für die Sicherheit bei Grossanlässen'', die Übersetzung sagt ''per la sicurezza in occasione di grandi eventi''. ''Grossanlässen'' = Grossanlässe/grosse Veranstaltungen, ''grandi eventi'' = grosse Ereignisse/Veranstaltungen. Das ist ähnlich. Aber ''in occasione di'' = anlässlich von, bei Gelegenheit von. Der deutsche Satz sagt ''bei Grossanlässen'' = bei Grossanlässen. ''In occasione di'' fügt eine Nuance hinzu. Aber ist das eine neue Tatsache? Nein, eher Nuance. Warte – der deutsche Satz in summary.3 sagt ''Sicherheitskosten von Kantonen und Städten'', die summaryEasy.4 vereinfacht zu ''Sicherheit bei Grossanlässen''. Das ist eine andere Vereinfachung, aber der deutsche Satz der summaryEasy.4 sagt explizit ''Sicherheit bei Grossanlässen''. Also kein Befund.'
       kind: addition
-    usage:
-      inputTokens: 13474
-      outputTokens: 6299
-      seconds: 37.7
-      calls: 7
-      chf: 0.026981
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:25+00:00'

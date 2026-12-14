@@ -136,7 +136,7 @@ checks:
     text: teaser
     detail: 122 Zeichen, Ziel 120
   - check: too_long
-    level: fail
+    level: warn
     lang: fr
     text: summary
     detail: 778 Zeichen, höchstens 750 (Ziel 600)
@@ -147,7 +147,7 @@ checks:
     sentence: 3
     detail: 18 Wörter, Ziel 15
   - check: sentence_too_long
-    level: fail
+    level: warn
     lang: fr
     text: summaryEasy
     sentence: 4
@@ -158,7 +158,7 @@ checks:
     text: teaser
     detail: 129 Zeichen, Ziel 120
   - check: too_long
-    level: fail
+    level: warn
     lang: it
     text: summary
     detail: 771 Zeichen, höchstens 750 (Ziel 600)
@@ -193,6 +193,15 @@ checks:
       text: summaryEasy
       sentence: 4
       detail: '«mit einer höheren Ausbildung»: Das Zitat spricht von ''höhere Berufsbildung oder ein Postdoktorat'', nicht allgemein von ''höherer Ausbildung''. Zudem fehlt die Bedingung ''von hohem wissenschaftlichem oder wirtschaftlichem Interesse''.'
+    usage:
+      inputTokens: 13965
+      outputTokens: 3802
+      seconds: 21.9
+      calls: 7
+      chf: 0.019785
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -235,14 +244,6 @@ checks:
       sentence: 4
       detail: '«devono trovare più facilmente lavoro»: Der deutsche Satz sagt, der Zugang zum Arbeitsmarkt «soll erleichtert werden» (passiv, vom Staat), die Übersetzung sagt «devono trovare più facilmente lavoro» (sie müssen leichter Arbeit finden), was eine subjektive Leistung der Betroffenen impliziert und die staatliche Erleichterung weglässt.'
       kind: addition
-    usage:
-      inputTokens: 13965
-      outputTokens: 3802
-      seconds: 21.9
-      calls: 7
-      chf: 0.019785
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:25+00:00'

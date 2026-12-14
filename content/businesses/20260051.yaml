@@ -105,7 +105,7 @@ facts:
   statement: Die maximale Verschuldung des geplanten Rüstungsfonds ist auf 6 Milliarden Franken begrenzt.
   quote: Die Verschuldung ist auf maximal 6 Milliarden Franken begrenzt und muss bis zum Ende der befristeten Mehrwertsteuererhöhung wieder abgebaut sein.
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -117,13 +117,7 @@ checks:
     promptVersion: '9'
     textsHash: 49fed70e92a5
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 2
-      detail: '«L''argent»: Der deutsche Satz sagt ''Das Geld'', nicht ''L''argent'' als bestimmter Artikel; aber eigentlich ist der Befund, dass ''Das Geld'' im Deutschen unbestimmt ist, während ''L''argent'' im Französischen generisch ist. Kein Befund nach Anweisung, da keine Tatsachenänderung.'
-      kind: addition
+    findings: []
     usage:
       inputTokens: 10562
       outputTokens: 1924
@@ -132,6 +126,13 @@ checks:
       chf: 0.012109
       structuredOutput: json_schema
     rounds: 2
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«L''argent»: Der deutsche Satz sagt ''Das Geld'', nicht ''L''argent'' als bestimmter Artikel; aber eigentlich ist der Befund, dass ''Das Geld'' im Deutschen unbestimmt ist, während ''L''argent'' im Französischen generisch ist. Kein Befund nach Anweisung, da keine Tatsachenänderung.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:27+00:00'

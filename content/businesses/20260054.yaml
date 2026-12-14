@@ -150,24 +150,6 @@ checks:
       text: summaryEasy
       sentence: 4
       detail: '«Das Geld ist für die Paralympischen Spiele, den ÖV und die Trägerorganisation»: Der Satz lässt den vierten Verwendungszweck ''Deckung möglicher, heute noch nicht absehbarer Aufwände'' sowie die konkreten Millionenbeträge und den Aspekt der Mitfinanzierung/Verbilligung weg.'
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«à d''éventuelles dépenses imprévisibles aujourd''hui»: Der deutsche Satz sagt ''mögliche, heute noch nicht absehbare Aufwände'', nicht ''imprévisibles aujourd''hui'' – die Übersetzung suggeriert, sie seien heute unvorhersehbar, was enger ist als ''nicht absehbar'''
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«eventuali spese oggi non ancora prevedibili»: Der deutsche Satz sagt „mögliche, heute noch nicht absehbare Aufwände“ – „spese“ (Kosten/Ausgaben) ist enger als „Aufwände“, aber „eventuali spese oggi non ancora prezevedibili“ fügt „oggi“ (heute) hinzu, was im Deutschen zwar impliziert ist, aber auch wörtlich steht. Korrektur: Kein Befund, da „heute noch“ = „oggi non ancora“. Verdict: ok'
-      kind: addition
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«i trasporti pubblici»: Der deutsche Satz sagt ''den ÖV'' (öffentlicher Verkehr), nicht ''trasporti pubblici'' (öffentliche Transporte/öffentliche Verkehrsmittel). Im Schweizer Kontext ist ''ÖV'' die gängige Abkürzung für den öffentlichen Verkehr, während ''trasporti pubblici'' eher auf öffentliche Verkehrsmittel im allgemeinen Sinne hindeutet und nicht die spezifische Schweizer Bezeichnung ist.'
-      kind: subject
     usage:
       inputTokens: 14193
       outputTokens: 3636
@@ -188,6 +170,24 @@ checks:
       sentence: 4
       detail: '«i trasporti pubblici»: Der deutsche Satz sagt „den ÖV“ (öffentlichen Verkehr), was präziser ist als „trasporti pubblici“, aber synonym. Korrektur: Kein Befund. Aber der deutsche Satz hat vier Elemente (Paralympische Spiele, ÖV, Trägerorganisation, mögliche Aufwände), der italienische nur drei. Prüfung: „Das Geld ist für die Paralympischen Spiele, den ÖV und die Trägerorganisation“ – tatsächlich fehlen die „möglichen, heute noch nicht absehbaren Aufwände“. Verdict: omission'
       kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«à d''éventuelles dépenses imprévisibles aujourd''hui»: Der deutsche Satz sagt ''mögliche, heute noch nicht absehbare Aufwände'', nicht ''imprévisibles aujourd''hui'' – die Übersetzung suggeriert, sie seien heute unvorhersehbar, was enger ist als ''nicht absehbar'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«eventuali spese oggi non ancora prevedibili»: Der deutsche Satz sagt „mögliche, heute noch nicht absehbare Aufwände“ – „spese“ (Kosten/Ausgaben) ist enger als „Aufwände“, aber „eventuali spese oggi non ancora prezevedibili“ fügt „oggi“ (heute) hinzu, was im Deutschen zwar impliziert ist, aber auch wörtlich steht. Korrektur: Kein Befund, da „heute noch“ = „oggi non ancora“. Verdict: ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i trasporti pubblici»: Der deutsche Satz sagt ''den ÖV'' (öffentlicher Verkehr), nicht ''trasporti pubblici'' (öffentliche Transporte/öffentliche Verkehrsmittel). Im Schweizer Kontext ist ''ÖV'' die gängige Abkürzung für den öffentlichen Verkehr, während ''trasporti pubblici'' eher auf öffentliche Verkehrsmittel im allgemeinen Sinne hindeutet und nicht die spezifische Schweizer Bezeichnung ist.'
+      kind: subject
     followUp:
       rounds: 2
       sentences: 2

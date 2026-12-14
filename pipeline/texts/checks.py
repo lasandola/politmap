@@ -83,6 +83,67 @@ def number_set(text: str) -> set[str]:
     return out
 
 
+_YEAR = r"(?:19|20)\d\d"
+_DASHES = "\\-\u2010-\u2014"
+_YEAR_RANGE = re.compile(rf"(?<![\d.])({_YEAR})\s?[{_DASHES}]\s?({_YEAR})(?![\d.]?\d)")
+# «2027 bis 2029», «von 2027 bis 2029», «de 2027 à 2029», «dal 2027 al 2029»; mit «und»,
+# «et», «e», «a» nur nach «zwischen», «entre», «tra», «fra», «da»
+_YEAR_RANGE_WORDS = re.compile(
+    rf"(?:\b(?:von|vom|de|du|dal|dall'|da)\s+(?:il\s+|l')?)?({_YEAR})\s+"
+    rf"(?:bis|à|au|al|jusqu'en)\s+(?:il\s+|l')?({_YEAR})(?!\d)"
+    rf"|\b(?:zwischen|entre|tra|fra|da)\s+(?:il\s+|l')?({_YEAR})\s+(?:und|et|e|a)\s+"
+    rf"(?:il\s+|l')?({_YEAR})(?!\d)",
+    re.IGNORECASE,
+)
+_YEAR_ALONE = re.compile(rf"(?<![\d.,'\u2019])({_YEAR})(?![\d]|[.,]\d)")
+
+
+def year_intervals(text: str) -> set[str]:
+    """Jahre und Jahresspannen als Abschnitte, für den Vergleich der Sprachen. Eine Spanne
+    («2029-2031», «von 2029 bis 2031», «de 2029 à 2031») ist ein Abschnitt, ein einzelnes
+    Jahr auch. Nur direkt anschliessende Abschnitte werden zusammengelegt: «2028 sowie
+    2029–2031» gleicht «2028–2031»; ein Jahr innerhalb einer Spanne bleibt eigens stehen,
+    damit «ab 2030, 2028–2031» nicht «dès 2029, 2028–2031» gleicht."""
+    return _years(text)[0]
+
+
+def _years(text: str) -> tuple[set[str], list[tuple[int, int]]]:
+    """Abschnitte und die Stellen im Text, an denen Jahre stehen."""
+    parts: list[tuple[int, int]] = []
+    taken: list[tuple[int, int]] = []
+    for pattern in (_YEAR_RANGE_WORDS, _YEAR_RANGE):
+        for m in pattern.finditer(text):
+            if any(a <= m.start() < b for a, b in taken):
+                continue
+            years = [g for g in m.groups() if g]
+            first, last = int(years[0]), int(years[1])
+            if 0 < last - first <= 30:
+                parts.append((first, last))
+                taken.append(m.span())
+    for m in _YEAR_ALONE.finditer(text):
+        if not any(a <= m.start() < b for a, b in taken):
+            year = int(m.group(1))
+            parts.append((year, year))
+            taken.append(m.span())
+    merged: list[tuple[int, int]] = []
+    for first, last in sorted(set(parts)):
+        if merged and first == merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], last)
+        else:
+            merged.append((first, last))
+    return {str(a) if a == b else f"{a}\u2013{b}" for a, b in merged}, taken
+
+
+def numbers_for_comparison(text: str, units: dict[str, str]) -> set[str]:
+    """Zahlen eines Textes für numbers_differ_between_languages: Jahre als Abschnitte
+    (year_intervals), die übrigen Zahlen wie number_set, dazu Zahl samt Einheit."""
+    intervals, spans = _years(text)
+    rest = text
+    for a, b in spans:
+        rest = rest[:a] + " " * (b - a) + rest[b:]
+    return number_set(rest) | unit_pairs(text, units) | intervals
+
+
 def _number_parts(text: str) -> set[str]:
     """Zahlen und ihre Teile (Daten wie 05.06.2026 auch als 5, 6, 2026)."""
     out = set()
@@ -255,7 +316,7 @@ def rule_findings(
                     )
                 )
             plain_joined = unmarked(joined)
-            numbers_by_kind[kind][lang] = number_set(plain_joined) | unit_pairs(plain_joined, units)
+            numbers_by_kind[kind][lang] = numbers_for_comparison(plain_joined, units)
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
             limit_chars = settings.limit(kind, "limit_chars", max_chars)
@@ -421,7 +482,7 @@ def rule_findings(
                     _finding(
                         settings,
                         "numbers_differ_between_languages",
-                        f"{base}: {sorted(a)}, {lang}: {sorted(b)}",
+                        f"nur {base}: {sorted(a - b)}, nur {lang}: {sorted(b - a)}",
                         lang=lang,
                         text=kind,
                     )
@@ -586,8 +647,9 @@ def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
 
 
 def ai_findings_as_rules(record: dict, settings: TextSettings) -> list[dict]:
-    """Befunde der KI-Prüfung (ai_finding) und Hinweise (ai_note: fr und it, Art der
-    Abweichung sperrt nicht, ai_check.blocking_kinds) mit ihrer Stufe."""
+    """Befunde der KI-Prüfung (ai_finding) und Hinweise (ai_note: Sprache ohne Sperre,
+    ai_check.blocking_languages, oder Art ohne Sperre, ai_check.blocking_kinds) mit ihrer
+    Stufe."""
     ai = (record.get("checks") or {}).get("ai") or {}
     out = [{**x, "level": settings.level("ai_finding")} for x in ai.get("findings") or []]
     return out + [{**x, "level": settings.level("ai_note")} for x in ai.get("notes") or []]
@@ -620,5 +682,19 @@ def apply_rule_checks(
         kept += [x for x in previous if x["check"] == "person_name"]
     checks["rules"] = kept + found
     checks.setdefault("ai", None)
+    # Befunde früherer Läufe in Sprachen ohne Sperre (ai_check.blocking_languages, seit 0.14.0
+    # fr und it) werden Hinweise, wie im Lauf (generate.ai_check). Nur, wenn das heutige
+    # Prüfmodell (defaults.checker) geprüft hat: Die deutsche Prüfung eines früheren Modells
+    # war schwächer (Messung vom 12.12.2026), solche Texte bleiben gesperrt bis zur neuen
+    # Prüfung (P8).
+    ai = checks.get("ai") or {}
+    langs = settings.check_blocking_languages
+    current = (ai.get("model") or {}).get("key") == settings.default("checker")
+    moved = [
+        x for x in ai.get("findings") or [] if current and x.get("lang") and x["lang"] not in langs
+    ]
+    if moved:
+        ai["findings"] = [x for x in ai["findings"] if x not in moved]
+        ai["notes"] = (ai.get("notes") or []) + moved
     checks["status"] = status(record, settings)
     return record

@@ -313,6 +313,21 @@ class TextSettings:
         return frozenset(raw)
 
     @property
+    def check_blocking_languages(self) -> frozenset[str]:
+        """Sprachen, in denen ein Befund der KI-Prüfung sperrt (ai_check.blocking_languages).
+        In den übrigen ist jeder Befund ein Hinweis (checks.ai.notes, warn). Ohne Eintrag
+        sperren alle Sprachen, wie vor 0.14.0."""
+        raw = (self.raw.get("ai_check") or {}).get("blocking_languages")
+        if raw is None:
+            return frozenset(self.languages)
+        unknown = sorted(set(raw) - set(self.languages))
+        if unknown:
+            raise SystemExit(
+                f"ai_check.blocking_languages: unbekannte Sprache {', '.join(unknown)}"
+            )
+        return frozenset(raw)
+
+    @property
     def check_follow_up_rounds(self) -> int:
         """Nachfragen bei der KI-Prüfung für fehlende Urteile (ai_check.follow_up_rounds)."""
         return int((self.raw.get("ai_check") or {}).get("follow_up_rounds") or 0)

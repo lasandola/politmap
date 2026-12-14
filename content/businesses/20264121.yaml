@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -151,7 +151,16 @@ checks:
     promptVersion: '9'
     textsHash: a69f9c112791
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10634
+      outputTokens: 2744
+      seconds: 12.6
+      calls: 6
+      chf: 0.014612
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -176,14 +185,6 @@ checks:
       sentence: 3
       detail: '«limiti per l''aria»: Der deutsche Satz sagt ''Grenzwerte für die Luft'' im Sinne von CO₂-Konzentration und Luftwechsel, nicht allgemein ''Grenzwerte für die Luft''; ''limiti'' ist hier akzeptabel, aber ''per l''aria'' ist ungenau gegenüber ''Grenzwerte für die Luft'' mit spezifischem Bezug'
       kind: subject
-    usage:
-      inputTokens: 10634
-      outputTokens: 2744
-      seconds: 12.6
-      calls: 6
-      chf: 0.014612
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:36+00:00'

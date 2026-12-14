@@ -10,6 +10,7 @@ from pipeline.texts.checks import (
     status,
     texts_hash,
     unit_pairs,
+    year_intervals,
 )
 from pipeline.texts.settings import load_text_settings
 from pipeline.texts.source import html_to_text, normalize
@@ -349,6 +350,63 @@ def test_status_and_kept_source_findings():
     r2 = copy.deepcopy(r)
     r2["checks"]["rules"] = []
     assert status(r2, SETTINGS) == "ok"
+
+
+def test_numbers_differ_between_languages_is_fail_and_counts_year_ranges():
+    """Seit 0.14.0 fail: In fr und it sperrt keine KI-Prüfung mehr."""
+    assert SETTINGS.level("numbers_differ_between_languages") == "fail"
+    assert year_intervals("2028 sowie 2029-2031") == {"2028\u20132031"}
+    assert year_intervals("de 2027 à 2029") == year_intervals("2027–2029")
+    assert year_intervals("dal 2027 al 2029") == {"2027\u20132029"}
+    assert year_intervals("zwischen 2027 und 2029") == year_intervals("2027 bis 2029")
+    # Ein Jahr innerhalb einer Spanne bleibt stehen: ein falsches Jahr fällt auf
+    assert year_intervals("Ab 2030, Etappe 2028–2031") != year_intervals("Dès 2029, 2028–2031")
+    assert year_intervals("bis 2040 und 2050") == {"2040", "2050"}
+    assert year_intervals("2031-2028") == {"2028", "2031"}
+    assert year_intervals("Geschäft 24.4219 vom 1. Januar 2026") == {"2026"}
+    r = record()
+    r["facts"][0]["quote"] = "Voranschlag 2028 und Finanzplan 2029-2031"
+    r["texts"]["de"]["summary"][1]["text"] = "Im Voranschlag 2028 und im Finanzplan 2029-2031."
+    r["texts"]["fr"]["summary"][1]["text"] = "Pour la période de 2028 à 2031."
+    r["texts"]["it"]["summary"][1]["text"] = "Fino al 2031."
+    found = {
+        x["lang"]: x
+        for x in rule_findings(r, SETTINGS)
+        if x["check"] == "numbers_differ_between_languages"
+    }
+    assert "fr" not in found
+    assert found["it"]["level"] == "fail"
+    assert found["it"]["detail"] == "nur de: ['2028–2031'], nur it: ['2031']"
+
+
+def test_old_translation_findings_become_notes_only_for_current_checker():
+    """Befunde in fr und it aus früheren Läufen: Hinweis, wenn das heutige Prüfmodell
+    geprüft hat; sonst sperren sie bis zur neuen Prüfung (P8)."""
+    finding = {
+        "check": "ai_contradiction",
+        "lang": "fr",
+        "text": "summary",
+        "sentence": 2,
+        "detail": "x",
+    }
+    german = finding | {"lang": "de"}
+    for key, notes, kept in (
+        (SETTINGS.default("checker"), 1, ["de"]),
+        ("mistral-small-4", 0, ["fr", "de"]),
+    ):
+        r = record()
+        r["checks"]["ai"]["model"] = {"key": key}
+        r["checks"]["ai"]["findings"] = [dict(finding), dict(german)]
+        apply_rule_checks(r, SETTINGS)
+        ai = r["checks"]["ai"]
+        assert len(ai.get("notes") or []) == notes, key
+        assert [x["lang"] for x in ai["findings"]] == kept
+        assert r["checks"]["status"] == "fail"  # der Befund in de sperrt
+    r = record()
+    r["checks"]["ai"]["model"] = {"key": SETTINGS.default("checker")}
+    r["checks"]["ai"]["findings"] = [dict(finding)]
+    apply_rule_checks(r, SETTINGS)
+    assert r["checks"]["ai"]["findings"] == [] and r["checks"]["status"] != "fail"
 
 
 def test_html_to_text_and_normalize():

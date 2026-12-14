@@ -136,12 +136,12 @@ checks:
     text: teaser
     detail: 127 Zeichen, Ziel 120
   - check: too_long
-    level: fail
+    level: warn
     lang: fr
     text: summary
     detail: 756 Zeichen, höchstens 750 (Ziel 600)
   - check: too_long
-    level: fail
+    level: warn
     lang: it
     text: summary
     detail: 774 Zeichen, höchstens 750 (Ziel 600)
@@ -166,6 +166,15 @@ checks:
       text: summary
       sentence: 2
       detail: '«Damit sollen Versicherte»: Der Satz schreibt den Zweck (''Damit'') den Versicherten selbst zu, während das Zitat sagt, dass die versicherte Person durch die Wahl einer Einrichtung dies kann – es ist eine Möglichkeit, keine Pflicht oder Zielsetzung für Versicherte.'
+    usage:
+      inputTokens: 12937
+      outputTokens: 2819
+      seconds: 12.2
+      calls: 6
+      chf: 0.016219
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -178,14 +187,6 @@ checks:
       sentence: 6
       detail: '«obblighi di notifica»: Der deutsche Satz spricht von ''Pflichten zum Melden'', was Melde- und Einforderungspflichten umfasst; ''obblighi di notifica'' bedeutet nur Benachrichtigungspflichten, nicht Einforderungspflichten.'
       kind: subject
-    usage:
-      inputTokens: 12937
-      outputTokens: 2819
-      seconds: 12.2
-      calls: 6
-      chf: 0.016219
-      structuredOutput: json_schema
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: initialSituation

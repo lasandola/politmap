@@ -152,6 +152,19 @@ checks:
       text: summaryEasy
       sentence: 5
       detail: '«Schweizer Botschaft in London»: Das Zitat nennt nur ''Gesamtsanierung'' ohne Ort London; diese Zuordnung steht nicht in den Zitaten oder amtlichen Angaben.'
+    usage:
+      inputTokens: 14451
+      outputTokens: 3688
+      seconds: 21.2
+      calls: 8
+      chf: 0.019735
+      structuredOutput: json_schema
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -176,18 +189,6 @@ checks:
       sentence: 3
       detail: '«svizzera»: Der deutsche Satz sagt «Nationalbibliothek», nicht «Schweizerische Nationalbibliothek»; die Hinzufügung von «svizzera» ist eine nicht im Deutschen enthaltene nähere Bestimmung.'
       kind: addition
-    usage:
-      inputTokens: 14451
-      outputTokens: 3688
-      seconds: 21.2
-      calls: 8
-      chf: 0.019735
-      structuredOutput: json_schema
-    followUp:
-      rounds: 2
-      sentences: 2
-      unquoted: 2
-    rounds: 2
 rejectedFacts:
 - id: f4
   field: initialSituation

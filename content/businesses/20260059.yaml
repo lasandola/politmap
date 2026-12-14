@@ -151,6 +151,15 @@ checks:
       text: summaryEasy
       sentence: 7
       detail: '«Innerhalb von vier Jahren ab dem 1. Januar 2026 prüfen sie weitere Steuerforderungen»: Die Zitate sagen, dass Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen geprüft werden, nicht die Steuerforderungen selbst.'
+    usage:
+      inputTokens: 12226
+      outputTokens: 2849
+      seconds: 12.7
+      calls: 6
+      chf: 0.015883
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -169,14 +178,6 @@ checks:
       sentence: 7
       detail: '«valuteranno»: Der deutsche Satz sagt ''prüfen sie'' (die Vertragsparteien), die Übersetzung lässt den Akteur weg und suggeriert durch die Formulierung, dass Schweiz und EU gemeinsam prüfen werden, was zwar wahrscheinlich ist, aber im Deutschen als allgemeine Aussage über die Vertragsparteien formuliert ist. Jedoch: ''valuteranno'' ist korrekt für ''prüfen''. Bei genauerer Betrachtung: Der deutsche Satz verwendet ''sie'' als Bezug auf ''die Vertragsparteien'', die Übersetzung verwendet ein unpersönliches ''valuteranno'' ohne expliziten Akteur. Kein Befund – ''ok''.'
       kind: actor
-    usage:
-      inputTokens: 12226
-      outputTokens: 2849
-      seconds: 12.7
-      calls: 6
-      chf: 0.015883
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:33+00:00'

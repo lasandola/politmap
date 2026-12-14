@@ -130,12 +130,6 @@ checks:
       text: summaryEasy
       sentence: 5
       detail: '«Starre Regeln»: Das Zitat nennt explizit ''starre Instrumente wie eine Personalobergrenze oder eine Personalbremse'', nicht allgemein ''Starre Regeln''. Der Satz verkürzt zu stark und verallgemeinert die spezifische Aussage des Bundesrats.'
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«e con il preventivo globale»: Der deutsche Satz nennt das Prinzip des Globalbudgets, nicht den ''preventivo globale'' (Gesamtbudget/Gesamthaushalt). ''Preventivo globale'' ist eine andere Übersetzung, die eine andere Bedeutung suggeriert als das etablierte Konzept des Globalbudgets.'
-      kind: addition
     usage:
       inputTokens: 11681
       outputTokens: 2368
@@ -148,6 +142,13 @@ checks:
       sentences: 2
       unquoted: 2
     rounds: 2
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«e con il preventivo globale»: Der deutsche Satz nennt das Prinzip des Globalbudgets, nicht den ''preventivo globale'' (Gesamtbudget/Gesamthaushalt). ''Preventivo globale'' ist eine andere Übersetzung, die eine andere Bedeutung suggeriert als das etablierte Konzept des Globalbudgets.'
+      kind: addition
 rejectedFacts:
 - id: f1
   field: submittedText

@@ -106,7 +106,7 @@ facts:
   statement: Laut Bundesrat können Impfungen in Ausnahmefällen behördlich angeordnet werden, wenn dies die einzige Möglichkeit zur Eindämmung oder Vorbeugung einer Tierseuche ist.
   quote: In Ausnahmefällen kann eine Impfung jedoch behördlich angeordnet werden, wenn dies die einzige Möglichkeit ist, eine Tierseuche einzudämmen oder einem Ausbruch vorzubeugen.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -160,7 +160,16 @@ checks:
     promptVersion: '9'
     textsHash: af22101cca45
     sentences: 27
-    findings:
+    findings: []
+    usage:
+      inputTokens: 11342
+      outputTokens: 2431
+      seconds: 12.4
+      calls: 6
+      chf: 0.014098
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -179,14 +188,6 @@ checks:
       sentence: 4
       detail: '«lo Stato»: Der deutsche Satz sagt ''der Bundesrat'' kann anordnen, nicht ''der Staat''.'
       kind: actor
-    usage:
-      inputTokens: 11342
-      outputTokens: 2431
-      seconds: 12.4
-      calls: 6
-      chf: 0.014098
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:26+00:00'

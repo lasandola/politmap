@@ -211,6 +211,15 @@ checks:
       text: summaryEasy
       sentence: 7
       detail: '«langfristig»: Das Zitat sagt ''langfristig zu sichern'', der Satz lässt ''institutionelle Unabhängigkeit der Schweiz'' weg. Das ist keine neue Tatsache, aber ''langfristig'' steht im Zitat als Adverb zum Sichern, nicht als Adjektiv. Kein Widerspruch, aber ''langfristig'' als Eigenschaft des Sollens ist ok. Prüfung: Der Satz sagt ''langfristig Stabilität und Wettbewerbsfähigkeit sichern'' statt ''Stabilität, Wettbewerbsfähigkeit und institutionelle Unabhängigkeit langfristig zu sichern''. Das Weglassen von ''institutionelle Unabhängigkeit'' ist eine Kürzung, keine neue Tatsache. Verdict: ok.'
+    usage:
+      inputTokens: 15795
+      outputTokens: 4864
+      seconds: 25.0
+      calls: 6
+      chf: 0.024069
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -229,14 +238,6 @@ checks:
       sentence: 4
       detail: '«Il y a de nouvelles règles»: Der deutsche Satz sagt ''Es gibt neue Regeln'', die Übersetzung sagt ''Il y a de nouvelles règles'' – aber im Deutschen steht ''neue Regeln für staatliche Beihilfen und EU-Programme'' als Beschreibung des Paketinhalts, während ''Il y a'' allgemeiner ''es gibt'' bedeutet; die eigentliche Abweichung ist, dass der deutsche Satz die Inhalte des Pakets aufzählt (Anpassungen, Regeln, Programme etc.), während die Übersetzung ''de nouvelles règles'' nur für Beihilfen und Programme behauptet, was eine Verengung ist. Doch genauer: Der deutsche Satz sagt ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme'' – das ist falsch wiedergegeben, da im Deutschen die Inhalte des Pakets beschrieben werden, nicht dass es neue Regeln gibt. Warte – der deutsche Satz lautet ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme''. Die Übersetzung sagt ''Il y a de nouvelles règles pour les aides d''État et les programmes de l''UE''. Das ist inhaltlich gleich. Doch: Im Deutschen ist das Teil der Aufzählung der Paketinhalte, im Französischen auch. Tatsächlich ist ''Il y a'' eine freiere Übersetzung von ''Es gibt''. Aber: Der deutsche Satz steht im Kontext der Vereinfachten Sprache und beschreibt was das Paket enthält. ''Il y a'' ist akzeptabel. Doch – der deutsche Originalsatz ''fr.summaryEasy.4'' übersetzt ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme''. Die französische Übersetzung ''Il y a de nouvelles règles pour les aides d''État et les programmes de l''UE'' entspricht dem inhaltlich. Aber: Der deutsche Satz in ''fr.summary.2'' sagt ''Regeln zu staatlichen Beihilfen, EU-Programme'' – dort ist ''EU-Programme'' kein Regelgegenstand. In ''fr.summaryEasy.4'' wird behauptet, es gebe neue Regeln für BEIDES, Beihilfen UND EU-Programme. Der deutsche Satz sagt das explizit so. Also ok? Nein, warte – ich prüfe nochmals: Der deutsche Satz ''Es gibt neue Regeln für staatliche Beihilfen und EU-Programme'' behauptet, es gäbe Regeln für EU-Programme. Das ist eine neue Tatsache gegenüber dem deutschen Original in ''fr.summary.2'', wo ''EU-Programme'' als eigener Punkt ohne ''Regeln'' steht. Aber hier in summaryEasy ist der deutsche Satz selbst der Maßstab, und der sagt explizit ''neue Regeln für ... EU-Programme''. Also muss ich den deutschen Satz als richtig annehmen. Dann ist die Übersetzung ''ok''. Korrigiere mich: Die Übersetzung sagt ''les programmes de l''UE'', der deutsche Satz sagt ''EU-Programme'' – das ist gleich. ''Il y a'' für ''Es gibt'' – gleiche Bedeutung. Also ok.'
       kind: subject
-    usage:
-      inputTokens: 15795
-      outputTokens: 4864
-      seconds: 25.0
-      calls: 6
-      chf: 0.024069
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:23+00:00'

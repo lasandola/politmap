@@ -105,7 +105,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -117,19 +117,7 @@ checks:
     promptVersion: '9'
     textsHash: 633b9c27563e
     sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«sécuriser»: Der deutsche Satz sagt ''sichern'', was ''assurer'' bedeutet; ''sécuriser'' impliziert eine stärkere, aktive Absicherung/Sicherstellung, die im Deutschen nicht steht.'
-      kind: wording
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«assicurazioni»: Der deutsche Satz nennt Banken und Versicherungen, die Übersetzung nennt nur Banken und Versicherungen statt Banken und Pensionskassen – die assicurazioni sind ein anderer Akteur als die Pensionskassen'
-      kind: actor
+    findings: []
     usage:
       inputTokens: 9770
       outputTokens: 1869
@@ -144,6 +132,18 @@ checks:
       sentence: 1
       detail: '«banques»: Der deutsche Satz nennt auch ''Versicherungen'', die in der Übersetzung fehlt.'
       kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«sécuriser»: Der deutsche Satz sagt ''sichern'', was ''assurer'' bedeutet; ''sécuriser'' impliziert eine stärkere, aktive Absicherung/Sicherstellung, die im Deutschen nicht steht.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«assicurazioni»: Der deutsche Satz nennt Banken und Versicherungen, die Übersetzung nennt nur Banken und Versicherungen statt Banken und Pensionskassen – die assicurazioni sind ein anderer Akteur als die Pensionskassen'
+      kind: actor
     rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z

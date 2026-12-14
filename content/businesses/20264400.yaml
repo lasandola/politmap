@@ -162,6 +162,15 @@ checks:
       text: summaryEasy
       sentence: 1
       detail: '«über die Bundesverwaltung»: Der Bericht soll über die Rolle von Meinungsforschung, Kampagnenforschung und Wirkungsanalysen in der Bundesverwaltung aufzeigen, nicht generell ''über die Bundesverwaltung''.'
+    usage:
+      inputTokens: 10050
+      outputTokens: 3416
+      seconds: 20.9
+      calls: 6
+      chf: 0.016278
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
@@ -180,14 +189,6 @@ checks:
       sentence: 1
       detail: '«sull''Amministrazione federale»: Der deutsche Satz sagt nicht, dass der Bericht über die Bundesverwaltung geht, sondern nur dass die Bundesverwaltung Gegenstand des Postulats ist; der Bericht soll über Meinungsforschung und Wirkungsanalysen in der Bundesverwaltung gehen, nicht über die Bundesverwaltung selbst'
       kind: addition
-    usage:
-      inputTokens: 10050
-      outputTokens: 3416
-      seconds: 20.9
-      calls: 6
-      chf: 0.016278
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:37+00:00'

@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -144,7 +144,16 @@ checks:
     promptVersion: '9'
     textsHash: 3aa78c8d0ce4
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 10501
+      outputTokens: 2639
+      seconds: 15.1
+      calls: 6
+      chf: 0.014218
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: fr
       text: summary
@@ -163,14 +172,6 @@ checks:
       sentence: 2
       detail: '«in forma anonimizzata»: Der deutsche Satz sagt nur ''anonymisierte Einkaufspreise analysieren'', nicht dass die Analyse selbst ''in anonymisierter Form'' erfolgt; die italienische Formulierung suggeriert eine zusätzliche Einschränkung der Analyseform'
       kind: addition
-    usage:
-      inputTokens: 10501
-      outputTokens: 2639
-      seconds: 15.1
-      calls: 6
-      chf: 0.014218
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:35+00:00'

@@ -113,12 +113,6 @@ checks:
       text: summary
       sentence: 2
       detail: '«insbesondere»: Das Zitat sagt «sollen und können», nicht dass die Präzisierung «insbesondere» diese Angaben umfassen soll.'
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 1
-      detail: '«OPBD»: Der deutsche Satz nennt die TBDV (Trinkwasserverordnung), nicht OPBD.'
-      kind: subject
     usage:
       inputTokens: 11046
       outputTokens: 1667
@@ -127,6 +121,13 @@ checks:
       chf: 0.011629
       structuredOutput: json_schema
     rounds: 2
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«OPBD»: Der deutsche Satz nennt die TBDV (Trinkwasserverordnung), nicht OPBD.'
+      kind: subject
 rejectedFacts:
 - id: f1
   field: submittedText

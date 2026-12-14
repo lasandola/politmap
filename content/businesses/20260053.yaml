@@ -157,7 +157,16 @@ checks:
     promptVersion: '9'
     textsHash: 31d34619520c
     sentences: 33
-    findings:
+    findings: []
+    usage:
+      inputTokens: 12107
+      outputTokens: 2395
+      seconds: 10.1
+      calls: 6
+      chf: 0.014449
+      structuredOutput: json_schema
+    rounds: 2
+    notes:
     - check: ai_new_fact
       lang: it
       text: summaryEasy
@@ -170,14 +179,6 @@ checks:
       sentence: 4
       detail: '«Il Bund paga al massimo il 50 per cento dei costi»: Die 50-Prozent-Begrenzung für die Sportförderung steht nicht im deutschen Satz'
       kind: addition
-    usage:
-      inputTokens: 12107
-      outputTokens: 2395
-      seconds: 10.1
-      calls: 6
-      chf: 0.014449
-      structuredOutput: json_schema
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:27+00:00'

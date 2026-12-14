@@ -156,6 +156,19 @@ checks:
       text: summaryEasy
       sentence: 6
       detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» stammt aus der Antwort des Bundesrats (responseProposal), der beantragt also nicht die Ablehnung, sondern die Antwort des Bundesrats lautet «Ablehnung». Der Akteur ist falsch zugeschrieben.'
+    usage:
+      inputTokens: 14913
+      outputTokens: 4124
+      seconds: 37.9
+      calls: 8
+      chf: 0.02132
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+    notes:
     - check: ai_contradiction
       lang: fr
       text: summary
@@ -198,18 +211,6 @@ checks:
       sentence: 3
       detail: '«devono essere informati»: Der deutsche Satz sagt «sollen informiert werden», nicht «müssen informiert werden» (sollen vs. müssen, Modalverb geändert).'
       kind: addition
-    usage:
-      inputTokens: 14913
-      outputTokens: 4124
-      seconds: 37.9
-      calls: 8
-      chf: 0.02132
-      structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 rejectedFacts:
 - id: f6
   field: response
