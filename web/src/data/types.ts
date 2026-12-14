@@ -15,7 +15,8 @@ export interface LocalizedText {
 
 // Sprachneutrale Codes aus ws.parl.ch. Fraktionslose erscheinen nie in
 // Fraktionsauswertungen, nur im Gesamtresultat.
-export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL'
+// BD, C, CE, M-CEB: frühere Codes der Schnittstelle (ältere Legislaturen, Regeln ab 0.14.1)
+export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL' | 'BD' | 'C' | 'CE' | 'M-CEB'
 
 export type CoalitionType = 'cross_camp' | 'one_camp' | 'undetermined'
 // regelbasiert aus subject; entry = Eintreten oder Rückweisung (Grundsatzentscheide)
