@@ -7,6 +7,9 @@ from pathlib import Path
 from .findings import combined_line, console_line
 from .verify import run
 
+# Hinweise, die auch in die Konsole gehören: was nicht geprüft wurde, steht so im Job-Log
+CONSOLE_INFOS = ("latest_session_only", "checks_skipped")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="checks", description="Prüfungen gegen Falschangaben")
@@ -63,7 +66,7 @@ def main() -> int:
     )
     counts = {s: sum(f.severity == s for f in findings.items) for s in ("error", "warning")}
     for f in findings.items:
-        if f.severity != "info" or f.code == "latest_session_only":
+        if f.severity != "info" or f.code in CONSOLE_INFOS:
             print(console_line(f))
     for c in meta.get("combined", []):
         print(combined_line(c))

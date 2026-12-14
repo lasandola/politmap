@@ -26,6 +26,14 @@ SAMPLES = 3  # konkrete Fundstellen pro Meldung
 # Arten, die keine Berichte sind: eigener Weg durch check_export_schema
 OTHER_KINDS = ("index", "sessionBoth", "legislatureBoth", "businessShard", "search", "stories")
 COMBINED_KINDS = ("sessionBoth", "legislatureBoth", "businessShard", "search", "stories")
+# Felder, ohne die keine Rechen- oder Invariantenprüfung einer Datei laufen kann. Fehlt eines
+# oder hat es den falschen Typ, wird die Datei übersprungen, auch bei älterem Regelstand
+# (dort sind die Schemabefunde nur Hinweise, der Hinweis auf das Überspringen ist dann ein
+# Fehler). Bei aktuellem Regelstand führt jeder schema_type-Befund zum Überspringen.
+CORE = {
+    "report": ("id", "kind", "council", "source", "votes", "totals", "groups"),
+    "index": ("council", "legislatures", "topics"),
+}
 
 
 def load_schema(path: Path = SCHEMA_PATH) -> dict:
@@ -289,6 +297,33 @@ def report(label: str, hits: _Hits, strict: bool, findings: Findings, schema_ver
         )
 
 
+@dataclass
+class Blocked:
+    """Schemabefunde, wegen derer die Rechenprüfungen einer Datei nicht laufen können:
+    (Pfad, erwarteter Typ, Typ im Export) und ob sie als Fehler gemeldet wurden."""
+
+    hits: list[tuple[str, object, object]]
+    strict: bool
+
+
+@dataclass
+class SchemaBlocks:
+    """Übersprungene Dateien nach Art: Berichte nach ID, Index nach Dateiname."""
+
+    reports: dict[str, Blocked] = field(default_factory=dict)
+    indexes: dict[str, Blocked] = field(default_factory=dict)
+
+
+def _blocking(hits: _Hits, strict: bool, core: tuple[str, ...]) -> list[tuple]:
+    out = []
+    for (code, path), (_, expected, actual) in sorted(hits.items.items()):
+        if code == "schema_type" and (strict or path in core):
+            out.append((path, expected, actual))
+        elif code == "schema_missing_key" and path in core:
+            out.append((path, "vorhanden", "fehlt"))
+    return out
+
+
 def check_file(
     label: str,
     doc: object,
@@ -296,17 +331,22 @@ def check_file(
     schema: ExportSchema,
     strict: bool,
     findings: Findings,
-) -> None:
+    core: tuple[str, ...] = (),
+) -> list[tuple]:
+    """Datei gegen das Schema; gibt die Befunde zurück, die die Rechenprüfungen sperren."""
     if not isinstance(doc, dict):
         severity = "error" if strict else "info"
         findings.add("P4", severity, "schema_type", label, "Datei ist kein Objekt",
                      expected="object", actual=json_type(doc))  # fmt: skip
-        return
-    report(label, schema.validate(doc, obj), strict, findings, schema.version)
+        return [("(Datei)", "object", json_type(doc))]
+    hits = schema.validate(doc, obj)
+    report(label, hits, strict, findings, schema.version)
+    return _blocking(hits, strict, core)
 
 
-def _rules_version(doc: dict) -> object:
-    return (doc.get("source") or {}).get("rulesVersion") if isinstance(doc, dict) else None
+def _rules_version(doc: object) -> object:
+    src = doc.get("source") if isinstance(doc, dict) else None
+    return src.get("rulesVersion") if isinstance(src, dict) else None
 
 
 def _kind_object(
@@ -314,7 +354,7 @@ def _kind_object(
 ) -> ObjectSpec | None:
     """Objekt des Schemas zur Art des Berichts (kind), für Kopfdateien ohne heads.without."""
     kind = doc.get("kind", "session") if isinstance(doc, dict) else None
-    name = schema.files.get(kind) if kind not in OTHER_KINDS else None
+    name = schema.files.get(kind) if isinstance(kind, str) and kind not in OTHER_KINDS else None
     if name is None:
         kinds = sorted(k for k in schema.files if k not in OTHER_KINDS)
         findings.add("P4", "error" if strict else "info", "schema_type", f"{label}: kind",
@@ -332,16 +372,27 @@ def check_export_schema(
     findings: Findings,
     schema: ExportSchema | None = None,
     combined: list[tuple[str, object, bool]] | None = None,
+    blocks: SchemaBlocks | None = None,
 ) -> str:
     """Alle geprüften Dateien gegen das Schema. Gibt die Version des Schemas zurück.
 
-    combined: abgeleitete Dateien beider Räte (Name, Inhalt, streng)."""
+    combined: abgeleitete Dateien beider Räte (Name, Inhalt, streng).
+    blocks: erhält die Berichte und Indexe, deren Rechenprüfungen nicht laufen können."""
     schema = schema or ExportSchema()
+    blocks = blocks if blocks is not None else SchemaBlocks()
     for rid, rep in sorted(reports.items()):
         strict = _rules_version(rep) == current_version
-        obj = _kind_object(rid, rep, schema, strict, findings, head=False)
-        if obj is not None:
-            check_file(rid, rep, obj, schema, strict, findings)
+        if not isinstance(rep, dict):
+            hits = check_file(rid, rep, schema.objects["ReportBase"], schema, strict, findings)
+        else:
+            obj = _kind_object(rid, rep, schema, strict, findings, head=False)
+            if obj is None:
+                kind = rep.get("kind", "session")
+                hits = [("kind", sorted(k for k in schema.files if k not in OTHER_KINDS), kind)]
+            else:
+                hits = check_file(rid, rep, obj, schema, strict, findings, CORE["report"])
+        if hits:
+            blocks.reports[rid] = Blocked(hits, strict)
     for _, (path, head) in sorted(heads.items()):
         strict = _rules_version(head) == current_version
         if not isinstance(head, dict):
@@ -356,10 +407,14 @@ def check_export_schema(
         # Rats mit den aktuellen Regeln rechnet (der Index entsteht im selben Lauf).
         council = name.removeprefix("index-").removesuffix(".json").upper()
         strict = any(
-            r.get("council") == council and _rules_version(r) == current_version
+            isinstance(r, dict)
+            and r.get("council") == council
+            and _rules_version(r) == current_version
             for r in reports.values()
         )
-        check_file(name, index, index_obj, schema, strict, findings)
+        hits = check_file(name, index, index_obj, schema, strict, findings, CORE["index"])
+        if hits:
+            blocks.indexes[name] = Blocked(hits, strict)
     for name, doc, strict in combined or []:
         kind = doc.get("kind") if isinstance(doc, dict) else None
         if kind not in COMBINED_KINDS:

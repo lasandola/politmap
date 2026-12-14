@@ -22,6 +22,11 @@ def _council(value: object) -> str:
     return str(value or "").upper()
 
 
+def _get(doc: object, key: str) -> object:
+    """Wert aus einem Objekt; None, wenn die Datei an dieser Stelle kein Objekt hat."""
+    return doc.get(key) if isinstance(doc, dict) else None
+
+
 def check_council_ids(reports: dict[str, dict], findings: Findings) -> None:
     """Der Rat im Bericht passt zur Kennung (nr-5216 gehört zum NR)."""
     for rid, rep in sorted(reports.items()):
@@ -52,7 +57,7 @@ def check_release_tag(
         return
     council = m["council"].upper()
     # Ein Befund für alle Berichte: Meist liegt der ganze Inhalt falsch.
-    other = {rid: rep.get("council") for rid, rep in sorted(reports.items())}
+    other = {rid: _get(rep, "council") for rid, rep in sorted(reports.items())}
     other = {rid: c for rid, c in other.items() if _council(c) != council}
     if other:
         findings.error(
@@ -73,14 +78,14 @@ def check_release_tag(
             expected=m["report"],
             actual=sorted(reports)[:5],
         )
-    elif (rep.get("source") or {}).get("snapshot") != m["snapshot"]:
+    elif _get(_get(rep, "source"), "snapshot") != m["snapshot"]:
         findings.error(
             "P4",
             "tag_snapshot",
             f"{tag}: {m['report']}",
             "Snapshot im Release-Tag passt nicht zum Bericht",
             expected=m["snapshot"],
-            actual=(rep.get("source") or {}).get("snapshot"),
+            actual=_get(_get(rep, "source"), "snapshot"),
         )
     if release_dir is not None:
         _check_release_files(tag, m["report"], council, release_dir, findings)
@@ -105,12 +110,12 @@ def _check_release_files(
     bilanz = folder / "bilanz.json"
     if bilanz.exists():
         data = json.loads(bilanz.read_text(encoding="utf-8"))
-        if data.get("id") != report_id or _council(data.get("council")) != council:
+        if _get(data, "id") != report_id or _council(_get(data, "council")) != council:
             findings.error(
                 "P4",
                 "tag_bilanz",
                 f"{tag}: bilanz.json",
                 "bilanz.json ist nicht der Bericht aus dem Release-Tag",
                 expected=report_id,
-                actual=data.get("id"),
+                actual=_get(data, "id"),
             )

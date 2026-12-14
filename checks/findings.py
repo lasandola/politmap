@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import traceback
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -14,6 +16,9 @@ CHECKS = {
     "REF": "Referenzfälle",
 }
 SEVERITIES = ("error", "warning", "info")
+# Fehler, die eine Prüfung wirft, wenn eine Datei eine unerwartete Struktur hat (Typ falsch,
+# Feld fehlt). Sie werden zum Befund check_aborted, statt den Lauf abzubrechen.
+STRUCTURE_ERRORS = (TypeError, KeyError, AttributeError, ValueError, IndexError, ArithmeticError)
 
 
 @dataclass
@@ -48,6 +53,25 @@ class Findings:
 
     def info(self, check: str, code: str, where: str, message: str, **kw) -> None:
         self.add(check, "info", code, where, message, **kw)
+
+    def guard(self, check: str, where: str, what: str, fn: Callable, *args, **kw) -> object:
+        """fn(*args, **kw) ausführen. Bricht die Prüfung an einer unerwarteten Struktur ab,
+        wird das ein Fehler (check_aborted) mit Ort im Prüfcode, nie ein Traceback: Der
+        Prüfbericht bleibt rot und die übrigen Dateien werden weiter geprüft."""
+        try:
+            return fn(*args, **kw)
+        except STRUCTURE_ERRORS as e:
+            frame = traceback.extract_tb(e.__traceback__)[-1]
+            self.error(
+                check,
+                "check_aborted",
+                where,
+                f"{what} abgebrochen ({type(e).__name__} in {Path(frame.filename).name}:"
+                f"{frame.lineno}): unerwartete Struktur in dieser oder einer zugehörigen Datei",
+                expected="Struktur nach Schema des Exports",
+                actual=str(e)[:200],
+            )
+            return None
 
     def extend(self, other: Findings) -> None:
         self.items.extend(other.items)

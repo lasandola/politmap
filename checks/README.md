@@ -198,6 +198,28 @@ ist immer ein Fehler; Ausnahmen nur mit Pfad unter `personKeys.allowed` (reine A
 Indexdateien. Gleiche Befunde in Listen werden pro Schema-Pfad einmal gemeldet, mit Anzahl
 (`votes[].extra (4×)`). Die Version des Schemas steht im Prüfbericht.
 
+Kaputte Dateien (`verify.py` `run` und `report_skipped`, `export_schema.py` `SchemaBlocks`): Das
+Schema läuft vor allen anderen Prüfungen. Hat ein Bericht oder Index mit aktuellem Regelstand
+einen `schema_type`-Befund, oder fehlt ein Kernfeld oder hat den falschen Typ (`CORE`: beim
+Bericht `id`, `kind`, `council`, `source`, `votes`, `totals`, `groups`, beim Index `council`,
+`legislatures`, `topics`; auch eine Datei, die kein Objekt ist), fallen alle weiteren Prüfungen
+genau dieser Datei weg: Nachrechnung, Invarianten, Muster, Seite der Mehrheit, Texte, Kopfdatei,
+Index und Legislatur gleich Summe für diesen Bericht, beim Index der Abgleich mit den Berichten.
+Fehlt ein anderes Pflichtfeld (z. B. `headline`), laufen die Prüfungen weiter (`missing_field`).
+Liegt ein übersprungener Bericht in einem Ordner mit Dateien beider Räte, werden diese, der
+Suchindex und die Stories des Ordners nicht nachgerechnet (das Schema prüft sie weiter). Verweise
+des Index auf übersprungene Berichte ergeben `index_not_checked`, fehlende Sessionen der
+Legislatur `scope_sessions_missing`. Eine Datei mit dem Namen eines Berichts (`<rat>-….json`),
+die kein Bericht ist (ohne `votes` oder `totals`, kein Objekt), fällt nicht mehr still weg,
+sondern geht unter ihrem Dateinamen durch das Schema. Bricht eine Prüfung trotzdem an einer
+unerwarteten Struktur ab (z. B. älterer Regelstand, bei dem das Schema nur Hinweise gibt), wird
+das ein Fehler statt eines Tracebacks, und die übrigen Dateien werden weiter geprüft.
+
+| Kennung | Befund |
+|---|---|
+| `checks_skipped` | Datei übersprungen, mit Pfad und Typ des ersten sperrenden Schemabefunds (`nr-5216: totals.counted`, erwartet `number`, im Export `string`) und der Liste, was nicht lief; auch pro Ordner, dessen Dateien beider Räte darum nicht nachgerechnet werden. Hinweis, wenn das Schema den Befund als Fehler meldet; Fehler, wenn er nur ein Hinweis ist (älterer oder nicht lesbarer Regelstand), damit das Überspringen den Bericht nie grün macht. Steht auch in der Konsole |
+| `check_aborted` | Prüfung an einer unerwarteten Struktur abgebrochen (TypeError, KeyError, AttributeError, ValueError, IndexError, ArithmeticError), mit Prüfcode und Zeile, z. B. `TypeError in invariants.py:238` |
+
 ## Unabhängigkeit
 
 `checks/` importiert nichts aus `pipeline/` (ein Test prüft das). Die Regeln kommen aus
