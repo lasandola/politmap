@@ -66,10 +66,17 @@ test('Kanonische Adresse, hreflang und x-default', () => {
 })
 
 test('Dataset nennt Lizenz und schliesst amtliche Daten aus (CF3)', () => {
-  const [, ds] = jsonLd({ brand: 'Politmap', kind: 'data', lang: 'de', url: `${SITE}/de/data/`, description: 'd', site: SITE, coverage: '2023-12-04/2026-12-07', downloads: [`${SITE}/data/sessions/index-nr.json`] })
+  const [, ds] = jsonLd({ brand: 'Politmap', kind: 'data', lang: 'de', url: `${SITE}/de/data/`, description: 'Woher die Zahlen kommen: Einzelstimmen der Parlamentsdienste, Abdeckung und Downloads.', site: SITE, coverage: '2023-12-04/2026-12-07', downloads: [`${SITE}/data/sessions/index-nr.json`] })
   assert.equal(ds['@type'], 'Dataset')
   assert.equal(ds.license, 'https://creativecommons.org/licenses/by/4.0/')
   assert.match(ds.isBasedOn.conditionsOfAccess, /nicht unter CC BY 4\.0/)
+  // Pflicht- und Empfehlungsfelder für Google, auch im Dataset der Quelle
+  for (const d of [ds, ds.isBasedOn]) {
+    assert.ok(d.description?.length >= 50, d.name)
+    assert.ok(d.creator && d.license, d.name)
+  }
+  assert.notEqual(ds.isBasedOn.license, ds.license)
+  assert.equal(ds.isBasedOn.creator.name, 'Parlamentsdienste der Bundesversammlung')
   assert.equal(ds.temporalCoverage, '2023-12-04/2026-12-07')
   assert.equal(ds.distribution[0].contentUrl, `${SITE}/data/sessions/index-nr.json`)
   assert.equal(jsonLd({ kind: 'page', site: SITE }), null)
