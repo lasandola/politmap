@@ -22,12 +22,12 @@ texts:
       facts: [f1]
     - text: Das grösste Projekt ist die Sanierung und Erweiterung der Nationalbibliothek in Bern für 211,7 Millionen Franken.
       facts: [f2]
-    - text: Weitere Kredite sind für die Sanierung der Schweizer Botschaft in London, Mietobjekte sowie kleinere Vorhaben vorgesehen.
+    - text: Weitere Kredite werden für die Gesamtsanierung der Schweizer Botschaft in London, Mietobjekte sowie kleinere Vorhaben beantragt.
       facts: [f3, f5, f6]
     - text: Laut Bundesrat sollen die Bauvorhaben hohen wirtschaftlichen, sozialen und ökologischen Anforderungen genügen.
       facts: [f7]
     summaryEasy:
-    - text: Der Bundesrat will Geld für Gebäude ausgeben.
+    - text: Der Bundesrat will Geld für Immobilien ausgeben.
       facts: [f1]
     - text: Er beantragt insgesamt 773,8 Millionen Franken.
       facts: [f1]
@@ -35,39 +35,39 @@ texts:
       facts: [f2]
     - text: Dafür sind 211,7 Millionen Franken geplant.
       facts: [f2]
-    - text: Auch die Schweizer Botschaft in London soll saniert werden.
+    - text: Die Botschaft in London soll saniert werden.
       facts: [f3]
-    - text: Es gibt Kredite für Mieten.
-      facts: [f6]
-    - text: Laut Bundesrat sollen die Gebäude ökologisch und wirtschaftlich sein.
+    - text: Es gibt Kredite für Mieten und kleinere Projekte.
+      facts: [f5, f6]
+    - text: Die Gebäude sollen wirtschaftlich und ökologisch sein.
       facts: [f7]
   fr:
     teaser:
-    - text: Le Conseil fédéral demande neuf crédits d’engagement pour l’immobilier d'un montant total de 773,8 millions de francs.
+    - text: Le Conseil fédéral demande neuf crédits d’engagement pour l’immobilier d’un montant total de 773,8 millions de francs.
       facts: [f1]
     summary:
-    - text: Le Conseil fédéral demande au Parlement neuf crédits d’engagement d'un volume global de 773,8 millions de francs.
+    - text: Le Conseil fédéral demande au Parlement neuf crédits d’engagement d’un volume total de 773,8 millions de francs.
       facts: [f1]
     - text: Le plus grand projet est la rénovation et l’agrandissement de la Bibliothèque nationale à Berne pour 211,7 millions de francs.
       facts: [f2]
-    - text: D'autres crédits sont prévus pour la rénovation de l'ambassade de Suisse à Londres, des locations ainsi que des projets de moindre envergure.
+    - text: D'autres crédits sont demandés pour la rénovation complète de l'ambassade de Suisse à Londres, des locations ainsi que des projets de moindre envergure.
       facts: [f3, f5, f6]
     - text: Selon le Conseil fédéral, les projets de construction doivent satisfaire à des exigences économiques, sociales et écologiques élevées.
       facts: [f7]
     summaryEasy:
-    - text: Le Conseil fédéral veut dépenser de l'argent pour des bâtiments.
+    - text: Le Conseil fédéral veut dépenser de l'argent pour l'immobilier.
       facts: [f1]
-    - text: Il demande un total de 773,8 millions de francs.
+    - text: Il demande au total 773,8 millions de francs.
       facts: [f1]
     - text: La Bibliothèque nationale à Berne doit être rénovée et agrandie.
       facts: [f2]
     - text: Pour cela, 211,7 millions de francs sont prévus.
       facts: [f2]
-    - text: L’ambassade de Suisse à Londres doit aussi être rénovée.
+    - text: L'ambassade à Londres doit être rénovée.
       facts: [f3]
-    - text: Il y a des crédits pour des locations.
-      facts: [f6]
-    - text: Selon le Conseil fédéral, les bâtiments doivent être écologiques et économiques.
+    - text: Il y a des crédits pour des locations et de petits projets.
+      facts: [f5, f6]
+    - text: Les bâtiments doivent être économiques et écologiques.
       facts: [f7]
   it:
     teaser:
@@ -78,12 +78,12 @@ texts:
       facts: [f1]
     - text: Il progetto più grande è il risanamento e l’ampliamento della Biblioteca nazionale svizzera a Berna per 211,7 milioni di franchi.
       facts: [f2]
-    - text: Ulteriori crediti sono previsti per il risanamento dell’Ambasciata di Svizzera a Londra, per oggetti in locazione e per progetti minori.
+    - text: Ulteriori crediti sono richiesti per il risanamento completo dell’Ambasciata di Svizzera a Londra, per oggetti in locazione e per progetti minori.
       facts: [f3, f5, f6]
-    - text: Secondo il Consiglio federale, i progetti di costruzione devono soddisfare elevati requisiti economici, sociali ed ecologici.
+    - text: Secondo il Consiglio federale, i progetti edilizi devono soddisfare elevati requisiti economici, sociali ed ecologici.
       facts: [f7]
     summaryEasy:
-    - text: Il Consiglio federale vuole spendere soldi per gli edifici.
+    - text: Il Consiglio federale vuole spendere soldi per gli immobili.
       facts: [f1]
     - text: Chiede in totale 773,8 milioni di franchi.
       facts: [f1]
@@ -91,11 +91,11 @@ texts:
       facts: [f2]
     - text: Per questo sono previsti 211,7 milioni di franchi.
       facts: [f2]
-    - text: Anche l’Ambasciata di Svizzera a Londra deve essere risanata.
+    - text: L’ambasciata a Londra deve essere risanata.
       facts: [f3]
-    - text: Ci sono crediti per gli affitti.
-      facts: [f6]
-    - text: Secondo il Consiglio federale, gli edifici devono essere ecologici ed economici.
+    - text: Ci sono crediti per affitti e piccoli progetti.
+      facts: [f5, f6]
+    - text: Gli edifici devono essere economici ed ecologici.
       facts: [f7]
 facts:
 - id: f1
@@ -121,7 +121,7 @@ facts:
 - id: f6
   field: initialSituation
   lang: de
-  statement: Es werden Kredite für Mietobjekte in Basel und Bern beantragt.
+  statement: Es werden zwei Verpflichtungskredite für Mietobjekte in Basel und Bern beantragt.
   quote: Zwei weitere Verpflichtungskredite werden für eine 10- beziehungsweise 12-jährige Miete beantragt.
 - id: f7
   field: initialSituation
@@ -129,7 +129,7 @@ facts:
   statement: Laut Bundesrat sollen die Bauvorhaben hohen wirtschaftlichen, sozialen und ökologischen Anforderungen genügen.
   quote: Die Gebäude sollen über ihren gesamten Lebenszyklus hohen wirtschaftlichen, sozialen und ökologischen Anforderungen genügen und somit die Auswirkungen auf künftige Generationen berücksichtigen.
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -137,58 +137,48 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-14'
     promptVersion: '9'
-    textsHash: f4c79c597ac3
+    textsHash: f11175f8d5e9
     sentences: 36
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Schweizer Botschaft in London»: Die Zitate nennen nur ''Gesamtsanierung'' ohne Ort; die Zuordnung zur Botschaft London steht nicht in den Zitaten.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Schweizer Botschaft in London»: Das Zitat nennt nur ''Gesamtsanierung'' ohne Ort London; diese Zuordnung steht nicht in den Zitaten oder amtlichen Angaben.'
+    findings: []
     usage:
-      inputTokens: 14451
-      outputTokens: 3688
-      seconds: 21.2
+      inputTokens: 14547
+      outputTokens: 3010
+      seconds: 17.7
       calls: 8
-      chf: 0.019735
+      chf: 0.017758
       structuredOutput: json_schema
-    followUp:
-      rounds: 2
-      sentences: 2
-      unquoted: 2
-    rounds: 2
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«des projets de moindre envergure»: Der deutsche Satz sagt «kleinere Vorhaben», die Übersetzung sagt «projets de moindre envergure» – das ist eine Nuance, aber «kleinere» vs «moindre envergure» ist im Rahmen. Warte, prüfe nochmals: «kleinere Vorhaben» = «projets de moindre envergure» ist akzeptabel. Doch «vorgesehen» vs «sont prévus» passt. Aber: Der deutsche Satz hat «Weitere Kredite», die Übersetzung hat «D''autres crédits». Das passt. Nein, ich sehe keinen Befund. Warte – «Mietobjekte» = «locations»? «locations» im Französischen kann «Mieten» oder «Mietobjekte» bedeuten. Hier ist «des locations» etwas unklar, aber im Kontext von Immobilien ist es akzeptabel. Nein, kein Befund.'
+      detail: '«complète»: Der deutsche Satz sagt ''Gesamtsanierung'', was ''rénovation complète'' entspricht – kein Befund. Aber ''des locations'' ist ungenau: der deutsche Satz sagt ''Mietobjekte'' (Miet-Immobilien/Gebäude), nicht ''locations'' (Mietverträge/Mietzahlungen).'
       kind: addition
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summaryEasy
       sentence: 6
-      detail: '«locations»: Der deutsche Satz sagt «Mietobjekte» (Mietgegenstände/Immobilien zur Miete), die Übersetzung sagt «locations» was «Mieten» (die Zahlungen) bedeuten kann, nicht die Objekte selbst. Aber im Kontext ist «locations» als «Mietobjekte» verständlich. Warte, «Es gibt Kredite für Mieten» – der deutsche Satz sagt «Mietobjekte», nicht «Mieten» (Zahlungen). «locations» im Französischen ist mehrdeutig. Doch in der Schweizer Verwaltungssprache ist «location» = «Miete» oder «Mietverhältnis». «Mietobjekte» wäre besser «locaux loués» oder «immeubles locatifs». Aber ist das ein Befund? Der deutsche Satz sagt «Mietobjekte», die Übersetzung sagt «locations». Das ist eine Ungenauigkeit, aber keine geänderte Tatsache. Hmm, aber «Mieten» als Zahlungen vs «Mietobjekte» als Gebäude – das ist schon ein Unterschied. Doch im Kontext des Geschäfts (Immobilien) ist «locations» als Mietobjekte verständlich. Ich entscheide: ok.'
+      detail: '«des locations»: Der deutsche Satz sagt ''Mietobjekte'' (Miet-Immobilien/Gebäude), die Übersetzung sagt ''locations'' (Mietverträge/Mietzahlungen).'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«svizzera»: Der deutsche Satz sagt «Nationalbibliothek», nicht «Schweizerische Nationalbibliothek»; die Hinzufügung von «svizzera» ist eine nicht im Deutschen enthaltene nähere Bestimmung.'
+      detail: '«svizzera»: Der deutsche Satz sagt ''Nationalbibliothek'', nicht ''Schweizerische Nationalbibliothek'' – die Ergänzung ''svizzera'' ist eine Hinzufügung.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«svizzera»: Der deutsche Satz sagt «Nationalbibliothek», nicht «Schweizerische Nationalbibliothek»; die Hinzufügung von «svizzera» ist eine nicht im Deutschen enthaltene nähere Bestimmung.'
+      detail: '«svizzera»: Der deutsche Satz sagt ''Nationalbibliothek'', nicht ''Schweizerische Nationalbibliothek'' – die Ergänzung ''svizzera'' ist eine Hinzufügung.'
       kind: addition
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
 rejectedFacts:
 - id: f4
   field: initialSituation
@@ -197,19 +187,19 @@ rejectedFacts:
   quote: 'Weiter werden Verpflichtungskredite für folgende Projekte beantragt: den Umbau und die Sanierung des Verwaltungsgebäudes Bundesgasse 32 in Bern (24,6 Millionen Franken), die Sanierung des Verwaltungs- und Bildungsgebäudes Monbijoustrasse 40 in Bern (66 Millionen Franken), den Neubau des Unterkunfts- und Ausbildungsgebäudes in Magglingen (30,9 Millionen Franken) sowie den Neubau des Magazins für das Bundesarchiv in Zollikofen (73,6 Millionen Franken).'
   reason: Zitat hat 454 Zeichen
 source:
-  snapshot: parl_ws/sr/session_5216/20261213T060052Z
-  downloadedAt: '2026-12-13T06:01:29+00:00'
+  snapshot: parl_ws/sr/session_5216/20261214T193049Z
+  downloadedAt: '2026-12-14T19:31:31+00:00'
   fields: [title, initialSituation]
   hash: sha256:f6627af9aadf851f
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260040
 generated:
-  date: '2026-12-13'
+  date: '2026-12-14'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.14.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -353,11 +343,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 15616
-    outputTokens: 2240
-    seconds: 26.0
+    inputTokens: 15385
+    outputTokens: 2193
+    seconds: 36.1
     calls: 7
-    chf: 0.004019
+    chf: 0.003954
     structuredOutput: json_schema
   translation:
     from: de
@@ -369,27 +359,14 @@ generated:
       lang: de
       text: summary
       sentence: 3
-      detail: '«Mietobjekte in Basel und Bern»: Die Zitate erwähnen zwei Mietverpflichtungskredite für 10- bzw. 12-jährige Mieten, aber nicht die Standorte Basel und Bern.'
+      detail: '«Weitere Mittel sind für die Sanierung der Schweizer Botschaft in London, Mietobjekte sowie kleinere Vorhaben vorgesehen»: Die Zitate nennen zwar die Gesamtsanierung der Botschaft London (96 Mio.), Mieten und nicht spezifizierte Vorhaben, aber nicht dass diese Mittel ''vorgesehen'' sind; zudem fehlt der London-Bezug im zweiten Zitat, und die Verknüpfung als Aufzählung ist eine Zusammenstellung ohne explizite Quellenstelle.'
     - check: ai_new_fact
       lang: de
       text: summaryEasy
-      sentence: 6
-      detail: '«in Basel und Bern»: Die Zitate nennen keine Standorte für die beiden Mietverpflichtungskredite.'
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 6
-      detail: '«locations»: Der deutsche Satz sagt ''Mietobjekte'' (Mietliegenschaften), nicht ''locations'' (Mieten/Mietzahlungen).'
-      kind: subject
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 7
-      detail: '«économiques»: Der deutsche Satz sagt nur ''ökologisch und wirtschaftlich'', nicht ''ökonomisch''. ''Économiques'' bedeutet ökonomisch/kostengünstig, was eine andere Nuance ist als ''wirtschaftlich'' (betriebswirtschaftlich/ökonomisch im Sinne von Geschäftstätigkeit). Zudem fehlt ''sozial'' aus dem deutschen Original ''wirtschaftlich, sozial und ökologisch'' in summary.4, aber hier ist der deutsche Satz anders. Der deutsche Satz in summaryEasy.7 sagt tatsächlich nur ''ökologisch und wirtschaftlich'', also ist ''économiques'' als Übersetzung von ''wirtschaftlich'' akzeptabel. Warte, ich prüfe nochmals: ''wirtschaftlich'' = ''économique'' im Sinne von sparsam/kostengünstig, nicht ''wirtschaftlich'' als Geschäftswirtschaft. Aber ''écologique et économique'' ist geläufig für umweltfreundlich und kostengünstig. Nein, eigentlich ist das ok für Easy-Sprache.'
-      kind: addition
+      sentence: 5
+      detail: '«Die Schweizer Botschaft in London»: Das Zitat erwähnt ''die Gesamtsanierung'' mit 96 Millionen Franken, ohne den Ort London zu nennen.'
     previous:
-      de.summary.3: Weitere Kredite sind für die Sanierung der Schweizer Botschaft in London, Mietobjekte in Basel und Bern sowie kleinere Vorhaben vorgesehen.
-      de.summaryEasy.6: Es gibt Kredite für Mieten in Basel und Bern.
-      fr.summaryEasy.7: Selon le Conseil fédéral, les bâtiments doivent être écologiques et économiques.
+      de.summary.3: Weitere Mittel sind für die Sanierung der Schweizer Botschaft in London, Mietobjekte sowie kleinere Vorhaben vorgesehen.
+      de.summaryEasy.5: Die Schweizer Botschaft in London soll ebenfalls saniert werden.
     changedSentences: 2
-    retranslated: [fr.summary.3, fr.summaryEasy.6, fr.summaryEasy.7, it.summary.3, it.summaryEasy.6]
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 24.304, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240304
+number: '24.304'
+title:
+  de: Kostendeckende Tarife für versorgungsrelevante Spitäler
+  fr: Accès aux soins. Pour des tarifs hospitaliers qui couvrent les coûts des prestations
+  it: Tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt kostendeckende Tarife für versorgungsrelevante Spitäler.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, im Durchschnitt kostendeckend vergütet werden.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton St. Gallen fordert kostendeckende Tarife für versorgungsrelevante Spitäler.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande des tarifs couvrant les coûts pour les hôpitaux essentiels aux soins.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande que les prestations de la structure tarifaire soient rémunérées en moyenne de manière à couvrir les coûts des hôpitaux, en particulier ceux essentiels aux soins.
+      facts: [f1]
+    summaryEasy:
+    - text: Le canton de Saint-Gall demande des tarifs couvrant les coûts pour les hôpitaux importants pour le système de santé.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali, in particolare per gli ospedali rilevanti per l'assistenza sanitaria, siano remunerate in media a copertura dei costi.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Cantone di San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, im Durchschnitt kostendeckend vergütet werden.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, dahingehend tätig zu werden, dass die erbrachten Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, welche Leistungsaufträge für regionale End- und Maximalversorgung wahrnehmen, sowie umfassende Vorhalteleistungen sicherstellen, im Durchschnitt kostendeckend vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Einführung eines Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+  quote: Es soll auch ein Mechanismus vorgesehen werden, welcher die Anpassung der Tarife an die Teuerung berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die Orientierung an kostengünstigen Spitälern zu Problemen für Einrichtungen mit spezifischen Risiko- und Kostenstrukturen bei der End- und Maximalversorgung.
+  quote: Eine solche Orientierung an den kostengünstigen Spitälern ist dann problematisch, wenn Spitäler, welche Leistungsaufträge für End- und Maximalversorgung wahrnehmen und umfassende Vorhalteleistungen erbringen, keine angemessene Vergütung für ihre spezifische Risiko- und Kostenstruktur erhalten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass eine geplante Revision der KVV die Effizienzvorgabe von den 40 Prozent auf die 30 Prozent kostengünstigsten Akutspitäler verschärfen soll.
+  quote: Während man sich bis anhin bezüglich der Effizienzvorgabe an den 40 Prozent kostengünstigsten Akutspitälern orientiert hat, sollen es gemäss einer sich in der Vernehmlassung befindlichen Revision der KVV die 30 Prozent kostengünstigen sein.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird angeführt, dass für grosse öffentliche Spitäler im ambulanten Bereich grosse Defizite durch die Erbringung notwendiger, aber unrentabler Leistungen entstehen.
+  quote: Im ambulanten Bereich sind die geltenden Tarife für niedergelassene Spezialisten und manche Kliniken attraktiv, während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 12.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: importants
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-14'
+    promptVersion: '9'
+    textsHash: f7f2f7913536
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 8286
+      outputTokens: 602
+      seconds: 4.9
+      calls: 6
+      chf: 0.006778
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f82fc0735b1bc68
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240304
+generated:
+  date: '2026-12-14'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 15061
+    outputTokens: 1239
+    seconds: 20.4
+    calls: 8
+    chf: 0.003508
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importants
+      sentences: [fr.teaser.1, fr.summary.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neue Regeln»: Die Zitate sprechen von kostendeckender Vergütung bestehender Leistungen, nicht von neuen Regeln allgemein.'
+    previous:
+      de.summaryEasy.1: Der Kanton St. Gallen will neue Regeln für die Bezahlung von Spitälern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

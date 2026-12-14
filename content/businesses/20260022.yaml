@@ -1,0 +1,402 @@
+# KI-Texte zu Geschäft 26.022, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260022
+number: '26.022'
+title:
+  de: Bundesgesetz über die Unterstützung der Opfer der Brandkatastrophe von Crans-Montana vom 1. Januar 2026
+  fr: Loi fédérale sur le soutien aux victimes de l'incendie de Crans-Montana du 1er janvier 2026
+  it: Legge federale sul sostegno alle vittime dell’incendio di Crans-Montana del 1° gennaio 2026
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana finanziell unterstützen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will schwerverletzten Opfern und Angehörigen Verstorbener einen einmaligen Solidaritätsbeitrag von 50 000 Franken zahlen.
+      facts: [f1]
+    - text: Anspruchsberechtigt sind laut Bundesrat Personen, die auch den Soforthilfebeitrag des Kantons Wallis erhalten.
+      facts: [f2]
+    - text: Zudem schlägt er einen runden Tisch unter der Leitung und auf Kosten des Bundes für aussergerichtliche Vergleichslösungen vor, an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann.
+      facts: [f3, f4]
+    - text: Die Kantone sollen mit 8,5 Millionen Franken bei den Ausgaben für Opferhilfeleistungen unterstützt werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana unterstützen.
+      facts: [f1]
+    - text: Schwerverletzte und Angehörige von Toten sollen einmalig 50 000 Franken erhalten.
+      facts: [f1]
+    - text: Das Geld bekommen Personen, die auch Hilfe vom Kanton Wallis erhalten.
+      facts: [f2]
+    - text: Der Bund will zudem einen runden Tisch für Vergleiche finanzieren.
+      facts: [f3]
+    - text: Dafür sind maximal 20 Millionen Franken vorgesehen.
+      facts: [f4]
+    - text: Der Bund will sich mit 8,5 Millionen Franken an den Kantonsausgaben beteiligen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut soutenir financièrement les victimes de la catastrophe d'incendie de Crans-Montana.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut verser une contribution de solidarité unique de 50 000 francs aux victimes gravement blessées et aux proches des personnes décédées.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les personnes qui reçoivent également l'aide financière d'urgence du canton du Valais y ont droit.
+      facts: [f2]
+    - text: Il propose en outre une table ronde sous la direction et aux frais de la Confédération pour des transactions extrajudiciaires, auxquelles la Confédération peut participer à hauteur de 20 millions de francs maximum.
+      facts: [f3, f4]
+    - text: Les cantons doivent être soutenus à hauteur de 8,5 millions de francs pour les dépenses liées aux prestations d'aide aux victimes.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut soutenir les victimes de l'incendie de Crans-Montana.
+      facts: [f1]
+    - text: Les blessés graves et les proches des morts doivent recevoir 50 000 francs.
+      facts: [f1]
+    - text: L'argent va aux personnes qui reçoivent aussi l'aide du Valais.
+      facts: [f2]
+    - text: La Confédération veut aussi financer une table ronde pour des transactions.
+      facts: [f3]
+    - text: Un maximum de 20 millions de francs est prévu pour cela.
+      facts: [f4]
+    - text: La Confédération veut participer aux dépenses des cantons avec 8,5 millions de francs.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostenere finanziariamente le vittime della catastrofe dell'incendio di Crans-Montana.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende versare un contributo unico di solidarietà di 50 000 franchi alle vittime gravemente ferite e ai congiunti dei deceduti.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ne hanno diritto le persone che ricevono anche il contributo di aiuto immediato del Canton Vallese (VS).
+      facts: [f2]
+    - text: Inoltre, propone l'istituzione di una tavola rotonda diretta e finanziata dalla Confederazione per soluzioni stragiudiziali, a cui la Confederazione può contribuire con un massimo di 20 milioni di franchi.
+      facts: [f3, f4]
+    - text: I Cantoni dovrebbero essere sostenuti con 8,5 milioni di franchi per le spese relative alle prestazioni di aiuto alle vittime.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sostenere le vittime dell'incendio di Crans-Montana.
+      facts: [f1]
+    - text: I gravemente feriti e i parenti dei morti dovrebbero ricevere 50 000 franchi una volta.
+      facts: [f1]
+    - text: Il denaro spetta a chi riceve aiuto anche dal Canton Vallese (VS).
+      facts: [f2]
+    - text: La Confederazione vuole inoltre finanziare una tavola rotonda per accordi stragiudiziali.
+      facts: [f3]
+    - text: Per questo sono previsti al massimo 20 milioni di franchi.
+      facts: [f4]
+    - text: La Confederazione vuole contribuire con 8,5 milioni di franchi alle spese dei Cantoni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener der Brandkatastrophe von Crans-Montana einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu zahlen.
+  quote: Die schwerverletzten Opfer sowie die Angehörigen der Verstorbenen der Brandkatastrophe von Crans-Montana sollen vom Bund einen einmaligen Solidaritätsbeitrag von 50 000 Franken erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Personen anspruchsberechtigt sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten, insbesondere Verstorbene und Personen mit stationärem Spitalaufenthalt.
+  quote: Der Solidaritätsbeitrag soll denselben anspruchsberechtigten Personen ausbezahlt werden, die den Soforthilfebeitrag des Kantons Wallis erhalten. Grundsätzlich ist dies jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt die Einrichtung eines vom Bund geleiteten und finanzierten runden Tisches vor, um Betroffene bei der Erarbeitung aussergerichtlicher Vergleichslösungen zu unterstützen.
+  quote: Der Bundesrat schlägt weiter vor, dass ein runder Tisch unter der Leitung und auf Kosten des Bundes die Opfer, ihre Angehörigen, die Versicherungen sowie weitere leistungspflichtige Personen und betroffene Behörden bei der Erarbeitung einer Vergleichslösung unterstützen soll.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das geplante Bundesgesetz sieht vor, dass der Bund sich mit maximal 20 Millionen Franken an aussergerichtlichen Vergleichslösungen beteiligen kann.
+  quote: Im neuen Bundesgesetz ist ausserdem vorgesehen, dass sich der Bundesrat an den aussergerichtlichen Vergleichslösungen mit einem Betrag von maximal 20 Millionen Franken beteiligen könnte.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die betroffenen Kantone mit 8,5 Millionen Franken bei den ausserordentlichen Ausgaben für Opferhilfeleistungen zu unterstützen.
+  quote: Aus Solidarität mit den Kantonen schlägt der Bundesrat vor, dass sich der Bund mit 8,5 Millionen Franken an diesen ausserordentlichen Ausgaben beteiligt.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 627 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 619 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-14'
+    promptVersion: '9'
+    textsHash: 77e470865291
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«unter der Leitung und auf Kosten des Bundes»: Das Zitat sagt nur ''unter der Leitung und auf Kosten des Bundes'', nicht dass der Satz dies als vom Bundesrat vorgeschlagen darstellt – aber das stimmt. Die Formulierung ''an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann'' ist verkürzt aber korrekt. Warte: ''runden Tisch unter der Leitung und auf Kosten des Bundes'' ist im Zitat korrekt. ''an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann'' – das Zitat sagt ''beteiligen könnte'', nicht ''kann''. Aber das ist kein Widerspruch. Tatsächlich: Der Satz sagt ''unter der Leitung und auf Kosten des Bundes für aussergerichtliche Vergleichslösungen'' – der runde Tisch unterstützt bei der Erarbeitung einer Vergleichslösung, nicht ''für'' Vergleichslösungen. Aber das ist keine neue Tatsache. Hmm, aber ''an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann'' – das Zitat sagt der Bundesrat könnte sich beteiligen, nicht ''der Bund''. Das ist aber dasselbe. Ich prüfe nochmals: ''der Bundesrat'' = ''der Bund''. OK. Aber ''an denen'' bezieht sich auf den runden Tisch – der Bund beteiligt sich aber an den Vergleichslösungen, nicht am runden Tisch. Der Satz suggeriert, der Bund beteilige sich am runden Tisch mit 20 Mio. Das ist falsch! Der runde Tisch kostet den Bund (Leitung und Kosten), aber die 20 Mio. sind für die Vergleichslösungen, nicht für den runden Tisch. Der Satz verschmilzt das zu ''einen runden Tisch ... an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann''. Das ist eine neue falsche Verknüpfung. Aber ist das ''new_fact'' oder ''contradiction''? Die 20 Mio. sind für Vergleichslösungen, nicht für den runden Tisch. Der Satz behauptet eine falsche Verknüpfung, die nicht in den Zitaten steht. Das ist eher contradiction, weil es die Zusammenhänge verdreht. Aber eigentlich ist es eine neue falsche Behauptung. Ich entscheide: ''new_fact'' weil der Satz eine Verknüpfung herstellt, die so nicht in den Zitaten steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«bei den Ausgaben für Opferhilfeleistungen»: Die Zitate sprechen von ''ausserordentlichen Ausgaben'', nicht spezifisch ''Ausgaben für Opferhilfeleistungen''. Der Kontext ist Kantonsausgaben nach der Katastrophe, aber ''Opferhilfeleistungen'' ist eine neue Spezifizierung, die so nicht in den Zitaten steht.'
+    usage:
+      inputTokens: 14784
+      outputTokens: 4991
+      seconds: 41.2
+      calls: 8
+      chf: 0.023843
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«aux frais de la Confédération»: Der deutsche Satz sagt nicht, dass der Bundes die Kosten trägt, sondern dass er die Leitung hat und die Vergleichslösungen vorschlägt; ''auf Kosten des Bundes'' ist eine zusätzliche Tatsache.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les blessés graves»: Der deutsche Satz sagt ''Schwerverletzte'', nicht ''blessés graves''. ''Schwerverletzte'' bedeutet schwer verletzte Personen, während ''blessés graves'' im Französischen eher ''schwer Verletzte'' bedeutet – aber ''grave'' kann auch ''ernsthaft/seriös'' bedeuten. Der Hauptbefund jedoch: ''Schwerverletzte'' umfasst auch Personen mit schweren Verletzungen, die nicht unbedingt ''grave'' im Sinne von lebensbedrohlich sind. Wichtiger: Die Übersetzung lässt ''einmalig'' weg, was eine Tatsache weglässt, aber der Befund ''addition'' betrifft ''blessés graves'' als möglicherweise engerer Begriff. Korrektur: Die Übersetzung ändert durch ''blessés graves'' möglicherweise den Gegenstand, da ''grave'' im medizinischen Kontext spezifischer ist als ''schwer''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«diretta e finanziata dalla Confederazione»: Der deutsche Satz sagt ''unter der Leitung und auf Kosten des Bundes'', nicht ''diretta'' (direkt) von der Confederazione'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«contribuire con 8,5 milioni di franchi alle spese dei Cantoni»: Der deutsche Satz sagt, der Bund will sich ''an den Kantonsausgaben beteiligen'', was bedeutet, dass der Bund einen Teil der Kantonsausgaben übernimmt. Die Übersetzung suggeriert mit ''contribuire alle spese'', dass der Bund zu den Ausgaben der Kantone beiträgt, was inhaltlich ähnlich ist, aber ''sich beteiligen an'' impliziert stärker eine Kostenbeteiligung/Kostenteilung, während ''contribuire alle spese'' eher einen Beitrag zu den Kosten bedeutet. Jedoch ist dies keine sachliche Änderung.'
+      kind: direction
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:24+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:a029be05c519bfc9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260022
+generated:
+  date: '2026-12-14'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16972
+    outputTokens: 2247
+    seconds: 24.9
+    calls: 7
+    chf: 0.004293
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' geführt werden, nicht ''vom Bund geleitet'' im Sinne von Bundesrat/Bundesverwaltung als Leitung; die Formulierung ist missverständlich und nicht wörtlich in den Zitaten belegt.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«betroffenen Kantone»: Das Zitat spricht von ''den Kantonen'' allgemein, nicht von ''betroffenen Kantonen''; die Einschränkung auf betroffene Kantone steht weder in den Zitaten noch in den amtlichen Angaben.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Kantone sollen 8,5 Millionen Franken für die Opferhilfe bekommen»: Laut Zitat soll sich der Bund mit 8,5 Millionen Franken an den Ausgaben der Kantone beteiligen, nicht die Kantone selbst bekommen das Geld.'
+    previous:
+      de.summary.3: Zudem schlägt er einen vom Bund geleiteten runden Tisch für aussergerichtliche Vergleichslösungen vor, an denen sich der Bund mit maximal 20 Millionen Franken beteiligen kann.
+      de.summary.4: Die betroffenen Kantone sollen mit 8,5 Millionen Franken bei den Ausgaben für Opferhilfeleistungen unterstützt werden.
+      de.summaryEasy.6: Die Kantone sollen 8,5 Millionen Franken für die Opferhilfe bekommen.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summary.4, fr.summaryEasy.6, it.summary.3, it.summary.4, it.summaryEasy.6]

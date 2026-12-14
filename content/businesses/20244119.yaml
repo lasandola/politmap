@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 24.4119, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244119
+number: '24.4119'
+title:
+  de: Reform der Militärjustiz im Bereich sexueller Gewalt
+  fr: Réformer la justice militaire en ce qui concerne le traitement des cas de violence sexuelle
+  it: Riforma della Giustizia militare in materia di violenza sessuale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über eine mögliche Reform der Militärjustiz bei sexueller Gewalt.
+      facts: [f1]
+    summary:
+    - text: Das Postulat regt an zu prüfen, ob Opferrechte gestärkt oder Fälle sexueller Gewalt an die zivile Gerichtsbarkeit übergeben werden sollten. Der Bundesrat beantragt die Ablehnung.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung der Militärjustiz bei sexueller Gewalt.
+      facts: [f1]
+    - text: Laut Begründung geht es um den Schutz der Opfer.
+      facts: [f2]
+    - text: Laut Begründung geht es auch um zivile Gerichte.
+      facts: [f2]
+    - text: Der Bundesrat sieht keinen Bedarf für eine Reform.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur une possible réforme de la justice militaire en cas de violence sexuelle.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, le postulat suggère d'examiner s'il convient de renforcer les droits des victimes ou de soumettre les cas de violence sexuelle à la justice civile. Le Conseil fédéral propose le rejet.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Un postulat demande un examen de la justice militaire pour la violence sexuelle.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de protéger les victimes.
+      facts: [f2]
+    - text: Selon le développement, il s'agit aussi des tribunaux civils.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de besoin de réforme.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto su un'eventuale riforma della Giustizia militare in materia di violenza sessuale.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, il Postulato suggerisce di esaminare se i diritti delle vittime debbano essere rafforzati o se i casi di violenza sessuale debbano essere trasferiti alla giurisdizione civile. Il Consiglio federale ne chiede il Respingere.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Un Postulato chiede un esame della Giustizia militare per la violenza sessuale.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obiettivo è la protezione delle vittime.
+      facts: [f2]
+    - text: Secondo la motivazione, si parla anche di tribunali civili.
+      facts: [f2]
+    - text: Il Consiglio federale non vede necessità di una riforma.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten zu prüfen, wie die Schweizer Militärjustiz im Bereich der sexuellen Gewalt reformiert werden sollte, um eine faire Behandlung und fachliche Kompetenz sicherzustellen.
+  quote: Der Bundesrat wird gebeten zu prüfen und in einem Bericht darzulegen, wie die Schweizer Militärjustiz im Bereich der sexuellen Gewalt allenfalls reformiert werden sollte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung des Postulats regt an zu prüfen, ob Fälle sexueller Gewalt an die zivile Gerichtsbarkeit übergeben werden sollten oder ob Opferrechte innerhalb der Militärjustiz gestärkt werden müssen.
+  quote: Zusätzlich ist zu untersuchen, ob die Opferrechte und der Opferschutz innerhalb der Militärjustiz gestärkt werden sollten oder ob es sinnvoller wäre, diese Fälle an die zivile Gerichtsbarkeit zu übergeben.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfügt die Militärjustiz bereits über ausreichende Ressourcen und Fachkompetenz, um Fälle sexueller Gewalt rechtsstaatlich korrekt zu bearbeiten.
+  quote: Die Militärjustiz verfügt bereits heute über ausreichende personelle Ressourcen, um Fälle im Bereich der sexuellen Gewalt fachlich kompetent sowie rechtsstaatlich korrekt zu bearbeiten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Opferrechte und Opferschutz in der Militärjustiz dem Niveau des zivilen Strafprozessrechts entsprechen.
+  quote: Opferrechte und Opferschutz entsprechen dem Schutzniveau des zivilen Strafprozessrechts.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht aktuell keinen Bedarf für eine Reform oder Überprüfung der Militärjustiz im Bereich sexueller Gewalt.
+  quote: Der Bundesrat sieht zusammenfassend zurzeit keinen Reformbedarf bei der Militärjustiz im Bereich sexueller Gewalt und keinen Anlass für eine Überprüfung im Sinne des Postulats.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-14'
+    promptVersion: '9'
+    textsHash: 059cda67405e
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4452
+      outputTokens: 708
+      seconds: 5.7
+      calls: 3
+      chf: 0.004795
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«suggerisce»: Das deutsche Original sagt nur, das Postulat ''regt an zu prüfen'', nicht dass es ''suggerisce'' (vorschlägt/suggeriert). ''Regt an'' ist schwächer als ''suggerisce''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:227af651d3b9c281
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244119
+generated:
+  date: '2026-12-14'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10184
+    outputTokens: 1391
+    seconds: 19.7
+    calls: 5
+    chf: 0.002593
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

@@ -16,75 +16,69 @@ texts:
   de:
     teaser:
     - text: Eine Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
-      facts: [f2]
+      facts: [f2, f3]
     summary:
-    - text: Die Motion verlangt die Einführung einer Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
-      facts: [f2]
+    - text: Die Motion verlangt eine Obergrenze für die Anzahl Personal-Vollzeitäquivalente beim Bund.
+      facts: [f2, f3]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f2]
-    - text: Laut Bundesrat stünde eine dauerhafte Plafonierung des Personalbestands im Widerspruch zum aktuellen Führungsmodell des Bundes sowie zum Prinzip des Globalbudgets.
+    - text: Laut Bundesrat stünde eine dauerhafte Plafonierung des Personalbestands im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets.
       facts: [f3]
-    - text: Zudem befürchtet er, dass die Vergabe von Arbeiten an Dritte zu Mehrausgaben führen könnte.
+    - text: Zudem befürchtet er, dass die Massnahme durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
       facts: [f4]
     summaryEasy:
     - text: Eine Motion will eine Höchstgrenze für das Personal beim Bund.
-      facts: [f2]
+      facts: [f2, f3]
     - text: Der Bundesrat will diese Motion ablehnen.
       facts: [f2]
     - text: Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell.
       facts: [f3]
-    - text: Er befürchtet zudem höhere Kosten durch externe Dienstleister.
+    - text: Er befürchtet, dass Aufgaben stattdessen an externe Firmen gegeben werden.
       facts: [f4]
-    - text: Starre Regeln könnten die Arbeit der Verwaltung behindern.
-      facts: [f5]
   fr:
     teaser:
     - text: Une Motion demande l'instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
-      facts: [f2]
+      facts: [f2, f3]
     summary:
     - text: La Motion demande l'instauration d'un plafond pour le nombre d'employés en équivalents plein temps à la Confédération.
-      facts: [f2]
+      facts: [f2, f3]
     - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f2]
-    - text: Selon le Conseil fédéral, un plafonnement permanent des effectifs serait en contradiction avec le modèle de gestion actuel de la Confédération ainsi qu'avec le principe de l'enveloppe budgétaire.
+    - text: Selon le Conseil fédéral, un plafonnement durable des effectifs serait contraire au modèle de gestion actuel de la Confédération et au principe de l'enveloppe budgétaire.
       facts: [f3]
-    - text: De plus, il craint que l'attribution de travaux à des tiers puisse entraîner des dépenses supplémentaires.
+    - text: De plus, il craint que la mesure ne soit contournée par l'attribution de travaux à des tiers.
       facts: [f4]
     summaryEasy:
-    - text: Une Motion veut un plafond pour le personnel de la Confédération.
-      facts: [f2]
+    - text: Une Motion veut une limite maximale pour le personnel de la Confédération.
+      facts: [f2, f3]
     - text: Le Conseil fédéral veut rejeter cette Motion.
       facts: [f2]
     - text: Selon le Conseil fédéral, une telle limite ne convient pas au modèle de gestion actuel.
       facts: [f3]
-    - text: Il craint aussi des coûts plus élevés avec des prestataires externes.
+    - text: Il craint que des tâches soient alors confiées à des entreprises externes.
       facts: [f4]
-    - text: Des règles rigides pourraient gêner le travail de l'administration.
-      facts: [f5]
   it:
     teaser:
     - text: Una mozione chiede l'introduzione di un limite massimo per il numero di collaboratori in ETP presso la Confederazione.
-      facts: [f2]
+      facts: [f2, f3]
     summary:
-    - text: La mozione chiede l'introduzione di un limite massimo per il numero di collaboratori in ETP presso la Confederazione.
-      facts: [f2]
+    - text: La mozione chiede un limite massimo per il numero di collaboratori in ETP presso la Confederazione.
+      facts: [f2, f3]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f2]
-    - text: Secondo il Consiglio federale, un limite massimo permanente del personale sarebbe in contrasto con l'attuale modello di gestione della Confederazione e con il preventivo globale.
+    - text: Secondo il Consiglio federale, un limite massimo permanente dell'organico sarebbe in contrasto con l'attuale modello di gestione della Confederazione e con il principio del preventivo globale.
       facts: [f3]
-    - text: Inoltre, teme che l'affidamento di compiti a terzi possa comportare spese aggiuntive.
+    - text: Inoltre, teme che la misura possa essere aggirata affidando i compiti a terzi.
       facts: [f4]
     summaryEasy:
     - text: Una mozione vuole un limite massimo per il personale della Confederazione.
-      facts: [f2]
+      facts: [f2, f3]
     - text: Il Consiglio federale vuole respingere questa mozione.
       facts: [f2]
     - text: Secondo il Consiglio federale, tale limite non si adatta al modello di gestione attuale.
       facts: [f3]
-    - text: Teme inoltre costi più alti per i servizi esterni.
+    - text: Teme che i compiti vengano affidati a ditte esterne.
       facts: [f4]
-    - text: Regole rigide potrebbero ostacolare il lavoro dell'amministrazione.
-      facts: [f5]
 facts:
 - id: f2
   field: responseProposal
@@ -94,12 +88,12 @@ facts:
 - id: f3
   field: response
   lang: de
-  statement: Laut Bundesrat stünde eine dauerhafte Plafonierung des Personalbestands im Widerspruch zum aktuellen Führungsmodell des Bundes sowie zum Prinzip des Globalbudgets.
+  statement: Laut Bundesrat stünde eine dauerhafte Plafonierung des Personalbestands im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets.
   quote: Eine dauerhafte Plafonierung des Personalbestands steht im Widerspruch zum heutigen Führungsmodell des Bundes und zum Prinzip des Globalbudgets und könnte die Aufgabenerfüllung der Bundesverwaltung empfindlich beeinträchtigen.
 - id: f4
   field: response
   lang: de
-  statement: Der Bundesrat befürchtet, dass eine Plafonierung durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte, was zu Mehrausgaben führen könnte.
+  statement: Der Bundesrat befürchtet, dass eine Plafonierung durch die Vergabe von Arbeiten an Dritte unterlaufen werden könnte.
   quote: Ausserdem könnte die Plafonierung durch Vergabe von Arbeiten an Dritte unterlaufen werden, was die angestrebten Einsparungen verhindern bzw. teilweise gar zu Mehrausgaben für den Bundeshaushalt führen könnte.
 - id: f5
   field: response
@@ -107,48 +101,42 @@ facts:
   statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
   quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 56.0, Richtwert 60
+    detail: Lesbarkeit 55.6, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-14'
     promptVersion: '9'
-    textsHash: 2ea6036e2096
-    sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Starre Regeln»: Das Zitat nennt explizit ''starre Instrumente wie eine Personalobergrenze oder eine Personalbremse'', nicht allgemein ''Starre Regeln''. Der Satz verkürzt zu stark und verallgemeinert die spezifische Aussage des Bundesrats.'
+    textsHash: 490ad2d7ed5a
+    sentences: 27
+    findings: []
     usage:
-      inputTokens: 11681
-      outputTokens: 2368
-      seconds: 12.5
-      calls: 7
-      chf: 0.014113
+      inputTokens: 6501
+      outputTokens: 967
+      seconds: 8.0
+      calls: 4
+      chf: 0.006802
       structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 2
-      unquoted: 2
-    rounds: 2
     notes:
     - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«e con il preventivo globale»: Der deutsche Satz nennt das Prinzip des Globalbudgets, nicht den ''preventivo globale'' (Gesamtbudget/Gesamthaushalt). ''Preventivo globale'' ist eine andere Übersetzung, die eine andere Bedeutung suggeriert als das etablierte Konzept des Globalbudgets.'
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«des entreprises»: Der deutsche Satz sagt nur ''externe'', nicht explizit ''Firmen/Unternehmen'' (entreprises). Die Übersetzung spezifiziert ''externe Firmen'' statt allgemein ''externe''.'
       kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 rejectedFacts:
 - id: f1
   field: submittedText
@@ -157,26 +145,26 @@ rejectedFacts:
   quote: ''
   reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
 source:
-  snapshot: parl_ws/sr/session_5216/20261213T060052Z
-  downloadedAt: '2026-12-13T06:01:25+00:00'
+  snapshot: parl_ws/sr/session_5216/20261214T193049Z
+  downloadedAt: '2026-12-14T19:31:27+00:00'
   fields: [title, submittedText, statementOfReasons, responseProposal, response]
   hash: sha256:3d8566b89d1a7e88
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253246
 generated:
-  date: '2026-12-13'
+  date: '2026-12-14'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.14.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
   glossary:
   - field: type
     key: MOTION
-    business: 20264320
+    business: 20264546
     de:
       name: Motion
       abbreviation: Mo.
@@ -200,7 +188,7 @@ generated:
       abbreviation: Po.
   - field: response.proposal
     key: '1131000'
-    business: 20264400
+    business: 20264546
     de:
       name: Ablehnung
     fr:
@@ -301,39 +289,12 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 13544
-    outputTokens: 1642
-    seconds: 21.5
-    calls: 6
-    chf: 0.003366
+    inputTokens: 8445
+    outputTokens: 1400
+    seconds: 19.5
+    calls: 4
+    chf: 0.002249
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
-  aiCorrection:
-    rounds: 1
-    before:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«durable»: Der deutsche Satz sagt ''dauerhafte Plafonierung'', nicht ''durable'' im Sinne von nachhaltig. ''Dauerhaft'' bedeutet permanent, nicht nachhaltig.'
-      kind: wording
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 4
-      detail: '«ne puisse entraîner»: Der deutsche Satz sagt ''zu Mehrausgaben führen könnte'', die französische Übersetzung sagt ''ne puisse entraîner'' (nicht führen könnte), was eine Verneinung hinzufügt.'
-      kind: negation
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«e con il principio del preventivo globale»: Der deutsche Satz nennt nur das Führungsmodell und das Globalbudget-Prinzip; ''preventivo globale'' ist die Übersetzung von ''Globalbudget'', aber die Formulierung ''principio del'' fügt hinzu, dass es sich um ein Prinzip handelt – im Deutschen steht dieses Wort nicht. Zudem wird ''Globalbudget'' als ''preventivo globale'' übersetzt, was eher ''globales Budget'' bedeutet, nicht das etablierte Konzept.'
-      kind: addition
-    previous:
-      fr.summary.3: Selon le Conseil fédéral, un plafonnement durable des effectifs serait contraire au nouveau modèle de gestion de l'administration fédérale ainsi qu'au principe de l'enveloppe budgétaire.
-      fr.summary.4: En outre, il craint que l'attribution de travaux à des tiers ne puisse entraîner des dépenses supplémentaires.
-      it.summary.3: Secondo il Consiglio federale, un limite massimo duraturo all'organico sarebbe in contrasto con l'attuale modello di gestione della Confederazione e con il principio del preventivo globale.
-    changedSentences: 0
-    retranslated: [fr.summary.3, fr.summary.4, it.summary.3]
