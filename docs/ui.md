@@ -156,6 +156,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Abstimmungsliste der Legislatur `/{lang}/{rat}/leg52/votes/`: nach Session gegliedert, neuste zuerst und offen,
   Abschnitte laden beim Aufklappen, je 50 Abstimmungen. Filter `?q=` aus dem Suchindex, Sessionen ohne Treffer
   ausgeblendet, die zwei neusten mit Treffern offen; gefilterte Ansichten `noindex`.
+- Abstimmungsliste der Session `/{lang}/{rat}/{session}/votes/`: Umschalter «Neuste zuerst» (Standard) und
+  «Älteste zuerst» (`?order=old`, `noindex`); der Parameter bleibt nur beim Sprachwechsel auf derselben Seite.
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
   `tools/qa/nav-check.cjs`.
 - Hero der Startseite: Anhalten/Abspielen als Symbol (zwei Balken, Dreieck, Name und Tooltip
