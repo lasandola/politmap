@@ -27,3 +27,18 @@ export function aiTeaserText(business: Business | undefined, lang: Lang): string
   const teaser = texts && aiSentences(texts, 'teaser', lang)
   return teaser ? joinSentences(teaser.sentences) : ''
 }
+
+// Von Menschen geprüft gilt nur für die ausdrücklich genannten Sprachen; eine leere Liste
+// heisst in keiner Sprache geprüft (Supervision AH6)
+export function isReviewed(texts: BusinessTexts, shownLang: TextLang): boolean {
+  return texts.review.status === 'reviewed' && texts.review.languages.includes(shownLang)
+}
+
+// Erster Satz des Teasers für die Entscheidkarte der Stories: nur exportierte Texte, Kennzeichnung wie AiText
+// (reviewed nach der Sprache, in der der Satz tatsächlich steht); ohne Texte oder Teaser null, dann kein Satz
+export function firstTeaser(texts: BusinessTexts | undefined, lang: Lang): { text: string; lang: TextLang; reviewed: boolean } | null {
+  if (!texts) return null
+  const t = aiSentences(texts, 'teaser', lang)
+  const text = t?.sentences[0]?.text
+  return t && text ? { text, lang: t.lang, reviewed: isReviewed(texts, t.lang) } : null
+}

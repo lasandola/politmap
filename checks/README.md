@@ -60,7 +60,7 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 
 | Kennung | Prüfung | Datei |
 |---|---|---|
-| P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. | `raw.py`, `businesses.py`, `texts.py`, `topics.py` |
+| P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py` |
 | P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
@@ -318,25 +318,57 @@ dann ab), werden `number`, `title`, `type` und `topicFields` der Zeile nicht ver
 | `search_format` | Nicht kompakt geschrieben (Einrückung, Leerzeichen, `\u`-Folgen, Zeilenumbruch am Ende) |
 | `search_totals` | Summe von `votes` ungleich der Summe von `totals.<rat>.votes` in der Schale |
 
-Session-Stories (`stories.py`, methode.md «Session-Stories», Regeln ab 0.14.0): Pro Session
+Session-Stories (`stories.py`, methode.md «Session-Stories», Regeln ab 0.15.0): Pro Session
 mit Berichten, die alle `sittingDays` (Liste) und `councilSeats.total` haben, eine Datei
-`stories-<id>.json`, nachgerechnet aus denselben Sessionsberichten mit `stories.quiet_below`,
-`stories.min_day_cards` und `scale.digits` aus `config/rules.yaml`. Geprüft werden Kopf (mit
-`rulesVersion` und `rules` gegen `config/rules.yaml`), Räte mit Sitzen in der Fraktionsfolge und
-`other`, Folge der Stapel (neuster Tag zuerst, dann «bisher») und pro Stapel Auswahl und Folge
-der Karten (Typ, Ausschnitt, Rat), dazu der Inhalt jeder Karte: Sitzungstag, Woche, Wochen,
-Themen pro Rat, gemeinsames Thema (grösste Summe, dann Feldfolge), Abstimmungen pro Geschäft,
-einzige Abstimmung, Gesamtabstimmung (jüngste mit Fraktion dagegen), knappste Abstimmung (exakter
-Bruch, «Rat wechselt ab»), Auffüllen mit «Themen bisher», häufigste Mehrheit bisher mit Anteil,
-Gleichstand, Band und `other`. Im Abstimmungsobjekt `groups`, `seatsWithoutGroup`,
+`stories-<id>.json`, nachgerechnet aus denselben Sessionsberichten mit den Werten aus
+`config/rules.yaml` (`stories`: `quiet_below`, `decision_classes`, `motion_types`,
+`yes_means_adopt`, `yes_means_reject`, `yes_means_adopt_text`, `yes_means_reject_text`,
+`kind_weights`, `effort_weight`, `effort_cap`,
+`contested_weight`, `max_decisions`, `max_also`, `max_session_decisions`; dazu `scale.digits`).
+`stories.min_day_cards` gilt nur bis 0.14.0 und wird nicht mehr gelesen; ältere Stories-Dateien
+(Kartentypen `topics`, `votes`, `closest` usw.) prüft dieser Stand nicht mehr, sie weichen schon
+im Kopf ab. Geprüft werden Kopf (mit `rulesVersion` und `rules` gegen `config/rules.yaml`), Räte
+mit Sitzen in der Fraktionsfolge und `other`, Folge der Stapel (neuster Tag zuerst, dann
+«bisher») und pro Stapel Auswahl und Folge der Karten. Pro Tag und Rat werden die Kandidaten
+(Geschäft mit Abstimmung am Tag, je Entwurf aus `businesses[<id>].drafts`) nachgerechnet:
+Entwurf einer Abstimmung (`draft.number` als Text), massgebliche Abstimmung (final, sonst
+overall, bei Vorstössen die letzte des Tages), Klasse aus dem letzten amtlichen Beschluss des
+Rats am Tag (`decision.key`, nie `name`), sonst nach Abstimmung (Gesamt- oder
+Schlussabstimmung, bei Vorstössen mit genau einem Entwurf die letzte des Tages; Klasse aus
+`outcome` und Ja-Bedeutung, ohne Ja-Bedeutung kein Kandidat), `nextStep`, `contested`, Art und
+Punkte exakt als Bruch. Ja-Bedeutung aus `meaningYes` de und fr in Vergleichsform (Leerraumfolgen
+als ein Leerzeichen, ohne Rand, casefold): letzte Klammer am Ende, bei Gesamt- und
+Schlussabstimmungen ersatzweise der Text davor bzw. der ganze Text (`*_text`-Listen); genau eine
+Bedeutung über beide Sprachen, sonst null. Sie steht als `yesMeans` auf `decision` und in
+`alsoDecided`, auch bei `basis` `official`.
+Daraus Rangfolge, Hauptentscheide (wählbar, «Rat wechselt ab»), `overview` mit `headlines`,
+`decision`, `wholeDay` (Rat regulär ohne Hauptentscheid, knappste gezählte Abstimmung),
+`alsoDecided` (erste `max_also`, NR vor SR), `pattern` (häufigste Mehrheit bisher mit Anteil,
+Gleichstand, Band und `other`) und im Stapel «bisher» `sessionDecisions` mit `status`. Karten
+stehen im Pfad als `cards[<typ>/<ausschnitt>]`, `decision` mit Rat, Geschäft und Entwurf
+(`cards[decision/day/nr/20260023/9]`). Im Abstimmungsobjekt `groups`, `seatsWithoutGroup`,
 `groupSumsMatch` und `against`. Abstimmungen ohne Geschäft zählen nirgends. Dazu Reihenfolge der
 Schlüssel und Format (Einrückung ein Leerzeichen). Das Schema ist streng, wenn `rulesVersion` der
-Datei der aktuelle Regelstand ist.
+Datei der aktuelle Regelstand ist. Fehlt `drafts` in einem Eintrag, gilt die Liste als leer.
+
+Entwürfe und Ratsbeschlüsse (`drafts.py`, methode.md «Entwürfe und Ratsbeschlüsse im
+Sessionsbericht», P1, nur mit `--raw`): `businesses[<id>].drafts` jedes Sessionsberichts gegen
+`businesses/<id>_<lang>.json` seines eigenen Snapshots: Folge der deutschen Rohdaten, `number`
+und `title` unverändert (fr und it nur an derselben Stelle mit derselben Nummer), `firstCouncil`
+aus de, nur Beschlüsse `COUNCIL` mit Rat über `council.key`, Name je Sprache nur bei gleichem
+Datum, Rat und Schlüssel an derselben Stelle, geordnet nach Datum (stabil). Legislatur und
+Sachbereich nicht: die Methode nennt dafür keinen Snapshot.
 
 | Kennung | Befund |
 |---|---|
-| `stories_mismatch` | Angabe im Kopf, in einem Rat, einem Stapel oder einer Karte weicht ab, oder ein Feld steht nicht in der Methode (mit Pfad, Karten als `cards[<typ>/<ausschnitt>/<rat>]`) |
-| `stories_cards` | Auswahl oder Reihenfolge der Karten eines Stapels weicht ab |
+| `drafts_mismatch` | Entwurf oder Beschluss weicht von den Rohdaten ab, fehlt, ist zu viel, Feld ausserhalb der Methode oder Schlüssel in anderer Reihenfolge (mit Pfad) |
+| `drafts_raw_missing` | Warnung: Geschäft ohne deutsche Rohdatei im Snapshot |
+| `missing_field` | auch: `drafts` fehlt in einem Bericht mit aktuellem Regelstand |
+
+| Kennung | Befund |
+|---|---|
+| `stories_mismatch` | Angabe im Kopf, in einem Rat, einem Stapel oder einer Karte weicht ab, oder ein Feld steht nicht in der Methode (mit Pfad, Karten wie oben) |
+| `stories_cards` | Auswahl oder Reihenfolge der Karten eines Stapels weicht ab (auch Hauptentscheide und ihre Folge) |
 | `stories_stacks` | Stapel fehlen, sind zu viele oder in anderer Reihenfolge |
 | `stories_order` | Schlüssel in anderer Reihenfolge als in der Methode |
 | `stories_format` | Nicht im Format von `session-<id>.json` geschrieben |

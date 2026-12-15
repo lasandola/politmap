@@ -1,5 +1,5 @@
-// Probe für src/lib/stories.ts: Datei prüfen und ordnen, Wahl der Satzvorlagen, Kacheln und die Logik des
-// Betrachters (Session-Stories, docs/methode.md). Zahlen erfunden, angelehnt an die Wintersession 2026.
+// Probe für src/lib/stories.ts: Datei prüfen und ordnen, Kurzname, Wahl der Satzvorlagen, Kacheln und die
+// Logik des Betrachters (Session-Stories, docs/methode.md). Zahlen erfunden, angelehnt an die Wintersession 2026.
 // Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
@@ -7,23 +7,38 @@ import {
   STORY_CARD_MS,
   bandMax,
   boxCells,
+  byCouncil,
   cardBox,
   cardComplete,
   cardCouncils,
+  cardSplit,
   cardTone,
+  decisionSay,
+  decisionSign,
   entryStacks,
+  headlineCards,
   isRunning,
+  listDraft,
+  multiDraft,
+  draftNumbersIn,
+  fitCounts,
   neighborX,
   patternVerdict,
+  scoreMode,
+  sessionStatus,
+  shortName,
+  isBill,
+  initKind,
+  longName,
+  showDraft,
   spreadLabels,
   storiesOf,
   tapZone,
   viewerFrame,
   viewerReducer,
-  voteDiff,
   voteVerdict,
-  votesVerdict,
 } from '../src/lib/stories.ts'
+import { firstTeaser } from '../src/lib/aiTexts.ts'
 
 const order = ['G', 'S', 'GL', 'M-E', 'RL', 'V']
 const g = (group, yes, no, position, abstain = 0, absent = 0) => ({ group, yes, no, abstain, absent, position })
@@ -43,20 +58,53 @@ const vote = (groups, result, against, extra = {}) => ({
   against,
   ...extra,
 })
+const T = (de) => ({ de, fr: de, it: de })
+const bt = (code) => ({ code, label: T(code) })
+const decision = (extra = {}) => ({
+  type: 'decision',
+  scope: 'day',
+  council: 'nr',
+  businessId: 20260023,
+  number: '26.023',
+  title: T('Paket «Stabilisierung und Weiterentwicklung der Beziehungen Schweiz–EU (Bilaterale III)»'),
+  draft: { number: 9, title: T('Bundesbeschluss über einen Verpflichtungskredit') },
+  businessType: bt('GESCHAEFTDESBUNDESRA'),
+  basis: 'official',
+  class: 'agreed',
+  nextStep: 'agreed',
+  effort: 34,
+  debateDay: 3,
+  topicFields: ['europe'],
+  vote: null,
+  ...extra,
+})
+const item = (extra = {}) => ({
+  council: 'sr',
+  businessId: 20193766,
+  number: '19.3766',
+  title: T('Finanzsystem und Klima. Explizite Aufnahme der Klimarisiken in die treuhänderische Pflicht'),
+  draft: { number: 0, title: T('Finanzsystem und Klima. Explizite Aufnahme der Klimarisiken in die treuhänderische Pflicht') },
+  businessType: bt('MOTION'),
+  basis: 'official',
+  class: 'rejected',
+  ...extra,
+})
+const RULES = { quietBelow: 5, scaleDigits: 2, maxDecisions: 3, maxAlso: 8, maxSessionDecisions: 8 }
 
 test('Anzeigedauer als Konstante', () => {
   assert.equal(STORY_CARD_MS, 7000)
 })
 
-test('storiesOf: nur Stories-Dateien, Fraktionen in displayOrder, unbekannte Karten fallen weg', () => {
+test('storiesOf: nur Stories-Dateien ab 0.15.0, Fraktionen in displayOrder, unbekannte Karten fallen weg', () => {
   assert.equal(storiesOf(null), null)
-  assert.equal(storiesOf({ kind: 'sessionBoth', sessionId: 1, stacks: [] }), null)
+  assert.equal(storiesOf({ kind: 'sessionBoth', sessionId: 1, stacks: [], rules: RULES }), null)
   const raw = {
     kind: 'stories',
     sessionId: 5216,
     status: 'provisional',
     start: '2026-11-30',
     end: '2026-12-18',
+    rules: RULES,
     councils: {
       sr: { displayOrder: order, seats: { total: 46, other: 3, groups: [{ code: 'V', seats: 6 }, { code: 'G', seats: 3 }] } },
     },
@@ -66,7 +114,8 @@ test('storiesOf: nur Stories-Dateien, Fraktionen in displayOrder, unbekannte Kar
         kind: 'day',
         date: '2026-12-10',
         cards: [
-          { type: 'overallVote', scope: 'day', council: 'sr', vote: vote([g('V', 0, 4, 'no'), g('G', 3, 0, 'yes')], { yes: 3, no: 4, outcome: 'rejected' }, ['G']) },
+          decision({ council: 'sr', vote: vote([g('V', 0, 4, 'no'), g('G', 3, 0, 'yes')], { yes: 3, no: 4, outcome: 'rejected' }, ['G']) }),
+          { type: 'alsoDecided', scope: 'day', items: [item({ vote: { yes: 29, no: 13, outcome: 'accepted', against: ['V', 'G'] } })] },
           { type: 'neu', scope: 'day' },
         ],
       },
@@ -76,32 +125,37 @@ test('storiesOf: nur Stories-Dateien, Fraktionen in displayOrder, unbekannte Kar
   const s = storiesOf(raw)
   assert.deepEqual(s.councils.sr.seats.groups.map((x) => x.code), ['G', 'V'])
   assert.equal(s.stacks.length, 1)
-  assert.equal(s.stacks[0].cards.length, 1)
+  assert.equal(s.stacks[0].cards.length, 2)
   assert.deepEqual(s.stacks[0].cards[0].vote.groups.map((x) => x.group), ['G', 'V'])
+  assert.deepEqual(s.stacks[0].cards[1].items[0].vote.against, ['G', 'V'])
   assert.deepEqual(s.topicFields, [])
+  // Exporte bis 0.14.0 (ohne rules.maxDecisions, alte Kartentypen): ganz ausgeblendet
+  assert.equal(storiesOf({ ...raw, rules: { quietBelow: 5, minDayCards: 3, scaleDigits: 2 } }), null)
 })
 
 test('storiesOf: Karten ohne Pflichtfelder fallen weg statt abzustürzen', () => {
   const ok = vote([g('V', 0, 4, 'no')], { yes: 0, no: 4, outcome: 'rejected' }, [])
-  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr', vote: ok }), true)
-  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr' }), false)
-  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'xx', vote: ok }), false)
-  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr', vote: { ...ok, result: { yes: 1 } } }), false)
+  assert.equal(cardComplete(decision({ vote: ok })), true)
+  assert.equal(cardComplete(decision()), true)
+  assert.equal(cardComplete(decision({ vote: { ...ok, result: { yes: 1 } } })), false)
+  assert.equal(cardComplete(decision({ council: 'xx' })), false)
+  assert.equal(cardComplete(decision({ class: 'beschlossen' })), false)
+  assert.equal(cardComplete(decision({ draft: null })), false)
+  // Alte Kartentypen gibt es nicht mehr
+  assert.equal(cardComplete({ type: 'closest', scope: 'day', council: 'nr', vote: ok }), false)
+  assert.equal(cardComplete({ type: 'topics', scope: 'day', councils: {} }), false)
   assert.equal(cardComplete({ type: 'overview', scope: 'day', sittingDay: 1, week: 1, weeks: 3, councils: { nr: { sitting: true } } }), true)
   assert.equal(cardComplete({ type: 'overview', scope: 'day', week: 1, weeks: 3, councils: {} }), false)
-  assert.equal(cardComplete({ type: 'votes', scope: 'day', councils: { nr: { votes: 3, businesses: 1 } } }), false)
-  assert.equal(cardComplete({ type: 'topics', scope: 'sofar', councils: { sr: ['a', 2] } }), false)
-  assert.equal(cardComplete({ type: 'topicBoth', scope: 'day', councils: { nr: 2 } }), false)
+  assert.equal(cardComplete({ type: 'alsoDecided', scope: 'day', items: [] }), false)
+  assert.equal(cardComplete({ type: 'alsoDecided', scope: 'day', items: [item({ vote: { yes: 1 } })] }), false)
+  assert.equal(cardComplete({ type: 'alsoDecided', scope: 'day', items: [item({ vote: null })] }), true)
+  assert.equal(cardComplete({ type: 'sessionDecisions', scope: 'sofar', items: [item({ status: null })] }), false)
+  assert.equal(cardComplete({ type: 'sessionDecisions', scope: 'sofar', items: [item({ date: '2026-12-10', status: null })] }), true)
+  const day = { businessId: 1, number: '26.023', title: T('X'), votes: 73, debateDay: 2, debateDays: 3, closest: null }
+  assert.equal(cardComplete({ type: 'wholeDay', scope: 'day', councils: { nr: day } }), true)
+  assert.equal(cardComplete({ type: 'wholeDay', scope: 'day', councils: { nr: { ...day, votes: '73' } } }), false)
   assert.equal(cardComplete({ type: 'pattern', scope: 'sofar', councils: { nr: { counted: 9, top: { majority: ['V'] } } } }), false)
   assert.equal(cardComplete({ type: 'pattern', scope: 'sofar', councils: { nr: { counted: 0, top: null } } }), true)
-  const s = storiesOf({
-    kind: 'stories',
-    sessionId: 1,
-    councils: {},
-    stacks: [{ id: 'sofar', kind: 'sofar', date: '2026-12-10', cards: [{ type: 'topicBoth', scope: 'sofar', councils: {} }, { type: 'votes', scope: 'sofar', councils: { nr: null } }] }],
-  })
-  assert.equal(s.stacks.length, 1)
-  assert.equal(s.stacks[0].cards.length, 1)
 })
 
 test('Kacheln: während der Session neuster Tag, bisher, ältere Tage; danach bisher zuerst', () => {
@@ -119,14 +173,140 @@ test('Kacheln: während der Session neuster Tag, bisher, ältere Tage; danach bi
   assert.equal(isRunning({ ...s, status: 'final' }, '2026-12-12'), false)
 })
 
-test('Fläche und Räte einer Karte', () => {
+test('Fläche, Aufbau und Räte einer Karte', () => {
   assert.equal(cardTone({ type: 'overview', scope: 'day' }), 'overview')
   assert.equal(cardTone({ type: 'overview', scope: 'sofar' }), 'sofar')
-  assert.equal(cardTone({ type: 'topicBoth', scope: 'day' }), 'topic')
-  assert.equal(cardTone({ type: 'closest', scope: 'day' }), 'result')
+  assert.equal(cardTone({ type: 'decision', scope: 'day' }), 'result')
+  assert.equal(cardTone({ type: 'wholeDay', scope: 'day' }), 'topic')
+  assert.equal(cardTone({ type: 'alsoDecided', scope: 'day' }), 'topic')
+  assert.equal(cardTone({ type: 'sessionDecisions', scope: 'sofar' }), 'sofar')
   assert.equal(cardTone({ type: 'pattern', scope: 'sofar' }), 'sofar')
-  assert.deepEqual(cardCouncils({ type: 'closest', council: 'sr', vote: {} }), ['sr'])
-  assert.deepEqual(cardCouncils({ type: 'topics', councils: { sr: [], nr: [] } }), ['nr', 'sr'])
+  assert.equal(cardSplit({ type: 'decision' }), true)
+  assert.equal(cardSplit({ type: 'alsoDecided' }), false)
+  assert.deepEqual(cardCouncils(decision({ council: 'sr' })), ['sr'])
+  assert.deepEqual(cardCouncils({ type: 'alsoDecided', items: [item({ council: 'sr' }), item({ council: 'nr' })] }), ['nr', 'sr'])
+  assert.deepEqual(cardCouncils({ type: 'wholeDay', councils: { nr: {} } }), ['nr'])
+  assert.deepEqual(
+    byCouncil([item({ council: 'sr', number: 'a' }), item({ council: 'nr', number: 'b' }), item({ council: 'sr', number: 'c' })]).map((x) => [x.council, x.items.map((i) => i.number)]),
+    [
+      ['nr', ['b']],
+      ['sr', ['a', 'c']],
+    ],
+  )
+})
+
+test('Kurzname: Klammer am Ende, Text vor dem ersten Punkt, sonst der ganze Titel', () => {
+  // 1. Klammer am Titelende, auch vor schliessenden Anführungszeichen
+  assert.deepEqual(shortName('Paket «Stabilisierung und Weiterentwicklung der Beziehungen Schweiz–EU (Bilaterale III)»', 'de'), { text: 'Bilaterale III', full: false })
+  assert.deepEqual(shortName('Paquet « Stabilisation et développement des relations Suisse-UE (Bilatérales III) »', 'fr'), { text: 'Bilatérales III', full: false })
+  assert.deepEqual(shortName('Pacchetto «Stabilizzazione e sviluppo delle relazioni Svizzera–UE (Bilaterali III)»', 'it'), { text: 'Bilaterali III', full: false })
+  // Titel mit «Änderung»: keine Klammer, sondern Regel 2
+  assert.deepEqual(shortName('Bankengesetz. Änderung («Public Liquidity Backstop»)', 'de'), { text: 'Bankengesetz', full: false })
+  assert.deepEqual(shortName('Loi sur les banques. Modification (public liquidity backstop)', 'fr'), { text: 'Loi sur les banques', full: false })
+  assert.equal(shortName('Die Kosten der ärztlichen Beratungen im Zusammenhang mit einer Impfung', 'de', false).full, true)
+  assert.equal(isBill({ code: 'MOTION' }), false)
+  assert.equal(isBill({ code: 'GESCHAEFTDESBUNDESRA' }), true)
+  assert.deepEqual(shortName('Legge sulle banche. Modifica («Public Liquidity Backstop»)', 'it'), { text: 'Legge sulle banche', full: false })
+  // Klammer zu lang: Regel 2 oder 3
+  assert.deepEqual(shortName('Bundesgesetz über X (eine sehr lange Klammer mit mehr als dreissig Zeichen)', 'de'), { text: 'Bundesgesetz über X (eine sehr lange Klammer mit mehr als dreissig Zeichen)', full: true })
+  // 2. vor dem ersten «. », höchstens 40 Zeichen, keine Abkürzung
+  assert.deepEqual(shortName('Finanzsystem und Klima. Explizite Aufnahme der Klimarisiken', 'de'), { text: 'Finanzsystem und Klima', full: false })
+  assert.equal(shortName('Art. 5 der Bundesverfassung wird geändert', 'de').full, true)
+  // 3. sonst ganz (auch, wenn der Text vor dem Punkt zu lang ist)
+  const long = 'Abkommen zwischen der Schweiz und der Europäischen Union über den automatischen Informationsaustausch über Finanzkonten. Änderung'
+  assert.deepEqual(shortName(long, 'de'), { text: long, full: true })
+  // 3. über 40 Zeichen: vor dem ersten Bindewort, wenn der Rest mindestens 12 Zeichen hat
+  assert.deepEqual(shortName('Voranschlag 2027 mit integriertem Aufgaben- und Finanzplan 2028-2030', 'de'), { text: 'Voranschlag 2027', full: false })
+  assert.deepEqual(shortName('Bundesgesetz über die Arbeitsbedingungen in der Pflege sowie Änderung des Gesundheitsberufegesetzes', 'de'), {
+    text: 'Bundesgesetz über die Arbeitsbedingungen in der Pflege',
+    full: false,
+  })
+  assert.deepEqual(shortName('Budget 2027 assorti du plan intégré des tâches et des finances 2028-2030 avec annexe', 'fr'), { text: 'Budget 2027 assorti du plan intégré des tâches et des finances 2028-2030', full: false })
+  assert.deepEqual(shortName('Loi fédérale sur les conditions de travail dans les soins infirmiers ainsi que modification', 'fr').text, 'Loi fédérale sur les conditions de travail dans les soins infirmiers')
+  assert.deepEqual(shortName('Preventivo 2027 con piano integrato dei compiti e delle finanze 2028-2030', 'it'), { text: 'Preventivo 2027', full: false })
+  assert.deepEqual(shortName('Legge federale sulle condizioni di lavoro nelle cure nonché modifica della legge', 'it').text, 'Legge federale sulle condizioni di lavoro nelle cure')
+  // Rest unter 12 Zeichen, Titel höchstens 40 Zeichen, Bindewort nur in Klammern: ganz
+  assert.equal(shortName('Ein Gesetz mit sehr vielen weiteren Bestimmungen im Anhang', 'de').full, true)
+  assert.equal(shortName('Zusammenarbeit mit der EU in der Bildung', 'de').full, true)
+  assert.equal(shortName('Bundesgesetz über X (eine sehr lange Klammer mit mehr als dreissig Zeichen) und Anhang', 'de').full, true)
+  // das Wort zählt nur ganz («mitwirken» ist kein «mit»), Satzzeichen vor dem Schnitt fallen weg
+  assert.equal(shortName('Bundesgesetz über das Mitwirken der Kantone und die Mitsprache der Gemeinden', 'de').full, true)
+  assert.equal(shortName('Effiziente Nutzung des Trinkwassers in allen Anlagen, mit Vorgaben für Geräte', 'de').text, 'Effiziente Nutzung des Trinkwassers in allen Anlagen')
+})
+
+test('Mehrere Entwürfe: Entscheid gilt nur für eine Vorlage', () => {
+  const d = { number: 1, title: null }
+  // Schale bekannt: allein die Anzahl zählt
+  assert.equal(multiDraft(d, 3), true)
+  assert.equal(multiDraft({ number: 2, title: null }, 1), false)
+  // ohne Schale: Nummer über 1 oder ein anderer Entwurf (ab 1) in der Datei
+  assert.equal(multiDraft(d, null), false)
+  assert.equal(multiDraft({ number: 9, title: null }, null), true)
+  assert.equal(multiDraft(d, null, [1, 2]), true)
+  assert.equal(multiDraft(d, null, [0, 1]), false)
+  const stories = {
+    stacks: [
+      { cards: [{ type: 'decision', businessId: 7, draft: { number: 1 } }, { type: 'alsoDecided', items: [{ businessId: 7, draft: { number: 3 } }, { businessId: 8, draft: { number: 0 } }] }] },
+      { cards: [{ type: 'sessionDecisions', items: [{ businessId: 7, draft: { number: 1 } }] }] },
+    ],
+  }
+  assert.deepEqual(draftNumbersIn(stories, 7).sort(), [1, 3])
+  assert.deepEqual(draftNumbersIn(stories, 8), [0])
+})
+
+test('Entwurf unter dem Kurznamen nur bei mehreren Entwürfen', () => {
+  const d = { number: 1, title: T('Bundesgesetz über die Banken') }
+  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', 2), true)
+  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', 1), false)
+  // ohne Schale: unbekannt, nur ein Entwurf mit Nummer über 1 zählt als «mehrere»
+  assert.equal(showDraft(d, 'Bankengesetz. Änderung', 'Bundesgesetz über die Banken', null), false)
+  assert.equal(showDraft({ ...d, number: 9 }, 'Paket', 'Bundesbeschluss', null), true)
+  // gleich wie das Geschäft oder ohne Titel: nie
+  assert.equal(showDraft({ number: 2, title: T('A') }, 'A', 'A', 3), false)
+  assert.equal(showDraft({ number: 2, title: null }, 'A', '', 3), false)
+  assert.equal(listDraft('Bundesbeschluss Ib', 'Voranschlag 2027'), true)
+  assert.equal(listDraft('Finanzsystem und Klima', 'Finanzsystem und Klima'), false)
+  assert.equal(listDraft(null, 'X'), false)
+})
+
+test('Satz der Entscheidkarte aus class, basis und nextStep', () => {
+  assert.deepEqual(decisionSay(decision()), { k: 'official', council: 'nr', cls: 'agreed', next: 'agreed' })
+  assert.deepEqual(decisionSay(decision({ class: 'difference', nextStep: 'backToOther' })), { k: 'official', council: 'nr', cls: 'difference', next: 'backToOther' })
+  assert.deepEqual(decisionSay(decision({ council: 'sr', class: 'adopted', nextStep: 'otherCouncil' })), { k: 'official', council: 'sr', cls: 'adopted', next: 'otherCouncil' })
+  assert.deepEqual(decisionSay(decision({ class: 'rejected', nextStep: null })), { k: 'official', council: 'nr', cls: 'rejected', next: null })
+  // nach Abstimmung: Art der Abstimmung, bei einer Motion «Motion angenommen/abgelehnt»
+  const ov = vote([], { yes: 38, no: 0, outcome: 'accepted' }, [])
+  assert.deepEqual(decisionSay(decision({ council: 'sr', basis: 'vote', class: 'adopted', nextStep: null, vote: ov })), { k: 'vote', council: 'sr', result: 'adopted', via: 'overall' })
+  assert.deepEqual(decisionSay(decision({ basis: 'vote', class: 'adopted', vote: { ...ov, voteType: 'final' } })).via, 'final')
+  // Ja hiess Ablehnung: die Klasse zählt, nicht das Ergebnis der Abstimmung
+  const mo = vote([], { yes: 25, no: 12, outcome: 'accepted' }, [], { voteType: 'detail' })
+  assert.deepEqual(decisionSay({ ...item({ basis: 'vote', class: 'rejected' }), vote: mo }), { k: 'vote', council: 'sr', result: 'rejected', via: 'motion' })
+  // Postulat, parlamentarische Initiative, Standesinitiative: Typname statt «In der Abstimmung» (R9)
+  assert.equal(decisionSay({ ...item({ basis: 'vote', class: 'adopted', businessType: bt('POSTULAT') }), vote: mo }).via, 'postulate')
+  assert.equal(decisionSay({ ...item({ basis: 'vote', class: 'adopted', businessType: bt('PARLAMENTARISCHEINIT') }), vote: mo }).via, 'parlInit')
+  assert.equal(decisionSay({ ...item({ basis: 'vote', class: 'adopted', businessType: bt('STANDESINITIATIVE') }), vote: mo }).via, 'cantonInit')
+  assert.equal(decisionSay({ ...item({ basis: 'vote', class: 'adopted', businessType: bt('GESCHAEFTDESBUNDESRA') }), vote: mo }).via, 'vote')
+  assert.equal(decisionSay({ ...item({ basis: 'vote', class: 'adopted', businessType: null }), vote: mo }).via, 'vote')
+  assert.equal(decisionSign('adopted'), 'yes')
+  assert.equal(decisionSign('rejected'), 'no')
+  assert.equal(decisionSign('agreed'), 'agreed')
+  assert.equal(decisionSign('difference'), 'difference')
+})
+
+test('Zeilen der Einordnung: Hauptentscheide in Wahlfolge, ohne Karte keine Zeile', () => {
+  const a = decision()
+  const b = decision({ council: 'sr', businessId: 20250054, draft: { number: 1, title: null } })
+  const overview = {
+    type: 'overview',
+    scope: 'day',
+    headlines: [
+      { council: 'sr', businessId: 20250054, draft: 1, class: 'adopted' },
+      { council: 'nr', businessId: 20260023, draft: 9, class: 'agreed' },
+      { council: 'nr', businessId: 1, draft: null, class: 'adopted' },
+    ],
+  }
+  assert.deepEqual(headlineCards(overview, [overview, a, b]), [b, a])
+  assert.deepEqual(headlineCards({ type: 'overview', scope: 'day' }, [a]), [])
 })
 
 test('Vorlage Ergebnis: «Nur die SVP dagegen» ohne «mehrheitlich», wenn keine Ja-Stimme', () => {
@@ -147,18 +327,6 @@ test('Vorlage Ergebnis: mehrere Fraktionen, abgelehnt «dafür», alle, ohne Erg
   assert.deepEqual(voteVerdict(split), { k: 'outcome', outcome: 'accepted' })
   const tie = vote([g('G', 3, 3, 'split')], { yes: 3, no: 3, outcome: 'undetermined' }, [])
   assert.deepEqual(voteVerdict(tie), { k: 'outcome', outcome: 'undetermined' })
-})
-
-test('Knappste: Unterschied Ja − Nein', () => {
-  assert.equal(voteDiff(vote([], { yes: 99, no: 91, outcome: 'accepted' }, [])), 8)
-  assert.equal(voteDiff(vote([], { yes: 22, no: 21, outcome: 'accepted' }, [])), 1)
-})
-
-test('Vorlage Abstimmungen: Geschäfte nur bei verschiedener Anzahl, sonst Abstimmungen', () => {
-  const card = (nr, sr) => ({ type: 'votes', scope: 'day', councils: { nr: { votes: nr[0], businesses: nr[1], perBusiness: [] }, ...(sr ? { sr: { votes: sr[0], businesses: sr[1], perBusiness: [] } } : {}) } })
-  assert.deepEqual(votesVerdict(card([72, 1], [10, 9])), { k: 'businesses', councils: [{ council: 'nr', n: 1 }, { council: 'sr', n: 9 }] })
-  assert.deepEqual(votesVerdict(card([12, 3], [10, 3])), { k: 'votes', councils: [{ council: 'nr', n: 12 }, { council: 'sr', n: 10 }] })
-  assert.deepEqual(votesVerdict(card([12, 3])), { k: 'votes', councils: [{ council: 'nr', n: 12 }] })
 })
 
 test('Vorlage häufigste Mehrheit: Rekord nur aus position und basis', () => {
@@ -227,4 +395,90 @@ test('Rahmen und Kartengrösse nach Fenster', () => {
   assert.equal(neighborX(0, 400, 24), 0)
   assert.equal(neighborX(1, 400, 24), 200 + 24 + 172)
   assert.equal(neighborX(-2, 400, 24), -(396 + 344 + 24))
+})
+
+test('Entscheidkarte: erster Satz des KI-Teasers nur mit exportierten Texten', () => {
+  const s = (text) => ({ text, facts: [] })
+  const texts = {
+    teaser: { de: [s('Das Parlament berät einen Kredit.'), s('Zweiter Satz.')], fr: [], it: [s('Il Parlamento discute un credito.')] },
+    summary: { de: [], fr: [], it: [] },
+    summaryEasy: { de: [], fr: [], it: [] },
+    review: { status: 'reviewed', date: '2026-12-14', languages: ['de'] },
+    checks: { status: 'ok', aiCheck: true, warnings: [] },
+    generated: { date: '2026-12-14', model: 'x' },
+  }
+  assert.deepEqual(firstTeaser(texts, 'de'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true })
+  // fehlt die Sprache: Deutsch, gekennzeichnet nach der Sprache des Satzes
+  assert.deepEqual(firstTeaser(texts, 'fr'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true })
+  assert.deepEqual(firstTeaser(texts, 'it'), { text: 'Il Parlamento discute un credito.', lang: 'it', reviewed: false })
+  // ohne Texte (lokale Exporte des 14.12.) oder ohne Teaser: kein Satz
+  assert.equal(firstTeaser(undefined, 'de'), null)
+  assert.equal(firstTeaser({ ...texts, teaser: { de: [], fr: [], it: [] } }, 'de'), null)
+})
+
+test('Resultat neben dem Entscheid: Ja = Ablehnung benennen, Widerspruch ohne yesMeans nur als Stimmen', () => {
+  // Ja hiess Annahme oder unbekannt, Klasse und Ergebnis passen
+  assert.equal(scoreMode('adopted', 'adopt', 'accepted'), 'normal')
+  assert.equal(scoreMode('adopted', null, 'accepted'), 'normal')
+  assert.equal(scoreMode('rejected', undefined, 'rejected'), 'normal')
+  assert.equal(scoreMode('difference', null, 'accepted'), 'normal')
+  // Ja hiess Ablehnung: Antrag auf Ablehnung angenommen (Vorlage abgelehnt) oder abgelehnt (Vorlage angenommen)
+  assert.equal(scoreMode('rejected', 'reject', 'accepted'), 'reject')
+  assert.equal(scoreMode('adopted', 'reject', 'rejected'), 'reject')
+  assert.equal(scoreMode('agreed', 'reject', 'accepted'), 'reject')
+  // ohne yesMeans widersprechen sich Klasse und Ergebnis: nur «Abstimmung: 113 Ja, 65 Nein»
+  assert.equal(scoreMode('rejected', null, 'accepted'), 'bare')
+  assert.equal(scoreMode('adopted', undefined, 'rejected'), 'bare')
+  // auch mit Angabe: passt sie nicht, nie «angenommen» neben «lehnt ab»
+  assert.equal(scoreMode('rejected', 'adopt', 'accepted'), 'bare')
+  assert.equal(scoreMode('adopted', 'reject', 'accepted'), 'bare')
+  // Stimmengleichheit widerspricht keiner Klasse
+  assert.equal(scoreMode('rejected', null, 'undetermined'), 'normal')
+})
+
+test('«bisher»: Abstimmung jünger als der letzte amtliche Beschluss zeigt Tag und Klasse des Eintrags', () => {
+  const base = { council: 'sr', basis: 'vote', class: 'adopted', date: '2026-12-14' }
+  // amtlicher Beschluss des anderen Rats vom April, Abstimmung im Ständerat am 14.12.: Stand nach Abstimmung
+  assert.deepEqual(sessionStatus({ ...base, status: { class: 'adopted', council: 'nr', date: '2026-04-28' } }), { k: 'vote', cls: 'adopted', council: 'sr', date: '2026-12-14' })
+  assert.deepEqual(sessionStatus({ ...base, status: null }), { k: 'vote', cls: 'adopted', council: 'sr', date: '2026-12-14' })
+  // Beschluss am selben Tag oder später: amtlich
+  assert.deepEqual(sessionStatus({ ...base, status: { class: 'difference', council: 'sr', date: '2026-12-14' } }), { k: 'official', cls: 'difference', council: 'sr', date: '2026-12-14' })
+  assert.deepEqual(sessionStatus({ ...base, basis: 'official', status: { class: 'agreed', council: 'nr', date: '2026-12-08' } }), { k: 'official', cls: 'agreed', council: 'nr', date: '2026-12-08' })
+  assert.deepEqual(sessionStatus({ ...base, basis: 'official', status: null }), { k: 'pending' })
+})
+
+test('Listen auf Karten fester Höhe: nur ganze Einträge, Platz für «+n weitere»', () => {
+  // alle passen: keine Reserve
+  assert.deepEqual(fitCounts([[40, 80, 120]], 120, 30), [3])
+  // einer ragt hinaus: Reserve für «+n weitere», je Gruppe die Einträge davor
+  assert.deepEqual(fitCounts([[40, 80, 120, 160]], 130, 30), [2])
+  // Räte nebeneinander: je Spalte gekürzt
+  assert.deepEqual(fitCounts([[40, 80, 160], [50, 90]], 130, 30), [2, 2])
+  // Räte untereinander: die zweite Gruppe fällt ganz weg
+  assert.deepEqual(fitCounts([[40, 80], [140, 180]], 130, 30), [2, 0])
+  assert.deepEqual(fitCounts([], 100, 30), [])
+})
+
+test('Liste ohne Ja-Bedeutung, Zeichen widerspricht dem Resultat: nur Stimmen mit Wort (Review R14)', () => {
+  // 7.12., 26.3523: amtlich abgelehnt, Abstimmung 20 Ja zu 13 Nein angenommen, yesMeans unbekannt
+  assert.equal(scoreMode('rejected', null, 'accepted'), 'bare')
+  assert.equal(scoreMode('rejected', undefined, 'accepted'), 'bare')
+  // passt das Zeichen, bleibt «20:13»
+  assert.equal(scoreMode('rejected', null, 'rejected'), 'normal')
+})
+
+test('Initiativen: Wortlaut «Folge geben» statt «angenommen» (Review R15)', () => {
+  assert.equal(initKind({ code: 'PARLAMENTARISCHEINIT' }), 'parlInit')
+  assert.equal(initKind({ code: 'STANDESINITIATIVE' }), 'cantonInit')
+  assert.equal(initKind({ code: 'MOTION' }), null)
+  assert.equal(initKind({ code: 'GESCHAEFTDESBUNDESRA' }), null)
+  assert.equal(initKind(null), null)
+  assert.equal(initKind(undefined), null)
+})
+
+test('Langer Kurzname: Schriftstufe kleiner statt Kürzung (Review R11)', () => {
+  assert.equal(longName('Bundesgesetz über die Arbeitsbedingungen in der Pflege'), true)
+  assert.equal(longName('Arbeitsbedingungen'), true)
+  assert.equal(longName('Bilaterale III'), false)
+  assert.equal(longName('Voranschlag 2027'), false)
 })

@@ -650,3 +650,54 @@ def test_export_committee_lead_same_in_all_languages(folder):
     b = build_businesses(load_session(folder), "NR", {"S"})["businesses"]["1"]
     assert "committee" not in b  # nur Mitbericht: keine zuständige Kommission
     assert "committees" not in b
+
+
+def test_export_drafts_with_council_decisions(folder):
+    """Entwürfe in der Folge der Rohdaten, nur Ratsbeschlüsse, nach Datum, Texte unverändert je
+    Sprache (Rat über den Schlüssel, fr kürzt CN und CE ab), Erstrat aus de."""
+    from pipeline.export.session import build_businesses
+
+    first = {"de": "s", "fr": "é", "it": "s"}
+    names = {"de": "Ablehnung in der Gesamtabstimmung ", "fr": "Rejet ", "it": "Respinto "}
+
+    def decision(date, council, key, name, kind="COUNCIL"):
+        return {
+            "type": kind,
+            "council": _council(council, lang),
+            "date": date,
+            "decision": {"key": key, "name": name},
+            "category": {"key": "1111005"},
+        }
+
+    for lang in ("de", "fr", "it"):
+        drafts = [
+            {"number": 0, "title": f"Paket {lang}", "firstCouncil": {"name": first[lang]}},
+            {
+                "number": 2,
+                "title": f"Entwurf {lang}",
+                "firstCouncil": {"name": first[lang]},
+                "decisions": [
+                    decision("2026-12-07", "SR", "1101007", names[lang]),
+                    decision("2026-12-01", "NR", "1091014", "Kommission", kind="ORGAN"),
+                    decision("2026-09-30", "SR", "1101022", f"Beginn {lang}"),
+                ]
+                + ([decision("2026-12-07", "NR", "1101065", "Zustimmung")] if lang == "de" else []),
+            },
+        ]
+        _write(folder, f"businesses/1_{lang}", _business(1, lang, drafts=drafts))
+    drafts = build_businesses(load_session(folder), "NR", {"S"})["businesses"]["1"]["drafts"]
+    assert [d["number"] for d in drafts] == [0, 2]
+    assert drafts[0] == {
+        "number": 0,
+        "title": {"de": "Paket de", "fr": "Paket fr", "it": "Paket it"},
+        "firstCouncil": "SR",
+        "decisions": [],
+    }
+    assert drafts[1]["decisions"] == [
+        {"date": "2026-09-30", "council": "SR", "key": "1101022",
+         "name": {"de": "Beginn de", "fr": "Beginn fr", "it": "Beginn it"}},
+        {"date": "2026-12-07", "council": "SR", "key": "1101007", "name": names},
+        # nur in de geliefert: fr und it null, kein Ersatz
+        {"date": "2026-12-07", "council": "NR", "key": "1101065",
+         "name": {"de": "Zustimmung", "fr": None, "it": None}},
+    ]  # fmt: skip

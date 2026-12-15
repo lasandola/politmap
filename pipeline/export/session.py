@@ -714,6 +714,10 @@ def build_businesses(
     committees: dict[int, dict[str, list[dict]]] = {}
     for r in tables["business_committees"].iter_rows(named=True):
         committees.setdefault(r["business_id"], {}).setdefault(r["lang"], []).append(r)
+    drafts_of: dict[int, list[dict]] = {}
+    if "business_drafts" in tables:
+        for r in tables["business_drafts"].iter_rows(named=True):
+            drafts_of[r["business_id"]] = json.loads(r["drafts"])
     topics_of: dict[int, list[str]] = {}
     for r in tables["business_topics"].sort("topic_key").iter_rows(named=True):
         topics_of.setdefault(r["business_id"], []).append(r["topic_key"])
@@ -795,6 +799,8 @@ def build_businesses(
         message = official_url((texts.get(bid, {}).get("de") or {}).get("message_url"))
         if message:
             item["urls"]["message"] = message
+        # Entwürfe mit Erstrat und amtlichen Ratsbeschlüssen (Regeln 0.15.0, Session-Stories)
+        item["drafts"] = drafts_of.get(bid, [])
         businesses[str(bid)] = item
 
     used = {t for ts in topics_of.values() for t in ts}

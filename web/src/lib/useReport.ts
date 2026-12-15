@@ -93,3 +93,24 @@ export function useBusiness(businessId: string | null): Load<BusinessAcross | nu
 export function useStories(sessionId: string | null): Load<Stories | null> | null {
   return useLoad(sessionId, loadStories)
 }
+
+// Schalen mehrerer Geschäfte (Einordnung und «bisher» der Stories: Anzahl Entwürfe). Bis alle geladen sind,
+// fehlen die noch offenen in der Map; ein Fehler gilt als null (die Karte fällt auf die Datei zurück).
+export function useBusinesses(ids: readonly number[]): Map<number, BusinessAcross | null> {
+  const key = [...new Set(ids)].sort((a, b) => a - b).join(',')
+  const [res, setRes] = useState<{ key: string; map: Map<number, BusinessAcross | null> } | null>(null)
+  useEffect(() => {
+    if (!key) return
+    let alive = true
+    const list = key.split(',').map(Number)
+    Promise.all(list.map((id) => loadBusiness(id).catch(() => null))).then((all) => {
+      if (alive) setRes({ key, map: new Map(list.map((id, i) => [id, all[i]])) })
+    })
+    return () => {
+      alive = false
+    }
+  }, [key])
+  return res?.key === key ? res.map : EMPTY
+}
+
+const EMPTY = new Map<number, BusinessAcross | null>()

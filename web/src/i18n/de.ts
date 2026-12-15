@@ -1292,54 +1292,134 @@ const de = {
     until: (day: string): string => `bis ${day}`,
     sofar: (done: boolean): string => (done ? 'Die ganze Session' : 'Bisher in dieser Session'),
     kick: {
-      topics: 'Worum es ging',
-      votes: (sofar: boolean, done: boolean): string => (!sofar ? 'Abstimmungen am Sitzungstag' : done ? 'Abstimmungen der Session' : 'Abstimmungen bisher'),
-      closest: (sofar: boolean, done: boolean): string => (!sofar ? 'Knappste Abstimmung des Tages' : done ? 'Knappste Abstimmung der Session' : 'Knappste Abstimmung bisher'),
-      onlyVote: 'Einzige gezählte Abstimmung',
-      overallVote: { overall: 'Gesamtabstimmung', final: 'Schlussabstimmung' },
+      decision: (council: string): string => `${council} · Entscheid`,
+      wholeDay: 'Der ganze Tag',
+      also: 'Weitere Entscheide',
+      sessionDecisions: (done: boolean): string => (done ? 'Entscheide der Session' : 'Entscheide bisher'),
       pattern: 'Häufigste Mehrheit',
     },
-    // Zahlwort bis zwölf (lib/stories.ts, WORDS_UP_TO), darüber Ziffern; f: weiblich (Stimme), sonst sächlich (Geschäft)
-    word: (n: number, f = false): string => (n === 1 ? (f ? 'eine' : 'ein') : (['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'][n] ?? String(n))),
     overview: (past: boolean): string => (past ? 'Das Parlament tagte in Bern.' : 'Das Parlament tagt in Bern.'),
     overviewLine: (sofar: boolean, day: number, week: number, weeks: number, end: string): string =>
       `${sofar ? 'Bis Sitzungstag' : 'Sitzungstag'} ${day} · Woche ${week} von ${weeks} · bis ${end}`,
     overviewSentence: (day: string, councils: string[], past: boolean): string =>
       councils.length > 1 ? `Am ${day}, ${past ? 'tagten' : 'tagen'} Nationalrat und Ständerat.` : `Am ${day}, ${past ? 'tagte' : 'tagt'} der ${councils[0]}.`,
+    // Zeilen der Einordnung je Hauptentscheid (headlines): Rat, Entscheid, Kurzname. partial: das Geschäft hat
+    // mehrere Entwürfe, der Entscheid gilt nur für einen (nie so, als gelte er fürs ganze Geschäft); Name am
+    // Ende, damit eine gekürzte Zeile den Entscheid behält
+    headlines: 'Entscheide des Tages',
+    // star: Entscheid nach Abstimmung, Stern direkt nach dem Wort des Entscheids (bleibt bei gekürzter Zeile sichtbar)
+    // init: parlamentarische oder Standesinitiative, amtlich «Folge gegeben» / «keine Folge gegeben»
+    headline: (council: string, sign: 'yes' | 'no' | 'agreed' | 'difference', name: string, partial: boolean, star = '', init: 'parlInit' | 'cantonInit' | null = null): string => {
+      if (init && (sign === 'yes' || sign === 'no')) return `${council}: ${sign === 'yes' ? 'Folge' : 'keine Folge'} gegeben${star} – ${name}`
+      const w = sign === 'yes' ? `Ja${star} zu` : sign === 'no' ? `Nein${star} zu` : sign === 'agreed' ? `Einigung${star} bei` : `Differenzen${star} bei`
+      return partial ? `${council}: ${w} einer Vorlage – ${name}` : `${council}: ${w} ${name}`
+    },
+    headlinePending: 'nach Abstimmung, amtlicher Beschluss folgt',
     seats: (council: string, n: number): string => `${council} · ${n} Sitze`,
     notSitting: (past: boolean): string => (past ? 'tagte an diesem Tag nicht' : 'tagt heute nicht'),
     other: 'ohne ausgewertete Fraktion',
     president: 'Präsidium',
     hallAria: (council: string, total: number, parts: string, other: number): string =>
       `${council}, ${total} Sitze: ${parts}${other ? `, ${other} ohne ausgewertete Fraktion` : ''}`,
-    topics: (sofar: boolean, done: boolean): string => (!sofar ? 'Themen des Tages' : done ? 'Themen der Session' : 'Themen bisher'),
-    more: (n: number): string => `+${n}`,
-    moreLabel: 'weitere',
-    topicsNext: (n: number) => `Nächste Themen zeigen, noch ${n}`,
-    topicsFirst: 'Wieder die ersten Themen zeigen',
-    topicsFirstShort: 'von vorn',
-    topicsAria: (council: string, names: string): string => `${council}: ${names}`,
-    topicBoth: (topic: string): string => `${topic}: in beiden Räten`,
-    businesses: (n: number): string => (n === 1 ? '1 Geschäft' : `${n} Geschäfte`),
-    topicBothAria: (topic: string, parts: string): string => `${topic}, ${parts}`,
-    inCouncil: { NR: 'im Nationalrat', SR: 'im Ständerat' },
-    votesBusinesses: (a: string, na: string, b: string, nb: string, one: boolean): string => `${a.charAt(0).toUpperCase()}${a.slice(1)} ${na} ${one ? 'Geschäft' : 'Geschäfte'}, ${b} ${nb}`,
-    votesTwo: (a: number, b: number): string => `${a} und ${b} Abstimmungen`,
-    votesOne: (n: number, inCouncil: string): string => (n === 1 ? `Eine Abstimmung ${inCouncil}` : `${n} Abstimmungen ${inCouncil}`),
-    votesUnit: (n: number): string => (n === 1 ? 'Abstimmung' : 'Abstimmungen'),
-    boxKey: 'eine Abstimmung · Lücke: nächstes Geschäft',
-    boxAria: (council: string, votes: number, businesses: number): string =>
-      `${council}: ${votes} gezählte ${votes === 1 ? 'Abstimmung' : 'Abstimmungen'} zu ${businesses} ${businesses === 1 ? 'Geschäft' : 'Geschäften'}`,
-    diff: (d: string, one: boolean): string => (one ? 'Eine Stimme Unterschied' : `${d.charAt(0).toUpperCase()}${d.slice(1)} Stimmen Unterschied`),
-    diffNone: 'Gleich viele Ja wie Nein',
-    only: (group: string, side: 'against' | 'for', mostly: boolean): string => `Nur die Fraktion ${group}${mostly ? ' mehrheitlich' : ''} ${side === 'against' ? 'dagegen' : 'dafür'}`,
-    groups: (groups: string, side: 'against' | 'for', mostly: boolean): string => `${groups}${mostly ? ' mehrheitlich' : ''} ${side === 'against' ? 'dagegen' : 'dafür'}`,
+    // Entscheidkarte (lib/stories.ts, decisionSay): amtlich mit Rat, nach Abstimmung vorsichtig, nie «beschlossen»
+    say: {
+      // partial: das Geschäft hat mehrere Entwürfe, der Satz gilt nur für diese Vorlage
+      // init: parlamentarische oder Standesinitiative («Folge geben» statt «zustimmen»)
+      official: (council: string, cls: 'adopted' | 'agreed' | 'difference' | 'rejected', other: string, partial = false, init: 'parlInit' | 'cantonInit' | null = null): string =>
+        init && (cls === 'adopted' || cls === 'rejected')
+          ? `Der ${council} gibt der ${init === 'parlInit' ? 'parlamentarischen Initiative' : 'Standesinitiative'} ${cls === 'adopted' ? 'Folge' : 'keine Folge'}.`
+          : cls === 'rejected'
+          ? `Der ${council} lehnt ab.`
+          : cls === 'difference'
+            ? `${partial ? 'Bei dieser Vorlage bleiben Differenzen' : 'Differenzen bleiben'}: zurück an den ${other}.`
+            : `Der ${council} stimmt zu.`,
+      next: (next: 'agreed' | 'otherCouncil', other: string, partial = false): string =>
+        next === 'agreed'
+          ? partial
+            ? 'Beide Räte sind sich bei dieser Vorlage einig.'
+            : 'Beide Räte sind sich einig.'
+          : `Als Nächstes entscheidet der ${other}${partial ? ' über diese Vorlage' : ''}.`,
+      // label: amtlicher Typ (businessType.label) bei Vorstössen und Initiativen
+      vote: (result: 'adopted' | 'rejected', via: 'overall' | 'final' | 'motion' | 'postulate' | 'parlInit' | 'cantonInit' | 'vote', label: string | null = null): string => {
+        const w = result === 'adopted' ? 'angenommen' : 'abgelehnt'
+        if (via === 'overall') return `In der Gesamtabstimmung ${w}.`
+        if (via === 'final') return `In der Schlussabstimmung ${w}.`
+        if (via === 'parlInit' || via === 'cantonInit')
+          return `Der ${via === 'parlInit' ? 'parlamentarischen Initiative' : 'Standesinitiative'} wurde ${result === 'adopted' ? 'Folge' : 'keine Folge'} gegeben.`
+        if (via !== 'vote' && label) return `${label} ${w}.`
+        return `In der Abstimmung ${w}.`
+      },
+      pending: 'Amtlicher Beschluss folgt.',
+    },
+    topicMarks: 'Themenfelder',
+    toBusiness: 'Zum Geschäft',
+    wholeDay: {
+      title: (name: string): string => `Der ganze Tag: ${name}`,
+      titleBoth: 'Der ganze Tag',
+      votes: (n: number): string => `${n} ${n === 1 ? 'Abstimmung' : 'Abstimmungen'}`,
+      debateDay: (n: number): string => `Beratungstag ${n}`,
+      closest: (score: string, outcome: string): string => `Knappste Abstimmung: ${score}, ${outcome}`,
+      boxAria: (council: string, votes: number, name: string): string => `${council}: ${votes} ${votes === 1 ? 'Abstimmung' : 'Abstimmungen'} zu ${name}`,
+      boxKey: 'eine Abstimmung',
+    },
+    // Listen (weitere Entscheide, bisher): Zeichen mit Wort für Vorleser
+    sign: { yes: 'Ja', no: 'Nein', agreed: 'einig', difference: 'Differenzen' },
+    also: {
+      title: 'Ausserdem entschieden',
+      pending: 'nach Abstimmung, amtlicher Beschluss folgt',
+      key: 'Ja · Nein · einig · Differenzen',
+    },
+    sessionList: {
+      title: (done: boolean): string => (done ? 'Die wichtigsten Entscheide der Session' : 'Die wichtigsten Entscheide bisher'),
+      // partial: Geschäft mit mehreren Entwürfen, der Stand gilt nur für diese Vorlage
+      status: (sign: 'yes' | 'no' | 'agreed' | 'difference', council: string | null, day: string | null, partial: boolean, init: 'parlInit' | 'cantonInit' | null = null): string => {
+        const what =
+          init && (sign === 'yes' || sign === 'no')
+            ? `${council ? `vom ${council} ` : ''}${sign === 'yes' ? 'Folge' : 'keine Folge'} gegeben`
+            : sign === 'agreed'
+            ? partial
+              ? 'Räte sind sich bei dieser Vorlage einig'
+              : 'Räte sind sich einig'
+            : sign === 'difference'
+              ? partial
+                ? 'Differenzen bei dieser Vorlage'
+                : 'Differenzen bleiben'
+              : `${partial ? 'Vorlage ' : ''}${council ? `vom ${council} ` : ''}${sign === 'yes' ? 'angenommen' : 'abgelehnt'}`
+        return day ? `Stand ${day}: ${what}` : what
+      },
+      pending: 'amtlicher Beschluss folgt',
+      // Stand nach Abstimmung (Stern): Klasse und Tag des Eintrags
+      votePending: 'nach Abstimmung, amtlicher Beschluss folgt',
+      decided: (council: string, day: string): string => `${council}, ${day}`,
+    },
+    // yesReject: Ja hiess Ablehnung (yesMeans reject): «dagegen» heisst dann «gegen die Ablehnung»
+    only: (group: string, side: 'against' | 'for', mostly: boolean, yesReject = false): string =>
+      `Nur die Fraktion ${group}${mostly ? ' mehrheitlich' : ''} ${yesReject ? (side === 'against' ? 'gegen die Ablehnung' : 'für die Ablehnung') : side === 'against' ? 'dagegen' : 'dafür'}`,
+    groups: (groups: string, side: 'against' | 'for', mostly: boolean, yesReject = false): string =>
+      `${groups}${mostly ? ' mehrheitlich' : ''} ${yesReject ? (side === 'against' ? 'gegen die Ablehnung' : 'für die Ablehnung') : side === 'against' ? 'dagegen' : 'dafür'}`,
     all: { accepted: 'Alle Fraktionen dafür', rejected: 'Alle Fraktionen dagegen' },
+    allReject: { accepted: 'Alle Fraktionen für die Ablehnung', rejected: 'Alle Fraktionen gegen die Ablehnung' },
     outcomeTitle: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },
+    rejectTitle: { accepted: 'Antrag auf Ablehnung angenommen', rejected: 'Antrag auf Ablehnung abgelehnt', undetermined: 'Stimmengleichheit' },
     outcome: { accepted: 'angenommen', rejected: 'abgelehnt', undetermined: 'Stimmengleichheit' },
     scoreSep: ':',
     scoreSub: (outcome: string): string => `Ja : Nein · ${outcome}`,
     scoreAria: (yes: number, no: number, outcome: string): string => `${yes} Ja, ${no} Nein, ${outcome}`,
+    // Ja hiess Ablehnung (yesMeans reject): die Abstimmung benennen
+    yesReject: 'Ja = Ablehnung',
+    scoreSubReject: (outcome: 'accepted' | 'rejected' | 'undetermined'): string =>
+      `Ja = Ablehnung · ${outcome === 'undetermined' ? 'Stimmengleichheit' : `Antrag auf Ablehnung ${outcome === 'accepted' ? 'angenommen' : 'abgelehnt'}`}`,
+    scoreAriaReject: (yes: number, no: number, outcome: 'accepted' | 'rejected' | 'undetermined'): string =>
+      `${yes} Ja für die Ablehnung, ${no} Nein, ${outcome === 'undetermined' ? 'Stimmengleichheit' : `Antrag auf Ablehnung ${outcome === 'accepted' ? 'angenommen' : 'abgelehnt'}`}`,
+    // Klasse und Ergebnis passen ohne yesMeans nicht zusammen: nur die Stimmen
+    scoreBare: (yes: number, no: number): string => `Abstimmung: ${yes} Ja, ${no} Nein`,
+    // Listen, ebenso ohne passende Ja-Bedeutung: Stimmen mit Wort statt «20:13» (Review R14)
+    scoreWords: { yes: (n: number): string => `${n} Ja`, no: (n: number): string => `${n} Nein` },
+    // Fussnote zum Stern (Einordnung, Listen)
+    starNote: 'nach Abstimmung, amtlicher Beschluss folgt',
+    // Listen, die nicht ganz Platz haben
+    more: (n: number): string => `+${n} ${n === 1 ? 'weiterer' : 'weitere'}`,
+    moreAria: (n: number): string => `${n === 1 ? 'Entscheid' : 'Entscheide'}, zur Session`,
     yes: 'Ja',
     no: 'Nein',
     abstain: 'Enthaltung',

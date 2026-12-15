@@ -40,11 +40,12 @@ export function boxLayout(fields: { perBusiness: { votes: number }[] }[]) {
 }
 
 // Wochentag kurz und Tag, z. B. «Do 10.12.»
-export function dayShort(iso: string, m: Messages): string {
+// year: Jahr der Session; ein Tag aus einem anderen Jahr bekommt das Jahr dazu («Di 28.4.2025»)
+export function dayShort(iso: string, m: Messages, year?: string): string {
   const d = new Date(`${iso}T12:00:00`)
   const wd = new Intl.DateTimeFormat(m.locale, { weekday: 'short' }).format(d).replace(/\.$/, '')
-  const [, mm, dd] = iso.split('-')
-  return `${wd} ${Number(dd)}.${Number(mm)}.`
+  const [yy, mm, dd] = iso.split('-')
+  return `${wd} ${Number(dd)}.${Number(mm)}.${year && yy !== year ? yy : ''}`
 }
 
 // Abrufzeit kurz in Zürcher Zeit: Tag «12.12.» und Uhrzeit «13:32»

@@ -2,12 +2,16 @@
 
 Regeln: docs/methode.md, Abschnitt «Session-Stories». Teil von `monitor combine`: Die Datei
 `stories-<sessionId>.json` liest nur die Sessionsberichte `<rat>-<sessionId>.json` und die
-Schwellen aus config/rules.yaml (`stories`, `scale.digits`). Sie enthält pro Karte nur Daten und
-einen Kartentyp; die Sätze baut die Website aus festen Vorlagen. Keine Bedeutungstexte
-(meaningYes/meaningNo), keine Angaben zu einzelnen Ratsmitgliedern, keine Stimmen von Sitzen
-ohne ausgewertete Fraktion. Gleiche Eingabe gibt Byte für Byte dieselbe Ausgabe.
+Regeln aus config/rules.yaml (`stories`, `scale.digits`). Seit Regeln 0.15.0 zeigen die Karten
+amtliche Entscheide pro Entwurf (businesses[<id>].drafts im Bericht), ersatzweise das Ergebnis
+der massgeblichen Abstimmung samt ihrer Ja-Bedeutung. Pro Karte nur Daten und ein Kartentyp;
+die Sätze baut die Website aus festen Vorlagen. Bedeutungstexte (meaningYes) dienen nur der
+Ja-Bedeutung (Feld yesMeans) und erscheinen nie im Export; keine Angaben zu einzelnen
+Ratsmitgliedern, keine Stimmen von Sitzen ohne ausgewertete Fraktion. Gleiche Eingabe gibt
+Byte für Byte dieselbe Ausgabe.
 """
 
+import re
 from collections import Counter
 from datetime import date, timedelta
 from fractions import Fraction
@@ -27,8 +31,12 @@ from .patterns import _round
 STORIES_PREFIX = "stories-"
 SCOPE_DAY = "day"
 SCOPE_SOFAR = "sofar"
-# Abstimmungstypen der Karte «Gesamt- oder Schlussabstimmung»
+# Abstimmungstypen, die einen Entwurf als Ganzes entscheiden
 OVERALL_TYPES = ("overall", "final")
+# Ja-Bedeutung der massgeblichen Abstimmung: Text der letzten Klammer am Ende von meaningYes
+PAREN_END = re.compile(r"\(([^()]*)\)\s*$")
+SPACES = re.compile(r"\s+")
+MEANING_LANGS = ("de", "fr")
 # Anteile im Export wie überall: 4 Stellen
 SHARE_DIGITS = 4
 RESULT_KEYS = ("yes", "no", "abstain", "absent", "president", "outcome", "qualifiedMajority")
@@ -82,9 +90,20 @@ class _Council:
             if _day(v) not in self.days:
                 raise CombineError(f"{report['id']}: Abstimmung {v['id']} an keinem Sitzungstag")
             _business_entry(report, int(v["businessId"]), v)
-        self.counted = sorted(
-            (v for v in votes if not v["filtered"]), key=lambda v: (v["start"], _vid(v))
-        )
+        # alle Abstimmungen mit Geschäft (Entscheide), davon gezählte (Muster, Knappste)
+        self.all = sorted(votes, key=lambda v: (v["start"], _vid(v)))
+        self.counted = [v for v in self.all if not v["filtered"]]
+
+    def on_day(self, day: str) -> list[dict]:
+        return [v for v in self.all if _day(v) == day]
+
+    def entry(self, bid: int) -> dict:
+        return (self.report.get("businesses") or {}).get(str(bid)) or {}
+
+    def drafts(self, bid: int) -> list[dict]:
+        """Entwürfe im Bericht (ältere Berichte ohne das Feld: keine Entscheide)."""
+        drafts = self.entry(bid).get("drafts")
+        return drafts if isinstance(drafts, list) else []
 
     def scope(self, day: str, scope: str) -> list[dict]:
         if scope == SCOPE_DAY:
@@ -149,102 +168,292 @@ def _margin(v: dict) -> Fraction | None:
     return Fraction(abs(yes - no), yes + no)
 
 
-def _topics(cs: list[_Council], day: str, scope: str, field_ids: list[str]) -> dict:
-    out = {}
-    for c in cs:
-        have = {f for v in c.scope(day, scope) for f in c.fields(int(v["businessId"]))}
-        fields = [f for f in field_ids if f in have]
-        if fields:
-            out[c.code] = fields
+class _Params:
+    """Werte aus config/rules.yaml (`stories`, `scale.digits`), keine Zahl im Code."""
+
+    def __init__(self, rules):
+        st = rules.get("stories")
+        self.quiet = int(st["quiet_below"])
+        self.digits = int(rules.get("scale", "digits"))
+        self.classes = {
+            str(key): cls for cls, keys in st["decision_classes"].items() for key in keys
+        }
+        self.motion_types = set(st["motion_types"])
+        self.adopt = {_fold(w) for w in st["yes_means_adopt"]}
+        self.reject = {_fold(w) for w in st["yes_means_reject"]}
+        self.adopt_text = {_fold(w) for w in st["yes_means_adopt_text"]}
+        self.reject_text = {_fold(w) for w in st["yes_means_reject_text"]}
+        self.kind_weights = {k: Fraction(str(v)) for k, v in st["kind_weights"].items()}
+        self.effort_weight = Fraction(str(st["effort_weight"]))
+        self.effort_cap = int(st["effort_cap"])
+        self.contested_weight = Fraction(str(st["contested_weight"]))
+        self.max_decisions = int(st["max_decisions"])
+        self.max_also = int(st["max_also"])
+        self.max_session = int(st["max_session_decisions"])
+
+    def export(self) -> dict:
+        return {
+            "quietBelow": self.quiet,
+            "scaleDigits": self.digits,
+            "maxDecisions": self.max_decisions,
+            "maxAlso": self.max_also,
+            "maxSessionDecisions": self.max_session,
+            "kindWeights": {k: _num(v) for k, v in self.kind_weights.items()},
+            "effortWeight": _num(self.effort_weight),
+            "effortCap": self.effort_cap,
+            "contestedWeight": _num(self.contested_weight),
+        }
+
+
+def _num(x: Fraction) -> int | float:
+    return int(x) if x.denominator == 1 else float(x)
+
+
+def _cls(params: _Params, decision: dict) -> str | None:
+    return params.classes.get(str(decision.get("key")))
+
+
+def _fold(text) -> str:
+    """Vergleichsform: Leerzeichenfolgen zu einem, ohne Rand, Unicode casefold."""
+    return SPACES.sub(" ", str(text)).strip().casefold()
+
+
+def _yes_means(params: _Params, vote: dict | None) -> str | None:
+    """Ja-Bedeutung der Abstimmung aus meaningYes (de, fr): `adopt`, `reject` oder None (nicht
+    in den Listen oder de und fr widersprechen sich). Zuerst der Klammertext am Ende; bei
+    Gesamt- und Schlussabstimmungen ersatzweise der Text ohne diese Klammer. Der Text erscheint
+    nie im Export."""
+    if vote is None:
+        return None
+    whole = vote.get("voteType") in OVERALL_TYPES
+    found = set()
+    for lang in MEANING_LANGS:
+        text = (vote.get("meaningYes") or {}).get(lang) or ""
+        m = PAREN_END.search(text)
+        word = _fold(m.group(1)) if m else None
+        if word is not None and word in params.adopt:
+            found.add("adopt")
+        elif word is not None and word in params.reject:
+            found.add("reject")
+        elif whole:
+            head = _fold(text[: m.start()] if m else text)
+            if head in params.adopt_text:
+                found.add("adopt")
+            elif head in params.reject_text:
+                found.add("reject")
+    return found.pop() if len(found) == 1 else None
+
+
+def _draft_index(v: dict, drafts: list[dict]) -> int | None:
+    """Stelle des Entwurfs einer Abstimmung: über draft.number (als Text verglichen), ohne
+    Nummer nur bei einem einzigen Entwurf."""
+    number = (v.get("draft") or {}).get("number")
+    if number is None:
+        return 0 if len(drafts) == 1 else None
+    for i, d in enumerate(drafts):
+        if d.get("number") is not None and str(d["number"]) == str(number):
+            return i
+    return None
+
+
+class _Cand:
+    """Entscheid eines Tages: Geschäft und Entwurf in einem Rat."""
+
+    def __init__(self, c, bid, pos, basis, cls, vote, effort, motion, next_step, params):
+        self.c, self.bid, self.pos = c, bid, pos
+        self.basis, self.cls, self.vote, self.effort = basis, cls, vote, effort
+        self.motion, self.next_step = motion, next_step
+        self.yes_means = _yes_means(params, vote)
+        self.entry = c.entry(bid)
+        self.draft = c.drafts(bid)[pos]
+        self.shown = _vote(c, vote) if vote is not None else None
+        self.contested = bool(self.shown and self.shown["against"])
+        vt = vote.get("voteType") if vote is not None else None
+        if vt == "final":
+            kind = "final"
+        elif vt == "overall" and not motion:
+            kind = "overall"
+        elif motion:
+            kind = "motion"
+        else:
+            kind = "other"
+        self.points = (
+            params.kind_weights[kind]
+            + params.effort_weight * min(effort, params.effort_cap)
+            + (params.contested_weight if self.contested else 0)
+        )
+
+    def key(self, order: list[str]) -> tuple:
+        return (-self.points, order.index(self.c.code), str(self.entry.get("number")), self.pos)
+
+    def draft_obj(self) -> dict:
+        return {"number": self.draft.get("number"), "title": self.draft.get("title")}
+
+
+def _candidates(c, day: str, params: _Params) -> list[_Cand]:
+    """Kandidaten eines Rats an einem Tag (methode.md «Entscheide eines Tages»)."""
+    per: dict[int, list[dict]] = {}
+    for v in c.on_day(day):
+        per.setdefault(int(v["businessId"]), []).append(v)
+    council = c.code.upper()
+    out = []
+    for bid, votes in per.items():
+        drafts = c.drafts(bid)
+        if not drafts:
+            continue
+        motion = (c.entry(bid).get("type") or {}).get("code") in params.motion_types
+        has_overall = any(v.get("voteType") in OVERALL_TYPES for v in votes)
+        for pos, draft in enumerate(drafts):
+            mine = [v for v in votes if _draft_index(v, drafts) == pos]
+            vote = next((v for v in reversed(mine) if v.get("voteType") == "final"), None)
+            if vote is None:
+                vote = next((v for v in reversed(mine) if v.get("voteType") == "overall"), None)
+            if vote is None and motion:
+                vote = votes[-1]
+            official = [
+                x
+                for x in draft.get("decisions") or []
+                if x.get("council") == council and x.get("date") == day and _cls(params, x)
+            ]
+            next_step = None
+            if official:
+                basis, cls = "official", _cls(params, official[-1])
+                if cls == "agreed":
+                    next_step = "agreed"
+                elif cls == "difference":
+                    next_step = "backToOther"
+                elif cls == "adopted" and not any(
+                    x.get("council") != council and (x.get("date") or "") <= day and _cls(params, x)
+                    for x in draft.get("decisions") or []
+                ):
+                    next_step = "otherCouncil"
+            elif (vote is not None and vote.get("voteType") in OVERALL_TYPES) or (
+                motion and not has_overall and len(drafts) == 1
+            ):
+                outcome = vote["result"].get("outcome")
+                means = _yes_means(params, vote)
+                if outcome not in AGAINST or means is None:
+                    continue
+                adopt = (means == "adopt") == (outcome == "accepted")
+                basis, cls = "vote", "adopted" if adopt else "rejected"
+            else:
+                continue
+            out.append(_Cand(c, bid, pos, basis, cls, vote, len(votes), motion, next_step, params))
     return out
 
 
-def _field_counts(c: _Council, day: str, scope: str, field: str) -> int:
-    return len({int(v["businessId"]) for v in c.scope(day, scope)} & _with_field(c, field))
+def _headlines(cands: list[_Cand], params: _Params, order: list[str]):
+    """Hauptentscheide (höchstens max_decisions, keine Vorstösse, ein Entwurf pro Geschäft und
+    Rat, Rat wechselt ab) und die übrigen Kandidaten in Punktefolge."""
+    ranked = sorted(cands, key=lambda x: x.key(order))
+    best, seen = [], set()
+    for x in ranked:
+        if not x.motion and (x.c.code, x.bid) not in seen:
+            seen.add((x.c.code, x.bid))
+            best.append(x)
+    picked: list[_Cand] = []
+    while best and len(picked) < params.max_decisions:
+        nxt = best[0]
+        if picked:
+            other = [x for x in best if x.c.code != picked[-1].c.code]
+            nxt = other[0] if other else best[0]
+        picked.append(nxt)
+        best.remove(nxt)
+    rest = [x for x in ranked if x not in picked]
+    return picked, rest
 
 
-def _with_field(c: _Council, field: str) -> set[int]:
+def _debate_day(c, bid: int, day: str) -> tuple[int, int]:
+    """(Stelle von d unter den Tagen mit Abstimmungen des Rats zum Geschäft, Anzahl dieser Tage
+    im ganzen Bericht)."""
+    days = sorted({_day(v) for v in c.all if int(v["businessId"]) == bid})
+    return sum(1 for d in days if d <= day), len(days)
+
+
+def _decision_card(x: _Cand, day: str) -> dict:
     return {
-        int(b)
-        for b, e in (c.report.get("businesses") or {}).items()
-        if field in (e.get("topicFields") or [])
+        "type": "decision",
+        "scope": SCOPE_DAY,
+        "council": x.c.code,
+        "businessId": x.bid,
+        "number": x.entry.get("number"),
+        "title": x.entry.get("title"),
+        "draft": x.draft_obj(),
+        "businessType": x.entry.get("type"),
+        "basis": x.basis,
+        "class": x.cls,
+        "yesMeans": x.yes_means,
+        "nextStep": x.next_step,
+        "effort": x.effort,
+        "debateDay": _debate_day(x.c, x.bid, day)[0],
+        "topicFields": x.c.fields(x.bid),
+        "vote": x.shown,
     }
 
 
-def _topic_both(cs: list[_Council], day: str, scope: str, field_ids: list[str], quiet: int):
-    if len(cs) < 2 or not all(_regular(c, day, scope, quiet) for c in cs):
+def _also_card(rest: list[_Cand], params: _Params, order: list[str]) -> dict | None:
+    chosen = rest[: params.max_also]
+    if not chosen:
         return None
-    best = None
-    for f in field_ids:
-        counts = {c.code: _field_counts(c, day, scope, f) for c in cs}
-        if all(n >= 1 for n in counts.values()):
-            total = sum(counts.values())
-            if best is None or total > best[0]:
-                best = (total, f, counts)
-    if best is None:
-        return None
-    return {"type": "topicBoth", "scope": scope, "field": best[1], "councils": best[2]}
+    chosen = sorted(chosen, key=lambda x: (order.index(x.c.code), x.key(order)))
+    return {
+        "type": "alsoDecided",
+        "scope": SCOPE_DAY,
+        "items": [
+            {
+                "council": x.c.code,
+                "businessId": x.bid,
+                "number": x.entry.get("number"),
+                "title": x.entry.get("title"),
+                "draft": x.draft_obj(),
+                "businessType": x.entry.get("type"),
+                "basis": x.basis,
+                "class": x.cls,
+                "yesMeans": x.yes_means,
+                "vote": None
+                if x.shown is None
+                else {
+                    "yes": x.shown["result"]["yes"],
+                    "no": x.shown["result"]["no"],
+                    "outcome": x.shown["result"]["outcome"],
+                    "against": x.shown["against"],
+                },
+            }
+            for x in chosen
+        ],
+    }
 
 
-def _votes_card(cs: list[_Council], day: str, scope: str) -> dict | None:
-    sat = [c for c in cs if c.sat(day, scope)]
-    if not sat or sum(len(c.scope(day, scope)) for c in sat) == 0:
-        return None
-    if any(len(c.scope(day, scope)) == 1 for c in sat):
-        return None
+def _whole_day_card(cs: list, day: str, params: _Params, decided: set[str]) -> dict | None:
+    """Pro regulärem Rat ohne Hauptentscheid am Tag ein Eintrag (auch wenn der andere Rat
+    Hauptentscheide hat)."""
     councils = {}
-    for c in sat:
-        votes = c.scope(day, scope)
-        per: dict[int, int] = {}
-        for v in votes:
-            bid = int(v["businessId"])
-            per[bid] = per.get(bid, 0) + 1
+    for c in cs:
+        if c.code in decided or not _regular(c, day, SCOPE_DAY, params.quiet):
+            continue
+        per: dict[int, list[dict]] = {}
+        for v in c.on_day(day):
+            per.setdefault(int(v["businessId"]), []).append(v)
+        if not per:
+            continue
+        # meiste Abstimmungen, bei Gleichstand das Geschäft mit der früheren ersten Abstimmung
+        bid = max(per, key=lambda b: (len(per[b]), -list(per).index(b)))
+        entry = c.entry(bid)
+        n, total = _debate_day(c, bid, day)
+        counted = [v for v in c.scope(day, SCOPE_DAY) if int(v["businessId"]) == bid]
+        close = [(m, v["start"], _vid(v), v) for v in counted if (m := _margin(v)) is not None]
         councils[c.code] = {
-            "votes": len(votes),
-            "businesses": len(per),
-            "perBusiness": [{"businessId": b, "votes": n} for b, n in per.items()],
+            "businessId": bid,
+            "number": entry.get("number"),
+            "title": entry.get("title"),
+            "votes": len(per[bid]),
+            "debateDay": n,
+            "debateDays": total,
+            "closest": _vote(c, min(close, key=lambda t: t[:3])[3]) if close else None,
         }
-    return {"type": "votes", "scope": scope, "councils": councils}
-
-
-def _overall_card(cs: list[_Council], day: str, quiet: int) -> tuple[dict, str, dict] | None:
-    order = _council_order()
-    cands = []
-    for c in cs:
-        if not _regular(c, day, SCOPE_DAY, quiet):
-            continue
-        for v in c.scope(day, SCOPE_DAY):
-            if v.get("voteType") in OVERALL_TYPES and v["result"].get("outcome") in AGAINST:
-                shown = _vote(c, v)
-                if shown["against"]:
-                    cands.append((c, v, shown))
-    if not cands:
+    if not councils:
         return None
-    # jüngste: grösstes start, bei gleichem start NR vor SR, dann grössere ID
-    c, v, shown = max(cands, key=lambda x: (x[1]["start"], -order.index(x[0].code), _vid(x[1])))
-    return {"type": "overallVote", "scope": SCOPE_DAY, "council": c.code, "vote": shown}, c.code, v
-
-
-def _closest_card(
-    cs: list[_Council], day: str, scope: str, quiet: int, avoid: str | None, skip: dict | None
-) -> dict | None:
-    order = _council_order()
-    cands = []
-    for c in cs:
-        if not _regular(c, day, scope, quiet):
-            continue
-        for v in c.scope(day, scope):
-            if skip is not None and c.code == avoid and v is skip:
-                continue
-            m = _margin(v)
-            if m is not None:
-                cands.append((m, v["start"], order.index(c.code), _vid(v), c, v))
-    if not cands:
-        return None
-    other = [x for x in cands if x[4].code != avoid]
-    pool = other if avoid is not None and other else cands
-    _, _, _, _, c, v = min(pool, key=lambda x: x[:4])
-    return {"type": "closest", "scope": scope, "council": c.code, "vote": _vote(c, v)}
+    return {"type": "wholeDay", "scope": SCOPE_DAY, "councils": councils}
 
 
 def _pattern_card(cs: list[_Council], day: str, digits: int) -> dict | None:
@@ -324,7 +533,7 @@ def _pattern_card(cs: list[_Council], day: str, digits: int) -> dict | None:
     return {"type": "pattern", "scope": SCOPE_SOFAR, "councils": councils}
 
 
-def _overview(cs: list[_Council], day: str, scope: str, all_days: list[str], start, end) -> dict:
+def _overview(cs: list, day: str, scope: str, all_days: list[str], start, end) -> dict:
     return {
         "type": "overview",
         "scope": scope,
@@ -335,69 +544,83 @@ def _overview(cs: list[_Council], day: str, scope: str, all_days: list[str], sta
     }
 
 
-def _day_stack(cs, day, all_days, start, end, field_ids, rules) -> dict:
-    quiet, min_cards, digits = rules
-    cards = [_overview(cs, day, SCOPE_DAY, all_days, start, end)]
-    day_cards = []
-    if topics := _topics(cs, day, SCOPE_DAY, field_ids):
-        day_cards.append({"type": "topics", "scope": SCOPE_DAY, "councils": topics})
-    if both := _topic_both(cs, day, SCOPE_DAY, field_ids, quiet):
-        day_cards.append(both)
-    if votes := _votes_card(cs, day, SCOPE_DAY):
-        day_cards.append(votes)
-    for c in cs:
-        only = c.scope(day, SCOPE_DAY)
-        if c.sat(day, SCOPE_DAY) and len(only) == 1:
-            day_cards.append(
-                {
-                    "type": "onlyVote",
-                    "scope": SCOPE_DAY,
-                    "council": c.code,
-                    "vote": _vote(c, only[0]),
-                }
-            )
-    overall = _overall_card(cs, day, quiet)
-    avoid, skip = (overall[1], overall[2]) if overall else (None, None)
-    if closest := _closest_card(cs, day, SCOPE_DAY, quiet, avoid, skip):
-        day_cards.append(closest)
-    if overall:
-        day_cards.append(overall[0])
-    cards += day_cards
-
-    fill = len(day_cards) < min_cards
-    sofar = _topics(cs, day, SCOPE_SOFAR, field_ids)
-    want = [c.code for c in cs if fill or not _regular(c, day, SCOPE_DAY, quiet)]
-    sofar = {k: v for k, v in sofar.items() if k in want}
-    if sofar:
-        cards.append({"type": "topics", "scope": SCOPE_SOFAR, "councils": sofar})
-    if pattern := _pattern_card(cs, day, digits):
+def _day_stack(cs, day, all_days, start, end, params: _Params):
+    """Tagesstapel und seine Hauptentscheide (für den Stapel «bisher»)."""
+    order = _council_order()
+    cands = [x for c in cs for x in _candidates(c, day, params)]
+    picked, rest = _headlines(cands, params, order)
+    overview = _overview(cs, day, SCOPE_DAY, all_days, start, end)
+    overview["headlines"] = [
+        {"council": x.c.code, "businessId": x.bid, "draft": x.draft.get("number"), "class": x.cls}
+        for x in picked
+    ]
+    cards = [overview] + [_decision_card(x, day) for x in picked]
+    if whole := _whole_day_card(cs, day, params, {x.c.code for x in picked}):
+        cards.append(whole)
+    if also := _also_card(rest, params, order):
+        cards.append(also)
+    if pattern := _pattern_card(cs, day, params.digits):
         cards.append(pattern)
-    return {"id": day, "kind": SCOPE_DAY, "date": day, "cards": cards}
+    return {"id": day, "kind": SCOPE_DAY, "date": day, "cards": cards}, [(day, x) for x in picked]
 
 
-def _sofar_stack(cs, day, all_days, start, end, field_ids, rules) -> dict:
-    quiet, _, digits = rules
+def _status(x: _Cand, day: str, params: _Params) -> dict | None:
+    """Stand: letzter amtlicher Beschluss mit Klasse zum Entwurf über beide Räte bis d (aus dem
+    Bericht des Rats des Hauptentscheids)."""
+    done = [
+        d
+        for d in x.draft.get("decisions") or []
+        if _cls(params, d) and (d.get("date") or "") <= day
+    ]
+    if not done:
+        return None
+    last = done[-1]
+    return {
+        "class": _cls(params, last),
+        "council": str(last.get("council") or "").lower() or None,
+        "date": last.get("date"),
+    }
+
+
+def _sofar_stack(cs, day, all_days, start, end, params: _Params, headlines) -> dict:
+    order = _council_order()
     cards = [_overview(cs, day, SCOPE_SOFAR, all_days, start, end)]
-    if topics := _topics(cs, day, SCOPE_SOFAR, field_ids):
-        cards.append({"type": "topics", "scope": SCOPE_SOFAR, "councils": topics})
-    if both := _topic_both(cs, day, SCOPE_SOFAR, field_ids, quiet):
-        cards.append(both)
-    if votes := _votes_card(cs, day, SCOPE_SOFAR):
-        cards.append(votes)
-    for c in cs:
-        only = c.scope(day, SCOPE_SOFAR)
-        if c.sat(day, SCOPE_SOFAR) and len(only) == 1:
-            cards.append(
-                {
-                    "type": "onlyVote",
-                    "scope": SCOPE_SOFAR,
-                    "council": c.code,
-                    "vote": _vote(c, only[0]),
-                }
-            )
-    if closest := _closest_card(cs, day, SCOPE_SOFAR, quiet, None, None):
-        cards.append(closest)
-    if pattern := _pattern_card(cs, day, digits):
+    # je Entwurf ein Eintrag: meiste Punkte, dann späterer Tag, dann NR vor SR
+    best: dict[tuple, tuple] = {}
+    for d, x in headlines:
+        rank = (x.points, d, -order.index(x.c.code))
+        k = (x.bid, x.pos)
+        if k not in best or rank > best[k][0]:
+            best[k] = (rank, d, x)
+    chosen = list(best.values())
+    chosen.sort(key=lambda t: (str(t[2].entry.get("number")), t[2].pos))
+    chosen.sort(key=lambda t: order.index(t[2].c.code))
+    chosen.sort(key=lambda t: t[1], reverse=True)
+    chosen.sort(key=lambda t: -t[2].points)
+    chosen = chosen[: params.max_session]
+    if chosen:
+        cards.append(
+            {
+                "type": "sessionDecisions",
+                "scope": SCOPE_SOFAR,
+                "items": [
+                    {
+                        "council": x.c.code,
+                        "date": d,
+                        "businessId": x.bid,
+                        "number": x.entry.get("number"),
+                        "title": x.entry.get("title"),
+                        "draft": x.draft_obj(),
+                        "businessType": x.entry.get("type"),
+                        "basis": x.basis,
+                        "class": x.cls,
+                        "status": _status(x, day, params),
+                    }
+                    for _, d, x in chosen
+                ],
+            }
+        )
+    if pattern := _pattern_card(cs, day, params.digits):
         cards.append(pattern)
     return {"id": SCOPE_SOFAR, "kind": SCOPE_SOFAR, "date": day, "cards": cards}
 
@@ -432,8 +655,7 @@ def combine_stories(sid: int, reports: dict[str, dict], rules=None) -> dict | No
     if not reports or not all(has_stories(r) for r in reports.values()):
         return None
     rules = rules or load_rules()
-    st = rules.get("stories")
-    params = (int(st["quiet_below"]), int(st["min_day_cards"]), int(rules.get("scale", "digits")))
+    params = _Params(rules)
     order = [c for c in _council_order() if c in reports]
     reports = {c: reports[c] for c in order}
     title = _same(reports, "title", sid)
@@ -444,14 +666,15 @@ def combine_stories(sid: int, reports: dict[str, dict], rules=None) -> dict | No
     start = min(r["start"] for r in reports.values())
     end = max(r["end"] for r in reports.values())
     fields = _field_list(reports)
-    field_ids = [f["id"] for f in fields]
     all_days = sorted({d for c in cs for d in c.days})
 
-    stacks = [
-        _day_stack(cs, d, all_days, start, end, field_ids, params) for d in reversed(all_days)
-    ]
+    stacks, headlines = [], []
+    for d in reversed(all_days):
+        stack, picked = _day_stack(cs, d, all_days, start, end, params)
+        stacks.append(stack)
+        headlines = picked + headlines
     if all_days:
-        stacks.append(_sofar_stack(cs, all_days[-1], all_days, start, end, field_ids, params))
+        stacks.append(_sofar_stack(cs, all_days[-1], all_days, start, end, params, headlines))
     return {
         "id": f"{STORIES_PREFIX}{sid}",
         "kind": "stories",
@@ -467,7 +690,7 @@ def combine_stories(sid: int, reports: dict[str, dict], rules=None) -> dict | No
         "reports": {c: r["id"] for c, r in reports.items()},
         "source": {c: _source(r) for c, r in reports.items()},
         "rulesVersion": rules.version,
-        "rules": {"quietBelow": params[0], "minDayCards": params[1], "scaleDigits": params[2]},
+        "rules": params.export(),
         "topicFieldsVersion": topic_version,
         "topicFields": fields,
         "sittingDays": all_days,

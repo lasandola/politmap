@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { type AiField, aiSentences, aiTextsOf, joinSentences } from '../lib/aiTexts'
+import { type AiField, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
 
@@ -10,15 +10,9 @@ import { localizedUrl } from '../lib/votes'
 // Link auf den amtlichen Text (docs/texte.md, «Kennzeichnung auf der Website»). Bei fehlender
 // Übersetzung Deutsch mit Hinweis.
 
-// Von Menschen geprüft gilt nur für die ausdrücklich genannten Sprachen; eine leere Liste
-// heisst in keiner Sprache geprüft (Supervision AH6)
-function isReviewed(texts: BusinessTexts, shownLang: TextLang): boolean {
-  return texts.review.status === 'reviewed' && texts.review.languages.includes(shownLang)
-}
-
 // Kennzeichnung am Text: solange nicht von Menschen geprüft «KI, ungeprüft», auch am Teaser,
-// weil gerade dieser Satz übernommen wird (Konzeptprüfung PR 37)
-function Chip({ reviewed }: { reviewed: boolean }) {
+// weil gerade dieser Satz übernommen wird (Konzeptprüfung PR 37). Auch auf den Session-Stories.
+export function Chip({ reviewed }: { reviewed: boolean }) {
   const { m } = useI18n()
   const label = reviewed ? m.ai.chipLabelReviewed : m.ai.chipLabel
   return (

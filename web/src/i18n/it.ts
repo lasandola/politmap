@@ -1210,53 +1210,116 @@ const it: Messages = {
     until: (day) => `fino al ${day}`,
     sofar: (done) => (done ? 'Tutta la sessione' : 'Finora in questa sessione'),
     kick: {
-      topics: 'Di cosa si trattava',
-      votes: (sofar, done) => (!sofar ? 'Votazioni del giorno di seduta' : done ? 'Votazioni della sessione' : 'Votazioni finora'),
-      closest: (sofar, done) => (!sofar ? 'Votazione più combattuta del giorno' : done ? 'Votazione più combattuta della sessione' : 'Votazione più combattuta finora'),
-      onlyVote: 'Unica votazione conteggiata',
-      overallVote: { overall: 'Votazione sul complesso', final: 'Votazione finale' },
+      decision: (council) => `${council} · Decisione`,
+      wholeDay: 'Tutta la giornata',
+      also: 'Altre decisioni',
+      sessionDecisions: (done) => (done ? 'Decisioni della sessione' : 'Decisioni finora'),
       pattern: 'Maggioranza più frequente',
     },
-    word: (n, f = false) => (n === 1 ? (f ? 'una' : 'un') : (['zero', 'un', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici'][n] ?? String(n))),
     overview: (past) => (past ? 'Il Parlamento si è riunito a Berna.' : 'Il Parlamento è riunito a Berna.'),
     overviewLine: (sofar, day, week, weeks, end) => `${sofar ? 'Fino al ' : ''}${day}° giorno di seduta · settimana ${week} di ${weeks} · fino al ${end}`,
     overviewSentence: (day, councils, past) =>
       councils.length > 1
         ? `Il ${day} ${past ? 'si sono riuniti' : 'si riuniscono'} il Consiglio nazionale e il Consiglio degli Stati.`
         : `Il ${day} ${past ? 'si è riunito' : 'si riunisce'} solo il ${councils[0]}.`,
+    headlines: 'Decisioni del giorno',
+    headline: (council, sign, name, partial, star = '', init = null) => {
+      if (init && (sign === 'yes' || sign === 'no')) return `${council}: ${sign === 'yes' ? 'dato seguito' : 'non dato seguito'}${star} a ${name}`
+      const w = sign === 'yes' ? `sì${star} a` : sign === 'no' ? `no${star} a` : sign === 'agreed' ? `intesa${star} su` : `divergenze${star} su`
+      return partial ? `${council}: ${w} un disegno – ${name}` : `${council}: ${w} ${name}`
+    },
+    headlinePending: 'secondo la votazione, segue la decisione ufficiale',
     seats: (council, n) => `${council} · ${n} seggi`,
     notSitting: (past) => (past ? 'non si è riunito quel giorno' : 'oggi non si riunisce'),
     other: 'senza gruppo valutato',
     president: 'Presidenza',
     hallAria: (council, total, parts, other) => `${council}, ${total} seggi: ${parts}${other ? `, ${other} senza gruppo valutato` : ''}`,
-    topics: (sofar, done) => (!sofar ? 'Temi del giorno' : done ? 'Temi della sessione' : 'Temi finora'),
-    more: (n) => `+${n}`,
-    moreLabel: 'altri',
-    topicsNext: (n: number) => `Mostra i temi successivi, ancora ${n}`,
-    topicsFirst: 'Torna ai primi temi',
-    topicsFirstShort: 'da capo',
-    topicsAria: (council, names) => `${council}: ${names}`,
-    topicBoth: (topic) => `${topic}: in entrambe le Camere`,
-    businesses: (n) => (n === 1 ? '1 oggetto' : `${n} oggetti`),
-    topicBothAria: (topic, parts) => `${topic}, ${parts}`,
-    inCouncil: { NR: 'al Consiglio nazionale', SR: 'al Consiglio degli Stati' },
-    votesBusinesses: (a, na, b, nb, one) => `${na.charAt(0).toUpperCase()}${na.slice(1)} ${one ? 'oggetto' : 'oggetti'} ${a}, ${nb} ${b}`,
-    votesTwo: (a, b) => `${a} e ${b} votazioni`,
-    votesOne: (n, inCouncil) => (n === 1 ? `Una votazione ${inCouncil}` : `${n} votazioni ${inCouncil}`),
-    votesUnit: (n) => (n === 1 ? 'votazione' : 'votazioni'),
-    boxKey: 'una votazione · spazio: oggetto successivo',
-    boxAria: (council, votes, businesses) =>
-      `${council}: ${votes} ${votes === 1 ? 'votazione conteggiata' : 'votazioni conteggiate'} su ${businesses} ${businesses === 1 ? 'oggetto' : 'oggetti'}`,
-    diff: (d, one) => (one ? 'Un voto di differenza' : `${d.charAt(0).toUpperCase()}${d.slice(1)} voti di differenza`),
-    diffNone: 'Tanti sì quanti no',
-    only: (group, side, mostly) => `Solo il gruppo ${group} ${mostly ? 'in maggioranza ' : ''}${side === 'against' ? 'contrario' : 'favorevole'}`,
-    groups: (groups, side, mostly) => `${groups} ${mostly ? 'in maggioranza ' : ''}${side === 'against' ? 'contrari' : 'favorevoli'}`,
+    say: {
+      official: (council, cls, other, partial = false, init = null) =>
+        init && (cls === 'adopted' || cls === 'rejected')
+          ? `Il ${council} ${cls === 'adopted' ? 'dà' : 'non dà'} seguito all’iniziativa ${init === 'parlInit' ? 'parlamentare' : 'cantonale'}.`
+          : cls === 'rejected'
+          ? `Il ${council} respinge il progetto.`
+          : cls === 'difference'
+            ? `Restano divergenze${partial ? ' su questo disegno' : ''}: si torna al ${other}.`
+            : `Il ${council} approva il progetto.`,
+      next: (next, other, partial = false) =>
+        next === 'agreed'
+          ? partial
+            ? 'Le due Camere sono d’accordo su questo disegno.'
+            : 'Le due Camere sono d’accordo.'
+          : `Ora decide il ${other}${partial ? ' su questo disegno' : ''}.`,
+      vote: (result, via, label = null) => {
+        const w = result === 'adopted' ? 'Accolto' : 'Respinto'
+        if (via === 'overall') return `${w} nella votazione sul complesso.`
+        if (via === 'final') return `${w} nella votazione finale.`
+        if (via === 'parlInit' || via === 'cantonInit')
+          return `All’iniziativa ${via === 'parlInit' ? 'parlamentare' : 'cantonale'} ${result === 'adopted' ? 'è stato' : 'non è stato'} dato seguito.`
+        // Mozione, iniziativa (femminile), postulato (maschile)
+        if (via !== 'vote' && label) return `${label} ${via === 'postulate' ? w.toLowerCase() : result === 'adopted' ? 'accolta' : 'respinta'}.`
+        return `${w} nella votazione.`
+      },
+      pending: 'Segue la decisione ufficiale.',
+    },
+    topicMarks: 'Ambiti tematici',
+    toBusiness: 'All’oggetto',
+    wholeDay: {
+      title: (name) => `Tutta la giornata: ${name}`,
+      titleBoth: 'Tutta la giornata',
+      votes: (n) => `${n} ${n === 1 ? 'votazione' : 'votazioni'}`,
+      debateDay: (n) => `${n}° giorno di dibattito`,
+      closest: (score, outcome) => `Votazione più combattuta: ${score}, ${outcome}`,
+      boxAria: (council, votes, name) => `${council}: ${votes} ${votes === 1 ? 'votazione' : 'votazioni'} su ${name}`,
+      boxKey: 'una votazione',
+    },
+    sign: { yes: 'Sì', no: 'No', agreed: 'intesa', difference: 'divergenze' },
+    also: {
+      title: 'Inoltre deciso',
+      pending: 'secondo la votazione, segue la decisione ufficiale',
+      key: 'Sì · No · intesa · divergenze',
+    },
+    sessionList: {
+      title: (done) => (done ? 'Le decisioni principali della sessione' : 'Le decisioni principali finora'),
+      status: (sign, council, day, partial, init = null) => {
+        const what =
+          init && (sign === 'yes' || sign === 'no')
+            ? `${sign === 'yes' ? 'dato seguito' : 'non dato seguito'}${council ? ` dal ${council}` : ''}`
+            : sign === 'agreed'
+            ? partial
+              ? 'le due Camere sono d’accordo su questo disegno'
+              : 'le due Camere sono d’accordo'
+            : sign === 'difference'
+              ? partial
+                ? 'restano divergenze su questo disegno'
+                : 'restano divergenze'
+              : `${partial ? 'disegno ' : ''}${sign === 'yes' ? 'approvato' : 'respinto'}${council ? ` dal ${council}` : ''}`
+        return day ? `Stato al ${day}: ${what}` : what
+      },
+      pending: 'segue la decisione ufficiale',
+      votePending: 'secondo la votazione, segue la decisione ufficiale',
+      decided: (council, day) => `${council}, ${day}`,
+    },
+    only: (group, side, mostly, yesReject = false) =>
+      `Solo il gruppo ${group} ${mostly ? 'in maggioranza ' : ''}${side === 'against' ? 'contrario' : 'favorevole'}${yesReject ? ' alla reiezione' : ''}`,
+    groups: (groups, side, mostly, yesReject = false) =>
+      `${groups} ${mostly ? 'in maggioranza ' : ''}${side === 'against' ? 'contrari' : 'favorevoli'}${yesReject ? ' alla reiezione' : ''}`,
     all: { accepted: 'Tutti i gruppi favorevoli', rejected: 'Tutti i gruppi contrari' },
+    allReject: { accepted: 'Tutti i gruppi favorevoli alla reiezione', rejected: 'Tutti i gruppi contrari alla reiezione' },
     outcomeTitle: { accepted: 'Accolto', rejected: 'Respinto', undetermined: 'Parità di voti' },
+    rejectTitle: { accepted: 'Proposta di reiezione accolta', rejected: 'Proposta di reiezione respinta', undetermined: 'Parità di voti' },
     outcome: { accepted: 'accolto', rejected: 'respinto', undetermined: 'parità di voti' },
     scoreSep: ':',
     scoreSub: (outcome) => `Sì : No · ${outcome}`,
     scoreAria: (yes, no, outcome) => `${yes} sì, ${no} no, ${outcome}`,
+    yesReject: 'Sì = reiezione',
+    scoreSubReject: (outcome) => `Sì = reiezione · ${outcome === 'undetermined' ? 'parità di voti' : `proposta di reiezione ${outcome === 'accepted' ? 'accolta' : 'respinta'}`}`,
+    scoreAriaReject: (yes, no, outcome) =>
+      `${yes} sì per la reiezione, ${no} no, ${outcome === 'undetermined' ? 'parità di voti' : `proposta di reiezione ${outcome === 'accepted' ? 'accolta' : 'respinta'}`}`,
+    scoreBare: (yes, no) => `Votazione: ${yes} sì, ${no} no`,
+    scoreWords: { yes: (n) => `${n} sì`, no: (n) => `${n} no` },
+    starNote: 'secondo la votazione, segue la decisione ufficiale',
+    more: (n) => `+${n} ${n === 1 ? 'altra' : 'altre'}`,
+    moreAria: (n) => `${n === 1 ? 'decisione' : 'decisioni'}, alla sessione`,
     yes: 'Sì',
     no: 'No',
     abstain: 'Astensione',

@@ -189,6 +189,48 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Betrachter: Handy Vollbild hoch, Tablet und Desktop hoch 9:16, ab 900 px Fensterbreite (Querformat,
   mindestens 600 px hoch) quer 16:9 mit Bild links und Aussage rechts; Karten unter 880 px Breite mit
   kleineren Abständen (Container Query).
+- Karten ab Regeln 0.15.0 (14.12.2026, «Entscheide statt Themen»; Logik `lib/stories.ts`, Probe
+  `scripts/stories.test.mjs`): Einordnung Aubergine mit den Hauptentscheiden als zwei bis drei Zeilen
+  («Nationalrat: Ja zu ‹Kurzname›», ebenso «Nein zu», «Einigung bei», «Differenzen bei»; hat das Geschäft
+  mehrere Entwürfe, nie so, als gelte der Entscheid fürs ganze Geschäft: «Nationalrat: Einigung bei einer
+  Vorlage – ‹Kurzname›», fr «un projet», it «un disegno», Name am Ende; hochkant ganz, lange Kurznamen eine
+  Stufe kleiner mit Silbentrennung; steht eine Zeile nach Abstimmung «Ja*», darunter die Fussnote
+  «* nach Abstimmung, amtlicher Beschluss folgt»); Entscheid
+  Nachtblau; «Der ganze Tag» und «Ausserdem entschieden» Petrol; «bisher» gebrochenes Weiss. Ältere
+  Exporte (ohne `rules.maxDecisions`) blendet die Website ganz aus.
+- Entscheidkarte: Kicker «‹Rat› · Entscheid», Kurzname gross, Entwurfstitel darunter nur, wenn das
+  Geschäft mehrere Entwürfe hat (Anzahl aus der Schale des Geschäfts; ein Entwurf mit Nummer über 1 gilt
+  auch ohne Schale als «mehrere»), immer ganz, ohne Auslassung (er ist das, was entschieden wurde; lange
+  Titel eine Schriftstufe kleiner), dann der Satz nur aus `class`, `basis` und `nextStep`: amtlich «Der
+  Nationalrat stimmt zu.» / «… lehnt ab.» / «Differenzen bleiben: zurück an den Ständerat.», danach «Beide
+  Räte sind sich einig.» oder «Als Nächstes entscheidet der Ständerat.»; nach Abstimmung nur «In der
+  Gesamtabstimmung (Schlussabstimmung) angenommen/abgelehnt», bei einer Motion «Motion angenommen/abgelehnt»,
+  nie «beschlossen», immer mit «Amtlicher Beschluss folgt.». Parlamentarische und Standesinitiativen
+  überall amtlich «Folge gegeben» / «keine Folge gegeben» (fr «donner suite» / «ne pas donner suite», it
+  «dare seguito» / «non dare seguito»): «Der Nationalrat gibt der parlamentarischen Initiative Folge.»,
+  Einordnung «Nationalrat: Folge gegeben – ‹Kurzname›», Stand «vom Nationalrat keine Folge gegeben».
+  Lange Kurznamen (`longName`) eine Schriftstufe kleiner statt mitten im Wort gekürzt. Quer passt die
+  Aussage rechts nie abgeschnitten: der Titel wird stufenweise kleiner (`st-fit-1` bis `-4`), Resultat und
+  Fraktionszeile bleiben ganz; die Legende steht beim Halbrund. Darunter Ja : Nein mit «Nur die Fraktion X
+  dagegen» und das Halbrund der Abstimmung, dann der erste Satz des KI-Teasers (nur exportierte Texte,
+  Kennzeichnung wie `AiText`, fehlt er, kein Satz), voller amtlicher Titel klein, Themenfelder als kleine
+  Marke (höchstens drei, dann «+n»). Link «Zum Geschäft».
+- Kurzname (nur Anzeige, `shortName`): 1. Klammer am Titelende (danach nur Anführungszeichen), Inhalt
+  höchstens 30 Zeichen und der Titel ohne das Wort «Änderung» (fr «modification», it «modifica»):
+  «Bilaterale III». 2. Text vor dem ersten «. », 4 bis 40 Zeichen (keine Abkürzung wie «Art.»):
+  «Bankengesetz». 3. Nur bei Vorlagen (Geschäft des Bundesrats oder des Parlaments, nie bei Vorstössen) und Titel über 40 Zeichen: Text vor dem ersten « sowie » oder « mit » (fr « ainsi que »,
+  « avec »; it « nonché », « con ») ausserhalb von Klammern und «», wenn er mindestens 12 Zeichen hat:
+  «Voranschlag 2027». 4. Sonst der ganze Titel, höchstens zwei Zeilen. Der volle amtliche Titel steht immer
+  klein auf der Karte. Je Sprache auf den Titel dieser Sprache.
+- Listen («Ausserdem entschieden» nach Rat, «bisher» mit Stand; bei mehreren Entwürfen sagt der Stand
+  «bei dieser Vorlage», Anzahl aus den Schalen, solange sie laden aus der Datei): Zeichen nach Klasse, nie nur Farbe (Ja
+  gefüllt mit Haken, Nein Ring mit Kreuz, einig Ring mit «=», Differenzen Ring mit «≠»), Wort
+  für Vorleser, Zeichenerklärung im Fuss. Einträge nach Abstimmung mit Stern und «nach Abstimmung,
+  amtlicher Beschluss folgt» (in der Erklärung nur, solange ein sichtbarer Eintrag einen Stern hat).
+  Geschäftsnummer im Linknamen (klein in der zweiten Zeile), damit gleiche Titel unterscheidbar bleiben
+  (WCAG 2.4.4). Passt das Zeichen ohne bekannte Ja-Bedeutung nicht zum Resultat, statt «20:13» nur
+  «20 Ja / 13 Nein». «Der ganze Tag: ‹Kurzname›» mit Anzahl Abstimmungen als Kästchen,
+  Beratungstag und der knappsten Abstimmung klein, ohne Gegenstand (er nennt teils Ratsmitglieder).
 
 ## Learning Nuggets (Häppchen)
 

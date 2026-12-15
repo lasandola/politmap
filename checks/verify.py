@@ -30,6 +30,7 @@ from .config import (
     rules_from_export,
     topic_fields,
 )
+from .drafts import check_drafts
 from .export_schema import check_export_schema
 from .findings import Findings
 from .heads import HEAD_SUFFIX, check_heads, is_head, load_heads
@@ -287,6 +288,10 @@ class Verifier:
                 organs.setdefault(bid, set()).update(items)
         check_committees(rep, {k: list(v) for k, v in organs.items()}, self.f, rep["id"])
         check_quotes(rep, [s.path for s in own], self.f)
+        if kind == "session":
+            # Entwürfe und Ratsbeschlüsse (ab Regeln 0.15.0) gegen den eigenen Snapshot
+            own_rules = (rep.get("source") or {}).get("rulesVersion")
+            check_drafts(rep, own[0].path, self.f, own_rules == self.current_version)
         # Sachbereiche pro Geschäft, über die Sessionen vereinigt wie in der Pipeline
         raw_topics = _business_topics(own)
         if kind == "session":
