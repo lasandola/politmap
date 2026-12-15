@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 26.3253, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263253
+number: '26.3253'
+title:
+  de: Gewässerraum. Spielräume nutzen für Dialog, Fortschritt und Sicherheit
+  fr: Espaces réservés aux eaux. Exploiter les marges de manoeuvre pour favoriser le dialogue, le progrès et la sécurité
+  it: Spazio riservato alle acque. Sfruttare i margini di manovra per favorire dialogo, progressi e sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Überarbeitung der Vorschriften zur Bemessung der Gewässerräume.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt eine Überarbeitung der Vorschriften zur Bemessung der Gewässerräume, um der landwirtschaftlichen Nutzung Rechnung zu tragen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Gewässerräume.
+      facts: [f3]
+    - text: Laut Begründung sind die Mindestwerte zu hoch.
+      facts: [f2]
+    - text: Laut Begründung soll dies die Landwirtschaft unterstützen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande une révision des prescriptions relatives à la détermination des espaces réservés aux eaux.
+      facts: [f2, f3]
+    summary:
+    - text: La Motion demande une révision des prescriptions relatives à la détermination des espaces réservés aux eaux afin de tenir compte de l'utilisation agricole. Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les espaces réservés aux eaux.
+      facts: [f3]
+    - text: Selon le développement, les valeurs minimales sont trop élevées.
+      facts: [f2]
+    - text: Selon le développement, cela doit soutenir l'agriculture.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di rivedere le prescrizioni per la determinazione dello spazio riservato alle acque.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede di rivedere le prescrizioni per la determinazione dello spazio riservato alle acque per tenere conto dell'uso agricolo. Il Consiglio federale propone di respingere la mozione.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per lo spazio riservato alle acque.
+      facts: [f3]
+    - text: Secondo la motivazione, i valori minimi sono troppo alti.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve sostenere l'agricoltura.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen Mindestwerte für die Bemessung der Gewässerräume weit über dem gewässerschutztechnischen Bedarf liegen.
+  quote: Sogar die in der Gewässerschutz-Verordnung festgelegten Mindest-Werte für die Bemessung der Gewässerräume (GSchV, Art. 41a) wurden sehr grosszügig festgelegt, weit über dem gewässerschutztechnischen Bedarf.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Überarbeitung der Vorschriften im Interesse der Ernährungssicherheit und der betroffenen Landwirte notwendig.
+  quote: Im Interesse der Ernährungssicherheit, aber auch der betroffenen Landwirte ist es deshalb nötig, die bestehenden rigiden Vorschriften zu überarbeiten, den Gewässerschutz weiterhin umfassend zu garantieren, aber auch der landwirtschaftlichen Nutzung massvoll Rechnung zu tragen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 622d3e415fc9
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4737
+      outputTokens: 552
+      seconds: 5.1
+      calls: 3
+      chf: 0.004498
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Bundesgesetzes über den Schutz der Gewässer, um in bestimmten Gewässerräumen neben der extensiven Bewirtschaftung auch eine dauerhafte normale landwirtschaftliche Bewirtschaftung zuzulassen.
+  quote: das Bundesgesetz über den Schutz der Gewässer (GSchG 814.20) so angepasst wird, dass in Gewässerräumen gemäss GSchG Art. 36a, deren Ausdehnung weit über die Anforderungen des Gewässerschutzes gemäss Art. 27 GSchG bzw. die Vorschriften gemäss ökologischem Leistungsausweis (ÖLN) hinausgeht, neben der extensiven Bewirtschaftung auch Bereiche mit dauerhafter normaler landwirtschaftlicher Bewirtschaftung (konventionell oder biologisch) bezeichnet werden können.
+  reason: Zitat hat 460 Zeichen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erarbeitet das UVEK derzeit eine Revision der Gewässerschutzverordnung für das Jahr 2027, welche eine temporäre Aufhebung von Einschränkungen für die landwirtschaftliche Bewirtschaftung in einem äusseren Korridor vorsieht.
+  quote: Deshalb erarbeitet das UVEK derzeit eine Revision der Gewässerschutzverordnung für das Jahr 2027. Die Vernehmlassung findet voraussichtlich im zweiten Halbjahr 2026 statt. Die Revision sieht vor, dass die Einschränkungen für die landwirtschaftliche Bewirtschaftung in einem äusseren Korridor vom Kanton bis zur Umsetzung eines Wasserbauprojektes temporär und unter bestimmten Voraussetzungen aufgehoben werden können.
+  reason: Zitat hat 417 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:530cc659e5e369ef
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263253
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10192
+    outputTokens: 1373
+    seconds: 31.1
+    calls: 5
+    chf: 0.002588
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

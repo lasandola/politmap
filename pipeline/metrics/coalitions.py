@@ -192,7 +192,11 @@ def analyze(
                 **{f"cross_{k}": v for k, v in cross.items()},
             }
         )
-    per_vote = outcomes.join(pl.DataFrame(rows), on="vote_id")
+    # Feste Typen: Hat jede Abstimmung des Ausschnitts leere Sieger (z. B. nur Gleichstände in
+    # einer neuen Session), erkennte Polars sonst list[null] statt list[str].
+    types = {"winners": pl.List(pl.String), "losers": pl.List(pl.String)}
+    types |= {k: pl.Boolean for k in rows[0] if k.startswith("cross_")} if rows else {}
+    per_vote = outcomes.join(pl.DataFrame(rows, schema_overrides=types), on="vote_id")
     side_sensitivity = {}
     for threshold in rules.get("group_position", "side_share_sensitivity"):
         alt = group_positions(ballots, threshold).filter(pl.col("group_code").is_in(ordered))

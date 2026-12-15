@@ -3,7 +3,7 @@ import type { SessionReport, VoteSummary, VoteType } from '../data/types'
 import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
 import { splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
-import { isKeyVote, patternOfVote } from '../lib/votes'
+import { businessLine, isKeyVote, patternOfVote } from '../lib/votes'
 import { MajorityPattern } from './MajorityPattern'
 import { TopicIcons } from './Topics'
 import { VoteTip } from './VoteTip'
@@ -87,16 +87,16 @@ export function SessionCarpet({ report, filter, view = 'day', highlight = null, 
           const keys = votes.filter((v) => !v.filtered && isKeyVote(v))
           return {
             key: k,
-            aria: m.carpet.businessAria(k === 'none' ? m.carpet.noBusiness : `${b.number} ${title}`, votes.length),
+            aria: m.carpet.businessAria(k === 'none' ? m.carpet.noBusiness : businessLine(b, lang), votes.length),
             votes,
             head:
               k === 'none' ? (
                 <span className="carpet-biz-title">{m.carpet.noBusiness}</span>
               ) : (
                 <>
-                  <span className="carpet-biz-title" title={`${b.number} ${title}`}>
+                  <span className="carpet-biz-title" title={businessLine(b, lang)}>
                     <TopicIcons report={report} businessId={votes[0].businessId} />
-                    <strong className="num">{b.number}</strong> {title}
+                    {b.number && <strong className="num">{b.number}</strong>} {title}
                   </span>
                   {keys.length > 0 && (
                     <span className="carpet-biz-patterns">
@@ -178,7 +178,7 @@ export function SessionCarpet({ report, filter, view = 'day', highlight = null, 
                 const dim = (!!filter && v.voteType !== filter) || (!!highlight && !highlight.has(v.id)) || !inTopic(v)
                 const subject = pick(v.subject, lang)
                 const label = [
-                  `${v.business.number} ${pick(v.business.title, lang)}`,
+                  businessLine(v.business, lang),
                   subject,
                   m.voteType[v.voteType],
                   v.filtered ? m.vote.filtered : m.coalitionType[v.coalitionType],

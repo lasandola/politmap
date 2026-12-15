@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 19.4053, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20194053
+number: '19.4053'
+title:
+  de: Einführung einer "nurse to patient ratio" in der Pflege. Eine qualitative und wirtschaftliche Notwendigkeit
+  fr: Introduction d'un ratio entre le nombre d'infirmiers et le nombre de patients. Une nécessité qualitative et économique
+  it: Introdurre una "nurse to patient ratio" nelle cure infermieristiche. Una necessità qualitativa ed economica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Einführung einer «nurse to patient ratio» in der Pflege.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine «nurse to patient ratio» einzuführen, um die Pflegequalität zu steigern und Gesundheitskosten zu senken.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Anzahl diplomierter Pflegefachleute pro Pflegeteam erhöhen, wodurch die Pflegezeit pro Patient erhöht werden kann.
+      facts: [f2]
+    - text: Der Bundesrat erachtet die Einführung eines Personalschlüssels aktuell als nicht angezeigt und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Die Motion will eine feste Anzahl an Pflegefachkräften pro Patient.
+      facts: [f1]
+    - text: Das soll die Qualität der Pflege verbessern.
+      facts: [f1]
+    - text: Es sollen dadurch die Kosten im Gesundheitswesen sinken.
+      facts: [f1]
+    - text: Der Bundesrat sieht dies aktuell nicht als nötig an.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Motion demande l'introduction d'un ratio entre le nombre d'infirmiers et le nombre de patients dans les soins.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral d'introduire un ratio entre le nombre d'infirmiers et le nombre de patients afin d'améliorer la qualité des soins et de réduire les coûts de la santé.
+      facts: [f1]
+    - text: Selon le développement, cela augmenterait le nombre d'infirmiers diplômés par équipe de soins, ce qui permettrait d'augmenter le temps de soins par patient.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que l'introduction d'un ratio n'est pas indiquée actuellement et propose le rejet de la Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La Motion veut un nombre fixe d'infirmiers par patient.
+      facts: [f1]
+    - text: Cela doit améliorer la qualité des soins.
+      facts: [f1]
+    - text: Les coûts de la santé doivent ainsi baisser.
+      facts: [f1]
+    - text: Le Conseil fédéral ne juge pas cela nécessaire actuellement.
+      facts: [f4]
+    - text: Il propose le rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede l'introduzione di una «nurse to patient ratio» nelle cure infermieristiche.
+      facts: [f1]
+    summary:
+    - text: La mozione invita il Consiglio federale a introdurre una «nurse to patient ratio» per migliorare la qualità delle cure e ridurre i costi sanitari.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò aumenterebbe il numero di infermieri diplomati per équipe curante, permettendo così di aumentare il tempo di cure per paziente.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che l'introduzione di un rapporto fisso non sia attualmente opportuna e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La mozione vuole un numero fisso di infermieri per paziente.
+      facts: [f1]
+    - text: Questo deve migliorare la qualità delle cure.
+      facts: [f1]
+    - text: Così i costi della sanità dovrebbero scendere.
+      facts: [f1]
+    - text: Il Consiglio federale non lo ritiene necessario al momento.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine "nurse to patient ratio" in der Pflege einzuführen, um die Pflegequalität zu steigern und Gesundheitskosten zu senken.
+  quote: Der Bundesrat wird aufgefordert, in der Pflege eine "nurse to patient ratio" einzuführen, um einerseits die Qualität der Pflege zu verbessern und um andererseits dadurch die Kosten im Gesundheitswesen zu senken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine "nurse to patient ratio" die Anzahl diplomierter Pflegefachleute pro Pflegeteam und somit die Pflegezeit pro Patient erhöht.
+  quote: Mit einer "nurse to patient ratio" wird die Anzahl diplomierter Pflegefachleute pro Pflegeteam erhöht. Damit kann die Pflegezeit pro Patient durch eine diplomierte Pflegefachperson erhöht werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Festlegung der Anzahl und Qualifikation von Pflegefachkräften grundsätzlich in der Zuständigkeit der Kantone.
+  quote: Zudem liegt es im Grundsatz in der Zuständigkeit der Kantone, die Anzahl und das Qualifikationsniveau der Pflegefachkräfte unter Berücksichtigung des Versorgungsbedarfs so festzulegen, dass die Behandlungsqualität in den Institutionen den Anforderungen entspricht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die Einführung eines Personalschlüssels aktuell als nicht angezeigt.
+  quote: Vor dem Hintergrund der genannten Herausforderungen und der bereits ergriffenen Massnahmen erachtet der Bundesrat aktuell die Einführung eines Personalschlüssels im Pflegebereich als nicht angezeigt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: ce2a08c42cd5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10381
+      outputTokens: 1933
+      seconds: 22.6
+      calls: 6
+      chf: 0.012028
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per équipe curante»: Der deutsche Satz sagt ''pro Pflegeteam'', die Übersetzung sagt ''per équipe curante'' (Pflegeteam), aber ''diplomierter Pflegefachleute'' wird zu ''infermieri diplomati'' (diplomierte Pflegekräfte) – das ist korrekt. Kein Befund bei genauerer Betrachtung: ''per équipe curante'' entspricht ''pro Pflegeteam''. Warte – ''aumenterebbe'' ist Konditional, ''würde...erhöhen'' ist auch Konditional. ''permettendo così'' ist Zusatz, aber ''wodurch'' ist auch im Deutschen. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c09fdaefd34a5aa0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20194053
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20136'
+    business: 20194053
+    de:
+      name: Fraktion BD
+    fr:
+      name: Groupe BD
+    it:
+      name: Gruppo BD
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14675
+    outputTokens: 1496
+    seconds: 32.2
+    calls: 7
+    chf: 0.003533
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«und die Pflegezeit pro Patient erhöhen»: Die Begründung sagt, die Pflegezeit ''kann'' erhöht werden, nicht dass sie erhöht wird.'
+    previous:
+      de.summary.2: Laut Begründung würde dies die Anzahl diplomierter Pflegefachleute pro Pflegeteam und die Pflegezeit pro Patient erhöhen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

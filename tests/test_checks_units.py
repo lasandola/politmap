@@ -7,13 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from checks.config import load_rules, load_tolerances
+from checks.config import Rules, load_rules, load_tolerances
 from checks.findings import CONSOLE_VALUE_CHARS, Finding, Findings, console_line
 from checks.raw import RawVote
 from checks.recompute import (
     agreement_index,
+    build_basis,
     classical_mds,
     classify,
+    group_members,
     group_position,
     seats_at_last_vote,
     vote_type,
@@ -308,6 +310,67 @@ def test_seats_vacancy_in_last_vote_and_missing_group():
     early = _seat_vote("1", "2026-12-01T09:00:00", {"RL": set(range(1, 28))})
     late = _seat_vote("2", "2026-12-02T09:00:00", {"RL": set(range(2, 28))})
     assert seats_at_last_vote([early, late], ["GL", "RL"]) == {"GL": 0, "RL": 26}
+
+
+def test_seats_same_start_largest_numeric_id():
+    """Zwei Abstimmungen mit demselben Beginn: massgeblich ist die grösste id als Zahl
+    (methode.md, Sitze aus der letzten Abstimmung). Als Text wäre «9» grösser als «10»."""
+    nine = _seat_vote("9", "2026-12-18T08:00:00", {"RL": set(range(1, 28))})
+    ten = _seat_vote("10", "2026-12-18T08:00:00", {"RL": set(range(1, 27))})
+    early = _seat_vote("99", "2026-12-17T08:00:00", {"RL": set(range(1, 29))})
+    for seats_from in ([nine, ten, early], [ten, early, nine], [early, nine, ten]):
+        assert seats_at_last_vote(seats_from, ["RL"]) == {"RL": 26}
+
+
+def test_seats_without_votes_are_zero():
+    assert seats_at_last_vote([], ["RL", "V"]) == {"RL": 0, "V": 0}
+
+
+# Vier Fraktionen mit klarer Achse, dazu GL (3 verschiedene Mitglieder über die Legislatur,
+# 2 in der letzten Session) und BD (nur in der ersten Session).
+_YES_SETS = [{"S", "M-E"}, {"M-E", "RL", "V"}, {"S", "M-E", "RL"}, {"RL", "V"}, {"S"}]
+_CORE = {"S": range(1, 11), "M-E": range(11, 21), "RL": range(21, 31), "V": range(31, 51)}
+
+
+def _basis_vote(vid: int, start: str, extra: dict[str, set[int]]) -> RawVote:
+    yes = _YES_SETS[vid % len(_YES_SETS)]
+    v = RawVote(str(vid), 1, start, "Art. 1", None, None, {})
+    for g, ids in [*((g, set(r)) for g, r in _CORE.items()), *extra.items()]:
+        token = "+" if g in yes else "-"
+        v.members[g] = set(ids)
+        v.groups[g] = Counter({token: len(ids)})
+        v.tally[token] += len(ids)
+    v.result = dict(v.tally)
+    return v
+
+
+def _two_sessions():
+    first = [
+        _basis_vote(i, f"2026-09-{10 + i // 10:02d}T09:{i % 10:02d}:00",
+                    {"GL": {101, 102}, "BD": {201, 202, 203}})
+        for i in range(20)
+    ]  # fmt: skip
+    last = [
+        _basis_vote(i, f"2026-12-{10 + i // 30:02d}T09:{i % 30:02d}:00", {"GL": {102, 103}})
+        for i in range(20, 50)
+    ]
+    return first, last
+
+
+def test_min_members_counted_in_last_session_of_basis():
+    """Mindestgrösse aus der letzten Session der Achsengrundlage (methode.md, Daten): GL hat
+    über die Legislatur 3 verschiedene Mitglieder, in der letzten Session 2 und ist darum
+    ausgeschlossen. BD ohne Einzelstimme in der letzten Session steht nicht in excludedGroups."""
+    first, last = _two_sessions()
+    assert group_members(first + last)["GL"] == 3
+    assert group_members(last) == {"S": 10, "M-E": 10, "RL": 10, "V": 20, "GL": 2}
+    rules = Rules({**RULES.raw, "axis": {**RULES.raw["axis"], "bootstrap_samples": 0}}, "test")
+    basis, votes = build_basis("nr-leg52", "NR", first + last, rules, last)
+    assert basis.excluded == {"GL": 2}
+    assert sorted(basis.groups) == ["M-E", "RL", "S", "V"]
+    assert "BD" not in basis.seats and "GL" not in basis.seats
+    assert len(votes) == 50
+    assert all(set(v.groups) == set(basis.groups) for v in votes)
 
 
 def test_console_line_shows_expected_and_actual():

@@ -15,7 +15,8 @@ export interface LocalizedText {
 
 // Sprachneutrale Codes aus ws.parl.ch. Fraktionslose erscheinen nie in
 // Fraktionsauswertungen, nur im Gesamtresultat.
-export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL'
+// BD, C, CE, M-CEB: frühere Codes der Schnittstelle (ältere Legislaturen, Regeln ab 0.14.1)
+export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL' | 'BD' | 'C' | 'CE' | 'M-CEB'
 
 export type CoalitionType = 'cross_camp' | 'one_camp' | 'undetermined'
 // regelbasiert aus subject; entry = Eintreten oder Rückweisung (Grundsatzentscheide)
@@ -148,8 +149,9 @@ export interface SessionReport {
     votesWithoutBusiness: number
   } | null
   minBusinesses: number
-  // Kernzahl bei anderen Filterschwellen (Anteil der kleineren Seite an Ja + Nein)
-  sensitivity: Record<string, { votes: number; main?: CrossCampShare }>
+  // Kernzahl bei anderen Filterschwellen (Anteil der kleineren Seite an Ja + Nein), Schlüssel
+  // = Schwelle, z. B. '0.05'. Pro Schwelle auch die alternativen Definitionen (Schema Sensitivity).
+  sensitivity: Record<string, SensitivityEntry>
   // Kernzahl bei anderen Schwellen für eine Fraktionsposition (min_share_for_side),
   // gleiche Achse und gleiches Zentrum. Schlüssel z. B. '0.50', '0.60', '0.67'
   sideShareSensitivity: Record<string, { votes: number; main: CrossCampShare }>
@@ -217,6 +219,17 @@ export interface SessionReport {
   topBusiness?: { businessId: number; counted: number; tiedWith: number[] } | null
   // Seite der Mehrheit (Regeln ab 0.13.0, docs/methode.md). Fehlt in älteren Exporten (lib/compat.ts).
   majoritySide?: MajoritySide | null
+}
+
+// Kernzahl und alternative Definitionen bei einer anderen Filterschwelle. Schlüssel wie in
+// alternativeDefinitions; broad_<Anteil> aus rules.yaml camps.broad_center_shares.
+export interface SensitivityEntry {
+  votes: number
+  main?: CrossCampShare
+  center_both_sides?: CrossCampShare
+  center_counts_left?: CrossCampShare
+  center_counts_right?: CrossCampShare
+  [broad: `broad_${string}`]: CrossCampShare | undefined
 }
 
 // Seite der Mehrheit: wie oft bei der Mehrheit anteilig mehr Sitze der linken bzw. der rechten Seite
@@ -311,7 +324,7 @@ export interface AggregateReport
   extends Omit<SessionReport, 'kind' | 'votes' | 'cohesion' | 'sittingDays' | 'lastSittingDay'> {
   kind: 'legislature' | 'topic'
   topicId?: string // nur topic: Schlüssel in topics
-  sessions?: string[] // nur legislature: Session-IDs, z. B. 'nr-5216'
+  sessions?: string[] // Session-IDs, z. B. 'nr-5216'; in legislature immer, in topic, wenn vorhanden
   perSession?: PatternSessionPoint[] // nur legislature: Verlauf, nach Beginn
   cohesion: { group: GroupCode; median: number | null }[]
   votes: CompactVote[]
@@ -459,11 +472,13 @@ export interface ScopeIndex {
 
 export interface VoteSummary {
   id: string
+  sessionId?: string // Bilanz der Session, z. B. 'nr-5216'; fehlt in älteren Exporten
   businessId: number | null // Schlüssel in SessionReport.businesses
+  // number und type null, wenn die Schnittstelle sie nicht liefert
   business: {
-    number: string
+    number: string | null
     title: LocalizedText
-    type: LocalizedText
+    type: LocalizedText | null
     url: string | null
   }
   subject: LocalizedText | null // null: Die Schnittstelle liefert keinen Gegenstand
@@ -853,8 +868,8 @@ export interface StoryVote {
   id: string
   start: string
   businessId: number
-  number: string
-  title: LocalizedText // amtlich, unverändert
+  number: string | null
+  title: LocalizedText | null // amtlich, unverändert; null ohne Eintrag zum Geschäft
   voteType: VoteType
   subject: LocalizedText | null
   draft: { number: string | null; title: LocalizedText | null } | null

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from collections import Counter
 from datetime import UTC, datetime
@@ -25,13 +26,14 @@ from .config import (
     Rules,
     Tolerances,
     council_seats,
+    council_slugs,
     load_rules,
     load_tolerances,
     rules_from_export,
     topic_fields,
 )
 from .drafts import check_drafts
-from .export_schema import check_export_schema
+from .export_schema import SchemaBlocks, check_export_schema
 from .findings import Findings
 from .heads import HEAD_SUFFIX, check_heads, is_head, load_heads
 from .index import NAME as INDEX_NAME
@@ -63,19 +65,27 @@ from .topics import check_topic_fields_export, check_topic_fields_raw
 
 
 def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> dict[str, dict]:
-    """Berichte nach ID. by_path erhält zusätzlich jeden Bericht nach Datei (für combined)."""
+    """Berichte nach ID. by_path erhält zusätzlich jeden Bericht nach Datei (für combined).
+
+    Eine Datei mit dem Namen eines Berichts (<rat>-….json), die keiner ist (kein Objekt, ohne
+    votes oder totals), wird unter ihrem Dateinamen ohne .json aufgenommen: Das Schema meldet
+    sie, statt dass sie still wegfällt. Ebenso ein Bericht ohne Text als id."""
     files: list[Path] = []
     for p in paths:
         files += sorted(p.glob("*.json")) if p.is_dir() else [p]
+    report_name = re.compile(rf"^({'|'.join(re.escape(c) for c in council_slugs())})-.+\.json$")
     reports = {}
     for f in files:
         if is_head(f) or is_combined(f) or is_search(f) or is_stories(f):
             continue  # Kopfdateien und abgeleitete Dateien beider Räte prüfen eigene Module
         data = json.loads(f.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and "votes" in data and "totals" in data:
-            reports[data["id"]] = data
-            if by_path is not None:
-                by_path[f] = data
+        is_report = isinstance(data, dict) and "votes" in data and "totals" in data
+        if not is_report and not report_name.match(f.name):
+            continue  # Index und andere Dateien
+        rid = data.get("id") if isinstance(data, dict) else None
+        reports[rid if is_report and isinstance(rid, str) else f.stem] = data
+        if by_path is not None:
+            by_path[f] = data
     return reports
 
 
@@ -150,7 +160,7 @@ def _combined_documents(derived: list, by_path: dict[Path, dict], current: str) 
     out = []
     for d in derived:
         strict = any(
-            p.parent == d.folder and (doc.get("source") or {}).get("rulesVersion") == current
+            p.parent == d.folder and _source(doc).get("rulesVersion") == current
             for p, doc in by_path.items()
         )
         for name, doc in d.documents():
@@ -162,6 +172,45 @@ def _combined_documents(derived: list, by_path: dict[Path, dict], current: str) 
 
 def _session_id(report_id: str) -> int:
     return int(report_id.split("-", 1)[1])
+
+
+def _source(rep: object) -> dict:
+    src = rep.get("source") if isinstance(rep, dict) else None
+    return src if isinstance(src, dict) else {}
+
+
+# Was für einen übersprungenen Bericht nicht läuft (Hinweis checks_skipped)
+SKIPPED_REPORT = (
+    "Nachrechnung, Invarianten, Muster, Seite der Mehrheit, Themenfelder, Texte, Rat zur "
+    "Kennung, Kopfdatei, Index und Legislatur gleich Summe für diesen Bericht, Dateien beider "
+    "Räte des Ordners"
+)
+SKIPPED_INDEX = "Abgleich des Index mit den Berichten"
+
+
+def report_skipped(blocks: SchemaBlocks, findings: Findings) -> None:
+    """Ein Befund pro Datei, deren Rechenprüfungen wegen eines Schemabefunds nicht laufen.
+    Hinweis, wenn das Schema schon einen Fehler meldet; sonst (älterer Regelstand, Befund nur
+    als Hinweis) ein Fehler, damit eine nicht geprüfte Datei den Bericht nie grün macht."""
+    for kind, items, skipped in (
+        ("Bericht", blocks.reports, SKIPPED_REPORT),
+        ("Index", blocks.indexes, SKIPPED_INDEX),
+    ):
+        for label, b in sorted(items.items()):
+            path, expected, actual = b.hits[0]
+            more = f" (+{len(b.hits) - 1} weitere)" if len(b.hits) > 1 else ""
+            message = f"{kind} nicht prüfbar, Schemabefund in {path}: übersprungen {skipped}" + (
+                "" if b.strict else "; Regelstand älter oder nicht lesbar, Schemabefund nur Hinweis"
+            )
+            findings.add(
+                "P4",
+                "info" if b.strict else "error",
+                "checks_skipped",
+                f"{label}: {path}{more}",
+                message,
+                expected=expected,
+                actual=actual,
+            )
 
 
 class Verifier:
@@ -220,26 +269,32 @@ class Verifier:
         return {_session_id(k): v for k, v in snaps.items()}
 
     def verify(self, reports: dict[str, dict]) -> None:
+        check = "P4" if self.raw_root is None else "P2"
         for rid in sorted(reports):
+            # Eine Datei mit unerwarteter Struktur bricht nur ihre eigene Prüfung ab
             rep = reports[rid]
-            rules = self.rules_for(rep)
-            council = rep["council"]
-            seats = council_seats(council)
-            names: set[str] = set()
-            topics_current = check_topic_fields_export(rep, self.topic_cfg, self.f)
-            if self.raw_root is not None:
-                names = self._recompute(rep, reports, rules, topics_current)
-            check_report(rep, rules, self.tol, seats, self.f, self.allow_old_rules, names or None)
-            if pattern_rules(rules) is not None:  # Muster ab Regeln 0.11.0
-                strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
-                check_headline_coverage(rep, strict, self.f, self.tol.share)
-            # Seite der Mehrheit (ab Regeln 0.13.0) aus Abstimmungen und Fraktionen des Exports
-            check_majority_side(rep, rules, self.f, self.tol.share)
-            check_texts(rep, self.f)
-        check_scopes(reports, self.f)
-        check_majority_side_scopes(reports, self.f)
+            self.f.guard(check, rid, "Prüfung des Berichts", self._verify_one, rep, reports)
+        self.f.guard("P4", "Legislatur", "Legislatur gleich Summe", check_scopes, reports, self.f)
+        self.f.guard("P4", "Legislatur", "Seite der Mehrheit, Legislatur gleich Summe",
+                     check_majority_side_scopes, reports, self.f)  # fmt: skip
         for job in self.pattern_jobs:
-            self.patterns.check(*job)
+            self.f.guard("P2", job[0].get("id"), "Prüfung der Muster", self.patterns.check, *job)
+
+    def _verify_one(self, rep: dict, reports: dict[str, dict]) -> None:
+        rules = self.rules_for(rep)
+        council = rep["council"]
+        seats = council_seats(council)
+        names: set[str] = set()
+        topics_current = check_topic_fields_export(rep, self.topic_cfg, self.f)
+        if self.raw_root is not None:
+            names = self._recompute(rep, reports, rules, topics_current)
+        check_report(rep, rules, self.tol, seats, self.f, self.allow_old_rules, names or None)
+        if pattern_rules(rules) is not None:  # Muster ab Regeln 0.11.0
+            strict = (rep.get("source") or {}).get("rulesVersion") == self.current_version
+            check_headline_coverage(rep, strict, self.f, self.tol.share)
+        # Seite der Mehrheit (ab Regeln 0.13.0) aus Abstimmungen und Fraktionen des Exports
+        check_majority_side(rep, rules, self.f, self.tol.share)
+        check_texts(rep, self.f)
 
     def _recompute(
         self, rep: dict, reports: dict[str, dict], rules: Rules, topics_current: bool = False
@@ -480,31 +535,64 @@ def run(
                           "Datei beider Räte nur mit ihrem Ordner prüfbar")  # fmt: skip
     if not reports:
         findings.error("P4", "no_reports", ", ".join(map(str, exports)), "Keine Bilanz gefunden")
-    check_council_ids(reports, findings)
-    # Kopfdateien (Bericht ohne votes und businesses) müssen dem Bericht genau entsprechen
-    check_heads(list(exports), reports, findings)
-    # Index pro Rat gegen die Berichte (Auswahl und Startseite lesen daraus)
     index_paths = list(exports) + ([release_dir] if release_dir is not None else [])
     indexes = load_indexes(index_paths)
-    for name, index in sorted(indexes.items()):
-        check_index(name, index, reports, rules, findings)
-    if tag:
-        check_release_tag(tag, reports, release_dir, findings)
+    heads = load_heads(list(exports))
     current = (load_rules(rules_path) if rules_path else load_rules()).version
-    # Schema: erlaubte Schlüssel, Pflichtfelder und Typen jeder geprüften Datei
+    # Schema zuerst: erlaubte Schlüssel, Pflichtfelder und Typen jeder geprüften Datei. Wo ein
+    # Schemabefund die Rechenprüfungen sperrt (blocks), fällt die Datei aus allen weiteren
+    # Prüfungen; ein Hinweis nennt, was nicht lief (checks_skipped).
+    blocks = SchemaBlocks()
     schema_version = check_export_schema(
         reports,
-        load_heads(list(exports)),
+        heads,
         indexes,
         current,
         findings,
         combined=_combined_documents(derived, by_path, current),
+        blocks=blocks,
     )
+    report_skipped(blocks, findings)
+    broken = {id(reports[rid]) for rid in blocks.reports}
+    skipped_ids = set(blocks.reports)
+    all_reports = reports
+    reports = {rid: r for rid, r in all_reports.items() if rid not in skipped_ids}
+    skipped_paths = [p for p, doc in by_path.items() if id(doc) in broken]
+    by_path = {p: doc for p, doc in by_path.items() if id(doc) not in broken}
+    findings.guard("P4", "Berichte", "Rat zur Kennung", check_council_ids, reports, findings)
+    # Kopfdateien (Bericht ohne votes und businesses) müssen dem Bericht genau entsprechen
+    findings.guard("P4", "Kopfdateien", "Prüfung der Kopfdateien", check_heads, list(exports),
+                   reports, findings, heads, skipped_ids)  # fmt: skip
+    # Index pro Rat gegen die Berichte (Auswahl und Startseite lesen daraus)
+    for name, index in sorted(indexes.items()):
+        if name not in blocks.indexes:
+            findings.guard("P4", name, "Abgleich des Index", check_index, name, index, reports,
+                           rules, findings)  # fmt: skip
+    if tag:
+        findings.guard("P4", tag, "Prüfung des Release-Tags", check_release_tag, tag,
+                       all_reports, release_dir, findings)  # fmt: skip
     combined_checked = []
     for d in derived:
-        reps = check_combined(d, by_path, findings)
-        search = check_search(d, reps, findings)
-        stories = check_stories(d, reps, findings)
+        missing = sorted(p.name for p in skipped_paths if p.parent == d.folder)
+        if missing and not d.empty:
+            findings.info(
+                "P4",
+                "checks_skipped",
+                str(d.folder),
+                "Dateien beider Räte, Suchindex und Session-Stories nicht nachgerechnet: "
+                "Berichte des Ordners übersprungen (Schemabefund)",
+                expected="alle Berichte prüfbar",
+                actual=missing[:5],
+            )
+            continue
+        reps = findings.guard("P4", str(d.folder), "Prüfung der Dateien beider Räte",
+                              check_combined, d, by_path, findings)  # fmt: skip
+        if reps is None:
+            continue  # abgebrochen (check_aborted): Suchindex und Stories brauchen die Berichte
+        search = findings.guard("P4", str(d.folder), "Prüfung des Suchindex", check_search, d,
+                                reps, findings)  # fmt: skip
+        stories = findings.guard("P4", str(d.folder), "Prüfung der Session-Stories",
+                                 check_stories, d, reps, findings)  # fmt: skip
         if not d.empty:
             combined_checked.append(
                 {
@@ -520,7 +608,7 @@ def run(
     if rules_from_exports:
         repo = load_rules()
         for rid, rep in sorted(reports.items()):
-            version = (rep.get("source") or {}).get("rulesVersion")
+            version = _source(rep).get("rulesVersion")
             if version != repo.version:
                 findings.warning(
                     "P4",
@@ -542,7 +630,10 @@ def run(
         "combined": combined_checked,
         "tag": tag,
         "reports": verifier.summaries
-        or [{"id": r, "rulesVersion": reports[r]["source"].get("rulesVersion")} for r in reports],
+        or [
+            {"id": r, "rulesVersion": _source(all_reports[r]).get("rulesVersion")}
+            for r in all_reports
+        ],
         "raw_files": {
             f"{s.path.name}/{name}": digest
             for s in verifier.snapshots.values()

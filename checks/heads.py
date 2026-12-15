@@ -36,11 +36,21 @@ def expected_head(report: dict) -> dict:
     return {k: v for k, v in report.items() if k not in DROPPED}
 
 
-def check_heads(paths: list[Path], reports: dict[str, dict], findings: Findings) -> None:
-    heads = load_heads(paths)
+def check_heads(
+    paths: list[Path],
+    reports: dict[str, dict],
+    findings: Findings,
+    heads: dict[str, tuple[Path, object]] | None = None,
+    skipped: set[str] | frozenset[str] = frozenset(),
+) -> None:
+    """skipped: Berichte, deren Prüfungen wegen eines Schemabefunds nicht laufen; ihre
+    Kopfdateien werden nicht verglichen (das meldet der Hinweis checks_skipped des Berichts)."""
+    heads = load_heads(paths) if heads is None else heads
     if not heads:
         return  # Export ohne Kopfdateien (älterer Stand): die Website lädt den ganzen Bericht
     for rid, (path, head) in sorted(heads.items()):
+        if rid in skipped:
+            continue
         rep = reports.get(rid)
         if rep is None:
             findings.error(

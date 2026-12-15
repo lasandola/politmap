@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 26.4546, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264546
+number: '26.4546'
+title:
+  de: Fossilausstieg jetzt. Keine neuen fossil betriebenen Autos mehr!
+  fr: Sortir dès maintenant des énergies fossiles. Stop aux véhicules à propulsion thermique !
+  it: Abbandonare subito i combustibili fossili. No alle nuove automobili alimentate con combustibili fossili!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Verbot der Erstzulassung von Fahrzeugen mit fossilen Treibstoffen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen, um die Erstzulassung von Motorfahrzeugen mit fossilen Treibstoffen zu untersagen.
+      facts: [f1]
+    - text: Die Motion verlangt, dass dies für Personenwagen und leichte Sachentransportfahrzeuge spätestens ab dem 1. Januar 2030 und für übrige Fahrzeuge spätestens ab dem 1. Januar 2035 gilt.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will ein Verbot für neue Autos mit fossilen Treibstoffen.
+      facts: [f1]
+    - text: Personenwagen und leichte Sachentransportfahrzeuge sollen spätestens ab 2030 nicht mehr zugelassen werden.
+      facts: [f2]
+    - text: Andere Fahrzeuge sollen spätestens ab dem 1. Januar 2035 nicht mehr zugelassen werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande l'interdiction de la première mise en circulation des véhicules aux carburants fossiles.
+      facts: [f1]
+    summary:
+    - text: La Motion demande les bases légales nécessaires afin d’interdire la première mise en circulation en Suisse des véhicules à moteur alimentés par des carburants fossiles.
+      facts: [f1]
+    - text: La Motion demande que cela s'applique pour les voitures de tourisme et les véhicules utilitaires légers au plus tard à compter du 1er janvier 2030 et pour les autres véhicules au plus tard à compter du 1er janvier 2035.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut interdire les nouvelles voitures aux carburants fossiles.
+      facts: [f1]
+    - text: Les voitures de tourisme et les véhicules utilitaires légers ne doivent plus être immatriculés dès 2030.
+      facts: [f2]
+    - text: Les autres véhicules ne doivent plus être immatriculés dès le 1er janvier 2035.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto di immatricolazione per la prima volta di veicoli a combustibili fossili.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede le basi legali necessarie per vietare l'immatricolazione per la prima volta di veicoli a motore alimentati con combustibili fossili.
+      facts: [f1]
+    - text: La mozione chiede che ciò valga per le automobili e i veicoli leggeri adibiti al trasporto di cose al più tardi dal 1° gennaio 2030 e per gli altri veicoli al più tardi dal 1° gennaio 2035.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole vietare le nuove auto a combustibili fossili.
+      facts: [f1]
+    - text: Le automobili e i veicoli leggeri per il trasporto di cose non devono più essere immatricolati dal 2030.
+      facts: [f2]
+    - text: Gli altri veicoli non devono più essere immatricolati dal 1° gennaio 2035.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert gesetzliche Grundlagen, um die Erstzulassung von Motorfahrzeugen mit fossilen Treibstoffen in der Schweiz zu untersagen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament die gesetzlichen Grundlagen vorzulegen, damit Motorfahrzeuge, die ganz oder teilweise mit fossilen Treibstoffen angetrieben werden, in der Schweiz nicht mehr erstmals zum Verkehr zugelassen werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für Personenwagen und leichte Sachentransportfahrzeuge soll das Zulassungsverbot spätestens ab dem 1. Januar 2030 gelten.
+  quote: Personenwagen und leichte Sachentransportfahrzeuge spätestens ab dem 1. Januar 2030;
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Übrige Motorfahrzeuge sollen nach einem Zeitplan des Bundesrats spätestens ab dem 1. Januar 2035 nicht mehr zugelassen werden.
+  quote: Übrige Motorfahrzeuge nach einem vom Bundesrat nach Fahrzeugkategorien festgelegten Zeitplan, spätestens ab dem 1. Januar 2035.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bund könnte Finanzhilfen und Ausnahmen für Härtefälle oder überwiegende öffentliche Interessen vorsehen.
+  quote: Der Bund kann für Härtefälle und bei überwiegendem öffentlichen Interessen Finanzhilfen und Ausnahmen vorsehen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Verkehrssektor rund ein Drittel des CO2-Ausstosses in der Schweiz verursacht.
+  quote: Der Verkehr ist der Sektor mit den höchsten Emissionen in der Schweiz; er verursacht rund ein Drittel des CO2-Ausstosses.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: ca3e5c550908
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9545
+      outputTokens: 1972
+      seconds: 26.0
+      calls: 6
+      chf: 0.011643
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en Suisse»: Der deutsche Satz erwähnt die Schweiz nicht; es geht um ein generelles Verbot der Erstzulassung, nicht explizit um die Schweiz.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dal 2030»: Der deutsche Satz sagt ''spätestens ab 2030'', die Übersetzung lässt ''spätestens'' weg und sagt nur ''dal 2030'''
+      kind: date
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dal 1° gennaio 2035»: Der deutsche Satz sagt ''spätestens ab dem 1. Januar 2035'', die Übersetzung lässt ''spätestens'' weg'
+      kind: date
+    rounds: 2
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat hat 416 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8e38f754a8b8acac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264546
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16881
+    outputTokens: 2079
+    seconds: 47.9
+    calls: 7
+    chf: 0.004208
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Für Personenwagen und leichte Sachentransportfahrzeuge»: Die Zitate nennen keine Forderung, sondern eine Beauftragung des Bundesrats zur Vorlage von Grundlagen; das ''soll'' suggeriert eine direkte gesetzliche Regelung, während der Text eine indirekte Beauftragung enthält.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«verboten werden»: Das Zitat sagt ''spätestens ab dem 1. Januar 2030'' ohne ''verboten werden''; die Motion beauftragt den Bundesrat zur Vorlage von Grundlagen, nicht ein direktes Verbot.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«verboten werden»: Das Zitat sagt ''spätestens ab dem 1. Januar 2035'' nach einem vom Bundesrat festgelegten Zeitplan, nicht ''verboten werden''; die Motion beauftragt den Bundesrat zur Vorlage von Grundlagen, nicht ein direktes Verbot.'
+    previous:
+      de.summary.2: Für Personenwagen und leichte Sachentransportfahrzeuge soll dies spätestens ab dem 1. Januar 2030 gelten, für übrige Fahrzeuge spätestens ab dem 1. Januar 2035.
+      de.summaryEasy.2: Personenwagen und leichte Lieferwagen sollen ab dem 1. Januar 2030 verboten werden.
+      de.summaryEasy.3: Andere Fahrzeuge sollen spätestens ab dem 1. Januar 2035 verboten werden.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summaryEasy.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.2, it.summaryEasy.3]

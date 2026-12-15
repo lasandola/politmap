@@ -1,0 +1,284 @@
+# KI-Texte zu Geschäft 25.4653, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254653
+number: '25.4653'
+title:
+  de: Unhaltbare Sanktionen der Schweiz gegen die Ukraine aufheben
+  fr: Levée des sanctions suisses intenables contre l’Ukraine
+  it: Revocare le insostenibili sanzioni della Svizzera contro l’Ucraina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den Export von besonderen militärischen Gütern in die Ukraine wieder zu ermöglichen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, der Schweizer Industrie den Export von besonderen militärischen Gütern in die Ukraine wieder zu ermöglichen.
+      facts: [f2]
+    - text: Der Bundesrat führt aus, dass die Schweiz aufgrund des Neutralitätsrechts bei kriegsrelevanten Gütern die Gleichbehandlung wahren muss.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Export von Militärgütern in die Ukraine erlauben.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die Schweiz muss alle Länder gleich behandeln.
+      facts: [f3]
+    - text: Das gilt für Güter, die für den Krieg genutzt werden können.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de permettre à nouveau l'exportation de biens militaires spécifiques vers l'Ukraine.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, la motion demande de permettre à nouveau à l'industrie suisse d'exporter des « biens militaires spécifiques » vers l'Ukraine.
+      facts: [f2]
+    - text: Le Conseil fédéral explique qu'en raison du droit de la neutralité, la Suisse doit respecter le principe de l'égalité de traitement pour les biens pertinents sur le plan militaire.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, une motion veut autoriser l'exportation de biens militaires vers l'Ukraine.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que la Suisse doit traiter tous les pays également.
+      facts: [f3]
+    - text: Cela concerne les biens utilisables pour la guerre.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di consentire nuovamente l'esportazione di beni militari speciali in Ucraina.
+      facts: [f2]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede di consentire nuovamente all'industria svizzera l'esportazione di beni militari speciali in Ucraina.
+      facts: [f2]
+    - text: Il Consiglio federale spiega che, a causa del diritto di neutralità, la Svizzera deve rispettare il principio della parità di trattamento per i beni rilevanti ai fini bellici.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole permettere l'export di beni militari in Ucraina.
+      facts: [f2]
+    - text: Il Consiglio federale dice che la Svizzera deve trattare tutti i Paesi allo stesso modo.
+      facts: [f3]
+    - text: Questo vale per i beni usabili per la guerra.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es primär darum geht, der Schweizer Industrie den Export von besonderen militärischen Gütern nach der Ukraine wieder zu ermöglichen.
+  quote: Materiell geht es in der vorliegenden Motion in erster Linie um die Möglichkeit, der Schweizer Industrie wieder den Export von «besonderen militärischen Gütern» gemäss Anhang 3 der Güterkontrollverordnung nach der Ukraine zu ermöglichen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wendet die Schweiz im Verhältnis Russland-Ukraine das Neutralitätsrecht an, welches die Gleichbehandlung bei der Aus- und Durchfuhr kriegsrelevanter Güter durch Private vorschreibt.
+  quote: Aus dem Neutralitätsrecht folgt, dass die Schweiz verpflichtet ist, bei der Aus- und Durchfuhr von kriegsrelevanten Gütern durch Private den Grundsatz der Gleichbehandlung zu beachten (Art. 7 i.V.m. Art. 9 des Abkommens über die Rechte und Pflichten der neutralen Mächte und Personen im Falle eines Landkrieges [SR 0.515.21]).
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erklärt, dass Massnahmen betreffend Rüstungsgüter gänzlich auf die Ukraine ausgedehnt wurden, da diese per se kriegsrelevant sind.
+  quote: Dabei wurden die Massnahmen betreffend Rüstungsgüter gänzlich auf die Ukraine ausgedehnt, da diese Güter per se kriegsrelevant sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Massnahmen gegen die Ukraine aufgrund fehlender EU-Restriktionen gestützt auf Artikel 184 Absatz 3 der Bundesverfassung beschlossen wurden.
+  quote: Da die EU gegenüber der Ukraine keine Restriktionen in Bezug auf die oben genannten Güter vorsieht, konnten diese Massnahmen nicht gestützt auf das Embargogesetz erlassen werden. Deshalb wurden diese Massnahmen gestützt auf Artikel 184 Absatz 3 der Bundesverfassung beschlossen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: d77a52b531d5
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«alle Länder»: Die Zitate sprechen von ''Gleichbehandlung'' bei kriegsrelevanten Gütern, nicht von ''alle Länder gleich behandeln'' im Allgemeinen.'
+    usage:
+      inputTokens: 9727
+      outputTokens: 2104
+      seconds: 82.8
+      calls: 6
+      chf: 0.012148
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«biens militaires»: Der deutsche Satz sagt ''Militärgüter'', die Übersetzung sagt ''biens militaires'' – aber der deutsche Originalsatz in fr.summary.1 und fr.teaser.1 hat ''besondere militärische Güter'' bzw. ''besonderen militärischen Gütern''. In fr.summaryEasy.1 fehlt das wichtige Element ''besonderen''/''spécifiques'', der deutsche summaryEasy-Satz sagt aber bewusst nur ''Militärgüter'' ohne ''besonderen''. Die Übersetzung ist hier korrekt zum deutschen summaryEasy-Satz. Warte – ich muss nur den gegebenen deutschen Satz prüfen: ''Eine Motion will den Export von Militärgütern in die Ukraine erlauben.'' Die Übersetzung sagt ''biens militaires'', was ''Militärgüter'' entspricht. Aber im Kontext des Geschäfts ist die offizielle Bezeichnung ''besondere militärische Güter''. Der gegebene deutsche Satz sagt jedoch absichtlich vereinfacht ''Militärgüter''. Die Übersetzung ist korrekt zum gegebenen deutschen Satz.'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, alle gegen die Ukraine gestützten Sanktionen in der Verordnung SR 946.231.176.72 ersatzlos aufzuheben.
+  quote: Der Bundesrat wird beauftragt, gegen das Opfer einer völkerrechtswidrigen Aggression (Art. 2 Ziff. 4 UNO Charta) das Gleichbehandlungsgebot gemäss Haager Neutralitätsrecht (Art. 9 SR 0.515.21) nicht anzuwenden und alle gegen die Ukraine in der Verordnung SR 946.231.176.72 noitechtlich gestützt auf Art. 184 Abs. 3 der Bundesverfassung verhängten Sanktionen ersatzlos aufzuheben.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T123050Z
+  downloadedAt: '2026-12-15T12:31:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a80702cb77f27f58
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254653
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18580
+    outputTokens: 1653
+    seconds: 35.7
+    calls: 7
+    chf: 0.004377
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Sanktionen gegen die Ukraine aufhebt»: Die Motion verlangt nicht die Aufhebung von Sanktionen gegen die Ukraine, sondern die Wiederermöglichung des Exports von besonderen militärischen Gütern in die Ukraine. Die Sanktionen wurden auf die Ukraine ausgedehnt, nicht gegen sie.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass die Schweiz Sanktionen gegen die Ukraine aufhebt.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

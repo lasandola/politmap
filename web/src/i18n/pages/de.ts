@@ -480,9 +480,10 @@ const pages = {
       },
       evaluated: (council: string, sessions: string) => `Ausgewertet im ${council}: ${sessions}.`,
       timelineHint: 'Ein Feld ist eine ordentliche Session. Gefüllt: ausgewertet, gestrichelt: noch nicht ausgewertet.',
-      more: [
-        'Die Schnittstelle ordnet Abstimmungen des Ständerats keiner Session zu. Wir ordnen sie über das Datum zu: Eine Abstimmung gehört zur Session, wenn sie zwischen deren erstem und letztem Tag liegt. Seit 2022 fällt jede Abstimmung in genau eine Session.',
-        'Bei vakanten Sitzen gibt es weniger Einzelstimmen als Sitze, im Nationalrat zeitweise 199, im Ständerat 44 oder 45. Geprüft wird darum gegen das Resultat der Schnittstelle, nicht gegen die Sitzzahl.',
+      // srSince: Jahr der frühesten ausgewerteten Session des Ständerats (Index), null ohne Ständerat
+      more: (srSince: number | null) => [
+        `Die Schnittstelle ordnet Abstimmungen des Ständerats keiner Session zu. Wir ordnen sie über das Datum zu: Eine Abstimmung gehört zur Session, wenn sie zwischen deren erstem und letztem Tag liegt. ${srSince != null ? `Seit ${srSince} fällt` : 'Dabei fällt'} jede Abstimmung des Ständerats in genau eine Session.`,
+        'Ist ein Sitz vakant, gibt es weniger Einzelstimmen als Sitze. Geprüft wird darum gegen das Resultat der Schnittstelle, nicht gegen die Sitzzahl.',
         'Bei manchen Abstimmungen liefert die Schnittstelle kein Geschäft mit Nummer. Sie zählen wie alle anderen, erscheinen aber ohne Link auf Curia Vista.',
       ],
     },
@@ -517,7 +518,9 @@ const pages = {
           ['P', 'Präsidium', 'zählt für keine Fraktion'],
         ] as [string, string, string][],
         unknown: 'Unbekannte Codes brechen den Lauf ab, statt still falsch zu zählen.',
-        sums: 'Die Einzelstimmen jeder Abstimmung müssen pro Code dem Resultat entsprechen, das die Schnittstelle selbst angibt. Es sind nie mehr Einzelstimmen als Sitze (200 bzw. 46). Sonst bricht der Lauf ab, und nichts wird veröffentlicht.',
+        // Sitze laut Gesetz aus councilSeats.total der Berichte; ohne beide Räte ohne Klammer
+        sums: (nr: number | null, sr: number | null) =>
+          `Die Einzelstimmen jeder Abstimmung müssen pro Code dem Resultat entsprechen, das die Schnittstelle selbst angibt. Es sind nie mehr Einzelstimmen als Sitze${nr != null && sr != null ? ` (${nr} bzw. ${sr})` : ''}. Sonst bricht der Lauf ab, und nichts wird veröffentlicht.`,
         final: 'Eine Bilanz gilt erst als abgeschlossen, wenn der Abruf nach dem letzten Sessionstag lag (Zürcher Zeit). Vorher ist sie vorläufig.',
         checks:
           'Das zweite Programm teilt keinen Code mit der Auswertung. Es rechnet aus den Rohdaten die Kernzahl, die Einordnung jeder Abstimmung und die Positionen der Fraktionen neu und prüft Regeln wie «keine Anteile unter der Mindestzahl» und «jedes Zitat in einem KI-Text steht wörtlich in der Quelle». Ein Fehler hält eine automatische Veröffentlichung auf.',

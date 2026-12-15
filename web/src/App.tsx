@@ -13,6 +13,7 @@ import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
 import { isRunning } from './lib/stories'
 import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStories } from './lib/useReport'
+import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
@@ -162,7 +163,7 @@ export default function App() {
     if (data && route.page === 'votes') parts.unshift(m.nav.votes)
     if (data && route.page === 'workshop') parts.unshift(m.workshop.title)
     const v = data && voteId ? data.votes.find((x) => x.id === voteId) : undefined
-    if (v) parts.unshift(`${v.business.number} ${m.voteType[v.voteType]}`)
+    if (v) parts.unshift(voteLabel(v, m.voteType[v.voteType]))
     document.title = [...parts, m.brand].join(' · ')
   }, [m, lang, data, route, route.page, voteId, docSection, isHome, legScope, agg, bothData, both?.state, businessData, business?.state, legVotesMissing, legBothData, legBoth?.state, storiesData, storiesSessionName])
 

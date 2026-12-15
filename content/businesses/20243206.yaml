@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 24.3206, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243206
+number: '24.3206'
+title:
+  de: Kooperationsmöglichkeiten für Produzentinnen und Produzenten schaffen mehr Transparenz und faire Preise
+  fr: Possibilités de coopération entre producteurs agricoles. Créer plus de transparence et des prix équitables
+  it: Maggiore trasparenza e prezzi equi con le possibilità di cooperazione tra produttori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat im Landwirtschaftsgesetz Kooperationsmöglichkeiten für Produzenten schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Regelungen im Landwirtschaftsgesetz, damit Produzenten gegenüber konzentrierten Abnehmern eine Gegenmacht für faire Preise aufbauen können.
+      facts: [f1, f2]
+    - text: Laut Begründung besitzen zwei Detailhandelsunternehmen rund 80% der Marktanteile.
+      facts: [f3]
+    - text: Es wird die Ablehnung der Motion beantragt, da die bestehenden Möglichkeiten im Landwirtschaftsgesetz ausreichen.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln im Landwirtschaftsgesetz.
+      facts: [f1]
+    - text: Produzenten sollen besser zusammenarbeiten können.
+      facts: [f1]
+    - text: So sollen sie faire Preise erzielen.
+      facts: [f2]
+    - text: Laut Begründung haben zwei Detailhändler rund 80% vom Markt.
+      facts: [f3]
+    - text: Die Motion soll abgelehnt werden.
+      facts: [f7]
+    - text: Er findet die aktuellen Regeln ausreichend.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral crée des possibilités de coopération pour les producteurs dans la LAgr.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des réglementations dans la loi sur l'agriculture pour que les producteurs puissent constituer un « contre-pouvoir » face aux acheteurs concentrés afin d'obtenir des prix équitables.
+      facts: [f1, f2]
+    - text: Selon le développement, deux entreprises de commerce de détail détiennent environ 80 % des parts de marché.
+      facts: [f3]
+    - text: Le rejet de la Motion est proposé, car les possibilités existantes dans la loi sur l'agriculture sont suffisantes.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles dans la loi sur l'agriculture.
+      facts: [f1]
+    - text: Les producteurs doivent pouvoir mieux coopérer.
+      facts: [f1]
+    - text: Ils doivent ainsi obtenir des prix équitables.
+      facts: [f2]
+    - text: Selon le développement, deux détaillants ont environ 80 % du marché.
+      facts: [f3]
+    - text: La Motion doit être rejetée.
+      facts: [f7]
+    - text: Il juge les règles actuelles suffisantes.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei possibilità di cooperazione per i produttori nella legge sull'agricoltura.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede norme nella legge sull'agricoltura affinché i produttori possano creare un «contropotere» nei confronti di acquirenti concentrati per ottenere prezzi equi.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, due imprese del commercio al dettaglio detengono circa l'80% della quota di mercato.
+      facts: [f3]
+    - text: Viene chiesto di respingere la mozione, poiché le possibilità esistenti nella legge sull’agricoltura sono sufficienti.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole nella legge sull'agricoltura.
+      facts: [f1]
+    - text: I produttori devono poter collaborare meglio.
+      facts: [f1]
+    - text: Così devono ottenere prezzi equi.
+      facts: [f2]
+    - text: Secondo la motivazione, due commercianti al dettaglio hanno circa l'80% del mercato.
+      facts: [f3]
+    - text: La mozione deve essere respinta.
+      facts: [f7]
+    - text: Ritiene che le regole attuali siano sufficienti.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, im Landwirtschaftsgesetz Regelungen für Kooperationsmöglichkeiten von Produzentinnen und Produzenten zu schaffen.
+  quote: Der Bundesrat wird beauftragt, im Landwirtschaftsgesetz eine Regelung für Kooperationsmöglichkeiten von Produzentinnen und Produzenten zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, dass Produzenten gegenüber ihrer konzentrierten Abnehmerseite eine Gegenmacht aufbauen können, um faire Preise zu erzielen.
+  quote: Neu ermöglicht das Kartellrecht, dass die Produzentinnen und Produzenten gegenüber ihrer hochkonzentrierten Abnehmerseite eine «Gegenmacht» aufbauen können und so eine echte Chance für die Erzielung fairer Preise erhalten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass zwei Detailhandelsunternehmen rund 80% der Marktanteile besitzen.
+  quote: Die Ungleichgewichte sind derart angewachsen, dass die vielen Anbieter heute im Wesentlichen den zwei Detailhandelsunternehmungen Migros und Coop gegenüberstehen, die rund 80% Marktanteile haben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf die EU, wo Produzenten bis zu einem Volumen von 33% der Erzeugung bestimmte Kooperationsmöglichkeiten haben.
+  quote: Anders als in der Schweiz werden der Landwirtschaft in der Europäischen Union (EU) gemäss der Verordnung 1308/2013 den Produzenten bis zu einem Volumen von 33% der gesamten Erzeugung gewisse kartellrechtlich unzulässige Kooperationsmöglichkeiten zugestanden
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es im Landwirtschaftsgesetz bereits diverse Spezialbestimmungen, um asymmetrischen Marktstrukturen entgegenzuwirken.
+  quote: Um den asymmetrischen Marktstrukturen entgegenzuwirken, bestehen auch im Landwirtschaftsgesetz (LwG; SR 910.1) diverse Spezialbestimmungen
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die bestehenden Möglichkeiten im Landwirtschaftsgesetz ausreichen.
+  quote: Er ist aber der Meinung, dass die bestehenden Möglichkeiten im LwG ausreichen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: d0e8fc99ce4c
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«So sollen sie faire Preise erzielen»: Die Zitate sagen, dass Produzenten eine «echte Chance für die Erzielung fairer Preise erhalten» sollen, nicht dass sie faire Preise erzielen sollen. Der Satz verkürzt «Chance für faire Preise» zu «sollen faire Preise erzielen».'
+    usage:
+      inputTokens: 10312
+      outputTokens: 2619
+      seconds: 114.4
+      calls: 6
+      chf: 0.014044
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Il»: Der deutsche Satz sagt ''Er'', aber ohne Kontext ist unklar wer; die Übersetzung mit ''Il'' setzt einen männlichen Akteur voraus, aber der deutsche Satz lässt den Akteur offen (Bundesrat/DEFR nicht genannt). Allerdings: Im Kontext des Geschäfts ist der Bundesrat gemeint. Neubetrachtung: Der deutsche Satz ''Er findet'' hat ein Subjekt, das im vorherigen Satz (fr.summaryEasy.5) impliziert ist - die Motion soll abgelehnt werden, also der Bundesrat. ''Il'' ist korrekt. Aber: Der deutsche Satz hat ''Er'' (unbestimmt/implizit), der französische ''Il'' (ebenso). Kein Befund. Warte - der deutsche Satz ''Er findet'' bezieht sich auf denjenigen, der die Ablehnung beantragt. In fr.summaryEasy.5 ist ''Die Motion soll abgelehnt werden'' Passiv/Modal, kein Akteur genannt. In fr.summaryEasy.6 ''Il juge'' fügt einen männlichen Akteur hinzu, der im Deutschen nicht explizit ist. Aber ''Er'' ist bereits im Deutschen. Der deutsche Satz hat explizit ''Er''. Das ist kein Unterschied. verdict: ok'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Ritiene»: Der deutsche Satz sagt ''Er findet'' mit bestimmtem Akteur, die Übersetzung verwendet unpersönliches ''Ritiene'' (man hält/es wird gehalten), ohne den Akteur ''Er'' (Bundesrat) zu nennen'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T123050Z
+  downloadedAt: '2026-12-15T12:31:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:27d2dbc59165b134
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243206
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19710
+    outputTokens: 2017
+    seconds: 47.2
+    calls: 8
+    chf: 0.004749
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt die Ablehnung»: Der Bundesrat beantragt nicht selbst die Ablehnung; die Zitate zeigen, dass er die Meinung äussert, die bestehenden Möglichkeiten reichten aus, und die zuständige Behörde (WBF) den Antrag ''Ablehnung'' stellt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat will»: Der Bundesrat will nicht selbst die Motion ablehnen; die ''Ablehnung'' ist der Antrag der zuständigen Behörde (WBF), nicht des Bundesrats persönlich.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die bestehenden Möglichkeiten im Landwirtschaftsgesetz ausreichen.
+      de.summaryEasy.5: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

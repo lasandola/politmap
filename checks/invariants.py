@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from .config import Rules, Tolerances
 from .findings import Findings
+from .raw import NO_GROUP
 
 ZURICH = ZoneInfo("Europe/Zurich")
 # Schlüssel, die auf Einzelpersonen hinweisen (Teilwort, ohne Gross-/Kleinschreibung), z. B.
@@ -233,7 +234,7 @@ def check_report(
             )
     excluded = {g["code"] for g in rep.get("excludedGroups", [])}
     for code in groups:
-        if code in (None, "", "FRAKTIONSLOS"):
+        if code in (None, "", NO_GROUP):  # Fraktionslose nie als Fraktion (methode.md, Daten)
             err("no_group_listed", "groups", "Fraktionslose als Fraktion ausgewertet")
     if sum(g.get("seats", 0) for g in groups.values()) > seats_total:
         err("seats_sum", "groups", "Mehr Fraktionssitze als Ratssitze", expected=seats_total)

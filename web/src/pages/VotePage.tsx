@@ -9,7 +9,7 @@ import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { type CouncilSlug, businessPath, sectionPath, votePath } from '../lib/route'
 import { coalitionSentence } from '../lib/sentences'
 import { sessionTitle } from '../lib/sessions'
-import { chronological, committeeNames, localizedUrl, sidesOf, subjectText, voteKind } from '../lib/votes'
+import { chronological, committeeNames, localizedUrl, sidesOf, subjectText, voteKind, voteLabel } from '../lib/votes'
 import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { aiSentences, aiTextsOf } from '../lib/aiTexts'
@@ -156,7 +156,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
         items={[
           ...councilCrumbs(lang, m, report, council, scope),
           { label: m.nav.votes, href: listHref },
-          { label: `${vote.business.number} ${m.voteType[vote.voteType]}` },
+          { label: voteLabel(vote, m.voteType[vote.voteType]) },
         ]}
       />
 
@@ -391,7 +391,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           <Link href={votePath(lang, council, scope, prev.id)} rel="prev">
             ← {m.detail.prev}
             <span>
-              {prev.business.number} · {prev.start.slice(11, 16)}
+              {prev.business.number ?? m.voteType[prev.voteType]} · {prev.start.slice(11, 16)}
             </span>
           </Link>
         ) : (
@@ -401,7 +401,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           <Link href={votePath(lang, council, scope, next.id)} rel="next" className="next">
             {m.detail.next} →
             <span>
-              {next.business.number} · {next.start.slice(11, 16)}
+              {next.business.number ?? m.voteType[next.voteType]} · {next.start.slice(11, 16)}
             </span>
           </Link>
         )}

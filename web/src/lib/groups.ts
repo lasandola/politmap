@@ -7,7 +7,7 @@ import { pick } from '../i18n'
 // Fachleute» zeigt die gerechneten Positionen. Die Folge kommt aus dem Export (displayOrder,
 // rules.yaml display.group_order ab Regeln 0.10.0); DISPLAY_ORDER ist nur der Rückfall für
 // ältere Exporte und muss mit der Konfiguration übereinstimmen.
-export const DISPLAY_ORDER: readonly GroupCode[] = ['G', 'S', 'GL', 'M-E', 'RL', 'V']
+export const DISPLAY_ORDER: readonly GroupCode[] = ['G', 'S', 'GL', 'BD', 'C', 'CE', 'M-CEB', 'M-E', 'RL', 'V']
 
 type WithDisplayOrder = Pick<SessionReport, 'groups'> & { displayOrder?: GroupCode[] }
 

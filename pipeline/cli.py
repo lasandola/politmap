@@ -267,10 +267,11 @@ def main() -> None:
     elif args.command == "run":
         try:
             folder, tables = _fetch(council(args.council), args.session)
-        except transform_parl_ws.NoVotes as e:
+        except (transform_parl_ws.NoVotes, parl_ws.NoVotesError) as e:
             if not args.allow_empty:
                 raise
-            # Zeitplan: Session ohne Abstimmungen in diesem Rat, nichts zu exportieren.
+            # Session ohne Abstimmungen in diesem Rat, nichts zu exportieren. Ohne Abstimmungen
+            # bricht schon der Abruf ab (NoVotesError), nicht erst die Umwandlung.
             print(f"{e}: kein Export")
             return
         _analyze(tables, folder)

@@ -40,7 +40,7 @@ export function VoteTip({ vote, groups, business, topics, style, pinned, detailH
         </button>
       )}
       <p className="tip-meta">
-        {vote.business.number} · {business ? pick(business.type.label, lang) : pick(vote.business.type, lang)}
+        {[vote.business.number, business ? pick(business.type.label, lang) : pick(vote.business.type, lang)].filter(Boolean).join(' · ')}
       </p>
       <p className="tip-title">{pick(vote.business.title, lang)}</p>
       {pinned && topicNames.length > 0 && (

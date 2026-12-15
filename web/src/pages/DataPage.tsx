@@ -98,6 +98,9 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
     [t.versions.rows.snapshot, t.versions.files.snapshot, snapshots],
   ]
   const downloads = reports.filter(({ r }) => r.source.snapshotUrl)
+  // Beginn der ausgewerteten Daten des Ständerats: Jahr der frühesten Session im Index
+  const srStart = (sessions ?? []).filter((s) => s.id.startsWith('sr-')).map((s) => s.start).sort()[0]
+  const srSince = srStart ? Number(srStart.slice(0, 4)) : null
 
   return (
     <DocPage
@@ -154,7 +157,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
         <RichP text={t.source.rights} className="note" />
       </DocSection>
 
-      <DocSection {...sec('coverage')} lead={t.coverage.lead} more={<RichList items={t.coverage.more} />}>
+      <DocSection {...sec('coverage')} lead={t.coverage.lead} more={<RichList items={t.coverage.more(srSince)} />}>
         {reports.map(({ k }) => {
           const own = sessions?.filter((s) => s.id.startsWith(`${k.toLowerCase()}-`)) ?? []
           return (
@@ -195,7 +198,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
                 </tbody>
               </table>
             </div>
-            <RichList items={[t.pipeline.more.unknown, t.pipeline.more.sums, t.pipeline.more.final, t.pipeline.more.checks]} />
+            <RichList items={[t.pipeline.more.unknown, t.pipeline.more.sums(ex.NR?.councilSeats.total ?? null, ex.SR?.councilSeats.total ?? null), t.pipeline.more.final, t.pipeline.more.checks]} />
           </>
         }
       >
