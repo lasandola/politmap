@@ -47,7 +47,10 @@
 #        Länge nur markieren: too_long, sentence_count, sentence_too_long warn (Entscheid 13.12.2026).
 # 0.15.0 Freigabe pro Textart (release.per_kind, Entscheid 15.12.2026): Ein Befund fail in
 #        Zusammenfassung oder einfacher Sprache sperrt nur diese Textart, nicht das Geschäft.
-version: "0.15.0"
+# 0.16.0 Neuschreiben (correction.rewrite, Entscheid 15.12.2026): Bleibt nach der KI-Korrektur
+#        eine Textart gesperrt, schreibt das Modell sie einmal neu, auch bei Texten früherer
+#        Läufe. Prompts unverändert, Texte ohne Sperre bleiben stehen.
+version: "0.16.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -202,10 +205,18 @@ attribution:
 # Hinweise). Messlauf 4: Von 24 Befunden der ersten Prüfung in de waren 14 berechtigt, 7
 # Grenzfälle, 3 falsch; die Korrektur hat sie fast alle behoben. Längenbefunde sind seit 0.14.0
 # warn und lösen keine Korrektur mehr aus.
+# rewrite: Bleibt nach Korrektur und zweiter Prüfung eine Textart gesperrt und hängt jeder
+# Befund fail an einer Textart, schreibt der Schreiber diese Textarten einmal neu, mit den
+# Befunden als Hinweis (docs/texte.md, Neuschreiben). Danach Übersetzung, Regeln und die ganze
+# KI-Prüfung noch einmal, ohne weitere Korrektur. Das Ergebnis gilt nur, wenn danach mehr
+# Textarten frei sind und keine bisher freie gesperrt ist. Auch für Texte früherer Läufe mit
+# aktueller Prüfung, einmal pro Geschäft (generated.rewrite). Kosten Wintersession 2026: rund
+# 1 Rappen pro Geschäft mit Sperre (Schreiben 0.1, Prüfen 1 Rappen; geschätzt).
 correction:
   enabled: true
   max_rounds: 1
   ai_rounds: 1
+  rewrite: 1
 
 # KI-Prüfung: Fehlen in der Antwort Urteile, folgen höchstens so viele Nachfragen nur mit
 # den fehlenden Sätzen. Fehlen danach noch Urteile, gilt das Geschäft als nicht geprüft.

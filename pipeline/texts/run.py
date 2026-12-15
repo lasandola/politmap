@@ -2,8 +2,9 @@
 
 `monitor texts run` (ein Commit oder Pull Request pro Lauf):
 Auswahl (Session, Geschäfte, Prüfsatz oder Anzahl), pro Geschäft Texte mit defaults.writer
-und sofort die KI-Prüfung mit defaults.checker (einer Korrektur
-der Befunde durch den Schreiber), danach die regelbasierten Prüfungen und eine
+und sofort die KI-Prüfung mit defaults.checker (einer Korrektur der Befunde durch den
+Schreiber und, bleibt eine Textart gesperrt, einmal Neuschreiben dieser Textart), danach die
+regelbasierten Prüfungen und eine
 Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
 dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Auf der Website erscheinen
 höchstens ihre Textarten ohne Befund fail (Freigabe pro Textart, docs/texte.md). Der
@@ -11,6 +12,7 @@ Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste Geschäft) b
 ohne Fehler.
 """
 
+import copy
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,7 +21,16 @@ from ..paths import ROOT
 from . import store
 from .budget import Budget
 from .checks import apply_rule_checks, name_pattern, texts_hash
-from .generate import decide, generate_record, lms_load, model_info, review_record, rule_fails
+from .generate import (
+    decide,
+    generate_record,
+    lms_load,
+    model_info,
+    review_record,
+    rewrite_kinds,
+    rewrite_record,
+    rule_fails,
+)
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
 from .settings import Model, SetupError, TextSettings
 from .source import (
@@ -216,6 +227,53 @@ def _check_one(
     return "checked"
 
 
+def _rewrite_one(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    writer_client,
+    checker: Model,
+    checker_client,
+    info: dict,
+    budget: Budget,
+    names,
+    content: Path,
+    label: str,
+) -> str:
+    """Neuschreiben der gesperrten Textarten (rewrite_record). Ergebnis: accepted (mehr
+    Textarten frei), rejected (Stand von vorher) oder failed (Fehler, Stand von vorher).
+    Der Verbrauch zählt zum Kostendeckel, auch bei einem verworfenen Versuch."""
+    kinds = rewrite_kinds(record, settings)
+    try:
+        record = rewrite_record(
+            src,
+            copy.deepcopy(record),
+            settings,
+            writer,
+            writer_client,
+            checker,
+            checker_client,
+            info,
+            names,
+        )
+    except AnswerPending:
+        # Ablauf «chat»: Neuschreiben erst, wenn die übrigen Antworten da sind; Datei unverändert
+        print(f"{label} {src.number}: Neuschreiben wartet auf Antwort")
+        return "pending"
+    store.write(record, content)
+    log = record["generated"]["rewrite"]
+    budget.add(writer, log["usage"]["writer"])
+    budget.add(checker, log["usage"]["checker"])
+    outcome = "accepted" if log["accepted"] else ("failed" if log.get("error") else "rejected")
+    note = f" ({log['error']})" if log.get("error") else ""
+    print(
+        f"{label} {src.number}: neu geschrieben ({', '.join(kinds)}), "
+        f"{REWRITE_LABELS[outcome]}, frei: {', '.join(log['released']) or 'nichts'}{note}"
+    )
+    return outcome
+
+
 def _stop_note(budget: Budget, n_open: int) -> None:
     print(
         f"Kostendeckel erreicht (CHF {budget.spent:.4f}, Reserve CHF {budget.reserve():.4f}): "
@@ -370,6 +428,7 @@ class RunResult:
     budget: Budget
     generated: dict[int, str] = field(default_factory=dict)
     checked: dict[int, str] = field(default_factory=dict)
+    rewritten: dict[int, str] = field(default_factory=dict)
     error: str | None = None
 
 
@@ -390,6 +449,13 @@ CHECKED_LABELS = {
     "no_text": "ohne Text",
     "untranslated": "nicht übersetzt (deutsche Fassung gesperrt)",
     "other_writer": "Text eines anderen Modells",
+    "budget": "offen (Kostendeckel)",
+}
+REWRITE_LABELS = {
+    "accepted": "übernommen",
+    "rejected": "verworfen (nicht mehr frei als vorher)",
+    "failed": "ohne gültige Antwort",
+    "pending": "wartet auf Antwort",
     "budget": "offen (Kostendeckel)",
 }
 
@@ -490,6 +556,14 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             if settings.ai_correction_rounds
             else []
         ),
+        *(
+            [
+                "- Neuschreiben gesperrter Textarten: "
+                + (_counts(result.rewritten, REWRITE_LABELS) if result.rewritten else "keines")
+            ]
+            if settings.rewrite_rounds
+            else []
+        ),
         "- Status der Texte in der Auswahl: "
         + (
             ", ".join(f"{k} {status[k]}" for k in ("ok", "warn", "fail", "kein Text") if status[k])
@@ -574,15 +648,16 @@ def run(
     in result.error.
 
     Pro Geschäft: Deckel mit Reserve prüfen, Texte schreiben, sofort mit dem zweiten Modell
-    prüfen, erst dann das nächste Geschäft. So hat jeder bezahlte Text seine KI-Prüfung,
-    auch wenn der Deckel greift. Geschriebene, noch nicht KI-geprüfte Texte des
-    schreibenden Modells (z. B. nach einem Abbruch) werden nur geprüft, nicht neu
-    geschrieben. Texte anderer Modelle bleiben unverändert (ausser den Regelprüfungen),
-    ihr Neuschreiben ist ein eigener Schritt.
+    prüfen, bleibt eine Textart gesperrt, sie einmal neu schreiben (correction.rewrite, auch
+    bei Texten früherer Läufe mit aktueller Prüfung), erst dann das nächste Geschäft. So hat
+    jeder bezahlte Text seine KI-Prüfung, auch wenn der Deckel greift. Geschriebene, noch
+    nicht KI-geprüfte Texte des schreibenden Modells (z. B. nach einem Abbruch) werden nur
+    geprüft, nicht neu geschrieben. Texte anderer Modelle bleiben unverändert (ausser den
+    Regelprüfungen), ihr Neuschreiben ist ein eigener Schritt.
 
     Ausnahme: Laufen beide Modelle in LM Studio (lokal, kostenlos) und lädt der Lauf sie
     selbst, wird zuerst alles geschrieben und dann alles geprüft, damit nur einmal pro
-    Modell geladen wird.
+    Modell geladen wird, ohne Neuschreiben.
     """
     if writer.family == checker.family:
         raise SystemExit(
@@ -666,16 +741,21 @@ def _run_each(
                 print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (source_changed)")
                 continue
             write = action == "generate"
+            # Nur neu schreiben: Text mit aktueller Prüfung und gesperrter Textart (rewrite_kinds)
+            rewrite_only = False
             if not write:
                 result.generated[bid] = "skipped"
                 state = _check_state(existing, src, checker, only_writer=writer.key)
-                if state:
+                rewrite_only = state == "current" and bool(rewrite_kinds(existing, settings))
+                if state and not rewrite_only:
                     result.checked[bid] = state
                     continue
             if budget.exhausted():
                 if write:
                     result.generated[bid] = "budget"
-                result.checked[bid] = "budget"
+                result.checked[bid] = "current" if rewrite_only else "budget"
+                if rewrite_only:
+                    result.rewritten[bid] = "budget"
                 continue
             start = budget.start()
             record = existing
@@ -686,7 +766,8 @@ def _run_each(
                 )
                 result.generated[bid] = outcome
                 waiting.extend(paths)
-            state = _check_state(record, src, checker, only_writer=writer.key)
+            state = "current" if rewrite_only else None
+            state = state or _check_state(record, src, checker, only_writer=writer.key)
             if state:
                 result.checked[bid] = state
             else:
@@ -706,6 +787,27 @@ def _run_each(
                     writer,
                     writer_client,
                 )
+                record = store.load(bid, content)
+            if record is not None and rewrite_kinds(record, settings):
+                if budget.exhausted():
+                    result.rewritten[bid] = "budget"
+                else:
+                    client, info = client_for(checker)
+                    writer_client, _ = client_for(writer)
+                    result.rewritten[bid] = _rewrite_one(
+                        src,
+                        record,
+                        settings,
+                        writer,
+                        writer_client,
+                        checker,
+                        client,
+                        info,
+                        budget,
+                        names,
+                        content,
+                        label,
+                    )
             budget.finish(start)
     finally:
         for client, _ in clients.values():

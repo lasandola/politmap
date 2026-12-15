@@ -269,6 +269,13 @@ class TextSettings:
         return min(int(c.get("ai_rounds") or 0), 1) if c.get("enabled") else 0
 
     @property
+    def rewrite_rounds(self) -> int:
+        """Neuschreiben gesperrter Textarten nach der KI-Korrektur (correction.rewrite, seit
+        0.16.0), 0 = keines. Höchstens 1 pro Geschäft (Entscheid 15.12.2026, docs/texte.md)."""
+        c = self.raw.get("correction") or {}
+        return min(int(c.get("rewrite") or 0), 1) if c.get("enabled") else 0
+
+    @property
     def check_confirm(self) -> bool:
         """Zweite Meinung zu jedem Befund der KI-Prüfung (ai_check.confirm)."""
         return bool((self.raw.get("ai_check") or {}).get("confirm"))

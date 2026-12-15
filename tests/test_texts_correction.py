@@ -733,12 +733,17 @@ def test_ai_correction_only_once(api, raw, tmp_path):  # noqa: F811
     runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
     kinds = _systems(log)
     # Die Antwort ändert den Satz nicht: Nachfrage, dann gilt die erste Prüfung, der Befund
-    # sperrt; keine zweite Prüfung
-    assert kinds.count("correct") == 2 and kinds.count("check") == 3
+    # sperrt; keine zweite Prüfung. Danach einmal Neuschreiben des Teasers (correction.rewrite):
+    # Schreiben, Übersetzen, ganze Prüfung; der Befund bleibt, also gilt der Stand von vorher.
+    assert kinds.count("correct") == 2
+    assert kinds[-6:] == ["texts", "translate", "translate", "check", "check", "check"]
     record = store.load(20260001, content)
     assert record["checks"]["status"] == "fail"
     assert "unverändert" in record["generated"]["aiCorrection"]["error"]
-    # Der nächste Lauf prüft nicht noch einmal (Prüfung aktuell)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["kinds"] == ["teaser"] and rewrite["accepted"] is False
+    assert rewrite["released"] == [] and rewrite["usage"]["checker"]["calls"] == 3
+    # Der nächste Lauf prüft nicht noch einmal und schreibt nicht noch einmal neu
     log.clear()
     runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
     assert log == []
