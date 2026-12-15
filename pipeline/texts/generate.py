@@ -25,7 +25,14 @@ from pathlib import Path
 
 from ..paths import DATA
 from . import glossary as gloss
-from .checks import apply_rule_checks, number_set, quote_numbers, texts_hash
+from .checks import (
+    apply_rule_checks,
+    fail_findings,
+    number_set,
+    quote_numbers,
+    released_kinds,
+    texts_hash,
+)
 from .llm import AnswerPending, LlmClient, ModelError, Usage
 from .markers import clean_sentences, marker_pattern
 from .settings import TEXT_KINDS, TRANSLATION_KINDS, Model, TextSettings, render
@@ -1736,6 +1743,194 @@ def review_record(
     second = record["checks"]["ai"]
     second["usage"] = _merge_usage(first["usage"], second["usage"], checker.price)
     second["rounds"] = 2
+    return apply_rule_checks(record, settings, src, names)
+
+
+# Neuschreiben gesperrter Textarten (docs/texte.md, Neuschreiben)
+
+# Lesbare Namen der Befunde der KI-Prüfung im Auftrag an den Schreiber
+AI_CHECK_NAMES = {
+    "ai_contradiction": "widerspricht den Zitaten oder den amtlichen Angaben",
+    "ai_new_fact": "nennt eine Tatsache, die nicht in den Zitaten steht",
+}
+
+
+class _Unchanged(Exception):
+    """Neuschreiben ohne Aussicht auf mehr freie Textarten: abbrechen, Stand von vorher."""
+
+
+def rewrite_kinds(record: dict, settings: TextSettings) -> tuple[str, ...]:
+    """Textarten, die das Neuschreiben (correction.rewrite) neu schreibt, sonst leer.
+
+    Nur einmal pro Geschäft (generated.rewrite), nur bei review.status unreviewed, ohne
+    Fehler, mit übersetzter Fassung und aktueller KI-Prüfung aus einer anderen Modellfamilie,
+    und nur, wenn jeder Befund fail an einer Textart hängt (wie bei der Freigabe pro Textart).
+    Ein Befund ohne Textart, etwa ein Zitat, das nicht in der Quelle steht, lässt sich durch
+    neues Schreiben nicht beheben."""
+    gen = record.get("generated") or {}
+    checks = record.get("checks") or {}
+    ai = checks.get("ai") or {}
+    writer = (gen.get("writer") or {}).get("family")
+    checker = (ai.get("model") or {}).get("family")
+    if (
+        not settings.rewrite_rounds
+        or checks.get("status") != "fail"
+        or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
+        or record.get("error")
+        or gen.get("rewrite")
+        or (gen.get("translation") or {}).get("skipped")
+        or not ai
+        or ai.get("textsHash") != texts_hash(record)
+        or not writer
+        or not checker
+        or writer == checker
+    ):
+        return ()
+    failing = fail_findings(record, settings)
+    blocked = {x.get("text") for x in failing}
+    if not failing or not blocked <= set(TEXT_KINDS):
+        return ()
+    return tuple(k for k in TEXT_KINDS if k in blocked)
+
+
+def rewrite_hint(record: dict, settings: TextSettings, kinds, findings: list[dict]) -> str:
+    """Hinweis an den Schreiber: welche Textarten gesperrt sind und warum, mit dem Satz."""
+    lines = []
+    for x in findings:
+        lang, kind, n = x.get("lang") or settings.base_language, x.get("text"), x.get("sentence")
+        sentences = (record["texts"].get(lang) or {}).get(kind) or []
+        where = f"{kind}, Satz {n}" if n else kind
+        said = f" «{sentences[n - 1]['text']}»" if n and 0 < n <= len(sentences) else ""
+        what = AI_CHECK_NAMES.get(x["check"], f"Regel {x['check']}")
+        detail = f": {x['detail']}" if x.get("detail") else ""
+        lines.append(f"- {where} ({lang}){said} {what}{detail}")
+    return (
+        f"Hinweis: Ein erster Text wurde beanstandet und erscheint nicht ({', '.join(kinds)}). "
+        "Befunde:\n" + "\n".join(lines) + "\nSchreibe die Texte neu, nur aus der Belegliste. "
+        "Übernimm keine beanstandete Aussage."
+    )
+
+
+def rewrite_record(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    writer_client: LlmClient,
+    checker: Model,
+    checker_client: LlmClient,
+    checker_info: dict | None = None,
+    names=None,
+) -> dict:
+    """Schreibt die gesperrten Textarten einmal neu (rewrite_kinds), nach der KI-Korrektur.
+
+    Der Schreiber bekommt Belegliste und Auftrag wie beim ersten Text, dazu die Befunde
+    (rewrite_hint). Übernommen werden nur die gesperrten Textarten, in fr und it neu übersetzt
+    (Regelbefunde der Übersetzung einmal neu übersetzt). Danach Regeln und die ganze
+    KI-Prüfung noch einmal, ohne weitere Korrektur. Das Ergebnis gilt nur, wenn danach mehr
+    Textarten frei sind als vorher und keine bisher freie gesperrt ist (released_kinds);
+    sonst bleiben Texte und Prüfung von vorher. Protokoll in generated.rewrite, auch bei einem
+    Fehler, damit kein zweiter Versuch folgt. Der Verbrauch zählt immer: Schreiber zu
+    generated.usage, Prüfer zu checks.ai.usage."""
+    kinds = rewrite_kinds(record, settings)
+    if not kinds:
+        return record
+    base = settings.base_language
+    before = copy.deepcopy(record)
+    released = set(released_kinds(record, settings)[0])
+    findings = [x for x in fail_findings(record, settings) if x.get("text") in kinds]
+    # Sätze mit einem Namen (person_name) nicht ins Protokoll übernehmen: Die Datei ist öffentlich
+    named = {(x["text"], x.get("sentence")) for x in findings if x["check"] == "person_name"}
+    log: dict = {
+        "date": date.today().isoformat(),
+        "kinds": list(kinds),
+        "before": [
+            {k: x[k] for k in ("check", "lang", "text", "sentence") if k in x} for x in findings
+        ],
+        "previous": {
+            k: [
+                "" if (k, n) in named or (k, None) in named else s["text"]
+                for n, s in enumerate(record["texts"][base].get(k) or [], start=1)
+            ]
+            for k in kinds
+        },
+    }
+    written, checked = Usage(), Usage()
+    stage = "write"
+    try:
+        system, user = write_messages(src, record["facts"], base, settings)
+        user += "\n\n" + rewrite_hint(record, settings, kinds, findings)
+        data, u = writer_client.complete_json(
+            writer, system, user, TEXTS_SCHEMA, "texts", _validate_texts
+        )
+        written.add(u)
+        fields = ["title", *settings.source_fields]
+        markers = {"removed": 0, "split": 0}
+        for kind in kinds:
+            items = [
+                {"text": s["text"].strip(), "facts": [str(i) for i in s["facts"]]}
+                for s in data[kind]
+            ]
+            items, stats = clean_sentences(items, fields, settings.abbreviations(base))
+            record["texts"][base][kind] = items
+            for key in markers:
+                markers[key] += stats[key]
+        if markers["removed"]:
+            old = record["generated"].get("markers") or {"removed": 0, "split": 0}
+            record["generated"]["markers"] = {k: old.get(k, 0) + markers[k] for k in markers}
+        apply_rule_checks(record, settings, src, names)
+        still = {x.get("text") for x in rule_fails(record) if x.get("lang") == base}
+        if set(kinds) <= still:
+            # Jede neue Textart hat schon in de einen Regelbefund: Übersetzung und Prüfung
+            # würden nur kosten (wie untranslated_reason beim ersten Schreiben)
+            raise _Unchanged(f"deutsche Fassung mit Befund fail in {', '.join(kinds)}")
+        for lang in settings.languages[1:]:
+            ids = []
+            for kind in kinds:
+                new = record["texts"][base][kind]
+                record["texts"].setdefault(lang, {})[kind] = [dict(s) for s in new]
+                ids += [f"{lang}.{kind}.{n}" for n in range(1, len(new) + 1)]
+            texts = _translate(src, record, settings, writer, writer_client, written, lang, ids)
+            for sid, text in texts.items():
+                _set_translation(record, settings, sid, text)
+        apply_rule_checks(record, settings, src, names)
+        translation = record["generated"].setdefault("translation", {})
+        first_correction = translation.pop("correction", None)
+        retranslate_fails(src, record, settings, writer, writer_client, names, written)
+        if again := translation.pop("correction", None):
+            log["translationCorrection"] = again
+        if first_correction:
+            translation["correction"] = first_correction
+        stage = "check"
+        record = ai_check(src, record, settings, checker, checker_client, checker_info)
+        checked = Usage.from_dict(record["checks"]["ai"]["usage"])
+        apply_rule_checks(record, settings, src, names)
+    except ModelError as e:
+        (checked if stage == "check" else written).add(e.usage)
+        log["error"] = f"{'KI-Prüfung' if stage == 'check' else 'Schreiben'}: {e}"
+    except _Unchanged as e:
+        log["stopped"] = str(e)
+    after = set(released_kinds(record, settings)[0]) if "error" not in log else set()
+    after = set() if "stopped" in log else after
+    log["accepted"] = after > released
+    log["released"] = [k for k in TEXT_KINDS if k in (after if log["accepted"] else released)]
+    old_written = before["generated"].get("usage")
+    old_checked = before["checks"]["ai"].get("usage")
+    if log["accepted"]:
+        # Die Website nennt das Datum des Texts (generated.date), erstes Schreiben in firstDate
+        record["generated"].setdefault("firstDate", record["generated"].get("date"))
+        record["generated"]["date"] = log["date"]
+        record["generated"]["configVersion"] = settings.version
+    else:
+        # Mehr frei als vorher oder gar nicht: Texte und Prüfung von vorher
+        record = before
+    record["generated"]["usage"] = _merge_usage(old_written, written.as_dict(), writer.price)
+    record["checks"]["ai"]["usage"] = _merge_usage(old_checked, checked.as_dict(), checker.price)
+    log["usage"] = {
+        "writer": written.as_dict(writer.price),
+        "checker": checked.as_dict(checker.price),
+    }
+    record["generated"]["rewrite"] = log
     return apply_rule_checks(record, settings, src, names)
 
 

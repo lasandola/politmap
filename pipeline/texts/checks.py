@@ -665,6 +665,12 @@ def status(record: dict, settings: TextSettings) -> str:
     return "warn" if "warn" in levels else "ok"
 
 
+def fail_findings(record: dict, settings: TextSettings) -> list[dict]:
+    """Alle Befunde fail: Regeln und KI-Prüfung (mit Stufe), Textart unter «text»."""
+    rules = [x for x in (record.get("checks") or {}).get("rules") or [] if x.get("level") == "fail"]
+    return rules + [x for x in ai_findings_as_rules(record, settings) if x["level"] == "fail"]
+
+
 def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...], str]:
     """Textarten, die erscheinen dürfen, sonst leer mit dem Grund (docs/texte.md, «Freigabe
     pro Textart»).
@@ -680,8 +686,7 @@ def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...
         return TEXT_KINDS, ""
     if state != "fail" or not settings.release_per_kind:
         return (), f"Prüfung {state}"
-    failing = [x for x in checks.get("rules") or [] if x.get("level") == "fail"]
-    failing += [x for x in ai_findings_as_rules(record, settings) if x["level"] == "fail"]
+    failing = fail_findings(record, settings)
     blocked = {x.get("text") for x in failing}
     if not failing or not blocked <= set(TEXT_KINDS):
         return (), "Prüfung fail"
