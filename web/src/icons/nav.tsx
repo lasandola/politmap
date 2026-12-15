@@ -1,4 +1,4 @@
-// Zeichen der Tab-Leiste am Handy und der Pfeile in Knöpfen (Redesign Etappe 2, Tafel DSGeschaeftMobil).
+// Zeichen der Tab-Leiste am Handy und der Pfeile in Knöpfen.
 // Eigene Zeichen, Raster 24, Strich 1.6 wie icons/ui.tsx. Nur Schmuck: das Wort steht immer daneben.
 const STROKE = {
   fill: 'none',

@@ -4,12 +4,13 @@ import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { ShareButton } from '../layout/ShareButton'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
-import { DataStatus } from '../layout/DataStatus'
+import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { seasonOf, sessionTitle } from '../lib/sessions'
+import { useStandHeads } from '../lib/standHeads'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { CrossTrend } from '../viz/CrossTrend'
@@ -38,6 +39,8 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
   const patterns = patternsOf(report)
   const k = patterns?.items.length ?? 0
   const counted = report.totals.counted
+  // Datenstand im Kopf: Kapsel wie auf allen Seiten, Sitzungstage aus der jüngsten Session
+  const standHeads = useStandHeads({ [council]: { status: report.status, downloadedAt: report.source.downloadedAt, end: report.end, session: report.sessions?.at(-1) ?? null } })
   const provisional = report.status === 'provisional'
   const legNumber = report.legislature ?? Number(scope.slice(3))
   const legLabel = m.scope.legislatureN(legNumber)
@@ -69,7 +72,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
       <PageHero
         id="leg-h"
         crumbs={[{ label: m.crumbs.report(council_, legLabel) }]}
-        tags={<DataStatus report={report} />}
+        tags={<StandCapsule heads={standHeads} />}
         title={m.bilanz.kicker(council_, legLabel)}
         titleAside={<CouncilSwitch council={council} scope={scope} />}
         aside={

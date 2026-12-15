@@ -3,8 +3,8 @@ import { COUNCILS } from './combined.ts'
 import { decisiveVote, finalSide, finalsForDisplay } from './sessionView.ts'
 import { scoreMode } from './stories.ts'
 
-// «Entschieden in dieser Session» und «Zuletzt entschieden» auf der Startseite (Redesign Etappe 2, Tafeln
-// DSStart und DSStartBeginn). Reine Auswahl ohne React, geprüft in scripts/decided.test.mjs. Zahlen und
+// «Entschieden in dieser Session» und «Zuletzt entschieden» auf der Startseite (docs/ui.md).
+// Reine Auswahl ohne React, geprüft in scripts/decided.test.mjs. Zahlen und
 // Fraktionen kommen unverändert aus dem Export; sortiert wird nur für die Anzeige.
 
 export interface DecidedRow {

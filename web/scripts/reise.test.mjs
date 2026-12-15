@@ -81,3 +81,35 @@ test('Lage: Mindestschritt, Kästchen pro Reihe, Pfad mit Kurve bei Bahnwechsel'
   assert.equal(squareRows(9, 4), 3)
   assert.equal(routePath([{ x: 0, y: 10 }, { x: 10, y: 10 }, { x: 20, y: 50 }]), 'M0 10 L10 10 C15 10 15 50 20 50')
 })
+
+test('Räte einig: «Schluss» nur, wenn eine Schlussabstimmung sicher aussteht', () => {
+  const agreedDraft = (number, title) => ({
+    number,
+    title: name(title),
+    firstCouncil: 'NR',
+    decisions: [
+      { date: '2026-09-21', council: 'NR', key: 'a1', name: name('Beschluss') },
+      { date: '2026-12-01', council: 'SR', key: 'g1', name: name('Zustimmung') },
+    ],
+  })
+  const tails = (drafts, status, votes = []) => reiseOf({ stations: [station('sr', votes)], business: { drafts, status } }, decisionClasses(rules)).rows.map((r) => r.tail)
+  const open = name('Im Rat noch nicht behandelt')
+  // Bundesgesetz, nicht erledigt: Schlussabstimmung steht aus
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesgesetz über X')], open), [{ kind: 'agreed', finalPending: true }])
+  // Einfacher oder nicht unterscheidbarer Bundesbeschluss (Voranschlag): keine Behauptung
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesbeschluss I über den Voranschlag')], open), [{ kind: 'agreed', finalPending: false }])
+  // Erledigtes Geschäft: auch beim Bundesgesetz kein offenes Ende
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesgesetz über X')], name('Erledigt')), [{ kind: 'agreed', finalPending: false }])
+  // Amtlich zur Schlussabstimmung angesetzt, nur ein Entwurf: steht aus; mit mehreren Entwürfen offen gelassen
+  const planned = name('Geplant für die Schlussabstimmung')
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesbeschluss über Y')], planned), [{ kind: 'agreed', finalPending: true }])
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesbeschluss über Y'), agreedDraft(2, 'Bundesbeschluss über Z')], planned), [
+    { kind: 'agreed', finalPending: false },
+    { kind: 'agreed', finalPending: false },
+  ])
+  // Motion ohne Entwurfstitel als Gesetz: keine Behauptung
+  assert.deepEqual(tails([agreedDraft(1, 'Mehr Transparenz')], name('Überwiesen an den Bundesrat')), [{ kind: 'agreed', finalPending: false }])
+  // Schlussabstimmung zur Vorlage schon in den Daten: nicht mehr offen
+  const final = { ...vote('9', '2026-12-19T08:00:00', 1), voteType: 'final' }
+  assert.deepEqual(tails([agreedDraft(1, 'Bundesgesetz über X')], open, [final]), [{ kind: 'agreed', finalPending: false }])
+})

@@ -777,7 +777,7 @@ const it: Messages = {
   // Traduzione: bozza, da far rileggere.
   intro: {
     label: 'Breve introduzione',
-    open: 'In breve: chi decide?',
+    open: 'Guarda l’introduzione',
     skip: 'Salta l’introduzione',
     go: 'Iniziamo',
     toHome: 'Alla pagina iniziale',
@@ -1224,9 +1224,6 @@ const it: Messages = {
     close: 'Chiudi',
   },
   rd: {
-    share: 'Condividi',
-    shareDone: 'Link copiato',
-    shareLabel: (section) => `Copia il link alla sezione «${section}»`,
     next: 'Avanti',
     aiUnreviewed: 'Riassunto IA, non verificato',
     aiReviewed: 'Riassunto IA, verificato da persone',
@@ -1258,6 +1255,7 @@ const it: Messages = {
       squareKey: 'bordato: votazione sul complesso o finale',
       patternsOf: (council) => `Modelli nel ${council}:`,
       tailAgreed: 'Consigli d’accordo, votazione finale ancora aperta.',
+      tailAgreedOnly: 'Consigli d’accordo.',
       tailDifference: (n, to) => `${n === 1 ? 'Un giro' : `${n} giri`} con divergenze. ${to}`,
       backTo: { NR: 'Torna al Consiglio nazionale.', SR: 'Torna al Consiglio degli Stati.' },
       goesTo: { NR: 'Passa al Consiglio nazionale.', SR: 'Passa al Consiglio degli Stati.' },
@@ -1272,7 +1270,7 @@ const it: Messages = {
       toSession: (s) => `Bilancio: ${s}`,
     },
     list: {
-      title: (s) => `Oggetti · ${s}`,
+      title: (s) => `Oggetti della ${s.charAt(0).toLowerCase()}${s.slice(1)}`,
       lead: (n, done) =>
         `${done ? 'In questa sessione' : 'Finora'} ${n === 1 ? '1 oggetto' : `${n} oggetti`} con votazione in Consiglio nazionale e Consiglio degli Stati. Un oggetto trattato in entrambi i Consigli conta una volta.`,
       both: 'Entrambi i Consigli',

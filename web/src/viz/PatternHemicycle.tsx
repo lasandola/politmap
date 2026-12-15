@@ -50,7 +50,7 @@ export interface HemiSlide {
 interface Props {
   slides: HemiSlide[]
   onSlide?: (index: number) => void // gezeigtes Bild, z. B. für den Satz neben dem Halbrund
-  // Hero im Redesign (Tafel DSStart): Anteil und Namen stehen links neben der Karte, darum hier ohne
+  // Hero der Startseite: Anteil und Namen stehen links neben der Karte, darum hier ohne
   // Antwortzeile und ohne Kürzel am Bogen; dafür eine Legende der Fraktionen unter dem Halbrund
   compact?: boolean
 }

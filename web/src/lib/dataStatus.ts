@@ -32,3 +32,33 @@ export function standDate(report: StatusReport, m: Messages): string | null {
   const lastVote = report.votes.filter((v) => v.start.startsWith(lastDay)).map((v) => v.start).sort().at(-1)
   return lastVote ? m.status.standTime(day, lastVote.slice(11, 16)) : day
 }
+
+// Datenstand je Rat für die Kapsel im Kopf (layout/StandCapsule.tsx) und die Beschreibung der Seite
+export interface StandHead extends StatusReport {
+  council: 'NR' | 'SR'
+  end?: string
+}
+
+// «Vorläufig» mit dem letzten Sitzungstag (am Sitzungstag selbst mit der Zeit der letzten Abstimmung),
+// «Abgeschlossen» mit dem letzten Sitzungstag samt Jahr, ohne Sitzungstage dem Ende. Räte mit
+// verschiedenem Stand: beide genannt. Ohne Abrufzeit (die steht im Fuss und auf der Seite Daten).
+export function standSummary(heads: StandHead[], m: Messages): { provisional: boolean; line: string | null } {
+  const provisional = heads.some((h) => h.status === 'provisional')
+  const dates = heads.flatMap((h) => {
+    if (provisional) {
+      const d = h.status === 'provisional' ? standDate(h, m) : null
+      return d ? [{ council: m.council[h.council], date: d }] : []
+    }
+    const day = h.lastSittingDay ?? h.sittingDays?.at(-1) ?? h.end
+    return day ? [{ council: m.council[h.council], date: formatDay(day, m, true) }] : []
+  })
+  return { provisional, line: standLine(dates, m) }
+}
+
+// Beschreibung einer Seite mit vorläufigen Daten: «Satz. (Vorläufig, Stand 15. Dezember)», gleiches
+// Muster wie beim Vorrendern (scripts/prerender-head.mjs, bilanzDescription)
+export function withStand(text: string, heads: StandHead[], m: Messages): string {
+  const s = standSummary(heads, m)
+  if (!s.provisional) return text
+  return `${text} (${[m.status.provisional, s.line].filter(Boolean).join(', ')})`
+}

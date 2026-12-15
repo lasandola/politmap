@@ -1,4 +1,4 @@
-// Bildmarke «Kippender Sitz» (Entscheid N9, Redesign 15.12.2026): Halbrund aus fünf Sitzen, die
+// Bildmarke «Kippender Sitz» (Entscheid N9): Halbrund aus fünf Sitzen, die
 // Mehrheit gefüllt, ein Sitz kippt (Akzent), einer bleibt offen. Geometrie aus dem Logo-Generator,
 // viewBox auf die Sitze zugeschnitten. Sitze in Schriftfarbe, der kippende Sitz in --mark-accent:
 // auf Rot Tacha, auf Weiss Cornflower (gesetzt über .brand).

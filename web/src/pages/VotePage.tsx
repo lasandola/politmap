@@ -1,8 +1,10 @@
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
 import type { ScopeIndex, SessionReport } from '../data/types'
 import { dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
-import { DataStatus } from '../layout/DataStatus'
-import { Arrow, RdHero, RdSection, TopicChips } from '../layout/RdParts'
+import { StandCapsule } from '../layout/StandCapsule'
+import { Arrow, TopicChips } from '../layout/RdParts'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
@@ -149,15 +151,15 @@ export function VotePage({ report, council, scope, voteId }: Props) {
 
   return (
     <main className="page rd-page vote-page" id="main">
-      <RdHero
+      <PageHero
         id="vote-h1"
         crumbs={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes, href: listHref }, { label: voteLabel(vote, m.voteType[vote.voteType]) }]}
-        chips={
+        tags={
           <>
             <span className="tag tag-outline rd-tag-wrap">
               {[vote.business.number, m.voteType[vote.voteType], m.detail.when(formatDayLong(day, m), vote.start.slice(11, 16))].filter(Boolean).join(' · ')}
             </span>
-            <DataStatus report={report} />
+            <StandCapsule heads={[report]} />
           </>
         }
         title={title}
@@ -173,7 +175,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           </section>
         }
       >
-        <div className="rd-lead">
+        <div className="rd-lead rd-lead-stack">
           <p className="rd-lead-main">
             {o !== 'undetermined' && sides.majority.length > 0 && <PatternGlyph groups={groups} majority={sides.majority} />}
             <strong>{headline}</strong>
@@ -182,10 +184,10 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           {meaning && <p className="rd-lead-sub">{meaning === 'adopt' ? m.rd.vote.yesAdopt : m.rd.vote.yesReject}</p>}
           {vote.result.qualifiedMajority && vote.result.required != null && <p className="rd-lead-sub">{m.detail.qualified(vote.result.required)}</p>}
         </div>
-      </RdHero>
+      </PageHero>
 
       {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern, Häppchen «Mehrheit» */}
-      <RdSection id="wer-mit-wem" title={m.detail.usualSection} sub={m.rd.vote.usualSub} share>
+      <PageSection id="wer-mit-wem" title={m.detail.usualSection} sub={m.rd.vote.usualSub}>
         <div className="card rd-card rd-why">
           <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
           <p>
@@ -195,9 +197,9 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           <VoteUsual report={report} vote={vote} leg={leg} />
         </div>
         {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
-      </RdSection>
+      </PageSection>
 
-      <RdSection id="stimmen" title={m.detail.tableTitle} grey>
+      <PageSection id="stimmen" title={m.detail.tableTitle} tone="grey" share={false}>
         <div className="card rd-card table-scroll">
           {/* Rollen ausdrücklich, weil die Tabelle am Handy als Karten erscheint (display ändert sonst die Semantik).
               data-label beschriftet die Zahlen in der Kartenansicht. */}
@@ -280,11 +282,11 @@ export function VotePage({ report, council, scope, voteId }: Props) {
           {m.detail.indexNote} {m.detail.absentNote}
           {vote.result.president > 0 && ` ${m.detail.presidentNote(vote.result.president)}`}
         </p>
-      </RdSection>
+      </PageSection>
 
       {/* Das Geschäft: Themen, Titel, KI-Satz, Angaben, Link zur Geschäftsseite; Häppchen «Kommission» */}
       {(hasTopics || hasAi || hasFacts) && vote.businessId != null && (
-        <RdSection id="geschaeft" title={m.detail.businessTitle}>
+        <PageSection id="geschaeft" title={m.detail.businessTitle} share={false}>
           <div className="card rd-card rd-biz-card">
             <div className="rd-biz-card-main">
               <TopicChips topics={topicChips} />
@@ -325,10 +327,10 @@ export function VotePage({ report, council, scope, voteId }: Props) {
             </p>
           </div>
           {committees.length > 0 && <Nugget id="kommission" figure={() => (kom ? <KommissionFigure nr={kom.nr} sr={kom.sr} seatsNote={kom.seatsNote} /> : null)} />}
-        </RdSection>
+        </PageSection>
       )}
 
-      <RdSection id="weiter" title={m.rd.next}>
+      <PageSection id="weiter" title={m.rd.next} share={false}>
         <nav className="rd-btns" aria-label={m.rd.next}>
           {vote.business.number && (
             <Link className="btn btn-primary" href={`${listHref}?q=${encodeURIComponent(vote.business.number)}`}>
@@ -349,7 +351,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
             {m.rd.vote.councilSession(m.council[report.council], sessionName)} <Arrow />
           </Link>
         </nav>
-      </RdSection>
+      </PageSection>
     </main>
   )
 }

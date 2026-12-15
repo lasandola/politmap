@@ -62,7 +62,7 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
 // page (Geschäftsseite, Tafel IAGeschaeft): eigener Abschnitt mit Titel h2 und grösserer Schrift.
 // Sind Zusammenfassung und einfache Sprache gesperrt (Freigabe pro Textart, docs/texte.md),
 // zeigt auch die Geschäftsseite den Teaser mit Kennzeichnung.
-// noted (Redesign 15.12.2026, Tafel DSGeschaeft): ohne eigenen Titel (der Abschnitt hat ihn), statt
+// noted: ohne eigenen Titel (der Abschnitt hat ihn), statt
 // des Chips der kurze KI-Hinweis mit Zeichen
 export function AiSummary({
   business,

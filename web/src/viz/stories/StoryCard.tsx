@@ -121,7 +121,7 @@ export function StoryCardView({
   const tab = c && !c.active ? -1 : undefined
   const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref })
   const split = quer && cardSplit(card)
-  // Redesign (Tafeln IG1 bis IG7): Daten auf Weiss. Hochkant teilen sich Karten ausser der Einordnung in eine
+  // Daten auf Weiss. Hochkant teilen sich Karten ausser der Einordnung in eine
   // farbige obere Fläche (Entscheid Cornflower, übrige Rot) mit Titel und eine weisse untere mit Zahl und Bild.
   // Quer bleibt eine Fläche je Karte; nur die Entscheidkarte ist dort dunkel (Fraktionsfarben der dunklen Stufe).
   const duo = !split && tone !== 'overview'
@@ -304,7 +304,7 @@ export function Chevron({ dir }: { dir: 1 | -1 }) {
 
 interface Body {
   kicker?: string
-  sign?: ReactNode // Entscheidkarte: grosses Zeichen mit Wort über dem Kurznamen (Tafeln IG2 bis IG4)
+  sign?: ReactNode // Entscheidkarte: grosses Zeichen mit Wort über dem Kurznamen
   title: string
   titleFull?: boolean // Kurzname = ganzer Titel: höchstens zwei Zeilen
   titleLong?: boolean // langer Kurzname: eine Schriftstufe kleiner statt gekürzt (Review R11)
@@ -332,7 +332,7 @@ interface BodyCtx {
   sessionHref: string
 }
 
-// Ständerat im Halbrund der Entscheidkarte: 46 Sitze in drei Reihen (Tafel IG3, Darstellung)
+// Ständerat im Halbrund der Entscheidkarte: 46 Sitze in drei Reihen (Darstellung)
 const SR_ROWS = 3
 // Themenfelder auf der Entscheidkarte nur als kleine Marke: höchstens so viele, danach «+n»
 const TOPIC_MARKS = 3
@@ -399,7 +399,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
                     {on ? m.stories.seats(name(c), sc.seats.total) : name(c)}
                     {!on && <span className="st-off">{m.stories.notSitting(sofar || x.stack.date < x.today)}</span>}
                   </p>
-                  {/* Sar, 12.12.2026: einfach, ohne Kürzel und Legende; Sitze ohne Fraktion grau am Ende des Bogens */}
+                  {/* 12.12.2026: einfach, ohne Kürzel und Legende; Sitze ohne Fraktion grau am Ende des Bogens */}
                   <StoryHall
                     seats={[...councilSeats(sc), ...Array.from({ length: sc.seats.other }, () => ({ code: null, mark: 'fill' as const }))]}
                     labels={[]}

@@ -1,10 +1,12 @@
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { useMemo, useState } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
-import { LANGS, catalogs, formatDayShort, formatFetched, listJoin, pick, useI18n } from '../i18n'
+import { LANGS, catalogs, formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
-import { Arrow, Chevron, PatternSwatch, RdAccordion, RdHero, RdSection, TopicChips } from '../layout/RdParts'
+import { type StandHead, StandCapsule } from '../layout/StandCapsule'
+import { Arrow, Chevron, PatternSwatch, RdAccordion, TopicChips } from '../layout/RdParts'
 import { aiTeaserText } from '../lib/aiTexts'
 import { type StationVote, journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
@@ -39,10 +41,15 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const source = item.stations.filter((s) => s.report === item.source.report).at(-1) ?? last
   const asBusiness = b as unknown as Business
   const status = pick(b.status, lang)
-  // Vorläufig, solange eine Station aus einer laufenden Session stammt
-  const provisional = item.stations.some((s) => s.status === 'provisional')
+  // Brotkrume: Session und Geschäftsliste der jüngsten Session, in der das Geschäft behandelt wurde
+  // (Stationen nach Beginn), nicht der neusten Session überhaupt
   const crumbs = [
-    ...(last ? [{ label: m.rd.biz.crumb, href: sessionBusinessesPath(lang, last.sessionId) }] : []),
+    ...(last
+      ? [
+          { label: sessionTitle(last, lang, m), href: sessionPagePath(lang, last.sessionId) },
+          { label: m.rd.biz.crumb, href: sessionBusinessesPath(lang, last.sessionId) },
+        ]
+      : []),
     { label: m.crumbs.business(number) },
   ]
   // Regeln (Klassen der Beschlüsse) und Muster aus dem Kopf der jüngsten Station je Rat
@@ -60,6 +67,14 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
     return items.length ? [{ council, names: items.map((p) => listJoin(abbrs(groups, p.majority, lang), m)) }] : []
   })
   const totalVotes = item.stations.reduce((n, s) => n + s.votes.length, 0)
+  // Datenstand im Kopf wie auf allen Seiten: je Rat die jüngste Station, Sitzungstage aus ihrem Kopf
+  const standHeads: StandHead[] = COUNCILS.flatMap((c) => {
+    const st = item.stations.filter((s) => s.council === c).at(-1)
+    if (!st) return []
+    const h = c === 'nr' ? nrHead : srHead
+    const head = h?.state === 'ready' ? h.data : null
+    return [{ council: COUNCIL[c], status: st.status, source: { downloadedAt: st.downloadedAt }, end: st.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay }]
+  })
 
   usePageHead({
     lang,
@@ -91,18 +106,13 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
 
   return (
     <main className="page rd-page business-page" id="main">
-      <RdHero
+      <PageHero
         id="biz-h1"
         crumbs={crumbs}
-        chips={
+        tags={
           <>
             <span className="tag tag-outline">{[b.number, b.type ? pick(b.type.label, lang) : ''].filter(Boolean).join(' · ')}</span>
-            {source && (
-              <p className="data-status rd-status">
-                <StatusBadge provisional={provisional} />
-                {fetchedParts(m.status.fetchedStart, <time dateTime={source.downloadedAt}>{formatFetched(source.downloadedAt)}</time>)}
-              </p>
-            )}
+            <StandCapsule heads={standHeads} />
           </>
         }
         title={title}
@@ -116,24 +126,24 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
         }
       >
         <TopicChips topics={item.topicFields.map((t) => ({ id: t.id, label: pick(t.label, lang) }))} />
-      </RdHero>
+      </PageHero>
 
-      <RdSection id="worum" title={m.ai.title}>
+      <PageSection id="worum" title={m.ai.title} share={false}>
         <div className="rd-worum">
           <AiSummary key={item.businessId} business={asBusiness} page noted />
           <Facts item={item} />
         </div>
-      </RdSection>
+      </PageSection>
 
       {item.stations.length > 0 && (
-        <RdSection id="reise" title={m.businessPage.journeyTitle} sub={b.drafts ? m.rd.biz.reiseSub : m.rd.biz.reiseSubNoDrafts} share grey>
+        <PageSection id="reise" title={m.businessPage.journeyTitle} sub={b.drafts ? m.rd.biz.reiseSub : m.rd.biz.reiseSubNoDrafts} tone="grey">
           <div className="card rd-reise-card">
             <Reise item={item} classes={classes} laneLabel="auto" />
           </div>
           <ReiseLegend item={item} classes={classes} patterns={patterns} />
           <Nugget id="reise" figure={() => <ReiseFigure />} />
           <StationList item={item} />
-        </RdSection>
+        </PageSection>
       )}
 
       <NextLinks item={item} total={totalVotes} />
@@ -315,7 +325,7 @@ function NextLinks({ item, total }: { item: BusinessAcross; total: number }) {
   const number = item.business.number ?? String(item.businessId)
   const topic = item.topicFields[0]
   return (
-    <RdSection id="weiter" title={m.rd.next}>
+    <PageSection id="weiter" title={m.rd.next} share={false}>
       <nav className="rd-btns" aria-label={m.rd.next}>
         {total > 0 && (
           <a className="btn btn-primary" href="#all-votes">
@@ -331,6 +341,6 @@ function NextLinks({ item, total }: { item: BusinessAcross; total: number }) {
           {m.rd.biz.toSession(sessionTitle(last, lang, m))} <Arrow />
         </Link>
       </nav>
-    </RdSection>
+    </PageSection>
   )
 }

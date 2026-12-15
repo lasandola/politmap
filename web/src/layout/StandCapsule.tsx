@@ -1,32 +1,20 @@
-import { formatDay, useI18n } from '../i18n'
-import { type StatusReport, standDate, standLine } from '../lib/dataStatus'
+import { useI18n } from '../i18n'
+import { type StandHead, standSummary } from '../lib/dataStatus'
 import { Sep } from './DataStatus'
 import { StatusIcon } from './StatusIcon'
 
-// Datenstand-Kapsel im Kopf einer Seite (Redesign Etappe 2, Tafeln DSStart, DSStartBeginn, DSSession):
-// «Vorläufig · Stand 15. Dezember, 13:15 Uhr» bzw. «Abgeschlossen · Stand 2. Oktober 2026». Vorläufig der
-// letzte Sitzungstag mit Daten, am Sitzungstag selbst mit der Zeit der letzten Abstimmung, sofern die
-// Abstimmungen geladen sind (lib/dataStatus.ts). Räte mit verschiedenem Stand: beide genannt. Die
-// Abrufzeit steht nicht hier, sondern im Fuss (Quellenzeile) und auf der Seite Daten.
-export interface StandHead extends StatusReport {
-  council: 'NR' | 'SR'
-  end?: string
-}
+export type { StandHead }
 
+// Datenstand-Kapsel im Kopf jeder Seite (docs/ui.md, Wortlaut): «Vorläufig · Stand 15. Dezember,
+// 13:15 Uhr» bzw. «Abgeschlossen · Stand 2. Oktober 2026». Vorläufig der letzte Sitzungstag mit Daten,
+// am Sitzungstag selbst mit der Zeit der letzten Abstimmung, sofern die Abstimmungen geladen sind
+// (lib/dataStatus.ts). Räte mit verschiedenem Stand: beide genannt. Die Abrufzeit steht nicht hier,
+// sondern im Fuss (Quellenzeile) und auf der Seite Daten. Das Vorrendern liest .stand-cap-status und
+// .stand-cap-line für die Beschreibung vorläufiger Seiten (scripts/prerender.mjs).
 export function StandCapsule({ heads, className }: { heads: StandHead[]; className?: string }) {
   const { m } = useI18n()
   if (!heads.length) return null
-  const provisional = heads.some((h) => h.status === 'provisional')
-  const dates = heads.flatMap((h) => {
-    if (provisional) {
-      const d = h.status === 'provisional' ? standDate(h, m) : null
-      return d ? [{ council: m.council[h.council], date: d }] : []
-    }
-    // Abgeschlossen: letzter Sitzungstag mit Jahr, ohne Sitzungstage das Ende der Session
-    const day = h.lastSittingDay ?? h.sittingDays?.at(-1) ?? h.end
-    return day ? [{ council: m.council[h.council], date: formatDay(day, m, true) }] : []
-  })
-  const line = standLine(dates, m)
+  const { provisional, line } = standSummary(heads, m)
   return (
     <p className={`stand-cap${className ? ` ${className}` : ''}`}>
       <StatusIcon provisional={provisional} />

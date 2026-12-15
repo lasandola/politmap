@@ -1,15 +1,17 @@
 import { useMemo } from 'react'
 import type { CouncilKey, LegislatureBoth, LegislatureBothSession, ScopeIndex, SessionHead } from '../data/types'
-import { formatDay, formatFetched, listJoin, pct, pick, useI18n } from '../i18n'
+import { formatDay, listJoin, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
+import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
-import { councilsOf, latestDownload } from '../lib/combined'
+import { councilsOf } from '../lib/combined'
 import { abbrs, orderedGroups } from '../lib/groups'
 import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
+import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
+import { useStandHeads } from '../lib/standHeads'
 import { type CouncilSlug, reportPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { legSessionLine, legSessionsState } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
@@ -21,7 +23,7 @@ import { PatternGlyph } from '../viz/PatternGlyph'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
-// Legislatur beider Räte (/de/leg52/, Tafel DSLegislatur, Redesign 15.12.2026): roter Kopf mit der
+// Legislatur beider Räte (/de/leg52/): roter Kopf mit der
 // häufigsten Mehrheit je Rat als weisse Karten, die Muster je Rat mit Säulen Session für Session und
 // Häppchen «Legislatur», die Schlussabstimmungen Session für Session, Weiter. Muster und Mehrheiten
 // bleiben pro Rat (Rats-Index); übrige Zahlen aus legislature-<n>.json.
@@ -29,24 +31,33 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
   const { lang, m } = useI18n()
   const title = pick(data.title, lang).trim() || m.scope.legislatureN(data.legislature)
   const councils = councilsOf(data)
-  const fetched = latestDownload(data)
   const total = m.sessionPage.businesses(data.businesses.total)
   const nr = data.councils.nr
   const sr = data.councils.sr
   const lead = nr && sr ? m.legBoth.lead(total, nr.businesses, sr.businesses, data.businesses.both) : councils.length ? m.legBoth.leadOne(m.council[COUNCIL[councils[0]]], total) : ''
   const [leadA, ...leadB] = lead.split(total)
   const provisional = data.status === 'provisional'
-  const badge = provisional ? m.status.provisional : m.status.final
   const state = legSessionsState(data.sessions)
   const hubs = useHubs(data.legislature, data.reports)
   const k = Math.max(0, ...hubs.map((h) => Math.min(4, h.patterns.items.length)))
   const newest = data.sessions.at(-1)
+  // Datenstand im Kopf wie auf allen Seiten: je Rat Sitzungstage aus seiner jüngsten Session
+  const standHeads = useStandHeads(
+    Object.fromEntries(
+      councils.flatMap((c) => {
+        const x = data.councils[c]
+        const src = data.source[c]
+        const last = data.sessions.filter((s) => s.councils.includes(c)).at(-1)
+        return x && src ? [[c, { status: x.status, downloadedAt: src.downloadedAt, end: x.end, session: last ? `${c}-${last.sessionId}` : null }]] : []
+      }),
+    ),
+  )
 
   usePageHead({
     lang,
     path: `leg${data.legislature}/`,
     title: [title, m.brand].join(' · '),
-    description: provisional && fetched ? `${lead} (${badge}, ${m.status.fetched(formatFetched(fetched))})` : lead,
+    description: withStand(lead, standHeads, m),
   })
 
   return (
@@ -57,18 +68,8 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
         tags={
           <>
             <span className="tag tag-outline">{provisional ? m.legBoth.kickerSince(formatDay(data.start, m, true)) : m.legBoth.kicker(formatDay(data.start, m, true), formatDay(data.end, m, true))}</span>
-            <p className="data-status">
-              <StatusBadge provisional={provisional} />{' '}
-              <span>
-                {state.count > 0 && (
-                  <>
-                    {m.legBoth.sessions(state.count, state.running)}
-                    {fetched && <Sep />}
-                  </>
-                )}
-                {fetched && fetchedParts(state.count > 0 ? m.status.fetched : m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}
-              </span>
-            </p>
+            {state.count > 0 && <span className="tag tag-outline">{m.legBoth.sessions(state.count, state.running)}</span>}
+            <StandCapsule heads={standHeads} />
           </>
         }
         title={title}

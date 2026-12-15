@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ShareIcon } from '../icons/ui'
 import { useI18n } from '../i18n'
 
-// «Teilen» je Abschnitt (Redesign Etappe 2): teilt die Adresse der Seite mit dem Sprung zum Abschnitt.
+// «Teilen» je Abschnitt: teilt die Adresse der Seite mit dem Sprung zum Abschnitt.
 // Mit Web Share API (Handy) das Teilen-Menü des Geräts, sonst Kopieren in die Zwischenablage mit
 // Rückmeldung. Kein Bild, nur der Link. title: Name des Abschnitts für das Teilen-Menü und den Vorleser.
 export function ShareButton({ anchor, title, iconOnly = false }: { anchor: string; title: string; iconOnly?: boolean }) {

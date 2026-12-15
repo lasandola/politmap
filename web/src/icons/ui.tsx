@@ -1,4 +1,4 @@
-// Eigene Bedienzeichen (Redesign 15.12.2026), keine Icon-Bibliothek. Raster 24, Strich 1.6 wie
+// Eigene Bedienzeichen, keine Icon-Bibliothek. Raster 24, Strich 1.6 wie
 // Lupe und Pfeile der Website. Nur Schmuck: das Wort steht immer daneben oder im aria-label des Knopfs.
 const STROKE = {
   fill: 'none',

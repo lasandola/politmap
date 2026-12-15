@@ -9,7 +9,7 @@ import { entryStacks, headlineCards, isRunning, shortName } from '../../lib/stor
 import { dayShort } from './helpers'
 import { LazyBundeshaus, LazyViewer } from './lazy'
 
-// Einstieg der Session-Stories (Redesign Etappe 2, Tafel DSStart «Tag für Tag im Bundeshaus»): Kopf mit
+// Einstieg der Session-Stories: Kopf mit
 // Session und Knopf «Alle Stories zeigen», darunter höchstens TILES Kacheln im Hochformat: «bisher» auf
 // Rot, die Tage auf Cornflower, je mit der Bundeshaus-Zeichnung. Eine Tageskachel nennt Tag, Rat und den
 // Kurznamen des ersten Hauptentscheids. Jede Kachel ist ein echter Link auf die Seite mit allen Karten des

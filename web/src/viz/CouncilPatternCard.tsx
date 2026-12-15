@@ -17,7 +17,7 @@ interface Props {
   minVotes: number
 }
 
-// Karte eines Rats (Tafel DSLegislatur): die Muster der Legislatur mit Stufenfarbe, Zeichen, Fraktionen
+// Karte eines Rats: die Muster der Legislatur mit Stufenfarbe, Zeichen, Fraktionen
 // und Anzahl, darunter die Säulen Session für Session. Die Stufenfarbe verbindet Zeile und Säule; die
 // Farben gelten nur innerhalb der Karte, weil jeder Rat eigene Muster hat.
 export function CouncilPatternCard({ council, showCouncil = false, groups, items, counted, perSession, sessions, hrefOf, minVotes }: Props) {

@@ -2,13 +2,14 @@ import type { AggregateHead, GroupCode, ReportHead, SessionReport } from '../dat
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { DataStatus } from '../layout/DataStatus'
+import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, reportPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
+import { useStandHeads } from '../lib/standHeads'
 import { GeschlossenFigure, Nugget } from '../viz/Nugget'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { SeatHall } from '../viz/SeatHall'
@@ -23,7 +24,7 @@ interface Props {
   sessions: IndexedSession[] // für den Titel der jüngsten Session (Stand der Sitze)
 }
 
-// Fraktionsansicht (Vision PR 4, Regel 12; Tafel DSFraktion, Redesign 15.12.2026): roter Kopf mit
+// Fraktionsansicht (Vision PR 4, Regel 12): roter Kopf mit
 // Halbrund der Sitze auf weisser Karte, dann Übereinstimmung, Geschlossenheit, Muster, Weiter mit
 // den anderen Fraktionen. Immer alle Fraktionen in fester Folge, keine
 // Sortierung, keine Erfolgsquote, nie einzelne Ratsmitglieder. Übereinstimmung mit jeder anderen
@@ -35,6 +36,8 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
   const g = groups.find((x) => x.code.toLowerCase() === code)
   const legLabel = m.scope.legislatureN(report.legislature ?? 0)
   const sessionName = session ? sessionTitle(session, lang, m) : null
+  // Datenstand: gewählte Session, sonst die Legislatur (Sitzungstage aus ihrer jüngsten Session)
+  const legStand = useStandHeads(session ? {} : { [council]: { status: report.status, downloadedAt: report.source.downloadedAt, end: report.end, session: report.sessions?.at(-1) ?? null } })
   if (!g) {
     return (
       <main className="page wrap" id="main">
@@ -65,7 +68,7 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
         tags={
           <>
             <span className="tag tag-outline">{m.group.kicker(m.council[report.council], sessionName ? m.group.periodBoth(legLabel, sessionName) : legLabel)}</span>
-            <DataStatus report={session ?? report} />
+            <StandCapsule heads={session ? [session] : legStand} />
           </>
         }
         title={m.crumbs.group(abbr)}

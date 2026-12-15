@@ -19,7 +19,7 @@ export function councilSeats(c: StoriesCouncil, mark: (code: GroupCode) => SeatM
   return c.seats.groups.flatMap((g) => Array.from({ length: g.seats }, () => ({ code: g.code, mark: mark(g.code) })))
 }
 
-// Sitze einer Abstimmung (Redesign, Tafeln IG2 bis IG4): je Fraktion Ja (gefüllt), Enthaltung (blass),
+// Sitze einer Abstimmung: je Fraktion Ja (gefüllt), Enthaltung (blass),
 // Nein (Ring), ohne Stimme (klein grau)
 export function voteSeats(v: StoryVote): HallSeat[] {
   return v.groups.flatMap((g) => [

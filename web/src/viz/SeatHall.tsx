@@ -14,7 +14,7 @@ interface Props {
 const W = 400
 const H = 214
 
-// Halbrund ohne Bewegung (Tafeln DSRat, DSFraktion): ein Punkt pro Sitz, gefüllt die Fraktionen in
+// Halbrund ohne Bewegung: ein Punkt pro Sitz, gefüllt die Fraktionen in
 // filled, umrandet die übrigen in ihrer Farbe, grau die Sitze ohne ausgewertete Fraktion. Lage aus
 // lib/hall.ts (gleich wie Intro und Häppchen), Sitze aus dem Export. Nur auf weisser Fläche.
 export function SeatHall({ groups, total, filled, label, faint = false }: Props) {

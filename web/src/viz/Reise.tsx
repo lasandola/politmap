@@ -17,7 +17,7 @@ import {
 } from '../lib/reise'
 import { navigate, votePath } from '../lib/route'
 
-// «Reise durch beide Räte» (Redesign 15.12.2026, Tafeln DSGeschaeft und DSGeschaeftMobil): pro Vorlage
+// «Reise durch beide Räte»: pro Vorlage
 // zwei Bahnen, Ständerat oben, Nationalrat unten; die Linie pendelt pro Runde (Rat, Tag) zwischen
 // ihnen. Knoten: amtliche Beschlüsse nach Klasse aus den Regeln; Kästchen: die Abstimmungen dazu,
 // nach Muster gefärbt, Gesamt- und Schlussabstimmungen umrandet; offenes Ende gestrichelt. Die
@@ -113,12 +113,13 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
     ...reise.rows.map((r, i) => ({ key: `d${r.number ?? i}`, row: r, votes: r.votes })),
     ...(reise.loose ? [{ key: 'loose', row: null, votes: reise.loose }] : []),
   ]
-  const anyAgreed = reise.rows.some((r) => r.tail?.kind === 'agreed')
+  // «Schluss» nur, wenn bei einer Vorlage eine Schlussabstimmung sicher aussteht (lib/reise.ts)
+  const anyFinal = reise.rows.some((r) => r.tail?.kind === 'agreed' && r.tail.finalPending)
   const inner = (
     <div className="rd-reise-grid" style={{ ['--rd-label' as string]: wide ? `${LABEL_COL}px` : '0px', ['--rd-view' as string]: `${available}px` }}>
       <div className="rd-reise-head">
         {wide && <div />}
-        <Header g={g} rounds={reise.rounds} item={item} lang={lang} endLabel={anyAgreed ? m.rd.biz.end : ''} wide={wide} />
+        <Header g={g} rounds={reise.rounds} item={item} lang={lang} endLabel={anyFinal ? m.rd.biz.end : ''} wide={wide} />
       </div>
       {rows.map(({ key, row, votes }) => (
         <div key={key} className="rd-reise-row">
@@ -197,7 +198,9 @@ function RowLabel({ row, hasDrafts, title }: { row: ReiseRow | null; hasDrafts: 
   const t = row.tail
   const tail =
     t?.kind === 'agreed'
-      ? m.rd.biz.tailAgreed
+      ? t.finalPending
+        ? m.rd.biz.tailAgreed
+        : m.rd.biz.tailAgreedOnly
       : t?.kind === 'difference'
         ? m.rd.biz.tailDifference(t.rounds, m.rd.biz.backTo[COUNCIL[t.to]])
         : t?.kind === 'pending'
@@ -254,7 +257,7 @@ function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; r
         </g>
       ))}
       {pts.length > 1 && <path className="rd-route" d={routePath(pts)} />}
-      {last && tail?.kind === 'agreed' && (
+      {last && tail?.kind === 'agreed' && tail.finalPending && (
         <>
           <path className="rd-route is-open" d={routePath([pts.at(-1)!, { x: g.xEnd - 16, y: midY }])} />
           <rect className="rd-end" x={g.xEnd - 16} y={lanes.sr - 14} width={32} height={lanes.nr - lanes.sr + 28} rx={16} />
@@ -302,7 +305,7 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
   const reise = useMemo(() => reiseOf(item, classes), [item, classes])
   const present = new Set(reise.rows.flatMap((r) => r.nodes.map((n) => n.cls)))
   const order: DecisionClass[] = ['adopted', 'difference', 'agreed', 'rejected', 'other']
-  const open = reise.rows.some((r) => r.tail && r.tail.kind !== 'last')
+  const open = reise.rows.some((r) => r.tail && r.tail.kind !== 'last' && !(r.tail.kind === 'agreed' && !r.tail.finalPending))
   return (
     <div className="rd-legend">
       {(present.size > 0 || open) && (

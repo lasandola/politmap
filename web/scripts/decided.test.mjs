@@ -1,4 +1,4 @@
-// Probe für src/lib/decided.ts («Entschieden» auf der Startseite, Redesign Etappe 2): Auswahl aus den
+// Probe für src/lib/decided.ts («Entschieden» auf der Startseite): Auswahl aus den
 // Stories und den Schlussabstimmungen, umstrittenste zuerst. Daten erfunden. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'

@@ -1,7 +1,7 @@
 /* Gestaltung der Oberfläche (öffentlicher Name: Politmap).
    Farben als Variablen: hell, dunkel und automatisch nach Systemeinstellung.
    Einbettungen setzen das Thema über ?theme=light|dark|auto (data-theme auf <html>).
-   Redesign Etappe 1 (15.12.2026, Tafel DSGrundlagen): Marke Rot (Sienna → Plum) nur in Kopf und
+   Gestaltung siehe docs/ui.md (Look): Marke Rot (Sienna → Plum) nur in Kopf und
    Titelflächen, Daten immer auf Weiss; Bedienung Cornflower; Grau in sechs Stufen; Schrift Figtree.
    Kontraste gerechnet (WCAG 2.2 AA): Weiss auf Plum 7.3:1, auf Sienna 12.1:1; Cornflower auf Weiss
    13.9:1; Tacha auf Rot nur für Schmuck (Logo, 4.5:1 auf Plum). */
@@ -137,7 +137,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Dunkel: eigene Stufen, nicht automatisch umgekehrt (abgeleitet, Tafel DSGrundlagen). data-theme
+/* Dunkel: eigene Stufen, nicht automatisch umgekehrt (abgeleitet). data-theme
    setzt index.html vor dem ersten Zeichnen, aus ?theme= oder der Systemeinstellung. */
 :root[data-theme='dark'] {
   --bg: #121212;
@@ -210,7 +210,7 @@ button { font: inherit; color: inherit; }
 .app-body { min-height: 100vh; display: flex; flex-direction: column; }
 .app-body > * { flex: none; width: 100%; min-width: 0; }
 
-/* Kopf: roter Verlauf (Marke) mit weisser Schrift (Redesign 15.12.2026). Farben nur an den Teilen
+/* Kopf: roter Verlauf (Marke) mit weisser Schrift. Farben nur an den Teilen
    selbst, nicht vererbt: das Suchfeld klappt eine weisse Trefferliste auf, die ihre eigenen Farben trägt. */
 .site-header { background: var(--brand-from) var(--brand); position: sticky; top: 0; z-index: 20; }
 .site-header .wrap { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; padding-block: 12px; }
@@ -1079,7 +1079,7 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
   .doc-more .btn-outline svg { transition: none; }
 }
 
-/* Themenfelder (config/topics.yaml, Etappe 1). Zeichen einfarbig in der Textfarbe, nie in
+/* Themenfelder (config/topics.yaml). Zeichen einfarbig in der Textfarbe, nie in
    Fraktionsfarben, und immer mit dem Namen daneben (ausser im Teppich, dort im Tooltip). */
 .topic-icon { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--sec); }
 .topic-icon svg { width: 100%; height: 100%; display: block; }
@@ -1135,7 +1135,7 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
   .topic-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 
-/* Startseite nach der neuen Vision (7.12.2026; seit Redesign 15.12.2026 neutral Grau 20, bis die Seiten umgebaut sind): Der Hero hebt sich durch eine
+/* Startseite nach der neuen Vision (7.12.2026; die heutige Gestaltung steht weiter unten): Der Hero hebt sich durch eine
    eigene Fläche ab, die in Hell und Dunkel je einen Ton vom Hintergrund abweicht, und durch sehr grosse
    Serifenschrift. Nie invertiert: Hell bleibt hell, Dunkel bleibt dunkel. */
 :root { --hero-bg: var(--grey-20); --hero-line: var(--grey-30); --hero-text: var(--grey-80); }
@@ -3165,7 +3165,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-conn { stroke: var(--c-sec); stroke-width: 1.4; }
 .st-note { flex: none; margin-top: 6px; min-width: 0; }
 .st-line { margin: 0; font: 400 11.5px/1.4 var(--sans); color: var(--c-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Geschäft auf Ergebniskarten ganz lesbar (Sar, 12.12.2026), Entwurf höchstens zwei Zeilen */
+/* Geschäft auf Ergebniskarten ganz lesbar (12.12.2026), Entwurf höchstens zwei Zeilen */
 .st-biz { margin: 0 0 4px; font: 500 13px/1.4 var(--sans); color: var(--c-ink); text-wrap: pretty; overflow-wrap: break-word; }
 .st-line.st-line-2 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .st-key { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 0; font: 400 11px/1.35 var(--sans); color: var(--c-sec); }
@@ -3402,7 +3402,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-entry-kick { position: relative; z-index: 1; margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--st-ov-acc); }
 .st-entry-h { position: relative; z-index: 1; margin: 0; max-width: 9.5em; font: var(--fw-title) 30px/1.12 var(--serif); color: var(--st-ov-ink); text-wrap: balance; }
 .st-entry-bh { position: absolute; right: 12px; bottom: 0; width: min(190px, 50%); height: auto; color: var(--st-ov-acc); --bh-sw: 0.75px; }
-/* Kacheln umbrechen statt seitwärts scrollen: nichts wird angeschnitten (Sar, 12.12.2026). Innenrand 5 px
+/* Kacheln umbrechen statt seitwärts scrollen: nichts wird angeschnitten (12.12.2026). Innenrand 5 px
    = Ring der Kachel (3 + 2 px), so schliessen Ring und Kopf links und rechts bündig ab. */
 .st-tiles { list-style: none; margin: 0; padding: 5px; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 14px; }
 .st-tiles li { min-width: 0; }
@@ -3428,7 +3428,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-tile.tone-sofar .st-tile-day, .st-tile.tone-sofar .st-tile-clock { color: var(--st-bi-acc); }
 .st-tile-clock { display: flex; }
 .st-tile-label { font: 500 11.5px/1.2 var(--sans); }
-/* Anklickbar machen (Sar, 12.12.2026): dezentes Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
+/* Anklickbar machen (12.12.2026): dezentes Abspielzeichen oben auf jeder Kachel (statt der Strichlinie), Kachel hebt sich bei Hover */
 .st-tile { position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .st-tile:hover { transform: translateY(-3px); }
 .st-tile-play {
@@ -3469,7 +3469,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .st-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .st-others a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Redesign Etappe 1 (15.12.2026, Tafel DSGrundlagen): Grundbausteine für die Seiten.
+/* Grundbausteine für die Seiten (docs/ui.md, Look).
    Knöpfe und Chips als Pille; Karten weiss mit Haarlinie und Hauch Schatten; Status mit Wort und
    Zeichen. Auf roten Flächen (.on-brand) gelten eigene Farben. */
 .site-footer { background: var(--panel); border-top: 0; }
@@ -3559,8 +3559,25 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
   background: transparent; color: var(--on-brand); box-shadow: none; border: 1px solid var(--on-brand-faint); padding: 3px 9px;
 }
 
-/* Redesign: Rat, Legislatur, Fraktion */
-/* Tafeln DSRat, DSLegislatur, DSFraktion (15.12.2026). Roter Kopf (.rd-hero) mit weissen Karten,
+/* Auswahlband (Zeitraum, Thema) auf Seiten mit rotem Kopf: Teil des Kopfs, gleiche Fläche wie sein
+   Anfang, Bedienung wie auf Rot. Das aufgeklappte Feld ist eine weisse Karte mit normalen Farben. */
+.scope.on-brand { background: var(--brand-from); border-bottom-color: transparent; }
+.scope.on-brand.stuck { border-bottom-color: var(--on-brand-faint); }
+.scope.on-brand .scope-row .segmented { background: rgb(255 255 255 / 16%); border-color: var(--on-brand-faint); }
+.scope.on-brand .scope-row .segmented :is(a, button, span) { color: var(--on-brand); }
+.scope.on-brand .scope-row .segmented :is(.current, [aria-current='page']) { background: #ffffff; color: var(--cornflower); }
+.scope.on-brand .scope-row .segmented .current:hover { background: var(--cornflower-10); }
+.scope.on-brand .scope-row .segmented :is(a:not([aria-current]), button:not(.current):not(:disabled)):hover { background: rgb(255 255 255 / 14%); }
+.scope.on-brand .scope-row .segmented button:disabled { color: var(--on-brand-sec); opacity: 1; }
+.scope.on-brand .scope-pill { background: transparent; border-color: var(--on-brand-faint); color: var(--on-brand); }
+.scope.on-brand .scope-pill:is(:hover, [aria-expanded='true'], .active) { border-color: var(--on-brand); }
+.scope.on-brand .scope-pill-group .scope-x { color: var(--on-brand); border-color: var(--on-brand-faint); }
+.scope.on-brand :is(.scope-meta, button.link) { color: var(--on-brand); }
+.scope.on-brand .scope-pop { color: var(--ink); }
+.scope.on-brand .scope-card a { color: var(--ink); }
+.scope.on-brand .scope-card :focus-visible { outline-color: var(--focus); }
+
+/* Unterseiten: Rat, Legislatur, Fraktion und die übrigen mit rotem Kopf (.rd-hero) und weissen Karten,
    darunter Abschnitte (.rd-sec) auf Weiss oder Grau 20. Muster in vier Stufen Cornflower, übrige
    Grau 30; dunkel eigene Stufen. Lila nur im Häppchen «Kurz erklärt», nirgends sonst auf diesen Seiten. */
 .rd-page {
@@ -3582,29 +3599,29 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; }
 
 /* Kopf: rot, Brotkrume, Kapseln, Titel; rechts die Aussage als weisse Karte */
-.rd-hero { padding-block: 32px 48px; }
-.rd-hero-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: end; }
+.rd-hero { padding-block: 28px 52px; }
+.rd-hero-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 48px; align-items: start; }
 .rd-hero-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .rd-hero-aside { min-width: 0; }
-.rd-hero .breadcrumbs ol { color: var(--on-brand-sec); }
+.rd-hero .breadcrumbs ol, .rd-hero .breadcrumbs [aria-current='page'] { color: var(--on-brand); }
 .rd-hero .breadcrumbs a { color: var(--on-brand); text-decoration-color: var(--on-brand-line); }
 .rd-hero .breadcrumbs a:hover { color: var(--on-brand); text-decoration-color: var(--on-brand); }
 .rd-hero .breadcrumbs li + li::before { color: var(--on-brand-sec); }
-.rd-hero .breadcrumbs [aria-current='page'] { color: var(--on-brand); }
 .rd-hero-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .rd-hero-tags .tag { white-space: normal; max-width: 100%; }
-.rd-hero-tags .data-status { margin: 0; font: 500 14px/1.4 var(--font); }
 .rd-hero-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.rd-hero-title h1 { margin: 0; font: 800 var(--fs-h1)/1.1 var(--font); letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.rd-hero-title h1 { margin: 0; font: var(--fw-title) clamp(30px, 4.2vw, 44px)/1.1 var(--font); letter-spacing: -0.01em; text-wrap: pretty; overflow-wrap: anywhere; min-width: 0; }
 .rd-hero .rd-lead, .rd-hero .sx-lead { color: var(--on-brand); }
 .rd-hero .sx-kpis { margin: 0; }
 .rd-hero .sx-lead { margin: 0; max-width: 760px; font: 400 18px/1.45 var(--font); }
 .rd-hero .sx-lead strong { font-weight: 700; color: var(--on-brand); }
-/* Rat-Schalter auf Rot: weiss umrandet, gewählt weiss mit Schrift Cornflower */
-.rd-hero .segmented { background: rgb(255 255 255 / 16%); border: 0; box-shadow: inset 0 0 0 1.5px var(--on-brand-line); padding: 4px; }
-.rd-hero .segmented a, .rd-hero .segmented button { color: var(--on-brand); font-weight: 700; }
-.rd-hero .segmented [aria-current='page'], .rd-hero .segmented [aria-pressed='true'] { background: #ffffff; color: var(--cornflower); }
-.rd-hero .segmented button:disabled { color: var(--on-brand-sec); }
+/* Rat-Schalter auf Rot: weiss umrandet, gewählt weiss mit Schrift Cornflower.
+   Nur ausserhalb weisser Karten: in Karten gelten die normalen Farben (gewählt --primary mit --on-primary). */
+.rd-hero .segmented:not(.card *, .bk-card *) { background: rgb(255 255 255 / 16%); border: 0; box-shadow: inset 0 0 0 1.5px var(--on-brand-line); padding: 4px; }
+.rd-hero .segmented:not(.card *, .bk-card *) :is(a, button) { color: var(--on-brand); font-weight: 700; }
+.rd-hero .segmented:not(.card *, .bk-card *) :is([aria-current='page'], [aria-pressed='true']) { background: #ffffff; color: var(--cornflower); }
+.rd-hero .segmented:not(.card *, .bk-card *) button:disabled { color: var(--on-brand-sec); }
+.rd-hero :is(.card, .bk-card) .segmented :is([aria-current='page'], [aria-pressed='true']) { background: var(--primary); color: var(--on-primary); }
 /* Weisse Karten im Kopf: eigene Schrift- und Fokusfarben, nichts vom Rot erben */
 .rd-hero .card, .rd-hero .bk-card { color: var(--ink); }
 .rd-hero .card a, .rd-hero .bk-card a { color: var(--ink); }
@@ -3612,11 +3629,12 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-hero .card .tag-outline { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
 .rd-hero-empty { padding: 24px 28px; }
 .rd-hero-empty .bk-h { margin: 0; font: 700 22px/1.3 var(--font); }
+/* Aussage rechts ab 1000 px; Seiten mit Folien (Rat, Legislatur) und Halbrund (Fraktion) breiter */
 @media (min-width: 1000px) {
-  .rd-hero { padding-block: 40px 56px; }
-  .rd-hero.with-aside .rd-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 48px; }
-  .rd-hero-title h1 { font-size: 44px; }
+  .rd-hero.with-aside .rd-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, var(--hero-aside, 440px)); }
+  .rd-report, .legislature, .group-page, .leg-both-page { --hero-aside: 540px; }
 }
+@media (max-width: 640px) { .rd-hero { padding-block: 20px 32px; } }
 
 /* Aussagen als Karte (Folien der Bilanz): «Aussage 1 von 3», Pfeile, Satz, Halbrund, Vergleich */
 .bk.bk-card {
@@ -3672,15 +3690,15 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-page .guide-wrap .di { background: var(--guide-bg); }
 .rd-page .guide-wrap { --accent-bg: var(--done-bg); --accent: var(--primary); --accent-on: var(--on-primary); --accent-text: var(--sec); }
 
-/* Abschnitte */
-.rd-sec { padding-block: 56px; }
+/* Abschnitte: Titel, Unterzeile, rechts «Teilen» (components/PageSection.tsx) */
+.rd-sec { padding-block: 48px; }
 .rd-sec.rd-grey { background: var(--panel); }
-.rd-sec-in { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.rd-sec-in { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .rd-sec-in > * { min-width: 0; }
 .rd-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
-.rd-sec-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 420px; }
-.rd-sec-head h2, .rd-pad h2 { margin: 0; font: 700 var(--fs-h2)/var(--lh-h2) var(--font); letter-spacing: -0.01em; text-wrap: pretty; color: var(--ink); }
-.rd-sub { margin: 0; max-width: 760px; font: 400 16px/1.45 var(--font); color: var(--sec); }
+.rd-sec-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 760px; flex: 1 1 420px; }
+.rd-sec-head h2, .rd-pad h2 { margin: 0; font: var(--fw-title) var(--fs-h2)/var(--lh-h2) var(--font); letter-spacing: -0.01em; text-wrap: pretty; color: var(--ink); }
+.rd-sub { margin: 0; max-width: 760px; font: 400 15px/1.45 var(--font); color: var(--sec); }
 .rd-sec-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .rd-sec-tools .b-howto { max-width: 360px; }
 .share-wrap { position: relative; display: inline-flex; align-items: center; }
@@ -3701,8 +3719,6 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 0 56px; }
 @media (min-width: 1000px) { .rd-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 759px) {
-  .rd-hero { padding-block: 20px 32px; }
-  .rd-sec { padding-block: 40px; }
   .rd-pad { padding: 18px 16px; }
   .rd-sec-text { flex-basis: 100%; }
 }
@@ -3773,12 +3789,16 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 }
 
 .pcols { position: relative; margin-top: 8px; min-width: 0; }
-.pcols-plot, .pcols-axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+/* Säulen mindestens 20 px, Lücke 4 px: Trefferfläche 24 px über die halbe Lücke (WCAG 2.5.8);
+   passen nicht alle, rollt die Grafik waagrecht (Rand für Fokus- und Hover-Ring) */
+.pcols-scroll { overflow-x: auto; overflow-y: hidden; padding: 6px 6px 2px; margin: -6px -6px -2px; overscroll-behavior-x: contain; }
+.pcols-plot, .pcols-axis { display: grid; grid-template-columns: repeat(var(--n), minmax(20px, 1fr)); gap: 4px; }
 .pcols-plot { align-items: end; height: 120px; }
 .pcol {
   position: relative; display: flex; align-items: flex-end; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 2px;
   background: none; cursor: pointer;
 }
+.pcol::after { content: ''; position: absolute; inset: 0 -2px; }
 .pcol-stack { display: flex; flex-direction: column-reverse; gap: 1px; width: 100%; }
 .pcol-stack i { display: block; border-radius: 1px; }
 .pcol.prov .pcol-stack { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgb(255 255 255 / 45%) 3px 5px); }
@@ -3841,9 +3861,9 @@ main.page.rd-page { gap: 0; padding-block: 0; }
   .rd-unity-value { font-size: 32px; }
 }
 :root[data-theme='dark'] .pcol.prov .pcol-stack { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgb(0 0 0 / 45%) 3px 5px); }
-/* Redesign: Start, Session, Stories (Etappe 2, Tafeln DSStart, DSStartBeginn, DSSession, IG1 bis IG7) */
+/* Start, Session, Stories */
 
-/* Kopf: Menü Bilanz, Geschäfte, Abstimmungen. Handy: Tab-Leiste unten statt Menü (Tafel DSGeschaeftMobil) */
+/* Kopf: Menü Bilanz, Geschäfte, Abstimmungen. Handy: Tab-Leiste unten statt Menü */
 .tabbar { display: none; }
 @media (max-width: 640px) {
   .site-header .site-nav { display: none; }
@@ -3890,7 +3910,7 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .home-hero.on-brand { background: var(--brand-from) var(--brand); }
 .home .home-hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); grid-template-areas: 'text visual'; grid-template-rows: auto;
-  column-gap: 48px; row-gap: 32px; align-items: center; padding-block: 48px 72px;
+  column-gap: 48px; row-gap: 32px; align-items: start; padding-block: 28px 52px; /* Abstände wie .rd-hero */
 }
 .home .home-hero-grid.no-visual { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text'; }
 .home-hero-text { grid-area: text; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-width: 0; }
@@ -3934,8 +3954,9 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .phemi-compact .phemi-progress { background: var(--primary); }
 @media (max-width: 1100px) { .home .home-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); column-gap: 40px; } }
 @media (max-width: 960px) {
-  .home .home-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'visual'; padding-block: 36px 48px; }
+  .home .home-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'visual'; }
 }
+@media (max-width: 640px) { .home .home-hero-grid { padding-block: 20px 32px; } }
 @media (max-width: 640px) {
   .home-slide-value { font-size: 48px; }
   .home-slide-text { font-size: 18px; }
@@ -3943,13 +3964,13 @@ main.page.rd-page { gap: 0; padding-block: 0; }
   .home-claim { font-size: 17px; }
 }
 
-/* Stories-Einstieg: Kopf mit Knopf, Kacheln hoch (Tafel DSStart) */
+/* Stories-Einstieg: Kopf mit Knopf, Kacheln hoch */
 .home-stories { padding-top: 64px; }
 .home-stories > .st-entry { margin: 0; }
 .st-entry { gap: 24px; }
 .st-entry .st-entry-head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap;
-  min-height: 0; padding: 0; background: none; border-radius: 0; overflow: visible;
+  min-height: 0; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible;
 }
 .st-entry-titles { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .st-entry .st-entry-kick { margin: 0; font: 500 14px/1.3 var(--font); letter-spacing: 0; text-transform: none; color: var(--sec); }
@@ -4047,17 +4068,19 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .st-entry .st-tile { max-width: none; width: 100%; }
 .home-go-card .home-go-two a { display: inline-flex; }
 @media (max-width: 640px) { .home .btn, .session-page .btn { white-space: normal; text-align: left; } }
-@media (max-width: 640px) { .tabbar .tab { font-size: 11px; overflow-wrap: normal; hyphens: auto; } }
+/* Tab-Leiste 64 px hoch (4 + 56 + 4), Wörter nie getrennt: einzeilig, notfalls etwas kleiner */
+@media (max-width: 640px) {
+  .tabbar .tab { height: 56px; padding-inline: 0; font-size: 11px; letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; hyphens: none; }
+}
+@media (max-width: 380px) { .tabbar .tab { font-size: 10px; } }
 
-/* Session-Seite (Tafel DSSession): roter Kopf, Datenstand als Kapsel, Karten weiss, Beschlüsse auf Grau */
+/* Session-Seite: roter Kopf, Datenstand als Kapsel, Karten weiss, Beschlüsse auf Grau */
 main.page.session-page { padding-top: 0; gap: 0; }
-.sx-hero { padding-block: 28px 44px; }
 .sx-hero .breadcrumbs ol, .sx-hero .breadcrumbs a, .sx-hero .breadcrumbs [aria-current='page'] { color: var(--on-brand); }
 .sx-hero .breadcrumbs a { text-decoration-color: var(--on-brand-faint); }
 .sx-hero .breadcrumbs li + li::before { color: var(--on-brand-sec); }
 .sx-caps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; }
 .sx-hero .sx-kicker { margin: 0; font: 700 14px/1.3 var(--font); }
-.sx-hero .bk-h1 { font: 800 var(--fs-h1)/var(--lh-h1) var(--font); font-size: 44px; color: var(--on-brand); }
 .sx-hero .sx-lead { color: var(--on-brand); }
 .sx-hero .sx-lead strong { color: var(--on-brand); font-weight: 700; }
 .sx-body { display: flex; flex-direction: column; gap: 28px; padding-top: 28px; }
@@ -4069,8 +4092,6 @@ main.page.session-page { padding-top: 0; gap: 0; }
 .session-page .sx-c .sx-cn { justify-self: start; padding: 3px 10px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--ink); font: 700 12.5px/1.25 var(--font); }
 .sx-council-h { align-self: flex-start; margin: 0; }
 @media (max-width: 640px) {
-  .sx-hero { padding-block: 20px 32px; }
-  .sx-hero .bk-h1 { font-size: 32px; }
   .session-page .b-block-head { flex-wrap: wrap; }
 }
 .sx-hero .sx-kicker { white-space: normal; }
@@ -4078,7 +4099,7 @@ main.page.session-page { padding-top: 0; gap: 0; }
 .sx-body, .sx-hero { width: 100%; min-width: 0; }
 .sx-body > * { min-width: 0; }
 
-/* Stories im Redesign (Tafeln IG1 bis IG7): plakativ, hochkant 9:16. Einordnung ganz Rot; übrige Karten
+/* Stories: plakativ, hochkant 9:16. Einordnung ganz Rot; übrige Karten
    oben farbig (Entscheid Cornflower, sonst Rot) mit Titel, unten Weiss mit Zahl und Bild. Fraktionsfarben
    nie auf Rot: Bilder stehen auf Weiss (Einordnung: weisses Feld). Hell und dunkel gleich. */
 .st-card {
@@ -4133,36 +4154,21 @@ main.page.session-page { padding-top: 0; gap: 0; }
 .st-hoch .st-upper .st-sub { font-size: 12px; }
 main.page.st-page { padding-top: 0; }
 .sx-hero .st-page-day { color: var(--on-brand-sec); }
-.sx-hero .b-head > p { margin: 0; }
-.sx-hero .b-head { gap: 12px; }
+.st-play-wrap { margin: 0; }
 .st-card:has(> .st-upper) { padding: 0; background: #ffffff; }
 
-/* Redesign: Start, Session, Stories – Nachträge */
+/* Start, Session, Stories: Nachträge */
 .sx-council-h { font: 700 14px/1.2 var(--font); }
 .tag-topic .topic-icon { color: var(--on-topic); }
-/* Redesign: Geschäfte, Abstimmungen */
-/* Seiten Geschäft, Geschäfte der Session, Abstimmung und Abstimmungen (Tafeln DSGeschaeft,
-   DSGeschaeftMobil, DSGeschaefte, DSAbstimmung, DSAbstimmungen, 15.12.2026). Klassen mit Präfix rd-. */
+/* Seiten Geschäft, Geschäfte der Session, Abstimmung und Abstimmungen. Klassen mit Präfix rd-. */
 :root { --rd-pat-1: #003046; --rd-pat-2: #3d6f87; --rd-pat-3: #8fb0c2; --rd-pat-4: #c9dae3; --rd-pat-rest: var(--grey-30); --rd-key-ring: var(--grey-100); }
 :root[data-theme='dark'] { --rd-pat-1: #c9dce8; --rd-pat-2: #8fb0c2; --rd-pat-3: #557689; --rd-pat-4: #34505f; --rd-pat-rest: #4a4a4a; --rd-key-ring: #ededed; }
 main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-page > section, .rd-page > div { width: 100%; min-width: 0; }
 
-/* Roter Kopf: Brotkrume, Kapseln, Titel, Aussage rechts */
-.rd-hero { padding-block: 28px 52px; }
-.rd-hero-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 48px; align-items: end; }
-.rd-hero-in.has-aside { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
-.rd-hero-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.rd-hero .breadcrumbs ol, .rd-hero .breadcrumbs a, .rd-hero .breadcrumbs [aria-current='page'] { color: var(--on-brand); }
-.rd-hero .breadcrumbs a { text-decoration-color: var(--on-brand-line); }
-.rd-hero .breadcrumbs li + li::before { color: var(--on-brand-sec); }
-.rd-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.rd-chips .data-status { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 12px 3px 4px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--on-brand-faint); font: 500 13px/1.3 var(--font); color: var(--on-brand); }
-.rd-chips .data-status .badge { margin-right: 4px; }
+/* Kopf: Unterzeilen der Abstimmung (Kopf selbst siehe oben, components/PageHero.tsx) */
 .rd-tag-wrap { white-space: normal; }
-.rd-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.rd-title-row h1 { margin: 0; font: var(--fw-title) clamp(30px, 4.2vw, 44px)/1.1 var(--font); letter-spacing: -0.01em; text-wrap: pretty; overflow-wrap: anywhere; min-width: 0; }
-.rd-lead { display: flex; flex-direction: column; gap: 6px; }
+.rd-lead-stack { display: flex; flex-direction: column; gap: 6px; max-width: none; }
 .rd-lead-main { margin: 0; display: flex; align-items: flex-start; gap: 14px; font: 400 20px/1.4 var(--font); }
 .rd-lead-main .pattern-glyph, .rd-lead-main > :first-child:not(strong) { flex: none; }
 .rd-lead-sub { margin: 0; font: 400 16px/1.45 var(--font); color: var(--on-brand-sec); max-width: 760px; }
@@ -4179,19 +4185,12 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-topics .topic-icon svg { width: 16px; height: 16px; }
 .on-brand .rd-topics .tag-topic { background: #ffffff; color: var(--grey-100); }
 
-/* Abschnitte */
-.rd-sec { padding-block: 48px; }
-.rd-sec-grey { background: var(--panel); }
-.rd-sec-in { display: flex; flex-direction: column; gap: 22px; }
-.rd-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
-.rd-sec-title { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 760px; }
-.rd-sec h2 { margin: 0; font: var(--fw-title) var(--fs-h2)/var(--lh-h2) var(--font); letter-spacing: -0.01em; text-wrap: pretty; }
-.rd-sub, .rd-note { margin: 0; font: 400 15px/1.45 var(--font); color: var(--sec); }
+/* Abschnitte (Grundregeln oben) */
+.rd-note { margin: 0; font: 400 15px/1.45 var(--font); color: var(--sec); }
 .rd-h3 { margin: 0; font: 700 20px/1.3 var(--font); }
 .rd-card { padding: 20px 24px; }
 .rd-btns { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .rd-btns .btn { white-space: normal; text-align: left; }
-.rd-share { flex: none; }
 
 /* KI-Hinweis kurz */
 .rd-ai-note { margin: 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border: var(--hairline); border-radius: var(--r-m); background: var(--surface); max-width: 100%; }
@@ -4340,12 +4339,10 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-sec .table-scroll { overflow-x: auto; }
 
 @media (max-width: 900px) {
-  .rd-hero-in.has-aside, .rd-worum, .rd-bcard, .rd-biz-card { grid-template-columns: minmax(0, 1fr); }
-  .rd-hero-in { align-items: start; }
+  .rd-worum, .rd-bcard, .rd-biz-card { grid-template-columns: minmax(0, 1fr); }
   .rd-biz-card-go { flex-direction: row; }
 }
 @media (max-width: 640px) {
-  .rd-hero { padding-block: 20px 32px; }
   .rd-sec { padding-block: 36px; }
   .rd-lead-main, .rd-lead-l { font-size: 18px; }
   .rd-search, .rd-search input { width: 100%; }
@@ -4368,5 +4365,4 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-days .rd-row { grid-template-columns: 56px minmax(0, 1fr) auto minmax(0, 120px) 18px; }
 .rd-seg { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 640px) { .rd-seg { border-radius: 22px; } .rd-seg-item { white-space: normal; text-align: center; } }
-.rd-chips .data-status { border-radius: var(--r-m); }
 @media (max-width: 640px) { .rd-lead-main { flex-wrap: wrap; } }

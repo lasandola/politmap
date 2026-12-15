@@ -11,7 +11,7 @@ import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
 import { heroItems, heroScope } from '../lib/heroScope'
 import { legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
-import { type CouncilSlug, businessPath, businessesPath, legislaturePagePath, reportPath, sectionPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
+import { type CouncilSlug, businessPath, legislaturePagePath, reportPath, sectionPath, sessionBusinessesPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -61,7 +61,7 @@ interface Hero {
   scopeLine: string // Zeitraum der Zahlen, z. B. «Wintersession 2026, bisher»
 }
 
-// Startseite (Redesign Etappe 2, Tafeln DSStart und DSStartBeginn). Roter Hero: Datenstand, Frage,
+// Startseite. Roter Hero: Datenstand, Frage,
 // Unterzeile, Kennzahl links neben den Fraktionen der gezeigten Mehrheit, Knopf zur Bilanz (a.home-cta)
 // und Textlink zum Intro; rechts der Ratsschalter über der weissen Karte mit dem Halbrund, das die zwei
 // häufigsten Mehrheiten im Wechsel zeigt (wie live, 4,5 s, mit Pause). Kein Erklärtext und kein
@@ -399,7 +399,7 @@ function HomeDecided({ session, stories, current }: { session: SessionBoth; stor
       </div>
       <p>
         {current ? (
-          <Link className="btn btn-primary" href={businessesPath(lang, session.sessionId)}>
+          <Link className="btn btn-primary" href={sessionBusinessesPath(lang, session.sessionId)}>
             {m.homeRd.allBusinesses}
             <ArrowIcon />
           </Link>

@@ -31,7 +31,7 @@ const de = {
     home: 'Übersicht',
     search: 'Suche',
   },
-  // Teilen je Abschnitt (Redesign Etappe 2): nur der Link, kein Bild
+  // Teilen je Abschnitt: nur der Link, kein Bild
   share: {
     label: 'Teilen',
     copied: 'Link kopiert',
@@ -826,7 +826,7 @@ const de = {
   // Zahlen kommen nur als Platzhalter aus den Exporten, nie fest im Text.
   intro: {
     label: 'Kurze Einführung',
-    open: 'Kurz erklärt: Wer entscheidet?',
+    open: 'Einführung ansehen',
     skip: 'Intro überspringen',
     go: 'Los geht’s',
     toHome: 'Zur Startseite',
@@ -1098,7 +1098,7 @@ const de = {
       return homeTexts.principles
     },
   },
-  // Startseite im Redesign (Etappe 2, Tafeln DSStart und DSStartBeginn)
+  // Startseite
   homeRd: {
     claim: 'Wer im Parlament mit wem Mehrheiten bildet',
     together: 'gemeinsam in der Mehrheit',
@@ -1304,12 +1304,8 @@ const de = {
     tipOther: 'übrige',
     close: 'Schliessen',
   },
-  // Redesign Geschäfte und Abstimmungen (15.12.2026, Tafeln DSGeschaeft, DSGeschaefte, DSAbstimmung,
-  // DSAbstimmungen). Zahlen nur als Parameter aus den Daten.
+  // Seiten Geschäft, Geschäfte, Abstimmung und Abstimmungen. Zahlen nur als Parameter aus den Daten.
   rd: {
-    share: 'Teilen',
-    shareDone: 'Link kopiert',
-    shareLabel: (section: string) => `Link zum Abschnitt «${section}» kopieren`,
     next: 'Weiter',
     aiUnreviewed: 'KI-Zusammenfassung, ungeprüft',
     aiReviewed: 'KI-Zusammenfassung, von Menschen geprüft',
@@ -1341,6 +1337,7 @@ const de = {
       squareKey: 'umrandet: Gesamt- oder Schlussabstimmung',
       patternsOf: (council: string) => `Muster im ${council}:`,
       tailAgreed: 'Räte einig, Schlussabstimmung noch offen.',
+      tailAgreedOnly: 'Räte einig.',
       tailDifference: (n: number, to: string) => `${n === 1 ? 'Eine Runde' : `${n} Runden`} mit Differenzen. ${to}`,
       backTo: { NR: 'Zurück an den Nationalrat.', SR: 'Zurück an den Ständerat.' },
       goesTo: { NR: 'Geht an den Nationalrat.', SR: 'Geht an den Ständerat.' },
@@ -1440,7 +1437,7 @@ const de = {
     showAll: 'Alle Stories zeigen',
     tileOpen: 'Story ansehen',
     seen: 'gesehen',
-    // Grosses Zeichen der Entscheidkarte (Tafeln IG2 bis IG4); bei Initiativen das amtliche «Folge gegeben»
+    // Grosses Zeichen der Entscheidkarte; bei Initiativen das amtliche «Folge gegeben»
     signWord: { yes: 'Ja', no: 'Nein', agreed: 'Einigung', difference: 'Differenzen' },
     signWordInit: { yes: 'Folge gegeben', no: 'Keine Folge' },
     // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)

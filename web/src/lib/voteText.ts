@@ -1,7 +1,7 @@
 import type { LocalizedText, VoteType } from '../data/types'
 import { subjectText } from './votes'
 
-// Wortlaut einer Abstimmung, der auf den Seiten erscheinen darf (Redesign 15.12.2026). Der Gegenstand
+// Wortlaut einer Abstimmung, der auf den Seiten erscheinen darf. Der Gegenstand
 // von Ordnungsanträgen und die Bedeutung von Ja und Nein nennen oft Ratsmitglieder: Ordnungsanträge
 // darum nur mit ihrem Typ, Ja und Nein nur, wenn der Wortlaut einer festen Formel aus den Regeln
 // entspricht (rules.yaml stories.yes_means_*, im Export unter source.rules). Ändert keine Zahl.

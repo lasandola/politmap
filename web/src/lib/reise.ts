@@ -1,8 +1,7 @@
-import type { BusinessAcross, BusinessDraft, BusinessStation, CouncilKey, DraftText } from '../data/types'
+import type { BusinessAcross, BusinessDraft, BusinessStation, CouncilKey, DraftText, LocalizedText } from '../data/types'
 
-// «Reise durch beide Räte» auf der Geschäftsseite (Redesign 15.12.2026, Tafeln DSGeschaeft und
-// DSGeschaeftMobil): pro Vorlage eine Zickzack-Linie zwischen den Bahnen der Räte. Reine Helfer ohne
-// React, geprüft in scripts/reise.test.mjs. Gezählt wird nichts: Beschlüsse kommen unverändert aus
+// «Reise durch beide Räte» auf der Geschäftsseite (docs/ui.md, Learning Nuggets): pro Vorlage eine
+// Zickzack-Linie zwischen den Bahnen der Räte. Reine Helfer ohne React, geprüft in scripts/reise.test.mjs. Gezählt wird nichts: Beschlüsse kommen unverändert aus
 // business.drafts der Schale, Abstimmungen aus den Stationen. Die Klasse eines Beschlusses
 // (beschlossen, zugestimmt, Differenz, abgelehnt) steht in den Regeln (rules.yaml
 // stories.decision_classes, im Export unter source.rules), nie im Code.
@@ -40,7 +39,8 @@ export interface ReiseNode {
 
 // Offenes Ende einer Vorlage nach ihrem letzten eingeordneten Beschluss
 export type ReiseTail =
-  | { kind: 'agreed' } // Räte einig, Schlussabstimmung offen
+  // Räte einig. finalPending nur, wenn eine Schlussabstimmung sicher aussteht (finalVotePending)
+  | { kind: 'agreed'; finalPending: boolean }
   | { kind: 'difference'; to: CouncilKey; rounds: number } // zurück an den anderen Rat
   | { kind: 'pending'; to: CouncilKey } // erster Beschluss, der andere Rat noch ohne Beschluss
   | { kind: 'last'; node: ReiseNode; otherOpen: boolean } // abgelehnt oder anderer Beschluss: nur Text
@@ -68,7 +68,24 @@ const councilOf = (c: string | null): CouncilKey | null => (c === 'NR' ? 'nr' : 
 const ORDER: Record<CouncilKey, number> = { nr: 0, sr: 1 }
 const byTime = (a: StationVote, b: StationVote) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id)
 
-export function reiseOf(item: Pick<BusinessAcross, 'stations'> & { business: { drafts?: BusinessDraft[] } }, classes: Map<string, DecisionClass> | null): Reise {
+// Amtlicher Stand des Geschäfts (business.status, unverändert aus den Rohdaten), in allen Sprachen gleich
+const STATUS_DONE = 'Erledigt'
+const STATUS_FINAL_PLANNED = 'Geplant für die Schlussabstimmung'
+
+// Steht nach der Einigung der Räte eine Schlussabstimmung sicher noch aus? Nur Vorlagen mit
+// Schlussabstimmung (ParlG Art. 81): sicher erkennbar sind Bundesgesetze am amtlichen Titel des
+// Entwurfs; bei anderen Vorlagen nur, wenn der amtliche Stand sie ausdrücklich ansetzt und das Geschäft
+// nur diesen Entwurf hat. Einfache Bundesbeschlüsse (etwa der Voranschlag) haben keine, Bundesbeschlüsse
+// sind am Titel nicht unterscheidbar: dann keine Behauptung. Nie bei erledigtem Geschäft oder wenn eine
+// Schlussabstimmung zur Vorlage schon in den Daten steht.
+export function finalVotePending(draft: Pick<BusinessDraft, 'title'>, drafts: number, status: LocalizedText | undefined, votes: StationVote[]): boolean {
+  if (status?.de === STATUS_DONE) return false
+  if (votes.some((v) => v.voteType === 'final')) return false
+  if ((draft.title?.de ?? '').trim().startsWith('Bundesgesetz')) return true
+  return drafts === 1 && status?.de === STATUS_FINAL_PLANNED
+}
+
+export function reiseOf(item: Pick<BusinessAcross, 'stations'> & { business: { drafts?: BusinessDraft[]; status?: LocalizedText } }, classes: Map<string, DecisionClass> | null): Reise {
   const drafts = item.business.drafts
   const votes: { council: CouncilKey; v: StationVote }[] = item.stations.flatMap((s) => s.votes.map((v) => ({ council: s.council, v })))
   const keys = new Map<string, Round>()
@@ -105,7 +122,15 @@ export function reiseOf(item: Pick<BusinessAcross, 'stations'> & { business: { d
     }
     nodes.sort((a, b) => a.round - b.round)
     if (!nodes.length && !mine.length && !undated.length) continue
-    rows.push({ number: d.number, title: d.title, nodes, undated, votes: cells(mine), tail: tailOf(nodes) })
+    const tail = tailOf(nodes)
+    rows.push({
+      number: d.number,
+      title: d.title,
+      nodes,
+      undated,
+      votes: cells(mine),
+      tail: tail?.kind === 'agreed' ? { kind: 'agreed', finalPending: finalVotePending(d, drafts.length, item.business.status, mine.map((x) => x.v)) } : tail,
+    })
   }
   const rest = votes.filter(({ v }) => v.draft?.number == null || !numbers.has(String(v.draft.number)))
   return { rounds, rows, loose: rest.length ? cells(rest) : null, hasDrafts: true }
@@ -114,7 +139,7 @@ export function reiseOf(item: Pick<BusinessAcross, 'stations'> & { business: { d
 function tailOf(nodes: ReiseNode[]): ReiseTail {
   const last = nodes.at(-1)
   if (!last) return null
-  if (last.cls === 'agreed') return { kind: 'agreed' }
+  if (last.cls === 'agreed') return { kind: 'agreed', finalPending: false }
   if (last.cls === 'difference') return { kind: 'difference', to: other(last.council), rounds: nodes.filter((n) => n.cls === 'difference').length }
   if (last.cls === 'adopted' && !nodes.some((n) => n.council !== last.council)) return { kind: 'pending', to: other(last.council) }
   return { kind: 'last', node: last, otherOpen: !nodes.some((n) => n.council !== last.council) }

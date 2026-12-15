@@ -1,13 +1,13 @@
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { useMemo, useState } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionReport } from '../data/types'
-import { formatDay, formatDayRange, formatDayShort, formatFetched, listJoin, pick, useI18n } from '../i18n'
+import { formatDay, formatDayRange, formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
-import { RdHero, RdSection, TopicChips } from '../layout/RdParts'
+import { StandCapsule } from '../layout/StandCapsule'
+import { TopicChips } from '../layout/RdParts'
 import { type ListCouncil, type ListItem, businessList, sortList } from '../lib/businessList'
-import { latestDownload } from '../lib/combined'
-import { standDate, standLine } from '../lib/dataStatus'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { businessPath, sectionPath, sessionPagePath, useSearchParam } from '../lib/route'
@@ -20,7 +20,7 @@ import { type Load, useReport } from '../lib/useReport'
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const PAGE = 20 // Karten pro Schritt («Weitere … zeigen»), nur Anzeige
 
-// Geschäfte der Session beider Räte (/de/5216/businesses/, Redesign 15.12.2026, Tafel DSGeschaefte):
+// Geschäfte der Session beider Räte (/de/5216/businesses/):
 // zuerst die abgeschlossenen (Schlussabstimmung in beiden Räten), dann die übrigen, Standard «Meiste
 // Abstimmungen» (beide Räte zusammen), umstellbar auf «Neueste zuerst». Grundlage sind die Berichte
 // beider Räte; gezählt wird nur, wie viele Abstimmungen pro Geschäft und Rat im Bericht stehen.
@@ -66,15 +66,6 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
   const done = filtered.filter((x) => x.finalBoth)
   const open = filtered.filter((x) => !x.finalBoth)
   const provisional = session.status === 'provisional'
-  const fetched = latestDownload(session)
-  const stand = standLine(
-    (['nr', 'sr'] as const).flatMap((c) => {
-      const r = byCouncil(c)
-      const d = r ? standDate(r, m) : null
-      return d ? [{ council: m.council[COUNCIL[c]], date: d }] : []
-    }),
-    m,
-  )
   const topicNames = new Map(session.topicFields.map((t) => [t.id, pick(t.label, lang)]))
   const filtering = q !== '' || topic !== null || councilSel !== null
 
@@ -99,32 +90,19 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
 
   return (
     <main className="page rd-page businesses-page" id="main">
-      <RdHero
+      <PageHero
         id="list-h1"
         crumbs={[{ label: title, href: sessionPagePath(lang, scope) }, { label: m.rd.biz.crumb }]}
-        chips={
+        tags={
           <>
             <span className="tag tag-outline">{`${m.rd.list.both} · ${formatDayRange(session.start, session.end, m)}`}</span>
-            {fetched && (
-              <p className="data-status rd-status">
-                <StatusBadge provisional={provisional} />
-                <span>
-                  {stand && (
-                    <>
-                      {stand}
-                      <Sep />
-                    </>
-                  )}
-                  {fetchedParts(stand ? m.status.fetched : m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}
-                </span>
-              </p>
-            )}
+            <StandCapsule heads={reports} />
           </>
         }
         title={m.rd.list.title(title)}
       >
         <p className="rd-lead-sub rd-lead-l">{m.rd.list.lead(session.businesses.total, !provisional)}</p>
-      </RdHero>
+      </PageHero>
 
       <div className="wrap rd-filters-wrap">
         <div className="rd-filters" role="group" aria-label={m.votes.filters}>
@@ -180,7 +158,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
         </p>
       </div>
 
-      <RdSection id="abgeschlossen" title={m.rd.list.doneTitle} sub={m.rd.list.doneSub}>
+      <PageSection id="abgeschlossen" title={m.rd.list.doneTitle} sub={m.rd.list.doneSub} share={false}>
         {done.length ? (
           <ul className="rd-cards">{done.map(card)}</ul>
         ) : (
@@ -189,9 +167,9 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
             {provisional && ` ${m.rd.list.lastDay(formatDay(session.end, m, true))}`}
           </p>
         )}
-      </RdSection>
+      </PageSection>
 
-      <RdSection id="in-beratung" title={`${m.rd.list.openTitle} · ${open.length}`} sub={m.rd.list.openSub(order === 'most')} share>
+      <PageSection id="in-beratung" title={`${m.rd.list.openTitle} · ${open.length}`} sub={m.rd.list.openSub(order === 'most')}>
         {open.length === 0 && <p className="state">{m.rd.list.none}</p>}
         <ul className="rd-cards">{open.slice(0, shownCount).map(card)}</ul>
         {open.length > shownCount && (
@@ -201,7 +179,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
             </button>
           </p>
         )}
-      </RdSection>
+      </PageSection>
     </main>
   )
 }

@@ -12,7 +12,7 @@ interface Props {
   children: ReactNode
 }
 
-// Abschnitt der Seiten Rat, Legislatur und Fraktion: Titel, Unterzeile, «Teilen» rechts, Inhalt.
+// Abschnitt der Unterseiten: Titel, Unterzeile, «Teilen» rechts, Inhalt (docs/ui.md).
 // Grau nur als Fläche hinter weissen Karten, die Daten selbst stehen immer auf Weiss.
 export function PageSection({ id, title, sub, share = true, tone = 'white', head, className, children }: Props) {
   return (

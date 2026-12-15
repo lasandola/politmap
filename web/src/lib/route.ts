@@ -8,7 +8,7 @@ import type { Lang } from '../data/types'
 //   /{lang}/{rat}/{zeitraum}/workshop/   Werkstatt: alle Kennzahlen für Fachleute (neue Vision)
 //   /{lang}/{rat}/{zeitraum}/group/{code}/ eine Fraktion: mit wem sie stimmte (Vision PR 4), Code klein, z. B. m-e
 //   /{lang}/{sessionId}/                 Session beider Räte, z. B. /de/5216/ (11.12.2026)
-//   /{lang}/{sessionId}/businesses/      Geschäfte der Session beider Räte (Redesign 15.12.2026), Pfadwort
+//   /{lang}/{sessionId}/businesses/      Geschäfte der Session beider Räte, Pfadwort
 //                                        wie die übrigen Pfade in allen Sprachen gleich (business, votes)
 //   /{lang}/{sessionId}/stories/{stapel}/ Session-Stories: alle Karten eines Stapels untereinander, ohne
 //                                        JavaScript Ziel der Kacheln; stapel = Tag (2026-12-10) oder sofar (bisher)
@@ -80,7 +80,7 @@ export function sessionPagePath(lang: Lang, scope: string | number): string {
   return `${base}${lang}/${scope}/`
 }
 
-// Geschäfte der Session beider Räte (Redesign 15.12.2026), Ziel von «Geschäfte» im Kopf
+// Geschäfte der Session beider Räte, Ziel von «Geschäfte» im Kopf
 export function sessionBusinessesPath(lang: Lang, sessionId: string | number): string {
   return `${base}${lang}/${sessionId}/businesses/`
 }
@@ -95,8 +95,6 @@ export function legislaturePagePath(lang: Lang, legislature: string | number): s
   return `${base}${lang}/leg${legislature}/`
 }
 
-// Kurzform für den Kopf und die Startseite: dieselbe Geschäftsliste wie sessionBusinessesPath
-export const businessesPath = sessionBusinessesPath
 
 export function businessPath(lang: Lang, businessId: string | number): string {
   return `${base}${lang}/business/${businessId}/`

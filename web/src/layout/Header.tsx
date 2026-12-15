@@ -18,7 +18,7 @@ interface Props {
 
 export function Header({ path, homeHref, reportHref, votesHref, businessesHref, active }: Props) {
   const { lang, m } = useI18n()
-  // Oben nur, was man entdecken kann: Bilanz, Geschäfte, Abstimmungen (Redesign Etappe 2, Tafel DSStart).
+  // Oben nur, was man entdecken kann: Bilanz, Geschäfte, Abstimmungen.
   // Methode, Daten, Angebot und Über uns stehen im Fuss. Immer dieselben Punkte, auf jeder Seite.
   const items = [
     { key: 'report', href: reportHref, label: m.nav.report },
@@ -77,7 +77,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
           <ThemeToggle />
         </div>
       </div>
-      {/* Handy: Tab-Leiste unten (Tafel DSGeschaeftMobil), dieselben Ziele wie oben plus Übersicht und Suche.
+      {/* Handy: Tab-Leiste unten, dieselben Ziele wie oben plus Übersicht und Suche.
           Unter 641 px ersetzt sie das Menü im Kopf (styles.css). */}
       <nav className="tabbar" aria-label={m.nav.tabs}>
         <Link className="tab" href={homeHref} aria-current={active === 'home' ? 'page' : undefined}>

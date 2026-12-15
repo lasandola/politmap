@@ -1,4 +1,4 @@
-// Probe für src/lib/heroScope.ts (Hero der Startseite, Redesign Etappe 2): Session oder Legislatur je Rat
+// Probe für src/lib/heroScope.ts (Hero der Startseite): Session oder Legislatur je Rat
 // und die zwei häufigsten Mehrheiten als Folien. Daten erfunden. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'

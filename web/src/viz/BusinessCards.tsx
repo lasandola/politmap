@@ -26,7 +26,7 @@ interface Card {
   counted: number
 }
 
-// Entscheide nach Geschäft (Tafel DSRat): eine Karte pro Geschäft mit gezählten Abstimmungen. Themen,
+// Entscheide nach Geschäft: eine Karte pro Geschäft mit gezählten Abstimmungen. Themen,
 // Anzahl gezählter von allen Abstimmungen, Nummer und Datum, amtlicher Titel unverändert (nur per CSS
 // gekürzt, ganzer Titel im Tooltip) und ein Balken: wie oft welches Muster die Mehrheit bildete, in
 // den Stufen der Legende darüber; die Anzahlen stehen zusätzlich als Liste für Screenreader.

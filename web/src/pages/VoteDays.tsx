@@ -25,7 +25,7 @@ interface Props {
   level?: 2 | 3 // Überschrift der Tage
 }
 
-// Abstimmungen nach Sitzungstag (Redesign 15.12.2026, Tafel DSAbstimmungen): ein Aufklapper pro Tag,
+// Abstimmungen nach Sitzungstag: ein Aufklapper pro Tag,
 // der erste offen; darin pro Geschäft der Titel und die Abstimmungen als Zeilen mit Zeit, Gegenstand,
 // Ergebnis und Muster. Gemeinsam für die Liste einer Session und die Abschnitte der Legislaturliste.
 export function VoteDays({ report, council, scope, votes, runsOpen = false, mark, level = 2, newestFirst = false }: Props) {

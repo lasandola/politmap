@@ -1,6 +1,6 @@
 import type { CouncilKey, LocalizedText, SessionReport, VoteSummary } from '../data/types'
 
-// Geschäfte der Session beider Räte (Redesign 15.12.2026, Tafel DSGeschaefte): reine Helfer ohne
+// Geschäfte der Session beider Räte: reine Helfer ohne
 // React, geprüft in scripts/businessList.test.mjs. Es entsteht keine Kennzahl: pro Geschäft nur die
 // Anzahl Abstimmungen aus den Berichten, die jüngste Schluss- oder Gesamtabstimmung je Rat und die
 // Zeit der letzten Abstimmung. Sortiert wird nur für die Anzeige.

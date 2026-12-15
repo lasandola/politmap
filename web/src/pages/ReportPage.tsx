@@ -4,7 +4,7 @@ import { listJoin, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
-import { DataStatus } from '../layout/DataStatus'
+import { StandCapsule } from '../layout/StandCapsule'
 import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
 import { available } from '../lib/compat'
@@ -43,7 +43,7 @@ function Kpi({ value, label, children, note }: { value: string; label: string; c
   )
 }
 
-// Bilanz eines Rats in einer Session (Tafel DSRat, Redesign 15.12.2026): roter Kopf mit Titel und
+// Bilanz eines Rats in einer Session: roter Kopf mit Titel und
 // Rat-Schalter, rechts die Aussagen als weisse Karte (Folien mit Halbrund und Vergleich); feste
 // Faktenzeile darunter (Überwachung), die vier Muster, Entscheide nach Geschäft, Ablauf, die
 // Fraktionen, Weiter. Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens
@@ -106,7 +106,7 @@ export function ReportPage({ report }: { report: SessionReport }) {
       <PageHero
         id="b-h"
         crumbs={councilCrumbs(lang, m, report, councilSlug, scope)}
-        tags={<DataStatus report={report} />}
+        tags={<StandCapsule heads={[report]} />}
         title={m.bilanz.kicker(council, title)}
         titleAside={<CouncilSwitch council={councilSlug} scope={scope} />}
         aside={

@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { scaleLinear } from 'd3'
 import type { PatternSessionPoint } from '../data/types'
 import { pct, useI18n } from '../i18n'
@@ -19,18 +19,22 @@ interface Props {
 
 const H = 120 // Höhe einer Säule bei 100 %
 
-// Muster Session für Session (Tafel DSLegislatur): eine Säule pro Session, gestapelt die Anteile der
+// Muster Session für Session: eine Säule pro Session, gestapelt die Anteile der
 // Muster (vier Stufen Cornflower), schraffiert vorläufig, gestrichelt unter der Mindestzahl (kein
 // Anteil). Darunter eine waagrechte Jahresachse mit einer Klammer pro Jahr, keine gedrehten Texte.
 // Zeigen, Fokus oder Antippen einer Säule blendet eine Karte mit Session, Anzahl und Anteil je Muster
 // ein; die Karte bleibt beim Zeigen darauf stehen, Escape schliesst sie, Zurück und Weiter darin
 // blättern (auch am Handy, wo die Säulen schmal sind). Tastatur: eine Tabulatorstelle, Pfeile wechseln.
+// Jede Säule ist mindestens 20 px breit, ihre Trefferfläche reicht über die halbe Lücke (24 px, WCAG
+// 2.5.8); passen nicht alle, rollt die Grafik waagrecht, zu Beginn bei der neusten Session.
 // D3 nur für die Skala; alle Werte aus dem Export, die Seite rechnet keine Anteile nach.
 export function PatternColumns({ names, points, sessionOf, label }: Props) {
   const { m } = useI18n()
   const [active, setActive] = useState<number | null>(null)
   const [pinned, setPinned] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
+  const [tipX, setTipX] = useState(0)
   const cols = useRef<(HTMLButtonElement | null)[]>([])
   const tipId = useId()
   const n = points.length
@@ -48,6 +52,27 @@ export function PatternColumns({ names, points, sessionOf, label }: Props) {
     document.addEventListener('pointerdown', off)
     return () => document.removeEventListener('pointerdown', off)
   }, [pinned])
+
+  // Neuste Session sichtbar, wenn die Grafik rollt
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [n])
+
+  // Lage der Karte: Mitte der gewählten Säule im Rahmen, auch nach dem Rollen
+  useLayoutEffect(() => {
+    const el = scroller.current
+    const place = () => {
+      const col = active != null ? cols.current[active] : null
+      const box = wrap.current?.getBoundingClientRect()
+      if (!col || !box) return
+      const r = col.getBoundingClientRect()
+      setTipX(r.left + r.width / 2 - box.left)
+    }
+    place()
+    el?.addEventListener('scroll', place, { passive: true })
+    return () => el?.removeEventListener('scroll', place)
+  }, [active])
 
   if (!n) return null
 
@@ -95,7 +120,6 @@ export function PatternColumns({ names, points, sessionOf, label }: Props) {
   const tabStop = active ?? n - 1
   const p = active != null ? points[active] : null
   const ps = p ? sessionOf(p.sessionId) : null
-  const tipLeft = active != null ? ((active + 0.5) / n) * 100 : 0
 
   return (
     <div
@@ -108,6 +132,7 @@ export function PatternColumns({ names, points, sessionOf, label }: Props) {
         if (!wrap.current?.contains(e.relatedTarget as Node | null)) close()
       }}
     >
+      <div className="pcols-scroll" ref={scroller}>
       <div className="pcols-plot" role="group" aria-label={label}>
         {points.map((pt, i) => (
           <button
@@ -145,7 +170,8 @@ export function PatternColumns({ names, points, sessionOf, label }: Props) {
           </span>
         ))}
       </div>
-      <div id={tipId} className="pcol-tip" hidden={p == null} style={{ '--x': `${tipLeft.toFixed(2)}%` } as CSSProperties}>
+      </div>
+      <div id={tipId} className="pcol-tip" hidden={p == null} style={{ '--x': `${tipX.toFixed(1)}px` } as CSSProperties}>
         {p && ps && (
           <>
             <p className="pcol-tip-h">

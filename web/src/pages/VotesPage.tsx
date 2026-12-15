@@ -1,8 +1,10 @@
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
 import type { GroupCode, SessionReport } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
-import { DataStatus } from '../layout/DataStatus'
-import { RdHero, RdSection } from '../layout/RdParts'
+import { StandCapsule } from '../layout/StandCapsule'
+import {} from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
@@ -19,7 +21,7 @@ import { VoteDays } from './VoteDays'
 
 const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 
-// Liste aller Abstimmungen einer Session (Redesign 15.12.2026, Tafel DSAbstimmungen): roter Kopf mit
+// Liste aller Abstimmungen einer Session: roter Kopf mit
 // Rat zum Umschalten, Filter (Suche, Session, Thema, Mehrheit, Reihenfolge), Legende der Muster und
 // die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
 // Sprachwechsel bleiben; gefilterte Ansichten ohne Index.
@@ -83,17 +85,17 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
 
   return (
     <main className="page rd-page votes-page" id="main">
-      <RdHero
+      <PageHero
         id="votes-h1"
         crumbs={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]}
-        chips={<DataStatus report={report} />}
+        tags={<StandCapsule heads={[report]} />}
         title={m.rd.votes.title(name)}
-        titleExtra={councilSwitch}
+        titleAside={councilSwitch}
       >
         <p className="rd-lead-sub rd-lead-l">{m.rd.votes.lead(all.length, days, done, newestFirst)}</p>
-      </RdHero>
+      </PageHero>
 
-      <RdSection id="nach-tag" title={m.rd.votes.byDay}>
+      <PageSection id="nach-tag" title={m.rd.votes.byDay} share={false}>
         <div className="rd-filters" role="group" aria-label={m.votes.filters}>
           <label className="rd-field rd-search">
             <span className="visually-hidden">{m.rd.list.search}</span>
@@ -183,7 +185,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
         </p>
         {shown.length === 0 && <p className="state">{m.votes.none}</p>}
         <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== ''} newestFirst={newestFirst} level={3} />
-      </RdSection>
+      </PageSection>
     </main>
   )
 }

@@ -8,7 +8,7 @@ import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
 import { orReload } from './lib/reload'
-import { type CouncilSlug, businessesPath, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
+import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionBusinessesPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
 import { isRunning } from './lib/stories'
@@ -128,7 +128,7 @@ export default function App() {
       document.title = [bothData ? sessionTitle(bothData, lang, m) : missing ? m.sessionPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
       return
     }
-    // Geschäfte der Session beider Räte (Redesign 15.12.2026)
+    // Geschäfte der Session beider Räte
     if (route.page === 'businesses') {
       document.title = [bothData ? m.rd.list.title(sessionTitle(bothData, lang, m)) : m.rd.biz.crumb, m.brand].join(' · ')
       return
@@ -242,7 +242,7 @@ export default function App() {
           : route.page === 'later'
             ? route.section
             : null
-  const businessesHref = newestScope ? businessesPath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
+  const businessesHref = newestScope ? sessionBusinessesPath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
 
   // Quelle im Fuss der Seiten beider Räte: Abruf des Rats mit dem jüngsten Stand bzw. des Berichts,
   // aus dem die Angaben zum Geschäft stammen
@@ -402,17 +402,17 @@ export default function App() {
         <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} />
         {(route.page === 'report' || route.page === 'workshop') &&
           (index.state === 'ready' ? (
-            <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page={route.page} />
+            <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page={route.page} brand={route.page === 'report'} />
           ) : (
             // Platz des Auswahlbands, bis der Index da ist (CLS)
-            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state === 'loading' && <div className={`scope scope-wait${route.page === 'report' ? ' on-brand' : ''}`} aria-hidden="true" />
           ))}
         {route.page === 'session' &&
           (index.state === 'ready' ? (
             // council ohne Wirkung: im Modus «session» gelten die Sessionen beider Räte, die Legislatur wählt den Rat
-            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" />
+            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" brand />
           ) : (
-            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state === 'loading' && <div className="scope scope-wait on-brand" aria-hidden="true" />
           ))}
         {/* Ohne Datei der Legislatur (Fallback-Seite) kein Band: es hätte keine Session dieser Legislatur */}
         {route.page === 'legislatureBoth' &&
@@ -420,9 +420,9 @@ export default function App() {
           !(legBoth?.state === 'ready' && !legBoth.data) &&
           (index.state === 'ready' && legBoth?.state === 'ready' ? (
             // Legislatur beider Räte: Legislatur gewählt, Session öffnet die Zeitleiste zu den Session-Seiten
-            <ScopePanel sessions={index.data} council="nr" scope={`leg${route.legislature}`} report={null} page="legislatureBoth" />
+            <ScopePanel sessions={index.data} council="nr" scope={`leg${route.legislature}`} report={null} page="legislatureBoth" brand />
           ) : (
-            index.state !== 'error' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state !== 'error' && <div className="scope scope-wait on-brand" aria-hidden="true" />
           ))}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">

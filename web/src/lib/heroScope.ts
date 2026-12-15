@@ -1,7 +1,7 @@
 import type { Headline, PatternItem } from '../data/types'
 import { deckSlides } from './deck.ts'
 
-// Was der Hero der Startseite je Rat zeigt (Redesign Etappe 2, Tafeln DSStart und DSStartBeginn). Reine
+// Was der Hero der Startseite je Rat zeigt. Reine
 // Auswahl ohne React, geprüft in scripts/heroScope.test.mjs. Die Seite rechnet nichts nach.
 //
 // Regel: Ein Rat zeigt die laufende bzw. zuletzt zu Ende gegangene Session, sobald dieser Rat darin
@@ -11,7 +11,7 @@ import { deckSlides } from './deck.ts'
 // er bei der Session.
 
 // Darstellungsfrist, keine Rechenregel: so viele Tage nach dem Ende der Session zeigt der Hero noch die
-// Session (zwei Wochen, Vorgabe Redesign 15.12.2026). Steht nicht in config/, weil sie keine Kennzahl ändert.
+// Session (zwei Wochen). Steht nicht in config/, weil sie keine Kennzahl ändert.
 export const SESSION_AFTER_END_DAYS = 14
 
 type Item = Omit<PatternItem, 'scale'>

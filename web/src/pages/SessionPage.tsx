@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import type { CouncilKey, GroupCode, LocalizedText, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
-import { formatDay, formatFetched, listJoin, pick, useI18n } from '../i18n'
+import { formatDay, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { PageHero } from '../components/PageHero'
 import { ShareButton } from '../layout/ShareButton'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
+import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
 import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../lib/sessionView'
@@ -54,7 +56,6 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   const [leadA, ...leadB] = lead.split(total)
   const nuggetReport = councils.length ? { id: session.reports[councils[0]] ?? '', council: COUNCIL[councils[0]] } : null
   const provisional = session.status === 'provisional'
-  const badge = provisional ? m.status.provisional : m.status.final
 
   // Stand je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite. Gleicher Stand in
   // beiden Räten: nur einmal genannt (12.12.2026)
@@ -80,23 +81,25 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     lang,
     path: `${session.sessionId}/`,
     title: [title, m.brand].join(' · '),
-    description: provisional && fetched ? `${lead} (${badge}, ${m.status.fetched(formatFetched(fetched))})` : lead,
+    description: withStand(lead, standHeads, m),
   })
 
   return (
     <main className="page bilanz session-page" id="main">
-      {/* Kopf auf Rot (Redesign Etappe 2, Tafel DSSession): Brotkrume, Zeitraum und Datenstand als Kapseln,
-          Titel und Satz. Die Abrufzeit steht im Fuss (Quellenzeile). */}
-      <section className="sx-hero on-brand" aria-labelledby="s-h">
-        <div className="wrap b-head bk-head">
-          <Breadcrumbs items={[{ label: title }]} />
-          <div className="sx-caps">
+      {/* Kopf auf Rot wie alle Unterseiten: Brotkrume, Zeitraum und Datenstand als Kapseln, Titel und
+          Satz. Die Abrufzeit steht im Fuss (Quellenzeile). */}
+      <PageHero
+        id="s-h"
+        className="sx-hero"
+        crumbs={[{ label: title }]}
+        tags={
+          <>
             <span className="tag tag-outline sx-kicker">{m.sessionPage.kicker(formatDay(session.start, m, true), formatDay(session.end, m, true))}</span>
             <StandCapsule heads={standHeads} />
-          </div>
-          <h1 id="s-h" className="bk-h1">
-            {title}
-          </h1>
+          </>
+        }
+        title={title}
+      >
           {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
           <div className="kpis sx-kpis" role="group" aria-label={title}>
             <p className="sx-lead">
@@ -111,8 +114,7 @@ export function SessionPage({ session }: { session: SessionBoth }) {
               )}
             </p>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       <div className="wrap sx-body">
       {stories?.state === 'loading' ? (
@@ -203,7 +205,7 @@ interface Shared {
 }
 
 // Karten «Zu den Räten»: Anzahlen und häufigste Mehrheit je Rat, Knopf zur Seite des Rats
-// bare (Session-Seite im Redesign): Rat nur als Kapsel, ohne Anzahlen daneben
+// bare: Rat nur als Kapsel, ohne Anzahlen daneben
 export function CouncilCards({ session, councils, cta, bare = false }: Shared & { cta: (c: CouncilKey) => { href: string; label: string }; bare?: boolean }) {
   const { m } = useI18n()
   return (
