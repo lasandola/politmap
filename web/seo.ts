@@ -83,7 +83,8 @@ export function collectRoutes(dist: string): SiteRoutes {
       for (const s of leg.sessions ?? []) {
         const [c, scope] = String(s.id).split('-')
         // Session beider Räte, sobald monitor combine ihre Datei geschrieben hat
-        if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`)
+        // Dazu die Geschäfte der Session beider Räte (Redesign 15.12.2026)
+        if (existsSync(join(dataDir, `session-${scope}.json`))) sessions.add(`${scope}/`).add(`${scope}/businesses/`)
         // Stapel der Session-Stories (/de/5216/stories/<stapel>/), sobald ihre Datei im Build liegt
         const storiesFile = join(dataDir, `stories-${scope}.json`)
         if (scope === newestScope && existsSync(storiesFile)) {

@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, carriedSearch, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
+import { businessPath, carriedSearch, sessionBusinessesPath, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -69,4 +69,13 @@ test('Stapel der Session-Stories: /de/5216/stories/<Tag oder sofar>/', () => {
   assert.equal(parseRoute('/de/5216/stories/').page, 'notFound')
   assert.equal(parseRoute('/de/5216/stories/morgen/').page, 'notFound')
   assert.equal(parseRoute('/de/5216/stories/2026-12-10/x/').page, 'notFound')
+})
+
+test('Geschäfte der Session beider Räte: /<session>/businesses/, gleiches Pfadwort in allen Sprachen', () => {
+  assert.deepEqual(parseRoute('/de/5216/businesses/'), { page: 'businesses', lang: 'de', sessionId: '5216' })
+  assert.deepEqual(parseRoute('/fr/5216/businesses'), { page: 'businesses', lang: 'fr', sessionId: '5216' })
+  assert.equal(parseRoute('/it/5216/businesses/x/').page, 'notFound')
+  assert.equal(parseRoute('/de/nr/5216/businesses/').page, 'notFound')
+  assert.equal(sessionBusinessesPath('it', 5216), '/it/5216/businesses/')
+  assert.deepEqual(parseRoute(sessionBusinessesPath('fr', '5216')), { page: 'businesses', lang: 'fr', sessionId: '5216' })
 })

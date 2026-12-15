@@ -15,6 +15,7 @@ import { isRunning } from './lib/stories'
 import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStories } from './lib/useReport'
 import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
+import { BusinessesMissing, BusinessesPage } from './pages/BusinessesPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
 import { PageLinksContext } from './pages/doc/links'
@@ -90,7 +91,7 @@ export default function App() {
   const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
   const srHead = useReportHead(isHome ? (latestSr?.id ?? null) : null)
   // Session beider Räte und Geschäft über Räte und Sessionen (11.12.2026)
-  const both = useSessionBoth(route.page === 'session' ? route.sessionId : null)
+  const both = useSessionBoth(route.page === 'session' || route.page === 'businesses' ? route.sessionId : null)
   const business = useBusiness(route.page === 'business' ? route.businessId : null)
   // Legislatur beider Räte (12.12.2026)
   const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' ? route.legislature : null)
@@ -125,6 +126,11 @@ export default function App() {
     if (route.page === 'session') {
       const missing = both?.state === 'ready' && !bothData
       document.title = [bothData ? sessionTitle(bothData, lang, m) : missing ? m.sessionPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
+    // Geschäfte der Session beider Räte (Redesign 15.12.2026)
+    if (route.page === 'businesses') {
+      document.title = [bothData ? m.rd.list.title(sessionTitle(bothData, lang, m)) : m.rd.biz.crumb, m.brand].join(' · ')
       return
     }
     if (route.page === 'stories') {
@@ -271,6 +277,17 @@ export default function App() {
           sessionId={route.sessionId}
           councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id === sessionId(c, route.sessionId)))}
         />
+      )
+  else if (route.page === 'businesses')
+    body =
+      !both || both.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.rd.list.loading}</p>
+      ) : both.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : both.data ? (
+        <BusinessesPage key={both.data.id} session={both.data} />
+      ) : (
+        <BusinessesMissing key={route.sessionId} sessionId={route.sessionId} />
       )
   else if (route.page === 'stories')
     body =

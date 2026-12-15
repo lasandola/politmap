@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
+import { AiNote } from '../layout/RdParts'
 import { type AiField, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
@@ -61,14 +62,26 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
 // page (Geschäftsseite, Tafel IAGeschaeft): eigener Abschnitt mit Titel h2 und grösserer Schrift.
 // Sind Zusammenfassung und einfache Sprache gesperrt (Freigabe pro Textart, docs/texte.md),
 // zeigt auch die Geschäftsseite den Teaser mit Kennzeichnung.
-export function AiSummary({ business, collapsible = false, page = false }: { business: Business | undefined; collapsible?: boolean; page?: boolean }) {
+// noted (Redesign 15.12.2026, Tafel DSGeschaeft): ohne eigenen Titel (der Abschnitt hat ihn), statt
+// des Chips der kurze KI-Hinweis mit Zeichen
+export function AiSummary({
+  business,
+  collapsible = false,
+  page = false,
+  noted = false,
+}: {
+  business: Business | undefined
+  collapsible?: boolean
+  page?: boolean
+  noted?: boolean
+}) {
   const { lang, m } = useI18n()
   const [mode, setMode] = useState<AiField>('summary')
   const [evidence, setEvidence] = useState(false)
   const [open, setOpen] = useState(false)
   const bodyId = useId()
   const headId = useId()
-  const Wrap = page ? 'section' : 'div'
+  const Wrap = page && !noted ? 'section' : 'div'
   const Heading = page ? 'h2' : 'h3'
   const texts = aiTextsOf(business)
   if (!texts) return null
@@ -86,12 +99,16 @@ export function AiSummary({ business, collapsible = false, page = false }: { bus
   const hasEvidence = expanded && shown.sentences.some((s) => s.facts.length > 0)
 
   return (
-    <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}`} aria-labelledby={page ? headId : undefined}>
+    <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}${noted ? ' ai-noted' : ''}`} aria-labelledby={page && !noted ? headId : undefined}>
       <div className="ai-head">
-        <Heading id={page ? headId : undefined}>
-          <Chip reviewed={isReviewed(texts, shown.lang)} />
-          {m.ai.title}
-        </Heading>
+        {noted ? (
+          <AiNote reviewed={isReviewed(texts, shown.lang)} />
+        ) : (
+          <Heading id={page ? headId : undefined}>
+            <Chip reviewed={isReviewed(texts, shown.lang)} />
+            {m.ai.title}
+          </Heading>
+        )}
         {expanded && modes.length === 1 && active === 'summaryEasy' && (
           // Nur die einfache Sprache erschienen (Zusammenfassung gesperrt): Fassung benennen
           <span className="ai-version">{m.ai.easy}</span>
