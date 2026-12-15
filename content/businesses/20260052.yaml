@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 26.052, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260052
+number: '26.052'
+title:
+  de: Finanzierung der Reservekraftwerke
+  fr: Financement des centrales de réserve
+  it: Finanziamento delle centrali elettriche di riserva
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt einen Kredit für den Bau und die Bereitstellung von Reservekraftwerken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt einen Kredit von etwa 2,3 Milliarden Franken für den Bau und die Bereitstellung von Reservekraftwerken.
+      facts: [f1]
+    - text: Vier Anlagen mit einer Gesamtkapazität von 583 MW sollen ab circa 2030 für 15 Jahre mit CO2-neutralem Brennstoff betrieben werden.
+      facts: [f2, f5]
+    - text: Laut Risikoanalysen des Bundes könnten bei einer dreimonatigen Strommangellage im Winter Schäden von bis zu 84 Milliarden Franken entstehen.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will Reservekraftwerke bauen.
+      facts: [f1]
+    - text: Er beantragt dafür einen Kredit von etwa 2,3 Milliarden Franken.
+      facts: [f1]
+    - text: Die Anlagen sollen ab circa 2030 in Betrieb sein.
+      facts: [f2]
+    - text: Sie sollen 15 Jahre lang zur Verfügung stehen.
+      facts: [f2]
+    - text: Vier Kraftwerke werden mit CO2-neutralem Brennstoff betrieben.
+      facts: [f5]
+    - text: Laut Bundesanalysen könnten Strommängel im Winter hohe Schäden verursachen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande un crédit pour la construction et la mise à disposition de centrales de réserve.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande un crédit d'environ 2,3 milliards de francs pour la construction et la mise à disposition de centrales de réserve.
+      facts: [f1]
+    - text: Quatre installations d'une puissance totale de 583 MW doivent être exploitées avec un combustible neutre en CO2 pendant 15 ans à partir de 2030 environ.
+      facts: [f2, f5]
+    - text: Selon les analyses de risques de la Confédération, une pénurie d'électricité de trois mois en hiver pourrait entraîner des dommages allant jusqu'à 84 milliards de francs.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut construire des centrales de réserve.
+      facts: [f1]
+    - text: Il demande un crédit d'environ 2,3 milliards de francs.
+      facts: [f1]
+    - text: Les installations doivent être en service dès 2030 environ.
+      facts: [f2]
+    - text: Elles doivent être disponibles pendant 15 ans.
+      facts: [f2]
+    - text: Quatre centrales fonctionneront avec un combustible neutre en CO2.
+      facts: [f5]
+    - text: Selon les analyses de la Confédération, des pénuries d'électricité en hiver pourraient causer des dommages élevés.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede un credito per la costruzione e la messa a disposizione di centrali di riserva.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede un credito di circa 2,3 miliardi di franchi per la costruzione e la messa a disposizione di centrali di riserva.
+      facts: [f1]
+    - text: Quattro impianti con una capacità totale di 583 MW dovrebbero essere gestiti a partire dal 2030 circa per 15 anni con combustibile neutro in termini di CO2.
+      facts: [f2, f5]
+    - text: Secondo le analisi dei rischi della Confederazione, una penuria di energia elettrica di tre mesi in inverno potrebbe causare danni fino a 84 miliardi di franchi.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole costruire centrali di riserva.
+      facts: [f1]
+    - text: Chiede per questo un credito di circa 2,3 miliardi di franchi.
+      facts: [f1]
+    - text: Gli impianti dovrebbero essere in funzione dal 2030 circa.
+      facts: [f2]
+    - text: Dovrebbero essere disponibili per 15 anni.
+      facts: [f2]
+    - text: Quattro centrali saranno alimentate con combustibile neutro in termini di CO2.
+      facts: [f5]
+    - text: Secondo le analisi della Confederazione, i deficit di corrente in inverno potrebbero causare danni elevati.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt einen Kredit von etwa 2,3 Milliarden Franken für den Bau und die Bereitstellung von Reservekraftwerken.
+  quote: Dafür beantragt er beim Parlament für den Bau sowie die Bereitstellung der Reservekraftwerke einen Kredit von rund 2,3 Milliarden Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die neuen Reservekraftwerke sollen ab circa 2030 in Betrieb genommen werden und für 15 Jahre zur Verfügung stehen.
+  quote: Der Bundesrat plant, ab ca. 2030 neue Reservekraftwerke in Betrieb zu nehmen, die während 15 Jahren zur Verfügung stehen sollen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Risikoanalysen des Bundes könnten Schäden von bis zu 84 Milliarden Franken bei einer dreimonatigen Strommangellage im Winter entstehen.
+  quote: Risikoanalysen des Bundes berechnen eine dreimonatige Strommangellage im Winter mit Schäden von bis zu 84 Milliarden Franken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die ElCom empfiehlt ab 2030 eine dauerleistungsfähige Reservekapazität von mindestens 500 MW zusätzlich zur Wasserkraftreserve.
+  quote: Um kritischen Situationen begegnen zu können, empfiehlt die Eidgenössische Elektrizitätskommission (ElCom) zusätzlich zur Wasserkraftreserve eine dauerleistungsfähige Reservekapazität von mindestens 500 MW ab 2030.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Vier Anbieter werden Anlagen mit einer Gesamtkapazität von 583 MW betreiben, die mit CO2-neutralem Brennstoff funktionieren.
+  quote: Ab ca. 2030 tragen diese mit CO2-neutralem Brennstoff betriebenen Anlagen zur Absicherung der Stromversorgung in ausserordentlichen Situationen bei. Die Reserve der vier Kraftwerke von insgesamt 583 MW entspricht der Empfehlung der ElCom.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 54112d3214aa
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Vier Anlagen mit einer Gesamtkapazität von 583 MW»: Die Zitate sagen, der Bundesrat plant neue Reservekraftwerke, und erwähnen vier Kraftwerke mit 583 MW als Reserve, aber nicht dass der Bundesrat selbst vier Anlagen mit dieser Kapazität baut; die Zuschreibung ''Vier Anlagen mit einer Gesamtkapazität von 583 MW sollen'' als geplante Bauleistung ist nicht wörtlich in den Zitaten belegt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Vier Kraftwerke werden»: Die Zitate sagen, die Reserve der vier Kraftwerke entspricht der Empfehlung der ElCom und dass mit CO2-neutralem Brennstoff betriebene Anlagen zur Absicherung beitragen, aber nicht explizit, dass vier Kraftwerke gebaut werden.'
+    usage:
+      inputTokens: 11375
+      outputTokens: 2514
+      seconds: 28.0
+      calls: 6
+      chf: 0.014367
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Quatre centrales»: Der deutsche Satz sagt nicht explizit, dass es vier Kraftwerke sind; die Zahl 4 kommt nur in fr.summary.2 vor, nicht im deutschen Satz von fr.summaryEasy.5'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«gestiti»: Der deutsche Satz sagt ''betrieben werden'', die Übersetzung sagt ''gestiti'' (betrieben/gemanagt), aber der deutsche Satz enthält nicht explizit, dass sie ''gemanagt'' werden sollen im Sinne von Verwaltung – allerdings ist ''gestiti'' hier als Übersetzung von ''betrieben'' akzeptabel. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«deficit di corrente»: Der deutsche Satz sagt ''Strommängel'' (Strommangel/Stromknappheit), die Übersetzung sagt ''deficit di corrente'' (Stromdefizit), was im Italienischen eher an ein elektrisches Defizit/Spannungsproblem denken lässt als an eine Mangellage. Allerdings ist dies noch akzeptabel. Kein Befund – Wortwahl.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:35+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ce1294026e2e0770
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260052
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13483
+    outputTokens: 1665
+    seconds: 37.0
+    calls: 7
+    chf: 0.003363
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«nutzen»: Die Zitate sagen, die Anlagen sollen ''mit CO2-neutralem Brennstoff betrieben'' werden, nicht dass sie ihn ''nutzen''. ''Nutzen'' impliziert, der Brennstoff sei bereits verfügbar oder festgelegt, während ''betrieben werden'' eine geplante Betriebsweise beschreibt.'
+    previous:
+      de.summaryEasy.5: Vier Kraftwerke nutzen CO2-neutralen Brennstoff.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]

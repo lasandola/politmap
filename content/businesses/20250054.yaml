@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 25.054, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250054
+number: '25.054'
+title:
+  de: Bundesgesetz über die Arbeitsbedingungen in der Pflege sowie Änderung des Gesundheitsberufegesetzes
+  fr: Loi fédérale sur les conditions de travail dans les soins infirmiers et modification de la loi fédérale sur les professions de la santé
+  it: Legge federale sulle condizioni di lavoro nel settore delle cure infermieristiche e modifica della legge federale sulle professioni sanitarie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Arbeitsbedingungen in der Pflege durch ein neues Bundesgesetz in zehn Bereichen verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Zahl der frühzeitigen Berufsaustritte in der Pflege reduzieren.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will die Arbeit in der Pflege verbessern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer les conditions de travail dans les soins infirmiers dans dix domaines via une nouvelle loi.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut réduire le nombre de sorties précoces de la profession dans les soins infirmiers.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer le travail dans les soins infirmiers.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare le condizioni di lavoro nel settore delle cure infermieristiche in dieci ambiti tramite una nuova legge federale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende ridurre il numero di abbandoni precoci della professione nel settore delle cure infermieristiche.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare il lavoro nelle cure infermieristiche.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Arbeitsbedingungen in der Pflege durch ein neues Bundesgesetz in zehn Bereichen zu verbessern, um frühzeitige Berufsaustritte zu reduzieren.
+  quote: Er hat dazu ein neues Bundesgesetz erarbeitet, das mit Regelungen in zehn Bereichen die Arbeitsbedingungen in der Pflege verbessert. Er will damit die Zahl der frühzeitigen Berufsaustritte reduzieren.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Dienstpläne künftig mindestens vier Wochen im Voraus festgelegt werden.
+  quote: So sollen etwa Dienstpläne mindestens vier Wochen im Voraus festgelegt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die wöchentliche Höchstarbeitszeit auf 45 Stunden zu reduzieren und eine Normalarbeitszeit zwischen 40 und 42 Stunden festzulegen.
+  quote: Durch die Reduktion der wöchentlichen Höchstarbeitszeit um fünf Stunden auf neu 45 Stunden und einer wöchentlichen Normalarbeitszeit von zwischen 40 und 42 Stunden soll die Gesundheit der Pflegenden geschützt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Überstunden sollen grundsätzlich durch Freizeit ausgeglichen werden oder einen Lohnzuschlag von mindestens 25 % erhalten.
+  quote: Überstunden müssen grundsätzlich durch Freizeit ausgeglichen werden. Ist dies nicht möglich, gilt ein Lohnzuschlag von mindestens 25 %.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Sonn- und Feiertagsarbeit soll mit Freizeit und einem Lohnzuschlag von mindestens 50 % abgegolten werden.
+  quote: Sonn- und Feiertagsarbeit werden mit Freizeit und einem Lohnzuschlag von mindestens 50 % abgegolten.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will die Sozialpartner verpflichten, über Gesamtarbeitsverträge zur weiteren Verbesserung der Arbeitsbedingungen zu verhandeln.
+  quote: Als zusätzliche Massnahme will der Bundesrat die Sozialpartner verpflichten, Gespräche zur weiteren Verbesserung der Arbeitsbedingungen aufzunehmen und über Gesamtarbeitsverträge (GAV) zu verhandeln.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Im Gesundheitsberufegesetz sollen der Beruf der Pflegeexpertin bzw. des Pflegeexperten in Advanced Practice Nursing (APN) sowie die Voraussetzungen für dessen Ausübung definiert werden.
+  quote: Im Gesundheitsberufegesetz sollen der Beruf der Pflegeexpertin bzw. des Pflegeexperten in Advanced Practice Nursing (APN) und die Voraussetzungen für die Ausübung dieses Berufs definiert werden.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Für die Berufsausübung als Pflegeexpertin bzw. Pflegeexperte APN soll einzig der Erwerb eines Masters in Advanced Practice Nursing berechtigen.
+  quote: Aufgrund der hohen Anforderungen an den Beruf soll einzig der Erwerb eines Masters in Advanced Practice Nursing zur Berufsausübung als Pflegeexpertin bzw. Pflegeexperte APN berechtigen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 152 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 1029acb88177
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 4072
+      outputTokens: 282
+      seconds: 6.0
+      calls: 3
+      chf: 0.003289
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:27+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f88e419ec38f260a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250054
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8169
+    outputTokens: 1046
+    seconds: 22.6
+    calls: 4
+    chf: 0.002052
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

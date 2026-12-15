@@ -1,0 +1,236 @@
+# KI-Texte zu Geschäft 26.4490, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264490
+number: '26.4490'
+title:
+  de: Klimaziele durchsetzen. Interventionsmechanismus einführen
+  fr: Atteindre les objectifs climatiques. Introduire un mécanisme d'intervention
+  it: Introdurre un meccanismo d'intervento per l'attuazione degli obiettivi climatici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Mechanismus, um die Erreichung der Klimaziele sicherzustellen.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat jährlich beurteilt und veröffentlicht, ob die Klimaziele erreicht werden und wie gross die Ziellücken sind.
+      facts: [f2]
+    - text: Bei einer drohenden Zielverfehlung soll er innerhalb von zwölf Monaten ein zusätzliches Massnahmenpaket vorlegen.
+      facts: [f3]
+    - text: Laut Begründung fehlt im aktuellen Recht eine Nachsteuerungspflicht mit Frist und Wirksamkeitsnachweis.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Klimaziele besser kontrollieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat soll jedes Jahr prüfen, ob die Ziele erreicht werden.
+      facts: [f2]
+    - text: Er soll die Ergebnisse und die Lücken veröffentlichen.
+      facts: [f2]
+    - text: Droht ein Scheitern, soll er in zwölf Monaten neue Massnahmen vorschlagen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un mécanisme pour garantir l'atteinte des objectifs climatiques.
+      facts: [f2, f3]
+    summary:
+    - text: La Motion demande que le Conseil fédéral évalue et publie chaque année si les objectifs climatiques sont atteints et quelle est la taille des écarts.
+      facts: [f2]
+    - text: En cas de risque de non-atteinte des objectifs, il doit présenter un paquet de mesures supplémentaire dans un délai de douze mois.
+      facts: [f3]
+    - text: Selon le développement, le droit actuel manque d'une obligation de réajustement assortie d'un délai et d'une preuve d'efficacité.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut mieux contrôler les objectifs climatiques.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral doit vérifier chaque année si les objectifs sont atteints.
+      facts: [f2]
+    - text: Il doit publier les résultats et les écarts.
+      facts: [f2]
+    - text: En cas de risque d'échec, il doit proposer de nouvelles mesures sous douze mois.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un meccanismo per garantire il raggiungimento degli obiettivi climatici.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede che il Consiglio federale valuti e pubblichi annualmente se gli obiettivi climatici siano raggiunti e l'entità dei divari previsti.
+      facts: [f2]
+    - text: In caso di rischio di mancato raggiungimento degli obiettivi, deve presentare un pacchetto di misure supplementari entro dodici mesi.
+      facts: [f3]
+    - text: Secondo la motivazione, nel diritto vigente manca un obbligo di adeguamento delle misure con relativa scadenza e dimostrazione dell'efficacia.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole controllare meglio gli obiettivi climatici.
+      facts: [f2, f3]
+    - text: Il Consiglio federale deve verificare ogni anno il raggiungimento dei goals.
+      facts: [f2]
+    - text: Deve pubblicare i risultati e i divari.
+      facts: [f2]
+    - text: Se gli obiettivi sono a rischio, deve proporre nuove misure in dodici mesi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll jährlich beurteilen und veröffentlichen, ob die Klimaziele erreicht werden und wie gross die Ziellücken sind.
+  quote: Der Bundesrat beurteilt jährlich anhand des Treibhausgasinventars und aktualisierter Emissionsprojektionen, ob die Klimaziele mit den beschlossenen Massnahmen erreicht werden und veröffentlicht die Beurteilung samt erwarteten Ziellücken.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bei einer drohenden Zielverfehlung soll der Bundesrat innerhalb von zwölf Monaten ein zusätzliches Massnahmenpaket vorlegen.
+  quote: Zeichnet sich eine Zielverfehlung ab, unterbreitet er der Bundesversammlung innert zwölf Monaten ein zusätzliches Massnahmenpaket
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung fehlt im aktuellen Recht eine Nachsteuerungspflicht mit Frist und Wirksamkeitsnachweis.
+  quote: Es fehlt jedoch eine Nachsteuerungspflicht mit Frist und Wirksamkeitsnachweis bei drohender Zielverfehlung.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das aktuelle CO2-Gesetz zwar periodische Überprüfungen vor, aber keine verbindlichen Fristen oder eine Verpflichtung zu zusätzlichen Massnahmen bei Zielverfehlungen.
+  quote: Es enthält jedoch weder verbindliche Fristen für diese Überprüfung noch eine ausdrückliche Verpflichtung des Bundesrates, bei einer sich abzeichnenden Verfehlung der Klimaziele innerhalb einer bestimmten Frist zusätzliche Massnahmen zu ergreifen
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 4a5d10ef7114
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5106
+      outputTokens: 995
+      seconds: 12.2
+      calls: 3
+      chf: 0.006049
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«nouvelles mesures»: Deutscher Satz sagt ''Massnahmen'', nicht ''neue Massnahmen'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«di adeguamento delle misure»: Der deutsche Satz sagt ''Nachsteuerungspflicht'', nicht ''Anpassungspflicht der Massnahmen''. Die Übersetzung fügt explizit ''der Massnahmen'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung eines verbindlichen Zielsicherungsmechanismus im CO2-Gesetz.
+  quote: Der Bundesrat wird beauftragt, im CO˂-Gesetz einen verbindlichen Zielsicherungsmechanismus mit folgenden Elementen vorzulegen
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T060051Z
+  downloadedAt: '2026-12-15T06:01:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5f3ee5350a3e726f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264490
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8031
+    outputTokens: 1528
+    seconds: 31.4
+    calls: 4
+    chf: 0.002217
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
