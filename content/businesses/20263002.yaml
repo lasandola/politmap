@@ -174,11 +174,11 @@ checks:
       sentence: 6
       detail: '«Der Bundesrat will»: Der Zitatgeber ist nicht angegeben; das Zitat stammt aus der Antwort des Bundesrats, aber der Satz behauptet fälschlich, der Bundesrat wolle selbst die Ablehnung. Die amtlichen Angaben nennen nur die Kommission als Urheberschaft der Motion.'
     usage:
-      inputTokens: 16358
-      outputTokens: 3322
-      seconds: 15.4
-      calls: 9
-      chf: 0.019781
+      inputTokens: 23648
+      outputTokens: 5289
+      seconds: 25.8
+      calls: 13
+      chf: 0.030056
       structuredOutput: json_schema
     followUp:
       rounds: 1
@@ -352,11 +352,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17699
-    outputTokens: 1912
-    seconds: 23.0
-    calls: 6
-    chf: 0.004305
+    inputTokens: 26475
+    outputTokens: 2979
+    seconds: 42.2
+    calls: 9
+    chf: 0.006487
     structuredOutput: json_schema
   translation:
     from: de
@@ -395,3 +395,45 @@ generated:
       it.summaryEasy.5: Secondo la motivazione, oggi mancano informazioni per adattare il posto di lavoro.
     changedSentences: 0
     retranslated: [fr.summary.1, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Die Motion fordert Massnahmen gegen Betrug durch Gefälligkeitszeugnisse sowie gegen fahrlässig erstellte oder mangelhafte Arztzeugnisse, um Belastungen für Arbeitgeber und Sozialversicherungen zu reduzieren.
+      - Zudem verlangt sie eine begrenzte Lockerung der ärztlichen Schweigepflicht gegenüber Arbeitgebern und Sozialhilfebehörden bezüglich der Fähigkeit, konkrete Tätigkeiten auszuüben, wobei Diagnosen ausgeschlossen bleiben.
+      - Laut Begründung verhindert die aktuelle Schweigepflicht sinnvolle Arbeitsplatzanpassungen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will Betrug mit Arztzeugnissen stoppen.
+      - Das soll Arbeitgeber und Sozialversicherungen entlasten.
+      - Ärzte sollen Arbeitgebern mehr über die Arbeitsfähigkeit sagen dürfen.
+      - Diagnosen und Krankengeschichten bleiben geheim.
+      - Laut Begründung fehlen heute Informationen für Anpassungen am Arbeitsplatz.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 8776
+        outputTokens: 1067
+        seconds: 19.2
+        calls: 3
+        chf: 0.002182
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7290
+        outputTokens: 1967
+        seconds: 10.4
+        calls: 4
+        chf: 0.010275
+        structuredOutput: json_schema

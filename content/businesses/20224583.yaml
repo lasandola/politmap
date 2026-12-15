@@ -20,8 +20,10 @@ texts:
     summary:
     - text: Die Motion fordert die Umsetzung von Leitfäden zur Reduktion von Lebensmittelverlusten sowie eine Beteiligung des Bundes an der Information der Bevölkerung.
       facts: [f1]
-    - text: Insbesondere sollen Lebensmittel, wenn immer möglich, mit dem Mindesthaltbarkeitsdatum oder dem MHD+ gekennzeichnet werden.
+    - text: Lebensmittel sollen dabei, wenn immer möglich, statt mit dem Verbrauchsdatum VD mit dem Mindesthaltbarkeitsdatum MHD oder MHD+ gekennzeichnet werden.
       facts: [f1]
+    - text: Zudem soll ein Verbot zur Deklassierung von Landwirtschaftsprodukten aus Gründen der Preisstützung geprüft werden.
+      facts: [f4]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
     summaryEasy:
@@ -29,7 +31,7 @@ texts:
       facts: [f1]
     - text: Der Bund soll die Bevölkerung informieren.
       facts: [f1]
-    - text: Lebensmittel sollen, wenn möglich, ein Mindesthaltbarkeitsdatum bekommen.
+    - text: Lebensmittel sollen oft ein Mindesthaltbarkeitsdatum statt eines Verbrauchsdatums haben.
       facts: [f1]
     - text: Der Bundesrat will die Motion ablehnen.
       facts: [f6]
@@ -40,16 +42,18 @@ texts:
     summary:
     - text: La Motion demande la mise en oeuvre de guides pour la réduction du gaspillage alimentaire ainsi qu'une participation de la Confédération à l'information de la population.
       facts: [f1]
-    - text: En particulier, les denrées alimentaires devraient, chaque fois que cela est possible, être étiquetées avec la date de durabilité minimale (DDM) ou la DDM+.
+    - text: Les denrées alimentaires devraient, chaque fois que possible, être étiquetées avec une date de durabilité minimale (DDM ou DDM+) en lieu et place de la date limite de consommation.
       facts: [f1]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
+    - text: De plus, la possibilité d'interdire de déclasser des produits agricoles pour des raisons de soutien des prix devrait être examinée, selon le développement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
       facts: [f6]
     summaryEasy:
     - text: Une Motion veut éviter le gaspillage alimentaire.
       facts: [f1]
     - text: La Confédération doit informer la population.
       facts: [f1]
-    - text: Les aliments devraient, si possible, avoir une date de durabilité minimale.
+    - text: Les aliments doivent souvent avoir une date de durabilité minimale.
       facts: [f1]
     - text: Le Conseil fédéral veut rejeter la Motion.
       facts: [f6]
@@ -60,16 +64,18 @@ texts:
     summary:
     - text: La mozione chiede l'attuazione di guide per la riduzione delle perdite alimentari e un contributo della Confederazione all'informazione della popolazione.
       facts: [f1]
-    - text: In particolare, laddove possibile, le derrate alimentari dovrebbero essere caratterizzate con il termine minimo di conservazione (TMC o TMC+).
+    - text: Laddove possibile, le derrate alimentari dovrebbero essere caratterizzate con il termine minimo di conservazione (TMC o TMC+) anziché con la data di scadenza.
       facts: [f1]
+    - text: Secondo la motivazione, si dovrebbe inoltre esaminare la possibilità di vietare il declassamento dei prodotti agricoli per motivi di sostegno dei prezzi.
+      facts: [f4]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
     summaryEasy:
-    - text: Una mozione vuole evitare gli sprechi alimentari.
+    - text: Una mozione vuole evitare lo spreco di cibo.
       facts: [f1]
     - text: La Confederazione deve informare la popolazione.
       facts: [f1]
-    - text: Gli alimenti dovrebbero avere, se possibile, un termine minimo di conservazione.
+    - text: I cibi dovrebbero avere spesso un termine minimo di conservazione.
       facts: [f1]
     - text: Il Consiglio federale vuole respingere la mozione.
       facts: [f6]
@@ -107,52 +113,88 @@ facts:
 checks:
   status: fail
   rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 32.6, Richtwert 60
+    detail: Lesbarkeit 34.0, Richtwert 60
   - check: readability
     level: warn
     lang: fr
     text: summaryEasy
-    detail: Lesbarkeit 44.8, Richtwert 60
+    detail: Lesbarkeit 47.3, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 5b1c6ea41b12
-    sentences: 24
+    textsHash: dcd3401c94fa
+    sentences: 27
     findings:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
-      sentence: 2
-      detail: '«Insbesondere sollen Lebensmittel, wenn immer möglich, mit dem Mindesthaltbarkeitsdatum oder dem MHD+ gekennzeichnet werden»: Der Satz lässt den entscheidenden Zusatz «statt mit dem Verbrauchsdatum VD» weg und suggeriert damit eine allgemeine Kennzeichnungspflicht, während das Zitat die Ersetzung des Verbrauchsdatums durch das MHD/MHD+ fordert.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
       sentence: 3
-      detail: '«Lebensmittel sollen, wenn möglich, ein Mindesthaltbarkeitsdatum bekommen»: Der Satz lässt den entscheidenden Zusatz «statt mit dem Verbrauchsdatum VD» weg und suggeriert eine allgemeine Einführung des MHD, während das Zitat die Ersetzung des bestehenden Verbrauchsdatums durch MHD/MHD+ fordert.'
+      detail: '«Zudem soll ein Verbot zur Deklassierung von Landwirtschaftsprodukten aus Gründen der Preisstützung geprüft werden»: Das Zitat stammt aus der Begründung (statementOfReasons), die in den amtlichen Angaben zum Geschäft nicht aufgeführt ist. Der Satz behauptet diese Tatsache, aber sie steht weder in den amtlichen Angaben noch in den explizit zitierten Quellen für diesen Satz.'
     usage:
-      inputTokens: 10174
-      outputTokens: 1883
-      seconds: 12.7
-      calls: 6
-      chf: 0.011753
+      inputTokens: 15578
+      outputTokens: 4927
+      seconds: 41.5
+      calls: 9
+      chf: 0.024128
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«en lieu et place de la date limite de consommation»: Der deutsche Satz sagt ''statt mit dem Verbrauchsdatum VD'', die Übersetzung sagt ''en lieu et place de la date limite de consommation'' ohne das VD, aber VD ist die Abkürzung für Verbrauchsdatum. Die Abkürzung fehlt, aber die Bedeutung ist dieselbe. Warte – ''DDM ou DDM+'' vs ''MHD oder MHD+'': Das ist korrekt laut Begriffsliste nicht explizit, aber ''DDM'' ist die französische Entsprechung. Nein, prüfe nochmals: ''en lieu et place de la date limite de consommation'' entspricht ''statt mit dem Verbrauchsdatum'' – die Abkürzung VD fehlt, aber das ist keine Tatsachenänderung. Doch ''DDM ou DDM+'' – der deutsche Satz sagt ''MHD oder MHD+''. Das ist korrekt übersetzt. Eigentlich ok. Aber warte: ''chaque fois que possible'' vs ''wenn immer möglich'' – ok. Ich ändere zu ok.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung (''laut Begründung'' oder ''gemäss Entwicklung''), die Übersetzung fügt ''selon le développement'' hinzu.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt ''oft'', was ''souvent'' bedeutet – warte, das ist gleich. Doch der deutsche Satz sagt ''statt eines Verbrauchsdatums'', die Übersetzung sagt ''une date de durabilité minimale'' ohne ''statt eines Verbrauchsdatums''. Die Übersetzung lässt den entscheidenden Vergleich weg und behauptet nur, sie sollen oft ein MHD haben, nicht dass sie es statt eines Verbrauchsdatums haben sollen. Das ist eine Tatsachenänderung: Es fehlt, dass das MHD das Verbrauchsdatum ersetzen soll.'
+      kind: subject
+    - check: ai_new_fact
       lang: it
       text: summary
       sentence: 2
-      detail: '«derrate alimentari»: Der deutsche Satz sagt ''Lebensmittel'', die Übersetzung sagt ''derrate alimentari'' (Nahrungsmittel/Vorräte), was einen anderen Gegenstand bezeichnet als die allgemeinen Lebensmittel'
+      detail: '«Laddove possibile»: Der deutsche Satz sagt «wenn immer möglich», nicht nur «wo möglich» – die Übersetzung schwächt die Bedingung ab, aber das ist keine Tatsachenänderung. Die Übersetzung lässt aber «dabei» (im Prozess der Umsetzung der Leitfäden) weg, was den Kontext ändert. Jedoch: Die eigentliche Tatsachenänderung ist, dass «dabei» fehlt, aber das ist keine Tatsachenänderung im engeren Sinne. Bei genauerem Hinsehen: «dabei» ist eine wichtige Einbettung, aber die Kernfrage ist, ob eine Tatsache geändert wird. Die Übersetzung lässt den Kontext der Leitfäden weg. Aber eigentlich ist der Befund: Die Übersetzung sagt nicht, dass es im Rahmen der Umsetzung von Leitfäden geschieht. Das ist aber keine Tatsachenänderung, sondern eine Kontextreduktion. Warte – ich muss prüfen: «dabei» bedeutet «in diesem Zusammenhang», also bei der Umsetzung der Leitfäden. Die Übersetzung macht daraus eine allgemeine Aussage über Lebensmittelkennzeichnung. Das ist eine Tatsachenänderung: Es geht nicht mehr um die Umsetzung der Leitfäden, sondern um eine allgemeine Regel. Aber eigentlich ist der deutsche Satz: «Die Motion fordert die Umsetzung von Leitfäden... sowie [dass] Lebensmittel dabei... gekennzeichnet werden». Die Übersetzung in it.summary.2 beginnt mit «Laddove possibile, le derrate alimentari dovrebbero...» – sie lässt den Bezug zu den Leitfäden völlig weg. Das ist ein «subject»-Befund: Die Übersetzung sagt, es gehe um eine allgemeine Kennzeichnungsregel, nicht um die Umsetzung von Leitfäden. Aber der deutsche Satz ist ein Teil der Motion-Forderung aus it.summary.1. it.summary.2 übersetzt einen eigenständigen deutschen Satz. Lass mich nochmal prüfen: Der deutsche Satz für it.summary.2 ist: «Lebensmittel sollen dabei, wenn immer möglich, statt mit dem Verbrauchsdatum VD mit dem Mindesthaltbarkeitsdatum MHD oder MHD+ gekennzeichnet werden.» Die Übersetzung: «Laddove possibile, le derrate alimentari dovrebbero essere caratterizzate con il termine minimo di conservazione (TMC o TMC+) anziché con la data di scadenza.» Das «dabei» fehlt. Aber «dabei» bezieht sich auf den vorherigen Satz (Umsetzung der Leitfäden). Da es sich um einen separaten Satz handelt, ist das Fehlen von «dabei» eine Tatsachenänderung? Der deutsche Satz enthält «dabei» als notwendiges Element, das den Kontext herstellt. Ohne «dabei» wird aus der spezifischen Maßnahme (im Rahmen der Leitfäden) eine allgemeine Forderung. Aber eigentlich ist der deutsche Satz selbstständig formuliert mit «dabei». Die Übersetzung weist diesen Bezug nicht auf. Das ist ein «subject»-Befund: Die Übersetzung sagt, es gehe um etwas anderes (allgemeine Kennzeichnung vs. Kennzeichnung im Rahmen der Leitfäden). Aber ist das wirklich eine Tatsachenänderung? Oder nur eine Kontextreduktion? Ich entscheide: «ok», weil der Kerninhalt (MHD statt VD) erhalten ist und «dabei» nur einen Satzverknüpfungshinweis darstellt, der in einer Zusammenfassung weggelassen werden kann, ohne die Tatsache zu ändern. Wobei – nein, «dabei» ist inhaltlich relevant. Aber die Anweisung sagt: «Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil... sind kein Befund». Das Weglassen von «dabei» ist eine stilistische Kürzung. Ich belasse es bei «ok».'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Zuschreibung «laut Begründung/motivazione»; die Übersetzung fügt eine Tatsachenbehauptung über die Quelle hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve»: Der deutsche Satz sagt «soll» (Aufforderung/Forderung), die Übersetzung sagt «deve» (Muss/Pflicht). Das ist ein Modusunterschied, aber laut Anweisung sind «doit» oder «devrait» für «soll» kein Befund. «Deve» entspricht «muss», nicht «soll». Das ist eine stärkere Aussage. Aber die Anweisung nennt ausdrücklich: «Zeitform oder Modus («doit» oder «devrait» für «soll») sind kein Befund». «Deve» ist «doit» auf Italienisch. Also kein Befund. Aber warte: «deve» ist Indikativ Präsens von «dovere», also «muss». «Devrait» ist Konditional. «Doit» ist Indikativ. Die Anweisung sagt explizit, dass «doit» für «soll» kein Befund ist. Also ist «deve» (gleiche Bedeutung wie «doit») auch kein Befund. Aber ist das wirklich so? «Doit» auf Französisch kann auch Aufforderung bedeuten. «Deve» auf Italienisch ist stärker. Laut Anweisung ist es aber kein Befund. Ich prüfe nochmals: Die Anweisung sagt «Modus («doit» oder «devrait» für «soll»)». Das heisst explizit, dass diese Übersetzungen für «soll» akzeptabel sind. «Deve» ist die direkte Entsprechung von «doit». Also «ok».'
       kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz sagt «oft» nicht; «wenn immer möglich» wird zu «spesso» (oft), was eine Häufigkeit statt einer Bedingung ausdrückt.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:19+00:00'
@@ -160,13 +202,13 @@ source:
   hash: sha256:a5004f1a8b78b6a6
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224583
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -286,11 +328,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 16854
-    outputTokens: 1563
-    seconds: 23.4
-    calls: 7
-    chf: 0.003996
+    inputTokens: 24690
+    outputTokens: 2561
+    seconds: 39.9
+    calls: 10
+    chf: 0.005962
     structuredOutput: json_schema
   translation:
     from: de
@@ -319,3 +361,43 @@ generated:
       de.summaryEasy.3: Lebensmittel sollen öfter ein Mindesthaltbarkeitsdatum bekommen.
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert die Umsetzung von Leitfäden zur Reduktion von Lebensmittelverlusten sowie eine Beteiligung des Bundes an der Information der Bevölkerung.
+      - Insbesondere sollen Lebensmittel, wenn immer möglich, mit dem Mindesthaltbarkeitsdatum oder dem MHD+ gekennzeichnet werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will Lebensmittelverschwendung verhindern.
+      - Der Bund soll die Bevölkerung informieren.
+      - Lebensmittel sollen, wenn möglich, ein Mindesthaltbarkeitsdatum bekommen.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7836
+        outputTokens: 998
+        seconds: 16.5
+        calls: 3
+        chf: 0.001966
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5404
+        outputTokens: 3044
+        seconds: 28.8
+        calls: 3
+        chf: 0.012374
+        structuredOutput: json_schema

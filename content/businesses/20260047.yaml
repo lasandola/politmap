@@ -158,11 +158,11 @@ checks:
       sentence: 5
       detail: '«Laut Bundesrat»: Die Zitate enthalten keine Zuschreibung an den Bundesrat, sondern formulieren die Aussage ohne Quellenangabe.'
     usage:
-      inputTokens: 13735
-      outputTokens: 7433
-      seconds: 46.3
-      calls: 8
-      chf: 0.03054
+      inputTokens: 19240
+      outputTokens: 8578
+      seconds: 53.8
+      calls: 11
+      chf: 0.037278
       structuredOutput: none
     followUp:
       rounds: 1
@@ -297,11 +297,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 12535
-    outputTokens: 1760
-    seconds: 22.2
-    calls: 7
-    chf: 0.003211
+    inputTokens: 18412
+    outputTokens: 2761
+    seconds: 41.4
+    calls: 10
+    chf: 0.004787
     structuredOutput: json_schema
   translation:
     from: de
@@ -342,3 +342,43 @@ generated:
       de.summaryEasy.5: Hierfür muss das Schweizer Recht laut Bundesrat nicht geändert werden.
     changedSentences: 3
     retranslated: [fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.5, it.summary.3, it.summaryEasy.1, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Das Übereinkommen Nr. 190 führt eine internationale Definition von Gewalt und Belästigung in der Arbeitswelt ein und sieht Schutz- und Präventionsmassnahmen vor.
+      - Das Übereinkommen Nr. 191 will ein sicheres und gesundes Arbeitsumfeld als grundlegendes Prinzip in den IAO-Normen verankern.
+      - Laut Bundesrat ist keine Anpassung des Schweizer Rechts nötig, da es sich um rein formelle Änderungen handelt.
+      summaryEasy:
+      - Der Bundesrat will zwei Übereinkommen der Internationalen Arbeitsorganisation (IAO) ratifizieren.
+      - Ein Vertrag befasst sich mit Gewalt und Belästigung bei der Arbeit.
+      - Er enthält eine Definition und Massnahmen zum Schutz.
+      - Ein zweiter Vertrag will ein sicheres Arbeitsumfeld festschreiben.
+      - Laut Bundesrat ist keine Anpassung des Schweizer Rechts nötig.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 5877
+        outputTokens: 1001
+        seconds: 19.2
+        calls: 3
+        chf: 0.001576
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5505
+        outputTokens: 1145
+        seconds: 7.5
+        calls: 3
+        chf: 0.006738
+        structuredOutput: json_schema

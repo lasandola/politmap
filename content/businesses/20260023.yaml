@@ -212,11 +212,11 @@ checks:
       sentence: 7
       detail: '«langfristig»: Das Zitat sagt ''langfristig zu sichern'', der Satz lässt ''institutionelle Unabhängigkeit der Schweiz'' weg. Das ist keine neue Tatsache, aber ''langfristig'' steht im Zitat als Adverb zum Sichern, nicht als Adjektiv. Kein Widerspruch, aber ''langfristig'' als Eigenschaft des Sollens ist ok. Prüfung: Der Satz sagt ''langfristig Stabilität und Wettbewerbsfähigkeit sichern'' statt ''Stabilität, Wettbewerbsfähigkeit und institutionelle Unabhängigkeit langfristig zu sichern''. Das Weglassen von ''institutionelle Unabhängigkeit'' ist eine Kürzung, keine neue Tatsache. Verdict: ok.'
     usage:
-      inputTokens: 15795
-      outputTokens: 4864
-      seconds: 25.0
-      calls: 6
-      chf: 0.024069
+      inputTokens: 26209
+      outputTokens: 6732
+      seconds: 42.8
+      calls: 10
+      chf: 0.035921
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -587,11 +587,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17945
-    outputTokens: 2419
-    seconds: 31.8
-    calls: 7
-    chf: 0.004557
+    inputTokens: 25810
+    outputTokens: 3369
+    seconds: 45.5
+    calls: 10
+    chf: 0.00651
     structuredOutput: json_schema
   translation:
     from: de
@@ -653,3 +653,37 @@ generated:
       it.summaryEasy.6: Ministri e Parlamento devono collaborare più strettamente.
     changedSentences: 3
     retranslated: [fr.summary.1, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.7, it.summary.1, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.6, it.summaryEasy.7]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 7
+    previous:
+      summaryEasy:
+      - Der Bundesrat will die Zusammenarbeit mit der EU sichern.
+      - Das Paket soll die Teilnahme am EU-Binnenmarkt festigen.
+      - Es soll Forschung, Energieversorgung und Arbeitsplätze stärken.
+      - Es gibt neue Regeln für staatliche Beihilfen und EU-Programme.
+      - Neue Abkommen betreffen Strom, Gesundheit und Lebensmittelsicherheit.
+      - Minister und Parlament sollen enger zusammenarbeiten.
+      - Laut Bundesrat soll dies langfristig Stabilität und Wettbewerbsfähigkeit sichern.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7865
+        outputTokens: 950
+        seconds: 13.7
+        calls: 3
+        chf: 0.001953
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 10414
+        outputTokens: 1868
+        seconds: 17.8
+        calls: 4
+        chf: 0.011852
+        structuredOutput: json_schema

@@ -29,11 +29,9 @@ texts:
       facts: [f1]
     - text: Produzenten sollen besser zusammenarbeiten können.
       facts: [f1]
-    - text: So sollen sie faire Preise erzielen.
+    - text: So erhalten sie eine Chance für faire Preise.
       facts: [f2]
-    - text: Laut Begründung haben zwei Detailhändler rund 80% vom Markt.
-      facts: [f3]
-    - text: Die Motion soll abgelehnt werden.
+    - text: Der Bundesrat will die Motion ablehnen.
       facts: [f7]
     - text: Er findet die aktuellen Regeln ausreichend.
       facts: [f6]
@@ -53,11 +51,9 @@ texts:
       facts: [f1]
     - text: Les producteurs doivent pouvoir mieux coopérer.
       facts: [f1]
-    - text: Ils doivent ainsi obtenir des prix équitables.
+    - text: Cela leur donnerait une chance d'obtenir des prix équitables.
       facts: [f2]
-    - text: Selon le développement, deux détaillants ont environ 80 % du marché.
-      facts: [f3]
-    - text: La Motion doit être rejetée.
+    - text: Le Conseil fédéral veut rejeter la Motion.
       facts: [f7]
     - text: Il juge les règles actuelles suffisantes.
       facts: [f6]
@@ -73,15 +69,13 @@ texts:
     - text: Viene chiesto di respingere la mozione, poiché le possibilità esistenti nella legge sull’agricoltura sono sufficienti.
       facts: [f6, f7]
     summaryEasy:
-    - text: Una mozione vuole nuove regole nella legge sull'agricoltura.
+    - text: Una mozione vuole nuove regole nella legge sull’agricoltura.
       facts: [f1]
     - text: I produttori devono poter collaborare meglio.
       facts: [f1]
-    - text: Così devono ottenere prezzi equi.
+    - text: Così avrebbero una chance per prezzi equi.
       facts: [f2]
-    - text: Secondo la motivazione, due commercianti al dettaglio hanno circa l'80% del mercato.
-      facts: [f3]
-    - text: La mozione deve essere respinta.
+    - text: Il Consiglio federale vuole respingere la mozione.
       facts: [f7]
     - text: Ritiene che le regole attuali siano sufficienti.
       facts: [f6]
@@ -122,13 +116,13 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 55.1, Richtwert 60
+    detail: Lesbarkeit 51.1, Richtwert 60
   - check: over_target
     level: warn
     lang: it
@@ -142,35 +136,23 @@ checks:
       endpoint: infomaniak
     date: '2026-12-15'
     promptVersion: '9'
-    textsHash: d0e8fc99ce4c
-    sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«So sollen sie faire Preise erzielen»: Die Zitate sagen, dass Produzenten eine «echte Chance für die Erzielung fairer Preise erhalten» sollen, nicht dass sie faire Preise erzielen sollen. Der Satz verkürzt «Chance für faire Preise» zu «sollen faire Preise erzielen».'
+    textsHash: 2abaaf171321
+    sentences: 27
+    findings: []
     usage:
-      inputTokens: 10312
-      outputTokens: 2619
-      seconds: 114.4
-      calls: 6
-      chf: 0.014044
+      inputTokens: 15270
+      outputTokens: 3504
+      seconds: 120.1
+      calls: 9
+      chf: 0.019674
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 6
-      detail: '«Il»: Der deutsche Satz sagt ''Er'', aber ohne Kontext ist unklar wer; die Übersetzung mit ''Il'' setzt einen männlichen Akteur voraus, aber der deutsche Satz lässt den Akteur offen (Bundesrat/DEFR nicht genannt). Allerdings: Im Kontext des Geschäfts ist der Bundesrat gemeint. Neubetrachtung: Der deutsche Satz ''Er findet'' hat ein Subjekt, das im vorherigen Satz (fr.summaryEasy.5) impliziert ist - die Motion soll abgelehnt werden, also der Bundesrat. ''Il'' ist korrekt. Aber: Der deutsche Satz hat ''Er'' (unbestimmt/implizit), der französische ''Il'' (ebenso). Kein Befund. Warte - der deutsche Satz ''Er findet'' bezieht sich auf denjenigen, der die Ablehnung beantragt. In fr.summaryEasy.5 ist ''Die Motion soll abgelehnt werden'' Passiv/Modal, kein Akteur genannt. In fr.summaryEasy.6 ''Il juge'' fügt einen männlichen Akteur hinzu, der im Deutschen nicht explizit ist. Aber ''Er'' ist bereits im Deutschen. Der deutsche Satz hat explizit ''Er''. Das ist kein Unterschied. verdict: ok'
-      kind: actor
-    - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 6
-      detail: '«Ritiene»: Der deutsche Satz sagt ''Er findet'' mit bestimmtem Akteur, die Übersetzung verwendet unpersönliches ''Ritiene'' (man hält/es wird gehalten), ohne den Akteur ''Er'' (Bundesrat) zu nennen'
-      kind: actor
-    rounds: 2
+      sentence: 3
+      detail: '«avrebbero»: Der deutsche Satz sagt ''erhalten sie'' (Indikativ, als Tatsache), die Übersetzung sagt ''avrebbero'' (Konditional, ''hätten''), was eine Hypothese einführt, die im Deutschen nicht steht.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5216/20261215T123050Z
   downloadedAt: '2026-12-15T12:31:42+00:00'
@@ -184,7 +166,7 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.14.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -292,11 +274,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 19710
-    outputTokens: 2017
-    seconds: 47.2
-    calls: 8
-    chf: 0.004749
+    inputTokens: 27339
+    outputTokens: 2735
+    seconds: 58.6
+    calls: 11
+    chf: 0.006562
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -329,3 +311,37 @@ generated:
       de.summaryEasy.5: Der Bundesrat will die Motion ablehnen.
     changedSentences: 2
     retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will neue Regeln im Landwirtschaftsgesetz.
+      - Produzenten sollen besser zusammenarbeiten können.
+      - So sollen sie faire Preise erzielen.
+      - Laut Begründung haben zwei Detailhändler rund 80% vom Markt.
+      - Die Motion soll abgelehnt werden.
+      - Er findet die aktuellen Regeln ausreichend.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7629
+        outputTokens: 718
+        seconds: 11.4
+        calls: 3
+        chf: 0.001813
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4958
+        outputTokens: 885
+        seconds: 5.7
+        calls: 3
+        chf: 0.00563
+        structuredOutput: json_schema

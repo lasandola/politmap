@@ -20,7 +20,9 @@ texts:
     summary:
     - text: Die Motion verlangt, dass der Bundesrat den Umfang der Informationspflicht durch eine Änderung der TBDV präzisiert, um Rechtssicherheit für Konsumenten und Wasserversorger zu schaffen.
       facts: [f3]
-    - text: Die Präzisierung soll insbesondere Angaben zur Herkunft, Beschaffenheit, Aufbereitung, Härte, Nitratgehalt sowie zur mikrobiologischen und chemischen Qualität des Wassers umfassen.
+    - text: Ziel ist es, die Rechtsgrundlagen für Wasserversorger zu klären und Transparenz zu schaffen.
+      facts: [f2]
+    - text: Angaben zur Herkunft, Beschaffenheit, Aufbereitung, Härte, Nitratgehalt sowie zur mikrobiologischen und chemischen Qualität des Wassers sollen und können gemacht werden.
       facts: [f4]
     - text: Der Bundesrat beantragt die Annahme der Motion.
       facts: [f5]
@@ -38,9 +40,11 @@ texts:
     - text: Une Motion demande de préciser le devoir d'information des distributeurs d'eau.
       facts: [f3]
     summary:
-    - text: La Motion demande que le Conseil fédéral précise la portée du devoir d'information par une modification de l'OPBD, afin de créer une sécurité du droit pour les consommateurs et les distributeurs d'eau.
+    - text: La Motion demande que le Conseil fédéral précise la portée du devoir d'information par une modification de l'OPBD, afin d'assurer la sécurité du droit tant pour les consommateurs que pour les distributeurs d'eau.
       facts: [f3]
-    - text: La précision devrait notamment comprendre des indications sur la provenance, la nature, le traitement, la dureté, la teneur en nitrates ainsi que la qualité microbiologique et chimique de l'eau.
+    - text: L'objectif est de clarifier les bases juridiques pour les distributeurs d'eau et de créer de la transparence.
+      facts: [f2]
+    - text: Des indications sur la provenance, la nature, le traitement, la dureté, la teneur en nitrates ainsi que sur la qualité microbiologique et chimique de l'eau devraient et pourraient être fournies.
       facts: [f4]
     - text: Le Conseil fédéral propose l'Adoption de la Motion.
       facts: [f5]
@@ -58,9 +62,11 @@ texts:
     - text: Una mozione chiede di precisare l'obbligo di informazione per i distributori d'acqua.
       facts: [f3]
     summary:
-    - text: La mozione chiede che il Consiglio federale precisi la portata dell'obbligo di informazione attraverso una modifica dell'OPPD, al fine di garantire la certezza del diritto sia per i consumatori che per le aziende di distribuzione d'acqua potabile.
+    - text: La mozione chiede che il Consiglio federale precisi la portata dell'obbligo di informazione attraverso una modifica dell'OPPD, al fine di garantire la certezza del diritto per i consumatori e le aziende di distribuzione d'acqua potabile.
       facts: [f3]
-    - text: La precisazione dovrebbe comprendere in particolare informazioni sulla provenienza, natura, trattamento, durezza, contenuto di nitrati nonché sulla qualità microbiologica e chimica dell'acqua.
+    - text: L'obiettivo è chiarire le basi giuridiche per le aziende di distribuzione d'acqua potabile e creare trasparenza.
+      facts: [f2]
+    - text: Dovrebbero e potrebbero essere fornite informazioni sulla provenienza, la natura, il trattamento, la durezza, il contenuto di nitrati nonché sulla qualità microbiologica e chimica dell'acqua.
       facts: [f4]
     - text: Il Consiglio federale propone di accogliere la mozione.
       facts: [f5]
@@ -95,7 +101,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules: []
   ai:
     model:
@@ -103,30 +109,24 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 98420f8274dc
-    sentences: 24
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«insbesondere»: Das Zitat sagt «sollen und können», nicht dass die Präzisierung «insbesondere» diese Angaben umfassen soll.'
+    textsHash: 2c5ef8c280c4
+    sentences: 27
+    findings: []
     usage:
-      inputTokens: 11046
-      outputTokens: 1667
-      seconds: 6.7
-      calls: 7
-      chf: 0.011629
+      inputTokens: 16331
+      outputTokens: 2500
+      seconds: 11.7
+      calls: 10
+      chf: 0.017299
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_contradiction
       lang: fr
       text: summary
       sentence: 1
-      detail: '«OPBD»: Der deutsche Satz nennt die TBDV (Trinkwasserverordnung), nicht OPBD.'
+      detail: '«OPBD»: Der deutsche Satz sagt TBDV, nicht OPBD.'
       kind: subject
 rejectedFacts:
 - id: f1
@@ -142,13 +142,13 @@ source:
   hash: sha256:484f7b88815cc6df
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253326
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -253,11 +253,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 12591
-    outputTokens: 1573
-    seconds: 20.3
-    calls: 7
-    chf: 0.003147
+    inputTokens: 18252
+    outputTokens: 2277
+    seconds: 32.8
+    calls: 10
+    chf: 0.004561
     structuredOutput: json_schema
   translation:
     from: de
@@ -281,3 +281,34 @@ generated:
       fr.summary.1: La Motion demande que le Conseil fédéral précise la portée du devoir d'information par une modification de l'OPBD, afin d'assurer la sécurité du droit pour les consommateurs et les distributeurs d'eau.
     changedSentences: 1
     retranslated: [fr.summary.1, fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat den Umfang der Informationspflicht durch eine Änderung der TBDV präzisiert, um Rechtssicherheit für Konsumenten und Wasserversorger zu schaffen.
+      - Die Präzisierung soll insbesondere Angaben zur Herkunft, Beschaffenheit, Aufbereitung, Härte, Nitratgehalt sowie zur mikrobiologischen und chemischen Qualität des Wassers umfassen.
+      - Der Bundesrat beantragt die Annahme der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5661
+        outputTokens: 704
+        seconds: 12.5
+        calls: 3
+        chf: 0.001414
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5285
+        outputTokens: 833
+        seconds: 5.0
+        calls: 3
+        chf: 0.00567
+        structuredOutput: json_schema

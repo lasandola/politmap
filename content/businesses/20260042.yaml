@@ -163,11 +163,11 @@ checks:
       sentence: 3
       detail: '«Luftfahrt»: Die Zitate nennen Cell-Broadcast-Alarmierung, nicht Luftfahrt. Die 0,7 Millionen betreffen eine nicht näher spezifizierte Korrektur, nicht Luftfahrt.'
     usage:
-      inputTokens: 13474
-      outputTokens: 6299
-      seconds: 37.7
-      calls: 7
-      chf: 0.026981
+      inputTokens: 19288
+      outputTokens: 8032
+      seconds: 52.9
+      calls: 10
+      chf: 0.035669
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -442,11 +442,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 18010
-    outputTokens: 2517
-    seconds: 27.1
-    calls: 7
-    chf: 0.004609
+    inputTokens: 25306
+    outputTokens: 3117
+    seconds: 36.2
+    calls: 10
+    chf: 0.006308
     structuredOutput: json_schema
   translation:
     from: de
@@ -523,3 +523,38 @@ generated:
       it.summaryEasy.5: Ci sono inoltre mezzi per l'esercito e la ferrovia.
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: banned_term
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Bundesrat beantragt vier Nachtragskredite im Umfang von 1044,7 Millionen Franken.
+      - Ein Betrag von 970 Millionen Franken soll Produktionskapazitäten und Liefertermine für dringend benötigte Systeme gemäss Rüstungsprogramm 2026 sichern.
+      - Weitere Mittel sind für die Aufstockung eines Fonds in der Landwirtschaft, Sicherheitskosten von Kantonen und Städten sowie Massnahmen im Bereich Luftfahrt vorgesehen.
+      - Zudem beantragt der Bundesrat Kredite für den Eigenschutz der Armee, ein Portfoliomanagement-System des VBS, die Cell-Broadcast-Alarmierung und die Neue Eisenbahn-Alpentransversale.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7296
+        outputTokens: 600
+        seconds: 9.1
+        calls: 3
+        chf: 0.001699
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5814
+        outputTokens: 1733
+        seconds: 15.2
+        calls: 3
+        chf: 0.008687
+        structuredOutput: json_schema

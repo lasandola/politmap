@@ -29,13 +29,13 @@ texts:
     summaryEasy:
     - text: Der Bundesrat will eine Änderung im Krankenversicherungsgesetz.
       facts: [f1]
-    - text: Gesundheitsdaten sollen nur noch ein einziges Mal gesammelt werden.
+    - text: Gesundheitsdaten sollen nur noch ein einziges Mal erhoben werden.
       facts: [f2]
-    - text: Leistungserbringer senden die Daten an das Bundesamt für Statistik.
+    - text: Leistungserbringer geben die Daten einmalig an das Bundesamt für Statistik.
       facts: [f3]
     - text: Mehr Stellen sollen diese Daten erhalten.
       facts: [f4]
-    - text: Spitäler nutzen dafür künftig die Plattform SpiGes.
+    - text: Im spitalstationären Bereich werden die Daten an die Plattform SpiGes geliefert.
       facts: [f5]
   fr:
     teaser:
@@ -53,13 +53,13 @@ texts:
     summaryEasy:
     - text: Le Conseil fédéral veut modifier la LAMal.
       facts: [f1]
-    - text: Les données sur la santé doivent être collectées une seule fois.
+    - text: Les données sur la santé ne doivent être collectées qu'une seule fois.
       facts: [f2]
-    - text: Les fournisseurs de prestations envoient les données à l'OFS.
+    - text: Les fournisseurs de prestations transmettent les données une fois à l'OFS.
       facts: [f3]
     - text: Plus d'organismes doivent recevoir ces données.
       facts: [f4]
-    - text: Les hôpitaux utiliseront à l'avenir la plateforme SpiGes.
+    - text: Dans le domaine hospitalier stationnaire, les données vont à la plateforme SpiGes.
       facts: [f5]
   it:
     teaser:
@@ -77,13 +77,13 @@ texts:
     summaryEasy:
     - text: Il Consiglio federale vuole modificare la LAMal.
       facts: [f1]
-    - text: I dati sanitari devono essere raccolti una sola volta.
+    - text: I dati sanitari devono essere rilevati una sola volta.
       facts: [f2]
-    - text: I fornitori di prestazioni inviano i dati all'UST.
+    - text: I fornitori di prestazioni trasmettono i dati una volta all'UST.
       facts: [f3]
     - text: Più enti devono ricevere questi dati.
       facts: [f4]
-    - text: Gli ospedali useranno la piattaforma SpiGes per questo scopo.
+    - text: Nel settore ospedaliero stazionario i dati vanno alla piattaforma SpiGes.
       facts: [f5]
 facts:
 - id: f1
@@ -112,37 +112,44 @@ facts:
   statement: Im spitalstationären Bereich sollen die Daten künftig über die Plattform SpiGes geliefert werden.
   quote: In Zukunft werden die Daten im spitalstationären Bereich an die Plattform SpiGes («Spitalstationäre Gesundheitsversorgung») geliefert, die das BFS gemeinsam mit den betroffenen Akteuren entwickelt hat.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 44.6, Richtwert 60
+    detail: Lesbarkeit 42.2, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 6b7a5ccda582
+    textsHash: bcc1b2bf416a
     sentences: 30
-    findings:
+    findings: []
+    usage:
+      inputTokens: 16132
+      outputTokens: 3137
+      seconds: 14.0
+      calls: 9
+      chf: 0.01909
+      structuredOutput: json_schema
+    notes:
     - check: ai_new_fact
-      lang: de
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«trasmettono»: Der deutsche Satz sagt ''geben...einmalig an'', was eine einmalige Übermittlung bedeutet, aber das italienische ''trasmettono'' (ohne weitere Einordnung) könne als allgemeine Gegenwart interpretiert werden; jedoch ist das Hauptproblem, dass der deutsche Satz im Kontext einer geplanten Änderung steht (''soll''), während ''trasmettono'' als Indikativ Präsens eine bestehende Tatsache beschreibt. Zudem fehlt die modale Komponente des Sollens.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
       text: summaryEasy
       sentence: 5
-      detail: '«Spitäler nutzen»: Das Zitat sagt, dass die Daten im spitalstationären Bereich an die Plattform geliefert werden, nicht dass Spitäler diese nutzen. Die Plattform wird vom BFS mit den betroffenen Akteuren entwickelt, aber ''nutzen'' ist eine neue Behauptung.'
-    usage:
-      inputTokens: 10733
-      outputTokens: 2010
-      seconds: 6.6
-      calls: 6
-      chf: 0.01247
-      structuredOutput: json_schema
-    rounds: 2
+      detail: '«vanno»: Der deutsche Satz sagt ''werden...geliefert'' mit futurischem ''künftig'' im vorhergehenden Satz, während ''vanno'' im Italienischen eine gegenwärtige Notwendigkeit oder allgemeine Regel ausdrückt, nicht die geplante zukünftige Änderung.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:28+00:00'
@@ -150,13 +157,13 @@ source:
   hash: sha256:72b1a412bc3a69c9
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260031
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -288,11 +295,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 10797
-    outputTokens: 1375
-    seconds: 18.2
-    calls: 5
-    chf: 0.002709
+    inputTokens: 17362
+    outputTokens: 1992
+    seconds: 28.8
+    calls: 8
+    chf: 0.004269
     structuredOutput: json_schema
   translation:
     from: de
@@ -310,3 +317,36 @@ generated:
       it.summaryEasy.5: Gli ospedali useranno in futuro la piattaforma SpiGes.
     changedSentences: 0
     retranslated: [it.summaryEasy.5]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Der Bundesrat will eine Änderung im Krankenversicherungsgesetz.
+      - Gesundheitsdaten sollen nur noch ein einziges Mal gesammelt werden.
+      - Leistungserbringer senden die Daten an das Bundesamt für Statistik.
+      - Mehr Stellen sollen diese Daten erhalten.
+      - Spitäler nutzen dafür künftig die Plattform SpiGes.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6565
+        outputTokens: 617
+        seconds: 10.6
+        calls: 3
+        chf: 0.00156
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5399
+        outputTokens: 1127
+        seconds: 7.4
+        calls: 3
+        chf: 0.00662
+        structuredOutput: json_schema

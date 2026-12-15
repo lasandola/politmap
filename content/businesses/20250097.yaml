@@ -167,11 +167,11 @@ checks:
       sentence: 2
       detail: '«Damit sollen Versicherte»: Der Satz schreibt den Zweck (''Damit'') den Versicherten selbst zu, während das Zitat sagt, dass die versicherte Person durch die Wahl einer Einrichtung dies kann – es ist eine Möglichkeit, keine Pflicht oder Zielsetzung für Versicherte.'
     usage:
-      inputTokens: 12937
-      outputTokens: 2819
-      seconds: 12.2
-      calls: 6
-      chf: 0.016219
+      inputTokens: 20851
+      outputTokens: 4281
+      seconds: 29.1
+      calls: 10
+      chf: 0.025354
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -339,11 +339,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 16112
-    outputTokens: 2166
-    seconds: 27.8
-    calls: 7
-    chf: 0.004089
+    inputTokens: 22954
+    outputTokens: 3007
+    seconds: 41.5
+    calls: 10
+    chf: 0.005794
     structuredOutput: json_schema
   translation:
     from: de
@@ -381,3 +381,34 @@ generated:
       it.summaryEasy.6: Nuovi obblighi di comunicazione devono evitare che il denaro venga dimenticato.
     changedSentences: 1
     retranslated: [fr.summary.2, fr.summaryEasy.6, it.summary.2, it.summary.3, it.summaryEasy.6]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Der Bundesrat will Arbeitnehmenden in einem 1e-Vorsorgeplan ermöglichen, ihr Guthaben bei einem Stellenwechsel vorübergehend auf eine Freizügigkeitseinrichtung zu übertragen, sofern die neue Vorsorgeeinrichtung keine Wahl der Anlagestrategie zulässt.
+      - Damit sollen Versicherte das Guthaben in ähnliche Anlagen wie in der früheren Vorsorgeeinrichtung investieren und so allfällige Verluste nach Möglichkeit wieder gutmachen.
+      - Zudem soll verhindert werden, dass Guthaben auf Freizügigkeitseinrichtungen verbleiben, obwohl sie in eine Pensionskasse eingebracht werden müssten.
+      - Zur Vermeidung vergessener Guthaben sollen zusätzliche Melde- und Einforderungspflichten eingeführt werden.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6842
+        outputTokens: 841
+        seconds: 13.7
+        calls: 3
+        chf: 0.001705
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7914
+        outputTokens: 1462
+        seconds: 16.9
+        calls: 4
+        chf: 0.009134
+        structuredOutput: json_schema

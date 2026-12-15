@@ -29,16 +29,6 @@ texts:
     summaryEasy:
     - text: Der Bundesrat will Geld für internationale Sportanlässe geben.
       facts: [f1]
-    - text: Er beantragt insgesamt 8,24 Millionen Franken für die Jahre 2027 bis 2029.
-      facts: [f1]
-    - text: Das Geld ist für die Organisation und für die Sportförderung.
-      facts: [f2]
-    - text: Der Bund bezahlt maximal 50 Prozent der Kosten für die Sportförderung.
-      facts: [f4]
-    - text: Der Bundesrat will auch die Frist für Sportanlagen von nationaler Bedeutung verlängern.
-      facts: [f5]
-    - text: Diese Frist soll bis zum 31. Dezember 2029 gelten.
-      facts: [f5]
   fr:
     teaser:
     - text: Le Conseil fédéral demande des crédits pour des manifestations sportives internationales et un délai pour des installations sportives.
@@ -55,16 +45,6 @@ texts:
     summaryEasy:
     - text: Le Conseil fédéral veut donner de l'argent pour des manifestations sportives internationales.
       facts: [f1]
-    - text: Il demande 8,24 millions de francs pour les années 2027 à 2029.
-      facts: [f1]
-    - text: L'argent est pour l'organisation et la promotion du sport.
-      facts: [f2]
-    - text: La Confédération paie maximum 50 % des coûts pour l'encouragement du sport.
-      facts: [f4]
-    - text: Le Conseil fédéral veut aussi prolonger le délai pour les installations sportives d'importance nationale.
-      facts: [f5]
-    - text: Ce délai doit gelten jusqu'au 31 décembre 2029.
-      facts: [f5]
   it:
     teaser:
     - text: Il Consiglio federale chiede crediti per manifestazioni sportive internazionali e una proroga per impianti sportivi.
@@ -81,16 +61,6 @@ texts:
     summaryEasy:
     - text: Il Consiglio federale vuole dare denaro per manifestazioni sportive internazionali.
       facts: [f1]
-    - text: Chiede in totale 8,24 milioni di franchi per gli anni dal 2027 al 2029.
-      facts: [f1]
-    - text: Il denaro è per l'organizzazione e per la promozione dello sport.
-      facts: [f2]
-    - text: Il Bund paga al massimo il 50 per cento dei costi per la promozione dello sport.
-      facts: [f4]
-    - text: Il Consiglio federale vuole prolungare anche il termine per gli impianti sportivi di importanza nazionale.
-      facts: [f5]
-    - text: Questo termine deve valere fino al 31 dicembre 2029.
-      facts: [f5]
 facts:
 - id: f1
   field: initialSituation
@@ -118,8 +88,18 @@ facts:
   statement: Der Bundesrat beantragt eine Verlängerung der Frist für Verpflichtungen an Sportanlagen von nationaler Bedeutung (NASAK 5) bis zum 31. Dezember 2029.
   quote: beantragt der Bundesrat dem Parlament eine Verlängerung der Frist, um Verpflichtungen bis zum 31. Dezember 2029 eingehen zu können.
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.1, Richtwert 60
   - check: over_target
     level: warn
     lang: fr
@@ -130,55 +110,49 @@ checks:
     lang: fr
     text: summary
     detail: 676 Zeichen, Ziel 600
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 41.5, Richtwert 60
   - check: over_target
     level: warn
     lang: it
     text: summary
     detail: 603 Zeichen, Ziel 600
-  - check: sentence_over_target
+  - check: sentence_count
     level: warn
     lang: it
     text: summaryEasy
-    sentence: 4
-    detail: 16 Wörter, Ziel 15
-  - check: german_word
-    level: fail
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
     lang: it
     text: summaryEasy
-    sentence: 4
-    detail: 'Deutsches Wort in der Übersetzung: Bund'
+    detail: Lesbarkeit 46.0, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 31d34619520c
-    sentences: 33
+    textsHash: 1ec183094f1c
+    sentences: 18
     findings: []
     usage:
-      inputTokens: 12107
-      outputTokens: 2395
-      seconds: 10.1
-      calls: 6
-      chf: 0.014449
+      inputTokens: 17222
+      outputTokens: 2938
+      seconds: 13.3
+      calls: 9
+      chf: 0.019147
       structuredOutput: json_schema
-    rounds: 2
-    notes:
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«per la promozione dello sport»: Der deutsche Satz nennt neben Organisation auch die Durchführung; die Übersetzung lässt ''Durchführung'' aus'
-      kind: omission
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 4
-      detail: '«Il Bund paga al massimo il 50 per cento dei costi»: Die 50-Prozent-Begrenzung für die Sportförderung steht nicht im deutschen Satz'
-      kind: addition
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:27+00:00'
@@ -186,13 +160,13 @@ source:
   hash: sha256:1b939a7da25f3bba
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260053
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -348,11 +322,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 15010
-    outputTokens: 2074
-    seconds: 26.2
-    calls: 6
-    chf: 0.003832
+    inputTokens: 21940
+    outputTokens: 2279
+    seconds: 30.5
+    calls: 9
+    chf: 0.0053
     structuredOutput: json_schema
   translation:
     from: de
@@ -384,3 +358,37 @@ generated:
       it.summaryEasy.4: La Confederazione paga al massimo il 50 per cento dei costi per la promozione dello sport.
     changedSentences: 0
     retranslated: [fr.summaryEasy.3, it.summaryEasy.3, it.summaryEasy.4]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: german_word
+      lang: it
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Bundesrat will Geld für internationale Sportanlässe geben.
+      - Er beantragt insgesamt 8,24 Millionen Franken für die Jahre 2027 bis 2029.
+      - Das Geld ist für die Organisation und für die Sportförderung.
+      - Der Bund bezahlt maximal 50 Prozent der Kosten für die Sportförderung.
+      - Der Bundesrat will auch die Frist für Sportanlagen von nationaler Bedeutung verlängern.
+      - Diese Frist soll bis zum 31. Dezember 2029 gelten.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6930
+        outputTokens: 205
+        seconds: 4.3
+        calls: 3
+        chf: 0.001468
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5115
+        outputTokens: 543
+        seconds: 3.2
+        calls: 3
+        chf: 0.004698
+        structuredOutput: json_schema

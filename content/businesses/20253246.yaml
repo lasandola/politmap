@@ -27,15 +27,17 @@ texts:
     - text: Zudem befürchtet er, dass die Vergabe von Arbeiten an Dritte zu Mehrausgaben führen könnte.
       facts: [f4]
     summaryEasy:
-    - text: Eine Motion will eine Höchstgrenze für das Personal beim Bund.
+    - text: Eine Motion will eine Obergrenze für das Personal beim Bund.
       facts: [f2]
-    - text: Der Bundesrat will diese Motion ablehnen.
+    - text: Der Bundesrat beantragt die Ablehnung.
       facts: [f2]
     - text: Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell.
       facts: [f3]
-    - text: Er befürchtet zudem höhere Kosten durch externe Dienstleister.
+    - text: Sie widerspricht auch dem Prinzip des Globalbudgets.
+      facts: [f3]
+    - text: Der Bundesrat befürchtet Mehrausgaben durch die Vergabe von Arbeiten an Dritte.
       facts: [f4]
-    - text: Starre Regeln könnten die Arbeit der Verwaltung behindern.
+    - text: Starre Instrumente wie eine Personalobergrenze könnten die Aufgabenerfüllung behindern.
       facts: [f5]
   fr:
     teaser:
@@ -51,15 +53,17 @@ texts:
     - text: De plus, il craint que l'attribution de travaux à des tiers puisse entraîner des dépenses supplémentaires.
       facts: [f4]
     summaryEasy:
-    - text: Une Motion veut un plafond pour le personnel de la Confédération.
+    - text: Une Mo. veut un plafond pour le personnel de la Confédération.
       facts: [f2]
-    - text: Le Conseil fédéral veut rejeter cette Motion.
+    - text: Le Conseil fédéral demande le Rejet.
       facts: [f2]
     - text: Selon le Conseil fédéral, une telle limite ne convient pas au modèle de gestion actuel.
       facts: [f3]
-    - text: Il craint aussi des coûts plus élevés avec des prestataires externes.
+    - text: Elle contredit aussi le principe de l'enveloppe budgétaire.
+      facts: [f3]
+    - text: Le Conseil fédéral redoute des dépenses supplémentaires dues à l'attribution de travaux à des tiers.
       facts: [f4]
-    - text: Des règles rigides pourraient gêner le travail de l'administration.
+    - text: Des instruments rigides comme un plafonnement du personnel pourraient entraver l'exécution des tâches.
       facts: [f5]
   it:
     teaser:
@@ -75,15 +79,17 @@ texts:
     - text: Inoltre, teme che l'affidamento di compiti a terzi possa comportare spese aggiuntive.
       facts: [f4]
     summaryEasy:
-    - text: Una mozione vuole un limite massimo per il personale della Confederazione.
+    - text: Una Mo. vuole un limite massimo per il personale della Confederazione.
       facts: [f2]
-    - text: Il Consiglio federale vuole respingere questa mozione.
+    - text: Il Consiglio federale ne chiede di respingere.
       facts: [f2]
-    - text: Secondo il Consiglio federale, tale limite non si adatta al modello di gestione attuale.
+    - text: Secondo il Consiglio federale, un tale limite non si adatta all'attuale modello di gestione.
       facts: [f3]
-    - text: Teme inoltre costi più alti per i servizi esterni.
+    - text: Contrasta anche con il principio del preventivo globale.
+      facts: [f3]
+    - text: Il Consiglio federale teme maggiori spese per l'affidamento di compiti a terzi.
       facts: [f4]
-    - text: Regole rigide potrebbero ostacolare il lavoro dell'amministrazione.
+    - text: Strumenti rigidi come un limite massimo al personale potrebbero ostacolare l'adempimento dei compiti.
       facts: [f5]
 facts:
 - id: f2
@@ -107,48 +113,47 @@ facts:
   statement: Der Bundesrat lehnt starre Instrumente wie eine Personalobergrenze ab, da diese die Aufgabenerfüllung oder politische Entscheide behindern könnten.
   quote: Der Bundesrat spricht sich daher gegen starre Instrumente wie eine Personalobergrenze oder eine Personalbremse aus, da derartige Massnahmen in gewissen Bereichen die Aufgabenerfüllung bzw. den Fortgang politischer Entscheide behindern.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 56.0, Richtwert 60
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 2ea6036e2096
-    sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Starre Regeln»: Das Zitat nennt explizit ''starre Instrumente wie eine Personalobergrenze oder eine Personalbremse'', nicht allgemein ''Starre Regeln''. Der Satz verkürzt zu stark und verallgemeinert die spezifische Aussage des Bundesrats.'
+    textsHash: c9c73e8079cc
+    sentences: 33
+    findings: []
     usage:
-      inputTokens: 11681
-      outputTokens: 2368
-      seconds: 12.5
-      calls: 7
-      chf: 0.014113
+      inputTokens: 17919
+      outputTokens: 4055
+      seconds: 24.2
+      calls: 11
+      chf: 0.022916
       structuredOutput: json_schema
-    followUp:
-      rounds: 1
-      sentences: 2
-      unquoted: 2
-    rounds: 2
     notes:
     - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 3
-      detail: '«e con il preventivo globale»: Der deutsche Satz nennt das Prinzip des Globalbudgets, nicht den ''preventivo globale'' (Gesamtbudget/Gesamthaushalt). ''Preventivo globale'' ist eine andere Übersetzung, die eine andere Bedeutung suggeriert als das etablierte Konzept des Globalbudgets.'
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Des instruments rigides comme»: Der deutsche Satz sagt nur ''Starre Instrumente wie'', nicht dass ein Personalplafonnement selbst ein ''Instrument'' im allgemeinen Sinne sei; ''comme'' drückt hier eher eine Exemplifizierung als Vergleich aus, was leicht verschoben ist, aber hauptsächlich: der deutsche Satz nennt keine allgemeine Kategorie ''Instrumente'', sondern geht direkt von ''Starre Instrumente wie eine Personalobergrenze'' aus. Die Übersetzung suggeriert, das Plafonnement sei ein Beispiel unter vielen ''instruments'', während der Deutsche es als spezifisches starres Instrument nennt. Dies ist jedoch marginal. Schwieriger: ''pourraient entraver'' für ''könnten behindern'' ist ok. Aber ''l''exécution des tâches'' für ''die Aufgabenerfüllung'' ist äquivalent. Nein, der eigentliche Befund: Der deutsche Satz sagt nicht explizit, dass es sich um ''instruments'' handelt, sondern um ''Starre Instrumente''. Die Übersetzung fügt die allgemeine Kategorie hinzu. Tatsächlich ist der deutsche Satz präziser: ''Starre Instrumente'' als feststehende Wendung, während ''Des instruments rigides'' im Französischen eher ''einige starre Instrumente'' oder ''starre Instrumente (im Allgemeinen)'' bedeutet. Aber der Hauptbefund ist: Die Übersetzung ist in Ordnung. Warte – nochmals prüfen: ''könnten'' = ''pourraient'', ''behindern'' = ''entraver''. ''Aufgabenerfüllung'' = ''l''exécution des tâches''. Alles korrekt. Doch ''Des instruments rigides comme un plafonnement'' – der Deutsche sagt ''Starre Instrumente wie eine Personalobergrenze''. Das ist äquivalent. Ok.'
       kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 rejectedFacts:
 - id: f1
   field: submittedText
@@ -163,13 +168,13 @@ source:
   hash: sha256:3d8566b89d1a7e88
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253246
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -301,11 +306,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 13544
-    outputTokens: 1642
-    seconds: 21.5
-    calls: 6
-    chf: 0.003366
+    inputTokens: 20266
+    outputTokens: 2379
+    seconds: 37.5
+    calls: 9
+    chf: 0.005005
     structuredOutput: json_schema
   translation:
     from: de
@@ -337,3 +342,36 @@ generated:
       it.summary.3: Secondo il Consiglio federale, un limite massimo duraturo all'organico sarebbe in contrasto con l'attuale modello di gestione della Confederazione e con il principio del preventivo globale.
     changedSentences: 0
     retranslated: [fr.summary.3, fr.summary.4, it.summary.3]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Eine Motion will eine Höchstgrenze für das Personal beim Bund.
+      - Der Bundesrat will diese Motion ablehnen.
+      - Laut Bundesrat passt eine solche Grenze nicht zum aktuellen Führungsmodell.
+      - Er befürchtet zudem höhere Kosten durch externe Dienstleister.
+      - Starre Regeln könnten die Arbeit der Verwaltung behindern.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6722
+        outputTokens: 737
+        seconds: 16.0
+        calls: 3
+        chf: 0.001639
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6238
+        outputTokens: 1687
+        seconds: 11.7
+        calls: 4
+        chf: 0.008804
+        structuredOutput: json_schema

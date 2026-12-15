@@ -152,11 +152,11 @@ checks:
       sentence: 7
       detail: '«Innerhalb von vier Jahren ab dem 1. Januar 2026 prüfen sie weitere Steuerforderungen»: Die Zitate sagen, dass Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen geprüft werden, nicht die Steuerforderungen selbst.'
     usage:
-      inputTokens: 12226
-      outputTokens: 2849
-      seconds: 12.7
-      calls: 6
-      chf: 0.015883
+      inputTokens: 18106
+      outputTokens: 4243
+      seconds: 19.7
+      calls: 9
+      chf: 0.023593
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -299,11 +299,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 14232
-    outputTokens: 1995
-    seconds: 30.2
-    calls: 7
-    chf: 0.003644
+    inputTokens: 20513
+    outputTokens: 2925
+    seconds: 45.8
+    calls: 10
+    chf: 0.005273
     structuredOutput: json_schema
   translation:
     from: de
@@ -340,3 +340,41 @@ generated:
       fr.summaryEasy.4: Les entités à but non lucratif en Suisse ne doivent pas transmettre de données.
     changedSentences: 1
     retranslated: [fr.summary.2, fr.summaryEasy.4, fr.summaryEasy.7, it.summaryEasy.7]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+    previous:
+      summaryEasy:
+      - Der Bundesrat will ein Abkommen mit der EU ändern.
+      - Es geht um den automatischen Informationsaustausch über Finanzkonten.
+      - Das Abkommen soll an einen neuen Standard der OECD angepasst werden.
+      - Gemeinnützige Einrichtungen in der Schweiz müssen keine Daten melden.
+      - Die Schweiz und die EU helfen sich bei der Einziehung von Mehrwertsteuerforderungen.
+      - Nur Forderungen ab einer bestimmten Höhe werden eingezogen.
+      - Innerhalb von vier Jahren ab dem 1. Januar 2026 prüfen sie weitere Steuerforderungen.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6281
+        outputTokens: 930
+        seconds: 15.6
+        calls: 3
+        chf: 0.001628
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5880
+        outputTokens: 1394
+        seconds: 7.0
+        calls: 3
+        chf: 0.00771
+        structuredOutput: json_schema

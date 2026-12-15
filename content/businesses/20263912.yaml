@@ -265,11 +265,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17182
-    outputTokens: 1826
-    seconds: 24.1
-    calls: 8
-    chf: 0.004167
+    inputTokens: 19048
+    outputTokens: 2071
+    seconds: 28.1
+    calls: 9
+    chf: 0.004638
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -322,3 +322,35 @@ generated:
       it.summaryEasy.1: Una mozione vuole cambiare le regole nei contratti sulla sicurezza.
     changedSentences: 1
     retranslated: [fr.teaser.1, fr.summaryEasy.2, it.summaryEasy.1, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion will Regeln in Verträgen zur Sicherheit ändern.
+      - Laut Begründung soll die Schweiz keine Suspendierungsklauseln mehr nutzen.
+      - Laut Begründung schadet dies der eigenen Sicherheit in Krisen.
+      - Der Bundesrat sagt, die Klauseln helfen bei der Neutralität.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1866
+        outputTokens: 245
+        seconds: 4.0
+        calls: 1
+        chf: 0.000471
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

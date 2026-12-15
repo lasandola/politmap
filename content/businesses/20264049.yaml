@@ -157,11 +157,11 @@ checks:
       sentence: 6
       detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» stammt aus der Antwort des Bundesrats (responseProposal), der beantragt also nicht die Ablehnung, sondern die Antwort des Bundesrats lautet «Ablehnung». Der Akteur ist falsch zugeschrieben.'
     usage:
-      inputTokens: 14913
-      outputTokens: 4124
-      seconds: 37.9
-      calls: 8
-      chf: 0.02132
+      inputTokens: 20947
+      outputTokens: 5322
+      seconds: 44.7
+      calls: 11
+      chf: 0.028534
       structuredOutput: json_schema
     followUp:
       rounds: 1
@@ -363,11 +363,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 21000
-    outputTokens: 2244
-    seconds: 34.6
-    calls: 7
-    chf: 0.005098
+    inputTokens: 30262
+    outputTokens: 3533
+    seconds: 55.2
+    calls: 10
+    chf: 0.007466
     structuredOutput: json_schema
   translation:
     from: de
@@ -427,3 +427,45 @@ generated:
       it.summaryEasy.3: La popolazione e i proprietari devono essere informati.
     changedSentences: 4
     retranslated: [fr.summary.3, fr.summary.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.3, it.summary.4, it.summaryEasy.3, it.summaryEasy.5, it.summaryEasy.6]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Die Motion fordert, die normative Bedeutung des Bundesinventars der schützenswerten Ortsbilder der Schweiz (ISOS) auf den ursprünglichen Kerngehalt zurückzuführen und die rechtlichen Grundlagen zu ändern.
+      - ISOS-Inventarobjekte sollen nur dann als Sachplan gelten, wenn die Bevölkerung und betroffene Eigentümer informiert wurden und mitwirken konnten.
+      - Die Direktanwendung von Bundesaufgaben soll auf Fälle begrenzt werden, in denen der Bund oder verselbständigte Einheiten des Bundes als Bauherren auftreten.
+      - Der Bundesrat beantragt die Ablehnung.
+      summaryEasy:
+      - Eine Motion will Regeln für das Bundesinventar der schützenswerten Ortsbilder der Schweiz ändern.
+      - Die Bedeutung des Inventars soll auf den ursprünglichen Kern zurückgeführt werden.
+      - Die Bevölkerung und Eigentümer sollen informiert werden.
+      - Nur dann sollen die Objekte als Sachplan gelten.
+      - Die Direktanwendung soll nur für den Bund oder seine Einheiten als Bauherr gelten.
+      - Der Bundesrat beantragt die Ablehnung.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 9262
+        outputTokens: 1289
+        seconds: 20.6
+        calls: 3
+        chf: 0.002368
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6034
+        outputTokens: 1198
+        seconds: 6.8
+        calls: 3
+        chf: 0.007214
+        structuredOutput: json_schema

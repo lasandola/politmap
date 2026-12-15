@@ -164,11 +164,11 @@ checks:
       sentence: 1
       detail: '«in der nationalen Wassermanagementstrategie»: Die Zitate erwähnen keine „nationale Wassermanagementstrategie“, sondern nur die Stärkung von Massnahmen zur Wasserspeicherung allgemein.'
     usage:
-      inputTokens: 10142
-      outputTokens: 1726
-      seconds: 21.3
-      calls: 6
-      chf: 0.011263
+      inputTokens: 15024
+      outputTokens: 2654
+      seconds: 29.4
+      calls: 9
+      chf: 0.016976
       structuredOutput: json_schema
     rounds: 2
 rejectedFacts:
@@ -263,11 +263,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 15687
-    outputTokens: 1855
-    seconds: 40.8
-    calls: 8
-    chf: 0.003879
+    inputTokens: 21715
+    outputTokens: 2356
+    seconds: 50.6
+    calls: 11
+    chf: 0.005285
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -294,3 +294,33 @@ generated:
       de.summary.1: Die Motion verlangt eine Prüfung zur Stärkung der Wasserspeicherung in der nationalen Wassermanagementstrategie sowie den Aufbau eines nationalen Wasserressourcen-Managements.
     changedSentences: 1
     retranslated: [fr.summary.1, it.summary.1]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Die Motion fordert eine Stärkung der Wasserspeicherung in der nationalen Wassermanagementstrategie sowie den Aufbau eines nationalen Wasserressourcen-Managements.
+      - Zudem sollen Mindestziele für das Wassermanagement auf Bundesebene festgelegt werden.
+      - Der Bundesrat gibt an, dass Themen wie Wasserspeicherung und Wasserrückhalt bereits in der Strategie thematisiert werden, und beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6028
+        outputTokens: 501
+        seconds: 9.8
+        calls: 3
+        chf: 0.001406
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4882
+        outputTokens: 928
+        seconds: 8.1
+        calls: 3
+        chf: 0.005713
+        structuredOutput: json_schema

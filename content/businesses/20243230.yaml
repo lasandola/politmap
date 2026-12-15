@@ -18,11 +18,9 @@ texts:
     - text: Die Motion verlangt Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in den kantonalen Richtplänen.
       facts: [f1]
     summary:
-    - text: Die Motion fordert, dass Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestinhalte der kantonalen Richtpläne integriert werden.
+    - text: Die Motion fordert, dass der Bundesrat Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestinhalte der kantonalen Richtpläne integriert.
       facts: [f1]
-    - text: Laut Bundesamt für Umwelt (BAFU) könnte die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent erleben.
-      facts: [f3]
-    - text: Der Bundesrat hält den kantonalen Richtplan für kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder von Wasserverlusten durch mangelnden Netzunterhalt.
+    - text: Laut Bundesrat ist der kantonale Richtplan kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder von Wasserverlusten durch mangelnden Netzunterhalt.
       facts: [f4]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f5]
@@ -44,13 +42,11 @@ texts:
     - text: La Motion demande des mesures pour une gestion efficace de la consommation d'eau potable dans les plans directeurs cantonaux.
       facts: [f1]
     summary:
-    - text: La Motion demande que des mesures pour une gestion efficace de la consommation d'eau potable soient intégrées aux exigences de contenu minimal des plans directeurs cantonaux.
+    - text: La Motion demande que le Conseil fédéral intègre des mesures pour une gestion efficace de la consommation d'eau potable dans les exigences de contenu minimal des plans directeurs cantonaux.
       facts: [f1]
-    - text: Selon l'OFEV, la Suisse pourrait connaître en été une baisse du débit des eaux pouvant atteindre 50%.
-      facts: [f3]
-    - text: Le Conseil fédéral considère que le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation d'eau potable ou les pertes dues au manque d'entretien du réseau.
+    - text: Selon le Conseil fédéral, le plan directeur cantonal n'est pas l'instrument adéquat pour réduire la consommation d'eau potable ou les pertes d'eau dues au manque d'entretien du réseau.
       facts: [f4]
-    - text: Le Conseil fédéral propose le rejet de la Motion.
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
       facts: [f5]
     summaryEasy:
     - text: La Motion veut une meilleure gestion de l'eau potable.
@@ -70,11 +66,9 @@ texts:
     - text: La mozione chiede misure per una gestione efficiente del consumo di acqua potabile nei piani direttori cantonali.
       facts: [f1]
     summary:
-    - text: La mozione chiede che le misure per una gestione efficiente del consumo di acqua potabile siano integrate nei contenuti minimi dei piani direttori cantonali.
+    - text: La mozione chiede che il Consiglio federale integri tra i requisiti minimi dei piani direttori cantonali le misure per una gestione efficiente del consumo di acqua potabile.
       facts: [f1]
-    - text: Secondo l'UFAM, la Svizzera potrebbe registrare in estate un calo della quantità d'acqua fino al 50 per cento.
-      facts: [f3]
-    - text: Il Consiglio federale ritiene che il piano direttore cantonale non sia lo strumento adatto per ridurre il consumo di acqua potabile o le perdite d'acqua dovute a carenze nella manutenzione della rete.
+    - text: Secondo il Consiglio federale, il piano direttore cantonale non è lo strumento adatto per ridurre il consumo di acqua potabile o le perdite d'acqua dovute a carenze nella manutenzione della rete.
       facts: [f4]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f5]
@@ -113,7 +107,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -132,36 +126,36 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 8aa8e26bc7c1
-    sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«BAFU»: Im Zitat heisst es ''Bundesamt für Umwelt (BAFU)'', nicht ''Bundesamt für Umwelt (BAFU)'' als Zuschreibung. Der Satz behauptet ''Laut Bundesamt für Umwelt (BAFU)'', aber das Zitat sagt ''Das Bundesamt für Umwelt (BAFU) schätzt'' – die Zuschreibung ''Laut'' ist nicht falsch, aber die Abkürzung BAFU wird im Zitat erst nach der ausgeschriebenen Form eingeführt. Allerdings: Der Satz behauptet ''Laut BAFU'', während das Zitat ''Das Bundesamt für Umwelt (BAFU) schätzt'' sagt – die Zuschreibung ''Laut BAFU'' ist eine leichte Umformulierung. Nein, warte: Der Satz behauptet, dass das BAFU das schätzt, was im Zitat steht. Das ist korrekt. Aber ''Laut BAFU'' vs. ''Das BAFU schätzt'' – das ist keine neue Tatsache. Hmm, aber das Zitat sagt nicht ''Laut BAFU'', sondern das BAFU selbst schätzt. ''Laut BAFU'' würde implizieren, dass das BAFU diese Aussage macht, was stimmt. Aber eigentlich ist das Zitat aus der Begründung der Motion, nicht direkt vom BAFU. Die Begründung zitiert das BAFU. Der Satz sagt ''Laut Bundesamt für Umwelt (BAFU)'', was eine Zuschreibung ist, die im Zitat nicht explizit so steht – im Zitat steht ''Das Bundesamt für Umwelt (BAFU) schätzt''. Die Abkürzung BAFU ist im Zitat in Klammern. Der Satz verwendet ''BAFU'' als Hauptaussagegeber, was korrekt ist. Ich denke, das ist ok. Warte, ich überprüfe nochmals: Der Satz sagt ''Laut Bundesamt für Umwelt (BAFU) könnte...'', das Zitat sagt ''Das Bundesamt für Umwelt (BAFU) schätzt, dass... könnte''. Der Satz weicht ab durch ''Laut'' statt direkter Rede, aber das ist eine korrekte Zuschreibung. Aber ''Laut'' bedeutet ''gemäss'', was eine indirekte Zuschreibung ist. Das Zitat ist direkte Rede. Ist das eine neue Tatsache? Nein, das ist eine neutrale Umformulierung. Aber warte – der Satz sagt ''Laut Bundesamt für Umwelt (BAFU)'', während das Zitat ''Das Bundesamt für Umwelt (BAFU) schätzt'' sagt. Das ist inhaltlich identisch. Ich ändere zu ok. Nein, Moment – ich muss genauer lesen. Der Satz [de.summary.2] sagt ''Laut Bundesamt für Umwelt (BAFU) könnte die Schweiz...''. Das Zitat sagt ''Das Bundesamt für Umwelt (BAFU) schätzt, dass die Schweiz... erleben könnte''. Der Satz lässt ''schätzt'' und ''erleben'' weg und sagt stattdessen ''Laut''. Das ist eine Zusammenfassung. Aber ''Laut BAFU'' ist eine Zuschreibung, die im Zitat nicht explizit als ''Laut'' formuliert ist, sondern als direkte Aussage des BAFU. Das ist inhaltlich aber identisch. Ich belasse bei ok. Doch, ich sehe ein Problem: Der Satz behauptet ''Laut Bundesamt für Umwelt (BAFU)'', aber das Zitat stammt aus der ''statementOfReasons'', also der Begründung der Motion. Die Begründung zitiert das BAFU. Der Satz ''Laut BAFU'' suggeriert, dass das BAFU direkt die Quelle ist, aber eigentlich ist die Begründung die Quelle, die das BAFU zitiert. Das ist jedoch eine Haarspalterei. Inhaltlich stimmt es, dass das BAFU das geschätzt hat. Ich belasse bei ok. Hmm, aber die Anweisung sagt: ''verdict ''new_fact'': Der Satz behauptet eine Tatsache, die nicht in seinen Zitaten und nicht in den amtlichen Angaben steht.'' Die amtlichen Angaben enthalten nichts zum BAFU. Das Zitat enthält die Schätzung des BAFU. Der Satz behauptet ''Laut BAFU'', was im Zitat als ''Das Bundesamt für Umwelt (BAFU) schätzt'' steht. Das ist inhaltlich identisch. Ich belasse definitiv bei ok.'
+    textsHash: 52a82305d555
+    sentences: 30
+    findings: []
     usage:
-      inputTokens: 11310
-      outputTokens: 5005
-      seconds: 33.8
-      calls: 6
-      chf: 0.021801
+      inputTokens: 16711
+      outputTokens: 6583
+      seconds: 48.6
+      calls: 9
+      chf: 0.029776
       structuredOutput: json_schema
-    rounds: 2
     notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«en été»: Der deutsche Satz sagt ''im Sommer'', die Übersetzung sagt ''en été'' – das ist identisch. Aber: Der deutsche Satz sagt ''der Rückgang der Wassermenge'', die Übersetzung sagt ''la quantité d''eau baissera''. Das ist korrekt. Warte: Der deutsche Satz sagt ''einen Rückgang der Wassermenge im Sommer'', die Übersetzung sagt ''la quantité d''eau baissera en été''. ''Wassermenge'' = ''quantité d''eau'', ''Rückgang'' = ''baissera''. Das ist korrekt. Aber: Der deutsche Satz sagt ''schätzt das BAFU einen Rückgang'', die Übersetzung sagt ''l''OFEV estime que la quantité d''eau baissera''. ''schätzt'' = ''estime'', ''Rückgang'' = ''baissera''. Alles korrekt. Hmm, aber ''Wassermenge'' ist ''Menge an Wasser'', nicht unbedingt ''quantité d''eau''. Aber das ist synonym. Nein, warte – ich prüfe nochmals: Der deutsche Satz sagt ''einen Rückgang der Wassermenge im Sommer''. Die Übersetzung sagt ''la quantité d''eau baissera en été''. Das ist korrekt. Aber: ''Wassermenge'' könnte auch ''Wasserstand'' oder ''Wasservorkommen'' bedeuten. ''quantité d''eau'' ist korrekt. Ich sehe keinen Fehler. Aber warte – ''BAFU'' = ''OFEV'' ist korrekt laut Begriffsliste. ''Laut Begründung'' = ''Selon le développement'' ist korrekt laut Hinweis. Ich ändere zu ok.'
+      kind: subject
     - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«UFAM»: Der deutsche Satz sagt «Laut BAFU», nicht «Laut UFAM».'
-      kind: actor
-    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«elle pourrait atteindre 50 %»: Der deutsche Satz sagt ''bis zu 50 Prozent'', die Übersetzung sagt ''elle pourrait atteindre 50 %'' – ''atteindre'' bedeutet ''erreichen'', nicht ''bis zu''. ''Bis zu'' = ''jusqu''à'', nicht ''atteindre''. Die Übersetzung lässt die Obergrenze ''bis zu'' weg und sagt stattdessen ''könnte 50% erreichen'', was bedeutet, es könnte genau 50% werden, nicht maximal 50%. Das ist eine andere Aussage.'
+      kind: omission
+    - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 3
-      detail: '«UFAM»: Der deutsche Satz sagt «das BAFU», nicht «l''UFAM».'
+      detail: '«l''UFAM»: Der deutsche Satz sagt «das BAFU», nicht «l''UFAM» – UFAM ist die italienische Abkürzung, aber der deutsche Satz verwendet die deutsche Abkürzung BAFU'
       kind: actor
 rejectedFacts:
 - id: f2
@@ -177,13 +171,13 @@ source:
   hash: sha256:2ad3b591f66315ad
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243230
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -303,11 +297,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17955
-    outputTokens: 2149
-    seconds: 27.5
-    calls: 8
-    chf: 0.004451
+    inputTokens: 25100
+    outputTokens: 2684
+    seconds: 38.9
+    calls: 11
+    chf: 0.006094
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -380,3 +374,35 @@ generated:
       it.summaryEasy.4: Secondo la motivazione, questo calo potrebbe arrivare al 50 per cento.
     changedSentences: 2
     retranslated: [fr.teaser.1, fr.summary.2, fr.summaryEasy.3, it.teaser.1, it.summary.1, it.summary.2, it.summaryEasy.3, it.summaryEasy.4]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, dass Massnahmen für ein effizientes Management des Trinkwasserverbrauchs in die Mindestinhalte der kantonalen Richtpläne integriert werden.
+      - Laut Bundesamt für Umwelt (BAFU) könnte die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50 Prozent erleben.
+      - Der Bundesrat hält den kantonalen Richtplan für kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs oder von Wasserverlusten durch mangelnden Netzunterhalt.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7145
+        outputTokens: 535
+        seconds: 11.4
+        calls: 3
+        chf: 0.001643
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5401
+        outputTokens: 1578
+        seconds: 14.8
+        calls: 3
+        chf: 0.007975
+        structuredOutput: json_schema

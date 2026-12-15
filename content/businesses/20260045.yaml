@@ -194,12 +194,12 @@ checks:
       sentence: 4
       detail: '«mit einer höheren Ausbildung»: Das Zitat spricht von ''höhere Berufsbildung oder ein Postdoktorat'', nicht allgemein von ''höherer Ausbildung''. Zudem fehlt die Bedingung ''von hohem wissenschaftlichem oder wirtschaftlichem Interesse''.'
     usage:
-      inputTokens: 13965
-      outputTokens: 3802
-      seconds: 21.9
-      calls: 7
-      chf: 0.019785
-      structuredOutput: json_schema
+      inputTokens: 23577
+      outputTokens: 10627
+      seconds: 79.6
+      calls: 11
+      chf: 0.046027
+      structuredOutput: none
     rounds: 2
     notes:
     - check: ai_contradiction
@@ -365,11 +365,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 16319
-    outputTokens: 2460
-    seconds: 30.5
-    calls: 8
-    chf: 0.004248
+    inputTokens: 23010
+    outputTokens: 3988
+    seconds: 50.5
+    calls: 11
+    chf: 0.006197
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -421,3 +421,49 @@ generated:
       it.teaser.1: Il Consiglio federale vuole promuovere l'attività lucrativa dei titolari dello statuto di protezione S e dei cittadini di Stati terzi.
     changedSentences: 3
     retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, it.teaser.1, it.summary.3, it.summaryEasy.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Der Bundesrat beantragt, die Erwerbstätigkeit von Personen mit Schutzstatus S zu fördern.
+      - Diese Personen sollen unter bestimmten Bedingungen, etwa bei einer zwölfmonatigen Dauer des Arbeitsverhältnisses, einen Anspruch auf Kantonswechsel erhalten und sich bei Arbeitslosigkeit bei der öffentlichen Arbeitsvermittlung anmelden müssen.
+      - Zudem soll Drittstaatsangehörigen mit einer höheren Berufsbildung oder einem Postdoktorat im Rahmen eines Arbeitsvertrags in der Schweiz der Zugang zum Arbeitsmarkt erleichtert werden, sofern die Tätigkeit von hohem wissenschaftlichem oder wirtschaftlichem Interesse ist.
+      - Diese Personen sollen nach Abschluss der Aus- und Weiterbildung eine sechsmonatige Zulassung zur Stellensuche erhalten.
+      summaryEasy:
+      - Der Bundesrat will die Arbeit für Personen mit Schutzstatus S fördern.
+      - Wer seit zwölf Monaten arbeitet, soll unter Bedingungen den Kanton wechseln dürfen.
+      - Arbeitslose Personen mit Schutzstatus S sollen bei der Arbeitsvermittlung angemeldet werden.
+      - Drittstaatsangehörige mit einer höheren Ausbildung im Rahmen eines Arbeitsvertrags sollen leichter Arbeit finden.
+      - Dies gilt bei hohem wissenschaftlichem oder wirtschaftlichem Interesse.
+      - Sie sollen sechs Monate Zeit für die Stellensuche bekommen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 6691
+        outputTokens: 1528
+        seconds: 20.0
+        calls: 3
+        chf: 0.001949
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 9612
+        outputTokens: 6825
+        seconds: 57.7
+        calls: 4
+        chf: 0.026242
+        structuredOutput: none

@@ -239,11 +239,11 @@ generated:
       name: Dipartimento federale di giustizia e polizia (DFGP)
       abbreviation: DFGP
   usage:
-    inputTokens: 14556
-    outputTokens: 1601
-    seconds: 23.8
-    calls: 8
-    chf: 0.003552
+    inputTokens: 16316
+    outputTokens: 1983
+    seconds: 29.9
+    calls: 9
+    chf: 0.004056
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -299,3 +299,41 @@ generated:
       de.summaryEasy.4: Laut Begründung darf die Kindesschutzbehörde die alleinige Sorge in Ausnahmen einführen.
     changedSentences: 1
     retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge dem Vater und der Mutter gemeinsam zusteht, bis eine entsprechende Erklärung vorliegt.
+      - Laut Begründung soll die gemeinsame elterliche Sorge ab der Geburt unabhängig vom Familienstand der Eltern anerkannt werden.
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      - Laut Begründung sollen unverheiratete Eltern ab der Geburt die gemeinsame Sorge haben.
+      - Laut Begründung steht die Sorge aktuell zuerst allein der Mutter zu.
+      - Laut Begründung darf die KESB die alleinige Sorge in Ausnahmen einführen.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 1760
+        outputTokens: 382
+        seconds: 6.1
+        calls: 1
+        chf: 0.000505
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

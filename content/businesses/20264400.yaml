@@ -25,11 +25,11 @@ texts:
     - text: Der Bundesrat beantragt die Ablehnung des Postulats.
       facts: [f7]
     summaryEasy:
-    - text: Ein Postulat will einen Bericht über die Bundesverwaltung.
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
       facts: [f1]
-    - text: Es geht um die Nutzung von Meinungsforschung und Wirkungsanalysen.
+    - text: Es geht um Meinungsforschung und Wirkungsanalysen in der Bundesverwaltung.
       facts: [f1]
-    - text: Der Bericht soll zeigen, wie diese Daten politische Themen beeinflussen.
+    - text: Der Bericht soll zeigen, wie diese Daten genutzt werden.
       facts: [f2]
     - text: Es soll geprüft werden, ob mehr Transparenz nötig ist.
       facts: [f3]
@@ -47,15 +47,15 @@ texts:
     - text: Le Conseil fédéral propose le Rejet du Po.
       facts: [f7]
     summaryEasy:
-    - text: Un postulat demande un rapport sur l'administration fédérale.
+    - text: Un Po. demande un rapport au Conseil fédéral.
       facts: [f1]
-    - text: Il s'agit de l'utilisation des sondages d'opinion et des analyses d'impact.
+    - text: Il s'agit des sondages d'opinion et des analyses d'impact dans l'administration fédérale.
       facts: [f1]
-    - text: Le rapport doit montrer comment ces données influent sur les sujets politiques.
+    - text: Le rapport doit montrer comment ces données sont utilisées.
       facts: [f2]
     - text: Il faut examiner si plus de transparence est nécessaire.
       facts: [f3]
-    - text: Le Conseil fédéral propose le Rejet.
+    - text: Le Conseil fédéral demande le Rejet.
       facts: [f7]
   it:
     teaser:
@@ -69,15 +69,15 @@ texts:
     - text: Il Consiglio federale propone di respingere il Postulato.
       facts: [f7]
     summaryEasy:
-    - text: Un Postulato chiede un rapporto sull'Amministrazione federale.
+    - text: Un Postulato chiede un rapporto al Consiglio federale.
       facts: [f1]
-    - text: Riguarda l'uso di indagini dell'opinione pubblica e analisi d'impatto.
+    - text: Riguarda le indagini dell'opinione pubblica e le analisi d'impatto nell'Amministrazione federale.
       facts: [f1]
-    - text: Il rapporto dovrebbe mostrare come questi dati influenzino i temi politici.
+    - text: Il rapporto deve mostrare come vengono usati questi dati.
       facts: [f2]
-    - text: Deve essere verificata la necessità di maggiore trasparenza.
+    - text: Deve essere verificato se serve più trasparenza.
       facts: [f3]
-    - text: Il Consiglio federale propone di respingere.
+    - text: Il Consiglio federale propone di respingere il Postulato.
       facts: [f7]
 facts:
 - id: f1
@@ -116,13 +116,8 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulats.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: readability
-    level: warn
-    lang: de
-    text: summaryEasy
-    detail: Lesbarkeit 59.1, Richtwert 60
   - check: caution_term
     level: warn
     lang: fr
@@ -152,42 +147,30 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
+    date: '2026-12-15'
     promptVersion: '9'
-    textsHash: 31dbbe6f95f6
+    textsHash: af8872dd5c3a
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
-      detail: '«über die Bundesverwaltung»: Der Bericht soll über die Rolle von Meinungsforschung, Kampagnenforschung und Wirkungsanalysen in der Bundesverwaltung aufzeigen, nicht generell ''über die Bundesverwaltung''.'
+    findings: []
     usage:
-      inputTokens: 10050
-      outputTokens: 3416
-      seconds: 20.9
-      calls: 6
-      chf: 0.016278
+      inputTokens: 15062
+      outputTokens: 4310
+      seconds: 26.1
+      calls: 9
+      chf: 0.021967
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«sur l''administration fédérale»: Der deutsche Satz sagt ''einen Bericht über die Bundesverwaltung'', nicht ''über die Bundesverwaltung'' als Thema des Berichts. Der französische Satz suggeriert, der Bericht handle von der Bundesverwaltung selbst, während der deutsche Satz impliziert, die Bundesverwaltung sei der Kontext, in dem etwas untersucht wird. Allerdings ist dies eher eine Nuance. Neubewertung: Der deutsche Satz ''will einen Bericht über die Bundesverwaltung'' ist tatsächlich unvollständig/unpräzise, aber die Übersetzung fügt keine neue Tatsache hinzu, sie ist nur verkürzt. verdict: ok.'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«influent sur les sujets politiques»: Der deutsche Satz sagt ''wie diese Daten politische Themen beeinflussen'', was dasselbe bedeutet. Neubewertung: ''beeinflussen'' = ''influencer'', keine neue Tatsache. verdict: ok.'
-      kind: addition
+      detail: '«au Conseil fédéral»: Der deutsche Satz sagt nicht, dass der Bericht vom Bundesrat verlangt wird; das Postulat verlangt einen Bericht, aber nicht explizit vom Bundesrat.'
+      kind: actor
     - check: ai_new_fact
       lang: it
       text: summaryEasy
       sentence: 1
-      detail: '«sull''Amministrazione federale»: Der deutsche Satz sagt nicht, dass der Bericht über die Bundesverwaltung geht, sondern nur dass die Bundesverwaltung Gegenstand des Postulats ist; der Bericht soll über Meinungsforschung und Wirkungsanalysen in der Bundesverwaltung gehen, nicht über die Bundesverwaltung selbst'
+      detail: '«al Consiglio federale»: Der deutsche Satz nennt keinen Adressaten des Berichts.'
       kind: addition
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
@@ -196,13 +179,13 @@ source:
   hash: sha256:b647b20b6bde83f1
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264400
 generated:
-  date: '2026-12-13'
+  date: '2026-12-15'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.16.0
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -286,11 +269,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17752
-    outputTokens: 1880
-    seconds: 28.1
-    calls: 6
-    chf: 0.004302
+    inputTokens: 25933
+    outputTokens: 2615
+    seconds: 43.0
+    calls: 9
+    chf: 0.006233
     structuredOutput: json_schema
   translation:
     from: de
@@ -329,3 +312,36 @@ generated:
       it.summaryEasy.3: Il rapporto deve mostrare come questi dati influenzano i temi politici.
     changedSentences: 0
     retranslated: [fr.summaryEasy.1, fr.summaryEasy.3, it.summaryEasy.1, it.summaryEasy.3]
+  firstDate: '2026-12-13'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Ein Postulat will einen Bericht über die Bundesverwaltung.
+      - Es geht um die Nutzung von Meinungsforschung und Wirkungsanalysen.
+      - Der Bericht soll zeigen, wie diese Daten politische Themen beeinflussen.
+      - Es soll geprüft werden, ob mehr Transparenz nötig ist.
+      - Der Bundesrat beantragt die Ablehnung.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8181
+        outputTokens: 735
+        seconds: 14.9
+        calls: 3
+        chf: 0.00193
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5012
+        outputTokens: 894
+        seconds: 5.2
+        calls: 3
+        chf: 0.005689
+        structuredOutput: json_schema

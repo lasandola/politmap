@@ -152,11 +152,11 @@ checks:
       sentence: 2
       detail: '«Bundesamt für Umwelt»: Das Zitat nennt ''Bundesamt für Umwelt (BAFU)'', nicht ''Bundesamt für Umwelt'' als vollständigen Namen; zudem ist die Zuschreibung im Zitat anders formuliert als im Satz.'
     usage:
-      inputTokens: 11284
-      outputTokens: 2927
-      seconds: 22.7
-      calls: 6
-      chf: 0.015551
+      inputTokens: 17031
+      outputTokens: 4372
+      seconds: 34.6
+      calls: 9
+      chf: 0.023335
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -324,11 +324,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 16864
-    outputTokens: 2062
-    seconds: 26.5
-    calls: 8
-    chf: 0.004198
+    inputTokens: 23273
+    outputTokens: 2712
+    seconds: 35.6
+    calls: 11
+    chf: 0.005739
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -382,3 +382,34 @@ generated:
       it.summaryEasy.4: Secondo la motivazione, questa riduzione potrebbe arrivare al 50%.
     changedSentences: 1
     retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, Massnahmen zur Verringerung des Wasserverbrauchs in die Mindestanforderungen der kantonalen Richtpläne zu integrieren.
+      - Laut Bundesamt für Umwelt könnte die Schweiz im Sommer einen Rückgang der Wassermenge von bis zu 50% erleben.
+      - Der Bundesrat ist der Ansicht, dass der kantonale Richtplan kein geeignetes Instrument zur Reduktion des Trinkwasserverbrauchs ist.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6409
+        outputTokens: 650
+        seconds: 9.1
+        calls: 3
+        chf: 0.001542
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5747
+        outputTokens: 1445
+        seconds: 11.9
+        calls: 3
+        chf: 0.007783
+        structuredOutput: json_schema
