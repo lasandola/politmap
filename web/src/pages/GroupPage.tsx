@@ -1,6 +1,7 @@
 import type { AggregateHead, GroupCode, ReportHead, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
-import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { DataStatus } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
@@ -10,6 +11,7 @@ import { type CouncilSlug, groupPath, reportPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { GeschlossenFigure, Nugget } from '../viz/Nugget'
 import { PatternGlyph } from '../viz/PatternGlyph'
+import { SeatHall } from '../viz/SeatHall'
 import type { IndexedSession } from '../viz/Timeline'
 
 interface Props {
@@ -21,7 +23,9 @@ interface Props {
   sessions: IndexedSession[] // für den Titel der jüngsten Session (Stand der Sitze)
 }
 
-// Fraktionsansicht (Vision PR 4, Regel 12): immer alle Fraktionen in fester Folge, keine
+// Fraktionsansicht (Vision PR 4, Regel 12; Tafel DSFraktion, Redesign 15.12.2026): roter Kopf mit
+// Halbrund der Sitze auf weisser Karte, dann Übereinstimmung, Geschlossenheit, Muster, Weiter mit
+// den anderen Fraktionen. Immer alle Fraktionen in fester Folge, keine
 // Sortierung, keine Erfolgsquote, nie einzelne Ratsmitglieder. Übereinstimmung mit jeder anderen
 // Fraktion (Balken Legislatur, Punkt Session), Geschlossenheit und die Muster der Legislatur mit
 // der Stelle der Fraktion. Alle Werte aus agreementMatrix, unity und patterns der Exporte.
@@ -51,117 +55,128 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
   const sessionBelow = !session || session.belowMinimum
   const names = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
 
+  const abbr = pick(g.abbr, lang)
+  const legPath = reportPath(lang, council, `leg${report.legislature}`)
   return (
-    <main className="page group-page wrap" id="main">
-      <Breadcrumbs
-        items={[
-          ...councilCrumbs(lang, m, session ?? { council: report.council, title: report.title, start: report.start }, council, scope),
-          { label: m.crumbs.group(pick(g.abbr, lang)) },
-        ]}
+    <main className="page rd-page group-page" id="main">
+      <PageHero
+        id="group-h"
+        crumbs={[...councilCrumbs(lang, m, session ?? { council: report.council, title: report.title, start: report.start }, council, scope), { label: m.crumbs.group(abbr) }]}
+        tags={
+          <>
+            <span className="tag tag-outline">{m.group.kicker(m.council[report.council], sessionName ? m.group.periodBoth(legLabel, sessionName) : legLabel)}</span>
+            <DataStatus report={session ?? report} />
+          </>
+        }
+        title={m.crumbs.group(abbr)}
+        lead={<p className="rd-lead">{pick(g.name, lang)}</p>}
+        aside={
+          total > 0 ? (
+            <figure className="card card-l rd-group-hall">
+              {seatsAsOf && <figcaption className="rd-small">{m.home.seatsAsOf(seatsAsOf)}</figcaption>}
+              <SeatHall groups={groups} total={total} filled={[g.code]} faint label={m.group.hallAria(abbr, g.seats, total)} />
+              <p className="rd-group-seats">
+                {abbr} · {m.group.seats(g.seats, total)}
+              </p>
+            </figure>
+          ) : undefined
+        }
       />
-      <section className="group-head" aria-labelledby="group-h">
-        <DataStatus report={session ?? report} />
-        <p className="kicker">{m.group.kicker(m.council[report.council], sessionName ? m.group.periodBoth(legLabel, sessionName) : legLabel)}</p>
-        <nav className="group-pick" aria-label={m.group.pick}>
-          {groups.map((x) => (
-            <Link key={x.code} href={groupPath(lang, council, scope, x.code)} aria-current={x.code === g.code ? 'page' : undefined}>
-              <span className="swatch" style={{ background: groupColor(x.code) }} aria-hidden="true" />
-              {pick(x.abbr, lang)}
-            </Link>
-          ))}
-        </nav>
-        <h1 id="group-h">{pick(g.name, lang)}</h1>
-        <p className="group-sub">
-          {[pick(g.abbr, lang), m.group.seats(g.seats, total), seatsAsOf ? m.home.seatsAsOf(seatsAsOf) : ''].filter(Boolean).join(' · ')}
-        </p>
-      </section>
 
-      <section className="leg-card" aria-labelledby="group-agree-h">
-        <div className="module-head">
-          <h2 id="group-agree-h">{m.group.agreeTitle}</h2>
-          <p className="module-sub">{m.group.agreeSub(sessionBelow ? null : sessionName)}</p>
-        </div>
-        <ul className="gagree">
-          {groups
-            .filter((x) => x.code !== g.code)
-            .map((x) => {
-              const leg = pairShare(report, g.code, x.code)
-              const ses = sessionBelow || !session ? null : pairShare(session, g.code, x.code)
-              const legText = leg != null ? pct(leg) : '–'
-              const sesText = ses != null ? pct(ses) : null
-              return (
-                <li key={x.code} aria-label={m.group.agreeRow(pick(x.abbr, lang), legText, sesText)}>
-                  <span className="gagree-label" aria-hidden="true">
-                    <span className="swatch" style={{ background: groupColor(x.code) }} />
-                    {pick(x.abbr, lang)}
-                  </span>
-                  <span className="gagree-track" aria-hidden="true">
-                    {leg != null && <span className="gagree-bar" style={{ width: `${leg * 100}%` }} />}
-                    {ses != null && <span className="gagree-dot" style={{ left: `${ses * 100}%` }} />}
-                  </span>
-                  <span className="gagree-value" aria-hidden="true">
-                    <strong className="num">{legText}</strong> {m.group.legShort}
-                    {sesText && (
-                      <>
-                        {' · '}
-                        <span className="num">{sesText}</span> {m.group.sessionShort}
-                      </>
-                    )}
-                  </span>
-                </li>
-              )
-            })}
-        </ul>
-        <p className="gagree-axis" aria-hidden="true">
-          <span>0 %</span>
-          <span>50 %</span>
-          <span>100 %</span>
-        </p>
-      </section>
-
-      <div className="leg-grid">
-        <section className="leg-card" aria-labelledby="group-unity-h">
-          <div className="module-head">
-            <h2 id="group-unity-h">{m.group.unityTitle}</h2>
-            <p className="module-sub">{m.group.unitySub}</p>
-          </div>
-          <div className="gunity">
-            <UnityValue report={report} code={g.code} label={m.group.legShort} />
-            {session && <UnityValue report={session} code={g.code} label={m.group.sessionLabel(sessionName ?? '', session.status === 'provisional')} muted />}
-          </div>
-          <p className="note">{m.group.unityNote}</p>
-          <Nugget id="geschlossen" figure={() => <GeschlossenFigure />} />
-        </section>
-
-        {patterns && (
-          <section className="leg-card" aria-labelledby="group-patterns-h">
-            <div className="module-head">
-              <h2 id="group-patterns-h">{m.group.patternsTitle}</h2>
-              <p className="module-sub">{m.group.patternsSub(patterns.items.length)}</p>
-            </div>
-            <ul className="gpatterns">
-              {patterns.items.map((it) => {
-                const inMaj = it.majority.includes(g.code)
+      <PageSection id="agree" title={m.group.agreeTitleWith(abbr)} sub={m.group.agreeSub(sessionBelow ? null : sessionName)}>
+        <div className="card card-l rd-agree">
+          <ul className="gagree">
+            {groups
+              .filter((x) => x.code !== g.code)
+              .map((x) => {
+                const leg = pairShare(report, g.code, x.code)
+                const ses = sessionBelow || !session ? null : pairShare(session, g.code, x.code)
+                const legText = leg != null ? pct(leg) : '–'
+                const sesText = ses != null ? pct(ses) : null
                 return (
-                  <li key={it.index}>
-                    <PatternGlyph groups={groups} majority={it.majority} />
-                    <span className="gpatterns-text">
-                      <strong>{names(it.majority)}</strong>
-                      <span className={inMaj ? 'gpatterns-in' : undefined}>
-                        {pick(g.abbr, lang)} {inMaj ? m.group.inMajority : m.group.notInMajority}
-                      </span>
+                  <li key={x.code} aria-label={m.group.agreeRow(pick(x.abbr, lang), legText, sesText)}>
+                    <span className="gagree-label" aria-hidden="true">
+                      <span className="rd-dot" style={{ background: groupColor(x.code) }} />
+                      {pick(x.abbr, lang)}
+                    </span>
+                    <span className="gagree-track" aria-hidden="true">
+                      {leg != null && <span className="gagree-bar" style={{ width: `${leg * 100}%` }} />}
+                      {ses != null && <span className="gagree-dot" style={{ left: `${ses * 100}%` }} />}
+                    </span>
+                    <span className="gagree-value" aria-hidden="true">
+                      <strong className="num">{legText}</strong> {m.group.legShort}
+                      {sesText && (
+                        <>
+                          {' · '}
+                          <strong className="num">{sesText}</strong> {m.group.sessionShort}
+                        </>
+                      )}
                     </span>
                   </li>
                 )
               })}
-            </ul>
-          </section>
-        )}
-      </div>
+          </ul>
+          <p className="gagree-axis" aria-hidden="true">
+            <span>0 %</span>
+            <span>50 %</span>
+            <span>100 %</span>
+          </p>
+        </div>
+      </PageSection>
 
-      <p className="note group-note">
-        {m.group.note} <Link href={reportPath(lang, council, `leg${report.legislature}`)}>{m.group.toLegislature(legLabel)} →</Link>
-      </p>
+      <PageSection id="unity" title={m.group.unityTitle} sub={m.group.unitySub} tone="grey">
+        <div className="rd-unity">
+          <UnityValue report={report} code={g.code} label={m.group.legShort} note={m.group.unitySub} />
+          {session && <UnityValue report={session} code={g.code} label={m.group.sessionLabel(sessionName ?? '', session.status === 'provisional')} note={m.group.unityNote} />}
+        </div>
+        <Nugget id="geschlossen" figure={() => <GeschlossenFigure />} />
+      </PageSection>
+
+      {patterns && (
+        <PageSection id="patterns" title={m.group.patternsTitle} sub={m.group.patternsSub(patterns.items.length)}>
+          <ul className="rd-gpatterns">
+            {patterns.items.map((it) => {
+              const inMaj = it.majority.includes(g.code)
+              return (
+                <li key={it.index} className="card">
+                  <PatternGlyph groups={groups} majority={it.majority} />
+                  <strong className="rd-gp-names">{names(it.majority)}</strong>
+                  <span className={`tag ${inMaj ? 'status-done' : 'tag-neutral'}`}>
+                    {abbr} {inMaj ? m.group.inMajority : m.group.notInMajority}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="rd-small">{m.group.note}</p>
+        </PageSection>
+      )}
+
+      <PageSection id="next" title={m.bilanz.nextTitle} share={false} className="rd-next">
+        <div className="rd-btns">
+          {session && (
+            <Link className="btn btn-primary" href={reportPath(lang, council, scope)}>
+              {m.bilanz.kicker(m.council[report.council], sessionName ?? '')} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+          <Link className="btn btn-secondary" href={legPath}>
+            {m.group.toLegislature(legLabel)} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <nav className="rd-other" aria-label={m.group.pick}>
+          <p className="rd-h3">{m.group.otherGroup}</p>
+          <ul className="rd-gchips">
+            {groups.map((x) => (
+              <li key={x.code}>
+                <Link className="btn btn-secondary" href={groupPath(lang, council, scope, x.code)} aria-current={x.code === g.code ? 'page' : undefined}>
+                  <span className="rd-dot" style={{ background: groupColor(x.code) }} aria-hidden="true" />
+                  {pick(x.abbr, lang)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageSection>
     </main>
   )
 }
@@ -172,16 +187,16 @@ function pairShare(report: ReportHead, a: GroupCode, b: GroupCode): number | nul
 }
 
 // Geschlossenheit: gezählte Abstimmungen, in denen alle Anwesenden gleich stimmten, als Anzahl
-function UnityValue({ report, code, label, muted = false }: { report: ReportHead; code: GroupCode; label: string; muted?: boolean }) {
+function UnityValue({ report, code, label, note }: { report: ReportHead; code: GroupCode; label: string; note: string }) {
   const { m } = useI18n()
   const u = report.unity.find((x) => x.group === code)
   if (!u || !u.of) return null
   // Als Anzahl wie auf der Legislaturseite und in der Werkstatt (V4, Konzeptprüfung K3)
-  const value = m.bilanz.of(u.unanimous, u.of)
   return (
-    <div className={`gunity-item${muted ? ' muted' : ''}`}>
-      <span className="gunity-value num">{value}</span>
-      <span className="gunity-label">{label}</span>
+    <div className="card card-l rd-unity-item">
+      <span className="rd-small">{label}</span>
+      <span className="rd-unity-value num">{m.bilanz.of(u.unanimous, u.of)}</span>
+      <span className="rd-small">{note}</span>
     </div>
   )
 }

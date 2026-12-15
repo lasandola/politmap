@@ -68,6 +68,10 @@ const fr: Messages = {
     copyLink: 'Copier le lien',
     linkCopied: 'Lien copié',
   },
+  share: {
+    label: 'Partager',
+    copied: 'Lien copié',
+  },
   status: {
     provisional: 'Provisoire',
     final: 'Terminée',
@@ -590,6 +594,10 @@ const fr: Messages = {
     of: (n, counted) => `${n} sur ${counted}`,
     groupsTitle: 'Les groupes',
     groupsSub: 'Comment un groupe a-t-il voté sur toute la législature, avec qui a-t-il formé des majorités\u202f?',
+    nextTitle: 'Pour continuer',
+    allVotes: 'Tous les votes',
+    workshopShort: 'Atelier pour spécialistes',
+    hallAria: (groups) => `Hémicycle du conseil, sièges de ${groups} remplis`,
   },
   deck: {
     core: 'Les majorités se forment d’objet en objet.',
@@ -637,6 +645,7 @@ const fr: Messages = {
     caption: (prev) => (prev ? 'Barres\u202f: sessions de la législature précédente' : 'Barres\u202f: sessions précédentes de cette législature'),
     topLabel: 'sur le même objet',
     eachOf: (n, counted) => `${n} sur ${counted} chacun`,
+    stepOf: (i, n) => `Constat ${i} sur ${n}`,
   },
   scale: {
     range: (a, b) => `${a} à ${b}`,
@@ -690,6 +699,9 @@ const fr: Messages = {
     showAll: (n) => `Afficher les ${n} objets`,
     showFewer: 'Afficher moins',
     notCounted: (items) => `Sans vote compté, car presque unanime ou à égalité : ${items}`,
+    countedOf: (n, all) => `${n} comptés sur ${all}`,
+    legendLabel: 'Couleurs des schémas',
+    legendOther: 'autres',
   },
   flow: {
     title: 'Déroulement',
@@ -1049,6 +1061,9 @@ const fr: Messages = {
     note: 'Politmap analyse uniquement les groupes, jamais les parlementaires. Nous ne montrons volontairement pas combien de fois un groupe était dans la majorité : ce chiffre serait lu comme un classement.',
     notFound: 'Ce groupe n’existe pas dans cette analyse.',
     toLegislature: (leg) => `Vers l’aperçu de la ${leg}`,
+    agreeTitleWith: (abbr) => `Avec qui le groupe ${abbr} a-t-il voté de la même manière ?`,
+    hallAria: (abbr, seats, total) => `Hémicycle du conseil, remplis les ${seats} sièges sur ${total} du groupe ${abbr}`,
+    otherGroup: 'Autre groupe',
   },
   footer: {
     nav: 'À propos du projet',
@@ -1164,6 +1179,17 @@ const fr: Messages = {
       `Nombre d’objets ayant fait l’objet d’un vote${both ? ', deux conseils réunis' : ''}\u202f: ${n} durant cette législature. Un objet peut relever de plusieurs thèmes, c’est pourquoi le total est plus élevé.`,
     councilsSub: 'Les majorités se forment d’objet en objet. La législature de chaque conseil montre lesquelles, session par session.',
     toCouncilCta: { NR: 'Vers la législature du Conseil national', SR: 'Vers la législature du Conseil des États' },
+    patternsTitle: (k) => (k === 1 ? 'Le schéma le plus fréquent par conseil' : `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas par conseil`),
+    patternsSub: 'Les schémas sont, pour chaque conseil, les majorités les plus fréquentes de la législature. Chaque conseil a ses propres schémas, les couleurs valent à l’intérieur de sa carte.',
+    councilCounted: (n, s) => `${n} votes comptés en ${s} ${s === 1 ? 'session' : 'sessions'}`,
+    heroOf: (n, counted) => `${n} des ${counted} votes comptés`,
+    colsTitle: 'Session par session',
+    colsSub: (min) =>
+      `Part des schémas dans les votes comptés de chaque session. Hachuré : provisoire. Pointillé : moins de ${min} votes comptés, pas de part. Survoler, toucher ou le clavier affiche la session.`,
+    colsLabel: (council) => `${council} : schémas session par session`,
+    tipCounted: (n, provisional) => `${provisional ? 'provisoire · ' : ''}${n} votes comptés`,
+    tipOther: 'autres',
+    close: 'Fermer',
   },
   businessPage: {
     loading: 'Chargement de l’objet …',

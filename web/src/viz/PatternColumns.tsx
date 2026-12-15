@@ -1,0 +1,190 @@
+import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { scaleLinear } from 'd3'
+import type { PatternSessionPoint } from '../data/types'
+import { pct, useI18n } from '../i18n'
+import { Link } from '../layout/Link'
+
+export interface ColumnSession {
+  title: string
+  year: string // Jahr des Beginns, für die Jahresachse
+  href: string | null
+}
+
+interface Props {
+  names: string[] // Fraktionen der Muster, in der Folge der Muster (Stufe 1 bis 4)
+  points: PatternSessionPoint[] // perSession des Exports, älteste zuerst
+  sessionOf: (id: string) => ColumnSession
+  label: string // Name der Grafik
+}
+
+const H = 120 // Höhe einer Säule bei 100 %
+
+// Muster Session für Session (Tafel DSLegislatur): eine Säule pro Session, gestapelt die Anteile der
+// Muster (vier Stufen Cornflower), schraffiert vorläufig, gestrichelt unter der Mindestzahl (kein
+// Anteil). Darunter eine waagrechte Jahresachse mit einer Klammer pro Jahr, keine gedrehten Texte.
+// Zeigen, Fokus oder Antippen einer Säule blendet eine Karte mit Session, Anzahl und Anteil je Muster
+// ein; die Karte bleibt beim Zeigen darauf stehen, Escape schliesst sie, Zurück und Weiter darin
+// blättern (auch am Handy, wo die Säulen schmal sind). Tastatur: eine Tabulatorstelle, Pfeile wechseln.
+// D3 nur für die Skala; alle Werte aus dem Export, die Seite rechnet keine Anteile nach.
+export function PatternColumns({ names, points, sessionOf, label }: Props) {
+  const { m } = useI18n()
+  const [active, setActive] = useState<number | null>(null)
+  const [pinned, setPinned] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  const cols = useRef<(HTMLButtonElement | null)[]>([])
+  const tipId = useId()
+  const n = points.length
+  const y = scaleLinear().domain([0, 1]).range([0, H]).clamp(true)
+
+  // Angeheftete Karte (Antippen): Tippen ausserhalb schliesst sie, auch wo Knöpfe keinen Fokus bekommen
+  useEffect(() => {
+    if (!pinned) return
+    const off = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) {
+        setPinned(false)
+        setActive(null)
+      }
+    }
+    document.addEventListener('pointerdown', off)
+    return () => document.removeEventListener('pointerdown', off)
+  }, [pinned])
+
+  if (!n) return null
+
+  const close = () => {
+    setPinned(false)
+    setActive(null)
+  }
+  const focusCol = (i: number) => {
+    const to = Math.max(0, Math.min(n - 1, i))
+    setActive(to)
+    cols.current[to]?.focus()
+  }
+  const onColKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const map: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }
+    if (!(e.key in map)) return
+    e.preventDefault()
+    focusCol(map[e.key])
+  }
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Escape' || active == null) return
+    e.preventDefault()
+    e.stopPropagation()
+    const at = active
+    close()
+    cols.current[at]?.focus()
+  }
+
+  // Jahresachse: aufeinanderfolgende Sessionen desselben Jahres unter einer Klammer
+  const years: { year: string; span: number }[] = []
+  for (const p of points) {
+    const yr = sessionOf(p.sessionId).year
+    const last = years.at(-1)
+    if (last && last.year === yr) last.span++
+    else years.push({ year: yr, span: 1 })
+  }
+
+  const rest = (p: PatternSessionPoint) => Math.max(0, p.counted - p.patterns.reduce((a, x) => a + x.count, 0))
+  const rowsOf = (p: PatternSessionPoint) => p.patterns.slice(0, names.length).map((x, j) => ({ j, count: x.count, share: p.belowMinimum ? null : x.share }))
+  const aria = (p: PatternSessionPoint) => {
+    const s = sessionOf(p.sessionId)
+    const parts = rowsOf(p).map((r) => `${names[r.j]}${m.punct.colon}${r.count}${r.share != null ? ` (${pct(r.share, m)})` : ''}`)
+    return `${s.title}${m.punct.colon}${m.legBoth.tipCounted(p.counted, p.status === 'provisional')}. ${parts.join('; ')}`
+  }
+
+  const tabStop = active ?? n - 1
+  const p = active != null ? points[active] : null
+  const ps = p ? sessionOf(p.sessionId) : null
+  const tipLeft = active != null ? ((active + 0.5) / n) * 100 : 0
+
+  return (
+    <div
+      className="pcols"
+      ref={wrap}
+      style={{ '--n': n } as CSSProperties}
+      onMouseLeave={() => !pinned && setActive(null)}
+      onKeyDown={onKey}
+      onBlur={(e) => {
+        if (!wrap.current?.contains(e.relatedTarget as Node | null)) close()
+      }}
+    >
+      <div className="pcols-plot" role="group" aria-label={label}>
+        {points.map((pt, i) => (
+          <button
+            key={pt.sessionId}
+            ref={(el) => void (cols.current[i] = el)}
+            type="button"
+            tabIndex={i === tabStop ? 0 : -1}
+            className={`pcol${pt.status === 'provisional' ? ' prov' : ''}${pt.belowMinimum ? ' below' : ''}${i === active ? ' on' : ''}`}
+            aria-label={aria(pt)}
+            aria-expanded={i === active}
+            aria-controls={tipId}
+            onMouseEnter={() => !pinned && setActive(i)}
+            onFocus={() => setActive(i)}
+            onKeyDown={(e) => onColKey(e, i)}
+            onClick={() => {
+              if (pinned && active === i) close()
+              else {
+                setActive(i)
+                setPinned(true)
+              }
+            }}
+          >
+            <span className="pcol-stack" aria-hidden="true">
+              {!pt.belowMinimum &&
+                rowsOf(pt).map((r) => <i key={r.j} className={`pat-${r.j + 1}`} style={{ height: `${y(r.share ?? 0).toFixed(1)}px` }} />)}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="pcols-axis" aria-hidden="true">
+        {years.map((x, i) => (
+          <span key={`${x.year}-${i}`} style={{ gridColumn: `span ${x.span}` }}>
+            <i />
+            {x.year}
+          </span>
+        ))}
+      </div>
+      <div id={tipId} className="pcol-tip" hidden={p == null} style={{ '--x': `${tipLeft.toFixed(2)}%` } as CSSProperties}>
+        {p && ps && (
+          <>
+            <p className="pcol-tip-h">
+              <strong>{ps.title}</strong>
+              <span>{m.legBoth.tipCounted(p.counted, p.status === 'provisional')}</span>
+            </p>
+            <ul>
+              {rowsOf(p).map((r) => (
+                <li key={r.j}>
+                  <i className={`pat-${r.j + 1}`} aria-hidden="true" />
+                  <span className="pcol-tip-n">{names[r.j]}</span>
+                  <strong className="num">{r.count}</strong>
+                  <span className="num pcol-tip-p">{r.share != null ? pct(r.share, m) : ''}</span>
+                </li>
+              ))}
+              <li>
+                <i className="pat-rest" aria-hidden="true" />
+                <span className="pcol-tip-n">{m.legBoth.tipOther}</span>
+                <strong className="num">{rest(p)}</strong>
+                <span className="pcol-tip-p" />
+              </li>
+            </ul>
+            <div className="pcol-tip-foot">
+              {ps.href ? <Link href={ps.href}>{m.legBoth.toSession} →</Link> : <span />}
+              <span className="pcol-tip-nav">
+                <button type="button" aria-label={m.deck.back} disabled={active === 0} onClick={() => focusCol((active ?? 0) - 1)}>
+                  ←
+                </button>
+                <button type="button" aria-label={m.deck.next} disabled={active === n - 1} onClick={() => focusCol((active ?? 0) + 1)}>
+                  →
+                </button>
+                <button type="button" aria-label={m.legBoth.close} onClick={close}>
+                  ×
+                </button>
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

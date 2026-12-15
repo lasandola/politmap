@@ -74,6 +74,10 @@ const it: Messages = {
     copyLink: 'Copia il link',
     linkCopied: 'Link copiato',
   },
+  share: {
+    label: 'Condividi',
+    copied: 'Link copiato',
+  },
   status: {
     provisional: 'Provvisorio',
     final: 'Conclusa',
@@ -592,6 +596,10 @@ const it: Messages = {
     of: (n, counted) => `${n} su ${counted}`,
     groupsTitle: 'I gruppi',
     groupsSub: 'Come ha votato un gruppo sull’intera legislatura, con chi ha formato maggioranze?',
+    nextTitle: 'Continua',
+    allVotes: 'Tutte le votazioni',
+    workshopShort: 'Laboratorio per specialisti',
+    hallAria: (groups) => `Emiciclo della Camera, pieni i seggi di ${groups}`,
   },
   deck: {
     core: 'Le maggioranze si formano oggetto per oggetto.',
@@ -639,6 +647,7 @@ const it: Messages = {
     caption: (prev) => (prev ? 'Barre: sessioni della legislatura precedente' : 'Barre: sessioni precedenti di questa legislatura'),
     topLabel: 'sullo stesso oggetto',
     eachOf: (n, counted) => `${n} su ${counted} ciascuno`,
+    stepOf: (i, n) => `Constatazione ${i} di ${n}`,
   },
   scale: {
     range: (a, b) => `da ${a} a ${b}`,
@@ -692,6 +701,9 @@ const it: Messages = {
     showAll: (n) => `Mostra tutti i ${n} oggetti`,
     showFewer: 'Mostra meno',
     notCounted: (items) => `Senza votazione contata, perché quasi unanime o in parità: ${items}`,
+    countedOf: (n, all) => `${n} contate su ${all}`,
+    legendLabel: 'Colori degli schemi',
+    legendOther: 'altri',
   },
   flow: {
     title: 'Svolgimento',
@@ -1055,6 +1067,9 @@ const it: Messages = {
     note: 'Politmap analizza solo i gruppi, mai i singoli parlamentari. Volutamente non mostriamo quante volte un gruppo era nella maggioranza: il numero sarebbe letto come una classifica.',
     notFound: 'Questo gruppo non esiste in questa analisi.',
     toLegislature: (leg) => `Alla panoramica della ${leg}`,
+    agreeTitleWith: (abbr) => `Con chi ha votato allo stesso modo il gruppo ${abbr}?`,
+    hallAria: (abbr, seats, total) => `Emiciclo della Camera, pieni i ${seats} seggi su ${total} del gruppo ${abbr}`,
+    otherGroup: 'Altro gruppo',
   },
   footer: {
     nav: 'Sul progetto',
@@ -1170,6 +1185,17 @@ const it: Messages = {
       `Numero di oggetti con votazione${both ? ', entrambe le Camere insieme' : ''}: ${n} in questa legislatura. Un oggetto può appartenere a più temi, per questo il totale è più alto.`,
     councilsSub: 'Le maggioranze si formano di oggetto in oggetto. La legislatura di ogni Camera mostra quali, sessione per sessione.',
     toCouncilCta: { NR: 'Alla legislatura del Consiglio nazionale', SR: 'Alla legislatura del Consiglio degli Stati' },
+    patternsTitle: (k) => (k === 1 ? 'Lo schema più frequente per Camera' : `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi per Camera`),
+    patternsSub: 'Gli schemi sono, per ogni Camera, le maggioranze più frequenti della legislatura. Ogni Camera ha i propri schemi, i colori valgono all’interno della sua scheda.',
+    councilCounted: (n, s) => `${n} votazioni contate in ${s} ${s === 1 ? 'sessione' : 'sessioni'}`,
+    heroOf: (n, counted) => `${n} delle ${counted} votazioni contate`,
+    colsTitle: 'Sessione per sessione',
+    colsSub: (min) =>
+      `Quota degli schemi sulle votazioni contate di ogni sessione. Tratteggio obliquo: provvisorio. Linea tratteggiata: meno di ${min} votazioni contate, nessuna quota. Passare sopra, toccare o la tastiera mostra la sessione.`,
+    colsLabel: (council) => `${council}: schemi sessione per sessione`,
+    tipCounted: (n, provisional) => `${provisional ? 'provvisorio · ' : ''}${n} votazioni contate`,
+    tipOther: 'altri',
+    close: 'Chiudi',
   },
   businessPage: {
     loading: 'Caricamento dell’oggetto …',

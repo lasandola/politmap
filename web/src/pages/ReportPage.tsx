@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect } from 'react'
 import type { SessionReport } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
-import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { DataStatus } from '../layout/DataStatus'
 import { Disclosure } from '../layout/Disclosure'
@@ -10,7 +11,7 @@ import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf, usePatternParam } from '../lib/patterns'
-import { groupPath, navigate, sectionPath, splitSessionId, workshopPath } from '../lib/route'
+import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { activeTopic, useTopicParam } from '../lib/topics'
 import { useReveal } from '../lib/useReveal'
@@ -20,7 +21,7 @@ import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { CompareBars } from '../viz/CompareBars'
 import { GuidedIntro } from '../viz/GuidedIntro'
-import { Nugget, ReiseFigure } from '../viz/Nugget'
+import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
 import { SessionFlow } from '../viz/SessionFlow'
@@ -42,10 +43,11 @@ function Kpi({ value, label, children, note }: { value: string; label: string; c
   )
 }
 
-// Bilanz einer Session nach der neuen Vision (7.12.2026): Kopf als Folienfolge mit fester
-// Faktenzeile (PLAN M3.10, 11.12.2026), die vier Muster, Entscheide nach Geschäft, Ablauf, die
-// Fraktionen (Tafel IARat, 11.12.2026). Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie
-// im Kopf: «Session» steht auf der Session-Seite, hier nur «Reise» bei den Geschäften.
+// Bilanz eines Rats in einer Session (Tafel DSRat, Redesign 15.12.2026): roter Kopf mit Titel und
+// Rat-Schalter, rechts die Aussagen als weisse Karte (Folien mit Halbrund und Vergleich); feste
+// Faktenzeile darunter (Überwachung), die vier Muster, Entscheide nach Geschäft, Ablauf, die
+// Fraktionen, Weiter. Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens
+// eines je Abschnitt: «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
 export function ReportPage({ report }: { report: SessionReport }) {
   const { lang, m } = useI18n()
   const patterns = patternsOf(report)
@@ -92,25 +94,33 @@ export function ReportPage({ report }: { report: SessionReport }) {
   const has = available(report)
   const exampleVote = has.guide ? report.votes.find((v) => v.id === report.exampleVote?.voteId) : undefined
 
-  return (
-    <main className="page bilanz wrap" id="main">
-      <section className="b-head bk-head" aria-labelledby="b-h">
-        <Breadcrumbs items={councilCrumbs(lang, m, report, councilSlug, scope)} />
-        <DataStatus report={report} />
-        {/* Rat am Titel (11.12.2026, Tafel IARat), nicht mehr im Auswahlband */}
-        <div className="ia-title">
-          <h1 id="b-h" className="bk-h1">
-            {m.bilanz.kicker(council, title)}
-          </h1>
-          <CouncilSwitch council={councilSlug} scope={scope} />
-        </div>
-        {counted > 0 && <p className="bk-core">{m.deck.core}</p>}
-        {counted > 0 ? (
-          <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={leg?.patterns?.items ?? null} />
-        ) : (
-          <h2 className="bk-h bk-lead">{m.bilanz.headlineNone}</h2>
-        )}
+  // Weiter: anderer Rat in derselben Session, vorherige Session dieses Rats (aus den Rats-Indexen)
+  const other: CouncilSlug = councilSlug === 'nr' ? 'sr' : 'nr'
+  const otherIndex = useCouncilIndex(other)
+  const otherSession = otherIndex?.legislatures.flatMap((l) => l.sessions).find((s) => s.id === `${other}-${scope}`)
+  const ownSessions = (index?.legislatures.flatMap((l) => l.sessions) ?? []).filter((s) => s.start < report.start)
+  const prev = ownSessions.length ? ownSessions.reduce((a, b) => (b.start > a.start ? b : a)) : null
 
+  return (
+    <main className="page rd-page rd-report" id="main">
+      <PageHero
+        id="b-h"
+        crumbs={councilCrumbs(lang, m, report, councilSlug, scope)}
+        tags={<DataStatus report={report} />}
+        title={m.bilanz.kicker(council, title)}
+        titleAside={<CouncilSwitch council={councilSlug} scope={scope} />}
+        aside={
+          counted > 0 ? (
+            <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={leg?.patterns?.items ?? null} />
+          ) : (
+            <div className="card card-l rd-hero-empty">
+              <h2 className="bk-h bk-lead">{m.bilanz.headlineNone}</h2>
+            </div>
+          )
+        }
+      />
+
+      <div className="wrap rd-facts">
         {/* Faktenzeile: fest ausserhalb der Folien, enthält immer eine Ziffer (Überwachung, Rauchtest) */}
         <div className="kpis b-kpis" role="group" aria-label={m.sections.overview}>
           <Kpi value={String(counted)} label={m.bilanz.counted} note={m.bilanz.countedNote(total, near, tie)} />
@@ -157,15 +167,14 @@ export function ReportPage({ report }: { report: SessionReport }) {
             </Disclosure>
           </div>
         )}
-      </section>
+      </div>
 
       {patterns && (
-        <section id="patterns" className="b-block" aria-labelledby="patterns-h">
-          <div className="b-block-head">
-            <div>
-              <h2 id="patterns-h">{m.patterns.title(k)}</h2>
-              <p className="b-sub">{m.patterns.sub}</p>
-            </div>
+        <PageSection
+          id="patterns"
+          title={m.patterns.title(k)}
+          sub={m.patterns.sub}
+          head={
             <details className="b-howto">
               <summary>{m.patterns.howTo}</summary>
               <p>{m.patterns.howToText}</p>
@@ -175,79 +184,73 @@ export function ReportPage({ report }: { report: SessionReport }) {
                 <Link href={`${sectionPath(lang, 'method')}#scale`}>{m.patterns.toMethodScale}</Link>
               </p>
             </details>
-          </div>
+          }
+        >
           <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} />
           <p className="b-note">{m.patterns.other(patterns.other.count, patterns.other.combinations)}</p>
-        </section>
+          {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
+        </PageSection>
       )}
 
-      <section id="businesses" className="b-block" aria-labelledby="businesses-h">
-        <div className="b-block-head">
-          <div>
-            <h2 id="businesses-h">{m.cards.title}</h2>
-            <p className="b-sub">{m.cards.intro(new Set(report.votes.filter((v) => !v.filtered && v.businessId != null).map((v) => v.businessId)).size)}</p>
-          </div>
-          <CellLegend
-            labels={{
-              label: m.flow.legendLabel,
-              cross: m.flow.legendCross,
-              one: m.flow.legendOne,
-              undetermined: report.votes.some((v) => !v.filtered && v.coalitionType === 'undetermined') ? m.flow.legendUndetermined : undefined,
-              filtered: m.flow.legendFiltered,
-              final: report.votes.some((v) => v.voteType === 'final') ? m.flow.legendFinal : undefined,
-            }}
-          />
-        </div>
-        <Nugget id="reise" figure={() => <ReiseFigure />} />
+      <PageSection id="businesses" title={m.cards.title} sub={m.cards.intro(new Set(report.votes.filter((v) => !v.filtered && v.businessId != null).map((v) => v.businessId)).size)} tone="grey">
         <BusinessCards report={report} patterns={patterns} groups={groups} selected={selected} topic={topic} />
-      </section>
+        <Nugget id="reise" figure={() => <ReiseFigure />} />
+      </PageSection>
 
-      <section id="flow" className="b-block" aria-labelledby="flow-h">
-        <div className="b-block-head">
-          <div>
-            <h2 id="flow-h">{m.flow.title}</h2>
-            <p className="b-sub">{m.flow.intro}</p>
-          </div>
-        </div>
+      <PageSection id="flow" title={m.flow.title} sub={m.flow.intro}>
+        <CellLegend
+          labels={{
+            label: m.flow.legendLabel,
+            cross: m.flow.legendCross,
+            one: m.flow.legendOne,
+            undetermined: report.votes.some((v) => !v.filtered && v.coalitionType === 'undetermined') ? m.flow.legendUndetermined : undefined,
+            filtered: m.flow.legendFiltered,
+            final: report.votes.some((v) => v.voteType === 'final') ? m.flow.legendFinal : undefined,
+          }}
+        />
         <SessionFlow report={report} selected={selected} topic={topic} />
-      </section>
+      </PageSection>
 
       {groups.length > 0 && (
-        <section id="groups" className="b-block" aria-labelledby="groups-h">
-          <div className="b-block-head">
-            <div>
-              <h2 id="groups-h">{m.bilanz.groupsTitle}</h2>
-              <p className="b-sub">{m.bilanz.groupsSub}</p>
-            </div>
-          </div>
-          <ul className="ia-groups">
+        <PageSection id="groups" title={m.bilanz.groupsTitle} sub={m.bilanz.groupsSub} share={false}>
+          <ul className="rd-gchips">
             {groups.map((g) => (
               <li key={g.code}>
-                <Link href={groupPath(lang, councilSlug, scope, g.code)}>
-                  <span className="ia-sw" style={{ background: groupColor(g.code) }} aria-hidden="true" />
+                <Link className="btn btn-secondary" href={groupPath(lang, councilSlug, scope, g.code)}>
+                  <span className="rd-dot" style={{ background: groupColor(g.code) }} aria-hidden="true" />
                   {pick(g.abbr, lang)}
-                  <span aria-hidden="true"> →</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
+        </PageSection>
       )}
 
-      <section className="b-block b-more">
-        <Link className="workshop-teaser" href={workshop}>
-          <span className="wt-kicker">{m.workshopTeaser.kicker}</span>
-          <span className="wt-title">{m.workshopTeaser.title}</span>
-          <span className="wt-text">{m.workshopTeaser.text}</span>
-          <span className="wt-cta">{m.workshopTeaser.cta} →</span>
-        </Link>
-      </section>
-
-      {report.excludedGroups?.length > 0 && (
-        <p className="note">
-          {m.excluded(report.excludedGroups.map((g) => `${g.abbr ? pick(g.abbr, lang) : g.code} (${g.members})`).join(', '))}
-        </p>
-      )}
+      <PageSection id="next" title={m.bilanz.nextTitle} share={false} className="rd-next">
+        <div className="rd-btns">
+          {otherSession && (
+            <Link className="btn btn-primary" href={reportPath(lang, other, scope)}>
+              {m.bilanz.kicker(m.council[other === 'nr' ? 'NR' : 'SR'], title)} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+          {prev && (
+            <Link className="btn btn-secondary" href={reportPath(lang, councilSlug, splitSessionId(prev.id).scope)}>
+              {m.bilanz.kicker(council, sessionTitle(prev, lang, m))} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+          <Link className="btn btn-tertiary" href={sectionPath(lang, 'votes', councilSlug, scope)}>
+            {m.bilanz.allVotes} <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="btn btn-tertiary" href={workshop}>
+            {m.bilanz.workshopShort} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        {report.excludedGroups?.length > 0 && (
+          <p className="note">
+            {m.excluded(report.excludedGroups.map((g) => `${g.abbr ? pick(g.abbr, lang) : g.code} (${g.members})`).join(', '))}
+          </p>
+        )}
+      </PageSection>
     </main>
   )
 }

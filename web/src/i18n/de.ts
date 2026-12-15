@@ -72,6 +72,10 @@ const de = {
     copyLink: 'Link kopieren',
     linkCopied: 'Link kopiert',
   },
+  share: {
+    label: 'Teilen',
+    copied: 'Link kopiert',
+  },
   status: {
     provisional: 'Vorläufig',
     final: 'Abgeschlossen',
@@ -625,6 +629,10 @@ const de = {
     // Abschnitt «Die Fraktionen» vor den weiteren Links (Tafel IARat, 11.12.2026)
     groupsTitle: 'Die Fraktionen',
     groupsSub: 'Wie stimmte eine Fraktion über die ganze Legislatur, mit wem bildete sie Mehrheiten?',
+    nextTitle: 'Weiter',
+    allVotes: 'Alle Abstimmungen',
+    workshopShort: 'Werkstatt für Fachleute',
+    hallAria: (groups: string) => `Halbrund des Rats, gefüllt die Sitze von ${groups}`,
   },
   // Massstab (7.12.2026, 15:13): Band aus den früheren abgeschlossenen Sessionen derselben
   // Legislatur, Sondersessionen inbegriffen. Laufende Session «bisher … vorläufig». Ohne Band keine Einordnung.
@@ -682,6 +690,7 @@ const de = {
     caption: (prev: boolean): string => (prev ? 'Balken: Sessionen der Vorlegislatur' : 'Balken: frühere Sessionen dieser Legislatur'),
     topLabel: 'zum selben Geschäft',
     eachOf: (n: number, counted: number) => `je ${n} von ${counted}`,
+    stepOf: (i: number, n: number) => `Aussage ${i} von ${n}`,
   },
   scale: {
     range: (a: string, b: string) => `${a} bis ${b}`,
@@ -739,6 +748,9 @@ const de = {
     showAll: (n: number) => `Alle ${n} Geschäfte zeigen`,
     showFewer: 'Weniger zeigen',
     notCounted: (items: string) => `Ohne gezählte Abstimmung, weil fast einstimmig oder mit Stimmengleichheit: ${items}`,
+    countedOf: (n: number, all: number) => `${n} gezählte von ${all}`,
+    legendLabel: 'Farben der Muster',
+    legendOther: 'übrige',
   },
   flow: {
     title: 'Ablauf',
@@ -1129,6 +1141,9 @@ const de = {
     note: 'Politmap wertet nur Fraktionen aus, nie einzelne Ratsmitglieder. Wie oft eine Fraktion bei der Mehrheit war, zeigen wir bewusst nicht: Die Zahl würde als Rangliste gelesen.',
     notFound: 'Diese Fraktion gibt es in dieser Auswertung nicht.',
     toLegislature: (leg: string) => `Zur Übersicht der ${leg}`,
+    agreeTitleWith: (abbr: string) => `Mit wem stimmte die Fraktion ${abbr} gleich?`,
+    hallAria: (abbr: string, seats: number, total: number) => `Halbrund des Rats, gefüllt die ${seats} von ${total} Sitzen der Fraktion ${abbr}`,
+    otherGroup: 'Andere Fraktion',
   },
   footer: {
     nav: 'Über das Projekt',
@@ -1248,6 +1263,17 @@ const de = {
       `Anzahl Geschäfte mit Abstimmung${both ? ', beide Räte zusammen' : ''}: ${n} in dieser Legislatur. Ein Geschäft kann zu mehreren Themen gehören, die Zahlen ergeben zusammen deshalb mehr.`,
     councilsSub: 'Mehrheiten bilden sich von Geschäft zu Geschäft. Die Legislatur jedes Rats zeigt, welche, Session für Session.',
     toCouncilCta: { NR: 'Zur Legislatur des Nationalrats', SR: 'Zur Legislatur des Ständerats' },
+    patternsTitle: (k: number) => (k === 1 ? 'Das häufigste Muster je Rat' : `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster je Rat`),
+    patternsSub: 'Die Muster sind je Rat die häufigsten Mehrheiten der Legislatur. Jeder Rat hat eigene Muster, die Farben gelten innerhalb seiner Karte.',
+    councilCounted: (n: number, s: number) => `${n} gezählte Abstimmungen in ${s} ${s === 1 ? 'Session' : 'Sessionen'}`,
+    heroOf: (n: number, counted: number) => `${n} von ${counted} gezählten Abstimmungen`,
+    colsTitle: 'Session für Session',
+    colsSub: (min: number) =>
+      `Anteil der Muster an den gezählten Abstimmungen jeder Session. Schraffiert: vorläufig. Gestrichelt: unter ${min} gezählten Abstimmungen, kein Anteil. Zeigen, Antippen oder Tastatur blendet die Session ein.`,
+    colsLabel: (council: string) => `${council}: Muster Session für Session`,
+    tipCounted: (n: number, provisional: boolean) => `${provisional ? 'vorläufig · ' : ''}${n} gezählte Abstimmungen`,
+    tipOther: 'übrige',
+    close: 'Schliessen',
   },
   businessPage: {
     loading: 'Das Geschäft wird geladen …',

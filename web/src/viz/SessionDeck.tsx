@@ -7,7 +7,7 @@ import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, 
 import { abbrs } from '../lib/groups'
 import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
-import { PatternGlyph } from './PatternGlyph'
+import { SeatHall } from './SeatHall'
 
 // Kopf der Sessionsbilanz als Folienfolge (PLAN M3.10, Spec «Bilanz-Kopf als Folien»,
 // 11.12.2026). Eine Folie = ein Satz (h2) und ein Bild, das dasselbe zeigt: Musterzeichen, Zähler,
@@ -24,7 +24,7 @@ import { PatternGlyph } from './PatternGlyph'
 const TOKEN = ['\u0000', '\u0001'] // Platzhalter für Namen im Satz, ersetzt durch Knoten
 
 // Felder, die Session und Legislatur gleich führen
-type DeckReport = Pick<SessionHead, 'totals' | 'belowMinimum' | 'status' | 'source' | 'coalitionTypes' | 'headline' | 'minVotes' | 'axisBasis' | 'crossCampScale'>
+type DeckReport = Pick<SessionHead, 'totals' | 'belowMinimum' | 'status' | 'source' | 'coalitionTypes' | 'headline' | 'minVotes' | 'axisBasis' | 'crossCampScale' | 'councilSeats'>
 
 interface Props {
   report: DeckReport
@@ -88,7 +88,7 @@ function nameList(names: string[], m: Messages): ReactNode {
 }
 
 // Maus-Ziehen beginnt nur auf dem Bild einer Folie, nie auf Text
-const PICTURE = '.pglyph, .bk-num, .bk-boxes, .bk-plot, .lg-share'
+const PICTURE = '.rd-hall, .bk-num, .bk-boxes, .bk-plot, .lg-share'
 function onPicture(target: Element): boolean {
   return !!target.closest(PICTURE)
 }
@@ -178,22 +178,24 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
   const [said, setSaid] = useState('')
   const [reduced] = useState(reducedMotion)
   const backRef = useRef<HTMLButtonElement>(null)
-  const nextRef = useRef<HTMLElement | null>(null)
-  const refocus = useRef(false)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const refocus = useRef<'back' | 'next' | null>(null)
 
   useEffect(() => {
-    if (!refocus.current) return
-    refocus.current = false
-    nextRef.current?.focus()
+    const to = refocus.current
+    if (!to) return
+    refocus.current = null
+    ;(to === 'next' ? nextRef : backRef).current?.focus()
   }, [idx])
 
   const go = (i: number) => {
     const to = Math.max(0, Math.min(n - 1, i))
     if (to === idx) return
     const active = document.activeElement
-    // Wird der fokussierte Knopf deaktiviert (Zurück auf Folie 1) oder ersetzt (Weiter wird auf der
-    // letzten Folie zum Link und zurück), geht der Fokus auf Weiter
-    if ((active === backRef.current && to === 0) || active === nextRef.current) refocus.current = true
+    // Wird der fokussierte Pfeil deaktiviert (Zurück auf der ersten, Weiter auf der letzten Folie),
+    // geht der Fokus auf den anderen Pfeil
+    if (active === backRef.current && to === 0) refocus.current = 'next'
+    if (active === nextRef.current && to === n - 1) refocus.current = 'back'
     setIdx(to)
     setSaid(m.deck.goTo(to + 1, n, slides[to].text))
   }
@@ -215,7 +217,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
   const sectionCls = ['bk-deck', deck ? '' : 'bk-single', reduced ? 'bk-still' : ''].filter(Boolean).join(' ')
 
   return (
-    <div className="bk">
+    <div className="bk bk-card">
       <section
         className={sectionCls}
         aria-label={leg ? m.deck.stepsLeg : m.deck.steps}
@@ -223,19 +225,18 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
         onKeyDown={deck ? onKey : undefined}
       >
         {deck && (
-          <div className="bk-segs" role="group" aria-label={leg ? m.deck.stepsLeg : m.deck.steps}>
-            {slides.map((s, i) => (
-              <button
-                key={s.key}
-                type="button"
-                className="bk-seg"
-                onClick={() => go(i)}
-                aria-label={m.deck.goTo(i + 1, n, s.short)}
-                aria-current={i === idx ? 'step' : undefined}
-              >
-                <span className="bk-seg-bar">{i <= idx && <span className="bk-seg-fill" />}</span>
+          <div className="bk-top">
+            <p className="bk-stepof" aria-hidden="true">
+              {m.deck.stepOf(idx + 1, n)}
+            </p>
+            <div className="bk-arrows">
+              <button ref={backRef} type="button" className="bk-arrow" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label={m.deck.back}>
+                <span aria-hidden="true">‹</span>
               </button>
-            ))}
+              <button ref={nextRef} type="button" className="bk-arrow" onClick={() => go(idx + 1)} disabled={last} aria-label={m.deck.next}>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
           </div>
         )}
         <div
@@ -257,6 +258,8 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
                   first={i === 0}
                   counted={counted}
                   groups={groups}
+                  seats={report.councilSeats.total}
+                  hallLabel={s.majority ? m.bilanz.hallAria(codesText(s.majority)) : ''}
                   provisional={provisional}
                   below={below}
                   minVotes={report.minVotes}
@@ -269,26 +272,9 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
           })}
         </div>
         {deck && (
-          <div className="bk-ctrl">
-            <button ref={backRef} type="button" className="bk-btn bk-back" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label={m.deck.back}>
-              ←
-            </button>
-            {last ? (
-              <a ref={(el) => void (nextRef.current = el)} className="bk-btn bk-next" href="#patterns">
-                {m.deck.toPatterns(k)} ↓
-              </a>
-            ) : (
-              <button ref={(el) => void (nextRef.current = el)} type="button" className="bk-btn bk-next" onClick={() => go(idx + 1)}>
-                {m.deck.next} →
-              </button>
-            )}
-            <span className="bk-step" aria-hidden="true">
-              {m.deck.step(idx + 1, n)}
-            </span>
-            <span className="visually-hidden" aria-live="polite">
-              {said}
-            </span>
-          </div>
+          <span className="visually-hidden" aria-live="polite">
+            {said}
+          </span>
         )}
       </section>
     </div>
@@ -300,6 +286,8 @@ interface BodyProps {
   first: boolean
   counted: number
   groups: Group[]
+  seats: number
+  hallLabel: string
   provisional: boolean
   below: boolean
   minVotes: number
@@ -311,31 +299,29 @@ interface BodyProps {
 // Eine Folie als Raster mit benannten Bereichen (styles.css, .bk-slide): am Handy eine Spalte mit
 // Zeichen und Zähler nebeneinander, ab 1000 px zwei Spalten (links Satz, Zeichen, Lager-Satz;
 // rechts Zähler, Kästchen, Legende, Vergleich). Jeder Teil steht nur einmal im HTML.
-function SlideBody({ slide: s, first, counted, groups, provisional, below, minVotes, minSessions, closedOnly, m }: BodyProps) {
+function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisional, below, minVotes, minSessions, closedOnly, m }: BodyProps) {
   const cross = s.majority == null
   return (
     <>
-      <h2 className={first ? 'bk-h bk-lead' : 'bk-h'}>
-        {s.sentence}
-      </h2>
-      {s.majority && (
-        <div className="bk-glyph">
-          <PatternGlyph groups={groups} majority={s.majority} size="head" labels />
-          <p className="bk-gcap">{m.deck.glyphCap}</p>
-        </div>
-      )}
+      <h2 className={first ? 'bk-h bk-lead' : 'bk-h'}>{s.sentence}</h2>
       {s.note && <p className="bk-note">{s.note}</p>}
       <div className="bk-fig">
-        <p className="bk-count">
-          <span className="bk-l1">
-            <span className="bk-num num">{s.count}</span>
-            <span className="bk-of">{m.deck.ofA(counted)}</span>
-          </span>
-          <span className="bk-l2">
-            {m.deck.ofB}
-            {s.share != null && <span className="bk-pct"> · {pct(s.share)}</span>}
-          </span>
-        </p>
+        {s.majority ? (
+          <div className="bk-hall">
+            <SeatHall groups={groups} total={seats} filled={s.majority} label={hallLabel} />
+          </div>
+        ) : (
+          <p className="bk-count">
+            <span className="bk-l1">
+              <span className="bk-num num">{s.count}</span>
+              <span className="bk-of">{m.deck.ofA(counted)}</span>
+            </span>
+            <span className="bk-l2">
+              {m.deck.ofB}
+              {s.share != null && <span className="bk-pct"> · {pct(s.share)}</span>}
+            </span>
+          </p>
+        )}
         {s.legBars ? (
           <LegFigure slide={s} closedOnly={closedOnly} below={below} minVotes={minVotes} m={m} />
         ) : (
@@ -371,6 +357,8 @@ function SessionFigure({
   const boxVars = { '--cols-w': boxColumns(counted, true), '--cols-n': boxColumns(counted, false) } as CSSProperties
   return (
     <>
+      {cross && (
+        <>
         <div className="bk-boxes" aria-hidden="true">
           <span className="bk-grid" style={boxVars}>
             {blocks.map((b, i) => (
@@ -385,13 +373,15 @@ function SessionFigure({
         <p className="bk-legend">
           <span>
             <i className="on" />
-            {cross ? m.deck.legCross : m.deck.legOn}
+            {m.deck.legCross}
           </span>
           <span>
-            <i className={cross ? 'ring' : 'off'} />
-            {cross ? m.deck.legOne : m.deck.legOff}
+            <i className="ring" />
+            {m.deck.legOne}
           </span>
         </p>
+        </>
+      )}
         <CompareBars value={value} scale={s.scale} bars={s.bars} provisional={provisional} belowMinimum={below} minSessions={minSessions} size="slide" />
         {(s.scale || below) && (
           <p className="bk-cap">
