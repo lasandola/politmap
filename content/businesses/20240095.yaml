@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 24.095, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240095
+number: '24.095'
+title:
+  de: Einführung einer Kompetenz des Bundes im Bereich der Finanzierung der Behebung von Gebäudeschäden bei Erdbeben. Bundesbeschluss
+  fr: Attribution à la Confédération d’une compétence en matière de financement de la réparation des dommages causés aux bâtiments par les tremblements de terre. Arrêté fédéral
+  it: Introduzione di una competenza della Confederazione in materia di finanziamento della riparazione dei danni agli edifici in caso di terremoto. Decreto federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Gebäudeeigentümer an den Kosten für die Behebung von Erdbebenschäden beteiligen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, dass der Bund im Falle eines Erdbebens einen zweckgebundenen Beitrag von Gebäudeeigentümern in der Schweiz erheben darf.
+      facts: [f2]
+    - text: Dieser Beitrag soll maximal 0,7 Prozent der Gebäudeversicherungssumme betragen.
+      facts: [f3]
+    - text: Laut Bundesrat stünden bei dieser Obergrenze gegenwärtig rund 22 Milliarden Franken zur Verfügung.
+      facts: [f4]
+    - text: Im Gegensatz zu Versicherungen fallen keine Prämien an, sondern Beiträge nur bei eingetretenen Schäden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Regelung für Erdbebenschäden.
+      facts: [f1]
+    - text: Der Bund soll Geld von Gebäudeeigentümern verlangen können.
+      facts: [f2]
+    - text: Das Geld wird für die Behebung von Schäden genutzt.
+      facts: [f2]
+    - text: Der Betrag darf maximal 0,7 Prozent der Gebäudeversicherungssumme sein.
+      facts: [f3]
+    - text: Es fallen keine regelmässigen Prämien an.
+      facts: [f5]
+    - text: Man zahlt nur, wenn es wirklich Schäden gibt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut faire participer les propriétaires d'immeubles aux coûts de réparation des dommages sismiques.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que la Confédération puisse prélever, en cas de séisme, une contribution affectée auprès des propriétaires d'immeubles en Suisse.
+      facts: [f2]
+    - text: Cette contribution doit s'élever au maximum à 0,7 % de la somme assurée des bâtiments.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, environ 22 milliards de francs seraient actuellement disponibles avec ce plafond.
+      facts: [f4]
+    - text: Contrairement aux assurances, aucune prime n'est due, mais des contributions uniquement en cas de dommages survenus.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle règle pour les dommages sismiques.
+      facts: [f1]
+    - text: La Confédération doit pouvoir demander de l'argent aux propriétaires d'immeubles.
+      facts: [f2]
+    - text: L'argent sert à réparer les dommages.
+      facts: [f2]
+    - text: Le montant est au maximum de 0,7 % de la somme assurée.
+      facts: [f3]
+    - text: Il n'y a pas de primes régulières.
+      facts: [f5]
+    - text: On ne paie que s'il y a vraiment des dommages.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole coinvolgere i proprietari di edifici nei costi di riparazione dei danni sismici.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che la Confederazione possa riscuotere dai proprietari di edifici in Svizzera un contributo vincolato in caso di terremoto.
+      facts: [f2]
+    - text: Questo contributo deve ammontare al massimo allo 0,7 per cento della somma assicurata degli edifici.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, con questo tetto massimo sarebbero attualmente disponibili circa 22 miliardi di franchi.
+      facts: [f4]
+    - text: A differenza delle assicurazioni, non sono previsti premi, ma contributi solo in caso di danni verificatisi.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova regola per i danni da terremoto.
+      facts: [f1]
+    - text: La Confederazione dovrebbe poter chiedere denaro ai proprietari di edifici.
+      facts: [f2]
+    - text: Il denaro serve per riparare i danni.
+      facts: [f2]
+    - text: L'importo deve essere massimo lo 0,7 per cento della somma assicurata.
+      facts: [f3]
+    - text: Non ci sono premi regolari da pagare.
+      facts: [f5]
+    - text: Si paga solo se ci sono davvero dei danni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass Gebäudeeigentümer an den Kosten für die Behebung von Gebäudeschäden bei einem Erdbeben beteiligt werden.
+  quote: Er schlägt vor, dass sich Gebäudeeigentümerinnen und -eigentümer bei einem Erdbeben an den Kosten der Behebung von Gebäudeschäden beteiligen sollen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bund soll die Kompetenz erhalten, im Falle eines Erdbebens einen zweckgebundenen Beitrag von Gebäudeeigentümern in der Schweiz zu erheben.
+  quote: Der Bund soll zur Finanzierung der Behebung von Gebäudeschäden die Kompetenz erhalten, im Fall eines Erdbebens mit Schadenfolgen von den Gebäudeeigentümerinnen und -eigentümern in der Schweiz einen zweckgebundenen Beitrag zu erheben.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der zu erhebende Beitrag darf maximal 0,7 Prozent der Gebäudeversicherungssumme betragen.
+  quote: Dieser darf die Obergrenze von 0,7 Prozent der Gebäudeversicherungssumme nicht übersteigen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat stünden bei der aktuellen Obergrenze etwa 22 Milliarden Franken für die Schadendeckung zur Verfügung.
+  quote: Mit dieser Obergrenze würden im Fall eines Erdbebens gegenwärtig rund 22 Milliarden Franken für die Deckung von Schäden zur Verfügung stehen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im Gegensatz zu Versicherungen fallen bei dem vorgeschlagenen Instrument keine Prämien an, sondern Beiträge nur bei eingetretenen Schäden.
+  quote: Im Gegensatz zu einer Versicherungslösung fallen mit dem vorgeschlagenen Finanzierungsinstrument keine Prämienzahlungen an. Ein Beitrag muss nur dann entrichtet werden, wenn Schäden aufgrund eines Erdbebens entstanden sind.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 977a14cfb2b5
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5792
+      outputTokens: 993
+      seconds: 4.6
+      calls: 3
+      chf: 0.006454
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:42+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:277d0b0c0f3d0882
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240095
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7172
+    outputTokens: 1527
+    seconds: 20.0
+    calls: 4
+    chf: 0.002045
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

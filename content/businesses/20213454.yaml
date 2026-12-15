@@ -1,0 +1,255 @@
+# KI-Texte zu Geschäft 21.3454, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20213454
+number: '21.3454'
+title:
+  de: Auswirkungen von Long Covid
+  fr: Conséquences du "Covid long"
+  it: Effetti della Covid lunga
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Auswirkungen von Long Covid.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Auswirkungen von Long Covid auf die Sozialversicherungen, insbesondere die IV, sowie über die Armutsrisiken der Betroffenen.
+      facts: [f1]
+    - text: Der Bericht soll Anpassungen bei der Kostenaufteilung zwischen Arbeitgebenden, Versicherungen und Betroffenen sowie weitere Massnahmen und Risiken untersuchen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über Long Covid.
+      facts: [f1]
+    - text: Der Bericht soll die Folgen für die Sozialversicherungen prüfen.
+      facts: [f1]
+    - text: Er soll auch die Armutsrisiken der Betroffenen untersuchen.
+      facts: [f1]
+    - text: Der Bericht soll die Aufteilung der Kosten prüfen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat annehmen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un Postulat demande au Conseil fédéral un rapport sur les conséquences du Covid long.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande au Conseil fédéral un rapport sur les conséquences du Covid long pour les assurances sociales, en particulier l'AI, ainsi que sur les risques de paupérisation des personnes concernées.
+      facts: [f1]
+    - text: Le rapport doit examiner des adaptations de la répartition des coûts entre employeurs, assurances et personnes concernées, ainsi que d'autres mesures et risques.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption du Postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un Postulat demande un rapport sur le Covid long.
+      facts: [f1]
+    - text: Le rapport doit examiner les conséquences pour les assurances sociales.
+      facts: [f1]
+    - text: Il doit aussi examiner les risques de pauvreté des personnes concernées.
+      facts: [f1]
+    - text: Le rapport doit examiner la répartition des coûts.
+      facts: [f2]
+    - text: Le Conseil fédéral veut accepter le Postulat.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sugli effetti della COVID lunga.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli effetti della COVID lunga sulle assicurazioni sociali, in particolare l'AI, nonché sui rischi di depauperamento delle persone colpite.
+      facts: [f1]
+    - text: Il rapporto deve esaminare gli adeguamenti alla ripartizione dei costi tra datori di lavoro, assicurazioni e persone interessate, oltre a ulteriori misure e rischi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla COVID lunga.
+      facts: [f1]
+    - text: Il rapporto deve analizzare le conseguenze per le assicurazioni sociali.
+      facts: [f1]
+    - text: Deve esaminare anche i rischi di povertà per i malati.
+      facts: [f1]
+    - text: Il rapporto deve esaminare la ripartizione dei costi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole accogliere il postulato.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Auswirkungen von Long-Covid auf die Sozialversicherungen, insbesondere die IV, sowie über die Armutsrisiken der Betroffenen erstellen.
+  quote: 'Der Bundesrat wird beauftragt, einen Bericht zu verfassen zu den Auswirkungen von Long-Covid: - auf die Sozialversicherungen (insbes. IV) und - zu den Armutsrisiken der Betroffenen'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll Anpassungen in den Prozessen zur Kostenaufteilung zwischen Arbeitgebenden, Versicherungen und Betroffenen sowie weitere nötige Massnahmen und Risiken untersuchen.
+  quote: sowie auf die nötigen Anpassungen in den Prozessen z.B. der Aufteilung von resultierenden Kosten zwischen Arbeitgebenden, Krankentaggeldversicherern, IV, Krankenkassen und Betroffenen - weitere nötige Massnahmen, die aus einer grösseren Anzahl von Long-Covid Betroffenen nötig würden - weitere Risiken
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 95b626830ae8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4918
+      outputTokens: 987
+      seconds: 6.0
+      calls: 3
+      chf: 0.005912
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«employeurs»: Der deutsche Satz sagt ''Arbeitgebenden'', die Übersetzung sagt ''employeurs'' (Arbeitgeber). ''Arbeitgebende'' ist geschlechterneutral und umfasst auch Arbeitgeberinnen, ''employeurs'' ist nicht geschlechterneutral.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«demande un rapport»: Der deutsche Satz sagt nicht, von wem der Bericht verlangt wird; die Übersetzung fügt hinzu, dass der Bundesrat ihn erhalten soll.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«datori di lavoro»: Der deutsche Satz sagt ''Arbeitgebenden'' (Arbeitgebende, geschlechtergerecht), nicht ''datori di lavoro'' (Arbeitgeber, maskulin).'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:38+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:a03d81e9644772c2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20213454
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7124
+    outputTokens: 1173
+    seconds: 14.6
+    calls: 5
+    chf: 0.001894
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1

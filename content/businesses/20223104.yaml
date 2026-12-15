@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 22.3104, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223104
+number: '22.3104'
+title:
+  de: Keine Umgehung der Sanktionen. Unterstellung des Kunsthandels unter das Geldwäschereigesetz
+  fr: Pas de contournement des sanctions. Pour que le commerce de l'art soit soumis à la loi sur le blanchiment d'argent
+  it: Nessuna elusione delle sanzioni. Sottoporre il commercio d'arte alla legge sul riciclaggio di denaro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den Kunsthandel und das Auktionswesen dem Geldwäschereigesetz zu unterstellen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Kunsthandel und das Auktionswesen den Regelungen zur Bekämpfung der Geldwäscherei und der Terrorismusbekämpfung unterstellt werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für den Kunsthandel.
+      facts: [f1]
+    - text: Auch Auktionshäuser sollen dem Geldwäschereigesetz unterstehen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande de soumettre le commerce de l'art et les ventes aux enchères à la loi sur le blanchiment d'argent.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le commerce de l'art et les ventes aux enchères soient soumis aux réglementations sur la lutte contre le blanchiment d'argent et le terrorisme.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour le commerce de l'art.
+      facts: [f1]
+    - text: Les maisons de ventes aux enchères doivent aussi suivre la loi sur le blanchiment d'argent.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di sottoporre il commercio d'arte e le aste pubbliche alla legge sul riciclaggio di denaro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il commercio d'arte e le aste pubbliche siano sottoposti alla normativa contro il riciclaggio di denaro e il finanziamento del terrorismo.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per il commercio d'arte.
+      facts: [f1]
+    - text: Anche le case d'asta devono sottostare alla legge sul riciclaggio di denaro.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, den Kunsthandel und das Auktionswesen den Regelungen zur Bekämpfung der Geldwäscherei und der Terrorismusbekämpfung, insbesondere dem Geldwäschereigesetz, zu unterstellen.
+  quote: Der Bundesrat wird beauftragt, den Kunsthandel und das Auktionswesen den Regelungen zur Bekämpfung der Geldwäscherei und der Terrorismusbekämpfung zu unterstellen, insbesondere dem Geldwäschereigesetz.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Schweiz der Kunsthandel und das Auktionswesen nicht den Regeln zur Bekämpfung der Geldwäscherei oder der Terrorismusfinanzierung unterstehen.
+  quote: In der Schweiz unterstehen der Kunsthandel und das Auktionswesen nicht den Regeln zur Bekämpfung der Geldwäscherei oder der Terrorismusfinanzierung.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat stuft die interdepartementale Koordinationsgruppe zur Bekämpfung der Geldwäscherei und Terrorismusfinanzierung das Risiko in diesem Bereich als mässig ein.
+  quote: Dieses Risiko wurde von der interdepartementalen Koordinationsgruppe zur Bekämpfung der Geldwäscherei und Terrorismusfinanzierung in ihrem im Oktober 2021 veröffentlichten zweiten Bericht über die nationale Beurteilung der Geldwäscherei- und Terrorismusfinanzierungsrisiken erfasst und weiterhin als mässiges Risiko eingestuft.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass Kunsthändler und Auktionatoren Sorgfaltspflichten gemäss Geldwäschereigesetz wahrnehmen müssen, wenn sie im Rahmen eines Handelsgeschäftes mehr als 100'000 CHF in bar entgegennehmen.
+  quote: Kunsthändler und Auktionatoren müssen jedoch als Händlerinnen und Händler seit dem 1. Januar 2016 Sorgfaltspflichten gemäss Geldwäschereigesetz wahrnehmen, wenn sie im Rahmen eines Handelsgeschäftes mehr als 100'000 CHF in bar entgegennehmen (Art. 8a GwG).
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 5993e13f3d96
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4316
+      outputTokens: 618
+      seconds: 4.2
+      calls: 3
+      chf: 0.004444
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«et le terrorisme»: Der deutsche Satz nennt nur Geldwäscherei, nicht Terrorismusbekämpfung'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«finanziamento del terrorismo»: Der deutsche Satz erwähnt nur Geldwäscherei, nicht Terrorismusbekämpfung'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c04a165d6395f55b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223104
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12052
+    outputTokens: 1240
+    seconds: 16.5
+    calls: 5
+    chf: 0.002906
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

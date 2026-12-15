@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 24.3115, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243115
+number: '24.3115'
+title:
+  de: Verschärfung des Jugendstrafrechts
+  fr: Durcissement du droit pénal des mineurs
+  it: Inasprire il Diritto penale minorile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Verschärfung des Jugendstrafrechts, unter anderem durch höhere Strafen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt eine Gesetzesänderung zur Verschärfung des Jugendstrafrechts, etwa durch unbedingte Strafen bei schweren Verbrechen sowie höhere Maximalstrafen für 15- und 16-Jährige.
+      facts: [f1, f2]
+    - text: Zudem sieht die Vorlage vor, dass bei besonders schweren Straftaten das Erwachsenenstrafrecht gilt und bei fehlender Kooperation bei einer Massnahme der Vollzug im Gefängnis erfolgt.
+      facts: [f3, f4]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will das Jugendstrafrecht verschärfen.
+      facts: [f1]
+    - text: Bei schweren Verbrechen sollen unbedingte Strafen gelten.
+      facts: [f1]
+    - text: Die maximale Haftzeit für 15- und 16-Jährige soll steigen.
+      facts: [f2]
+    - text: Bei sehr schweren Taten soll das Recht für Erwachsene gelten.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande un durcissement du droit pénal des mineurs, notamment par des peines plus élevées.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande une modification de la loi visant à durcir le droit pénal des mineurs, par exemple par des peines fermes pour les crimes graves ainsi que des peines maximales plus élevées pour les jeunes de 15 et 16 ans.
+      facts: [f1, f2]
+    - text: Le texte prévoit en outre que le droit pénal des adultes s'applique en cas d'infractions particulièrement graves et que l'exécution de la peine se fasse en prison en cas de manque de coopération lors d'une mesure.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral rejette la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut durcir le droit pénal des mineurs.
+      facts: [f1]
+    - text: Des peines fermes doivent s'appliquer pour les crimes graves.
+      facts: [f1]
+    - text: La peine maximale pour les 15 et 16 ans doit augmenter.
+      facts: [f2]
+    - text: Le droit des adultes doit s'appliquer pour les actes très graves.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di inasprire il Diritto penale minorile, tra l'altro attraverso pene più elevate.
+      facts: [f1, f2]
+    summary:
+    - text: La Mozione chiede una modifica di legge per inasprire il Diritto penale minorile, ad esempio attraverso pene senza la condizionale per crimini gravi e pene massime più elevate per i giovani di 15 e 16 anni.
+      facts: [f1, f2]
+    - text: Inoltre, la proposta prevede che per reati particolarmente gravi si applichi il diritto penale degli adulti e che, in caso di mancata cooperazione a una misura, l'esecuzione avvenga in un penitenziario.
+      facts: [f3, f4]
+    - text: Il Consiglio federale respinge la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole inasprire il Diritto penale minorile.
+      facts: [f1]
+    - text: Per i crimini gravi servono pene senza la condizionale.
+      facts: [f1]
+    - text: La detenzione massima per i 15 e 16enni deve aumentare.
+      facts: [f2]
+    - text: Per reati molto gravi deve valere il diritto per adulti.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung zur Verschärfung des Jugendstrafrechts, unter anderem durch unbedingte Strafen bei schweren Verbrechen.
+  quote: 'Der Bundesrat wird beauftragt, eine Gesetzesänderung zur Verschärfung des Jugendstrafrechts vorzulegen: Bei schweren Verbrechen gelten unbedingte Strafen.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, den maximalen Freiheitsentzug für 16-Jährige von 4 auf 6 Jahre und für 15-Jährige von 1 auf 2 Jahre zu erhöhen.
+  quote: Max. Freiheitsentzug (ab 16 Jahren) von 4 J. auf 6 Jahre. Bei 15-Jährigen ist der max. Freiheitsentzug von 1 auf 2 Jahre zu erhöhen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass bei besonders schweren Straftaten die Beurteilung nach dem Erwachsenenstrafrecht erfolgt.
+  quote: Bei besonders schweren Straftaten Beurteilung nach dem Erwachsenenstrafrecht.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass der Vollzug einer Freiheitsstrafe im Gefängnis gilt, wenn Jugendliche bei einer Massnahme nicht kooperieren.
+  quote: Wenn Jugendlicher bei Massnahme nicht kooperiert, gilt Vollzug einer Freiheitsstrafe im Gefängnis.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspräche es den Prinzipien des Jugendstrafrechts, wenn bei schweren Verbrechen generell unbedingte Strafen ausgesprochen würden.
+  quote: würde es den Prinzipien und Zielsetzungen des geltenden Jugendstrafrechts widersprechen, wenn bei schweren Verbrechen generell unbedingte Strafen auszusprechen wären.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet es nicht als sachgerecht, Minderjährige nach dem Erwachsenenstrafrecht zu beurteilen.
+  quote: Der Bundesrat erachtet es deshalb nicht als sachgerecht, Minderjährige nach dem Erwachsenenstrafrecht zu beurteilen.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: a52d293cb452
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10303
+      outputTokens: 2054
+      seconds: 10.3
+      calls: 6
+      chf: 0.012344
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in caso di mancata cooperazione a una misura»: Der deutsche Satz sagt ''bei fehlender Kooperation bei einer Massnahme'', nicht ''in caso di mancata cooperazione a una misura'' (bei Nichtkooperation mit einer Massnahme). Die italienische Formulierung ''mancata cooperazione a una misura'' ist unklar, aber ''a'' statt ''bei'' könnte als ''zu einer Massnahme'' missverstanden werden. Allerdings: Die eigentliche Abweichung ist, dass ''l''esecuzione avvenga in un penitenziario'' den Vollzug im Gefängnis als Folge darstellt, während der deutsche Satz ''der Vollzug im Gefängnis erfolgt'' neutraler ist. Nein, das ist keine neue Tatsache. Warte: ''penitenziario'' vs ''Gefängnis'' ist gleichbedeutend. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7eeab45dbf3d9a4f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243115
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21102
+    outputTokens: 1980
+    seconds: 33.2
+    calls: 8
+    chf: 0.005012
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''15'', ''16''], nur it: []'
+      sentences: [it.summary.1, it.summary.2, it.summary.3]
+      changedSentences: 3
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«bei mangelnder Kooperation der Vollzug im Gefängnis erfolgt»: Die Zitate sprechen von ''nicht kooperiert'' bei einer Massnahme, nicht generell von ''mangelnder Kooperation''.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt»: Das Zitat ''Ablehnung'' zeigt nur den Standpunkt, nicht dass der Bundesrat einen Antrag stellt; der Bundesrat gibt eine Stellungnahme ab, beantragt nicht selbst.'
+    previous:
+      de.summary.2: Zudem sieht die Vorlage vor, dass bei besonders schweren Taten das Erwachsenenstrafrecht gilt und bei mangelnder Kooperation der Vollzug im Gefängnis erfolgt.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, it.summary.2, it.summary.3]

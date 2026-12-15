@@ -1,0 +1,366 @@
+# KI-Texte zu Geschäft 17.480, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20170480
+number: '17.480'
+title:
+  de: Gebühr für Bagatellfälle in der Spitalnotfallaufnahme
+  fr: Urgences hospitalières. Taxe pour les cas bénins
+  it: Tassa per i casi di lieve entità nei reparti di pronto soccorso degli ospedali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Gebühr für Patienten, die eine Spitalnotfallpforte aufsuchen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Gebühr von beispielsweise 50 Franken für Patienten in der Spitalnotfallaufnahme.
+      facts: [f1]
+    - text: Ein Vorentwurf schlägt einen Zuschlag von 50 Franken auf den Selbstbehalt vor, wobei Kinder, Schwangere und überwiesene Personen ausgenommen sein sollen.
+      facts: [f2, f3]
+    - text: Die Umsetzung soll durch die Kantone erfolgen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, nicht auf die Vorlage einzutreten.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Gebühr für die Spitalnotaufnahme.
+      facts: [f1]
+    - text: Die Gebühr soll beispielsweise 50 Franken betragen.
+      facts: [f1]
+    - text: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates schlägt einen Zuschlag auf den Selbstbehalt vor.
+      facts: [f2]
+    - text: Kinder und Schwangere sollen nicht bezahlen müssen.
+      facts: [f3]
+    - text: Das sollen auch Personen mit einer schriftlichen Überweisung sein.
+      facts: [f3]
+    - text: Die Kantone sollen die Massnahme umsetzen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, nicht auf die Vorlage einzutreten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande une taxe pour les patients qui se rendent aux urgences d'un hôpital.
+      facts: [f1]
+    summary:
+    - text: L'Iv.pa. demande une taxe, par exemple de 50 francs, pour les patients aux urgences d'un hôpital.
+      facts: [f1]
+    - text: Un avant-projet propose un supplément de 50 francs sur la quote-part, tandis que les enfants, les femmes enceintes et les personnes adressées seraient exclus.
+      facts: [f2, f3]
+    - text: La mise en œuvre doit être effectuée par les cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut une taxe pour les urgences hospitalières.
+      facts: [f1]
+    - text: Cette taxe devrait être par exemple de 50 francs.
+      facts: [f1]
+    - text: La CSSS-N propose un supplément à la quote-part.
+      facts: [f2]
+    - text: Les enfants et les femmes enceintes ne devraient pas payer.
+      facts: [f3]
+    - text: Cela devrait aussi concerner les personnes avec une demande écrite.
+      facts: [f3]
+    - text: Les cantons devraient mettre en œuvre la mesure.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una tassa per i pazienti che si rivolgono al pronto soccorso di un ospedale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una tassa di ad esempio 50 franchi per i pazienti nei reparti di pronto soccorso degli ospedali.
+      facts: [f1]
+    - text: Un progetto preliminare propone un supplemento di 50 franchi all'aliquota percentuale, escludendo i bambini, le donne incinte e le persone indirizzate.
+      facts: [f2, f3]
+    - text: L'attuazione deve essere affidata ai Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di non entrare in materia.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole introdurre una tassa per il pronto soccorso degli ospedali.
+      facts: [f1]
+    - text: La tassa dovrebbe essere, per esempio, di 50 franchi.
+      facts: [f1]
+    - text: La CSSS-N propone un supplemento all'aliquota percentuale.
+      facts: [f2]
+    - text: Bambini e donne incinte non dovrebbero pagare.
+      facts: [f3]
+    - text: Anche le persone con un'indicazione scritta non dovrebbero pagare.
+      facts: [f3]
+    - text: I Cantoni dovrebbero attuare la misura.
+      facts: [f4]
+    - text: Il Consiglio federale propone di non entrare in materia.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Gebühr von beispielsweise 50 Franken für Patienten, die eine Spitalnotfallpforte aufsuchen.
+  quote: Die gesetzlichen Regelungen sind so anzupassen, dass alle Patienten, die eine Spitalnotfallpforte aufsuchen, vor Ort eine Gebühr von beispielsweise 50 Franken bezahlen müssen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates schlägt vor, dass Versicherten bei jedem Aufsuchen der Spitalnotaufnahme ein Zuschlag von 50 Franken auf den Selbstbehalt erhoben wird.
+  quote: Diese sieht vor, dass Versicherten bei jedem Aufsuchen der Spitalnotaufnahme ein Zuschlag von 50 Franken auf den Selbstbehalt erhoben wird.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Kommission sollen Schwangere, Kinder sowie Personen mit schriftlicher Überweisung oder Einlieferung durch Rettungsdienste von der Regelung ausgenommen sein.
+  quote: Gemäss Vorentwurf sind Schwangere, Kinder und Personen, die von einer Ärztin oder einem Arzt, einem Zentrum für Telemedizin oder einer Apothekerin oder einem Apotheker schriftlich in die Spitalnotaufnahme überwiesen werden, von dieser Regelung ausgenommen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kompetenz zur Einführung und Umsetzung der Massnahme soll bei den Kantonen liegen.
+  quote: Die Kompetenz zur Einführung und Umsetzung dieser Massnahme soll bei den Kantonen liegen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, nicht auf die Vorlage einzutreten.
+  quote: Der Bundesrat beantragt, nicht auf die Vorlage einzutreten.
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.7, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 7e403e8d134f
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 15670
+      outputTokens: 5412
+      seconds: 61.7
+      calls: 9
+      chf: 0.025638
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les personnes adressées»: Der deutsche Satz sagt ''überwiesene Personen'', was ''personnes adressées'' entspricht, aber ''adressées'' ist missverständlich; das Hauptproblem ist aber, dass ''adressées'' ohne Kontext eine andere Bedeutung haben kann. Nein, eigentlich ist ''überwiesen'' = ''adressées'' im medizinischen Sinne akzeptabel. Warte: ''personnes adressées'' ist korrekt für ''überwiesene Personen''. Aber ''adressées'' allein ist unklar. Nein, das ist ok. Warte neu: Der deutsche Satz sagt ''überwiesene Personen'', die französische Übersetzung ''personnes adressées'' – das ist korrekt. Aber es gibt keinen Befund. Warte: Ich prüfe nochmals. ''personnes adressées'' = ''überwiesene Personen'' ist korrekt. ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«une demande écrite»: Der deutsche Satz sagt ''schriftliche Überweisung'', was eine medizinische Überweisung meint; ''demande écrite'' bedeutet jedoch ''schriftliche Anfrage/Bitte'', nicht ''Überweisung''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«supplemento di 50 franchi all''aliquota percentuale»: Der deutsche Satz sagt ''Zuschlag von 50 Franken auf den Selbstbehalt'', nicht auf eine Prozentrate/Aliquota percentuale'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«supplemento all''aliquota percentuale»: Der deutsche Satz sagt ''Zuschlag auf den Selbstbehalt'', nicht auf eine Prozentrate/Aliquota percentuale'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:03+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:7d678f789f360554
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20170480
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 29443
+    outputTokens: 2427
+    seconds: 34.6
+    calls: 10
+    chf: 0.006859
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Kommission für soziale Sicherheit und Gesundheit des Nationalrates»: Die Zitate sprechen von einem Vorentwurf, nicht von einer Kommission des Nationalrates. Die Initiative ist eine parlamentarische Initiative; die Zitate zur Kommission und zum Vorentwurf stammen aus der initialSituation, deren Urheberschaft nicht spezifiziert ist.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«nichts bezahlen»: Die Zitate sagen, dass Kinder und Schwangere von der Regelung ausgenommen sind, nicht dass sie ''nichts bezahlen'' sollen. Der Zuschlag von 50 Franken auf den Selbstbehalt betrifft sie nicht, aber sie können weiterhin andere Kosten haben.'
+    previous:
+      de.summary.2: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates schlägt einen Zuschlag von 50 Franken auf den Selbstbehalt vor, wobei Kinder, Schwangere und überwiesene Personen ausgenommen sein sollen.
+      de.summaryEasy.3: Kinder und Schwangere sollen nichts bezahlen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine Gebühr für die Spitalnotaufnahme.
+      - Patienten sollen zum Beispiel 50 Franken bezahlen.
+      - Kinder und Schwangere sollen ausgenommen sein.
+      - Die Kantone sollen die Regelung umsetzen.
+      - Der Bundesrat will die Vorlage nicht annehmen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8815
+        outputTokens: 782
+        seconds: 10.0
+        calls: 3
+        chf: 0.002076
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5516
+        outputTokens: 1476
+        seconds: 12.2
+        calls: 3
+        chf: 0.007738
+        structuredOutput: json_schema

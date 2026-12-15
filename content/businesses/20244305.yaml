@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 24.4305, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244305
+number: '24.4305'
+title:
+  de: Wegfall der Notfallpauschale. Das Interesse der Patientinnen und Patienten wahren!
+  fr: Suppression de la taxe d'urgence. Garantissons l'intérêt des patients !
+  it: Abolizione della tassa di urgenza. Tuteliamo gli interessi dei pazienti!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Rückvergütung der Notfallpauschale an die Versicherten geht.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Rückvergütung der Notfallpauschale den Versicherten zukommt und nicht in die Reserven der Krankenversicherer fliesst.
+      facts: [f1]
+    - text: Laut Begründung wurde die Notfallpauschale von rund 40 Franken für Konsultationen ausserhalb der regulären Öffnungszeiten verrechnet.
+      facts: [f2]
+    - text: Laut Bundesrat führen reduzierte Leistungskosten letztlich zu tieferen Prämien.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Laut Begründung kostete eine Notfallpauschale rund 40 Franken.
+      facts: [f2]
+    - text: Gemäss Begründung galt diese Gebühr ausserhalb der Öffnungszeiten.
+      facts: [f2]
+    - text: Eine Motion will, dass dieses Geld an die Versicherten zurückgeht.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass dies nicht immer möglich ist.
+      facts: [f4]
+    - text: Laut Bundesrat führen tiefere Kosten zu tieferen Prämien.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le remboursement de la taxe d'urgence soit restitué aux assurés.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le remboursement de la taxe d'urgence revienne aux assurés et ne soit pas transféré aux réserves des assureurs-maladie.
+      facts: [f1]
+    - text: Selon le développement, une taxe d'urgence d'environ 40 francs a été facturée pour les consultations en dehors des horaires normaux.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, des coûts de prestations réduits entraînent finalement des primes moins élevées.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, une taxe d'urgence coûtait environ 40 francs.
+      facts: [f2]
+    - text: Selon le développement, cette taxe s'appliquait en dehors des heures d'ouverture.
+      facts: [f2]
+    - text: Une Mo. veut que cet argent revienne aux assurés.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que ce n'est pas toujours possible.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, des coûts plus bas entraînent des primes plus basses.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il rimborso della tassa di urgenza sia versato agli assicurati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il rimborso della tassa di urgenza vada agli assicurati e non fluisca nelle riserve delle casse malati.
+      facts: [f1]
+    - text: Secondo la motivazione, la tassa di urgenza di circa 40 franchi veniva fatturata per le consultazioni effettuate al di fuori dell'orario di lavoro normale.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la riduzione dei costi delle prestazioni porta infine a premi più bassi.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, una tassa di urgenza costava circa 40 franchi.
+      facts: [f2]
+    - text: Secondo la motivazione, questa tassa valeva fuori dall'orario di apertura.
+      facts: [f2]
+    - text: Una mozione vuole che questo denaro torni agli assicurati.
+      facts: [f1]
+    - text: Il Consiglio federale dice che ciò non è sempre possibile.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, costi più bassi portano a premi più bassi.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Rückvergütung der Notfallpauschale an die Versicherten geht und nicht in die Reserven der Krankenversicherer fliesst.
+  quote: Der Bundesrat wird beauftragt sicherzustellen, dass die Rückvergütung der Notfallpauschale den Versicherten zukommt und nicht in die Reserven der Krankenversicherer einfliesst
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Notfallpauschale von etwa 40 Franken wurde für Konsultationen ausserhalb der regulären Öffnungszeiten verrechnet.
+  quote: Bis vor Kurzem durften sie für Konsultationen ausserhalb der regulären Öffnungszeiten eine Notfallpauschale von rund 40 Franken verrechnen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung müssen Versicherer die Notfallpauschale aufgrund eines Bundesgerichtsurteils nicht übernehmen.
+  quote: Laut einem Urteil des Bundesgerichts müssen die Versicherer die Notfallpauschale nicht übernehmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Rückzahlung an Versicherte nicht immer möglich oder verhältnismässig, etwa bei pauschalen Rückforderungen oder hohen administrativen Kosten.
+  quote: Eine Individualisierung der Rückvergütungen ist jedoch nicht immer möglich oder verhältnismässig. Nicht möglich ist sie bspw. bei pauschalen Rückforderungen oder wenn zwischen Krankenkassen und Leistungserbringern ein Vergleich über die strittige Rückforderung abgeschlossen wurde.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Versicherten bereits heute profitieren, da reduzierte Leistungskosten zu tieferen Prämien führen.
+  quote: Wenn die Rückforderungen nicht zur Reduktion der Kostenbeteiligung verwendet werden konnten, handelt es sich um eine Reduktion der Leistungskosten, was insgesamt zu einem besseren versicherungstechnischen Ergebnis und damit letztlich zu tieferen Prämien führt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 85b49d810fee
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6834
+      outputTokens: 1466
+      seconds: 9.9
+      calls: 4
+      chf: 0.008498
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«en dehors des horaires normaux»: Der deutsche Satz sagt ''ausserhalb der regulären Öffnungszeiten'', die Übersetzung verwendet ''horaires normaux'' statt ''Öffnungszeiten''. Das ist keine Tatsachenänderung. Aber: ''en dehors des horaires normaux'' entspricht ''ausserhalb der regulären Öffnungszeiten'' – doch geprüft: keine Tatsachenänderung. Warte: Prüfe nochmals. ''Konsultationen'' = ''consultations'', ''verrechnet'' = ''facturée''. Keine Tatsachenänderung. Doch: ''Notfallpauschale von rund 40 Franken'' vs ''taxe d''urgence d''environ 40 francs''. ''taxe d''urgence'' ist die amtliche Übersetzung im Titel. Kein Befund. Aber: ''en dehors des horaires normaux'' vs ''ausserhalb der regulären Öffnungszeiten'' – ''normaux'' ist nicht ''regulären'', aber Bedeutung identisch. Verdict: ok.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«al di fuori dell''orario di lavoro normale»: Der deutsche Satz sagt «regulären Öffnungszeiten», nicht «normalen Arbeitszeit»'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«fuori dall''orario di apertura»: Der deutsche Satz sagt «ausserhalb der Öffnungszeiten», aber «valeva» (galt) ist ungenau – es ging um die Verrechnung, nicht um die Gültigkeit'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0e72f6ffa3357049
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244305
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11188
+    outputTokens: 1753
+    seconds: 20.1
+    calls: 5
+    chf: 0.002939
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

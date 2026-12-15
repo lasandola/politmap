@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 19.300, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20190300
+number: '19.300'
+title:
+  de: Keine Verjährungsfristen für Schwerstverbrecher
+  fr: Pas de prescription pour les crimes les plus graves
+  it: Nessun termine di prescrizione per chi ha commesso un reato grave
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt, dass lebenslange Strafen nicht mehr verjähren.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen verlangt, die Verjährungsfrist für lebenslange Strafen von 30 Jahren auf unverjährbar anzuheben.
+      facts: [f1]
+    - text: Die RK-S schlägt vor, die Verjährungsfrist ausschliesslich für Mord bei der Strafverfolgung und Strafvollstreckung aufzuheben.
+      facts: [f2, f3]
+    - text: Dies würde Morde betreffen, die nach dem 1. Januar 1995 begangen wurden.
+      facts: [f4]
+    - text: Laut Bundesrat könnten dadurch falsche Hoffnungen bei Hinterbliebenen entstehen, da Beweise nach Jahrzehnten schwieriger zu erbringen seien.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will eine Änderung im Strafgesetzbuch.
+      facts: [f1]
+    - text: Lebenslange Strafen sollen nicht mehr verjähren.
+      facts: [f1]
+    - text: Die RK-S will dies nur für Mord so regeln.
+      facts: [f2]
+    - text: Das gilt für Morde nach dem 1. Januar 1995.
+      facts: [f4]
+    - text: Der Bundesrat sieht ein Problem.
+      facts: [f5]
+    - text: Beweise sind nach vielen Jahren schwer zu finden.
+      facts: [f5]
+    - text: Das könne falsche Hoffnungen bei den Angehörigen wecken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande que les peines à vie ne se prescrivent plus.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande de porter le délai de prescription pour les peines à vie de 30 ans à l'imprescriptibilité.
+      facts: [f1]
+    - text: La CAJ-E propose de supprimer le délai de prescription exclusivement pour l'assassinat en ce qui concerne l'action pénale et la peine.
+      facts: [f2, f3]
+    - text: Cela concernerait les assassinats commis après le 1er janvier 1995.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, cela pourrait créer de faux espoirs chez les proches, car les preuves sont plus difficiles à apporter après des décennies.
+      facts: [f5]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut modifier le Code pénal.
+      facts: [f1]
+    - text: Les peines à vie ne doivent plus se prescrire.
+      facts: [f1]
+    - text: La CAJ-E veut cette règle seulement pour l'assassinat.
+      facts: [f2]
+    - text: Cela vaut pour les assassinats après le 1er janvier 1995.
+      facts: [f4]
+    - text: Le Conseil fédéral voit un problème.
+      facts: [f5]
+    - text: Les preuves sont difficiles à trouver après plusieurs années.
+      facts: [f5]
+    - text: Cela pourrait créer de faux espoirs chez les proches.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Cantone San Gallo chiede che le pene a vita non siano più prescrittibili.
+      facts: [f1]
+    summary:
+    - text: Il Cantone San Gallo chiede di portare il termine di prescrizione per le pene a vita da 30 anni a imprescrittibile.
+      facts: [f1]
+    - text: La CAG-S propone di abolire il termine di prescrizione esclusivamente per l'assassinio, sia per l'azione penale che per l'esecuzione penale.
+      facts: [f2, f3]
+    - text: Ciò riguarderebbe gli assassini commessi dopo il 1° gennaio 1995.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, ciò potrebbe alimentare false speranze nei congiunti, poiché dopo decenni sarebbe più difficile fornire prove.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Cantone San Gallo vuole una modifica del Codice penale.
+      facts: [f1]
+    - text: Le pene a vita non devono più essere prescrittibili.
+      facts: [f1]
+    - text: La CAG-S vuole questa regola solo per l'assassinio.
+      facts: [f2]
+    - text: Questo vale per gli assassini dopo il 1° gennaio 1995.
+      facts: [f4]
+    - text: Il Consiglio federale vede un problema.
+      facts: [f5]
+    - text: Dopo molti anni è difficile trovare prove.
+      facts: [f5]
+    - text: Ciò potrebbe dare false speranze ai congiunti.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass die Verjährungsfrist für lebenslange Strafen von 30 Jahren auf unverjährbar angehoben wird.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, das Schweizerische Strafgesetzbuch dahingehend zu ändern, dass die Verjährungsfrist für lebenslange Strafen von 30 Jahren auf unverjährbar angehoben wird.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Rechtskommission des Ständerates schlägt vor, die Verjährungsfrist ausschliesslich für Mord aufzuheben.
+  quote: Eine knappe Mehrheit der RK-S begrüsst dieses Anliegen im Grundsatz, hat jedoch beschlossen, die Verjährungsfrist ausschliesslich für Mord (Art. 111 StGB; Art. 116 MStG) aufzuheben.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Entwurf der Rechtskommission des Ständerates sieht vor, dass sowohl die Strafverfolgung als auch die Strafvollstreckung bei Mord künftig unverjährbar sein sollen.
+  quote: Der entsprechende Entwurf der RK-S für eine Änderung des StGB und des MStG sieht vor, dass sowohl die Strafverfolgung als auch die Strafvollstreckung bei Mord künftig unverjährbar sein sollen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die geplante Gesetzesänderung würde Morde, die nach dem 1. Januar 1995 begangen wurden, künftig nicht mehr verjähren lassen.
+  quote: Je nach Inkrafttreten dieser möglichen Gesetzesänderung würden Morde, die nach dem 1. Januar 1995 begangen wurden, künftig nicht mehr verjähren.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat könnte die Abschaffung der Verjährungsfrist bei Hinterbliebenen falsche Hoffnungen auf eine Verurteilung wecken, da Beweise Jahrzehnte nach der Tat schwieriger zu erbringen sind.
+  quote: Namentlich dann, wenn die Abschaffung der Verjährungsfrist bei den Hinterbliebenen falsche Hoffnungen auf eine Verurteilung des Täters wecken könnte. Der Nachweis Jahrzehnte nach der Tat wird nämlich immer schwieriger und unwahrscheinlicher.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat regt an, den Vorschlag der Rechtskommission des Ständerates sowie andere Verjährungsvorschriften vertieft zu prüfen, falls das Parlament eine Anpassung wünscht.
+  quote: Sollte das Parlament eine Anpassung wünschen, regt der Bundesrat folglich an, den Vorschlag der RK-S und andere Vorschriften zur Verjährung im Sinne der Eingaben im Vernehmlassungsverfahren vertieft zu prüfen.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 66cfae415bb0
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5988
+      outputTokens: 1083
+      seconds: 6.6
+      calls: 3
+      chf: 0.006842
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:35+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:00437dd7656a8713
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20190300
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.organ
+    key: '10025'
+    business: 20254395
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10581
+    outputTokens: 1845
+    seconds: 22.0
+    calls: 4
+    chf: 0.002854
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

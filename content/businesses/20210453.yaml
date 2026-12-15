@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 21.453, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210453
+number: '21.453'
+title:
+  de: Keine überhöhten Entschädigungen für die leitenden Organe von Krankenkassen zulasten der Versicherten
+  fr: Pas de rémunération excessive des dirigeants et dirigeantes de caisses sur le dos des assurés et assurées
+  it: No a remunerazioni eccessive dei dirigenti delle casse malati sulle spalle degli assicurati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will Höchstbeträge für die Entschädigungen der Leitungsorgane von KVG-Krankenversicherungen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Entschädigungen der Geschäftsleitungen und Verwaltungsräte von KVG-Krankenversicherungen einen vom Bundesrat festgelegten Höchstbetrag nicht überschreiten.
+      facts: [f1]
+    - text: Diese Obergrenze soll unter Berücksichtigung des Versichertenbestands und der durchschnittlichen Gesamtkosten pro versicherte Person festgelegt werden.
+      facts: [f2]
+    - text: Die Regeln sollen nicht für Krankenzusatzversicherungen gelten.
+      facts: [f3]
+    - text: Zudem sollen KVG-Versicherer die Entschädigungen und den Beschäftigungsgrad der Leitungsorgane namentlich veröffentlichen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Löhne bei KVG-Krankenversicherungen begrenzen.
+      facts: [f1]
+    - text: Der Bundesrat soll einen Höchstbetrag für die Geschäftsleitungen und Verwaltungsräte festlegen.
+      facts: [f1]
+    - text: Dabei sollen die Anzahl der Versicherten und die Kosten berücksichtigt werden.
+      facts: [f2]
+    - text: Diese Regeln gelten nicht für Krankenzusatzversicherungen.
+      facts: [f3]
+    - text: Die Versicherer sollen die Löhne und die Arbeitszeit der Chefs öffentlich machen.
+      facts: [f4]
+    - text: Dabei müssen die Namen der Personen genannt werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut des indemnités maximales pour les organes dirigeants des assureurs LAMal.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande que les indemnités des directions et des conseils d'administration des assureurs LAMal ne dépassent pas un montant maximal fixé par le Conseil fédéral.
+      facts: [f1]
+    - text: Ce plafond doit être fixé en tenant compte de l'effectif des assurés et des coûts globaux moyens par personne assurée.
+      facts: [f2]
+    - text: Ces règles ne doivent pas s'appliquer aux assurances-maladie complémentaires.
+      facts: [f3]
+    - text: En outre, les assureurs LAMal devraient publier nommément les indemnités et le taux d'occupation des organes dirigeants.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut limiter les salaires des assureurs LAMal.
+      facts: [f1]
+    - text: Le Conseil fédéral doit fixer un montant maximal pour les directions et les conseils d'administration.
+      facts: [f1]
+    - text: Le nombre d'assurés et les coûts doivent être pris en compte.
+      facts: [f2]
+    - text: Ces règles ne concernent pas les assurances-maladie complémentaires.
+      facts: [f3]
+    - text: Les assureurs doivent rendre publics les salaires et le temps de travail des chefs.
+      facts: [f4]
+    - text: Les noms des personnes doivent être mentionnés.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole importi massimi per le retribuzioni degli organi dirigenti degli assicuratori LAMal.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le retribuzioni delle direzioni e dei consigli di amministrazione degli assicuratori LAMal non superino un importo massimo fissato dal Consiglio federale.
+      facts: [f1]
+    - text: Questo limite massimo deve essere fissato tenendo conto dell'effettivo degli assicurati e dei costi totali medi per assicurato.
+      facts: [f2]
+    - text: Le norme non devono applicarsi alle assicurazioni malattie complementari.
+      facts: [f3]
+    - text: Inoltre, gli assicuratori LAMal dovrebbero pubblicare nominalmente le retribuzioni e il grado di occupazione degli organi dirigenti.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole limitare i salari degli assicuratori LAMal.
+      facts: [f1]
+    - text: Il Consiglio federale deve fissare un importo massimo per direzioni e consigli di amministrazione.
+      facts: [f1]
+    - text: Devono essere considerati il numero di assicurati e i costi.
+      facts: [f2]
+    - text: Queste regole non valgono per le assicurazioni malattie complementari.
+      facts: [f3]
+    - text: Gli assicuratori devono rendere pubblici i salari e l'orario di lavoro dei capi.
+      facts: [f4]
+    - text: In questo caso devono essere indicati i nomi delle persone.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Gesetzgebung soll so angepasst werden, dass die Entschädigungen der Geschäftsleitungen und Verwaltungsräte von KVG-Krankenversicherungen einen vom Bundesrat festgelegten Höchstbetrag nicht überschreiten dürfen.
+  quote: Die Gesetzgebung soll so angepasst werden, dass die Entschädigungen der Mitglieder der Geschäftsleitungen und Verwaltungsräte von Krankenversicherungen, die Leistungen nach dem Bundesgesetz über die Krankenversicherung (KVG) erbringen, einen bestimmten, vom Bundesrat festgelegten Höchstbetrag nicht überschreiten dürfen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates schlägt vor, dass die Obergrenze unter Berücksichtigung des Versichertenbestands und der durchschnittlichen Gesamtkosten pro versicherte Person festgelegt wird.
+  quote: Diese Obergrenze soll vom Bundesrat unter Berücksichtigung des Versichertenbestands und der durchschnittlichen Gesamtkosten pro versicherte Person festgelegt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Entschädigungsregeln gelten nicht für den Bereich der Krankenzusatzversicherungen.
+  quote: Sie gilt nicht für den Bereich der Krankenzusatzversicherungen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zur Sicherstellung der Einhaltung der Regeln ist eine Verschärfung der Transparenzvorschriften vorgesehen, wobei KVG-Versicherer die Entschädigungen und den Beschäftigungsgrad der Leitungsorgane unter Nennung der Namen veröffentlichen sollen.
+  quote: Künftig sollen die KVG-Versicherer verpflichtet werden, die Entschädigungen und den Beschäftigungsgrad aller Leitungs- und Verwaltungsorgane zu veröffentlichen, dies unter Nennung der Namen der einzelnen Mitglieder.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 666fd381894b
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13161
+      outputTokens: 2863
+      seconds: 16.2
+      calls: 7
+      chf: 0.016486
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Les assureurs»: Der deutsche Satz sagt «Die Versicherer» (allgemein), die französische Übersetzung verwendet den bestimmten Artikel «Les», was auf bestimmte, bekannte Versicherer verweist – eine Nuance, die im Deutschen nicht enthalten ist. Zudem: «assureurs» sind streng genommen die Versicherungsunternehmen, während «Versicherer» im Deutschen auch die Krankenkassen (die hier gemeint sind) umfassen kann. Doch der Hauptbefund ist: Der deutsche Satz hat keinen Artikel, die Übersetzung fügt durch «Les» eine Bestimmtheit hinzu, die nicht im Original steht.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«tenendo conto dell''effettivo degli assicurati»: Der deutsche Satz sagt ''Versichertenbestands'' (Anzahl/Bestand der Versicherten), die Übersetzung sagt ''effettivo'' (tatsächlich/effektiv), was als ''tatsächliche Versicherte'' missverstanden werden kann statt als Bestand/Anzahl.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:38+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:8617ae1447dfea50
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210453
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19349
+    outputTokens: 1986
+    seconds: 26.0
+    calls: 7
+    chf: 0.004664
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«SGK-N»: Die Zitate nennen nicht die SGK-N als Urheberin dieses Vorschlags; die amtlichen Angaben zeigen nur, dass es sich um eine parlamentarische Initiative handelt, ohne die SGK-N zu erwähnen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«SGK-N»: Die Zitate nennen nicht die SGK-N als Urheberin dieses Vorschlags; die amtlichen Angaben zeigen nur, dass es sich um eine parlamentarische Initiative handelt, ohne die SGK-N zu erwähnen.'
+    previous:
+      de.summary.2: Die SGK-N schlägt vor, diese Obergrenze basierend auf dem Versichertenbestand und den durchschnittlichen Gesamtkosten pro versicherte Person festzulegen.
+      de.summaryEasy.3: Die SGK-N schlägt vor, die Anzahl der Versicherten und die Kosten zu prüfen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

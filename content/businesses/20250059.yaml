@@ -1,0 +1,390 @@
+# KI-Texte zu Geschäft 25.059, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250059
+number: '25.059'
+title:
+  de: «Ja zum Importverbot für tierquälerisch erzeugte Pelzprodukte (Pelzinitiative)». Volksinitiative und indirekter Gegenvorschlag (Änderung des Tierschutzgesetzes)
+  fr: «Oui à l'interdiction d'importer des produits en fourrure provenant d’animaux ayant subi de mauvais traitements (initiative fourrure)». Initiative populaire et contre-projet indirect (modification de la loi fédérale sur la protection des animaux)
+  it: «Sì al divieto di importare prodotti di pellicceria ottenuti infliggendo sofferenze agli animali (Iniziativa pellicce)». Iniziativa popolare e controprogetto indiretto (Modifica della legge federale sulla protezione degli animali)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Import und Handel von tierquälerisch erzeugten Pelzprodukten verbieten.
+      facts: [f2]
+    summary:
+    - text: Der Bundesrat empfiehlt die Ablehnung der Volksinitiative «Ja zum Importverbot für tierquälerisch erzeugte Pelzprodukte» und beantragt die Annahme eines indirekten Gegenvorschlags.
+      facts: [f1, f6]
+    - text: Dieser sieht vor, die Ein- und Durchfuhr sowie den Handel mit tierquälerisch erzeugten Pelzen im Tierschutzgesetz zu verbieten.
+      facts: [f2]
+    - text: Die Definition von tierquälerisch basiert dabei auf den Leitprinzipien der Weltorganisation für Tiergesundheit (WOAH).
+      facts: [f4]
+    - text: Händler müssen künftig nachweisen, dass die Produkte nicht tierquälerisch gewonnen wurden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will den Import von Pelzen aus Tierquälerei verbieten.
+      facts: [f2]
+    - text: Er will eine Volksinitiative ablehnen.
+      facts: [f1]
+    - text: Stattdessen schlägt er einen eigenen Plan vor.
+      facts: [f6]
+    - text: Dieser Plan soll ins Tierschutzgesetz geschrieben werden.
+      facts: [f2]
+    - text: Die Regeln für Tierquälerei kommen von einer Weltorganisation.
+      facts: [f4]
+    - text: Händler müssen beweisen, dass die Pelze nicht aus Tierquälerei stammen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut interdire l'importation et le commerce de produits en fourrure obtenus par des méthodes cruelles.
+      facts: [f2]
+    summary:
+    - text: Le Conseil fédéral recommande le rejet de l'initiative populaire « Oui à l'interdiction d'importer des produits en fourrure provenant d’animaux ayant subi de mauvais traitements (initiative fourrure) » et demande l'adoption d'un contre-projet indirect.
+      facts: [f1, f6]
+    - text: Celui-ci prévoit d'interdire dans la loi fédérale sur la protection des animaux l'importation, le transit et le commerce de fourrures obtenues par des méthodes cruelles.
+      facts: [f2]
+    - text: La définition de méthodes cruelles se base sur les principes directeurs de l'Organisation mondiale de la santé animale (OMSA).
+      facts: [f4]
+    - text: Les commerçants devront à l'avenir prouver que les produits n'ont pas été obtenus par des méthodes cruelles.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut interdire l'importation de fourrures issues de la cruauté animale.
+      facts: [f2]
+    - text: Il veut rejeter une initiative populaire.
+      facts: [f1]
+    - text: Il propose à la place son propre plan.
+      facts: [f6]
+    - text: Ce plan doit être inscrit dans la loi sur la protection des animaux.
+      facts: [f2]
+    - text: Les règles sur la cruauté viennent d'une organisation mondiale.
+      facts: [f4]
+    - text: Les commerçants doivent prouver que les fourrures ne viennent pas de la cruauté animale.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole vietare l'importazione e il commercio di prodotti di pellicceria ottenuti infliggendo sofferenze agli animali.
+      facts: [f2]
+    summary:
+    - text: Il Consiglio federale raccomanda di respingere l'iniziativa popolare «Sì al divieto di importare prodotti di pellicceria ottenuti infliggendo sofferenze agli animali» e propone di accogliere un controprogetto indiretto.
+      facts: [f1, f6]
+    - text: Quest'ultimo prevede di vietare nella legge federale sulla protezione degli animali l'importazione, il transito e il commercio di pellicce ottenute infliggendo sofferenze agli animali.
+      facts: [f2]
+    - text: La definizione di «sofferenze inflitte agli animali» si basa sui principi guida dell’Organizzazione mondiale della sanità animale.
+      facts: [f4]
+    - text: In futuro i rivenditori dovranno fornire la prova che i prodotti non siano stati ottenuti infliggendo sofferenze agli animali.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole vietare l'importazione di pellicce ottenute con sofferenze animali.
+      facts: [f2]
+    - text: Vuole respingere un'iniziativa popolare.
+      facts: [f1]
+    - text: Propone invece un proprio piano.
+      facts: [f6]
+    - text: Questo piano deve essere scritto nella legge federale sulla protezione degli animali.
+      facts: [f2]
+    - text: Le regole sulle sofferenze animali vengono da un'organizzazione mondiale.
+      facts: [f4]
+    - text: I rivenditori devono provare che le pellicce non derivano da sofferenze animali.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt, die Volksinitiative «Ja zum Importverbot für tierquälerisch erzeugte Pelzprodukte» abzulehnen.
+  quote: Er empfiehlt die Volksinitiative zur Ablehnung und legt einen indirekten Gegenvorschlag vor.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der indirekte Gegenvorschlag sieht vor, die Ein- und Durchfuhr sowie den Handel mit tierquälerisch erzeugten Pelzen und Pelzprodukten im Tierschutzgesetz zu verbieten.
+  quote: Mit diesem will er die Ein- und Durchfuhr von mit tierquälerischen Methoden erzeugten Pelzen und Pelzprodukten sowie den Handel damit verbieten. Dieses Verbot soll im Tierschutzgesetz verankert werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist die Volksinitiative handelsrechtlich problematisch, da das Importverbot nicht auf internationalen Normen basiert.
+  quote: Er erachtet sie aus handelsrechtlicher Sicht als problematisch, weil sich das Importverbot nicht auf internationale Normen abstützt.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Definition von tierquälerisch im Gegenvorschlag basiert auf den Leitprinzipien der Weltorganisation für Tiergesundheit (WOAH).
+  quote: Die für den Gegenvorschlag massgebende Definition von «tierquälerisch» sind die internationalen Leitprinzipien der Weltorganisation für Tiergesundheit (WOAH).
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Händler müssen künftig nachweisen, dass Pelzprodukte nicht tierquälerisch gewonnen wurden.
+  quote: Schweizer Pelzfachgeschäfte, Modegeschäfte und Onlineanbieter müssen beim Einkauf von Pelzprodukten deren Herstellungsmethode künftig abklären und einen Nachweis über eine nicht-tierquälerische Gewinnungsart erbringen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des indirekten Gegenvorschlags.
+  quote: Er empfiehlt dem Parlament die Volksinitiative zur Ablehnung und beantragt Annahme des indirekten Gegenvorschlags.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Ein Importverbot auf Verordnungsstufe tritt am 1. Juli 2025 mit einer zweijährigen Übergangsfrist in Kraft.
+  quote: Da es dem Bundesrat ein Anliegen ist, rasch ein Importverbot für tierquälerische Pelze einzuführen, hat er an seiner heutigen Sitzung bereits ein Importverbot auf Verordnungsstufe erlassen. Es tritt am 1. Juli 2025 mit einer Übergangsfrist von zwei Jahren in Kraft
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 658 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 662 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: d5cce8ab352c
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6077
+      outputTokens: 1536
+      seconds: 12.1
+      calls: 3
+      chf: 0.008254
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''importation de fourrures»: Der deutsche Satz sagt ''Import und Handel'', die Übersetzung lässt ''Handel'' weg'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Les règles sur la cruauté»: Der deutsche Satz sagt ''Die Regeln für Tierquälerei'', die Übersetzung suggeriert, es gehe um Regeln über Tierquälerei allgemein, nicht um die Definition dessen, was als tierquälerisch gilt'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«e il commercio»: Der deutsche Satz sagt nur ''Import und Handel'', was ''Import und Handel'' bedeutet; die italienische Übersetzung fügt ''e il commercio'' hinzu, was ''Handel'' bedeutet. Aber ''Handel'' ist bereits im Deutschen enthalten. Warte – ''Import und Handel'' = ''importazione e commercio''. Das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«il transito»: Der deutsche Satz nennt nur ''Ein- und Durchfuhr sowie den Handel'', was ''Import, Durchfuhr und Handel'' bedeutet. ''Transito'' (Transit) ist nicht explizit genannt, aber ''Durchfuhr'' deckt Transit ab. Warte – ''Durchfuhr'' = ''transito''. Das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Organizzazione mondiale della sanità animale»: Der deutsche Satz nennt die ''Weltorganisation für Tiergesundheit (WOAH)'', nicht die ''Weltorganisation für Tiergesundheit'' als ''Organizzazione mondiale della sanità animale''. Warte, das ist die Übersetzung. Aber ''sanità animale'' = ''Tiergesundheit''. Das ist korrekt. Aber: Der deutsche Satz hat die Abkürzung WOAH, die im Italienischen fehlt. Das ist keine Tatsachenänderung. Kein Befund.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:56+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d364590ee59257b3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250059
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11389
+    outputTokens: 1942
+    seconds: 25.2
+    calls: 5
+    chf: 0.003055
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: WOAH'
+      sentences: [it.summary.3]
+      changedSentences: 1

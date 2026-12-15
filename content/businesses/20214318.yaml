@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 21.4318, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214318
+number: '21.4318'
+title:
+  de: Befreiung von erneuerbaren Gasen von der CO2-Abgabe
+  fr: Exonérer le biogaz de la taxe sur le CO2
+  it: Gas rinnovabili. Esenzione dalla tassa sul CO2
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass importierte erneuerbare Gase von der CO2-Abgabe befreit werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass über das Gasnetz importierte erneuerbare Gase vollständig von der CO2-Abgabe auf fossile Brennstoffe befreit werden, wobei eine Doppelanrechnung von CO2 verhindert werden soll.
+      facts: [f1, f2]
+    - text: Laut Begründung ist ausländisches Biogas teurer als Erdgas und wird zusätzlich mit der Abgabe belastet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Importierte erneuerbare Gase sollen keine CO2-Abgabe mehr zahlen.
+      facts: [f1]
+    - text: Eine doppelte Zählung von CO2 soll verhindert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande d'exonérer les gaz renouvelables importés de la taxe sur le CO2.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les gaz renouvelables importés par le réseau gazier soient intégralement exonérés de la taxe sur le CO2 s'appliquant aux combustibles fossiles, afin d'éviter une double comptabilisation du CO2.
+      facts: [f1, f2]
+    - text: Selon le développement, le biogaz étranger est plus cher que le gaz naturel et est en plus soumis à la taxe.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut modifier les lois.
+      facts: [f1]
+    - text: Les gaz renouvelables importés ne doivent plus payer de taxe CO2.
+      facts: [f1]
+    - text: Il faut éviter de compter le CO2 deux fois.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'esenzione dalla tassa sul CO2 per i gas rinnovabili importati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i gas rinnovabili importati tramite la rete dei gasdotti siano interamente esentati dalla tassa sul CO2 applicata ai combustibili fossili, al fine di prevenire un doppio conteggio del CO2.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, il biogas estero è più costoso del gas naturale ed è inoltre gravato dalla tassa.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole un cambiamento delle leggi.
+      facts: [f1]
+    - text: I gas rinnovabili importati non devono più pagare la tassa sul CO2.
+      facts: [f1]
+    - text: Si vuole evitare un doppio conteggio del CO2.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass über das Gasnetz importierte erneuerbare Gase vollständig von der CO2-Abgabe auf fossile Brennstoffe befreit werden.
+  quote: Der Bundesrat wir aufgefordert die gesetzlichen Grundlagen dahin anzupassen, dass über das Gasnetz importierte erneuerbare Gase vollständig von der CO2 Abgabe auf fossile Brennstoffe befreit werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Eine Doppelanrechnung von CO2 im Produktions- und Verbrauchsland soll verhindert werden.
+  quote: Die Doppelanrechnung von CO2 im Produktions- und Verbrauchsland muss dabei verhindert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bezug von ausländischem Biogas teurer als Erdgas ist und zusätzlich mit der CO2-Abgabe belastet wird.
+  quote: Der Bezug von ausländischem Biogas ist für die Endkunden teurer als herkömmliches Erdgas und wird zusätzlich noch mit der CO2-Abgabe belastet, obwohl Biogas grundsätzlich CO2-neutral ist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung fehlt beim netzgebundenen Biogas ein international anerkanntes Herkunftsnachweissystem.
+  quote: Anders als beim Strom gibt es beim netzgebundenen Biogas immer noch kein international anerkanntes Herkunftsnachweissystem.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist zur Vermeidung von Doppelanrechnungen die Zusicherung des Produktions- bzw. Herkunftslandes nötig, CO2-Verminderungen abzutreten.
+  quote: Allerdings kann die Schweiz nicht unilateral handeln, sondern braucht zur Vermeidung von Doppelanrechnungen die Zusicherung des Produktions- bzw. des Herkunftslandes, diese CO2-Verminderungen abzutreten.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass für die Nachverfolgung des Biogases ein internationales Clearing-System erforderlich ist, welches sich noch im Aufbau befindet.
+  quote: Für die Nachverfolgung des Biogases ist zudem ein internationales Clearing-System erforderlich, das sich erst im Aufbau befindet.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 2152c74c03df
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4907
+      outputTokens: 966
+      seconds: 7.2
+      calls: 3
+      chf: 0.005842
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«les gaz renouvelables importés»: Der deutsche Satz sagt ''importierte erneuerbare Gase'', die Übersetzung sagt ''les gaz renouvelables importés'' – aber der amtliche Titel und Kontext beziehen sich spezifisch auf ''Biogaz'', nicht allgemein ''gaz renouvelables''. Die Übersetzung verallgemeinert den Gegenstand.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ed è inoltre gravato dalla tassa»: Der deutsche Satz sagt nur, dass ausländisches Biogas zusätzlich mit der Abgabe belastet wird; ''inoltre'' (außerdem) ist eine stilistische Ergänzung ohne neue Tatsache, aber ''ed è inoltre gravato'' stellt eine zusätzliche Aussage dar, die im Deutschen als ''und wird zusätzlich'' bereits enthalten ist. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e51e721f76f5d1e3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214318
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7370
+    outputTokens: 1392
+    seconds: 15.9
+    calls: 4
+    chf: 0.002031
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

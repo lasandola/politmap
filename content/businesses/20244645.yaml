@@ -1,0 +1,238 @@
+# KI-Texte zu Geschäft 24.4645, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244645
+number: '24.4645'
+title:
+  de: S-Metolachlor und Co. Transparenten Umgang mit der Trinkwasserqualität als Standard einführen
+  fr: S-métolachlore et autres substances. Introduire la transparence dans la gestion de la qualité de l'eau potable comme standard
+  it: S-Metolaclor e simili. Informare in maniera trasparente e sistematica sulla qualità dell'acqua potabile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass die Öffentlichkeit über die Qualität des Trinkwassers der öffentlichen Wasserversorger informiert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Lebensmittelgesetzes, um die zuständigen Behörden zur Information über die Trinkwasserqualität zu verpflichten. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Die Motion will mehr Informationen über die Qualität des Trinkwassers.
+      facts: [f1]
+    - text: Die Behörden sollen diese Daten veröffentlichen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Mo. demande que le public soit informé de la qualité de l'eau potable des distributeurs d'eau publics.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification de la loi sur les denrées alimentaires afin d'obliger les autorités compétentes à informer sur la qualité de l'eau potable. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: La Mo. veut plus d'informations sur la qualité de l'eau potable.
+      facts: [f1]
+    - text: Les autorités doivent publier ces données.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che il pubblico sia informato sulla qualità dell'acqua potabile dei fornitori pubblici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulle derrate alimentari per obbligare le autorità competenti a informare sulla qualità dell'acqua potabile. Il Consiglio federale ne chiede il respingere.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: La mozione vuole più informazioni sulla qualità dell'acqua potabile.
+      facts: [f1]
+    - text: Le autorità devono pubblicare questi dati.
+      facts: [f1]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Lebensmittelgesetzes, um die zuständigen Behörden zu verpflichten, die Öffentlichkeit über die Qualität des Trinkwassers der öffentlichen Wasserversorger zu informieren.
+  quote: 'Der Bundesrat wird beauftragt, der Bundesversammlung für mehr Transparenz und Gleichbehandlung bei der Information über die Trinkwasserqualität folgende Änderung des Lebensmittelgesetzes (SR 817.00) vorzulegen: Art. 24 Information der Öffentlichkeit 1 Die zuständigen Behörden informieren die Öffentlichkeit insbesondere über: c. die Qualität des Trinkwassers der öffentlichen Wasserversorger. (neu)'
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in einigen Kantonen die Daten zur Trinkwasserqualität nicht einfach eingesehen werden können, da sich Behörden auf das Lebensmittelgesetz berufen.
+  quote: In den meisten Kantonen können die gesammelten Daten einfach auf der Webseite eingesehen werden. Einige Kantone sträuben sich jedoch und verstecken sich hinter dem Lebensmittelgesetz.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind gemäss aktueller Gesetzgebung die Wasserversorger und nicht die Kantone für die Information über die Trinkwasserqualität zuständig.
+  quote: Nach aktueller Gesetzgebung sind für diese Information jedoch nicht die Kantone, sondern die Wasserversorger zuständig.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet, dass eine Veröffentlichungspflicht für kantonale Vollzugsstellen zu unnötigen Mehrkosten führen würde.
+  quote: Eine Verpflichtung der kantonalen Vollzugsstellen, jederzeit aktuelle Daten einzuholen und zu veröffentlichen, würde zu unnötigen Mehrkosten bei den Kantonen führen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 22f29502a3b6
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4245
+      outputTokens: 462
+      seconds: 2.8
+      calls: 3
+      chf: 0.003933
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0b69720f7e76fd04
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244645
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9845
+    outputTokens: 1037
+    seconds: 20.0
+    calls: 5
+    chf: 0.002384
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

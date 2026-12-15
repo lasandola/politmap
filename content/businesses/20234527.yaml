@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 23.4527, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234527
+number: '23.4527'
+title:
+  de: Kostenneutralität von neuen ambulanten Tarifstrukturen sicherstellen
+  fr: Nouvelles structures tarifaires pour les soins ambulatoires. Garantir la neutralité des coûts
+  it: Garantire la neutralità dei costi delle nuove strutture tariffali ambulatoriali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den kostenneutralen Übergang zu neuen ambulanten Tarifstrukturen sicherstellt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat im KVG den kostenneutralen Übergang zu neuen ambulanten Tarifstrukturen sicherstellt und durchsetzt, sofern dies nicht bereits durch die Tarifpartner oder die ambulante Tariforganisation (OAAT) garantiert wird.
+      facts: [f1]
+    - text: Laut Begründung bezweifeln Juristen, dass der Bundesrat seine Vorgaben zur Kostenneutralität durchsetzen kann.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion und plant, das Anliegen im Rahmen der Genehmigungsverfahren umzusetzen.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für ambulante Tarife im KVG.
+      facts: [f1]
+    - text: Laut Begründung soll der Übergang keine zusätzlichen Kosten verursachen.
+      facts: [f1, f2]
+    - text: Der Bundesrat will dies bei der Genehmigung der Tarife prüfen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le Conseil fédéral garantisse le passage neutre en termes de coûts à de nouvelles structures tarifaires ambulatoires.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral garantisse et impose dans la LAMal le passage à de nouvelles structures tarifaires pour les soins ambulatoires en assurant la neutralité des coûts, dans la mesure où les partenaires tarifaires ou l'OTMA ne le garantissent pas.
+      facts: [f1]
+    - text: Selon le développement, des juristes doutent que le Conseil fédéral puisse imposer ses directives concernant la neutralité des coûts.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo. et prévoit de mettre en œuvre la demande dans le cadre des procédures d'approbation.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Mo. veut de nouvelles règles pour les tarifs ambulatoires dans la LAMal.
+      facts: [f1]
+    - text: Selon le développement, le passage ne doit pas causer de coûts supplémentaires.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral veut vérifier cela lors de l'approbation des tarifs.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale garantisca il passaggio a nuove strutture tariffali ambulatoriali a costi neutri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale garantisca e attui nella LAMal la neutralità dei costi nel passaggio a nuove strutture tariffali ambulatoriali, laddove ciò non sia già garantito dai partner tariffali o dalla nuova Organizzazione tariffe mediche ambulatoriali (OTMA).
+      facts: [f1]
+    - text: Secondo la motivazione, i giuristi dubitano che il Consiglio federale possa far rispettare le sue prescrizioni sulla neutralità dei costi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione e intende attuare la richiesta nel quadro delle procedure di approvazione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le tariffe ambulatoriali nella LAMal.
+      facts: [f1]
+    - text: Secondo la motivazione, il passaggio non deve causare costi aggiuntivi.
+      facts: [f1, f2]
+    - text: Il Consiglio federale vuole verificare ciò durante l'approvazione delle tariffe.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im KVG den kosteneutralen Übergang zu neuen ambulanten Tarifstrukturen sicherstellen und durchsetzen, sofern dies nicht bereits durch die Tarifpartner oder die ambulante Tariforganisation (OAAT) garantiert wird.
+  quote: Der Bundesrat soll im KVG den kosteneutralen Übergang zu neuen ambulanten Tarifstrukturen sicherstellen und durchsetzen, soweit dies nichts bereits von den Tarifpartnern oder seitens der neuen ambulanten Tariforganisation (OAAT) garantiert wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei der Einführung eines neuen Tarif-Modells im KVG die Kostenneutralität gewährleistet sein muss.
+  quote: Gemäss Vorgaben des Bundesrates muss bei der Einführung eines neuen Tarif-Modells im KVG die Kostenneutralität gewährleistet sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung bezweifeln Juristen, dass der Bundesrat seine Vorgaben zur Kostenneutralität durchsetzen kann, da er Eingaben der Tarifpartner oder der OAAT nur genehmigen oder ablehnen könne.
+  quote: Involvierte Juristen bezweifeln nun aber, dass der Bundesrat die Möglichkeit hat, seine Vorgaben durchzusetzen. Da er Eingaben der Tarifpartner bzw. der ambulanten Tariforganisation (OAAT) nur genehmigen oder ablehnen könne, sei er ausser Stande, eine blockierte oder ungenügende Umsetzung in Sachen Kostenneutralität selber zu korrigieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen für eine Genehmigung die statische Kostenneutralität eingehalten und die dynamische Kostenneutralität gewährleistet sein.
+  quote: Er hat insbesondere betont, dass die statische Kostenneutralität eingehalten werden und die dynamische Kostenneutralität gewährleistet sein muss.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, das Anliegen der Motion im Rahmen der laufenden und zukünftigen Genehmigungsverfahren umzusetzen.
+  quote: Der Bundesrat wird das Anliegen der Motion im Rahmen der laufenden und zukünftigen Genehmigungsverfahren umsetzen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: e8b0db5ea282
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5260
+      outputTokens: 867
+      seconds: 6.5
+      calls: 3
+      chf: 0.005757
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«l''OTMA»: Der deutsche Satz nennt die ''ambulante Tariforganisation (OAAT)'', nicht ''OTMA'''
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«verificare»: Der deutsche Satz sagt ''prüfen'' (überprüfen/kontrollieren), nicht ''verificare'' (verifizieren/bestätigen). Die Übersetzung suggeriert eine Bestätigungshandlung, während der deutsche Satz eine Prüfung meint. Zudem fehlt in der Übersetzung, dass der Bundesrat das Anliegen ''umsetzen'' will, nicht nur prüfen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f63361eea7faaf1b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234527
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9682
+    outputTokens: 1554
+    seconds: 21.5
+    calls: 5
+    chf: 0.002558
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

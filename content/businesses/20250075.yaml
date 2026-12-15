@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 25.075, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250075
+number: '25.075'
+title:
+  de: Bundesgesetz über Informationssysteme in den Sozialversicherungen (BISS)
+  fr: Loi fédérale sur les systèmes d’information des assurances sociales (LSIAS)
+  it: Legge federale sui sistemi d’informazione delle assicurazioni sociali (LSIAS)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine rechtliche Grundlage für die elektronische Kommunikation in den Sozialversicherungen schaffen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt das Bundesgesetz über Informationssysteme in den Sozialversicherungen (BISS) für eine sichere elektronische Kommunikation in der 1. Säule und weiteren Sozialversicherungen.
+      facts: [f1]
+    - text: Versicherte können über eine E-Plattform Daten einsehen, Beiträge kontrollieren und provisorische Rentenberechnungen vornehmen, wobei die Nutzung freiwillig bleibt.
+      facts: [f3, f4]
+    - text: Durchführungsstellen sowie Kranken- und Unfallversicherer werden zur elektronischen Kommunikation verpflichtet.
+      facts: [f4, f5]
+    - text: Die Investitionskosten von 15 Millionen Franken für die Plattform werden durch die Ausgleichsfonds der AHV, IV und EO finanziert.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will die Kommunikation bei den Sozialversicherungen digital machen.
+      facts: [f1]
+    - text: Es soll eine E-Plattform für die 1. Säule geben.
+      facts: [f3]
+    - text: Versicherte können dort ihre Daten und Beiträge prüfen.
+      facts: [f3]
+    - text: Die Nutzung der Plattform ist freiwillig.
+      facts: [f4]
+    - text: Versicherungen müssen die digitale Kommunikation aber nutzen.
+      facts: [f4, f5]
+    - text: Die Kosten betragen 15 Millionen Franken.
+      facts: [f6]
+    - text: Diese Kosten zahlen die Ausgleichsfonds der AHV, IV und EO.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut créer une base légale pour la communication électronique dans les assurances sociales.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose la Loi fédérale sur les systèmes d’information des assurances sociales (LSIAS) pour une communication électronique sécurisée dans le 1er pilier et d'autres assurances sociales.
+      facts: [f1]
+    - text: Les assurés pourront consulter des données, contrôler les cotisations et effectuer des calculs provisoires de rentes via une plateforme électronique, l'utilisation restant facultative.
+      facts: [f3, f4]
+    - text: Les organes d’exécution ainsi que les assureurs-maladie et accidents seront tenus de communiquer par voie électronique.
+      facts: [f4, f5]
+    - text: Les coûts d’investissement de 15 millions de francs pour la plateforme seront financés par les fonds de compensation de l’AVS, de l’AI et des APG.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut numériser la communication des assurances sociales.
+      facts: [f1]
+    - text: Il doit y avoir une plateforme électronique pour le 1er pilier.
+      facts: [f3]
+    - text: Les assurés peuvent y vérifier leurs données et cotisations.
+      facts: [f3]
+    - text: L'utilisation de la plateforme est volontaire.
+      facts: [f4]
+    - text: Les assurances doivent utiliser la communication numérique.
+      facts: [f4, f5]
+    - text: Les coûts s'élèvent à 15 millions de francs.
+      facts: [f6]
+    - text: Les fonds de compensation de l’AVS, de l’AI et des APG paient ces coûts.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole creare una base legale per la comunicazione elettronica nelle assicurazioni sociali.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone la Legge federale sui sistemi d’informazione delle assicurazioni sociali (LSIAS) per una comunicazione elettronica sicura nel 1’ pilastro e in altre assicurazioni sociali.
+      facts: [f1]
+    - text: Tramite una piattaforma elettronica, gli assicurati possono consultare i dati, controllare i contributi e richiedere calcoli provvisori delle rendite; l’utilizzo rimane facoltativo.
+      facts: [f3, f4]
+    - text: Gli organi esecutivi e gli assicuratori malattie e contro gli infortuni saranno obbligati alla comunicazione elettronica.
+      facts: [f4, f5]
+    - text: I costi d’investimento di 15 milioni di franchi per la piattaforma saranno finanziati dai fondi di compensazione dell’AVS, dell’AI e delle IPG.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole digitalizzare la comunicazione nelle assicurazioni sociali.
+      facts: [f1]
+    - text: Deve esserci una piattaforma elettronica per il 1’ pilastro.
+      facts: [f3]
+    - text: L’assicurato può controllare lì i propri dati e i contributi.
+      facts: [f3]
+    - text: L’uso della piattaforma è facoltativo.
+      facts: [f4]
+    - text: Le assicurazioni devono invece usare la comunicazione digitale.
+      facts: [f4, f5]
+    - text: I costi sono di 15 milioni di franchi.
+      facts: [f6]
+    - text: I costi sono pagati dai fondi di compensazione di AVS, AI e IPG.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will mit dem BISS die rechtliche Grundlage für eine effiziente und sichere elektronische Kommunikation in der 1. Säule sowie für weitere Sozialversicherungen schaffen.
+  quote: Damit schafft er die rechtliche Grundlage für eine effiziente und sichere elektronische Kommunikation in der 1. Säule sowie für weitere Sozialversicherungen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die neue E-Plattform 1. Säule soll es Versicherten ermöglichen, Daten einzusehen, Beiträge zu kontrollieren und provisorische Rentenberechnungen vorzunehmen.
+  quote: Die «E-Plattform 1. Säule» ermöglicht es den Versicherten, sich sicher einzuloggen und ihre Daten einzusehen. Sie können zum Beispiel kontrollieren, ob alle ihre Arbeitgeber die AHV-Beiträge bezahlt haben und ob Beitragslücken bestehen. Ebenso können sie eine automatisierte provisorische Berechnung ihrer AHV-Rente vornehmen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Während die Nutzung der Plattform für Versicherte freiwillig bleibt, werden Durchführungsstellen und Versicherungen gesetzlich zur elektronischen Kommunikation verpflichtet.
+  quote: Für die Versicherten bleibt die Nutzung der Plattform freiwillig. Dafür genügt es, sich mit einer vom Bundesrat anerkannten elektronischen Identität anzumelden. Die Durchführungsstellen und Versicherungen werden dagegen gesetzlich verpflichtet, elektronisch miteinander zu kommunizieren.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Verpflichtung zur elektronischen Kommunikation wurde auf weitere Sozialversicherungen, wie Kranken- und Unfallversicherer, ausgedehnt.
+  quote: Der Bundesrat hat diese Beschlüsse des Parlaments in der Vorlage umgesetzt und die Verpflichtung zur elektronischen Kommunikation auf weitere Sozialversicherungen ausgedehnt, unter anderem auf die Kranken- und Unfallversicherer.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bund erwartet Investitionskosten von 15 Millionen Franken für die E-Plattform 1. Säule, welche durch die Ausgleichsfonds der AHV, IV und EO finanziert werden.
+  quote: Der Bund rechnet mit Investitionskosten für die E-Plattform 1. Säule und die integrierten digitalen Dienstleistungen von 15 Millionen Franken. Die Kosten werden von den Ausgleichsfonds der AHV, der IV und der EO übernommen, belasten also das Budget des Bundes nicht.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die E-Plattform 1. Säule soll frühestens im Jahr 2028 für die Versicherten verfügbar sein.
+  quote: Die E-Plattform 1. Säule soll mit Inkrafttreten des Gesetzes und der Verordnungen für die Versicherten zur Verfügung stehen, frühestens 2028.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 655 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 649 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 5fb7b7c2d9cd
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6582
+      outputTokens: 1158
+      seconds: 5.6
+      calls: 3
+      chf: 0.007423
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«richiedere calcoli provvisori delle rendite»: Der deutsche Satz sagt ''provisorische Rentenberechnungen vornehmen'', nicht ''anfordern'' (richiedere). Die Übersetzung fügt ''richiedere'' (anfordern) hinzu, was eine andere Handlung beschreibt.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz definiert Rahmenbedingungen für die elektronische Kommunikation, Anforderungen an Plattformen und Schnittstellen sowie Regeln für Identitätsnachweise, Datenschutz und Datensicherheit.
+  quote: Die BISS-Vorlage definiert die Rahmenbedingungen für eine effiziente und sichere elektronische Kommunikation für Versicherte, Sozialversicherungen und weitere Akteure. Es legt einerseits verbindliche Anforderungen an Plattformen für die elektronische Kommunikation und deren Schnittstellen fest und regelt andererseits die Anforderungen für die Identitätsnachweise, den Datenschutz und die Datensicherheit.
+  reason: Zitat hat 406 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:770cfcbebcb7b26a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250075
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10145
+    outputTokens: 2105
+    seconds: 32.0
+    calls: 4
+    chf: 0.002871
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

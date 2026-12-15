@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.3872, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243872
+number: '24.3872'
+title:
+  de: NIV. Kontrollen und Bestimmungen für landwirtschaftliche Bauten mit Tierhaltung anpassen
+  fr: Adapter les contrôles  et les normes OIBT pour les bâtiments agricoles détenant des animaux
+  it: Adeguare i controlli e le norme dell'OIBT per gli edifici agricoli dove si detengono animali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung der Niederspannungs-Installationsverordnung aufgrund von Streustrom.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Problematik von Streustrom anzuerkennen und die Niederspannungs-Installationsverordnung (NIV) anzupassen.
+      facts: [f1]
+    - text: Die Elektrosensibilität von Nutztieren, insbesondere von Milchvieh, solle bei obligatorischen Kontrollen elektrischer Anlagen berücksichtigt werden.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Regeln für elektrische Anlagen in der Landwirtschaft ändern.
+      facts: [f1]
+    - text: Es geht um das Problem von Streustrom.
+      facts: [f1]
+    - text: Die Empfindlichkeit von Tieren soll bei Kontrollen beachtet werden.
+      facts: [f2]
+    - text: Die Motion soll abgelehnt werden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande d'adapter l'OIBT en raison des courants vagabonds.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de reconnaître la problématique des courants vagabonds et d'adapter l'OIBT.
+      facts: [f1]
+    - text: L'électrosensibilité du bétail, notamment du bétail laitier, devrait être prise en compte lors des contrôles obligatoires des installations électriques.
+      facts: [f2]
+    - text: Le rejet de la Motion est demandé.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut changer les règles pour les installations électriques agricoles.
+      facts: [f1]
+    - text: Il s'agit du problème des courants vagabonds.
+      facts: [f1]
+    - text: La sensibilité des animaux doit être prise en compte lors des contrôles.
+      facts: [f2]
+    - text: La Motion doit être rejetée.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'adeguamento dell'OIBT a causa delle correnti vaganti.
+      facts: [f1]
+    summary:
+    - text: La mozione invita il Consiglio federale a riconoscere il problema delle correnti vaganti e ad adeguare l'ordinanza sugli impianti a bassa tensione (OIBT).
+      facts: [f1]
+    - text: L'elettrosensibilità del bestiame, in particolare dei bovini da latte, dovrebbe essere tenuta conto durante i controlli obbligatori degli impianti elettrici.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole per gli impianti elettrici in agricoltura.
+      facts: [f1]
+    - text: Riguarda il problema delle correnti vaganti.
+      facts: [f1]
+    - text: La sensibilità degli animali deve essere considerata nei controlli.
+      facts: [f2]
+    - text: La mozione deve essere respinta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Problematik von Streustrom anzuerkennen und die Niederspannungs-Installationsverordnung (NIV) anzupassen.
+  quote: Der Bundesrat wird beauftragt, die Problematik von Streustrom und seine negativen Folgen für Nutztiere anzuerkennen und die Bestimmungen der Niederspannungs-Installationsverordnung (NIV) anzupassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft der Motion regt an, die Elektrosensibilität von Nutztieren, insbesondere von Milchvieh, bei obligatorischen Kontrollen elektrischer Anlagen zu berücksichtigen.
+  quote: Bei den obligatorischen Kontrollen der elektrischen Anlagen in einem Betrieb sollte die Elektrosensibilität der Nutztiere berücksichtigt werden, insbesondere diejenige von Milchvieh.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Laut einer Studie der HAFL haben 37 Prozent der rund 1 500 befragten Landwirte Probleme mit Streustrom.
+  quote: Laut der Studie haben oder hatten 37 Prozent der rund 1 500 befragten Landwirtinnen und Landwirte Probleme mit Streustrom.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann das Wohlbefinden der Tiere durch Spannungsdifferenzen von mehr als 1 Volt beeinträchtigt werden.
+  quote: Das Wohlbefinden der Tiere kann durch Spannungsdifferenzen von mehr als 1 Volt beeinträchtigt werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 400b63492a3b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9652
+      outputTokens: 1819
+      seconds: 13.9
+      calls: 6
+      chf: 0.011248
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«l''OIBT»: Der deutsche Satz sagt Niederspannungs-Installationsverordnung, nicht OIBT (Ordonnance sur les installations à basse tension)'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«l''OIBT»: Der deutsche Satz sagt Niederspannungs-Installationsverordnung (NIV), nicht OIBT'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«degli animali»: Der deutsche Satz sagt «Empfindlichkeit von Tieren», die Übersetzung lässt den Bezug zu Elektrosensibilität/Elektrizität weg, was eine andere Aussage ergibt'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass eine Anpassung der NIV oder NIN nicht notwendig ist, da korrekt installierte Potenzialausglemse Spannungsdifferenzen von nur wenigen Millivolt aufweisen.
+  quote: Bei korrekt installiertem Potenzialausgleich gemäss NIN betragen die Spannungsdifferenzen nur wenige Millivolt. Damit ist sichergestellt, dass das Wohlbefinden der Tiere nicht beeinträchtigt wird. Niederspannungsinstallationen, die nicht den geltenden Vorschriften der NIV und NIN entsprechen, müssen instand gestellt werden. Liegt die Ursache ausserhalb der betroffenen Niederspannungsinstallation, z. B. in einer Transformatorenstation, einem anderen Gebäude oder bei Leitungen in der Nachbarschaft, so sind vom gestörten Installationseigentümer allenfalls Schritte gegen den Störer zu prüfen und zu ergreifen. Hierbei sind Rechtsvorschriften ausserhalb der Elektrizitätsgesetzgebung einschlägig. Eine Anpassung der NIV oder NIN ist daher nicht notwendig.
+  reason: Zitat hat 757 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:44+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:30a258f780e43446
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243872
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15454
+    outputTokens: 1605
+    seconds: 26.0
+    calls: 7
+    chf: 0.003733
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Die Zitate nennen nicht, wer die Ablehnung beantragt. Die amtlichen Angaben enthalten keine Information zum Antragsteller der Ablehnung.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat will»: Die Zitate nennen nicht, wer die Ablehnung will. Die amtlichen Angaben enthalten keine Information zum Antragsteller der Ablehnung.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

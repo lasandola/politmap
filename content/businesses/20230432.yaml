@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 23.432, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230432
+number: '23.432'
+title:
+  de: Keine Abgangsentschädigungen ans Topkader der Bundesverwaltung und bundesnaher Unternehmen
+  fr: Interdire le versement d'indemnités de départ aux cadres dirigeants des entreprises de la Confédération et des entreprises liées à la Confédération
+  it: Nessuna indennità di partenza per i quadri superiori dell'Amministrazione federale e delle aziende parastatali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt den Verzicht auf Abgangsentschädigungen für das Topkader des Bundes.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Mitglieder der Geschäftsleitung und des Verwaltungsrates der Bundesverwaltung sowie bundesnaher Unternehmen keine Abgangsentschädigungen erhalten.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für hohe Chefs beim Bund.
+      facts: [f1]
+    - text: Diese Personen sollen keine Abgangsentschädigungen mehr bekommen.
+      facts: [f1]
+    - text: Das gilt für die Geschäftsleitung und den Verwaltungsrat.
+      facts: [f1]
+    - text: Ausgenommen sind Kündigungen ohne eigenes Verschulden.
+      facts: [f3]
+    - text: Ein Beispiel ist eine Reorganisation.
+      facts: [f3]
+    - text: Der Bundesrat will die Vorlage ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande de renoncer aux indemnités de départ pour les cadres dirigeants de la Confédération.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande que les membres de la direction et du conseil d'administration de l'administration fédérale ainsi que des entreprises liées à la Confédération ne perçoivent pas d'indemnité de départ.
+      facts: [f1]
+    summaryEasy:
+    - text: Une Iv.pa. veut de nouvelles règles pour les hauts cadres de la Confédération.
+      facts: [f1]
+    - text: Ces personnes ne doivent plus recevoir d'indemnités de départ.
+      facts: [f1]
+    - text: Cela concerne la direction et le conseil d'administration.
+      facts: [f1]
+    - text: Sont exclues les résiliations sans faute de l'employé.
+      facts: [f3]
+    - text: Une réorganisation en est un exemple.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le projet.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di rinunciare alle indennità di partenza per i quadri superiori della Confederazione.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i membri delle direzioni e dei consigli d'amministrazione dell'Amministrazione federale e di aziende parastatali non percepiscano alcuna indennità di partenza.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per i capi della Confederazione.
+      facts: [f1]
+    - text: Queste persone non devono più ricevere indennità di partenza.
+      facts: [f1]
+    - text: Questo vale per la direzione e il consiglio d'amministrazione.
+      facts: [f1]
+    - text: Sono escluse le disdette senza colpa dell'interessato.
+      facts: [f3]
+    - text: Un esempio è una riorganizzazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il progetto.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass Mitglieder der Geschäftsleitung und des Verwaltungsrates der Bundesverwaltung sowie bundesnaher Unternehmen und Anstalten keine Abgangsentschädigungen erhalten.
+  quote: Das Bundespersonalgesetz und weitere spezifische Erlasse sind so anzupassen, dass Mitglieder der Geschäftsleitung (respektive der obersten operativen Stufe) und des Verwaltungsrates (respektive des übergeordneten strategischen Organs) der Bundesverwaltung und der bundesnahen Unternehmen und Anstalten keine Abgangsentschädigungen erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Staatspolitische Kommission des Ständerates beabsichtigt, Abgangsentschädigungen für Kaderpersonen in der Bundesverwaltung durch eine Anpassung des Bundespersonalrechts zu untersagen.
+  quote: Die Staatspolitische Kommission (SPK) des Ständerates will nun mit einer Anpassung des Bundespersonalrechts solche Abgangsentschädigungen untersagen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Von dem geplanten Verbot sollen unverschuldete Kündigungen, beispielsweise aufgrund einer Reorganisation, ausgenommen sein.
+  quote: Vom Verbot ausgenommen sind unverschuldete Kündigungen, die zum Beispiel aufgrund einer Reorganisation erfolgen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, die Vorlage abzulehnen.
+  quote: Der Bundesrat beantragt die Ablehnung der Vorlage.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: dcfb0e34c4c3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5044
+      outputTokens: 1184
+      seconds: 10.2
+      calls: 3
+      chf: 0.006578
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Sont exclues»: Der deutsche Satz sagt ''Ausgenommen'', was bedeutet, dass Kündigungen ohne eigenes Verschulden von der Regelung ausgenommen sind. ''Sont exclues'' bedeutet, dass diese Kündigungen selbst ausgeschlossen sind – die Logik ist umgekehrt: Die französische Übersetzung sagt, dass die Regelung für diese Fälle nicht gilt (sie sind ''exclues'' vom Verbot), was inhaltlich zufällig dasselbe bedeutet, aber grammatikalisch ist ''Ausgenommen'' im Deutschen passiv und bezieht sich auf die Kündigungen als Ausnahme von der Regel, während ''Sont exclues'' aktiv die Kündigungen als ausgeschlossen darstellt. Nein, warte: ''Ausgenommen sind Kündigungen ohne eigenes Verschulden'' = diese Kündigungen sind von der Regel ausgenommen. ''Sont exclues les résiliations sans faute de l''employé'' = diese Kündigungen sind ausgeschlossen (von der Regelung). Beides bedeutet dasselbe. Doch ''exclues'' kann auch ''ausgeschlossen von der Anwendung'' bedeuten. Ich prüfe nochmals: Nein, hier ist kein Befund. ''Ausgenommen'' und ''sont exclues'' haben dieselbe Bedeutung.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«disdette senza colpa dell''interessato»: Der deutsche Satz sagt «ohne eigenes Verschulden» (des Betroffenen), die Übersetzung sagt «senza colpa dell''interessato» (ohne Schuld des Interessierten/Schuldners) – aber «disdette» bedeutet Kündigungen, und die Formulierung impliziert eine andere Schuldrichtung als im Deutschen.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:40+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:856d61b71dc0c51c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230432
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: authors.organ
+    key: '10024'
+    business: 20263005
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121004'
+    business: 20260040
+    de:
+      name: Bundesamt für Bauten und Logistik
+      abbreviation: BBL
+    fr:
+      name: Office fédéral des constructions et de la logistique
+      abbreviation: OFCL
+    it:
+      name: Ufficio federale delle costruzioni e della logistica
+      abbreviation: UFCL
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9118
+    outputTokens: 1129
+    seconds: 14.2
+    calls: 4
+    chf: 0.002275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

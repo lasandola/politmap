@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 24.3873, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243873
+number: '24.3873'
+title:
+  de: Streustrom. Tierhaltung von der Plage befreien und Spezialistinnen und Spezialisten in diesem Bereich ausbilden
+  fr: Courants vagabonds. Endiguer le fléau pour les élevages et former des spécialistes en la matière
+  it: Correnti vaganti. Ridurne l'impatto sugli allevamenti e formare specialisti in questo settore
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Förderung von Spezialisten zur Erkennung von Streustrom und die Anpassung von Normen.
+      facts: [f1, f4]
+    summary:
+    - text: Die Motion fordert die Ausbildung von Spezialisten zur Beratung von Landwirten sowie die Anpassung der Niederspannungs-Installationsverordnung (NIV).
+      facts: [f1, f4]
+    - text: Laut Begründung kann Streustrom zu verminderter Leistung, zum Tod von Tieren und zu finanziellen Verlusten führen.
+      facts: [f3]
+    - text: Der Bundesrat verweist auf die vom SBV initiierte und vom Bund finanzierte Plattform Streuströme von AGRIDEA und beantragt die Ablehnung der Motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Laut Begründung kann Streustrom Tiere töten.
+      facts: [f3]
+    - text: Gemäss Begründung führt dies zu finanziellen Verlusten.
+      facts: [f3]
+    - text: Eine Motion will mehr Fachleute für dieses Problem ausbilden.
+      facts: [f1]
+    - text: Sie fordert auch neue Regeln für Elektro-Installationen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une Motion demande de promouvoir des spécialistes pour détecter les courants vagabonds et d'adapter des normes.
+      facts: [f1, f4]
+    summary:
+    - text: La Motion demande la formation de spécialistes pour conseiller les agriculteurs ainsi que l'adaptation de l'OIBT.
+      facts: [f1, f4]
+    - text: Selon le développement, les courants vagabonds peuvent entraîner une diminution des performances, la mort d'animaux et des pertes financières.
+      facts: [f3]
+    - text: Le Conseil fédéral renvoie à la plateforme sur les courants vagabonds d'AGRIDEA, initiée par l'USP et financée par la Confédération, et propose le rejet de la Motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Selon le développement, les courants vagabonds peuvent tuer des animaux.
+      facts: [f3]
+    - text: Selon le développement, cela entraîne des pertes financières.
+      facts: [f3]
+    - text: Une Motion veut former plus de spécialistes pour ce problème.
+      facts: [f1]
+    - text: Selon le développement, elle demande aussi de nouvelles règles pour les installations électriques.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede di promuovere specialisti per rilevare le correnti vaganti e di adeguare le norme.
+      facts: [f1, f4]
+    summary:
+    - text: La mozione chiede la formazione di specialisti per consulenze agli allevatori e l'adeguamento dell'ordinanza sugli impianti a bassa tensione (OIBT).
+      facts: [f1, f4]
+    - text: Secondo la motivazione, le correnti vaganti possono portare a una riduzione delle prestazioni, alla morte degli animali e a perdite finanziarie.
+      facts: [f3]
+    - text: Il Consiglio federale rimanda alla piattaforma sulle correnti vaganti di AGRIDEA, promossa dall'USC e finanziata dalla Confederazione, e propone di respingere la mozione.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Secondo la motivazione, le correnti vaganti possono uccidere gli animali.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò causa perdite finanziarie.
+      facts: [f3]
+    - text: Una mozione vuole formare più esperti per questo problema.
+      facts: [f1]
+    - text: Secondo la motivazione, chiede anche nuove regole per gli impianti elettrici.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Ausbildung von Spezialisten fördern, die Streustrom erkennen und Landwirte zu Schutzmassnahmen für Tiere beraten können.
+  quote: Der Bundesrat wird beauftragt, die Ausbildung von Spezialistinnen und Spezialisten (in verschiedenen Bereichen) zu fördern, die Streustrom erkennen sollen und Landwirtinnen und Landwirte über Massnahmen zum Schutz ihrer Tiere beraten können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut einer Studie der HAFL kommt Streustrom insbesondere in Milchviehbetrieben häufig vor.
+  quote: Die Ergebnisse der Studie zeigen, dass Streustrom insbesondere in Milchviehbetrieben häufig vorkommt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Streustrom zu verminderter Leistung bis hin zum Tod der Tiere sowie zu erheblichen finanziellen Verlusten führen kann.
+  quote: Diese Problematik kann verheerende Folgen für den Tierbestand haben, die von einer verminderten Leistung bis zum Tod der Tiere reichen. Auch die finanziellen Verluste der betroffenen Betriebe sind beträchtlich und können ihre wirtschaftliche Tragfähigkeit gefährden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Motion fordert die Anpassung der Normen der Niederspannungs-Installationsverordnung (NIV) und die Ausbildung kompetenter Spezialisten.
+  quote: Die Problematik von Streustrom muss anerkannt werden, die Normen der Niederspannungs-Installationsverordnung (NIV) müssen angepasst werden und es müssen kompetente Spezialistinnen und Spezialisten ausgebildet werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann das Wohlbefinden der Tiere durch Spannungsdifferenzen von mehr als 1 Volt beeinträchtigt werden.
+  quote: Das Wohlbefinden der Tiere kann durch Spannungsdifferenzen von mehr als 1 Volt beeinträchtigt werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf die vom Bund finanzierte Plattform Streuströme von AGRIDEA, welche Fachkompetenz bündelt und betroffene Betriebe unterstützt.
+  quote: Der Schweizer Bauernverband (SBV) hat die Plattform Streuströme von AGRIDEA initiiert. Sie wird vom Bund finanziert und bündelt die Fachkompetenz im Bereich Streuströme.
+- id: f7
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates ist eine Anpassung der NIV oder NIN nicht notwendig.
+  quote: Eine Anpassung der NIV oder NIN ist daher nicht notwendig.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 22b478dcf8fc
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11828
+      outputTokens: 2279
+      seconds: 21.5
+      calls: 7
+      chf: 0.013934
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«l''adaptation de l''OIBT»: Der deutsche Satz sagt ''Anpassung der Niederspannungs-Installationsverordnung (NIV)'', nicht OIBT'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«initiée par l''USP»: Der deutsche Satz sagt ''vom SBV initiiert'', nicht USP'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz hat keinen Quellenverweis wie ''Laut Begründung'' oder ''Gemäss Begründung'', sondern beginnt direkt mit ''führt dies'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«plus»: Der deutsche Satz sagt ''Fachleute'', nicht ''mehr Fachleute'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz hat keinen Quellenverweis, er beginnt direkt mit ''Sie fordert auch'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«promossa dall''USC»: Der deutsche Satz sagt SBV (Schweizerischer Bauernverband), nicht USC (Unione svizzera dei contadini).'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'' oder ''gemäss Begründung'', sondern stellt die Forderung direkt dar.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f197551505cd4bf5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243873
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20818
+    outputTokens: 2078
+    seconds: 30.2
+    calls: 9
+    chf: 0.004995
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«vom Bund finanzierte»: Die Zitate sagen, die Plattform wurde vom SBV initiiert und wird vom Bund finanziert; der Satz verschweigt den SBV als Initiator und behauptet fälschlich, der Bundesrat verweise selbst auf die Finanzierung als Grund für die Ablehnung.'
+    previous:
+      de.summary.3: Der Bundesrat verweist auf die vom Bund finanzierte Plattform Streuströme von AGRIDEA und beantragt die Ablehnung der Motion.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

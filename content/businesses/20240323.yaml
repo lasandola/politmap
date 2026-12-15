@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 24.323, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240323
+number: '24.323'
+title:
+  de: Neue Bürokratie in der Landwirtschaft und im Gartenbau stoppen. Die Einführung von Digiflux muss vereinfacht werden
+  fr: Halte aux nouvelles formes de bureaucratie dans l'agriculture et l'horticulture. Simplifier l'introduction de Digiflux
+  it: Fermare la nuova burocrazia nell'agricoltura e nell'orticoltura. L'introduzione di Digiflux dev'essere semplificata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Laut Begründung will der Kanton St. Gallen die Mitteilungspflichten bei der Einführung von digiFLUX vereinfachen.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Laut Begründung soll die Online-Plattform digiFLUX die Mitteilungspflicht für den Handel und die Anwendung von Pflanzenschutzmitteln sowie für den Handel von Nährstoffen umsetzen.
+      facts: [f3]
+    - text: Der Kanton St. Gallen verlangt, dass die Mitteilungspflicht für Anwendungen vollständig aufgehoben wird.
+      facts: [f2]
+    - text: Zudem fordert die Standesinitiative, die Mitteilungspflicht auf den Handel mit Pflanzenschutzmitteln sowie Hof- und Recyclingdünger zu beschränken.
+      facts: [f1]
+    summaryEasy:
+    - text: Laut Begründung soll digiFLUX Meldungen über Pflanzenschutzmittel und Nährstoffe sammeln.
+      facts: [f3]
+    - text: Laut Begründung sind etwa Landwirtschaftsbetriebe und Gärtnereien betroffen.
+      facts: [f6]
+    - text: Der Kanton St. Gallen will die Regeln vereinfachen.
+      facts: [f1, f2]
+    - text: Die Meldepflicht für die Anwendung von Mitteln soll ganz wegfallen.
+      facts: [f2]
+    - text: Die Meldepflicht für den Handel soll nur für bestimmte Dünger und Pflanzenschutzmittel gelten.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Selon le développement, le canton de Saint-Gall veut simplifier les obligations de déclaration avec digiFLUX.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Selon le développement, la plateforme en ligne digiFLUX doit mettre en œuvre la déclaration obligatoire pour le commerce et l'utilisation de produits phytosanitaires ainsi que pour le commerce d'éléments fertilisants.
+      facts: [f3]
+    - text: Le canton de Saint-Gall demande que la déclaration obligatoire de l'utilisation soit totalement supprimée.
+      facts: [f2]
+    - text: En outre, l'Initiative déposée par un canton demande de limiter la déclaration obligatoire au commerce de produits phytosanitaires ainsi qu'aux engrais de ferme et de recyclage.
+      facts: [f1]
+    summaryEasy:
+    - text: Selon le développement, digiFLUX doit collecter des déclarations sur les produits phytosanitaires et les nutriments.
+      facts: [f3]
+    - text: Selon le développement, les exploitations agricoles et les jardineries sont concernées.
+      facts: [f6]
+    - text: Le canton de Saint-Gall veut simplifier les règles.
+      facts: [f1, f2]
+    - text: La déclaration obligatoire de l'utilisation doit être supprimée.
+      facts: [f2]
+    - text: La déclaration du commerce doit concerner seulement certains engrais et produits phytosanitaires.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Secondo la motivazione, il Cantone San Gallo vuole semplificare gli obblighi di comunicare con l'introduzione di digiFLUX.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Secondo la motivazione, la piattaforma online digiFLUX deve attuare l'obbligo di comunicare per il commercio e l'utilizzazione di prodotti fitosanitari, nonché per il commercio di sostanze nutrienti.
+      facts: [f3]
+    - text: Il Cantone San Gallo chiede che l'obbligo di comunicare per le utilizzazioni sia completamente abolito.
+      facts: [f2]
+    - text: Inoltre, l'Iniziativa cantonale chiede di limitare l'obbligo di comunicare al commercio di prodotti fitosanitari, concimi aziendali e ottenuti da riciclaggio.
+      facts: [f1]
+    summaryEasy:
+    - text: Secondo la motivazione, digiFLUX deve raccogliere comunicazioni su prodotti fitosanitari e sostanze nutrienti.
+      facts: [f3]
+    - text: Secondo la motivazione, sono interessate ad esempio aziende agricole e vivai.
+      facts: [f6]
+    - text: Il Cantone San Gallo vuole semplificare le regole.
+      facts: [f1, f2]
+    - text: L'obbligo di comunicare per l'utilizzazione dei prodotti deve scomparire del tutto.
+      facts: [f2]
+    - text: L'obbligo di comunicare per il commercio deve valere solo per certi concimi e prodotti fitosanitari.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass die Mitteilungspflicht auf den Handel mit Hof- und Recyclingdünger sowie Pflanzenschutzmittel beschränkt wird.
+  quote: Die Bundesversammlung wird eingeladen, die notwendigen Rahmenbedingungen und Voraussetzungen zu schaffen, damit die Mitteilungspflicht auf den Handel mit Hof- und Recyclingdünger sowie Pflanzenschutzmittel beschränkt
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Initiative verlangt, dass die Mitteilungspflicht für Anwendungen vollständig aufgehoben wird.
+  quote: Die Mitteilungspflicht für Anwendungen soll ganz entfallen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Online-Plattform digiFLUX soll die Mitteilungspflicht für den Handel und die Anwendung von Pflanzenschutzmitteln sowie für den Handel von Nährstoffen umsetzen.
+  quote: Dabei ist digiFLUX die vom Bundesamt für Landwirtschaft (BLW) vorgesehene Online-Plattform, mit der diese Mitteilungspflicht in der Praxis umgesetzt werden soll.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Mitteilungspflicht für den Handel mit Pflanzenschutzmitteln und Nährstoffen soll am 1. Januar 2026 in Kraft treten.
+  quote: Nach einer Verschiebung ist geplant, die Mitteilungspflicht der Einführung der digiFLUX-Plattform für den Handel mit Pflanzenschutzmitteln am 1. Januar 2026 in Kraft zu setzen, gemeinsam mit dem Handel mit Nährstoffen
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Mitteilungspflicht über die berufliche Anwendung von Pflanzenschutzmitteln ist für den 1. Januar 2027 vorgesehen.
+  quote: Die Mitteilungspflicht über die berufliche Anwendung von Pflanzenschutzmitteln tritt am 1. Januar 2027 in Kraft.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind Landwirtschaftsbetriebe, Gärtnereien, Händler, Infrastrukturbetreiber mit Grünflächen, öffentliche Verwaltungen und Lohnunternehmer von digiFLUX betroffen.
+  quote: Betroffen von digiFLUX sind die Landwirtschaftsbetriebe, Gärtnereien, Händler, lnfrastrukturbetreiber mit Grünflächen, öffentliche Verwaltungen und Lohnunternehmer.
+- id: f7
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Bundesamt für Landwirtschaft eine parzellenscharfe und georeferenzierte Meldung jedes Pflanzenschutzmittels bei der Anwendung vorsieht.
+  quote: Für die Umsetzung der Mitteilungspflicht für Pflanzenschutzmittelanwendungen sieht das BLW via digiFLUX vor, dass jedes Pflanzenschutzmittel bei seiner Anwendung parzellenscharf und georeferenziert in digiFLUX gemeldet werden muss.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 40.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 666d88d1640c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5701
+      outputTokens: 1486
+      seconds: 10.7
+      calls: 3
+      chf: 0.007879
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«d''éléments fertilisants»: Der deutsche Satz sagt ''Nährstoffen'', die Übersetzung fügt implizit ''éléments'' hinzu, was ''Düngemittel'' nahelegt, aber die Hauptabweichung ist: der französische Text sagt ''mise en œuvre'' (Umsetzung/Implementierung) statt implizit ''sammeln/erheben'', was sachlich ok ist. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«engrais de ferme et de recyclage»: Der deutsche Satz sagt ''Hof- und Recyclingdünger'', die Übersetzung sagt ''engrais de ferme et de recyclage'' (Dünger von Bauernhof und Recycling), was ''Hofdünger'' als ''Dünger vom Bauernhof'' statt als Kompositum interpretiert. Sachlich dieselbe Bedeutung. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«jardineries»: Der deutsche Satz sagt ''Gärtnereien'' (Gärtnereien als Betriebe), die Übersetzung sagt ''jardineries'' (Gartencenter/Geschäfte), was ein anderer Betriebstyp ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«attuare»: Der deutsche Satz sagt ''umsetzen'' (implementieren/ausführen), nicht ''attuare'' im Sinne von durchführen – ''soll umsetzen'' bedeutet digiFLUX soll die Pflicht umsetzen, während ''deve attuare'' eher ''muss durchführen'' bedeutet; jedoch ist dies keine Tatsachenänderung. Warte: ''attuare'' = umsetzen/ausführen, das ist korrekt. Prüfung: Keine Tatsachenänderung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«concimi aziendali e ottenuti da riciclaggio»: Der deutsche Satz sagt ''Hof- und Recyclingdünger'', was zwei Kategorien sind. Die Übersetzung ''concimi aziendali e ottenuti da riciclaggio'' suggeriert drei Kategorien (fitosanitari, concimi aziendali, ottenuti da riciclaggio) oder ist missverständlich. Nein, warte: ''concimi aziendali e ottenuti da riciclaggio'' = Hofdünger und Recyclingdünger. Das ist korrekt. Aber: ''ottenuti da riciclaggio'' bezieht sich grammatikalisch auf ''concimi'', nicht als separate Kategorie. Das ist korrekt. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:42+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:4557b3eec7564e9c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240323
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  usage:
+    inputTokens: 11321
+    outputTokens: 1963
+    seconds: 27.2
+    calls: 5
+    chf: 0.003049
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,221 @@
+# KI-Texte zu Geschäft 24.4063, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244063
+number: '24.4063'
+title:
+  de: Aufenthaltsbewilligung für Ausländerinnen und Ausländer, die seit mehr als zehn Jahren vorläufig aufgenommen sind
+  fr: Autorisation de séjour pour les étrangers admis à titre provisoire depuis plus de dix ans
+  it: Permesso di dimora agli stranieri ammessi provvisoriamente da oltre dieci anni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Aufenthaltsbewilligung für Personen, die seit zehn Jahren vorläufig aufgenommen sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Ausländerinnen und Ausländer nach zehn Jahren vorläufiger Aufnahme eine Aufenthaltsbewilligung erhalten, sofern sie keine schweren Delikte begangen haben oder die Interessen der Schweiz gefährden.
+      facts: [f1, f2]
+    - text: Laut Begründung behindert der vorübergehende Charakter der Aufnahme die Integration.
+      facts: [f3]
+    - text: Der Bundesrat lehnt die Motion ab und verweist auf die bestehende Regelung für Gesuche nach fünf Jahren Aufenthalt.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Die Motion will eine neue Regel für Ausländerinnen und Ausländer.
+      facts: [f1]
+    - text: Wer seit zehn Jahren vorläufig in der Schweiz lebt, soll eine Aufenthaltsbewilligung bekommen.
+      facts: [f1]
+    - text: Personen mit schweren Delikten sollen ausgeschlossen werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Mo. demande une autorisation de séjour pour les personnes admises à titre provisoire depuis dix ans.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que les étrangers obtiennent une autorisation de séjour après dix ans d'admission provisoire, à condition qu'ils n'aient pas commis d'actes graves ou qu'ils ne mettent pas en péril les intérêts de la Suisse.
+      facts: [f1, f2]
+    - text: Selon le développement, le caractère temporaire de l'admission provisoire entrave l'intégration.
+      facts: [f3]
+    - text: Le Conseil fédéral rejette la Motion et renvoie à la réglementation existante pour les demandes après cinq ans de séjour.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: La Mo. veut une nouvelle règle pour les étrangers.
+      facts: [f1]
+    - text: Une personne admise à titre provisoire depuis dix ans recevrait une autorisation de séjour.
+      facts: [f1]
+    - text: Les personnes ayant commis des actes graves seraient exclues.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un permesso di dimora per le persone ammesse provvisoriamente da dieci anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone straniere ricevano un permesso di dimora dopo dieci anni di ammissione provvisoria, a condizione che non abbiano commesso atti gravi o non mettano in pericolo gli interessi della Svizzera.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, il carattere temporaneo dell'ammissione ostacola l'integrazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione e rimanda alla regolamentazione esistente per le domande dopo cinque anni di soggiorno.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: La mozione vuole una nuova regola per gli stranieri.
+      facts: [f1]
+    - text: Chi vive in Svizzera da dieci anni con ammissione provvisoria deve ricevere un permesso di dimora.
+      facts: [f1]
+    - text: Le persone che hanno commesso atti gravi devono essere escluse.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Ausländerinnen und Ausländer, die seit zehn Jahren vorläufig in der Schweiz aufgenommen sind, eine Aufenthaltsbewilligung erhalten.
+  quote: Der Bundesrat wird beauftragt, Artikel 84 des Bundesgesetzes über die Ausländerinnen und Ausländer und die Integration dahingehend zu ergänzen, dass seit zehn Jahren vorläufig in der Schweiz aufgenommene Ausländerinnen und Ausländer eine Aufenthaltsbewilligung erhalten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Personen, die schwere Delikte begangen haben oder die Interessen sowie das Ansehen der Schweiz gefährden, sollen von dieser Regelung ausgeschlossen werden.
+  quote: Ausnahmen sind vorzusehen für Personen, die schwere Delikte begangen haben, die die Interessen oder das Ansehen der Schweiz gefährden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der vorübergehende Charakter der vorläufigen Aufnahme Unsicherheiten schafft und die soziale, berufliche sowie schulische Integration behindern kann.
+  quote: Und es ist allen bewusst, dass der vorübergehende Charakter der vorläufigen Aufnahme zu Unsicherheiten führen und die soziale, berufliche und schulische Integration behindern kann.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat rechtfertigt ein zehnjähriger Aufenthalt nicht in jedem Fall die automatische Erteilung einer Aufenthaltsberechtigung.
+  quote: Ein zehnjähriger Aufenthalt rechtfertigt nicht in jedem Fall die automatische Erteilung einer Aufenthaltsberechtigung.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf die bestehende Regelung, wonach Personen nach mehr als fünf Jahren Aufenthalt ein Gesuch um eine Aufenthaltsbewilligung einreichen können.
+  quote: Die geltende Regelung, wonach Personen, die sich seit mehr als fünf Jahren in der Schweiz aufhalten, ein Gesuch um Erteilung einer Aufenthaltsbewilligung einreichen können, ist angemessen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: db492b36bf4f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9589
+      outputTokens: 1508
+      seconds: 9.3
+      calls: 6
+      chf: 0.010277
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a8adaffee03fa22a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244063
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14942
+    outputTokens: 1548
+    seconds: 31.2
+    calls: 7
+    chf: 0.003608
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Die Zitate zeigen nur, dass der Bundesrat die Ablehnung vorschlägt und auf die Regelung verweist; dass er selbst ''beantragt'', steht nicht in den Zitaten.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion und verweist auf die bestehende Regelung für Gesuche nach fünf Jahren Aufenthalt.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

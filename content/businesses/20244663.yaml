@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 24.4663, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244663
+number: '24.4663'
+title:
+  de: Keine Armut bei Kindern
+  fr: Lutter contre la pauvreté infantile
+  it: Stop alla povertà tra i minori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Vorlage für eine finanziell gesicherte Situation aller in der Schweiz wohnhaften Kinder.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Vorlage, die eine finanziell gesicherte Situation für alle in der Schweiz wohnhaften Kinder und Jugendlichen garantiert.
+      facts: [f1]
+    - text: Zur Berechnung der minimalen Existenzsicherung könnte die Systematik der Ergänzungsleistungen genutzt werden.
+      facts: [f2]
+    - text: Laut Begründung sind rund 134'000 Kinder von Armut betroffen und 184'000 armutsgefährdet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will eine finanzielle Sicherung für alle Kinder in der Schweiz.
+      facts: [f1]
+    - text: Die Berechnung soll sich an den Ergänzungsleistungen orientieren.
+      facts: [f2]
+    - text: Laut Begründung sind rund 134'000 Kinder arm.
+      facts: [f3]
+    - text: Laut Begründung sind weitere 184'000 armutsgefährdet.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La Motion demande un projet garantissant une situation financière sûre pour tous les enfants domiciliés en Suisse.
+      facts: [f1]
+    summary:
+    - text: La Motion demande un projet garantissant que tous les enfants et les adolescents domiciliés en Suisse puissent grandir dans une situation financière sûre.
+      facts: [f1]
+    - text: Le système des prestations complémentaires pourrait être utilisé pour le calcul de la couverture minimale des frais de subsistance.
+      facts: [f2]
+    - text: Selon le développement, environ 134 000 enfants sont touchés par la pauvreté et 184 000 sont menacés par elle.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La Motion veut une sécurité financière pour tous les enfants en Suisse.
+      facts: [f1]
+    - text: Le calcul doit s'orienter sur les prestations complémentaires.
+      facts: [f2]
+    - text: Selon le développement, environ 134 000 enfants sont pauvres.
+      facts: [f3]
+    - text: Selon le développement, 184 000 autres sont menacés par la pauvreté.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La Mo. chiede un progetto di legge per garantire una situazione finanziaria sicura a tutti i minori residenti in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede un progetto di legge che garantisca una situazione finanziaria sicura per tutti i bambini e i giovani residenti in Svizzera.
+      facts: [f1]
+    - text: Per calcolare il minimo vitale necessario si potrebbe utilizzare il sistema delle PC.
+      facts: [f2]
+    - text: Secondo la motivazione, circa 134'000 bambini sono colpiti dalla povertà e 184'000 sono a rischio.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: La Mo. vuole una sicurezza finanziaria per tutti i bambini in Svizzera.
+      facts: [f1]
+    - text: Il calcolo deve basarsi sulle PC.
+      facts: [f2]
+    - text: Secondo la motivazione, circa 134'000 bambini sono poveri.
+      facts: [f3]
+    - text: Secondo la motivazione, altri 184'000 sono a rischio povertà.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la Mo.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Vorlage, die eine finanziell gesicherte Situation für alle in der Schweiz wohnhaften Kinder und Jugendlichen garantiert.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage auszuarbeiten, die garantiert, dass alle in der Schweiz wohnhaften Kinder und Jugendlichen in einer finanziell gesicherten Situation aufwachsen, sich entwickeln und bilden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für die Berechnung der minimalen Existenzsicherung soll die Systematik der Ergänzungsleistungen herangezogen werden können.
+  quote: Zur Berechnung einer minimal garantierten Existenzsicherung kann die EL-Systematik herangezogen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass rund 134'000 Kinder in der Schweiz von Armut betroffen und weitere 184'000 armutsgefährdet sind.
+  quote: In der Schweiz sind rund 134'000 Kinder von Armut betroffen. Weitere 184'000 sind armutsgefährdet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gibt es grosse Unterschiede in der kantonalen Bekämpfung der Familienarmut.
+  quote: Die Unterschiede in der kantonalen Familienarmutsbekämpfung sind enorm.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone für die Unterstützung bedürftiger Menschen zuständig.
+  quote: Für die Unterstützung bedürftiger Menschen sind die Kantone zuständig (Art. 115 Bundesverfassung [BV; SR 101)]).
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: a36f11e54d3d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 4702
+      outputTokens: 1107
+      seconds: 8.4
+      calls: 3
+      chf: 0.006142
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«couverture minimale des frais de subsistance»: Der deutsche Satz sagt «minimale Existenzsicherung», nicht «minimale Deckung der Lebenshaltungskosten»; «Existenzsicherung» ist ein spezifischerer, technischer Begriff'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«autres»: Der deutsche Satz sagt nicht «andere», sondern nur «weitere 184''000 armutsgefährdet»; «autres» impliziert, dass es sich um eine zusätzliche, getrennte Gruppe handelt, was nicht explizit im Deutschen steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«necessario»: Der deutsche Satz sagt nur ''minimale Existenzsicherung'', nicht ''notwendige minimale Existenzsicherung'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve basarsi»: Der deutsche Satz sagt ''soll sich orientieren'', nicht ''muss sich basieren'''
+      kind: direction
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die Ausarbeitung einer Gesetzesvorlage derzeit nicht für angemessen, da das Parlament ähnliche Forderungen wiederholt abgewiesen hat.
+  quote: Das Bundesparlament hat sich seit den 2000er-Jahren mehrmals mit solchen Forderungen beschäftigt und diese stets abgewiesen, zuletzt bei der parlamentarischen Initiative Grüne Fraktion (22.484 «Kinder vor Armut schützen»), keine Folge gegeben, 26.9.2023 und der Motion Grüne Fraktion (20.3381 «Keine Kinderarmut»), Ablehnung im Erstrat, 11.5.2022. Vor diesem Hintergrund hält es der Bundesrat zurzeit nicht für angemessen, eine entsprechende Gesetzesvorlage auszuarbeiten.
+  reason: Zitat hat 472 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:873caac933fc14f7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244663
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11229
+    outputTokens: 1684
+    seconds: 26.6
+    calls: 5
+    chf: 0.002919
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,351 @@
+# KI-Texte zu Geschäft 25.073, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250073
+number: '25.073'
+title:
+  de: Schweizerisches Zivilgesetzbuch. Änderung (Erleichterte Stiefkindadoption)
+  fr: Code civil suisse. Modification (Adoption facilitée de l’enfant du conjoint ou du partenaire)
+  it: Codice civile svizzero. Modifica (Adozione agevolata del figliastro)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Stiefkindadoption für Kinder, die ab Geburt mit beiden Elternteilen zusammenleben, erleichtern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Stiefkindadoption für Kinder erleichtern, die ab Geburt mit dem rechtlichen Elternteil und dem Wunschelternteil zusammenleben.
+      facts: [f1]
+    - text: Laut Bundesrat soll in diesen Fällen auf die Voraussetzung eines einjährigen Pflegeverhältnisses verzichtet werden.
+      facts: [f2]
+    - text: Zudem soll das Zivilgesetzbuch so geändert werden, dass volljährige Personen auch dann adoptiert werden können, wenn die Partnerschaft zwischen dem rechtlichen Elternteil und der adoptionswilligen Person nicht mehr besteht.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will die Stiefkindadoption erleichtern.
+      facts: [f1]
+    - text: Das gilt für Kinder, die ab der Geburt mit beiden Elternteilen zusammenleben.
+      facts: [f1]
+    - text: Laut Bundesrat braucht es dann kein einjähriges Pflegeverhältnis mehr.
+      facts: [f2]
+    - text: Auch Erwachsene sollen künftig adoptiert werden können.
+      facts: [f3]
+    - text: Das gilt auch, wenn die Partner nicht mehr zusammen sind.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut faciliter l'adoption de l'enfant du conjoint ou du partenaire pour les enfants vivant avec les deux parents dès la naissance.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut faciliter l'adoption de l'enfant du conjoint ou du partenaire pour les enfants qui vivent dès la naissance avec le parent juridique et le parent d'intention.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, il convient de renoncer, dans ces cas, à la condition d'un an de soins nourriciers.
+      facts: [f2]
+    - text: En outre, le code civil doit être modifié pour que des personnes majeures puissent être adoptées même si le lien de mariage ou de partenariat enregistré entre le parent juridique et la personne désireuse d'adopter n'existe plus.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut faciliter l'adoption de l'enfant du conjoint ou du partenaire.
+      facts: [f1]
+    - text: Cela concerne les enfants vivant avec les deux parents dès la naissance.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, un an de soins nourriciers ne sera plus nécessaire.
+      facts: [f2]
+    - text: Les adultes pourront aussi être adoptés à l'avenir.
+      facts: [f3]
+    - text: Cela s'applique même si les partenaires ne sont plus ensemble.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole agevolare l’adozione del figliastro per i bambini che vivono con entrambi i genitori dalla nascita.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole agevolare l’adozione del figliastro per i bambini che, sin dalla nascita, vivono con il genitore legale e il genitore intenzionale.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, in questi casi si dovrebbe rinunciare alla condizione di un rapporto di cura e educazione di un anno.
+      facts: [f2]
+    - text: Inoltre, il Codice civile dovrebbe essere modificato in modo che le persone maggiorenni possano essere adottate anche se l’unione tra il genitore legale e la persona che intende adottare è cessata.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole agevolare l’adozione del figliastro.
+      facts: [f1]
+    - text: Questo vale per i bambini che vivono con entrambi i genitori dalla nascita.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, non serve più un rapporto di cura di un anno.
+      facts: [f2]
+    - text: In futuro dovrebbero poter essere adottati anche gli adulti.
+      facts: [f3]
+    - text: Questo vale anche se i partner non stanno più insieme.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Stiefkindadoption für Kinder zu erleichtern, die ab Geburt mit dem rechtlichen Elternteil und dem Wunschelternteil zusammenleben.
+  quote: Kinder, die seit Geburt mit dem rechtlichen Elternteil und mit dem Wunschelternteil zusammenleben, sollen vom Wunschelternteil schneller adoptiert werden können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll bei diesen Familienkonstellationen auf die Voraussetzung eines einjährigen Pflegeverhältnisses verzichtet werden.
+  quote: Das Kind wird in eine gelebte Paarbeziehung hineingeboren und lebt ab Geburt sowohl mit dem rechtlichen Elternteil als auch mit dem sogenannten Wunschelternteil zusammen. Deshalb wird auf die Voraussetzung des einjährigen Pflegeverhältnisses verzichtet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Zivilgesetzbuch soll zudem so geändert werden, dass volljährige Personen auch dann adoptiert werden können, wenn die Partnerschaft zwischen dem rechtlichen Elternteil und der adoptionswilligen Person nicht mehr besteht.
+  quote: Künftig soll eine Person im Erwachsenenalter auch dann adoptiert werden können, wenn die Partnerschaft zwischen dem rechtlichen Elternteil und der adoptionswilligen Person nicht mehr besteht.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 149 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 9ca3399554a7
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Auch Erwachsene sollen künftig adoptiert werden können»: Das Zitat sagt, dass Erwachsene auch dann adoptiert werden können, wenn die Partnerschaft nicht mehr besteht – nicht, dass Erwachsene erst künftig generell adoptiert werden können. Erwachseneadoption war bereits vorher möglich.'
+    usage:
+      inputTokens: 16211
+      outputTokens: 3285
+      seconds: 20.4
+      calls: 9
+      chf: 0.019582
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«lien de mariage ou de partenariat enregistré»: Der deutsche Satz spricht nur von ''Partnerschaft'', nicht explizit von ''Ehe'' oder ''eingetragener Partnerschaft'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«à l''avenir»: Der deutsche Satz sagt ''sollen künftig adoptiert werden können'', was eine geplante Änderung bedeutet; ''à l''avenir'' ist ähnlich, aber der deutsche Satz betont die Möglichkeit (''können''), während der französische Satz eher eine allgemeine Zukunftsaussage macht. Jedoch: ''à l''avenir'' impliziert nicht die rechtliche Möglichkeit wie ''können''. Nein, eigentlich ist das ok bei genauerer Betrachtung – beide drücken die zukünftige Möglichkeit aus.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«genitore intenzionale»: Der deutsche Satz sagt ''Wunschelternteil'', nicht ''intenzionale Elternteil''. ''Intenzionale'' ist keine korrekte Übersetzung von ''Wunsch-''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«unione»: Der deutsche Satz sagt ''Partnerschaft'', nicht ''unione'' (Ehe/Verbindung). ''Partnerschaft'' ist ein spezifischer Rechtsbegriff.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:57+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:45accb5c7e947991
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250073
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18730
+    outputTokens: 1999
+    seconds: 29.5
+    calls: 10
+    chf: 0.004546
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«einfacher»: Das Zitat sagt, dass Erwachsene auch dann adoptiert werden können, wenn die Partnerschaft nicht mehr besteht. Es sagt nicht, dass die Adoption generell ''einfacher'' wird, sondern nur, dass eine bestimmte Voraussetzung entfällt.'
+    previous:
+      de.summaryEasy.4: Auch Erwachsene sollen künftig einfacher adoptiert werden können.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Bundesrat will die Stiefkindadoption erleichtern.
+      - Das gilt für Kinder, die ab der Geburt mit beiden Elternteilen zusammenleben.
+      - Laut Bundesrat braucht es dann kein einjähriges Pflegeverhältnis mehr.
+      - Auch Erwachsene sollen künftig adoptiert werden können.
+      - Das gilt auch, wenn die Partner nicht mehr zusammen sind.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 5717
+        outputTokens: 571
+        seconds: 9.5
+        calls: 3
+        chf: 0.001372
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5318
+        outputTokens: 952
+        seconds: 5.9
+        calls: 3
+        chf: 0.006047
+        structuredOutput: json_schema

@@ -1,0 +1,382 @@
+# KI-Texte zu Geschäft 23.433, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230433
+number: '23.433'
+title:
+  de: Schutz bedeutender Gebäude und Denkmäler vor Vandalismus und anderem politischen Pseudoaktivismus
+  fr: Protection des bâtiments et monuments remarquables contre les vandales et autres pseudo-activistes politiques
+  it: Proteggere gli edifici e i monumenti di pregio dai vandali e da altri pseudo-attivisti politici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will den Schutz von bedeutenden Gebäuden und Denkmälern vor Vandalismus verstärken.
+      facts: [f1, f5]
+    summary:
+    - text: Eine parlamentarische Initiative fordert eine Verschärfung der strafrechtlichen Sanktionen.
+      facts: [f5]
+    - text: Die Beschädigung geschützter öffentlicher Gebäude oder Denkmäler soll mit Freiheitsstrafe bis zu fünf Jahren oder einer Geldstrafe von nicht unter 90 Tagessätzen bestraft werden.
+      facts: [f1]
+    - text: Die Tat soll von Amtes wegen verfolgt werden.
+      facts: [f2]
+    - text: Laut Begründung müssen die strafrechtlichen Sanktionen verschärft werden, da der Schutz dieser Gebäude ungenügend sei.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will den Schutz von Gebäuden und Denkmälern verbessern.
+      facts: [f1, f5]
+    - text: Wer geschützte öffentliche Gebäude oder Denkmäler beschädigt, soll bestraft werden.
+      facts: [f1]
+    - text: Die Strafe soll eine Geldstrafe oder bis zu fünf Jahre Gefängnis sein.
+      facts: [f1]
+    - text: Der Staat soll solche Taten von Amtes wegen verfolgen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Selon le développement, une Iv.pa. veut renforcer la protection des bâtiments et monuments remarquables contre le vandalisme.
+      facts: [f1, f5]
+    summary:
+    - text: Une Iv.pa. demande un renforcement des sanctions pénales.
+      facts: [f5]
+    - text: La détérioration de bâtiments ou de monuments publics faisant l'objet d'une mesure de protection patrimoniale cantonale ou fédérale serait punie d'une peine privative de liberté de cinq ans au plus ou d'une peine pécuniaire de 90 jours-amende au moins.
+      facts: [f1]
+    - text: La poursuite aurait lieu d'office.
+      facts: [f2]
+    - text: Selon le développement, les sanctions pénales doivent être renforcées car la protection de ces bâtiments est insuffisante.
+      facts: [f5]
+    summaryEasy:
+    - text: Selon le développement, une Iv.pa. veut mieux protéger les bâtiments et monuments.
+      facts: [f1, f5]
+    - text: Celui qui endommage des bâtiments publics protégés serait puni.
+      facts: [f1]
+    - text: La peine serait une amende ou jusqu'à cinq ans de prison.
+      facts: [f1]
+    - text: L'État poursuivrait ces actes d'office.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare vuole rafforzare la protezione di edifici e monumenti di pregio dal vandalismo.
+      facts: [f1, f5]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede un inasprimento delle sanzioni penali.
+      facts: [f5]
+    - text: Il danneggiamento di edifici pubblici o monumenti protetti dovrebbe essere punito con una pena detentiva sino a cinque anni o con una pena pecuniaria di almeno 90 aliquote giornaliere.
+      facts: [f1]
+    - text: Il reato deve essere perseguito d'ufficio.
+      facts: [f2]
+    - text: Secondo la motivazione, le sanzioni penali devono essere inasprite poiché la protezione di questi edifici sarebbe insufficiente.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole migliorare la protezione di edifici e monumenti.
+      facts: [f1, f5]
+    - text: Chi danneggia edifici pubblici o monumenti protetti deve essere punito.
+      facts: [f1]
+    - text: La pena deve essere una multa o fino a cinque anni di prigione.
+      facts: [f1]
+    - text: Lo Stato deve perseguire tali reati d'ufficio.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht eine Ergänzung des Schweizerischen Strafgesetzbuchs vor, wonach die Beschädigung geschützter öffentlicher Gebäude oder Denkmäler mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft werden soll.
+  quote: Wer ein öffentliches Gebäude oder Denkmal, das Gegenstand einer Denkmalschutzmassnahme auf Kantons- oder Bundesebene ist, beschädigt, zerstört oder unbrauchbar macht, wird mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe nicht unter 90 Tagessätzen bestraft.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Tat soll von Amtes wegen verfolgt werden.
+  quote: Die Tat wird von Amtes wegen verfolgt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass bestehende kantonale Massnahmen primär vor Eingriffen der Eigentümer schützen, nicht aber vor Eingriffen Dritter.
+  quote: Diese Massnahmen zielen jedoch in erster Linie darauf ab, das Kulturerbe vor unglücklichen Eingriffen durch die Eigentümerinnen oder Eigentümer, z. B. bei Renovierungen, zu schützen, nicht aber vor Eingriffen Dritter.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden Gebäude und Denkmäler von militanten Extremisten unter politischem Vorwand beschmutzt oder beschädigt, um mediale Aufmerksamkeit zu erlangen.
+  quote: Militante Extremistinnen und Extremisten scheuen nicht davor zurück, Gebäude und Denkmäler unter einem vagen politischen Vorwand zu beschmutzen und zu beschädigen - in der Hoffnung, ihr Anliegen ins Rampenlicht der Medien zu rücken.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert eine Verschärfung der strafrechtlichen Sanktionen, da diese Gebäude in Friedenszeiten ungenügend vor Vandalismus geschützt seien.
+  quote: Aus diesem Grund müssen die strafrechtlichen Sanktionen gegen Personen verschärft werden, die ein öffentliches Gebäude oder Denkmal, das Gegenstand einer Denkmalschutzmassnahme auf Kantons- oder Bundesebene ist, beschädigen, zerstören oder unbrauchbar machen.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 5af5b6face1e
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«da der Schutz dieser Gebäude ungenügend sei»: Die Begründung nennt ''Aus diesem Grund'', aber nicht, dass der Schutz ungenügend sei.'
+    usage:
+      inputTokens: 20614
+      outputTokens: 10484
+      seconds: 86.7
+      calls: 12
+      chf: 0.04382
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«faisant l''objet d''une mesure de protection patrimoniale cantonale ou fédérale»: Der deutsche Satz sagt ''geschützte'' ohne Einschränkung auf kantonale oder föderale Denkmalschutz-Massnahmen; die Übersetzung fügt diese Einschränkung hinzu.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Verweis auf die Begründung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«bâtiments publics protégés»: Der deutsche Satz nennt ''geschützte öffentliche Gebäude oder Denkmäler''; die Übersetzung lässt die Denkmäler weg.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«di almeno 90 aliquote giornaliere»: Der deutsche Satz sagt «von nicht unter 90 Tagessätzen», die Übersetzung sagt «di almeno 90 aliquote giornaliere» – das ist korrekt. Warte: «non unter» = «almeno». Prüfe nochmals: Der deutsche Satz sagt «nicht unter 90 Tagessätzen», was «mindestens 90» bedeutet. «Di almeno 90» = mindestens 90. Das ist korrekt. Aber: Der deutsche Satz sagt «Freiheitsstrafe bis zu fünf Jahren oder einer Geldstrafe», die Übersetzung sagt «pena detentiva sino a cinque anni o con una pena pecuniaria». Das ist korrekt. Warte, ich muss prüfen: «sino a cinque anni» = «bis zu fünf Jahren», «di almeno 90» = «nicht unter 90». Das scheint korrekt. Aber: Der deutsche Satz sagt «geschützter öffentlicher Gebäude oder Denkmäler», die Übersetzung sagt «edifici pubblici o monumenti protetti» – die Reihenfolge ist anders, aber «pubblici» bezieht sich auf «edifici», «protetti» auf beides? Nein, grammatikalisch bezieht sich «protetti» nur auf «monumenti». Der deutsche Satz sagt «geschützte öffentliche Gebäude oder Denkmäler» – beides ist geschützt und öffentlich. Die Übersetzung sagt «edifici pubblici o monumenti protetti» – nur die Denkmäler sind explizit geschützt, die Gebäude nur öffentlich. Das ist ein Bedeutungsunterschied.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«edifici pubblici o monumenti protetti»: Der deutsche Satz sagt «geschützte öffentliche Gebäude oder Denkmäler» – beides ist geschützt und öffentlich. Die Übersetzung «edifici pubblici o monumenti protetti» lässt nur die Monumente explizit geschützt sein, die Gebäude nur öffentlich.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«devono essere inasprite»: Der deutsche Satz sagt «müssen... verschärft werden» mit Konjunktiv «sei» in der Begründung, was eine notwendige Konsequenz aus einer hypothetischen Annahme darstellt. Die Übersetzung «devono essere inasprite» mit «sarebbe insufficiente» drückt den Konjunktiv besser aus. Aber «devono» ist Indikativ, während «müssen» im Deutschen auch Indikativ ist. Die Übersetzung «devono» für «müssen» ist korrekt. Warte: Der deutsche Satz hat «müssen... verschärft werden, da... ungenügend sei». Das «sei» ist Konjunktiv II. Die Übersetzung hat «devono... inasprite, poiché... sarebbe insufficiente». «Sarebbe» ist Konditional, nicht Konjunktiv, aber drückt denselben irreellen/hypothetischen Charakter aus. Das ist akzeptabel. Aber: «Secondo la motivazione» für «Laut Begründung» ist korrekt. Hmm, ich muss prüfen, ob «devono» statt «müssen» ein Problem ist. Nein. Aber: Der deutsche Satz sagt «die strafrechtlichen Sanktionen», die Übersetzung «le sanzioni penali» – korrekt. Ich sehe keinen Fehler mehr. Warte nochmals: «poiché la protezione di questi edifici sarebbe insufficiente» – der deutsche Satz sagt «da der Schutz dieser Gebäude ungenügend sei». «Questi edifici» für «dieser Gebäude» – korrekt. Aber: Der deutsche Satz hat «dieser Gebäude» (Genitiv Plural), die Übersetzung «di questi edifici» – korrekt. Ich ändere zu ok.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:55+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2644ae908d00e8d5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230433
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 19666
+    outputTokens: 2670
+    seconds: 38.1
+    calls: 11
+    chf: 0.005001
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.teaser.1, fr.summaryEasy.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Ergänzung des Schweizerischen Strafgesetzbuchs»: Die Zitate und amtlichen Angaben nennen nicht das Schweizerische Strafgesetzbuch als zu ergänzendes Gesetz.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Geldstrafe»: Das Zitat sagt ''Geldstrafe nicht unter 90 Tagessätzen'', nicht nur ''Geldstrafe''.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«in Friedenszeiten»: Das Zitat der Begründung erwähnt ''Friedenszeiten'' nicht.'
+    previous:
+      de.summary.1: Eine parlamentarische Initiative verlangt eine Ergänzung des Schweizerischen Strafgesetzbuchs.
+      de.summary.2: Die Beschädigung geschützter öffentlicher Gebäude oder Denkmäler soll mit Freiheitsstrafe bis zu fünf Jahren oder Geldstrafe bestraft werden.
+      de.summary.4: Laut Begründung seien die Gebäude in Friedenszeiten ungenügend vor Vandalismus geschützt.
+    changedSentences: 3
+    retranslated: [fr.summary.1, fr.summary.2, fr.summary.4, it.summary.1, it.summary.2, it.summary.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+    previous:
+      summary:
+      - Eine parlamentarische Initiative fordert eine Verschärfung der strafrechtlichen Sanktionen.
+      - Die Beschädigung geschützter öffentlicher Gebäude oder Denkmäler soll mit Freiheitsstrafe bis zu fünf Jahren oder einer Geldstrafe von nicht unter 90 Tagessätzen bestraft werden.
+      - Die Tat soll von Amtes wegen verfolgt werden.
+      - Laut Begründung müssen die strafrechtlichen Sanktionen verschärft werden, da der Schutz dieser Gebäude ungenügend sei.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5377
+        outputTokens: 698
+        seconds: 9.9
+        calls: 3
+        chf: 0.001355
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6794
+        outputTokens: 2095
+        seconds: 15.4
+        calls: 4
+        chf: 0.010361
+        structuredOutput: json_schema

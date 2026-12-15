@@ -1,0 +1,443 @@
+# KI-Texte zu Geschäft 25.049, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250049
+number: '25.049'
+title:
+  de: Mobilitätsdateninfrastruktur (MODIG). Bundesgesetz
+  fr: Infrastructure de données sur la mobilité (LIDMo). Loi fédérale
+  it: Infrastruttura di dati sulla mobilità (LIDMo). Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat schlägt den Aufbau einer nationalen Mobilitätsdateninfrastruktur vor.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Nutzung und den Austausch von Mobilitätsdaten verbessern.
+      facts: [f1]
+    - text: Die nationale Mobilitätsdateninfrastruktur besteht aus der Nationalen Datenvernetzungsinfrastruktur Mobilität (NADIM) und dem «Verkehrsnetz CH».
+      facts: [f3]
+    - text: Zuständig für die Umsetzung ist ein neues Kompetenzzentrum beim Bundesamt für Verkehr; das «Verkehrsnetz CH» wird von swisstopo aufgebaut und betrieben.
+      facts: [f4]
+    - text: Der jährliche Finanzierungsbedarf steigt in den ersten zwölf Jahren von 17 Millionen auf 33 Millionen Franken.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will den Austausch von Mobilitätsdaten verbessern.
+      facts: [f1]
+    - text: Er schlägt eine nationale Mobilitätsdateninfrastruktur vor.
+      facts: [f1]
+    - text: Sie besteht aus der NADIM und dem «Verkehrsnetz CH».
+      facts: [f3]
+    - text: Ein Kompetenzzentrum beim BAV und swisstopo sind zuständig.
+      facts: [f4]
+    - text: Der jährliche Bedarf steigt in zwölf Jahren auf 33 Millionen Franken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose la mise en place d'une infrastructure nationale de données sur la mobilité.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut améliorer l'utilisation et l'échange des données sur la mobilité.
+      facts: [f1]
+    - text: L’infrastructure nationale de données sur la mobilité se compose de l’Infrastructure nationale de mise en réseau des données sur la mobilité (INDM) et du « Réseau des transports CH ».
+      facts: [f3]
+    - text: Un nouveau centre de compétence auprès de l’OFT est responsable de la mise en œuvre; le « Réseau des transports CH » est mis en place et exploité par swisstopo.
+      facts: [f4]
+    - text: Le besoin de financement annuel passera de 17 millions à 33 millions de francs au cours des douze premières années.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer l'échange de données sur la mobilité.
+      facts: [f1]
+    - text: Il propose une infrastructure nationale de données sur la mobilité.
+      facts: [f1]
+    - text: Elle se compose de l’INDM et du « Réseau des transports CH ».
+      facts: [f3]
+    - text: Un centre de compétence à l’OFT et swisstopo sont responsables.
+      facts: [f4]
+    - text: Le besoin annuel s'élève à 33 millions de francs en douze ans.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone lo sviluppo di un'infrastruttura nazionale di dati sulla mobilità.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole migliorare l'utilizzazione e lo scambio di dati sulla mobilità.
+      facts: [f1]
+    - text: L'infrastruttura di dati sulla mobilità è costituita dall'infrastruttura nazionale di interconnessione dei dati sulla mobilità (INIDM) e dalla «Rete dei trasporti CH».
+      facts: [f3]
+    - text: Un nuovo centro di competenza presso l'Ufficio federale dei trasporti è responsabile dell'attuazione; la «Rete dei trasporti CH» viene sviluppata e gestita da swisstopo.
+      facts: [f4]
+    - text: Il fabbisogno finanziario annuale aumenterà nei primi dodici anni da 17 milioni a 33 milioni di franchi.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare lo scambio di dati sulla mobilità.
+      facts: [f1]
+    - text: Propone un'infrastruttura nazionale di dati sulla mobilità.
+      facts: [f1]
+    - text: È costituita dall'INIDM e dalla «Rete dei trasporti CH».
+      facts: [f3]
+    - text: Sono responsabili un centro di competenza presso l'UFT e swisstopo.
+      facts: [f4]
+    - text: Il fabbisogno annuale salirà a 33 milioni di franchi in dodici anni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt den Aufbau einer nationalen Mobilitätsdateninfrastruktur vor, um die Nutzung und den Austausch von Mobilitätsdaten zu verbessern.
+  quote: Der Bundesrat will die Nutzung und den Austausch von Mobilitätsdaten verbessern. Damit sollen Infrastruktur und Angebote effizienter geplant, betrieben und genutzt werden. Er schlägt den Aufbau einer nationalen Mobilitätsdateninfrastruktur vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Infrastruktur setzt sich aus der Nationalen Datenvernetzungsinfrastruktur Mobilität (NADIM) und dem «Verkehrsnetz CH» zusammen.
+  quote: Die MODI besteht aus der Nationalen Datenvernetzungsinfrastruktur Mobilität (NADIM) und dem «Verkehrsnetz CH», der Nationalen Geodateninfrastruktur für die Mobilität.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Ein neues Kompetenzzentrum für Mobilitätsdaten beim Bundesamt für Verkehr sowie das Bundesamt für Landestopografie swisstopo sind für die Umsetzung zuständig.
+  quote: Zuständig ist ein neues Kompetenzzentrum für Mobilitätsdaten, das beim Bundesamt für Verkehr (BAV) angesiedelt wird. Das «Verkehrsnetz CH» wird vom Bundesamt für Landestopografie swisstopo aufgebaut und wird als Teil der MODI auch von diesem betrieben.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der jährliche Finanzierungsbedarf steigt in den ersten zwölf Jahren von 17 Millionen auf 33 Millionen Franken.
+  quote: In den ersten zwölf Jahren beträgt der jährliche Finanzierungsbedarf zunächst 17 Millionen Franken und steigt auf 33 Millionen an.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Finanzierung erfolgt zunächst hälftig über den Bahninfrastrukturfonds (BIF) und den Nationalstrassen- und Agglomerationsverkehrsfonds (NAF).
+  quote: Finanziert wird die MODI hälftig aus dem Bahninfrastrukturfonds (BIF) und dem Nationalstrassen- und Agglomerationsverkehrsfonds (NAF), später ergänzt durch eine Nutzerfinanzierung.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 95b684802068
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Die nationale Mobilitätsdateninfrastruktur»: Die Zitate nennen «MODI», nicht «nationale Mobilitätsdateninfrastruktur» als Bezeichnung für die aus NADIM und «Verkehrsnetz CH» bestehende Infrastruktur.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«in zwölf Jahren auf 33 Millionen Franken»: Die Zitate sagen, der Bedarf beträgt zunächst 17 Millionen und steigt in den ersten zwölf Jahren auf 33 Millionen an, nicht dass er erst nach zwölf Jahren auf 33 Millionen steigt.'
+    usage:
+      inputTokens: 19123
+      outputTokens: 6299
+      seconds: 74.4
+      calls: 10
+      chf: 0.030371
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Un centre de compétence à l''OFT et swisstopo sont responsables»: Der deutsche Satz sagt, das Kompetenzzentrum und swisstopo seien ''zuständig'', nicht dass beide gemeinsam ''responsables'' (verantwortlich) im Sinne einer geteilten Gesamtverantwortung sind. Die Übersetzung suggeriert eine gemeinsame Zuständigkeit beider für die gesamte Infrastruktur, während der Deutsche präziser trennt: Kompetenzzentrum für Umsetzung, swisstopo für Verkehrsnetz CH.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«en douze ans»: Der deutsche Satz sagt ''in den ersten zwölf Jahren'' (Zeitraum von 12 Jahren), die Übersetzung sagt ''en douze ans'' (nach 12 Jahren). Der jährliche Bedarf steigt über einen Zeitraum von 12 Jahren, nicht erst nach 12 Jahren.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«L''infrastruttura di dati sulla mobilità è costituita»: Der deutsche Satz sagt ''Die nationale Mobilitätsdateninfrastruktur'', die Übersetzung lässt ''nazionale'' weg und behauptet allgemeiner, es gehe um ''die Mobilitätsdateninfrastruktur'''
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das neue Bundesgesetz über eine verkehrsträgerübergreifende Mobilitätsdateninfrastruktur (MODIG) soll die rechtliche Grundlage für die vom Bund betriebene Infrastruktur schaffen.
+  quote: Damit die Daten künftig kompatibel und verknüpft genutzt werden können, schlägt der Bundesrat den Aufbau einer vom Bund betriebenen Mobilitätsdateninfrastruktur (MODI) vor. Die MODI stellt die technische und organisatorische Basis bereit, damit die Akteure Daten sicher und dauerhaft austauschen können – frei von kommerziellen Interessen. Das neue Bundesgesetz über eine verkehrsträgerübergreifende Mobilitätsdateninfrastruktur (MODIG) schafft die rechtliche Grundlage dafür.
+  reason: Zitat hat 476 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:54+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:6bc10add814f5e95
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250049
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121012'
+    business: 20230060
+    de:
+      name: Bundesamt für Landestopografie
+      abbreviation: swisstopo
+    fr:
+      name: Office fédéral de topographie
+      abbreviation: swisstopo
+    it:
+      name: Ufficio federale di topografia
+      abbreviation: swisstopo
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23227
+    outputTokens: 3814
+    seconds: 47.9
+    calls: 10
+    chf: 0.006171
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Die Infrastruktur umfasst»: Der Satz behauptet, die Infrastruktur umfasse NADIM und «Verkehrsnetz CH», aber das Zitat nennt die «MODI» (nicht «Infrastruktur»), die aus diesen beiden besteht. Der amtliche Titel spricht von «Mobilitätsdateninfrastruktur (MODIG)», nicht «MODI».'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«und das Bundesamt für Landestopografie swisstopo»: Das Zitat sagt, dass swisstopo das «Verkehrsnetz CH» aufbaut und betreibt, nicht dass swisstopo zusammen mit dem BAV für die Umsetzung der gesamten Infrastruktur zuständig ist. Das Kompetenzzentrum beim BAV ist für die MODI zuständig, swisstopo nur für einen Teil.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Diese»: Der Satz behauptet mit «Diese», es gehe um die zuvor genannte «nationale Mobilitätsdateninfrastruktur», aber das Zitat nennt «MODI», nicht «Mobilitätsdateninfrastruktur». Der amtliche Titel nennt «MODIG», nicht «MODI».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Bundesamt für Verkehr und swisstopo sind zuständig»: Das Zitat sagt, ein neues Kompetenzzentrum beim BAV ist zuständig, nicht das BAV selbst. swisstopo baut und betreibt nur das «Verkehrsnetz CH», nicht die gesamte Infrastruktur.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«in zwölf Jahren von 17 auf 33 Millionen»: Das Zitat sagt, der Bedarf beträgt zunächst 17 Millionen und steigt in den ersten zwölf Jahren auf 33 Millionen an. Der Satz suggeriert einen linearen Anstieg über zwölf Jahre, während das Zitat «zunächst» und dann einen Anstieg «auf» 33 Millionen angibt, ohne den Zeitpunkt des Anstiegs zu spezifizieren.'
+    previous:
+      de.summary.2: Die Infrastruktur umfasst die Nationale Datenvernetzungsinfrastruktur Mobilität (NADIM) sowie das «Verkehrsnetz CH».
+      de.summary.3: Zuständig für die Umsetzung sind ein neues Kompetenzzentrum beim Bundesamt für Verkehr und das Bundesamt für Landestopografie swisstopo.
+      de.summaryEasy.3: Diese besteht aus der NADIM und dem «Verkehrsnetz CH».
+      de.summaryEasy.4: Das Bundesamt für Verkehr und swisstopo sind zuständig.
+      de.summaryEasy.5: Die Kosten steigen in zwölf Jahren von 17 auf 33 Millionen Franken pro Jahr.
+    changedSentences: 5
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.3, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Der Bundesrat will die Nutzung und den Austausch von Mobilitätsdaten verbessern.
+      - Die nationale Mobilitätsdateninfrastruktur besteht aus der Nationalen Datenvernetzungsinfrastruktur Mobilität (NADIM) und dem «Verkehrsnetz CH».
+      - Zuständig für die Umsetzung ist ein neues Kompetenzzentrum beim Bundesamt für Verkehr; das «Verkehrsnetz CH» wird von swisstopo aufgebaut und betrieben.
+      - Der jährliche Finanzierungsbedarf steigt in den ersten zwölf Jahren von 17 Millionen auf 33 Millionen Franken.
+      summaryEasy:
+      - Der Bundesrat will den Austausch von Mobilitätsdaten verbessern.
+      - Er schlägt eine nationale Mobilitätsdateninfrastruktur vor.
+      - Sie besteht aus der NADIM und dem «Verkehrsnetz CH».
+      - Ein Kompetenzzentrum beim BAV und swisstopo sind zuständig.
+      - Der jährliche Bedarf steigt in zwölf Jahren auf 33 Millionen Franken.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 7248
+        outputTokens: 1349
+        seconds: 16.8
+        calls: 3
+        chf: 0.001989
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7233
+        outputTokens: 3037
+        seconds: 34.2
+        calls: 4
+        chf: 0.013451
+        structuredOutput: json_schema

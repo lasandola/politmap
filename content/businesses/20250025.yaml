@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 25.025, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250025
+number: '25.025'
+title:
+  de: Armeebotschaft 2025
+  fr: Message sur l'armée 2025
+  it: Messaggio sull’esercito 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt Verpflichtungskredite von rund 1,7 Milliarden Franken für die Armee.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt dem Parlament Verpflichtungskredite in der Höhe von rund 1,7 Milliarden Franken.
+      facts: [f1]
+    - text: Davon sind rund 1,5 Milliarden Franken für Rüstungsbeschaffungen und 185 Millionen Franken für Immobilienprojekte des VBS vorgesehen.
+      facts: [f2]
+    - text: Zudem beantragt der Bundesrat die vollständige Ausserdienststellung der F-5-Tiger-Flotte bis spätestens Ende 2027.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will rund 1,7 Milliarden Franken für die Armee.
+      facts: [f1]
+    - text: Rund 1,5 Milliarden Franken sind für Rüstungsbeschaffungen geplant.
+      facts: [f2]
+    - text: 185 Millionen Franken sind für Immobilienprojekte des VBS vorgesehen.
+      facts: [f2]
+    - text: Die F-5-Tiger-Flotte soll bis spätestens Ende 2027 ausgemustert werden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande des crédits d’engagement d’environ 1,7 milliard de francs pour l’armée.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande au Parlement des crédits d’engagement d’un montant d’environ 1,7 milliard de francs.
+      facts: [f1]
+    - text: Sur ce montant, environ 1,5 milliard de francs sont prévus pour des acquisitions d’armement et 185 millions de francs pour des projets immobiliers du DDPS.
+      facts: [f2]
+    - text: De plus, le Conseil fédéral demande la mise hors service intégrale de la flotte des F-5 Tiger d’ici fin 2027 au plus tard.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut environ 1,7 milliard de francs pour l’armée.
+      facts: [f1]
+    - text: Environ 1,5 milliard de francs sont prévus pour des acquisitions d’armement.
+      facts: [f2]
+    - text: 185 millions de francs sont prévus pour des projets immobiliers du DDPS.
+      facts: [f2]
+    - text: La flotte des F-5 Tiger doit être mise hors service d’ici fin 2027 au plus tard.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede crediti d'impegno per circa 1,7 miliardi di franchi per l'esercito.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede al Parlamento crediti d'impegno per un importo di circa 1,7 miliardi di franchi.
+      facts: [f1]
+    - text: Di questo importo, circa 1,5 miliardi di franchi sono previsti per acquisti di armamenti e 185 milioni di franchi per progetti immobiliari del DDPS.
+      facts: [f2]
+    - text: Inoltre il Consiglio federale propone la messa fuori servizio completa della flotta di F-5 Tiger entro la fine del 2027 al più tardi.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole circa 1,7 miliardi di franchi per l'esercito.
+      facts: [f1]
+    - text: Circa 1,5 miliardi di franchi sono previsti per acquisti di armamenti.
+      facts: [f2]
+    - text: 185 milioni di franchi sono previsti per progetti immobiliari del DDPS.
+      facts: [f2]
+    - text: La flotta di F-5 Tiger deve essere messa fuori servizio entro fine 2027.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament Verpflichtungskredite in der Höhe von rund 1,7 Milliarden Franken.
+  quote: Er beantragt dem Parlament Verpflichtungskredite in der Höhe von rund 1,7 Milliarden Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Von den beantragten Krediten sind rund 1,5 Milliarden Franken für Rüstungsbeschaffungen und 185 Millionen Franken für Immobilienprojekte des VBS vorgesehen.
+  quote: Davon sind rund 1,5 Milliarden Franken für Investitionen in Rüstungsbeschaffungen vorgesehen. Weitere 185 Millionen Franken beantragt der Bundesrat für Immobilienprojekte des VBS.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die vollständige Ausserdienststellung der F-5-Tiger-Flotte bis spätestens Ende 2027.
+  quote: Weiter beantragt der Bundesrat mit der Armeebotschaft 2025 erneut die vollständige Ausserdienststellung der F-5-Tiger-Flotte. Der Flugbetrieb der Flotte soll spätestens Ende 2027 eingestellt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 3823a94700c8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5254
+      outputTokens: 726
+      seconds: 6.7
+      calls: 3
+      chf: 0.00533
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt einen Verpflichtungskredit von 850 Millionen Franken für die Beschaffung von 32 Einheiten eines neuen radgestützten Artilleriesystems.
+  quote: Um die Wirkung gegen Ziele am Boden zu verbessern, beantragt der Bundesrat mit dem Rüstungsprogramm 2025 einen Verpflichtungskredit für ein neues radgestütztes Artilleriesystem. [...] Mit dem Verpflichtungskredit von 850 Millionen Franken werden 32 Einheiten inklusive Logistikmittel, Ausbildungs- und Einsatzmunition sowie Simulationssysteme beschafft.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zur Verbesserung der Führungsfähigkeit und Vernetzung der Truppen werden vier Verpflichtungskredite für Informatik, Software für den Datenaustausch, eine Test- und Integrationsumgebung sowie Chiffrierverfahren beantragt.
+  quote: Die Führungsfähigkeit und Vernetzung der Truppen wird mit vier Verpflichtungskrediten verbessert. Erstens wird die Informatik bei der Truppe ausgebaut (110 Millionen Franken). Zweitens wird Software für einen schnellen, sicheren und standardisierten Datenaustausch eingeführt (72 Millionen Franken). Drittens wird die Test- und Integrationsumgebung auf dem Waffenplatz Dübendorf aufgelöst und auf dem Waffenplatz Frauenfeld neu aufgebaut (30 Millionen Franken) und viertens werden die Chiffrierverfahren reduziert und harmonisiert (50 Millionen Franken).
+  reason: Zitat hat 554 Zeichen
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im Bereich der Immobilien beantragt der Bundesrat unter anderem 21 Millionen Franken für ein neues Medizinisches Zentrum der Region auf dem Waffenplatz Monteceneri und 24 Millionen Franken für eine verlegbare Truppenunterkunft auf dem Waffenplatz Chamblon.
+  quote: Auf dem Waffenplatz Monteceneri wird für 21 Millionen Franken ein neues Medizinisches Zentrum der Region gebaut, um dort die stationäre medizinische Versorgung des italienischsprachigen Landesteils an einem anstatt wie bisher drei Standorten zu konzentrieren. Zudem soll für 24 Millionen Franken auf dem Waffenplatz Chamblon eine modular aufgebaute, verlegbare Unterkunft für die Truppe errichtet werden, um die Raumkapazität zu erhöhen.
+  reason: Zitat hat 437 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:54+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c96fa0d7a2c03fd9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250025
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121073'
+    business: 20260051
+    de:
+      name: Generalsekretariat VBS
+      abbreviation: GS-VBS
+    fr:
+      name: Secrétariat général DDPS
+      abbreviation: SG-DDPS
+    it:
+      name: Segreteria generale DDPS
+      abbreviation: SG-DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9330
+    outputTokens: 1745
+    seconds: 21.7
+    calls: 4
+    chf: 0.002564
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.4493, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244493
+number: '24.4493'
+title:
+  de: Keine Amtszeitbeschränkungen in Leitungsorganen von Dachverbänden und Sportorganisationen
+  fr: Non à la limitation de la durée des mandats au sein des organes dirigeants des organisations faîtières et des organisations sportives
+  it: Nessuna limitazione della durata della carica per le funzioni degli organi direttivi delle associazioni mantello e delle organizzazioni sportive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung von Amtszeitbeschränkungen in Leitungsorganen von Sportorganisationen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert die Streichung von Artikel 72d Absatz 1 Buchstabe b Ziffer 4 der Verordnung über die Förderung von Sport und Bewegung. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung im Sport ändern.
+      facts: [f1]
+    - text: Es geht um die Amtszeit in Leitungsorganen von Sportorganisationen.
+      facts: [f2]
+    - text: Die Amtszeit soll keine Bedingung mehr sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande la suppression des limitations de la durée des mandats dans les organes dirigeants des organisations sportives.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande de biffer l’art. 72d, al. 1, let. b, ch. 4, de l’ordonnance sur l’encouragement du sport. Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Une Motion veut changer une règle dans le sport.
+      facts: [f1]
+    - text: Il s'agit de la durée des mandats dans les organes dirigeants.
+      facts: [f2]
+    - text: La durée des mandats ne doit plus être une condition.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'abrogazione della limitazione della durata della carica negli organi direttivi delle organizzazioni sportive.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede l'abrogazione dell'articolo 72d capoverso 1 lettera b numero 4 dell'ordinanza sulla promozione dello sport e dell'attività fisica. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola nello sport.
+      facts: [f1]
+    - text: Riguarda la durata della carica negli organi direttivi delle organizzazioni sportive.
+      facts: [f2]
+    - text: La durata della carica non deve più essere un requisito.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Streichung von Artikel 72d Absatz 1 Buchstabe b Ziffer 4 der Verordnung über die Förderung von Sport und Bewegung.
+  quote: Der Bundesrat wird beauftragt, Artikel 72d Absatz 1 Buchstabe b Ziffer 4 der Verordnung über die Förderung von Sport und Bewegung zu streichen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, dass die Amtszeit keine relevante Bedingung mehr für die Zusammensetzung der Leitungsorgane von Dachverbänden und Sportorganisationen darstellt.
+  quote: damit die Amtszeit keine relevante Bedingung mehr für die Zusammensetzung der Leitungsorgane von Dachverbänden und Sportorganisationen ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass starre Amtszeitbeschränkungen zum Verlust wertvoller Ressourcen, Erfahrung und Netzwerke führen könnten.
+  quote: Anstatt die Kompetenz und das Engagement dieser Menschen zu würdigen, würden starre Amtszeitbeschränkungen dazu führen, dass wertvolle Ressourcen verloren gehen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung greifen die Vorgaben zur Einführung von Amtszeitbeschränkungen unverhältnismässig in die Autonomie der Vereine und Verbände ein.
+  quote: Die Verpflichtung zur Einführung solcher Vorgaben greift zudem in unverhältnismässiger Weise in die Autonomie der Vereine und Verbände ein.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dienen Regelungen zur Amtszeitbeschränkung und zur Geschlechtervertretung in Leitungsorganen der nachhaltigen Stärkung der Strukturen der Organisation.
+  quote: Zu diesen Vorgaben, die ein Gesamtpaket darstellen, gehören neben der Schaffung von Transparenz in Organisations- und Finanzfragen, der Verankerung von Mitbestimmungsrechten für Direktbetroffene, Massnahmen des Datenschutzes auch Reglungen der Amtszeitbeschränkung und der ausgewogenen Geschlechtervertretung in Leitungsorganen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass die Sportförderungsverordnung lediglich festlegt, welche Massnahmen Empfänger von Finanzhilfen treffen müssen.
+  quote: Die Verordnung legt einzig fest, welche Massnahmen Empfänger von Finanzhilfen treffen müssen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 51620079f6a2
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4418
+      outputTokens: 600
+      seconds: 4.0
+      calls: 3
+      chf: 0.004451
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«organisations sportives»: Der deutsche Satz sagt ''Sportorganisationen'', die Übersetzung lässt ''Dachorganisationen'' weg und beschränkt sich auf ''organisations sportives'''
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:410cd0f0e1ffd36a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244493
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10829
+    outputTokens: 1318
+    seconds: 17.8
+    calls: 5
+    chf: 0.002693
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

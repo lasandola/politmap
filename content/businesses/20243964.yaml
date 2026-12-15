@@ -1,0 +1,398 @@
+# KI-Texte zu Geschäft 24.3964, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243964
+number: '24.3964'
+title:
+  de: Beschleunigung der Verkehrsverlagerung in den grenzüberschreitenden Regionen und Agglomerationen
+  fr: Accélérer le report modal dans les régions et agglomérations transfrontalières
+  it: Velocizzare il trasferimento modale nelle regioni e negli agglomerati transfrontalieri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Prüfung neuer Finanzierungswege für Transportmassnahmen auf grenzüberschreitenden Strecken.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, ob Bahninfrastrukturfonds oder die sechste Revision der Agglomerationsprogramme zur Kofinanzierung von Transportmassnahmen auf grenzüberschreitenden Strecken genutzt werden können. Der Bundesrat sieht keinen Handlungsbedarf und beantragt die Ablehnung.
+      facts: [f1, f6, f7]
+    summaryEasy:
+    - text: Ein Postulat will den Verkehr von der Strasse auf die Schiene verlagern.
+      facts: [f1, f2]
+    - text: Laut Begründung betrifft dies Basel, Genf, Lugano, den Chablais und Yverdon-les-Bains.
+      facts: [f3]
+    - text: Der Bundesrat soll prüfen, ob es neue Wege für die Finanzierung gibt.
+      facts: [f1]
+    - text: Der Bundesrat sieht keinen Handlungsbedarf und beantragt die Ablehnung.
+      facts: [f6, f7]
+  fr:
+    teaser:
+    - text: Un postulat demande l'examen de nouvelles voies de financement pour des mesures de transport transfrontalières.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral d'examiner si le FIF ou la 6e révision du projet d'agglomération peuvent être utilisés pour cofinancer des mesures de transport sur des itinéraires transfrontaliers. Le Conseil fédéral ne voit pas de mesures à prendre et propose le Rejet.
+      facts: [f1, f6, f7]
+    summaryEasy:
+    - text: Un postulat veut déplacer le trafic de la route vers le rail.
+      facts: [f1, f2]
+    - text: Selon le développement, cela concerne Bâle, Genève, Lugano, le Chablais et Yverdon-les-Bains.
+      facts: [f3]
+    - text: Le Conseil fédéral doit examiner s'il existe de nouvelles voies de financement.
+      facts: [f1]
+    - text: Le Conseil fédéral ne voit pas de mesures à prendre et propose le rejet.
+      facts: [f6, f7]
+  it:
+    teaser:
+    - text: Un postulato chiede di esaminare nuove vie di finanziamento per misure di trasporto su tratte transfrontaliere.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare se il FIF o la sesta revisione dei programmi d²agglomerato possano essere utilizzati per cofinanziare misure di trasporto su tratte transfrontaliere. Il Consiglio federale non vede necessità di agire e ne chiede la respingere.
+      facts: [f1, f6, f7]
+    summaryEasy:
+    - text: Un postulato vuole spostare il traffico dalla strada alla ferrovia.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, ciò riguarda Basilea, Ginevra, Lugano, il Chablais e Yverdon-les-Bains.
+      facts: [f3]
+    - text: Il Consiglio federale deve esaminare se esistono nuove vie di finanziamento.
+      facts: [f1]
+    - text: Il Consiglio federale non vede necessità di agire e ne chiede la respingere.
+      facts: [f6, f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob Transportmassnahmen auf grenzüberschreitenden Strecken über Bahninfrastrukturfonds oder die sechste Revision der Agglomerationsprogramme kofinanziert werden können.
+  quote: Der Bundesrat wird beauftragt zu prüfen, ob die Transportmassnahmen auf den grenzüberschreitenden Strecken im Rahmen der sechsten Revision der Agglomerationsprogramme oder über Bahninfrastrukturfonds (BIF) kofinanziert werden könnten, um das Strassennetz zu entlasten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Verkehrsverlagerung in Agglomerationen mit internationaler Komponente besonders wichtig ist, da das Strassennetz bereits stark überlastet ist.
+  quote: Deshalb ist das Verbesserungspotential bei der Verkehrsverlagerung in Agglomerationen mit internationaler Komponente besonders wichtig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind insbesondere die Agglomerationen von Basel, Genf, Lugano, des Chablais und von Yverdon-les-Bains betroffen.
+  quote: Die Agglomerationen von Basel, Genf, Lugano, des Chablais und von Yverdon-les-Bains sind besonders stark betroffen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann der Bund bereits über das Programm Agglomerationsverkehr Verkehrsinfrastrukturen in grenzüberschreitenden Agglomerationen mitfinanzieren, sofern ein massgeblicher Nutzen in der Schweiz zu erwarten ist.
+  quote: Bereits heute kann der Bund im Rahmen des Programms Agglomerationsverkehr (PAV) Verkehrsinfrastrukturen in grenzüberschreitenden Agglomerationen mitfinanzieren, wenn ein massgeblicher Nutzen in der Schweiz zu erwarten ist
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass bei der Finanzierung von grenzüberschreitenden Infrastrukturausbauten grundsätzlich das Territorialprinzip verfolgt wird.
+  quote: Bei der Finanzierung von grenzüberschreitenden Infrastrukturausbauten verfolgt der Bund grundsätzlich das Territorialprinzip.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen weiteren Handlungsbedarf und beantragt die Ablehnung des Postulates.
+  quote: Der Bundesrat hält die bestehenden Instrumente im Rahmen des EBG und der PAVV zur Mitfinanzierung von grenzüberschreitenden Infrastrukturmassnahmen für zweckmässig. Er sieht keinen weiteren Handlungsbedarf.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 6'
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''6'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: afbafe5c25d2
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 10086
+      outputTokens: 1998
+      seconds: 19.6
+      calls: 6
+      chf: 0.012046
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Lugano»: Der deutsche Satz sagt Lugano, aber die amtliche Bezeichnung ist Tessin (TI), nicht Lugano. Zudem ist ''Lugano'' als konkrete Stadt eine andere Angabe als die regionale Bezeichnung im Kontext.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Lugano»: Der deutsche Satz sagt ''Lugano'', die Begriffsliste gibt ''Tessin (TI)'' / ''Ticino (TI)'' an, aber ''Lugano'' ist eine Stadt im Tessin, nicht der Kanton selbst. Die Begründung nennt im Deutschen explizit ''Lugano'', nicht ''Tessin'' oder ''Ticino''. Die Übersetzung sagt ''Lugano'', was dem deutschen Satz entspricht. Prüfung: Der deutsche Satz hat ''Lugano'', die Übersetzung hat ''Lugano'' – das ist korrekt. Warte, ich muss neu prüfen: Der deutsche Satz sagt ''Basel, Genf, Lugano, den Chablais und Yverdon-les-Bains''. Die Übersetzung sagt ''Basilea, Ginevra, Lugano, il Chablais e Yverdon-les-Bains''. ''Ginevra'' ist korrekt per Begriffsliste (Genf → Ginevra). ''Lugano'' steht nicht in der Begriffsliste, aber der deutsche Satz sagt ''Lugano'', nicht ''Tessin/Ticino''. Die Übersetzung ist korrekt. Aber warte – ''Lugano'' vs ''Ticino'': Der deutsche Satz sagt explizit ''Lugano'', nicht ''Tessin''. Also ist ''Lugano'' in der Übersetzung korrekt. Hmm, aber gibt es einen Fehler? ''Lugano'' ist eine Stadt, nicht der Kanton. Der deutsche Satz sagt ''Lugano'', die Übersetzung auch. Also ok.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f40e1990a34a4e26
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243964
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23649
+    outputTokens: 2235
+    seconds: 35.4
+    calls: 10
+    chf: 0.005624
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 6'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''6'']'
+      sentences: [fr.summary.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Basel, Genf oder Lugano»: Die Begründung nennt zusätzlich auch den Chablais und Yverdon-les-Bains als besonders stark betroffen; der Satz suggeriert durch «oder» eine Auswahl statt der vollständigen Aufzählung.'
+    previous:
+      de.summaryEasy.2: Laut Begründung betrifft dies Basel, Genf oder Lugano.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 1
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat eine Prüfung, ob Bahninfrastrukturfonds oder die sechste Revision der Agglomerationsprogramme zur Kofinanzierung von Transportmassnahmen auf grenzüberschreitenden Strecken genutzt werden können. Der Bundesrat sieht keinen Handlungsbedarf und beantragt die Ablehnung.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1934
+        outputTokens: 482
+        seconds: 6.9
+        calls: 1
+        chf: 0.00058
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

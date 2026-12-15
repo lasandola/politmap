@@ -1,0 +1,381 @@
+# KI-Texte zu Geschäft 25.057, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250057
+number: '25.057'
+title:
+  de: Elektrizitätsgesetz (Beschleunigung beim Aus- und Umbau der Stromnetze). Änderung
+  fr: Loi sur les installations électriques (Accélération de l’extension et de la transformation des réseaux électriques). Modification
+  it: Legge sugli impianti elettrici (accelerazione nell’ampliamento e nella trasformazione delle reti elettriche). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Bewilligungsverfahren für den Aus- und Umbau der Stromnetze beschleunigen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Bewilligungsverfahren für den Aus- und Umbau der Stromnetze beschleunigen.
+      facts: [f1]
+    - text: Für den Ersatz oder die Sanierung bestehender Höchstspannungsleitungen auf dem bisherigen oder angrenzenden Trassee soll kein Sachplanverfahren mehr nötig sein.
+      facts: [f2]
+    - text: Das Interesse an Anlagen des Übertragungsnetzes soll grundsätzlich anderen nationalen Interessen vorgehen.
+      facts: [f3]
+    - text: Zudem will der Bundesrat den Bau von Trafostationen ausserhalb der Bauzone vereinfachen und die Koordination der Netzplanung verbessern.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Der Bundesrat will den Ausbau der Stromnetze beschleunigen.
+      facts: [f1]
+    - text: Bestimmte Leitungen sollen ohne ein spezielles Planverfahren ersetzt werden.
+      facts: [f2]
+    - text: Das Netz soll Vorrang vor anderen nationalen Interessen haben.
+      facts: [f3]
+    - text: Der Bau von Trafostationen ausserhalb der Bauzone wird einfacher.
+      facts: [f4]
+    - text: Die Planung mit den Kantonen soll besser werden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut accélérer les procédures d’autorisation pour l’extension et la transformation des réseaux électriques.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut accélérer les procédures d’autorisation pour l’extension et la transformation des réseaux électriques.
+      facts: [f1]
+    - text: Aucune procédure de plan sectoriel ne devrait être nécessaire pour remplacer ou assainir des lignes à très haute tension existantes sur le tracé actuel ou à proximité immédiate.
+      facts: [f2]
+    - text: L’intérêt aux installations du réseau de transport doit, en principe, primer d’autres intérêts nationaux.
+      facts: [f3]
+    - text: De plus, le Conseil fédéral veut simplifier la construction de stations transformatrices en dehors de la zone à bâtir et améliorer la coordination de la planification des réseaux.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut accélérer l’extension des réseaux électriques.
+      facts: [f1]
+    - text: Certaines lignes seraient remplacées sans procédure de plan spéciale.
+      facts: [f2]
+    - text: Le réseau doit avoir la priorité sur d'autres intérêts nationaux.
+      facts: [f3]
+    - text: La construction de stations transformatrices hors zone à bâtir devient plus simple.
+      facts: [f4]
+    - text: La planification avec les cantons doit être améliorée.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole accelerare le procedure di autorizzazione per l’ampliamento e la trasformazione delle reti elettriche.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole accelerare le procedure di autorizzazione per l’ampliamento e la trasformazione delle reti elettriche.
+      facts: [f1]
+    - text: Per la sostituzione o il rinnovamento delle linee ad altissima tensione attuali sul tracciato esistente o nelle sue immediate vicinanze non dovrebbe più essere necessaria alcuna procedura del piano settoriale.
+      facts: [f2]
+    - text: L’interesse a realizzare impianti della rete di trasporto dovrebbe in linea di principio avere la precedenza rispetto ad altri interessi nazionali.
+      facts: [f3]
+    - text: Inoltre, il Consiglio federale vuole semplificare la costruzione di stazioni di trasformazione al di fuori della zona edificabile e migliorare il coordinamento della pianificazione della rete.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole accelerare l’ampliamento delle reti elettriche.
+      facts: [f1]
+    - text: Alcune linee devono essere sostituite senza una procedura di piano speciale.
+      facts: [f2]
+    - text: La rete deve avere la priorità su altri interessi nazionali.
+      facts: [f3]
+    - text: La costruzione di stazioni di trasformazione fuori dalla zona edificabile diventa più semplice.
+      facts: [f4]
+    - text: La pianificazione con i Cantoni deve migliorare.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Revision des Elektrizitätsgesetzes zielt darauf ab, die Bewilligungsverfahren für den Aus- und Umbau der Stromnetze zu beschleunigen.
+  quote: Die Revision soll die Bewilligungsverfahren für den Aus- und Umbau der Stromnetze weiter beschleunigen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll künftig für den Ersatz oder die Sanierung bestehender Höchstspannungsleitungen auf dem bisherigen oder unmittelbar angrenzenden Trassee kein Sachplanverfahren mehr nötig sein.
+  quote: Künftig braucht es für den Ersatz oder die Sanierung von bestehenden Höchstspannungsleitungen auf dem bisherigen Trassee oder auch unmittelbar daran angrenzend kein Sachplanverfahren mehr.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Interesse an der Realisierung von Anlagen des Übertragungsnetzes soll grundsätzlich anderen nationalen Interessen vorgehen, sofern keine gesetzlichen Ausnahmen vorliegen.
+  quote: Neu soll das Interesse an der Realisierung solcher Anlagen anderen nationalen Interessen grundsätzlich vorgehen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für das Verteilnetz wird der Bau von Trafostationen ausserhalb der Bauzone vereinfacht, indem diese unter bestimmten Voraussetzungen als standortgebunden gelten.
+  quote: Der Bau von Trafostationen ausserhalb der Bauzone wird wesentlich vereinfacht, indem diese unter gewissen Voraussetzungen als standortgebunden gelten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Bei bundesinternen Differenzen in Plangenehmigungsverfahren soll die Leitbehörde entscheiden, wenn innerhalb von 30 Tagen kein Bereinigungsversuch erfolgreich war.
+  quote: Die überarbeitete Regelung sieht nun vor, dass innert 30 Tagen ein Bereinigungsversuch vorgenommen werden muss. Wird dabei zwischen der Leit- und der Fachbehörde keine Einigung erzielt, entscheidet die Leitbehörde, unabhängig davon, ob die Differenz wesentlich ist.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Koordination der Netzplanung soll verbessert werden, indem raumplanerische Aspekte frühzeitig mit den Kantonen und Betroffenen abgestimmt werden.
+  quote: Die Koordination der Netzplanung wird verbessert, indem raumplanerische Aspekte in der Planungsphase bereits frühzeitig berücksichtigt und mit den Kantonen und weiteren Betroffenen abgestimmt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 681 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 7a3fbac9716b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5657
+      outputTokens: 1887
+      seconds: 24.6
+      calls: 3
+      chf: 0.009055
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«devient plus simple»: Der deutsche Satz sagt ''wird einfacher'' als Zielvorstellung (soll), die Übersetzung stellt es als bereits geschehend oder beschlossen dar (''devient'')'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non dovrebbe più essere necessaria alcuna procedura»: Der deutsche Satz sagt «soll kein Sachplanverfahren mehr nötig sein» (soll nicht nötig sein), die Übersetzung sagt «non dovrebbe più essere necessaria» (sollte nicht mehr nötig sein) – «dovrebbe» ist Konditional/irrealis, nicht Imperativ wie «soll»; zudem ist «alcuna» mit «non» doppelt verneint, was in Italienisch zwar möglich ist, aber die Starke der Verneinung ändert. Kernproblem: «dovrebbe» statt «deve» für «soll».'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''ampliamento»: Der deutsche Satz sagt «den Ausbau» (Aus- und Umbau), die Übersetzung sagt nur «l''ampliamento» (Ausbau/Ampliamento), der Umbau fehlt. Da «Aus- und Umbau» im Titel steht und im Deutschen beides genannt wird, ist das eine relevante Auslassung.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Alcune linee devono essere sostituite»: Der deutsche Satz sagt «Bestimmte Leitungen sollen... ersetzt werden» (sollen ersetzt werden, Modalverb), die Übersetzung sagt «devono essere sostituite» (müssen ersetzt werden, Zwang/Notwendigkeit). «Sollen» ≠ «devono».'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«diventa più semplice»: Der deutsche Satz sagt «wird einfacher» (Zustandsänderung im Sinne von «soll einfacher werden»), die Übersetzung sagt «diventa più semplice» (wird einfacher). Bei «wird einfacher» im Deutschen steht implizit «soll» aus dem Kontext, während «diventa» eine tatsächliche Veränderung behauptet, nicht die geplante/verlangte. Allerdings: Im Kontext des Geschäfts ist dies schwierig. Korrektur: Der deutsche Satz ist isoliert «wird einfacher» (Präsens als Zukunft/Festlegung), die Übersetzung «diventa» (wird) – dies ist eher ok. Neubewertung: Der deutsche Satz ist einfach «wird einfacher», die Übersetzung «diventa più semplice» – beides beschreibt eine Zustandsänderung. Da jedoch im Gesamtkontext des Geschäfts «soll» dominiert, ist «diventa» eine Tatsachenbehauptung statt einer Soll-Vorschrift. Verdict: new_fact, kind: addition – «diventa» behauptet eine tatsächliche Veränderung statt einer geplanten.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«con i Cantoni»: Der deutsche Satz sagt «Die Planung mit den Kantonen», die Übersetzung sagt «La pianificazione con i Cantoni». Hier ist «mit den Kantonen»/«con i Cantoni» gleich. Aber: Der deutsche Satz sagt «soll besser werden» (Modalverb), die Übersetzung «deve migliorare» (muss besser werden). «Soll» ≠ «deve». Zusätzlich: Die Übersetzung lässt «soll» als Modalität aus und macht daraus eine Notwendigkeit. Verdict: new_fact, kind: actor ist falsch. Richtig: kind: direction oder wording. Neubewertung: «deve migliorare» statt «dovrebbe migliorare» – «soll» ist im Deutschen, «deve» ist Pflicht/Muss. Das ist eine neue Tatsachenbehauptung (Pflicht statt Soll-Vorschrift). kind: direction (Zwang statt Soll) oder addition. Ich wähle: kind: direction, da die Richtung der Verpflichtung geändert wird.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:55+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ccedfa2b0073d5b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250057
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9072
+    outputTokens: 1618
+    seconds: 21.3
+    calls: 4
+    chf: 0.002462
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,316 @@
+# KI-Texte zu Geschäft 23.3238, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233238
+number: '23.3238'
+title:
+  de: Gleichstellungsgesetz präzisieren
+  fr: Préciser la loi sur l'égalité
+  it: Precisare la legge sulla parità dei sessi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Präzisierung des Gleichstellungsgesetzes gegen Benachteiligungen aufgrund von Geschlechtsidentität oder sexueller Orientierung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Arbeitnehmende nicht aufgrund ihrer Geschlechtsidentität oder sexuellen Orientierung benachteiligt werden dürfen.
+      facts: [f1]
+    - text: Laut Begründung sieht das Bundesgericht die Nichtanstellung aufgrund der geschlechtlichen Orientierung nicht als Verletzung des Gleichstellungsgesetzes an.
+      facts: [f2]
+    - text: Der Bundesrat führt aus, dass der Zweck des Gesetzes ausschliesslich die Gleichstellung von Frau und Mann sei.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will das Gleichstellungsgesetz ändern.
+      facts: [f1]
+    - text: Niemand soll wegen der sexuellen Orientierung im Beruf benachteiligt werden.
+      facts: [f1]
+    - text: Laut Begründung sieht das Bundesgericht dies nicht als Gesetzverstoss.
+      facts: [f2]
+    - text: Laut Bundesrat gilt das Gesetz nur für die Gleichstellung von Frau und Mann.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande de préciser la loi sur l'égalité contre les discriminations liées à l'identité de genre ou l'orientation sexuelle.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que les travailleurs ne soient pas discriminés en raison de leur identité de genre ou de leur orientation sexuelle.
+      facts: [f1]
+    - text: Selon le développement, le Tribunal fédéral ne considère pas le fait de ne pas engager quelqu'un en raison de son orientation sexuelle comme une violation de la LEg.
+      facts: [f2]
+    - text: Le Conseil fédéral explique que le but de la loi est exclusivement de promouvoir l'égalité entre femmes et hommes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut modifier la loi sur l'égalité.
+      facts: [f1]
+    - text: Nul ne doit être discriminé au travail pour son orientation sexuelle.
+      facts: [f1]
+    - text: Selon le développement, le Tribunal fédéral ne voit pas cela comme une violation de la loi.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la loi concerne seulement l'égalité entre femmes et hommes.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di precisare la LPar contro le discriminazioni basate sull'identità sessuale o l'orientamento sessuale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i lavoratori non possano essere discriminati a causa della loro identità sessuale o del loro orientamento sessuale.
+      facts: [f1]
+    - text: Secondo la motivazione, il Tribunale federale non considera la mancata assunzione a causa dell'orientamento sessuale come una violazione della LPar.
+      facts: [f2]
+    - text: Il Consiglio federale afferma che lo scopo della legge è esclusivamente la parità tra donna e uomo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la LPar.
+      facts: [f1]
+    - text: Nessuno deve essere discriminato nel lavoro per l'orientamento sessuale.
+      facts: [f1]
+    - text: Secondo la motivazione, il Tribunale federale non lo considera una violazione di legge.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la legge vale solo per la parità tra donna e uomo.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Präzisierung des Gleichstellungsgesetzes, um Benachteiligungen aufgrund von Geschlechtsidentität oder sexueller Orientierung zu untersagen.
+  quote: Der Bundesrat wird beauftragt, eine Präzisierung des Gleichstellungsgesetzes (GIG) auszuarbeiten, wonach Arbeitnehmerinnen und Arbeitnehmer nicht unter Berufung auf Geschlechtsidentität oder sexuelle Orientierung direkt oder indirekt benachteiligt werden dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Bundesgericht die Nichtanstellung aufgrund der geschlechtlichen Orientierung nicht als Verletzung des Gleichstellungsgesetzes ansieht.
+  quote: In einem Grundsatzurteil aus dem Jahr 2019 kam das Bundesgericht allerdings zum Schluss, die Nichtanstellung einer Person aufgrund ihrer geschlechtlichen Orientierung verletze die Prinzipien des GIG nicht (BGE 145 II 153).
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat zielt der Zweck des Gleichstellungsgesetzes ausschliesslich auf die Förderung der tatsächlichen Gleichstellung von Frau und Mann ab.
+  quote: Auch der Gesetzeszweck in Artikel 1 GlG zielt ausschliesslich auf die "Förderung der tatsächlichen Gleichstellung von Frau und Mann" ab.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: de
+    text: teaser
+    detail: 153 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 1960066bf45e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5241
+      outputTokens: 1206
+      seconds: 11.4
+      calls: 3
+      chf: 0.006763
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«orientation sexuelle»: Der deutsche Satz sagt «geschlechtliche Orientierung», die Übersetzung sagt «orientation sexuelle» (sexuelle Orientierung). Im Kontext des Geschäfts geht es um Geschlechtsidentität oder sexuelle Orientierung, aber der deutsche Satz spezifiziert hier «geschlechtliche Orientierung», was nicht dasselbe ist wie «sexuelle Orientierung».'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Nessuno»: Der deutsche Satz sagt ''Niemand soll'', die Übersetzung sagt ''Nessuno deve'' (Niemand darf/muss), aber die Übersetzung lässt das ''im Beruf'' unklar und verallgemeinert – doch eigentlich ok. Warte: Der deutsche Satz sagt ''Niemand soll wegen der sexuellen Orientierung im Beruf benachteiligt werden'', die Übersetzung sagt ''Nessuno deve essere discriminato nel lavoro per l''orientamento sessuale'' – ''deve'' ist ''muss'', nicht ''soll'', aber Modus ist kein Befund. ''nel lavoro'' = ''im Beruf''. Kein Befund.'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, die Aufzählung in Artikel 3 Absatz 1 GIG um die Geschlechtsidentität und die sexuelle Orientierung zu ergänzen.
+  quote: 'Das Gleichstellungsgesetz soll daher präzisiert werden, wobei insbesondere die Möglichkeit zu berücksichtigen ist, die nicht abschliessende Aufzählung in Artikel 3 Absatz 1 GIG zu ergänzen: "Arbeitnehmerinnen und Arbeitnehmer dürfen aufgrund ihres Geschlechts, (Neu ergänzte Aufzählung: ihrer Geschlechtsidentität oder sexueller Orientierung) weder direkt noch indirekt benachteiligt werden, namentlich nicht unter Berufung auf den Zivilstand, auf die familiäre Situation oder, bei Arbeitnehmerinnen, auf eine Schwangerschaft".'
+  reason: Zitat hat 527 Zeichen
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass der Fokus des Gesetzes auf der Gleichstellung von Frau und Mann gerechtfertigt ist und lehnt die Anpassung ab.
+  quote: Angesichts der nach wie nach bestehenden Ungleichbehandlung von Frau und Mann in der Gesellschaft und insbesondere im Erwerbsleben ist der Bundesrat der Ansicht, dass der Fokus des GlG auf die Förderung der tatsächlichen Gleichstellung von Frau und Mann gerechtfertigt ist und lehnt daher die von der Motionärin geforderte Anpassung ab.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6b0ae42acbb9234b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233238
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11665
+    outputTokens: 1732
+    seconds: 25.5
+    calls: 5
+    chf: 0.003026
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

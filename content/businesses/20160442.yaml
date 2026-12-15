@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 16.442, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20160442
+number: '16.442'
+title:
+  de: Arbeitnehmende in Start-ups mit Firmenbeteiligungen sollen von der Arbeitszeiterfassung befreit sein
+  fr: Les employés de start-up détenant des participations dans l'entreprise doivent être libérés de l'obligation de saisir leur temps de travail
+  it: I dipendenti delle start up con partecipazioni nell'azienda vanno esentati dalla rilevazione dell'orario di lavoro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Arbeitnehmende in Start-ups mit Firmenbeteiligungen keine Arbeitszeit erfassen müssen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Änderung des Arbeitsgesetzes.
+      facts: [f1]
+    - text: Arbeitnehmende in Start-ups, die Firmenbeteiligungen wie Aktien- oder Optionspläne besitzen, sollen von der Arbeitszeiterfassung befreit werden.
+      facts: [f1, f3]
+    - text: Als Start-ups gelten Firmen in den ersten fünf Betriebsjahren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt, auf die Gesetzesvorlage nicht einzutreten.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Arbeitsgesetz ändern.
+      facts: [f1]
+    - text: Start-ups sind Firmen in den ersten fünf Betriebsjahren.
+      facts: [f2]
+    - text: Einige Angestellte dort besitzen Anteile an der Firma.
+      facts: [f3]
+    - text: Diese Personen sollen ihre Arbeitszeit nicht mehr aufschreiben.
+      facts: [f1]
+    - text: Der Bundesrat beantragt, auf die Vorlage nicht einzutreten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande que les employés de start-up détenant des participations ne saisissent plus leur temps de travail.
+      facts: [f1]
+    summary:
+    - text: L'Initiative parlementaire demande une modification de la loi sur le travail.
+      facts: [f1]
+    - text: Les employés de start-up détenant des participations dans l'entreprise, comme des plans d'actions ou d'options, seraient libérés de l'obligation de saisir leur temps de travail.
+      facts: [f1, f3]
+    - text: Sont considérées comme start-up les entreprises durant leurs cinq premières années d'activité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur le projet de loi.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier la loi sur le travail.
+      facts: [f1]
+    - text: Les start-up sont des entreprises durant leurs cinq premières années.
+      facts: [f2]
+    - text: Certains employés y possèdent des parts de l'entreprise.
+      facts: [f3]
+    - text: Ces personnes ne devraient plus saisir leur temps de travail.
+      facts: [f1]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur le projet.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede che i dipendenti delle start up con partecipazioni nell'azienda siano esentati dalla rilevazione dell'orario di lavoro.
+      facts: [f1]
+    summary:
+    - text: L'Iniziativa parlamentare chiede una modifica della legge sul lavoro.
+      facts: [f1]
+    - text: I dipendenti delle start up che possiedono partecipazioni aziendali, come piani azionari o opzionari, dovrebbero essere esentati dalla rilevazione dell'orario di lavoro.
+      facts: [f1, f3]
+    - text: Per start up si intendono le aziende nei primi cinque anni di attività.
+      facts: [f2]
+    - text: Il Consiglio federale propone di non entrare in materia sul progetto di legge.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole cambiare la legge sul lavoro.
+      facts: [f1]
+    - text: Le start up sono aziende nei primi cinque anni di attività.
+      facts: [f2]
+    - text: Alcuni dipendenti possiedono quote della ditta.
+      facts: [f3]
+    - text: Queste persone non dovrebbero più registrare l'orario di lavoro.
+      facts: [f1]
+    - text: Il Consiglio federale propone di non entrare in materia sul progetto.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Änderung des Arbeitsgesetzes, damit Arbeitnehmende in Start-ups mit Mitarbeiterbeteiligungen keine Arbeitszeit erfassen müssen.
+  quote: Die relevanten Artikel des Arbeitsgesetzes (ArG), insbesondere Artikel 46, sind dahingehend zu ändern, dass Arbeitnehmende bei Start-ups (Firmen in den ersten fünf Betriebsjahren), welche im Besitze von "employee stock option plans" (Esop) sind
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Start-ups werden Firmen in den ersten fünf Betriebsjahren definiert.
+  quote: Arbeitnehmende bei Start-ups (Firmen in den ersten fünf Betriebsjahren)
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Ausnahme soll für Personen gelten, die Modelle für Mitarbeiterbeteiligungen wie Aktien- oder Optionspläne besitzen.
+  quote: welche im Besitze von "employee stock option plans" (Esop) sind (Modelle für Mitarbeiterbeteiligungen wie Aktienpläne, Optionspläne, Schattenaktien oder Schattenoptionen)
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, auf die Gesetzesvorlage nicht einzutreten.
+  quote: Der Bundesrat beantragt, auf die Gesetzesvorlage nicht einzutreten.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: a70a1820bf1a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 15777
+      outputTokens: 3243
+      seconds: 23.5
+      calls: 9
+      chf: 0.019195
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Alcuni dipendenti»: Der deutsche Satz sagt ''Einige Angestellte dort'', nicht ''Einige Angestellte'' allgemein – es fehlt der Bezug auf die Start-ups/die Firma.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:35+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:453031719a9a1782
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20160442
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25095
+    outputTokens: 2120
+    seconds: 32.1
+    calls: 11
+    chf: 0.005867
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«nicht annehmen»: Der Bundesrat beantragt, ''nicht einzutreten'', nicht die Vorlage ''nicht anzunehmen''. Nicht eintreten bedeutet, das Geschäft nicht zur Behandlung anzunehmen, was ein anderes Verfahren ist als die Ablehnung einer Vorlage.'
+    previous:
+      de.summaryEasy.5: Der Bundesrat will diese Vorlage nicht annehmen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [teaser]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+    previous:
+      teaser:
+      - Eine parlamentarische Initiative verlangt, dass Arbeitnehmende in Start-ups unter bestimmten Bedingungen keine Arbeitszeit erfassen müssen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6880
+        outputTokens: 399
+        seconds: 5.8
+        calls: 3
+        chf: 0.001536
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5270
+        outputTokens: 957
+        seconds: 5.9
+        calls: 3
+        chf: 0.006033
+        structuredOutput: json_schema

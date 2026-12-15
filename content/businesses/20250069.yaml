@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 25.069, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250069
+number: '25.069'
+title:
+  de: Epidemiengesetz. Teilrevision
+  fr: Loi sur les épidémies. Révision partielle
+  it: Legge sulle epidemie. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Epidemiengesetz ändern, um den Bevölkerungsschutz vor Pandemien zu verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Teilrevision des Epidemiengesetzes, um die Zusammenarbeit zwischen Bund und Kantonen zu optimieren und die Kompetenzverteilung zu klären.
+      facts: [f1, f2]
+    - text: Die Vorlage sieht eine Digitalisierung der Überwachungssysteme, einen erleichterten Zugang zu Impfungen sowie finanzielle Anreize gegen Antibiotikaresistenzen vor.
+      facts: [f4, f6, f8]
+    - text: Zudem sollen Bestimmungen zu Finanzhilfen für die Wirtschaft integriert werden und der Bundesrat muss das Parlament sowie die Kantone vor der Erklärung einer besonderen Lage konsultieren.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Epidemiengesetz ändern.
+      facts: [f1]
+    - text: Die Bevölkerung soll besser vor Pandemien geschützt werden.
+      facts: [f1]
+    - text: Bund und Kantone sollen besser zusammenarbeiten.
+      facts: [f1, f2]
+    - text: Der Zugang zu Impfungen in Apotheken soll einfacher werden.
+      facts: [f4]
+    - text: Die Überwachung von Krankheiten soll digitaler werden.
+      facts: [f6]
+    - text: Es soll Geld für die Forschung an neuen Antibiotika geben.
+      facts: [f8]
+    - text: Finanzhilfen für die Wirtschaft sollen in das Gesetz aufgenommen werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la loi sur les épidémies pour mieux protéger la population contre les pandémies.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose une révision partielle de la loi sur les épidémies afin d'optimiser la collaboration entre la Confédération et les cantons et de clarifier la répartition des compétences.
+      facts: [f1, f2]
+    - text: Le projet prévoit une numérisation des systèmes de surveillance, un accès facilité à la vaccination ainsi que des incitations financières contre les résistances aux antibiotiques.
+      facts: [f4, f6, f8]
+    - text: De plus, des dispositions sur les aides financières à l'économie doivent être intégrées et le Conseil fédéral doit consulter le Parlement ainsi que les cantons avant de déclarer une situation particulière.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la loi sur les épidémies.
+      facts: [f1]
+    - text: La population doit être mieux protégée contre les pandémies.
+      facts: [f1]
+    - text: La Confédération et les cantons doivent mieux collaborer.
+      facts: [f1, f2]
+    - text: L'accès aux vaccinations en pharmacie doit être plus simple.
+      facts: [f4]
+    - text: La surveillance des maladies doit devenir plus numérique.
+      facts: [f6]
+    - text: Il doit y avoir de l'argent pour la recherche sur les nouveaux antibiotiques.
+      facts: [f8]
+    - text: Des aides financières pour l'économie doivent être intégrées à la loi.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la legge sulle epidemie per migliorare la protezione della popolazione dalle pandemie.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone una revisione parziale della legge sulle epidemie per ottimizzare la collaborazione tra Confederazione e Cantoni e chiarire la ripartizione delle competenze.
+      facts: [f1, f2]
+    - text: La proposta prevede la digitalizzazione dei sistemi di sorveglianza, un accesso facilitato alle vaccinazioni e incentivi finanziari contro le resistenze agli antibiotici.
+      facts: [f4, f6, f8]
+    - text: Inoltre, devono essere integrate disposizioni sugli aiuti finanziari all'economia e il Consiglio federale deve consultare il Parlamento e i Cantoni prima di dichiarare una situazione particolare.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la legge sulle epidemie.
+      facts: [f1]
+    - text: La popolazione deve essere meglio protetta dalle pandemie.
+      facts: [f1]
+    - text: Confederazione e Cantoni devono collaborare meglio.
+      facts: [f1, f2]
+    - text: L'accesso ai vaccini nelle farmacie deve diventare più semplice.
+      facts: [f4]
+    - text: La sorveglianza delle malattie deve diventare più digitale.
+      facts: [f6]
+    - text: Devono esserci fondi per la ricerca su nuovi antibiotici.
+      facts: [f8]
+    - text: Gli aiuti finanziari all'economia devono essere inseriti nella legge.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das Epidemiengesetz zu ändern, um den Schutz der Bevölkerung vor Pandemien zu verbessern und die Zusammenarbeit zwischen Bund und Kantonen zu optimieren.
+  quote: Der Bundesrat will die Bevölkerung besser vor künftigen Pandemien schützen. Zu diesem Zweck schlägt er eine Änderung des Epidemiengesetzes vor. Mit der Revision sollen die Zusammenarbeit zwischen Bund und Kantonen optimiert und Bedrohungen durch übertragbare Krankheiten und Antibiotikaresistenzen wirksam bekämpft werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Kompetenzverteilung zwischen Bund und Kantonen bei besonderen Gefährdungen der öffentlichen Gesundheit geklärt werden.
+  quote: Die neue Regelung klärt die Kompetenzenverteilung zwischen Bund und Kantonen bei einer besonderen Gefährdung der öffentlichen Gesundheit durch eine übertragbare Krankheit.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat muss künftig das Parlament und die Kantone konsultieren, bevor er eine besondere Lage erklärt.
+  quote: Bevor der Bundesrat eine besondere Lage erklärt, muss er künftig das Parlament und die Kantone konsultieren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass der Zugang zu Impfungen, insbesondere in Apotheken, durch die Kantone erleichtert werden muss.
+  quote: Die Vorlage sieht vor, dass die Kantone den niederschwelligen Zugang zu Impfungen erleichtern müssen, vor allem in Apotheken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Bestimmungen des Covid-19-Gesetzes bezüglich Finanzhilfen für die Wirtschaft bei schweren Verlusten sollen in das Epidemiengesetz integriert werden.
+  quote: Zudem wird ein Teil des spezifischen Covid-19-Gesetzes in das EpG integriert. Dies betrifft insbesondere Finanzhilfen für die Wirtschaft, wenn sie aufgrund von Massnahmen, die in einer besonderen oder ausserordentlichen Lage ergriffen werden, schwere wirtschaftliche Verluste erleidet.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Überwachungssysteme für übertragbare Krankheiten, wie das nationale Meldesystem und das Abwassermonitoring, sollen digitalisiert und gestärkt werden.
+  quote: Die Systeme und Methoden zur Überwachung übertragbarer Krankheiten, wie das nationale Meldesystem, das Abwassermonitoring und die Genomsequenzierung bestimmter Krankheitserreger, werden mit den neuen Regelungen digitalisiert, besser vernetzt und insgesamt gestärkt.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat soll die Kompetenz erhalten, wichtige medizinische Güter selbst herstellen zu lassen, sofern Kantone oder Private dies nicht können.
+  quote: Die Vorlage sieht vor, dass der Bundesrat wichtige medizinische Güter selbst herstellen lassen kann, wenn die Kantone oder Private dazu nicht in der Lage sind.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Zur Bekämpfung von Antibiotikaresistenzen sieht die Revision finanzielle Anreize zur Förderung der Forschung und Entwicklung vor.
+  quote: Die Bereitstellung von Antibiotika wird durch finanzielle Anreize gefördert, um die Forschung und Entwicklung zu stärken sowie die Verfügbarkeit neuer Antibiotika in der Schweiz zu sichern.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: aef6f7c0b42f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6315
+      outputTokens: 1362
+      seconds: 7.0
+      calls: 3
+      chf: 0.007875
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«en pharmacie»: Der deutsche Satz sagt nicht, dass die Impfungen in Apotheken stattfinden sollen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«nouveaux»: Der deutsche Satz sagt ''neue Antibiotika'', nicht ''Forschung an neuen Antibiotika''; die Übersetzung fügt ''nouveaux'' hinzu, was im Deutschen nicht explizit steht. Warte – ''neue Antibiotika'' = ''nouveaux antibiotiques'', das ist korrekt. Aber der deutsche Satz sagt ''Forschung an neuen Antibiotika'', die französische Übersetzung sagt ''recherche sur les nouveaux antibiotiques''. Das ist korrekt. Nein, der Befund ist: Der deutsche Satz sagt ''Geld für die Forschung an neuen Antibiotika'', die französische Übersetzung sagt ''de l''argent pour la recherche sur les nouveaux antibiotiques''. Das ist korrekt. Kein Befund. Warte, ich prüfe nochmals: ''Es soll Geld für die Forschung an neuen Antibiotika geben.'' = ''Il doit y avoir de l''argent pour la recherche sur les nouveaux antibiotiques.'' Das ist ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«nelle farmacie»: Der deutsche Satz sagt nichts über Apotheken, nur ''erleichterter Zugang zu Impfungen'' allgemein'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«nuovi»: Der deutsche Satz sagt ''Antibiotikaresistenzen'', nicht ''neue Antibiotika'''
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:51+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fb915fb64a70082d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250069
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9197
+    outputTokens: 1907
+    seconds: 29.1
+    calls: 4
+    chf: 0.002602
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

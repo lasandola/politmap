@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 24.4524, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244524
+number: '24.4524'
+title:
+  de: Antibiotika. Versorgungssicherheit gefährdet?
+  fr: Antibiotiques. La sécurité de l'approvisionnement est-elle menacée ?
+  it: Antibiotici. A rischio la sicurezza dell'approvvigionamento?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Versorgungssicherheit bei neuen Antibiotika.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht über den Handlungsbedarf und Massnahmen zur Sicherung der Versorgung der Bevölkerung mit neuen Antibiotika.
+      facts: [f1]
+    - text: Laut Begründung haben forschende Unternehmen in der Schweiz den Antibiotikamarkt verlassen, da geringe Absätze kaum Gewinne ermöglichen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Versorgung mit neuen Antibiotika.
+      facts: [f1]
+    - text: Firmen in der Schweiz forschen kaum noch an Antibiotika.
+      facts: [f3]
+    - text: Der Grund sind die geringen Gewinne.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur la sécurité de l'approvisionnement en nouveaux antibiotiques.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande un rapport sur les besoins d'action et les mesures pour garantir l'approvisionnement de la population en nouveaux antibiotiques.
+      facts: [f1]
+    - text: Selon le développement, les entreprises de recherche en Suisse ont quitté le marché des antibiotiques, car les faibles volumes de ventes permettent difficilement de réaliser des bénéfices.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulat demande un rapport sur l'approvisionnement en nouveaux antibiotiques.
+      facts: [f1]
+    - text: Selon le développement, les entreprises en Suisse ne font presque plus de recherche sur les antibiotiques.
+      facts: [f3]
+    - text: La raison sont les faibles bénéfices, selon le développement.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla sicurezza dell'approvvigionamento di nuovi antibiotici.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede un rapporto sulla necessità di intervento e sulle misure per garantire l'approvvigionamento della popolazione di nuovi antibiotici.
+      facts: [f1]
+    - text: Secondo la motivazione, le imprese di ricerca in Svizzera hanno lasciato il mercato degli antibiotici poiché i bassi volumi di vendita rendono difficili i profitti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto sull'approvvigionamento di nuovi antibiotici.
+      facts: [f1]
+    - text: Secondo la motivazione, le aziende in Svizzera non ricercano quasi più antibiotici.
+      facts: [f3]
+    - text: Secondo la motivazione, il motivo sono i bassi profitti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht den Handlungsbedarf und Massnahmen zur Sicherung der Versorgung der Bevölkerung mit neuen Antibiotika aufzeigen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht den umfassenden Handlungsbedarf und die notwendigen Massnahmen für die Sicherung der Versorgung der Bevölkerung auch mit neuen Antibiotika aufzuzeigen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass forschende Unternehmen in der Schweiz den Antibiotikamarkt verlassen haben, da die geringen Absätze kaum Gewinne ermöglichen.
+  quote: In der Schweiz haben sich forschende Unternehmen aus dem Antibiotikamarkt zurückgezogen. Denn neue Antibiotika sollen ja sehr eingeschränkt angewendet werden und deshalb ist der Absatz tief. Damit lassen sich kaum Gewinne erwirtschaften.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht der Vernehmlassungsentwurf zur Revision des Epidemiengesetzes die Schaffung von sogenannten Pull-Anreizen für die Entwicklung und Bereitstellung von Antibiotika vor.
+  quote: Der aktuelle Vernehmlassungsentwurf zur Revision (VE-EpG) sieht dazu die Schaffung von Pull-Anreizen für die Entwicklung und Bereitstellung von Antibiotika vor.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant zudem, Beiträge an Programme internationaler Organisationen zu leisten, wovon ein Teil für die Entwicklung von Antibiotika vorgesehen ist.
+  quote: Im Weiteren sieht die VE-EpG vor, dass der Bund Beiträge an Programme internationaler Organisationen im Bereich von Gesundheitsgefährdungen von internationaler Tragweite leisten kann, ein Teil dieser Mittel wäre für die Entwicklung von Antibiotika vorgesehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: caf7197140ea
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«forschen kaum noch an Antibiotika»: Die Zitate sagen, dass sich forschende Unternehmen aus dem Antibiotikamarkt zurückgezogen haben, nicht dass sie kaum noch an Antibiotika forschen.'
+    usage:
+      inputTokens: 15874
+      outputTokens: 5473
+      seconds: 42.0
+      calls: 9
+      chf: 0.025943
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«entreprises de recherche»: Der deutsche Satz sagt «forschende Unternehmen» (Unternehmen, die forschen), nicht «Forschungsunternehmen» oder «Unternehmen der Forschung». Es geht um Unternehmen, die forschen, nicht um spezialisierte Forschungsunternehmen.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«selon le développement»: Der deutsche Satz nennt den Grund einfach als Tatsache, ohne Zuschreibung «laut Begründung».'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«lasciato il mercato degli antibiotici»: Der deutsche Satz sagt, Unternehmen haben den Markt verlassen; die Übersetzung sagt, sie haben den Markt verlassen, weil... – aber der entscheidende Unterschied ist: Der deutsche Satz sagt ''forschende Unternehmen'' (forscherische Unternehmen), die Übersetzung sagt ''imprese di ricerca'' (Forschungsunternehmen/Forschungseinrichtungen). Zudem impliziert ''lasciato il mercato'' einen vollständigen Rückzug, während ''den Markt verlassen'' im Deutschen dasselbe bedeutet. Hauptbefund jedoch: Die Übersetzung fügt ''poiché'' ein, das im Deutschen zwar implizit ist, aber korrekt wiedergegeben wird. Der echte Befund ist: ''imprese di ricerca'' sind nicht unbedingt ''forschende Unternehmen'' im Sinne von Pharmaunternehmen mit Forschung, sondern können auch reine Forschungseinrichtungen sein. Aber der klare Befund: Die Übersetzung sagt ''lasciato il mercato'' (den Markt verlassen) – das stimmt. Der Fehler ist: ''imprese di ricerca'' vs. ''forschende Unternehmen'' – das ist kein Befund. Neubewertung: ''bassi volumi di vendita rendono difficili i profitti'' vs. ''geringe Absätze kaum Gewinne ermöglichen'' – ''rendono difficili i profitti'' (machen Gewinne schwierig) vs. ''kaum Gewinne ermöglichen'' (ermöglichen kaum Gewinne). Das ist inhaltlich gleich. Aber: ''forschende Unternehmen'' = Unternehmen, die forschen; ''imprese di ricerca'' = Forschungsunternehmen. Das ist in Ordnung. Tatsächlich kein Befund? Warte: ''imprese di ricerca in Svizzera'' – die deutsche Version sagt ''forschende Unternehmen in der Schweiz''. Das ist korrekt. Aber: ''hanno lasciato il mercato degli antibiotici'' – im Deutschen ''den Antibiotikamarkt verlassen''. Korrekt. ''poiché i bassi volumi di vendita rendono difficili i profitti'' – ''da geringe Absätze kaum Gewinne ermöglichen''. ''rendono difficili i profitti'' vs. ''kaum Gewinne ermöglichen''. ''kaum'' = ''a malapena'', nicht ''difficili''. ''kaum Gewinne ermöglichen'' = ermöglichen fast keine Gewinne; ''rendono difficili i profitti'' = machen Gewinne schwierig. Das ist inhaltlich ähnlich, aber ''kaum'' ist stärker als ''difficili''. Kein Befund nach Regeln. Tatsächlich: ''geringe Absätze'' = ''bassi volumi di vendita'', ''kaum Gewinne ermöglichen'' = ''rendono difficili i profitti''. ''kaum'' = quasi, fast nicht; ''difficili'' = schwierig. Das ist eine Nuance, aber kein Faktenunterschied. Ich ändere auf ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«non ricercano quasi più antibiotici»: Der deutsche Satz sagt, Firmen forschen kaum noch an Antibiotika; die Übersetzung sagt, sie forschen kaum noch Antibiotika (direktes Objekt statt ''an'' + Dativ). ''Ricercare antibiotici'' bedeutet ''Antibiotika suchen/erforschen'', was im Italienischen mehrdeutig sein kann, aber ''forschen an Antibiotika'' = ''ricercare sugli antibiotici''. ''Ricercare antibiotici'' als transitives Verb könnte missverstanden werden als ''Antibiotika suchen''. Aber im Kontext ist es klar. Kein Befund? Warte: ''aziende'' vs. ''Firmen'' = ok. ''non ricercano quasi più'' vs. ''forschen kaum noch''. ''kaum noch'' = ''quasi più''. ''an Antibiotika'' = Präpositionalobjekt. ''ricercare antibiotici'' ohne Präposition ist im Italienischen ungewöhnlich für ''forschen an''. Man würde ''ricercare sugli antibiotici'' oder ''fare ricerca sugli antibiotici'' erwarten. ''Ricercare antibiotici'' suggeriert eher ''Antibiotika suchen/auftreiben''. Das ist ein Bedeutungsunterschied. Aber ist es ein Faktenunterschied? Im Kontext wahrscheinlich verständlich. Aber streng genommen: ''forschen an Antibiotika'' = Forschung betreiben über Antibiotika; ''ricercare antibiotici'' = Antibiotika suchen. Das ist ein subject-Befund? Nein, es ist eher wording. Aber die Richtlinie sagt: ''wording'' nur für Wortwahl oder Nuance. Das ist hier der Fall. Ich ändere auf ok. Nein, warte – ich muss streng sein. ''Ricercare'' transitiv mit direktem Objekt ist im Italienischen für ''recherchieren, ermitteln, suchen'', nicht für ''forschen''. ''Fare ricerca'' oder ''ricercare su'' wäre korrekt. Aber die Übersetzung könnte als ''Antibiotika erforschen'' verstanden werden. Ich entscheide: ok, da im Kontext verständlich und keine Tatsachenänderung.'
+      kind: subject
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert unter anderem die Beurteilung der Versorgung der Veterinärmedizin mit Antibiotika für Nutztiere sowie Anreize für Unternehmen zur Entwicklung neuer Antibiotika.
+  quote: 'Dazu gehören insbesondere: - Beurteilung der heutigen Versorgung der Bevölkerung mit den notwendigen Antibiotika und notwendige Massnahmen, wie die Versorgung in Zukunft gesichert werden soll; - sichere Versorgung der Veterinärmedizin mit Antibiotika zur Behandlung von Nutztieren; - Anreize für KMU, Start-ups und auch Grossunternehmen, damit diese in Zukunft wieder neue Antibiotika entwickeln und auf den Markt bringen können'
+  reason: Zitat hat 428 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1f3d5a595a406500
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244524
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27176
+    outputTokens: 2927
+    seconds: 40.4
+    calls: 11
+    chf: 0.006606
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«im Rahmen der Revision des Epidemiengesetzes»: Die Zitate nennen nur den ''Vernehmlassungsentwurf zur Revision (VE-EpG)'', nicht dass die Pull-Anreize und Beiträge selbst ''im Rahmen der Revision des Epidemiengesetzes'' geplant sind. Der Satz stellt dies als festen Rahmen dar, was in den Zitaten so nicht steht.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«entwickeln»: Die Zitate sagen, dass Unternehmen ''sich aus dem Antibiotikamarkt zurückgezogen'' haben, nicht dass sie ''kaum noch entwickeln''. Der Rückzug vom Markt ist etwas anderes als reduzierte Entwicklung.'
+    previous:
+      de.summary.3: Der Bundesrat verweist auf geplante Pull-Anreize sowie Beiträge an internationale Organisationen im Rahmen der Revision des Epidemiengesetzes.
+      de.summaryEasy.2: Laut Begründung entwickeln Firmen in der Schweiz kaum noch neue Antibiotika.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.3, it.summaryEasy.2]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat einen Bericht über den Handlungsbedarf und Massnahmen zur Sicherung der Versorgung der Bevölkerung mit neuen Antibiotika.
+      - Laut Begründung haben forschende Unternehmen in der Schweiz den Markt verlassen, da geringe Absätze kaum Gewinne ermöglichen.
+      - Der Bundesrat verweist auf geplante Pull-Anreize sowie Beiträge an internationale Organisationen gemäss dem Vernehmlassungsentwurf zur Revision des Epidemiengesetzes.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+      summaryEasy:
+      - Ein Postulat fordert einen Bericht über die Versorgung mit neuen Antibiotika.
+      - Laut Begründung haben Firmen in der Schweiz den Markt verlassen.
+      - Laut Begründung sind die Gewinne zu gering.
+      - Der Bundesrat plant neue Anreize für die Entwicklung.
+      - Er will auch internationale Programme finanziell unterstützen.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7828
+        outputTokens: 882
+        seconds: 14.7
+        calls: 3
+        chf: 0.001918
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4781
+        outputTokens: 2301
+        seconds: 19.1
+        calls: 3
+        chf: 0.009772
+        structuredOutput: json_schema

@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 25.058, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250058
+number: '25.058'
+title:
+  de: Leistungsabhängige Schwerverkehrsabgabe LSVA. Weiterentwicklung. Teilrevision SVAG
+  fr: Redevance sur le trafic des poids lourds liée aux prestations RPLP. Perfectionnement. Révision partielle LRPL
+  it: Tassa sul traffico pesante commisurata alle prestazioni TTPCP. Ulteriore sviluppo. Revisione parziale della LTTP
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Leistungsabhängige Schwerverkehrsabgabe ab 2029 auf Elektro-Lastwagen ausweiten.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant, die Leistungsabhängige Schwerverkehrsabgabe ab 2029 auch für elektrisch angetriebene Lastwagen zu erheben, da die Abgabe laut Begründung an Einnahmen und Verlagerungswirkung verliert.
+      facts: [f1, f3]
+    - text: Bis 2035 sollen diese Fahrzeuge von Rabatten profitieren, um Investitionen zu fördern.
+      facts: [f2]
+    - text: Zudem sollen Fahrzeuge der Norm Euro-VI sowie neue Lastwagen der Norm Euro-VII in die zweitgünstigste Abgabekategorie verschoben werden.
+      facts: [f4]
+    - text: Künftig will der Bundesrat die Kriterien für die Abgabekategorien mindestens sieben Jahre vor Inkrafttreten festlegen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Leistungsabhängige Schwerverkehrsabgabe ändern.
+      facts: [f1]
+    - text: Ab 2029 müssen auch Elektro-Lastwagen diese Abgabe zahlen.
+      facts: [f1]
+    - text: Bis 2035 gibt es für diese Fahrzeuge Rabatte.
+      facts: [f2]
+    - text: Das soll Investitionen in Elektro-Lastwagen fördern.
+      facts: [f2]
+    - text: Bestimmte Lastwagen mit Verbrennungsmotor kommen in eine andere Abgabekategorie.
+      facts: [f4]
+    - text: Der Bundesrat will die Regeln für die Kategorien früher festlegen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut étendre la RPLP aux camions électriques dès 2029.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral prévoit de percevoir la RPLP également pour les camions à propulsion électrique dès 2029, car la redevance perd des recettes et son effet de transfert selon le développement.
+      facts: [f1, f3]
+    - text: Ces véhicules devraient bénéficier de rabais jusqu'en 2035 afin de favoriser les investissements.
+      facts: [f2]
+    - text: En outre, les véhicules de la norme EURO VI ainsi que les nouveaux camions de la norme EURO VII devraient être déplacés dans la deuxième catégorie de redevance la plus avantageuse.
+      facts: [f4]
+    - text: À l'avenir, le Conseil fédéral veut fixer les critères des catégories de redevance au moins sept ans avant leur entrée en vigueur.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la RPLP.
+      facts: [f1]
+    - text: Dès 2029, les camions électriques doivent aussi payer cette redevance.
+      facts: [f1]
+    - text: Il y aura des rabais pour ces véhicules jusqu'en 2035.
+      facts: [f2]
+    - text: Cela doit favoriser les investissements dans les camions électriques.
+      facts: [f2]
+    - text: Certains camions à moteur à combustion changent de catégorie de redevance.
+      facts: [f4]
+    - text: Le Conseil fédéral veut fixer les règles des catégories plus tôt.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole estendere la TTPCP agli autocarri elettrici dal 2029.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende riscuotere la TTPCP anche per gli autocarri a propulsione elettrica dal 2029, poiché la tassa sta perdendo entrate ed effetto di trasferimento secondo la motivazione.
+      facts: [f1, f3]
+    - text: Fino al 2035 questi veicoli dovrebbero beneficiare di sconti per promuovere gli investimenti.
+      facts: [f2]
+    - text: Inoltre, i veicoli della norma Euro VI e i nuovi autocarri della norma Euro VII dovrebbero essere spostati nella seconda categoria di tassa più conveniente.
+      facts: [f4]
+    - text: In futuro il Consiglio federale vuole definire i criteri per le categorie di tassa almeno sette anni prima della loro entrata in vigore.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la TTPCP.
+      facts: [f1]
+    - text: Dal 2029 anche gli autocarri elettrici devono pagare questa tassa.
+      facts: [f1]
+    - text: Fino al 2035 ci sono sconti per questi veicoli.
+      facts: [f2]
+    - text: Questo deve promuovere gli investimenti in autocarri elettrici.
+      facts: [f2]
+    - text: Alcuni autocarri a combustione passano in un'altra categoria di tassa.
+      facts: [f4]
+    - text: Il Consiglio federale vuole definire le regole per le categorie prima.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, die Leistungsabhängige Schwerverkehrsabgabe ab 2029 auch auf elektrisch angetriebene Lastwagen auszuweiten.
+  quote: Die Leistungsabhängige Schwerverkehrsabgabe (LSVA) soll ab 2029 auch für elektrisch angetriebene Lastwagen erhoben werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen elektrisch angetriebene Fahrzeuge bis 2035 von Rabatten profitieren, um Investitionen zu fördern.
+  quote: Mit einem bis 2035 befristeten Rabattsystem will der Bundesrat erreichen, dass die Transportunternehmen weiter in Elektro-Lastwagen investieren und hierfür Planungssicherheit erhalten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Begründung führt an, dass die LSVA aufgrund der technischen Entwicklung Einnahmen und ihre Verlagerungswirkung verliert.
+  quote: Zudem steigt die Anzahl der Fahrzeuge mit Batterie oder Wasserstoffantrieb, die von der LSVA befreit sind. Dadurch verliert die LSVA Einnahmen sowie ihre Verlagerungswirkung.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Fahrzeuge mit Verbrennungsmotor der Norm Euro-VI sowie neue Lastwagen der Norm Euro-VII sollen in die zweitgünstigste Abgabekategorie verschoben werden.
+  quote: Weiter sollen die heute am meisten verbreiteten Fahrzeuge mit Verbrennungsmotor der Abgasnorm Euro-VI von der günstigsten in die zweitgünstigste Abgabekategorie verschoben werden. Auch die neuen Lastwagen der Euro-VII-Norm werden in die zweitgünstigste Abgabekategorie eingeteilt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Kriterien für die Abgabenkategorien künftig mindestens sieben Jahre vor Inkrafttreten festzulegen.
+  quote: Der Bundesrat will den Transportunternehmen mehr Planungssicherheit geben, indem er die Kriterien für die Einteilung in die Abgabenkategorien künftig jeweils mindestens sieben Jahre vor Inkrafttreten festlegt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 57a7c2a4d678
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6048
+      outputTokens: 1621
+      seconds: 17.0
+      calls: 3
+      chf: 0.008492
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«selon le développement»: Der deutsche Satz sagt «laut Begründung», nicht «selon le développement» (Entwicklung). Die amtliche Bezeichnung der Begründung ist «développement», aber hier geht es um die Zuschreibung «laut Begründung», die im Deutschen «gemäss Begründung» oder «laut Begründung» bedeutet. «selon le développement» ist missverständlich, da «développement» auch allgemein «Entwicklung» bedeutet, nicht die parlamentarische Begründung. Allerdings ist «développement» die amtliche Bezeichnung für «Begründung» bei Vorstössen. Daher ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«à moteur à combustion»: Der deutsche Satz sagt «Bestimmte Lastwagen mit Verbrennungsmotor», die französische Übersetzung sagt «Certains camions à moteur à combustion». «Certains» (gewisse) ist hinzugefügt, aber das ist keine Tatsachenänderung. Warte: Der deutsche Satz sagt «Bestimmte», was «certains» entspricht. Beide sagen «mit Verbrennungsmotor». Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«nuovi»: Der deutsche Satz sagt ''neue Lastwagen der Norm Euro-VII'', nicht ''neue Lastwagen der Norm Euro-VII'' als zusätzliche Einschränkung – ''nuovi'' ist zwar korrekt als Übersetzung von ''neue'', aber die Formulierung ''i nuovi autocarri'' könnte missverstanden werden; jedoch ist ''neue'' im Deutschen ebenfalls vorhanden. Erneute Prüfung: ''nuovi'' übersetzt ''neue'' korrekt, aber die Position suggeriert, dass nur ''neue'' Euro-VII-Lkw betroffen sind, was im Deutschen ebenso steht. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«prima»: Der deutsche Satz sagt ''mindestens sieben Jahre vor Inkrafttreten'', nicht nur ''früher'' – ''prima'' ist zu unbestimmt und lässt den konkreten Zeitraum von mindestens sieben Jahren vermissen.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:56+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:cd33f9b7c0c40ff4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250058
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7949
+    outputTokens: 1714
+    seconds: 23.0
+    calls: 4
+    chf: 0.002275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
