@@ -2,7 +2,7 @@ import type { AggregateHead } from '../data/types'
 import { formatMonthYear, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
-import { ShareButton } from '../components/ShareButton'
+import { ShareButton } from '../layout/ShareButton'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { DataStatus } from '../layout/DataStatus'
 import { Link } from '../layout/Link'
@@ -133,7 +133,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
                   <h2 id="leg-cross-h">{m.legislature.crossTitle}</h2>
                   {crossShare != null && <p className="rd-sub">{m.legislature.crossSub(pct(crossShare))}</p>}
                 </div>
-                <ShareButton target="cross" label={m.legislature.crossTitle} />
+                <ShareButton anchor="cross" title={m.legislature.crossTitle} />
               </div>
               <CrossTrend perSession={perSession} value={crossShare} titleOf={titleOf} axisOf={axisOf} />
               <p className="note">
@@ -149,7 +149,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
                   <h2 id="leg-topics-h">{m.legislature.topicsTitle}</h2>
                   <p className="rd-sub">{m.legislature.topicsSub}</p>
                 </div>
-                <ShareButton target="topics" label={m.legislature.topicsTitle} />
+                <ShareButton anchor="topics" title={m.legislature.topicsTitle} />
               </div>
               <TopicCounts report={report} />
             </section>

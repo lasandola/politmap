@@ -7,7 +7,7 @@ import { boxCells, boxColumnsFor } from '../../lib/stories'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
-export type SeatMark = 'fill' | 'ring' | 'small' | 'dash' | 'other' | 'president'
+export type SeatMark = 'fill' | 'ring' | 'small' | 'dash' | 'pale' | 'away' | 'other' | 'president'
 
 export interface HallSeat {
   code: GroupCode | null // null: ohne ausgewertete Fraktion oder Präsidium (vorne in der Mitte)
@@ -19,13 +19,14 @@ export function councilSeats(c: StoriesCouncil, mark: (code: GroupCode) => SeatM
   return c.seats.groups.flatMap((g) => Array.from({ length: g.seats }, () => ({ code: g.code, mark: mark(g.code) })))
 }
 
-// Sitze einer Abstimmung: je Fraktion Ja (gefüllt), Enthaltung (klein), Nein (Ring), ohne Stimme (gestrichelt)
+// Sitze einer Abstimmung (Redesign, Tafeln IG2 bis IG4): je Fraktion Ja (gefüllt), Enthaltung (blass),
+// Nein (Ring), ohne Stimme (klein grau)
 export function voteSeats(v: StoryVote): HallSeat[] {
   return v.groups.flatMap((g) => [
     ...Array.from({ length: g.yes }, () => ({ code: g.group, mark: 'fill' as const })),
-    ...Array.from({ length: g.abstain }, () => ({ code: g.group, mark: 'small' as const })),
+    ...Array.from({ length: g.abstain }, () => ({ code: g.group, mark: 'pale' as const })),
     ...Array.from({ length: g.no }, () => ({ code: g.group, mark: 'ring' as const })),
-    ...Array.from({ length: g.absent }, () => ({ code: g.group, mark: 'dash' as const })),
+    ...Array.from({ length: g.absent }, () => ({ code: g.group, mark: 'away' as const })),
   ])
 }
 

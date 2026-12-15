@@ -2,10 +2,10 @@ import { useState } from 'react'
 import type { CouncilKey, GroupCode, LocalizedText, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDay, formatFetched, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { Sep, StatusBadge, fetchedParts } from '../layout/DataStatus'
+import { ShareButton } from '../layout/ShareButton'
+import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilsOf, latestDownload } from '../lib/combined'
-import { standDate, standLine } from '../lib/dataStatus'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
@@ -65,12 +65,12 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     const head = c === 'nr' ? nrHead : srHead
     if (head?.state === 'ready' && head.data.sittingDays) sittingDays[c] = head.data.sittingDays.length
   }
-  const dates = councils.flatMap((c) => {
+  const standHeads: StandHead[] = councils.flatMap((c) => {
     const head = c === 'nr' ? nrHead : srHead
-    const d = head?.state === 'ready' ? standDate(head.data, m) : null
-    return d ? [{ council: m.council[COUNCIL[c]], date: d }] : []
+    const x = session.councils[c]
+    if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, end: head.data.end }]
+    return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
-  const stand = standLine(dates, m)
   // Session-Stories dieser Session (12.12.2026); ohne Datei kein Einstieg
   const stories = useStories(String(session.sessionId))
 
@@ -84,39 +84,37 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   })
 
   return (
-    <main className="page bilanz session-page wrap" id="main">
-      <section className="b-head bk-head" aria-labelledby="s-h">
-        <Breadcrumbs items={[{ label: title }]} />
-        <p className="kicker sx-kicker">{m.sessionPage.kicker(formatDay(session.start, m, true), formatDay(session.end, m, true))}</p>
-        <h1 id="s-h" className="bk-h1">
-          {title}
-        </h1>
-        {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
-        <div className="kpis sx-kpis" role="group" aria-label={title}>
-          <p className="sx-lead">
-            {leadB.length ? (
-              <>
-                {leadA}
-                <strong>{total}</strong>
-                {leadB.join(total)}
-              </>
-            ) : (
-              lead
-            )}
-          </p>
+    <main className="page bilanz session-page" id="main">
+      {/* Kopf auf Rot (Redesign Etappe 2, Tafel DSSession): Brotkrume, Zeitraum und Datenstand als Kapseln,
+          Titel und Satz. Die Abrufzeit steht im Fuss (Quellenzeile). */}
+      <section className="sx-hero on-brand" aria-labelledby="s-h">
+        <div className="wrap b-head bk-head">
+          <Breadcrumbs items={[{ label: title }]} />
+          <div className="sx-caps">
+            <span className="tag tag-outline sx-kicker">{m.sessionPage.kicker(formatDay(session.start, m, true), formatDay(session.end, m, true))}</span>
+            <StandCapsule heads={standHeads} />
+          </div>
+          <h1 id="s-h" className="bk-h1">
+            {title}
+          </h1>
+          {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
+          <div className="kpis sx-kpis" role="group" aria-label={title}>
+            <p className="sx-lead">
+              {leadB.length ? (
+                <>
+                  {leadA}
+                  <strong>{total}</strong>
+                  {leadB.join(total)}
+                </>
+              ) : (
+                lead
+              )}
+            </p>
+          </div>
         </div>
-        <p className="data-status">
-          <StatusBadge provisional={provisional} />{' '}
-          {(stand || fetched) && (
-            <span>
-              {stand}
-              {stand && fetched && <Sep />}
-              {fetched && fetchedParts(stand ? m.status.fetched : m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}
-            </span>
-          )}
-        </p>
       </section>
 
+      <div className="wrap sx-body">
       {stories?.state === 'loading' ? (
         <div className="st-entry-wait" aria-busy="true" />
       ) : (
@@ -128,6 +126,7 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           <div>
             <h2 id="sx-stats-h">{m.sessionPage.statsTitle}</h2>
           </div>
+          <ShareButton anchor="sx-stats-h" title={m.sessionPage.statsTitle} />
         </div>
         <div className="sx-stats">
           {provisional && session.finalsSummary.entries === 0 && fetched ? (
@@ -154,11 +153,13 @@ export function SessionPage({ session }: { session: SessionBoth }) {
         </div>
         <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
         <CouncilCards
+          bare
           session={session}
           councils={councils}
           cta={(c) => ({ href: reportPath(lang, c, String(session.sessionId)), label: m.sessionPage.toCouncilCta[COUNCIL[c]] })}
         />
       </section>
+      </div>
     </main>
   )
 }
@@ -202,7 +203,8 @@ interface Shared {
 }
 
 // Karten «Zu den Räten»: Anzahlen und häufigste Mehrheit je Rat, Knopf zur Seite des Rats
-export function CouncilCards({ session, councils, cta }: Shared & { cta: (c: CouncilKey) => { href: string; label: string } }) {
+// bare (Session-Seite im Redesign): Rat nur als Kapsel, ohne Anzahlen daneben
+export function CouncilCards({ session, councils, cta, bare = false }: Shared & { cta: (c: CouncilKey) => { href: string; label: string }; bare?: boolean }) {
   const { m } = useI18n()
   return (
     <div className="sx-councils">
@@ -213,8 +215,14 @@ export function CouncilCards({ session, councils, cta }: Shared & { cta: (c: Cou
         const link = cta(c)
         return (
           <article key={c} className="biz-card sx-council">
-            <h3>{m.council[COUNCIL[c]]}</h3>
-            <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
+            {bare ? (
+              <h3 className="tag tag-outline sx-council-h">{m.council[COUNCIL[c]]}</h3>
+            ) : (
+              <>
+                <h3>{m.council[COUNCIL[c]]}</h3>
+                <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
+              </>
+            )}
             <p className="field-label sx-council-label">{m.sessionPage.majLabel}</p>
             <CouncilMajority council={x} />
             {t && (
@@ -403,6 +411,7 @@ function Finals({ session, councils }: Part) {
           <h2 id="sx-finals-h">{m.sessionPage.finalsTitle}</h2>
           {finals.length > 0 && <p className="b-sub">{m.sessionPage.finalsSub}</p>}
         </div>
+        {finals.length > 0 && <ShareButton anchor="sx-finals-h" title={m.sessionPage.finalsTitle} />}
       </div>
       {finals.length ? (
         <div className={`biz sx-finals${all ? ' all' : ''}`}>

@@ -50,6 +50,9 @@ export interface HemiSlide {
 interface Props {
   slides: HemiSlide[]
   onSlide?: (index: number) => void // gezeigtes Bild, z. B. für den Satz neben dem Halbrund
+  // Hero im Redesign (Tafel DSStart): Anteil und Namen stehen links neben der Karte, darum hier ohne
+  // Antwortzeile und ohne Kürzel am Bogen; dafür eine Legende der Fraktionen unter dem Halbrund
+  compact?: boolean
 }
 
 interface View {
@@ -76,11 +79,11 @@ function tf(phi: number, tx: number, ty: number, sx: number, sy: number): string
 
 // Sitze und Beschriftungen eines Halbrunds: nur Sitze der ausgewerteten Fraktionen; übrige Sitze
 // (fraktionslos, kleine Fraktionen) zeigt der Hero bewusst nicht (7.12.2026)
-function hallLayout(groups: Group[], W: number) {
+function hallLayout(groups: Group[], W: number, compact = false) {
   const inGroups = groups.reduce((a, g) => a + g.seats, 0)
-  const margin = 48
+  const margin = compact ? 10 : 48
   const R = Math.min((W - 2 * margin) / 2, 270)
-  const top = 22
+  const top = compact ? 10 : 22
   const cx = W / 2
   const cy = top + R
   const { pts, pitch } = arcPoints(inGroups, R, cx, cy)
@@ -105,7 +108,7 @@ function hallLayout(groups: Group[], W: number) {
   return { seats, labels, r, H }
 }
 
-export function PatternHemicycle({ slides, onSlide }: Props) {
+export function PatternHemicycle({ slides, onSlide, compact = false }: Props) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(600)
   const [reduced] = useState(prefersReducedMotion)
@@ -132,8 +135,8 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
   const W = Math.max(280, Math.min(width || 600, 600))
   // Ein Halbrund pro Bericht (Rat); die Höhe der Grafik nach dem höchsten, damit beim Ratswechsel nichts springt
   const reports = useMemo(() => [...new Set(slides.map((x) => x.seatsFrom))], [slides])
-  const layouts = useMemo(() => new Map(reports.map((r) => [r, hallLayout(orderedGroups(r), W)])), [reports, W])
-  const layout = (seatsFrom && layouts.get(seatsFrom)) || hallLayout(groups, W)
+  const layouts = useMemo(() => new Map(reports.map((r) => [r, hallLayout(orderedGroups(r), W, compact)])), [reports, W, compact])
+  const layout = (seatsFrom && layouts.get(seatsFrom)) || hallLayout(groups, W, compact)
   const H = Math.max(layout.H, ...[...layouts.values()].map((l) => l.H))
 
   useEffect(() => {
@@ -265,7 +268,7 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
 
   return (
     <div
-      className="phemi"
+      className={compact ? 'phemi phemi-compact' : 'phemi'}
       ref={box}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -289,7 +292,7 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
               style={{ fill: groupColor(s.code), stroke: groupColor(s.code), strokeWidth: 1.5, ...(on.has(s.code) ? ON : OFF) }}
             />
           ))}
-          <g aria-hidden="true">
+          {!compact && <g aria-hidden="true">
             {layout.labels.map((l) => (
               <text
                 key={`${slide.council}-${l.code}`}
@@ -302,13 +305,23 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
                 {pick(groups.find((g) => g.code === l.code)?.abbr, lang)}
               </text>
             ))}
-          </g>
+          </g>}
         </svg>
       </div>
+      {compact && (
+        <ul className="phemi-legend" aria-label={m.home.hemi.legend}>
+          {groups.map((g) => (
+            <li key={g.code}>
+              <span className="phemi-legend-dot" style={{ background: groupColor(g.code) }} aria-hidden="true" />
+              {pick(g.abbr, lang)}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Antwort aller Folien im selben Feld übereinander (unsichtbar bis auf die aktuelle): die Zeile ist so
           hoch wie die längste, auch wenn Namen am schmalen Handy umbrechen, und der Hero springt nicht */}
-      <div className="phemi-answer">
+      {!compact && <div className="phemi-answer">
         <div className="phemi-stack phemi-who-stack">
           {slides.map((x, i) =>
             i === index ? (
@@ -345,15 +358,17 @@ export function PatternHemicycle({ slides, onSlide }: Props) {
             ),
           )}
         </div>
-      </div>
+      </div>}
 
       <div className="phemi-controls">
         <div className="phemi-dots" role="group" aria-label={m.home.hemi.pick}>
           {councils.map((c) => (
             <span key={c} className="phemi-dot-group">
-              <span className="phemi-dot-council" aria-hidden="true">
-                {m.council[c]}
-              </span>
+              {!compact && (
+                <span className="phemi-dot-council" aria-hidden="true">
+                  {m.council[c]}
+                </span>
+              )}
               {slides.map((x, i) =>
                 x.council !== c ? null : (
                   <button

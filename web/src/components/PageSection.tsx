@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ShareButton } from './ShareButton'
+import { ShareButton } from '../layout/ShareButton'
 
 interface Props {
   id: string
@@ -26,7 +26,7 @@ export function PageSection({ id, title, sub, share = true, tone = 'white', head
           {(share || head) && (
             <div className="rd-sec-tools">
               {head}
-              {share && <ShareButton target={id} label={title} />}
+              {share && <ShareButton anchor={id} title={title} />}
             </div>
           )}
         </div>

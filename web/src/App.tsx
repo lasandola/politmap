@@ -8,7 +8,7 @@ import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
 import { orReload } from './lib/reload'
-import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
+import { BUSINESSES_SEGMENT, type CouncilSlug, businessesPath, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
 import { isRunning } from './lib/stories'
@@ -223,7 +223,20 @@ export default function App() {
     strategy: sectionPath(lang, 'strategy'),
     report: reportHref,
   }
-  const active = route.page === 'session' || route.page === 'stories' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
+  // Geschäfte: Geschäftsliste der Session (Pfad mit BUSINESSES_SEGMENT) und Seite eines Geschäfts
+  const onBusinesses = route.page === 'business' || new RegExp(`/\\d{4}/${BUSINESSES_SEGMENT}/?$`).test(path)
+  const active = onBusinesses
+    ? 'businesses'
+    : isHome
+      ? 'home'
+      : route.page === 'session' || route.page === 'stories' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group'
+        ? 'report'
+        : route.page === 'votes' || route.page === 'vote'
+          ? 'votes'
+          : route.page === 'later'
+            ? route.section
+            : null
+  const businessesHref = newestScope ? businessesPath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
 
   // Quelle im Fuss der Seiten beider Räte: Abruf des Rats mit dem jüngsten Stand bzw. des Berichts,
   // aus dem die Angaben zum Geschäft stammen
@@ -369,7 +382,7 @@ export default function App() {
   return (
     <I18nContext.Provider value={{ lang, m }}>
       <PageLinksContext.Provider value={links}>
-        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} active={active} />
+        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} />
         {(route.page === 'report' || route.page === 'workshop') &&
           (index.state === 'ready' ? (
             <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page={route.page} />

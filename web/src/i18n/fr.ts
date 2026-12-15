@@ -24,6 +24,15 @@ const fr: Messages = {
     data: 'Données',
     about: 'À propos',
     strategy: 'Offre',
+    businesses: 'Objets',
+    tabs: 'Navigation mobile',
+    home: 'Aperçu',
+    search: 'Recherche',
+  },
+  share: {
+    label: 'Partager',
+    copied: 'Lien copié',
+    aria: (section) => `Partager : ${section}`,
   },
   council: { NR: 'Conseil national', SR: 'Conseil des États' },
   crumbs: {
@@ -67,10 +76,6 @@ const fr: Messages = {
     change: 'Modifier',
     copyLink: 'Copier le lien',
     linkCopied: 'Lien copié',
-  },
-  share: {
-    label: 'Partager',
-    copied: 'Lien copié',
   },
   status: {
     provisional: 'Provisoire',
@@ -931,6 +936,7 @@ const fr: Messages = {
     latestCross: (session) => `des votes comptés au-delà des camps, ${session}`,
     latestCounted: (session) => `votes comptés, ${session}`,
     hemi: {
+      legend: 'Groupes',
       aria: (council, seats) => `${council} : hémicycle des ${seats} sièges des groupes analysés. Pleins : les groupes de la majorité montrée, cerclés : les autres.`,
       inMajority: 'Ensemble dans la majorité',
       shareLabel: 'des votes comptés',
@@ -1010,6 +1016,26 @@ const fr: Messages = {
     get principles() {
       return homeTexts.principles
     },
+  },
+  homeRd: {
+    claim: 'Qui forme des majorités avec qui au Parlement',
+    together: 'ensemble dans la majorité',
+    scopeSession: (title, provisional) => `${title}${provisional ? ', jusqu’ici' : ''}`,
+    scopeLeg: (leg, since) => `${leg} · depuis ${since}`,
+    toLegislature: 'Vers le bilan de la législature',
+    decidedTitle: 'Décidé durant cette session',
+    lastDecidedTitle: 'Dernières décisions',
+    decidedKick: (title, done) => `${title} · les deux conseils${done ? ' · terminée' : ''}`,
+    decidedSubVotes: 'Décisions selon le vote, les plus disputées d’abord. Les votes finaux et les décisions officielles suivent à la fin de la session.',
+    decidedSubFinals: 'Actes au vote final, les plus disputés d’abord.',
+    allBusinesses: 'Tous les objets de la session',
+    allFinals: (title) => `Tous les votes finaux de la ${title}`,
+    outcome: { accepted: 'Adopté', rejected: 'Rejeté', undetermined: 'Égalité des voix' },
+    against: (groups) => `Contre : ${groups}`,
+    for: (groups) => `Pour : ${groups}`,
+    sidesTitle: 'Quel côté a été plus souvent dans la majorité ?',
+    since: (since) => `Depuis ${since}`,
+    principlesTitle: 'Ce que montre Politmap',
   },
   legislature: {
     sessionsN: (n) => (n === 1 ? 'session' : 'sessions'),
@@ -1218,6 +1244,11 @@ const fr: Messages = {
   },
   stories: {
     title: 'Jour après jour au Palais fédéral',
+    showAll: 'Voir toutes les stories',
+    tileOpen: 'Voir la story',
+    seen: 'vue',
+    signWord: { yes: 'Oui', no: 'Non', agreed: 'Accord', difference: 'Divergences' },
+    signWordInit: { yes: 'Suite donnée', no: 'Pas de suite' },
     inCards: 'La session en 60 secondes',
     playNow: 'Regarder maintenant',
     tiles: 'Piles de la session',
