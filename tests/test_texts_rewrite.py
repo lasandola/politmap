@@ -7,10 +7,18 @@ import httpx
 
 from pipeline.texts import run as runner
 from pipeline.texts import store
-from pipeline.texts.checks import released_kinds, texts_hash
-from pipeline.texts.generate import rewrite_hint, rewrite_kinds
+from pipeline.texts.checks import apply_rule_checks, name_pattern, released_kinds, texts_hash
+from pipeline.texts.generate import (
+    ai_check,
+    generate_record,
+    rewrite_hint,
+    rewrite_kinds,
+    rewrite_record,
+)
+from pipeline.texts.llm import ChatClient
 from pipeline.texts.settings import TextSettings, load_text_settings
-from tests.test_texts_generate import TEXTS, answer, check_answer, wire
+from pipeline.texts.source import member_names
+from tests.test_texts_generate import TEXTS, answer, check_answer, fake_server, source, wire  # noqa: F401
 from tests.test_texts_run import _systems, api, raw  # noqa: F401
 
 SETTINGS = load_text_settings()
@@ -37,8 +45,9 @@ def _second_texts() -> dict:
     return texts
 
 
-def _server(log: list, flags):
-    """Nachgebauter Server. flags(n) gibt die Befunde der n-ten deutschen Prüfung (ab 1)."""
+def _server(log: list, flags, second=_second_texts):
+    """Nachgebauter Server. flags(n) gibt die Befunde der n-ten deutschen Prüfung (ab 1),
+    second() die Texte beim Neuschreiben."""
     state = {"de_checks": 0, "writes": 0}
 
     def handler(request):
@@ -52,7 +61,7 @@ def _server(log: list, flags):
             content = answer(system, user, fix=lambda sid, s: [{"text": FIXED, "facts": ["f1"]}])
         elif "drei kurze Texte" in system:
             state["writes"] += 1
-            content = answer(system, user, texts=TEXTS if state["writes"] == 1 else _second_texts())
+            content = answer(system, user, texts=TEXTS if state["writes"] == 1 else second())
         else:
             content = answer(system, user)
         return httpx.Response(
@@ -269,3 +278,124 @@ def test_rewrite_hint_names_sentence_and_rule():
     )
     assert f"- summary, Satz 2 (de) «{TEXTS['de']['summary'][1]['text']}» widerspricht" in hint
     assert "- summary (de) Regel banned_term: «x»" in hint
+
+
+def test_failed_check_during_rewrite_keeps_state(api, raw, tmp_path):  # noqa: F811
+    """Liefert die Prüfung beim Neuschreiben keine gültige Antwort: Stand von vorher, Verbrauch
+    zählt im Kostendeckel und in der Datei gleich."""
+    log: list = []
+    inner = _server(log, lambda n: [_summary_finding()])
+    writes = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        system = body["messages"][0]["content"]
+        writes.extend([1] if "drei kurze Texte" in system else [])
+        if len(writes) >= 2 and "verdict" in system:
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"content": "kein JSON"}}],
+                    "usage": {"prompt_tokens": 100, "completion_tokens": 50},
+                },
+            )
+        return inner.handle_request(request)
+
+    api["transport"] = httpx.MockTransport(handler)
+    content = tmp_path / "content"
+    result = _run(SETTINGS, raw, content)
+    assert result.error is None and result.rewritten[20260001] == "failed"
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["error"].startswith("KI-Prüfung:") and rewrite["accepted"] is False
+    assert record["texts"]["de"]["summary"][0]["text"] == FIXED
+    assert record["checks"]["ai"]["textsHash"] == texts_hash(record)
+    assert rewrite["usage"]["checker"]["calls"] >= 1
+    calls = result.budget.per_model["mistral-small-4"].calls
+    assert record["checks"]["ai"]["usage"]["calls"] == calls
+    assert result.budget.per_model["gemma-4-31b"].calls == record["generated"]["usage"]["calls"]
+
+
+def test_rewrite_stops_before_translation_when_german_rules_fail(api, raw, tmp_path):  # noqa: F811
+    """Hat die neue Zusammenfassung schon in de einen Regelbefund fail: keine Übersetzung und
+    keine Prüfung (Kosten), Stand von vorher."""
+
+    def unknown_fact() -> dict:
+        texts = _second_texts()
+        texts["de"]["summary"][0]["facts"] = ["f9"]
+        return texts
+
+    log: list = []
+    api["transport"] = _server(log, lambda n: [_summary_finding()], second=unknown_fact)
+    content = tmp_path / "content"
+    result = _run(SETTINGS, raw, content)
+    assert _systems(log)[-1] == "texts"
+    assert result.rewritten[20260001] == "rejected"
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["stopped"] == "deutsche Fassung mit Befund fail in summary"
+    assert rewrite["accepted"] is False and rewrite["usage"]["checker"]["calls"] == 0
+    assert record["texts"]["de"]["summary"][0]["text"] == FIXED
+
+
+def test_accepted_rewrite_dates_the_text(api, raw, tmp_path):  # noqa: F811
+    log: list = []
+    api["transport"] = _server(log, lambda n: [_summary_finding()] if n <= 2 else [])
+    content = tmp_path / "content"
+    _run(NO_REWRITE, raw, content)
+    earlier = store.load(20260001, content)
+    earlier["generated"]["date"] = "2026-12-01"
+    store.write(earlier, content)
+    _run(SETTINGS, raw, content)
+    gen = store.load(20260001, content)["generated"]
+    assert gen["date"] == _today() and gen["firstDate"] == "2026-12-01"
+    assert gen["configVersion"] == SETTINGS.version
+
+
+def _today() -> str:
+    from datetime import date
+
+    return date.today().isoformat()
+
+
+def test_budget_before_rewrite_is_reported(api, raw, tmp_path, capsys):  # noqa: F811
+    """Deckel vor dem Neuschreiben im Pfad «nur neu schreiben»: offen, mit Hinweis."""
+    log: list = []
+    api["transport"] = _server(log, lambda n: [_summary_finding()])
+    content = tmp_path / "content"
+    sel = runner.select(NO_REWRITE, raw, session=5216)
+    runner.run(NO_REWRITE, sel, WRITER, CHECKER, no_lms=True, content=content)
+    tiny = _settings(lambda r: r["budget"].update(max_chf_per_run=0.0000001))
+    log.clear()
+    capsys.readouterr()
+    result = runner.run(tiny, sel, WRITER, CHECKER, no_lms=True, content=content)
+    # Das erste Geschäft läuft noch (Reserve ohne Erfahrungswert), dann greift der Deckel
+    outcomes = [result.rewritten[b] for b in sorted(result.rewritten)]
+    assert len(outcomes) == 3 and outcomes[1:] == ["budget", "budget"]
+    assert all(result.checked[b] == "current" for b in result.rewritten)
+    assert "Kostendeckel erreicht (CHF" in capsys.readouterr().out
+    md = runner.summary_markdown(result, tiny, content)
+    assert "**Kostendeckel erreicht.** 2 Geschäfte offen." in md
+    assert "offen (Kostendeckel) 2" in md
+
+
+def test_previous_leaves_out_sentences_with_a_name(source, monkeypatch):  # noqa: F811
+    """Die Datei ist öffentlich: Ein Satz mit Befund person_name kommt nicht ins Protokoll."""
+    monkeypatch.setenv("INFOMANIAK_PRODUCT_ID", "4711")
+    monkeypatch.setenv("INFOMANIAK_API_KEY", "attrappe")
+    folder, src = source
+    texts = copy.deepcopy(TEXTS)
+    named = "Muster"  # Nachname eines Ratsmitglieds der Testdaten (tests/texts_fixtures.py)
+    texts["fr"]["summary"][0]["text"] = f"Selon {named}, le Conseil fédéral veut adapter la loi."
+    names = name_pattern(member_names([folder]))
+    log: list = []
+    writer = ChatClient(WRITER.endpoint, transport=fake_server(log, texts=texts))
+    checker = ChatClient(CHECKER.endpoint, transport=fake_server(log, texts=texts))
+    record = generate_record(src, SETTINGS, WRITER, writer, names)
+    record = ai_check(src, record, SETTINGS, CHECKER, checker)
+    apply_rule_checks(record, SETTINGS, src, names)
+    assert rewrite_kinds(record, SETTINGS) == ("summary",)
+    out = rewrite_record(src, record, SETTINGS, WRITER, writer, CHECKER, checker, None, names)
+    rewrite = out["generated"]["rewrite"]
+    assert rewrite["previous"]["summary"][0] == ""
+    assert named not in json.dumps(rewrite, ensure_ascii=False)

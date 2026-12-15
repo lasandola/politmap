@@ -1755,6 +1755,10 @@ AI_CHECK_NAMES = {
 }
 
 
+class _Unchanged(Exception):
+    """Neuschreiben ohne Aussicht auf mehr freie Textarten: abbrechen, Stand von vorher."""
+
+
 def rewrite_kinds(record: dict, settings: TextSettings) -> tuple[str, ...]:
     """Textarten, die das Neuschreiben (correction.rewrite) neu schreibt, sonst leer.
 
@@ -1874,6 +1878,12 @@ def rewrite_record(
         if markers["removed"]:
             old = record["generated"].get("markers") or {"removed": 0, "split": 0}
             record["generated"]["markers"] = {k: old.get(k, 0) + markers[k] for k in markers}
+        apply_rule_checks(record, settings, src, names)
+        still = {x.get("text") for x in rule_fails(record) if x.get("lang") == base}
+        if set(kinds) <= still:
+            # Jede neue Textart hat schon in de einen Regelbefund: Übersetzung und Prüfung
+            # würden nur kosten (wie untranslated_reason beim ersten Schreiben)
+            raise _Unchanged(f"deutsche Fassung mit Befund fail in {', '.join(kinds)}")
         for lang in settings.languages[1:]:
             ids = []
             for kind in kinds:
@@ -1898,12 +1908,20 @@ def rewrite_record(
     except ModelError as e:
         (checked if stage == "check" else written).add(e.usage)
         log["error"] = f"{'KI-Prüfung' if stage == 'check' else 'Schreiben'}: {e}"
+    except _Unchanged as e:
+        log["stopped"] = str(e)
     after = set(released_kinds(record, settings)[0]) if "error" not in log else set()
+    after = set() if "stopped" in log else after
     log["accepted"] = after > released
     log["released"] = [k for k in TEXT_KINDS if k in (after if log["accepted"] else released)]
     old_written = before["generated"].get("usage")
     old_checked = before["checks"]["ai"].get("usage")
-    if not log["accepted"]:
+    if log["accepted"]:
+        # Die Website nennt das Datum des Texts (generated.date), erstes Schreiben in firstDate
+        record["generated"].setdefault("firstDate", record["generated"].get("date"))
+        record["generated"]["date"] = log["date"]
+        record["generated"]["configVersion"] = settings.version
+    else:
         # Mehr frei als vorher oder gar nicht: Texte und Prüfung von vorher
         record = before
     record["generated"]["usage"] = _merge_usage(old_written, written.as_dict(), writer.price)

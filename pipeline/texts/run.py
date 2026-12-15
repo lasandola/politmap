@@ -240,6 +240,7 @@ def _rewrite_one(
     names,
     content: Path,
     label: str,
+    waiting: list[Path],
 ) -> str:
     """Neuschreiben der gesperrten Textarten (rewrite_record). Ergebnis: accepted (mehr
     Textarten frei), rejected (Stand von vorher) oder failed (Fehler, Stand von vorher).
@@ -257,16 +258,19 @@ def _rewrite_one(
             info,
             names,
         )
-    except AnswerPending:
-        # Ablauf «chat»: Neuschreiben erst, wenn die übrigen Antworten da sind; Datei unverändert
-        print(f"{label} {src.number}: Neuschreiben wartet auf Antwort")
+    except AnswerPending as e:
+        # Ablauf «chat»: Neuschreiben erst mit den Antworten; Datei unverändert
+        print(f"{label} {src.number}: Neuschreiben wartet auf {len(e.paths)} Antwort(en)")
+        waiting.extend(e.paths)
         return "pending"
     store.write(record, content)
     log = record["generated"]["rewrite"]
     budget.add(writer, log["usage"]["writer"])
     budget.add(checker, log["usage"]["checker"])
     outcome = "accepted" if log["accepted"] else ("failed" if log.get("error") else "rejected")
-    note = f" ({log['error']})" if log.get("error") else ""
+    note = (
+        f" ({log.get('error') or log['stopped']})" if log.get("error") or log.get("stopped") else ""
+    )
     print(
         f"{label} {src.number}: neu geschrieben ({', '.join(kinds)}), "
         f"{REWRITE_LABELS[outcome]}, frei: {', '.join(log['released']) or 'nichts'}{note}"
@@ -589,16 +593,16 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             "geschätzt (Zeichen der Anfrage, max_tokens)"
         )
     if b.reached:
-        open_n = len(
-            {k for d in (result.generated, result.checked) for k, v in d.items() if v == "budget"}
-        )
+        outcomes = (result.generated, result.checked, result.rewritten)
+        open_n = len({k for d in outcomes for k, v in d.items() if v == "budget"})
         lines += [
             "",
             f"**Kostendeckel erreicht.** {open_n} Geschäfte offen. Der nächste Lauf mit "
             "derselben Auswahl schreibt nur Geschäfte, die noch keinen fehlerfreien Text "
             "dieses Modells zur aktuellen Quelle und Prompt-Version haben. Geschriebene, "
             "noch nicht KI-geprüfte Texte prüft er nur, ohne sie neu zu schreiben. Texte "
-            "mit aktueller KI-Prüfung bleiben unverändert.",
+            "mit aktueller KI-Prüfung bleiben unverändert, ausser ihre gesperrten Textarten "
+            "(einmal neu schreiben, docs/texte.md, Neuschreiben).",
         ]
     if result.error:
         lines += ["", f"**Abbruch wegen eines technischen Fehlers:** {result.error}"]
@@ -746,6 +750,9 @@ def _run_each(
             if not write:
                 result.generated[bid] = "skipped"
                 state = _check_state(existing, src, checker, only_writer=writer.key)
+                if state == "current" and settings.rewrite_rounds:
+                    # Heutige Regeln, wie nach dem Neuschreiben (sonst entscheiden alte Befunde)
+                    apply_rule_checks(existing, settings, src, names)
                 rewrite_only = state == "current" and bool(rewrite_kinds(existing, settings))
                 if state and not rewrite_only:
                     result.checked[bid] = state
@@ -807,12 +814,15 @@ def _run_each(
                         names,
                         content,
                         label,
+                        waiting,
                     )
             budget.finish(start)
     finally:
         for client, _ in clients.values():
             client.close()
-    n_open = sum(1 for v in result.checked.values() if v == "budget")
+    n_open = len(
+        {k for d in (result.checked, result.rewritten) for k, v in d.items() if v == "budget"}
+    )
     if n_open:
         _stop_note(budget, n_open)
     if waiting:
