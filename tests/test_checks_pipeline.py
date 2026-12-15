@@ -549,7 +549,19 @@ TEXT_CASES = {
     "language_missing": (lambda t: t["teaser"].pop("it"), {"text_language_missing"}),
     "other_business": (lambda t: t["source"].update(url="https://www.parlament.ch/x"),
                        {"text_source_url"}),
+    # Freigabe pro Textart (config/texts.yaml release.per_kind, docs/texte.md)
+    "withheld_easy": (lambda t: _withhold(t, "summaryEasy"), set()),
+    "withheld_teaser": (lambda t: _withhold(t, "teaser"), {"text_withheld"}),
+    "withheld_with_sentences": (lambda t: t["checks"].update(withheld=["summary"]),
+                                {"text_withheld"}),
+    "withheld_but_ok": (lambda t: (_withhold(t, "summary"), t["checks"].update(
+        status="ok", aiCheck=True, warnings=[])), {"text_withheld"}),
 }  # fmt: skip
+
+
+def _withhold(t, kind):
+    t[kind] = {lang: [] for lang in ("de", "fr", "it")}
+    t["checks"]["withheld"] = [kind]
 
 
 @pytest.mark.parametrize("case", sorted(TEXT_CASES))

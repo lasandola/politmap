@@ -59,6 +59,8 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
 // Text» klappt an Ort auf; die Auswahl der Fassung, Kennzeichnung und Links erst im offenen Zustand.
 // Ohne Teaser bleibt die Karte offen, ohne Zusammenfassung zeigt sie nur den Teaser.
 // page (Geschäftsseite, Tafel IAGeschaeft): eigener Abschnitt mit Titel h2 und grösserer Schrift.
+// Sind Zusammenfassung und einfache Sprache gesperrt (Freigabe pro Textart, docs/texte.md),
+// zeigt auch die Geschäftsseite den Teaser mit Kennzeichnung.
 export function AiSummary({ business, collapsible = false, page = false }: { business: Business | undefined; collapsible?: boolean; page?: boolean }) {
   const { lang, m } = useI18n()
   const [mode, setMode] = useState<AiField>('summary')
@@ -71,7 +73,7 @@ export function AiSummary({ business, collapsible = false, page = false }: { bus
   const texts = aiTextsOf(business)
   if (!texts) return null
   const modes = (['summary', 'summaryEasy'] as const).filter((f) => aiSentences(texts, f, lang))
-  const teaser = collapsible ? aiSentences(texts, 'teaser', lang) : null
+  const teaser = collapsible || !modes.length ? aiSentences(texts, 'teaser', lang) : null
   if (!modes.length && !teaser) return null
   const canCollapse = !!teaser && modes.length > 0
   const expanded = !canCollapse || open

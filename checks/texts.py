@@ -12,6 +12,7 @@ import html
 import json
 import re
 import unicodedata
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -86,6 +87,13 @@ def _get(data: dict, path: str):
     return value
 
 
+@cache
+def _per_kind_release(path: Path = CONFIG / "texts.yaml") -> bool:
+    """config/texts.yaml release.per_kind: Darf eine Textart allein gesperrt sein?"""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return bool((data.get("release") or {}).get("per_kind", False))
+
+
 def check_texts(rep: dict, findings: Findings) -> None:
     """Kennzeichnung und Form der KI-Texte (ohne Rohdaten)."""
     rid = rep.get("id", "?")
@@ -142,8 +150,33 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "Ungeprüft, nennt aber geprüfte Sprachen",
                 actual=review,
             )
+        # Freigabe pro Textart (docs/texte.md, config/texts.yaml release.per_kind): Eine
+        # gesperrte Textart steht unter checks.withheld und ist in allen Sprachen leer. Den
+        # Teaser sperrt nie nur die Textart, und mit gesperrter Textart ist der Status warn.
+        withheld = checks.get("withheld") or []
+        if withheld and not _per_kind_release():
+            err("text_withheld", "checks.withheld", "Gesperrte Textart ohne release.per_kind")
+        if not set(withheld) <= set(KINDS) - {"teaser"} or len(set(withheld)) != len(withheld):
+            err(
+                "text_withheld",
+                "checks.withheld",
+                "Nur summary oder summaryEasy, je einmal",
+                actual=withheld,
+            )
+        if withheld and status != "warn":
+            err(
+                "text_withheld",
+                "checks.status",
+                "Gesperrte Textart, aber nicht warn",
+                actual=status,
+            )
         for kind in KINDS:
             per_lang = t.get(kind) or {}
+            if kind in withheld:
+                shown = [lang for lang in LANGS if per_lang.get(lang)]
+                if shown:
+                    err("text_withheld", kind, "Gesperrte Textart mit Sätzen", actual=shown)
+                continue
             missing = [lang for lang in LANGS if not per_lang.get(lang)]
             if missing:
                 err("text_language_missing", kind, "Textart fehlt in einer Sprache", actual=missing)

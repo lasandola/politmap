@@ -421,9 +421,11 @@ export interface BusinessTexts {
   summaryEasy: Record<TextLang, AiSentence[]> // einfache Sprache
   review: { status: 'unreviewed' | 'reviewed'; date: string | null; languages: TextLang[] }
   checks: {
-    status: 'ok' | 'warn' // fail wird nie exportiert
+    status: 'ok' | 'warn' // fail wird nie exportiert, mit gesperrter Textart warn
     aiCheck: boolean // false = ohne zweite KI-Prüfung (MVP, Entscheid)
     warnings: string[] // Prüfungen mit Warnung, z. B. 'ai_check_missing'
+    // Gesperrte Textarten (Freigabe pro Textart, config/texts.yaml 0.15.0): in allen Sprachen leer
+    withheld?: ('summary' | 'summaryEasy')[]
   }
   generated: {
     date: string

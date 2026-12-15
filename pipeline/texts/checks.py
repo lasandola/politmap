@@ -664,6 +664,37 @@ def status(record: dict, settings: TextSettings) -> str:
     return "warn" if "warn" in levels else "ok"
 
 
+def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...], str]:
+    """Textarten, die erscheinen dürfen, sonst leer mit dem Grund (docs/texte.md, «Freigabe
+    pro Textart»).
+
+    ok oder warn: alle Textarten. fail: mit release.per_kind (seit 0.15.0) die Textarten ohne
+    Befund fail, wenn jeder Befund fail an einer Textart hängt, der Teaser keinen hat und die
+    KI-Prüfung gelaufen ist, zu den heutigen Texten passt und aus einer anderen Modellfamilie
+    stammt (wie für die direkte Veröffentlichung, K18). Sonst nichts. Ein Befund ohne Textart
+    (z. B. ein Zitat, das nicht in der Quelle steht) sperrt das ganze Geschäft."""
+    checks = record.get("checks") or {}
+    state = checks.get("status")
+    if state in ("ok", "warn"):
+        return TEXT_KINDS, ""
+    if state != "fail" or not settings.release_per_kind:
+        return (), f"Prüfung {state}"
+    failing = [x for x in checks.get("rules") or [] if x.get("level") == "fail"]
+    failing += [x for x in ai_findings_as_rules(record, settings) if x["level"] == "fail"]
+    blocked = {x.get("text") for x in failing}
+    if not failing or not blocked <= set(TEXT_KINDS):
+        return (), "Prüfung fail"
+    if "teaser" in blocked:
+        return (), "Prüfung fail im Teaser"
+    ai = checks.get("ai") or {}
+    writer = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    if not ai or ai.get("textsHash") != texts_hash(record):
+        return (), "Prüfung fail, KI-Prüfung fehlt oder ist veraltet"
+    if not writer or (ai.get("model") or {}).get("family") == writer:
+        return (), "Prüfung fail, KI-Prüfung aus derselben Modellfamilie"
+    return tuple(k for k in TEXT_KINDS if k not in blocked), ""
+
+
 def apply_rule_checks(
     record: dict,
     settings: TextSettings,

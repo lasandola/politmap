@@ -113,3 +113,83 @@ def test_attach_compact(capsys):
 def test_export_record_label():
     out, _ = export_record(_record(), SOURCE, {"claude-chat": "Claude Opus 5.5 (Anthropic)"})
     assert out["generated"]["label"] == "Claude Opus 5.5 (Anthropic)"
+
+
+def _checked(**over) -> dict:
+    """Text mit KI-Prüfung aus einer anderen Familie, passend zu den heutigen Texten."""
+    from pipeline.texts.checks import texts_hash
+
+    record = _record(**over)
+    record["checks"] = {
+        "status": "fail",
+        "rules": [{"check": "readability", "level": "warn", "lang": "de", "text": "summaryEasy"}],
+        "ai": {
+            "model": {"key": "k", "family": "kimi"},
+            "textsHash": texts_hash(record),
+            "findings": [
+                {"check": "ai_new_fact", "lang": "de", "text": "summaryEasy", "sentence": 2}
+            ],
+            "notes": [],
+        },
+    }
+    return record
+
+
+def test_export_withholds_only_the_kind_with_a_finding(capsys):
+    """Freigabe pro Textart (config/texts.yaml 0.15.0): Befund fail nur in der einfachen
+    Sprache, Teaser und Zusammenfassung erscheinen, die einfache Sprache ist überall leer."""
+    out, reason = export_record(_checked(), SOURCE)
+    assert reason == ""
+    assert out["summaryEasy"] == {"de": [], "fr": [], "it": []}
+    assert out["teaser"]["fr"] and out["summary"]["it"]
+    assert out["checks"]["status"] == "warn"
+    assert out["checks"]["withheld"] == ["summaryEasy"]
+    assert out["checks"]["aiCheck"] is True
+    # ohne gesperrte Textart kein Feld withheld
+    whole = _checked()
+    whole["checks"].update(status="warn", rules=[])
+    whole["checks"]["ai"]["findings"] = []
+    assert "withheld" not in export_record(whole, SOURCE)[0]["checks"]
+    texts = BusinessTexts(texts={1: out})
+    texts.log({"businesses": {"1": {"id": 1}}})
+    assert "davon 1 mit gesperrter Textart" in capsys.readouterr().out
+
+
+def test_export_withholds_the_whole_business():
+    """Teaser gesperrt, Befund ohne Textart, KI-Prüfung veraltet oder gleiche Familie:
+    nichts erscheint (wie vor 0.15.0)."""
+    teaser = _checked()
+    teaser["checks"]["ai"]["findings"][0]["text"] = "teaser"
+    assert export_record(teaser, SOURCE) == (None, "Prüfung fail im Teaser")
+    quote = _checked()
+    quote["checks"]["rules"].append({"check": "quote_not_found", "level": "fail", "lang": "de"})
+    assert export_record(quote, SOURCE) == (None, "Prüfung fail")
+    stale = _checked()
+    stale["checks"]["ai"]["textsHash"] = "alt"
+    assert export_record(stale, SOURCE)[0] is None
+    unchecked = _checked()
+    unchecked["checks"]["ai"] = None
+    unchecked["checks"]["rules"].append(
+        {"check": "banned_term", "level": "fail", "lang": "fr", "text": "summary"}
+    )
+    assert export_record(unchecked, SOURCE)[0] is None
+    same = _checked()
+    same["generated"]["writer"]["family"] = "kimi"
+    assert export_record(same, SOURCE)[0] is None
+    # Regel fail in einer Sprache sperrt die Textart in allen Sprachen
+    rule = _checked()
+    rule["checks"]["ai"]["findings"] = []
+    rule["checks"]["rules"].append(
+        {"check": "german_word", "level": "fail", "lang": "it", "text": "summary"}
+    )
+    out, _ = export_record(rule, SOURCE)
+    assert out["checks"]["withheld"] == ["summary"]
+    assert out["summary"] == {"de": [], "fr": [], "it": []} and out["summaryEasy"]["de"]
+
+
+def test_export_without_per_kind_release(monkeypatch):
+    from pipeline.texts.settings import load_text_settings
+
+    settings = load_text_settings()
+    monkeypatch.setitem(settings.raw, "release", {"per_kind": False})
+    assert export_record(_checked(), SOURCE, settings=settings) == (None, "Prüfung fail")
