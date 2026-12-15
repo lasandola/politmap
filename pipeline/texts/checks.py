@@ -1,7 +1,8 @@
 """Regelbasierte Prüfungen der KI-Texte. Unabhängig vom Modell, ohne Sprachmodell.
 
-Ein Befund hat eine Stufe aus config/texts.yaml: fail (Text erscheint nicht ohne
-menschliche Prüfung) oder warn (Hinweis für das Review).
+Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht ohne
+menschliche Prüfung, Befunde ohne Textart sperren das ganze Geschäft, released_kinds) oder
+warn (Hinweis für das Review).
 Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
 (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
@@ -688,11 +689,33 @@ def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...
         return (), "Prüfung fail im Teaser"
     ai = checks.get("ai") or {}
     writer = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    checker = (ai.get("model") or {}).get("family")
     if not ai or ai.get("textsHash") != texts_hash(record):
         return (), "Prüfung fail, KI-Prüfung fehlt oder ist veraltet"
-    if not writer or (ai.get("model") or {}).get("family") == writer:
-        return (), "Prüfung fail, KI-Prüfung aus derselben Modellfamilie"
+    if not writer or not checker or checker == writer:
+        return (), "Prüfung fail, KI-Prüfung aus derselben oder unbekannter Modellfamilie"
+    # Vorstoss: Den Antrag des Bundesrats verlangt federal_council_position_missing nur in der
+    # Zusammenfassung. Ist sie gesperrt, muss die einfache Sprache ihn in jeder Sprache nennen.
+    if "summary" in blocked and not _cites_position(record, "summaryEasy", settings):
+        blocked.add("summaryEasy")
     return tuple(k for k in TEXT_KINDS if k not in blocked), ""
+
+
+def _cites_position(record: dict, kind: str, settings: TextSettings) -> bool:
+    """Nennt die Textart in jeder Sprache einen Fakt aus dem Antrag oder der Antwort des
+    Bundesrats? Immer wahr, wenn das Geschäft keinen Antrag hat (wie
+    federal_council_position_missing)."""
+    if "responseProposal" not in ((record.get("source") or {}).get("fields") or []):
+        return True
+    position = {
+        x["id"]
+        for x in record.get("facts") or []
+        if x.get("field") in ("responseProposal", "response")
+    }
+    return all(
+        any(set(s.get("facts") or []) & position for s in _sentences(record, lang, kind))
+        for lang in settings.languages
+    )
 
 
 def apply_rule_checks(

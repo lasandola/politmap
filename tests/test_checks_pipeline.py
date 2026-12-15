@@ -562,6 +562,68 @@ TEXT_CASES = {
 def _withhold(t, kind):
     t[kind] = {lang: [] for lang in ("de", "fr", "it")}
     t["checks"]["withheld"] = [kind]
+    t["checks"].update(aiCheck=True, warnings=[])
+
+
+def _stored_file(texts: dict, rules: list, findings: list) -> dict:
+    """Gespeicherte Datei (content/businesses/<id>.yaml) mit denselben Sätzen wie der Export."""
+    per_lang = {
+        lang: {kind: [{"text": s["text"]} for s in texts[kind][lang]] for kind in texts_kinds()}
+        for lang in ("de", "fr", "it")
+    }
+    return {"texts": per_lang, "checks": {"rules": rules, "ai": {"findings": findings}}}
+
+
+def texts_kinds():
+    return ("teaser", "summary", "summaryEasy")
+
+
+@pytest.mark.parametrize(
+    "rules, findings, withhold, expected",
+    [
+        # Befund fail in der einfachen Sprache, die gesperrt ist: in Ordnung
+        ([], [{"lang": "de", "text": "summaryEasy"}], "summaryEasy", set()),
+        # Befund fail in der Zusammenfassung, aber die einfache Sprache ist gesperrt
+        ([], [{"lang": "de", "text": "summary"}], "summaryEasy", {"text_withheld"}),
+        # Regel fail in einer erschienenen Textart (ganzer Text erschienen)
+        ([{"check": "banned_term", "level": "fail", "lang": "fr", "text": "teaser"}], [], None,
+         {"text_withheld"}),
+        # Befund fail ohne Textart
+        ([{"check": "quote_not_found", "level": "fail", "lang": "de"}], [], "summary",
+         {"text_withheld"}),
+        # Regel warn sperrt nichts
+        ([{"check": "readability", "level": "warn", "lang": "de", "text": "summary"}], [], None,
+         set()),
+    ],
+)  # fmt: skip
+def test_texts_against_stored_file(
+    built_committees, tmp_path, monkeypatch, rules, findings, withhold, expected
+):
+    """Freigabe pro Textart: Die Nachrechnung liest die gespeicherten Befunde selbst
+    (content/businesses/<id>.yaml) und findet eine erschienene Textart mit Befund fail."""
+    import yaml
+
+    from checks import texts as check_texts_module
+
+    root, report = built_committees
+    report = copy.deepcopy(report)
+    business = report["businesses"]["2"]
+    business["texts"] = _texts(business)
+    if withhold:
+        _withhold(business["texts"], withhold)
+    folder = tmp_path / "content"
+    folder.mkdir()
+    full = _texts(business)  # gespeicherte Datei hat alle Sätze
+    (folder / f"{business['id']}.yaml").write_text(
+        yaml.safe_dump(_stored_file(full, rules, findings), allow_unicode=True), encoding="utf-8"
+    )
+    monkeypatch.setattr(check_texts_module, "CONTENT", folder)
+    check_texts_module._stored.cache_clear()
+    try:
+        found, _ = _verify(tmp_path, root, report)
+    finally:
+        check_texts_module._stored.cache_clear()
+    assert {f.code for f in found.errors() if f.code.startswith("text_")} == expected
 
 
 @pytest.mark.parametrize("case", sorted(TEXT_CASES))

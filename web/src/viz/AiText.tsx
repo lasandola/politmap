@@ -92,6 +92,10 @@ export function AiSummary({ business, collapsible = false, page = false }: { bus
           <Chip reviewed={isReviewed(texts, shown.lang)} />
           {m.ai.title}
         </Heading>
+        {expanded && modes.length === 1 && active === 'summaryEasy' && (
+          // Nur die einfache Sprache erschienen (Zusammenfassung gesperrt): Fassung benennen
+          <span className="ai-version">{m.ai.easy}</span>
+        )}
         {expanded && modes.length > 1 && (
           <div className="segmented small" role="radiogroup" aria-label={m.ai.versions}>
             {modes.map((f) => (

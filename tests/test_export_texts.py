@@ -193,3 +193,29 @@ def test_export_without_per_kind_release(monkeypatch):
     settings = load_text_settings()
     monkeypatch.setitem(settings.raw, "release", {"per_kind": False})
     assert export_record(_checked(), SOURCE, settings=settings) == (None, "Prüfung fail")
+
+
+def test_export_needs_federal_council_position_in_easy_language():
+    """Vorstoss: Ist die Zusammenfassung gesperrt, erscheint die einfache Sprache nur, wenn sie
+    den Antrag des Bundesrats in jeder Sprache nennt (wie federal_council_position_missing)."""
+    from pipeline.texts.checks import texts_hash
+
+    def record(easy_cites_position: bool) -> dict:
+        r = _checked()
+        r["source"]["fields"].append("responseProposal")
+        r["facts"].append(
+            {"id": "f2", "field": "responseProposal", "lang": "de", "statement": "s", "quote": "A"}
+        )
+        if easy_cites_position:
+            for lang in ("de", "fr", "it"):
+                r["texts"][lang]["summaryEasy"][1]["facts"] = ["f2"]
+        r["checks"]["ai"]["findings"][0]["text"] = "summary"
+        r["checks"]["ai"]["textsHash"] = texts_hash(r)
+        return r
+
+    out, _ = export_record(record(False), SOURCE)
+    assert out["checks"]["withheld"] == ["summary", "summaryEasy"]
+    assert out["teaser"]["de"]
+    out, _ = export_record(record(True), SOURCE)
+    assert out["checks"]["withheld"] == ["summary"]
+    assert out["summaryEasy"]["it"][1]["facts"][0]["field"] == "responseProposal"

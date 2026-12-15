@@ -225,6 +225,8 @@ Eine Datei pro Geschäft: `content/businesses/<id>.yaml`. Sie gilt für beide R�
   - `review.status` ist `unreviewed` oder `reviewed`.
   - Der Fingerabdruck der Quelle (`source.hash`) stimmt mit den Rohdaten des Exports überein.
   - Es gibt jede erschienene Textart in de, fr und it.
+- Was ausgelassen wird, steht mit Grund im Log («ohne KI-Text»).
+- 6.12.2026: Im MVP erscheinen auch ungeprüfte Texte (`unreviewed`), gekennzeichnet als nicht geprüft und ohne zweite KI-Prüfung.
 
 ### Freigabe pro Textart
 
@@ -234,11 +236,10 @@ Ein Text mit `checks.status` `fail` erscheint teilweise, wenn alle diese Bedingu
 
 - Jeder Befund `fail` (Regeln unter `checks.rules`, Befunde der KI-Prüfung unter `checks.ai.findings`) nennt eine Textart (`text`). Ein Befund ohne Textart, z. B. `quote_not_found` oder `person_name` in den Fakten, sperrt das ganze Geschäft.
 - Der Teaser hat keinen Befund `fail`. Ohne Teaser erscheint nichts.
-- Die KI-Prüfung lief, passt zu den heutigen Texten (`checks.ai.textsHash`) und stammt aus einer anderen Modellfamilie als das schreibende Modell, wie für die direkte Veröffentlichung (K18).
+- Die KI-Prüfung lief, passt zu den heutigen Texten (`checks.ai.textsHash`) und stammt aus einer anderen, bekannten Modellfamilie als das schreibende Modell, wie für die direkte Veröffentlichung (K18).
+- Vorstoss mit Antrag des Bundesrats: Ist die Zusammenfassung gesperrt, erscheint die einfache Sprache nur, wenn sie den Antrag in jeder Sprache nennt (ein Fakt aus `responseProposal` oder `response`), wie es `federal_council_position_missing` für die Zusammenfassung verlangt. Sonst ist auch sie gesperrt.
 
-Dann erscheinen der Teaser und die Textarten ohne Befund `fail`. Die gesperrte Textart steht unter `checks.withheld` und ist im Export in allen drei Sprachen leer, auch wenn der Befund nur eine Sprache betrifft: Die Website fällt bei fehlender Sprache auf Deutsch zurück, und ein deutscher Text unter der französischen Seite wäre hier falsch. Der Status im Export ist dann `warn`. Die Website zeigt nur die erschienenen Textarten: ohne einfache Sprache keinen Umschalter, ohne beide Zusammenfassungen nur den Teaser mit Kennzeichnung. Die Nachrechnung (`checks/texts.py`) prüft, dass eine gesperrte Textart überall leer ist, nie der Teaser gesperrt ist und der Status `warn` lautet.
-- Was ausgelassen wird, steht mit Grund im Log («ohne KI-Text»).
-- 6.12.2026: Im MVP erscheinen auch ungeprüfte Texte (`unreviewed`), gekennzeichnet als nicht geprüft und ohne zweite KI-Prüfung.
+Dann erscheinen der Teaser und die Textarten ohne Befund `fail`. Die gesperrte Textart steht unter `checks.withheld` und ist im Export in allen drei Sprachen leer, auch wenn der Befund nur eine Sprache betrifft: Die Website fällt bei fehlender Sprache auf Deutsch zurück, und ein deutscher Text unter der französischen Seite wäre hier falsch. Der Status im Export ist dann `warn`. Die Website zeigt nur die erschienenen Textarten: ohne einfache Sprache keine Segment-Auswahl, ohne beide Zusammenfassungen nur den Teaser mit Kennzeichnung. Die Nachrechnung (`checks/texts.py`) prüft, dass eine gesperrte Textart überall leer ist, nie der Teaser gesperrt ist, der Status `warn` lautet und eine KI-Prüfung lief. Sie liest dazu die gespeicherte Datei `content/businesses/<id>.yaml`: Stimmen deren Sätze mit dem Export überein, darf keine erschienene Textart einen Befund `fail` haben, und jeder Befund `fail` muss eine Textart nennen. Weichen die Sätze ab (die Datei ist neuer als der Export), vergleicht sie nichts.
 
 ## Kennzeichnung auf der Website
 

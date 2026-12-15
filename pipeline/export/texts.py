@@ -6,7 +6,7 @@ Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur
   0.15.0): Dann erscheinen die übrigen Textarten, die gesperrte bleibt in allen Sprachen leer,
 - er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
-- er alle Sprachen des Exports hat.
+- er jede erscheinende Textart in allen Sprachen des Exports hat.
 Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
 """
 
