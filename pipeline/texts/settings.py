@@ -328,6 +328,13 @@ class TextSettings:
         return frozenset(raw)
 
     @property
+    def release_per_kind(self) -> bool:
+        """Freigabe pro Textart (release.per_kind, seit 0.15.0): Sperren die Befunde fail nur
+        Zusammenfassung oder einfache Sprache, erscheinen die übrigen Textarten. Ohne Eintrag
+        nur ganz oder gar nicht, wie vor 0.15.0."""
+        return bool((self.raw.get("release") or {}).get("per_kind", False))
+
+    @property
     def check_follow_up_rounds(self) -> int:
         """Nachfragen bei der KI-Prüfung für fehlende Urteile (ai_check.follow_up_rounds)."""
         return int((self.raw.get("ai_check") or {}).get("follow_up_rounds") or 0)

@@ -1,7 +1,8 @@
 """Regelbasierte Prüfungen der KI-Texte. Unabhängig vom Modell, ohne Sprachmodell.
 
-Ein Befund hat eine Stufe aus config/texts.yaml: fail (Text erscheint nicht ohne
-menschliche Prüfung) oder warn (Hinweis für das Review).
+Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht ohne
+menschliche Prüfung, Befunde ohne Textart sperren das ganze Geschäft, released_kinds) oder
+warn (Hinweis für das Review).
 Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
 (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
@@ -662,6 +663,59 @@ def status(record: dict, settings: TextSettings) -> str:
     if "fail" in levels:
         return "fail"
     return "warn" if "warn" in levels else "ok"
+
+
+def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...], str]:
+    """Textarten, die erscheinen dürfen, sonst leer mit dem Grund (docs/texte.md, «Freigabe
+    pro Textart»).
+
+    ok oder warn: alle Textarten. fail: mit release.per_kind (seit 0.15.0) die Textarten ohne
+    Befund fail, wenn jeder Befund fail an einer Textart hängt, der Teaser keinen hat und die
+    KI-Prüfung gelaufen ist, zu den heutigen Texten passt und aus einer anderen Modellfamilie
+    stammt (wie für die direkte Veröffentlichung, K18). Sonst nichts. Ein Befund ohne Textart
+    (z. B. ein Zitat, das nicht in der Quelle steht) sperrt das ganze Geschäft."""
+    checks = record.get("checks") or {}
+    state = checks.get("status")
+    if state in ("ok", "warn"):
+        return TEXT_KINDS, ""
+    if state != "fail" or not settings.release_per_kind:
+        return (), f"Prüfung {state}"
+    failing = [x for x in checks.get("rules") or [] if x.get("level") == "fail"]
+    failing += [x for x in ai_findings_as_rules(record, settings) if x["level"] == "fail"]
+    blocked = {x.get("text") for x in failing}
+    if not failing or not blocked <= set(TEXT_KINDS):
+        return (), "Prüfung fail"
+    if "teaser" in blocked:
+        return (), "Prüfung fail im Teaser"
+    ai = checks.get("ai") or {}
+    writer = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    checker = (ai.get("model") or {}).get("family")
+    if not ai or ai.get("textsHash") != texts_hash(record):
+        return (), "Prüfung fail, KI-Prüfung fehlt oder ist veraltet"
+    if not writer or not checker or checker == writer:
+        return (), "Prüfung fail, KI-Prüfung aus derselben oder unbekannter Modellfamilie"
+    # Vorstoss: Den Antrag des Bundesrats verlangt federal_council_position_missing nur in der
+    # Zusammenfassung. Ist sie gesperrt, muss die einfache Sprache ihn in jeder Sprache nennen.
+    if "summary" in blocked and not _cites_position(record, "summaryEasy", settings):
+        blocked.add("summaryEasy")
+    return tuple(k for k in TEXT_KINDS if k not in blocked), ""
+
+
+def _cites_position(record: dict, kind: str, settings: TextSettings) -> bool:
+    """Nennt die Textart in jeder Sprache einen Fakt aus dem Antrag oder der Antwort des
+    Bundesrats? Immer wahr, wenn das Geschäft keinen Antrag hat (wie
+    federal_council_position_missing)."""
+    if "responseProposal" not in ((record.get("source") or {}).get("fields") or []):
+        return True
+    position = {
+        x["id"]
+        for x in record.get("facts") or []
+        if x.get("field") in ("responseProposal", "response")
+    }
+    return all(
+        any(set(s.get("facts") or []) & position for s in _sentences(record, lang, kind))
+        for lang in settings.languages
+    )
 
 
 def apply_rule_checks(

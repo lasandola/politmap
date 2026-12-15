@@ -12,6 +12,7 @@ import html
 import json
 import re
 import unicodedata
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -86,6 +87,55 @@ def _get(data: dict, path: str):
     return value
 
 
+@cache
+def _text_config(path: Path = CONFIG / "texts.yaml") -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def _per_kind_release() -> bool:
+    """config/texts.yaml release.per_kind: Darf eine Textart allein gesperrt sein?"""
+    return bool((_text_config().get("release") or {}).get("per_kind", False))
+
+
+# Gespeicherte Texte mit ihren Befunden (docs/texte.md, «Ablage und Status»)
+CONTENT = CONFIG.parent / "content" / "businesses"
+
+
+@cache
+def _stored(business_id: int) -> dict | None:
+    path = CONTENT / f"{business_id}.yaml"
+    if not path.is_file():
+        return None
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def _failing_kinds(stored: dict) -> set:
+    """Textarten mit einem Befund fail in der gespeicherten Datei, None für einen Befund ohne
+    Textart. Regeln tragen ihre Stufe, Befunde der KI-Prüfung haben die Stufe ai_finding aus
+    config/texts.yaml (docs/texte.md, Freigabe pro Textart)."""
+    checks = stored.get("checks") or {}
+    out = {x.get("text") for x in checks.get("rules") or [] if x.get("level") == "fail"}
+    levels = (_text_config().get("checks") or {}).get("levels") or {}
+    if levels.get("ai_finding", "fail") == "fail":
+        out |= {x.get("text") for x in (checks.get("ai") or {}).get("findings") or []}
+    return out
+
+
+def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
+    """Hat der Export dieselben Sätze wie die gespeicherte Datei (also wurde er aus ihr
+    gebaut)? Der Export entfernt Leerzeichen am Rand."""
+    texts = stored.get("texts") or {}
+    for kind in kinds:
+        for lang in LANGS:
+            mine = [
+                str(x.get("text") or "").strip() for x in (texts.get(lang) or {}).get(kind) or []
+            ]
+            theirs = [str(x.get("text") or "") for x in (t.get(kind) or {}).get(lang) or []]
+            if mine != theirs:
+                return False
+    return True
+
+
 def check_texts(rep: dict, findings: Findings) -> None:
     """Kennzeichnung und Form der KI-Texte (ohne Rohdaten)."""
     rid = rep.get("id", "?")
@@ -142,8 +192,53 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "Ungeprüft, nennt aber geprüfte Sprachen",
                 actual=review,
             )
+        # Freigabe pro Textart (docs/texte.md, config/texts.yaml release.per_kind): Eine
+        # gesperrte Textart steht unter checks.withheld und ist in allen Sprachen leer. Den
+        # Teaser sperrt nie nur die Textart, und mit gesperrter Textart ist der Status warn.
+        withheld = checks.get("withheld") or []
+        if withheld and not _per_kind_release():
+            err("text_withheld", "checks.withheld", "Gesperrte Textart ohne release.per_kind")
+        if not set(withheld) <= set(KINDS) - {"teaser"} or len(set(withheld)) != len(withheld):
+            err(
+                "text_withheld",
+                "checks.withheld",
+                "Nur summary oder summaryEasy, je einmal",
+                actual=withheld,
+            )
+        if withheld and status != "warn":
+            err(
+                "text_withheld",
+                "checks.status",
+                "Gesperrte Textart, aber nicht warn",
+                actual=status,
+            )
+        if withheld and checks.get("aiCheck") is not True:
+            err("text_withheld", "checks.aiCheck", "Gesperrte Textart ohne KI-Prüfung")
+        shown = [kind for kind in KINDS if kind not in withheld]
+        stored = _stored(int(b.get("id") or key))
+        if stored is not None and _same_sentences(stored, t, shown):
+            failing = _failing_kinds(stored)
+            if not failing <= set(KINDS):
+                err(
+                    "text_withheld",
+                    "checks",
+                    "Befund fail ohne Textart in content/businesses, Text dürfte nicht erscheinen",
+                )
+            elif failing & set(shown):
+                err(
+                    "text_withheld",
+                    "checks.withheld",
+                    "Erschienene Textart mit Befund fail in content/businesses",
+                    expected=sorted(failing),
+                    actual=withheld,
+                )
         for kind in KINDS:
             per_lang = t.get(kind) or {}
+            if kind in withheld:
+                shown = [lang for lang in LANGS if per_lang.get(lang)]
+                if shown:
+                    err("text_withheld", kind, "Gesperrte Textart mit Sätzen", actual=shown)
+                continue
             missing = [lang for lang in LANGS if not per_lang.get(lang)]
             if missing:
                 err("text_language_missing", kind, "Textart fehlt in einer Sprache", actual=missing)

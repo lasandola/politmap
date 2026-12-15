@@ -414,9 +414,10 @@ jobs:
                   reasons = ["not_in_list"]
               elif item["reasons"]:
                   reasons = item["reasons"]
-                  # Ein Text mit checks.status fail erscheint nie (pipeline/export/texts.py).
-                  # Er geht trotzdem nach main, damit der nächste Lauf ihn nicht neu schreibt
-                  # und bezahlt; online bleibt nur der amtliche Titel ohne KI-Text.
+                  # Ein Text mit checks.status fail erscheint nie ganz (pipeline/export/texts.py):
+                  # Seit config/texts.yaml 0.15.0 erscheinen nur die Textarten ohne Befund fail
+                  # (Freigabe pro Textart, docs/texte.md), sonst nur der amtliche Titel. Er geht
+                  # trotzdem nach main, damit der nächste Lauf ihn nicht neu schreibt und bezahlt.
                   record = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
                   if (record.get("checks") or {}).get("status") == "fail":
                       stored_fail.append(f"- {item.get('number') or path}: {', '.join(reasons)}")
@@ -440,7 +441,7 @@ jobs:
               ]
           if stored_fail:
               lines += [
-                  f"Gespeichert mit fail, erscheint nicht ({len(stored_fail)}):",
+                  f"Gespeichert mit fail, erscheint teilweise oder nicht ({len(stored_fail)}):",
                   *stored_fail,
               ]
           out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")

@@ -1,10 +1,12 @@
 """KI-Texte aus content/businesses/ in den Export übernehmen (businesses[].texts).
 
 Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur, wenn
-- die regelbasierte Prüfung nicht fail ergab (checks.status ok oder warn),
+- die Prüfung nicht fail ergab (checks.status ok oder warn) oder der Befund fail nur
+  Zusammenfassung oder einfache Sprache betrifft (Freigabe pro Textart, seit config/texts.yaml
+  0.15.0): Dann erscheinen die übrigen Textarten, die gesperrte bleibt in allen Sprachen leer,
 - er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
-- er alle Sprachen des Exports hat.
+- er jede erscheinende Textart in allen Sprachen des Exports hat.
 Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
 """
 
@@ -13,7 +15,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..texts import store
-from ..texts.settings import load_text_settings
+from ..texts.checks import released_kinds
+from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
 
 LANGS = ("de", "fr", "it")
@@ -33,7 +36,10 @@ def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> li
 
 
 def export_record(
-    record: dict, source: BusinessSource | None, labels: dict[str, str] | None = None
+    record: dict,
+    source: BusinessSource | None,
+    labels: dict[str, str] | None = None,
+    settings: TextSettings | None = None,
 ) -> tuple[dict | None, str]:
     """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
 
@@ -41,8 +47,9 @@ def export_record(
     """
     checks = record.get("checks") or {}
     review = record.get("review") or {}
-    if checks.get("status") not in ("ok", "warn"):
-        return None, f"Prüfung {checks.get('status')}"
+    released, reason = released_kinds(record, settings or load_text_settings())
+    if not released:
+        return None, reason
     if review.get("status") not in EXPORTED_REVIEW:
         return None, f"Review {review.get('status')}"
     if source is None:
@@ -50,8 +57,9 @@ def export_record(
     if (record.get("source") or {}).get("hash") != source.hash():
         return None, "Quelle geändert"
     texts = record.get("texts") or {}
-    if any(not (texts.get(lang) or {}).get(kind) for lang in LANGS for kind in KINDS):
+    if any(not (texts.get(lang) or {}).get(kind) for lang in LANGS for kind in released):
         return None, "Sprache oder Textart fehlt"
+    withheld = [kind for kind in KINDS if kind not in released]
 
     generated = record.get("generated") or {}
     writer = generated.get("writer") or {}
@@ -61,8 +69,15 @@ def export_record(
         for f in record.get("facts") or []
     }
     # Pro Textart und Sprache die Sätze; das Frontend verbindet sie mit Leerzeichen und
-    # zeigt beim Antippen eines Satzes die belegte Stelle.
-    out = {kind: {lang: _sentences(record, lang, kind, facts) for lang in LANGS} for kind in KINDS}
+    # zeigt beim Antippen eines Satzes die belegte Stelle. Eine gesperrte Textart bleibt in
+    # allen Sprachen leer (keine Rückfall-Sprache auf der Website).
+    out = {
+        kind: {
+            lang: _sentences(record, lang, kind, facts) if kind in released else []
+            for lang in LANGS
+        }
+        for kind in KINDS
+    }
     out |= {
         "review": {
             "status": review["status"],
@@ -70,14 +85,16 @@ def export_record(
             "languages": list(review.get("languages") or []),
         },
         "checks": {
-            "status": checks["status"],
+            # Mit gesperrter Textart warn: Die erschienenen Textarten haben keinen Befund fail.
+            "status": "warn" if withheld else checks["status"],
             # Lief eine KI-Prüfung durch eine zweite Modellfamilie? Im MVP nein.
             "aiCheck": bool(checks.get("ai")),
             "warnings": sorted(
                 {x["check"] for x in checks.get("rules") or [] if x.get("level") == "warn"}
                 | ({"ai_note"} if (checks.get("ai") or {}).get("notes") else set())
             ),
-        },
+        }
+        | ({"withheld": withheld} if withheld else {}),
         "generated": {
             "date": generated.get("date"),
             "model": writer.get("model"),
@@ -112,7 +129,7 @@ class BusinessTexts:
         out = cls()
         for _, record in store.all_records(content):
             bid = int(record["id"])
-            exported, reason = export_record(record, sources.get(bid), labels)
+            exported, reason = export_record(record, sources.get(bid), labels, settings)
             if exported is None:
                 out.skipped[bid] = reason
             else:
@@ -140,7 +157,9 @@ class BusinessTexts:
         ids = {int(k) for k in report.get("businesses", {})}
         n = sum(1 for b in ids if b in self.texts)
         reasons = Counter(self.skipped[b] for b in ids if b in self.skipped)
+        partial = sum(1 for b in ids if (self.texts.get(b) or {}).get("checks", {}).get("withheld"))
         print(f"KI-Texte: {n} von {len(ids)} Geschäften", end="")
+        print(f", davon {partial} mit gesperrter Textart" if partial else "", end="")
         print(f", ausgelassen {dict(reasons)}" if reasons else "")
         for b in sorted(ids & set(self.skipped)):
             print(f"  ohne KI-Text {b}: {self.skipped[b]}")

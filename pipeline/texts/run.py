@@ -5,9 +5,10 @@ Auswahl (Session, Geschäfte, Prüfsatz oder Anzahl), pro Geschäft Texte mit de
 und sofort die KI-Prüfung mit defaults.checker (einer Korrektur
 der Befunde durch den Schreiber), danach die regelbasierten Prüfungen und eine
 Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
-dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Sie erscheinen nicht auf
-der Website. Der Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste
-Geschäft) beendet den Lauf ohne Fehler.
+dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Auf der Website erscheinen
+höchstens ihre Textarten ohne Befund fail (Freigabe pro Textart, docs/texte.md). Der
+Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste Geschäft) beendet den Lauf
+ohne Fehler.
 """
 
 from collections import Counter
@@ -540,7 +541,8 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         lines.append("| – | 0 | 0 | 0 | CHF 0.0000 |")
     lines += [
         "",
-        "`fail`: Der Text erscheint nicht auf der Website, bis ein Mensch ihn geprüft hat. "
+        "`fail`: Die Textart mit dem Befund erscheint nicht auf der Website, bis ein Mensch "
+        "sie geprüft hat (Befund ohne Textart oder im Teaser: das ganze Geschäft). "
         "`warn`: Hinweis für das Review. Methode: docs/texte.md.",
         "",
         "<details><summary>Status je Geschäft</summary>",

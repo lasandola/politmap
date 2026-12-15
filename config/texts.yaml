@@ -45,7 +45,9 @@
 #        Messlauf 4 vom 12.12.2026: von 70 Befunden 4 berechtigt). In fr und it sperren nur
 #        Regeln; numbers_differ_between_languages neu fail, Jahre als Abschnitte verglichen.
 #        Länge nur markieren: too_long, sentence_count, sentence_too_long warn (Entscheid 13.12.2026).
-version: "0.14.0"
+# 0.15.0 Freigabe pro Textart (release.per_kind, Entscheid 15.12.2026): Ein Befund fail in
+#        Zusammenfassung oder einfacher Sprache sperrt nur diese Textart, nicht das Geschäft.
+version: "0.15.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -128,7 +130,8 @@ readability:
   summaryEasy_min: {de: 60, fr: 60, it: 60}
 
 checks:
-  # fail: Der Text erscheint nicht, bis ein Mensch ihn geprüft hat.
+  # fail: Die betroffene Textart erscheint nicht, bis ein Mensch sie geprüft hat oder ein
+  # neuer Lauf sie ohne Befund schreibt (seit 0.15.0 pro Textart, siehe release).
   # warn: Hinweis für das Review.
   levels:
     missing_text: fail
@@ -214,6 +217,15 @@ correction:
 # (Kosten); weitere Befunde bleiben bestehen und sperren.
 # Seit 0.12.0 ohne zweite Meinung (confirm: false): In der Messung vom 12.12.2026 verwarf sie
 # 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
+# Freigabe pro Textart (0.15.0, docs/texte.md): Hängt jeder Befund fail an einer Textart und
+# hat der Teaser keinen, erscheinen Teaser und die übrigen Textarten; die gesperrte fehlt in
+# allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18).
+# Ein Befund ohne Textart (z. B. quote_not_found, person_name in den Fakten) oder im Teaser
+# sperrt weiter das ganze Geschäft. Wintersession 2026, Stand 15.12.: 28 von 60 Geschäften
+# gesperrt, bei allen 28 nur Zusammenfassung oder einfache Sprache.
+release:
+  per_kind: true
+
 ai_check:
   follow_up_rounds: 1
   # fr und it: Diese Arten einer Abweichung vom deutschen Satz sperren (0.13.0). Auslassungen

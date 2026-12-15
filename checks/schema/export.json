@@ -16,7 +16,7 @@
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.7.0",
+  "version": "1.8.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -441,7 +441,8 @@
       "required": {"status": "string", "date": "string|null", "languages": "[]string"}
     },
     "TextChecks": {
-      "required": {"status": "string", "aiCheck": "boolean", "warnings": "[]string"}
+      "required": {"status": "string", "aiCheck": "boolean", "warnings": "[]string"},
+      "optional": {"withheld": "[]string"}
     },
     "TextGenerated": {
       "required": {
