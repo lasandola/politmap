@@ -382,6 +382,20 @@ export interface Business {
   // KI-Texte aus content/businesses/ (docs/texte.md). Fehlt, wenn es keinen Text gibt oder er
   // nicht exportiert wird (Prüfung fail, verworfen, Quelle geändert). Immer kennzeichnen.
   texts?: BusinessTexts
+  // Entwürfe mit Erstrat und amtlichen Ratsbeschlüssen, Folge der Rohdaten (ab Regeln 0.15.0,
+  // fehlt in älteren Exporten). Texte unverändert, auch Leerzeichen am Ende.
+  drafts?: BusinessDraft[]
+}
+
+// Text pro Sprache, unverändert aus den Rohdaten; null, wenn die Sprache nicht passt
+export type DraftText = Record<Lang, string | null>
+
+export interface BusinessDraft {
+  number: number | null
+  title: DraftText | null
+  firstCouncil: 'NR' | 'SR' | 'both' | null
+  // nur Beschlüsse der Räte, nach Datum, dann Folge der Rohdaten
+  decisions: { date: string | null; council: string | null; key: string | null; name: DraftText }[]
 }
 
 export type TextLang = Lang
@@ -704,7 +718,19 @@ export interface Stories {
   reports: Partial<Record<CouncilKey, string>>
   source: Partial<Record<CouncilKey, { name: string; downloadedAt: string; rulesVersion: string }>>
   rulesVersion: string // config/rules.yaml beim combine
-  rules: { quietBelow: number; minDayCards: number; scaleDigits: number }
+  rules: {
+    quietBelow: number
+    scaleDigits: number
+    minDayCards?: number // nur Exporte bis Regeln 0.14.0
+    // ab Regeln 0.15.0
+    maxDecisions?: number
+    maxAlso?: number
+    maxSessionDecisions?: number
+    kindWeights?: Record<string, number>
+    effortWeight?: number
+    effortCap?: number
+    contestedWeight?: number
+  }
   topicFieldsVersion: string | null
   topicFields: { id: string; label: LocalizedText }[] // feste Folge der Themenfelder
   sittingDays: string[] // Vereinigung beider Räte, aufsteigend
@@ -729,13 +755,104 @@ export interface StoryStack {
   cards: StoryCard[]
 }
 
+// Karten ab Regeln 0.15.0 (Entscheid 14.12.2026, «Entscheide statt Themen»): Tagesstapel overview
+// (mit headlines), decision, wholeDay, alsoDecided, pattern; Stapel «bisher» overview,
+// sessionDecisions, pattern. Exporte bis 0.14.0 (topics, topicBoth, votes, onlyVote, closest,
+// overallVote) zeigt die Website nicht mehr: lib/stories.ts blendet die ganze Datei aus.
 export type StoryCard =
   | StoryOverview
-  | StoryTopics
-  | StoryTopicBoth
-  | StoryVotes
-  | StoryVoteCard
+  | StoryDecision
+  | StoryAlsoDecided
+  | StoryWholeDay
+  | StorySessionDecisions
   | StoryPattern
+
+export type DecisionClass = 'adopted' | 'agreed' | 'difference' | 'rejected'
+// official: amtlicher Ratsbeschluss; vote: Ergebnis der Abstimmung (Beschluss noch nicht geliefert)
+export type DecisionBasis = 'official' | 'vote'
+export type DecisionNextStep = 'agreed' | 'backToOther' | 'otherCouncil' | null
+// Was Ja in der Abstimmung des Entscheids hiess: Annahme, Ablehnung (Antrag auf Ablehnung) oder unbekannt
+export type YesMeans = 'adopt' | 'reject'
+
+export interface StoryDraft {
+  number: number | null
+  title: DraftText | null
+}
+
+export interface StoryHeadline {
+  council: CouncilKey
+  businessId: number
+  draft: number | null
+  class: DecisionClass
+}
+
+export interface StoryDecision {
+  type: 'decision'
+  scope: 'day'
+  council: CouncilKey
+  businessId: number
+  number: string
+  title: LocalizedText
+  draft: StoryDraft
+  businessType: { code: string; label: LocalizedText } | null
+  basis: DecisionBasis
+  class: DecisionClass
+  nextStep: DecisionNextStep // nur bei basis official
+  yesMeans?: YesMeans | null // fehlt in älteren Exporten
+  effort: number // Abstimmungen des Rats am Tag zum Geschäft
+  debateDay: number // n-ter Tag der Session mit Abstimmungen des Rats zum Geschäft
+  topicFields: string[]
+  vote: StoryVote | null
+}
+
+export interface StoryDecisionItem {
+  council: CouncilKey
+  businessId: number
+  number: string
+  title: LocalizedText
+  draft: StoryDraft
+  businessType: { code: string; label: LocalizedText } | null
+  basis: DecisionBasis
+  class: DecisionClass
+}
+
+export interface StoryAlsoDecided {
+  type: 'alsoDecided'
+  scope: 'day'
+  items: (StoryDecisionItem & {
+    vote: { yes: number; no: number; outcome: 'accepted' | 'rejected' | 'undetermined'; against: GroupCode[] } | null
+    yesMeans?: YesMeans | null // fehlt in älteren Exporten
+  })[]
+}
+
+export interface StoryWholeDay {
+  type: 'wholeDay'
+  scope: 'day'
+  councils: Partial<
+    Record<
+      CouncilKey,
+      {
+        businessId: number
+        number: string
+        title: LocalizedText
+        votes: number
+        debateDay: number
+        debateDays: number // Tage mit Abstimmungen zum Geschäft im ganzen Bericht (Stand Abruf)
+        closest: StoryVote | null
+      }
+    >
+  >
+}
+
+export interface StorySessionDecisions {
+  type: 'sessionDecisions'
+  scope: 'sofar'
+  items: (StoryDecisionItem & {
+    date: string // Tag des Hauptentscheids
+    // letzter amtlicher Beschluss mit Klasse zum Entwurf, beide Räte, bis zum Stapeltag
+    status: { class: DecisionClass; council: CouncilKey | null; date: string | null } | null
+  })[]
+}
 
 export interface StoryOverview {
   type: 'overview'
@@ -744,34 +861,7 @@ export interface StoryOverview {
   week: number
   weeks: number
   councils: Partial<Record<CouncilKey, { sitting: boolean }>>
-}
-
-export interface StoryTopics {
-  type: 'topics'
-  scope: StoryScope // sofar = «Themen bisher»
-  councils: Partial<Record<CouncilKey, string[]>> // Feld-IDs in der Folge von topicFields
-}
-
-export interface StoryTopicBoth {
-  type: 'topicBoth'
-  scope: StoryScope
-  field: string
-  councils: Partial<Record<CouncilKey, number>> // Anzahl Geschäfte mit dem Feld
-}
-
-export interface StoryVotes {
-  type: 'votes'
-  scope: StoryScope
-  councils: Partial<
-    Record<CouncilKey, { votes: number; businesses: number; perBusiness: { businessId: number; votes: number }[] }>
-  >
-}
-
-export interface StoryVoteCard {
-  type: 'onlyVote' | 'closest' | 'overallVote'
-  scope: StoryScope
-  council: CouncilKey
-  vote: StoryVote
+  headlines?: StoryHeadline[] // Tagesstapel ab Regeln 0.15.0: Hauptentscheide in Kartenfolge
 }
 
 export interface StoryVote {

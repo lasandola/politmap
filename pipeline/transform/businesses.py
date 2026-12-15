@@ -1,8 +1,9 @@
 """Geschäfte (ws.parl.ch /businesses) -> amtliche Angaben für den Geschäftskontext.
 
 Übernommen werden nur amtliche Felder: Titel, Typ, Sachbereiche, federführendes
-Departement und Kommission, Urheberschaft, Status, Zusammenfassung und Link auf die
-Botschaft. Von Ratsmitgliedern als Urheber bleiben nur Rat und Fraktion, nie der Name.
+Departement und Kommission, Urheberschaft, Status, Zusammenfassung, Link auf die
+Botschaft und die Entwürfe mit Erstrat und Ratsbeschlüssen (docs/methode.md, «Entwürfe und
+Ratsbeschlüsse»). Von Ratsmitgliedern als Urheber bleiben nur Rat und Fraktion, nie der Name.
 """
 
 import json
@@ -16,6 +17,9 @@ from .parl_ws import ValidationError
 LANGS = ("de", "fr", "it")
 FEDERAL_COUNCIL_TYPES = {"GESCHAEFTDESBUNDESRA"}
 MESSAGE_REFERENCE = "1331001"  # Stammdaten 133: «Beratungsgegenstand / Entwurf» (Botschaft)
+# Erstrat eines Entwurfs (Stammdaten 121, Feld name): n, s, ns; alles andere -> null
+FIRST_COUNCIL = {"n": "NR", "s": "SR", "ns": "both"}
+COUNCIL_DECISION = "COUNCIL"  # Beschlüsse der Räte; ORGAN (Kommissionen) bleibt weg
 
 
 def _read(path: Path) -> dict:
@@ -130,6 +134,60 @@ def _parse(b: dict, lang: str) -> tuple[dict, list[dict], list[dict], list[dict]
     return text, topics, topic_names, committees
 
 
+def _decision_key(x: dict) -> tuple:
+    """Datum, Rat (über den sprachunabhängigen Schlüssel, NR oder SR) und Beschlussschlüssel."""
+    return (x.get("date"), council_code(x.get("council")), (x.get("decision") or {}).get("key"))
+
+
+def _localized_drafts(per_lang: dict[str, list[dict]]) -> list[dict]:
+    """Entwürfe in der Folge der Rohdaten (de), Beschlüsse der Räte nach Datum, dann Folge der
+    Rohdaten. Texte aus fr und it nur, wenn Entwurf bzw. Beschluss an derselben Stelle steht
+    (gleiche Nummer bzw. gleiches Datum, gleicher Rat und Schlüssel), sonst null. Texte unverändert,
+    auch Leerzeichen am Ende. Erstrat und Rat aus de bzw. über den Schlüssel (fr: CN, CE, é).
+    Ohne Namen: nur Nummer, Titel, Erstrat, Datum, Rat, Schlüssel, Text.
+    """
+    out = []
+    for i, d in enumerate(per_lang["de"]):
+        same = {
+            lang: (
+                per_lang[lang][i]
+                if i < len(per_lang[lang]) and per_lang[lang][i].get("number") == d.get("number")
+                else None
+            )
+            for lang in LANGS
+        }
+        title = {lang: (same[lang] or {}).get("title") for lang in LANGS}
+        council_decisions = {
+            lang: [
+                x
+                for x in (same[lang] or {}).get("decisions") or []
+                if x.get("type") == COUNCIL_DECISION
+            ]
+            for lang in LANGS
+        }
+        decisions = []
+        for j, x in enumerate(council_decisions["de"]):
+            name = {}
+            for lang in LANGS:
+                items = council_decisions[lang]
+                match = j < len(items) and _decision_key(items[j]) == _decision_key(x)
+                name[lang] = (items[j].get("decision") or {}).get("name") if match else None
+            date, council, key = _decision_key(x)
+            decisions.append({"date": date, "council": council, "key": key, "name": name})
+        # stabil: gleiches Datum behält die Folge der Rohdaten
+        decisions.sort(key=lambda x: x["date"] or "")
+        first = (d.get("firstCouncil") or {}).get("name")
+        out.append(
+            {
+                "number": d.get("number"),
+                "title": title if any(title.values()) else None,
+                "firstCouncil": FIRST_COUNCIL.get(first),
+                "decisions": decisions,
+            }
+        )
+    return out
+
+
 def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFrame]:
     """Liest die Geschäfte eines Snapshots. Jedes Geschäft muss in de, fr und it vorliegen.
 
@@ -138,7 +196,9 @@ def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFr
     if not (folder / "businesses").is_dir():
         business_ids = set()
     base_rows, text_rows, topic_rows, name_rows, committee_rows = [], [], [], [], []
+    draft_rows = []
     for bid in sorted(business_ids):
+        raw_drafts: dict[str, list[dict]] = {}
         for lang in LANGS:
             path = folder / "businesses" / f"{bid}_{lang}.json"
             if not path.exists():
@@ -147,6 +207,7 @@ def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFr
             if b.get("id") != bid:
                 raise ValidationError(f"Geschäft {bid} in {lang}: andere ID {b.get('id')}")
             text, topics, names, committees = _parse(b, lang)
+            raw_drafts[lang] = list(b.get("drafts") or [])
             text_rows.append(text)
             name_rows += names
             committee_rows += committees
@@ -164,6 +225,12 @@ def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFr
                         "author_group": author["author_group"],
                     }
                 )
+        draft_rows.append(
+            {
+                "business_id": bid,
+                "drafts": json.dumps(_localized_drafts(raw_drafts), ensure_ascii=False),
+            }
+        )
     for lang in LANGS:
         path = folder / f"topics_{lang}.json"
         if path.exists():
@@ -203,6 +270,8 @@ def load_businesses(folder: Path, business_ids: set[int]) -> dict[str, pl.DataFr
                 "author_label": s,
             },
         ),
+        # Entwürfe als JSON pro Geschäft (verschachtelt, nur für den Bericht)
+        "business_drafts": frame(draft_rows, {"business_id": pl.Int64, "drafts": s}),
         "business_topics": frame(topic_rows, {"business_id": pl.Int64, "topic_key": s}).unique(),
         "topic_names": frame(name_rows, {"topic_key": s, "lang": s, "name": s})
         .unique(["topic_key", "lang"], keep="first")

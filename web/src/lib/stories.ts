@@ -1,4 +1,22 @@
-import type { CouncilKey, GroupCode, Stories, StoriesCouncil, StoryCard, StoryPatternCouncil, StoryStack, StoryVote } from '../data/types'
+import type {
+  CouncilKey,
+  DecisionBasis,
+  DecisionClass,
+  DecisionNextStep,
+  GroupCode,
+  Lang,
+  Stories,
+  StoriesCouncil,
+  StoryCard,
+  StoryDecision,
+  StoryDraft,
+  StoryOverview,
+  StoryPatternCouncil,
+  StoryStack,
+  StoryVote,
+  StoryWholeDay,
+  YesMeans,
+} from '../data/types'
 import { COUNCILS, inOrder } from './combined.ts'
 
 // Session-Stories (stories-<sessionId>.json, docs/methode.md «Session-Stories», Gestaltung Runde 4
@@ -12,7 +30,8 @@ import { COUNCILS, inOrder } from './combined.ts'
 // Auswertung; sie ändert keine Zahl und gehört nicht in den Export (Review der Stories, 12.12.2026).
 export const STORY_CARD_MS = 7000
 
-const CARD_TYPES = new Set(['overview', 'topics', 'topicBoth', 'votes', 'onlyVote', 'closest', 'overallVote', 'pattern'])
+const CARD_TYPES = new Set(['overview', 'decision', 'wholeDay', 'alsoDecided', 'sessionDecisions', 'pattern'])
+const CLASSES = new Set(['adopted', 'agreed', 'difference', 'rejected'])
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
@@ -29,25 +48,32 @@ function voteComplete(v: unknown): boolean {
   return Array.isArray(v.groups) && v.groups.every((g) => isObject(g) && typeof g.group === 'string' && isNum(g.yes) && isNum(g.no) && isNum(g.abstain) && isNum(g.absent))
 }
 
+// Entscheid eines Entwurfs (decision, Einträge von alsoDecided und sessionDecisions)
+function itemComplete(x: unknown): boolean {
+  if (!isObject(x) || !isCouncil(x.council) || !isNum(x.businessId) || typeof x.number !== 'string' || !isObject(x.title)) return false
+  if (!isObject(x.draft) || (x.basis !== 'official' && x.basis !== 'vote') || typeof x.class !== 'string' || !CLASSES.has(x.class)) return false
+  return true
+}
+
+const shortVoteComplete = (v: unknown) => v == null || (isObject(v) && isNum(v.yes) && isNum(v.no) && typeof v.outcome === 'string' && Array.isArray(v.against))
+
 // Pflichtfelder je Kartentyp (types.ts): unvollständige Karten fallen weg, statt die Karte abstürzen zu lassen
 export function cardComplete(c: unknown): boolean {
   if (!isObject(c) || typeof c.type !== 'string' || !CARD_TYPES.has(c.type) || (c.scope !== 'day' && c.scope !== 'sofar')) return false
   switch (c.type) {
     case 'overview':
       return isNum(c.sittingDay) && isNum(c.week) && isNum(c.weeks) && everyCouncil(c.councils, (v) => isObject(v) && typeof v.sitting === 'boolean')
-    case 'topics':
-      return everyCouncil(c.councils, (v) => Array.isArray(v) && v.every((id) => typeof id === 'string'))
-    case 'topicBoth':
-      return typeof c.field === 'string' && everyCouncil(c.councils, isNum)
-    case 'votes':
+    case 'decision':
+      return itemComplete(c) && isNum(c.effort) && isNum(c.debateDay) && (c.vote == null || voteComplete(c.vote))
+    case 'wholeDay':
       return everyCouncil(
         c.councils,
-        (v) => isObject(v) && isNum(v.votes) && isNum(v.businesses) && Array.isArray(v.perBusiness) && v.perBusiness.every((b) => isObject(b) && isNum(b.votes)),
+        (v) => isObject(v) && isNum(v.businessId) && typeof v.number === 'string' && isObject(v.title) && isNum(v.votes) && isNum(v.debateDay) && (v.closest == null || voteComplete(v.closest)),
       )
-    case 'onlyVote':
-    case 'closest':
-    case 'overallVote':
-      return isCouncil(c.council) && voteComplete(c.vote)
+    case 'alsoDecided':
+      return Array.isArray(c.items) && c.items.length > 0 && c.items.every((x) => itemComplete(x) && shortVoteComplete((x as Record<string, unknown>).vote))
+    case 'sessionDecisions':
+      return Array.isArray(c.items) && c.items.length > 0 && c.items.every((x) => itemComplete(x) && typeof (x as Record<string, unknown>).date === 'string')
     case 'pattern':
       return everyCouncil(
         c.councils,
@@ -69,24 +95,43 @@ function voteInOrder(v: StoryVote, order: readonly GroupCode[]): StoryVote {
 
 function cardInOrder(card: StoryCard, councils: Partial<Record<CouncilKey, StoriesCouncil>>): StoryCard {
   const order = (c: CouncilKey) => councils[c]?.displayOrder ?? []
-  if (card.type === 'onlyVote' || card.type === 'closest' || card.type === 'overallVote') return { ...card, vote: voteInOrder(card.vote, order(card.council)) }
-  if (card.type === 'pattern') {
-    const out: Partial<Record<CouncilKey, StoryPatternCouncil>> = {}
-    for (const c of COUNCILS) {
-      const p = card.councils?.[c]
-      if (!p) continue
-      out[c] = p.top ? { ...p, top: { ...p.top, majority: codesInOrder(p.top.majority, order(c)), others: codesInOrder(p.top.others, order(c)) } } : p
+  switch (card.type) {
+    case 'decision':
+      return { ...card, topicFields: card.topicFields ?? [], vote: card.vote ? voteInOrder(card.vote, order(card.council)) : null }
+    case 'wholeDay': {
+      const out: StoryWholeDay['councils'] = {}
+      for (const c of COUNCILS) {
+        const x = card.councils?.[c]
+        if (x) out[c] = { ...x, closest: x.closest ? voteInOrder(x.closest, order(c)) : null }
+      }
+      return { ...card, councils: out }
     }
-    return { ...card, councils: out }
+    case 'alsoDecided':
+      return { ...card, items: card.items.map((x) => (x.vote ? { ...x, vote: { ...x.vote, against: codesInOrder(x.vote.against, order(x.council)) } } : x)) }
+    case 'pattern': {
+      const out: Partial<Record<CouncilKey, StoryPatternCouncil>> = {}
+      for (const c of COUNCILS) {
+        const p = card.councils?.[c]
+        if (!p) continue
+        out[c] = p.top ? { ...p, top: { ...p.top, majority: codesInOrder(p.top.majority, order(c)), others: codesInOrder(p.top.others, order(c)) } } : p
+      }
+      return { ...card, councils: out }
+    }
   }
   return card
 }
 
+// Exporte ab Regeln 0.15.0 (Karten mit Entscheiden) erkennt die Website an rules.maxDecisions. Ältere
+// Dateien (Themen- und Abstimmungskarten) blendet sie ganz aus, statt halbe Stapel zu zeigen.
+export function decisionsFormat(raw: Record<string, unknown>): boolean {
+  return isObject(raw.rules) && isNum(raw.rules.maxDecisions)
+}
+
 // Datei prüfen und für die Darstellung vorbereiten (wie sessionBothOf). null, wenn es keine Stories-Datei
-// ist. Fraktionen der Räte und jeder Abstimmung in die Darstellungsfolge (displayOrder des Rats); Karten
-// mit unbekanntem Typ (neuere Exporte) oder ohne Pflichtfelder fallen weg, Stapel ohne Karte ebenso.
+// im Format ab 0.15.0 ist. Fraktionen der Räte und jeder Abstimmung in die Darstellungsfolge (displayOrder
+// des Rats); Karten mit unbekanntem Typ oder ohne Pflichtfelder fallen weg, Stapel ohne Karte ebenso.
 export function storiesOf(raw: unknown): Stories | null {
-  if (!isObject(raw) || raw.kind !== 'stories' || typeof raw.sessionId !== 'number' || !Array.isArray(raw.stacks)) return null
+  if (!isObject(raw) || raw.kind !== 'stories' || typeof raw.sessionId !== 'number' || !Array.isArray(raw.stacks) || !decisionsFormat(raw)) return null
   const s = raw as unknown as Stories
   const councils: Partial<Record<CouncilKey, StoriesCouncil>> = {}
   for (const c of COUNCILS) {
@@ -120,26 +165,264 @@ export function entryStacks(stacks: readonly StoryStack[], running: boolean): St
   return [...days.slice(0, 1), ...sofar, ...days.slice(1)]
 }
 
-// Fläche einer Karte: «bisher» (scope sofar) immer gebrochenes Weiss, sonst nach Typ
+// Fläche einer Karte: «bisher» (scope sofar) immer gebrochenes Weiss, sonst nach Typ. Entscheide
+// Nachtblau («Wie es ausging»), der ganze Tag und die weiteren Entscheide Petrol, Einordnung Aubergine.
 export type CardTone = 'overview' | 'topic' | 'result' | 'sofar'
 
-export function cardTone(card: StoryCard): CardTone {
+export function cardTone(card: Pick<StoryCard, 'type' | 'scope'>): CardTone {
   if (card.scope === 'sofar') return 'sofar'
   if (card.type === 'overview') return 'overview'
-  if (card.type === 'topics' || card.type === 'topicBoth') return 'topic'
+  if (card.type === 'wholeDay' || card.type === 'alsoDecided') return 'topic'
   return 'result'
 }
 
 // Räte, die eine Karte zeigt (Kopfzeile, Quelle), NR vor SR
 export function cardCouncils(card: StoryCard): CouncilKey[] {
-  if ('vote' in card) return [card.council]
+  if (card.type === 'decision') return [card.council]
+  if (card.type === 'alsoDecided' || card.type === 'sessionDecisions') return COUNCILS.filter((c) => card.items.some((x) => x.council === c))
   const councils: Partial<Record<CouncilKey, unknown>> = card.councils
   return COUNCILS.filter((c) => councils[c] != null)
 }
 
 // Aufbau einer Karte: Bild links und Aussage rechts (quer) oder Text oben über die ganze Breite
-export function cardSplit(card: StoryCard): boolean {
-  return !(card.type === 'overview' || card.type === 'topics' || card.type === 'topicBoth')
+export function cardSplit(card: Pick<StoryCard, 'type'>): boolean {
+  return card.type === 'decision' || card.type === 'wholeDay' || card.type === 'pattern'
+}
+
+// --- Kurzname ------------------------------------------------------------------------------------
+// Nur Anzeige, der amtliche Titel steht immer daneben (docs/ui.md, «Session-Stories», Spec Stories 2
+// Abschnitt 5). Regeln in dieser Folge, je Sprache auf den Titel dieser Sprache:
+// 1. Klammer am Titelende (danach höchstens Anführungszeichen und Leerzeichen), Inhalt ohne Anführungs-
+//    zeichen höchstens SHORT_PAREN Zeichen, und der Titel enthält das Wort «Änderung» (fr «modification»,
+//    it «modifica») nicht: der Inhalt der Klammer («Bilaterale III»).
+// 2. Text vor dem ersten «. », höchstens SHORT_LEAD Zeichen und mindestens SHORT_MIN (keine Abkürzung
+//    wie «Art. 5»): dieser Text («Bankengesetz»).
+// 3. Titel länger als SHORT_LEAD Zeichen: Text vor dem ersten « sowie » oder « mit » (fr « ainsi que »,
+//    « avec »; it « nonché », « con ») ausserhalb von Klammern und «», wenn er mindestens SHORT_REST
+//    Zeichen hat («Voranschlag 2027»).
+// 4. Sonst der ganze Titel (Anzeige auf zwei Zeilen gekürzt, full = true).
+// Grössen der Oberfläche, keine Regel der Auswertung: darum hier und nicht in config/rules.yaml.
+export const SHORT_PAREN = 30
+export const SHORT_LEAD = 40
+export const SHORT_MIN = 4
+export const SHORT_REST = 12
+
+const JOIN_WORDS: Record<Lang, string[]> = {
+  de: [' sowie ', ' mit '],
+  fr: [' ainsi que ', ' avec '],
+  it: [' nonché ', ' con '],
+}
+
+const CHANGE_WORD: Record<Lang, RegExp> = {
+  de: /(^|[^\p{L}])änderung([^\p{L}]|$)/iu,
+  fr: /(^|[^\p{L}])modification([^\p{L}]|$)/iu,
+  it: /(^|[^\p{L}])modifica([^\p{L}]|$)/iu,
+}
+const QUOTES = /^[\s«»"“”„‹›']+|[\s«»"“”„‹›']+$/gu
+
+// Stelle des ersten Bindeworts ausserhalb von Klammern und Anführungszeichen (nie mitten in «…» oder (…) kürzen)
+function joinCut(t: string, lang: Lang): number | null {
+  let depth = 0
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i]
+    if (ch === '(' || ch === '«') depth++
+    else if ((ch === ')' || ch === '»') && depth > 0) depth--
+    else if (depth === 0 && ch === ' ' && JOIN_WORDS[lang].some((w) => t.startsWith(w, i))) return i
+  }
+  return null
+}
+
+// cutJoin: Regel 3 (Schnitt vor «sowie»/«mit») nur für Vorlagen, nie für Vorstösse (deren Titel sind Sätze).
+export function shortName(title: string, lang: Lang, cutJoin = true): { text: string; full: boolean } {
+  const t = title.trim()
+  const paren = /\(([^()]*)\)[\s«»"“”„‹›']*$/u.exec(t)
+  if (paren && !CHANGE_WORD[lang].test(t)) {
+    const inner = paren[1].replace(QUOTES, '')
+    if (inner && [...inner].length <= SHORT_PAREN) return { text: inner, full: false }
+  }
+  const dot = t.indexOf('. ')
+  if (dot >= 0) {
+    const lead = t.slice(0, dot).trim()
+    const n = [...lead].length
+    if (n >= SHORT_MIN && n <= SHORT_LEAD) return { text: lead, full: false }
+  }
+  if (cutJoin && [...t].length > SHORT_LEAD) {
+    const cut = joinCut(t, lang)
+    if (cut != null) {
+      const head = t.slice(0, cut).replace(/[\s,;:]+$/u, '')
+      if ([...head].length >= SHORT_REST) return { text: head, full: false }
+    }
+  }
+  return { text: t, full: true }
+}
+
+// Langer Kurzname (Entscheidkarte, Einordnung): eine Schriftstufe kleiner statt mitten im Wort gekürzt
+// (Review R11, 15.12.2026). Lang heisst: mehr als NAME_LONG Zeichen oder ein Wort ab WORD_LONG Zeichen
+// («Arbeitsbedingungen»). Nur Darstellung, keine Regel der Auswahl.
+export const NAME_LONG = 40
+export const WORD_LONG = 15
+export function longName(text: string): boolean {
+  const t = text.trim()
+  if ([...t].length > NAME_LONG) return true
+  return t.split(/[\s\-–/]+/u).some((w) => [...w].length >= WORD_LONG)
+}
+
+// Initiativen (parlamentarische und Standesinitiativen): amtlich «Folge geben» / «keine Folge geben» statt
+// «angenommen/abgelehnt» (Review R15, 15.12.2026); null bei allen anderen Typen
+export type InitKind = 'parlInit' | 'cantonInit'
+export function initKind(type: { code?: string } | null | undefined): InitKind | null {
+  const v = TYPE_VIA[type?.code ?? '']
+  return v === 'parlInit' || v === 'cantonInit' ? v : null
+}
+
+// Vorlagen (Geschäft des Bundesrats oder des Parlaments): nur dort gilt Regel 3 des Kurznamens
+export const isBill = (type: { code?: string } | null | undefined): boolean =>
+  type?.code == null || type.code === 'GESCHAEFTDESBUNDESRA' || type.code === 'GESCHAEFTDESPARLAMEN'
+
+// Entwurfstitel unter dem Kurznamen nur, wenn das Geschäft mehrere Entwürfe hat: drafts = Anzahl aus der
+// Schale des Geschäfts (businesses/<k>.json), null solange unbekannt; ein Entwurf mit Nummer über 1 heisst
+// auch ohne Schale «mehrere». Nie, wenn der Entwurf so heisst wie das Geschäft.
+export function showDraft(draft: StoryDraft, businessTitle: string, draftTitle: string, drafts: number | null): boolean {
+  if (!draft.title || !draftTitle.trim() || draftTitle.trim() === businessTitle.trim()) return false
+  return (drafts != null && drafts > 1) || (draft.number != null && draft.number > 1)
+}
+
+// Hat das Geschäft mehrere Entwürfe? Dann gilt ein Entscheid nur für eine Vorlage, nie fürs ganze Geschäft
+// (Einordnung, «bisher»). drafts = Anzahl aus der Schale, null solange unbekannt; dann genügt ein Entwurf
+// mit Nummer über 1 oder ein anderer Entwurf (Nummer ab 1) desselben Geschäfts in der Datei (others = Nummern dort).
+export function multiDraft(draft: StoryDraft, drafts: number | null, others: readonly (number | null)[] = []): boolean {
+  if (drafts != null) return drafts > 1
+  if (draft.number != null && draft.number > 1) return true
+  return others.some((n) => n != null && n > 0 && n !== draft.number)
+}
+
+// Nummern aller Entwürfe eines Geschäfts, die in der Stories-Datei vorkommen (Entscheide und Listen)
+export function draftNumbersIn(stories: Pick<Stories, 'stacks'>, businessId: number): (number | null)[] {
+  const out = new Set<number | null>()
+  for (const st of stories.stacks)
+    for (const c of st.cards) {
+      const items = c.type === 'decision' ? [c] : c.type === 'alsoDecided' || c.type === 'sessionDecisions' ? c.items : []
+      for (const x of items) if (x.businessId === businessId) out.add(x.draft.number ?? null)
+    }
+  return [...out]
+}
+
+// Entwurf in Listen (weitere Entscheide, bisher): eine Zeile, sobald er anders heisst als das Geschäft
+export function listDraft(draftTitle: string | null | undefined, businessTitle: string): boolean {
+  return !!draftTitle?.trim() && draftTitle.trim() !== businessTitle.trim()
+}
+
+// --- Satz einer Entscheidkarte ------------------------------------------------------------------
+// Klartext nur aus class, basis und nextStep (docs/methode.md). Amtlich (official): Rat und Beschluss,
+// dann der nächste Schritt. Nach Abstimmung (vote, amtlicher Beschluss noch nicht geliefert) vorsichtig:
+// «In der Gesamtabstimmung angenommen», bei einer Motion «Motion angenommen», nie «beschlossen», immer
+// mit dem Hinweis, dass der amtliche Beschluss folgt.
+// via: Art der Abstimmung oder, bei Vorstössen und Initiativen, der amtliche Typ (Name aus businessType.label;
+// der Schlüssel bestimmt nur die Satzform, etwa das Geschlecht im Französischen und Italienischen)
+export type SayVia = 'overall' | 'final' | 'motion' | 'postulate' | 'parlInit' | 'cantonInit' | 'vote'
+export type DecisionSay =
+  | { k: 'official'; council: CouncilKey; cls: DecisionClass; next: DecisionNextStep }
+  | { k: 'vote'; council: CouncilKey; result: 'adopted' | 'rejected'; via: SayVia }
+
+// Amtliche Typen (type.code der Rohdaten): nur für den Wortlaut, keine Regel der Auswahl
+const TYPE_VIA: Record<string, SayVia> = {
+  MOTION: 'motion',
+  POSTULAT: 'postulate',
+  PARLAMENTARISCHEINIT: 'parlInit',
+  STANDESINITIATIVE: 'cantonInit',
+}
+
+export function decisionSay(x: {
+  council: CouncilKey
+  basis: DecisionBasis
+  class: DecisionClass
+  nextStep?: DecisionNextStep
+  businessType: { code: string } | null
+  vote?: { voteType: string } | null
+}): DecisionSay {
+  if (x.basis === 'official') return { k: 'official', council: x.council, cls: x.class, next: x.nextStep ?? null }
+  const result = x.class === 'rejected' ? 'rejected' : 'adopted'
+  const t = x.vote?.voteType
+  const via: SayVia = t === 'final' ? 'final' : t === 'overall' ? 'overall' : (TYPE_VIA[x.businessType?.code ?? ''] ?? 'vote')
+  return { k: 'vote', council: x.council, result, via }
+}
+
+// --- Resultat einer Abstimmung neben dem Entscheid ----------------------------------------------
+// yesMeans (Export): 'adopt' Ja hiess Annahme, 'reject' Ja hiess Ablehnung (etwa Antrag auf Ablehnung einer
+// Motion), null unbekannt. normal: «angenommen», Fraktionen «dagegen/dafür». reject: Abstimmung benennen
+// («Ja = Ablehnung»), Fraktionen «für die Vorlage/für die Ablehnung». bare: Klasse und Ergebnis passen ohne
+// yesMeans nicht zusammen (angenommen, aber Abstimmung abgelehnt, oder umgekehrt): nur «Abstimmung: 25 Ja,
+// 12 Nein», ohne «angenommen» und ohne Fraktionen dagegen, damit die Karte sich nicht widerspricht.
+export type ScoreMode = 'normal' | 'reject' | 'bare'
+
+export function scoreMode(cls: DecisionClass, yesMeans: YesMeans | null | undefined, outcome: string): ScoreMode {
+  const flip = yesMeans === 'reject'
+  if ((cls === 'adopted' || cls === 'rejected') && (outcome === 'accepted' || outcome === 'rejected')) {
+    const want = (cls === 'adopted') !== flip ? 'accepted' : 'rejected'
+    if (outcome !== want) return 'bare'
+  }
+  return flip ? 'reject' : 'normal'
+}
+
+// --- Stand in «bisher» (sessionDecisions) -------------------------------------------------------
+// official: letzter amtlicher Beschluss (status). vote: der Eintrag steht nach Abstimmung (basis vote) und
+// ist jünger als der letzte amtliche Beschluss (oder es gibt keinen): Tag und Klasse des Eintrags, mit
+// Stern «amtlicher Beschluss folgt». pending: weder Beschluss noch Abstimmung.
+export type SessionStatus =
+  | { k: 'official' | 'vote'; cls: DecisionClass; council: CouncilKey | null; date: string | null }
+  | { k: 'pending' }
+
+export function sessionStatus(x: {
+  council: CouncilKey
+  basis: DecisionBasis
+  class: DecisionClass
+  date: string
+  status: { class: DecisionClass; council: CouncilKey | null; date: string | null } | null
+}): SessionStatus {
+  if (x.basis === 'vote' && (!x.status || !x.status.date || x.date > x.status.date)) return { k: 'vote', cls: x.class, council: x.council, date: x.date }
+  if (x.status) return { k: 'official', cls: x.status.class, council: x.status.council, date: x.status.date }
+  return { k: 'pending' }
+}
+
+// Wie viele Einträge je Gruppe einer Liste ganz sichtbar sind: bottoms = Unterkante jedes Eintrags je Gruppe
+// (Folge der Liste), limit = Unterkante des Platzes, reserve = Höhe der Zeile «+n weitere». Passen alle,
+// ohne Reserve; sonst je Gruppe die Einträge vor dem ersten, der über limit − reserve hinausragt.
+export function fitCounts(bottoms: readonly (readonly number[])[], limit: number, reserve: number): number[] {
+  const all = bottoms.every((g) => g.every((b) => b <= limit + 0.5))
+  return bottoms.map((g) => {
+    if (all) return g.length
+    const k = g.findIndex((b) => b > limit - reserve + 0.5)
+    return k < 0 ? g.length : k
+  })
+}
+
+// Der andere Rat (nächster Schritt, Differenzen)
+export function otherCouncil(c: CouncilKey): CouncilKey {
+  return c === 'nr' ? 'sr' : 'nr'
+}
+
+// Zeichen eines Entscheids in Listen: Ja (angenommen), Nein (abgelehnt), einig, Differenz
+export type DecisionSign = 'yes' | 'no' | 'agreed' | 'difference'
+
+export function decisionSign(cls: DecisionClass): DecisionSign {
+  return cls === 'adopted' ? 'yes' : cls === 'rejected' ? 'no' : cls
+}
+
+// Kopfzeilen der Einordnung: je Hauptentscheid (headlines, Wahlfolge) die Karte dazu im Stapel
+export function headlineCards(overview: StoryOverview, cards: readonly StoryCard[]): StoryDecision[] {
+  const decisions = cards.filter((c): c is StoryDecision => c.type === 'decision')
+  return (overview.headlines ?? []).flatMap((h) => {
+    const d = decisions.find((c) => c.council === h.council && c.businessId === h.businessId && (c.draft.number ?? null) === (h.draft ?? null))
+    return d ? [d] : []
+  })
+}
+
+// Listen nach Rat gruppiert, NR vor SR, Folge innerhalb des Rats wie in der Datei
+export function byCouncil<T extends { council: CouncilKey }>(items: readonly T[]): { council: CouncilKey; items: T[] }[] {
+  return COUNCILS.flatMap((c) => {
+    const list = items.filter((x) => x.council === c)
+    return list.length ? [{ council: c, items: list }] : []
+  })
 }
 
 // --- Satzvorlagen -------------------------------------------------------------------------------
@@ -166,28 +449,6 @@ export function voteVerdict(v: StoryVote): VoteVerdict {
   const win = outcome === 'accepted' ? 'yes' : 'no'
   if (v.groups.length && v.groups.every((g) => g.position === win)) return { k: 'all', outcome }
   return { k: 'outcome', outcome }
-}
-
-// Knappste Abstimmung: Unterschied Ja − Nein; Zahlwort bis zwölf, darüber Ziffern (Vorlage in i18n)
-export const WORDS_UP_TO = 12
-
-export function voteDiff(v: StoryVote): number {
-  return Math.abs(v.result.yes - v.result.no)
-}
-
-// Abstimmungen am Tag: «Im Nationalrat ein Geschäft, im Ständerat neun», nur wenn sich die
-// Geschäftszahlen unterscheiden, sonst «72 und 10 Abstimmungen»; ein Rat allein: Anzahl im Rat
-export type VotesVerdict =
-  | { k: 'businesses'; councils: { council: CouncilKey; n: number }[] }
-  | { k: 'votes'; councils: { council: CouncilKey; n: number }[] }
-
-export function votesVerdict(card: Extract<StoryCard, { type: 'votes' }>): VotesVerdict {
-  const cs = COUNCILS.flatMap((c) => {
-    const x = card.councils[c]
-    return x ? [{ council: c, votes: x.votes, businesses: x.businesses }] : []
-  })
-  if (cs.length === 2 && cs[0].businesses !== cs[1].businesses) return { k: 'businesses', councils: cs.map((c) => ({ council: c.council, n: c.businesses })) }
-  return { k: 'votes', councils: cs.map((c) => ({ council: c.council, n: c.votes })) }
 }
 
 // Häufigste Mehrheit bisher: Rekord nur aus scale.position (above/below) und scale.basis; sonst

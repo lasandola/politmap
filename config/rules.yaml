@@ -10,7 +10,11 @@
 # bestehenden Kennzahl geändert.
 # 0.14.1: Frühere Fraktionscodes (BD, C, CE, M-CEB) in display.group_order, reine Darstellung,
 # keine Kennzahl geändert.
-version: "0.14.1"
+# 0.15.0: Session-Stories mit amtlichen Entscheiden pro Entwurf statt Themenfeldern
+# (stories.decision_classes und folgende, Bericht businesses[<id>].drafts), keine Schwelle
+# einer bestehenden Kennzahl geändert, stories.min_day_cards entfällt. Ja-Bedeutung auch für
+# Gesamt- und Schlussabstimmungen (stories.yes_means_*_text), Exportfeld yesMeans.
+version: "0.15.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -176,8 +180,107 @@ stories:
   # «Session-Stories»). Muster und Anteile nur ab filter.min_counted_votes gezählten
   # Abstimmungen (im Bericht minVotes), hier nicht doppelt. Zahlwörter und Anzeigedauer pro
   # Karte sind Oberfläche (web), nicht hier.
-  # Ein Rat «tagt kaum» an einem Tag mit weniger gezählten Abstimmungen: keine Vergleichs- und
-  # Ergebniskarten aus diesem Rat, seine Themen kommen aus der Session bisher.
+  # Ein Rat «tagt kaum» an einem Tag mit weniger gezählten Abstimmungen: keine Karte «ganzer
+  # Tag» aus diesem Rat.
   quiet_below: 5
-  # Weniger Tageskarten (ohne Einordnung und Bisher-Karten): auffüllen mit «Themen bisher».
-  min_day_cards: 3
+  # Entscheid 14.12.2026 (Stories 2: Entscheide statt Themen). Klassen der amtlichen
+  # Ratsbeschlüsse (Bericht businesses[<id>].drafts[].decisions[].key, Stammdaten 110). Nur der
+  # Schlüssel zählt, nie der Text. Alle übrigen Schlüssel (Beginn der Debatte, Fortsetzung,
+  # Sistierung, Zuweisung, Bekämpft …) sind kein Entscheid.
+  decision_classes:
+    adopted:
+      - "1101015"   # Annahme
+      - "1101020"   # Annahme mit Änderung
+      - "1101027"   # Beschluss abweichend vom Entwurf
+      - "1101029"   # Beschluss gemäss Entwurf
+      - "1101044"   # Folge gegeben
+    agreed:
+      - "1101065"   # Zustimmung (Zweitrat stimmt dem anderen Rat zu)
+    difference:
+      - "1101013"   # Abweichung (Differenzen bleiben)
+    rejected:
+      - "1101002"   # Ablehnung
+      - "1101007"   # Ablehnung in der Gesamtabstimmung
+      - "1101008"   # Ablehnung in der Gesamtabstimmung (= Nichteintreten)
+      - "1101051"   # Keine Folge gegeben
+      - "1101056"   # Nichteintreten
+  # Vorstösse (type.code des Geschäfts im Bericht): nie Hauptentscheid. Ohne amtlichen
+  # Beschluss zählt ihre letzte Abstimmung des Tages nur mit eindeutiger Ja-Bedeutung.
+  # Codes wie in den Rohdaten (auf 20 Zeichen gekürzt).
+  motion_types:
+    - MOTION
+    - POSTULAT
+    - PARLAMENTARISCHEINIT
+    - STANDESINITIATIVE
+    - INTERPELLATION
+    - PETITION
+  # Ja-Bedeutung der massgeblichen Abstimmung (Vorstoss, Gesamt- und Schlussabstimmung): Text
+  # in der letzten Klammer am Ende von meaningYes (de oder fr), Leerzeichenfolgen zu einem,
+  # ohne Leerzeichen am Rand, Gross/klein egal, muss genau einem Eintrag gleichen.
+  # Formen mit Änderung («Annahme der geänderten Motion») stehen absichtlich nicht drin.
+  yes_means_adopt:
+    - "annahme"
+    - "annahme der motion"
+    - "annahme des postulats"
+    - "annahme des postulates"
+    - "folge geben"
+    - "adopter"
+    - "adopter la motion"
+    - "adopter le postulat"
+    - "donner suite"
+    - "annahme der vorlage"
+    - "annahme des bundesgesetzes"
+    - "annahme des bundesbeschlusses"
+    - "adopter le projet"
+  yes_means_reject:
+    - "ablehnung"
+    - "ablehnung der motion"
+    - "ablehnung des postulats"
+    - "ablehnung des postulates"
+    - "keine folge geben"
+    - "rejeter"
+    - "rejeter la motion"
+    - "rejeter le postulat"
+    - "ne pas donner suite"
+    - "ablehnung der vorlage"
+    - "ablehnung des bundesgesetzes"
+    - "ablehnung des bundesbeschlusses"
+    - "rejeter le projet"
+  # Nur Gesamt- und Schlussabstimmungen, wenn der Klammertext fehlt oder in keiner Liste oben
+  # steht: ganzer Text von meaningYes ohne die letzte Klammer am Ende (gleich verglichen). Typos
+  # und Formen mit Nummer («Adopter l'arrêt fédéral 1») stehen absichtlich nicht drin.
+  yes_means_adopt_text:
+    - "annahme"
+    - "annahme der vorlage"
+    - "annahme des bundesgesetzes"
+    - "annahme des bundesbeschlusses"
+    - "annahme der verordnung"
+    - "annahme der verordnung der bundesversammlung"
+    - "annahme des entwurfs"
+    - "adopter le projet"
+    - "approuver le projet"
+  yes_means_reject_text:
+    - "ablehnung"
+    - "ablehnung der vorlage"
+    - "ablehnung des bundesgesetzes"
+    - "ablehnung des bundesbeschlusses"
+    - "rejeter le projet"
+  # Punkte eines Kandidaten: Gewicht der Art + effort_weight * min(effort, effort_cap)
+  # + contested_weight, wenn Fraktionen gegen das Ergebnis der massgeblichen Abstimmung waren.
+  # Art: final (massgebliche Abstimmung ist eine Schlussabstimmung), overall
+  # (Gesamtabstimmung, kein Vorstoss), motion (Vorstoss), other (kein Vorstoss ohne Gesamt- oder
+  # Schlussabstimmung am Tag, z. B. Differenzbereinigung).
+  kind_weights:
+    final: 4
+    overall: 3
+    other: 2
+    motion: 1
+  # Gewicht pro Abstimmung zum Geschäft am Tag, höchstens effort_cap Abstimmungen
+  effort_weight: 0.2
+  effort_cap: 10
+  contested_weight: 1
+  # Höchstens so viele Hauptentscheide pro Tag, weitere Entscheide in «Ebenfalls entschieden»
+  max_decisions: 3
+  max_also: 8
+  # Stapel «bisher»: höchstens so viele Hauptentscheide der Session
+  max_session_decisions: 8

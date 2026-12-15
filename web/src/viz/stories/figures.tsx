@@ -1,7 +1,7 @@
-import type { CouncilKey, GroupCode, StoryVote } from '../../data/types'
+import type { GroupCode } from '../../data/types'
 import { arcPoints } from '../../lib/arc'
 import { groupColor } from '../../lib/groups'
-import { spreadLabels } from '../../lib/stories'
+import type { DecisionSign } from '../../lib/stories'
 import type { HallSeat, SeatMark } from './helpers'
 
 // Bilder der Session-Stories (Tafeln StoriesTag, StoriesQuer, Runde 4). React zeichnet, keine
@@ -154,87 +154,6 @@ export function KeyMark({ mark, code }: { mark: SeatMark; code?: GroupCode }) {
   )
 }
 
-// Säulen Ja und Nein, gestapelt nach Fraktion in Darstellungsfolge (oben die erste), Kürzel seitlich.
-// Linie «Hälfte» nur, wenn die Fraktionssummen dem Resultat entsprechen (groupSumsMatch).
-export function StoryBars({
-  vote,
-  abbr,
-  labels,
-  label,
-}: {
-  vote: StoryVote
-  abbr: (code: GroupCode) => string
-  labels: { yes: string; no: string; half: string }
-  label: string
-}) {
-  const W = 340
-  const top = 24
-  const colH = 196
-  const base = top + colH
-  const yes = vote.groups.reduce((a, g) => a + g.yes, 0)
-  const no = vote.groups.reduce((a, g) => a + g.no, 0)
-  const half = vote.groupSumsMatch ? (vote.result.yes + vote.result.no) / 2 : null
-  const max = Math.max(yes, no, half ?? 0, 1)
-  const k = colH / max
-  const cols = [
-    { key: 'yes' as const, x: 114, w: 52, total: yes, side: 'left' as const, name: labels.yes },
-    { key: 'no' as const, x: 192, w: 52, total: no, side: 'right' as const, name: labels.no },
-  ]
-  return (
-    <svg className="st-svg st-bars" viewBox={`0 0 ${W} ${base + 22}`} role="img" aria-label={label}>
-      {cols.map((c) => {
-        const segs = vote.groups.filter((g) => g[c.key] > 0)
-        let y = base - c.total * k
-        const rects = segs.map((g) => {
-          const h = g[c.key] * k
-          const r = { code: g.group, n: g[c.key], y, h }
-          y += h
-          return r
-        })
-        const ys = spreadLabels(
-          rects.map((r) => r.y + r.h / 2 + 4),
-          13,
-          top + 10,
-          base,
-        )
-        return (
-          <g key={c.key}>
-            {rects.map((r) => (
-              <rect key={r.code} x={c.x} y={r.y.toFixed(1)} width={c.w} height={Math.max(0.5, r.h - 1.5).toFixed(1)} rx={1.5} fill={groupColor(r.code)} />
-            ))}
-            {rects.map((r, i) => (
-              <text
-                key={r.code}
-                x={c.side === 'left' ? c.x - 7 : c.x + c.w + 7}
-                y={ys[i].toFixed(1)}
-                textAnchor={c.side === 'left' ? 'end' : 'start'}
-                fontSize={FONT}
-                className="st-t-ink"
-              >
-                <tspan fontWeight={600}>{abbr(r.code)}</tspan>
-                <tspan className="st-t-sec"> {r.n}</tspan>
-              </text>
-            ))}
-            <text x={c.x + c.w / 2} y={base + 17} textAnchor="middle" fontSize={FONT + 1} fontWeight={600} className="st-t-ink">
-              {c.name}
-            </text>
-          </g>
-        )
-      })}
-      <line x1={104} x2={254} y1={base + 0.5} y2={base + 0.5} className="st-axis" />
-      {half != null && (
-        <g>
-          <line x1={104} x2={254} y1={(base - half * k).toFixed(1)} y2={(base - half * k).toFixed(1)} className="st-half" />
-          <text x={180} y={(base - half * k - 5).toFixed(1)} textAnchor="middle" fontSize={FONT - 0.5} className="st-t-ink">
-            {labels.half}
-          </text>
-        </g>
-      )}
-    </svg>
-  )
-}
-
-
 export function StoryBoxes({ cells, cols, rows, label }: { cells: number[]; cols: number; rows: number; label: string }) {
   const step = 17
   return (
@@ -259,36 +178,36 @@ export function StoryBand({ value, min, max, domainMax }: { value: number; min: 
   )
 }
 
-// Ein Thema, beide Räte: Linien vom Themenzeichen zu zwei neutralen Halbrunden (ohne Fraktionsfarben)
-export function TopicBothFigure({ councils, label }: { councils: { key: CouncilKey; name: string; total: number; sub: string }[]; label: string }) {
-  const W = 300
-  const n = councils.length
-  const centers = councils.map((_, i) => (n === 1 ? W / 2 : 72 + i * 156))
-  const hallW = 110
+// Zeichen eines Entscheids in Listen (lib/stories.ts, decisionSign), nie nur Farbe: Ja gefüllt mit Haken,
+// Nein Ring mit Kreuz, einig Ring mit Gleichheitszeichen, Differenzen Ring mit Ungleich.
+// Das Wort steht daneben für Vorleser (visually-hidden) und in der Zeichenerklärung.
+export function DecisionMark({ sign }: { sign: DecisionSign }) {
   return (
-    <svg className="st-svg st-topicboth" preserveAspectRatio="xMidYMin meet" viewBox={`0 0 ${W} 168`} role="img" aria-label={label}>
-      {centers.map((x, i) => (
-        <path key={`l${i}`} d={`M${W / 2} 0 C ${W / 2} 30, ${x} 24, ${x} 52`} className="st-conn" fill="none" />
-      ))}
-      {councils.map((c, i) => {
-        const R = hallW / 2 - 4
-        const cy = 62 + R
-        const { pts, pitch } = arcPoints(c.total, R, centers[i], cy)
-        const r = Math.min(pitch * 0.42, 6)
-        return (
-          <g key={c.key}>
-            {pts.map((p, j) => (
-              <circle key={j} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={r.toFixed(2)} className="st-ink-dot" />
-            ))}
-            <text x={centers[i]} y={cy + 20} textAnchor="middle" fontSize={FONT + 1} fontWeight={600} className="st-t-ink">
-              {c.name}
-            </text>
-            <text x={centers[i]} y={cy + 35} textAnchor="middle" fontSize={FONT} className="st-t-sec">
-              {c.sub}
-            </text>
-          </g>
-        )
-      })}
+    <svg className={`st-mark st-mark-${sign}`} width={16} height={16} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      {sign === 'yes' && (
+        <>
+          <circle cx={8} cy={8} r={7} className="st-mark-fill" />
+          <path d="M4.6 8.2l2.3 2.3 4.5-4.8" className="st-mark-cut" />
+        </>
+      )}
+      {sign === 'no' && (
+        <>
+          <circle cx={8} cy={8} r={6.25} className="st-mark-ring" />
+          <path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" className="st-mark-line" />
+        </>
+      )}
+      {sign === 'agreed' && (
+        <>
+          <circle cx={8} cy={8} r={6.25} className="st-mark-ring" />
+          <path d="M5 6.6h6M5 9.4h6" className="st-mark-line" />
+        </>
+      )}
+      {sign === 'difference' && (
+        <>
+          <circle cx={8} cy={8} r={6.25} className="st-mark-ring" />
+          <path d="M5 6.6h6M5 9.4h6M9.8 4.4l-3.6 7.2" className="st-mark-line thin" />
+        </>
+      )}
     </svg>
   )
 }

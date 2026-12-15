@@ -16,7 +16,7 @@
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.6.0",
+  "version": "1.7.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -393,8 +393,18 @@
         "author": "#Author",
         "status": "#LocalizedText",
         "officialSummaryHtml": "#LocalizedText",
-        "texts": "#BusinessTexts"
+        "texts": "#BusinessTexts",
+        "drafts": "[]#BusinessDraft"
       }
+    },
+    "BusinessDraft": {
+      "required": {"number": "number|null", "title": "#DraftText|null", "firstCouncil": "string|null", "decisions": "[]#BusinessDecision"}
+    },
+    "DraftText": {
+      "required": {"de": "string|null", "fr": "string|null", "it": "string|null"}
+    },
+    "BusinessDecision": {
+      "required": {"date": "string|null", "council": "string|null", "key": "string|null", "name": "#DraftText"}
     },
     "BusinessType": {
       "required": {"code": "string", "label": "#LocalizedText"}
@@ -744,7 +754,7 @@
     },
     "ShardBusinessEntry": {
       "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
-      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts"}
+      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "drafts": "[]#BusinessDraft"}
     },
     "ShardGroup": {
       "required": {"code": "string", "abbr": "#LocalizedText"}
@@ -818,7 +828,18 @@
       }
     },
     "StoriesRules": {
-      "required": {"quietBelow": "number", "minDayCards": "number", "scaleDigits": "number"}
+      "required": {
+        "quietBelow": "number",
+        "scaleDigits": "number",
+        "maxDecisions": "number",
+        "maxAlso": "number",
+        "maxSessionDecisions": "number",
+        "kindWeights": "{}number",
+        "effortWeight": "number",
+        "effortCap": "number",
+        "contestedWeight": "number"
+      },
+      "optional": {"minDayCards": "number"}
     },
     "StoriesCouncil": {
       "required": {
@@ -847,9 +868,53 @@
         "weeks": "number",
         "field": "string",
         "council": "string",
-        "vote": "#StoriesVote",
-        "councils": "{}(#StoriesCardCouncil|[]string|number)"
+        "vote": "#StoriesVote|null",
+        "councils": "{}(#StoriesCardCouncil|[]string|number)",
+        "headlines": "[]#StoriesHeadline",
+        "businessId": "number",
+        "number": "string|null",
+        "title": "#LocalizedText|null",
+        "draft": "#StoriesDraft",
+        "businessType": "#BusinessType|null",
+        "basis": "string",
+        "class": "string",
+        "yesMeans": "string|null",
+        "nextStep": "string|null",
+        "effort": "number",
+        "debateDay": "number",
+        "topicFields": "[]string",
+        "items": "[]#StoriesItem"
       }
+    },
+    "StoriesHeadline": {
+      "required": {"council": "string", "businessId": "number", "draft": "number|null", "class": "string"}
+    },
+    "StoriesDraft": {
+      "required": {"number": "number|null", "title": "#DraftText|null"}
+    },
+    "StoriesItem": {
+      "required": {
+        "council": "string",
+        "businessId": "number",
+        "number": "string|null",
+        "title": "#LocalizedText|null",
+        "draft": "#StoriesDraft",
+        "businessType": "#BusinessType|null",
+        "basis": "string",
+        "class": "string"
+      },
+      "optional": {
+        "vote": "#StoriesItemVote|null",
+        "yesMeans": "string|null",
+        "date": "string",
+        "status": "#StoriesStatus|null"
+      }
+    },
+    "StoriesItemVote": {
+      "required": {"yes": "number", "no": "number", "outcome": "string", "against": "[]string"}
+    },
+    "StoriesStatus": {
+      "required": {"class": "string", "council": "string|null", "date": "string|null"}
     },
     "StoriesCardCouncil": {
       "optional": {
@@ -861,7 +926,13 @@
         "minVotes": "number",
         "belowMinimum": "boolean",
         "top": "#StoriesTop|null",
-        "other": "#StoriesOther"
+        "other": "#StoriesOther",
+        "businessId": "number",
+        "number": "string|null",
+        "title": "#LocalizedText|null",
+        "debateDay": "number",
+        "debateDays": "number",
+        "closest": "#StoriesVote|null"
       }
     },
     "StoriesPerBusiness": {
