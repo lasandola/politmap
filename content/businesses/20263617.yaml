@@ -1,0 +1,406 @@
+# KI-Texte zu Geschäft 26.3617, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263617
+number: '26.3617'
+title:
+  de: Bei Terrorismus und Schwerverbrechen werden Doppelbürger ausgebürgert
+  fr: Dénaturaliser les doubles nationaux qui ont commis des actes de terrorisme ou des crimes graves
+  it: Revoca della cittadinanza svizzera ai doppi cittadini condannati per terrorismo e crimini gravi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Ausbürgerung und Ausweisung von Doppelbürgern bei Terrorismus und Schwerverbrechen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesanpassungen, damit Doppelbürgern das Schweizer Bürgerrecht entzogen und sie ausgewiesen werden müssen, wenn sie rechtskräftig wegen schwersten Verbrechen verurteilt wurden.
+      facts: [f1]
+    - text: Die Ausbürgerung soll auch erfolgen, wenn Personen als terroristische Gefährder eingestuft wurden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will Regeln ändern.
+      facts: [f1]
+    - text: Doppelbürger sollen das Schweizer Bürgerrecht verlieren.
+      facts: [f1]
+    - text: Das gilt bei schwersten Verbrechen.
+      facts: [f1]
+    - text: Es gilt auch für terroristische Gefährder.
+      facts: [f2]
+    - text: Diese Personen sollen aus der Schweiz ausgewiesen werden.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande la dénaturalisation et l'expulsion des doubles nationaux en cas de terrorisme et de crimes graves.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des modifications législatives pour que la nationalité suisse soit retirée aux doubles-nationaux et que ceux-ci soient expulsés s'ils ont été condamnés par une décision exécutoire pour des crimes très graves.
+      facts: [f1]
+    - text: La dénaturalisation doit également intervenir lorsque des personnes sont considérées comme des terroristes potentiels.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut changer des règles.
+      facts: [f1]
+    - text: Les doubles nationaux doivent perdre la nationalité suisse.
+      facts: [f1]
+    - text: Cela s'applique en cas de crimes très graves.
+      facts: [f1]
+    - text: Cela concerne aussi les terroristes potentiels.
+      facts: [f2]
+    - text: Ces personnes doivent être expulsées de Suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la revoca della cittadinanza e l'espulsione di doppi cittadini per terrorismo e crimini gravi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche legislative affinché la cittadinanza svizzera venga revocata e i doppi cittadini vengano espulsi se condannati con decisione passata in giudicato per crimini molto gravi.
+      facts: [f1]
+    - text: La revoca della cittadinanza dovrebbe avvenire anche se le persone sono considerate potenziali terroristi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole.
+      facts: [f1]
+    - text: I doppi cittadini dovrebbero perdere la cittadinanza svizzera.
+      facts: [f1]
+    - text: Questo vale per i crimini molto gravi.
+      facts: [f1]
+    - text: Vale anche per i potenziali terroristi.
+      facts: [f2]
+    - text: Queste persone dovrebbero essere espulse dalla Svizzera.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesanpassungen, damit Doppelbürgern das Schweizer Bürgerrecht entzogen und sie ausgewiesen werden müssen, wenn sie wegen schwerster Verbrechen oder Terrorismusdelikten verurteilt wurden.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Gesetzesanpassungen vorzulegen, damit Doppelbürgern das Schweizer Bürgerrecht entzogen und deren Ausweisung aus der Schweiz vollzogen werden muss, wenn sie rechtskräftig wegen schwersten Verbrechen verurteilt wurden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Ausbürgerung soll auch erfolgen, wenn Personen als terroristische Gefährder eingestuft wurden.
+  quote: als terroristische Gefährder eingestuft wurden (Art. 23e BWIS).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft begründet den Vorstoss mit der Notwendigkeit einer griffigeren Grundlage für die Ausbürgerung, da der Entzug des Bürgerrechts derzeit kaum zur Anwendung komme.
+  quote: Deshalb braucht es eine griffigere Grundlage für die Ausbürgerung und Ausweisung bei schwersten Verbrechen und Terrorismus.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Motion bedeuten, dass das Bürgerrecht bereits aufgrund einer administrativen Massnahme entzogen werden könnte.
+  quote: Dies würde bedeuten, dass schweizerischen Doppelbürgerinnen und Doppelbürgern das Bürgerrecht bereits aufgrund einer administrativen Massnahme entzogen werden könnte.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: c5af56ee4f97
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Ausbürgerung»: Das Zitat erwähnt nur die Einstufung als terroristische Gefährder, nicht die Ausbürgerung dafür. Die Ausbürgerung ist im Zitat nur bei schwersten Verbrechen erwähnt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Es gilt auch für»: Das Zitat erwähnt terroristische Gefährder, aber nicht, dass die Regelung (Ausbürgerung und Ausweisung) auch für sie gelten soll. Der Zusammenhang bleibt unklar im Zitat.'
+    usage:
+      inputTokens: 17223
+      outputTokens: 3400
+      seconds: 35.7
+      calls: 10
+      chf: 0.020534
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«condamnés par une décision exécutoire»: Der deutsche Satz sagt ''rechtskräftig'', was auf ein rechtskräftiges Urteil hindeutet; ''décision exécutoire'' bezeichnet eine vollstreckbare Entscheidung, was nicht dasselbe ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«considérées comme des terroristes potentiels»: Der deutsche Satz sagt ''terroristische Gefährder eingestuft'', was eine formelle Einstufung bedeutet; ''considérées comme'' ist schwächer und weniger formell.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«terroristes potentiels»: Der deutsche Satz sagt ''terroristische Gefährder'', was eine spezifische rechtliche Kategorie ist; ''terroristes potentiels'' ist allgemeiner und weniger präzise.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«potenziali terroristi»: Der deutsche Satz sagt ''terroristische Gefährder'', nicht ''potenzielle Terroristen''. Das sind unterschiedliche rechtliche Kategorien.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«potenziali terroristi»: Der deutsche Satz sagt ''terroristische Gefährder'', nicht ''potenzielle Terroristen''. Das sind unterschiedliche rechtliche Kategorien.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e47a1620695d2d5c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263617
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20263722
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23170
+    outputTokens: 2245
+    seconds: 27.7
+    calls: 10
+    chf: 0.005532
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«oder Terrorismusdelikten»: Das Zitat nennt nur ''schwersten Verbrechen'', nicht ''Terrorismusdelikten''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«oder Terrorismus»: Das Zitat nennt nur ''schwersten Verbrechen'', nicht ''Terrorismus''.'
+    previous:
+      de.summary.1: Die Motion fordert Gesetzesanpassungen, damit Doppelbürgern das Schweizer Bürgerrecht entzogen und sie ausgewiesen werden müssen, wenn sie wegen schwerster Verbrechen oder Terrorismusdelikten verurteilt wurden.
+      de.summaryEasy.3: Das gilt bei schwersten Verbrechen oder Terrorismus.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert Gesetzesanpassungen, damit Doppelbürgern das Schweizer Bürgerrecht entzogen und sie ausgewiesen werden müssen, wenn sie rechtskräftig wegen schwersten Verbrechen verurteilt wurden.
+      - Die Ausbürgerung soll auch erfolgen, wenn Personen als terroristische Gefährder eingestuft wurden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will Regeln ändern.
+      - Doppelbürger sollen das Schweizer Bürgerrecht verlieren.
+      - Das gilt bei schwersten Verbrechen.
+      - Es gilt auch für terroristische Gefährder.
+      - Diese Personen sollen aus der Schweiz ausgewiesen werden.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 7174
+        outputTokens: 632
+        seconds: 8.0
+        calls: 3
+        chf: 0.001688
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5008
+        outputTokens: 704
+        seconds: 6.7
+        calls: 3
+        chf: 0.005117
+        structuredOutput: json_schema

@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 26.4060, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264060
+number: '26.4060'
+title:
+  de: Versteigerung des Zollkontingents Brotgetreide
+  fr: Adjudication du contingent tarifaire de céréales panifiables
+  it: Vendita all'asta del contingente doganale di cereali panificabili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Versteigerung des Zollkontingents Brotgetreide oder eine Optimierung des Windhundverfahrens.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die rechtlichen Voraussetzungen für die Zuteilung des Zollkontingents Brotgetreide per Versteigerung schafft oder das Windhundverfahren optimiert.
+      facts: [f1]
+    - text: Laut Bundesrat ermöglicht eine Versteigerung eine wettbewerbsgerechtere Zuteilung, da die Mengen beim Windhundverfahren meist sehr schnell ausgeschöpft werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Zuteilung von Brotgetreide ändern.
+      facts: [f1]
+    - text: Der Bundesrat soll die Zuteilung per Versteigerung ermöglichen.
+      facts: [f1]
+    - text: Oder er soll das aktuelle Windhundverfahren verbessern.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adjudication du contingent tarifaire des céréales panifiables ou l'optimisation du système.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral crée les bases juridiques permettant de répartir le contingent tarifaire des céréales panifiables par adjudication ou d'optimiser la procédure actuelle.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, une adjudication permet une répartition plus concurrentielle, car les quantités sont généralement épuisées très rapidement avec la procédure actuelle.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut changer la répartition du blé.
+      facts: [f1]
+    - text: Le Conseil fédéral doit permettre la répartition par adjudication.
+      facts: [f1]
+    - text: Ou il doit améliorer la procédure actuelle.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la vendita all'asta del contingente doganale di cereali panificabili o l'ottimizzazione della procedura progressiva.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei le basi legali per assegnare il contingente doganale di cereali panificabili tramite vendita all'asta o che ottimizzi la procedura progressiva.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, una vendita all'asta permette un'assegnazione più equa dal punto di vista della concorrenza, poiché con la procedura progressiva le quantità vengono solitamente esaurite molto rapidamente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare l'assegnazione dei cereali panificabili.
+      facts: [f1]
+    - text: Il Consiglio federale deve permettere l'assegnazione tramite vendita all'asta.
+      facts: [f1]
+    - text: Oppure deve migliorare l'attuale procedura progressiva.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die rechtlichen Voraussetzungen für die Zuteilung des Zollkontingents Brotgetreide per Versteigerung schaffen oder das Windhundverfahren optimieren.
+  quote: Der Bundesrat wird beauftragt, die Rechtsgrundlagen zu schaffen, um das Zollkontingent Brotgetreide per Versteigerung zuzuteilen oder das aktuell verwendete Windhundverfahren zu optimieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die Motion Vorteile für Brotgetreideproduzenten, den Bund und Importeure entstehen würden.
+  quote: Vorteile entstehen für die Brotgetreideproduzenten in tendenziell höherem Grenzschutz, für den Bund in entsprechenden Einnahmen und für die Importeure in rechtsgleicheren und planbareren Verfahren.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt die Versteigerung zu einer wettbewerbsgerechteren Zuteilung, da das Windhundverfahren die Mengen meist sehr schnell ausschöpft.
+  quote: Mit der Anwendung der Versteigerung erfolgt eine wettbewerbsgerechtere Zuteilung des Zollkontingents, da mit dem Windhundverfahren die Zollkontingentsmengen in der Regel innerhalb weniger Minuten ausgeschöpft werden
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, Mehrausgaben zur Unterstützung der Landwirtschaft durch Erträge aus der Versteigerung von Importkontingenten zu finanzieren.
+  quote: Diese Mehrausgaben sollen durch entsprechende Mehrerträge durch die Versteigerung von Importkontingenten gegenfinanziert werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 7e37e15637d6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4993
+      outputTokens: 726
+      seconds: 4.3
+      calls: 3
+      chf: 0.005174
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:30135edd9d72ca6f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264060
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6747
+    outputTokens: 1272
+    seconds: 22.5
+    calls: 4
+    chf: 0.001858
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

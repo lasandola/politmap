@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 26.3046, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263046
+number: '26.3046'
+title:
+  de: Armee stärken, Schweiz schützen. Jetzt!
+  fr: Il faut immédiatement renforcer l'armée pour protéger la Suisse
+  it: Rafforzare l'esercito, proteggere la Svizzera. Adesso!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die finanziellen Mittel für eine nachhaltige Stärkung der Schweizer Armee sicherstellt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Sicherstellung der finanziellen Mittel für die Schweizer Armee, wobei Steuererhöhungen erst nach Ausschöpfung aller anderen Möglichkeiten in Betracht gezogen werden sollen.
+      facts: [f1, f2]
+    - text: Die Begründung schlägt eine Schwerpunktsetzung im Haushalt, nichtsteuerliche Mehreinnahmen sowie Kapitalmobilisierungen wie einen Teilverkauf der Swisscom vor.
+      facts: [f3, f4]
+    - text: Der Bundesrat beurteilt eine Erhöhung der Mehrwertsteuer als die geeignetste Lösung und beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion will mehr Geld für die Schweizer Armee.
+      facts: [f1]
+    - text: Steuern sollen erst steigen, wenn es keine anderen Wege gibt.
+      facts: [f2]
+    - text: Die Begründung schlägt zum Beispiel einen Teilverkauf der Swisscom vor.
+      facts: [f4]
+    - text: Der Bundesrat will stattdessen die Mehrwertsteuer erhöhen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral garantisse les moyens financiers pour un renforcement durable de l'Armée suisse.
+      facts: [f1]
+    summary:
+    - text: La Motion demande de garantir les moyens financiers pour l'Armée suisse, tout en précisant que des augmentations d'impôts ne doivent être envisagées qu'après avoir épuisé toutes les autres possibilités.
+      facts: [f1, f2]
+    - text: Selon le développement, elle propose de fixer des priorités dans le budget, d'obtenir des recettes supplémentaires non fiscales ainsi que des mobilisations de capitaux, comme une vente partielle de Swisscom.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral juge qu'une augmentation de la TVA est la solution la plus adaptée et propose le rejet de la Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une Motion veut plus d'argent pour l'Armée suisse.
+      facts: [f1]
+    - text: Les impôts ne doivent augmenter que s'il n'y a pas d'autres solutions.
+      facts: [f2]
+    - text: Selon le développement, elle propose par exemple une vente partielle de Swisscom.
+      facts: [f4]
+    - text: Le Conseil fédéral veut plutôt augmenter la TVA.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale assicuri i mezzi finanziari per un rafforzamento duraturo dell'Esercito svizzero.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di assicurare i mezzi finanziari per l'Esercito svizzero, prevedendo che gli aumenti delle imposte siano presi in considerazione solo dopo aver esaurito tutte le altre possibilità.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, si propone una definizione delle priorità nel budget, maggiori entrate non fiscali e mobilitazioni di capitali, come una vendita parziale di Swisscom.
+      facts: [f3, f4]
+    - text: Il Consiglio federale ritiene che un aumento dell'IVA sia la soluzione più adatta e propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione chiede più soldi per l'Esercito svizzero.
+      facts: [f1]
+    - text: Le tasse dovrebbero aumentare solo se non ci sono altre vie.
+      facts: [f2]
+    - text: Secondo la motivazione, si propone ad esempio una vendita parziale di Swisscom.
+      facts: [f4]
+    - text: Il Consiglio federale vuole invece aumentare l'IVA.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die finanziellen Mittel für eine nachhaltige Stärkung der Schweizer Armee schnellstmöglich sicherzustellen.
+  quote: Der Bundesrat wird beauftragt, schnellstmöglich die notwendigen finanziellen Mittel für die nachhaltige Stärkung der Schweizer Armee sicherzustellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Steuererhöhungen, insbesondere der Mehrwertsteuer, sollen erst in Betracht gezogen werden, wenn alle anderen Möglichkeiten ausgeschöpft sind.
+  quote: Steuererhöhungen, insbesondere eine Erhöhung der Mehrwertsteuer, sind auszuschliessen, solange nicht alle anderen Möglichkeiten ausgeschöpft sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt als Finanzierungsoptionen eine Schwerpunktsetzung im Haushalt, nichtsteuerliche Mehreinnahmen sowie einmalige Kapitalmobilisierungen vor.
+  quote: Damit die Finanzierung der Armee solide ist, muss sie über eine Schwerpunktsetzung im ordentlichen Haushalt und nichtsteuerliche Mehreinnahmen erfolgen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Als Beispiele für Kapitalmobilisierungen nennt die Begründung einen Teilverkauf der Swisscom, die Privatisierung der PostFinance oder Zuweisungen der SNB.
+  quote: Zusätzlich müssen weitere Finanzierungsoptionen in Betracht gezogen werden, z.B. einmalige Kapitalmobilisierungen – etwa ein Teilverkauf der Swisscom oder die Privatisierung der PostFinance – oder eine zweckgebundene Zuweisung der Zusatzausschüttungen der SNB
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Erhöhung der Mehrwertsteuer die geeignetste Lösung, um den zusätzlichen Bedarf der Armee und ziviler Sicherheitsämter zu finanzieren.
+  quote: Der Bundesrat beurteilt die vorgeschlagene Erhöhung der Mehrwertsteuer (Vernehmlassungsvorlage "Bundesbeschluss über die Finanzierung der Rüstungsausgaben der Armee durch Erhöhung der Mehrwertsteuer") als die geeignetste Lösung zur Finanzierung des zusätzlichen Bedarfs der Armee und der zivilen Bundesämter mit Sicherheitsaufgaben
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt einen Teilverkauf von Swisscom-Aktien oder die Zuweisung von SNB-Ausschüttungen zur Armee-Finanzierung als nicht zielführend ab.
+  quote: Er erachtet weder eine pauschale Kürzung der Personalausgaben um jährlich 3 Prozent noch ein Teilverkauf der Swisscom-Aktien oder die Zuweisung der Zusatzausschüttungen der SNB zur Finanzierung der Armee als zielführend.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 69f5ec324cad
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5394
+      outputTokens: 915
+      seconds: 3.8
+      calls: 3
+      chf: 0.005981
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«maggiori entrate non fiscali»: Der deutsche Satz sagt ''nichtsteuerliche Mehreinnahmen'', die Übersetzung sagt ''maggiori entrate non fiscali'' (höhere nichtsteuerliche Einnahmen). Die italienische Übersetzung fügt ''maggiori'' (höhere/mehr) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:234020a2642acfc3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263046
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20263100
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8471
+    outputTokens: 1847
+    seconds: 24.3
+    calls: 4
+    chf: 0.002433
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

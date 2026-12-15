@@ -1,0 +1,372 @@
+# KI-Texte zu Geschäft 26.3629, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263629
+number: '26.3629'
+title:
+  de: Schweizerkreuz nur für in der Schweiz fabrizierte Produkte
+  fr: Réserver la croix suisse aux produits fabriqués en Suisse
+  it: La croce svizzera solo per prodotti fabbricati in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Verbot des Schweizerkreuzes auf im Ausland hergestellten Produkten bei bestimmten Angaben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine gesetzliche Grundlage, die das Schweizerkreuz auf im Ausland hergestellten Produkten verbietet, wenn nur Angaben zu Forschung, Design oder anderen spezifischen Tätigkeiten gemacht werden.
+      facts: [f1]
+    - text: Laut Begründung schwäche eine Praxisänderung des Eidg. Instituts für Geistiges Eigentum die Exklusivität des Schweizerkreuzes und benachteilige KMU mit Produktion in der Schweiz.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regelung.
+      facts: [f1]
+    - text: Produkte aus dem Ausland sollen kein Schweizerkreuz tragen dürfen.
+      facts: [f1]
+    - text: Das gilt, wenn nur Forschung oder Design in der Schweiz passieren.
+      facts: [f1]
+    - text: Laut Begründung schadet dies Firmen, die in der Schweiz produzieren.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande l'interdiction de la croix suisse sur des produits fabriqués à l'étranger dans certains cas.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une base légale interdisant l'apposition de la croix suisse sur des produits fabriqués à l'étranger en cas d'indications relatives à la recherche, au design ou à d'autres activités spécifiques.
+      facts: [f1]
+    - text: Selon le développement, un changement de pratique de l'IPI affaiblirait le caractère exclusif de la croix suisse et défavoriserait les PME qui fabriquent leurs produits en Suisse.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut une nouvelle règle.
+      facts: [f1]
+    - text: Les produits étrangers ne doivent pas porter la croix suisse.
+      facts: [f1]
+    - text: Cela vaut si seule la recherche ou le design ont lieu en Suisse.
+      facts: [f1]
+    - text: Selon le développement, cela nuit aux entreprises qui produisent en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto della croce svizzera su prodotti fabbricati all'estero per certe indicazioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una base legale che vieti l'uso della croce svizzera su prodotti fabbricati all'estero nel caso di indicazioni concernenti la ricerca, il design o altre attività specifiche.
+      facts: [f1]
+    - text: Secondo la motivazione, un cambio di prassi dell'IPI indebolirebbe il carattere esclusivo della croce svizzera e svantaggerebbe le PMI con produzione in Svizzera.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola.
+      facts: [f1]
+    - text: I prodotti esteri non dovrebbero avere la croce svizzera.
+      facts: [f1]
+    - text: Questo vale se in Svizzera avvengono solo ricerca o design.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò danneggia le ditte che producono in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Grundlage, die die Verwendung des Schweizerkreuzes auf im Ausland hergestellten Produkten verbietet, wenn nur Angaben zu Forschung, Design oder anderen spezifischen Tätigkeiten gemäss Artikel 47 Absatz 3ter MSchG gemacht werden.
+  quote: Der Bundesrat wird beauftragt, die gesetzliche Grundlage zu schaffen, damit bei Angaben gemäss Artikel 47 Absatz 3ter Markenschutzgesetz (MSchG) zu Forschung oder Design oder anderen spezifischen Tätigkeiten auf im Ausland hergestellten Produkten das Schweizerkreuz nicht verwendet werden darf.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Praxisänderung des Eidg. Instituts für Geistiges Eigentum vom 23. März 2026 Unternehmen nun die Mitverwendung des Schweizerkreuzes in solchen Fällen erlaubt.
+  quote: Am 23. März 2026 informierte das IGE, dass es die Praxis derart «präzisiere», dass Unternehmen in solchen Fällen neu das Schweizerkreuz mitverwenden dürfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung schwächt diese Praxisänderung die Exklusivität und den Wert des Schweizerkreuzes, was KMU mit Produktion in der Schweiz benachteilige.
+  quote: Diese Praxisänderung schwächt die Exklusivität des Schweizerkreuzes und damit dessen Wert. Dies benachteiligt KMU, die tatsächlich in der Schweiz herstellen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll der Innovationsstandort Schweiz zusätzlich zum Produktionsstandort von Swissness profitieren können.
+  quote: Zusätzlich zum Produktionsstandort Schweiz lässt der Gesetzgeber deshalb mit Artikel 47 Absatz 3ter Markenschutzgesetz (MSchG; SR 232.11) auch den Innovationsstandort Schweiz von Swissness profitieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass sich für KMU mit Herstellung in der Schweiz durch die vorgeschlagene Regelung nichts ändert, da sie das Schweizerkreuz weiterhin verwenden können.
+  quote: Der Bundesrat ist jedoch der Auffassung, dass sich für KMU, die ihre Produkte in der Schweiz herstellen, durch die vorgeschlagene Regelung nichts ändert. Sie können das Schweizerkreuz weiterhin in Kombination mit «SWISS MADE» oder sogar alleinstehend und in beliebiger Grösse auf ihren Produkten verwenden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat das EJPD beauftragt, die Swissness-Bestimmungen und die Auswirkungen der Praxisänderung im Rahmen einer Evaluation zu untersuchen.
+  quote: Das EJPD hat jedoch das IGE beauftragt, die Swissness-Bestimmungen im Rahmen einer Evaluation zu untersuchen. Darin soll auch geprüft werden, welche Auswirkung die Praxisänderung auf die Unternehmen hat.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 225fe60f9305
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 16509
+      outputTokens: 4261
+      seconds: 55.4
+      calls: 9
+      chf: 0.022688
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«IPI»: Der deutsche Satz sagt Eidg. Institut für Geistiges Eigentum (IGE), nicht IPI'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«in Svizzera»: Der deutsche Satz sagt nicht, wo Forschung oder Design passieren, sondern nur dass ''nur Forschung oder Design'' passiert'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:55938e0809970d84
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263629
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121058'
+    business: 20250064
+    de:
+      name: Eidgenössisches Institut für Geistiges Eigentum
+      abbreviation: IGE
+    fr:
+      name: Institut Fédéral de la Propriété Intellectuelle
+      abbreviation: IPI
+    it:
+      name: Istituto Federale della Proprietà Intellettuale
+      abbreviation: IPI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27051
+    outputTokens: 2475
+    seconds: 35.5
+    calls: 10
+    chf: 0.0064
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Eidg. Instituts für Geistiges Eigentum»: Das Zitat nennt «IGE», nicht «Eidg. Instituts für Geistiges Eigentum». Außerdem ist das Datum «23. März 2026» im Zitat, aber die Behauptung, dass die Begründung vom Eidg. Institut für Geistiges Eigentum stammt, ist falsch – es handelt sich um eine Information des IGE, die in der Begründung der Motion zitiert wird.'
+    previous:
+      de.summary.2: Laut Begründung schwäche eine Praxisänderung des Eidg. Instituts für Geistiges Eigentum vom 23. März 2026 die Exklusivität des Schweizerkreuzes und benachteilige KMU mit Produktion in der Schweiz.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert eine gesetzliche Grundlage, die das Schweizerkreuz auf im Ausland hergestellten Produkten verbietet, wenn nur Angaben zu Forschung, Design oder anderen spezifischen Tätigkeiten gemacht werden.
+      - Laut Begründung schwäche eine Praxisänderung des IGE vom 23. März 2026 die Exklusivität des Schweizerkreuzes und benachteilige KMU mit Produktion in der Schweiz.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8477
+        outputTokens: 586
+        seconds: 8.4
+        calls: 3
+        chf: 0.00193
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5493
+        outputTokens: 887
+        seconds: 7.7
+        calls: 3
+        chf: 0.005957
+        structuredOutput: json_schema

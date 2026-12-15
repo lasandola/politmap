@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 26.3544, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263544
+number: '26.3544'
+title:
+  de: Automatisches Upgrade des Schutzstatus S nach fünf Jahren verhindern. Keine Aufenthaltsbewilligungen und keine Gleichstellung bei der Sozialhilfe mit der Schweizer Bevölkerung
+  fr: Empêcher la transformation automatique des statuts S en permis de séjour au bout de cinq ans. Pas d'égalité avec la population suisse en matière d'aide sociale
+  it: Impedire l’upgrade automatico dello statuto di protezione S dopo cinque anni. Nessun permesso di dimora e nessuna equiparazione ai cittadini svizzeri in materia di aiuto sociale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will die automatische Erteilung von Aufenthaltsbewilligungen für Personen mit Schutzstatus S verhindern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesanpassungen, um die automatische Erteilung von Aufenthalts- und Niederlassungsbewilligungen für Personen mit Schutzstatus S zu verhindern.
+      facts: [f1]
+    - text: Laut Begründung erschwere dies die Rückkehr in die Ukraine und führten die Bewilligung dazu, dass Betroffene dieselben Sozialleistungen wie Schweizer und Ausländer mit Arbeitsbewilligung erhielten.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung ändern.
+      facts: [f1]
+    - text: Personen mit Schutzstatus S sollen keine Aufenthaltsbewilligung automatisch erhalten.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Rückkehr in die Ukraine erschweren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion veut empêcher l'octroi automatique de permis de séjour aux personnes bénéficiant du statut S.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des modifications législatives pour empêcher l'octroi automatique d'autorisations de séjour et d'établissement aux personnes bénéficiant du statut S.
+      facts: [f1]
+    - text: Selon le développement, cela compliquerait le retour en Ukraine et l'octroi de l'autorisation permettrait aux personnes concernées de recevoir les mêmes prestations sociales que les Suisses et les étrangers titulaires d'un permis de travail.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut changer une règle.
+      facts: [f1]
+    - text: Les personnes avec le statut S ne doivent pas recevoir automatiquement un permis de séjour.
+      facts: [f1]
+    - text: Selon le développement, cela rendrait le retour en Ukraine plus difficile.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione vuole impedire il rilascio automatico di permessi di dimora per le persone con statuto S.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche legislative per impedire il rilascio automatico di permessi di dimora e di domicilio alle persone con statuto S.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò ostacolerebbe il ritorno in Ucraina e il rilascio dei permessi porterebbe le persone interessate a ricevere le stesse prestazioni di aiuto sociale dei cittadini svizzeri e degli stranieri con permesso di lavoro.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola.
+      facts: [f1]
+    - text: Le persone con statuto S non devono ricevere automaticamente il permesso di dimora.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò renderebbe più difficile il ritorno in Ucraina.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesanpassungen, um die automatische Erteilung von Aufenthalts- und Niederlassungsbewilligungen für Personen mit Schutzstatus S zu verhindern.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Gesetzesanpassungen vorzulegen, um die automatische Erteilung von Aufenthaltsbewilligungen (B) für Personen mit Schutzstatus S nach 5 Jahren und von Niederlassungsbewilligungen nach 10 Jahren zu verhindern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die automatische Erteilung von Aufenthaltsbewilligungen eine Rückkehr in die Ukraine erschwere.
+  quote: Sie erschwert und verhindert es auch, dass Personen mit Status S in die Ukraine zurückkehren, obwohl sie dort zum Wiederaufbau des Landes dringend gebraucht werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung erhalten Personen mit Status S durch die Aufenthaltsbewilligung dieselben Sozialleistungen wie die Schweizer Bevölkerung.
+  quote: Besonders stossend ist, dass Personen mit Status S mit der Erteilung der Aufenthaltsbewilligung dieselben Sozialleistungen wie Schweizer (und Ausländer mit Arbeitsbewilligung) erhalten.
+- id: f4
+  field: response
+  lang: de
+  statement: Gemäss Bundesrat führt die Erteilung der Aufenthaltsbewilligung nicht zu einer zusätzlichen Belastung der Infrastruktur, da die Personen bereits seit fünf Jahren im Land leben.
+  quote: Die Erteilung der Aufenthaltsbewilligung an Schutzbedürftige führt zu keiner zusätzlichen Belastung für die Infrastruktur. Der Bestand der Schutzbedürftigen bleibt unverändert, denn die betroffenen Personen leben bereits seit fünf Jahren in der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Kompetenz zur Festsetzung der Unterstützungsstandards für Schutzbedürftige mit Aufenthaltsbewilligung künftig den Kantonen zu übertragen.
+  quote: Der Bundesrat will deshalb die Asylverordnung 2 über Finanzierungsfragen (SR 142.312) anpassen und den Kantonen keine Vorgaben mehr betreffend die Höhe der Sozialhilfeleistungen für Schutzbedürftige mit Aufenthaltsbewilligung machen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 93f9735d3aa7
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15127
+      outputTokens: 3391
+      seconds: 45.5
+      calls: 10
+      chf: 0.019249
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung» (eine allgemeine Begründung), nicht «Selon le développement» (amtlicher Begründungstext des Vorstosses). Zwar ist «développement» die amtliche französische Bezeichnung, aber der deutsche Satz verwendet die allgemeine Formulierung «Begründung», nicht den amtlichen deutschen Terminus «Begründung des Vorstosses» oder «Entwicklung». Der deutsche Satz lässt offen, ob es sich um die parlamentarische Begründung oder eine andere Begründung handelt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung» (allgemein), nicht die spezifische amtliche Bezeichnung «développement»/«Begründung des Vorstosses». Der deutsche Satz lässt offen, welche Begründung gemeint ist.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e degli stranieri con permesso di lavoro»: Der deutsche Satz sagt ''wie Schweizer'', die Übersetzung fügt ''und Ausländer mit Arbeitsbewilligung'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4128b78b09e45d82
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263544
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23469
+    outputTokens: 2125
+    seconds: 29.4
+    calls: 10
+    chf: 0.005544
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«führe zu einer Gleichstellung bei den Sozialleistungen mit der Schweizer Bevölkerung»: Die Zitate sagen, dass Personen mit Status S dieselben Sozialleistungen erhalten würden, nicht dass die Motion selbst zu dieser Gleichstellung führt. Der Satz behauptet fälschlich, die automatische Erteilung führe dazu, während die Zitate sagen, die Erteilung der Aufenthaltsbewilligung bewirke dies.'
+    previous:
+      de.summary.2: Laut Begründung erschwere dies die Rückkehr in die Ukraine und führe zu einer Gleichstellung bei den Sozialleistungen mit der Schweizer Bevölkerung.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt Gesetzesanpassungen, um die automatische Erteilung von Aufenthalts- und Niederlassungsbewilligungen für Personen mit Schutzstatus S zu verhindern.
+      - Laut Begründung erschwere die automatische Erteilung die Rückkehr in die Ukraine und bewirke, dass Personen mit Status S dieselben Sozialleistungen wie die Schweizer Bevölkerung erhalten.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7104
+        outputTokens: 561
+        seconds: 6.8
+        calls: 3
+        chf: 0.001645
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5730
+        outputTokens: 1175
+        seconds: 17.7
+        calls: 4
+        chf: 0.006963
+        structuredOutput: json_schema

@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 26.4061, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264061
+number: '26.4061'
+title:
+  de: Stärkung der einheimischen Backwarenproduktion
+  fr: Soutenir la production boulangère suisse
+  it: Rafforzare la produzione svizzera di prodotti da panetteria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Stärkung der Wertschöpfungskette des Brotgetreides zur Sicherung der Versorgungssicherheit.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die gesamte Wertschöpfungskette des Brotgetreides zu stärken, um die Versorgungssicherheit mit Mehl, Brotgetreide und Backwaren zu sichern.
+      facts: [f1]
+    - text: In diesem Zusammenhang nimmt der Bundesrat Optimierungen beim Windhundverfahren vor und prüft die Abgabepflicht des Garantiefonds sowie die Anbindung an eine Inlandleistung.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will die Produktion von Brotgetreide und Backwaren in der Schweiz stärken.
+      facts: [f1]
+    - text: Das soll die Versorgungssicherheit mit Mehl und Brot sichern.
+      facts: [f1]
+    - text: Der Bundesrat prüft zudem bestimmte Verfahren und Abgaben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Motion demande de renforcer la chaîne de valeur des céréales panifiables pour assurer la sécurité d'approvisionnement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de renforcer l'ensemble de la chaîne de création de valeur des céréales panifiables afin d'assurer la sécurité d'approvisionnement en farine, en céréales panifiables et en produits de boulangerie.
+      facts: [f1]
+    - text: Dans ce contexte, le Conseil fédéral procède à des optimisations du système de répartition par ordre d'arrivée des demandes et examine l'obligation de contribution au fonds de garantie ainsi que le lien avec une prestation nationale.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La Motion veut renforcer la production de céréales panifiables et de produits de boulangerie en Suisse.
+      facts: [f1]
+    - text: Cela doit assurer l'approvisionnement en farine et en pain.
+      facts: [f1]
+    - text: Le Conseil fédéral examine aussi certaines procédures et taxes.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di rafforzare la catena del valore dei cereali panificabili per garantire l'approvvigionamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di rafforzare l'intera catena di creazione del valore aggiunto di cereali panificabili per garantire la sicurezza dell'approvvigionamento di farina, cereali panificabili e prodotti da forno.
+      facts: [f1]
+    - text: In questo contesto, il Consiglio federale apporta ottimizzazioni alla procedura di ripartizione in base all'ordine di entrata delle domande e esamina l'obbligo contributivo al fondo di garanzia nonché il collegamento a una prestazione nazionale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole rafforzare la produzione di cereali panificabili e prodotti da forno in Svizzera.
+      facts: [f1]
+    - text: Questo deve garantire l'approvvigionamento di farina e pane.
+      facts: [f1]
+    - text: Il Consiglio federale esamina inoltre alcune procedure e tasse.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die gesamte Wertschöpfungskette des Brotgetreides zu stärken, um die Versorgungssicherheit der Schweiz mit Mehl, Brotgetreide und Backwaren nachhaltig zu sichern.
+  quote: Der Bundesrat wird beauftragt, die ganze Wertschöpfungskette Brotgetreide wirksam zu stärken – vom Produzenten bis zum Verkauf – mit dem Hauptziel, die Versorgungssicherheit der Schweiz mit Schweizer Brotgetreide, Mehl und Backwaren nachhaltig und robust aufzustellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage verlangt Optimierungen beim Windhundverfahren sowie eine Prüfung der Anbindung an eine Inlandleistung und der Abgabepflicht des Garantiefonds für Erzeugnisse aus dem Zollkapitel 19.
+  quote: Er nimmt in diesem Zusammenhang Optimierungen beim Windhundverfahren vor. Zudem prüft er die Unterstellung der Erzeugnisse aus dem Zollkapitel 19 der Abgabepflicht des Garantiefonds und die Anbindung an eine Inlandleistung.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet, dass Backwaren aus dem Zollkapitel 19 als Verarbeitungserzeugnisse nicht für eine strategische Lagerung geeignet sind.
+  quote: Die Erzeugnisse aus Zollkapitel 19, wie Brot oder andere Backwaren, sind hingegen Verarbeitungserzeugnisse und eignen sich daher nicht zur strategischen Lagerung.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 51423115055f
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Abgabepflicht des Garantiefonds»: Das Zitat sagt «Unterstellung der Erzeugnisse aus dem Zollkapitel 19 der Abgabepflicht des Garantiefonds», nicht «Abgabepflicht des Garantiefonds» allein.'
+    usage:
+      inputTokens: 15485
+      outputTokens: 3273
+      seconds: 24.6
+      calls: 9
+      chf: 0.01911
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«fonds de garantie»: Der deutsche Satz sagt ''Garantiefonds'', nicht ''fonds de garantie'' im Sinne einer Beitragspflicht des Fonds selbst; die Abgabepflicht betrifft die Verpflichteten gegenüber dem Garantiefonds. Zudem: ''prestation nationale'' statt ''Inlandleistung'' ist zwar unüblich, aber nicht falsch. Der Hauptbefund ist die Umkehrung bei ''obligation de contribution au fonds de garantie'' – es ist die Abgabepflicht des Garantiefonds (des Systems), nicht eine Beitragspflicht an den Fonds.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in base all''ordine di entrata delle domande»: Der deutsche Satz sagt nur ''Windhundverfahren'', nicht dass es auf der Reihenfolge der Antragseingänge beruht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Versorgungssicherheit mit Brotgetreide ausreichend, da dieses bereits der Pflichtlagerhaltung untersteht.
+  quote: Brotgetreide entspricht diesen Kriterien und untersteht bereits der Pflichtlagerhaltung. Die Pflichtlager für Weichweizen und Brotgetreide entsprechen dem durchschnittlichen Verbrauch von vier Monaten in der Schweiz. Nach Ansicht des Bundesrates ist die Versorgungssicherheit der Schweiz mit Brotgetreide somit ausreichend gewährleistet.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:12+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:61fec1507a0784b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264061
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18761
+    outputTokens: 2336
+    seconds: 33.7
+    calls: 10
+    chf: 0.004687
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Optimierungen beim Windhundverfahren sowie Prüfungen zur Abgabepflicht des Garantiefonds und zur Anbindung an eine Inlandleistung verlangt»: Die Zitate sagen, der Bundesrat ''nimmt Optimierungen vor'' und ''prüft'' die Abgabepflicht und Anbindung – nicht dass die Motion diese Dinge ''verlangt''. Die Motion beauftragt den Bundesrat zur Stärkung der Wertschöpfungskette; die genannten Punkte sind vorgesehene Aktionen des Bundesrats, nicht Forderungen der Motion.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«verlangt zudem Änderungen bei bestimmten Verfahren und Abgaben»: Die Zitate sagen, der Bundesrat ''nimmt Optimierungen vor'' und ''prüft'' – nicht dass die Motion diese Änderungen ''verlangt''. Die Motion beauftragt den Bundesrat zur Stärkung der Wertschöpfungskette; die genannten Punkte sind geplante Massnahmen des Bundesrats, nicht Forderungen der Motion selbst.'
+    previous:
+      de.summary.2: Zudem werden Optimierungen beim Windhundverfahren sowie Prüfungen zur Abgabepflicht des Garantiefonds und zur Anbindung an eine Inlandleistung verlangt.
+      de.summaryEasy.3: Die Vorlage verlangt zudem Änderungen bei bestimmten Verfahren und Abgaben.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, die gesamte Wertschöpfungskette des Brotgetreides zu stärken, um die Versorgungssicherheit mit Mehl, Brotgetreide und Backwaren zu sichern.
+      - In diesem Zusammenhang nimmt der Bundesrat Optimierungen beim Windhundverfahren vor und prüft die Abgabepflicht des Garantiefonds sowie die Anbindung an eine Inlandleistung.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5714
+        outputTokens: 620
+        seconds: 9.6
+        calls: 3
+        chf: 0.001391
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5157
+        outputTokens: 1150
+        seconds: 10.5
+        calls: 3
+        chf: 0.006544
+        structuredOutput: json_schema

@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 26.3256, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263256
+number: '26.3256'
+title:
+  de: Öffentliches Register der Empfänger von Bundessubventionen
+  fr: Pour un registre public des bénéficiaires de subventions fédérales
+  it: Registro pubblico dei beneficiari di sussidi federali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein öffentliches, digitales Register der Empfänger von Bundessubventionen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert ein zentral geführtes Register, das unter anderem Namen der Erstempfänger, die Höhe der Subventionen und die geförderten Projekte enthält.
+      facts: [f1, f2]
+    - text: Die Eidgenössische Finanzverwaltung soll das Register führen und jährlich aktualisieren.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will ein öffentliches Register für Bundessubventionen.
+      facts: [f1]
+    - text: Das Register soll digital sein.
+      facts: [f1]
+    - text: Es soll Namen der Empfänger und die Höhe der Gelder zeigen.
+      facts: [f2]
+    - text: Die Eidgenössische Finanzverwaltung soll die Liste führen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande un registre public et numérique des bénéficiaires de subventions fédérales.
+      facts: [f1]
+    summary:
+    - text: La Motion demande un registre centralisé contenant, entre autres, le nom des premiers bénéficiaires, le montant des subventions et les projets encouragés.
+      facts: [f1, f2]
+    - text: L'Administration fédérale des finances doit tenir le registre et le mettre à jour chaque année.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut un registre public pour les subventions fédérales.
+      facts: [f1]
+    - text: Le registre doit être numérique.
+      facts: [f1]
+    - text: Il doit montrer le nom des bénéficiaires et le montant des fonds.
+      facts: [f2]
+    - text: L'Administration fédérale des finances doit tenir la liste.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un registro pubblico e digitale dei beneficiari di sussidi federali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un registro gestito centralmente che contenga, tra l'altro, i nomi dei beneficiari diretti, l'importo dei sussidi e i progetti sostenuti.
+      facts: [f1, f2]
+    - text: L'Amministrazione federale delle finanze deve gestire il registro e aggiornarlo annualmente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole un registro pubblico per i sussidi federali.
+      facts: [f1]
+    - text: Il registro deve essere digitale.
+      facts: [f1]
+    - text: Deve mostrare i nomi dei beneficiari e l'importo dei soldi.
+      facts: [f2]
+    - text: L'Amministrazione federale delle finanze deve gestire la lista.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einrichtung eines öffentlich zugänglichen, digitalen und zentral geführten Registers der Empfänger von Bundessubventionen.
+  quote: Der Bundesrat wird beauftragt, ein öffentlich zugängliches, digitales und zentral geführtes Register der Empfänger von Bundessubventionen einzurichten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Register soll unter anderem den Namen des Erstempfängers, die Höhe der Subvention, die gesetzliche Grundlage sowie das geförderte Projekt enthalten.
+  quote: |-
+    Das Register soll mindestens folgende Informationen enthalten:
+    Name des Erstempfängers der Subvention
+    Höhe der ausbezahlten Subvention
+    zuständiges Bundesamt oder Departement
+    gesetzliche Grundlage der Subvention
+    konkret gefördertes Projekt, Dienstleistung oder Tätigkeit
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Führung und jährliche Aktualisierung des Registers soll durch die Eidgenössische Finanzverwaltung erfolgen.
+  quote: Das Register ist durch die Eidgenössische Finanzverwaltung zu führen und jährlich zu aktualisieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das ausgabeseitige Subventionsvolumen des Bundes für das Jahr 2025 auf rund 48,6 Milliarden Franken geschätzt wird.
+  quote: Ein neuer Bericht des Luzerner Forschungsinstitut für Schweizer Wirtschaftspolitik IWP zeigt, dass sich für das Jahr 2025 das ausgabeseitige Subventionsvolumen des Bundes auf rund 48,6 Milliarden Franken beläuft
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits eine Subventionsdatenbank in der Staatsrechnung, welche Informationen zu Krediten, Grundlagen und Endempfängern in generalisierter Form enthält.
+  quote: Die jährlich mit der Staatsrechnung publizierte Subventionsdatenbank weist bereits heute für jeden Subventionskredit das zuständige Bundesamt / Departement, die gesetzliche Grundlage, den Umfang des Kredites sowie in generalisierter Form die Endempfänger und die geförderten Leistungen aus.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass aufgrund fehlender Datengrundlage geförderte Projekte oder Tätigkeiten nicht den einzelnen Erstempfängern zugeordnet werden können.
+  quote: Aufgrund fehlender Datengrundlage werden konkret geförderte Projekte, Dienstleistungen oder Tätigkeiten nicht den einzelnen Erstempfängern zugeordnet werden können.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 6095505daed4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4856
+      outputTokens: 816
+      seconds: 2.7
+      calls: 3
+      chf: 0.005362
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:afdd11eab12740e4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263256
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20263100
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8857
+    outputTokens: 1453
+    seconds: 18.5
+    calls: 4
+    chf: 0.002353
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

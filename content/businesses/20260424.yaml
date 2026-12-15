@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 26.424, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260424
+number: '26.424'
+title:
+  de: Anpassung der Lohnbestimmungen für von der Vereinigten Bundesversammlung gewählte Personen
+  fr: Adaptation des dispositions salariales relatives aux personnes élues par l'Assemblée fédérale
+  it: Adeguamento delle disposizioni salariali concernenti le persone elette dall'Assemblea federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Lohnbestimmungen für von der Vereinigten Bundesversammlung gewählte Personen.
+      facts: [f3]
+    summary:
+    - text: Die Vorlage sieht vor, den Verweis auf das Lohnklassensystem der Bundesverwaltung zu streichen und die Löhne dem Teuerungsausgleich zu unterstellen.
+      facts: [f3]
+    - text: Das neue System soll von den Lohnklassen des Bundes entkoppelt sein und darf keine Einkommenseinbussen verursachen.
+      facts: [f2]
+    - text: Laut Bundesrat ist diese Entkoppelung eine zweckmässige Lösung, um Mehrkosten zu vermeiden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Vorlage.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Löhne für bestimmte gewählte Personen ändern.
+      facts: [f3]
+    - text: Die Löhne sollen nicht mehr an das System der Bundesverwaltung gebunden sein.
+      facts: [f3]
+    - text: Die Löhne sollen an die Teuerung angepasst werden.
+      facts: [f3]
+    - text: Niemand soll durch die Änderung weniger Geld verdienen.
+      facts: [f2]
+    - text: Laut Bundesrat verhindert dies unnötige Kosten.
+      facts: [f4]
+    - text: Der Bundesrat will die Vorlage annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande l'adaptation des dispositions salariales pour les personnes élues par l'Assemblée fédérale.
+      facts: [f3]
+    summary:
+    - text: Le projet prévoit de supprimer le renvoi au système de classes de salaire de l'administration fédérale et d'indexer les salaires au renchérissement.
+      facts: [f3]
+    - text: Le nouveau système doit être découplé des classes de salaire de la Confédération et ne doit entraîner aucune perte de revenus.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ce découplage est une solution opportune pour éviter des surcoûts.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption du projet.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer les salaires de certaines personnes élues.
+      facts: [f3]
+    - text: Les salaires ne doivent plus être liés au système de l'administration fédérale.
+      facts: [f3]
+    - text: Les salaires doivent être adaptés au renchérissement.
+      facts: [f3]
+    - text: Personne ne doit gagner moins d'argent avec ce changement.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela évite des coûts inutiles.
+      facts: [f4]
+    - text: Le Conseil fédéral veut adopter le projet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede l'adeguamento delle disposizioni salariali per le persone elette dall'Assemblea federale.
+      facts: [f3]
+    summary:
+    - text: La proposta prevede di eliminare il riferimento al sistema delle classi salariali dell'Amministrazione federale e di sottoporre gli stipendi alla compensazione del rincaro.
+      facts: [f3]
+    - text: Il nuovo sistema deve essere svincolato dalle classi salariali della Confederazione e non deve comportare perdite di reddito.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, questo svincolo è una soluzione opportuna per evitare costi supplementari.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la proposta.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole cambiare gli stipendi per alcune persone elette.
+      facts: [f3]
+    - text: Gli stipendi non devono più essere legati al sistema dell'Amministrazione federale.
+      facts: [f3]
+    - text: Gli stipendi devono essere adeguati al rincaro.
+      facts: [f3]
+    - text: Nessuno deve guadagnare meno denaro con questo cambiamento.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò evita costi non necessari.
+      facts: [f4]
+    - text: Il Consiglio federale vuole accogliere la proposta.
+      facts: [f5]
+facts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das neue Lohnsystem soll eine Entkoppelung von den Lohnklassen des Bundes bewirken und darf keine Einkommenseinbussen verursachen.
+  quote: Das neue, eigenständige System ist von den Lohnklassen des Bundes entkoppelt, führt zu keinen Einkommenseinbussen und gilt nicht für die Richterinnen und Richter des Bundesgerichts.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass der Verweis auf das Lohnklassensystem der Bundesverwaltung gestrichen wird und die Löhne dem Teuerungsausgleich unterstehen.
+  quote: Der Verweis auf das Lohnklassensystem der Bundesverwaltung wird gestrichen; die Löhne werden festgelegt und unterstehen dem Teuerungsausgleich, wie bei den Bundesrichterinnen und Bundesrichtern.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist die Entkoppelung der Löhne von den Lohnklassen der Bundesverwaltung eine zweckmässige Lösung, um Mehrkosten zu vermeiden.
+  quote: Eine Entkoppelung der Löhne der von der Bundesversammlung gewählten Amtsträgerinnen und Amtsträger von den Lohnklassen der Bundesverwaltung erweist sich als zweckmässige Lösung. Sie ver-hindert unerwünschte Mehrkosten und bringt für die Betroffenen keine finanziellen Nachteile mit sich.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Vorlage.
+  quote: Der Bundesrat beantragt die Annahme der Vorlage.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 1c2705fdcec7
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6855
+      outputTokens: 1078
+      seconds: 5.7
+      calls: 4
+      chf: 0.007347
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«non necessari»: Der deutsche Satz sagt ''unnötige Kosten'', die Übersetzung sagt ''costi non necessari'' – dies ist inhaltlich gleichbedeutend, aber ''non necessari'' ist schwächer als ''unnötig''. Doch da keine Tatsachenänderung vorliegt: ok'
+      kind: wording
+    followUp:
+      rounds: 1
+      sentences: 1
+rejectedFacts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Rechtsfragen des Ständerates hat einen Vorentwurf für ein eigenes Lohnsystem für bestimmte von der Vereinigten Bundesversammlung gewählte Personen verabschiedet.
+  quote: Die Kommission hat einstimmig einen Vorentwurf verabschiedet zur Einführung eines eigenen Lohnsystems (26.424) für die Richterinnen und Richter der erstinstanzlichen eidgenössischen Gerichte, für die Bundesanwältin oder den Bundesanwalt, für die stellvertretenden Bundesanwältinnen oder Bundesanwälte sowie für die Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte oder den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten
+  reason: Zitat hat 443 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:05+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:6179eeff70f4251e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260424
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10025'
+    business: 20254395
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7141
+    outputTokens: 1599
+    seconds: 18.0
+    calls: 4
+    chf: 0.002068
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

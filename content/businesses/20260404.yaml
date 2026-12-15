@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 26.404, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260404
+number: '26.404'
+title:
+  de: Anerkennung der Gebärdensprachen durch die Schaffung eines Gebärdensprachen-Rahmengesetzes
+  fr: Reconnaissance des langues des signes grâce à l’élaboration d’une loi-cadre sur ces langues
+  it: Riconoscimento delle lingue dei segni mediante l’elaborazione di una legge quadro su queste lingue
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Anerkennung der Gebärdensprachen durch ein neues Rahmengesetz.
+      facts: [f1, f2]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Erarbeitung eines Gebärdensprachen-Rahmengesetzes sowie ergänzender Erlassänderungen zur Stärkung der sprachlichen Inklusion.
+      facts: [f1]
+    - text: Laut Begründung soll das Gesetz die drei Schweizer Gebärdensprachen rechtlich anerkennen und fördern sowie die Gleichstellung von gehörlosen und hörbehinderten Menschen bezwecken.
+      facts: [f2, f3]
+    - text: Laut Begründung reicht eine Anerkennung im Behindertengleichstellungsgesetz nicht aus, um der sprachlichen und kulturellen Identität der Gehörlosengemeinschaft gerecht zu werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein neues Gesetz für Gebärdensprachen.
+      facts: [f1]
+    - text: Laut Begründung soll das Gesetz die drei Schweizer Gebärdensprachen anerkennen.
+      facts: [f3]
+    - text: Es soll gehörlose und hörbehinderte Menschen gleichstellen.
+      facts: [f2]
+    - text: Laut Begründung reicht das Behindertengleichstellungsgesetz dafür nicht aus.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la reconnaissance des langues des signes par une nouvelle loi-cadre.
+      facts: [f1, f2]
+    summary:
+    - text: Une Iv.pa. demande l'élaboration d'une loi-cadre sur les langues des signes ainsi que des modifications complémentaires d'autres actes pour renforcer l'inclusion linguistique.
+      facts: [f1]
+    - text: Selon le développement, la loi doit reconnaître légalement et promouvoir les trois langues des signes suisses et viser l'égalité des personnes sourdes et malentendantes.
+      facts: [f2, f3]
+    - text: Selon le développement, une reconnaissance dans la LHand ne suffit pas pour répondre à l'identité linguistique et culturelle de la communauté des personnes sourdes.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut une nouvelle loi pour les langues des signes.
+      facts: [f1]
+    - text: Selon le développement, la loi doit reconnaître les trois langues des signes suisses.
+      facts: [f3]
+    - text: Elle doit garantir l'égalité des personnes sourdes et malentendantes.
+      facts: [f2]
+    - text: Selon le développement, la LHand ne suffit pas pour cela.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il riconoscimento delle lingue dei segni tramite una nuova legge quadro.
+      facts: [f1, f2]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'elaborazione di una legge quadro sulle lingue dei segni e di modifiche complementari ad altri atti legislativi per rafforzare l'inclusione linguistica.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge deve riconoscere e promuovere legalmente le tre lingue dei segni svizzere e mirare all'uguaglianza delle persone sorde e audiolese.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, un riconoscimento nella legge sui disabili non è sufficiente per valorizzare l'identità linguistica e culturale della comunità delle persone sorde.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova legge per le lingue dei segni.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge deve riconoscere le tre lingue dei segni svizzere.
+      facts: [f3]
+    - text: Deve garantire l'uguaglianza di persone sorde e audiolese.
+      facts: [f2]
+    - text: Secondo la motivazione, la legge sui disabili non è sufficiente.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Es soll ein Gebärdensprachenrahmengesetz sowie ergänzende Erlassänderungen zur Stärkung der sprachlichen Inklusion erarbeitet werden.
+  quote: wird ein Gebärdensprachenrahmengesetz inklusiv ergänzenden Änderungen anderer Erlasse, die auf die Stärkung der Massnahmen zur sprachlichen Inklusion abzielen, erarbeitet
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geplante Gesetz zielt auf die Anerkennung und Förderung der Gebärdensprachen sowie die Gleichstellung von gehörlosen und hörbehinderten Menschen ab.
+  quote: Das Gesetz hat die Anerkennung und die Förderung der Gebärdensprachen sowie die Gleichstellung von gehörlosen und hörbehinderten Menschen zum Ziel.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein eigenständiges Gesetz notwendig ist, um die drei Schweizer Gebärdensprachen rechtlich anzuerkennen und zu fördern.
+  quote: Die überwiesene Motion 22.3373 fordert die Schaffung eines eigenständigen Gebärdensprachen-Gesetzes, das die drei Schweizer Gebärdensprachen rechtlich anerkennt und fördert sowie Massnahmen zur Gleichstellung gehörloser und hörbehinderter Menschen vorsieht
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung reicht eine Anerkennung im Behindertengleichstellungsgesetz nicht aus, um der sprachlichen und kulturellen Identität der Gehörlosengemeinschaft gerecht zu werden.
+  quote: Eine Anerkennung im BehiG wird weder der sprachlichen und kulturellen Identität der Gehörlosengemeinschaft noch den Anliegen des Parlaments gerecht
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 62357962bb29
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5442
+      outputTokens: 824
+      seconds: 8.6
+      calls: 3
+      chf: 0.005737
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«dans la LHand»: Der deutsche Satz sagt ''im Behindertengleichstellungsgesetz'', nicht ''in der LHand''; die Abkürzung LHand steht nicht im deutschen Satz'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«la LHand»: Der deutsche Satz sagt ''das Behindertengleichstellungsgesetz'', nicht ''die LHand''; die Abkürzung LHand steht nicht im deutschen Satz'
+      kind: addition
+rejectedFacts:
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Das Rahmengesetz könnte Massnahmen wie ein Kompetenzzentrum für bilinguale-bimodale Bildung, Forschung sowie verbesserte Dolmetschleistungen beinhalten.
+  quote: Dazu können insbesondere Massnahmen zur Koordination von Fachkräften im Bereich der Gebärdensprachen, ein Kompetenzzentrum für bilinguale-bimodale Bildung, die gezielte Förderung von wissenschaftlicher Forschung, ein Angebot nationaler und regionaler Fernsehveranstalter in Gebärdensprache und die Verbesserung von Dolmetschleistungen am Arbeitsplatz, im Gesundheitswesen oder zur gesellschaftlichen Teilhabe zählen
+  reason: Zitat hat 415 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:31+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f6c13a731ee4e72f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260404
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8901
+    outputTokens: 1598
+    seconds: 21.2
+    calls: 5
+    chf: 0.002419
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,401 @@
+# KI-Texte zu Geschäft 26.3852, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263852
+number: '26.3852'
+title:
+  de: Gewinn- und Sonderausschüttung der SNB zur Finanzierung einer umfassenden Sicherheitspolitik
+  fr: Affecter les bénéfices et un versement exceptionnel de la BNS au financement d'une politique de sécurité d'envergure
+  it: Utilizzare la distribuzione degli utili e la distribuzione eccezionale della BNS per finanziare una politica di sicurezza integrale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die SNB Eigenkapital zur Finanzierung einer Sicherheitspolitik ausschüttet.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Die Motion verlangt, dass die SNB ein Eigenkapital zwischen 10-15% anstrebt und Beträge über 15% als einmalige Sonderausschüttung an den Bund fliessen.
+      facts: [f1, f2]
+    - text: Der Bund soll diese Mittel in einen verschuldungsfähigen Fonds für eine umfassende Sicherheitspolitik mit einer Laufzeit von mindestens zehn Jahren einlegen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will Geld von der SNB für die Sicherheitspolitik.
+      facts: [f2, f3]
+    - text: Die SNB soll ein Eigenkapital von 10 bis 15% haben.
+      facts: [f1]
+    - text: Alles über 15% soll an den Bund gehen.
+      facts: [f2]
+    - text: Das Geld soll in einen speziellen Fonds fliessen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que la BNS distribue des fonds propres pour financer une politique de sécurité.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La Motion demande que la BNS vise des fonds propres compris entre 10 et 15 % et que les montants dépassant 15 % fassent l'objet d'un versement exceptionnel unique à la Confédération.
+      facts: [f1, f2]
+    - text: La Confédération devrait verser ces ressources dans un fonds doté d'une capacité d'endettement et destiné à financer une politique de sécurité d'envergure d'une durée d'au moins dix ans.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut de l'argent de la BNS pour la politique de sécurité.
+      facts: [f2, f3]
+    - text: La BNS doit avoir des fonds propres de 10 à 15 %.
+      facts: [f1]
+    - text: Tout montant au-dessus de 15 % doit aller à la Confédération.
+      facts: [f2]
+    - text: L'argent doit aller dans un fonds spécial.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che la BNS distribuisca capitale proprio per finanziare una politica di sicurezza.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La mozione chiede che la BNS miri a un capitale proprio compreso tra il 10 e il 15 per cento e che gli importi superiori al 15 per cento siano versati alla Confederazione come distribuzione eccezionale una tantum.
+      facts: [f1, f2]
+    - text: La Confederazione dovrebbe versare questi mezzi in un fondo che permetta di contrarre debiti per una politica di sicurezza integrale, con una durata di almeno dieci anni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole denaro della BNS per la politica di sicurezza.
+      facts: [f2, f3]
+    - text: La BNS deve avere un capitale proprio dal 10 al 15%.
+      facts: [f1]
+    - text: Tutto ciò che supera il 15% deve andare alla Confederazione.
+      facts: [f2]
+    - text: Il denaro deve andare in un fondo speciale.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung von Gesetz und Verfassung, damit die SNB ein Eigenkapital in einer Bandbreite von 10-15% anstrebt.
+  quote: Der Bundesrat wird beauftragt, Gesetz und Verfassung so anzupassen, dass die SNB zukünftig ein Eigenkapital (EK) in einer Bandbreite von 10-15% anstrebt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Eigenkapital, welches den oberen Zielwert von 15% übersteigt, soll als einmalige Sonderausschüttung an den Bund fliessen.
+  quote: Der überschiessende Teil des EK zum oberen Zielwert von 15% soll als einmalige Sonderausschüttung an den Bund ausgeschüttet werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die zusätzlichen Mittel für den Bund sollen in einen verschuldungsfähigen Fonds für eine umfassende Sicherheitspolitik mit einer Laufzeit von mindestens zehn Jahren fliessen.
+  quote: Die für den Bund zusätzlich anfallenden Mittel sollen in einen verschuldungsfähigen Fonds zur Finanzierung einer umfassenden Sicherheitspolitik mit einer Laufzeit von mindestens zehn Jahren eingelegt werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung betrug das Eigenkapital der SNB per Ende 2025 166,5 Mrd. oder 18,6%.
+  quote: Das EK der SNB besteht v.a. aus einbehaltenen Gewinnen und betrug per Ende 2025 166,5 Mrd. oder 18,6%.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 0f6a890e9ff7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 17893
+      outputTokens: 10037
+      seconds: 186.0
+      calls: 10
+      chf: 0.040847
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«d''une durée d''au moins dix ans»: Der deutsche Satz sagt ''mit einer Laufzeit von mindestens zehn Jahren'' bezüglich des Fonds, nicht der Sicherheitspolitik. Die französische Übersetzung ordnet die Dauer der Sicherheitspolitik zu (''politique de sécurité d''envergure d''une durée d''au moins dix ans''), was eine andere Bedeutung erzeugt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«spécial»: Der deutsche Satz sagt ''einen Fonds'', nicht ''einen speziellen Fonds''. Das Wort ''speziell''/''spécial'' ist nicht im deutschen Satz enthalten.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«contrarre debiti»: Der deutsche Satz sagt ''verschuldungsfähigen Fonds'' (fonds qui peut s''endetter), die Übersetzung sagt, der Fonds ermögliche es, Schulden aufzunehmen – aber der entscheidende Unterschied ist: Der deutsche Satz sagt der Bund soll die Mittel einlegen (in einen Fonds), die Übersetzung sagt die Confederazione dovrebbe versare (zahlen). Zudem: ''verschuldungsfähig'' = fähig, Schulden zu machen, nicht ''permette di contrarre debiti'' als Zweck. Hauptbefund aber: Der deutsche Satz sagt der Bund legt Mittel ein, die Übersetzung sagt der Bund zahlt Mittel ein – das ist inhaltlich ähnlich, aber ''verschuldungsfähiger Fonds'' ist ein Fonds, der selbst verschulden kann, nicht ein Fonds, der es ermöglicht, Schulden zu kontrahieren. Korrektur: Die Übersetzung ändert ''verschuldungsfähig'' (fonds qui peut s''endetter) zu ''permette di contrarre debiti'' – der Fonds selbst soll verschulden können, nicht er ermöglicht es, Schulden zu machen.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«speciale»: Der deutsche Satz sagt nur ''Fonds'', nicht ''spezieller Fonds'' oder ''Sonderfonds''. Die Übersetzung fügt ''speciale'' hinzu.'
+      kind: addition
+rejectedFacts:
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Fondsmittel sollen unter anderem zur Schliessung der Finanzierungslücke für das 1%-BIP Wachstumsziel der Armee und zur Gewährleistung einer APD-Quote von mindestens 0.7% des BNE verwendet werden.
+  quote: 'Für die Verwendung der Fondsmittel sind folgende Schwerpunkte festzulegen: die Schliessung der Finanzierungslücke, die für das vom Parlament beschlossene 1%-BIP Wachstumsziel für die Armee besteht; zudem die interne Priorisierung der Beschaffungen, inklusive Verzichtsplanungen für die Armee, auf Basis der Bedrohungsanalyse der Sicherheitspolitischen Strategie 2026; weiter das Bereitstellen von Mitteln, um die notwendigen Investitionen im zivilen Sicherheitsbereich zu tätigen; ebenso das Bereitstellen von Mitteln, damit eine APD-Quote von mindestens 0.7% des BNE gewährleistet werden kann; sowie das Vorantreiben sicherheitspolitischer Kooperationen mit europäischen Partnern und das Tätigen von mindestens 90% des Volumens der Rüstungsbeschaffungen in europäischen Staaten.'
+  reason: Zitat hat 779 Zeichen
+- id: f6
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c5c04ad4ad2bfef5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263852
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121005'
+    business: 20240043
+    de:
+      name: Bundesamt für Bevölkerungsschutz
+      abbreviation: BABS
+    fr:
+      name: Office fédéral de la protection de la population
+      abbreviation: OFPP
+    it:
+      name: Ufficio federale della protezione della popolazione
+      abbreviation: UFPP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 35229
+    outputTokens: 3249
+    seconds: 51.1
+    calls: 12
+    chf: 0.008345
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 166.5, 2025'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 166.5 billion'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 166.5, 2025'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 166.5 billion'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2025166.5 billion''], nur fr: [''166.5 billion'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''2025166.5 billion''], nur it: [''166.5 billion'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, it.summary.1, it.summary.2, it.summary.3, it.summary.4]
+      changedSentences: 6
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«in einen Fonds für eine umfassende Sicherheitspolitik fliessen»: Die Zitate sagen: Zuerst Ausschüttung an den Bund, dann legt der Bund die Mittel in einen Fonds ein. Der Satz lässt den Schritt über den Bund weg.'
+    previous:
+      de.summary.2: Beträge über 15% sollen als einmalige Sonderausschüttung in einen Fonds für eine umfassende Sicherheitspolitik fliessen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+    error: 'zweite KI-Prüfung: kimi-k2.6: keine gültige Antwort (Extra data: line 3 column 1 (char 2199))'
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 3
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summary
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert eine Anpassung von Gesetz und Verfassung, damit die SNB ein Eigenkapital zwischen 10 und 15% anstrebt.
+      - Beträge über 15% sollen als einmalige Sonderausschüttung in einen Fonds für eine umfassende Sicherheitspolitik fliessen.
+      - Laut Begründung betrug das Eigenkapital der SNB per Ende 2025 166,5 Mrd. oder 18,6%.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8667
+        outputTokens: 813
+        seconds: 12.4
+        calls: 3
+        chf: 0.002059
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5219
+        outputTokens: 1338
+        seconds: 20.6
+        calls: 3
+        chf: 0.007145
+        structuredOutput: json_schema

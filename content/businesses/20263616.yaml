@@ -1,0 +1,246 @@
+# KI-Texte zu Geschäft 26.3616, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263616
+number: '26.3616'
+title:
+  de: Keine neuen Asylunterkünfte ohne Zustimmung der betroffenen Bevölkerung. Vetorecht für Standortgemeinden
+  fr: Pas de nouveaux centres d'hébergement pour requérants d'asile sans l'accord de la population locale. Droit de veto pour les communes
+  it: Nessun nuovo centro per richiedenti l'asilo senza il consenso della popolazione interessata. Diritto di veto per i Comuni di ubicazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass neue Bundesasylzentren nur mit Zustimmung der Standortgemeinden entstehen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Asylgesetzes, damit neue Bundesasylzentren bei einem Veto der Standortgemeinden ausgeschlossen werden, sofern kein Asylnotstand vorliegt. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Asylgesetzes.
+      facts: [f1]
+    - text: Neue Asylzentren des Bundes sollen nur mit Zustimmung der Gemeinden gebaut werden.
+      facts: [f1]
+    - text: Eine Ausnahme gibt es nur bei einem Asylnotstand.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande que les nouveaux centres fédéraux pour requérants d'asile soient créés avec l'accord des communes.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la loi sur l’asile afin d'exclure la création de nouveaux centres fédéraux pour requérants d’asile en cas de veto des communes, sauf en situation d’exception. Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Une Motion veut modifier la loi sur l’asile.
+      facts: [f1]
+    - text: Les nouveaux centres fédéraux doivent être acceptés par les communes.
+      facts: [f1]
+    - text: Une exception existe en cas de situation d’exception.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che i nuovi centri federali d'asilo sorgano solo con il consenso dei Comuni di ubicazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sull'asilo affinché i nuovi centri federali d'asilo siano esclusi in caso di veto dei Comuni di ubicazione, a meno che non vi sia una situazione di emergenza nel settore dell'asilo. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge sull'asilo.
+      facts: [f1]
+    - text: I nuovi centri d'asilo federali devono avere il consenso dei Comuni.
+      facts: [f1]
+    - text: Un'eccezione è possibile solo in caso di emergenza.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Asylgesetzes, um die Schaffung neuer Bundesasylzentren bei einem Veto der Standortgemeinden zu verhindern, sofern kein Asylnotstand vorliegt.
+  quote: Der Bundesrat wird beauftragt, eine Anpassung des Asylgesetzes vorzulegen und die erforderlichen Massnahmen zu ergreifen, damit die Schaffung neuer Asylzentren des Bundes bei Nichtzustimmung (Veto) der betroffenen Standortgemeinden ausgeschlossen wird; davon kann nur abgewichen, wenn gleichzeitig Massnahmen nach Art. 55 Abs. 2 AsylG (Asylnotstand) ergriffen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft begründet den Vorstoss mit den Belastungen für die lokale Bevölkerung und fordert ein Vetorecht für die Gemeinden.
+  quote: Die berechtigten Sicherheitsanliegen und Sorgen der lokalen Bevölkerung müssen ernst genommen werden. Deshalb den betroffenen Standortgemeinden ein Vetorecht gegenüber neuen Bundesasylzentren einzuräumen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Bund gesetzlich dazu verpflichtet, Kantone und Gemeinden bei der Errichtung von Zentren frühzeitig einzubeziehen.
+  quote: Der Bund ist gesetzlich verpflichtet, die Kantone und Gemeinden bei der Errichtung der Zentren frühzeitig einzubeziehen (Artikel 24 Asylgesetz, SR 142.31).
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass es für Gemeinden, Kantone und Privatpersonen bereits die Möglichkeit gibt, sich in Verfahren einzubringen und Einsprache zu erheben.
+  quote: Sowohl für Privatpersonen wie auch für die Gemeinde und den Kanton besteht die Möglichkeit sich im Verfahren einzubringen und Einsprache zu erheben.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 74a4567d7245
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4660
+      outputTokens: 613
+      seconds: 6.8
+      calls: 3
+      chf: 0.004635
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Une exception existe en cas de situation d''exception»: Der deutsche Satz sagt «nur bei einem Asylnotstand», die Übersetzung lässt das «nur» weg und verallgemeinert zu «en cas de situation d''exception»'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:68a9cd2ac5f581b9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263616
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20263722
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9852
+    outputTokens: 1227
+    seconds: 22.0
+    calls: 5
+    chf: 0.002461
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

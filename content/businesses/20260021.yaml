@@ -1,0 +1,349 @@
+# KI-Texte zu Geschäft 26.021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260021
+number: '26.021'
+title:
+  de: Bundesgesetz über den Nachrichtendienst (Nachrichtendienstgesetz, NDG). Änderung
+  fr: Loi sur le renseignement (LRens). Modification
+  it: Legge federale sulle attività informative. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Früherkennung und Abwehr von Bedrohungen durch die Revision des Nachrichtendienstgesetzes verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will den Auftrag des Nachrichtendienstes des Bundes auf den gesamten Cyberraum erweitern und die Datenbearbeitung an das Datenschutzgesetz von 2023 anpassen.
+      facts: [f3, f9]
+    - text: Das Grundpaket sieht Änderungen bei den Beschaffungsmassnahmen, der Datenhaltung und der Aufsicht vor.
+      facts: [f2]
+    - text: Neu soll der Nachrichtendienst des Bundes bei schweren Bedrohungen Daten bei Finanzintermediären erheben können.
+      facts: [f4]
+    - text: Zudem soll das Bundesamt für Polizei fedpol Ausreisebeschränkungen gegen gewalttätige Extremisten verfügen können.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Nachrichtendienstgesetz ändern.
+      facts: [f1]
+    - text: Bedrohungen durch Terrorismus oder Cyberangriffe sollen besser erkannt werden.
+      facts: [f1]
+    - text: Der Nachrichtendienst des Bundes soll im gesamten Cyberraum arbeiten dürfen.
+      facts: [f3]
+    - text: Er soll bei schweren Bedrohungen Daten von Banken sammeln können.
+      facts: [f4]
+    - text: Das Bundesamt für Polizei fedpol soll Ausreisen für gewalttätige Extremisten verbieten können.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la détection précoce et la lutte contre les menaces via la révision de la LRens.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut étendre le mandat du SRC à l'ensemble du cyberespace et adapter le traitement des données à la loi fédérale sur la protection des données de 2023.
+      facts: [f3, f9]
+    - text: Le paquet principal prévoit des modifications concernant les mesures de recherche, la gestion des données et la surveillance.
+      facts: [f2]
+    - text: Désormais, le SRC devrait pouvoir collecter des données auprès des intermédiaires financiers en cas de menaces graves.
+      facts: [f4]
+    - text: De plus, l'Office fédéral de la police (fedpol) devrait pouvoir rendre des interdictions de se rendre dans un pays donné à l'encontre d'extrémistes violents.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la LRens.
+      facts: [f1]
+    - text: Les menaces du terrorisme ou des cyberattaques doivent être mieux détectées.
+      facts: [f1]
+    - text: Le SRC doit pouvoir travailler dans tout le cyberespace.
+      facts: [f3]
+    - text: Il doit pouvoir collecter des données de banques lors de menaces graves.
+      facts: [f4]
+    - text: L'Office fédéral de la police (fedpol) doit pouvoir interdire les voyages aux extrémistes violents.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare l'individuazione tempestiva e l'eliminazione delle minacce rivedendo la LAIn.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole estendere il mandato del SIC all'intero ciberspazio e adeguare il trattamento dei dati alla legge federale sulla protezione dei dati del 2023.
+      facts: [f3, f9]
+    - text: Il pacchetto di base prevede modifiche alle misure di acquisizione, alla conservazione dei dati e alla vigilanza.
+      facts: [f2]
+    - text: In caso di minacce gravi, il SIC dovrebbe poter raccogliere dati presso intermediari finanziari.
+      facts: [f4]
+    - text: Inoltre, l'Ufficio federale di polizia fedpol dovrebbe poter disporre divieti di recarsi in un Paese determinato nei confronti di estremisti violenti.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare la LAIn.
+      facts: [f1]
+    - text: Le minacce di terrorismo o ciberattacchi devono essere meglio riconosciute.
+      facts: [f1]
+    - text: Il SIC deve poter lavorare in tutto il ciberspazio.
+      facts: [f3]
+    - text: In caso di minacce gravi, deve poter raccogliere dati dalle banche.
+      facts: [f4]
+    - text: L'Ufficio federale di polizia fedpol deve poter vietare l'uscita agli estremisti violenti.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt mit der Revision des Nachrichtendienstgesetzes die Früherkennung und Abwehr von Bedrohungen durch Terrorismus, gewalttätigen Extremismus, Spionage und Cyberangriffe zu verbessern.
+  quote: Damit verbessert der Bundesrat insbesondere die Früherkennung und Abwehr von Bedrohungen durch Terrorismus, gewalttätigen Extremismus, Spionage und Cyberangriffe.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das vorliegende Grundpaket der Revision umfasst Änderungen bei den Beschaffungsmassnahmen, der Datenhaltung und der Aufsicht.
+  quote: Erstens sieht das vorliegende Grundpaket unter anderem Änderungen der Bestimmungen zu Beschaffungsmassnahmen, Datenhaltung und Aufsicht vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der Auftrag des Nachrichtendienstes des Bundes auf den gesamten Cyberraum erweitert werden.
+  quote: Damit er diesen Auftrag auch in der verschärften Bedrohungslage umsetzen kann, erweitert der Bundesrat den Auftrag auf den gesamten Cyberraum und passt die Instrumente des NDB an.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Bei schweren Bedrohungen wie Spionage oder Terrorismusfinanzierung soll der Nachrichtendienst des Bundes künftig Daten bei Finanzintermediären erheben können.
+  quote: Neu soll der NDB bei schweren Bedrohungen – etwa Terrorismusfinanzierung oder Spionage – auch Daten bei Finanzintermediären (Banken und andere Finanzdienstleister) erheben können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Bundesamt für Polizei fedpol soll künftig die Möglichkeit erhalten, Ausreisebeschränkungen gegen gewalttätige Extremisten zu verfügen.
+  quote: Zudem soll das Bundesamt für Polizei fedpol künftig Ausreisebeschränkungen auch gegen gewalttätige Extremisten verfügen können.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Im Bereich der Kabelaufklärung sollen alle Einwohnerinnen und Einwohner der Schweiz, nicht nur Schweizer Staatsangehörige, ausgenommen werden.
+  quote: Hier wird klargestellt, dass von der Kabelaufklärung nicht nur Schweizer Staatsangehörige, sondern alle Einwohnerinnen und Einwohner der Schweiz ausgenommen sind.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Frist für die Verlängerung von Aufklärungsaufträgen soll auf sechs Monate verlängert werden.
+  quote: Weiter soll die Frist für Verlängerungen der Aufklärungsaufträge auf sechs Monate ausgedehnt werden, was dem strategischen Charakter dieser Beschaffungsmassnahme Rechnung trägt und das Bundesverwaltungsgericht entlastet.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Aufsichtsbehörde über die nachrichtendienstlichen Tätigkeiten (AB-ND) soll die Aufgaben der Kontrollinstanz für die Funk- und Kabelaufklärung (UKI) übernehmen.
+  quote: Die Aufgaben der bisherigen im Nebenamt tätigen Kontrollinstanz für die Funk- und Kabelaufklärung (UKI) werden von der vollamtlich tätigen, unabhängigen Aufsichtsbehörde über die nachrichtendienstlichen Tätigkeiten (AB-ND) übernommen.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Die Datenbearbeitung des Nachrichtendienstes des Bundes soll technologieneutral geregelt und an das Datenschutzgesetz von 2023 angepasst werden.
+  quote: Die Datenbearbeitung des NDB wird technologieneutral und umfassend geregelt und an das 2023 in Kraft getretene Datenschutzgesetz angepasst.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 25dc0eaa15e8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5683
+      outputTokens: 1092
+      seconds: 9.4
+      calls: 3
+      chf: 0.006686
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la gestion des données»: Der deutsche Satz sagt "Datenhaltung", nicht "Datenverwaltung" oder "Gestion des données"'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«interdictions de se rendre dans un pays donné»: Der deutsche Satz sagt "Ausreisebeschränkungen" (Verbot, das Land zu verlassen), die Übersetzung sagt "Interdiction de se rendre dans un pays" (Verbot, in ein Land einzureisen/zureisen)'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«interdire les voyages»: Der deutsche Satz sagt "Ausreisen verbieten" (das Land verlassen), die Übersetzung sagt "voyages interdire" (Reisen generell/ins Ausland reisen), was die gleiche Richtungsproblematik wie bei summary.4 aufweist'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ce4b164f7bd03f6f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260021
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10177
+    outputTokens: 2117
+    seconds: 25.8
+    calls: 4
+    chf: 0.002882
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

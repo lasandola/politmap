@@ -1,0 +1,358 @@
+# KI-Texte zu Geschäft 26.029, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260029
+number: '26.029'
+title:
+  de: «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)». Volksinitiative und indirekter Gegenvorschlag (Bundesgesetz über die Inklusion von Menschen mit Behinderungen und Revision des Invalidenversicherungsgesetzes)
+  fr: « Pour l’égalité des personnes handicapées (initiative pour l’inclusion) ». Initiative populaire et contre-projet indirect (loi fédérale sur l’inclusion des personnes handicapées et révision de la loi sur l’assurance-invalidité)
+  it: «Per l’uguaglianza delle persone con disabilità (Iniziativa per l’inclusione)» e il controprogetto indiretto (legge federale sulla promozione dell’inclusione delle persone con disabilità)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)» fordert die Gleichstellung in allen Lebensbereichen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat lehnt die Volksinitiative ab und schlägt einen indirekten Gegenvorschlag vor.
+      facts: [f2]
+    - text: Dieser umfasst ein neues Rahmengesetz zur Förderung der Inklusion sowie eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+      facts: [f3]
+    - text: Das neue Gesetz soll einen Rahmen für die Umsetzung der UN-BRK bieten, während die IV mehr Einfluss auf die Preisgestaltung von Hilfsmitteln erhalten soll.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Die Volksinitiative will die Gleichstellung von Menschen mit Behinderungen.
+      facts: [f1]
+    - text: Der Bundesrat lehnt die Initiative ab.
+      facts: [f2]
+    - text: Er schlägt stattdessen ein neues Rahmengesetz zur Inklusion vor.
+      facts: [f3]
+    - text: Dieses Gesetz soll die UN-BRK besser umsetzen.
+      facts: [f4]
+    - text: Zudem soll die Invalidenversicherung die Preise für Hilfsmittel besser beeinflussen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pour l’égalité des personnes handicapées (initiative pour l’inclusion) » demande l’égalité dans tous les domaines.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral rejette l’initiative populaire et propose un contre-projet indirect.
+      facts: [f2]
+    - text: Celui-ci comprend une nouvelle loi-cadre visant à encourager l’inclusion ainsi qu’une révision partielle de la loi sur l’assurance-invalidité (LAI).
+      facts: [f3]
+    - text: La nouvelle loi doit offrir un cadre pour la mise en œuvre de la CDPH, tandis que l’AI doit avoir plus d’influence sur la fixation des prix des moyens auxiliaires.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: L’initiative populaire veut l’égalité pour les personnes handicapées.
+      facts: [f1]
+    - text: Le Conseil fédéral rejette l’initiative.
+      facts: [f2]
+    - text: Il propose à la place une nouvelle loi-cadre sur l’inclusion.
+      facts: [f3]
+    - text: Cette loi doit mieux mettre en œuvre la CDPH.
+      facts: [f4]
+    - text: L’assurance-invalidité doit aussi mieux influencer les prix des moyens auxiliaires.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L’iniziativa popolare «Per l’uguaglianza delle persone con disabilità (Iniziativa per l’inclusione)» chiede l’uguaglianza in tutti gli ambiti della vita.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale respinge l’iniziativa popolare e propone un controprogetto indiretto.
+      facts: [f2]
+    - text: Quest'ultimo comprende una nuova legge quadro sulla promozione dell'inclusione e una revisione parziale della legge federale sull'assicurazione per l'invalidità (LAI).
+      facts: [f3]
+    - text: La nuova legge deve offrire un quadro per l’attuazione della CDPD, mentre l’AI deve poter influire più attivamente sulla fissazione dei prezzi dei mezzi ausiliari.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: L’iniziativa popolare vuole l’uguaglianza delle persone con disabilità.
+      facts: [f1]
+    - text: Il Consiglio federale respinge l’iniziativa.
+      facts: [f2]
+    - text: Propone invece una nuova legge quadro per l'inclusione.
+      facts: [f3]
+    - text: Questa legge deve attuare meglio la CDPD.
+      facts: [f4]
+    - text: L’assicurazione per l’invalidità deve influenzare meglio i prezzi dei mezzi ausiliari.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative fordert die rechtliche und tatsächliche Gleichstellung von Menschen mit Behinderungen in allen Lebensbereichen, insbesondere bei der Wahl von Wohnform und Wohnort.
+  quote: Die Volksinitiative «Für die Gleichstellung von Menschen mit Behinderungen (Inklusions-Initiative)» fordert die rechtliche und tatsächliche Gleichstellung von Menschen mit Behinderungen und Menschen ohne Behinderungen in allen Lebensbereichen, insbesondere bei der freien Wahl der Wohnform und des Wohnorts.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat lehnt die Initiative ab und schlägt stattdessen einen indirekten Gegenvorschlag auf Gesetzesstufe vor.
+  quote: Er lehnt die Initiative ab, will die Anliegen jedoch mit einem indirekten Gegenvorschlag aufnehmen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der indirekte Gegenvorschlag umfasst ein neues Rahmengesetz zur Förderung der Inklusion sowie eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+  quote: Dieser umfasst ein neues Rahmengesetz zur Förderung der Inklusion von Menschen mit Behinderungen und eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das neue Bundesgesetz soll einen Rahmen für die Umsetzung der UN-BRK bieten und eine nationale Strategie sowie einen Aktionsplan vorsehen.
+  quote: Ein neues Bundesgesetz über die Förderung der Inklusion von Menschen mit Behinderungen soll einen programmatischen Rahmen bieten für die kohärente Umsetzung der UN-BRK. Vorgesehen ist die Erarbeitung einer nationalen Strategie und eines Aktionsplans unter Einbezug von Menschen mit Behinderungen und ihren Organisationen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Überwachung der Umsetzung der UN-BRK durch ein unabhängiges Monitoring der schweizerischen Menschenrechtsinstitution (SMRI) erfolgen.
+  quote: Nach Prüfung verschiedener Varianten schlägt der Bundesrat vor, diese Aufgabe der schweizerischen Menschenrechtsinstitution (SMRI) zu übertragen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Im Bereich der Invalidenversicherung soll die IV mehr Einfluss auf die Preisgestaltung von Hilfsmitteln erhalten, um den Zugang zu modernen Hilfsmitteln zu verbessern.
+  quote: Einerseits soll die IV aktiver auf die Preisgestaltung von Hilfsmitteln Einfluss nehmen können. Dadurch sollen Menschen mit Behinderungen einen besseren Zugang zu technisch modernen Hilfsmitteln haben (z.B. Prothesen).
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: de
+    text: teaser
+    detail: 152 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 153 Zeichen, höchstens 150 (Ziel 120)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 30dbfb0304ce
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11465
+      outputTokens: 2294
+      seconds: 17.9
+      calls: 6
+      chf: 0.013761
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la fixation des prix»: Der deutsche Satz sagt ''Preisgestaltung'', nicht ''Festsetzung/Fixierung der Preise''. ''Fixation des prix'' impliziert eine stärkere Regulierung/Bestimmung als ''Preisgestaltung''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«L''assicurazione per l''invalidità»: Der deutsche Satz hat «Zudem» am Satzanfang, die Übersetzung lässt dieses Verknüpfungswort weg und suggeriert damit nicht den zusätzlichen Charakter dieser Massnahme im Kontext der Gesamtbegründung'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Zugang zum Assistenzbeitrag der IV für Personen mit eingeschränkter Handlungsfähigkeit zu vereinfachen.
+  quote: Anderseits will der Bundesrat den Zugang zum Assistenzbeitrag der IV für Personen mit eingeschränkter Handlungsfähigkeit vereinfachen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:aff5f3cfbc01cb7f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260029
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121069'
+    business: 20260029
+    de:
+      name: Generalsekretariat EDI
+      abbreviation: GS-EDI
+    fr:
+      name: Secrétariat général DFI
+      abbreviation: SG-DFI
+    it:
+      name: Segreteria generale DFI
+      abbreviation: SG-DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17814
+    outputTokens: 1946
+    seconds: 26.2
+    calls: 7
+    chf: 0.004341
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Bundesgesetz über die Förderung der Inklusion»: Das Zitat spricht von einem ''Rahmengesetz'', nicht von einem ''Bundesgesetz''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«ein neues Gesetz zur Inklusion»: Das Zitat spricht von einem ''Rahmengesetz'', nicht von einem ''Gesetz'' im Allgemeinen.'
+    previous:
+      de.summary.2: Dieser umfasst ein neues Bundesgesetz über die Förderung der Inklusion sowie eine Teilrevision des Gesetzes über die Invalidenversicherung (IVG).
+      de.summaryEasy.3: Er schlägt stattdessen ein neues Gesetz zur Inklusion vor.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

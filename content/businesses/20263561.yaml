@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 26.3561, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263561
+number: '26.3561'
+title:
+  de: Schutzstatus S. Keine automatische Umwandlung in eine Aufenthaltsbewilligung B
+  fr: Statut de protection S. Pas de conversion automatique en autorisation de séjour B
+  it: Statuto di protezione S. Nessuna conversione automatica in permesso di dimora B
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Schutzstatus S nicht automatisch in eine Aufenthaltsbewilligung B umgewandelt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Rechtsgrundlagen so anzupassen, dass der Schutzstatus S von ukrainischen Flüchtlingen nach fünf Jahren nicht automatisch in eine Aufenthaltsbewilligung B übergeht.
+      facts: [f1, f2]
+    - text: Laut Begründung sei eine Anhörung zu den Asylgründen nötig, um unnötige Bewilligungen zu vermeiden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung ändern.
+      facts: [f1]
+    - text: Ukrainische Flüchtlinge haben den Schutzstatus S.
+      facts: [f1]
+    - text: Dieser Status wird nach fünf Jahren automatisch zur Aufenthaltsbewilligung B.
+      facts: [f1]
+    - text: Die Motion will diese automatische Änderung verhindern.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le statut de protection S ne soit pas automatiquement converti en autorisation de séjour B.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande d'adapter les bases légales pour que le statut de protection S des réfugiés ukrainiens ne soit pas automatiquement converti en autorisation de séjour B après cinq ans.
+      facts: [f1, f2]
+    - text: Selon le développement, une audition sur les motifs d'asile serait nécessaire pour éviter des autorisations inutiles.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Mo. veut changer une règle.
+      facts: [f1]
+    - text: Les réfugiés ukrainiens ont le statut de protection S.
+      facts: [f1]
+    - text: Ce statut devient automatiquement une autorisation de séjour B après cinq ans.
+      facts: [f1]
+    - text: La Mo. veut empêcher ce changement automatique.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che lo statuto di protezione S non sia convertito automaticamente in permesso di dimora B.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali affinché lo statuto di protezione S dei rifugiati ucraini non venga convertito automaticamente in permesso di dimora B dopo cinque anni.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, sarebbe necessaria un'audizione sui motivi d'asilo per evitare permessi non necessari.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola.
+      facts: [f1]
+    - text: I rifugiati ucraini hanno lo statuto di protezione S.
+      facts: [f1]
+    - text: Dopo cinque anni, questo statuto diventa automaticamente un permesso di dimora B.
+      facts: [f1]
+    - text: La mozione vuole impedire questo cambiamento automatico.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Lösung zu finden, um die automatische Umwandlung des Schutzstatus S von ukrainischen Flüchtlingen in eine Aufenthaltsbewilligung B nach fünf Jahren zu verhindern.
+  quote: Der Bundesrat wird beauftragt, eine Lösung vorzuschlagen, um zu verhindern, dass der Schutzstatus S von ukrainischen Flüchtlingen nach Ablauf der Fünfjahresfrist automatisch in einer Aufenthaltsbewilligung B umgewandelt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, die Rechtsgrundlagen in Art. 74 AsylG so anzupassen, dass die automatische Regelung gestrichen wird.
+  quote: Er ist zudem damit beauftragt, die Rechtsgrundlagen (Art. 74 AsylG) anzupassen, damit diese automatische Regelung künftig aus dem Gesetz gestrichen wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine individuelle Klärung des Schutzbedarfs und Anhörungen zu den Asylgründen nötig seien, um zu vermeiden, dass Personen eine Aufenthaltsbewilligung B erhalten, obwohl sie in die Ukraine zurückkehren könnten.
+  quote: Um zu vermeiden, dass ukrainischen Staatsangehörigen eine Aufenthaltsbewilligung B erteilt wird, obwohl sie in die Ukraine zurückkehren könnten, ist es erforderlich, eine Anhörung zu den Asylgründen durchzuführen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung würde eine Umwandlung ohne vertiefte Prüfung rund 67'000 Ukrainer betreffen, was für Kantone und Gemeinden nicht tragbar sei.
+  quote: Wenn alle S-Ausweise ohne vertiefte Prüfung in eine Aufenthaltsbewilligung B umgewandelt werden, betrifft dies rund 67'000 Ukrainer. Das ist für die Kantone und Gemeinden nicht tragbar
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine nachträgliche systematische Durchführung von Asylverfahren oder individuellen Anhörungen den Zweck des Schutzstatus unterlaufen und zu erheblichem administrativem Mehraufwand führen.
+  quote: Eine nachträgliche systematische Durchführung von Asylverfahren oder individuelle Anhörungen zu den Asylgründen würden den ursprünglichen Zweck des Schutzstatus unterlaufen und einen erheblichen administrativen Mehraufwand verursachen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant eine Anpassung der Asylverordnung 2, damit die Kantone ab dem 1. März 2027 die Kompetenz haben, die Unterstützungsstandards der Sozialhilfe festzusetzen.
+  quote: Der Bundesrat will deshalb die Asylverordnung 2 über Finanzierungsfragen (SR 142.312) entsprechend anpassen. Damit hätten in Zukunft die Kantone die Kompetenz, die Unterstützungsstandards festzusetzen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 42b6a2e7e145
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10420
+      outputTokens: 1773
+      seconds: 13.0
+      calls: 6
+      chf: 0.011571
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sarebbe necessaria»: Der deutsche Satz sagt ''sei nötig'' (Indikativ Präsens als Konjunktiv-Ersatz in der indirekten Rede), die Übersetzung sagt ''sarebbe necessaria'' (Konditional), was eine Vermutung/Höflichkeit ausdrückt, die im Deutschen nicht steht'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:926f7a1e4402d28b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263561
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19074
+    outputTokens: 1745
+    seconds: 25.7
+    calls: 7
+    chf: 0.004513
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«individuelle Prüfung des Schutzbedarfs»: Das Zitat spricht von einer «Anhörung zu den Asylgründen», nicht von einer «individuellen Prüfung des Schutzbedarfs».'
+    previous:
+      de.summary.2: Laut Begründung sei eine individuelle Prüfung des Schutzbedarfs nötig, um unnötige Bewilligungen zu vermeiden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

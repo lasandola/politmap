@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 26.048, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260048
+number: '26.048'
+title:
+  de: Weiterentwicklung des Schengen-Besitzstands. Genehmigung
+  fr: Développement de l’acquis de Schengen. Approbation
+  it: Sviluppo dell’acquis di Schengen. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt Mittel für den Fonds für integrierte Grenzverwaltung der Schengen-Staaten.
+      facts: [f1, f4]
+    summary:
+    - text: Der Bundesrat beantragt die Bewilligung von voraussichtlich rund 323 Millionen Franken für den Fonds für integrierte Grenzverwaltung der Schengen-Staaten.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Der Bundesrat will Geld an die Schengen-Staaten zahlen.
+      facts: [f1, f4]
+    - text: Es geht um rund 323 Millionen Franken.
+      facts: [f1]
+    - text: Das Geld fliesst in einen Fonds für die Grenzverwaltung.
+      facts: [f1]
+    - text: Der Fonds bekämpft illegale Migration und Kriminalität.
+      facts: [f2]
+    - text: Er unterstützt Länder an den Aussengrenzen der EU.
+      facts: [f3]
+    - text: Die Schweiz kann im Gegenzug bis zu 20 Millionen Franken nutzen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande des fonds pour le fonds pour la gestion intégrée des frontières des États Schengen.
+      facts: [f1, f4]
+    summary:
+    - text: Le Conseil fédéral demande l'approbation d'environ 323 millions de francs pour le fonds pour la gestion intégrée des frontières des États Schengen.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut verser de l'argent aux États Schengen.
+      facts: [f1, f4]
+    - text: Il s'agit d'environ 323 millions de francs.
+      facts: [f1]
+    - text: L'argent va dans un fonds pour la gestion des frontières.
+      facts: [f1]
+    - text: Le fonds lutte contre la migration irrégulière et la criminalité.
+      facts: [f2]
+    - text: Il soutient les pays aux frontières extérieures de l'UE.
+      facts: [f3]
+    - text: La Suisse peut utiliser jusqu'à 20 millions de francs en contrepartie.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale richiede fondi per il Fondo BMVI.
+      facts: [f1, f4]
+    summary:
+    - text: Il Consiglio federale chiede l'approvazione di circa 323 milioni di franchi per il Fondo BMVI.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole pagare denaro agli Stati Schengen.
+      facts: [f1, f4]
+    - text: Si tratta di circa 323 milioni di franchi.
+      facts: [f1]
+    - text: Il denaro va in un fondo per la gestione delle frontiere.
+      facts: [f1]
+    - text: Il fondo combatte la migrazione irregolare e la criminalità.
+      facts: [f2]
+    - text: Sostiene i Paesi alle frontiere esterne dell'UE.
+      facts: [f3]
+    - text: In contropartita la Svizzera può usare fino a 20 milioni di franchi.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz wird voraussichtlich rund 323 Millionen Franken in den Fonds für integrierte Grenzverwaltung (BMVI-Fonds) der Schengen-Staaten überweisen.
+  quote: Die Schweiz überweist bis 2027 voraussichtlich rund 323 Millionen Franken in den Fonds für integrierte Grenzverwaltung (BMVI-Fonds) der Schengen-Staaten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziele des BMVI-Fonds sind die Bekämpfung der irregulären Migration und der grenzüberschreitenden Kriminalität sowie der Schutz der Aussengrenzen.
+  quote: Mit dem BMVI-Fonds sollen die irreguläre Migration und die grenzüberschreitende Kriminalität im Schengen-Raum bekämpft und die Aussengrenzen besser geschützt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Fonds dient als Solidaritätsinstrument zur Unterstützung von Ländern an den EU-Aussengrenzen.
+  quote: Der BMVI-Fonds ist ein Solidaritätsinstrument, um insbesondere jene Länder zu unterstützen, die an den EU-Aussengrenzen liegen und deshalb einen hohen Aufwand für den Schutz und die Verwaltung dieser Grenzen leisten müssen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Bewilligung der zusätzlichen Mittel über einen Nachtragskredit für 2026 oder die Aufnahme in den Voranschlag 2027.
+  quote: Der Bundesrat beantragt dem Parlament, diese zusätzlichen Mittel mittels eines Nachtragskredites für 2026 zu bewilligen beziehungsweise in den Voranschlag 2027 aufzunehmen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im Gegenzug kann die Schweiz bis zu 20 Millionen Franken aus dem Fonds für unter anderem die Umsetzung des EU-Migrations- und Asylpakts nutzen.
+  quote: Im Gegenzug erhält die Schweiz bis zu 20 Millionen Franken zusätzlich aus dem Fonds , die unter anderem zur Umsetzung des EU-Migrations- und Asylpakts eingesetzt werden können.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: ee49c8b245c8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4974
+      outputTokens: 732
+      seconds: 4.1
+      calls: 3
+      chf: 0.00518
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ca770d1d29db10f5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260048
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6874
+    outputTokens: 1267
+    seconds: 20.0
+    calls: 4
+    chf: 0.001882
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 26.3897, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263897
+number: '26.3897'
+title:
+  de: PFAS. Zuerst Recht schaffen, dann vollziehen
+  fr: PFAS. D'abord légiférer, ensuite appliquer le droit
+  it: PFAS. Creare prima le basi legali, poi procedere all'esecuzione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aussetzung einer Weisung zum Vollzug der PFAS-Höchstgehalte.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Weisung 2026/1 des Bundesamtes für Lebensmittelsicherheit und Veterinärwesen zum Vollzug der PFAS-Höchstgehalte auszusetzen.
+      facts: [f1]
+    - text: Dies soll geschehen, bis gesetzliche Grundlagen zur PFAS-Strategie sowie Unterstützungs- und Härtefallmassnahmen in Kraft sind.
+      facts: [f2]
+    - text: Laut Begründung sei die aktuelle Rechtslage zur Bewältigung der PFAS-Problematik ungenügend.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine Weisung zu PFAS-Höchstgehalten stoppen.
+      facts: [f1]
+    - text: Das soll gelten, bis es neue Gesetze zur PFAS-Strategie gibt.
+      facts: [f2]
+    - text: Auch Hilfen für Härtefälle sollen dann bereitstehen.
+      facts: [f2]
+    - text: Laut Begründung reicht das aktuelle Recht nicht aus.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande la suspension d'une directive sur l'application des teneurs maximales en PFAS.
+      facts: [f1]
+    summary:
+    - text: La Motion demande de suspendre la directive 2026/1 de l'Office fédéral de la sécurité alimentaire et des affaires vétérinaires (OSAV) relative à l'application des teneurs maximales en PFAS.
+      facts: [f1]
+    - text: Ceci doit être fait jusqu'à ce que les bases légales relatives à la stratégie sur les PFAS ainsi que les mesures de soutien et pour cas de rigueur soient entrées en vigueur.
+      facts: [f2]
+    - text: Selon le développement, la situation juridique actuelle serait insuffisante pour surmonter la problématique des PFAS.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut stopper une directive sur les teneurs maximales en PFAS.
+      facts: [f1]
+    - text: Cela doit durer jusqu'à l'adoption de lois sur la stratégie PFAS.
+      facts: [f2]
+    - text: Des aides pour les cas de rigueur doivent aussi être prêtes.
+      facts: [f2]
+    - text: Selon le développement, le droit actuel ne suffit pas.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede la sospensione di una direttiva sull'esecuzione dei tenori massimi per i PFAS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di sospendere la direttiva 2026/1 dell'Ufficio federale della sicurezza alimentare e di veterinaria (USAV) relativa all'esecuzione dei tenori massimi per i PFAS.
+      facts: [f1]
+    - text: Ciò dovrebbe avvenire finché non saranno entrate in vigore le basi legali per l'attuazione della strategia della Confederazione sui PFAS, nonché le misure di sostegno e per i casi di rigore.
+      facts: [f2]
+    - text: Secondo la motivazione, la normativa vigente non sarebbe sufficiente per far fronte alla problematica dei PFAS.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole fermare una direttiva sui tenori massimi per i PFAS.
+      facts: [f1]
+    - text: Ciò deve valere fino a quando ci saranno nuove leggi sulla strategia PFAS.
+      facts: [f2]
+    - text: Devono essere pronti anche gli aiuti per i casi di rigore.
+      facts: [f2]
+    - text: Secondo la motivazione, il diritto attuale non è sufficiente.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die Weisung 2026/1 des Bundesamtes für Lebensmittelsicherheit und Veterinärwesen zum Vollzug der PFAS-Höchstgehalte auszusetzen.
+  quote: Der Bundesrat wird beauftragt, die Weisung 2026/1 des Bundesamtes für Lebensmittelsicherheit und Veterinärwesen (BLV) zum Vollzug der Höchstgehalte für PFAS so lange auszusetzen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Aussetzung soll dauern, bis gesetzliche Grundlagen zur PFAS-Strategie sowie Unterstützungs- und Härtefallmassnahmen in Kraft sind.
+  quote: bis die gesetzlichen Grundlagen zur Umsetzung der PFAS-Strategie des Bundes sowie die angekündigten Unterstützungs- und Härtefallmassnahmen in Kraft gesetzt sind
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Rechtslage zur Bewältigung der PFAS-Problematik ungenügend sei.
+  quote: Damit anerkennt der Bundesrat selbst, dass die bestehende Rechtslage für die Bewältigung der PFAS-Problematik ungenügend ist und ergänzende gesetzliche Grundlagen erforderlich sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden per 1. Februar 2024 Höchstgehalte für vier PFAS und deren Summe in bestimmten tierischen Lebensmitteln eingeführt.
+  quote: In der Kontaminantenverordnung (VHK; SR 817.022.15) wurden per 1. Februar 2024 Höchstgehalte für vier PFAS (per- und polyfluorierte Alkylsubstanzen) und deren Summe in gewissen tierischen Lebensmitteln eingeführt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, bis März 2027 einen Entwurf für ein befristetes Spezialgesetz zur Unterstützung von Landwirtschaftsbetrieben in PFAS-Härtefällen in die Vernehmlassung zu geben.
+  quote: Er hat den Auftrag erteilt, bis März 2027 einen Entwurf für ein zeitlich begrenztes Spezialgesetz zum Umgang mit wirtschaftlichen Härtefällen in der Landwirtschaft in die Vernehmlassung zu geben.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: e1d92ac37c0c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6778
+      outputTokens: 1167
+      seconds: 8.2
+      calls: 4
+      chf: 0.007568
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''adoption de lois»: Der deutsche Satz sagt ''bis es neue Gesetze gibt'', die Übersetzung sagt ''bis zur Annahme von Gesetzen''. ''Adoption'' impliziert einen legislativen Prozess, der im deutschen Satz nicht steht.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doivent aussi être prêtes»: Der deutsche Satz sagt ''sollen dann bereitstehen'', die Übersetzung sagt ''doivent aussi prêt sein''. ''Aussi'' fügt hinzu, dass dies zusätzlich zu etwas anderem geschehen muss, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«nuove»: Der deutsche Satz sagt ''Gesetze'', nicht ''neue Gesetze'''
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Weisung 2026/1 kein neues Recht erlässt, sondern den Vollzug harmonisiert.
+  quote: Mit der Weisung 2026/1 «Vollzug der Höchstgehalte für PFAS» des Bundesamtes für Lebensmittelsicherheit und Veterinärwesen [...] wurde kein neues Recht erlassen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f8930e5b719cdd33
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263897
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9272
+    outputTokens: 1714
+    seconds: 26.1
+    calls: 4
+    chf: 0.00254
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

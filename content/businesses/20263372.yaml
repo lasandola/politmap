@@ -1,0 +1,247 @@
+# KI-Texte zu Geschäft 26.3372, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263372
+number: '26.3372'
+title:
+  de: Rüstungsausgaben einfrieren, bis die Finanzierung des Zusatzbedarfs beschlossen ist
+  fr: Geler les dépenses d'armement jusqu'à ce que le financement des besoins supplémentaires soit décidé
+  it: Congelare le uscite per l'armamento fino a quando sarà deciso il finanziamento del fabbisogno supplementare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Rüstungsausgaben ab 2027 auf dem Niveau von 2025 einzufrieren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Rüstungsausgaben im Voranschlag ab 2027 und im IAFP auf dem Stand der Ausgaben von 2025 einzufrieren.
+      facts: [f1]
+    - text: Eine Erhöhung soll erst beantragt werden können, wenn die Finanzierung des Zusatzbedarfs beschlossen ist.
+      facts: [f2]
+    - text: Laut Bundesrat ist wegen der geopolitischen Lage und gestiegener Preise ein erheblicher Nachholbedarf entstanden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Ausgaben für die Rüstung begrenzen.
+      facts: [f1]
+    - text: Die Kosten sollen ab 2027 so hoch sein wie im Jahr 2025.
+      facts: [f1]
+    - text: Mehr Geld soll es erst geben, wenn die Finanzierung beschlossen ist.
+      facts: [f2]
+    - text: Der Bundesrat sagt, es gibt einen grossen Nachholbedarf.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande de geler les dépenses d'armement dès 2027 au niveau de celles de 2025.
+      facts: [f1]
+    summary:
+    - text: La Motion demande de geler, dans le budget à partir de 2027 et dans le PITF, les dépenses consacrées à l’armement au niveau de celles engagées en 2025.
+      facts: [f1]
+    - text: Une nouvelle augmentation ne pourra être proposée qu’une fois que le financement des besoins supplémentaires aura été décidé.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la situation géopolitique et la hausse des prix ont entraîné un besoin élevé de rattrapage.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut limiter les dépenses pour l'armement.
+      facts: [f1]
+    - text: Les coûts dès 2027 doivent être comme en 2025.
+      facts: [f1]
+    - text: Plus d'argent seulement après la décision sur le financement.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'il y a un grand besoin de rattrapage.
+      facts: [f4]
+    - text: Il propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di congelare le uscite per l'armamento a partire dal 2027 al livello del 2025.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di congelare le uscite per l'armamento nel preventivo a partire dal 2027 e nel PICF al livello delle uscite del 2025.
+      facts: [f1]
+    - text: Un ulteriore aumento dovrebbe poter essere richiesto solo dopo la decisione in merito al finanziamento del fabbisogno supplementare.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, a causa della situazione geopolitica e dell'aumento dei prezzi, è emerso un notevole bisogno di recuperare terreno.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole limitare le uscite per l'armamento.
+      facts: [f1]
+    - text: I costi dal 2027 devono essere pari a quelli del 2025.
+      facts: [f1]
+    - text: Più soldi ci saranno solo dopo la decisione sul finanziamento.
+      facts: [f2]
+    - text: Il Consiglio federale dice che c'è un grande bisogno di recuperare terreno.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die Rüstungsausgaben im Voranschlag ab 2027 und im IAFP auf dem Niveau der Ausgaben von 2025 einzufrieren.
+  quote: Der Bundesrat wird beauftragt, im Voranschlag ab 2027 und im IAFP die Ausgaben für die Rüstung auf dem Stand der 2025 getätigten Ausgaben einzufrieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Eine Erhöhung der Ausgaben soll erst beantragt werden können, wenn die Finanzierung des Zusatzbedarfs beschlossen ist.
+  quote: Eine weitere Erhöhung soll frühestens dann beantragt werden können, wenn die Finanzierung des Zusatzbedarfs beschlossen ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Parlament aufgrund der Schuldenbremse Kürzungen bei schwach gebundenen Ausgaben vornehmen muss, solange der Zuwachs der Rüstungsausgaben nicht gegenfinanziert ist.
+  quote: Solange jedoch der Zuwachs der Rüstungsausgaben nicht gegenfinanziert ist, ist das Parlament wegen den Regeln der Schuldenbremse gezwungen, bei den schwach gebundenen Ausgaben weitere Kürzungen und Streichungen vorzunehmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist aufgrund der geopolitischen Lage und gestiegener Preise auf dem Rüstungsmarkt ein erheblicher Nachholbedarf entstanden.
+  quote: Wegen der sich verschlechternden geopolitischen Lage und des unsicher gewordenen sicherheitspolitischen Umfelds der Schweiz ist ein erheblicher Nachholbedarf entstanden. Hinzu kommen stark gestiegene Preise auf dem Rüstungsmarkt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, den Finanzbedarf ab 2028 durch eine Erhöhung der Mehrwertsteuer zu decken, was die Zustimmung von Volk und Ständen erfordert.
+  quote: Der Bundesrat hat am 6. März 2026 im Vernehmlassungsentwurf des Bundesbeschlusses über die Finanzierung der Rüstungsausgaben der Armee durch Erhöhung der Mehrwertsteuer dargelegt, wie er den aufgezeigten Finanzbedarf ab 2028 decken will. Die Vorlage erfordert die Zustimmung von Volk und Ständen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f3ee48e7bf16
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5056
+      outputTokens: 934
+      seconds: 5.8
+      calls: 3
+      chf: 0.005836
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht, dass es sich um eine ''neue'' Erhöhung handelt.'
+      kind: addition
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt die Kürzung der Ausgaben ab, da dies zu Mehrkosten und Verzögerungen beim Schutz gegen Bedrohungen führen würde.
+  quote: Der Bundesrat lehnt eine Kürzung der Rüstungsausgaben 2027 ff. auf das Niveau von 2025 ab. [...] Beides würde zu Mehrkosten und einer Verzögerung eines wirksamen Schutzes gegen die wahrscheinlichsten Bedrohungen führen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:205d679fbec8ec81
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263372
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8663
+    outputTokens: 1772
+    seconds: 26.5
+    calls: 4
+    chf: 0.002441
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

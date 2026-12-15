@@ -1,0 +1,266 @@
+# KI-Texte zu Geschäft 26.3721, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263721
+number: '26.3721'
+title:
+  de: Das Aufwuchsziel der Armee ist im ordentlichen Bundeshaushalt ohne Mehreinnahmen sicherzustellen
+  fr: Atteindre l'objectif de croissance de l'armée au moyen du budget ordinaire de la Confédération, sans recettes supplémentaires
+  it: Assicurare l'obiettivo di crescita delle spese per l'esercito nel bilancio ordinario della Confederazione senza ricorrere a maggiori entrate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass das Aufwuchsziel der Armee über den ordentlichen Bundeshaushalt finanziert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Finanzierung des Aufwuchsziels der Armee bis 2032 vollständig über den ordentlichen Bundeshaushalt erfolgt.
+      facts: [f1]
+    - text: Der Bundesrat strebt an, den Wachstumspfad der Armeeausgaben auf 1 Prozent des BIP aus dem allgemeinen Bundeshaushalt zu finanzieren.
+      facts: [f3]
+    - text: Der Bundesrat unterbreitet dem Parlament eine auf 12 Jahre befristete Erhöhung der Mehrwertsteuer um 0,5 Prozentpunkte.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Finanzierung der Armee ändern.
+      facts: [f1]
+    - text: Die Kosten sollen bis 2032 aus dem normalen Bundeshaushalt kommen.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+    - text: Er schlägt eine höhere Mehrwertsteuer vor.
+      facts: [f4]
+    - text: Diese soll um 0,5 Prozentpunkte steigen.
+      facts: [f4]
+    - text: Diese Erhöhung ist auf 12 Jahre befristet.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Motion demande que l'objectif de croissance de l'armée soit financé via le budget ordinaire de la Confédération.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le financement de l'objectif de croissance de l'armée jusqu'en 2032 soit entièrement assuré par le budget ordinaire de la Confédération.
+      facts: [f1]
+    - text: Le Conseil fédéral a l'intention de financer la trajectoire de croissance des dépenses de l'armée pour atteindre 1 % du PIB via le budget ordinaire de la Confédération.
+      facts: [f3]
+    - text: Le Conseil fédéral soumet au Parlement une augmentation de la TVA de 0,5 point de pourcentage pour une durée de 12 ans.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut changer le financement de l'armée.
+      facts: [f1]
+    - text: Les coûts doivent venir du budget ordinaire jusqu'en 2032.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+    - text: Il propose une TVA plus élevée.
+      facts: [f4]
+    - text: Celle-ci doit augmenter de 0,5 point de pourcentage.
+      facts: [f4]
+    - text: Cette hausse est limitée à 12 ans.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'obiettivo di crescita dell'esercito sia finanziato tramite il bilancio ordinario della Confederazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il finanziamento dell'obiettivo di crescita dell'esercito avvenga interamente tramite il bilancio ordinario della Confederazione entro il 2032.
+      facts: [f1]
+    - text: Il Consiglio federale mira a finanziare il percorso di crescita delle spese dell'esercito all'1 per cento del PIL attraverso il bilancio ordinario della Confederazione.
+      facts: [f3]
+    - text: Il Consiglio federale sottopone al Parlamento un aumento dell'imposta sul valore aggiunto di 0,5 punti percentuali per un periodo di 12 anni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il finanziamento dell'esercito.
+      facts: [f1]
+    - text: I costi devono venire dal bilancio ordinario della Confederazione entro il 2032.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+    - text: Propone un'imposta sul valore aggiunto più alta.
+      facts: [f4]
+    - text: Questa deve aumentare di 0,5 punti percentuali.
+      facts: [f4]
+    - text: Questo aumento è limitato a 12 anni.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Finanzierung des Aufwuchsziels der Armee bis 2032 vollständig über den ordentlichen Bundeshaushalt erfolgt.
+  quote: Der Bundesrat wird beauftragt, die Finanzierung des Aufwuchsziel der Armee (Ausgaben 1 Prozent BIP per 2032) vollständig über den ordentlichen Bundeshaushalt sicherzustellen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll der Wachstumspfad der Armeeausgaben auf 1 Prozent des BIP aus dem allgemeinen Bundeshaushalt finanziert werden.
+  quote: Er strebt an, den Wachstumspfad der Armeeausgaben auf 1 Prozent des BIP aus dem allgemeinen Bundeshaushalt zu finanzieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat schlägt eine befristete Erhöhung der Mehrwertsteuer um 0,5 Prozentpunkte vor, um den Mehrbedarf für die Beschaffung von Rüstungsgütern zu decken.
+  quote: Darin unterbreitet er dem Parlament eine auf 12 Jahre befristete Erhöhung der Mehrwertsteuer um 0,5 Prozentpunkte.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 8c4a28b2dba7
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 10443
+      outputTokens: 2392
+      seconds: 25.6
+      calls: 6
+      chf: 0.013442
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verlangt, dass die Mittel ohne Mehreinnahmen zur Verfügung gestellt werden und die Schuldenbremse eingehalten wird.
+  quote: Die erforderlichen ordentlichen Mittel sind ohne Mehreinnahmen zur Verfügung zu stellen. Die Vorgaben der Schuldenbremse sind einzuhalten.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d275c44e712c3047
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263721
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20263722
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12941
+    outputTokens: 1948
+    seconds: 31.3
+    calls: 7
+    chf: 0.003367
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Das Zitat gibt nicht an, dass dies ''laut Bundesrat'' ist; es ist die Position des Bundesrats selbst, keine Zuschreibung.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Für den Mehrbedarf bei der Beschaffung von Rüstungsgütern»: Das Zitat erwähnt nicht, dass die Mehrwertsteuererhöhung für Rüstungsgüter oder Mehrbedarf bei der Beschaffung gedacht ist.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Das Geld ist für neue Rüstungsgüter gedacht»: Das Zitat erwähnt nicht, dass die Mehrwertsteuererhöhung für Rüstungsgüter bestimmt ist.'
+    previous:
+      de.summary.2: Laut Bundesrat soll der Wachstumspfad der Armeeausgaben auf 1 Prozent des BIP aus dem allgemeinen Bundeshaushalt finanziert werden.
+      de.summary.3: Für den Mehrbedarf bei der Beschaffung von Rüstungsgütern schlägt der Bundesrat eine befristete Erhöhung der Mehrwertsteuer um 0,5 Prozentpunkte vor.
+      de.summaryEasy.6: Das Geld ist für neue Rüstungsgüter gedacht.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.6, it.summary.2, it.summary.3, it.summaryEasy.6]

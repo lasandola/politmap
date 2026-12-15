@@ -1,0 +1,270 @@
+# KI-Texte zu Geschäft 26.3578, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263578
+number: '26.3578'
+title:
+  de: Die Finma dem Öffentlichkeitsgesetz unterstellen
+  fr: Soumettre la Finma à la loi fédérale sur la transparence dans l'administration
+  it: Assoggettare la Finma alla legge sulla trasparenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die FINMA dem Öffentlichkeitsgesetz unterstellt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Öffentlichkeitsgesetzes, damit die FINMA nicht mehr vollständig vom Geltungsbereich ausgenommen ist.
+      facts: [f1]
+    - text: Laut Begründung trage die aktuelle Ausnahme zu mangelnder Transparenz über die Tätigkeit der Behörde bei.
+      facts: [f2]
+    - text: Der Bundesrat begründet die Ausnahme mit dem Schutz von Geschäfts- und Berufsgeheimnissen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will mehr Transparenz bei der FINMA.
+      facts: [f1, f2]
+    - text: Die FINMA soll dem Öffentlichkeitsgesetz unterstellt werden.
+      facts: [f1]
+    - text: Der Bundesrat will das nicht.
+      facts: [f6]
+    - text: Er will Geschäfts- und Berufsgeheimnisse schützen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que la FINMA soit soumise à la loi sur la transparence.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la loi sur la transparence afin que la FINMA ne soit plus totalement exclue de son champ d'application.
+      facts: [f1]
+    - text: Selon le développement, l'exception actuelle contribue au manque de transparence concernant l'activité de l'autorité.
+      facts: [f2]
+    - text: Le Conseil fédéral justifie l'exception par la protection des secrets d'affaires et professionnels.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut plus de transparence à la FINMA.
+      facts: [f1, f2]
+    - text: La FINMA doit être soumise à la loi sur la transparence.
+      facts: [f1]
+    - text: Le Conseil fédéral ne le veut pas.
+      facts: [f6]
+    - text: Il veut protéger les secrets d'affaires et professionnels.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la FINMA sia assoggettata alla legge sulla trasparenza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulla trasparenza affinché la FINMA non sia più completamente esclusa dal campo d’applicazione.
+      facts: [f1]
+    - text: Secondo la motivazione, l’attuale esclusione contribuisce alla mancanza di trasparenza sull’attività dell’autorità.
+      facts: [f2]
+    - text: Il Consiglio federale giustifica l'eccezione con la protezione dei segreti d'ufficio e professionali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede più trasparenza per la FINMA.
+      facts: [f1, f2]
+    - text: La FINMA deve essere assoggettata alla legge sulla trasparenza.
+      facts: [f1]
+    - text: Il Consiglio federale non lo vuole.
+      facts: [f6]
+    - text: Vuole proteggere i segreti d’affari e professionali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Öffentlichkeitsgesetzes, damit die FINMA nicht mehr vollständig vom Geltungsbereich ausgenommen ist.
+  quote: Der Bundesrat wird beauftragt, Artikel 2 Absatz 2 des Öffentlichkeitsgesetzes (BGÖ, SR 152.3) zu ändern, sodass nur die Schweizerische Nationalbank (SNB) vollständig vom Geltungsbereich des Gesetzes ausgenommen ist, während die Eidgenössische Finanzmarktaufsicht (FINMA) eine im Gesetz vorgesehene Ausnahme geltend machen muss, um den Zugang zu amtlichen Dokumenten zu verweigern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die vollständige Ausnahme der FINMA zu mangelnder Transparenz über die Tätigkeit der Behörde beitrage.
+  quote: Er trägt zur mangelnden Transparenz über die Tätigkeit einer Behörde bei, die das Handeln wichtiger Marktteilnehmer wie Banken und private Versicherungsunternehmen bestimmt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die FINMA eine unabhängige Aufsichtsbehörde und keine Verwaltungsstelle.
+  quote: Die FINMA ist keine Verwaltungsstelle, sondern eine unabhängige Aufsichtsbehörde.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ausnahme der FINMA vom Öffentlichkeitsgesetz mit der Sensibilität des Bereichs sowie dem Schutz von Geschäfts- und Berufsgeheimnissen.
+  quote: da die FINMA ebenso zu einem grossen Teil Daten bearbeitet, welche den Geschäfts- oder Berufsgeheimnissen der Beaufsichtigten unterliegen
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schlägt alternative Massnahmen zur Transparenz vor, etwa Informationspflichten über Endverfügungen in Enforcementverfahren.
+  quote: Inhaltlich soll das Finanzmarktaufsichtsgesetz (SR 956.1) um eine Regelung ergänzt werden, gemäss welcher die FINMA über Endverfügungen in Enforcementverfahren zu informieren hat.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 90ce5048ba10
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«begründet die Ausnahme»: Das Zitat gibt nur eine Begründung für die Ablehnung der Motion, nicht für die bestehende Ausnahme selbst.'
+    usage:
+      inputTokens: 9931
+      outputTokens: 1889
+      seconds: 7.9
+      calls: 6
+      chf: 0.011626
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2569c9cefa06adf0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263578
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18784
+    outputTokens: 1805
+    seconds: 21.0
+    calls: 8
+    chf: 0.004479
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Sensibilität des Bereichs»: Die Sensibilität des Bereichs wird im Zitat nicht erwähnt, nur der Schutz von Geschäfts- und Berufsgeheimnissen.'
+    previous:
+      de.summary.3: Der Bundesrat begründet die Ausnahme mit der Sensibilität des Bereichs sowie dem Schutz von Geschäfts- und Berufsgeheimnissen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert eine Änderung des Öffentlichkeitsgesetzes, damit die FINMA nicht mehr vollständig vom Geltungsbereich ausgenommen ist.
+      - Laut Begründung trage die aktuelle Ausnahme zu mangelnder Transparenz über die Tätigkeit der Behörde bei.
+      - Der Bundesrat begründet die Ausnahme mit dem Schutz von Geschäfts- und Berufsgeheimnissen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1696
+        outputTokens: 154
+        seconds: 1.6
+        calls: 1
+        chf: 0.000401
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

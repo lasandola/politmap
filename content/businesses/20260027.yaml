@@ -1,0 +1,411 @@
+# KI-Texte zu Geschäft 26.027, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260027
+number: '26.027'
+title:
+  de: Bankengesetz (Eigenmittelunterlegung ausländischer Beteiligungen im Stammhaus von systemrelevanten Banken). Änderung
+  fr: Loi sur les banques (couverture des participations étrangères au moyen de fonds propres de la banque mère des banques d’importance systémique). Modification
+  it: Legge sulle banche (copertura con fondi propri per partecipazioni estere nella casa madre di banche di rilevanza sistemica). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Eigenmittelunterlegung ausländischer Beteiligungen systemrelevanter Banken verschärfen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt vor, dass systemrelevante Banken ihre Beteiligungen an ausländischen Tochtergesellschaften im Schweizer Stammhaus vollständig mit hartem Kernkapital unterlegen müssen.
+      facts: [f1]
+    - text: Laut Bundesrat soll dies die Finanzstabilität stärken.
+      facts: [f2]
+    - text: Aktuell ist primär die UBS betroffen, was laut Schätzungen der Behörden zu einer Stärkung der harten Eigenmittel um rund 20 Milliarden US-Dollar führen würde.
+      facts: [f4, f5]
+    - text: Der Bundesrat beabsichtigt eine Einführung über sieben Jahre.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will neue Regeln für grosse Banken.
+      facts: [f1]
+    - text: Systemrelevante Banken sollen mehr Eigenkapital für ausländische Tochterfirmen im Schweizer Stammhaus halten.
+      facts: [f1]
+    - text: Das soll die Finanzstabilität stärken.
+      facts: [f2]
+    - text: Vor allem die UBS ist davon betroffen.
+      facts: [f4]
+    - text: Die UBS müsste laut Schätzungen rund 20 Milliarden US-Dollar mehr Eigenmittel halten.
+      facts: [f5]
+    - text: Die Einführung soll über sieben Jahre erfolgen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut durcir la couverture en fonds propres des participations étrangères des banques d’importance systémique.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que les banques d’importance systémique couvrent intégralement, au moyen de fonds propres de base durs dans le siège suisse, les participations qu’elles détiennent dans des filiales étrangères.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cela devrait renforcer la stabilité financière.
+      facts: [f2]
+    - text: Actuellement, UBS est principalement concernée, ce qui, selon les estimations des autorités, entraînerait un renforcement des fonds propres de base d'environ 20 milliards de dollars US.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral prévoit une mise en œuvre sur sept ans.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut de nouvelles règles pour les grandes banques.
+      facts: [f1]
+    - text: Les banques d’importance systémique doivent avoir plus de fonds propres pour leurs filiales étrangères.
+      facts: [f1]
+    - text: Cela doit renforcer la stabilité financière.
+      facts: [f2]
+    - text: Surtout UBS est concernée.
+      facts: [f4]
+    - text: UBS devrait avoir environ 20 milliards de dollars US de fonds propres en plus.
+      facts: [f5]
+    - text: L'introduction doit se faire sur sept ans.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole inasprire la copertura con fondi propri per le partecipazioni estere delle banche di rilevanza sistemica.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che le banche di rilevanza sistemica debbano coprire interamente le loro partecipazioni in filiali estere nella casa madre svizzera con fondi propri di base di qualità primaria.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ciò dovrebbe rafforzare la stabilità finanziaria.
+      facts: [f2]
+    - text: Attualmente ne è interessata primariamente UBS, il che, secondo le stime delle autorità, porterebbe a un rafforzamento dei fondi propri di base di circa 20 miliardi di dollari.
+      facts: [f4, f5]
+    - text: Il Consiglio federale intende introdurre la misura su un arco di sette anni.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole nuove regole per le grandi banche.
+      facts: [f1]
+    - text: Le banche di rilevanza sistemica devono avere più capitale per le filiali estere nella casa madre svizzera.
+      facts: [f1]
+    - text: Questo deve rafforzare la stabilità finanziaria.
+      facts: [f2]
+    - text: Soprattutto UBS ne è interessata.
+      facts: [f4]
+    - text: UBS dovrebbe tenere circa 20 miliardi di dollari in più di fondi propri, secondo le stime.
+      facts: [f5]
+    - text: L'introduzione deve avvenire in sette anni.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass systemrelevante Banken ihre Beteiligungen an ausländischen Tochtergesellschaften im Schweizer Stammhaus vollständig mit hartem Kernkapital unterlegen müssen.
+  quote: Der nun den Eidgenössischen Räten unterbreitete Vorschlag sieht vor, dass systemrelevante Banken den Buchwert ihrer Beteiligungen an ausländischen Tochtergesellschaften im Schweizer Stammhaus künftig vollständig mit hartem Kernkapital unterlegen müssen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Massnahme die Finanzstabilität stärken und die Wahrscheinlichkeit von Staatsinterventionen reduzieren.
+  quote: Diese zielgerichtete Massnahme ist zentral zur Stärkung der Finanzstabilität.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt bei einer verzögerungsfreien parlamentarischen Beratung eine Einführung über sieben Jahre.
+  quote: Bei einer verzögerungsfreien parlamentarischen Beratung beabsichtigt der Bundesrat eine Einführung über sieben Jahre.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Neuregelungen betreffen mit einer Ausnahme primär systemrelevante Banken, wobei aktuell nur die UBS in nennenswertem Umfang betroffen ist.
+  quote: Die Neuregelungen in Gesetz und Verordnung wirken sich mit einer Ausnahme nur auf systemrelevante Banken aus. Nur in Bezug auf schwer zu bewertende Bilanzpositionen müssen auch ein paar wenige grössere, nicht systemrelevante Banken strengere Vorgaben erfüllen. Aktuell ist nur die UBS in nennenswertem Umfang betroffen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Nach Schätzungen der Behörden würden die Neuregelungen bei der UBS zu einer Stärkung der harten Eigenmittel im Stammhaus um rund 20 Milliarden US-Dollar führen.
+  quote: Bei der UBS würden die Neuregelungen gemäss Schätzungen der Behörden und ausgehend vom Status quo insgesamt zu einer gezielten, substanziellen Stärkung der harten Eigenmittel (CET1) im Stammhaus um rund 20 Milliarden US-Dollar führen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: rafforz
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: rafforz
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: afedc8526d7f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 15409
+      outputTokens: 3346
+      seconds: 36.3
+      calls: 8
+      chf: 0.019283
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«fonds propres»: Der deutsche Satz sagt ''mehr Eigenkapital ... halten'', die Übersetzung sagt ''plus de fonds propres''. Das ist inhaltlich ähnlich, aber der deutsche Satz sagt explizit ''im Schweizer Stammhaus halten'', was in der Übersetzung fehlt. Warte – nein, die Übersetzung sagt nicht ''im Schweizer Stammhaus''. Lass mich prüfen: ''Les banques d''importance systémique doivent avoir plus de fonds propres pour leurs filiales étrangères'' – tatsächlich fehlt ''im Schweizer Stammhaus''. Aber das ist eine Omission, nicht Addition. Warte, die Frage ist: behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? Nein, eher fehlt etwas. Aber ''doivent'' statt ''sollen'' ist Modus, kein Befund. Die fehlende Ortsangabe ''im Schweizer Stammhaus'' ist eine Omission. Aber Omission ist nur wenn die Übersetzung dadurch nicht falsch wird. Hier wird der Ort weggelassen, was eine andere Tatsache ergibt – es könnte überall sein. Das ist eher contradiction durch omission? Nein, Omission ist definiert als Art. Laut Anweisung: ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. ''im Schweizer Stammhaus'' ist eine räumliche Einschränkung/Angabe. Das wäre ''subject'' – ein anderer Gegenstand oder Bezug. Aber Omission ist auch definiert. Ich prüfe nochmals: Die Übersetzung sagt nicht, dass es irgendwo anders sein soll, sie lässt es einfach offen. Das ist eine Omission. Aber laut Anweisung: ''Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art "actor"''. Für ''im Schweizer Stammhaus'' gibt es keine explizite Regel. Es ist eine wesentliche Ortsangabe. Ich entscheide: ''omission'' weil die Angabe fehlt und die Übersetzung dadurch nicht falsch wird – sie impliziert nichts Falsches, sie ist nur unvollständig. Warte, aber ''subject'' wäre ''ein anderer Gegenstand oder Bezug''. Wenn die Übersetzung sagt, es gehe um etwas anderes... Hier geht es um dasselbe, nur mit weniger Details. Ich bleibe bei ''omission''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«filiales étrangères»: Der deutsche Satz sagt «ausländische Tochterfirmen im Schweizer Stammhaus», nicht einfach «filiales étrangères». Die Übersetzung lässt «im Schweizer Stammhaus» weg und ändert damit den Bezug: Es geht nicht um Eigenkapital für die Tochterfirmen selbst, sondern um Eigenkapital, das im Schweizer Stammhaus gehalten wird.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«di base di qualità primaria»: Der deutsche Satz sagt ''hartes Kernkapital'', nicht ''fondi propri di base di qualità primaria'' – dies ist eine spezifische regulatorische Unterscheidung, die im Deutschen nicht explizit steht'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ee4607b26339a162
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260027
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19330
+    outputTokens: 1768
+    seconds: 25.0
+    calls: 7
+    chf: 0.004573
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«und die Wahrscheinlichkeit von Staatsinterventionen reduzieren»: Das Zitat erwähnt nur die Stärkung der Finanzstabilität, nicht die Reduktion von Staatsinterventionen.'
+    previous:
+      de.summary.2: Laut Bundesrat soll dies die Finanzstabilität stärken und die Wahrscheinlichkeit von Staatsinterventionen reduzieren.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

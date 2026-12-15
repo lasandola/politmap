@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 26.3005, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263005
+number: '26.3005'
+title:
+  de: Die Verfassung braucht einen Digitalisierungsartikel
+  fr: Numérique. Création d'un article constitutionnel
+  it: La Costituzione necessita di un articolo sulla digitalizzazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Digitalisierungsartikel in der Bundesverfassung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament eine Botschaft und einen Entwurf für einen Digitalisierungsartikel in der Bundesverfassung vorlegt.
+      facts: [f1]
+    - text: Bei der Entwicklung des Entwurfs sollen die Kantone einbezogen und die Grundprinzipien der Digitalen Verwaltung Schweiz (DVS) beachtet werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will einen neuen Artikel über die Digitalisierung in der Verfassung.
+      facts: [f1]
+    - text: Der Bundesrat soll dazu einen Entwurf machen.
+      facts: [f1]
+    - text: Die Kantone sollen bei der Arbeit mithelfen.
+      facts: [f2]
+    - text: Die Grundprinzipien der Digitalen Verwaltung Schweiz (DVS) sollen beachtet werden.
+      facts: [f3]
+    - text: Der Bundesrat ist für die Annahme der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Motion demande un article sur la numérisation dans la Constitution fédérale.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral soumette au Parlement un message et un projet visant à inscrire dans la Constitution un article sur la numérisation.
+      facts: [f1]
+    - text: Les cantons doivent être associés à l'élaboration du projet et les principes fondamentaux de l'« Administration numérique suisse » doivent être pris en compte.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Motion veut un nouvel article sur la numérisation dans la Constitution.
+      facts: [f1]
+    - text: Le Conseil fédéral doit préparer un projet.
+      facts: [f1]
+    - text: Les cantons doivent aider à ce travail.
+      facts: [f2]
+    - text: Les principes fondamentaux de l'Administration numérique suisse doivent être pris en compte.
+      facts: [f3]
+    - text: Le Conseil fédéral est pour l'Adoption de la Motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede un articolo sulla digitalizzazione nella Costituzione federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti al Parlamento un messaggio e un disegno di articolo costituzionale sulla digitalizzazione.
+      facts: [f1]
+    - text: Per l'elaborazione della bozza devono essere coinvolti i Cantoni e devono essere osservati i principi fondamentali dell'Amministrazione digitale Svizzera.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole un nuovo articolo sulla digitalizzazione nella Costituzione.
+      facts: [f1]
+    - text: Il Consiglio federale deve preparare un disegno.
+      facts: [f1]
+    - text: I Cantoni devono collaborare al lavoro.
+      facts: [f2]
+    - text: Devono essere rispettati i principi fondamentali dell’Amministrazione digitale Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale è favorevole ad accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament eine Botschaft und einen Entwurf für einen Digitalisierungsartikel in der Bundesverfassung vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament Botschaft und Entwurf für einen Digitalisierungsartikel in der Bundesverfassung vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kantone sollen in die Entwicklung des Entwurfs einbezogen werden.
+  quote: Er entwickelt diesen Entwurf unter Einbezug der Kantone.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Grundprinzipien der Digitalen Verwaltung Schweiz (DVS) sollen beachtet werden.
+  quote: Dabei sollen die Grundprinzipien der von Bund und Kantonen getragenen "Digitale Verwaltung Schweiz (DVS)" beachtet werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: b346963ede8e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9576
+      outputTokens: 2113
+      seconds: 17.5
+      calls: 6
+      chf: 0.012085
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«à l''élaboration du projet»: Der deutsche Satz sagt nur, die Kantone sollen einbezogen werden, nicht spezifisch bei der ''Elaboration'' des Projekts'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«aider à ce travail»: Der deutsche Satz sagt ''mithelfen bei der Arbeit'', die Übersetzung suggeriert ''helfen, dieses Werk zu tun'' – aber eigentlich ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«i Cantoni»: Der deutsche Satz sagt, die Kantone sollen einbezogen werden (sollen), die Übersetzung sagt, sie müssen beteiligt werden (devono).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«devono collaborare»: Der deutsche Satz sagt, die Kantone sollen mithelfen (sollen), die Übersetzung sagt, sie müssen mitarbeiten (devono).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Devono essere rispettati»: Der deutsche Satz sagt, die Grundprinzipien sollen beachtet werden (sollen), die Übersetzung sagt, sie müssen respektiert werden (devono).'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:32+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:c474995d706ff937
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263005
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10024'
+    business: 20263005
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12946
+    outputTokens: 1386
+    seconds: 22.5
+    calls: 9
+    chf: 0.003144
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: DVS'
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: DVS'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: DVS'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: DVS'
+      sentences: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
+      changedSentences: 4
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«sollen gelten»: Die Zitate sagen, die Grundprinzipien sollen ''beachtet werden'', nicht dass sie ''gelten'' sollen.'
+    previous:
+      de.summaryEasy.4: Die Regeln der Digitalen Verwaltung Schweiz (DVS) sollen gelten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

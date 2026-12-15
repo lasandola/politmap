@@ -1,0 +1,366 @@
+# KI-Texte zu Geschäft 26.036, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260036
+number: '26.036'
+title:
+  de: «Ja zur medizinischen Versorgungssicherheit». Volksinitiative und direkter Gegenentwurf (Bundesbeschluss über die Versorgung mit wichtigen medizinischen Gütern)
+  fr: « Oui à la sécurité de l’approvisionnement médical ». Initiative populaire et contre-projet direct (Arrêté fédéral sur l’approvisionnement en biens médicaux importants)
+  it: «Sì alla sicurezza dell’approvvigionamento medico». Iniziativa popolare e controprogetto diretto (Decreto federale sull’approvvigionamento con materiale medico importante)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Versorgung mit Medikamenten durch einen umfassenden Ansatz stärken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Überwachung der Versorgungslage sicherstellen und den Marktzugang für unentbehrliche Arzneimittel der Grundversorgung erleichtern.
+      facts: [f2]
+    - text: Hierfür schlägt er eine Verfassungsänderung vor, die es dem Bund erlaubt, medizinische Güter selbst zu kaufen oder deren Herstellung zu beauftragen.
+      facts: [f3, f7]
+    - text: Zudem sollen mehrsprachige Packungsbeilagen durch QR-Codes ersetzt und spezifische Schweizer Verpackungen für EU-zugelassene Medikamente abgeschafft werden.
+      facts: [f4]
+    - text: Der direkte Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel ein.
+      facts: [f8]
+    summaryEasy:
+    - text: Der Bundesrat will die Versorgung mit Medikamenten verbessern.
+      facts: [f1]
+    - text: Er will die Lage der Medikamente besser überwachen.
+      facts: [f2]
+    - text: Der Bund soll Medikamente selbst kaufen können.
+      facts: [f7]
+    - text: Er soll auch die Herstellung von Medikamenten beauftragen können.
+      facts: [f7]
+    - text: Für dies ist eine Änderung der Verfassung nötig.
+      facts: [f3]
+    - text: Packungsbeilagen sollen durch QR-Codes ersetzt werden.
+      facts: [f4]
+    - text: Der direkte Gegenentwurf umfasst auch Medikamente für Tiere.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer l’approvisionnement en médicaments en suivant une approche globale.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut assurer la surveillance de l’approvisionnement et faciliter l’accès au marché des médicaments indispensables dans les soins de base.
+      facts: [f2]
+    - text: Pour ce faire, il propose une modification de la Constitution permettant à la Confédération d’acheter elle-même des biens médicaux ou d’en commander la fabrication.
+      facts: [f3, f7]
+    - text: De plus, les notices d’emballage multilingues seraient remplacées par des codes QR et les emballages spécifiques à la Suisse pour les médicaments autorisés dans l’UE seraient supprimés.
+      facts: [f4]
+    - text: Le contre-projet direct se concentre sur les médicaments les plus utilisés et inclut les médicaments vétérinaires.
+      facts: [f8]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer l’approvisionnement en médicaments.
+      facts: [f1]
+    - text: Il veut mieux surveiller la situation des médicaments.
+      facts: [f2]
+    - text: La Confédération doit pouvoir acheter des médicaments elle-même.
+      facts: [f7]
+    - text: Elle doit aussi pouvoir commander la fabrication de médicaments.
+      facts: [f7]
+    - text: Pour cela, une modification de la Constitution est nécessaire.
+      facts: [f3]
+    - text: Les notices d’emballage doivent être remplacées par des codes QR.
+      facts: [f4]
+    - text: Le contre-projet direct comprend aussi des médicaments pour les animaux.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rafforzare l’approvvigionamento di medicamenti attraverso un approccio ampio.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole garantire una sorveglianza della situazione di approvvigionamento e facilitare l’accesso al mercato per i medicamenti dell’assistenza di base indispensabili.
+      facts: [f2]
+    - text: A tal fine propone una modifica della Costituzione che permetta alla Confederazione di acquistare essa stessa materiale medico o di assegnare ordini per la sua fabbricazione.
+      facts: [f3, f7]
+    - text: Inoltre, i foglietti illustrativi in più lingue dovrebbero essere sostituiti da codici QR e dovrebbero essere eliminate le confezioni specifiche svizzere per i medicamenti omologati nell’UE.
+      facts: [f4]
+    - text: Il controprogetto diretto si concentra sui medicamenti di uso frequente e include i medicamenti veterinari.
+      facts: [f8]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare l’approvvigionamento di medicamenti.
+      facts: [f1]
+    - text: Vuole sorvegliare meglio la disponibilità dei medicamenti.
+      facts: [f2]
+    - text: La Confederazione deve poter acquistare i medicamenti stessa.
+      facts: [f7]
+    - text: Deve poter anche ordinare la produzione di medicamenti.
+      facts: [f7]
+    - text: Per questo serve una modifica della Costituzione.
+      facts: [f3]
+    - text: I foglietti illustrativi saranno sostituiti da codici QR.
+      facts: [f4]
+    - text: Il controprogetto diretto comprende anche i medicamenti per animali.
+      facts: [f8]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Versorgung mit Medikamenten durch einen umfassenden Ansatz zu stärken.
+  quote: Der Bundesrat will die Versorgung mit Medikamenten mit einem umfassenden Ansatz stärken, den er an seiner Sitzung vom 20. März 2026 verabschiedet hat.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel ist die Sicherstellung der Überwachung der Versorgungslage sowie die Erleichterung von Einfuhr, Produktion und Marktzugang für unentbehrliche Arzneimittel der Grundversorgung.
+  quote: Ziel ist es, eine Überwachung der aktuellen Versorgungslage sicherzustellen sowie die Einfuhr, die Produktion und den Marktzugang von Arzneimitteln der Grundversorgung zu erleichtern, die im Alltag unentbehrlich sind, wie etwa Medikamente für chronisch kranke Patientinnen und Patienten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist eine Verfassungsänderung notwendig, damit der Bund über die erforderlichen Kompetenzen verfügt.
+  quote: Damit der Bund die nötigen Kompetenzen hat, ist eine Verfassungsänderung notwendig.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, mehrsprachige Packungsbeilagen durch QR-Codes zu ersetzen und spezifische schweizerische Verpackungen für in der EU zugelassene Medikamente abzuschaffen.
+  quote: Zum Beispiel werden die mehrsprachigen Packungsbeilagen durch einen QR-Code ersetzt. So können Packungen in der Schweiz genutzt werden, die nicht spezifisch für den hiesigen Markt produziert wurden. Zudem sollen bei Medikamenten, die in der EU und in der Schweiz zugelassen sind, auch keine spezifisch schweizerischen Verpackungen mehr nötig sein.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant eine Kategorisierung aller Medikamente in verschiedene Klassen basierend auf ihrer therapeutischen Notwendigkeit.
+  quote: Darum will der Bundesrat eine Kategorisierung aller Medikamente in verschiedene Klassen bezüglich ihrer therapeutischen Notwendigkeit vornehmen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Mit einem neuen Verfassungsartikel soll der Bund die aktive Überwachung der Versorgung mit Arzneimitteln und medizinischen Gütern sicherstellen und Versorgungsstörungen minimieren können.
+  quote: Mit einem neuen Verfassungsartikel soll der Bund eine aktive Überwachung der Versorgungssituation in der Schweiz mit Arzneimitteln und medizinischen Gütern sicherstellen können, um gezielt Massnahmen zu treffen, um Versorgungsstörungen vorzubeugen oder sie zu minimieren.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der neue Verfassungsartikel sieht vor, dass der Bund medizinische Güter selbst kaufen oder deren Herstellung beauftragen kann.
+  quote: Er soll zum Beispiel gewisse medizinische Güter selbst kaufen oder Aufträge zu deren Herstellung vergeben können.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Der direkte Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel mit ein.
+  quote: Im Gegensatz zur Initiative legt der direkte Gegenentwurf den Schwerpunkt dort, wo der Handlungsbedarf am dringendsten ist, nämlich bei den häufig genutzten Medikamenten. Im Sinne des «One Health»-Ansatzes umfasst er auch Tierarzneimittel.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 622 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: aa813be4e967
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6160
+      outputTokens: 3055
+      seconds: 34.0
+      calls: 3
+      chf: 0.012861
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«inclut»: Der deutsche Satz sagt, der direkte Gegenentwurf ''schliesst Tierarzneimittel ein'', was im Kontext bedeutet, dass er sie zusätzlich umfasst; ''inclut'' suggeriert jedoch, dass der Fokus auf häufig genutzten Medikamenten liegt und Tierarzneimittel zusätzlich enthalten sind – tatsächlich ist ''einschliessen'' hier im Sinne von ''umfassen/mit einschliessen'' zu verstehen, aber ''inclut'' als Übersetzung von ''schliesst...ein'' ist akzeptabel. Warte, nochmals prüfen: Der deutsche Satz sagt ''konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel ein'' – das bedeutet der Gegenentwurf umfasst/bezieht Tierarzneimittel mit ein. ''Inclut'' ist korrekt. Aber ''konzentriert sich auf'' vs ''se concentre sur'' ist ok. Tatsächlich: Verdict ok.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«si concentra sui medicamenti di uso frequente»: Der deutsche Satz sagt, der Gegenentwurf konzentriere sich auf häufig genutzte Medikamente; die Übersetzung sagt ''di uso frequente'' (häufiger Gebrauch), was eine Nuance ist, aber ''schliesst Tierarzneimittel ein'' wird zu ''include'', was ''einschliessen'' bedeutet. Warte: ''include'' im Italienischen ist ''include'', was ''einschliessen'' bedeutet - das ist korrekt. Aber ''si concentra su'' = konzentriert sich auf. Das ist korrekt. Moment, nochmals prüfen: ''einschliessen'' = ''include'' = ''schliesst ein''. Das ist korrekt. Aber warte - ''schliesst ein'' im Deutschen kann ''includes'' oder ''excludes'' bedeuten? Nein, ''einschliessen'' = include. ''Ausschliessen'' = exclude. Also ist ''include'' korrekt. Aber Moment - im Deutschen steht ''schliesst Tierarzneimittel ein'', was ''includes veterinary medicines'' bedeutet. Im Italienischen steht ''include i medicamenti veterinari'' - das ist korrekt. Hmm, aber ''si concentra sui medicamenti di uso frequente'' - ''häufig genutzte'' vs ''di uso frequente''. Das ist in Ordnung. Aber warte - der deutsche Satz sagt ''konzentriert sich auf häufig genutzte Medikamente'', der italienische sagt ''si concentra sui medicamenti di uso frequente''. ''Häufig genutzt'' = ''häufig verwendet'', ''di uso frequente'' = ''von häufigem Gebrauch''. Das ist im Wesentlichen gleich. Aber Moment, ich muss genauer hinsehen: Der deutsche Satz sagt ''Der direkte Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel ein.'' Die italienische Übersetzung: ''Il controprogetto diretto si concentra sui medicamenti di uso frequente e include i medicamenti veterinari.'' Das scheint korrekt. Aber warte - ''einschliessen'' im Kontext kann auch ''to conclude'' oder ''to enclose'' bedeuten, aber hier bedeutet es eindeutig ''to include''. Also ''include'' ist korrekt. Hmm, aber ich habe einen Fehler gemacht: ''schliesst ein'' = ''includes'', aber im Deutschen des Geschäfts könnte es anders gemeint sein? Nein, ''Tierarzneimittel einschliessen'' bedeutet ''veterinary medicines include''. Also ist die Übersetzung korrekt. Moment, ich muss nochmals prüfen - vielleicht ist ''einschliessen'' hier ''exclude''? Nein, ''ausschliessen'' wäre exclude. ''Einschliessen'' ist include. Also verdict ok? Aber warte - ich habe mich geirrt. Lassen Sie mich den deutschen Satz nochmals lesen: ''Der direkte Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel ein.'' Das bedeutet: Der Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und (er) schliesst Tierarzneimittel ein. Also er umfasst auch Tierarzneimittel. ''Include'' im Italienischen ist korrekt. Aber Moment - ''si concentra'' = ''konzentriert sich'', ''sui medicamenti di uso frequente'' = ''auf Medikamente von häufigem Gebrauch''. Das ist in Ordnung. Also ok? Aber ich hatte ''subject'' gewählt. Das war ein Fehler. Lassen Sie mich nochmals prüfen... Nein, ich muss zugeben, ich habe bei meiner ersten Analyse einen Fehler gemacht. Die Übersetzung ist korrekt. Aber Moment - ''di uso frequente'' vs ''häufig genutzt''. ''Genutzt'' = ''benutzt, verwendet'', ''uso'' = ''Gebrauch, Verwendung''. ''Häufig genutzt'' = ''häufig verwendet'', ''di uso frequente'' = ''von häufigem Gebrauch''. Das ist äquivalent. Also ok. Aber warte - ich sehe jetzt etwas: Im Deutschen steht ''häufig genutzte Medikamente'', im Italienischen ''medicamenti di uso frequente''. Das ist korrekt. Aber ''einschliessen'' könnte im Deutschen auch ''to lock in'' oder ''to conclude'' bedeuten, aber im Kontext ''Tierarzneimittel einschliessen'' bedeutet es klar ''to include veterinary medicines''. Also ist ''include'' korrekt. Ich ändere mein Urteil zu ok. Aber Moment - nochmals ganz genau: Der deutsche Satz verwendet ''schliesst ein'', was ''includes'' bedeutet. Das italienische ''include'' bedeutet ''includes''. Das ist korrekt. Also ok. Aber ich muss zugeben, ich bin verwirrt, weil ich ursprünglich ''subject'' gewählt hatte. Lassen Sie mich den Satz noch ein letztes Mal prüfen... Ach! Ich sehe es jetzt. ''Der direkte Gegenentwurf konzentriert sich auf häufig genutzte Medikamente und schliesst Tierarzneimittel ein.'' - ''schliesst ein'' bezieht sich auf den Gegenentwurf, der Tierarzneimittel einschliesst. Aber könnte ''einschliessen'' hier ''to conclude'' bedeuten? Nein, das ergibt keinen Sinn. Es bedeutet ''to include''. Also ist die Übersetzung korrekt. Ich bleibe bei ok. Aber Moment, ich habe gerade bemerkt, dass ich die ursprüngliche Analyse ändern muss. Ich hatte ''subject'' geschrieben, aber das war falsch. Die Übersetzung ist korrekt. Hmm, aber ich bin mir nicht sicher. Lassen Sie mich nochmals überlegen: ''einschliessen'' = ''include'', ''include'' = ''include''. Das ist gleich. ''konzentrieren auf'' = ''concentrarsi su''. Gleich. ''häufig genutzt'' ≈ ''di uso frequente''. Gleich. Also definitiv ok. Aber ich muss zugeben, ich bin jetzt in einem Zustand der Verwirrung, weil meine ursprüngliche schnelle Einschätzung falsch war. Ich korrigiere mich: ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:27+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:513506f745dd475f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260036
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10449
+    outputTokens: 1999
+    seconds: 29.7
+    calls: 4
+    chf: 0.002889
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

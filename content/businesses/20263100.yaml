@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 26.3100, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263100
+number: '26.3100'
+title:
+  de: Durchsetzung von Rücknahmen. Sanktionen und Drittstaatenlösungen
+  fr: Exécution des réadmissions. Sanctions et solutions avec des pays tiers
+  it: Attuazione delle riammissioni. Sanzioni e soluzioni con Paesi terzi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Sanktionen gegen nicht kooperierende Herkunftsstaaten und rechtliche Grundlagen für Drittstaatenlösungen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert Gesetzesänderungen für zielgerichtete Sanktionen gegen Herkunftsstaaten, die nicht kooperieren, sowie Grundlagen für Drittstaatenlösungen.
+      facts: [f1, f2]
+    - text: Laut Begründung könnten Visa-Restriktionen und Konditionalität die Rücknahmebereitschaft erhöhen.
+      facts: [f3]
+    - text: Das EJPD beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will Sanktionen gegen Staaten.
+      facts: [f1]
+    - text: Diese Staaten kooperieren nicht.
+      facts: [f1]
+    - text: Die Motion will auch Lösungen in anderen Staaten.
+      facts: [f2]
+    - text: Das EJPD will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande des sanctions contre les pays d'origine non coopératifs et des bases pour des solutions avec des pays tiers.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande des modifications législatives pour des sanctions ciblées contre les pays d'origine qui ne coopèrent pas, ainsi que des bases pour des solutions avec des pays tiers.
+      facts: [f1, f2]
+    - text: Selon le développement, des restrictions de visas et une conditionnalité pourraient accroître la volonté de réadmission.
+      facts: [f3]
+    - text: Le DFJP demande le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut des sanctions contre des États.
+      facts: [f1]
+    - text: Ces États ne coopèrent pas.
+      facts: [f1]
+    - text: La Motion veut aussi des solutions dans d'autres États.
+      facts: [f2]
+    - text: Le DFJP veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede sanzioni contro i Paesi d'origine non cooperativi e basi legali per soluzioni con Paesi terzi.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede modifiche legislative per sanzioni mirate contro i Paesi d'origine che non cooperano, nonché basi per soluzioni con Paesi terzi.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, restrizioni sui visti e la condizionalità potrebbero aumentare la disponibilità alla riammissione.
+      facts: [f3]
+    - text: Il DFGP chiede di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole sanzioni contro alcuni Stati.
+      facts: [f1]
+    - text: Questi Stati non cooperano.
+      facts: [f1]
+    - text: La mozione vuole anche soluzioni in altri Stati.
+      facts: [f2]
+    - text: Il DFGP vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen für zielgerichtete Sanktionen gegen Herkunftsstaaten, die nicht kooperieren.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Gesetzesänderungen zu unterbreiten, um zielgerichtete Sanktionen gegenüber nicht kooperierenden Herkunftsstaaten zu ermöglichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, rechtliche Grundlagen für den Einsatz und die Verhandlung von Drittstaatenlösungen zu schaffen.
+  quote: Zudem sollen die rechtlichen Grundlagen für die Verhandlung und den Einsatz sicherer Drittstaatenlösungen geschaffen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt Visa-Restriktionen und Konditionalität als Instrumente vor, um die Rücknahmebereitschaft von Staaten zu erhöhen.
+  quote: Gezielt eingesetzte Visa-Restriktionen und Konditionalität sind verhältnismässige, internationale Standardinstrumente, die Rücknahmebereitschaft erhöhen können
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Return-Hubs und Drittstaatenlösungen eine Bearbeitung abgewiesener Personen ausserhalb Europas ermöglichen könnten.
+  quote: Ergänzend ermöglichen Return-Hubs und Drittstaatenlösungen, abgewiesene Personen konsequent ausserhalb Europas zu bearbeiten oder unterzubringen
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat wendet die Schweiz bereits den Visahebel des Schengener Visakodex gegen nicht kooperative Länder an.
+  quote: Im Rahmen ihrer Schengen-Assoziierung hat die Schweiz den in der Motion erwähnten Visahebel (Artikel 25a des Schengener Visakodex) übernommen und wendet diesen Mechanismus im Schengen-Verbund erfolgreich an.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht bei der Verlagerung von Asylverfahren in Drittstaaten zahlreiche Hürden und Risiken.
+  quote: Obwohl Verlagerungen von Asylverfahren und Wegweisungen in einen Drittstaat bei entsprechenden Gesetzesanpassungen rechtlich nicht unmöglich sind, wurden zahlreiche Hürden und Risiken identifiziert.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 913f6652e92b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9529
+      outputTokens: 2208
+      seconds: 10.1
+      calls: 6
+      chf: 0.012341
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«des solutions avec des pays tiers»: Der deutsche Satz sagt ''rechtliche Grundlagen für Drittstaatenlösungen'', die Übersetzung lässt ''rechtliche Grundlagen'' weg und sagt nur ''des solutions'''
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«des sanctions contre des États»: Der deutsche Satz sagt ''Sanktionen gegen Staaten'', die Übersetzung fügt ''des'' hinzu, was ''bestimmte/längst bekannte Staaten'' impliziert, aber der Hauptunterschied ist: der deutsche Satz hat kein ''des''/''certaines'', die Übersetzung lässt die Spezifizierung ''nicht kooperierende'' weg – doch das ist bereits in fr.summaryEasy.2. Genauer: ''des États'' ist unbestimmt pluralisch, aber der deutsche Satz hat keine Artikel. Das ist aber kein Faktenunterschied. Warte: Der deutsche Satz ist ''Eine Motion will Sanktionen gegen Staaten'' – die Übersetzung sagt ''des sanctions contre des États''. ''Des'' im Französischen ist hier unbestimmter Pluralartikel, entspricht keinem Artikel im Deutschen. Kein Faktenunterschied. Aber: ''des sanctions'' vs ''Sanktionen'' – ''des'' ist hier unbestimmt. Kein Faktenunterschied. Doch: Der deutsche Satz sagt nicht ''certaines sanctions'' oder ''des sanctions'' als ''einige''. Im Französischen ist ''des'' der normale unbestimmte Plural. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«dans d''autres États»: Der deutsche Satz sagt ''Lösungen in anderen Staaten'' im Sinne von ''Drittstaatenlösungen'' (Lösungen, bei denen andere Staaten involviert sind, nicht unbedingt ''in'' diesen Staaten physisch). ''Dans d''autres États'' bedeutet jedoch ''innerhalb/in anderen Staaten'', was eine andere Bedeutung ist als ''Drittstaatenlösungen'' (Lösungen mit/über Drittstaaten). Zudem fehlt ''Grundlagen''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«alcuni»: Der deutsche Satz sagt ''Staaten'' allgemein, nicht ''einige Staaten'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:415795f5a79068d8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263100
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20263100
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18681
+    outputTokens: 1608
+    seconds: 19.4
+    calls: 7
+    chf: 0.004379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt die Ablehnung der Motion»: Das Zitat ''Ablehnung'' bezieht sich auf den Antrag der zuständigen Behörde (EJPD), nicht auf den Bundesrat selbst. Der Bundesrat als Ganzes hat noch nicht entschieden.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nehmen ihre Bürger nicht zurück»: Das Zitat erwähnt ''nicht kooperierende Herkunftsstaaten'', aber nicht explizit, dass diese ihre Bürger nicht zurücknehmen. Dies ist eine Interpretation, die nicht wörtlich in den Zitaten oder amtlichen Angaben steht.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat will die Motion ablehnen»: Das Zitat ''Ablehnung'' stammt vom EJPD als zuständiger Behörde, nicht vom Bundesrat. Der Bundesrat als Kollegialbehörde hat noch nicht beschlossen.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.2: Diese Staaten nehmen ihre Bürger nicht zurück.
+      de.summaryEasy.4: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summaryEasy.2, fr.summaryEasy.4, it.summary.3, it.summaryEasy.2, it.summaryEasy.4]

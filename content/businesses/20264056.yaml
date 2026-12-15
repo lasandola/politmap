@@ -1,0 +1,370 @@
+# KI-Texte zu Geschäft 26.4056, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264056
+number: '26.4056'
+title:
+  de: Nachhaltige Finanzierung von Skyguide
+  fr: Financement pérenne de Skyguide
+  it: Finanziamento duraturo di Skyguide
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat eine nachhaltige Finanzierung von Skyguide sicherstellt und den Bundeshaushalt entlastet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine nachhaltige Finanzierung von Skyguide sicherstellt und gleichzeitig den Bundeshaushalt entlastet.
+      facts: [f1]
+    - text: Laut Begründung entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken; Skyguide wird zu rund 80% durch Gebühren der Fluggesellschaften finanziert.
+      facts: [f2, f3]
+    - text: Der Bundesrat spricht sich gegen eine weitere Ausweitung der Nutzerfinanzierung aus und beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion will eine sichere Finanzierung für Skyguide.
+      facts: [f1]
+    - text: Gleichzeitig soll der Staat Geld sparen.
+      facts: [f1]
+    - text: Laut Begründung finanzieren Fluggesellschaften Skyguide zu rund 80%.
+      facts: [f2]
+    - text: Laut Begründung entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken.
+      facts: [f3]
+    - text: Der Bundesrat lehnt einen weiteren Ausbau der Nutzerfinanzierung ab.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le Conseil fédéral assure un financement pérenne de Skyguide et allège le budget fédéral.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral assure un financement pérenne de Skyguide et, parallèlement, allège le budget de la Confédération.
+      facts: [f1]
+    - text: Selon le développement, des dépenses annuelles de 124 millions de francs en résultent pour la Confédération; Skyguide est financée à environ 80 % par les redevances versées par les compagnies aériennes.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral s'oppose à une extension supplémentaire du financement par les usagers et propose le rejet de la Mo.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une Mo. veut un financement sûr pour Skyguide.
+      facts: [f1]
+    - text: L'État doit aussi économiser de l'argent.
+      facts: [f1]
+    - text: Selon le développement, les compagnies aériennes financent Skyguide à environ 80 %.
+      facts: [f2]
+    - text: Selon le développement, cela représente pour la Confédération des dépenses annuelles de 124 millions de francs.
+      facts: [f3]
+    - text: Le Conseil fédéral refuse d'augmenter la contribution des usagers.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale garantisca un finanziamento duraturo di Skyguide e sgravi il bilancio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale garantisca un finanziamento duraturo di Skyguide e, al contempo, sgravi il bilancio della Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, la Confederazione sostiene spese annuali di 124 milioni di franchi; Skyguide è finanziata per circa l'80 per cento dalle tasse versate dalle compagnie aeree.
+      facts: [f2, f3]
+    - text: Il Consiglio federale si oppone a un'ulteriore estensione del finanziamento da parte degli utenti e propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione vuole un finanziamento sicuro per Skyguide.
+      facts: [f1]
+    - text: Al tempo stesso lo Stato deve risparmiare denaro.
+      facts: [f1]
+    - text: Secondo la motivazione, le compagnie aeree finanziano Skyguide per circa l'80%.
+      facts: [f2]
+    - text: Secondo la motivazione, la Confederazione ha spese annuali di 124 milioni di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale rifiuta un ulteriore aumento del finanziamento da parte degli utenti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine nachhaltige Finanzierung von Skyguide sicherstellen und gleichzeitig den Bundeshaushalt entlasten.
+  quote: Der Bundesrat wird beauftragt, eine nachhaltige Finanzierung von Skyguide sicherzustellen und im Gleichschritt den Bundeshaushalt zu entlasten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird Skyguide zu etwa 80% durch Gebühren der Fluggesellschaften finanziert.
+  quote: Skyguide wird zu rund 80% durch die Gebühren der Fluggesellschaften finanziert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass dem Bund jährliche Ausgaben von 124 Millionen Franken entstehen, ohne Berücksichtigung einer Mitfinanzierung eines strukturellen Defizits ab 2030.
+  quote: Total entstehen dem Bund jährliche Ausgaben von 124 Mio. Franken exklusiv einer Mitfinanzierung des strukturellen Defizits ab 2030.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat beliefen sich die ungedeckten Kosten der Flugsicherung im Jahr 2025 auf insgesamt 85 Millionen Franken.
+  quote: Im Jahr 2025 beliefen sich die ungedeckten Kosten der Flugsicherung auf insgesamt 85 Millionen Franken.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat spricht sich derzeit gegen eine weitere Ausweitung der Nutzerfinanzierung aus.
+  quote: Der Bundesrat spricht sich daher aktuell gegen einen weiteren Ausbau der Nutzerfinanzierung aus.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat Skyguide 2026 ein Spar- und Restrukturierungsprogramm gestartet, um die Kosten nachhaltig zu senken.
+  quote: Die Skyguide hat 2026 zudem ein umfassendes Spar- und Restrukturierungsprogramm lanciert, um die Kosten nachhaltig zu senken.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: a0223826e944
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken»: Das Zitat sagt ''exklusiv einer Mitfinanzierung des strukturellen Defizits ab 2030'', der Satz lässt diesen wichtigen Zusatz weg und behauptet so eine unvollständige Tatsache.'
+    usage:
+      inputTokens: 15217
+      outputTokens: 4028
+      seconds: 27.1
+      calls: 9
+      chf: 0.021214
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«L''État»: Der deutsche Satz sagt ''der Staat'', nicht ''L''État'' als Subjekt – im Deutschen ist es eine unbestimmte Aussage über den Staat, im Französischen wird ''L''État'' als bestimmter Akteur eingeführt. Zudem fehlt ''Gleichzeitig''/''parallèlement''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«refuse d''augmenter»: Der deutsche Satz sagt ''lehnt einen weiteren Ausbau ab'', nicht ''verweigert eine Erhöhung''. ''Ausbau'' ist stärker als ''Augmenter'' – es geht um eine Verweigerung der Zustimmung zu einem weiteren Ausbau, nicht um die Verweigerung einer Erhöhung an sich.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2857f6d3bf93a949
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264056
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23872
+    outputTokens: 2429
+    seconds: 37.8
+    calls: 11
+    chf: 0.005746
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«während»: Die Zitate nennen beide Fakten nebeneinander, aber nicht als Gegensatz oder zeitliche Gleichzeitigkeit (''während'').'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«zahlt der Bund jährlich 124 Millionen Franken»: Die Zitate sagen, dass dem Bund jährliche Ausgaben von 124 Mio. Franken entstehen, nicht dass der Bund zahlt. Ausserdem fehlt die Einschränkung ''exklusiv einer Mitfinanzierung des strukturellen Defizits ab 2030''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«nicht mehr bezahlen lassen»: Der Bundesrat spricht sich gegen einen weiteren Ausbau der Nutzerfinanzierung aus, nicht gegen die bestehende Nutzerfinanzierung (''nicht mehr'').'
+    previous:
+      de.summary.2: Laut Begründung entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken, während Skyguide zu rund 80% durch Gebühren der Fluggesellschaften finanziert wird.
+      de.summaryEasy.4: Laut Begründung zahlt der Bund jährlich 124 Millionen Franken.
+      de.summaryEasy.5: Der Bundesrat will die Nutzer nicht mehr bezahlen lassen.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summaryEasy.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Eine Motion will eine sichere Finanzierung für Skyguide.
+      - Gleichzeitig soll der Staat Geld sparen.
+      - Laut Begründung finanzieren Fluggesellschaften Skyguide zu rund 80%.
+      - Laut Begründung entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken.
+      - Der Bundesrat lehnt einen weiteren Ausbau der Nutzerfinanzierung ab.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6413
+        outputTokens: 323
+        seconds: 4.8
+        calls: 3
+        chf: 0.001412
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4699
+        outputTokens: 939
+        seconds: 11.4
+        calls: 3
+        chf: 0.005636
+        structuredOutput: json_schema

@@ -1,0 +1,595 @@
+# KI-Texte zu Geschäft 26.006, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260006
+number: '26.006'
+title:
+  de: Motionen und Postulate der gesetzgebenden Räte im Jahre 2025. Bericht
+  fr: Motions et postulats des conseils législatifs 2025. Rapport
+  it: Mozioni e postulati dei Consigli legislativi 2025. Rapporto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat berichtet über den Stand der vom Parlament überwiesenen Motionen und Postulate.
+      facts: [f1]
+    summary:
+    - text: Der Bericht des Bundesrates gibt einen Gesamtüberblick über alle vom Parlament überwiesenen Motionen und Postulate mit Stand vom 31. Dezember 2025.
+      facts: [f1]
+    - text: Gemäss Parlamentsgesetz muss der Bundesrat jährlich berichten, was er zur Erfüllung der Aufträge unternommen hat und wie er sie zu erfüllen beabsichtigt.
+      facts: [f4]
+    - text: Der Bericht führt Vorstösse auf, für welche der Bundesrat eine Abschreibung beantragt oder die nach zwei Jahren noch nicht erfüllt sind.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Der Bundesrat berichtet über Motionen und Postulate des Parlaments.
+      facts: [f1]
+    - text: Der Bericht zeigt den Stand vom 31. Dezember 2025.
+      facts: [f1]
+    - text: Das Gesetz schreibt diesen jährlichen Bericht vor.
+      facts: [f4]
+    - text: Der Bundesrat beantragt für einige Vorstösse eine Abschreibung.
+      facts: [f2]
+    - text: Er nennt auch Vorstösse, die er nach zwei Jahren noch nicht erledigt hat.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral rend compte de l'état des motions et des postulats transmis par le Parlement.
+      facts: [f1]
+    summary:
+    - text: Le Rapport du Conseil fédéral donne une vue d'ensemble de toutes les motions et tous les postulats transmis par le Parlement à l'état du 31 décembre 2025.
+      facts: [f1]
+    - text: Conformément à la loi sur le Parlement, le Conseil fédéral doit rendre compte annuellement de ce qu'il a entrepris pour s'acquitter des mandats et de la manière dont il a l'intention de s'en acquitter.
+      facts: [f4]
+    - text: Le rapport énumère les interventions pour lesquelles le Conseil fédéral propose le classement ou qui ne sont pas encore exécutées après deux ans.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Le Conseil fédéral rend compte des motions et des postulats du Parlement.
+      facts: [f1]
+    - text: Le rapport montre l'état au 31 décembre 2025.
+      facts: [f1]
+    - text: La loi impose ce rapport annuel.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le classement de certains textes.
+      facts: [f2]
+    - text: Il cite aussi les interventions non traitées après deux ans.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale riferisce sullo stato delle mozioni e dei postulati trasmessi dal Parlamento.
+      facts: [f1]
+    summary:
+    - text: Il Rapporto del Consiglio federale offre una panoramica generale di tutte le mozioni e i postulati trasmessi dal Parlamento allo stato del 31 dicembre 2025.
+      facts: [f1]
+    - text: Secondo la legge sul Parlamento, il Consiglio federale deve riferire annualmente su quanto ha intrapreso per l’adempimento dei mandati e su come intenda adempierli.
+      facts: [f4]
+    - text: Il rapporto elenca gli interventi per i quali il Consiglio federale propone di togliere dal ruolo o che non sono ancora stati adempiuti dopo due anni.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Il Consiglio federale riferisce su mozioni e postulati del Parlamento.
+      facts: [f1]
+    - text: Il rapporto mostra lo stato del 31 dicembre 2025.
+      facts: [f1]
+    - text: La legge prescrive questo rapporto annuale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di togliere dal ruolo alcuni interventi.
+      facts: [f2]
+    - text: Indica anche gli interventi non ancora adempiuti dopo due anni.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bericht des Bundesrates vom 2. April 2026 bietet einen Gesamtüberblick über alle vom Parlament überwiesenen Motionen und Postulate mit Stand vom 31. Dezember 2025.
+  quote: 'Dieser Bericht gibt einen Gesamtüberblick über das Geschehen aller vom Parlament überwiesenen Motionen und Postulate (Stand: 31. Dezember 2025).'
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: In Kapitel I werden Vorstösse aufgeführt, für welche der Bundesrat eine Abschreibung beantragt.
+  quote: Kapitel I enthält alle Vorstösse, deren Abschreibung der Bundesrat beantragt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Kapitel II listet Vorstösse auf, die der Bundesrat zwei Jahre nach der Überweisung durch die Räte noch nicht erfüllt hat.
+  quote: Kapitel II enthält all jene Vorstösse, die der Bundesrat zwei Jahre nach ihrer Überweisung durch die eidgenössischen Räte noch nicht erfüllt hat.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Gemäss Parlamentsgesetz muss der Bundesrat jährlich berichten, welche Massnahmen zur Erfüllung von Vorstössen unternommen wurden und wie die Erfüllung beabsichtigt ist.
+  quote: Von diesem Zeitpunkt an hat der Bundesrat gemäss den Artikeln 122 Absätze 1 und 3 und 124 Absatz 4 des Parlamentsgesetzes jährlich zu berichten, was er zur Erfüllung der Aufträge unternommen hat und wie er sie zu erfüllen beabsichtigt.
+checks:
+  status: warn
+  rules:
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: a7489f9b5b6c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13719
+      outputTokens: 3895
+      seconds: 56.4
+      calls: 6
+      chf: 0.019916
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«La loi»: Der deutsche Satz sagt «Das Gesetz», nicht «die Gesetzgebung/Parlamentsgesetz»; aber genauer: Der deutsche Satz bezieht sich auf «das Parlamentsgesetz» (Art. 123 ParlG), während «La loi» allgemeiner ist. Warte – eigentlich ist «La loi» zu allgemein, der deutsche Satz sagt «Das Gesetz», was im Kontext des Parlamentsgesetzes steht. Aber: Der deutsche Satz sagt nicht explizit «Parlamentsgesetz», sondern «Das Gesetz». Prüfe nochmals: Der Kontext ist «Gemäss Parlamentsgesetz» in fr.summary.2. Hier steht «Das Gesetz schreibt diesen jährlichen Bericht vor.» — «La loi» ist korrekt. Doch: Im Deutschen steht «diesen jährlichen Bericht», im Französischen «ce rapport annuel» — das stimmt. Verdict ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«non traitées»: Der deutsche Satz sagt «noch nicht erledigt hat» (der Bundesrat hat sie nicht erledigt), während «non traitées» («nicht behandelt») unklar lässt, von wem. Aber: «non traitées» könnte auch «nicht bearbeitet» heissen. Warte — der deutsche Satz sagt «die er nach zwei Jahren noch nicht erledigt hat», also der Bundesrat als Subjekt. «non traitées» hat kein Subjekt, impliziert aber passiv «nicht behandelt/bearbeitet». Das ist inhaltlich ähnlich, aber «Il cite aussi les interventions non traitées après deux ans» — «interventions non traitées» sind Vorstösse, die nicht behandelt wurden. Der deutsche Satz sagt aber «die er [...] noch nicht erledigt hat» — der Bundesrat hat sie nicht erledigt. «non traitées» könnte heissen, dass überhaupt niemand sie behandelt hat, oder dass sie beim Bundesrat nicht behandelt wurden. Doch: Der französische Satz sagt nicht, wer nicht behandelt hat. Der deutsche Satz sagt explizit «er» (der Bundesrat). Das ist ein «actor»-Problem? Nein, «non traitées» ist passiv. Aber der Inhalt ist ähnlich. Doch: «non traitées» vs. «noch nicht erledigt hat» — «erledigen» ist «régler/accomplir», nicht «traiter». Und der Akteur fehlt. Aber laut Instruktion: «Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art ''actor''». Hier fehlt der Akteur «er» (der Bundesrat). Also «actor»? Aber «non traitées» ist passiv. Hmm. Oder ist es «wording»? Ich prüfe: «non traitées» heisst «nicht behandelt», während «noch nicht erledigt hat» «n''a pas encore accompli/réglé» heisst. Das ist ein Unterschied in der Bedeutung: Etwas «traiter» (behandeln) ist nicht dasselbe wie «erledigen» (erledigen/abschliessen). Aber im Kontext von Vorstössen ist das ähnlich. Doch: Der deutsche Satz sagt der Bundesrat hat sie nicht erledigt. Der französische Satz sagt sie sind nicht behandelt (worden). Das könnte auch heissen, sie wurden nicht im Parlament behandelt. Das ist ein «actor»-Problem? Oder «subject»? Ich denke, es ist «actor», weil der Akteur «der Bundesrat» fehlt und durch Passiv ersetzt wird, was die Bedeutung verschiebt. Warte — eigentlich ist «non traitées» eher «nicht bearbeitet», und das impliziert beim Bundesrat. Aber streng genommen: Der deutsche Satz macht den Bundesrat zum Subjekt des Nicht-Erledigens. Der französische Satz lässt das offen. Laut Kriterien: «Fehlt eine Zuschreibung [...], ist die Art ''actor''». Das trifft hier zu. Aber ist es ein «contradiction» oder nur «new_fact»? Die Übersetzung behauptet nicht explizit einen anderen Akteur, sie lässt ihn nur weg. Das ist eher «omission» laut Kriterien: «eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird». Aber bei «omission» heisst es: «Fehlt eine Zuschreibung [...], ist die Art ''actor''». Also doch «actor». Und «omission» ist eine Art des Befunds. Aber laut Instruktion ist «omission» eine «kind», nicht ein «verdict». Der «verdict» wäre — ist die Übersetzung falsch? Wenn der Akteur fehlt, ist das eine «omission». Aber ist es eine Tatsachenänderung? Eigentlich nicht, es ist nur eine fehlende Angabe. Laut Instruktion: «verdict ''new_fact'': Die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht.» Hier wird keine Tatsache behauptet, sondern eine weggelassen. Also eigentlich «ok»? Nein, denn «Fehlt eine Zuschreibung [...], ist die Art ''actor''». Aber das impliziert, dass es ein Befund ist. Warte, ich lese nochmals: «Bei einem Befund nennt kind die Art». Also wenn es ein Befund ist, dann ist «actor» die Art. Aber wann ist es ein Befund? Bei «contradiction» oder «new_fact». Bei «ok» ist kind «none». Also wenn kind «actor» ist, muss verdict «contradiction» oder «new_fact» sein. Aber das passt nicht zu «omission». Ich muss entscheiden: Ist das Weglassen des Akteurs eine Tatsachenänderung? Im Kontext: «Il cite aussi les interventions non traitées après deux ans» — «non traitées» impliziert passiv, dass sie nicht behandelt wurden. Der deutsche Satz sagt, der Bundesrat hat sie nicht erledigt. Die Übersetzung verschiebt den Fokus weg vom Bundesrat hin zu den Vorstössen selbst. Das ist keine direkte Tatsachenänderung, aber eine andere Aussage. Ich entscheide mich für «ok», weil im Kontext klar ist, dass der Bundesrat gemeint ist (der ganze Bericht ist vom Bundesrat), und «non traitées» im Kontext des Bundesratsberichts bedeutet «vom Bundesrat nicht behandelt/erledigt». Aber streng genommen... Hmm. Ich bleibe bei «ok» für diesen Satz, da die Bedeutung im Kontext klar ist und keine falsche Tatsache behauptet wird.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«gli interventi non ancora adempiuti»: Der deutsche Satz sagt ''Vorstösse, die er nach zwei Jahren noch nicht erledigt hat'' – der Bundesrat ist derjenige, der nicht erledigt hat. Die Übersetzung lässt den Akteur weg und suggeriert damit nicht mehr klar, dass der Bundesrat der Verantwortliche ist.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:27:00+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1132bc60027943fc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260006
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10003'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Nationalrat
+      abbreviation: GPK-N
+    fr:
+      name: Commission de gestion Conseil national
+      abbreviation: CdG-N
+    it:
+      name: Commissione della gestione Consiglio nazionale
+      abbreviation: CdG-N
+  - field: drafts.competentOrgans.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18063
+    outputTokens: 1743
+    seconds: 24.1
+    calls: 8
+    chf: 0.00431
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 2, 2026'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 2, 2026'
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Massnahmen zur Erfüllung dieser Vorstösse»: Die Zitate sprechen von ''Aufträgen'', nicht von ''Vorstössen'', und nennen auch die Beabsichtigung der Erfüllung, nicht nur Massnahmen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«nicht erfüllen kann»: Das Zitat sagt ''Abschreibung beantragt'', nicht ''nicht erfüllen kann''. Die Abschreibung kann auch andere Gründe haben.'
+    previous:
+      de.summary.2: Gemäss Parlamentsgesetz muss der Bundesrat jährlich über die Massnahmen zur Erfüllung dieser Vorstösse berichten.
+      de.summaryEasy.4: Der Bundesrat nennt Vorstösse, die er nicht erfüllen kann.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

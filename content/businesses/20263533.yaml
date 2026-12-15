@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 26.3533, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263533
+number: '26.3533'
+title:
+  de: Einheitliches System zur Anordnung der Listen bei Nationalratswahlen
+  fr: Système uniforme de présentation des listes lors des élections du Conseil national
+  it: Sistema uniforme per la presentazione delle liste in occasione delle elezioni del Consiglio nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein einheitlicheres System zur Anordnung der Listen bei Nationalratswahlen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Änderung des Bundesgesetzes über die politischen Rechte für ein einheitlicheres und verständlicheres System bei der Anordnung der Listen.
+      facts: [f1]
+    - text: Listen- und Unterlistenverbindungen sollen auf den Wahlzetteln deutlicher sichtbar sein, wobei Unterlisten direkt bei der Hauptliste stehen sollen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion will die Anordnung der Listen bei Wahlen ändern.
+      facts: [f1]
+    - text: Das System soll für die Wählenden verständlicher werden.
+      facts: [f1]
+    - text: Verbindungen zwischen Listen sollen auf den Zetteln klarer sichtbar sein.
+      facts: [f2]
+    - text: Unterlisten sollen direkt bei der Hauptliste stehen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La Motion demande un système plus uniforme pour l'organisation des listes lors des élections du Conseil national.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la loi fédérale sur les droits politiques pour un système plus uniforme et compréhensible dans l'organisation des listes.
+      facts: [f1]
+    - text: Les apparentements et les sous-apparentements de listes doivent être plus visibles sur les bulletins de vote, les sous-listes devant figurer directement après la liste principale.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La Motion veut changer l'organisation des listes lors des élections.
+      facts: [f1]
+    - text: Le système doit être plus compréhensible pour les électeurs.
+      facts: [f1]
+    - text: Les liens entre les listes doivent être plus clairs sur les bulletins.
+      facts: [f2]
+    - text: Les sous-listes doivent être placées après la liste principale.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede un sistema più uniforme per la presentazione delle liste nelle elezioni del Consiglio nazionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sui diritti politici per un sistema più uniforme e comprensibile nella presentazione delle liste.
+      facts: [f1]
+    - text: Le congiunzioni e le sotto-congiunzioni di liste devono essere più chiaramente visibili sulle schede di voto, e le sotto liste devono figurare direttamente dopo la lista principale.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione vuole cambiare la presentazione delle liste nelle elezioni.
+      facts: [f1]
+    - text: Il sistema deve essere più comprensibile per chi vota.
+      facts: [f1]
+    - text: I collegamenti tra le liste devono essere più chiari sulle schede.
+      facts: [f2]
+    - text: Le sotto liste devono stare subito dopo la lista principale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Bundesgesetzes über die politischen Rechte für ein einheitlicheres System bei der Anordnung der Listen.
+  quote: 'Der Bundesrat wird beauftragt, folgende Änderung des Bundesgesetzes über die politischen Rechte auszuarbeiten: Schaffung eines einheitlichen und für die Wählenden verständlicheren Systems zur Anordnung der Listen.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Listen- und Unterlistenverbindungen sollen auf den Wahlzetteln deutlicher sichtbar sein.
+  quote: Listen- und Unterlistenverbindungen sollen auf den Wahlzetteln klarer erkennbar sein.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Unterlisten sollen direkt bei der Hauptliste stehen und verbundene Listen geschlossen dargestellt werden.
+  quote: Unterlisten sind direkt bei der jeweiligen Hauptliste aufzuführen; miteinander verbundene Listen sollen geschlossen dargestellt werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: deutlich
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 0e4ecf17ce01
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4790
+      outputTokens: 911
+      seconds: 7.8
+      calls: 3
+      chf: 0.005607
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pour les électeurs»: Der deutsche Satz sagt nicht, für wen das System verständlicher werden soll; die Wählenden werden nicht genannt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«après»: Der deutsche Satz sagt ''direkt bei'' (direkt neben/an), die Übersetzung sagt ''après'' (nach/danach), was eine andere räumliche Anordnung bedeutet.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:42+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:4d28e70ec6b14563
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263533
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 5621
+    outputTokens: 1140
+    seconds: 12.8
+    calls: 4
+    chf: 0.00158
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
