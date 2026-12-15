@@ -6,7 +6,7 @@ import { abbrs } from '../lib/groups'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
-import { chronological } from '../lib/votes'
+import { businessLine, businessRef, chronological } from '../lib/votes'
 import { AiTeaser } from './AiText'
 import { PatternGlyph } from './PatternGlyph'
 import { TopicPills } from './Topics'
@@ -70,13 +70,17 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           const otherN = c.votes.filter((v, j) => !v.filtered && idx[j] == null).length
           const hit = selected != null ? idx.filter((i) => i === selected).length : c.counted
           const dim = (selected != null && hit === 0) || (!!topic && !voteInTopic(report, first, topic))
-          const href = c.counted === 1 ? votePath(lang, council, scope, c.votes.find((v) => !v.filtered)!.id) : `${sectionPath(lang, 'votes', council, scope)}?q=${encodeURIComponent(b.number)}`
+          const href = c.counted === 1 ? votePath(lang, council, scope, c.votes.find((v) => !v.filtered)!.id) : `${sectionPath(lang, 'votes', council, scope)}?q=${encodeURIComponent(businessRef(b, lang))}`
           return (
             // id: Sprungziel der Faktenkarte «zum selben Geschäft» im Kopf der Bilanz
             <article key={c.key} id={`biz-${c.key}`} className={`biz-card${dim ? ' dim' : ''}`}>
               <p className="biz-meta">
-                <span className="num">{b.number}</span>
-                <span aria-hidden="true">·</span>
+                {b.number && (
+                  <>
+                    <span className="num">{b.number}</span>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
                 <span>{when}</span>
                 <TopicPills report={report} businessId={first.businessId} max={2} />
               </p>
@@ -121,7 +125,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
       )}
       {notCounted.length > 0 && (
         <p className="note biz-not-counted">
-          {m.cards.notCounted(notCounted.map((c) => `${c.votes[0].business.number} ${pick(c.votes[0].business.title, lang).trim()}`).join(' · '))}
+          {m.cards.notCounted(notCounted.map((c) => businessLine(c.votes[0].business, lang)).join(' · '))}
         </p>
       )}
     </div>

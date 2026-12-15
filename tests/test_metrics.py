@@ -321,7 +321,8 @@ def test_export_report_invariants(session):
     assert [g["code"] for g in report["groups"]] == result.groups
     assert "FRAKTIONSLOS" not in {g["code"] for g in report["groups"]}
     # Feste Anzeigefolge (Entscheid), unabhängig von der Achse
-    assert report["displayOrder"] == ["G", "S", "GL", "M-E", "RL", "V"]
+    assert report["displayOrder"] == list(RULES.get("display", "group_order"))
+    assert [c for c in report["displayOrder"] if c in SEATS] == ["G", "S", "GL", "M-E", "RL", "V"]
     # Bootstrap-Anteile gerundet, damit jeder Rechner denselben Export ergibt (AJ1)
     shares = [*report["orderStability"].values(), *report["axis"]["centerBootstrap"].values()]
     assert shares and all(round(x, 2) == x for x in shares)
@@ -740,7 +741,11 @@ def test_display_order_covers_groups_yaml():
     from pipeline.paths import CONFIG
 
     labels = yaml.safe_load((CONFIG / "groups.yaml").read_text(encoding="utf-8"))
-    assert display_order(RULES, labels) == ["G", "S", "GL", "M-E", "RL", "V"]
+    # Frühere Codes der Schnittstelle (Regeln 0.14.1): Mitte-Block an der Stelle der Mitte
+    assert display_order(RULES, labels) == [
+        "G", "S", "GL", "BD", "C", "CE", "M-CEB", "M-E", "RL", "V"
+    ]  # fmt: skip
+    assert {"BD", "C", "CE", "M-CEB"} <= set(labels)
     order = {**RULES.raw, "display": {"group_order": ["G", "S", "V"]}}
     with pytest.raises(ValueError, match="fehlen in display.group_order"):
         display_order(Rules(RULES.version, order), labels)

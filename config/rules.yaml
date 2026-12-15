@@ -8,7 +8,9 @@
 # 0.13.0: Seite der Mehrheit (majority_side, Exportfeld majoritySide), keine Schwelle geändert.
 # 0.14.0: Session-Stories (stories, Exportdatei stories-<sessionId>.json), keine Schwelle einer
 # bestehenden Kennzahl geändert.
-version: "0.14.0"
+# 0.14.1: Frühere Fraktionscodes (BD, C, CE, M-CEB) in display.group_order, reine Darstellung,
+# keine Kennzahl geändert.
+version: "0.14.1"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -64,7 +66,7 @@ group_position:
   # Position, nicht auf der Achse, nicht in Koalitionen, im Export ohne Stimmenzahlen.
   # Sonst stünden die Stimmen einzelner Personen als «Fraktion» in den Daten
   # (im Ständerat hat die GLP ein Mitglied). Gezählt werden die verschiedenen Mitglieder
-  # der Fraktion in den Einzelstimmen der Session.
+  # der Fraktion in den Einzelstimmen der letzten Session der Achsengrundlage (docs/methode.md).
   min_members:                    # Entscheid 6.12.2026: ab 3 Mitgliedern
     NR: 3
     SR: 3
@@ -133,9 +135,13 @@ display:
   # Feste Folge der Fraktionen in allen Grafiken, Tabellen und Texten, in beiden Räten
   # gleich (Entscheid 6.12.2026: «grüne, sp, glp, mitte, fdp, svp. das schema muss
   # immer gleich sein»). Reine Darstellung, ändert keine Kennzahl: Achse, Zentrum und
-  # Seiten rechnen weiter aus den Daten (axisOrder). Im Export als displayOrder. Jeder Code
-  # aus config/groups.yaml muss hier stehen; frühere Codes kommen mit ihrer Legislatur dazu.
-  group_order: [G, S, GL, M-E, RL, V]
+  # Seiten rechnen weiter aus den Daten (axisOrder). Im Export als displayOrder, immer die
+  # ganze Folge, auch Codes ohne Fraktion im Ausschnitt. Jeder Code aus config/groups.yaml
+  # muss hier stehen. Frühere Codes der Schnittstelle für ältere Legislaturen (Regeln 0.14.1):
+  # der Mitte-Block (C, CE: CVP bzw. CVP-EVP, M-CEB: CVP-EVP-BDP bis März 2021, M-E) an der
+  # Stelle der Mitte, die BDP (BD) zwischen GLP und Mitte. Gezeigt werden nur die Fraktionen
+  # des Ausschnitts; Codes ohne Fraktion dort ändern die Folge der übrigen nicht.
+  group_order: [G, S, GL, BD, C, CE, M-CEB, M-E, RL, V]
 
 patterns:
   # Muster = Menge der Fraktionen in der Mehrheit einer gezählten Abstimmung (Vision,

@@ -4,7 +4,7 @@ import { formatDayLong, pick, useI18n, voteSubline } from '../i18n'
 import { Link } from '../layout/Link'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
-import { KINDS, businessRuns, kindOf, patternOfVote, subjectText, voteKind } from '../lib/votes'
+import { KINDS, businessRef, businessRuns, kindOf, patternOfVote, subjectText, voteKind } from '../lib/votes'
 import { MajorityPattern } from '../viz/MajorityPattern'
 import { TopicPills } from '../viz/Topics'
 import { VoteCell } from '../viz/VoteCell'
@@ -73,7 +73,7 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
                   </span>
                   <span className="vr-main">
                     <span className="vr-title">
-                      <span className="vr-num">{v.business.number}</span> <strong>{title(pick(v.business.title, lang))}</strong>
+                      {v.business.number && <span className="vr-num">{v.business.number}</span>} <strong>{title(pick(v.business.title, lang))}</strong>
                     </span>
                     <span className="vr-sub">{[subject, m.voteType[v.voteType]].filter(Boolean).join(' · ')}</span>
                     {at && <span className="visually-hidden">{m.thread.pos(at.i, at.n)}</span>}
@@ -111,7 +111,7 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
                 </span>
                 <span className="vr-main">
                   <span className="vr-title">
-                    <span className="vr-num">{first.business.number}</span> <strong>{title(pick(first.business.title, lang))}</strong>
+                    {first.business.number && <span className="vr-num">{first.business.number}</span>} <strong>{title(pick(first.business.title, lang))}</strong>
                   </span>
                   <span className="vr-sub">
                     <strong>{m.votes.runCount(n)}</strong>
@@ -137,7 +137,7 @@ export function VoteDays({ report, council, scope, votes, groups, positions, ope
                   </svg>
                 </button>
               </div>
-              <ol className="run-list" id={listId} aria-label={m.thread.run(n, run.businessNumber)} hidden={!open}>
+              <ol className="run-list" id={listId} aria-label={m.thread.run(n, run.businessNumber ?? businessRef(run.items[0].business, lang))} hidden={!open}>
                 {rows}
               </ol>
             </li>

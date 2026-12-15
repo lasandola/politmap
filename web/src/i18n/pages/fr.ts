@@ -473,9 +473,9 @@ const pages: PageMessages = {
       },
       evaluated: (council, sessions) => `Analysé au ${council}\u202f: ${sessions}.`,
       timelineHint: 'Une case correspond à une session ordinaire. Pleine\u202f: analysée\u202f; en pointillé\u202f: pas encore analysée.',
-      more: [
-        'L’interface n’attribue les votes du Conseil des États à aucune session. Nous les attribuons par la date\u202f: un vote appartient à une session s’il se situe entre son premier et son dernier jour. Depuis 2022, chaque vote tombe dans exactement une session.',
-        'En cas de sièges vacants, il y a moins de voix individuelles que de sièges, par moments 199 au Conseil national, 44 ou 45 au Conseil des États. La vérification se fait donc par rapport au résultat de l’interface, pas au nombre de sièges.',
+      more: (srSince) => [
+        `L’interface n’attribue les votes du Conseil des États à aucune session. Nous les attribuons par la date\u202f: un vote appartient à une session s’il se situe entre son premier et son dernier jour. ${srSince != null ? `Depuis ${srSince}, chaque` : 'Chaque'} vote du Conseil des États tombe dans exactement une session.`,
+        'Lorsqu’un siège est vacant, il y a moins de voix individuelles que de sièges. La vérification se fait donc par rapport au résultat de l’interface, pas au nombre de sièges.',
         'Pour certains votes, l’interface ne fournit pas d’objet avec numéro. Ils comptent comme tous les autres, mais apparaissent sans lien vers Curia Vista.',
       ],
     },
@@ -510,7 +510,8 @@ const pages: PageMessages = {
           ['P', 'présidence', 'ne compte pour aucun groupe'],
         ],
         unknown: 'Un code inconnu interrompt le traitement, plutôt que de compter faux en silence.',
-        sums: 'Pour chaque vote, les voix individuelles doivent correspondre, code par code, au résultat que l’interface indique elle-même. Il n’y a jamais plus de voix individuelles que de sièges (200 ou 46). Sinon, le traitement s’interrompt et rien n’est publié.',
+        sums: (nr, sr) =>
+          `Pour chaque vote, les voix individuelles doivent correspondre, code par code, au résultat que l’interface indique elle-même. Il n’y a jamais plus de voix individuelles que de sièges${nr != null && sr != null ? ` (${nr} ou ${sr})` : ''}. Sinon, le traitement s’interrompt et rien n’est publié.`,
         final: 'Un bilan n’est terminé que si le téléchargement a eu lieu après le dernier jour de session (heure de Zurich). Avant, il est provisoire.',
         checks:
           'Le deuxième programme ne partage aucun code avec l’analyse. Il recalcule à partir des données brutes le chiffre clé, le classement de chaque vote et les positions des groupes, et vérifie des règles comme «\u202fpas de parts sous le minimum\u202f» et «\u202fchaque citation d’un texte IA figure mot pour mot dans la source\u202f». Une erreur bloque une publication automatique.',
