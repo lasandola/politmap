@@ -2,7 +2,7 @@
 // der neusten Session (Ziel von «Bilanz», 11.12.2026), die neuste Legislatur beider Räte (12.12.2026)
 // sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien), dazu die
 // Stapel der Session-Stories der neusten Session (/de/5216/stories/2026-12-10/, je Stapel drei Dateien; nur
-// diese stehen in der Sitemap, web/seo.ts). Ergebnis:
+// diese stehen in der Sitemap, web/seo.ts) und die Geschäfte der neusten Session (/de/5216/businesses/). Ergebnis:
 // dist/<lang>/<pfad>/index.html mit Inhalt, Titel, Beschreibung, Canonical, hreflang, Open Graph und
 // JSON-LD, für Suchmaschinen, KI-Dienste und Linkvorschauen ohne JavaScript (Audit 7.12.2026).
 //
@@ -83,6 +83,8 @@ for (const council of ['nr', 'sr']) {
 const newest = newestSession(Object.values(indexes))
 if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}.json`))) {
   pages.push({ path: `${newest.scope}/`, kind: 'sessionBoth', provisional: newest.provisional })
+  // Geschäfte der Session beider Räte (Redesign 15.12.2026), Ziel von «Geschäfte» im Kopf
+  pages.push({ path: `${newest.scope}/businesses/`, kind: 'businesses', provisional: newest.provisional })
   // Stapel der Session-Stories der neusten Session (Ziel der Kacheln ohne JavaScript); ohne Datei keine
   const stories = readJson(join(dist, 'data', 'sessions', `stories-${newest.scope}.json`))
   for (const st of stories?.kind === 'stories' ? (stories.stacks ?? []) : []) {
