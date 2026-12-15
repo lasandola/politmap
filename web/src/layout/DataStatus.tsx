@@ -44,10 +44,11 @@ export function Sep() {
   )
 }
 
+// Kapsel: abgeschlossen gefüllt (entschieden), vorläufig gestrichelt (unterwegs); nur die Gestalt
 export function StatusBadge({ provisional }: { provisional: boolean }) {
   const { m } = useI18n()
   return (
-    <span className="badge status">
+    <span className={provisional ? 'badge status is-open' : 'badge status'}>
       <StatusIcon provisional={provisional} />
       {provisional ? m.status.provisional : m.status.final}
     </span>

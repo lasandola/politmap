@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
-import { BrandMark } from './BrandMark'
+import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
 import { SiteSearch } from './SiteSearch'
 import { ThemeToggle } from './ThemeToggle'
@@ -76,19 +76,5 @@ export function Header({ path, homeHref, reportHref, votesHref, active }: Props)
         </div>
       </div>
     </header>
-  )
-}
-
-// Wortmarke (N9): der i-Punkt ist derselbe kippende Sitz in Akzentfarbe. Der Punkt liegt per CSS
-// über dem Punkt des i, der Name bleibt im Text unverändert (Screenreader, Lesemodus, Suche).
-function BrandName({ name }: { name: string }) {
-  const i = name.indexOf('i')
-  if (i < 0) return <span className="brand-name">{name}</span>
-  return (
-    <span className="brand-name">
-      {name.slice(0, i)}
-      <span className="brand-i">i</span>
-      {name.slice(i + 1)}
-    </span>
   )
 }
