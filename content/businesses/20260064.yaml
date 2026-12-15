@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 26.064, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260064
+number: '26.064'
+title:
+  de: Bundesgesetz über die Förderung von Landesausstellungen (LaFG)
+  fr: Loi fédérale sur le soutien aux expositions nationales (LSEN)
+  it: Legge federale sul sostegno alle esposizioni nazionali (LSEN)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine gesetzliche Basis für die finanzielle Förderung künftiger Landesausstellungen schaffen.
+      facts: [f1]
+    summary:
+    - text: Das Bundesgesetz über die Förderung von Landesausstellungen (LaFG) bildet die Grundlage für eine mögliche finanzielle Unterstützung durch den Bund.
+      facts: [f1]
+    - text: Das Parlament soll künftig entscheiden, ob, in welchem Umfang und in welchem Zeitraum eine Mitfinanzierung durch den Bund infrage kommt.
+      facts: [f2]
+    - text: Der Bundesrat sieht einen maximalen Bundesbeitrag von 30 Prozent sowie eine paritätische Mitfinanzierung durch Gemeinden und Kantone vor.
+      facts: [f4]
+    - text: Einen entsprechenden Beschluss kann der Bundesrat laut Übergangsbestimmung frühestens ab 2035 beantragen.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Gesetz für Landesausstellungen.
+      facts: [f1]
+    - text: Es regelt die finanzielle Hilfe vom Bund.
+      facts: [f1]
+    - text: Das Parlament entscheidet über die Höhe und den Zeitraum der Hilfe.
+      facts: [f2]
+    - text: Der Bund soll maximal 30 Prozent bezahlen.
+      facts: [f4]
+    - text: Kantone und Gemeinden finanzieren paritätisch mit.
+      facts: [f4]
+    - text: Ein Antrag für Geld ist frühestens ab 2035 möglich.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut créer une base légale pour le soutien financier de futures expositions nationales.
+      facts: [f1]
+    summary:
+    - text: La Loi fédérale sur le soutien aux expositions nationales (LSEN) constitue la base d'un éventuel soutien financier de la Confédération.
+      facts: [f1]
+    - text: Le Parlement devra décider à l'avenir si, dans quelle mesure et pour quelle période un cofinancement par la Confédération est envisageable.
+      facts: [f2]
+    - text: Le Conseil fédéral prévoit une contribution maximale de la Confédération de 30 % ainsi qu'un cofinancement paritaire des communes et des cantons.
+      facts: [f4]
+    - text: Selon la disposition transitoire, le Conseil fédéral ne peut demander un tel arrêté qu'à partir de 2035.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle loi pour les expositions nationales.
+      facts: [f1]
+    - text: Elle règle l'aide financière de la Confédération.
+      facts: [f1]
+    - text: Le Parlement décide du montant et de la durée de l'aide.
+      facts: [f2]
+    - text: La Confédération doit payer au maximum 30 %.
+      facts: [f4]
+    - text: Les cantons et les communes financent à parts égales.
+      facts: [f4]
+    - text: Une demande d'argent est possible dès 2035.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole creare una base legale per il sostegno finanziario a future esposizioni nazionali.
+      facts: [f1]
+    summary:
+    - text: La Legge federale sul sostegno alle esposizioni nazionali (LSEN) costituisce la base per un eventuale sostegno finanziario da parte della Confederazione.
+      facts: [f1]
+    - text: In futuro il Parlamento dovrà decidere se, in quale misura e in quale periodo sia ipotizzabile un cofinanziamento da parte della Confederazione.
+      facts: [f2]
+    - text: Il Consiglio federale prevede un contributo federale massimo del 30 per cento e una cofinanzierung paritetica da parte di comuni e Cantoni.
+      facts: [f4]
+    - text: Secondo una disposizione transitoria, il Consiglio federale può richiedere un corrispondente decisione al più presto a partire dal 2035.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova legge per le esposizioni nazionali.
+      facts: [f1]
+    - text: Questa regola l'aiuto finanziario della Confederazione.
+      facts: [f1]
+    - text: Il Parlamento decide l'importo e il periodo dell'aiuto.
+      facts: [f2]
+    - text: La Confederazione deve pagare al massimo il 30 per cento.
+      facts: [f4]
+    - text: Cantoni e comuni finanziano in misura paritaria.
+      facts: [f4]
+    - text: Una domanda per i soldi è possibile al più presto dal 2035.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das neue Bundesgesetz über die Förderung von Landesausstellungen (LaFG) bildet die Basis für eine mögliche finanzielle Unterstützung künftiger Landesausstellungen durch den Bund.
+  quote: Das Gesetz schafft die Grundlage für eine allfällige finanzielle Förderung künftiger Landesausstellungen durch den Bund.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Parlament soll künftig mittels Grundsatz- und Planungsbeschluss über die Mitfinanzierung, den Umfang und den Zeitraum einer Landesausstellung entscheiden.
+  quote: Sie sieht neu vor, dass das Parlament mittels Grundsatz- und Planungsbeschluss darüber entscheidet, ob, in welchem Umfang und in welchem Zeitraum eine Mitfinanzierung einer Landesausstellung durch den Bund grundsätzlich infrage kommt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Ein entsprechender Beschluss kann laut Übergangsbestimmung frühestens ab 2035 beantragt werden.
+  quote: Einen solchen Beschluss kann der Bundesrat gemäss der Übergangsbestimmung jedoch frühestens ab 2035 beantragen, wodurch eine vom Bund mitfinanzierte Landesausstellung ab den 2040er-Jahren möglich wäre.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht einen maximalen Bundesbeitrag von 30 Prozent sowie eine paritätische Mitfinanzierung durch Gemeinden und Kantone vor.
+  quote: Dieses sieht einen maximalen Bundesbeitrag von 30 Prozent, eine paritätische Mitfinanzierung durch Kantone und Gemeinden sowie den Ausschluss einer Defizitgarantie vor.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist eine Mitfinanzierung in den 2030er-Jahren aufgrund der aktuellen ausgabenpolitischen Prioritäten nicht vorgesehen.
+  quote: Angesichts der aktuellen ausgabenpolitischen Prioritäten verzichtet der Bundesrat auf eine Mitfinanzierung in den 2030er-Jahren.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 77646800f8ba
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11505
+      outputTokens: 3474
+      seconds: 145.9
+      calls: 6
+      chf: 0.017325
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«demander un tel arrêté»: Der deutsche Satz sagt, der Bundesrat kann einen Beschluss beantragen; die Übersetzung sagt, er kann einen solchen Erlass verlangen – ''arrêté'' ist ein Erlass, nicht ein Beschluss des Parlaments, und ''demander'' ist stärker als ''beantragen'', aber vor allem ist der Bezug falsch: Es geht um einen Parlamentsbeschluss, nicht um einen Erlass des Bundesrats.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le Parlement décide»: Der deutsche Satz sagt ''Das Parlament soll künftig entscheiden'' (Futur mit ''soll''), die Übersetzung sagt ''Le Parlement décide'' (Präsens), was eine gegenwärtige Entscheidung nahelegt statt einer künftigen. Zudem fehlt ''künftig''/''à l''avenir'' vollständig.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«dès 2035»: Der deutsche Satz sagt ''frühestens ab 2035'', die Übersetzung sagt ''dès 2035'' – das bedeutet ''ab 2035'' ohne die Einschränkung ''frühestens'', also dass es ab 2035 möglich ist, nicht dass es erst ab 2035 möglich ist.'
+      kind: date
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«il Consiglio federale può richiedere»: Der deutsche Satz sagt, der Bundesrat kann einen Beschluss beantragen; die Übersetzung sagt, der Bundesrat kann eine Entscheidung verlangen/erzwingen («richiedere» im Sinne von fordern), was stärker ist als «beantragen». Zudem ist «Entscheidung» falsch: Es heisst «Beschluss», nicht «decisione».'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Una domanda per i soldi»: Der deutsche Satz sagt «Ein Antrag für Geld», die Übersetzung sagt «Una domanda per i soldi» (eine Anfrage/Bitte um Geld). «Domanda» ist nicht «Antrag» im rechtlichen Sinn, und «soldi» (umgangssprachlich für Geld) fügt eine umgangssprachliche Nuance hinzu, die im Deutschen nicht steht. Zudem: Der deutsche Satz sagt der Antrag ist möglich, die Übersetzung sagt die Anfrage ist möglich – aber «domanda» ist keine korrekte Übersetzung von «Antrag» in diesem rechtlichen Kontext.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T123050Z
+  downloadedAt: '2026-12-15T12:31:59+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e1ececb285bdd425
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260064
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10018'
+    business: 20263007
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14514
+    outputTokens: 1933
+    seconds: 36.2
+    calls: 7
+    chf: 0.003676
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Mitfinanzierung»: Der Zitat sagt, das Parlament entscheidet, ob eine Mitfinanzierung grundsätzlich infrage kommt, nicht über die Mitfinanzierung selbst.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«beantragt werden»: Der Zitat sagt, der Bundesrat kann den Beschluss beantragen, nicht dass ein Beschluss beantragt werden kann (unpersönlich).'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«teilen sich den Rest gleich auf»: Das Zitat sagt nur ''paritätische Mitfinanzierung durch Kantone und Gemeinden'', nicht dass sie sich den Rest gleich aufteilen.'
+    previous:
+      de.summary.2: Das Parlament soll künftig über die Mitfinanzierung, den Umfang und den Zeitraum entscheiden.
+      de.summary.4: Ein entsprechender Beschluss kann laut Übergangsbestimmung frühestens ab 2035 beantragt werden.
+      de.summaryEasy.5: Kantone und Gemeinden teilen sich den Rest gleich auf.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summary.4, fr.summaryEasy.5, it.summary.2, it.summary.4, it.summaryEasy.5]

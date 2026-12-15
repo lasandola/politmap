@@ -1,0 +1,258 @@
+# KI-Texte zu Geschäft 23.325, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230325
+number: '23.325'
+title:
+  de: Zeitlich befristete Flexibilisierung der Ladenöffnungszeiten
+  fr: Assouplissement temporaire des heures d’ouverture des magasins
+  it: Flessibilizzazione temporanea degli orari di apertura dei negozi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Zürich verlangt eine Erhöhung der erlaubten Sonntagsverkäufe von vier auf zwölf pro Jahr.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Zürich verlangt, die Anzahl der erlaubten Sonntagsverkäufe von vier auf zwölf pro Jahr zu erhöhen.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton Zürich will mehr Sonntagsverkäufe.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le canton de Zurich demande d'augmenter le nombre de ventes dominicales autorisées de quatre à douze par an.
+      facts: [f1]
+    summary:
+    - text: Le canton de Zurich demande d'augmenter le nombre de ventes dominicales autorisées de quatre à douze par an.
+      facts: [f1]
+    summaryEasy:
+    - text: Le canton de Zurich veut plus de ventes le dimanche.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Cantone Zurigo chiede di aumentare le aperture domenicali consentite da quattro a dodici all'anno.
+      facts: [f1]
+    summary:
+    - text: Il Cantone Zurigo chiede di aumentare il numero di aperture domenicali consentite da quattro a dodici all'anno.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Cantone Zurigo vuole più aperture domenicali.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative des Kantons Zürich fordert eine Erhöhung der erlaubten Sonntagsverkäufe von vier auf zwölf pro Jahr.
+  quote: Die Ladenöffnungszeiten sind weiter zu flexibilisieren, indem die Anzahl der Sonntagsverkäufe und deren erlaubte Frequenz von heute vier auf zwölf Sonntage pro Jahr erhöht werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wirtschaft und Abgaben des Ständerates schlägt vor, das Arbeitsgesetz so zu ändern, dass Sonntagsarbeit in Verkaufsgeschäften an bis zu zwölf Sonntagen im Jahr ohne besondere Bewilligung erlaubt ist.
+  quote: Sie beantragt, das Arbeitsgesetz so zu ändern, dass die Sonntagsarbeit in Verkaufsgeschäften ohne besondere Bewilligung an bis zu zwölf Sonntagen im Jahr erlaubt wird.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut der Kommission soll der Detailhandel dadurch besser auf das Bedürfnis der Bevölkerung nach flexiblen Einkaufszeiten reagieren und seine Konkurrenzfähigkeit gegenüber dem Ausland und dem Internet stärken.
+  quote: Mit der Vorlage möchte sie es dem Detailhandel ermöglichen, auf dieses Bedürfnis zu reagieren und so seine Konkurrenzfähigkeit gegenüber Anbietern im Internet und im grenznahen Ausland zu stärken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Minderheit der Kommission befürchtet einen erhöhten Druck auf Arbeitnehmende, sonntags zu arbeiten, und beantragt daher, nicht auf die Vorlage einzutreten.
+  quote: Sie befürchtet, dass die neue Regelung dazu führen wird, dass zahlreiche Arbeitnehmende unter Druck kommen, sonntags zu arbeiten. Sie beantragt daher, nicht auf die Vorlage einzutreten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Minderheit schlägt vor, eine Ausweitung der Sonntagsverkäufe über vier Tage hinaus nur bei Vorliegen eines allgemeinverbindlich erklärten GAV zu ermöglichen.
+  quote: Ergänzend beantragt die Minderheit, dass die Ausweitung der Sonntagsverkäufe über die heute geltende Obergrenze von vier pro Jahr hinaus nur möglich sein soll, wenn für die betroffene Branche auf Ebene Kanton oder Bund ein allgemeinverbindlich erklärter GAV vorliegt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Kompetenz der Kantone zu entscheiden, ob sie die Möglichkeit der zusätzlichen Sonntagsverkäufe nutzen, bleibt durch den Vorschlag unverändert.
+  quote: Der Vorschlag ändert nichts an der Kompetenz der Kantone, zu entscheiden, ob und wie sie von dieser Möglichkeit Gebrauch machen.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat bleibt die kantonale Hoheit über die Ladenöffnungszeiten durch den Entwurf unberührt.
+  quote: Die kantonale Hoheit über die Ladenöffnungszeiten ist mit diesem Entwurf in keiner Weise tangiert.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: fba694d10423
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 3865
+      outputTokens: 282
+      seconds: 8.8
+      calls: 3
+      chf: 0.003165
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T123050Z
+  downloadedAt: '2026-12-15T12:31:38+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:2fbe80201ded88ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230325
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9625
+    outputTokens: 1031
+    seconds: 25.0
+    calls: 4
+    chf: 0.002337
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

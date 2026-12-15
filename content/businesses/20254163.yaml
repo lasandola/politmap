@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 25.4163, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254163
+number: '25.4163'
+title:
+  de: Sechs Wochen Ferien in der Lehre. Berufsbildung stärken
+  fr: Six semaines de vacances pour les apprentis. Renforcer la formation professionnelle
+  it: Rafforzare la formazione professionale concedendo alle persone in formazione sei settimane di ferie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den gesetzlichen Ferienanspruch für Lernende auf mindestens sechs Wochen erhöht.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Anpassungen im Obligationenrecht prüft, um den Ferienanspruch für Lernende auf mindestens sechs Wochen zu erhöhen und Entlastungen für Lehrbetriebe zu prüfen.
+      facts: [f1, f2]
+    - text: Laut Begründung sollen zusätzliche Ferientage helfen, Belastungssituationen während der Lehre zu entschärfen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will mehr Ferien für Lernende.
+      facts: [f1]
+    - text: Der gesetzliche Anspruch soll auf mindestens sechs Wochen steigen.
+      facts: [f1]
+    - text: Laut Begründung sollen mehr Ferien Belastungssituationen entschärfen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral porte le droit légal aux vacances des apprentis à six semaines minimum.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral examine des modifications du code des obligations afin de porter le droit aux vacances des apprentis à six semaines minimum et d'examiner des mesures de compensation pour les entreprises formatrices.
+      facts: [f1, f2]
+    - text: Selon le développement, des jours de vacances supplémentaires devraient aider à atténuer les situations de surcharge durant l'apprentissage.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut plus de vacances pour les apprentis.
+      facts: [f1]
+    - text: Le droit légal doit passer à six semaines minimum.
+      facts: [f1]
+    - text: Selon le développement, plus de vacances doivent réduire le stress.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale aumenti a mindestens sei settimane il diritto alle ferie per gli apprendisti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale esamini le modifiche al Codice delle obbligazioni per aumentare il diritto alle ferie per gli apprendisti a un minimo di sei settimane e di verificare possibili sgravi per le aziende di tirocinio.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, giorni di ferie supplementari dovrebbero aiutare a mitigare le situazioni di stress durante il tirocinio.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole più ferie per gli apprendisti.
+      facts: [f1]
+    - text: Il diritto legale deve salire a mindestens sei settimane.
+      facts: [f1]
+    - text: Secondo la motivazione, più ferie dovrebbero ridurre lo stress.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Anpassungen im Obligationenrecht prüfen, um den gesetzlichen Ferienanspruch für Lernende auf mindestens sechs Wochen zu erhöhen.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Anpassungen im OR für eine Erhöhung des gesetzlichen Ferienanspruchs auf mindestens 6 Wochen Ferien für Lernende auszuarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, wie Lehrbetriebe als Ausgleich zur Ferienerhöhung entlastet werden können.
+  quote: Der Bundesrat prüft, wie man Lehrbetriebe im Gegenzug entlasten kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Lernende derzeit nur fünf Wochen Ferien haben, während Jugendliche an Gymnasien und Fachmittelschulen jährlich 13 Wochen Ferien erhalten.
+  quote: Während Jugendliche an Gymnasien und Fachmittelschulen jährlich 13 Wochen Ferien haben, müssen Lernende in einer Berufsbildung mit nur 5 Wochen auskommen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen zusätzliche Ferientage dazu beitragen, psychische Belastungen während der Lehre zu entschärfen.
+  quote: Zusätzliche Ferientage helfen, Belastungssituationen zu entschärfen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt eine zusätzliche Ferienwoche zu einem Verlust an produktiver Arbeitszeit für die Lehrbetriebe.
+  quote: Eine zusätzliche Ferienwoche bedeutet für die Lehrbetriebe einen Verlust an produktiver Arbeitszeit.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass Lehrbetriebe bereits heute im Rahmen der Vertragsfreiheit mehr als die gesetzlichen fünf Wochen Ferien gewähren können.
+  quote: Im Rahmen der Vertragsfreiheit können Lehrbetriebe den Lernenden bereits heute mehr als die gesetzlich vorgeschriebenen fünf Wochen Ferien gewähren.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 119c4fdf1b04
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10779
+      outputTokens: 2056
+      seconds: 91.3
+      calls: 7
+      chf: 0.012635
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«réduire le stress»: Der deutsche Satz sagt ''Belastungssituationen entschärfen'', nicht spezifisch ''Stress reduzieren'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve salire»: Der deutsche Satz sagt ''soll steigen'' (Aufforderung/Vorschlag), nicht ''muss steigen'' (Zwang/Necessität)'
+      kind: wording
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261215T123050Z
+  downloadedAt: '2026-12-15T12:31:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:603c29079b54a7dc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254163
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.14.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19879
+    outputTokens: 1604
+    seconds: 54.2
+    calls: 8
+    chf: 0.004617
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«psychische Belastungen»: Die Zitate sprechen von «Belastungssituationen», nicht spezifisch von «psychischen» Belastungen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«psychische Belastungen»: Die Zitate sprechen von «Belastungssituationen», nicht spezifisch von «psychischen» Belastungen.'
+    previous:
+      de.summary.2: Laut Begründung sollen zusätzliche Ferientage psychische Belastungen während der Lehre entschärfen.
+      de.summaryEasy.3: Laut Begründung sollen mehr Ferien psychische Belastungen senken.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
