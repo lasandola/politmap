@@ -391,17 +391,17 @@ const pages = {
       },
       more: {
         writer: (label: string, model: string) =>
-          `Zurzeit schreibt ${label} die Texte (Kennung \`${model}\`), und zwar in einer Chat-Sitzung. Die Sitzung erhält dieselben Aufträge wie ein Modell über eine Schnittstelle, kennt aber auch den Zusammenhang des Projekts. Anders als ein Modell mit festen Gewichten lässt sie sich nicht genau wiederholen.`,
+          `Zurzeit schreibt ${label} die Texte (Kennung \`${model}\`), über die Schnittstelle des Schweizer Anbieters Infomaniak und immer mit denselben festen Aufträgen.`,
         writerUnknown: 'Welches Modell einen Text geschrieben hat, steht bei jedem Text.',
         sources:
-          'Quellen sind der amtliche Titel, die Ausgangslage und bei Vorstössen der eingereichte Text, die Begründung und die Stellungnahme des Bundesrats. Die Debattenberichte der SDA stehen nicht im Auftrag, weil sie Ratsmitglieder nennen und Entscheide beschreiben. Die Chat-Sitzung hat aber Zugriff auf die ganzen Rohdaten, in denen sie stehen. Darum zählt, was die Prüfung belegt.',
+          'Quellen sind der amtliche Titel, die Ausgangslage und bei Vorstössen der eingereichte Text, die Begründung und die Stellungnahme des Bundesrats. Nur diese Felder gehen an das Modell. Die Debattenberichte der SDA gehören nicht dazu, weil sie Ratsmitglieder nennen und Entscheide beschreiben.',
         quotes: (button: string) =>
           `Jede Aussage stützt sich auf ein wörtliches Zitat aus der Quelle. Der Code prüft, dass jedes Zitat dort steht und jede Zahl in einem Zitat oder im Titel vorkommt. «${button}» blendet die Zitate ein.`,
         review: (chip: string) =>
-          `Zurzeit prüft weder eine zweite KI noch ein Mensch die Texte vor der Veröffentlichung. Darum tragen sie den Hinweis «${chip}». Hat ein Mensch eine Sprache geprüft, steht das mit Datum beim Text.`,
+          `Ein zweites Modell eines anderen Herstellers prüft jeden deutschen Satz gegen seine Zitate. Findet es einen Widerspruch oder eine Tatsache ohne Beleg, korrigiert das schreibende Modell den Satz einmal. Bleibt der Befund, erscheint dieser Teil des Textes nicht, zum Beispiel die einfache Sprache; betrifft er den kurzen Einleitungssatz, erscheint gar kein Text. Französisch und Italienisch prüfen Regeln, etwa ob sie dieselben Zahlen nennen wie das Deutsche. Kein Mensch prüft die Texte vor der Veröffentlichung, darum tragen sie den Hinweis «${chip}». Hat ein Mensch eine Sprache geprüft, steht das mit Datum beim Text.`,
         style: 'Keine Namen, keine Wertungen, nichts darüber, wie abgestimmt wurde. Amtliche Bezeichnungen statt Kampfbegriffe.',
         languages:
-          'Die Texte gibt es auf Deutsch, Französisch und Italienisch. Jeder Text nennt Modell, Prüfstatus, Quelle und Downloaddatum.',
+          'Die Texte gibt es auf Deutsch, Französisch und Italienisch. Geschrieben wird auf Deutsch, Französisch und Italienisch sind Übersetzungen davon, mit den amtlichen Bezeichnungen der Parlamentsdienste. Jeder Text nennt Modell, Prüfstatus, Quelle und Downloaddatum.',
       },
     },
 

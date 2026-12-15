@@ -384,17 +384,17 @@ const pages: PageMessages = {
       },
       more: {
         writer: (label, model) =>
-          `Attualmente ${label} scrive i testi (identificativo \`${model}\`), in una sessione di chat. La sessione riceve le stesse richieste di un modello chiamato tramite un’interfaccia, ma conosce anche il contesto del progetto. A differenza di un modello con parametri fissi, non può essere riprodotta in modo identico.`,
+          `Attualmente ${label} scrive i testi (identificativo \`${model}\`), tramite l’interfaccia del fornitore svizzero Infomaniak e sempre con le stesse istruzioni fisse.`,
         writerUnknown: 'Ogni testo indica quale modello l’ha scritto.',
         sources:
-          'Le fonti sono il titolo ufficiale, la situazione iniziale e, per gli interventi, il testo depositato, la motivazione e il parere del Consiglio federale. I resoconti dei dibattiti dell’ATS non figurano nella richiesta, perché nominano parlamentari e descrivono decisioni. La sessione di chat ha però accesso a tutti i dati grezzi in cui figurano. Per questo conta ciò che la verifica attesta.',
+          'Le fonti sono il titolo ufficiale, la situazione iniziale e, per gli interventi, il testo depositato, la motivazione e il parere del Consiglio federale. Solo questi campi vengono trasmessi al modello. I resoconti dei dibattiti dell’ATS non ne fanno parte, perché nominano parlamentari e descrivono decisioni.',
         quotes: (button) =>
           `Ogni affermazione si basa su una citazione letterale della fonte. Il codice verifica che ogni citazione vi si trovi e che ogni numero figuri in una citazione o nel titolo. «${button}» visualizza le citazioni.`,
         review: (chip) =>
-          `Attualmente né una seconda IA né una persona verifica i testi prima della pubblicazione. Per questo portano la dicitura «${chip}». Se una persona ha verificato una lingua, ciò figura con la data accanto al testo.`,
+          `Un secondo modello di un altro produttore verifica ogni frase tedesca rispetto alle sue citazioni. Se trova una contraddizione o un fatto senza fonte, il modello che scrive corregge la frase una volta. Se il rilievo rimane, questa parte del testo non viene pubblicata, per esempio la versione in lingua semplice; se riguarda la breve frase introduttiva, non viene pubblicato alcun testo. Il francese e l’italiano sono controllati da regole, per esempio perché indichino gli stessi numeri del tedesco. Nessuna persona verifica i testi prima della pubblicazione, per questo portano la dicitura «${chip}». Se una persona ha verificato una lingua, ciò figura con la data accanto al testo.`,
         style: 'Nessun nome, nessun giudizio, nulla su come si è votato. Designazioni ufficiali invece di termini militanti.',
         languages:
-          'I testi esistono in tedesco, francese e italiano. Ogni testo indica modello, stato della verifica, fonte e data del download.',
+          'I testi esistono in tedesco, francese e italiano. Sono scritti in tedesco e poi tradotti in francese e italiano con le designazioni ufficiali dei Servizi del Parlamento. Ogni testo indica modello, stato della verifica, fonte e data del download.',
       },
     },
 

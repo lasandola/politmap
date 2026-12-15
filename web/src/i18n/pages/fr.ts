@@ -385,17 +385,17 @@ const pages: PageMessages = {
       },
       more: {
         writer: (label, model) =>
-          `Actuellement, ${label} rédige les textes (identifiant \`${model}\`), dans une session de chat. La session reçoit les mêmes demandes qu’un modèle appelé par une interface, mais connaît aussi le contexte du projet. Contrairement à un modèle aux paramètres fixes, elle ne peut pas être reproduite à l’identique.`,
+          `Actuellement, ${label} rédige les textes (identifiant \`${model}\`), via l’interface du prestataire suisse Infomaniak et toujours avec les mêmes consignes fixes.`,
         writerUnknown: 'Chaque texte indique quel modèle l’a rédigé.',
         sources:
-          'Les sources sont le titre officiel, la situation initiale et, pour les interventions, le texte déposé, le développement et l’avis du Conseil fédéral. Les comptes rendus de débats de l’ATS ne figurent pas dans la demande, car ils nomment des parlementaires et décrivent des décisions. La session de chat a toutefois accès à l’ensemble des données brutes où ils figurent. C’est pourquoi seul compte ce que la vérification atteste.',
+          'Les sources sont le titre officiel, la situation initiale et, pour les interventions, le texte déposé, le développement et l’avis du Conseil fédéral. Seuls ces champs sont transmis au modèle. Les comptes rendus de débats de l’ATS n’en font pas partie, car ils nomment des parlementaires et décrivent des décisions.',
         quotes: (button) =>
           `Chaque affirmation s’appuie sur une citation littérale de la source. Le code vérifie que chaque citation s’y trouve et que chaque nombre figure dans une citation ou dans le titre. «\u202f${button}\u202f» montre les citations.`,
         review: (chip) =>
-          `Actuellement, ni une deuxième IA ni une personne ne vérifie les textes avant publication. C’est pourquoi ils portent la mention «\u202f${chip}\u202f». Si une personne a vérifié une langue, cela figure avec la date à côté du texte.`,
+          `Un deuxième modèle d’un autre fabricant vérifie chaque phrase allemande au regard de ses citations. S’il trouve une contradiction ou un fait sans source, le modèle rédacteur corrige la phrase une fois. Si le constat subsiste, cette partie du texte n’est pas publiée, par exemple la version en langage simple\u202f; s’il concerne la courte phrase d’introduction, aucun texte n’est publié. Le français et l’italien sont contrôlés par des règles, par exemple pour qu’ils indiquent les mêmes nombres que l’allemand. Aucune personne ne vérifie les textes avant publication, c’est pourquoi ils portent la mention «\u202f${chip}\u202f». Si une personne a vérifié une langue, cela figure avec la date à côté du texte.`,
         style: 'Pas de noms, pas de jugements, rien sur la façon dont le vote s’est déroulé. Des désignations officielles plutôt que des termes militants.',
         languages:
-          'Les textes existent en allemand, en français et en italien. Chaque texte indique le modèle, l’état de vérification, la source et la date de téléchargement.',
+          'Les textes existent en allemand, en français et en italien. Ils sont rédigés en allemand, puis traduits en français et en italien avec les désignations officielles des Services du Parlement. Chaque texte indique le modèle, l’état de vérification, la source et la date de téléchargement.',
       },
     },
 
