@@ -3,7 +3,6 @@ import type { BusinessAcross, CouncilKey, DraftText, GroupCode, LocalizedText, S
 import { formatDay, listJoin, pct, pick, useI18n } from '../../i18n'
 import type { Messages } from '../../i18n'
 import { Link } from '../../layout/Link'
-import { firstTeaser } from '../../lib/aiTexts'
 import { COUNCILS } from '../../lib/combined'
 import { businessPath, sessionPagePath } from '../../lib/route'
 import { sessionTitle } from '../../lib/sessions'
@@ -34,7 +33,6 @@ import {
   voteVerdict,
 } from '../../lib/stories'
 import { useBusiness, useBusinesses } from '../../lib/useReport'
-import { Chip } from '../AiText'
 import { PlayPauseButton } from '../PlayPauseButton'
 import { TopicIcon } from '../Topics'
 import { LazyBundeshaus } from './lazy'
@@ -123,12 +121,74 @@ export function StoryCardView({
   const tab = c && !c.active ? -1 : undefined
   const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref })
   const split = quer && cardSplit(card)
-  const dark = tone === 'overview' || tone === 'topic' || tone === 'result'
+  // Redesign (Tafeln IG1 bis IG7): Daten auf Weiss. Hochkant teilen sich Karten ausser der Einordnung in eine
+  // farbige obere Fläche (Entscheid Cornflower, übrige Rot) mit Titel und eine weisse untere mit Zahl und Bild.
+  // Quer bleibt eine Fläche je Karte; nur die Entscheidkarte ist dort dunkel (Fraktionsfarben der dunklen Stufe).
+  const duo = !split && tone !== 'overview'
+  const dark = split && tone === 'result'
   // Entscheidkarte quer: Legende beim Halbrund, damit die Aussage (Resultat, Fraktionen) Platz hat
   const keyLeft = split && card.type === 'decision' && !!body.lower
   const textRef = useRef<HTMLDivElement>(null)
   // Inhalt rechts hängt auch an der Schale des Geschäfts (Entwurf, Satz): neu messen, sobald sie geladen ist
   const fit = useTextFit(textRef, split, `${lang}|${card.type}|${body.title}|${biz?.state ?? ''}`)
+
+  const top = (
+    <header className="st-top">
+      {c && (
+        // Fortschritt nur als Bild: blättern über Pfeile, Tasten, Wischen und Tippen; die Stelle sagt die Ansage
+        <div className="st-segs" aria-hidden="true">
+          {Array.from({ length: c.count }, (_, i) => (
+            <span key={i} className="st-seg">
+              {i < c.index && <span className="st-seg-fill" />}
+              {i === c.index &&
+                (c.active && !c.reduced ? (
+                  <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing && !c.held ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
+                ) : (
+                  <span className="st-seg-fill" />
+                ))}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="st-headrow">
+        <p className="st-head">
+          <strong>{headCouncil}</strong>
+          {' · '}
+          {sofar ? m.stories.until(day) : day}
+        </p>
+        {c && (
+          <div className="st-btns">
+            {!c.reduced && (
+              <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
+            )}
+            <button type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path d="M3 3l10 10M13 3L3 13" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+    </header>
+  )
+  const titleBlock = (
+    <>
+      {sofar ? (
+        <p className="st-capsule">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.2" />
+            <path d="M8 4.6V8l2.4 1.6" />
+          </svg>
+          {m.stories.sofar(done)}
+        </p>
+      ) : (
+        body.kicker && <p className="st-kick">{body.kicker}</p>
+      )}
+      {body.sign}
+      <Heading className={`st-title${body.titleFull ? ' st-title-full' : ''}${body.titleLong ? ' st-title-long' : ''}`}>{body.title}</Heading>
+      {body.sub && <p className="st-sub">{body.sub}</p>}
+    </>
+  )
 
   return (
     <article
@@ -136,58 +196,18 @@ export function StoryCardView({
       lang={lang}
     >
       {card.type === 'overview' && <LazyBundeshaus className="st-bh" />}
-      <header className="st-top">
-        {c && (
-          // Fortschritt nur als Bild: blättern über Pfeile, Tasten, Wischen und Tippen; die Stelle sagt die Ansage
-          <div className="st-segs" aria-hidden="true">
-            {Array.from({ length: c.count }, (_, i) => (
-              <span key={i} className="st-seg">
-                {i < c.index && <span className="st-seg-fill" />}
-                {i === c.index &&
-                  (c.active && !c.reduced ? (
-                    <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing && !c.held ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
-                  ) : (
-                    <span className="st-seg-fill" />
-                  ))}
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="st-headrow">
-          <p className="st-head">
-            <strong>{headCouncil}</strong>
-            {' · '}
-            {sofar ? m.stories.until(day) : day}
-          </p>
-          {c && (
-            <div className="st-btns">
-              {!c.reduced && (
-                <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
-              )}
-              <button type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-                  <path d="M3 3l10 10M13 3L3 13" />
-                </svg>
-              </button>
-            </div>
-          )}
+      {duo ? (
+        <div className="st-upper">
+          {top}
+          <div className="st-text">{titleBlock}</div>
         </div>
-      </header>
+      ) : (
+        top
+      )}
+      <div className={duo ? 'st-lower' : 'st-rest'}>
       <div className="st-body">
         <div className="st-text" ref={textRef}>
-          {sofar ? (
-            <p className="st-capsule">
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
-                <circle cx="8" cy="8" r="6.2" />
-                <path d="M8 4.6V8l2.4 1.6" />
-              </svg>
-              {m.stories.sofar(done)}
-            </p>
-          ) : (
-            body.kicker && <p className="st-kick">{body.kicker}</p>
-          )}
-          <Heading className={`st-title${body.titleFull ? ' st-title-full' : ''}${body.titleLong ? ' st-title-long' : ''}`}>{body.title}</Heading>
-          {body.sub && <p className="st-sub">{body.sub}</p>}
+          {!duo && titleBlock}
           {body.big}
           {split && body.note}
           {split && !keyLeft && body.key}
@@ -224,6 +244,7 @@ export function StoryCardView({
         </div>
         {fetched && <p className="st-src">{m.stories.source(stories.status === 'provisional', fetched)}</p>}
       </footer>
+      </div>
     </article>
   )
 }
@@ -283,6 +304,7 @@ export function Chevron({ dir }: { dir: 1 | -1 }) {
 
 interface Body {
   kicker?: string
+  sign?: ReactNode // Entscheidkarte: grosses Zeichen mit Wort über dem Kurznamen (Tafeln IG2 bis IG4)
   title: string
   titleFull?: boolean // Kurzname = ganzer Titel: höchstens zwei Zeilen
   titleLong?: boolean // langer Kurzname: eine Schriftstufe kleiner statt gekürzt (Review R11)
@@ -310,6 +332,8 @@ interface BodyCtx {
   sessionHref: string
 }
 
+// Ständerat im Halbrund der Entscheidkarte: 46 Sitze in drei Reihen (Tafel IG3, Darstellung)
+const SR_ROWS = 3
 // Themenfelder auf der Entscheidkarte nur als kleine Marke: höchstens so viele, danach «+n»
 const TOPIC_MARKS = 3
 // Entwurfstitel auf der Entscheidkarte immer ganz (er ist das, was entschieden wurde); ab so vielen Zeichen
@@ -695,14 +719,21 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
   // Was Ja hiess: normal, Ja = Ablehnung, oder ohne Angabe nicht passend (nur die Stimmen)
   const mode = vote ? scoreMode(card.class, card.yesMeans, vote.result.outcome) : 'normal'
   const verdict = vote && mode !== 'bare' ? verdictTitle(vote, abbr, m, mode === 'reject') : null
-  const teaser = firstTeaser(business?.business.texts, lang)
   const topics = card.topicFields.flatMap((id) => {
     const f = stories.topicFields.find((t) => t.id === id)
     return f ? [{ id, label: pick(f.label, lang) || id }] : []
   })
   const outcome = vote ? m.stories.outcome[vote.result.outcome] : ''
+  const sign = decisionSign(card.class)
+  const init = initKind(card.businessType)
   return {
     kicker: m.stories.kick.decision(council),
+    sign: (
+      <p className="st-sign-row" aria-hidden="true">
+        <DecisionMark sign={sign} />
+        <span className="st-sign-word">{init && (sign === 'yes' || sign === 'no') ? m.stories.signWordInit[sign] : m.stories.signWord[sign]}</span>
+      </p>
+    ),
     title: short.text,
     titleFull: short.full,
     titleLong: longName(short.text),
@@ -745,6 +776,7 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
     figure: vote ? (
       <div className="st-vote-hall">
         <StoryHall
+          rows={c === 'sr' ? SR_ROWS : undefined}
           seats={voteSeats(vote)}
           labels={vote.groups.map((g) => ({ code: g.group, text: abbr(g.group) }))}
           front={[
@@ -768,22 +800,16 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
         {m.stories.no}
         {vote.groups.some((g) => g.abstain > 0) && (
           <>
-            <KeyMark mark="small" />
+            <KeyMark mark="pale" />
             {m.stories.abstain}
           </>
         )}
-        <KeyMark mark="dash" />
+        <KeyMark mark="away" />
         {m.stories.absent}
       </p>
     ) : undefined,
     lower: (
       <div className="st-note st-dec-note">
-        {teaser && (
-          <p className="st-ai">
-            <Chip reviewed={teaser.reviewed} />
-            <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{teaser.text}</span>
-          </p>
-        )}
         <p className="st-line st-line-2" title={`${card.number} ${title}`}>
           {card.number} {title}
         </p>

@@ -28,11 +28,12 @@ interface HallProps {
   showLabels?: boolean
   arcAll?: boolean // auch Sitze ohne Fraktion im Bogen (grau, am Ende)
   labelSize?: number // Schrift der Kürzel in Einheiten der Grafik (kleine Halbrunde grösser, damit sie lesbar bleibt)
+  rows?: number // feste Zahl Reihen (Ständerat auf der Entscheidkarte), sonst nach Sitzzahl
 }
 
 // Halbrund: Sitze der Fraktionen im Bogen (Winkel von links nach rechts), Kürzel aussen in der Mitte
 // des Sektors; Sitze ohne ausgewertete Fraktion und Präsidium vorne in der Mitte, beschriftet
-export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT, arcAll = false }: HallProps) {
+export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT, arcAll = false, rows }: HallProps) {
   const arc = arcAll ? seats : seats.filter((s) => s.code !== null)
   // Rand für die Kürzel an den Bogenenden: nach der Länge des ersten und letzten Kürzels
   const charW = labelSize * 0.62
@@ -42,7 +43,7 @@ export function StoryHall({ seats, labels, front, width = 320, dim = false, clas
   const top = showLabels ? 20 * (labelSize / FONT) : 6
   const cx = width / 2
   const cy = top + R
-  const { pts, pitch } = arcPoints(Math.max(arc.length, 1), R, cx, cy)
+  const { pts, pitch } = arcPoints(Math.max(arc.length, 1), R, cx, cy, rows)
   const r = Math.min(pitch * 0.42, 10)
   const frontN = front.reduce((a, f) => a + f.n, 0)
   const fr = Math.min(r, 7)
@@ -131,6 +132,10 @@ function Seat({ mark, code, x, y, r }: { mark: SeatMark; code: GroupCode | null;
       return <circle cx={cx} cy={cy} r={Math.max(1.6, r * 0.4)} fill={color} />
     case 'dash':
       return <circle cx={cx} cy={cy} r={r - 0.75} fill="none" stroke="var(--c-dash)" strokeWidth={1.2} strokeDasharray="2 2" />
+    case 'pale':
+      return <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={0.28} />
+    case 'away':
+      return <circle cx={cx} cy={cy} r={Math.max(1.4, r * 0.38)} fill="var(--c-away)" />
     case 'president':
       return <circle cx={cx} cy={cy} r={r} fill="var(--one)" />
     default:
@@ -148,6 +153,8 @@ export function KeyMark({ mark, code }: { mark: SeatMark; code?: GroupCode }) {
       {mark === 'ring' && <circle cx={6} cy={6} r={4.25} fill="none" stroke="var(--c-ink)" strokeWidth={1.5} />}
       {mark === 'small' && <circle cx={6} cy={6} r={2.2} fill="var(--c-ink)" />}
       {mark === 'dash' && <circle cx={6} cy={6} r={4.25} fill="none" stroke="var(--c-dash)" strokeWidth={1.2} strokeDasharray="2 2" />}
+      {mark === 'pale' && <circle cx={6} cy={6} r={5} fill="var(--c-ink)" fillOpacity={0.28} />}
+      {mark === 'away' && <circle cx={6} cy={6} r={2} fill="var(--c-away)" />}
       {mark === 'other' && <circle cx={6} cy={6} r={5} fill="var(--g-other)" />}
       {mark === 'president' && <circle cx={6} cy={6} r={5} fill="var(--one)" />}
     </svg>

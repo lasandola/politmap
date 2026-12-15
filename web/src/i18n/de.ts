@@ -26,6 +26,16 @@ const de = {
     data: 'Daten',
     about: 'Über uns',
     strategy: 'Angebot',
+    businesses: 'Geschäfte',
+    tabs: 'Navigation am Handy',
+    home: 'Übersicht',
+    search: 'Suche',
+  },
+  // Teilen je Abschnitt (Redesign Etappe 2): nur der Link, kein Bild
+  share: {
+    label: 'Teilen',
+    copied: 'Link kopiert',
+    aria: (section: string) => `Teilen: ${section}`,
   },
   council: { NR: 'Nationalrat', SR: 'Ständerat' },
   crumbs: {
@@ -984,6 +994,7 @@ const de = {
     latestCross: (session: string) => `der gezählten Abstimmungen lagerübergreifend, ${session}`,
     latestCounted: (session: string) => `gezählte Abstimmungen, ${session}`,
     hemi: {
+      legend: 'Fraktionen',
       aria: (council: string, seats: number) =>
         `${council}: Halbrund mit den ${seats} Sitzen der ausgewerteten Fraktionen. Gefüllt die Fraktionen der gezeigten Mehrheit, umrandet die übrigen.`,
       inMajority: 'Gemeinsam in der Mehrheit',
@@ -1078,6 +1089,28 @@ const de = {
     get principles() {
       return homeTexts.principles
     },
+  },
+  // Startseite im Redesign (Etappe 2, Tafeln DSStart und DSStartBeginn)
+  homeRd: {
+    claim: 'Wer im Parlament mit wem Mehrheiten bildet',
+    together: 'gemeinsam in der Mehrheit',
+    // Zeitraum der Zahlen im Hero: Session (laufend «bisher») oder Legislatur
+    scopeSession: (title: string, provisional: boolean) => `${title}${provisional ? ', bisher' : ''}`,
+    scopeLeg: (leg: string, since: string) => `${leg} · seit ${since}`,
+    toLegislature: 'Zur Bilanz der Legislatur',
+    decidedTitle: 'Entschieden in dieser Session',
+    lastDecidedTitle: 'Zuletzt entschieden',
+    decidedKick: (title: string, done: boolean) => `${title} · beide Räte${done ? ' · abgeschlossen' : ''}`,
+    decidedSubVotes: 'Entscheide nach Abstimmung, die umstrittensten zuerst. Schlussabstimmungen und amtliche Beschlüsse folgen am Ende der Session.',
+    decidedSubFinals: 'Erlasse in der Schlussabstimmung, die umstrittensten zuerst.',
+    allBusinesses: 'Alle Geschäfte der Session',
+    allFinals: (title: string) => `Alle Schlussabstimmungen der ${title}`,
+    outcome: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },
+    against: (groups: string) => `Dagegen: ${groups}`,
+    for: (groups: string) => `Dafür: ${groups}`,
+    sidesTitle: 'Welche Seite war öfter bei der Mehrheit?',
+    since: (since: string) => `Seit ${since}`,
+    principlesTitle: 'Was Politmap zeigt',
   },
   legislature: {
     sessionsN: (n: number): string => (n === 1 ? 'Session' : 'Sessionen'),
@@ -1279,6 +1312,12 @@ const de = {
   // Bedingung (lib/stories.ts), Zahlen nur als Parameter. Wortlaut über cms.
   stories: {
     title: 'Tag für Tag im Bundeshaus',
+    showAll: 'Alle Stories zeigen',
+    tileOpen: 'Story ansehen',
+    seen: 'gesehen',
+    // Grosses Zeichen der Entscheidkarte (Tafeln IG2 bis IG4); bei Initiativen das amtliche «Folge gegeben»
+    signWord: { yes: 'Ja', no: 'Nein', agreed: 'Einigung', difference: 'Differenzen' },
+    signWordInit: { yes: 'Folge gegeben', no: 'Keine Folge' },
     // Zeile über dem Kopf, auf der Startseite direkt unter dem Hinweis «Session läuft» (dort steht die Woche)
     inCards: 'Die Session in 60 Sekunden',
     playNow: 'Jetzt ansehen',

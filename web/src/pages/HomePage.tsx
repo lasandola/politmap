@@ -1,21 +1,27 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { Group, GroupCode, MajoritySide, ScopeIndex, SessionHead } from '../data/types'
-import { formatDay, formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
+import type { CouncilKey, Group, GroupCode, MajoritySide, PatternItem, ScopeIndex, SessionBoth, SessionHead, StoryStack } from '../data/types'
+import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
+import { ArrowIcon } from '../icons/nav'
 import { Link } from '../layout/Link'
+import { ShareButton } from '../layout/ShareButton'
+import { StandCapsule } from '../layout/StandCapsule'
 import { majoritySideOf } from '../lib/compat'
+import { type DecidedItem, finalsDecided, sessionDecided } from '../lib/decided'
 import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
-import { heroPattern, legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
+import { heroItems, heroScope } from '../lib/heroScope'
+import { legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
-import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
-import { liveSessions } from '../lib/live'
+import { type CouncilSlug, businessPath, businessesPath, legislaturePagePath, reportPath, sectionPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
+import { zurichDay } from '../lib/schedule'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
-import { type Load, useLegislatureBoth, useStories } from '../lib/useReport'
+import { type Load, useLegislatureBoth, useSessionBoth, useStories } from '../lib/useReport'
 import { IntroStory } from '../viz/IntroStory'
-import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { FraktionFigure, Nugget } from '../viz/Nugget'
 import { type HemiSlide, PatternHemicycle } from '../viz/PatternHemicycle'
-import { PatternGlyph } from '../viz/PatternGlyph'
+import { TopicIcon } from '../viz/Topics'
+import { StoriesEntry } from '../viz/stories/StoriesEntry'
+import { dayShort } from '../viz/stories/helpers'
 
 type Latest = { council: CouncilSlug; scope: string } | null
 
@@ -31,23 +37,38 @@ interface Props {
 }
 
 type Legislature = ScopeIndex['legislatures'][number]
-type CouncilKey = 'NR' | 'SR'
+type CouncilCode = 'NR' | 'SR'
+type Item = Omit<PatternItem, 'scale'>
+
+// Entscheide im Abschnitt «Entschieden»: so viele Karten (zwei Reihen am Desktop)
+const DECIDED_SHOWN = 4
+// Themen je Entscheidkarte
+const DECIDED_TOPICS = 2
 
 // Legislatur der neusten Session eines Rats aus dem Index des Rats (index-<rat>.json)
 function legOf(index: ScopeIndex | null | undefined, latestId: string | null): Legislature | null {
   return index?.legislatures.find((l) => l.sessions.some((s) => s.id === latestId)) ?? index?.legislatures.at(-1) ?? null
 }
 
-// Startseite als Wegweiser (Entscheid 12.12.2026, Karte «Wegweiser, Seiten mit Namen»; Tafeln
-// StandStartWegweiser und StandStartWegweiserMobil): Die Startseite weist den Weg, die Bilanz wertet aus.
-// Hero auf der Sandstein-Fläche: die Frage, ein Satz zum Rat im Halbrund, der Knopf zur Bilanz der
-// neusten Session (a.home-cta, zur Session beider Räte) und das Halbrund mit je Rat dem häufigsten
-// Muster der neusten Session (headline.first aus dem Kopf der Session), Nationalrat vor Ständerat. Kein
-// Häppchen im Hero. Darunter «Welche Seite setzt sich durch?» seit Beginn der Legislatur je Rat
-// (majoritySide aus dem Rats-Index, Regeln 0.13.0) mit dem Häppchen «Fraktion», dann drei Absprünge
-// (Session, Legislatur, Abstimmungen) und die Grundsätze. Die häufigsten Mehrheiten mit Verlauf stehen
-// auf der Legislatur beider Räte. Die Seite zählt nichts nach; ohne Muster im Kopf (ältere Daten) zeigt
-// der Hero die Kernzahl der neusten Session, ohne majoritySide entfällt der Rat bzw. der Abschnitt.
+// Hero je Rat (lib/heroScope.ts): laufende Session ab der Mindestzahl gezählter Abstimmungen des Exports
+// und bis zwei Wochen nach Sessionsende, sonst die Legislatur; dazu die zwei häufigsten Mehrheiten.
+interface Hero {
+  council: CouncilCode
+  head: SessionHead // Sitze und Namen: neuste Session des Rats
+  scope: 'session' | 'legislature'
+  items: Item[]
+  counted: number
+  scopeLine: string // Zeitraum der Zahlen, z. B. «Wintersession 2026, bisher»
+}
+
+// Startseite (Redesign Etappe 2, Tafeln DSStart und DSStartBeginn). Roter Hero: Datenstand, Frage,
+// Unterzeile, Kennzahl links neben den Fraktionen der gezeigten Mehrheit, Knopf zur Bilanz (a.home-cta)
+// und Textlink zum Intro; rechts der Ratsschalter über der weissen Karte mit dem Halbrund, das die zwei
+// häufigsten Mehrheiten im Wechsel zeigt (wie live, 4,5 s, mit Pause). Kein Erklärtext und kein
+// «Kurz erklärt» im Hero. Darunter während der Session zuerst die Stories, dann «Entschieden in dieser
+// Session»; sonst zuerst «Zuletzt entschieden» (Schlussabstimmungen der letzten abgeschlossenen
+// Session). Dann «Welche Seite war öfter bei der Mehrheit?», Bilanzen und Abstimmungen, «Was Politmap
+// zeigt». Die Seite zählt nichts nach.
 export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, latest, storiesScope }: Props) {
   const { lang, m } = useI18n()
   const nrIndex = useCouncilIndex('nr')
@@ -56,47 +77,55 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const srReport = sr?.state === 'ready' ? sr.data : null
   const nrLeg = useMemo(() => legOf(nrIndex, latest.nr ? `nr-${latest.nr.scope}` : null), [nrIndex, latest.nr])
   const srLeg = useMemo(() => legOf(srIndex, latest.sr ? `sr-${latest.sr.scope}` : null), [srIndex, latest.sr])
+  const [today] = useState(() => zurichDay(new Date()))
 
-  // Hero: je Rat eine Folie mit dem häufigsten Muster der neusten Session; der Satz folgt dem Rat im Halbrund
-  const heroes = useMemo(
+  const heroes = useMemo<Hero[]>(
     () =>
-      ([
-        ['NR', nrReport],
-        ['SR', srReport],
-      ] as const).flatMap(([council, report]) => {
-        const hero = heroPattern(report)
-        return report && hero ? [{ council, report, hero }] : []
+      (
+        [
+          ['NR', nrReport, nrLeg],
+          ['SR', srReport, srLeg],
+        ] as const
+      ).flatMap(([council, head, leg]): Hero[] => {
+        if (!head) return []
+        const legItems = leg?.patterns?.items.length && leg.counted ? leg.patterns : null
+        const scope = heroScope(head, today, !!legItems)
+        if (scope === 'legislature' && leg && legItems && leg.counted) {
+          const items = heroItems(leg.counted, leg.headline, legItems.items, legItems.other.maxCount)
+          return items.length
+            ? [{ council, head, scope, items, counted: leg.counted, scopeLine: m.homeRd.scopeLeg(m.scope.legislatureN(leg.number), formatMonthYear(leg.from, m)) }]
+            : []
+        }
+        const items = heroItems(head.totals.counted, head.headline, head.patterns?.items ?? [], head.patterns?.other.maxCount)
+        return items.length ? [{ council, head, scope: 'session' as const, items, counted: head.totals.counted, scopeLine: m.homeRd.scopeSession(sessionTitle(head, lang, m), isProvisional(head)) }] : []
       }),
-    [nrReport, srReport],
+    [nrReport, srReport, nrLeg, srLeg, today, lang, m],
   )
+  const [pickCouncil, setCouncil] = useState<CouncilCode | null>(null)
+  const hero = heroes.find((h) => h.council === pickCouncil) ?? heroes[0]
   const slides = useMemo<HemiSlide[]>(
     () =>
-      heroes.map(({ council, report, hero }) => {
-        const title = sessionTitle(report, lang, m)
-        const day = isProvisional(report) ? report.lastSittingDay : undefined
-        return {
-          council,
-          seatsFrom: report,
-          item: hero.item,
-          seatsNote: day ? m.home.hemi.until(m.council[council], title, formatDay(day, m)) : m.home.hemi.seatsAsOf(m.council[council], title),
-        }
-      }),
-    [heroes, lang, m],
+      hero
+        ? hero.items.map((item) => ({
+            council: hero.council,
+            seatsFrom: hero.head,
+            item,
+            seatsNote: m.home.hemi.seatsAsOf(m.council[hero.council], sessionTitle(hero.head, lang, m)),
+          }))
+        : [],
+    [hero, lang, m],
   )
   const [heroAt, setHeroAt] = useState(0)
-  const heroNow = heroes[Math.min(heroAt, heroes.length - 1)]
 
   let state: string | null = null
   if (failed) state = m.state.error
   else if (empty) state = m.state.empty
-  // Gegen Springen beim Laden (CLS): Bis Indexe und Köpfe beider Räte da sind, hält der Hero den
-  // Platz des Halbrunds frei, und der Inhalt darunter erscheint erst danach in einem Zug.
+  // Gegen Springen beim Laden (CLS): Bis Indexe und Köpfe beider Räte da sind, hält der Hero den Platz
+  // frei (ohne Ladebalken), und der Inhalt darunter erscheint erst danach in einem Zug.
   const settled = (l: Load<SessionHead> | null) => !l || l.state !== 'loading'
   const loading = !state && (nrIndex === undefined || srIndex === undefined || !settled(nr) || !settled(sr))
 
-  // Intro für den ersten Besuch in sieben Tafeln (A61): Sitze aus dem Kopf der neusten Session je Rat,
-  // Mehrheiten der Legislatur aus dem Rats-Index. Erst wenn beide Indexe geladen sind (oder fehlen), damit
-  // die Zahl der Tafeln während der Anzeige gleich bleibt. Erscheint einmal von selbst, danach über den Knopf im Hero.
+  // Intro für den ersten Besuch (A61), wie bisher; erscheint einmal von selbst, danach über den Textlink im Hero
   const intro = useMemo(() => {
     if (!nrReport || !srReport || nrIndex === undefined || srIndex === undefined) return null
     const council = (report: SessionHead, leg: Legislature | null): IntroCouncil | null => {
@@ -115,10 +144,8 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   }, [nrReport, srReport, nrIndex, srIndex, nrLeg, srLeg, lang, m])
   const calcLinks = (['nr', 'sr'] as const).flatMap((c) => {
     const l = latest[c]
-    return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilKey, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
+    return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilCode, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
   })
-  // Offen ist das Intro nach Wahl der Besuchenden, sonst von selbst beim ersten Besuch, sobald die
-  // Tafeln bereit sind. Gemerkt wird der erste Besuch erst, wenn das Intro wirklich aufgeht.
   const [introChoice, setIntroOpen] = useState<boolean | null>(null)
   const [introAuto] = useState(introWanted)
   const introOpen = introChoice ?? (introAuto && intro !== null)
@@ -130,14 +157,12 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   const leg = nrLeg ?? srLeg
   const legNumber = nrReport?.legislature ?? srReport?.legislature ?? leg?.number ?? null
   const legEvaluated = [nrLeg, srLeg].some((l) => l?.id && l.number === legNumber)
-  // Ziel «Legislatur» wie bei reportHref (App.tsx): die Legislatur beider Räte nur, wenn ihre Datei
-  // legislature-<n>.json da ist (dieselbe Anfrage wie die Seite, danach im Speicher); sonst die
-  // Legislaturseite des Rats, Nationalrat vor Ständerat. Der Inhalt unter dem Hero wartet auf die
-  // Antwort, damit Link und Text nicht nachträglich wechseln.
+  // Ziel «Legislatur»: die Legislatur beider Räte nur, wenn ihre Datei da ist; sonst die Legislaturseite
+  // des Rats, Nationalrat vor Ständerat. Der Inhalt unter dem Hero wartet auf die Antwort.
   const legBoth = useLegislatureBoth(legEvaluated && legNumber != null ? String(legNumber) : null)
   const legOne = nrLeg?.id && nrLeg.number === legNumber ? nrLeg : srLeg?.id && srLeg.number === legNumber ? srLeg : null
   const legOneId = legOne?.id ? splitSessionId(legOne.id) : null
-  const legTarget: { href: string; council: CouncilKey | null; patterns: Legislature['patterns'][] } | null =
+  const legTarget: { href: string; council: CouncilCode | null; patterns: Legislature['patterns'][] } | null =
     !legEvaluated || legNumber == null || legBoth?.state === 'loading'
       ? null
       : legBoth?.state === 'ready' && legBoth.data
@@ -147,191 +172,308 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           : null
   const legK = legPatternCount(legTarget?.patterns ?? [])
   const legCouncil = legTarget?.council ? m.council[legTarget.council] : null
-  // Session-Stories der neusten Session (Tafel StoriesEinstieg): während der Session die Tage, danach
-  // der Rückblick; ohne Datei (ältere Exporte) kein Einstieg. Der Inhalt unter dem Hero wartet auf die Antwort.
+
+  // Während der Session (ein Rat zeigt im Hero die Session) Stories und «Entschieden in dieser Session»
+  // der neusten Session; sonst «Zuletzt entschieden» aus der letzten abgeschlossenen Session.
+  const inSession = heroes.some((h) => h.scope === 'session')
   const stories = useStories(storiesScope)
   const storiesData = stories?.state === 'ready' ? stories.data : null
-  const bodyLoading = loading || legBoth?.state === 'loading' || stories?.state === 'loading'
+  const newestBoth = useSessionBoth(storiesScope)
+  const lastFinal = useMemo(() => lastFinalSession([nrIndex, srIndex]), [nrIndex, srIndex])
+  const pastBoth = useSessionBoth(!inSession && !loading ? lastFinal : null)
+  const decidedFrom = inSession ? newestBoth : pastBoth
+  const bodyLoading = loading || legBoth?.state === 'loading' || stories?.state === 'loading' || decidedFrom?.state === 'loading'
+
+  // CTA: zur Bilanz der Session; zeigt der Hero für den gewählten Rat die Legislatur, zu deren Bilanz
+  const ctaLeg = hero?.scope === 'legislature' && legTarget
+  const ctaHref = ctaLeg ? legTarget.href : reportHref
+  const ctaText = ctaLeg ? m.homeRd.toLegislature : newestTitle ? m.home.toSession(newestTitle) : m.home.toReport
+
+  const storiesBlock = !state && !bodyLoading && storiesData && (
+    <div className="wrap home-stories">
+      <StoriesEntry stories={storiesData} />
+    </div>
+  )
+  const decidedBlock = !state && !bodyLoading && decidedFrom?.state === 'ready' && decidedFrom.data && (
+    <HomeDecided session={decidedFrom.data} stories={inSession ? storiesData : null} current={inSession} />
+  )
 
   return (
     <main className="page home" id="main">
-      <section className="home-hero" aria-labelledby="home-h">
+      <section className="home-hero on-brand" aria-labelledby="home-h">
         <div className={`wrap home-hero-grid${slides.length || loading ? '' : ' no-visual'}`}>
-          <h1 id="home-h">{m.home.title}</h1>
-          {/* Klasse kpis: die Überwachung prüft, ob die Startseite Zahlen zeigt. Ohne role und Namen: der
-              Satz darin nennt Rat und Session selbst, der Name wäre sonst eine Wiederholung des h1 */}
-          <div className="kpis home-kpis">
-            {state ? (
-              <p className="state">{state}</p>
-            ) : heroNow ? (
-              // Die Sätze aller Räte im selben Feld übereinander, nur der des Rats im Halbrund sichtbar: der
-              // Hero ist so hoch wie der längste Satz und behält beim Ratswechsel seine Höhe
-              <div className="home-lead-stack">
-                {heroes.map((h) => (
-                  <p key={h.council} className={`home-lead${h === heroNow ? '' : ' home-lead-ghost'}`} aria-hidden={h === heroNow ? undefined : true}>
-                    {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
-                    <span className="home-lead-value num">{h.hero.share != null ? pct(h.hero.share) : m.bilanz.of(h.hero.count, h.hero.counted)}</span>{' '}
-                    <span className="home-lead-text">
-                      {m.home.heroLead(
-                        h.hero.share != null,
-                        m.council[h.council],
-                        sessionTitle(h.report, lang, m),
-                        isProvisional(h.report),
-                        listJoin(abbrs(orderedGroups(h.report), h.hero.item.majority, lang), m),
-                        h.hero.tied > 0 ? m.sessionPage.majTied(h.hero.tied) : null,
-                      )}
-                    </span>
-                  </p>
-                ))}
-              </div>
-            ) : nrReport ? (
-              <LatestKpis report={nrReport} />
-            ) : nr?.state === 'error' ? (
-              <p className="state">{m.state.error}</p>
-            ) : (
-              <p className="state home-lead-wait" aria-busy="true">
-                {m.state.loading}
-              </p>
+          <div className="home-hero-text">
+            {(nrReport || srReport) && (
+              <StandCapsule
+                heads={[nrReport, srReport].flatMap((h) => (h ? [{ council: h.council, status: h.status, source: h.source, sittingDays: h.sittingDays, lastSittingDay: h.lastSittingDay, end: h.end }] : []))}
+              />
             )}
+            <div className="home-titles">
+              <h1 id="home-h">{m.home.title}</h1>
+              <p className="home-claim">{m.homeRd.claim}</p>
+            </div>
+            {/* Klasse kpis: die Überwachung prüft, ob die Startseite Zahlen zeigt. Ohne role und Namen. */}
+            <div className="kpis home-kpis">
+              {state ? (
+                <p className="state">{state}</p>
+              ) : hero ? (
+                <>
+                  <p className="home-scope">{`${m.council[hero.council]} · ${hero.scopeLine}`}</p>
+                  {/* Alle Folien des Rats im selben Feld übereinander, nur die gezeigte sichtbar: gleiche Höhe beim Wechsel */}
+                  <div className="home-slides">
+                    {hero.items.map((it, i) => {
+                      const on = i === Math.min(heroAt, hero.items.length - 1)
+                      return (
+                        <p key={it.index} className={`home-slide${on ? '' : ' is-ghost'}`} aria-hidden={on ? undefined : true}>
+                          {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
+                          <span className="home-slide-value num">{typeof it.share === 'number' ? pct(it.share, m) : m.bilanz.of(it.count, hero.counted)}</span>{' '}
+                          <span className="home-slide-text">
+                            <b>{listJoin(abbrs(orderedGroups(hero.head), it.majority, lang), m)}</b>{' '}
+                            <span>{m.homeRd.together}</span>
+                          </span>
+                        </p>
+                      )
+                    })}
+                  </div>
+                </>
+              ) : loading ? (
+                <div className="home-hero-wait" aria-busy="true" />
+              ) : nrReport ? (
+                <LatestKpis report={nrReport} />
+              ) : (
+                <p className="state">{m.state.error}</p>
+              )}
+            </div>
+            <p className="home-actions">
+              {/* Klasse home-cta: die Überwachung folgt diesem Link zur Bilanz (Deploy PR 78), nicht umbenennen.
+                  Ziel: Session beider Räte der neusten Session bzw. Legislatur (beide mit .kpis) */}
+              <Link className="home-cta btn btn-primary" href={ctaHref}>
+                {ctaText}
+                <ArrowIcon />
+              </Link>
+              {intro && (
+                <button type="button" className="home-intro" onClick={() => setIntroOpen(true)}>
+                  {m.intro.open}
+                </button>
+              )}
+            </p>
           </div>
-          <p className="home-actions">
-            {/* Klasse home-cta: die Überwachung folgt diesem Link zur Bilanz (Deploy PR 78), nicht umbenennen.
-                Ziel seit 11.12.2026 die Session beider Räte der neusten Session (dort ebenfalls .kpis) */}
-            <Link className="home-cta" href={reportHref}>
-              {newestTitle ? m.home.toSession(newestTitle) : m.home.toReport}
-              {' →'}
-            </Link>
-            {intro && (
-              <button type="button" className="home-intro" onClick={() => setIntroOpen(true)}>
-                {m.intro.open}
-              </button>
-            )}
-          </p>
-          {slides.length > 0 ? <PatternHemicycle slides={slides} onSlide={setHeroAt} /> : loading && <div className="phemi phemi-wait" aria-hidden="true" />}
+          {slides.length > 0 && hero ? (
+            <div className="home-visual">
+              {heroes.length > 1 && (
+                <div className="home-switch" role="group" aria-label={m.scope.council}>
+                  {heroes.map((h) => (
+                    <button key={h.council} type="button" aria-pressed={h === hero} onClick={() => setCouncil(h.council)}>
+                      {m.council[h.council]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="home-hemi-card card card-l">
+                <PatternHemicycle key={hero.council} slides={slides} onSlide={setHeroAt} compact />
+              </div>
+            </div>
+          ) : (
+            loading && <div className="home-visual phemi-wait" aria-hidden="true" />
+          )}
         </div>
       </section>
-      {/* Hinweis «Session läuft» (Freigabe 12.12.2026, Tafeln StandStartLaufend und StandStartLaufendMobil):
-          nur solange die neuste Session vorläufig ist. Erscheint zusammen mit dem Inhalt darunter, damit
-          nichts nachträglich verschoben wird. Kein Häppchen im Band und keines direkt davor oder danach. */}
-      {!state && !bodyLoading && <LiveBand nrReport={nrReport} srReport={srReport} href={reportHref} />}
-      {/* Session-Stories direkt unter dem Hinweis (während der Session) bzw. unter dem Hero (Rückblick der
-          letzten Session), vor dem ersten Abschnitt mit Häppchen («Fraktion» steht unter dessen Kopf) */}
-      {!state && !bodyLoading && storiesData && (
-        <div className="wrap home-stories">
-          {/* Während der Session führt schon der Hinweis darüber zur Session-Übersicht: kein zweiter Link */}
-          <StoriesEntry stories={storiesData} home more={liveSessions(nrReport, srReport).length === 0} />
-        </div>
-      )}
       {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
 
+      {inSession ? storiesBlock : decidedBlock}
+      {inSession ? decidedBlock : storiesBlock}
+
       {!state && !bodyLoading && (
-        <div className="wrap home-body">
-          <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} />
+        <>
+          <div className="wrap home-body">
+            <HomeSides nrLeg={nrLeg} srLeg={srLeg} nrReport={nrReport} srReport={srReport} legHref={legTarget?.href ?? null} legCouncil={legCouncil} legK={legK} />
+          </div>
 
-          <section className="module home-go-block" aria-labelledby="home-go-h">
-            <div className="module-head">
-              <h2 id="home-go-h">{m.home.goTitle}</h2>
-            </div>
-            <div className="home-go">
-              {newestTitle && (
-                <article className="home-card home-go-card">
-                  <p className="home-go-kick">{m.home.goBoth}</p>
-                  <h3>
-                    <Link className="home-go-link" href={reportHref}>
-                      {newestTitle}
-                    </Link>
-                  </h3>
-                  <p className="home-go-text">{m.home.goSessionText}</p>
-                  <span className="home-go-arrow">
-                    {m.home.goSession}
-                    {' →'}
-                  </span>
-                </article>
-              )}
-              {legTarget && legNumber != null && (
-                <article className="home-card home-go-card">
-                  <p className="home-go-kick">{legCouncil ? m.home.goOne(legCouncil) : m.home.goBoth}</p>
-                  <h3>
-                    <Link className="home-go-link" href={legTarget.href}>
-                      {m.scope.legislatureN(legNumber)}
-                    </Link>
-                  </h3>
-                  {leg && <p className="home-go-text">{m.home.goLegText(formatMonthYear(leg.from, m), legK.k, legK.neutral, legCouncil)}</p>}
-                  <span className="home-go-arrow">
-                    {m.home.goLeg}
-                    {' →'}
-                  </span>
-                </article>
-              )}
-              <VotesCard nrReport={nrReport} srReport={srReport} latest={latest} />
-            </div>
-          </section>
-
-          <section className="home-principles" aria-labelledby="home-principles-h">
-            <h2 id="home-principles-h" className="visually-hidden">
-              {m.home.principlesTitle}
-            </h2>
-            {/* Karten aus den Inhaltsdateien (content/seiten/home.json): Anzahl und Reihenfolge legt die Redaktion fest.
-                Die Karte «data» bekommt die Links auf Methode und Daten. */}
-            {m.home.principles.map((p) => (
-              <div key={p.id} className="home-principle">
-                <h3>{p.title}</h3>
-                <p>
-                  {p.text}
-                  {p.id === 'data' && (
-                    <>
-                      {' '}
-                      <Link href={sectionPath(lang, 'method')}>{m.nav.method}</Link> · <Link href={sectionPath(lang, 'data')}>{m.nav.data}</Link>
-                    </>
-                  )}
-                </p>
+          <section className="home-go-block" aria-labelledby="home-go-h">
+            <div className="wrap">
+              <h2 id="home-go-h" className="type-h2">
+                {m.home.goTitle}
+              </h2>
+              <div className="home-go">
+                {newestTitle && (
+                  <article className="card home-go-card">
+                    <p>
+                      <span className="tag tag-neutral">{m.home.goBoth}</span>
+                    </p>
+                    <h3>{newestTitle}</h3>
+                    <p className="home-go-text">{m.home.goSessionText}</p>
+                    <p>
+                      <Link className="btn btn-primary" href={reportHref}>
+                        {m.home.goSession}
+                        <span className="visually-hidden">{` ${newestTitle}`}</span>
+                        <ArrowIcon />
+                      </Link>
+                    </p>
+                  </article>
+                )}
+                {legTarget && legNumber != null && (
+                  <article className="card home-go-card">
+                    <p>
+                      <span className="tag tag-neutral">{legCouncil ? m.home.goOne(legCouncil) : m.home.goBoth}</span>
+                    </p>
+                    <h3>{m.scope.legislatureN(legNumber)}</h3>
+                    {leg && <p className="home-go-text">{m.home.goLegText(formatMonthYear(leg.from, m), legK.k, legK.neutral, legCouncil)}</p>}
+                    <p>
+                      <Link className="btn btn-primary" href={legTarget.href}>
+                        {m.home.goLeg}
+                        <span className="visually-hidden">{` ${m.scope.legislatureN(legNumber)}`}</span>
+                        <ArrowIcon />
+                      </Link>
+                    </p>
+                  </article>
+                )}
+                <VotesCard nrReport={nrReport} srReport={srReport} latest={latest} />
               </div>
-            ))}
+            </div>
           </section>
-        </div>
+
+          <section className="wrap home-principles-block" aria-labelledby="home-principles-h">
+            <h2 id="home-principles-h" className="type-h2">
+              {m.homeRd.principlesTitle}
+            </h2>
+            {/* Karten aus den Inhaltsdateien (content/seiten/home.json): Anzahl und Reihenfolge legt die Redaktion fest */}
+            <div className="home-principles">
+              {m.home.principles.map((p) => (
+                <div key={p.id} className="home-principle">
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="home-principles-links">
+              <Link className="btn home-btn-grey" href={sectionPath(lang, 'method')}>
+                {m.nav.method}
+              </Link>
+              <Link className="btn home-btn-grey" href={sectionPath(lang, 'data')}>
+                {m.nav.data}
+              </Link>
+            </p>
+          </section>
+        </>
       )}
     </main>
   )
 }
 
-// Band unter dem Hero: je laufende Session ein Satz mit Session (fett), Woche und Ende, dazu der Stand
-// der Auswertung; ein Link zur Session beider Räte (nicht a.home-cta, an dem hängt die Überwachung).
-// Wahl der Räte und Sitzungstage in lib/live.ts.
-function LiveBand({ nrReport, srReport, href }: { nrReport: SessionHead | null; srReport: SessionHead | null; href: string }) {
+// Letzte abgeschlossene Session aus den Indexen beider Räte (Session-Nummer), null ohne Index
+function lastFinalSession(indexes: (ScopeIndex | null | undefined)[]): string | null {
+  const done = indexes.flatMap((ix) => ix?.legislatures.flatMap((l) => l.sessions.filter((s) => s.status === 'final')) ?? [])
+  const last = done.sort((a, b) => a.end.localeCompare(b.end) || a.id.localeCompare(b.id)).at(-1)
+  return last ? splitSessionId(last.id).scope : null
+}
+
+// «Entschieden in dieser Session» (laufend: Entscheide aus den Stories, nach den Schlussabstimmungen
+// diese) bzw. «Zuletzt entschieden» (Schlussabstimmungen der letzten abgeschlossenen Session). Die
+// umstrittensten zuerst (lib/decided.ts), höchstens DECIDED_SHOWN Karten, Teilen-Knopf im Kopf.
+function HomeDecided({ session, stories, current }: { session: SessionBoth; stories: { stacks: StoryStack[] } | null; current: boolean }) {
   const { lang, m } = useI18n()
-  const live = liveSessions(nrReport, srReport)
-  if (!live.length) return null
-  // Datum ohne Umbruch zwischen Tag und Monat
-  const day = (iso: string) => formatDay(iso, m).replace(/ /g, '\u00a0')
+  const groups = { nr: session.councils.nr?.groups, sr: session.councils.sr?.groups }
+  const finals = session.finalsSummary.entries > 0
+  const items = finals ? finalsDecided(session.finals, groups) : stories ? sessionDecided(stories.stacks) : []
+  if (!items.length) return null
+  const title = sessionTitle(session, lang, m)
+  const h = current ? m.homeRd.decidedTitle : m.homeRd.lastDecidedTitle
+  const topicsOf = (id: number) => session.topicFields.filter((f) => f.items.includes(id)).slice(0, DECIDED_TOPICS)
+  const abbrOf = (c: CouncilKey, codes: GroupCode[]) => listJoin(abbrs(session.councils[c]?.groups ?? [], codes, lang), m)
   return (
-    <aside className="live-band" aria-label={m.home.live.aria}>
-      <div className="wrap">
-        <span className="live-dot" aria-hidden="true" />
-        <p className="live-text">
-          {live.map((l) => {
-            const title = sessionTitle(l.head, lang, m)
-            const until = l.until?.kind === 'one' ? m.home.live.until(day(l.until.day), l.until.n) : l.until ? m.home.live.untilEach(l.until.days.map((d) => ({ council: d.council, day: day(d.day) }))) : null
-            return (
-              <span key={l.head.id}>
-                <strong>{l.council ? m.home.live.runningIn[l.council](title) : m.home.live.running(title)}</strong>{m.home.live.weekUntil(m.sessionPage.stateWeek(l.week, l.weeks), day(l.end))}
-                {until && ` ${until}`}
-              </span>
-            )
-          })}
-        </p>
-        <Link className="live-cta" href={href}>
-          {m.home.live.cta}
-          {' →'}
-        </Link>
+    <section className="wrap home-decided" id="entschieden" aria-labelledby="home-decided-h">
+      <div className="home-sec-head">
+        <div>
+          <p className="home-eyebrow">{m.homeRd.decidedKick(title, !current)}</p>
+          <h2 id="home-decided-h" className="type-h2">
+            {h}
+          </h2>
+          <p className="home-sec-sub">{finals ? m.homeRd.decidedSubFinals : m.homeRd.decidedSubVotes}</p>
+        </div>
+        <ShareButton anchor="entschieden" title={h} />
       </div>
-    </aside>
+      <div className="home-decided-grid">
+        {items.slice(0, DECIDED_SHOWN).map((d) => (
+          <DecidedCard key={d.key} d={d} topics={topicsOf(d.businessId)} names={abbrOf} />
+        ))}
+      </div>
+      <p>
+        {current ? (
+          <Link className="btn btn-primary" href={businessesPath(lang, session.sessionId)}>
+            {m.homeRd.allBusinesses}
+            <ArrowIcon />
+          </Link>
+        ) : (
+          <Link className="btn btn-primary" href={`${sessionPagePath(lang, session.sessionId)}#sx-finals-h`}>
+            {m.homeRd.allFinals(title)}
+            <ArrowIcon />
+          </Link>
+        )}
+      </p>
+    </section>
   )
 }
 
-// Welche Seite setzt sich durch? Je Rat eine Karte aus majoritySide der Legislatur im Rats-Index: Balken
-// (Breiten aus count / counted, nur Darstellung), je Seite Anteil, Musterzeichen und Fraktionen, darunter
-// ausgeglichen. Seiten nur mit Fraktionsnamen aus dem Export, ohne Etikett und ohne Zentrum (A34). Namen
-// und Zeichen aus dem Kopf der neusten Session des Rats. Fehlt das Feld bei beiden Räten, kein Abschnitt.
+function DecidedCard({ d, topics, names }: { d: DecidedItem; topics: SessionBoth['topicFields']; names: (c: CouncilKey, codes: GroupCode[]) => string }) {
+  const { lang, m } = useI18n()
+  const draft = d.draft?.[lang]?.trim()
+  const title = draft || pick(d.title, lang).trim()
+  const one = d.rows.length === 1 ? d.rows[0] : null
+  const meta = [d.number, one ? m.council[one.council === 'nr' ? 'NR' : 'SR'] : null, [d.voteType ? m.voteType[d.voteType] : null, d.date ? dayShort(d.date, m) : null].filter(Boolean).join(' ')]
+    .filter(Boolean)
+    .join(' · ')
+  return (
+    <article className="card home-dcard">
+      {topics.length > 0 && (
+        <p className="home-dcard-topics">
+          {topics.map((t) => (
+            <span key={t.id} className="tag tag-topic">
+              <TopicIcon id={t.id} />
+              {pick(t.label, lang)}
+            </span>
+          ))}
+        </p>
+      )}
+      <p className="home-dcard-meta">{meta}</p>
+      <h3 className="home-dcard-h">
+        <Link className="home-dcard-link" href={businessPath(lang, d.businessId)}>
+          {title}
+        </Link>
+      </h3>
+      {d.rows.map((r) => {
+        const word = m.homeRd.outcome[r.outcome]
+        const side = r.outcome === 'undetermined' ? m.sessionPage.tie : r.against.length ? (r.outcome === 'accepted' ? m.homeRd.against : m.homeRd.for)(names(r.council, r.against)) : r.outcome === 'accepted' ? m.sessionPage.noneAgainst : m.sessionPage.noneFor
+        const total = r.yes + r.no
+        return (
+          <div key={r.council} className="home-dcard-row">
+            {!one && <span className="tag tag-outline home-dcard-council">{m.council[r.council === 'nr' ? 'NR' : 'SR']}</span>}
+            <span className="home-dcard-score num">
+              <span aria-hidden="true">{`${r.yes} : ${r.no}`}</span>
+              <span className="visually-hidden">{m.sessionPage.resultSpoken(r.yes, r.no)}</span>
+            </span>
+            <span className="home-dcard-res">
+              {/* Balken: Ja-Anteil an Ja und Nein, nur Darstellung */}
+              <span className="home-track" aria-hidden="true">
+                <i style={{ width: `${total ? (100 * r.yes) / total : 0}%` }} />
+              </span>
+              <span className="home-dcard-side">{`${word} · ${side}`}</span>
+            </span>
+          </div>
+        )
+      })}
+      <span className="home-dcard-cta" aria-hidden="true">
+        {m.sessionPage.toBusiness}
+        <ArrowIcon />
+      </span>
+    </article>
+  )
+}
+
+// Welche Seite war öfter bei der Mehrheit? Je Rat eine Karte aus majoritySide der Legislatur im Rats-Index:
+// Balken (Breiten aus count / counted, nur Darstellung; 20 px hoch, 3 px Abstand), je Seite Anteil und
+// Fraktionen, darunter ausgeglichen. Seiten nur mit Fraktionsnamen aus dem Export, ohne Etikett und ohne
+// Zentrum (A34). Namen aus dem Kopf der neusten Session des Rats. Fehlt das Feld bei beiden Räten, kein
+// Abschnitt. Ein Häppchen «Fraktion» (höchstens eines je Abschnitt).
 function HomeSides({
   nrLeg,
   srLeg,
@@ -352,45 +494,50 @@ function HomeSides({
   const { lang, m } = useI18n()
   const cards = (
     [
-      ['NR', nrLeg, nrReport],
-      ['SR', srLeg, srReport],
+      ['NR', nrLeg],
+      ['SR', srLeg],
     ] as const
-  ).flatMap(([council, leg, report]) => {
+  ).flatMap(([council, leg]) => {
     const side = majoritySideOf(leg?.majoritySide)
-    return leg && side ? [{ council, leg, side, report }] : []
+    return leg && side ? [{ council, leg, side }] : []
   })
-  // Häppchen «Fraktion» (9.12.2026, seit dem Wegweiser in diesem Abschnitt): Sitze der neusten Session je Rat
   const halls = useMemo(() => [nrReport, srReport].flatMap((r) => (r ? [introHall(r, lang)] : [])).filter((h) => h !== null), [nrReport, srReport, lang])
   if (!cards.length) return null
 
   const orderFrom = nrReport ?? srReport
   const order = orderFrom ? displayOrderOf(orderFrom) : []
   const seatsNote = m.intro.seatsAsOf([...new Set([nrReport, srReport].flatMap((r) => (r ? [sessionTitle(r, lang, m)] : [])))].join(', '))
-  // Namen aus den Köpfen beider Räte (Fraktionen und nicht ausgewertete Fraktionen mit Kürzel)
   const named: Pick<Group, 'code' | 'abbr'>[] = [nrReport, srReport].flatMap((r) => (r ? [...r.groups, ...r.excludedGroups.flatMap((g) => (g.abbr ? [{ code: g.code, abbr: g.abbr }] : []))] : []))
   const names = (codes: GroupCode[]) => listJoin(codes.map((c) => pick(named.find((g) => g.code === c)?.abbr, lang) || c), m)
   const sides = cards.map((c) => c.side)
   const since = formatMonthYear(cards[0].leg.from, m)
+  const title = m.homeRd.sidesTitle
   return (
-    <section className="module home-sides-block" aria-labelledby="home-sides-h">
-      <div className="module-head">
-        <h2 id="home-sides-h">{m.home.sidesTitle(since)}</h2>
-        {/* Fraktionen im Untertitel nur bei gleichen Seiten in allen gezeigten Räten, sonst nur auf den Karten */}
-        <p className="module-sub">
-          {m.home.sidesSub(sameSides(sides) ? { left: names(sideGroups(sides, 'left', order)), right: names(sideGroups(sides, 'right', order)) } : null, cards.length > 1)}
-        </p>
+    <section className="home-sides-block" id="seiten" aria-labelledby="home-sides-h">
+      <div className="home-sec-head">
+        <div>
+          <p className="home-eyebrow">{m.homeRd.since(since)}</p>
+          <h2 id="home-sides-h" className="type-h2">
+            {title}
+          </h2>
+          {/* Fraktionen im Untertitel nur bei gleichen Seiten in allen gezeigten Räten, sonst nur auf den Karten */}
+          <p className="home-sec-sub">
+            {m.home.sidesSub(sameSides(sides) ? { left: names(sideGroups(sides, 'left', order)), right: names(sideGroups(sides, 'right', order)) } : null, cards.length > 1)}
+          </p>
+        </div>
+        <ShareButton anchor="seiten" title={title} />
       </div>
       {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       <div className="home-sides">
-        {cards.map(({ council, leg, side, report }) => (
-          <SideCard key={council} council={council} since={formatMonthYear(leg.from, m)} side={side} groups={report ? orderedGroups(report) : null} names={names} />
+        {cards.map(({ council, leg, side }) => (
+          <SideCard key={council} council={council} since={formatMonthYear(leg.from, m)} side={side} names={names} />
         ))}
       </div>
       {legHref && (
-        <p className="home-sides-more">
-          <Link href={legHref}>
+        <p>
+          <Link className="btn home-btn-grey" href={legHref}>
             {m.home.sidesToLeg(legK.k, legK.neutral, legCouncil)}
-            {' →'}
+            <ArrowIcon />
           </Link>
         </p>
       )}
@@ -398,19 +545,7 @@ function HomeSides({
   )
 }
 
-function SideCard({
-  council,
-  since,
-  side,
-  groups,
-  names,
-}: {
-  council: CouncilKey
-  since: string
-  side: MajoritySide
-  groups: Group[] | null
-  names: (codes: GroupCode[]) => string
-}) {
+function SideCard({ council, since, side, names }: { council: CouncilCode; since: string; side: MajoritySide; names: (codes: GroupCode[]) => string }) {
   const { m } = useI18n()
   const w = sideBar(side)
   // Unter der Mindestzahl (Anteile null) nur Anzahlen: grosse Zahl mit Einheit und kein Balken (M5)
@@ -427,37 +562,29 @@ function SideCard({
   const left = names(side.left.groups)
   const right = names(side.right.groups)
   return (
-    <article className="home-card home-side-card">
-      <h3>{m.council[council]}</h3>
-      <p className="home-side-n">{m.home.sidesCounted(side.counted, since)}</p>
+    <article className="card home-side-card">
+      <div className="home-side-top">
+        <h3 className="tag tag-outline">{m.council[council]}</h3>
+        <p className="home-side-n">{m.home.sidesCounted(side.counted, since)}</p>
+      </div>
+      <div className="home-side-legend">
+        <div className="home-side-l">
+          <span className="home-side-num num">{big(side.left)}</span>
+          <span className="home-side-who">{m.home.sideMore(left)}</span>
+        </div>
+        <div className="home-side-r">
+          <span className="home-side-num num">{big(side.right)}</span>
+          <span className="home-side-who">{m.home.sideMore(right)}</span>
+        </div>
+      </div>
       {shares && (
         <div className="home-side-bar" role="img" aria-label={m.home.sidesAria(m.council[council], left, value(side.left), value(side.even), right, value(side.right))}>
           {w.left > 0 && <span className="l" style={{ width: `${w.left}%` }} />}
           {w.even > 0 && <span className="e" style={{ width: `${w.even}%` }} />}
-          {w.right > 0 && <span className="r" style={{ width: `${w.right}%` }} />}
+          {w.right > 0 && <span className="r" />}
         </div>
       )}
-      <div className="home-side-legend">
-        {(
-          [
-            ['l', side.left, left],
-            ['r', side.right, right],
-          ] as const
-        ).map(([k, s, who]) => (
-          <div key={k} className={`home-side-${k}`}>
-            <span className="home-side-num num">{big(s)}</span>
-            {groups && <PatternGlyph groups={groups} majority={s.groups} oneRow />}
-            <span className="home-side-who">
-              <span className={`home-side-sw ${k}`} aria-hidden="true" />
-              {m.home.sideMore(who)}
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="home-side-even">
-        <span className="home-side-sw e" aria-hidden="true" />
-        {m.home.sideEven(side.even.count, side.even.share != null ? pct(side.even.share) : null)}
-      </p>
+      <p className="home-side-even">{m.home.sideEven(side.even.count, side.even.share != null ? pct(side.even.share) : null)}</p>
     </article>
   )
 }
@@ -477,16 +604,18 @@ function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | nul
   const each = latest.nr != null && latest.sr != null && latest.nr.scope !== latest.sr.scope
   const counts = reports.map((r) => ({ council: m.council[r.council], n: r.totals.votes, session: sessionTitle(r, lang, m), provisional: isProvisional(r) }))
   return (
-    <article className="home-card home-go-card">
-      <p className="home-go-kick">{m.home.goVotes}</p>
+    <article className="card home-go-card">
+      <p>
+        <span className="tag tag-neutral">{m.home.goVotes}</span>
+      </p>
       <h3>{each ? m.home.goVotesTitleEach : m.home.goVotesTitle}</h3>
       <p className="home-go-text">{each && counts.length ? m.home.goVotesTextEach(counts) : m.home.goVotesText(counts, reports.some(isProvisional))}</p>
       <p className="home-go-two">
         {links.map((l) => (
-          <Link key={l.key} href={l.href}>
+          <Link key={l.key} className="btn home-btn-grey" href={l.href}>
             {l.council}
             {l.report && <span className="visually-hidden">{m.home.goVotesOf(sessionTitle(l.report, lang, m))}</span>}
-            {' →'}
+            <ArrowIcon />
           </Link>
         ))}
       </p>

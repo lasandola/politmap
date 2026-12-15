@@ -139,7 +139,8 @@ for (const lang of LANGS) {
       const time = root?.querySelector('.data-status time')
       const holder = clean(time?.parentElement?.textContent)
       const t = clean(time?.textContent)
-      const asOf = t && holder.includes(t) ? clean(holder.slice(0, holder.indexOf(t) + t.length).split('·').at(-1)) : ''
+      // Redesign (Etappe 2): Kapsel «Vorläufig · Stand …» im Kopf statt Abrufzeit (die steht im Fuss)
+      const asOf = t && holder.includes(t) ? clean(holder.slice(0, holder.indexOf(t) + t.length).split('·').at(-1)) : text('.stand-cap-line')
       return {
         title: document.title,
         htmlLang: document.documentElement.lang,
@@ -147,9 +148,9 @@ for (const lang of LANGS) {
         busy: !!root?.querySelector('[aria-busy="true"], .state'),
         stateText: text('.state'),
         // Satz für die Beschreibung: Startseite, Session beider Räte, Sessionsbilanz (erste Folie, PLAN M3.10), Legislatur
-        lead: text('.home-lead') || text('.sx-lead') || text('.bk-lead') || text('.b-headline h1'),
+        lead: text('.home-slide:not(.is-ghost)') || text('.home-lead') || text('.sx-lead') || text('.bk-lead') || text('.b-headline h1'),
         firstP,
-        badge: text('.data-status .badge'),
+        badge: text('.data-status .badge') || text('.stand-cap-status'),
         asOf,
         // Eigene kurze Beschreibung der Seite (usePageHead), für die Stapel der Session-Stories
         headDescription: document.head.querySelector('meta[name="description"][data-page-head]')?.getAttribute('content') ?? '',

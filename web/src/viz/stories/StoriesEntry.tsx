@@ -1,29 +1,28 @@
 import { type MouseEvent, useState } from 'react'
-import type { Stories, StoryStack } from '../../data/types'
-import { formatDayLong, useI18n } from '../../i18n'
-import { Link } from '../../layout/Link'
+import type { Stories, StoryOverview, StoryStack } from '../../data/types'
+import { formatDay, pick, useI18n } from '../../i18n'
+import { ArrowIcon } from '../../icons/nav'
 import { zurichDay } from '../../lib/schedule'
-import { sessionPagePath, storiesPath } from '../../lib/route'
+import { storiesPath } from '../../lib/route'
 import { sessionTitle } from '../../lib/sessions'
-import { cardTone, entryStacks, isRunning } from '../../lib/stories'
+import { entryStacks, headlineCards, isRunning, shortName } from '../../lib/stories'
+import { dayShort } from './helpers'
 import { LazyBundeshaus, LazyViewer } from './lazy'
 
-// Einstieg der Session-Stories (Tafel StoriesEinstieg, Runde 4): auf der Startseite die Zeile «Die Session
-// in 60 Sekunden» (der Hinweis «Session läuft» darüber kommt aus HomePage), dann der Kopf «Tag für Tag im Bundeshaus» auf Aubergine mit der Bundeshaus-Zeichnung
-// und die Kacheln (neuster Tag, «bisher», ältere Tage; nach der Session zuerst «bisher»). Jede Kachel ist
-// ein echter Link auf die Seite mit allen Karten des Stapels; mit JavaScript öffnet sie den Betrachter.
-// Gesehen merkt sich nur die offene Seite (kein Browser-Speicher, wie die zuletzt angesehene Session,
-// Supervision AX1): ungesehen mit lila Rahmen.
+// Einstieg der Session-Stories (Redesign Etappe 2, Tafel DSStart «Tag für Tag im Bundeshaus»): Kopf mit
+// Session und Knopf «Alle Stories zeigen», darunter höchstens TILES Kacheln im Hochformat: «bisher» auf
+// Rot, die Tage auf Cornflower, je mit der Bundeshaus-Zeichnung. Eine Tageskachel nennt Tag, Rat und den
+// Kurznamen des ersten Hauptentscheids. Jede Kachel ist ein echter Link auf die Seite mit allen Karten des
+// Stapels; mit JavaScript öffnet sie den Betrachter. Gesehen merkt sich nur die offene Seite.
 
 const seen = new Set<string>()
-// Schmale Bildschirme: zwei Reihen à vier Kacheln, der Rest hinter «Alle Tage zeigen» (ab 700 px alle)
-const TILES_FOLDED = 8
+// Kacheln im Einstieg (eine Reihe am Desktop); die übrigen Tage über «Alle Stories zeigen»
+const TILES = 4
 
-export function StoriesEntry({ stories, home = false, more = home }: { stories: Stories; home?: boolean; more?: boolean }) {
+export function StoriesEntry({ stories, id }: { stories: Stories; id?: string }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<StoryStack | null>(null)
   const [, setTick] = useState(0)
-  const [all, setAll] = useState(false)
   const [today] = useState(() => zurichDay(new Date()))
   const running = isRunning(stories, today)
   const done = !running
@@ -31,6 +30,7 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
   if (!stacks.length) return null
   const title = sessionTitle(stories, lang, m)
   const key = (s: StoryStack) => `${stories.sessionId}/${s.id}`
+  const hId = id ?? `st-entry-h-${stories.sessionId}`
 
   const onTile = (e: MouseEvent<HTMLAnchorElement>, s: StoryStack) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -39,68 +39,61 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
     setOpen(s)
   }
 
+  // Inhalt einer Kachel: «bisher» mit Satz und Stand, ein Tag mit dem ersten Hauptentscheid
+  const tile = (s: StoryStack) => {
+    const overview = s.cards.find((c): c is StoryOverview => c.type === 'overview')
+    if (s.kind === 'sofar') {
+      return {
+        kick: m.stories.sofar(done),
+        title: m.stories.overview(done),
+        sub: overview ? m.stories.overviewLine(true, overview.sittingDay, overview.week, overview.weeks, formatDay(stories.end, m)) : null,
+      }
+    }
+    const head = overview ? headlineCards(overview, s.cards)[0] : undefined
+    const day = dayShort(s.date, m)
+    return {
+      kick: head ? `${day} · ${m.council[head.council === 'nr' ? 'NR' : 'SR']}` : day,
+      title: head ? shortName(pick(head.title, lang), lang).text : m.stories.overview(s.date < today || done),
+      sub: m.stories.tileOpen,
+    }
+  }
+
   return (
-    <section className={`st-entry${home ? ' home' : ''}`} aria-labelledby={`st-entry-h-${stories.sessionId}`}>
-      {/* Startseite: Zeile direkt unter dem Hinweis «Session läuft» (lib/live.ts), der Woche und Stand nennt;
-          ausserhalb der Session steht der Einstieg als Rückblick an derselben Stelle */}
-      {home && <p className="st-entry-line">{m.stories.inCards}</p>}
+    <section className="st-entry" aria-labelledby={hId}>
       <div className="st-entry-head">
-        <p className="st-entry-kick">{title}</p>
-        <h2 id={`st-entry-h-${stories.sessionId}`} className="st-entry-h">
-          {m.stories.title}
-        </h2>
-        <a className="st-entry-play" href={storiesPath(lang, stories.sessionId, stacks[0].id)} onClick={(e) => onTile(e, stacks[0])}>
-          <PlayIcon />
-          {m.stories.playNow}
+        <div className="st-entry-titles">
+          <p className="st-entry-kick">{title}</p>
+          <h2 id={hId} className="st-entry-h">
+            {m.stories.title}
+          </h2>
+        </div>
+        <a className="btn btn-secondary st-entry-all" href={storiesPath(lang, stories.sessionId, stacks[0].id)}>
+          {m.stories.showAll}
+          <ArrowIcon />
         </a>
-        <LazyBundeshaus className="st-entry-bh" />
       </div>
-      <ul id={`st-tiles-${stories.sessionId}`} className={`st-tiles${all ? ' all' : ''}`} aria-label={m.stories.tiles}>
-        {stacks.map((s, i) => {
-          const tone = cardTone(s.cards[0])
+      <ul className="st-tiles" aria-label={m.stories.tiles}>
+        {stacks.slice(0, TILES).map((s) => {
+          const t = tile(s)
           const was = seen.has(key(s))
-          const [, mm, dd] = s.date.split('-')
-          const month = new Intl.DateTimeFormat(m.locale, { month: 'short' }).format(new Date(`${s.date}T12:00:00`))
-          const name = s.kind === 'sofar' ? m.stories.tileSofarName(done, s.cards.length, was) : m.stories.tileName(formatDayLong(s.date, m), s.cards.length, was)
           return (
-            <li key={s.id} className={i >= TILES_FOLDED ? 'st-tile-extra' : undefined}>
-              <a className={`st-tile tone-${tone}${was ? ' seen' : ''}`} href={storiesPath(lang, stories.sessionId, s.id)} onClick={(e) => onTile(e, s)} aria-label={name}>
-                <span className="st-tile-play" aria-hidden="true">
-                  <PlayIcon />
-                </span>
-                {s.kind === 'sofar' ? (
-                  <span className="st-tile-clock" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="22" height="22" focusable="false">
-                      <circle cx="8" cy="8" r="6.2" />
-                      <path d="M8 4.6V8l2.4 1.6" />
-                    </svg>
-                  </span>
-                ) : (
-                  <span className="st-tile-day num" aria-hidden="true" data-month={mm}>
-                    {Number(dd)}
-                  </span>
-                )}
-                <span className="st-tile-label" aria-hidden="true">
-                  {s.kind === 'sofar' ? m.stories.tileSofar(done) : month}
-                </span>
+            <li key={s.id}>
+              <a
+                className={`st-tile${s.kind === 'sofar' ? ' is-sofar' : ''}${was ? ' seen' : ''}`}
+                href={storiesPath(lang, stories.sessionId, s.id)}
+                onClick={(e) => onTile(e, s)}
+              >
+                <LazyBundeshaus className="st-tile-bh" />
+                <span className="st-tile-scrim" aria-hidden="true" />
+                <span className="st-tile-kick">{t.kick}</span>
+                <span className="st-tile-title">{t.title}</span>
+                {t.sub && <span className="st-tile-sub">{t.sub}</span>}
+                {was && <span className="visually-hidden">{`, ${m.stories.seen}`}</span>}
               </a>
             </li>
           )
         })}
       </ul>
-      {stacks.length > TILES_FOLDED && !all && (
-        <button type="button" className="st-tiles-all" aria-expanded={false} aria-controls={`st-tiles-${stories.sessionId}`} onClick={() => setAll(true)}>
-          {m.stories.tilesAll}
-        </button>
-      )}
-      {more && (
-        <p className="st-entry-more">
-          <Link href={sessionPagePath(lang, stories.sessionId)}>
-            {m.stories.toOverview}
-            {' →'}
-          </Link>
-        </p>
-      )}
       {open && (
         <LazyViewer
           stories={stories}
@@ -113,14 +106,5 @@ export function StoriesEntry({ stories, home = false, more = home }: { stories: 
         />
       )}
     </section>
-  )
-}
-
-// Abspielzeichen: zeigt, dass Kopf und Kacheln die Stories öffnen (Sar, 12.12.2026)
-function PlayIcon() {
-  return (
-    <svg className="st-play-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="M5 3.2v9.6L12.6 8z" />
-    </svg>
   )
 }

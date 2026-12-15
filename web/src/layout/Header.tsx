@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { DocIcon, HemiIcon, ListIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
 import { BrandMark, BrandName } from './BrandMark'
@@ -11,17 +12,18 @@ interface Props {
   homeHref: string
   reportHref: string
   votesHref: string
-  active: 'report' | 'votes' | 'method' | 'data' | 'about' | 'strategy' | null
+  businessesHref: string // Geschäftsliste der neusten Session beider Räte
+  active: 'home' | 'report' | 'businesses' | 'votes' | 'method' | 'data' | 'about' | 'strategy' | null
 }
 
-export function Header({ path, homeHref, reportHref, votesHref, active }: Props) {
+export function Header({ path, homeHref, reportHref, votesHref, businessesHref, active }: Props) {
   const { lang, m } = useI18n()
-  // Oben nur, was man entdecken kann. Methode, Daten und Über uns stehen im Footer (Entscheid).
-  // Immer dieselben Punkte, auf jeder Seite (7.12.2026). Strategie auch oben (7.12.2026).
+  // Oben nur, was man entdecken kann: Bilanz, Geschäfte, Abstimmungen (Redesign Etappe 2, Tafel DSStart).
+  // Methode, Daten, Angebot und Über uns stehen im Fuss. Immer dieselben Punkte, auf jeder Seite.
   const items = [
     { key: 'report', href: reportHref, label: m.nav.report },
+    { key: 'businesses', href: businessesHref, label: m.nav.businesses },
     { key: 'votes', href: votesHref, label: m.nav.votes },
-    { key: 'strategy', href: sectionPath(lang, 'strategy'), label: m.nav.strategy },
   ]
   // Höhe des Kopfs für die fixierte Auswahl darunter (--header-h)
   const ref = useRef<HTMLElement>(null)
@@ -75,6 +77,29 @@ export function Header({ path, homeHref, reportHref, votesHref, active }: Props)
           <ThemeToggle />
         </div>
       </div>
+      {/* Handy: Tab-Leiste unten (Tafel DSGeschaeftMobil), dieselben Ziele wie oben plus Übersicht und Suche.
+          Unter 641 px ersetzt sie das Menü im Kopf (styles.css). */}
+      <nav className="tabbar" aria-label={m.nav.tabs}>
+        <Link className="tab" href={homeHref} aria-current={active === 'home' ? 'page' : undefined}>
+          <OverviewIcon />
+          {m.nav.home}
+        </Link>
+        {items.map((it) => (
+          <Link key={it.key} className="tab" href={it.href} aria-current={active === it.key ? 'page' : undefined}>
+            {it.key === 'report' ? <HemiIcon /> : it.key === 'businesses' ? <DocIcon /> : <ListIcon />}
+            {it.label}
+          </Link>
+        ))}
+        <button
+          type="button"
+          className="tab"
+          aria-haspopup="dialog"
+          onClick={() => ref.current?.querySelector<HTMLButtonElement>('.search-btn')?.click()}
+        >
+          <SearchIcon />
+          {m.nav.search}
+        </button>
+      </nav>
     </header>
   )
 }

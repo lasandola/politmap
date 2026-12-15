@@ -86,6 +86,14 @@ export function legislaturePagePath(lang: Lang, legislature: string | number): s
   return `${base}${lang}/leg${legislature}/`
 }
 
+// Geschäftsliste der Session beider Räte (Redesign Etappe 2, Tafel DSGeschaefte): Ziel von «Geschäfte» im
+// Kopf. Pfadwort in allen Sprachen gleich, wie die übrigen Pfade.
+export const BUSINESSES_SEGMENT = 'geschaefte'
+
+export function businessesPath(lang: Lang, scope: string | number): string {
+  return `${base}${lang}/${scope}/${BUSINESSES_SEGMENT}/`
+}
+
 export function businessPath(lang: Lang, businessId: string | number): string {
   return `${base}${lang}/business/${businessId}/`
 }
