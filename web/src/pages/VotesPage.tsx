@@ -36,10 +36,10 @@ export function VotesPage({
   // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert. Die Eingabe
   // steht in der Adresse, damit sie beim Sprachwechsel bleibt und noindex zur Anzeige passt
   const [query, setQuery] = useSearchParam('q')
-  // Reihenfolge (14.12.2026): ohne Angabe älteste zuerst wie bisher, ?order=new neuste zuerst. In der
-  // Adresse, damit sie beim Sprachwechsel bleibt
+  // Reihenfolge: ohne Angabe neuste zuerst (Standard seit 15.12.2026), ?order=old älteste zuerst. In
+  // der Adresse, damit sie beim Sprachwechsel bleibt
   const [order, setOrder] = useSearchParam('order')
-  const newestFirst = order === 'new'
+  const newestFirst = order !== 'old'
   // Gruppen nach Geschäft: offen oder zu, Schlüssel = erste Abstimmung der Gruppe
   const [openRuns, setOpenRuns] = useState<Record<string, boolean>>({})
   const [topicParam, setTopic] = useTopicParam()
@@ -51,7 +51,7 @@ export function VotesPage({
   const q = query.trim()
   // Gefilterte Ansicht (?q=) nicht in Suchmaschinen; die Liste wird nicht vorgerendert, darum hier
   usePageHead(
-    q || newestFirst
+    q || !newestFirst
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )
@@ -153,11 +153,11 @@ export function VotesPage({
           )}
         </p>
         <div className="list-order segmented small" role="radiogroup" aria-label={m.votes.order}>
-          <button type="button" role="radio" aria-checked={!newestFirst} onClick={() => setOrder('')}>
-            {m.votes.orderOld}
-          </button>
-          <button type="button" role="radio" aria-checked={newestFirst} onClick={() => setOrder('new')}>
+          <button type="button" role="radio" aria-checked={newestFirst} onClick={() => setOrder('')}>
             {m.votes.orderNew}
+          </button>
+          <button type="button" role="radio" aria-checked={!newestFirst} onClick={() => setOrder('old')}>
+            {m.votes.orderOld}
           </button>
         </div>
         <details className="b-howto list-howto">
