@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 25.4397, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254397
+number: '25.4397'
+title:
+  de: Nationale Unfallstatistik für biologische Labore einführen
+  fr: Introduire une statistique nationale sur les accidents dans les laboratoires biologiques
+  it: Introdurre una statistica nazionale degli incidenti nei laboratori biologici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Einführung eines nationalen Meldesystems für Sicherheitsvorfälle in biologischen Laboratorien.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat ein nationales, sanktionsfreies Meldesystem für Sicherheitsvorfälle und Beinahevorfälle in biologischen Laboratorien einrichtet.
+      facts: [f1]
+    - text: Laut Begründung fehlt derzeit eine schweizweite Erfassung, was das frühzeitige Erkennen von Risikotrends verhindere.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da bestehende Systeme und eine ausgeprägte Sicherheitskultur eine nationale Statistik nicht notwendig machten.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Die Motion will ein nationales Meldesystem für biologische Labore.
+      facts: [f1]
+    - text: Dort sollen Unfälle und Beinahe-Unfälle gemeldet werden.
+      facts: [f1]
+    - text: Laut Begründung fehlen aktuell schweizweite Daten über solche Vorfälle.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    - text: Er hält eine neue Statistik für nicht notwendig.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Motion demande l'introduction d'un système national de déclaration des incidents de sécurité dans les laboratoires biologiques.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral mette en place un système national de déclaration, sans sanctions, des incidents et quasi-incidents de sécurité dans les laboratoires biologiques.
+      facts: [f1]
+    - text: Selon le développement, il manque actuellement un recensement à l'échelle nationale, ce qui empêcherait d'identifier à temps les tendances en matière de risques.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion, car les systèmes existants et une culture de sécurité élevée ne rendent pas une statistique nationale nécessaire.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: La Motion veut un système national de déclaration pour les laboratoires biologiques.
+      facts: [f1]
+    - text: On doit y signaler les accidents et les quasi-accidents.
+      facts: [f1]
+    - text: Selon le développement, il manque actuellement des données nationales sur ces incidents.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    - text: Il juge une nouvelle statistique non nécessaire.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede l'introduzione di un sistema nazionale di notifica degli incidenti nei laboratori biologici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale istituisca un sistema nazionale di notifica, che non preveda sanzioni, degli incidenti e dei quasi incidenti in materia di sicurezza nei laboratori biologici.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente manca un sistema di rilevamento a livello nazionale, il che impedirebbe di riconoscere tempestivamente le tendenze in materia di rischi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché i sistemi esistenti e un'elevata cultura della sicurezza renderebbero non necessaria una statistica nazionale.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: La mozione vuole un sistema nazionale di notifica per i laboratori biologici.
+      facts: [f1]
+    - text: Lì devono essere notificati incidenti e quasi incidenti.
+      facts: [f1]
+    - text: Secondo la motivazione, mancano dati nazionali su tali incidenti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    - text: Ritiene che una nuova statistica non sia necessaria.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein nationales, sanktionsfreies Meldesystem für Sicherheitsvorfälle und Beinahevorfälle in biologischen Laboratorien einrichten.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den zuständigen Bundesämtern und unter Einbezug der Kantone ein nationales, sanktionsfreies Meldesystem für Sicherheitsvorfälle und Beinahevorfälle in biologischen Laboratorien einzurichten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit eine schweizweite Erfassung von Sicherheitsvorfällen fehlt, was das frühzeitige Erkennen von Risikotrends verhindere.
+  quote: Aktuell fehlt jedoch eine schweizweite Erfassung von Sicherheitsvorfällen. Diese sicherheitspolitische Lücke verunmöglicht es, Risikotrends frühzeitig zu erkennen und aus Vorfällen zu lernen, bevor sie schwerwiegende Folgen nach sich ziehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die geplante Unfallstatistik soll durch eine jährliche Meldepflicht konsolidierter Daten das Erkennen von Mustern ermöglichen.
+  quote: Im Gegensatz zu den aktuell reaktiven Einzelmeldungen an Versicherungen soll die Unfallstatistik durch eine schlanke, jährliche Meldepflicht von konsolidierten Daten das Erkennen von Mustern ermöglichen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat besteht bereits eine Meldepflicht für Laborunfälle gemäss der Einschliessungsverordnung.
+  quote: Die Pflicht zur Meldung von Laborunfällen besteht bereits gemäss Artikel 16 der Einschliessungsverordnung (ESV, SR 814.912).
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass Beinahevorfälle aktuell nur für Hochsicherheitslaboratorien der Sicherheitsstufen 3 und 4 meldepflichtig sind.
+  quote: Auch Beinahevorfälle oder -unfälle, also Vorkommnisse, bei denen die konkrete Gefahr einer Entweichung von Organismen bestand, sind aktuell für Hochsicherheitslaboratorien (Sicherheitsstufen 3 und 4) meldepflichtig.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die Einführung einer nationalen Statistik aufgrund bestehender Systeme und einer ausgeprägten Sicherheitskultur als nicht notwendig an.
+  quote: Daher ist der Bundesrat der Ansicht, dass aufgrund des bereits bestehenden Meldesystems für Vorfälle und Unfälle in biologischen Laboratorien und einer sehr ausgeprägten Kultur der biologischen Sicherheit in Schweizer Betrieben die Einführung einer nationalen Statistik nicht notwendig ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: e5c1c020ceb5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5434
+      outputTokens: 816
+      seconds: 3.6
+      calls: 3
+      chf: 0.005708
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f377db147fc8dd2a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254397
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8593
+    outputTokens: 1800
+    seconds: 25.2
+    calls: 4
+    chf: 0.002439
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

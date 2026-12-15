@@ -1,0 +1,239 @@
+# KI-Texte zu Geschäft 25.445, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250445
+number: '25.445'
+title:
+  de: Keine Entschädigung für Berichterstatter!
+  fr: Pas d’indemnités pour les rapporteurs
+  it: Nessuna indennità per i relatori!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die grundsätzliche Abschaffung der Entschädigung für Berichterstatter.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung des Parlamentsressourcengesetzes, um die Entschädigung für Berichterstatter grundsätzlich abzuschaffen.
+      facts: [f1]
+    - text: Ausnahmen für besonders umfangreiche Geschäfte sollen weiterhin möglich sein.
+      facts: [f2]
+    - text: Laut Begründung erhalten Ratsmitglieder eine pauschale Entschädigung von 26'000 Franken für die Vorbereitung der Ratsarbeit.
+      facts: [f3]
+    - text: Die gesamten Entschädigungen belaufen sich laut Begründung mittlerweile auf über 130'000 Franken pro Jahr.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Bezahlung für Berichterstatter abschaffen.
+      facts: [f1]
+    - text: Das Parlamentsressourcengesetz soll dafür geändert werden.
+      facts: [f1]
+    - text: Bei sehr grossen Geschäften soll die Bezahlung trotzdem möglich sein.
+      facts: [f2]
+    - text: Ratsmitglieder bekommen laut Begründung 26'000 Franken für die Vorbereitung der Arbeit.
+      facts: [f3]
+    - text: Insgesamt werden laut Begründung über 130'000 Franken pro Jahr gezahlt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression du principe des indemnités pour les rapporteurs.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande une modification de la loi sur les moyens alloués au Parlement (LMAP) afin de supprimer en principe l'indemnité pour les rapporteurs.
+      facts: [f1]
+    - text: Des exceptions pour des affaires particulièrement volumineuses doivent rester possibles.
+      facts: [f2]
+    - text: Selon le développement, les députés perçoivent une indemnité forfaitaire de 26 000 francs pour la préparation des travaux parlementaires.
+      facts: [f3]
+    - text: Le total des indemnités s'élève désormais à plus de 130 000 francs par an selon le développement.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut supprimer la rémunération des rapporteurs.
+      facts: [f1]
+    - text: La LMAP doit être modifiée pour cela.
+      facts: [f1]
+    - text: Le paiement doit rester possible pour les très gros dossiers.
+      facts: [f2]
+    - text: Les députés reçoivent 26 000 francs pour préparer le travail selon le développement.
+      facts: [f3]
+    - text: Au total, plus de 130 000 francs sont payés par an selon le développement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare chiede l'abolizione di principio dell'indennità per i relatori.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede una modifica della legge sulle indennità parlamentari per abolire di principio l'indennità per i relatori.
+      facts: [f1]
+    - text: Devono rimanere possibili delle eccezioni per oggetti particolarmente voluminosi.
+      facts: [f2]
+    - text: Secondo la motivazione, i membri dei consigli ricevono un'indennità forfettaria di 26'000 franchi per la preparazione del lavoro dei consigli.
+      facts: [f3]
+    - text: Le indennità totali ammontano ormai, secondo la motivazione, a oltre 130'000 franchi all'anno.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole abolire il pagamento per i relatori.
+      facts: [f1]
+    - text: La legge sulle indennità parlamentari deve essere modificata.
+      facts: [f1]
+    - text: Per oggetti molto grandi il pagamento deve restare possibile.
+      facts: [f2]
+    - text: I membri dei consigli ricevono 26'000 franchi per preparare il lavoro, secondo la motivazione.
+      facts: [f3]
+    - text: In totale vengono pagati oltre 130'000 franchi all'anno, secondo la motivazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Änderung des Parlamentsressourcengesetzes, um die Entschädigung für Berichterstatter grundsätzlich abzuschaffen.
+  quote: Der Artikel 9 Abs 2 des Parlamentsressourcengesetz (PRG) soll dahingehend abgeändert werden, dass grundsätzlich keine Entschädigung für Berichterstatter und Berichterstatterinnen ausbezahlt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es sollen weiterhin Ausnahmen für die Berichterstattung bei besonders umfangreichen Geschäften vorgesehen werden.
+  quote: Ausnahmen für die Berichterstattung über besonders umfangreiche Geschäfte sollen möglich sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Ratsmitglieder eine pauschale Entschädigung von 26'000 Franken für die Vorbereitung der Ratsarbeit erhalten.
+  quote: Die Ratsmitglieder erhalten für die Vorbereitung der Ratsarbeit eine pauschale Entschädigung von 26'000 Franken.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung belaufen sich die gesamten Entschädigungen mittlerweile auf über 130'000 Franken pro Jahr.
+  quote: Insgesamt belaufen sich die Entschädigungen mittlerweile auf über 130'000 Franken pro Jahr
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f9da17b38e02
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5106
+      outputTokens: 903
+      seconds: 3.4
+      calls: 3
+      chf: 0.005773
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:03+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:98644c3312746e8a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250445
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 5764
+    outputTokens: 1425
+    seconds: 21.2
+    calls: 4
+    chf: 0.001723
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

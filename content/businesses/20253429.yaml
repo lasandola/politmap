@@ -1,0 +1,358 @@
+# KI-Texte zu Geschäft 25.3429, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253429
+number: '25.3429'
+title:
+  de: Temporärbranche nicht weiter von der Schlechtwetterentschädigung ausschliessen
+  fr: Ne plus exclure le secteur temporaire de l'indemnité en cas d'intempéries
+  it: Il settore del lavoro temporaneo non deve più essere escluso dalle indennità per intemperie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Temporärbranche nicht mehr von der Schlechtwetterentschädigung ausgeschlossen ist.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Anpassung der Arbeitslosenversicherungsgesetzgebung vorschlägt, damit Personalverleiher eine Schlechtwetterentschädigung für betroffene temporäre Mitarbeitende geltend machen können. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Gesetz zur Arbeitslosenversicherung.
+      facts: [f1]
+    - text: Laut Begründung sollen Personalverleiher eine Schlechtwetterentschädigung geltend machen können.
+      facts: [f2]
+    - text: Gemäss Begründung ist dieses Geld für betroffene Mitarbeitende.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le secteur temporaire ne soit plus exclu de l'indemnité en cas d'intempéries.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande que le Conseil fédéral propose une adaptation de la législation sur l'assurance-chômage afin que les bailleurs de services puissent faire valoir une indemnité en cas d'intempéries pour les collaboratrices et collaborateurs temporaires concernés. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion veut un changement de la loi sur l'assurance-chômage.
+      facts: [f1]
+    - text: Selon le développement, les bailleurs de services devraient pouvoir faire valoir une indemnité en cas d'intempéries.
+      facts: [f2]
+    - text: Selon le développement, cet argent est pour les collaboratrices et collaborateurs concernés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il settore del lavoro temporaneo non sia più escluso dalle indennità per intemperie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale proponga una modifica della legislazione in materia di assicurazione contro la disoccupazione affinché i prestatori di personale possano far valere l'indennità per intemperie per i lavoratori temporanei colpiti. Il Consiglio federale ne chiede il respingimento.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sull'assicurazione contro la disoccupazione.
+      facts: [f1]
+    - text: Secondo la motivazione, i prestatori di personale dovrebbero poter far valere l'indennità per intemperie.
+      facts: [f2]
+    - text: Secondo la motivazione, questo denaro è per i collaboratori colpiti.
+      facts: [f2]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament eine Anpassung der Arbeitslosenversicherungsgesetzgebung vorlegen, damit die Temporärbranche nicht mehr von der Schlechtwetterentschädigung ausgeschlossen ist.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Anpassung der Arbeitslosenversicherungsgesetzgebung vorzulegen, damit die Temporärbranche (Art. 43a Bst. d AVIG) nicht weiterhin von der Schlechtwetterentschädigung ausgeschlossen ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personalverleiher künftig einen Anspruch auf Schlechtwetterentschädigung für betroffene temporäre Mitarbeitende geltend machen sollen.
+  quote: Deshalb sollen Personalverleiher gemäss Arbeitsvermittlungsgesetz künftig einen Anspruch auf Schlechtwetterentschädigung für ihre von den wetterbedingten Arbeitsausfällen betroffenen temporären Mitarbeitenden geltend machen können
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung verfügten im Jahr 2023 59 Prozent der Temporärarbeitenden über einen unbefristeten Arbeitsvertrag.
+  quote: 59 Prozent der Temporärarbeitenden verfügten im Jahr 2023 über einen unbefristeten Arbeitsvertrag, was zeigt, dass zahlreiche Temporärarbeitsverhältnisse eine langfristige Perspektive haben.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Sicherstellung von Nachfrage und Angebot bei Temporärangestellten Teil des Unternehmensrisikos des Personalverleihs.
+  quote: Die Sicherstellung von Nachfrage und Angebot betreffend Temporärangestellten ist Teil der Dienstleistung und des Unternehmensrisikos des Personalverleihs.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Umsetzung der Motion zu einer Überentschädigung führen würde, wenn der Verleiher die Schlechtwetterentschädigung erhält, aber gleichzeitig die vollen Dienstleistungskosten vom Einsatzbetrieb bezieht.
+  quote: Wenn der Verleiher die SWE geltend macht, würde ihm diese ausbezahlt, obwohl er gleichzeitig die vollen Dienstleistungskosten vom Einsatzbetrieb erhielte. Dieser Leistungsbezug würde somit eine Überentschädigung darstellen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 28.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.4, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f162d2a087f2
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 9918
+      outputTokens: 1570
+      seconds: 8.1
+      calls: 6
+      chf: 0.010661
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung'' am Anfang; die Motion selbst verlangt dies, nicht nur laut Begründung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung''; es soll direkt so sein, nicht nur laut Begründung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung''; es ist direkt so, nicht nur laut Begründung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:eb205625e23d321a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253429
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17938
+    outputTokens: 1619
+    seconds: 21.9
+    calls: 8
+    chf: 0.004235
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Geld bei schlechtem Wetter bekommen»: Die Begründung sagt, dass Personalverleiher einen Anspruch geltend machen können, nicht dass sie selbst Geld bekommen. Die Entschädigung ist für die temporären Mitarbeitenden bestimmt.'
+    previous:
+      de.summaryEasy.2: Laut Begründung sollen Personalverleiher Geld bei schlechtem Wetter bekommen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

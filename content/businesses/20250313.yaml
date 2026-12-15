@@ -1,0 +1,364 @@
+# KI-Texte zu Geschäft 25.313, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250313
+number: '25.313'
+title:
+  de: Reduktion von unnötigen Kurzstreckenflügen
+  fr: Réduire les vols court-courrier inutiles
+  it: Iniziativa cantonale Basilea Città
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Basel-Stadt verlangt eine Lenkungsabgabe auf Flugtickets, um Kurzstreckenflüge zu reduzieren.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Basel-Stadt verlangt die Einführung einer Lenkungsabgabe auf Flugtickets zur Reduktion von Kurzstreckenflügen.
+      facts: [f1]
+    - text: Die betroffenen Routen sollen über die zumutbare Erreichbarkeit per Bahn definiert werden.
+      facts: [f2]
+    - text: Laut Begründung sollen externe Effekte des Luftverkehrs besser durch Preissignale in die Entscheidungen der Reisenden einbezogen werden.
+      facts: [f4]
+    - text: Zudem führt der Flugverkehr am Flughafen Basel-Mulhouse laut Begründung für grosse Teile der Bevölkerung im Kanton Basel-Stadt und im Kanton Basel-Landschaft zu Lärmbelastungen.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Kanton Basel-Stadt will eine Abgabe auf Flugtickets.
+      facts: [f1]
+    - text: Damit sollen Kurzstreckenflüge reduziert werden.
+      facts: [f1]
+    - text: Die betroffenen Routen sollen über die zumutbare Erreichbarkeit per Bahn definiert werden.
+      facts: [f2]
+    - text: Laut Begründung sollen externe Effekte des Luftverkehrs besser durch Preissignale einbezogen werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le canton de Bâle-Ville demande une taxe d'incitation sur les billets d'avion pour réduire les vols court-courrier.
+      facts: [f1]
+    summary:
+    - text: Le canton de Bâle-Ville demande l'introduction d'une taxe d'incitation sur les billets d'avion pour réduire les vols court-courrier.
+      facts: [f1]
+    - text: Les liaisons concernées doivent être définies selon l'accessibilité raisonnable par voie ferrée.
+      facts: [f2]
+    - text: Selon le développement, les effets externes du trafic aérien doivent être mieux intégrés dans les décisions des voyageurs par des signaux de prix.
+      facts: [f4]
+    - text: De plus, le trafic aérien à l'aéroport de Bâle-Mulhouse génère, selon le développement, des nuisances sonores pour une grande partie de la population des cantons de Bâle-Ville et de Bâle-Campagne.
+      facts: [f3]
+    summaryEasy:
+    - text: Le canton de Bâle-Ville veut une taxe sur les billets d'avion.
+      facts: [f1]
+    - text: Cela doit réduire les vols court-courrier.
+      facts: [f1]
+    - text: Les liaisons concernées doivent être définies par l'accessibilité raisonnable par voie ferrée.
+      facts: [f2]
+    - text: Selon le développement, les effets externes du trafic aérien doivent être mieux intégrés par des signaux de prix.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Basilea-Città chiede una tassa d’incentivazione sui biglietti aerei per ridurre i voli a corto raggio.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di Basilea-Città chiede l’introduzione di una tassa d’incentivazione sui biglietti aerei per ridurre i voli a corto raggio.
+      facts: [f1]
+    - text: Le tratte interessate devono essere definite in base alla possibilità ragionevole di raggiungere le destinazioni con il treno.
+      facts: [f2]
+    - text: Secondo la motivazione, gli effetti esterni del traffico aereo dovrebbero essere meglio integrati nelle decisioni dei viaggiatori attraverso segnali di prezzo.
+      facts: [f4]
+    - text: Inoltre, secondo la motivazione, il traffico aereo all'aeroporto di Basilea-Mulhouse causa inquinamento fonico per gran parte della popolazione del Cantone di Basilea-Città e del Cantone di Basilea-Campagna.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Cantone Basilea-Città vuole una tassa sui biglietti aerei.
+      facts: [f1]
+    - text: L'obiettivo è ridurre i voli a corto raggio.
+      facts: [f1]
+    - text: Le tratte interessate devono essere definite in base alla raggiungibilità ragionevole in treno.
+      facts: [f2]
+    - text: Secondo la motivazione, gli effetti esterni del traffico aereo devono essere meglio integrati tramite i segnali di prezzo.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert die Einführung einer Lenkungsabgabe auf Flugtickets, um Kurzstreckenflüge zu reduzieren.
+  quote: Die Eidgenössischen Räte werden aufgefordert, zur Reduktion von Kurzstreckenflügen eine Lenkungsabgabe auf Flugtickets einzuleiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die betroffenen Routen sollen nicht über feste Kilometerzahlen, sondern über die zumutbare Erreichbarkeit per Bahn definiert werden.
+  quote: Die Definition der betroffenen Routen soll dabei nicht auf festen Kilometerzahlen basieren, sondern auf der zumutbaren Erreichbarkeit der Ziele mit der Bahn.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Flugverkehr am Flughafen Basel-Mulhouse für Teile der Bevölkerung in Basel-Stadt und Basel-Landschaft zu Lärmbelastungen führt.
+  quote: Zum Ersten wird festgestellt, dass der Flugverkehr am Flughafen Basel-Mulhouse (EuroAirport) für grosse Teile der Bevölkerung im Kanton Basel-Stadt und im Kanton Basel-Landschaft zu Lärmbelastungen führt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen externe Effekte des Luftverkehrs besser durch Preissignale in die Entscheidungen der Reisenden einbezogen werden.
+  quote: um diese externen Effekte besser in die Entscheidungsfindung einzubeziehen, sei es zielführend, diese Kosten im Preissignal abzubilden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf Frankreich und Belgien als Beispiele für die Praktikabilität und Rechtskonformität von Flugverboten oder Ticketsteuern im europäischen Luftverkehr.
+  quote: indem beispielsweise Frankreich ein Verbot von Kurzstreckenflügen und Belgien eine Steuer auf Flüge unter 500 km eingeführt haben und beide Massnahmen von der Europäischen Kommission genehmigt wurden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f9ca840bd202
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 18478
+      outputTokens: 3882
+      seconds: 27.4
+      calls: 10
+      chf: 0.022733
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«mieux intégrés»: Der deutsche Satz sagt ''besser einbezogen'', die Übersetzung sagt ''mieux intégrés'' (besser integriert) – aber die wirkliche Abweichung ist, dass ''in die Entscheidungen der Reisenden'' fehlt, was eine sachliche Einschränkung auslässt. Allerdings prüfe ich nochmals: Der deutsche Satz sagt ''in die Entscheidungen der Reisenden einbezogen werden'', der französische sagt nur ''mieux intégrés'' ohne ''dans les décisions des voyageurs''. Dies ist eine omission von ''subject''-Art, da die Einschränkung fehlt. Korrektur: Es ist ''omission''/''subject'', da ''in die Entscheidungen der Reisenden'' fehlt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«devono essere meglio integrati»: Der deutsche Satz hat «sollen» (Modalität der Forderung), die Übersetzung verwendet «devono» (müssen/sein sollen), was stärker klingt, aber im Kontext der indirekten Rede ist dies als Wiedergabe des «sollen» der Begründung akzeptabel; jedoch fehlt «in die Entscheidungen» vollständig, was eine Tatsache des deutschen Satzes auslässt – aber keine neue Tatsache behauptet. Korrektur: Kein Befund, da «devono» für «sollen» zulässig ist und keine neue Tatsache hinzugefügt wird.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:54+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:09f6ec857c63df8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250313
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661004'
+    business: 20250317
+    de:
+      name: Basel-Landschaft
+      abbreviation: BL
+    fr:
+      name: Bâle-Campagne
+      abbreviation: BL
+    it:
+      name: Basilea-Campagna
+      abbreviation: BL
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 22130
+    outputTokens: 2406
+    seconds: 43.0
+    calls: 11
+    chf: 0.005388
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«und Basel-Landschaft»: Das Zitat sagt «im Kanton Basel-Stadt und im Kanton Basel-Landschaft», der Satz sagt «Basel-Stadt und Basel-Landschaft» ohne «Kanton» – aber das ist stilistisch, nicht sachlich. Warte: Der Satz sagt «in Basel-Stadt und Basel-Landschaft», das Zitat sagt «im Kanton Basel-Stadt und im Kanton Basel-Landschaft». Das ist keine wesentliche Abweichung. Aber prüfe nochmals: Der Satz sagt «Teile der Bevölkerung», das Zitat sagt «grosse Teile der Bevölkerung». Das ist eine Abschwächung, aber keine falsche Tatsache. Verdict: ok.'
+    previous:
+      de.summary.4: Zudem führt der Flugverkehr am Flughafen Basel-Mulhouse laut Begründung zu Lärmbelastungen für Teile der Bevölkerung in Basel-Stadt und Basel-Landschaft.
+    changedSentences: 1
+    retranslated: [fr.summary.4, it.summary.4]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Kanton Basel-Stadt will weniger Kurzstreckenflüge.
+      - Er verlangt eine Abgabe auf Flugtickets.
+      - Die Abgabe gilt für Flüge, bei denen die Bahn eine zumutbare Alternative ist.
+      - Laut Begründung soll dies die Kosten für die Umwelt sichtbar machen.
+      - Laut Begründung gibt es am Flughafen Basel-Mulhouse Lärmbelastungen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6188
+        outputTokens: 483
+        seconds: 16.3
+        calls: 3
+        chf: 0.001431
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7041
+        outputTokens: 1294
+        seconds: 11.4
+        calls: 4
+        chf: 0.008107
+        structuredOutput: json_schema

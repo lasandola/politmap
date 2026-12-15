@@ -1,0 +1,239 @@
+# KI-Texte zu Geschäft 25.3279, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253279
+number: '25.3279'
+title:
+  de: Hausdurchsuchungskompetenz für die Finma
+  fr: Doter la Finma de la compétence d'ordonner des perquisitions
+  it: Conferire alla FINMA la competenza di ordinare perquisizioni domiciliari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt gesetzliche Grundlagen für eine Hausdurchsuchungskompetenz der Finma.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Finanzmarktaufsicht (FINMA) die Kompetenz zur Anordnung von Hausdurchsuchungen erhält, um Beweise bei Verdacht auf schwere Verstösse unmittelbar sichern zu können.
+      facts: [f1, f2]
+    - text: Laut Bundesrat erzielen die bestehenden Zutrittsrechte für Untersuchungsbeauftragte dieselbe Wirkung wie eine Hausdurchsuchung.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Finanzmarktaufsicht (FINMA).
+      facts: [f1]
+    - text: Die FINMA soll Hausdurchsuchungen machen dürfen.
+      facts: [f1]
+    - text: Laut Begründung kann sie so Beweise schnell sichern.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die aktuellen Regeln reichen aus.
+      facts: [f3, f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande des bases légales pour une compétence de perquisition de la FINMA.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande que la FINMA soit dotée de la compétence d'ordonner des perquisitions afin de pouvoir sécuriser immédiatement les preuves en cas de soupçon d'infractions graves.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, les droits d'accès existants pour les chargés d'enquête produisent le même effet qu'une perquisition.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour la FINMA.
+      facts: [f1]
+    - text: La FINMA devrait pouvoir effectuer des perquisitions.
+      facts: [f1]
+    - text: Selon le développement, elle peut ainsi sécuriser vite les preuves.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les règles actuelles suffisent.
+      facts: [f3, f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede basi legali per una competenza di ordinare perquisizioni domiciliari alla FINMA.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede che l'Autorità di vigilanza sui mercati finanziari (FINMA) riceva la competenza di ordinare perquisizioni domiciliari per poter sequestrare immediatamente le prove in caso di sospetto di violazioni gravi.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, i diritti di accesso esistenti per gli incaricati dell'inchiesta producono lo stesso effetto di una perquisizione domiciliare.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per la FINMA.
+      facts: [f1]
+    - text: La FINMA dovrebbe poter ordinare perquisizioni domiciliari.
+      facts: [f1]
+    - text: Secondo la motivazione, così può sequestrare velocemente le prove.
+      facts: [f2]
+    - text: Il Consiglio federale dice che le regole attuali bastano.
+      facts: [f3, f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen für eine Hausdurchsuchungskompetenz der Finanzmarktaufsicht (FINMA) zu erarbeiten.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen zu erarbeiten, damit die Finanzmarktaufsicht (FINMA) die Kompetenz zur Anordnung von Hausdurchsuchungen erhält.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die FINMA diese Kompetenz erhalten soll, um Beweise bei Verdacht auf schwere Verstösse unmittelbar sichern zu können.
+  quote: Sie soll deshalb die gleiche Kompetenz erhalten, um bei Verdacht auf schwere Verstösse möglichst unmittelbar Beweise sichern zu können.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann die FINMA bereits heute Untersuchungsbeauftragte einsetzen, denen die Beaufsichtigten Zutritt zu Räumlichkeiten gewähren müssen.
+  quote: Die Beaufsichtigten haben den eingesetzten Untersuchungsbeauftragten Zutritt zu ihren Räumlichkeiten zu gewähren sowie alle Auskünfte zu erteilen und Unterlagen offenzulegen, welche die Untersuchungsbeauftragten zur Erfüllung ihrer Aufgaben benötigen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Bedarf für eine zusätzliche Kompetenz, da mit dem bestehenden Instrumentarium dieselbe Wirkung wie bei einer Hausdurchsuchung erzielt werde.
+  quote: Mit diesem Instrumentarium der FINMA wird im Ergebnis dieselbe Wirkung wie bei einer Hausdurchsuchung erzielt. Für eine zusätzliche Kompetenz zur Anordnung von Hausdurchsuchungen besteht daher kein Bedarf.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f7de35b07ccd
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4886
+      outputTokens: 945
+      seconds: 6.1
+      calls: 3
+      chf: 0.005767
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«veut»: Der deutsche Satz sagt nicht ''will'', sondern beschreibt sachlich, was die Motion anstrebt; ''veut'' fügt eine Absicht hinzu, die im Deutschen nicht explizit steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung» oder «gemäss Motivazione»'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung» oder «gemäss Motivazione»'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b302eee4e3eaf9e0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253279
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8537
+    outputTokens: 1394
+    seconds: 17.3
+    calls: 5
+    chf: 0.002265
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

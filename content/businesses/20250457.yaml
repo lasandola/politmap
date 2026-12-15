@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 25.457, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250457
+number: '25.457'
+title:
+  de: Verbesserung des Schutzes von Arbeitnehmenden in der betrieblichen kollektiven Unfall- und Krankenversicherung (Änderung von Art. 95a VVG)
+  fr: Améliorer la protection des travailleurs dans l’assurance collective d’entreprise contre les accidents et la maladie (modification de l’art. 95a LCA)
+  it: Migliorare la protezione dei lavoratori nell’assicurazione collettiva aziendale contro gli infortuni e le malattie (modifica dell’art. 95a LCA)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will den Schutz von Arbeitnehmenden in betrieblichen Kollektivversicherungen verbessern.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Versicherer bei betrieblichen Kollektivversicherungen keine Einreden wegen unterbliebener Prämienzahlungen oder vereinbarter Selbstbehalte gegen die Versicherten geltend machen können.
+      facts: [f1]
+    - text: Der Versicherer soll stattdessen ein Rückgriffsrecht gegen den Versicherungsnehmer erhalten, sofern eine Ablehnung oder Kürzung der Leistungen vorgesehen wäre.
+      facts: [f2]
+    - text: Laut Begründung sollen Arbeitnehmende geschützt werden, wenn Arbeitgeber Prämien nicht bezahlen, sodass das Insolvenzrisiko des Arbeitgebers vom Versicherer getragen wird.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Arbeitnehmende besser schützen.
+      facts: [f1]
+    - text: Es geht um betriebliche Unfall- und Krankenversicherungen.
+      facts: [f1]
+    - text: Laut Begründung sollen Versicherer keine Einreden gegen Arbeitnehmende geltend machen.
+      facts: [f1, f3]
+    - text: Der Versicherer kann das Geld dann vom Arbeitgeber zurückfordern.
+      facts: [f2]
+    - text: Laut Begründung trägt so der Versicherer das Risiko, wenn der Arbeitgeber pleitegeht.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut améliorer la protection des travailleurs dans les assurances collectives d'entreprise.
+      facts: [f1]
+    summary:
+    - text: L'Iv.pa. demande que, dans le cas des assurances collectives d'entreprise, l'assureur ne puisse pas opposer aux assurés des exceptions découlant du non-versement des primes ou d'une franchise convenue par contrat.
+      facts: [f1]
+    - text: L'assureur devrait plutôt obtenir un droit de recours contre le preneur d'assurance, pour autant qu'un refus ou une réduction des prestations soit prévu.
+      facts: [f2]
+    - text: Selon le développement, les travailleurs doivent être protégés lorsque les employeurs ne paient pas les primes, afin que le risque d'insolvabilité de l'employeur soit supporté par l'assureur.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut mieux protéger les travailleurs.
+      facts: [f1]
+    - text: Il s'agit des assurances collectives d'entreprise contre les accidents et la maladie.
+      facts: [f1]
+    - text: Selon le développement, les assureurs ne devraient pas invoquer d'exceptions à l'encontre des travailleurs.
+      facts: [f1, f3]
+    - text: L'assureur peut alors demander l'argent à l'employeur.
+      facts: [f2]
+    - text: Selon le développement, l'assureur assume ainsi le risque si l'employeur fait faillite.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole migliorare la protezione dei lavoratori nelle assicurazioni collettive aziendali.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che, nelle assicurazioni collettive aziendali, gli assicuratori non possano opporre agli assicurati eccezioni derivanti dal mancato pagamento dei premi o da una franchigia convenuta.
+      facts: [f1]
+    - text: L'assicuratore dovrebbe invece ricevere un diritto di regresso contro lo stipulante, qualora fosse prevista una negazione o una riduzione delle prestazioni.
+      facts: [f2]
+    - text: Secondo la motivazione, i lavoratori devono essere protetti se i datori di lavoro non pagano i premi, in modo che il rischio d'insolvenza del datore di lavoro sia sostenuto dall'assicuratore.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole proteggere meglio i lavoratori.
+      facts: [f1]
+    - text: Riguarda le assicurazioni collettive aziendali contro gli infortuni e le malattie.
+      facts: [f1]
+    - text: Secondo la motivazione, gli assicuratori non dovrebbero sollevare eccezioni nei confronti dei lavoratori.
+      facts: [f1, f3]
+    - text: L'assicuratore può quindi richiedere il denaro al datore di lavoro.
+      facts: [f2]
+    - text: Secondo la motivazione, così l'assicuratore sostiene il rischio se il datore di lavoro fallisce.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, Art. 95a VVG so zu ergänzen, dass Versicherer bei betrieblichen Kollektivversicherungen keine Einreden wegen unterbliebener Prämienzahlungen oder vereinbarter Selbstbehalte gegen die Versicherten geltend machen können.
+  quote: Bei betrieblichen kollektiven Unfall- oder Krankenversicherungen kann der Versicherer den Versicherten Einreden wegen unterbliebener Prämienzahlung oder einem vertraglich vereinbarten Selbstbehalt nicht entgegen halten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Versicherer soll ein Rückgriffsrecht gegen den Versicherungsnehmer erhalten, sofern eine Ablehnung oder Kürzung der Leistungen gesetzlich oder vertraglich vorgesehen wäre.
+  quote: Der Versicherer hat ein Rückgriffsrecht gegen den Versicherungsnehmer, soweit er nach Gesetz oder Vertrag zur Ablehnung oder Kürzung seiner Leistungen befugt wäre.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Arbeitnehmende derzeit leer ausgehen können, wenn ein Arbeitgeber mit der Bezahlung der Prämien einer kollektiven Krankentaggeldversicherung im Verzug ist.
+  quote: Ein Versicherungsnehmer (ein Arbeitgeber) ist mit der Bezahlung der Prämie einer kollektiven Krankentaggeldversicherung im Verzug. Erkrankt eine Arbeitnehmerin/ein Arbeitnehmer, so ist der Versicherer (nach korrekter Nachfristansetzung und deren Ablauf) von seiner Leistungspflicht befreit. Die kranke versicherte Person geht leer aus.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll durch einen begrenzten Einredeausschluss das Insolvenzrisiko des Arbeitgebers vom Versicherer statt vom Arbeitnehmer getragen werden.
+  quote: Wenn dem Versicherer Einreden gegen den Arbeitnehmer verwehrt sind und er somit auf Schadenersatzansprüche gegen den Arbeitgeber verwiesen ist, dann muss das Risiko der Insolvenz des Arbeitgebers vom Versicherer und nicht mehr vom Arbeitnehmer getragen werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 30.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 6790cca4a9d9
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11601
+      outputTokens: 2540
+      seconds: 19.7
+      calls: 6
+      chf: 0.014581
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:58a7607d9093f349
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250457
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  usage:
+    inputTokens: 15419
+    outputTokens: 1823
+    seconds: 28.6
+    calls: 8
+    chf: 0.003813
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Leistungen nicht kürzen»: Die Zitate sagen, dass der Versicherer den Versicherten Einreden nicht entgegenhalten kann; die Leistungspflicht des Versicherers bleibt bestehen. Es geht nicht um ein Verbot der Leistungskürzung, sondern um den Wegfall von Einreden gegenüber dem Arbeitnehmer.'
+    previous:
+      de.summaryEasy.3: Laut Begründung dürfen Versicherer Leistungen nicht kürzen, wenn Arbeitgeber Prämien nicht zahlen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

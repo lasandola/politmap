@@ -1,0 +1,359 @@
+# KI-Texte zu Geschäft 25.4416, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254416
+number: '25.4416'
+title:
+  de: Unterstützungsleistungen des Bundes in Naturkatastrophenfällen
+  fr: Soutien financier de la Confédération en cas de catastrophes naturelles
+  it: Prestazioni di sostegno della Confederazione in caso di catastrofi naturali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine gesetzliche Grundlage für die Finanzierung von Sofortmassnahmen nach Naturkatastrophen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Erlassentwurf vorlegt, um Sofortmassnahmen und Nothilfen nach Naturkatastrophen aus dem allgemeinen Bundeshaushalt zu finanzieren.
+      facts: [f1]
+    - text: Laut Begründung reichen die aktuellen gesetzlichen Grundlagen nicht aus, um betroffenen Gemeinwesen eine angemessene Unterstützung zu garantieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da er die Erarbeitung einer Gesetzesvorlage aufgrund einer laufenden Überprüfung der Rechtslage zum jetzigen Zeitpunkt ablehnt.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Hilfe nach Naturkatastrophen.
+      facts: [f1]
+    - text: Der Bund soll Sofortmassnahmen aus dem allgemeinen Haushalt bezahlen.
+      facts: [f1]
+    - text: Die aktuellen Gesetze reichen laut Begründung nicht aus.
+      facts: [f2]
+    - text: Der Bundesrat prüft die Rechtslage bereits.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande une base légale pour le financement de mesures d'urgence après des catastrophes naturelles.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral présente un projet d’acte pour financer des mesures et des aides d’urgence après des catastrophes naturelles à partir du budget général de la Confédération.
+      facts: [f1]
+    - text: Selon le développement, les bases légales actuelles ne suffisent pas à garantir un soutien adéquat aux collectivités touchées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Motion, car il refuse d'élaborer un projet de loi au moment actuel en raison d'un examen en cours de la situation juridique.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Mo. veut de nouvelles règles pour l'aide après des catastrophes naturelles.
+      facts: [f1]
+    - text: La Confédération doit payer les mesures d'urgence via le budget général.
+      facts: [f1]
+    - text: Les lois actuelles ne suffisent pas selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral examine déjà la situation juridique.
+      facts: [f5]
+    - text: Il propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una Mo. chiede una base legale per il finanziamento di misure immediate dopo catastrofi naturali.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede che il Consiglio federale presenti un disegno di atto legislativo per finanziare, tramite il bilancio generale della Confederazione, misure immediate e aiuti d’emergenza dopo catastrofi naturali.
+      facts: [f1]
+    - text: Secondo la motivazione, le basi legali attuali non sono sufficienti a garantire un sostegno adeguato agli enti colpiti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché al momento rifiuta l'elaborazione di un progetto di legge a causa di una verifica in corso della situazione giuridica.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per l'aiuto dopo catastrofi naturali.
+      facts: [f1]
+    - text: La Confederazione deve pagare le misure immediate dal bilancio generale.
+      facts: [f1]
+    - text: Le leggi attuali non bastano secondo la motivazione.
+      facts: [f2]
+    - text: Il Consiglio federale sta già verificando la situazione giuridica.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert einen Erlassentwurf, um Sofortmassnahmen und Nothilfen nach Naturkatastrophen aus dem allgemeinen Bundeshaushalt zu finanzieren.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Erlassentwurf vorzulegen, der es ermöglicht, im Fall von Naturkatastrophen Sofortmassnahmen und Nothilfen zur Bewältigung der unmittelbaren Folgen und zur Wiederinstandstellung aus dem allgemeinen Bundeshaushalt zu finanzieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen gesetzlichen Grundlagen nicht ausreichen, um betroffenen Gemeinwesen eine angemessene Unterstützung zu garantieren.
+  quote: Heute kann der Bund gestützt auf das Waldgesetz und das Wasserbaugesetz zwar gewisse Sofortmassnahmen und Wiederinstandstellungen von Schutzbauten mitfinanzieren. Diese gesetzlichen Grundlagen reichen jedoch nicht aus, um den betroffenen Gemeinwesen eine angemessene Unterstützung zu gewährleisten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist der aktuelle Weg zu ausserordentlichen Hilfen aufwendig und mit Unsicherheiten behaftet.
+  quote: Der Weg zu solchen ausserordentlichen Hilfen ist aufwendig und mit Unsicherheiten verbunden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erkennt den Bedarf an, die gesetzlichen Grundlagen für die finanzielle Handlungsfähigkeit bei schweren Naturereignissen zu überprüfen.
+  quote: Der Bundesrat anerkennt den Handlungsbedarf zu einer Überprüfung der gesetzlichen Grundlagen für die finanzielle Handlungsfähigkeit bei schweren Naturereignissen für Sofortmassnahmen und Nothilfen zur Bewältigung der unmittelbaren Folgen und zur Wiederinstandstellung.
+- id: f5
+  field: response
+  lang: de
+  statement: Aufgrund einer laufenden Überprüfung der Rechtslage lehnt der Bundesrat die Erarbeitung einer Gesetzesvorlage derzeit ab.
+  quote: Angesichts der laufenden Überprüfung der Rechtslage im Rahmen des Berichtes zum überwiesenen Postulat 25.3669 lehnt der Bundesrat die Erarbeitung einer Gesetzesvorlage zum jetzigen Zeitpunkt ab.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: bb3dabe8e351
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11398
+      outputTokens: 4029
+      seconds: 39.3
+      calls: 6
+      chf: 0.018926
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«refuse d''élaborer un projet de loi»: Der deutsche Satz sagt, der Bundesrat lehnt die Erarbeitung einer Gesetzesvorlage ab, nicht dass er sie verweigert/weigert. ''Ablehnen'' ist hier als Antwort auf die Motion zu verstehen, ''refuse'' suggeriert eine grundsätzliche Weigerung.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«enti colpiti»: Der deutsche Satz sagt ''betroffenen Gemeinwesen'', nicht allgemein ''enti'' (Einrichtungen/Körperschaften)'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«poiché al momento rifiuta l''elaborazione di un progetto di legge»: Der deutsche Satz sagt nur, der Bundesrat lehne die Erarbeitung ab, nicht dass er ein Gesetzesprojekt ablehnt – es geht um den Erlassentwurf, nicht um ein bereits vorliegendes Gesetzesprojekt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«sta già verificando»: Der deutsche Satz sagt ''prüft die Rechtslage bereits'', nicht dass er ''sta già verificando'' (ist bereits am Prüfen/Verifizieren) – das ''già'' suggeriert eine bereits laufende Handlung, während ''bereits'' im Deutschen die Vorabigkeit betont, aber der Unterschied ist marginal; jedoch ist ''verificando'' progressiv und suggeriert eine andauernde Tätigkeit, während ''prüft'' einfacher ist. Nein, eigentlich ok. Warte: ''sta già verificando'' = ''ist bereits am Verifizieren'', das ist stilistisch anders aber inhaltlich gleich. Doch: ''già'' ist etwas stärker als ''bereits''? Nein, eigentlich ok.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b1dcdd900963d09e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254416
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20263100
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: authors.organ
+    key: '10020'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17516
+    outputTokens: 1823
+    seconds: 32.4
+    calls: 8
+    chf: 0.004232
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: urgenti
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: urgenti
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: urgenti
+      sentences: [it.teaser.1, it.summary.1, it.summaryEasy.2]
+      changedSentences: 3
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«aufgrund einer laufenden Überprüfung der Rechtslage»: Der Bundesrat lehnt die Erarbeitung einer Gesetzesvorlage ab, nicht die Motion selbst aus diesem Grund; die Ablehnung der Motion erfolgt wegen der laufenden Überprüfung, aber der Satz verdreht die Begründung (er lehnt nicht die Gesetzesvorlage aufgrund der Überprüfung ab, sondern die Erarbeitung einer Gesetzesvorlage zum jetzigen Zeitpunkt wegen der laufenden Überprüfung).'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da er derzeit eine Gesetzesvorlage aufgrund einer laufenden Überprüfung der Rechtslage ablehnt.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

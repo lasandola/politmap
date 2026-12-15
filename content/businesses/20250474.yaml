@@ -1,0 +1,364 @@
+# KI-Texte zu Geschäft 25.474, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250474
+number: '25.474'
+title:
+  de: Der Bundesrat muss gegenüber dem Parlament die Wahrheit sagen!
+  fr: Le Conseil fédéral doit dire la vérité au Parlement !
+  it: Il Consiglio federale deve dire la verità al Parlamento!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine gesetzliche Verpflichtung des Bundesrates zur wahrheitsgetreuen Information.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung der Artikel 7 und 150 des ParlG, um Bundesrat und Bundesverwaltung zu einer umfassenden und wahrheitsgetreuen Information zu verpflichten.
+      facts: [f1]
+    - text: Laut Begründung fehlt derzeit eine ausdrückliche Regelung dieser Auskunftspflicht gegenüber dem Parlament und seinen Kommissionen.
+      facts: [f2]
+    - text: Laut Begründung hätten unterschiedliche Auffassungen über den Umfang der Informationspflichten in der Praxis wiederholt zu Problemen geführt.
+      facts: [f3]
+    - text: Laut Begründung solle eine gesetzliche Präzisierung die Transparenz verbessern und das Vertrauen in die Bundesbehörden stärken.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Der Bundesrat und die Bundesverwaltung sollen dem Parlament wahrheitsgetreue Informationen geben.
+      facts: [f1]
+    - text: Laut Begründung gibt es dafür aktuell keine klare Regelung.
+      facts: [f2]
+    - text: Laut Begründung führe das in der Praxis wiederholt zu Problemen.
+      facts: [f3]
+    - text: Laut Begründung soll die neue Regel die Transparenz verbessern.
+      facts: [f4]
+    - text: Laut Begründung soll so das Vertrauen in die Behörden gestärkt werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande une obligation légale pour le Conseil fédéral de fournir des informations véridiques.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande une modification des art. 7 et 150 LParl afin d'obliger le Conseil fédéral et l'administration fédérale à fournir des informations complètes et conformes à la vérité.
+      facts: [f1]
+    - text: Selon le développement, il manque actuellement une réglementation explicite de cette obligation d'information envers le Parl et ses commissions.
+      facts: [f2]
+    - text: Selon le développement, des conceptions divergentes sur l'étendue des obligations d'information auraient conduit à plusieurs reprises à des problèmes dans la pratique.
+      facts: [f3]
+    - text: Selon le développement, une précision légale devrait améliorer la transparence et renforcer la confiance dans les autorités fédérales.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier une loi.
+      facts: [f1]
+    - text: Le Conseil fédéral et l'administration fédérale doivent donner des informations véridiques au Parl.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de règle claire actuellement.
+      facts: [f2]
+    - text: Selon le développement, cela mène à des problèmes répétés dans la pratique.
+      facts: [f3]
+    - text: Selon le développement, la nouvelle règle doit améliorer la transparence.
+      facts: [f4]
+    - text: Selon le développement, cela doit renforcer la confiance dans les autorités.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'obbligo legale per il Consiglio federale di fornire informazioni veritiere.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede una modifica degli articoli 7 e 150 della LParl per obbligare il Consiglio federale e l'Amministrazione federale a fornire informazioni complete e veritiere.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente manca una norma espressa su questo obbligo di informazione nei confronti del Parlamento e delle sue commissioni.
+      facts: [f2]
+    - text: Secondo la motivazione, diverse interpretazioni sull'estensione degli obblighi di informazione hanno ripetutamente portato a problemi nella pratica.
+      facts: [f3]
+    - text: Secondo la motivazione, una precisazione legislativa dovrebbe migliorare la trasparenza e rafforzare la fiducia nelle autorità federali.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: Il Consiglio federale e l'Amministrazione federale devono dare informazioni veritiere al Parlamento.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente non esiste una norma chiara.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò porta ripetutamente a problemi nella pratica.
+      facts: [f3]
+    - text: Secondo la motivazione, la nuova norma deve migliorare la trasparenza.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò deve rafforzare la fiducia nelle autorità.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Änderung der Artikel 7 und 150 des ParlG, um Bundesrat und Bundesverwaltung zu einer umfassenden und wahrheitsgetreuen Information zu verpflichten.
+  quote: Artikel 7 und Artikel 150 ParlG sind so zu ändern, dass Bundesrat und Bundesverwaltung – unter Wahrung der bestehenden Geheimhaltungspflichten – ausdrücklich zu umfassender und wahrheitsgetreuer Information verpflichtet werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es derzeit an einer ausdrücklichen Regelung einer wahrheitsgetreuen und umfassenden Auskunftspflicht gegenüber dem Parlament und seinen Kommissionen fehlt.
+  quote: Obwohl Personen im Dienst des Bundes gemäss Art. 156 Abs. 1 ParlG verpflichtet sind, vollständige und wahrheitsgemässe Auskunft zu erteilen, fehlt jedoch eine ausdrückliche Regelung dieser wahrheitsgetreuen und umfassenden Auskunftspflicht gegenüber dem Parlament und seinen Kommissionen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung haben unterschiedliche Auffassungen über den Umfang und Inhalt der Informationspflichten in der Praxis wiederholt zu Problemen geführt.
+  quote: In der Praxis hat dies wiederholt zu unterschiedlichen Auffassungen zwischen Bundesrat und Parlament über Umfang und Inhalt der Informationspflichten geführt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht in einer gesetzlichen Präzisierung ein Mittel, um die Transparenz des behördlichen Handelns zu verbessern und das Vertrauen in die Bundesbehörden zu stärken.
+  quote: Eine gesetzliche Präzisierung würde diesen Widerspruch klären, die Transparenz behördlichen Handelns verbessern und damit das Vertrauen in die Bundesbehörden stärken.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 633 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: amélior, renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 626 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: miglior, rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 2444cab90fb3
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11429
+      outputTokens: 2347
+      seconds: 26.3
+      calls: 6
+      chf: 0.013898
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«il n''y a pas de règle claire»: Der deutsche Satz sagt ''keine klare Regelung'', nicht ''keine klare Regel''; ''Regelung'' ist spezifischer als ''règle''/''Regel'' und bezieht sich auf die ausdrückliche gesetzliche Regelung der Auskunftspflicht, nicht auf Regeln allgemein'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:6828d494a36f3414
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250474
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14241
+    outputTokens: 1931
+    seconds: 31.1
+    calls: 8
+    chf: 0.003621
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«oft»: Das Zitat sagt ''wiederholt'', nicht ''oft'' – ''wiederholt'' bedeutet mehrmals/vielfach, während ''oft'' eine höhere Häufigkeit nahelegt.'
+    previous:
+      de.summaryEasy.4: Laut Begründung führe das in der Praxis oft zu Problemen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

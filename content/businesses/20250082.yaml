@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 25.082, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250082
+number: '25.082'
+title:
+  de: Elektronisches Gesundheitsdossier. Bundesgesetz
+  fr: Dossier électronique de santé. Loi fédérale
+  it: Cartella sanitaria elettronica. Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das elektronische Patientendossier durch ein elektronisches Gesundheitsdossier ersetzen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant, das elektronische Patientendossier durch ein elektronisches Gesundheitsdossier (E-GD) zu ersetzen.
+      facts: [f1]
+    - text: Laut Bundesrat erhält jede Person mit Wohnsitz in der Schweiz das Dossier automatisch und kostenlos, wobei ein Widerspruch oder eine Löschung möglich ist.
+      facts: [f2, f3]
+    - text: Ambulante Leistungserbringer mit Abrechnung über die obligatorische Krankenversicherung sollen verpflichtet werden, das E-GD zu nutzen.
+      facts: [f4]
+    - text: Die Kantone tragen die laufenden Betriebskosten, und die Einführung soll voraussichtlich bis zum Jahr 2030 erfolgen.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues elektronisches Gesundheitsdossier einführen.
+      facts: [f1]
+    - text: Alle Personen mit Wohnsitz in der Schweiz erhalten es automatisch und kostenlos.
+      facts: [f2]
+    - text: Man kann die Eröffnung ablehnen oder das Dossier löschen.
+      facts: [f3]
+    - text: Viele Behandler müssen das Dossier künftig nutzen.
+      facts: [f4]
+    - text: Die Kantone bezahlen die Kosten für den Betrieb.
+      facts: [f6]
+    - text: Die Einführung soll bis zum Jahr 2030 passieren.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut remplacer le DEP par un dossier électronique de santé (DES).
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral prévoit de remplacer le DEP par un dossier électronique de santé (DES).
+      facts: [f1]
+    - text: Selon le Conseil fédéral, toute personne domiciliée en Suisse recevra le dossier automatiquement et gratuitement, tout en ayant la possibilité de s'opposer ou de le faire supprimer.
+      facts: [f2, f3]
+    - text: Les prestataires du domaine ambulatoire dont les prestations sont prises en charge par l'assurance obligatoire des soins devraient être tenus d'utiliser le DES.
+      facts: [f4]
+    - text: Les cantons assumeront les coûts d'exploitation courants et l'introduction devrait avoir lieu d'ici 2030.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut introduire un nouveau DES.
+      facts: [f1]
+    - text: Toute personne domiciliée en Suisse le recevra automatiquement et gratuitement.
+      facts: [f2]
+    - text: On peut refuser l'ouverture ou supprimer le dossier.
+      facts: [f3]
+    - text: De nombreux prestataires devront utiliser le dossier à l'avenir.
+      facts: [f4]
+    - text: Les cantons paieront les coûts d'exploitation.
+      facts: [f6]
+    - text: L'introduction devrait avoir lieu d'ici 2030.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostituire la CIP con la cartella sanitaria elettronica (CSE).
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende sostituire la cartella informatizzata del paziente (CIP) con la cartella sanitaria elettronica (CSE).
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ogni persona domiciliata in Svizzera riceverà la cartella automaticamente e gratuitamente, con la possibilità di opporsi all'apertura o di richiederne l'eliminazione.
+      facts: [f2, f3]
+    - text: I fornitori di prestazioni ambulatoriali che fatturano a carico dell'assicurazione obbligatoria delle cure medico-sanitarie dovrebbero essere tenuti a utilizzare la CSE.
+      facts: [f4]
+    - text: I Cantoni sosterranno i costi di gestione correnti e l'introduzione dovrebbe avvenire presumibilmente entro il 2030.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole introdurre una nuova cartella sanitaria elettronica (CSE).
+      facts: [f1]
+    - text: Tutte le persone domiciliata in Svizzera la riceveranno automaticamente e gratuitamente.
+      facts: [f2]
+    - text: Si può rifiutare l'apertura o cancellare la cartella.
+      facts: [f3]
+    - text: In futuro molti curanti dovranno usare la cartella.
+      facts: [f4]
+    - text: I Cantoni pagano i costi di gestione.
+      facts: [f6]
+    - text: L'introduzione dovrebbe avvenire entro il 2030.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, das elektronische Patientendossier (EPD) durch ein elektronisches Gesundheitsdossier (E-GD) zu ersetzen.
+  quote: 'Bundesrat beschliesst Neuausrichtung: Elektronisches Gesundheitsdossier E-GD löst EPD ab'
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat erhält jede Person mit Wohnsitz in der Schweiz das Dossier automatisch und kostenlos.
+  quote: Neu erhält jede Person mit Wohnsitz in der Schweiz automatisch und kostenlos ein Dossier.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Personen können der Eröffnung des E-GD widersprechen oder es löschen lassen.
+  quote: Wer kein E-GD will, kann einer Eröffnung widersprechen oder es jederzeit einfach löschen lassen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat werden künftig auch ambulante Leistungserbringer, die über die obligatorische Krankenversicherung abrechnen, verpflichtet, das E-GD zu nutzen.
+  quote: Neu werden auch Ärztinnen und Ärzte, Apotheker oder Physiotherapeutinnen und weitere ambulante Leistungserbringer, die über die obligatorische Krankenversicherung abrechnen, verpflichtet, das E-GD zu nutzen und alle behandlungsrelevanten Gesundheitsdaten einzutragen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sind für die laufenden Betriebskosten und den Betrieb von Gemeinschaften auf ihrem Gebiet zuständig.
+  quote: Die Kantone tragen die laufenden Betriebskosten und stellen den Betrieb einer sogenannten Gemeinschaft auf ihrem Gebiet sicher.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Einführung des E-GD wird voraussichtlich bis zum Jahr 2030 erfolgen.
+  quote: Es ist davon auszugehen, dass das E-GD auf das Jahr 2030 hin eingeführt werden kann.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 616 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: e87619b79714
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7270
+      outputTokens: 1122
+      seconds: 5.4
+      calls: 4
+      chf: 0.007728
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le Conseil fédéral»: Im deutschen Satz steht ''Laut Bundesrat'', nicht dass der Bundesrat selbst dies behauptet'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+rejectedFacts:
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bund übernimmt die Verantwortung für das Informationssystem, die Weiterentwicklung der Infrastruktur sowie den Datenschutz.
+  quote: Der Bund wird das Informationssystem verantworten und eine schweizweit einheitliche Lösung sicherstellen. Er ist ausserdem für die Weiterentwicklung der Infrastruktur zuständig. [...] Der Bund trägt die Verantwortung für den Schutz und die Sicherheit der Daten
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:58+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f2a02480cfed1367
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250082
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9661
+    outputTokens: 1691
+    seconds: 25.7
+    calls: 4
+    chf: 0.002609
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,378 @@
+# KI-Texte zu Geschäft 25.088, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250088
+number: '25.088'
+title:
+  de: Bundesgerichtsgesetz (BGG). Teilrevision
+  fr: Loi sur le Tribunal fédéral (LTF). Révision partielle
+  it: Legge sul Tribunale federale (LTF). Revisione parziale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Bundesgerichtsgesetz durch eine Teilrevision anpassen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, fachlich sinnvolle und mehrheitsfähige Aspekte einer gescheiterten Revision aus dem Jahr 2018 umzusetzen.
+      facts: [f1]
+    - text: Ziel ist es, die Rechtslage zu verbessern und die Rechtssicherheit zu stärken.
+      facts: [f2]
+    - text: Die Änderungen betreffen beispielsweise die Gerichtsorganisation, den Abteilungsvorsitz, die Kindsvertretung sowie die Mitteilung von Strafurteilen an Opfer.
+      facts: [f3, f4]
+    - text: Laut Bundesrat soll zudem eine Vertretungsbefugnis des Departements das Klageverfahren vereinfachen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Bundesgerichtsgesetz ändern.
+      facts: [f1]
+    - text: Die Rechtslage soll besser werden.
+      facts: [f2]
+    - text: Die Rechtssicherheit soll gestärkt werden.
+      facts: [f2]
+    - text: Kinder sollen eine bessere Vertretung durch Anwälte bekommen.
+      facts: [f3]
+    - text: Die Organisation des Gerichts wird angepasst.
+      facts: [f4]
+    - text: Opfer von Straftaten sollen Strafurteile erhalten.
+      facts: [f4]
+    - text: Laut Bundesrat soll das Klageverfahren einfacher werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter la Loi sur le Tribunal fédéral (LTF) par une révision partielle.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention de mettre en œuvre des aspects techniquement sensés et susceptibles de réunir une majorité d'une révision échouée en 2018.
+      facts: [f1]
+    - text: L'objectif est d'améliorer le droit et de renforcer la sécurité juridique.
+      facts: [f2]
+    - text: Les modifications concernent, par exemple, l'organisation des tribunaux, la présidence d'une cour, la représentation juridique des enfants ainsi que la communication de décisions pénales aux victimes.
+      facts: [f3, f4]
+    - text: Selon le Conseil fédéral, une compétence de représentation des départements devrait également simplifier la procédure d'action.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la Loi sur le Tribunal fédéral (LTF).
+      facts: [f1]
+    - text: Le droit doit être amélioré.
+      facts: [f2]
+    - text: La sécurité juridique doit être renforcée.
+      facts: [f2]
+    - text: Les enfants doivent avoir une meilleure représentation juridique.
+      facts: [f3]
+    - text: L'organisation du tribunal est adaptée.
+      facts: [f4]
+    - text: Les victimes d'infractions doivent recevoir les décisions pénales.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, la procédure d'action doit être simplifiée.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole adeguare la Legge sul Tribunale federale (LTF) tramite una revisione parziale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende attuare gli aspetti tecnicamente validi e in grado di ottenere il consenso di una maggioranza di una revisione fallita del 2018.
+      facts: [f1]
+    - text: L'obiettivo è migliorare la situazione giuridica e rafforzare la certezza del diritto.
+      facts: [f2]
+    - text: Le modifiche riguardano, ad esempio, l’organizzazione giudiziaria, la presidenza delle Corti, la rappresentanza dei figli e la comunicazione delle sentenze penali alle vittime.
+      facts: [f3, f4]
+    - text: Secondo il Consiglio federale, un potere di rappresentanza del Dipartimento dovrebbe semplificare la procedura in sede di azione.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la Legge sul Tribunale federale (LTF).
+      facts: [f1]
+    - text: La situazione giuridica deve migliorare.
+      facts: [f2]
+    - text: La certezza del diritto deve essere rafforzata.
+      facts: [f2]
+    - text: I figli devono avere una migliore rappresentanza da parte di avvocati.
+      facts: [f3]
+    - text: L'organizzazione del tribunale viene adeguata.
+      facts: [f4]
+    - text: Le vittime di reati devono ricevere le sentenze penali.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, la procedura in sede di azione deve diventare più semplice.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, sinnvolle und mehrheitsfähige Aspekte einer gescheiterten Revision des Bundesgerichtsgesetzes aus dem Jahr 2018 umzusetzen.
+  quote: Der Bundesrat will die fachlich sinnvollen und politisch mehrheitsfähigen Aspekte aus der gescheiterten Revision zur Änderung des Bundesgerichtsgesetzes (BGG) aus dem Jahr 2018 umsetzen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel der Teilrevision ist die Verbesserung der Rechtslage und die Stärkung der Rechtssicherheit.
+  quote: Dies mit dem Ziel, die Rechtslage zu verbessern und damit die Rechtssicherheit zu stärken.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine neue Bestimmung zur Kindsvertretung im bundesgerichtlichen Verfahren vor, um die anwaltschaftliche Vertretung für Kinder zu stärken.
+  quote: Zudem trägt er dem Wunsch nach einer stärkeren anwaltschaftlichen Vertretung für Kinder Rechnung. Er schlägt dazu neu eine Bestimmung zur Kindsvertretung im bundesgerichtlichen Verfahren vor.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Änderungen betreffen unter anderem den Abteilungsvorsitz, die Gerichtsorganisation sowie die Mitteilung von Strafurteilen an Opfer.
+  quote: Sie betreffen beispielsweise den Abteilungsvorsitz, die Gerichtsorganisation oder die Mitteilung von Strafurteilen an die Opfer von Straftaten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Klageverfahren durch eine Vertretungsbefugnis des Departements vereinfacht werden.
+  quote: Ausserdem will der Bundesrat das Klageverfahren durch eine Vertretungsbefugnis des Departements vereinfachen.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: amélior, renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior, rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 2cd864657034
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12129
+      outputTokens: 2777
+      seconds: 18.0
+      calls: 7
+      chf: 0.015608
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«des départements»: Der deutsche Satz spricht von der Vertretungsbefugnis des Departements (Singular, EJPD), die Übersetzung macht daraus mehrere Departements.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la presidenza delle Corti»: Der deutsche Satz sagt ''den Abteilungsvorsitz'', nicht ''die Präsidentschaft der Gerichte'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«da parte di avvocati»: Der deutsche Satz sagt nicht, dass die Vertretung durch Anwälte erfolgen soll; ''Anwälte'' fehlt im Deutschen'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:58+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1b49abb5dbb7bc5a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250088
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12921
+    outputTokens: 1782
+    seconds: 21.3
+    calls: 7
+    chf: 0.003297
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«unter anderem»: Die Zitate sagen ''beispielsweise'', nicht ''unter anderem''. ''Beispielsweise'' bedeutet, die genannten Punkte sind Beispiele aus einer längeren Liste, während ''unter anderem'' suggeriert, diese Punkte sind explizit enthalten aber nicht erschöpfend. Der Unterschied ist subtil, aber ''unter anderem'' ist nicht wörtlich in den Zitaten.'
+    previous:
+      de.summary.3: Die Änderungen betreffen unter anderem die Gerichtsorganisation, den Abteilungsvorsitz, die Kindsvertretung sowie die Mitteilung von Strafurteilen an Opfer.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

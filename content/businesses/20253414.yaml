@@ -1,0 +1,245 @@
+# KI-Texte zu Geschäft 25.3414, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253414
+number: '25.3414'
+title:
+  de: Personalbörse für Bundesverwaltung einführen
+  fr: Lancer une bourse d'emploi dans l'administration fédérale
+  it: Introdurre una borsa dei posti di lavoro nell'amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer zentralen Personalbörse für die Bundesverwaltung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine zentrale Personalbörse, um für von Stellenkürzungen betroffenes Personal verwaltungsinterne Lösungen zu finden.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine zentrale Personalbörse für die Bundesverwaltung.
+      facts: [f1]
+    - text: Das soll Menschen helfen, die ihren Job durch Stellenkürzungen verlieren.
+      facts: [f2]
+    - text: So sollen verwaltungsinterne Lösungen gefunden werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande l'introduction d'une bourse d'emploi centralisée pour l'administration fédérale.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une bourse d'emploi centralisée afin de trouver des solutions internes à l'administration pour le personnel touché par des coupes de postes.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut une bourse d'emploi centralisée pour l'administration fédérale.
+      facts: [f1]
+    - text: Cela doit aider les personnes qui perdent leur emploi à cause de coupes.
+      facts: [f2]
+    - text: Des solutions internes à l'administration doivent ainsi être trouvées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di una borsa centrale dei posti di lavoro per l'Amministrazione federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una borsa centrale dei posti di lavoro per trovare soluzioni interne all'amministrazione per il personale interessato dai tagli di personale.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole una borsa centrale dei posti di lavoro per l'Amministrazione federale.
+      facts: [f1]
+    - text: Questo deve aiutare chi perde il lavoro per i tagli di personale.
+      facts: [f2]
+    - text: L'obiettivo è trovare soluzioni interne all'amministrazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einrichtung einer zentralen Personalbörse auf Stufe Bundesverwaltung.
+  quote: Der Bundesrat wird beauftragt auf Stufe Bundesverwaltung eine zentrale Personalbörse einzurichten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Personalbörse ist es, verwaltungsinterne Lösungen für Personal zu finden, das von Stellenkürzungen betroffen ist.
+  quote: Diese soll es den einzelnen Ämtern und Departementen ermöglichen, für von Stellenkürzungen betroffenes Personal, verwaltungsintern Lösungen finden zu können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine übergeordnete Koordination auf Stufe Bundesverwaltung derzeit fehlt.
+  quote: Übergeordnet, auf Stufe Bundesverwaltung, findet keine solche Koordination statt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Dossiers betroffener Mitarbeitender mit deren Einverständnis gezielt an Personalverantwortliche anderer Departemente weitergeleitet.
+  quote: werden im Sinne von Artikel 104 der Bundespersonalverordnung beispielsweise die Dossiers von betroffenen Mitarbeitenden, mit deren Einverständnis, gezielt an die Personalverantwortlichen anderer Departemente weitergeleitet, um bundesweit nach internen Anschlusslösungen zu suchen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für eine zentrale Personalbörse, da die bestehenden Instrumente ausreichend seien.
+  quote: Der Bundesrat ist der Auffassung, dass die bestehenden Instrumente und Abläufe wirkungsvoll sind und den Anforderungen einer sozialverträglichen Umsetzung von personellen Anpassungen genügen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 99c17d45708c
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 8951
+      outputTokens: 2121
+      seconds: 15.4
+      calls: 7
+      chf: 0.011734
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«leur emploi»: Der deutsche Satz sagt nur ''ihren Job'', nicht ''ihren Arbeitsplatz/ihre Stelle'' im Sinne eines Beschäftigungsverhältnisses; ''perdre leur emploi'' betont stärker den Verlust der Anstellung selbst, während ''Job verlieren'' umgangssprachlicher ist. Allerdings: ''perdre leur emploi'' ist eine Übersetzung von ''Job verlieren'', nicht ''Stelle verlieren''. Warte – der deutsche Satz sagt ''ihren Job'', nicht ''ihre Stelle''. ''Job'' = ''emploi''. Also ist das korrekt. Nein, warte: Der deutsche Satz sagt ''Menschen, die ihren Job durch Stellenkürzungen verlieren''. Die französische Übersetzung sagt ''les personnes qui perdent leur emploi à cause de coupes''. ''coupe'' allein ist unvollständig – es fehlt ''de postes''/''de emplois''. Aber das ist keine neue Tatsache, sondern eine Ungenauigkeit. Warte, ich prüfe nochmals: ''à cause de coupes'' – ''coupes'' ohne Ergänzung ist im Französischen unvollständig, aber keine neue Tatsache. Aber: ''perdent leur emploi'' vs ''verlieren ihren Job'' – das ist korrekt. Hmm, aber ''Menschen'' = ''personnes'', ''helfen'' = ''aider'', ''durch Stellenkürzungen'' = ''à cause de coupes''. ''coupes'' allein ist eine Abkürzung von ''coupes de postes'' oder ''coupes budgétaires''. Im Kontext ist es verständlich. Kein Befund? Warte, ich muss genauer prüfen: ''Das soll Menschen helfen, die ihren Job durch Stellenkürzungen verlieren.'' vs ''Cela doit aider les personnes qui perdent leur emploi à cause de coupes.'' – ''doit'' für ''soll'' ist ok (Modus). ''perdent'' für ''verlieren'' ist ok (Zeitform). ''à cause de coupes'' – fehlt ''Stellen-'', aber ''coupes'' im Plural im Verwaltungskontext bedeutet ''Stellenkürzungen''. Kein Befund. Aber warte – ''leur emploi'' vs ''ihren Job'': ''Job'' ist umgangssprachlich, ''emploi'' ist formeller, aber gleiche Bedeutung. Ich ändere zu ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«chi perde il lavoro»: Der deutsche Satz sagt ''Menschen, die ihren Job durch Stellenkürzungen verlieren'' – die Übersetzung lässt ''durch Stellenkürzungen'' weg und verallgemeinert auf alle, die den Job verlieren'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c6222f7bf9724902
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253414
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18465
+    outputTokens: 1324
+    seconds: 18.4
+    calls: 9
+    chf: 0.004223
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [it.summaryEasy.3]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«eine neue Stelle im Bund finden»: Die Zitate sprechen von ''verwaltungsintern Lösungen finden'', nicht explizit von einer ''neuen Stelle im Bund''.'
+    previous:
+      de.summaryEasy.3: Sie sollen so eine neue Stelle im Bund finden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,220 @@
+# KI-Texte zu Geschäft 25.3189, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253189
+number: '25.3189'
+title:
+  de: Steuerliche Abzugsfähigkeit von Rückstellungen für Ferienguthaben. Vereinheitlichung der Buchführungs- und der Steuerpraxis
+  fr: Admissibilité de la provision pour vacances. Alignement des pratiques comptables et fiscales
+  it: Ammissibilità dell'accantonamento per vacanze non godute. Allineamento della prassi contabile e della prassi fiscale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass Rückstellungen für Ferienguthaben bei juristischen Personen steuerlich abzugsfähig werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Bundesgesetzes über die direkte Bundessteuer und des Steuerharmonisierungsgesetzes, um die Steuerpraxis an die Buchführungspraxis anzglichen.
+      facts: [f1, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Firmen bilden Geld für Ferien von Mitarbeitenden zurück.
+      facts: [f1]
+    - text: Die Motion will, dass Firmen dieses Geld von den Steuern abziehen dürfen.
+      facts: [f1]
+    - text: Der Bundesrat lehnt dies ab.
+      facts: [f5]
+    - text: Er sagt, dies würde gegen das Periodizitätsprinzip verstossen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande que les provisions pour vacances des personnes morales soient déductibles fiscalement.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande une modification de la LIFD et de la LHID afin d'aligner la pratique fiscale sur la pratique comptable.
+      facts: [f1, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Les entreprises créent des provisions pour les vacances des employés.
+      facts: [f1]
+    - text: La motion veut que ces provisions soient déductibles des impôts.
+      facts: [f1]
+    - text: Le Conseil fédéral refuse cela.
+      facts: [f5]
+    - text: Il dit que cela violerait le principe de la périodicité.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede che l'accantonamento per vacanze non godute sia deducibile fiscalmente per le persone giuridiche.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede una modifica della LIFD e della LAID per riallineare la prassi fiscale a quella contabile.
+      facts: [f1, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Le aziende accantonano denaro per le vacanze dei dipendenti.
+      facts: [f1]
+    - text: La mozione vuole che le aziende possano dedurre questo importo dalle tasse.
+      facts: [f1]
+    - text: Il Consiglio federale respinge la richiesta.
+      facts: [f5]
+    - text: Dice che ciò violerebbe il principio della periodicità.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Bundesgesetzgebung, damit Rückstellungsaufwände juristischer Personen für Ferienguthaben steuerlich abzugsfähig werden.
+  quote: Der Bundesrat wird beauftragt, die Bundesgesetzgebung im Steuerbereich dahingehend zu ändern, dass Rückstellungsaufwände juristischer Personen für Ferienguthaben steuerlich abzugsfähig werden und somit die Steuerpraxis an die Buchführungspraxis angeglichen wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Bundesgericht Rückstellungen für Ferienguthaben als steuerlich nicht abzugsfähige Reserven für künftige Verpflichtungen ansieht.
+  quote: Nach Auffassung des Bundesgerichts handelt es sich bei Rückstellungen für Ferienguthaben um steuerlich nicht abzugsfähige Reserven für künftige Verpflichtungen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Motion will eine Angleichung der Steuer- und Buchführungspraxis durch Änderungen im Bundesgesetz über die direkte Bundessteuer (DBG) und im Steuerharmonisierungsgesetz (StHG).
+  quote: Aus diesem Grund sollten die Steuer- und die Buchführungspraxis einander angeglichen werden, indem alle dazu erforderlichen Änderungen im Bundesgesetz über die direkte Bundessteuer (DBG) und im Steuerharmonisierungsgesetz (StHG) vorgenommen werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspräche eine gesetzliche Änderung, die handelsrechtlich zulässige Rückstellungen für nicht bezogene Ferienansprüche steuerlich abziehbar macht, dem Periodizitätsprinzip.
+  quote: Eine gesetzliche Änderung im Gewinnsteuerrecht, wonach nicht bezogene Ferienansprüche bei juristischen Personen im Umfang der handelsrechtlich zulässigen Rückstellungen als geschäftsmässig begründeter Aufwand vom steuerbaren Reingewinn abgezogen werden können, würde dem Periodizitätsprinzip widersprechen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 3249961f7e0e
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4446
+      outputTokens: 671
+      seconds: 4.8
+      calls: 3
+      chf: 0.004681
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keinen Hinweis auf die Motivierung/Begründung als Quelle'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3d9e21b3fd5c5daa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253189
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10628
+    outputTokens: 1255
+    seconds: 16.2
+    calls: 5
+    chf: 0.002628
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

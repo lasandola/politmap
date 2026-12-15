@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 25.4867, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254867
+number: '25.4867'
+title:
+  de: Gewalttätiger Extremismus bei Demonstrationen. Veranstalter sollen die Kosten übernehmen
+  fr: Extrémisme violent lors de manifestations. Prise en charge des frais par les organisateurs
+  it: Estremismo violento durante manifestazioni. Addossare i costi agli organizzatori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Veranstalter von Demonstrationen für Sicherheits- und Interventionskosten aufkommen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine bundesrechtliche Grundlage, um Veranstalter von Demonstrationen zur Übernahme der Sicherheits- und Interventionskosten zu verpflichten.
+      facts: [f1]
+    - text: Laut Begründung soll dies insbesondere bei nicht genehmigten Veranstaltungen oder bei Nichteinhaltung von Sicherheitsvorschriften geschehen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für Demonstrationen.
+      facts: [f1]
+    - text: Die Veranstalter sollen die Kosten für die Polizei bezahlen.
+      facts: [f1]
+    - text: Laut Begründung gilt dies bei nicht genehmigten Veranstaltungen oder Sicherheitsverstössen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les organisateurs de manifestations assument les frais de sécurité et d'intervention.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une base légale fédérale pour obliger les organisateurs de manifestations à prendre en charge les frais de sécurité et d'intervention.
+      facts: [f1]
+    - text: Selon le développement, cela doit se produire notamment lors de manifestations non autorisées ou en cas de non-respect des prescriptions de sécurité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les manifestations.
+      facts: [f1]
+    - text: Les organisateurs doivent payer les frais de police.
+      facts: [f1]
+    - text: Selon le développement, cela s'applique aux manifestations non autorisées ou en cas de violations des règles de sécurité.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli organizzatori di manifestazioni paghino i costi di sicurezza e intervento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una base legale federale per obbligare gli organizzatori di manifestazioni a farsi carico dei costi per la sicurezza e d’intervento.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe accadere in particolare per le manifestazioni non autorizzate o in caso di mancato rispetto delle prescrizioni di sicurezza.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le manifestazioni.
+      facts: [f1]
+    - text: Gli organizzatori devono pagare i costi della polizia.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò vale per le manifestazioni non autorizzate o in caso di violazioni della sicurezza.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine bundesrechtliche Grundlage, um Veranstalter von Demonstrationen zur Übernahme der Sicherheits- und Interventionskosten zu verpflichten.
+  quote: Der Bundesrat wird beauftragt, eine bundesrechtliche Grundlage zu schaffen, damit die Veranstalter von Demonstrationen die Sicherheits- und Interventionskosten ganz oder teilweise tragen müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass Kosten bei nicht genehmigten Veranstaltungen oder bei Nichteinhaltung von Sicherheitsvorschriften an die Veranstalter weitergegeben werden sollen.
+  quote: Wenn sie dies nicht tun, sollen die Kantone und/oder Gemeinden den Veranstaltern die Kosten für notwendige Interventionen ganz oder teilweise in Rechnung stellen können, sowohl bei nicht genehmigten als auch bei genehmigten Veranstaltungen, bei denen die Sicherheitsvorschriften nicht eingehalten werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für die Aufrechterhaltung der öffentlichen Ordnung bei Demonstrationen bei den Kantonen.
+  quote: Die Zuständigkeit für die Aufrechterhaltung der öffentlichen Ordnung anlässlich von Demonstrationen liegt bei den Kantonen (kantonale Polizeihoheit).
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Kosten für Polizeieinsätze bei nicht bewilligten Demonstrationen den Organisatoren auferlegt werden können.
+  quote: Bei nicht bewilligten Demonstrationen können die Kosten für den Polizeieinsatz jedoch den Organisatoren auferlegt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat variieren die Kosten für Polizeieinsätze je nach Kanton, wobei Luzern, Zürich und Bern in der Regel eine Obergrenze von 30'000 Franken pro Einsatz verrechnen.
+  quote: 'In der Regel gibt es eine Obergrenze: Luzern, Zürich und Bern verrechnen maximal 30''000 Franken pro Einsatz.'
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 0a7858b5be3e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9712
+      outputTokens: 1972
+      seconds: 19.6
+      calls: 6
+      chf: 0.011743
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelles règles»: Der deutsche Satz sagt nur ''neue Regeln'', nicht dass die Motion diese will; ''will'' ist im Deutschen als Absicht der Motion zu verstehen, aber ''nouvelles règles'' ist ok. Warte: Der deutsche Satz sagt ''Eine Motion will neue Regeln'', die Übersetzung ''Une Motion veut de nouvelles règles'' – das ist korrekt. Aber: ''nouvelles règles'' vs ''neue Regeln'' – das ist ok. Nein, warte: Der deutsche Satz sagt ''neue Regeln für Demonstrationen'', die Übersetzung ''de nouvelles règles pour les manifestations'' – das ist identisch. Aber: Die Übersetzung sagt ''veut'' für ''will'', was ok ist. Hmm, aber ''nouvelles règles'' könnte als ''neue Regeln'' gelten. Tatsächlich ist das ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«della polizia»: Der deutsche Satz sagt ''Kosten für die Polizei'' nicht; er sagt ''Kosten für Sicherheit und Intervention'', was breiter ist als nur Polizeikosten.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0bc00defe2fce061
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254867
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16326
+    outputTokens: 1486
+    seconds: 39.6
+    calls: 8
+    chf: 0.00386
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«vor allem bei nicht erlaubten Demonstrationen»: Das Zitat sagt, die Kostenübernahme soll sowohl bei nicht genehmigten als auch bei genehmigten Veranstaltungen mit Verstössen gegen Sicherheitsvorschriften möglich sein – nicht vor allem bei nicht erlaubten.'
+    previous:
+      de.summaryEasy.3: Laut Begründung gilt dies vor allem bei nicht erlaubten Demonstrationen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

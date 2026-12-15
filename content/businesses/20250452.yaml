@@ -1,0 +1,342 @@
+# KI-Texte zu Geschäft 25.452, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250452
+number: '25.452'
+title:
+  de: Aufhebung der Leistungskürzungen für junge Arbeitssuchende aus der vierten Revision des Arbeitslosenversicherungsgesetzes
+  fr: Correction de la dégradation des prestations pour les jeunes demandeurs d'emploi par la quatrième révision de la LACI
+  it: Correggere il deterioramento delle prestazioni destinate ai giovani in cerca d'impiego causato dalla quarta revisione della LADI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Leistungskürzungen für junge Arbeitssuchende.
+      facts: [f1, f4]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes.
+      facts: [f1]
+    - text: Arbeitssuchende unter 25 Jahren sollen den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+      facts: [f2]
+    - text: Laut Begründung führten die Kürzungen der vierten AVIG-Revision zu einem geringeren Schutz statt zu einer rascheren Integration in den Arbeitsmarkt.
+      facts: [f4, f5]
+    - text: Laut Begründung sollen die Kürzungen aufgrund der verbesserten Finanzlage der Arbeitslosenversicherung aufgehoben werden.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Regeln für junge Arbeitssuchende ändern.
+      facts: [f1]
+    - text: Menschen unter 25 Jahren sollen die gleichen Leistungen erhalten wie Personen zwischen 25 und 54 Jahren.
+      facts: [f2]
+    - text: Laut Begründung gab es vorher zu wenig Schutz für junge Leute.
+      facts: [f5]
+    - text: Laut Begründung hat die Versicherung nun mehr Geld.
+      facts: [f6]
+    - text: Deshalb fordert die Initiative die Aufhebung der Kürzungen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression des réductions de prestations pour les jeunes demandeurs d'emploi.
+      facts: [f1, f4]
+    summary:
+    - text: L'Iv.pa. demande la suppression de l'article 27, alinéa 5bis de la loi sur l'assurance-chômage.
+      facts: [f1]
+    - text: Les demandeurs d'emploi de moins de 25 ans doivent être mis sur un pied d'égalité avec les demandeurs d'emploi âgés de 25 à 54 ans.
+      facts: [f2]
+    - text: Selon le développement, les réductions de la quatrième révision de la LACI ont conduit à une protection moindre plutôt qu'à une intégration plus rapide sur le marché du travail.
+      facts: [f4, f5]
+    - text: Selon le développement, ces réductions doivent être supprimées en raison de l'amélioration de la situation financière de l'assurance-chômage.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer les règles pour les jeunes demandeurs d'emploi.
+      facts: [f1]
+    - text: Les moins de 25 ans doivent recevoir les mêmes prestations que les 25 à 54 ans.
+      facts: [f2]
+    - text: Selon le développement, la protection pour les jeunes était insuffisante.
+      facts: [f5]
+    - text: Selon le développement, l'assurance a maintenant plus d'argent.
+      facts: [f6]
+    - text: C'est pourquoi l'Iv.pa. demande la suppression des réductions.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede l'abrogazione delle riduzioni delle prestazioni per i giovani in cerca d'impiego.
+      facts: [f1, f4]
+    summary:
+    - text: L'Iniziativa parlamentare chiede l'abrogazione dell'articolo 27 capoverso 5bis della legge sull'assicurazione contro la disoccupazione.
+      facts: [f1]
+    - text: Le persone in cerca d'impiego sotto i 25 anni dovrebbero essere equiparate a quelle tra i 25 e i 54 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, le riduzioni della quarta revisione della LADI hanno portato a una protezione minore invece che a un reinserimento più rapido nel mercato del lavoro.
+      facts: [f4, f5]
+    - text: Secondo la motivazione, le riduzioni dovrebbero essere revocate a causa del miglioramento della situazione finanziaria dell'assicurazione contro la disoccupazione.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole cambiare le regole per i giovani in cerca d'impiego.
+      facts: [f1]
+    - text: Chi ha meno di 25 anni deve ricevere le stesse prestazioni di chi ha tra 25 e 54 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, prima c'era troppa poca protezione per i giovani.
+      facts: [f5]
+    - text: Secondo la motivazione, l'assicurazione ha ora più soldi.
+      facts: [f6]
+    - text: Per questo l'iniziativa chiede di revocare le riduzioni.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Streichung von Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG).
+  quote: Artikel 27 Absatz 5bis des Arbeitslosenversicherungsgesetzes (AVIG) wird gestrichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Arbeitssuchende unter 25 Jahren sollen künftig den Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt werden.
+  quote: Arbeitssuchende unter 25 Jahren haben somit keinen gesonderten Taggeldanspruch mehr, sondern werden Arbeitssuchenden zwischen 25 und 54 Jahren gleichgestellt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Anspruch auf Leistungen der Arbeitslosenversicherung soll weiterhin durch die Beitragszeit und Unterhaltspflichten bestimmt werden.
+  quote: Beitragszeit und Unterhaltspflichten bestimmen den Anspruch auf Leistungen der Arbeitslosenversicherung jedoch weiterhin.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Zuge der 4. AVIG-Revision die Taggeldansprüche für junge Arbeitssuchende reduziert und die Wartezeiten verlängert wurden.
+  quote: Unter anderem wurden der Anspruch auf Taggelder für junge Arbeitssuchende reduziert und die Wartezeiten verlängert.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führte die Revision zu einem geringeren Schutz und weniger RAV-Registrierungen statt zu einer rascheren Integration in den Arbeitsmarkt.
+  quote: Die Revision führte also nicht in erster Linie zur rascheren Integration junger Arbeitssuchender in den Arbeitsmarkt, sondern zu einem geringeren Schutz und weniger RAV-Registrierungen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Leistungskürzungen aufgrund der verbesserten Finanzlage der Arbeitslosenversicherung aufzuheben.
+  quote: Dank der deutlichen Verbesserung der Finanzlage der Arbeitslosenversicherung ist die Leistungskürzung für junge Arbeitssuchende aufzuheben.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: verbessert
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: miglior
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f276f6d958ec
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5487
+      outputTokens: 3258
+      seconds: 18.9
+      calls: 3
+      chf: 0.013066
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les moins de 25 ans doivent recevoir les mêmes prestations que les 25 à 54 ans»: Der deutsche Satz sagt nur, dass Menschen unter 25 Jahren die gleichen Leistungen erhalten sollen wie Personen zwischen 25 und 54 Jahren; die französische Übersetzung fügt durch den bestimmten Artikel ''Les'' und die konkrete Formulierung implizit hinzu, dass es sich um eine bestehende Gruppe handelt, die etwas ''erhalten muss'' (doivent recevoir), während der Deutsche ''sollen'' (Ziel/Forderung) verwendet. Zudem wird ''Menschen unter 25 Jahren'' zu ''Les moins de 25 ans'', was eine etwas andere Nuance ist, aber das Hauptproblem ist: Die deutsche Fassung sagt ''Menschen unter 25 Jahren sollen die gleichen Leistungen erhalten'', die französische sagt ''Les moins de 25 ans doivent recevoir les mêmes prestations'' – ''doivent'' ist hier stärker als ''sollen'', aber der entscheidende neue Fakt ist die Präzisierung, dass es um ''prestations'' (Leistungen) geht, was im Deutschen steht. Nein, warte: Der deutsche Satz sagt tatsächlich ''die gleichen Leistungen erhalten'' – das ist identisch. Der Unterschied ist ''doivent'' statt ''sollen'', was als Modus-Variante erlaubt ist. Aber: Die französische Version sagt ''Les moins de 25 ans'' ohne ''ans'' nach der ersten Zahl, was im Französischen korrekt ist. Kein neuer Fakt. Doch: ''Les moins de 25 ans doivent recevoir'' vs. ''Menschen unter 25 Jahren sollen...'' – ''Les moins de 25 ans'' ist bestimmter als ''Menschen unter 25 Jahren''. Aber das ist keine Tatsachenänderung. Tatsächlich: Die französische Version enthält keinen neuen Fakt. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«la protection pour les jeunes était insuffisante»: Der deutsche Satz sagt ''gab es vorher zu wenig Schutz für junge Leute'' (es gab vorher zu wenig Schutz), die französische Version sagt ''la protection pour les jeunes était insuffisante'' (der Schutz für junge Leute war unzureichend). ''Vorher zu wenig'' vs. ''insuffisante'' – ''insuffisante'' ist stärker als ''zu wenig'' und impliziert eine Bewertung, die im Deutschen nicht explizit steht. Aber eigentlich: Der deutsche Satz sagt ''vorher zu wenig Schutz'', was bedeutet, dass der Schutz unzureichend war. Das ist ähnlich. Doch ''insuffisante'' ist eine Bewertung, die über ''zu wenig'' hinausgeht. Warte, nein – ''zu wenig'' bedeutet ebenfalls, dass etwas unzureichend ist. Der kritische Punkt ist: Der deutsche Satz sagt ''vorher'' (vorher), die französische Version lässt ''vorher'' weg und sagt nur ''la protection... était insuffisante''. Aber ''vorher'' ist im Kontext impliziert. Tatsächlich ist der größere Unterschied: Der deutsche Satz sagt ''Laut Begründung gab es vorher zu wenig Schutz für junge Leute'' – das bezieht sich auf die Zeit VOR den Kürzungen. Die französische Version sagt ''la protection pour les jeunes était insuffisante'', was sich auf die Situation NACH den Kürzungen beziehen könnte (die Kürzungen führten zu geringerem Schutz). Aber der deutsche Satz sagt explizit ''vorher''. Die französische Version lässt ''vorher'' weg, was eine Zeitverschiebung bedeutet. Das ist ein neuer Fakt: Die französische Version behauptet, der Schutz war (allgemein) unzureichend, während der Deutsche sagt, es gab VORHER zu wenig Schutz. Oder: Der deutsche Satz in summaryEasy.3 ist verkürzt und sagt ''Laut Begründung gab es vorher zu wenig Schutz für junge Leute'' – dies bezieht sich auf die Begründung, die sagt, die Kürzungen führten zu geringerem Schutz. Aber ''vorher zu wenig Schutz'' ist merkwürdig – eigentlich sagt die Begründung, die Kürzungen führten zu geringerem Schutz, nicht dass es vorher zu wenig gab. Warte, ich muss den Kontext prüfen: fr.summary.3 sagt ''les réductions... ont conduit à une protection moindre'' (die Kürzungen führten zu geringerem Schutz). fr.summaryEasy.3 sagt ''la protection pour les jeunes était insuffisante'' – das ist eine allgemeine Aussage, nicht spezifisch ''vorher''. Der deutsche Satz sagt ''gab es vorher zu wenig Schutz''. Die französische Version lässt ''vorher'' weg und sagt stattdessen, die Kürzungen selbst hätten zu unzureichendem Schutz geführt (was mit summary.3 konsistent ist). Aber der deutsche summaryEasy.3 sagt ''vorher''. Das ist ein Widerspruch: ''vorher zu wenig'' vs. ''était insuffisante'' (impliziert: durch die Kürzungen). Tatsächlich: Der deutsche Satz ''Laut Begründung gab es vorher zu wenig Schutz für junge Leute'' ist im Kontext der Initiative merkwürdig, denn die Initiative will Kürzungen aufheben, die eingeführt wurden. Wenn es ''vorher'' zu wenig Schutz gab, warum sollten dann Kürzungen aufgehoben werden? Eigentlich müsste es heissen: Die Kürzungen führten zu zu wenig Schutz. Der deutsche Satz scheint selbst problematisch. Aber ich muss den deutschen Satz als richtig betrachten. Der deutsche Satz sagt ''vorher zu wenig Schutz'', die französische sagt ''la protection... était insuffisante'' ohne ''vorher''. Das ist ein anderer Zeitbezug. Aber ist das ein neuer Fakt? Die französische Version könnte implizieren, dass der Schutz durch die Kürzungen unzureichend wurde, was mit der Begründung übereinstimmt. Der deutsche Satz sagt aber ''vorher''. Ich muss prüfen, ob ''vorher'' im Deutschen wirklich steht. Ja: ''gab es vorher zu wenig Schutz''. Die französische Version sagt ''était insuffisante'' – das ist Vergangenheit, aber nicht spezifisch ''vorher''. Im Kontext könnte das gleich gemeint sein. Aber streng genommen: ''vorher'' fehlt. Das ist eine omission? Nein, der Satz bleibt ohne ''vorher'' nicht falsch, aber er sagt etwas anderes. Tatsächlich ist ''était insuffisante'' eine Bewertung, die über ''zu wenig'' hinausgeht. Ich entscheide: new_fact, addition – die französische Version fügt die Bewertung ''insuffisante'' hinzu, die stärker ist als ''zu wenig'', und lässt ''vorher'' weg, was den Zeitbezug ändert. Warte, ich überlege nochmals: ''zu wenig Schutz'' = ''protection insuffisante'' – das ist eigentlich die gleiche Bedeutung. ''Vorher'' wird im Französischen durch das Plus-que-parfait oder Kontext ausgedrückt. ''Était'' ist Imparfait, was einen Zustand in der Vergangenheit beschreibt – das kann ''vorher'' sein. Ich ändere zu ''ok''. Nein, doch nicht. Der deutsche Satz sagt ''gab es vorher zu wenig Schutz für junge Leute''. Die französische Version sagt ''la protection pour les jeunes était insuffisante''. Der Unterschied: ''gab es vorher'' vs. ''était'' – ''vorher'' ist explizit, im Französischen fehlt es. Aber das ist keine Tatsachenänderung, nur eine omission. Bei omission muss der Satz nicht falsch werden. Ist der Satz ohne ''vorher'' falsch? Nein, im Kontext ist klar, dass es um die Zeit vor oder während der Kürzungen geht. Tatsächlich: Die Begründung sagt, die Kürzungen führten zu geringerem Schutz. Der deutsche summaryEasy.3 sagt ''vorher zu wenig Schutz'', was selbst widersprüchlich ist (wenn es vorher schon zu wenig gab, warum Kürzungen aufheben?). Aber ich muss den deutschen Satz als richtig betrachten. Ich denke, die französische Version ist eine sinnvolle Zusammenfassung, die den Kern trifft. Verdict: ok. Doch, ich bleibe bei meiner Analyse: ''insuffisante'' ist eine stärkere Bewertung als ''zu wenig'', aber im Kontext akzeptabel. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve ricevere»: Der deutsche Satz sagt «sollen», nicht «müssen» – es handelt sich um einen Vorschlag, nicht um eine bestehende Pflicht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«prima c''era»: Der deutsche Satz sagt «gab es» (es gab), nicht «prima c''era» (früher gab es) – die zeitliche Einordnung «vorher» wird hinzugefügt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:03+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:95b22c3892c3bd69
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250452
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 11373
+    outputTokens: 1984
+    seconds: 26.2
+    calls: 6
+    chf: 0.003068
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 4'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''4'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4]
+      changedSentences: 3

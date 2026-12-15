@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 25.3482, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253482
+number: '25.3482'
+title:
+  de: Homeoffice in der Bundesverwaltung überdenken
+  fr: Repenser le travail à domicile dans l'administration fédérale
+  it: Ripensare il telelavoro nell’Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Homeoffice-Politik in der Bundesverwaltung überdenkt und einschränkt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine stärkere Gewichtung der physischen Präsenz für die Führungskultur, Effizienz und den sozialen Austausch.
+      facts: [f2]
+    - text: Laut Begründung soll dezentrales Arbeiten in Hubs und Coworking Spaces ermöglicht werden.
+      facts: [f3]
+    - text: Der Bundesrat ist der Ansicht, dass regelmässige Anwesenheit für die Unternehmenskultur notwendig ist, beantragt jedoch die Ablehnung der Motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Eine Motion will das Homeoffice in der Bundesverwaltung einschränken.
+      facts: [f1]
+    - text: Laut Begründung soll die Arbeit im Büro wieder mehr gewichtet werden.
+      facts: [f2]
+    - text: Laut Begründung soll das Arbeiten in Hubs und Coworking Spaces ermöglicht werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une Motion demande au Conseil fédéral de repenser et de limiter le travail à domicile dans l'administration fédérale.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la Motion demande d'accorder plus d'importance à la présence physique pour la culture managériale, l'efficacité et les contacts sociaux.
+      facts: [f2]
+    - text: Selon le développement, le travail décentralisé dans des hubs et des espaces de coworking devrait être possible.
+      facts: [f3]
+    - text: Le Conseil fédéral estime qu'une présence régulière est nécessaire pour la culture d'entreprise, mais propose le Rejet de la Motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Une Motion veut limiter le travail à domicile dans l'administration fédérale.
+      facts: [f1]
+    - text: Selon le développement, la présence au bureau devrait être davantage privilégiée.
+      facts: [f2]
+    - text: Selon le développement, le travail dans des hubs et des espaces de coworking doit être possible.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di rivedere e limitare la politica sul telelavoro nell'Amministrazione federale.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione richiede di dare maggiore importanza alla presenza fisica per la cultura gestionale, l'efficienza e lo scambio sociale.
+      facts: [f2]
+    - text: Secondo la motivazione, dovrebbe essere possibile il lavoro decentralizzato in hub e spazi di lavoro condivisi.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che la presenza regolare sia necessaria per la cultura aziendale, ma propone di respingere la mozione.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Una mozione vuole limitare il telelavoro nell'Amministrazione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, si deve dare più valore al lavoro in ufficio.
+      facts: [f2]
+    - text: Secondo la motivazione, si vuole permettere il lavoro in hub e spazi condivisi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Homeoffice-Politik in der Bundesverwaltung zu überdenken und einzuschränken.
+  quote: Der Bundesrat wird aufgefordert, die Homeoffice-Politik in der Bundesverwaltung zu überdenken und einzuschränken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die physische Präsenz für die Firmen- und Führungskultur sowie für Effizienz, Innovation und sozialen Austausch wichtiger gewichtet werden sollte.
+  quote: Es geht dabei nicht darum, das Homeoffice zu verbieten oder ganz einzuschränken, sondern die Wichtigkeit der physischen Präsenz für die Firmenkultur, für die Führungskultur, für die Effizienz und Innovation sowie für den sozialen Austausch wieder mehr zu gewichten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen weiterhin dezentrales Arbeiten in Hubs und Coworking Spaces ermöglicht werden.
+  quote: Anstatt auf vermehrtes Homeoffice zu setzen, soll weiterhin dezentrales Arbeiten in Hubs und Coworking Spaces ermöglicht werden, welche gewisse Vorteil von Homeoffice mit klassischem Büro verbindet und Nachteile ausgleicht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das im Dezember 2020 verabschiedete Zielbild zur Ausgestaltung der flexiblen Arbeitsformen in der Bundesverwaltung.
+  quote: Er hat deshalb im Dezember 2020 das «Zielbild zur Ausgestaltung der flexiblen Arbeitsformen in der Bundesverwaltung» (www.admin.ch -> Medienmitteilungen -> 11.12.2020 -> Bundesrat heisst Zielbild zur Ausgestaltung der flexiblen Arbeitsformen gut) verabschiedet.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat besteht kein Rechtsanspruch auf die freie Wahl des Arbeitsortes.
+  quote: Ein Rechtsanspruch auf die freie Wahl des Arbeitsortes besteht nicht.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass eine regelmässige Anwesenheit am Arbeitsplatz für die Unternehmenskultur und den Austausch im Team notwendig ist.
+  quote: Im Übrigen ist der Bundesrat auch der Ansicht, dass eine regelmässige Anwesenheit am Arbeitsplatz für den optimalen Austausch im Team und die Entwicklung der Unternehmenskultur notwendig ist.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte das Ergebnis einer Evaluation der Parlamentarischen Verwaltungskontrolle abwarten, bevor er Massnahmen prüft.
+  quote: Der Bundesrat will das Ergebnis der PVK-Evaluation abwarten und gestützt auf diesen Bericht und die politische Würdigung der GPK allfällige Massnahmen prüfen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: f8b7c4bd8166
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9277
+      outputTokens: 1771
+      seconds: 15.3
+      calls: 6
+      chf: 0.010879
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung»'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht, dass dies laut Begründung kommt; die Motion fordert selbst.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht, dass dies laut Begründung kommt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht, dass dies laut Begründung kommt.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cb8f7fe104634278
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253482
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19822
+    outputTokens: 2053
+    seconds: 28.6
+    calls: 9
+    chf: 0.004786
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: wichtig
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: important
+      sentences: [fr.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«weiterhin möglich sein»: Das Zitat sagt ''soll ... ermöglicht werden'', nicht ''weiterhin möglich sein''. Es handelt sich um einen neuen Vorschlag als Alternative zu vermehrtem Homeoffice, nicht um Beibehaltung des Status quo.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«bleiben»: Das Zitat sagt ''soll ... ermöglicht werden'', nicht ''bleiben''. Es handelt sich um einen neuen Vorschlag als Alternative zu vermehrtem Homeoffice, nicht um Beibehaltung des bestehenden Zustands.'
+    previous:
+      de.summary.2: Dezentrales Arbeiten in Hubs und Coworking Spaces soll laut Begründung weiterhin möglich sein.
+      de.summaryEasy.3: Laut Begründung soll das Arbeiten in Hubs und Coworking Spaces bleiben.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

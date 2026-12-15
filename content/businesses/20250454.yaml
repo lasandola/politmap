@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 25.454, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250454
+number: '25.454'
+title:
+  de: Feministische Verfassungsrevision. Finanzielle Autonomie garantieren
+  fr: Révision féministe de la Constitution. Garantir l'autonomie financière
+  it: Revisione costituzionale in chiave femminista. Garantire l'indipendenza economica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Bund und Kantone die finanzielle Autonomie aller Menschen sicherstellen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Bund und Kantone die finanzielle Autonomie aller Menschen in allen Lebensphasen sicherstellen.
+      facts: [f1]
+    - text: Laut Begründung sieht die Vorlage eine entsprechende Verankerung in der Bundesverfassung vor.
+      facts: [f5]
+    - text: Gefördert werden sollen insbesondere die eigenständige Existenzsicherung, die soziale Absicherung von unbezahlter Sorgearbeit sowie die Gleichstellung im Erwerbsleben und in der Altersvorsorge.
+      facts: [f2]
+    - text: Laut Begründung verdienen Frauen im Durchschnitt weniger und erhalten rund ein Drittel weniger Rente als Männer.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die finanzielle Autonomie aller Menschen sichern.
+      facts: [f1]
+    - text: Laut Begründung soll dies in der Bundesverfassung stehen.
+      facts: [f5]
+    - text: Das Ziel ist eine eigenständige Existenzsicherung für alle.
+      facts: [f2]
+    - text: Auch unbezahlte Sorgearbeit soll sozial abgesichert werden.
+      facts: [f2]
+    - text: Laut Begründung verdienen Frauen im Durchschnitt weniger als Männer.
+      facts: [f3]
+    - text: Laut Begründung erhalten Frauen rund ein Drittel weniger Rente.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande que la Confédération et les cantons garantissent l'autonomie financière de tous.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande que la Confédération et les cantons garantissent l'autonomie financière de tous les êtres humains dans toutes les phases de leur vie.
+      facts: [f1]
+    - text: Selon le développement, le projet prévoit une inscription correspondante dans la Constitution fédérale.
+      facts: [f5]
+    - text: Sont notamment visées la couverture propre des besoins vitaux, la couverture sociale du travail de care non rémunéré ainsi que l'égalité dans la vie active et dans la prévoyance vieillesse.
+      facts: [f2]
+    - text: Selon le développement, les femmes gagnent en moyenne moins et perçoivent une rente inférieure d'environ un tiers à celle des hommes.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut garantir l'autonomie financière de tous.
+      facts: [f1]
+    - text: Selon le développement, cela doit figurer dans la Constitution fédérale.
+      facts: [f5]
+    - text: Le but est une couverture des besoins vitaux pour tous.
+      facts: [f2]
+    - text: Le travail de care non rémunéré doit aussi être couvert socialement.
+      facts: [f2]
+    - text: Selon le développement, les femmes gagnent en moyenne moins que les hommes.
+      facts: [f3]
+    - text: Selon le développement, les femmes reçoivent environ un tiers de rente en moins.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare chiede che Confederazione e Cantoni garantiscano l'autonomia finanziaria di tutte le persone.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede che Confederazione e Cantoni garantiscano l'autonomia finanziaria di tutte le persone in ogni fase della vita.
+      facts: [f1]
+    - text: Secondo la motivazione, il progetto prevede un corrispondente ancoraggio nella Costituzione federale.
+      facts: [f5]
+    - text: Si vogliono promuovere in particolare la capacità di sostentamento individuale, la copertura sociale dell'assistenza familiare non retribuita e la parità in termini professionali e previdenziali.
+      facts: [f2]
+    - text: Secondo la motivazione, le donne guadagnano in media meno e ricevono una rendita inferiore di circa un terzo rispetto agli uomini.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole garantire l'autonomia finanziaria di tutte le persone.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve essere scritto nella Costituzione federale.
+      facts: [f5]
+    - text: L'obiettivo è una capacità di sostentamento individuale per tutti.
+      facts: [f2]
+    - text: Anche l'assistenza familiare non retribuita deve avere una copertura sociale.
+      facts: [f2]
+    - text: Secondo la motivazione, le donne guadagnano in media meno degli uomini.
+      facts: [f3]
+    - text: Secondo la motivazione, le donne ricevono circa un terzo in meno di rendita.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass Bund und Kantone die finanzielle Autonomie aller Menschen in allen Lebensphasen sicherstellen.
+  quote: Bund und Kantone sorgen dafür, dass alle Menschen in allen Lebensphasen finanziell autonom sein können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Gefördert werden sollen insbesondere die eigenständige Existenzsicherung, die soziale Absicherung von unbezahlter Sorgearbeit sowie die Gleichstellung im Erwerbsleben und in der Altersvorsorge.
+  quote: Sie fördern insbesondere die eigenständige Existenzsicherung, soziale Absicherung von unbezahlter Sorgearbeit, Gleichstellung im Erwerbsleben sowie in der Altersvorsorge.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Frauen im Durchschnitt weniger verdienen, häufiger Teilzeit arbeiten und geringere Renten erhalten als Männer.
+  quote: Frauen leisten den Grossteil unbezahlter Sorgearbeit, verdienen im Durchschnitt weniger, arbeiten häufiger Teilzeit, sind häufiger armutsbetroffen und erhalten rund ein Drittel weniger Rente als Männer.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist finanzielle Autonomie eine Voraussetzung für Selbstbestimmung und Sicherheit, etwa beim Ausbruch aus gewaltvollen Beziehungen.
+  quote: Finanzielle Autonomie ist aber nicht nur eine Frage der Gleichstellung – sie ist Grundvoraussetzung für Selbstbestimmung und ein Leben in Sicherheit.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative strebt die Verankerung der Verpflichtung von Bund und Kantonen zur Schaffung von Rahmenbedingungen für finanzielle Autonomie in der Bundesverfassung an.
+  quote: Mit einem neuen Absatz 3bis zu Artikel 8 soll die Verpflichtung von Bund und Kantonen festgehalten werden, Rahmenbedingungen zu schaffen, die es allen Menschen ermöglichen, in jeder Lebensphase finanziell autonom zu sein.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 45b7aeb3cb2f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11117
+      outputTokens: 2402
+      seconds: 11.8
+      calls: 6
+      chf: 0.013876
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«égalité dans la vie active et dans la prévoyance vieillesse»: Der deutsche Satz sagt ''Gleichstellung im Erwerbsleben und in der Altersvorsorge'', nicht nur ''Gleichheit'''
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour tous»: Der deutsche Satz sagt nicht explizit ''für alle'', sondern nur ''eigenständige Existenzsicherung'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:3f72c8da00891fb5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250454
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 14826
+    outputTokens: 1975
+    seconds: 27.6
+    calls: 8
+    chf: 0.003755
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«und erhalten geringere Renten als Männer»: Das Zitat sagt, Frauen erhalten ''rund ein Drittel weniger Rente als Männer'', nicht nur ''geringere Renten''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«geringere Renten»: Das Zitat sagt, Frauen erhalten ''rund ein Drittel weniger Rente als Männer'', nicht nur ''geringere Renten''.'
+    previous:
+      de.summary.4: Laut Begründung verdienen Frauen im Durchschnitt weniger und erhalten geringere Renten als Männer.
+      de.summaryEasy.6: Laut Begründung erhalten Frauen geringere Renten.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.6, it.summary.4, it.summaryEasy.6]

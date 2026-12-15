@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 25.468, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250468
+number: '25.468'
+title:
+  de: Die Bevölkerung will es und so denkt die Schweiz!
+  fr: C'est ce que veut la population et ce que pense la Suisse !
+  it: La popolazione lo richiede ed è così che pensa la Svizzera!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein einkommens- und vermögensabhängiges Krankenkassenprämiensystem.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Einführung eines einkommens- und vermögensabhängigen Krankenkassenprämiensystems durch eine Änderung des KVG.
+      facts: [f1]
+    - text: Laut Begründung ist die Bevölkerung über steigende Prämien frustriert, wobei insbesondere Familien der Mittelschicht stark betroffen seien.
+      facts: [f2, f3]
+    - text: Die Urheberschaft verweist auf eine Umfrage des Forschungsinstituts Sotomo, wonach 57% die Abschaffung der Kopfprämie wünschen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Krankenkassenprämien ändern.
+      facts: [f1]
+    - text: Die Prämien sollen vom Einkommen und Vermögen abhängen.
+      facts: [f1]
+    - text: Laut Begründung sind viele Menschen über steigende Kosten frustriert.
+      facts: [f2]
+    - text: Laut Begründung sind besonders Familien der Mittelschicht betroffen.
+      facts: [f3]
+    - text: Laut Begründung wollen 57% die Kopfprämie abschaffen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande un système de primes de caisse-maladie fonction du revenu et de la fortune.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande l'instauration d'un système de primes de caisse-maladie fonction du revenu et de la fortune au moyen d'une modification de la LAMal.
+      facts: [f1]
+    - text: Selon le développement, la population est frustrée par la hausse des primes, les familles des classes moyennes étant particulièrement touchées.
+      facts: [f2, f3]
+    - text: L'auteur renvoie à un sondage de l'institut de recherche Sotomo, selon lequel 57 % souhaitent supprimer la prime par tête.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut changer les primes de caisse-maladie.
+      facts: [f1]
+    - text: Les primes doivent dépendre du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, beaucoup de gens sont frustrés par la hausse des coûts.
+      facts: [f2]
+    - text: Selon le développement, les familles des classes moyennes sont surtout touchées.
+      facts: [f3]
+    - text: Selon le développement, 57 % veulent supprimer la prime par tête.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un sistema di premi di cassa malati basato sul reddito e sulla sostanza.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di un sistema di premi di cassa malati basato sul reddito e sulla sostanza mediante una modifica della LAMal.
+      facts: [f1]
+    - text: Secondo la motivazione, la popolazione è frustrata dall'aumento dei premi, e le famiglie del ceto medio sarebbero particolarmente colpite.
+      facts: [f2, f3]
+    - text: L'autore rimanda a un sondaggio dell'istituto di ricerca Sotomo, secondo il quale il 57% desidera l'abolizione del sistema pro capite.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare i premi di cassa malati.
+      facts: [f1]
+    - text: I premi devono dipendere dal reddito e dalla sostanza.
+      facts: [f1]
+    - text: Secondo la motivazione, molte persone sono frustrate per l'aumento dei costi.
+      facts: [f2]
+    - text: Secondo la motivazione, sono colpite soprattutto le famiglie del ceto medio.
+      facts: [f3]
+    - text: Secondo la motivazione, il 57% vuole abolire il sistema pro capite.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Einführung eines einkommens- und vermögensabhängigen Krankenkassenprämiensystems durch eine Änderung des KVG.
+  quote: Mit einer Änderung des Bundesgesetzes über die Krankenversicherung (KVG) soll ein einkommens- und vermögensabhängige Krankenkassenprämiensystem eingeführt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bevölkerung zunehmend frustriert über die steigenden Krankenkassenprämien sei.
+  quote: Die Schweizer Bevölkerung zeigt sich zunehmend frustriert über die steigenden Krankenkassenprämien.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind insbesondere Familien der Mittelschicht von den Prämienerhöhungen stark betroffen.
+  quote: Die Mittelschicht, insbesondere Familien, sind von den Prämienerhöhungen besonders stark betroffen und gefährdet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft verweist auf eine Umfrage des Forschungsinstituts Sotomo, wonach 57% die Abschaffung der Kopfprämie wünschen.
+  quote: Auch die die repräsentative Umfrage des Forschungsinstituts Sotomo von 2024 zeigt, dass eine Mehrheit der Schweizer:innen einkommensabhängige Prämien wollen. 57% wünscht sich die Abschaffung der heutigen Kopfprämie.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 26dc7b4507d4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6541
+      outputTokens: 1353
+      seconds: 8.8
+      calls: 4
+      chf: 0.007984
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''aumento dei costi»: Der deutsche Satz sagt «steigende Kosten», die Übersetzung sagt «l''aumento dei costi» (steigende Kosten). Warte, das ist gleich. Nein, der deutsche Satz ist «steigende Kosten», die Übersetzung ist «l''aumento dei costi» — das ist korrekt. Aber der deutsche Satz sagt «viele Menschen», die Übersetzung sagt «molte persone». Prüfe nochmals: Der deutsche Satz lautet «Laut Begründung sind viele Menschen über steigende Kosten frustriert.» Die Übersetzung lautet «Secondo la motivazione, molte persone sono frustrate per l''aumento dei costi.» Das ist korrekt. Warte, ich muss nochmals prüfen. «steigende Kosten» = «l''aumento dei costi», «viele Menschen» = «molte persone». Das ist ok.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2ce4b4f7523d8867
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250468
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 8790
+    outputTokens: 1436
+    seconds: 20.4
+    calls: 5
+    chf: 0.002332
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

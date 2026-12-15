@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 25.455, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250455
+number: '25.455'
+title:
+  de: Feministische Verfassungsrevision. Recht auf körperliche und sexuelle Selbstbestimmung
+  fr: Révision féministe de la Constitution. Droit à l'autodétermination corporelle et sexuelle
+  it: Revisione costituzionale in chiave femminista. Diritto all'autodeterminazione fisica e sessuale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Verankerung eines Rechts auf körperliche und sexuelle Selbstbestimmung.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht vor, ein Recht auf körperliche und sexuelle Selbstbestimmung in der Bundesverfassung zu verankern.
+      facts: [f1]
+    - text: Laut Begründung fehlt eine solche ausdrückliche Garantie derzeit in der Verfassung.
+      facts: [f3]
+    - text: Laut Begründung soll der Staat den Zugang zu medizinischer Versorgung im Bereich der sexuellen und reproduktiven Gesundheit sicherstellen, Diskriminierung abbauen und Schutz garantieren.
+      facts: [f2, f5]
+    - text: Die sexuelle Selbstbestimmung umfasst laut Begründung unter anderem die Entscheidung über Kinder sowie die Inanspruchnahme medizinischer Versorgung im Bereich der sexuellen und reproduktiven Gesundheit.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein neues Recht in der Verfassung festschreiben.
+      facts: [f1]
+    - text: Es geht um das Recht auf körperliche und sexuelle Selbstbestimmung.
+      facts: [f1]
+    - text: Laut Begründung fehlt dieses Recht bisher in der Verfassung.
+      facts: [f3]
+    - text: Der Staat soll den Zugang zu medizinischer Versorgung sicherstellen.
+      facts: [f2]
+    - text: Dazu gehört laut Begründung die Entscheidung über Kinder.
+      facts: [f4]
+    - text: Laut Begründung soll der Staat Diskriminierung abbauen und Schutz garantieren.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande l'inscription d'un droit à l'autodétermination corporelle et sexuelle.
+      facts: [f1]
+    summary:
+    - text: L'Initiative parlementaire prévoit d'ancrer un droit à l'autodétermination corporelle et sexuelle dans la Constitution fédérale.
+      facts: [f1]
+    - text: Selon le développement, une telle garantie expresse manque actuellement dans la Constitution.
+      facts: [f3]
+    - text: Selon le développement, l'État doit garantir l'accès à des soins médicaux dans le domaine de la santé sexuelle et reproductive, réduire les discriminations et garantir une protection.
+      facts: [f2, f5]
+    - text: L'autodétermination sexuelle comprend, selon le développement, entre autres la décision d'avoir ou non des enfants ainsi que le recours à des soins médicaux dans le domaine de la santé sexuelle et reproductive.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut inscrire un nouveau droit dans la Constitution.
+      facts: [f1]
+    - text: Il s'agit du droit à l'autodétermination corporelle et sexuelle.
+      facts: [f1]
+    - text: Selon le développement, ce droit manque jusqu'ici dans la Constitution.
+      facts: [f3]
+    - text: L'État doit garantir l'accès aux soins médicaux.
+      facts: [f2]
+    - text: Cela comprend, selon le développement, la décision d'avoir des enfants.
+      facts: [f4]
+    - text: Selon le développement, l'État doit réduire les discriminations et garantir une protection.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'ancoraggio di un diritto all'autodeterminazione fisica e sessuale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede di ancorare un diritto all'autodeterminazione fisica e sessuale nella Costituzione federale.
+      facts: [f1]
+    - text: Secondo la motivazione, tale garanzia esplicita manca attualmente nella Costituzione.
+      facts: [f3]
+    - text: Secondo la motivazione, lo Stato deve assicurare l'accesso all'assistenza medica nell'ambito della salute sessuale e riproduttiva, contrastare le discriminazioni e garantire protezione.
+      facts: [f2, f5]
+    - text: L'autodeterminazione sessuale comprende, secondo la motivazione, tra l'altro la decisione di avere figli e l'accesso all'assistenza medica nell'ambito della salute sessuale e riproduttiva.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole fissare un nuovo diritto nella Costituzione.
+      facts: [f1]
+    - text: Si tratta del diritto all'autodeterminazione fisica e sessuale.
+      facts: [f1]
+    - text: Secondo la motivazione, questo diritto manca finora nella Costituzione.
+      facts: [f3]
+    - text: Lo Stato deve assicurare l'accesso all'assistenza medica.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò include la decisione di avere figli.
+      facts: [f4]
+    - text: Secondo la motivazione, lo Stato deve contrastare le discriminazioni e garantire protezione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, in der Bundesverfassung ein Recht auf körperliche und sexuelle Selbstbestimmung zu verankern.
+  quote: Jeder Mensch hat das Recht auf körperliche und sexuelle Selbstbestimmung.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Staat soll insbesondere den Zugang zu medizinischer Versorgung im Bereich der sexuellen und reproduktiven Gesundheit sicherstellen.
+  quote: Der Staat gewährleistet insbesondere den Zugang zu medizinischer Versorgung im Bereich der sexuellen und reproduktiven Gesundheit.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Bundesverfassung derzeit eine ausdrückliche Garantie für dieses Recht fehlt.
+  quote: Dennoch fehlt in der Bundesverfassung bislang eine ausdrückliche Garantie dieses Rechts.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung umfasst die sexuelle Selbstbestimmung unter anderem die Entscheidung über Kinder sowie den Zugang zu Verhütung und Schwangerschaftsabbruch.
+  quote: Dazu gehört das Recht, selbst zu entscheiden, ob, wann und mit wem man sexuelle Kontakte eingeht, ob man Kinder haben will oder nicht, und welche medizinische Versorgung im Bereich der sexuellen und reproduktiven Gesundheit man in Anspruch nimmt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative soll eine verfassungsrechtliche Grundlage schaffen, um Diskriminierung abzubauen und Schutz zu garantieren.
+  quote: Der Staat soll den Zugang zu entsprechender medizinischer Versorgung gewährleisten, Diskriminierung abbauen und Schutz garantieren.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 610 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 617 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 0a0a978eb135
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11081
+      outputTokens: 2954
+      seconds: 15.2
+      calls: 6
+      chf: 0.015511
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«réduire les discriminations»: Der deutsche Satz sagt ''Diskriminierung abbauen'', nicht ''Diskriminierungen'' (Plural statt Singular/Kollektiv), aber das ist Nuance. Kein Befund. Warte: ''garantir une protection'' – der deutsche Satz sagt ''Schutz garantieren'', das ist identisch. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«avoir ou non des enfants»: Der deutsche Satz sagt ''die Entscheidung über Kinder'', die französische Übersetzung fügt ''ou non'' (oder nicht) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'' vor allen drei Handlungen (sicherstellen, abbauen, garantieren). Die Übersetzung schränkt die Zuschreibung nur auf den ersten Teil ein, der zweite und dritte Teil (''contrastare le discriminazioni e garantire protezione'') erscheinen ohne Quellenangabe als Tatsachenbehauptung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Lo Stato deve»: Der deutsche Satz sagt ''Der Staat soll'' (soll = Modalverb für eine Soll-Vorschrift). ''Deve'' ist stärker als ''soll'' und drückt eine Verpflichtung aus, während ''soll'' eine Zielsetzung oder Pflichtrichtung meint. Zudem fehlt in der Übersetzung die Quellenangabe ''Laut Begründung'', die im deutschen Satz fehlt – hier fehlt jedoch die Quellenangabe ganz, was eine Verschiebung darstellt. Hauptbefund: Die Übersetzung entfernt die Modalität ''soll'' und die Quellenangabe.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'' vor beiden Handlungen (abbauen und garantieren). Die Übersetzung schränkt die Zuschreibung nur auf den ersten Teil ein, der zweite Teil (''garantire protezione'') erscheint ohne Quellenangabe als Tatsachenbehauptung.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5e568209b292272f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250455
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 14739
+    outputTokens: 1967
+    seconds: 32.2
+    calls: 8
+    chf: 0.003735
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Verhütung und Schwangerschaftsabbruch»: Das Zitat nennt nur allgemein ''medizinische Versorgung im Bereich der sexuellen und reproduktiven Gesundheit'', nicht explizit Verhütung und Schwangerschaftsabbruch.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Verhütung und Schwangerschaftsabbruch»: Das Zitat nennt nur allgemein ''medizinische Versorgung im Bereich der sexuellen und reproduktiven Gesundheit'', nicht explizit Verhütung und Schwangerschaftsabbruch.'
+    previous:
+      de.summary.4: Die sexuelle Selbstbestimmung umfasst laut Begründung unter anderem die Entscheidung über Kinder sowie den Zugang zu Verhütung und Schwangerschaftsabbruch.
+      de.summaryEasy.5: Dazu gehören laut Begründung auch Verhütung und Schwangerschaftsabbruch.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]

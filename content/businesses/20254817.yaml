@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 25.4817, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254817
+number: '25.4817'
+title:
+  de: Stärkung der Kompetenzen des Bundes zur Verhinderung ausländischer Einmischung
+  fr: Renforcer la capacité de la Confédération à prévenir les ingérences étrangères
+  it: Rafforzamento della capacità della Confederazione di difendersi dalle ingerenze straniere (FIMI)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Stärkung der Kompetenzen des Bundes zur Verhinderung ausländischer Einmischung.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, die rechtlichen Grundlagen insbesondere bei den Nachrichtendiensten zu klären oder anzupassen und die Koordination zwischen Bund und Kantonen zu verstärken.
+      facts: [f2]
+    - text: Laut Begründung zielen bestimmte Praktiken darauf ab, demokratische Gesellschaften zu destabilisieren.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will die Kompetenzen des Bundes stärken.
+      facts: [f2]
+    - text: Ausländische Einmischung soll verhindert werden.
+      facts: [f2]
+    - text: Die rechtlichen Grundlagen für Nachrichtendienste sollen geklärt werden.
+      facts: [f2]
+    - text: Die Zusammenarbeit zwischen Bund und Kantonen soll besser werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Mo. demande de renforcer la capacité de la Confédération à prévenir les ingérences étrangères.
+      facts: [f2]
+    summary:
+    - text: La Mo. demande de clarifier ou d'adapter les bases légales, notamment en matière de renseignement, et de renforcer la coordination entre la Confédération et les cantons.
+      facts: [f2]
+    - text: Selon le développement, certaines pratiques visent à déstabiliser les sociétés démocratiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: La Mo. veut renforcer les compétences de la Confédération.
+      facts: [f2]
+    - text: Il faut empêcher les ingérences étrangères.
+      facts: [f2]
+    - text: Les bases légales pour les services de renseignement doivent être clarifiées.
+      facts: [f2]
+    - text: La collaboration entre la Confédération et les cantons doit s'améliorer.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede di rafforzare le competenze della Confederazione per prevenire le ingerenze straniere.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede di chiarire o adeguare le basi giuridiche, in particolare nell'ambito dei servizi di intelligence, e di rafforzare il coordinamento tra Confederazione e Cantoni.
+      facts: [f2]
+    - text: Secondo la motivazione, determinate pratiche mirano a destabilizzare le società democratiche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole rafforzare le competenze della Confederazione.
+      facts: [f2]
+    - text: Le ingerenze straniere devono essere prevenute.
+      facts: [f2]
+    - text: Le basi giuridiche per i servizi di intelligence devono essere chiarite.
+      facts: [f2]
+    - text: La collaborazione tra Confederazione e Cantoni deve migliorare.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, die rechtlichen Grundlagen insbesondere im Bereich der Nachrichtendienste zu klären oder anzupassen und die Koordination zwischen Bund und Kantonen zu verstärken.
+  quote: Zu diesem Zweck wird der Bundesrat beauftragt, die notwendigen rechtlichen Grundlagen zu klären und gegebenenfalls anzupassen, insbesondere im Bereich Nachrichtendienste, um eine wirksame Analyse des FIMI-Phänomens unter Wahrung des Rechtsstaats zu ermöglichen, sowie die Koordination zwischen den betroffenen Akteuren auf Bundes- und Kantonsebene zu verstärken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Informationsmanipulation und kognitive Kriegsführung darauf abzielen, demokratische Gesellschaften zu destabilisieren und das Vertrauen in staatliche Institutionen zu untergraben.
+  quote: Die Praktiken zielen darauf ab, demokratische Gesellschaften zu destabilisieren, den öffentlichen Diskurs zu polarisieren und das Vertrauen in staatliche Institutionen zu untergraben.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden im November 2025 eine Interdepartementale Arbeitsgruppe (IDAG) BeeinfIussungsaktivitäten und Desinformation eingesetzt, um die Arbeiten der Bundesverwaltung zu koordinieren.
+  quote: Der Bundesrat hat in diesem Sinne im November 2025 eine Interdepartementale Arbeitsgruppe (IDAG) BeeinfIussungsaktivitäten und Desinformation eingesetzt, die die Arbeiten der Bundesverwaltung zum Thema koordiniert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht in der Motion ein Vorgreifen auf die laufenden Arbeiten der IDAG zur Klärung des Handlungsbedarfs.
+  quote: Die Motion greift den Arbeiten, mit denen der Bundesrat die IDAG beauftragt hat, und damit der Klärung des Handlungsbedarfs vor.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 91c0e4ff548c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10549
+      outputTokens: 1678
+      seconds: 10.3
+      calls: 6
+      chf: 0.011363
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Kompetenzen des Bundes zur Erkennung, Analyse und Prävention ausländischer Einmischung nachhaltig zu strukturieren und zu stärken.
+  quote: Der Bundesrat wird beauftragt, die zuständige Stelle damit zu betrauen, die Kompetenzen des Bundes bei der Erkennung, Analyse und Prävention ausländischer Einmischung («Foreign Information Manipulation and Interference» [FIMI]), die darauf abzielen, die Information, die öffentliche Debatte und die demokratischen Prozesse in der Schweiz zu beeinflussen, im weiteren Kontext hybrider Bedrohungen nachhaltig zu strukturieren und zu stärken.
+  reason: Zitat hat 439 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2e649309ed587ba8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254817
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14607
+    outputTokens: 1620
+    seconds: 39.3
+    calls: 7
+    chf: 0.003569
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Informationsmanipulation und kognitive Kriegsführung»: Das Zitat nennt ''Die Praktiken'', nicht spezifisch ''Informationsmanipulation und kognitive Kriegsführung''.'
+    previous:
+      de.summary.2: Laut Begründung zielen Informationsmanipulation und kognitive Kriegsführung darauf ab, demokratische Gesellschaften zu destabilisieren.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

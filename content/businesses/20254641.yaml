@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 25.4641, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254641
+number: '25.4641'
+title:
+  de: Vereinfachte Zulassung für Kräuterprodukte umsetzen
+  fr: Instaurer une autorisation simplifiée pour les produits à base d'herbes aromatiques
+  it: Prodotti a base di erbe. Attuare l’omologazione semplificata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine vereinfachte Zulassung für traditionelle kosmetische Kräuterprodukte in Kleinmengen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Regelung für die vereinfachte Zulassung von traditionellen kosmetischen Kräuterprodukten, die in Kleinmengen hergestellt werden und überwiegend aus Lebensmitteln sowie Garten- und Wildkräutern bestehen.
+      facts: [f1]
+    - text: Laut Begründung seien die Anforderungen an Produktsicherheitsdateien für diese Produkte im Vergleich zu industriell hergestellten kosmetischen Produkten unverhältnismässig.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine einfachere Zulassung für kosmetische Kräuterprodukte.
+      facts: [f1]
+    - text: Diese Produkte werden in kleinen Mengen hergestellt.
+      facts: [f1]
+    - text: Sie bestehen meist aus Lebensmitteln und Kräutern.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Mo. demande une autorisation simplifiée pour les produits cosmétiques traditionnels à base d'herbes en petites quantités.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une réglementation pour l'autorisation simplifiée de produits cosmétiques traditionnels à base d'herbes, fabriqués en petites quantités et composés principalement de denrées alimentaires, d'herbes cultivées et d'herbes sauvages.
+      facts: [f1]
+    - text: Selon le développement, les exigences relatives aux dossiers de sécurité des produits seraient disproportionnées pour ces produits par rapport aux produits cosmétiques fabriqués industriellement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: La Mo. veut une autorisation plus simple pour les produits cosmétiques à base d'herbes.
+      facts: [f1]
+    - text: Ces produits sont fabriqués en petites quantités.
+      facts: [f1]
+    - text: Ils se composent surtout de denrées alimentaires et d'herbes.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede l'omologazione semplificata per prodotti cosmetici tradizionali a base di erbe in piccole quantità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una regolamentazione per l'omologazione semplificata di prodotti cosmetici tradizionali a base di erbe, fabbricati in piccole quantità e costituiti principalmente da derrate alimentari, erbe aromatiche coltivate ed erbe selvatiche.
+      facts: [f1]
+    - text: Secondo la motivazione, i requisiti relativi ai dossier sulla sicurezza dei prodotti sarebbero sproporzionati per questi prodotti rispetto ai prodotti cosmetici fabbricati industrialmente.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole un'omologazione più semplice per i prodotti cosmetici a base di erbe.
+      facts: [f1]
+    - text: Questi prodotti sono fabbricati in piccole quantità.
+      facts: [f1]
+    - text: Sono fatti soprattutto di alimenti ed erbe.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Regelung für die vereinfachte Zulassung von traditionellen kosmetischen Kräuterprodukten, die in Kleinmengen hergestellt werden und überwiegend aus Lebensmitteln sowie Garten- und Wildkräutern bestehen.
+  quote: Auf der Grundlage von Art. 57 Abs. 2 der LGV ist eine Regelung für die vereinfachte Zulassung von traditionellen kosmetischen Kräuterprodukten zu erlassen. Die Regelung soll Produkte betreffen, welche in Kleinmengen hergestellt werden und überwiegend aus Lebensmitteln, kultivierten Gartenkräutern und Wildkräutern bestehen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anforderungen an Produktsicherheitsdateien für handwerklich hergestellte Kräuterprodukte im Vergleich zu industriellen Produkten unverhältnismässig seien.
+  quote: Es ist daher unverhältnismässig, dass von den Produzentinnen dieser Produkte die gleichen umfangreichen Produktsicherheitsdateien (Produktinformation und Sicherheitsdatenblätter) zu verlangen, wie bei industriell hergestellten kosmetischen Produkten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen Kosmetika unabhängig von Menge und Verkaufsort im Rahmen der Selbstkontrolle in einem Sicherheitsbericht belegt werden.
+  quote: Zum Schutz der Gesundheit der Konsumentinnen und Konsumenten muss jedoch ihre Sicherheit überprüft und im Rahmen der Selbstkontrolle in einem Sicherheitsbericht belegt werden (Art. 57 Abs. 1 Lebensmittel- und Gebrauchsgegenständeverordnung [LGV; SR 817.02]) – unabhängig von Menge und Ort des Verkaufs.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung unter anderem damit, dass viele traditionelle Hausmittel mit Heilkräutern in den Geltungsbereich der Heilmittelgesetzgebung fallen.
+  quote: Viele dieser traditionellen Produkte sind sogenannte «Hausmittel» mit Heilkräutern, die in den Geltungsbereich der Heilmittelgesetzgebung fallen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 45efcaff49a6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10519
+      outputTokens: 1956
+      seconds: 15.1
+      calls: 6
+      chf: 0.012179
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«en petites quantités»: Der deutsche Satz sagt «Kleinmengen» als Eigenschaft der Produkte, nicht «in kleinen Mengen» als Herstellungsumstand. Zudem fehlt im Deutschen «cosmétiques» als explizite Kategorie; es heisst «kosmetische Kräuterprodukte», nicht «produits cosmétiques à base d''herbes».'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«seraient disproportionnées»: Der deutsche Satz sagt «seien unverhältnismässig» (Indikativ/Konjunktiv II als indirekte Rede mit Faktumcharakter), die französische Übersetzung verwendet «seraient» (Konditional), was eine Vermutung oder Hypothese ausdrückt, nicht die festgestellte Tatsache des deutschen Satzes.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«derrate alimentari, erbe aromatiche coltivate ed erbe selvatiche»: Der deutsche Satz sagt ''Lebensmitteln sowie Garten- und Wildkräutern'', die Übersetzung fügt die Unterscheidung in drei Kategorien hinzu und nennt ''erbe aromatiche coltivate'' statt ''Gartenkräuter'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:626c6baaac34295c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254641
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15471
+    outputTokens: 1563
+    seconds: 41.2
+    calls: 7
+    chf: 0.003719
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«handwerklich hergestellte»: Das Zitat spricht von ''Produzentinnen dieser Produkte'', nicht explizit von ''handwerklich hergestellten'' Produkten; ''handwerklich'' steht weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.2: Laut Begründung seien die Anforderungen an Produktsicherheitsdateien für handwerklich hergestellte Produkte im Vergleich zu industriellen Produkten unverhältnismässig.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

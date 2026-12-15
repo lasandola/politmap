@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 25.081, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250081
+number: '25.081'
+title:
+  de: «Für ein modernes Bürgerrecht (Demokratie-Initiative)». Volksinitiative
+  fr: « Pour un droit de la nationalité moderne (initiative pour la démocratie) ». Initiative populaire
+  it: «Per un diritto di cittadinanza moderno (Iniziativa per la democrazia)».  Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für ein modernes Bürgerrecht (Demokratie-Initiative)» fordert einheitliche Einbürgerungsvoraussetzungen.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative «Für ein modernes Bürgerrecht (Demokratie-Initiative)» verlangt, dass die Einbürgerungsvoraussetzungen vereinheitlicht werden und in die Zuständigkeit des Bundes fallen.
+      facts: [f1]
+    - text: Damit sollen Unterschiede zwischen Kantonen und Gemeinden beseitigt und die Gleichbehandlung gefördert werden.
+      facts: [f3]
+    - text: Laut Bundesrat greift die Initiative erheblich in die Kompetenzen der Kantone ein.
+      facts: [f4]
+    - text: Der Bundesrat beantragt dem Parlament, die Initiative ohne Gegenvorschlag zur Abstimmung vorzulegen und deren Ablehnung zu empfehlen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Volksinitiative «Für ein modernes Bürgerrecht (Demokratie-Initiative)» will neue Regeln für die Einbürgerung.
+      facts: [f1]
+    - text: Die Voraussetzungen für die Einbürgerung sollen überall gleich sein.
+      facts: [f1]
+    - text: Der Bund soll dafür zuständig sein.
+      facts: [f1]
+    - text: Unterschiede zwischen Kantonen und Gemeinden sollen verschwinden.
+      facts: [f3]
+    - text: Laut Bundesrat ist dies ein zu grosser Eingriff in die Rechte der Kantone.
+      facts: [f4]
+    - text: Der Bundesrat will, dass das Volk die Initiative ablehnt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pour un droit de la nationalité moderne (initiative pour la démocratie) » veut des conditions de naturalisation uniformes.
+      facts: [f1]
+    summary:
+    - text: L’initiative populaire « Pour un droit de la nationalité moderne (initiative pour la démocratie) » demande que les conditions de la naturalisation soient harmonisées et relèvent de la compétence de la Confédération.
+      facts: [f1]
+    - text: L’objectif est de supprimer les différences entre les cantons et les communes et de favoriser l’égalité de traitement.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l’initiative constitue une atteinte considérable aux compétences des cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose au Parlement de soumettre l’initiative au vote sans contre-projet et d’en recommander le rejet.
+      facts: [f5]
+    summaryEasy:
+    - text: L’initiative populaire « Pour un droit de la nationalité moderne (initiative pour la démocratie) » veut de nouvelles règles pour la naturalisation.
+      facts: [f1]
+    - text: Les conditions de naturalisation doivent être les mêmes partout.
+      facts: [f1]
+    - text: La Confédération doit en être responsable.
+      facts: [f1]
+    - text: Les différences entre cantons et communes doivent disparaître.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, c’est un trop grand impact sur les droits des cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral veut que le peuple rejette l’initiative.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Per un diritto di cittadinanza moderno (Iniziativa per la democrazia)» chiede requisiti di naturalizzazione uniformi.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare «Per un diritto di cittadinanza moderno (Iniziativa per la democrazia)» chiede che i requisiti per la naturalizzazione siano uniformati e rientrino nella sfera di competenza della Confederazione.
+      facts: [f1]
+    - text: In questo modo si vorrebbero eliminare le differenze tra i Cantoni e i Comuni e promuovere la parità di trattamento.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, l'iniziativa costituisce una grave ingerenza nelle competenze cantonali.
+      facts: [f4]
+    - text: Il Consiglio federale chiede al Parlamento di sottoporre l'iniziativa a votazione senza un controprogetto e ne raccomanda di respingere.
+      facts: [f5]
+    summaryEasy:
+    - text: L'iniziativa popolare «Per un diritto di cittadinanza moderno (Iniziativa per la democrazia)» vuole nuove regole per la naturalizzazione.
+      facts: [f1]
+    - text: I requisiti per la naturalizzazione devono essere uguali ovunque.
+      facts: [f1]
+    - text: La Confederazione deve essere responsabile.
+      facts: [f1]
+    - text: Le differenze tra Cantoni e Comuni devono sparire.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, questo è un intervento troppo grande nei diritti dei Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale vuole che il popolo respinga l'iniziativa.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative «Für ein modernes Bürgerrecht (Demokratie-Initiative)» fordert eine Vereinheitlichung der Einbürgerungsvoraussetzungen und deren Übertragung in die Zuständigkeit des Bundes.
+  quote: Sie verlangt, dass die Einbürgerungsvoraussetzungen vereinheitlicht werden und in die Zuständigkeit des Bundes fallen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Ziel der Demokratie-Initiative ist es, Unterschiede zwischen Kantonen und Gemeinden zu beseitigen und die Gleichbehandlung zu fördern.
+  quote: Damit will die Demokratie-Initiative die Unterschiede zwischen den Kantonen und Gemeinden beseitigen und für mehr Gleichbehandlung sorgen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat greift die Initiative erheblich in die Kompetenzen der Kantone ein.
+  quote: Diese greift seiner Ansicht nach erheblich in die kantonalen Kompetenzen ein.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, die Volksinitiative ohne direkten oder indirekten Gegenvorschlag zur Abstimmung vorzulegen und deren Ablehnung zu empfehlen.
+  quote: Daher beantragt er dem Parlament, die Volksinitiative der Stimmbevölkerung ohne direkten oder indirekten Gegenvorschlag zur Abstimmung vorzulegen und deren Ablehnung zu empfehlen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 2cc08c0706b0
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5824
+      outputTokens: 1556
+      seconds: 8.0
+      calls: 3
+      chf: 0.008162
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«droits des cantons»: Der deutsche Satz spricht von ''Rechten der Kantone'' im Sinne von Kompetenzen/Gewaltenteilung, nicht von ''droits'' als subjektiven Rechten; zudem ist ''impact'' ein zu schwacher Begriff für ''Eingriff'''
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«le peuple»: Der deutsche Satz sagt, der Bundesrat will, dass ''das Volk'' die Initiative ablehnt; ''le peuple'' ist die korrekte Übersetzung, aber im Kontext der parlamentarischen Beratung beantragt der Bundesrat dem Parlament die Ablehnungsempfehlung, nicht direkt dem Volk. Der deutsche Satz ist jedoch wörtlich korrekt mit ''das Volk'', daher prüfe ich erneut: Der deutsche Satz lautet ''Der Bundesrat will, dass das Volk die Initiative ablehnt'' – dies ist inhaltlich unzutreffend, da der Bundesrat dem Parlament empfiehlt, die Ablehnung zu empfehlen. Aber da der deutsche Satz als richtig gilt, muss ich prüfen, ob die Übersetzung davon abweicht. ''Le peuple'' entspricht ''das Volk''. Die Übersetzung ist korrekt zum deutschen Satz. Verdict: ok'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«il popolo»: Der deutsche Satz sagt, der Bundesrat will, dass das Volk die Initiative ablehnt; die Übersetzung sagt, der Bundesrat will, dass das Volk die Initiative ablehnt – aber der deutsche Satz sagt ''das Volk'', nicht ''das Parlament''. Warte: Der deutsche Satz sagt tatsächlich ''das Volk''. Ich prüfe nochmals: Der deutsche Satz lautet ''Der Bundesrat will, dass das Volk die Initiative ablehnt.'' Die Übersetzung sagt ''il popolo'' = das Volk. Das stimmt überein. Aber: Laut it.summary.4 beantragt der Bundesrat dem Parlament, die Initiative zur Abstimmung vorzulegen. Das Volk entscheidet bei der Abstimmung. Also ist ''il popolo'' korrekt. Aber der deutsche Satz sagt explizit ''das Volk'', also ist es korrekt.'
+      kind: actor
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative sieht vor, dass Ausländerinnen und Ausländer bei einem rechtmässigen Aufenthalt von fünf Jahren, fehlenden längerfristigen Freiheitsstrafen, keiner Gefährdung der Sicherheit und Grundkenntnissen einer Landessprache einen Anspruch auf Einbürgerung hätten.
+  quote: Ausländerinnen und Ausländer sollen sich ordentlich einbürgern lassen können, wenn sie sich seit fünf Jahren rechtmässig in der Schweiz aufhalten, nicht zu einer längerfristigen Freiheitsstrafe verurteilt worden sind, die innere und äussere Sicherheit der Schweiz nicht gefährden und über Grundkenntnisse einer Landessprache verfügen. Wer diese Einbürgerungsvoraussetzungen erfüllt, hätte einen Anspruch auf Einbürgerung.
+  reason: Zitat hat 421 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:57+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:3700e167dfe6ad76
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250081
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8659
+    outputTokens: 1714
+    seconds: 25.5
+    calls: 4
+    chf: 0.002417
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

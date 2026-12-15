@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 25.3868, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253868
+number: '25.3868'
+title:
+  de: Beschränkung der Zulassung von PFAS auf wesentliche Verwendungszwecke
+  fr: Restreindre l'autorisation des PFAS aux usages essentiels
+  it: Limitare l’autorizzazione delle PFAS agli usi essenziali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Verwendung von PFAS auf wesentliche Verwendungszwecke zu beschränken.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Rechtsgrundlage, um die Einfuhr, Herstellung, Verarbeitung und Verwendung von PFAS auf wesentliche Verwendungszwecke zu beschränken.
+      facts: [f1]
+    - text: Laut Begründung sind diese Stoffe persistent und können gesundheitliche Auswirkungen wie Krebs oder Immunstörungen haben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Nutzung von PFAS einschränken.
+      facts: [f1]
+    - text: Laut Begründung bleiben PFAS in der Umwelt.
+      facts: [f2]
+    - text: Sie können laut Begründung Krebs oder Immunstörungen auslösen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande de restreindre l'utilisation des PFAS aux usages essentiels.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une base légale afin de limiter l'importation, la production, la transformation et l'utilisation des PFAS aux usages essentiels.
+      facts: [f1]
+    - text: Selon le développement, ces substances sont persistantes et peuvent avoir des effets sur la santé, comme des cancers ou des troubles immunitaires.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut limiter l'usage des PFAS.
+      facts: [f1]
+    - text: Selon le développement, les PFAS restent dans l'environnement.
+      facts: [f2]
+    - text: Selon le développement, elles peuvent causer des cancers ou des troubles immunitaires.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare l'uso delle PFAS agli usi essenziali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di creare le basi legali per limitare l'importazione, la produzione, la lavorazione e l'uso di PFAS agli usi essenziali.
+      facts: [f1]
+    - text: Secondo la motivazione, queste sostanze sono persistenti e possono avere effetti sulla salute come tumori o disturbi del sistema immunitario.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole limitare l'uso delle PFAS.
+      facts: [f1]
+    - text: Secondo la motivazione, le PFAS rimangono nell'ambiente.
+      facts: [f2]
+    - text: Secondo la motivazione, possono causare tumori o disturbi immunitari.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Rechtsgrundlage zu schaffen, um die Einfuhr, Herstellung, Verarbeitung und Verwendung von PFAS auf wesentliche Verwendungszwecke zu beschränken.
+  quote: Der Bundesrat wird beauftragt, eine Rechtsgrundlage für die Beschränkung der Einfuhr, Herstellung, Verarbeitung und Verwendung von per- und polyfluorierten Alkylsubstanzen (PFAS) in der Schweiz auf die nachweislich wesentlichen Verwendungszwecke («essential use») zu schaffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass PFAS persistent sind, sich in der Umwelt anreichern und gesundheitliche Auswirkungen wie Krebs oder Immunstörungen haben können.
+  quote: PFAS sind aber auch extrem persistent, reichern sich in der Umwelt und in lebenden Organismen an und stehen im Verdacht, gesundheits- und umweltschädlich zu sein. Studien haben gezeigt, dass die Exposition gegenüber PFAS gesundheitliche Auswirkungen hat (sie kann u. a. zu Krebs, Schilddrüsenerkrankungen sowie Immun- und Fruchtbarkeitsstörungen führen).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten die Sanierungskosten in der Schweiz bis zu 26 Milliarden Franken pro Jahr betragen, falls der Eintrag von PFAS nicht gestoppt wird.
+  quote: Einer europaweiten Studie zufolge könnten sich die Kosten für die Sanierung in der Schweiz auf bis zu 26 Milliarden Franken pro Jahr belaufen, wenn der Eintrag von PFAS nicht rasch und vollständig gestoppt wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Das Konzept des wesentlichen Verwendungszwecks sieht vor, dass Stoffe nur verwendet werden dürfen, wenn dies für die Gesundheit, Sicherheit oder das Funktionieren der Gesellschaft unerlässlich ist und keine Alternativen existieren.
+  quote: Gemäss dem Konzept des «wesentlichen Verwendungszwecks», welches aktuell auch in der Europäischen Union diskutiert wird, dürfen diese Stoffe nur dann verwendet werden, wenn dies für die Gesundheit, die Sicherheit oder das Funktionieren der Gesellschaft unerlässlich ist und keine Alternativen vorhanden sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beabsichtigt, chemikalienrechtliche Verbote zu übernehmen, die mit dem EU-Recht abgestimmt sind.
+  quote: Der Bundesrat will am eingeschlagenen Weg festhalten, mit dem EU-Recht abgestimmte chemikalienrechtliche Verbote für die Schweiz zu übernehmen und damit das Schutzniveau bezüglich menschlicher Gesundheit und Umwelt gleich hochzuhalten wie in der EU, ohne dabei Handelshemmnisse zu schaffen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es nicht opportun, parallel zur EU in der Schweiz eigene Abklärungen bezüglich der wesentlichen Verwendungszwecke von PFAS vorzunehmen.
+  quote: Mit entsprechend sehr hohem Aufwand parallel in der Schweiz die gleichen Abklärungen bezüglich «essential use» vorzunehmen, erachtet der Bundesrat als nicht opportun.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: d067e2d7a733
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5046
+      outputTokens: 976
+      seconds: 6.6
+      calls: 3
+      chf: 0.005956
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Sie können'', nicht ''Laut Begründung''. Das ''laut Begründung'' aus dem vorherigen Satz wird hier hinzugefügt, obwohl es im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«creare le basi legali»: Der deutsche Satz sagt ''eine Rechtsgrundlage'', nicht ''eine Rechtsgrundlage schaffen'' – die Übersetzung fügt die Handlung ''creare'' hinzu'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat ''Sie können laut Begründung'' am Satzanfang, die Übersetzung stellt ''Secondo la motivazione'' an den Anfang und lässt das Subjekt ''le PFAS'' aus dem zweiten Teil verschwinden – aber der Hauptbefund ist, dass ''Secondo la motivazione'' zusätzlich am Anfang steht, während im Deutschen ''laut Begründung'' nach dem Modalverb steht; die Aussage bleibt gleich. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:49a77a406b1baa27
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253868
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10301
+    outputTokens: 1547
+    seconds: 19.4
+    calls: 5
+    chf: 0.002679
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

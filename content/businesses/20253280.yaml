@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 25.3280, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253280
+number: '25.3280'
+title:
+  de: Finma-Direktaufsicht über global systemrelevante Banken
+  fr: Placer les G-SIB sous la surveillance directe de la Finma
+  it: Vigilanza diretta della FINMA sulle banche di rilevanza sistemica globale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die vollständige Direktbeaufsichtigung von global systemrelevanten Banken durch die Finma.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen, damit die Finanzmarktaufsicht global systemrelevante Banken ohne duale Aufsicht mittels Prüfgesellschaften beaufsichtigen kann.
+      facts: [f1]
+    - text: Laut Begründung soll die Aufsicht dadurch effizienter, kostengünstiger und weniger bürokratisch gestaltet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regel für grosse Banken.
+      facts: [f1]
+    - text: Die Finanzmarktaufsicht soll diese Banken direkt prüfen.
+      facts: [f1]
+    - text: Externe Prüfgesellschaften sollen dann nicht mehr nötig sein.
+      facts: [f1]
+    - text: Laut Begründung soll dies die Aufsicht effizienter und günstiger machen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande que la Finma assure la surveillance directe complète des G-SIB.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des bases légales permettant à la FINMA de surveiller les G-SIB sans le système dualiste impliquant des sociétés d'audit.
+      facts: [f1]
+    - text: Selon le développement, la surveillance devrait ainsi devenir plus efficace, moins coûteuse et moins bureaucratique.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut une nouvelle règle pour les grandes banques.
+      facts: [f1]
+    - text: La FINMA doit contrôler ces banques directement.
+      facts: [f1]
+    - text: Les sociétés d'audit externes ne seraient plus nécessaires.
+      facts: [f1]
+    - text: Selon le développement, cela rendrait le contrôle plus efficace et moins cher.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la vigilanza completamente diretta della FINMA sulle banche di rilevanza sistemica globale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede le basi legali affinché la FINMA possa esercitare la vigilanza sulle banche di rilevanza sistemica globale senza la vigilanza duale attraverso le società di audit.
+      facts: [f1]
+    - text: Secondo la motivazione, la vigilanza dovrebbe così diventare più efficiente, meno costosa e meno burocratica.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola per le grandi banche.
+      facts: [f1]
+    - text: La FINMA dovrebbe controllare queste banche direttamente.
+      facts: [f1]
+    - text: Le società di audit esterne non sarebbero più necessarie.
+      facts: [f1]
+    - text: Secondo la motivazione, questo renderebbe la vigilanza più efficiente ed economica.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen für eine vollständige Direktbeaufsichtigung von global systemrelevanten Banken (G-SIBs) durch die Finanzmarktaufsicht ohne duale Aufsicht zu schaffen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen zu erarbeiten, damit die Finanzmarktaufsicht G-SIBs vollständig direkt – also ohne duale Aufsicht mittels Prüfgesellschaften - beaufsichtigen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Direktbeaufsichtigung die Aufsicht über G-SIBs effizienter, kostengünstiger und weniger bürokratisch gestalten soll.
+  quote: Damit die Aufsicht über G-SIBs effizienter, weniger bürokratisch und kostengünstiger gestaltet werden kann, soll die FINMA bei Bedarf auf intermediäre Prüfgesellschaften verzichten und Institute vollständig direkt beaufsichtigen können.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass es keine Hinweise auf ein Prüfversagen im Zusammenhang mit der Krise der Credit Suisse gibt.
+  quote: Dazu ist anzumerken, dass es keine Hinweise auf ein Prüfversagen gibt, das im Zusammenhang mit der Krise der Credit Suisse steht.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 7e616e9412bb
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4950
+      outputTokens: 1001
+      seconds: 4.8
+      calls: 3
+      chf: 0.005973
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«moins bureaucratique»: Der deutsche Satz nennt nur ''effizienter'' und ''kostengünstiger'', nicht ''weniger bürokratisch''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«rendrait»: Der deutsche Satz sagt ''soll...machen'' (Konjunktiv/soll-Ausdruck), die Übersetzung sagt ''rendrait'' (Konditional/würde machen), was eine andere modale Aussage ist. Zudem fehlt ''weniger bürokratisch'' aus fr.summary.2 hier nicht als Befund, da nicht im deutschen Satz gefordert.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«meno burocratica»: Der deutsche Satz sagt nur ''effizienter'' und ''kostengünstiger'', nicht ''weniger bürokratisch'''
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat er dem Eidgenössischen Finanzdepartement bereits den Auftrag gegeben, die Abschaffung des dualen Aufsichtssystems für systemrelevante Banken (SIB) zu prüfen.
+  quote: 'Der Bundesrat erteilte im Rahmen seines Berichts zur Bankenstabilität vom 10. April 2024 dem Eidgenössischen Finanzdepartement (EFD) unter anderem folgende Aufträge: [...] 2) Prüfung der Abschaffung des dualen Aufsichtssystems für systemrelevante Banken (SIB) (Massnahme 11 des Berichts).'
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:71e92cdc257ea51e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253280
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10140
+    outputTokens: 1399
+    seconds: 19.0
+    calls: 5
+    chf: 0.002588
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

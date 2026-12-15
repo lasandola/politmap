@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 25.099, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250099
+number: '25.099'
+title:
+  de: Bundesgesetz über die Krankenversicherung (Versicherung von inhaftierten Personen). Änderung
+  fr: Loi fédérale sur l'assurance-maladie (assurance-maladie des personnes détenues). Modification
+  it: Legge federale sull’assicurazione malattie (Assicurazione di persone detenute). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will alle inhaftierten Personen in der Schweiz obligatorisch krankenversichern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, dass künftig alle inhaftierten Personen obligatorisch krankenversichert sind, insbesondere jene ohne Wohnsitz in der Schweiz.
+      facts: [f1, f2]
+    - text: Die betroffenen Personen müssen die Versicherungsprämien selbst tragen, wobei die Kantone Prämienverbilligungen gewähren können.
+      facts: [f3, f4]
+    - text: Zudem sollen die Kantone die Wahl des Versicherers, der Leistungserbringer sowie die Versicherungsform einschränken können.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will alle inhaftierten Personen krankenversichern.
+      facts: [f1]
+    - text: Alle inhaftierten Personen sollen eine Krankenversicherung haben.
+      facts: [f1]
+    - text: Das gilt auch für Personen ohne Wohnsitz in der Schweiz.
+      facts: [f2]
+    - text: Die Personen müssen die Kosten für die Versicherung selbst bezahlen.
+      facts: [f3]
+    - text: Die Kantone können bei den Kosten helfen.
+      facts: [f4]
+    - text: Die Kantone dürfen die Wahl der Versicherung einschränken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut rendre l'assurance-maladie obligatoire pour toutes les personnes détenues en Suisse.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande que toutes les personnes détenues soient désormais obligatoirement assurées contre la maladie, en particulier celles sans domicile en Suisse.
+      facts: [f1, f2]
+    - text: Les personnes concernées doivent assumer elles-mêmes les primes d'assurance, les cantons pouvant accorder des réductions de primes.
+      facts: [f3, f4]
+    - text: De plus, les cantons devraient pouvoir restreindre le choix de l'assureur, des fournisseurs de prestations ainsi que la forme d'assurance.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut assurer toutes les personnes détenues contre la maladie.
+      facts: [f1]
+    - text: Toutes les personnes détenues doivent avoir une assurance-maladie.
+      facts: [f1]
+    - text: Cela vaut aussi pour les personnes sans domicile en Suisse.
+      facts: [f2]
+    - text: Les personnes doivent payer elles-mêmes l'assurance.
+      facts: [f3]
+    - text: Les cantons peuvent aider pour les coûts.
+      facts: [f4]
+    - text: Les cantons peuvent limiter le choix de l'assurance.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole introdurre l'obbligo dell'assicurazione malattie per tutte le persone detenute in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che in futuro tutte le persone detenute siano obbligatoriamente assicurate per le cure medico-sanitarie, in particolare quelle senza domicilio in Svizzera.
+      facts: [f1, f2]
+    - text: Le persone interessate devono pagare i premi dell'assicurazione autonomamente, mentre i Cantoni possono concedere riduzioni dei premi.
+      facts: [f3, f4]
+    - text: Inoltre, i Cantoni dovrebbero poter limitare la scelta dell'assicuratore, dei fornitori di prestazioni e della forma d'assicurazione.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole assicurare contro le malattie tutte le persone detenute.
+      facts: [f1]
+    - text: Tutte le persone detenute devono avere un'assicurazione malattie.
+      facts: [f1]
+    - text: Questo vale anche per chi non ha domicilio in Svizzera.
+      facts: [f2]
+    - text: Le persone devono pagare l'assicurazione autonomamente.
+      facts: [f3]
+    - text: I Cantoni possono aiutare con i costi.
+      facts: [f4]
+    - text: I Cantoni possono limitare la scelta dell'assicurazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, dass künftig alle inhaftierten Personen in der Schweiz obligatorisch krankenversichert sind.
+  quote: Damit sollen künftig alle inhaftierten Personen in der Schweiz obligatorisch krankenversichert sein.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Änderung richtet sich insbesondere an inhaftierte Personen ohne Wohnsitz in der Schweiz, die bisher nicht versicherungspflichtig waren.
+  quote: Mit der vorgeschlagenen Änderung des Bundesgesetzes über die Krankenversicherung (KVG) sollen auch inhaftierte Personen ohne Wohnsitz in der Schweiz künftig nach dem KVG versichert werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kosten für die Versicherungsprämien müssen von den betroffenen Personen selbst getragen werden.
+  quote: Die Prämie ist von den betroffenen Personen selbst zu tragen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Den Kantonen wird die Möglichkeit eingeräumt, Prämienverbilligungen zu gewähren.
+  quote: Die Kantone können die Prämien verbilligen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen die Wahl des Versicherers, der Leistungserbringer sowie die Versicherungsform für inhaftierte Personen einschränken können.
+  quote: Die Kantone sollen mit der KVG-Änderung die Möglichkeit haben, die Wahl des Versicherers und der Leistungserbringer sowie die Wahl der Versicherungsform für inhaftierte Personen einzuschränken.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 96509c02a481
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10660
+      outputTokens: 1892
+      seconds: 7.0
+      calls: 6
+      chf: 0.012072
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:00+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:616ced9d5d0f571f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250099
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12985
+    outputTokens: 1471
+    seconds: 25.1
+    calls: 7
+    chf: 0.003185
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«eine Änderung des Gesetzes»: Die Zitate erwähnen nicht, dass es sich um eine Gesetzesänderung handelt; der amtliche Titel bezeichnet es als Änderung des Bundesgesetzes über die Krankenversicherung, aber der Satz behauptet dies als Fakt ohne entsprechendes Zitat.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat will eine Änderung des Gesetzes.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

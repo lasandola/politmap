@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 25.100, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250100
+number: '25.100'
+title:
+  de: Änderung des Niederlassungsabkommens zwischen der Schweiz und Iran. Genehmigung
+  fr: Protocole d'amendement à la Convention d'établissement conclue entre la Suisse et l'Iran. Approbation
+  it: Protocollo che modifica la Convenzione di domicilio tra la Svizzera e l'Iran. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Niederlassungsabkommen mit dem Iran ändern.
+      facts: [f6]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung einer Änderung des Niederlassungsabkommens zwischen der Schweiz und dem Iran.
+      facts: [f6]
+    - text: Für iranische Staatsangehörige in der Schweiz sollen künftig die allgemeinen Regeln des internationalen Privatrechts gelten, wodurch grundsätzlich schweizerisches Personen-, Familien- und Erbrecht zur Anwendung kommt.
+      facts: [f1, f4]
+    - text: Laut Bundesrat führt das derzeit geltende iranische Recht zu Problemen bei Abweichungen von Schweizer Grundsätzen sowie zu Verzögerungen in Gerichtsverfahren.
+      facts: [f3]
+    - text: Für Schweizerinnen und Schweizer im Iran bleibt das schweizerische Recht weiterhin bestehen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit dem Iran ändern.
+      facts: [f6]
+    - text: Bisher gilt für Iraner in der Schweiz das iranische Recht im Familien- und Erbrecht.
+      facts: [f2]
+    - text: Das führt laut Bundesrat zu Problemen und zu langsamen Gerichtsverfahren.
+      facts: [f3]
+    - text: Künftig soll für Iraner in der Schweiz meist das Schweizer Recht gelten.
+      facts: [f1, f4]
+    - text: Für Schweizer im Iran bleibt das Schweizer Recht bestehen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la Convention d'établissement avec l'Iran.
+      facts: [f6]
+    summary:
+    - text: Le Conseil fédéral demande l'approbation d'une modification de la Convention d'établissement entre la Suisse et l'Iran.
+      facts: [f6]
+    - text: Les règles générales du droit international privé doivent désormais s'appliquer aux ressortissants iraniens en Suisse, ce qui implique en principe l'application du droit suisse des personnes, de la famille et des successions.
+      facts: [f1, f4]
+    - text: Selon le Conseil fédéral, le droit iranien actuellement applicable entraîne des problèmes en cas de divergences avec les principes suisses ainsi que des retards dans les procédures judiciaires.
+      facts: [f3]
+    - text: Le droit suisse continue de s'appliquer aux Suisses et Suissesses en Iran.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier un accord avec l'Iran.
+      facts: [f6]
+    - text: Jusqu'ici, le droit iranien s'applique aux Iraniens en Suisse pour la famille et les successions.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela cause des problèmes et des procès lents.
+      facts: [f3]
+    - text: À l'avenir, le droit suisse doit s'appliquer pour la plupart des Iraniens en Suisse.
+      facts: [f1, f4]
+    - text: Le droit suisse reste valable pour les Suisses en Iran.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la Convenzione di domicilio con l'Iran.
+      facts: [f6]
+    summary:
+    - text: Il Consiglio federale chiede l'approvazione di una modifica della Convenzione di domicilio tra la Svizzera e l'Iran.
+      facts: [f6]
+    - text: Per i cittadini iraniani in Svizzera dovrebbero valere in futuro le norme generali del diritto internazionale privato, in base alle quali si applicano di regola il diritto delle persone, di famiglia e di successione svizzeri.
+      facts: [f1, f4]
+    - text: Secondo il Consiglio federale, l'attuale diritto iraniano causa problemi in caso di divergenze con i principi svizzeri e ritardi nelle procedure giudiziarie.
+      facts: [f3]
+    - text: Per i cittadini svizzeri in Iran continuerà a valere il diritto svizzero.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare un accordo con l'Iran.
+      facts: [f6]
+    - text: Finora per gli iraniani in Svizzera vale il diritto iraniano per la famiglia e le successioni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò causa problemi e procedure giudiziarie lente.
+      facts: [f3]
+    - text: In futuro per gli iraniani in Svizzera dovrebbe valere soprattutto il diritto svizzero.
+      facts: [f1, f4]
+    - text: Per gli svizzeri in Iran resta valido il diritto svizzero.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Für iranische Staatsangehörige mit Wohnsitz in der Schweiz soll künftig im Personen-, Familien- und Erbrecht grundsätzlich schweizerisches Recht gelten.
+  quote: Für Iranerinnen und Iraner, die in der Schweiz leben, soll im Personen-, Familien- und Erbrecht künftig grundsätzlich schweizerisches Recht gelten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ein Staatsvertrag aus dem Jahr 1934 sieht derzeit vor, dass für Iranerinnen und Iraner in der Schweiz das iranische Personen-, Familien- und Erbrecht gilt.
+  quote: Ein alter Staatsvertrag von 1934 zwischen der Schweiz und dem damaligen Kaiserreich Persien sieht vor, dass für Iranerinnen und Iraner in der Schweiz das iranische Personen-, Familien- und Erbrecht gilt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat führt die Anwendung des iranischen Rechts zu Problemen bei Abweichungen von Schweizer Grundsätzen sowie zu Verzögerungen in Gerichtsverfahren aufgrund schwer zugänglicher Rechtsquellen.
+  quote: Dies führt regelmässig zu Problemen, wenn die Vorschriften des iranischen Rechts wesentlich von den Schweizer Grundsätzen abweichen. Zudem ist das iranische Recht für Schweizer Gerichte schwer zugänglich, was oft teure Rechtsgutachten erfordert und die Gerichtsverfahren verzögert.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Änderung des Niederlassungsabkommens sieht vor, dass für iranische Staatsangehörige in der Schweiz die allgemeinen Regeln des internationalen Privatrechts gelten sollen.
+  quote: Künftig sollen auch für iranische Staatsangehörige in der Schweiz die allgemeinen Regeln des internationalen Privatrechts gelten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Für Schweizerinnen und Schweizer im Iran bleibt das schweizerische Personen-, Familien- und Erbrecht weiterhin bestehen.
+  quote: Für Schweizerinnen und Schweizer in Iran gilt deshalb auch künftig das schweizerische Personen-, Familien- und Erbrecht.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft und den Entwurf des Bundesbeschlusses zur Genehmigung des Änderungsprotokolls zum Niederlassungsabkommen zwischen der Schweiz und Iran verabschiedet.
+  quote: Nach den überwiegend positiven Rückmeldungen in der Vernehmlassung hat der Bundesrat an seiner Sitzung vom 19. Dezember 2025 die Botschaft und den Entwurf des Bundesbeschlusses zur Genehmigung des Änderungsprotokolls zum Niederlassungsabkommen zwischen der Schweiz und Iran zuhanden des Parlaments verabschiedet.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 78421a9736ac
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5854
+      outputTokens: 1009
+      seconds: 4.0
+      calls: 3
+      chf: 0.006539
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt nur ''Das führt'', ohne Zuschreibung an den Bundesrat; die Übersetzung fügt ''Selon le Conseil fédéral'' hinzu'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt nur ''Das führt'', nicht ''Laut Bundesrat''. Die Zuschreibung an den Bundesrat fehlt im deutschen Satz.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:54+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:18f04acd79585df2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250100
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7303
+    outputTokens: 1711
+    seconds: 22.1
+    calls: 4
+    chf: 0.002145
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

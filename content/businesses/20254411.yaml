@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 25.4411, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254411
+number: '25.4411'
+title:
+  de: Zeitpunkt der Löschung von nicht mehr aktiven Mailaccounts des Bundes
+  fr: Délai de suppression des messageries inactives de la Confédération
+  it: Termine per la cancellazione degli account di posta elettronica inattivi della Confederazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt gesetzliche Regeln für die Löschung von Mailaccounts nach dem Austritt aus dem Bund.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Löschzeitpunkte für Mailaccounts von Magistratspersonen und Bundesangestellten gesetzlich festlegt.
+      facts: [f1]
+    - text: Die Aufbewahrungsdauer soll sich nach der Hierarchiestufe richten und für Magistratspersonen sowie Mitarbeitende ab einer bestimmten Stufe mindestens ein Jahr betragen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für Mailaccounts des Bundes.
+      facts: [f1]
+    - text: Es geht darum, wann E-Mails nach dem Austritt gelöscht werden.
+      facts: [f1]
+    - text: Für bestimmte Stufen soll die Dauer mindestens ein Jahr sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande des règles légales pour la suppression des comptes de messagerie après le départ de la Confédération.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral fixe par voie légale les délais de suppression des comptes de messagerie des magistrates et magistrats ainsi que du personnel de la Confédération.
+      facts: [f1]
+    - text: La durée de conservation doit dépendre du niveau hiérarchique et être d'au moins un an pour les magistrates et magistrats ainsi que pour les collaboratrices et collaborateurs à partir d'un certain niveau.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les comptes de messagerie de la Confédération.
+      facts: [f1]
+    - text: Il s'agit du moment où les e-mails sont supprimés après le départ.
+      facts: [f1]
+    - text: Pour certains niveaux, la durée doit être d'au moins un an.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede norme legali per la cancellazione degli account di posta elettronica dopo l'uscita dalla Confederazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale fissi per legge i termini per la cancellazione degli account di posta elettronica di magistrati e impiegati della Confederazione.
+      facts: [f1]
+    - text: La durata di conservazione deve dipendere dal livello gerarchico e ammontare ad almeno un anno per i magistrati e i collaboratori a partire da un determinato livello.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per gli account di posta della Confederazione.
+      facts: [f1]
+    - text: Riguarda il momento della cancellazione delle e-mail dopo l'uscita dal servizio.
+      facts: [f1]
+    - text: Per certi livelli la durata deve essere di almeno un anno.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Gesetzesentwurf erarbeiten, der die Löschzeitpunkte für Mailaccounts von Magistratspersonen des Bundes und Bundesangestellten nach deren Austritt festlegt.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Entwurf zu einer Gesetzesbestimmung zu unterbreiten, welche festlegt, zu welchem Zeitpunkt nicht mehr aktive Mailaccounts von Magistratspersonen des Bundes sowie von Bundesangestellten und die darin enthaltenen Mails nach ihrem Austreten gelöscht werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Aufbewahrungsdauer soll sich nach der hierarchischen Stufe richten, wobei sie für Magistratspersonen und Kader ab einer bestimmten Stufe mindestens ein Jahr betragen soll.
+  quote: Dabei soll die Aufbewahrungsdauer zwischen Austritt der Person und Löschung von der hierarchischen Stufe der Inhaberin bzw. des Inhabers des Mailaccounts abhängen. Zumindest im Fall von Magistratspersonen und Mitarbeitenden der Bundesverwaltung ab einer festzulegenden Hierarchiestufe soll die Dauer mindestens ein Jahr betragen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die aktuelle Aufbewahrungsfrist zwischen Austritt und Löschung beträgt 135 Tage.
+  quote: Heute gilt eine Dauer von 135 Tagen zwischen Austritt und Löschung.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut den Geschäftsprüfungskommissionen fehlt für die derzeitige Frist eine gesetzliche Grundlage und sie ist für Kaderpersonen nicht angemessen.
+  quote: Die beiden GPK haben in ihrem Bericht vom 17. November 2023 (BBl 2024 335, S. 35) festgestellt, dass für diese Frist keine gesetzliche Grundlage besteht. Sie beurteilten die geltende Dauer im Fall von Departementsvorsteherinnen und -vorstehern sowie weiteren Personen, die eine Kaderstelle innehaben, weder als angemessen noch verhältnismässig.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Löschfrist aufgrund des Grundsatzes der Verhältnismässigkeit im Datenschutzgesetz nicht länger als unbedingt erforderlich zu gestalten.
+  quote: Die Pflicht zur endgültigen Löschung der Daten von Personal, das aus der Bundesverwaltung ausgetreten ist, ergibt sich hauptsächlich aus dem Grundsatz der Verhältnismässigkeit, der im Datenschutzgesetz vom 25. September 2020 (DSG, SR 235.1) ausdrücklich verankert ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die jährlichen Mehrkosten für eine Frist von mindestens einem Jahr für alle Mitarbeitenden der Bundesverwaltung auf mindestens 0,3 bis 0,5 Millionen Franken.
+  quote: Nach heutiger Einschätzung würde die Einführung einer längeren Frist von mindestens einem Jahr für sämtliche Mitarbeitenden der Bundesverwaltung zusätzliche wiederkehrende Kosten von mindestens 0,3 bis 0,5 Millionen Franken pro Jahr verursachen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: e7c9c03e1222
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9995
+      outputTokens: 2141
+      seconds: 17.4
+      calls: 6
+      chf: 0.01242
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«e-mails»: Der deutsche Satz spricht von Mailaccounts, nicht von E-Mails'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«collaboratori»: Der deutsche Satz sagt ''Mitarbeitende ab einer bestimmten Stufe'', nicht ''collaboratori'' (Mitarbeitende) ohne Einschränkung – die Übersetzung lässt die Einschränkung ''ab einer bestimmten Stufe'' für die Mitarbeitenden weg, was eine zusätzliche Tatsache behauptet (alle Mitarbeitenden, nicht nur ab einer bestimmten Stufe).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«delle e-mail»: Der deutsche Satz geht um die Löschung von Mailaccounts, nicht von E-Mails. Die Übersetzung sagt, es gehe um die Löschung von E-Mails, was einen anderen Gegenstand beschreibt.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a2e026865fa46d3f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254411
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: drafts.competentOrgans.organ
+    key: '10003'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Nationalrat
+      abbreviation: GPK-N
+    fr:
+      name: Commission de gestion Conseil national
+      abbreviation: CdG-N
+    it:
+      name: Commissione della gestione Consiglio nazionale
+      abbreviation: CdG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18475
+    outputTokens: 1841
+    seconds: 27.2
+    calls: 7
+    chf: 0.004431
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Magistratspersonen sowie Kader»: Die Zitate sagen ''Magistratspersonen und Mitarbeitende der Bundesverwaltung ab einer festzulegenden Hierarchiestufe'', nicht explizit ''Kader''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Kader»: Das Zitat sagt ''Mitarbeitende der Bundesverwaltung ab einer festzulegenden Hierarchiestufe'', nicht ''Kader''.'
+    previous:
+      de.summary.2: Die Aufbewahrungsdauer soll sich nach der Hierarchiestufe richten und für Magistratspersonen sowie Kader mindestens ein Jahr betragen.
+      de.summaryEasy.3: Für Kader soll die Dauer mindestens ein Jahr sein.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

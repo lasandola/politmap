@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 25.4224, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254224
+number: '25.4224'
+title:
+  de: Geschlechtsspezifische Gewalt. Kein Opfer ohne Gerechtigkeit, kein Täter ohne Verurteilung
+  fr: Violence de genre. Aucune victime sans justice, aucun agresseur sans condamnation
+  it: Violenza di genere. Nessuna vittima senza giustizia, nessun aggressore senza condanna
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, dass Frauen mit rechtswidrigem Aufenthaltsstatus geschlechtsspezifische Gewalt anzeigen können.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Gesetzesänderung, damit Frauen mit rechtswidrigem Aufenthaltsstatus geschlechtsspezifische Gewalt anzeigen können, ohne dass Behörden ihren Status melden müssen.
+      facts: [f1]
+    - text: Laut Begründung bleiben Täter oft straffrei, da Opfer aus Angst vor einer Ausweisung nicht zur Polizei gehen.
+      facts: [f2]
+    - text: Zudem widerspreche die Meldepflicht internationalen Verpflichtungen aus der Istanbul-Konvention und dem Nationalen Aktionsplan 2022–2026.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Frauen ohne legalen Aufenthaltsstatus trauen sich oft nicht zur Polizei.
+      facts: [f2]
+    - text: Sie haben Angst vor einer Ausweisung.
+      facts: [f2]
+    - text: Deshalb bleiben Täter von Gewalt oft straffrei.
+      facts: [f2]
+    - text: Eine Motion will das Gesetz ändern.
+      facts: [f1]
+    - text: Frauen sollen Gewalt anzeigen können.
+      facts: [f1]
+    - text: Die Behörden sollen ihren Aufenthaltsstatus dann nicht melden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit Frauen mit rechtswidrigem Aufenthaltsstatus geschlechtsspezifische Gewalt anzeigen können, ohne dass die Behörden ihren Aufenthaltsstatus melden müssen.
+  quote: Der Bundesrat wird beauftragt, das geltende Recht dahingehend zu ändern, dass Frauen, die Opfer von geschlechtsspezifischer Gewalt sind und sich rechtswidrig in der Schweiz aufhalten, eine Strafanzeige einreichen oder sich an die Strafbehörden wenden können, ohne dass diese verpflichtet sind, den Straftatbestand des illegalen Aufenthalts zur Anzeige zu bringen .
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Frauen ohne legalen Aufenthaltsstatus aus Angst vor einer Ausweisung oft nicht zur Polizei gehen und Täter deshalb straffrei bleiben.
+  quote: Wenn sich das Opfer rechtswidrig in der Schweiz aufhält, bleibt der Täter völlig straffrei, da es für das Opfer unmöglich ist, ihn anzuzeigen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung widerspricht die Pflicht zur Anzeige des Aufenthaltsstatus den internationalen Verpflichtungen aus der Istanbul-Konvention und dem Nationalen Aktionsplan 2022–2026.
+  quote: Die Pflicht, den rechtswidrigen Aufenthaltsstatus zur Anzeige zu bringen, steht in diesem speziellen Fall im Widerspruch zu diesen internationalen Verpflichtungen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 2022, 2026'
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summary
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e37ef7940a283493
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254224
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7524
+    outputTokens: 1157
+    seconds: 17.8
+    calls: 4
+    chf: 0.001968
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 2022, 2026'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.3: Zahl ohne Beleg steht noch im Satz: 2022, 2026)'
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution, number_not_in_quotes'

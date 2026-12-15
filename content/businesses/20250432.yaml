@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 25.432, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250432
+number: '25.432'
+title:
+  de: Extralohn für Berichterstattung streichen
+  fr: Suppression de l'indemnité supplémentaire versée aux rapporteurs
+  it: Stralciare le indennità supplementari per le relazioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die ersatzlose Streichung der Spezialentschädigung für Berichterstattung.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die ersatzlose Streichung der Spezialentschädigung für Berichterstattung gemäss Parlamentsressourcengesetz Artikel 9 Absatz 2.
+      facts: [f1]
+    - text: Laut Begründung gehört die Berichterstattung aus der Kommission zur regulären Parlamentsarbeit und zum Grundauftrag.
+      facts: [f2]
+    - text: Laut Begründung sei diese Tätigkeit bereits durch die Grundentschädigung finanziell abgedeckt und dank heutiger technischer Mittel nicht mehr aufwändig.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Sonderzahlung streichen.
+      facts: [f1]
+    - text: Es geht um die Spezialentschädigung für Berichterstattung.
+      facts: [f1]
+    - text: Laut Begründung gehört diese Arbeit zum normalen Auftrag.
+      facts: [f2]
+    - text: Laut Begründung decke die Grundentschädigung die Kosten bereits ab.
+      facts: [f3]
+    - text: Laut Begründung sei die Arbeit durch neue Technik nicht mehr aufwändig.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression sans remplacement de l'indemnité supplémentaire versée aux rapporteurs.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande la suppression sans remplacement de l'indemnité supplémentaire versée aux rapporteurs selon l'art. 9, al. 2, de la loi sur les moyens alloués aux parlementaires.
+      facts: [f1]
+    - text: Selon le développement, faire rapport au conseil sur mandat d'une commission relève des travaux parlementaires ordinaires et du mandat de base.
+      facts: [f2]
+    - text: Selon le développement, cette activité serait déjà couverte financièrement par l'indemnité de base et ne serait plus aussi chronophage grâce aux moyens techniques actuels.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut supprimer un paiement spécial.
+      facts: [f1]
+    - text: Il s'agit de l'indemnité supplémentaire versée aux rapporteurs.
+      facts: [f1]
+    - text: Selon le développement, ce travail fait partie du mandat normal.
+      facts: [f2]
+    - text: Selon le développement, l'indemnité de base couvre déjà les coûts.
+      facts: [f3]
+    - text: Selon le développement, la technique actuelle simplifie le travail.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare chiede di stralciare l'indennità speciale per le relazioni.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede di stralciare l'indennità speciale per le relazioni di cui all'articolo 9 capoverso 2 della legge sulle indennità parlamentari.
+      facts: [f1]
+    - text: Secondo la motivazione, le relazioni della Commissione fanno parte del regolare lavoro parlamentare e del mandato fondamentale.
+      facts: [f2]
+    - text: Secondo la motivazione, tale attività sarebbe già coperta finanziariamente dall'indennità di base e, grazie agli attuali strumenti tecnici, non risulterebbe più laboriosa.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole eliminare un pagamento speciale.
+      facts: [f1]
+    - text: Si tratta dell'indennità speciale per le relazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, questo lavoro fa parte del mandato normale.
+      facts: [f2]
+    - text: Secondo la motivazione, l'indennità di base copre già i costi.
+      facts: [f3]
+    - text: Secondo la motivazione, la nuova tecnica rende il lavoro meno laborioso.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die ersatzlose Streichung der Spezialentschädigung für Berichterstattung gemäss Parlamentsressourcengesetz Artikel 9 Absatz 2.
+  quote: Die Spezialentschädigung für Berichterstattung gemäss Parlamentsressourcengesetz Artikel 9 Absatz 2 ist ersatzlos zu streichen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Berichterstattung aus der Kommission Teil der regulären Parlamentsarbeit und des Grundauftrags sei.
+  quote: Berichterstattung aus der Kommission gehört zur regulären Parlamentsarbeit und zum Grundauftrag eines Parlamentariers.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist diese Tätigkeit bereits durch die Grundentschädigung finanziell abgedeckt.
+  quote: Sie ist daher durch die Grundentschädigung (Jahreseinkommen und Taggeld, sowie Pauschale Personalausgaben) bereits finanziell abgedeckt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung gibt an, dass die Berichterstattung aufgrund heutiger technischer Mittel nicht mehr aufwändig sei.
+  quote: Mit den heutigen technischen Mitteln (elektronische Protokolle und Dokumentationen) ist es auch keine aufwändige Arbeit, aus der Kommission zu berichten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 6022b34a2d2c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4960
+      outputTokens: 1164
+      seconds: 5.8
+      calls: 3
+      chf: 0.006468
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«au conseil sur mandat d''une commission»: Der deutsche Satz sagt ''aus der Kommission'', nicht ''dem Rat im Auftrag einer Kommission''. Die französische Übersetzung fügt einen zusätzlichen Akteur ''conseil'' (Rat) ein und ändert die Herkunft der Berichterstattung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«ne serait plus aussi chronophage»: Der deutsche Satz sagt ''nicht mehr aufwändig'', die französische Übersetzung sagt ''ne serait plus aussi chronophage'' (nicht mehr so zeitaufwändig). ''Chronophage'' (zeitfressend/zeitaufwändig) ist spezifischer als ''aufwändig'' und fügt eine nuancierte Tatsache hinzu, die im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«la technique actuelle simplifie le travail»: Der deutsche Satz sagt ''die Arbeit sei durch neue Technik nicht mehr aufwändig'' (Passiv: die Technik macht die Arbeit weniger aufwändig). Die französische Übersetzung sagt ''la technique actuelle simplifie le travail'' (Aktiv: die Technik vereinfacht die Arbeit). Das ist inhaltlich nah, aber ''vereinfachen'' ist nicht gleich ''nicht mehr aufwändig machen''. Zudem sagt der deutsche Satz ''neue Technik'', die Übersetzung ''technique actuelle'' (aktuelle/heutige Technik).'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:02+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:df1425f7f43127b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250432
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 7418
+    outputTokens: 1454
+    seconds: 25.5
+    calls: 5
+    chf: 0.002065
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

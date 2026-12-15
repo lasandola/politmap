@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 25.3746, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253746
+number: '25.3746'
+title:
+  de: Abgabe auf sämtliche PFAS an der Quelle
+  fr: Taxe à la source sur tous les PFAS
+  it: Tassa alla fonte su tutte le sostanze PFAS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Abgabe auf alle per- und polyfluorierten Alkylsubstanzen (PFAS) an der Quelle.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Abgabe auf sämtliche PFAS an der Quelle erhebt, um einen Fonds für langfristige externe Kosten zu schaffen.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll sich nach der Menge und dem Risiko der Substanzen richten.
+      facts: [f2]
+    - text: Laut Begründung könnten die Sanierungskosten in den nächsten 20 Jahren 26 Milliarden Franken betragen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will eine Abgabe auf PFAS-Stoffe.
+      facts: [f1]
+    - text: Mit dem Geld soll ein Fonds für Kosten in der Zukunft entstehen.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll vom Risiko und der Menge abhängen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Motion demande l'instauration d'une taxe à la source sur tous les PFAS.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral instaure une taxe à la source sur toutes les PFAS afin de créer un fonds pour les coûts externes à long terme.
+      facts: [f1]
+    - text: Le montant de la taxe doit être fixé en fonction de la quantité et du risque des substances.
+      facts: [f2]
+    - text: Selon le développement, les coûts d'assainissement pourraient s'élever à 26 milliards de francs au cours des 20 prochaines années.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Motion veut une taxe sur les PFAS.
+      facts: [f1]
+    - text: L'argent doit servir à un fonds pour les coûts futurs.
+      facts: [f1]
+    - text: Le montant dépendrait du risque et de la quantité.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede una tassa alla fonte su tutte le sostanze PFAS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale applichi una tassa alla fonte a tutte le PFAS per alimentare un fondo per i costi esterni a lungo termine.
+      facts: [f1]
+    - text: L'importo della tassa dovrebbe basarsi sulla quantità e sul rischio delle sostanze.
+      facts: [f2]
+    - text: Secondo la motivazione, i costi di risanamento nei prossimi 20 anni potrebbero ammontare a 26 miliardi di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole una tassa sulle sostanze PFAS.
+      facts: [f1]
+    - text: Il denaro serve per un fondo per i costi futuri.
+      facts: [f1]
+    - text: La tassa deve dipendere dal rischio e dalla quantità.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Abgabe auf alle per- und polyfluorierten Alkylsubstanzen (PFAS) an der Quelle einführen, um einen Fonds für langfristige externe Kosten zu schaffen.
+  quote: Der Bundesrat wird beauftragt, eine Abgabe an der Quelle auf sämtliche per- und polyfluorierten Alkylsubstanzen (PFAS) zu erheben und damit einen Fonds zu äufnen, zur Deckung der antizipierten langfristigen externen Kosten aus der Anwendung dieser Substanzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Höhe der geplanten Abgabe soll sich nach der Menge und dem Risiko der Substanzen richten und regelmässig überprüft werden.
+  quote: Die Höhe der Abgabe soll sich an der Menge und am Risiko der entsprechenden Substanzen bemessen, kostendeckend festgelegt sowie regelmässig überprüft und wenn nötig angepasst werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die geschätzten Sanierungskosten in den kommenden 20 Jahren 26 Milliarden Franken erreichen könnten.
+  quote: Die geschätzten Sanierungskosten könnten in den nächsten 20 Jahren 26 Milliarden Franken betragen, in den nächsten 20 Jahren.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine solche Abgabe die Schweizer Wirtschaft gegenüber der EU benachteiligen und einen hohen administrativen Aufwand verursachen.
+  quote: Durch eine Abgabe auf PFAS würde die Schweizer Wirtschaft, insbesondere gegenüber derjenigen in der Europäischen Union, benachteiligt. Zudem wäre eine Abgabe auf PFAS mit einem hohen administrativen Aufwand verbunden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die vorgeschlagene Abgabe eine Steuer wäre, die eine Grundlage in der Bundesverfassung erfordern würde.
+  quote: Bei der vorgeschlagenen Abgabe würde es sich überdies um eine Steuer handeln, für die zunächst eine Grundlage in der Bundesverfassung geschaffen werden müsste.
+- id: f7
+  field: response
+  lang: de
+  statement: Anstelle der Abgabe will der Bundesrat chemikalienrechtliche Verbote übernehmen, die mit dem EU-Recht abgestimmt sind.
+  quote: Stattdessen will er am eingeschlagenen Weg festhalten, mit dem EU-Recht abgestimmte chemikalienrechtliche Verbote für die Schweiz zu übernehmen und damit das Schutzniveau bezüglich menschlicher Gesundheit und Umwelt gleich hoch zu halten wie in der EU sowie Handelshemmnisse zu vermeiden.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: c57471076a6f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5069
+      outputTokens: 835
+      seconds: 3.5
+      calls: 3
+      chf: 0.005546
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement»: Laut Begründung, nicht laut Entwicklung'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0922dcef2c6b1d44
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253746
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10553
+    outputTokens: 1811
+    seconds: 27.9
+    calls: 5
+    chf: 0.002835
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''20''], nur fr: []'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4]
+      changedSentences: 3

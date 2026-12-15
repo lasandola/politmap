@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 25.096, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250096
+number: '25.096'
+title:
+  de: Schweizerisches Zivilgesetzbuch (Erwachsenenschutz). Änderung
+  fr: Code civil suisse (Protection de l’adulte). Modification
+  it: Codice civile svizzero (Protezione degli adulti). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Erwachsenenschutzrecht durch punktuelle Änderungen im Zivilgesetzbuch anpassen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Selbstbestimmung und Familiensolidarität im Erwachsenenschutzrecht stärken.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will das Gesetz zum Erwachsenenschutz ändern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter le droit de la protection de l’adulte par des modifications ponctuelles du code civil.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut renforcer le droit à l’autodétermination et la solidarité familiale en droit de la protection de l’adulte.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut changer la loi sur la protection de l’adulte.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole adeguare il diritto della protezione degli adulti con modifiche mirate al CC.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole rafforzare l¢autodeterminazione e la solidarietà nella famiglia nel quadro del diritto della protezione degli adulti.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la legge sulla protezione degli adulti.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das Erwachsenenschutzrecht durch punktuelle Änderungen im Zivilgesetzbuch (ZGB) anzupassen.
+  quote: Der Bundesrat will Selbstbestimmung und Familiensolidarität im Erwachsenenschutzrecht weiter stärken. Er schlägt dazu punktuelle Änderungen im Zivilgesetzbuch (ZGB) vor.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Selbstbestimmung dadurch erhöht werden, dass Vorsorgeaufträge schweizweit bei einer Amtsstelle hinterlegt werden können.
+  quote: Das Selbstbestimmungsrecht soll gestärkt werden, indem der Vorsorgeauftrag künftig in der ganzen Schweiz bei einer Amtsstelle hinterlegt werden kann.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass faktische Lebenspartner das Recht erhalten, ihre urteilsunfähigen Partner zu vertreten.
+  quote: Zur Stärkung der Familiensolidarität sollen künftig auch faktische Lebenspartnerinnen und Lebenspartner das Recht haben, ihre urteilsunfähigen Partnerinnen und Partner zu vertreten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kindes- und Erwachsenenschutzbehörde (KESB) soll künftig prüfen, ob nahestehende Personen als Beistand eingesetzt werden können.
+  quote: Ausserdem soll die Kindes- und Erwachsenenschutzbehörde (KESB) prüfen müssen, ob nahestehende Personen als Beiständin oder Beistand eingesetzt werden können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will die Melderegelungen so ändern, dass Personen mit Berufsgeheimnis Meldungen ohne vorherige Entbindung machen dürfen.
+  quote: So sollen auch Personen mit Berufsgeheimnis eine Meldung machen können, ohne vorher davon entbunden zu werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Meldepflicht soll auf Personen ausgeweitet werden, die beruflich regelmässig Kontakt mit hilfsbedürftigen Personen haben, auch ohne amtliche Tätigkeit.
+  quote: Zudem soll die Meldepflicht neu auf Personen ausgeweitet werden, die zwar keine amtliche Tätigkeit ausüben, jedoch beruflich regelmässig Kontakt mit hilfsbedürftigen Personen haben
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 0ee973d392f2
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 3882
+      outputTokens: 349
+      seconds: 2.4
+      calls: 3
+      chf: 0.003376
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«loi sur la protection de l’adulte»: Der deutsche Satz sagt ''das Gesetz zum Erwachsenenschutz'', was auf das Zivilgesetzbuch (Code civil) verweist, nicht auf ein separates ''Gesetz über den Erwachsenenschutz'''
+      kind: subject
+rejectedFacts:
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant die Abschaffung der umfassenden Beistandschaft, wofür das EJPD bis Ende 2026 eine Vernehmlassungsvorlage ausarbeiten soll.
+  quote: Ausserdem will der Bundesrat die umfassende Beistandschaft abschaffen. [...] Das EJPD wird bis Ende 2026 eine entsprechende Vernehmlassungsvorlage ausarbeiten.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:45:59+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:2c996993e3a4d46f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250096
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260022
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8114
+    outputTokens: 985
+    seconds: 14.6
+    calls: 4
+    chf: 0.002017
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,503 @@
+# KI-Texte zu Geschäft 25.086, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250086
+number: '25.086'
+title:
+  de: Luftfahrtgesetz. Änderung
+  fr: Loi fédérale sur l’aviation. Modification
+  it: Legge sulla navigazione aerea. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Luftfahrtgesetz ändern, um unter anderem parlamentarische Motionen umzusetzen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will gewerbsmässig tätigen Helikopterpilotinnen und -piloten mit einer nationalen Lizenz das Fliegen bis zum 65. Altersjahr ermöglichen.
+      facts: [f3]
+    - text: Die Revision sieht vor, die Gesichtserkennung für Passagiere zu gestatten, EU-Vorgaben zu Personenzuverlässigkeitsüberprüfungen umzusetzen und die Redlichkeitskultur zu verankern.
+      facts: [f6, f9, f10]
+    - text: Zudem soll der betriebliche Umfang der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
+      facts: [f5, f8]
+    - text: Laut einer Motion der KVF-N soll zudem der Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht ausgenommen werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will das Luftfahrtgesetz ändern.
+      facts: [f1]
+    - text: Helikopterpiloten sollen gewerbsmässig bis zum 65. Altersjahr fliegen dürfen.
+      facts: [f3]
+    - text: Flughäfen und Fluggesellschaften sollen die Gesichtserkennung für Passagiere nutzen dürfen.
+      facts: [f10]
+    - text: Der betriebliche Umfang der Flughäfen Zürich und Genf soll gesetzlich geschützt bleiben.
+      facts: [f5]
+    - text: Die Schweiz will neue Regeln der EU übernehmen.
+      facts: [f9]
+    - text: Die Überprüfung von Personen soll auch die Cybersicherheit einschliessen.
+      facts: [f9]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la loi sur l’aviation, notamment pour mettre en œuvre des motions parlementaires.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut permettre aux pilotes d’hélicoptère en exploitation commerciale détenteurs d’une licence nationale de voler jusqu’à l’âge de 65 ans.
+      facts: [f3]
+    - text: La révision prévoit d’autoriser la reconnaissance faciale pour les passagers, de mettre en œuvre les prescriptions de l’UE sur la vérification des antécédents et d’inscrire le principe de la culture juste dans la loi.
+      facts: [f6, f9, f10]
+    - text: De plus, le périmètre d'exploitation des aéroports de Zurich et de Genève doit rester protégé par la loi et la délégation de prestations de navigation aérienne à des prestataires étrangers doit être élargie.
+      facts: [f5, f8]
+    - text: Selon une motion de la CTT-N, le marché sectoriel des aéroports doit également être exempté de l’obligation d’effectuer des appels d’offres publics.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la loi sur l’aviation.
+      facts: [f1]
+    - text: Les pilotes d’hélicoptère pourraient voler commercialement jusqu’à 65 ans.
+      facts: [f3]
+    - text: Les aéroports et compagnies aériennes pourraient utiliser la reconnaissance faciale.
+      facts: [f10]
+    - text: Le périmètre d'exploitation des aéroports de Zurich et de Genève doit rester protégé par la loi.
+      facts: [f5]
+    - text: La Suisse veut reprendre de nouvelles règles de l’UE.
+      facts: [f9]
+    - text: La vérification des personnes inclurait aussi la cybersécurité.
+      facts: [f9]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la legge sulla navigazione aerea per attuare, tra l'altro, mozioni parlamentari.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole consentire ai piloti commerciali di elicottero con una licenza nazionale di volare fino ai 65 anni.
+      facts: [f3]
+    - text: La revisione prevede di consentire il riconoscimento facciale per i passeggeri, di attuare le norme UE sui controlli dei precedenti personali e di sancire la «cultura giusta».
+      facts: [f6, f9, f10]
+    - text: Inoltre, la portata operativa degli aeroporti di Zurigo e Ginevra deve rimanere protetta per legge e deve essere estesa la possibilità di delegare i servizi della sicurezza aerea a fornitori esteri.
+      facts: [f5, f8]
+    - text: Secondo una mozione della CTT-N, il mercato settoriale degli aeroporti deve essere esentato dall'obbligo di indire bandi di gara pubblici.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la legge sulla navigazione aerea.
+      facts: [f1]
+    - text: I piloti di elicottero devono poter volare professionalmente fino a 65 anni.
+      facts: [f3]
+    - text: Aeroporti e compagnie aeree devono poter usare il riconoscimento facciale per i passeggeri.
+      facts: [f10]
+    - text: La portata operativa degli aeroporti di Zurigo e Ginevra deve restare protetta per legge.
+      facts: [f5]
+    - text: La Svizzera vuole adottare nuove regole dell'UE.
+      facts: [f9]
+    - text: Il controllo delle persone deve includere anche la cibersicurezza.
+      facts: [f9]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Teilrevision des Luftfahrtgesetzes setzt mehrere parlamentarische Motionen um.
+  quote: Die Revision setzt mehrere parlamentarische Motionen um.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Durch die Schaffung einer nationalen Berufspilotenlizenz sollen gewerbsmässig tätige Helikopterpilotinnen und -piloten bis zum 65. Altersjahr fliegen können.
+  quote: Dadurch soll es für gewerbsmässig tätige Helikopterpilotinnen und -piloten möglich sein, bis zum 65. Altersjahr zu fliegen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Eine Motion der KVF-N fordert, den Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht auszunehmen.
+  quote: Zudem fordert eine Motion der KVF-N, den Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht auszunehmen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Betriebszeiten der Flughäfen Zürich und Genf sollen gesetzlich geschützt bleiben.
+  quote: Die Flughäfen Zürich und Genf sollen nicht nur als Gesamtanlagen, sondern auch in ihrem betrieblichen Umfang explizit gesetzlich geschützt bleiben.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Grundsätze der Redlichkeitskultur (Just Culture) sollen im Luftfahrtgesetz verankert werden.
+  quote: Diese Grundsätze sollen im LFG verankert werden.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Sensible Informationen in Audit- und Inspektionsberichten des BAZL sowie Dokumente der SUST sollen künftig nicht dem Öffentlichkeitsgesetz unterliegen.
+  quote: Künftig soll – wie bereits im Eisenbahngesetz enthalten – gesetzlich festgelegt sein, dass sensible Informationen in diesen Dokumenten geschützt sind und nicht dem Öffentlichkeitsgesetz unterliegen.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Möglichkeit zur Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter soll im Gesetz erweitert werden.
+  quote: Deshalb soll die Möglichkeit zur Übertragung solcher Dienstleistungen im LFG erweitert werden.
+- id: f9
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz will neue EU-Vorgaben zu Personen-Zuverlässigkeitsüberprüfungen umsetzen und die Überprüfungen auf den Bereich der Cybersicherheit ausweiten.
+  quote: Mit der Anpassung des Luftfahrtgesetzes setzt die Schweiz neue EU-Vorgaben um und verbessert die Abläufe. Künftig werden mehr Personengruppen überprüft, neu auch im Bereich der Cybersicherheit.
+- id: f10
+  field: initialSituation
+  lang: de
+  statement: Flughäfen und Fluggesellschaften sollen die Verwendung biometrischer Passagierdaten zur Gesichtserkennung gestattet werden.
+  quote: Um Abläufe zu vereinfachen, sollen Flughäfen und Fluggesellschaften neu biometrische Passagierdaten (Gesichtserkennung) unter Wahrung des Daten- und Persönlichkeitsschutzes verwenden dürfen.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 656 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 731 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 641 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: b362a3ce7a04
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Redlichkeitskultur»: Die Zitate sprechen von ''Grundsätzen'', nicht von ''Redlichkeitskultur''.'
+    usage:
+      inputTokens: 18698
+      outputTokens: 5736
+      seconds: 36.6
+      calls: 9
+      chf: 0.028427
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la culture juste»: Der deutsche Satz sagt ''Redlichkeitskultur'', nicht ''gerechte Kultur'''
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«inclurait aussi»: Der deutsche Satz sagt ''soll auch einschliessen'', die Übersetzung sagt ''würde auch einschliessen'' – Modalität geändert'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '««cultura giusta»»: Der deutsche Satz sagt «Redlichkeitskultur», nicht «giusta cultura» (richtige Kultur). «Giusta» ist eine falsche Übersetzung von «Redlichkeit».'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Secondo una mozione della CTT-N»: Der deutsche Satz sagt «Laut einer Motion der KVF-N», aber die Übersetzung fügt «Secondo» (gemäss/laut) als neue Tatsache hinzu, die zwar im deutschen Satz steht – warte, «Laut» = «Secondo». Prüfung: Der deutsche Satz hat «Laut einer Motion», die Übersetzung hat «Secondo una mozione». Das ist korrekt. Aber der deutsche Satz hat «zudem», das in der Übersetzung fehlt. Fehlt «zudem» = omission. Aber die Frage ist: behauptet sie eine Tatsache, die nicht im deutschen Satz steht? Nein. Ist es eine Tatsachenänderung? Nein. «zudem» weglassen ist keine Tatsachenänderung. Verdict ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«I piloti di elicottero»: Der deutsche Satz sagt «Helikopterpiloten», die Übersetzung lässt «gewerbsmässig» (professionalmente) weg und verallgemeinert auf alle Helikopterpiloten. Aber «devono poter volare professionalmente» ist im Italienischen nicht explizit, nur «finché a 65 anni». Warte: Der italienische Satz sagt «I piloti di elicottero devono poter volare professionalmente fino a 65 anni» – doch «professionalmente» ist da! Aber der deutsche Satz sagt «gewerbsmässig bis zum 65. Altersjahr», und «professionalmente» = «gewerbsmässig». Aber der deutsche Satz sagt auch «mit einer nationalen Lizenz», was im Italienischen fehlt. Das ist eine omission. Aber «omission» ohne Falschheit = ok? Nein, «omission» ist eine Art bei Befund. Aber die Regel sagt: «Fehlt eine Angabe...». Ist die Übersetzung falsch? «I piloti di elicottero» ohne «mit einer nationalen Lizenz» – das ändert den Geltungsbereich. Aber der deutsche Satz ist die Referenz. Die Übersetzung sagt nichts Falsches, lässt aber etwas aus. Laut Anweisung: «omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird». Aber hier wird die Übersetzung dadurch nicht falsch, nur unvollständig. Verdict ok? Warte, nochmal prüfen: Der deutsche Satz sagt «Helikopterpilotinnen und -piloten mit einer nationalen Lizenz». Die Übersetzung sagt «I piloti di elicottero» – ohne Einschränkung auf nationale Lizenz. Das ist eine Tatsachenänderung? Nein, es ist eine Verallgemeinerung. Aber «omission» gilt nur wenn die Übersetzung nicht falsch wird. Hier wird sie nicht falsch. Aber die Frage ist enger: «Ändert die Übersetzung eine Tatsache... oder behauptet sie eine Tatsache, die nicht im deutschen Satz steht?» – Eine fehlende Einschränkung ist keine neue Tatsache. Aber ändert sie eine Tatsache? Indirekt ja, denn der Geltungsbereich ist ein anderer. Ich denke, das ist «ok» nach den Regeln, da «omission» nur bei Befund genannt wird, und bei «ok» ist kind «none». Aber warte – die Regel sagt: «Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«nuove regole»: Der deutsche Satz sagt «neue Regeln der EU», die Übersetzung sagt «nuove regole dell''UE» – das ist korrekt. Warte, wo ist die neue Tatsache? «adottare» = «übernehmen». Das ist korrekt. Hmm, eigentlich ist das ok. Warte nochmal: Der deutsche Satz sagt «Die Schweiz will neue Regeln der EU übernehmen». Die Übersetzung sagt «La Svizzera vuole adottare nuove regole dell''UE». Das ist wörtlich korrekt. Verdict ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«cibersicurezza»: Der deutsche Satz sagt «Cybersicherheit», die Übersetzung sagt «cibersicurezza» – das ist korrekt. Warte, wo ist der Unterschied? «Die Überprüfung von Personen soll auch die Cybersicherheit einschliessen» vs «Il controllo delle persone deve includere anche la cibersicurezza». «controllo delle persone» = «Überprüfung von Personen», «deve includere» = «soll einschliessen», «cibersicurezza» = «Cybersicherheit». Das ist korrekt. Verdict ok?'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:34+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:46f532a566f252ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250086
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121029'
+    business: 20250086
+    de:
+      name: Bundesamt für Zivilluftfahrt
+      abbreviation: BAZL
+    fr:
+      name: Office fédéral de l'aviation civile
+      abbreviation: OFAC
+    it:
+      name: Ufficio federale dell'aviazione civile
+      abbreviation: UFAC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24892
+    outputTokens: 3308
+    seconds: 43.2
+    calls: 10
+    chf: 0.006302
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Betriebszeiten»: Die Zitate sprechen vom ''betrieblichen Umfang'', nicht von ''Betriebszeiten''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Betriebszeiten»: Die Zitate sprechen vom ''betrieblichen Umfang'', nicht von ''Betriebszeiten''.'
+    previous:
+      de.summary.3: Zudem sollen die Betriebszeiten der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
+      de.summaryEasy.4: Die Betriebszeiten der Flughäfen Zürich und Genf sollen gesetzlich geschützt bleiben.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Der Bundesrat will gewerbsmässig tätigen Helikopterpilotinnen und -piloten mit einer nationalen Lizenz das Fliegen bis zum 65. Altersjahr ermöglichen.
+      - Die Revision sieht vor, die Gesichtserkennung für Passagiere zu gestatten, EU-Vorgaben zu Personenzuverlässigkeitsüberprüfungen umzusetzen und die Redlichkeitskultur zu verankern.
+      - Zudem soll der betriebliche Umfang der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
+      - Laut einer Motion der KVF-N soll zudem der Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht ausgenommen werden.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7491
+        outputTokens: 868
+        seconds: 11.6
+        calls: 3
+        chf: 0.001845
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6036
+        outputTokens: 1339
+        seconds: 8.0
+        calls: 3
+        chf: 0.007639
+        structuredOutput: json_schema

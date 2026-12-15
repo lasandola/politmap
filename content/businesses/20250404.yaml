@@ -1,0 +1,438 @@
+# KI-Texte zu Geschäft 25.404, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250404
+number: '25.404'
+title:
+  de: Indirekter Gegenentwurf zur Stopfleber-Initiative
+  fr: Contre-projet indirect à l’initiative foie gras
+  it: Controprogetto indiretto all’iniziativa foie gras
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Importe von Stopfleber in die Schweiz beschränken.
+      facts: [f1]
+    summary:
+    - text: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat beantragt, die Deklarationspflicht für Tierprodukte auf Gesetzesebene zu verankern.
+      facts: [f4]
+    - text: Der Bund beobachtet die Importentwicklung von Magret, Stopfleber und Confit von Enten und Gänsen nach Einführung der Deklarationspflicht.
+      facts: [f2]
+    - text: Weitergehende Massnahmen zur Importbeschränkung sollen erfolgen, falls sich die importierte Menge fünf Jahre nach Inkrafttreten der Deklarationspflicht nicht merklich reduziert hat.
+      facts: [f3]
+    - text: Der Bundesrat beantragt, nicht auf den Gesetzesentwurf der Kommission für Wissenschaft, Bildung und Kultur Nationalrat einzutreten.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat will Stopfleberimporte beschränken.
+      facts: [f1]
+    - text: Die Pflicht zur Deklaration soll in einem Gesetz stehen.
+      facts: [f4]
+    - text: Der Bund beobachtet die Importe von Magret, Stopfleber und Confit.
+      facts: [f2]
+    - text: Gibt es nach fünf Jahren keine Senkung, folgen Importbeschränkungen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt, nicht auf den Gesetzesentwurf der Kommission für Wissenschaft, Bildung und Kultur Nationalrat einzutreten.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut restreindre les importations de foie gras en Suisse.
+      facts: [f1]
+    summary:
+    - text: La CSEC-N demande d'inscrire l'obligation de déclaration pour les produits animaux au niveau de la loi.
+      facts: [f4]
+    - text: La Confédération observe l'évolution des importations de magret, de foie gras et de confit de canard et d'oie après l'introduction de l'obligation de déclaration.
+      facts: [f2]
+    - text: Des mesures supplémentaires de restriction des importations doivent être prises si les quantités importées ne diminuent pas sensiblement cinq ans après l'entrée en vigueur de l'obligation de déclaration.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur le projet de loi de la CSEC-N.
+      facts: [f7]
+    summaryEasy:
+    - text: La CSEC-N veut limiter les importations de foie gras.
+      facts: [f1]
+    - text: L'obligation de déclaration doit figurer dans une loi.
+      facts: [f4]
+    - text: La Confédération surveille les importations de magret, de foie gras et de confit.
+      facts: [f2]
+    - text: Sans baisse après cinq ans, des restrictions d'importation suivront.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur le projet de loi de la CSEC-N.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole limitare le importazioni di foie gras in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La Commissione della scienza, dell'educazione e della cultura Consiglio nazionale propone di sancire l'obbligo di dichiarazione per i prodotti animali a livello di legge.
+      facts: [f4]
+    - text: La Confederazione monitora l'evoluzione delle importazioni di magret, foie gras e confit di anatra e oca dopo l'introduzione dell'obbligo di dichiarazione.
+      facts: [f2]
+    - text: Ulteriori misure per limitare le importazioni dovrebbero essere adottate se la quantità importata non si riduce sensibilmente cinque anni dopo l'entrata in vigore dell'obbligo di dichiarazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di non entrare in materia sul progetto di legge della Commissione della scienza, dell'educazione e della cultura Consiglio nazionale.
+      facts: [f7]
+    summaryEasy:
+    - text: La CSEC-N vuole limitare le importazioni di foie gras.
+      facts: [f1]
+    - text: L'obbligo di dichiarazione deve essere scritto in una legge.
+      facts: [f4]
+    - text: La Confederazione monitora le importazioni di magret, foie gras e confit.
+      facts: [f2]
+    - text: Se dopo cinque anni non c'è una riduzione, seguono limitazioni alle importazioni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di non entrare in materia sul progetto della CSEC-N.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wissenschaft, Bildung und Kultur des Nationalrates möchte die Stopfleberimporte in die Schweiz beschränken.
+  quote: Mit diesem sollen die Stopfleberimporte in die Schweiz beschränkt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bund soll die Importentwicklung von Magret, Stopfleber und Confit von Enten und Gänsen nach Einführung der Deklarationspflicht beobachten.
+  quote: Der Bund beobachtet die Importentwicklung von Magret, Stopfleber und Confit von Enten und Gänsen nach Einführung der Deklarationspflicht.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Weitergehende Massnahmen zur Importbeschränkung sollen erfolgen, falls sich die importierte Menge fünf Jahre nach Inkrafttreten der Deklarationspflicht nicht merklich reduziert hat.
+  quote: Er trifft weitergehende Massnahmen im Sinne einer Importbeschränkung, soweit sich die importierte Menge nach fünf Jahren seit Inkrafttreten der Deklarationspflicht nicht merklich reduziert hat.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kommission beantragt, die Deklarationspflicht für Tierprodukte auf Gesetzesebene zu verankern.
+  quote: Sie beantragt zudem, die Deklarationspflicht auf Gesetzesebene zu verankern.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Importbeschränkungen eingeführt werden sollen, wenn die Deklarationspflicht innerhalb einer Frist nicht zu einem Rückgang des Konsums führt.
+  quote: Darum soll der Initiative ein indirekter Gegenentwurf gegenübergestellt werden, der die Einführung von Importbeschränkungen vorsieht, sofern die Deklarationspflicht innert einer gesetzten Frist nicht die gewünschten Resultate erzielt, nämlich den Rückgang des Konsums von tierquälerisch erzeugten Produkten aus der Geflügelmast.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat wurde bereits per 1. Juli 2025 eine Deklarationspflicht für Stopfleber, Magret und Confit erlassen.
+  quote: Der Bundesrat hat auf den 1. Juli 2025 eine Deklarationspflicht für Stopfleber, Magret und Confit erlassen
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, nicht auf den Gesetzesentwurf der Kommission für Wissenschaft, Bildung und Kultur des Nationalrates einzutreten.
+  quote: beantragt er, nicht auf den Gesetzesentwurf der WBK-N einzutreten, da die bestehenden rechtlichen Grundlagen ausreichen, um das verfolgte Ziel zu erreichen.
+checks:
+  status: fail
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 684 Zeichen, Ziel 600
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 9b9ca5696ccb
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«für Tierprodukte»: Die Zitate sprechen nur von einer Deklarationspflicht, nicht spezifisch für Tierprodukte.'
+    usage:
+      inputTokens: 17518
+      outputTokens: 6836
+      seconds: 42.7
+      calls: 10
+      chf: 0.031019
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«surveille»: Der deutsche Satz sagt ''beobachtet'', nicht ''überwacht/surveille''. ''Surveiller'' impliziert aktivere Kontrolle als ''beobachten''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non c''è una riduzione»: Der deutsche Satz sagt ''keine Senkung'', die Übersetzung sagt ''non c''è una riduzione'' – im Deutschen ist die Senkung der importierten Menge gemeint, im Italienischen könnte ''riduzione'' allgemeiner verstanden werden, aber der Hauptunterschied ist: Der deutsche Satz sagt ''Gibt es nach fünf Jahren keine Senkung'', die Übersetzung sagt ''Se dopo cinque anni non c''è una riduzione''. Die Übersetzung lässt den Bezug zur ''importierten Menge'' weg, die im Deutschen implizit ist durch ''Importbeschränkungen'' als Folge. Allerdings prüfe ich nochmals: Der deutsche Satz ''Gibt es nach fünf Jahren keine Senkung'' ist unvollständig ohne Kontext, aber aus dem vorherigen Satz ist klar, dass die Senkung der importierten Menge gemeint ist. Die Übersetzung ''non c''è una riduzione'' ist ohne Bezug zur Menge unbestimmter. Aber eigentlich ist der Hauptfehler: Die Übersetzung sagt ''non c''è una riduzione'' (es gibt keine Reduktion), der deutsche Satz sagt ''keine Senkung'' – das ist inhaltlich gleich. Ich korrigiere: Beide sind inhaltlich gleich. Der Bezug zur Menge fehlt in beiden Sätzen explizit und muss aus dem Kontext erschlossen werden. Verdict: ok. Warte, ich prüfe nochmals genauer: Der deutsche Satz ''Gibt es nach fünf Jahren keine Senkung, folgen Importbeschränkungen'' – ''Senkung'' bezieht sich auf die ''importierte Menge'' aus dem vorherigen Satz. Die Übersetzung ''non c''è una riduzione'' – ''riduzione'' bezieht sich implizit auf die Importe aus dem vorherigen Satz. Beide sind inhaltlich gleich. verdict: ok.'
+      kind: subject
+rejectedFacts:
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt Nichteintreten auf die Vorlage.
+  quote: Der Bundesrat beantragt Nichteintreten auf die Vorlage.
+  reason: Feld responseProposal gibt es nicht
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:00+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:4c65d00a59191824
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250404
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 32768
+    outputTokens: 3185
+    seconds: 47.0
+    calls: 10
+    chf: 0.007828
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«weitere Verbote»: Das Zitat sagt ''weitergehende Massnahmen im Sinne einer Importbeschränkung'', nicht ''Verbote''. Importbeschränkung ist weiter gefasst als Verbot.'
+    previous:
+      de.summaryEasy.4: Gibt es nach fünf Jahren keine Senkung, folgen weitere Verbote.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-15'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat will die Deklarationspflicht für Tierprodukte auf Gesetzesebene verankern.
+      - Der Bund soll die Importentwicklung von Magret, Stopfleber und Confit von Enten und Gänsen beobachten.
+      - Falls sich die importierte Menge fünf Jahre nach Inkrafttreten der Deklarationspflicht nicht merklich reduziert hat, sollen weitergehende Massnahmen zur Importbeschränkung erfolgen.
+      - Der Bundesrat beantragt, nicht auf den Entwurf einzutreten, da die bestehenden rechtlichen Grundlagen ausreichen.
+      summaryEasy:
+      - Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat will Importe von Stopfleber beschränken.
+      - Eine Pflicht zur Kennzeichnung soll im Gesetz stehen.
+      - Der Bund soll die Menge der Importe beobachten.
+      - Gibt es nach fünf Jahren keine Senkung, folgen Importbeschränkungen.
+      - Der Bundesrat will den Entwurf nicht annehmen.
+      - Laut Bundesrat reichen die aktuellen Gesetze aus.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 10287
+        outputTokens: 1260
+        seconds: 18.2
+        calls: 3
+        chf: 0.002561
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5561
+        outputTokens: 1505
+        seconds: 9.0
+        calls: 3
+        chf: 0.007852
+        structuredOutput: json_schema

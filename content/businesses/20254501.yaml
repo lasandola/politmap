@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 25.4501, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254501
+number: '25.4501'
+title:
+  de: Parallelimporte von Generika zulassen und Patientensicherheit gewährleisten
+  fr: Autoriser l’importation parallèle de médicaments génériques tout en garantissant la protection des patients
+  it: Autorizzare l’importazione parallela di generici garantendo la protezione dei pazienti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert die Zulassung und Vergütung von Parallelimporten von Generika.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Anpassung der gesetzlichen Grundlagen, damit Parallelimporte von Generika in die Schweiz möglich sind und die obligatorische Krankenpflegeversicherung diese unter Wahrung der Patientensicherheit vergütet.
+      facts: [f1]
+    - text: Laut Begründung könnten dadurch 300 bis 500 Millionen Franken eingespart werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Import von Generika aus dem Ausland erleichtern.
+      facts: [f1]
+    - text: Die obligatorische Krankenpflegeversicherung soll diese Medikamente bezahlen.
+      facts: [f1]
+    - text: Die Patientensicherheit muss dabei gewährt bleiben.
+      facts: [f1]
+    - text: Laut Begründung könnten so 300 bis 500 Millionen Franken gespart werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Mo. demande l'autorisation et le remboursement des importations parallèles de médicaments génériques.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande d'adapter les bases légales afin que les médicaments génériques puissent être importés parallèlement en Suisse et que ceux-ci soient pris en charge par l'assurance obligatoire des soins en garantissant la sécurité des patients.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait permettre d'économiser 300 à 500 millions de francs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Mo. veut faciliter l'importation de génériques depuis l'étranger.
+      facts: [f1]
+    - text: L'assurance obligatoire des soins doit payer ces médicaments.
+      facts: [f1]
+    - text: La sécurité des patients doit être garantie.
+      facts: [f1]
+    - text: Selon le développement, on pourrait économiser 300 à 500 millions de francs.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede l'autorizzazione e il rimborso delle importazioni parallele di generici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali affinché le importazioni parallele di generici in Svizzera siano possibili e l'assicurazione obbligatoria delle cure medico-sanitarie le rimborsi, garantendo la sicurezza dei pazienti.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe consentire un risparmio tra 300 e 500 milioni di franchi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole facilitare l'importazione di generici dall'estero.
+      facts: [f1]
+    - text: L'assicurazione obbligatoria delle cure medico-sanitarie deve pagare questi farmaci.
+      facts: [f1]
+    - text: La sicurezza dei pazienti deve essere garantita.
+      facts: [f1]
+    - text: Secondo la motivazione, si potrebbero risparmiare 300-500 milioni di franchi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, um Parallelimporte von Generika in die Schweiz zu ermöglichen und deren Vergütung durch die obligatorische Krankenpflegeversicherung unter Wahrung der Patientensicherheit zu erlauben.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen dahingehend anzupassen, dass Generika parallel in die Schweiz importiert und von der obligatorischen Krankenpflegeversicherung (OKP) unter Gewährleistung der Patientensicherheit vergütet werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schätzt die möglichen Einsparungen durch die Vergütung von parallel importierten Generika auf 300 bis 500 Millionen Franken.
+  quote: Die Einsparungen durch die Vergütung von parallel importierten Generika werden auf 300–500 Millionen Franken geschätzt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Parallelimport von Arzneimitteln, einschliesslich Generika, bereits heute gemäss dem Heilmittelgesetz möglich.
+  quote: Der Parallelimport von Arzneimitteln gemäss Art. 14 Abs. 2 und 3 des Heilmittelgesetzes (HMG, SR 812.21) ist bereits heute möglich und das Verfahren wird auch für den Parallelimport von Arzneimitteln mit einem bekannten Wirkstoff (Generika) genutzt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält den geforderten Parallelimport durch Leistungserbringer aufgrund geringer Anreize und eines hohen administrativen Aufwands für schwierig umsetzbar.
+  quote: Den geforderten Parallelimport durch Leistungserbringer (Apotheken, Spitäler, Ärzte) erachtet der Bundesrat als schwierig umsetzbar.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 612b50700033
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5017
+      outputTokens: 846
+      seconds: 6.1
+      calls: 3
+      chf: 0.005548
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«dall''estero»: Der deutsche Satz sagt nicht explizit, dass die Generika aus dem Ausland kommen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ab53b727e955c53a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254501
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9647
+    outputTokens: 1378
+    seconds: 17.7
+    calls: 4
+    chf: 0.002481
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

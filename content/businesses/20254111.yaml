@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 25.4111, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254111
+number: '25.4111'
+title:
+  de: Schutz der Arbeitsplätze in der Schweiz. Keine Verlagerung durch Bundesbetriebe
+  fr: Protection des emplois en Suisse. Interdire aux entreprises appartenant à la Confédération de délocaliser des postes à l'étranger
+  it: Tutela dei posti di lavoro in Svizzera. No alla delocalizzazione da parte delle aziende di proprietà della Confederazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Unternehmen mit Mehrheitsbeteiligung des Bundes keine Arbeitsplätze ins Ausland verlagern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Rechtsgrundlage, um die Verlagerung von Arbeitsplätzen ins Ausland durch Unternehmen mit Sitz in der Schweiz und Mehrheitsbeteiligung des Bundes zu verhindern.
+      facts: [f1]
+    - text: Laut Begründung plant die Schweizerische Post, bis 2030 200 IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig ebenso viele in der Schweiz abzubauen.
+      facts: [f2]
+    - text: Der Bundesrat führt aus, dass eine Einschränkung der unternehmerischen Freiheit die Konkurrenzfähigkeit der Unternehmen beeinträchtigen könnte, und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will Arbeitsplätze in der Schweiz schützen.
+      facts: [f1]
+    - text: Unternehmen mit Mehrheitsbeteiligung des Bundes sollen keine Stellen ins Ausland verlagern.
+      facts: [f1]
+    - text: Die Schweizerische Post plant laut Begründung den Abbau von 200 IT-Stellen in der Schweiz.
+      facts: [f2]
+    - text: Stattdessen sollen bis 2030 200 neue Stellen in Portugal entstehen.
+      facts: [f2]
+    - text: Der Bundesrat befürchtet eine schlechtere Konkurrenzfähigkeit der Unternehmen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Rechtsgrundlage, um zu verhindern, dass Unternehmen mit Sitz in der Schweiz und Mehrheitsbeteiligung des Bundes Arbeitsplätze ins Ausland verlagern.
+  quote: Der Bundesrat wird beauftragt, die Rechtsgrundlage so anzupassen, dass Unternehmen mit Mehrheitsbeteiligung des Bundes und Sitz in der Schweiz keine Arbeitsplätze ins Ausland verlagern dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweizerische Post plant, bis 2030 200 neue IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig in der Schweiz ebenso viele abzubauen.
+  quote: Nun hat aber - ein alarmierendes Beispiel - die Schweizerische Post jüngst entschieden, bis 2030 200 neue IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig in der Schweiz ebenso viele Arbeitsplätze abzubauen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gefährdet die Auslagerung die strategische Widerstandsfähigkeit des Landes und wirft Sicherheitsbedenken auf, insbesondere bei der elektronischen Stimmabgabe oder dem Briefgeheimnis.
+  quote: Wenn Tätigkeiten wie die elektronische Stimmabgabe oder der Schutz des Briefgeheimnisses ausländischen Strukturen anvertraut werden, könnte dies das Vertrauen in den öffentlichen Dienst und die Fähigkeit des Staates, seine digitale Souveränität zu gewährleisten, trüben.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat nimmt dieser grundsätzlich keinen Einfluss auf das operative Geschäft der bundesnahen Unternehmen.
+  quote: Auf das operative Geschäft nimmt der Bundesrat hingegen grundsätzlich keinen Einfluss.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass eine Einschränkung der unternehmerischen Freiheit beim Aufbau von Stellen im Ausland die Konkurrenzfähigkeit der Unternehmen in der Schweiz beeinträchtigen könnte.
+  quote: Eine Einschränkung der unternehmerischen Freiheit der Unternehmen in Bezug auf den Aufbau von Stellen im Ausland könnte ihre Konkurrenzfähigkeit in der Schweiz beeinträchtigen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 200'
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.3, Richtwert 60
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/sr/session_5215/20261211T152612Z
+  downloadedAt: '2026-12-11T15:26:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:21d5809056a96beb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254111
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7942
+    outputTokens: 1123
+    seconds: 19.2
+    calls: 4
+    chf: 0.002038
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 200'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summaryEasy.3: Zahl ohne Beleg steht noch im Satz: 200)'
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution, number_not_in_quotes'

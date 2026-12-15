@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 25.482, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250482
+number: '25.482'
+title:
+  de: Verluste aus der Strombeschaffung an die Grundversorgungstarife anrechnen
+  fr: Imputer les pertes des achats d'électricité aux tarifs d'approvisionnement de base
+  it: Le perdite derivanti dall'acquisto di elettricità devono essere computate nelle tariffe del servizio universale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Anrechnung von Strombeschaffungsverlusten an die Grundversorgungstarife ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Verteilnetzbetreiber Verluste aus der Strombeschaffung an die Grundversorgungstarife anrechnen dürfen.
+      facts: [f1]
+    - text: Statt der reinen Beschaffungskosten sollen künftig die Nettokosten aller notwendigen Geschäfte einfliessen.
+      facts: [f2]
+    - text: Die Eidgenössische Elektrizitätskommission soll die Beschaffungsstrategie sowie die Dokumentation kontrollieren.
+      facts: [f5]
+    - text: Laut Bundesrat sollen Stromkunden in der Grundversorgung dadurch von stabileren Tarifen profitieren.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regelung für Stromtarife ändern.
+      facts: [f1]
+    - text: Verteilnetzbetreiber sollen Verluste beim Stromkauf an die Tarife weitergeben dürfen.
+      facts: [f1]
+    - text: Gewinne müssen dabei abgezogen werden.
+      facts: [f3]
+    - text: Die Eidgenössische Elektrizitätskommission soll die Dokumentation kontrollieren.
+      facts: [f5]
+    - text: Laut Bundesrat führt dies zu stabileren Tarifen für die Kunden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut permettre d'imputer les pertes des achats d'électricité aux tarifs d'approvisionnement de base.
+      facts: [f1]
+    summary:
+    - text: L'Iv.pa. demande que les gestionnaires de réseau de distribution puissent imputer les pertes des achats d'électricité aux tarifs d'approvisionnement de base.
+      facts: [f1]
+    - text: Au lieu des seuls coûts d'acquisition, les coûts nets de toutes les transactions nécessaires devraient être pris en compte à l'avenir.
+      facts: [f2]
+    - text: La Commission fédérale de l'électricité doit contrôler la stratégie d'approvisionnement ainsi que la documentation des achats et des ventes.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les clients de l'approvisionnement de base devraient ainsi bénéficier de tarifs plus stables.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier une règle sur les tarifs d'électricité.
+      facts: [f1]
+    - text: Les gestionnaires de réseau pourraient répercuter les pertes d'achat sur les tarifs.
+      facts: [f1]
+    - text: Les gains doivent être déduits.
+      facts: [f3]
+    - text: La Commission fédérale de l'électricité doit contrôler la documentation.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, cela donne des tarifs plus stables pour les clients.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'Iv.pa. vuole permettere di computare le perdite d'acquisto di elettricità nelle tariffe del servizio universale.
+      facts: [f1]
+    summary:
+    - text: L'Iniziativa parlamentare chiede che i gestori delle reti di distribuzione possano computare le perdite derivanti dall'acquisto di energia elettrica nelle tariffe del servizio universale.
+      facts: [f1]
+    - text: In futuro, invece dei soli costi di acquisizione, dovrebbero essere computati i costi netti di tutte le operazioni economiche necessarie.
+      facts: [f2]
+    - text: La Commissione federale dell'energia elettrica deve controllare la strategia d'acquisto e la relativa documentazione.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, i clienti del servizio universale dovrebbero così beneficiare di tariffe più stabili.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole cambiare una regola sulle tariffe dell'elettricità.
+      facts: [f1]
+    - text: I gestori delle reti dovrebbero poter ribaltare le perdite d'acquisto sulle tariffe.
+      facts: [f1]
+    - text: Gli eventuali utili devono essere detratti.
+      facts: [f3]
+    - text: La Commissione federale dell'energia elettrica deve controllare la documentazione.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, ciò porterà a tariffe più stabili per i clienti.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die parlamentarische Initiative zielt darauf ab, Verteilnetzbetreibern die Anrechnung von Verlusten aus der Strombeschaffung an die Grundversorgungstarife zu ermöglichen.
+  quote: Mit 17 zu 8 Stimmen hat die Kommission einen Erlassentwurf zur Änderung eines Artikels des Stromversorgungsgesetzes im Rahmen der parlamentarischen Initiative 25.482 verabschiedet mit dem Ziel, den Verteilnetzbetreibern zu ermöglichen, Verluste aus der Strombeschaffung den Grundversorgungstarifen anzurechnen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Künftig sollen die Nettokosten aller notwendigen Geschäfte anstelle der reinen Beschaffungskosten in die Grundversorgungstarife einfließen.
+  quote: Künftig sollen deshalb die Nettokosten aller notwendigen Geschäfte anstatt die reinen Beschaffungskosten in die Grundversorgungstarife eingerechnet werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Änderung von Art. 6 Abs. 5bis StromVG sieht vor, dass Verluste aus dem Verkauf von Überschüssen aufgrund von Nachfrageschwankungen berücksichtigt und etwaige Gewinne gegengerechnet werden.
+  quote: Art. 6 Abs. 5bis StromVG soll dahingehend präzisiert werden, dass Verluste der Verteilnetzbetreiber aus dem Verkauf von Überschüssen, die aus Nachfrageschwankungen resultieren, in den Tarifen der Grundversorgung berücksichtigt werden. Gewinne, die ebenfalls entstehen können, sind gegenzurechnen, so dass von Nettokosten die Rede ist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die geschätzten Verluste der Branche für das Jahr 2024 belaufen sich auf über 450 Millionen Franken.
+  quote: Die Verluste belaufen sich für die gesamte Branche auf mehrere hundert Millionen Franken pro Jahr (geschätzte Verluste für 2024 von über 450 Millionen Franken und laut Hochrechnungen von rund 300 Millionen Franken für 2025).
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Eidgenössische Elektrizitätskommission soll die Beschaffungsstrategie sowie die Dokumentation der Käufe und Verkäufe kontrollieren.
+  quote: Die Beschaffungsstrategie sowie die Dokumentation der Käufe und Verkäufe sollen der Kontrolle durch die Eidgenössische Elektrizitätskommission unterliegen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat begrüsst die geplante Anpassung des Stromversorgungsgesetzes, damit Stromkunden in der Grundversorgung von stabileren Tarifen profitieren.
+  quote: Stromkunden in der Grundversorgung sollen so künftig von stabileren Tarifen profitieren. Der Bundesrat begrüsst die geplante Anpassung des Stromversorgungsgesetzes.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 19.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-15'
+    promptVersion: '9'
+    textsHash: 1b232692a963
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11827
+      outputTokens: 4186
+      seconds: 41.5
+      calls: 6
+      chf: 0.019654
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«des achats et des ventes»: Der deutsche Satz erwähnt keine Dokumentation von Käufen und Verkäufen, sondern nur die Dokumentation allgemein.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les gains doivent être déduits»: Der deutsche Satz sagt, Gewinne müssen abgezogen werden (aus den Verlusten), die französische Übersetzung sagt, Gewinne selbst sollen abgezogen werden – was semantisch anders ist und im Kontext nicht passt.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«i costi netti di tutte le operazioni economiche necessarie»: Der deutsche Satz sagt «Nettokosten aller notwendigen Geschäfte», nicht «Kosten» allgemein; «operazioni economiche» ist ungenau, aber «netti» entspricht «Netto-». Kein Befund bei genauerer Betrachtung – beides sind Geschäfte/Kosten. Warte: «invece dei soli costi di acquisizione» = «statt der reinen Beschaffungskosten», «dovrebbero essere computati» = «sollen einfliessen». Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«del servizio universale»: Der deutsche Satz sagt «Stromkunden in der Grundversorgung», nicht «Kunden des Universaldienstes». «Grundversorgung» = «servizio universale» ist die amtliche Übersetzung, also kein Befund. Warte: Der deutsche Satz sagt «Stromkunden in der Grundversorgung», die Übersetzung sagt «clienti del servizio universale». Das ist die gleiche Bedeutung, amtliche Übersetzung. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5215/20261211T154419Z
+  downloadedAt: '2026-12-11T15:46:07+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:6699c72766385b69
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250482
+generated:
+  date: '2026-12-15'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18776
+    outputTokens: 2028
+    seconds: 27.1
+    calls: 7
+    chf: 0.004566
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Nettokosten aller notwendigen Geschäfte»: Die Zitate sprechen von Nettokosten aus dem Verkauf von Überschüssen aufgrund von Nachfrageschwankungen, nicht von ''allen notwendigen Geschäften'' allgemein.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«kontrolliert»: Die Zitate sagen, die Dokumentation soll der Kontrolle unterliegen, nicht dass die Kommission die Käufe und Verkäufe selbst direkt kontrolliert (Zukunft/Modalität unklar).'
+    previous:
+      de.summary.2: Statt der reinen Beschaffungskosten sollen künftig die Nettokosten aller notwendigen Geschäfte einfliessen, wobei Gewinne gegengerechnet werden.
+      de.summaryEasy.4: Die Eidgenössische Elektrizitätskommission kontrolliert die Käufe und Verkäufe.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
