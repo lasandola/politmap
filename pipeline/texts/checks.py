@@ -742,7 +742,8 @@ def glossary_form_findings(
         words = []
         for e in entries:
             name = (e.get(lang) or {}).get("name") or ""
-            first = normalize(name).split()[0] if name.strip() else ""
+            parts = normalize(name).split()
+            first = parts[0] if parts else ""
             if e.get("field") in generic and first[:1].isupper() and first not in words:
                 words.append(first)
         official = [source.title, source.type_name, source.author, source.authority]

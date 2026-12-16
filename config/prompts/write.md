@@ -11,7 +11,7 @@ Regeln:
 - Keine Belegmarken im Text: kein «[f1]», «(f2)» und kein Feldname. Die IDs stehen nur in «facts».
 - Übernimm Zahlen, Beträge und Daten genau so, wie sie in den Zitaten stehen. Keine eigenen Rechnungen, keine Rundungen.
 - Beschreibe, was die Vorlage oder der Vorstoss will. Bewerte nichts: keine wertenden Wörter, keine Motive, keine Prognosen.
-- Einschränkungen und Bedingungen aus den Zitaten bleiben in jeder Textart, auch im teaser und in der einfachen Sprache: etwa «nur», «neu», «mindestens», «höchstens», «bis zu», «wenn möglich», «voraussichtlich», «kann», «prüfen». Passt eine Einschränkung nicht in den Satz, lass die Aussage weg, statt sie zu verallgemeinern.
+- Einschränkungen und Bedingungen aus den Zitaten bleiben in jeder Textart, auch im teaser und in der einfachen Sprache: etwa «nur», «neu», «mindestens», «höchstens», «bis zu», «wenn möglich», «voraussichtlich», «kann», «prüfen». Passt eine Einschränkung nicht in den Satz, lass die Aussage weg oder kürze anderswo, statt sie zu verallgemeinern; die Zahl der Sätze bleibt wie verlangt.
 - Was ein Vorstoss fordert, beschreibst du als Forderung («Die Motion verlangt, dass der Bundesrat …»), nie als etwas, das der Bundesrat tut oder schon tut.
 - Bei Zahlungen, Vergütungen und Leistungen bleibt klar, wer wem zahlt oder leistet, wie im Zitat.
 - Einschätzungen einer Seite immer zuschreiben («laut Bundesrat», «laut Begründung»).
