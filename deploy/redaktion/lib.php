@@ -26,8 +26,8 @@ const MAX_FACTS = 30;               // Belege pro Satz
 // Läufe aus dem Dashboard (POST api/lauf). KI-Texte: texte.yml, immer run und direct.
 const TEXTS_WORKFLOW = 'texte.yml';
 // «Jetzt veröffentlichen»: Datenlauf, der alle Textänderungen auf main auf die Website bringt.
-// Vorläufiges Ziel; Workflow und Eingaben legt der Betrieb fest, nur hier ändern.
-const PUBLISH_RUN = ['workflow' => 'zeitplan.yml', 'inputs' => ['publish' => 'true']];
+// publish an, slot leer, texte aus (ohne KI-Kosten); JSON-Wahrheitswerte wie im Auslöser.
+const PUBLISH_RUN = ['workflow' => 'zeitplan.yml', 'inputs' => ['publish' => true, 'texte' => false]];
 // Status eines Laufs, der noch auf seinen Start wartet (concurrency): Ein neuer Start derselben
 // Gruppe verdrängte ihn, darum startet der Zugang dann nicht.
 const WAITING = ['queued', 'pending', 'waiting', 'requested'];

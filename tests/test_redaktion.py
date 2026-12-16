@@ -381,7 +381,7 @@ def test_ki_dashboard(site):
     assert FakeGitHub.dispatches[-1] == {
         "workflow": "zeitplan.yml",
         "ref": "main",
-        "inputs": {"publish": "true"},
+        "inputs": {"publish": True, "texte": False},
     }
 
     # Wartet schon ein Lauf derselben Gruppe, startet nichts (ein neuer verdrängte ihn)
