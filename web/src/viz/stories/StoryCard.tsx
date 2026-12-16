@@ -1,18 +1,23 @@
-import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { BusinessAcross, CouncilKey, DraftText, GroupCode, LocalizedText, Stories, StoryCard, StoryDecision, StoryPatternCouncil, StoryStack, StoryVote } from '../../data/types'
+import { type CSSProperties, type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { BusinessAcross, CouncilKey, DraftText, GroupCode, LocalizedText, Stories, StoryCard, StoryDecision, StoryPattern, StoryStack, StoryVote } from '../../data/types'
 import { formatDay, listJoin, pct, pick, useI18n } from '../../i18n'
 import type { Messages } from '../../i18n'
 import { Link } from '../../layout/Link'
 import { COUNCILS } from '../../lib/combined'
-import { businessPath, sessionPagePath, storiesPath } from '../../lib/route'
+import { groupColor } from '../../lib/groups'
+import { businessPath, sectionPath, sessionBusinessesPath, sessionPagePath, storiesPath } from '../../lib/route'
 import { ShareButton } from '../../layout/ShareButton'
 import { sessionTitle } from '../../lib/sessions'
 import {
   type DecisionSay,
+  type Matter,
+  type StoryOutro,
+  type ViewCard,
+  dayNum,
+  majoritySide,
+  sessionMatters,
+  type DecisionSign,
   type InitKind,
-  bandMax,
-  byCouncil,
-  cardCouncils,
   cardSplit,
   cardTone,
   decisionSay,
@@ -24,8 +29,6 @@ import {
   longName,
   multiDraft,
   otherCouncil,
-  patternVerdict,
-  patternWord,
   scoreMode,
   sessionStatus,
   shortName,
@@ -38,9 +41,9 @@ import { PlayPauseButton } from '../PlayPauseButton'
 import { TopicIcon } from '../Topics'
 import { LazyBundeshaus } from './lazy'
 import { BrandMark, BrandName } from '../../layout/BrandMark'
-import { DecisionMark, KeyMark, StoryBand, StoryBoxes, StoryHall } from './figures'
+import { DecisionMark, KeyMark, StoryBoxes, StoryHall } from './figures'
 import { FitList } from './FitList'
-import { boxLayout, cardAnchor, councilSeats, dayShort, standOfStories, storyParam, voteSeats } from './helpers'
+import { boxLayout, cardAnchor, dayShort, standOfStories, storyParam, voteSeats } from './helpers'
 import { useStoriesStandHeads } from '../../lib/standHeads'
 
 // Eine Karte der Session-Stories (Tafeln StoriesTag, StoriesFarben, StoriesQuer; Runde 4, 12.12.2026;
@@ -89,6 +92,140 @@ export function StoryCardView({
   ctx,
   quer,
   controls,
+  heading = 'h3',
+}: {
+  card: ViewCard
+  ctx: CardContext
+  quer: boolean
+  controls?: CardControls
+  heading?: 'h2' | 'h3'
+}) {
+  if (card.type === 'outro') return <OutroCard card={card} ctx={ctx} quer={quer} controls={controls} heading={heading} />
+  return <DataCard card={card} ctx={ctx} quer={quer} controls={controls} heading={heading} />
+}
+
+// Kopf der Karte im Betrachter: Fortschritt, Teilen, Anhalten und Schliessen (Tafeln IG*: Rat und Tag
+// stehen im Kicker der Karte, nicht doppelt im Kopf). Auf der Seite eines Stapels ohne Kopf.
+function CardTop({ c, at, stories, stack }: { c?: CardControls; at: number | undefined; stories: Stories; stack: StoryStack }) {
+  const { lang, m } = useI18n()
+  if (!c) return null
+  return (
+    <header className="st-top">
+      {/* Fortschritt nur als Bild: blättern über Pfeile, Tasten, Wischen und Tippen; die Stelle sagt die Ansage */}
+      <div className="st-segs" aria-hidden="true">
+        {Array.from({ length: c.count }, (_, i) => (
+          <span key={i} className="st-seg">
+            {i < c.index && <span className="st-seg-fill" />}
+            {i === c.index &&
+              (c.active && !c.reduced ? (
+                <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing && !c.held ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
+              ) : (
+                <span className="st-seg-fill" />
+              ))}
+          </span>
+        ))}
+      </div>
+      <div className="st-headrow">
+        <div className="st-btns">
+          {at != null && (
+            <ShareButton
+              anchor={cardAnchor(at)}
+              path={storiesPath(lang, stories.sessionId, stack.id)}
+              title={m.stories.goTo(at + 1, c.count)}
+              iconOnly
+              className="st-btn st-share"
+            />
+          )}
+          {!c.reduced && (
+            <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
+          )}
+          <button type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+// Fuss: im Betrachter hochkant die Pfeile mit dem Link dazwischen, darunter Wortmarke links und rechts
+// Quelle mit Stand (ein Wert für alle Räte, A101) und die Adresse (Tafeln IG*). Schluss: nur der Hinweis.
+function CardFoot({
+  c,
+  href,
+  linkText,
+  tab,
+  src,
+  logo = true,
+}: {
+  c?: CardControls
+  href: string | null
+  linkText: string
+  tab: number | undefined
+  src: ReactNode
+  logo?: boolean
+}) {
+  const { m } = useI18n()
+  const arrows = !!c?.footArrows
+  return (
+    <footer className="st-foot">
+      {(arrows || href) && (
+        <div className="st-foot-row">
+          {arrows && (
+            <button type="button" className="st-arrow prev" onClick={c!.onPrev} disabled={c!.index === 0} aria-label={m.stories.prev}>
+              <Chevron dir={-1} />
+            </button>
+          )}
+          {href && (
+            <Link className="st-link" href={href} tabIndex={tab}>
+              {linkText}
+              {' →'}
+            </Link>
+          )}
+          {arrows && (
+            <button type="button" className="st-arrow next" onClick={c!.onNext} disabled={c!.index === c!.count - 1} aria-label={m.stories.next}>
+              <Chevron dir={1} />
+            </button>
+          )}
+        </div>
+      )}
+      {/* Wortmarke und Quelle in einer Zeile (Tafeln IG*): die Karte trägt ihren Absender auch geteilt */}
+      <div className={`st-src-row${logo ? '' : ' st-src-only'}`}>
+        {logo && (
+          <span className="st-logo" aria-hidden="true">
+            <BrandMark className="brand-mark" />
+            <BrandName name={m.brand} />
+          </span>
+        )}
+        {src}
+      </div>
+    </footer>
+  )
+}
+
+// Quelle und Stand rechts im Fuss: «Quelle: Parlamentsdienste · Stand …», darunter fett die Adresse;
+// bei vorläufigen Daten «Vorläufig» davor
+function SourceLines({ stories }: { stories: Stories }) {
+  const { m } = useI18n()
+  const stand = standOfStories(useStoriesStandHeads(stories), m)
+  if (!stand) return null
+  return (
+    <p className="st-src">
+      {m.stories.ig.source(stand)}
+      <br />
+      {stories.status === 'provisional' && `${m.stories.ig.provisional} · `}
+      <strong>{m.stories.ig.site}</strong>
+    </p>
+  )
+}
+
+function DataCard({
+  card,
+  ctx,
+  quer,
+  controls,
   heading: Heading = 'h3',
 }: {
   card: StoryCard
@@ -100,17 +237,13 @@ export function StoryCardView({
   const { lang, m } = useI18n()
   const { stories, stack, done, today } = ctx
   const tone = cardTone(card)
-  const councils = cardCouncils(card)
   const sofar = card.scope === 'sofar'
-  const day = dayShort(stack.date, m)
-  const headCouncil = councils.length > 1 ? m.stories.both : councils.length ? m.council[COUNCIL[councils[0]]] : m.stories.both
-  const standHeads = useStoriesStandHeads(stories)
-  const stand = standOfStories(standHeads, m)
   const sessionHref = sessionPagePath(lang, stories.sessionId)
-  // Entscheidkarte: Schale des Geschäfts für den KI-Satz und die Anzahl Entwürfe (lädt einmal je Schale)
+  // Entscheidkarte: Schale des Geschäfts für die Anzahl Entwürfe (lädt einmal je Schale)
   const biz = useBusiness(card.type === 'decision' ? String(card.businessId) : null)
   const business = biz?.state === 'ready' ? biz.data : biz?.state === 'error' ? null : undefined
-  // Einordnung und «bisher»: Schalen der genannten Geschäfte für die Anzahl Entwürfe
+  // Einordnung, «bisher» und «Wer mit wem»: Schalen der genannten Geschäfte für die Anzahl Entwürfe
+  const matters = card.type === 'pattern' ? sessionMatters(stories, stack.date) : []
   const shells = useBusinesses(
     card.type === 'overview' && card.scope === 'day'
       ? headlineCards(card, stack.cards).map((d) => d.businessId)
@@ -126,8 +259,9 @@ export function StoryCardView({
   const tab = c && !c.active ? -1 : undefined
   const at = ctx.index ?? c?.index
   const bizHref = (id: number) => `${businessPath(lang, id)}${at != null ? `?story=${storyParam(stories.sessionId, stack.id, at)}` : ''}`
-  const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref, bizHref })
-  const split = quer && cardSplit(card)
+  const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref, bizHref, matters })
+  // «Wer mit wem» (pattern) quer als eine Fläche mit Liste wie «Ausserdem»
+  const split = quer && cardSplit(card) && card.type !== 'pattern'
   // Daten auf Weiss. Hochkant teilen sich Karten ausser der Einordnung in eine
   // farbige obere Fläche (Entscheid Cornflower, übrige Rot) mit Titel und eine weisse untere mit Zahl und Bild.
   // Quer bleibt eine Fläche je Karte; nur die Entscheidkarte ist dort dunkel (Fraktionsfarben der dunklen Stufe).
@@ -139,57 +273,12 @@ export function StoryCardView({
   // Inhalt rechts hängt auch an der Schale des Geschäfts (Entwurf, Satz): neu messen, sobald sie geladen ist
   const fit = useTextFit(textRef, split, `${lang}|${card.type}|${body.title}|${biz?.state ?? ''}`)
 
-  const top = (
-    <header className="st-top">
-      {c && (
-        // Fortschritt nur als Bild: blättern über Pfeile, Tasten, Wischen und Tippen; die Stelle sagt die Ansage
-        <div className="st-segs" aria-hidden="true">
-          {Array.from({ length: c.count }, (_, i) => (
-            <span key={i} className="st-seg">
-              {i < c.index && <span className="st-seg-fill" />}
-              {i === c.index &&
-                (c.active && !c.reduced ? (
-                  <span key={`run-${c.index}`} className={`st-seg-fill run${c.playing && !c.held ? '' : ' paused'}`} onAnimationEnd={c.onEnded} />
-                ) : (
-                  <span className="st-seg-fill" />
-                ))}
-            </span>
-          ))}
-        </div>
-      )}
-      <div className="st-headrow">
-        <p className="st-head">
-          <strong>{headCouncil}</strong>
-          {' · '}
-          {sofar ? m.stories.until(day) : day}
-        </p>
-        {c && (
-          <div className="st-btns">
-            {at != null && (
-              <ShareButton
-                anchor={cardAnchor(at)}
-                path={storiesPath(lang, stories.sessionId, stack.id)}
-                title={m.stories.goTo(at + 1, c.count)}
-                iconOnly
-                className="st-btn st-share"
-              />
-            )}
-            {!c.reduced && (
-              <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
-            )}
-            <button type="button" className="st-btn st-close" onClick={c.onClose} aria-label={m.stories.close} title={m.stories.close}>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-                <path d="M3 3l10 10M13 3L3 13" />
-              </svg>
-            </button>
-          </div>
-        )}
-      </div>
-    </header>
-  )
+  const top = <CardTop c={c} at={at} stories={stories} stack={stack} />
+  // Kapsel «bisher» nur, wo der Kicker es nicht schon sagt
+  const capsule = sofar && card.type !== 'pattern'
   const titleBlock = (
     <>
-      {sofar ? (
+      {capsule ? (
         <p className="st-capsule">
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6.2" />
@@ -198,22 +287,30 @@ export function StoryCardView({
           {m.stories.sofar(done)}
         </p>
       ) : (
-        body.kicker && <p className="st-kick">{body.kicker}</p>
+        body.kicker && (
+          <p className="st-kick">
+            <span>{body.kicker}</span>
+            {body.kickEnd && <span className="st-kick-end">{body.kickEnd}</span>}
+          </p>
+        )
       )}
       {body.sign}
       <Heading className={`st-title${body.titleFull ? ' st-title-full' : ''}${body.titleLong ? ' st-title-long' : ''}`}>{body.title}</Heading>
-      {body.sub && <p className="st-sub">{body.sub}</p>}
+      {body.sub && <div className="st-sub">{body.sub}</div>}
     </>
   )
+  // Bundeshaus als Wasserzeichen: Titelkarte hinter dem Text, Entscheid oben rechts in der farbigen Fläche
+  const watermark = card.type === 'overview' || card.type === 'decision'
 
   return (
     <article
-      className={`st-card tone-${tone}${dark ? ' st-dark' : ''}${quer ? ' st-quer' : ' st-hoch'}${split ? ' st-split' : ''}${fit ? ` st-fit-${fit}` : ''} st-type-${card.type}`}
+      className={`st-card st-ig tone-${tone}${dark ? ' st-dark' : ''}${quer ? ' st-quer' : ' st-hoch'}${split ? ' st-split' : ''}${fit ? ` st-fit-${fit}` : ''} st-type-${card.type}`}
       lang={lang}
     >
-      {card.type === 'overview' && <LazyBundeshaus className="st-bh" />}
+      {watermark && !duo && <LazyBundeshaus className="st-bh" />}
       {duo ? (
         <div className="st-upper">
+          {watermark && <LazyBundeshaus className="st-bh" />}
           {top}
           <div className="st-text">{titleBlock}</div>
         </div>
@@ -221,53 +318,83 @@ export function StoryCardView({
         top
       )}
       <div className={duo ? 'st-lower' : 'st-rest'}>
-      <div className="st-body">
-        <div className="st-text" ref={textRef}>
-          {!duo && titleBlock}
-          {body.big}
-          {split && body.note}
-          {split && !keyLeft && body.key}
-        </div>
-        {split && body.lower ? (
-          <div className="st-figcol">
-            {body.figure && <div className="st-fig">{body.figure}</div>}
-            {keyLeft && body.key}
-            {body.lower}
+        <div className="st-body">
+          <div className="st-text" ref={textRef}>
+            {!duo && titleBlock}
+            {body.big}
+            {split && body.note}
+            {split && !keyLeft && body.key}
           </div>
-        ) : (
-          body.figure && <div className="st-fig">{body.figure}</div>
-        )}
-        {!split && body.note}
-        {!split && body.key}
-        {!split && body.lower}
-      </div>
-      <footer className="st-foot">
-        <div className="st-foot-row">
-          {c?.footArrows && (
-            <button type="button" className="st-arrow prev" onClick={c.onPrev} disabled={c.index === 0} aria-label={m.stories.prev}>
-              <Chevron dir={-1} />
-            </button>
+          {split && body.lower ? (
+            <div className="st-figcol">
+              {body.figure && <div className="st-fig">{body.figure}</div>}
+              {keyLeft && body.key}
+              {body.lower}
+            </div>
+          ) : (
+            body.figure && <div className="st-fig">{body.figure}</div>
           )}
-          <Link className="st-link" href={body.href ?? sessionHref} tabIndex={tab}>
-            {body.linkText ?? m.stories.toSession}
-            {' →'}
-          </Link>
-          {c?.footArrows && (
-            <button type="button" className="st-arrow next" onClick={c.onNext} disabled={c.index === c.count - 1} aria-label={m.stories.next}>
-              <Chevron dir={1} />
-            </button>
-          )}
+          {!split && body.note}
+          {!split && body.key}
+          {!split && body.lower}
         </div>
-        {/* Wortmarke und Quelle in einer Zeile (Tafeln IG*): die Karte trägt ihren Absender auch geteilt */}
-        <div className="st-src-row">
-          <span className="st-logo" aria-hidden="true">
+        <CardFoot c={c} href={body.href ?? sessionHref} linkText={body.linkText ?? m.stories.toSession} tab={tab} src={<SourceLines stories={stories} />} />
+      </div>
+    </article>
+  )
+}
+
+// Schlusskarte (Tafel IG7Schluss): Wortmarke gross, «Wer mit wem?», vier Wege auf die Website (Session
+// hervorgehoben, Hauptgeschäft des Stapels, Geschäfte der Session, Methode), unten der Hinweis und das
+// Bundeshaus als Wasserzeichen
+function OutroCard({ card, ctx, quer, controls, heading: Heading = 'h3' }: { card: StoryOutro; ctx: CardContext; quer: boolean; controls?: CardControls; heading?: 'h2' | 'h3' }) {
+  const { lang, m } = useI18n()
+  const { stories, stack } = ctx
+  const c = controls
+  const tab = c && !c.active ? -1 : undefined
+  const at = ctx.index ?? c?.index
+  // Hauptgeschäft: der erste Hauptentscheid des Tages, bei «bisher» der erste Eintrag der Liste
+  const first =
+    stack.cards.find((x): x is StoryDecision => x.type === 'decision') ??
+    stack.cards.flatMap((x) => (x.type === 'sessionDecisions' ? x.items.slice(0, 1) : []))[0]
+  const bizHref = (id: number) => `${businessPath(lang, id)}${at != null ? `?story=${storyParam(stories.sessionId, stack.id, at)}` : ''}`
+  const o = m.stories.ig.outro
+  const links = [
+    { key: 'session', href: sessionPagePath(lang, stories.sessionId), name: sessionTitle(stories, lang, m), sub: o.session },
+    ...(first ? [{ key: 'business', href: bizHref(first.businessId), name: shortOf(first.title, lang, first.businessType).text, sub: o.business }] : []),
+    { key: 'list', href: sessionBusinessesPath(lang, stories.sessionId), name: o.list, sub: o.listSub },
+    { key: 'method', href: sectionPath(lang, 'method'), name: o.method, sub: o.methodSub },
+  ]
+  return (
+    <article className={`st-card st-ig tone-overview${quer ? ' st-quer' : ' st-hoch'} st-type-outro`} lang={lang} data-scope={card.scope}>
+      <LazyBundeshaus className="st-bh" />
+      <CardTop c={c} at={at} stories={stories} stack={stack} />
+      <div className="st-body">
+        <div className="st-text">
+          <p className="st-outro-mark" aria-hidden="true">
             <BrandMark className="brand-mark" />
             <BrandName name={m.brand} />
-          </span>
-          {stand && <p className="st-src">{m.stories.source(stories.status === 'provisional', stand)}</p>}
+          </p>
+          <Heading className="st-title">{o.title}</Heading>
+          <p className="st-sub">{o.lead}</p>
         </div>
-      </footer>
+        <ul className="st-outro-links">
+          {links.map((l, i) => (
+            <li key={l.key}>
+              <Link className={`st-outro-link${i === 0 ? ' on' : ''}`} href={l.href} tabIndex={tab}>
+                <span className="st-outro-txt">
+                  <strong>{l.name}</strong>
+                  <span>{l.sub}</span>
+                </span>
+                <span className="st-outro-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
+      <CardFoot c={c} href={null} linkText="" tab={tab} logo={false} src={<p className="st-src">{o.note}</p>} />
     </article>
   )
 }
@@ -327,6 +454,7 @@ export function Chevron({ dir }: { dir: 1 | -1 }) {
 
 interface Body {
   kicker?: string
+  kickEnd?: string // rechts im Kicker (Entscheid: Geschäftsnummer)
   sign?: ReactNode // Entscheidkarte: grosses Zeichen mit Wort über dem Kurznamen
   title: string
   titleFull?: boolean // Kurzname = ganzer Titel: höchstens zwei Zeilen
@@ -354,6 +482,7 @@ interface BodyCtx {
   tab: number | undefined // -1 für Links in Karten, die im Betrachter nicht vorne liegen
   sessionHref: string
   bizHref: (businessId: number) => string // Geschäftsseite mit Rückweg zur Karte
+  matters: Matter[] // «Wer mit wem»: Hauptentscheide der Session bis zum Stapeltag mit ihrer Abstimmung
 }
 
 // Ständerat im Halbrund der Entscheidkarte: 46 Sitze in drei Reihen (Darstellung)
@@ -390,26 +519,33 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
         title: isDay ? date.charAt(0).toUpperCase() + date.slice(1) : m.stories.overview(past),
         sub: (
           <>
-            {isDay ? m.stories.overview(past) : m.stories.overviewLine(sofar, card.sittingDay, card.week, card.weeks, formatDay(stories.end, m))}
+            <span className="st-sub-line">
+              {isDay ? (sitting.length ? m.stories.ig.titleSub(sitting.map(name)) : m.stories.overview(past)) : m.stories.overviewLine(sofar, card.sittingDay, card.week, card.weeks, formatDay(stories.end, m))}
+            </span>
             {heads.length > 0 && (
               <span className="st-heads" role="list" aria-label={m.stories.headlines}>
                 {heads.map((d) => {
-                  const line = (star = '') => m.stories.headline(name(d.council), decisionSign(d.class), shortOf(d.title, lang).text, partial(d), star, initKind(d.businessType))
-                  const text = line()
+                  const sign = decisionSign(d.class)
+                  const short = shortOf(d.title, lang).text
+                  const small = (star = '') => m.stories.ig.headSmall(name(d.council), sign, partial(d), star, initKind(d.businessType))
                   return (
-                    <span key={`${d.council}-${d.businessId}-${d.draft.number}`} className={`st-head-line${longName(shortOf(d.title, lang).text) ? ' st-head-long' : ''}`} role="listitem">
-                      <span className="st-head-sign">
-                        <DecisionMark sign={decisionSign(d.class)} />
+                    <span key={`${d.council}-${d.businessId}-${d.draft.number}`} className={`st-head-line${longName(short) ? ' st-head-long' : ''}`} role="listitem">
+                      <SignDisc sign={sign} m={m} />
+                      <span className="st-head-txt">
+                        {d.basis === 'vote' ? (
+                          // nach Abstimmung: Stern nach dem Wort des Entscheids, Vorleser hören den Hinweis
+                          <>
+                            <span className="st-head-small" aria-hidden="true">
+                              {small('*')}
+                            </span>
+                            <span className="visually-hidden">{`${small()} (${m.stories.headlinePending})`}</span>
+                          </>
+                        ) : (
+                          <span className="st-head-small">{small()}</span>
+                        )}
+                        <span className="visually-hidden">{m.punct.colon}</span>
+                        <span className="st-head-name">{short}</span>
                       </span>
-                      {d.basis === 'vote' ? (
-                        // nach Abstimmung: Stern nach dem Wort des Entscheids, Vorleser hören den Hinweis
-                        <>
-                          <span aria-hidden="true">{line('*')}</span>
-                          <span className="visually-hidden">{`${text} (${m.stories.headlinePending})`}</span>
-                        </>
-                      ) : (
-                        text
-                      )}
                     </span>
                   )
                 })}
@@ -486,87 +622,91 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
       }
     }
     case 'alsoDecided': {
-      const pending = card.items.some((i) => i.basis === 'vote')
+      // Tafel IG5Ausserdem: eine Liste ohne Ratsüberschrift, je Eintrag das Zeichen im Kreis, darüber klein
+      // Rat, Nummer und Ja : Nein, dann der amtliche Titel. Mehrere Vorlagen desselben Geschäfts mit
+      // derselben Klasse im selben Rat nur einmal (die erste).
+      const seen = new Set<string>()
+      const items = card.items.filter((it) => {
+        const k = `${it.council}|${it.number}|${it.class}`
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+      const pending = items.some((i) => i.basis === 'vote')
+      const date = weekdayDay(x.stack.date, m)
       return {
-        kicker: m.stories.kick.also,
+        kicker: date.charAt(0).toUpperCase() + date.slice(1),
         title: m.stories.also.title,
         figure: (
           <FitList
             wrapClass="st-dlist-wrap"
-            listClass="st-dlist"
+            listClass="st-dlist st-alist"
             more={m.stories.more}
             moreAria={m.stories.moreAria}
             moreHref={x.sessionHref}
             tabIndex={x.tab}
-            groups={byCouncil(card.items).map((g) => ({
-              key: g.council,
-              label: <p className="st-label">{name(g.council)}</p>,
-              items: g.items.map((it) => {
-                const title = pick(it.title, lang)
-                const draft = draftOf(it.draft.title, lang)
-                const sign = decisionSign(it.class)
-                const mode = it.vote ? scoreMode(it.class, it.yesMeans, it.vote.outcome) : 'normal'
-                return {
-                  key: `${it.businessId}-${it.draft.number}`,
-                  node: (
-                    <>
-                      {/* Stern am Zeichen statt am Namen: der Name kann gekürzt sein, der Stern fällt nie weg */}
-                      <span className="st-dsign">
-                        <DecisionMark sign={sign} />
-                        {it.basis === 'vote' && (
-                          <span className="st-dstar" data-star="" aria-hidden="true">
-                            *
-                          </span>
-                        )}
-                      </span>
-                      <Link className="st-dtext st-dlink" href={x.bizHref(it.businessId)} tabIndex={x.tab}>
-                        <span className="st-dname" title={`${it.number} ${title}`}>
-                          <span className="visually-hidden">{m.stories.sign[sign]}{m.punct.colon}</span>
-                          {shortOf(it.title, lang, it.businessType).text}
-                          {it.basis === 'vote' && <span className="visually-hidden">{` (${m.stories.also.pending})`}</span>}
-                        </span>
-                        {/* Geschäftsnummer im Linknamen, eigene Zeile vor dem Entwurf: gleiche Titel bleiben
-                            unterscheidbar, auch wenn der Name gekürzt ist (WCAG 2.4.4, Review R13) */}
-                        <span className="st-ddraft" title={listDraft(draft, title) ? draft : undefined}>
-                          <span className="st-dnum">{it.number}</span>
-                          {listDraft(draft, title) && ` · ${draft}`}
-                        </span>
-                      </Link>
-                      {it.vote && mode === 'bare' ? (
-                        // Ja-Bedeutung unbekannt und Zeichen passt nicht zum Ergebnis: Stimmen mit Wort, kein «20:13»
-                        // (Review R14)
-                        <span className="st-dscore st-dscore-words num">
-                          <span aria-hidden="true">{m.stories.scoreWords.yes(it.vote.yes)}</span>
-                          <span aria-hidden="true">{m.stories.scoreWords.no(it.vote.no)}</span>
-                          <span className="visually-hidden">{m.stories.scoreBare(it.vote.yes, it.vote.no)}</span>
-                        </span>
-                      ) : it.vote && (
-                        <span className="st-dscore num">
-                          <span aria-hidden="true">
-                            {it.vote.yes}
-                            {m.stories.scoreSep}
-                            {it.vote.no}
-                          </span>
-                          {mode === 'reject' && (
-                            <span className="st-dyes" aria-hidden="true">
-                              {m.stories.yesReject}
+            groups={[
+              {
+                key: 'all',
+                items: items.map((it) => {
+                  const title = pick(it.title, lang)
+                  const sign = decisionSign(it.class)
+                  const mode = it.vote ? scoreMode(it.class, it.yesMeans, it.vote.outcome) : 'normal'
+                  return {
+                    key: `${it.council}-${it.businessId}-${it.draft.number}`,
+                    node: (
+                      <>
+                        {/* Stern am Zeichen statt am Namen: der Name kann gekürzt sein, der Stern fällt nie weg */}
+                        <span className="st-dsign">
+                          <SignDisc sign={sign} m={m} />
+                          {it.basis === 'vote' && (
+                            <span className="st-dstar" data-star="" aria-hidden="true">
+                              *
                             </span>
                           )}
-                          <span className="visually-hidden">
-                            {mode === 'reject'
-                                ? m.stories.scoreAriaReject(it.vote.yes, it.vote.no, it.vote.outcome)
-                                : m.stories.scoreAria(it.vote.yes, it.vote.no, m.stories.outcome[it.vote.outcome])}
-                          </span>
                         </span>
-                      )}
-                    </>
-                  ),
-                }
-              }),
-            }))}
+                        {/* Geschäftsnummer im Linknamen: gleiche Titel bleiben unterscheidbar (WCAG 2.4.4, Review R13) */}
+                        <Link className="st-dtext st-dlink" href={x.bizHref(it.businessId)} tabIndex={x.tab}>
+                          <span className="st-dmeta">
+                            {name(it.council)}
+                            {' · '}
+                            <span className="st-dnum">{it.number}</span>
+                            {it.vote && mode === 'bare' ? (
+                              // Ja-Bedeutung unbekannt und Zeichen passt nicht zum Ergebnis: Stimmen mit Wort (Review R14)
+                              <>
+                                <span aria-hidden="true">{` · ${m.stories.scoreWords.yes(it.vote.yes)} · ${m.stories.scoreWords.no(it.vote.no)}`}</span>
+                                <span className="visually-hidden">{`, ${m.stories.scoreBare(it.vote.yes, it.vote.no)}`}</span>
+                              </>
+                            ) : (
+                              it.vote && (
+                                <>
+                                  <span aria-hidden="true" className="num">
+                                    {' · '}
+                                    <Score yes={it.vote.yes} no={it.vote.no} />
+                                    {mode === 'reject' && ` · ${m.stories.yesReject}`}
+                                  </span>
+                                  <span className="visually-hidden">
+                                    {`, ${mode === 'reject' ? m.stories.scoreAriaReject(it.vote.yes, it.vote.no, it.vote.outcome) : m.stories.scoreAria(it.vote.yes, it.vote.no, m.stories.outcome[it.vote.outcome])}`}
+                                  </span>
+                                </>
+                              )
+                            )}
+                          </span>
+                          <span className="st-dname" title={`${it.number} ${title}`}>
+                            <span className="visually-hidden">{m.stories.sign[sign]}{m.punct.colon}</span>
+                            {title}
+                            {it.basis === 'vote' && <span className="visually-hidden">{` (${m.stories.also.pending})`}</span>}
+                          </span>
+                        </Link>
+                      </>
+                    ),
+                  }
+                }),
+              },
+            ]}
           />
         ),
-        key: <SignKey m={m} pending={pending ? m.stories.also.pending : null} />,
+        key: <GlyphKey m={m} pending={pending ? m.stories.also.pending : null} />,
       }
     }
     case 'sessionDecisions': {
@@ -636,37 +776,8 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
         key: <SignKey m={m} pending={starred ? m.stories.sessionList.votePending : null} />,
       }
     }
-    case 'pattern': {
-      const v = patternVerdict(card)
-      const title =
-        v.k === 'record'
-          ? m.stories.pattern.record(v.council === 'both' ? null : name(v.council), v.dir, v.basis)
-          : v.k === 'within'
-            ? m.stories.pattern.within(v.council === 'both' ? null : name(v.council), done)
-            : m.stories.pattern.plain(done)
-      const rows = COUNCILS.flatMap((c) => (card.councils[c]?.top && stories.councils[c] ? [{ c, p: card.councils[c]! }] : []))
-      const domain = bandMax(rows.flatMap(({ p }) => (p.top?.scale ? [p.top.scale.value, p.top.scale.max] : [])))
-      return {
-        kicker: m.stories.kick.pattern,
-        title,
-        sub: m.stories.pattern.sub,
-        figure: (
-          <div className="st-pattern">
-            {rows.map(({ c, p }) => (
-              <PatternRow key={c} council={c} p={p} stories={stories} domain={domain} />
-            ))}
-          </div>
-        ),
-        key: (
-          <p className="st-key">
-            <KeyMark mark="fill" />
-            {m.stories.pattern.majority}
-            <KeyMark mark="ring" />
-            {m.stories.pattern.others}
-          </p>
-        ),
-      }
-    }
+    case 'pattern':
+      return mattersBody(card, x)
   }
 }
 
@@ -705,9 +816,10 @@ function closestLine(v: StoryVote, m: Messages): string {
   return m.stories.wholeDay.closest(`${v.result.yes}${m.stories.scoreSep}${v.result.no}`, m.stories.outcome[v.result.outcome])
 }
 
-// Entscheidkarte: Kicker Rat · Entscheid, Kurzname gross, Entwurf (nur bei mehreren Entwürfen), Satz aus
-// class, basis und nextStep, Resultat und Fraktionen dagegen; darunter das Halbrund der Abstimmung, der
-// erste Satz des KI-Teasers (gekennzeichnet wie AiText, nur wenn exportiert), Themen klein, voller Titel.
+// Entscheidkarte (Tafeln IG2 bis IG4): Kicker Rat · Entscheid mit der Geschäftsnummer rechts, Zeichen im
+// Kreis mit Wort, Kurzname gross, «Vorlage: …» (nur bei mehreren Entwürfen), Satz aus class, basis und
+// nextStep. Unten Ja : Nein mit dem Abstimmungstyp, die Fraktionszeile, das Halbrund der Abstimmung und
+// die Legenden (Stimme, Fraktionen); der volle amtliche Titel klein, wenn der Kurzname ihn kürzt.
 function decisionBody(card: StoryDecision, x: BodyCtx): Body {
   const { stories, lang, m, business } = x
   const c = card.council
@@ -733,9 +845,10 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
   const init = initKind(card.businessType)
   return {
     kicker: m.stories.kick.decision(council),
+    kickEnd: card.number,
     sign: (
       <p className="st-sign-row" aria-hidden="true">
-        <DecisionMark sign={sign} />
+        <SignDisc sign={sign} m={m} />
         <span className="st-sign-word">{init && (sign === 'yes' || sign === 'no') ? m.stories.signWordInit[sign] : m.stories.signWord[sign]}</span>
       </p>
     ),
@@ -745,7 +858,7 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
     sub: (
       <>
         {showDraft(card.draft, title, draftTitle, draftCount) && (
-          <span className={`st-draft${[...draftTitle].length > DRAFT_LONG ? ' st-draft-long' : ''}`}>{draftTitle}</span>
+          <span className={`st-draft${[...draftTitle].length > DRAFT_LONG ? ' st-draft-long' : ''}`}>{`${m.stories.ig.draft}${m.punct.colon}${draftTitle}`}</span>
         )}
         <span className="st-say">
           {sayText(say, m, partial, typeLabel, initKind(card.businessType)).join(' ')}
@@ -757,25 +870,20 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
       <p className="st-score-sub st-score-bare num">{m.stories.scoreBare(vote.result.yes, vote.result.no)}</p>
     ) : (
       <>
-        <p className="st-big st-big-dec num">
-          <span aria-hidden="true">
-            {vote.result.yes}
-            <span className="st-colon">{m.stories.scoreSep}</span>
-            {vote.result.no}
+        <p className="st-score-row">
+          <span className="st-big st-big-dec num" aria-hidden="true">
+            <Score yes={vote.result.yes} no={vote.result.no} />
           </span>
           <span className="visually-hidden">
             {mode === 'reject' ? m.stories.scoreAriaReject(vote.result.yes, vote.result.no, vote.result.outcome) : m.stories.scoreAria(vote.result.yes, vote.result.no, outcome)}
+            {', '}
+          </span>
+          <span className="st-score-type">
+            {m.guide.inType[vote.voteType]}
+            {mode === 'reject' && ` · ${m.stories.yesReject}`}
           </span>
         </p>
-        <p className="st-score-sub">
-          {mode === 'reject' ? m.stories.scoreSubReject(vote.result.outcome) : m.stories.scoreSub(outcome)}
-          {verdict && (
-            <>
-              <br />
-              <strong className="st-verdict">{verdict}</strong>
-            </>
-          )}
-        </p>
+        {verdict && <p className="st-verdict">{verdict}</p>}
       </>
     ),
     figure: vote ? (
@@ -784,6 +892,8 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
           rows={c === 'sr' ? SR_ROWS : undefined}
           seats={voteSeats(vote)}
           labels={vote.groups.map((g) => ({ code: g.group, text: abbr(g.group) }))}
+          showLabels={false}
+          bottom
           front={[
             { mark: 'other', n: vote.seatsWithoutGroup, text: m.stories.other },
             { mark: 'president', n: vote.result.president, text: m.stories.president },
@@ -797,27 +907,44 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
         />
       </div>
     ) : null,
+    // Legenden wie auf der Tafel: Stimme (Form), darunter die Fraktionen (Fläche mit Kürzel)
     key: vote ? (
-      <p className="st-key">
-        <KeyMark mark="fill" />
-        {m.stories.yes}
-        <KeyMark mark="ring" />
-        {m.stories.no}
-        {vote.groups.some((g) => g.abstain > 0) && (
-          <>
+      <div className="st-keys" aria-hidden="true">
+        <p className="st-key">
+          <span className="st-key-item">
+            <KeyMark mark="fill" />
+            {m.stories.yes}
+          </span>
+          <span className="st-key-item">
+            <KeyMark mark="ring" />
+            {m.stories.no}
+          </span>
+          <span className="st-key-item">
             <KeyMark mark="pale" />
             {m.stories.abstain}
-          </>
-        )}
-        <KeyMark mark="away" />
-        {m.stories.absent}
-      </p>
+          </span>
+          <span className="st-key-item">
+            <KeyMark mark="away" />
+            {m.stories.absent}
+          </span>
+        </p>
+        <p className="st-key st-key-groups">
+          {vote.groups.map((g) => (
+            <span key={g.group} className="st-key-item">
+              <KeyMark mark="fill" code={g.group} />
+              {abbr(g.group)}
+            </span>
+          ))}
+        </p>
+      </div>
     ) : undefined,
     lower: (
       <div className="st-note st-dec-note">
-        <p className="st-line st-line-2" title={`${card.number} ${title}`}>
-          {card.number} {title}
-        </p>
+        {!short.full && (
+          <p className="st-line st-line-2" title={`${card.number} ${title}`}>
+            {title}
+          </p>
+        )}
         {topics.length > 0 && (
           <p className="st-topic-marks">
             <span className="visually-hidden">{`${m.stories.topicMarks}${m.punct.colon}`}</span>
@@ -843,54 +970,183 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
   }
 }
 
-function PatternRow({ council, p, stories, domain }: { council: CouncilKey; p: StoryPatternCouncil; stories: Stories; domain: number }) {
-  const { lang, m } = useI18n()
-  const sc = stories.councils[council]!
-  const top = p.top!
-  const name = m.council[COUNCIL[council]]
-  const majority = new Set(top.majority)
-  const word = patternWord(p)
-  const scale = !p.belowMinimum ? top.scale : null
-  const earlier = scale ? m.stories.pattern.earlier(pctNum(scale.min), pct(scale.max, m)) : null
-  const value = top.share != null ? pct(top.share, m) : m.stories.pattern.of(top.count, p.counted)
-  const groups = listJoin(top.majority.map((g) => abbrOf(stories, council, g, lang)), m)
-  return (
-    <div className="st-pat-row">
-      <p className="st-label">{name}</p>
-      <div className="st-pat-grid">
-        <StoryHall
-          className="small"
-          labelSize={17}
-          seats={councilSeats(sc, (code) => (majority.has(code) ? 'fill' : 'ring'))}
-          labels={sc.seats.groups.map((g) => ({ code: g.code, text: pick(g.abbr, lang) }))}
-          front={[]}
-          label={m.stories.pattern.aria(name, value, groups, word ? m.stories.pattern.word[word] : null, earlier)}
-        />
-        <div className="st-pat-info">
-          {top.share != null ? (
-            <p className="st-big st-big-pct num" aria-hidden="true">
-              {pctNum(top.share)}
-              <span className="st-pct">%</span>
-            </p>
-          ) : null}
-          <p className="st-small num" aria-hidden="true">
-            {m.stories.pattern.of(top.count, p.counted)}
-          </p>
-          {scale && <StoryBand value={scale.value} min={scale.min} max={scale.max} domainMax={domain} />}
-          {word && (
-            <p className="st-small" aria-hidden="true">
-              {m.stories.pattern.word[word]}
-              {earlier && (
-                <>
-                  <br />
-                  {earlier}
-                </>
+// Höchstens so viele Hauptentscheide auf der Karte «Wer mit wem» (Tafel IG6Sache), der Rest als Link
+const MATTERS_MAX = 4
+
+// «Wer mit wem – Geschäft für Geschäft» (Tafel IG6Sache, Entscheid A103): die Hauptentscheide der Session
+// bis zum Stapeltag, je mit Rat, Tag, Entscheid, Ja : Nein, Kurzname und den Fraktionen (gefüllt: auf der
+// Seite der Mehrheit, gestrichelt: nicht). Darunter die häufigste Mehrheit des ersten Rats mit Muster als
+// Einordnung; der Vergleich mit früheren Sessionen als Satz ohne Band (Ausnahme zu A48), nur wenn
+// scale.position ausserhalb des Bands meldet. Gleichstand auf Platz 1: «…, gleichauf mit einem weiteren
+// Muster» (Export kennt nur tie, nicht die Zahl), dann ohne Vergleich.
+function mattersBody(card: StoryPattern, x: BodyCtx): Body {
+  const { stories, lang, m, done } = x
+  const name = (c: CouncilKey) => m.council[COUNCIL[c]]
+  const g = m.stories.ig.matters
+  const rows = x.matters
+  const shown = rows.slice(0, MATTERS_MAX)
+  const ctxCouncil = COUNCILS.find((c) => card.councils[c]?.top && stories.councils[c])
+  const p = ctxCouncil ? card.councils[ctxCouncil]! : null
+  const top = p?.top ?? null
+  let compare: string | null = null
+  const sc = top && !p!.belowMinimum && !top.tie ? top.scale : null
+  // Wort aus scale.position wie im Band (docs/ui.md), nie selbst gegen min und max verglichen
+  if (sc && (sc.position === 'above' || sc.position === 'below')) compare = g.compare(sc.position, sc.basis, pctNum(sc.min), pct(sc.max, m))
+  const starred = shown.some((r) => r.item.basis === 'vote')
+  return {
+    kicker: `${m.stories.sofar(done)} · ${m.stories.until(formatDay(x.stack.date, m))}`,
+    title: g.title,
+    figure: rows.length ? (
+      <FitList
+        wrapClass="st-dlist-wrap"
+        listClass="st-dlist st-mlist"
+        more={g.more}
+        moreAria={() => g.moreAria}
+        moreHref={x.sessionHref}
+        tabIndex={x.tab}
+        extra={rows.length - shown.length}
+        note={
+          rows.some((r) => r.vote) || starred ? (
+            <>
+              {rows.some((r) => r.vote) && g.colour}
+              {/* Stern nur, solange ein sichtbarer Eintrag einen hat (FitList kürzt; CSS :has, Review R16) */}
+              {starred && (
+                <span className="st-key-star">
+                  {rows.some((r) => r.vote) && ' '}
+                  <span aria-hidden="true">*</span> {m.stories.also.pending}
+                </span>
               )}
-            </p>
+            </>
+          ) : undefined
+        }
+        groups={[{ key: 'all', items: shown.map((r) => ({ key: `${r.item.council}-${r.item.businessId}-${r.item.draft.number}-${r.item.date}`, node: <MatterRow r={r} x={x} name={name} /> })) }]}
+      />
+    ) : null,
+    key:
+      top && ctxCouncil ? (
+        <p className="st-mbox">
+          <strong>{`${g.top(name(ctxCouncil))}${m.punct.colon}`}</strong>
+          {g.topLine(
+            listJoin(top.majority.map((code) => abbrOf(stories, ctxCouncil, code, lang)), m),
+            top.count,
+            p!.counted,
+            top.share != null ? pct(top.share, m) : null,
+            top.tie ? m.sessionPage.majTied(1) : null,
           )}
-        </div>
-      </div>
+          {compare && ` ${compare}`}
+        </p>
+      ) : undefined,
+  }
+}
+
+function MatterRow({ r, x, name }: { r: Matter; x: BodyCtx; name: (c: CouncilKey) => string }) {
+  const { stories, lang, m } = x
+  const it = r.item
+  const v = r.vote
+  const sign = decisionSign(it.class)
+  const init = initKind(it.businessType)
+  const word = init && (sign === 'yes' || sign === 'no') ? m.stories.signWordInit[sign] : m.stories.signWord[sign]
+  const side = v ? majoritySide(v) : null
+  const abbr = (code: GroupCode) => abbrOf(stories, it.council, code, lang)
+  const on = v ? v.groups.filter((gr) => side && gr.position === side) : []
+  const off = v ? v.groups.filter((gr) => !(side && gr.position === side)) : []
+  // Ja : Nein wie in «Ausserdem entschieden»: «Ja = Ablehnung» oder nur Stimmen mit Wort (Review R3)
+  const mode = v ? scoreMode(it.class, r.yesMeans, v.result.outcome) : 'normal'
+  const star = it.basis === 'vote'
+  return (
+    <div className="st-mtext">
+      <Link className="st-dtext st-dlink" href={x.bizHref(it.businessId)} tabIndex={x.tab}>
+        <span className="st-dmeta">
+          {`${name(it.council)} · ${dayNum(it.date)} · ${word}`}
+          {/* nach Abstimmung: Stern nach dem Wort des Entscheids wie auf der Titelkarte */}
+          {star && (
+            <span data-star="" aria-hidden="true">
+              *
+            </span>
+          )}
+          {v && mode === 'bare' ? (
+            <>
+              <span aria-hidden="true">{` · ${m.stories.scoreWords.yes(v.result.yes)} · ${m.stories.scoreWords.no(v.result.no)}`}</span>
+              <span className="visually-hidden">{`, ${m.stories.scoreBare(v.result.yes, v.result.no)}`}</span>
+            </>
+          ) : (
+            v && (
+              <>
+                <span aria-hidden="true" className="num">
+                  {' · '}
+                  <Score yes={v.result.yes} no={v.result.no} />
+                  {mode === 'reject' && ` · ${m.stories.yesReject}`}
+                </span>
+                <span className="visually-hidden">
+                  {`, ${mode === 'reject' ? m.stories.scoreAriaReject(v.result.yes, v.result.no, v.result.outcome) : m.stories.scoreAria(v.result.yes, v.result.no, m.stories.outcome[v.result.outcome])}`}
+                </span>
+              </>
+            )
+          )}
+        </span>
+        <span className="st-dname" title={`${it.number} ${pick(it.title, lang)}`}>
+          <span className="visually-hidden">{`${it.number} `}</span>
+          {shortOf(it.title, lang, it.businessType).text}
+          {star && <span className="visually-hidden">{` (${m.stories.also.pending})`}</span>}
+        </span>
+      </Link>
+      {v && (
+        <p className="st-chips">
+          <span className="visually-hidden">{m.stories.ig.matters.groupsAria(listJoin(on.map((gr) => abbr(gr.group)), m), listJoin(off.map((gr) => abbr(gr.group)), m))}</span>
+          {v.groups.map((gr) => {
+            const isOn = !!side && gr.position === side
+            return (
+              <span key={gr.group} className={`st-chip${isOn ? ' on' : ''}`} style={{ '--chip': groupColor(gr.group) } as CSSProperties} aria-hidden="true">
+                {isOn && <i className="st-chip-dot" />}
+                {abbr(gr.group)}
+              </span>
+            )
+          })}
+        </p>
+      )}
     </div>
+  )
+}
+
+// Zeichen eines Entscheids im Kreis (Tafeln IG*): «=», «≠», «Ja», «Nein» als Text, nie nur Farbe
+function SignDisc({ sign, m }: { sign: DecisionSign; m: Messages }) {
+  const t = m.stories.ig.glyph[sign]
+  return (
+    <span className={`st-disc${[...t].length > 1 ? ' st-disc-word' : ''}`} aria-hidden="true">
+      {t}
+    </span>
+  )
+}
+
+// Ja : Nein mit schmalem Abstand um den Doppelpunkt (Abstand aus CSS, kein Leerzeichen im Text)
+function Score({ yes, no }: { yes: number; no: number }) {
+  return (
+    <>
+      {yes}
+      <span className="st-colon">:</span>
+      {no}
+    </>
+  )
+}
+
+// Erklärung der Zeichen im Kreis: «= einig · ≠ Differenzen · Ja angenommen · Nein abgelehnt»; Stern nur,
+// wenn ein Eintrag nach Abstimmung steht
+function GlyphKey({ m, pending }: { m: Messages; pending: string | null }) {
+  const order = ['agreed', 'difference', 'yes', 'no'] as const
+  return (
+    <p className="st-key st-glyph-key">
+      {order.map((s, i) => (
+        <span key={s} className="st-key-item">
+          {i > 0 && <span aria-hidden="true">{'· '}</span>}
+          <span aria-hidden="true">{m.stories.ig.glyph[s]}</span> {m.stories.ig.legend[s]}
+        </span>
+      ))}
+      {pending && (
+        <span className="st-key-item st-key-star">
+          <span aria-hidden="true">{'· *'}</span> {pending}
+        </span>
+      )}
+    </p>
   )
 }
 

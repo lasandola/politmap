@@ -25,6 +25,8 @@ export function FitList({
   moreAria,
   moreHref,
   tabIndex,
+  extra = 0,
+  note,
 }: {
   groups: FitGroup[]
   wrapClass: string
@@ -33,6 +35,8 @@ export function FitList({
   moreAria: (n: number) => string
   moreHref: string
   tabIndex?: number
+  extra?: number // Einträge, die gar nicht erst gezeigt werden (feste Höchstzahl), zählen zu «weitere»
+  note?: ReactNode // Satz vor «weitere» in derselben Zeile (Erklärung der Liste)
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const sig = groups.map((g) => `${g.key}:${g.items.map((i) => i.key).join(',')}`).join('|')
@@ -51,8 +55,10 @@ export function FitList({
     const bottoms = [...wrap.querySelectorAll<HTMLElement>('[data-fit-group]')].map((g) =>
       [...g.querySelectorAll<HTMLElement>('[data-fit-item]')].map((li) => li.getBoundingClientRect().bottom),
     )
-    setFit({ sig, counts: fitCounts(bottoms, rect.bottom, MORE_PX * scale) })
-  }, [counts, sig])
+    // Zeile mit Erklärung steht immer: ihren Platz von Anfang an freihalten
+    const keep = note ? MORE_PX * scale : 0
+    setFit({ sig, counts: fitCounts(bottoms, rect.bottom - keep, MORE_PX * scale) })
+  }, [counts, sig, note])
 
   useEffect(() => {
     const box = ref.current?.parentElement
@@ -70,7 +76,7 @@ export function FitList({
 
   const total = groups.reduce((n, g) => n + g.items.length, 0)
   const shown = counts ? counts.reduce((n, k) => n + k, 0) : total
-  const hidden = total - shown
+  const hidden = total - shown + extra
   return (
     <div ref={ref} className={wrapClass}>
       {groups.map((g, gi) => {
@@ -89,12 +95,16 @@ export function FitList({
           </div>
         )
       })}
-      {hidden > 0 && (
-        <p className="st-dmore">
-          <Link href={moreHref} tabIndex={tabIndex}>
-            {more(hidden)}
-            <span className="visually-hidden">{` ${moreAria(hidden)}`}</span>
-          </Link>
+      {(hidden > 0 || note) && (
+        <p className={`st-dmore${note ? ' st-dmore-note' : ''}`}>
+          {note}
+          {note && hidden > 0 && ' '}
+          {hidden > 0 && (
+            <Link href={moreHref} tabIndex={tabIndex}>
+              {more(hidden)}
+              <span className="visually-hidden">{` ${moreAria(hidden)}`}</span>
+            </Link>
+          )}
         </p>
       )}
     </div>

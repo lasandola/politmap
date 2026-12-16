@@ -90,8 +90,8 @@ const it: Messages = {
     final: 'Conclusa',
     standRegion: 'Stato dei dati',
     stand: (date) => `Stato al ${date}`,
-    standTime: (date, time) => `${date}, ore ${time}`,
-    standRelative: (rel, time) => `Stato: ${rel === 'today' ? 'oggi' : 'ieri'}${time ? `, ore ${time}` : ''}`,
+    standTime: (date, time) => `${date}, ore\u00a0${time}`,
+    standRelative: (rel, time) => `Stato: ${rel === 'today' ? 'oggi' : 'ieri'}${time ? `, ore\u00a0${time}` : ''}`,
     standCouncils: (parts) => `Stato: ${parts.join(', ')}`,
     inCouncil: (council, date) => `${council} al ${date}`,
     fetched: (time) => `scaricato il ${time}`,
@@ -1601,6 +1601,44 @@ const it: Messages = {
     goTo: (i, n) => `Scheda ${i} di ${n}`,
     step: (session, day, i, n) => `${session} · ${day} · scheda ${i} di ${n}`,
     keys: { browse: 'sfogliare', space: 'Spazio', pause: 'pausa', esc: 'Esc', close: 'chiudere' },
+    ig: {
+      titleSub: (councils) =>
+        councils.length > 1 ? `Cosa hanno deciso il ${councils.join(' e il ')}` : `Cosa ha deciso il ${councils[0]}`,
+      headSmall: (council, sign, partial, star = '', init = null) => {
+        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'dato seguito' : 'non dato seguito'}${star}`
+        const w = { yes: 'Sì', no: 'No', agreed: 'Intesa', difference: 'Divergenze' }[sign]
+        if (!partial) return `${council} · ${w}${star}`
+        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'a' : 'su'} un disegno`
+      },
+      draft: 'Disegno',
+      glyph: { yes: 'Sì', no: 'No', agreed: '=', difference: '≠' },
+      legend: { yes: 'accolto', no: 'respinto', agreed: 'intesa', difference: 'divergenze' },
+      matters: {
+        title: 'Chi con chi – oggetto per oggetto',
+        colour: 'A colori: gruppo dalla parte della maggioranza.',
+        more: (n) => `${n} ${n === 1 ? 'altra decisione' : 'altre decisioni'} su politmap.ch`,
+        moreAria: 'alla sessione',
+        top: (council) => `Maggioranza più frequente nel ${council}`,
+        topLine: (groups, count, counted, share, tied) => `${groups}, ${count} delle ${counted} votazioni contate${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}.`,
+        compare: (dir, basis, min, max) =>
+          `${dir === 'above' ? 'Più frequente' : 'Meno frequente'} che in ogni ${basis === 'legislature' ? 'sessione precedente di questa legislatura' : 'sessione della legislatura precedente'} (da ${min} a ${max}).`,
+        groupsAria: (side, others) => `${side ? `Dalla parte della maggioranza: ${side}` : 'Nessuna parte della maggioranza'}${others ? `; altri: ${others}` : ''}`,
+      },
+      source: (stand) => `Fonte: Servizi del Parlamento · ${stand}`,
+      provisional: 'Provvisorio',
+      site: 'politmap.ch',
+      outro: {
+        title: 'Chi con chi?',
+        lead: 'Continua su politmap.ch, verificabile fino alla singola votazione:',
+        session: 'Tutte le decisioni e chi ha votato con chi',
+        business: 'L’oggetto e ogni sua votazione',
+        list: 'Oggetti della sessione',
+        listSub: 'Elenco di tutti i disegni, con lo stato',
+        method: 'Come calcoliamo',
+        methodSub: 'Metodo, dati e fonte',
+        note: 'Analisi propria secondo regole aperte, non una pubblicazione ufficiale.',
+      },
+    },
     page: {
       title: (day) => `Giorno per giorno: ${day}`,
       lead: (session, day, n) => `${session}, ${day}: ${n} schede su Consiglio nazionale e Consiglio degli Stati. Le frasi seguono modelli fissi, le cifre provengono dai dati dei Servizi del Parlamento.`,

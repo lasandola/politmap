@@ -368,6 +368,12 @@ Tokens:
   (WCAG 2.4.4). Passt das Zeichen ohne bekannte Ja-Bedeutung nicht zum Resultat, statt «20:13» nur
   «20 Ja / 13 Nein». «Der ganze Tag: ‹Kurzname›» mit Anzahl Abstimmungen als Kästchen,
   Beratungstag und der knappsten Abstimmung klein, ohne Gegenstand (er nennt teils Ratsmitglieder).
+- «Wer mit wem – Geschäft für Geschäft» (Tafel IG6Sache): Zeilen wie in den Listen (Stern nach Abstimmung,
+  «Ja = Ablehnung» oder nur Stimmen mit Wort wie in «Ausserdem entschieden»). Der Kasten darunter nennt
+  die häufigste Mehrheit des ersten Rats mit Muster (Nationalrat vor Ständerat), bei Gleichstand auf
+  Platz 1 mit «…, gleichauf mit einem weiteren Muster» und dann ohne Vergleich. Der Vergleich mit früheren
+  Sessionen steht hier nur als Satz ohne Band (Ausnahme zu A48) und nur, wenn `scale.position` «höher»
+  oder «tiefer» meldet.
 
 ## Learning Nuggets (Häppchen)
 

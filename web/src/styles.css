@@ -4174,7 +4174,6 @@ main.page.session-page { padding-top: 0; gap: 0; }
 .st-lower .st-foot { border-top-color: #ededed; }
 @media (prefers-reduced-motion: reduce) { .st-entry .st-tile { transition: none; } }
 .st-hoch .st-lower .st-topic-marks { display: none; }
-.st-hoch .st-lower .st-dec-note .st-line { -webkit-line-clamp: 1; line-clamp: 1; }
 .st-hoch .st-lower .st-key { justify-content: center; }
 .st-hoch .st-upper .st-sub { font-size: 12px; }
 main.page.st-page { padding-top: 0; }
@@ -4720,6 +4719,180 @@ main.page.home { background: var(--surface); }
 .st-head-sign .st-mark-ring, .st-head-sign .st-mark-fill { fill: #ffffff; stroke: #ffffff; }
 .st-head-sign .st-mark-line, .st-head-sign .st-mark-cut { stroke: var(--cornflower); }
 .st-lower .st-dsign .st-mark { width: 22px; height: 22px; }
+
+/* Stories nach den Tafeln IG1 bis IG7 (16.12.2026, Format 9:16 mit 1080 px Breite): hochkant skalieren
+   alle Grössen mit der Kartenbreite (1 Tafel-px = calc(100 * var(--u)) / 1080), mit Untergrenzen für die Lesbarkeit.
+   Kopf nur Fortschritt und Knöpfe; Rat und Tag stehen im Kicker. */
+/* Einheit: hochkant 1 % der Kartenbreite, quer fest (wie eine Karte von gut 400 px Breite) */
+.st-ig { --u: 1cqw; }
+.st-quer.st-ig { --u: 4.2px; }
+.st-ig .st-headrow { justify-content: flex-end; min-height: 40px; }
+.st-ig .st-kick { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.st-ig .st-kick-end { flex: none; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.st-ig .st-colon { margin: 0 0.16em; color: inherit; }
+.st-ig .st-src { text-align: right; line-height: 1.3; }
+.st-ig .st-src strong { font-weight: 700; color: var(--c-ink); }
+.st-ig .st-src-only { justify-content: flex-end; }
+.st-ig .st-src-only .st-src { max-width: 32em; }
+/* Zeichen im Kreis: «=», «≠» gross, «Ja», «Nein» kleiner (Tafel: 0,62 bzw. 0,36 der Kreisgrösse) */
+.st-disc {
+  --d: 32px; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--d); height: var(--d);
+  border-radius: 50%; background: #ffffff; color: var(--plum); font: 800 calc(var(--d) * 0.62)/1 var(--font); letter-spacing: 0;
+}
+.st-disc.st-disc-word { font-size: calc(var(--d) * 0.34); }
+.st-lower .st-disc { background: var(--cornflower); color: #ffffff; }
+.tone-result .st-disc { color: var(--cornflower); }
+
+.st-hoch.st-ig .st-upper { padding: 10px calc(6.67 * var(--u)) calc(4.4 * var(--u)); }
+.st-hoch.st-ig .st-lower { padding: calc(3.7 * var(--u)) calc(6.67 * var(--u)) 10px; }
+.st-hoch.st-ig.tone-overview { padding: 10px 26px 10px; }
+.st-hoch.st-ig .st-kick { font-size: max(12px, calc(3.15 * var(--u))); letter-spacing: 0.01em; opacity: 0.92; }
+.st-hoch.st-ig .st-foot { border-top: 0; margin-top: 4px; padding-top: 0; }
+.st-hoch.st-ig .st-src { font-size: max(10px, calc(2.04 * var(--u))); }
+.st-hoch.st-ig .st-logo { font-size: max(15px, calc(4.07 * var(--u))); }
+.st-hoch.st-ig .st-bh { z-index: 0; }
+.st-hoch.st-ig .st-upper > :not(.st-bh) { position: relative; z-index: 1; }
+
+/* Titel des Tages (IG1Titel): Datum gross, Satz, Hauptentscheide zweizeilig, Bundeshaus hinter dem Text */
+.st-hoch.st-type-overview.st-ig .st-body { justify-content: flex-start; padding-top: 6cqh; }
+.st-hoch.st-type-overview.st-ig:has(.st-heads) .st-title { font-size: calc(13.9 * var(--u)); line-height: 0.95; letter-spacing: -0.03em; -webkit-line-clamp: 3; line-clamp: 3; margin-top: calc(3.3 * var(--u)); }
+.st-hoch.st-type-overview.st-ig .st-sub { margin-top: calc(3.3 * var(--u)); color: #ffffff; }
+.st-hoch.st-type-overview.st-ig .st-sub-line { display: block; font: 600 max(15px, calc(4.26 * var(--u)))/1.15 var(--font); max-width: calc(80 * var(--u)); }
+.st-hoch.st-type-overview.st-ig .st-bh { top: 17cqh; left: calc(-5.5 * var(--u)); right: auto; width: calc(111 * var(--u)); color: rgb(255 255 255 / 16%); }
+.st-type-overview.st-ig .st-heads { margin-top: calc(7 * var(--u)); gap: calc(3.15 * var(--u)); }
+.st-type-overview.st-ig .st-head-line { display: flex; align-items: center; gap: calc(2.6 * var(--u)); font: inherit; }
+.st-hoch.st-type-overview.st-ig .st-head-line .st-disc { --d: max(30px, calc(8.9 * var(--u))); }
+.st-head-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.st-head-small { font: 700 max(10.5px, calc(2.4 * var(--u)))/1.25 var(--font); color: rgb(255 255 255 / 88%); }
+.st-head-name {
+  font: 800 max(14px, calc(3.7 * var(--u)))/1.1 var(--font); color: #ffffff; overflow-wrap: break-word; hyphens: auto;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.st-head-long .st-head-name { font-size: max(13px, calc(3.4 * var(--u))); }
+
+/* Entscheid (IG2 bis IG4): oben Cornflower mit Bundeshaus oben rechts, unten Resultat und Halbrund */
+.st-type-decision.st-ig .st-upper { overflow: hidden; }
+.st-hoch.st-type-decision.st-ig .st-upper .st-bh { top: calc(6 * var(--u)); right: calc(-16.7 * var(--u)); left: auto; width: calc(70 * var(--u)); color: rgb(255 255 255 / 10%); }
+.st-hoch.st-type-decision.st-ig .st-sign-row { gap: calc(2.8 * var(--u)); margin: calc(2.2 * var(--u)) 0 calc(2.2 * var(--u)); font-size: max(26px, calc(8.5 * var(--u))); line-height: 1; }
+.st-hoch.st-type-decision.st-ig .st-sign-row .st-disc { --d: max(46px, calc(13.9 * var(--u))); }
+.st-hoch.st-type-decision.st-ig .st-title:not(.st-title-full) { font-size: calc(11.1 * var(--u)); line-height: 1.02; letter-spacing: -0.02em; }
+.st-hoch.st-type-decision.st-ig .st-title.st-title-long:not(.st-title-full) { font-size: calc(5.93 * var(--u)); -webkit-line-clamp: 4; line-clamp: 4; }
+.st-hoch.st-type-decision.st-ig .st-title.st-title-full { font-size: calc(5.6 * var(--u)); line-height: 1.05; -webkit-line-clamp: 4; line-clamp: 4; }
+.st-hoch.st-type-decision.st-ig .st-sub { margin-top: calc(2.2 * var(--u)); }
+.st-hoch.st-type-decision.st-ig .st-draft { font-size: max(10.5px, calc(2.4 * var(--u))); line-height: 1.3; color: rgb(255 255 255 / 80%); }
+.st-hoch.st-type-decision.st-ig .st-say { margin-top: calc(2.2 * var(--u)); font: 600 max(13px, calc(3.52 * var(--u)))/1.2 var(--font); color: #ffffff; }
+.st-hoch.st-type-decision.st-ig .st-pending { color: rgb(255 255 255 / 80%); }
+.st-score-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 calc(2.6 * var(--u)); margin: 0; }
+.st-ig .st-score-row .st-big { margin: 0; }
+.st-hoch.st-type-decision.st-ig .st-big-dec { font-size: max(34px, calc(10 * var(--u))); letter-spacing: -0.03em; }
+.st-score-type { font: 600 max(11px, calc(2.78 * var(--u)))/1.2 var(--font); color: var(--c-sec); }
+.st-ig .st-verdict { display: block; margin: calc(1.2 * var(--u)) 0 0; font: 700 max(14px, calc(3.7 * var(--u)))/1.2 var(--font); color: var(--c-ink); }
+.st-hoch.st-type-decision.st-ig .st-fig { margin-top: calc(2 * var(--u)); }
+.st-hoch.st-type-decision.st-ig .st-vote-hall { justify-content: center; }
+.st-hoch.st-type-decision.st-ig .st-vote-hall .st-svg { max-width: calc(84 * var(--u)); margin: 0 auto; }
+.st-keys { display: flex; flex-direction: column; gap: calc(1.4 * var(--u)); margin-top: calc(2 * var(--u)); }
+.st-keys .st-key { margin: 0; justify-content: center; gap: 4px calc(3.1 * var(--u)); font: 600 max(10.5px, calc(2.22 * var(--u)))/1.3 var(--font); color: var(--c-sec); }
+.st-keys .st-key-item { gap: 5px; }
+.st-keys .st-key-mark { margin-right: 0; }
+.st-hoch.st-type-decision.st-ig .st-dec-note .st-line { margin-top: 2px; text-align: center; font-size: 10.5px; }
+
+/* Listen (IG5Ausserdem, IG6Sache): Zeichen im Kreis, darüber klein Rat · Nummer · Ja : Nein */
+.st-hoch.st-ig.st-type-alsoDecided .st-upper, .st-hoch.st-ig.st-type-pattern .st-upper { padding-bottom: calc(4.6 * var(--u)); }
+.st-hoch.st-ig.st-type-alsoDecided .st-title, .st-hoch.st-ig.st-type-pattern .st-title { font-size: calc(9.6 * var(--u)); line-height: 0.98; letter-spacing: -0.03em; margin-top: calc(1.6 * var(--u)); }
+.st-hoch.st-ig.st-type-alsoDecided .st-title { max-width: calc(70 * var(--u)); }
+.st-hoch.st-ig.st-type-alsoDecided .st-lower, .st-hoch.st-ig.st-type-pattern .st-lower { padding-top: calc(1.5 * var(--u)); }
+.st-ig .st-alist .st-ditem { grid-template-columns: auto minmax(0, 1fr); gap: calc(2.6 * var(--u)); align-items: center; padding: calc(2.4 * var(--u)) 0; border-bottom: 0; border-top: 2px solid #ededed; }
+.st-ig .st-alist .st-ditem:first-child { border-top: 0; }
+.st-ig .st-alist .st-dsign { width: auto; height: auto; }
+.st-ig .st-alist .st-disc { --d: max(32px, calc(8.9 * var(--u))); }
+.st-ig .st-dmeta { font: 700 max(10px, calc(2.22 * var(--u)))/1.3 var(--font); color: #474747; }
+.st-ig .st-alist .st-dname { font: 700 max(12.5px, calc(2.96 * var(--u)))/1.15 var(--font); color: var(--c-ink); margin-top: 2px; }
+.st-ig .st-glyph-key { margin-top: calc(1 * var(--u)); justify-content: flex-start; gap: 2px 6px; font: 400 max(10px, calc(2.22 * var(--u)))/1.35 var(--font); color: #474747; }
+.st-ig .st-glyph-key .st-key-item { gap: 0.25em; }
+
+/* Wer mit wem (IG6Sache): Zeilen mit Fraktionen; gefüllt = Seite der Mehrheit, gestrichelt = nicht.
+   Fraktionsfarbe nur als Fläche (Punkt und blasser Grund), Schrift immer dunkel. */
+.st-ig .st-mlist .st-ditem { display: block; padding: calc(2.2 * var(--u)) 0; border-bottom: 0; border-top: 2px solid #ededed; }
+.st-ig .st-mlist .st-ditem:first-child { border-top: 0; }
+.st-mtext { display: flex; flex-direction: column; gap: calc(1.1 * var(--u)); min-width: 0; }
+.st-ig .st-mlist .st-dname { font: 800 max(14px, calc(3.52 * var(--u)))/1.1 var(--font); letter-spacing: -0.01em; color: var(--c-ink); margin-top: 2px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.st-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 2px dashed #bdbdbd;
+  background: #ffffff; color: #474747; font: 700 max(10.5px, calc(2.22 * var(--u)))/1.3 var(--font); white-space: nowrap;
+}
+.st-chip.on { border: 2px solid var(--chip); background: color-mix(in srgb, var(--chip) 30%, #ffffff); color: #080808; }
+.st-chip-dot { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--chip); }
+.st-ig .st-dmore-note { font: 400 max(10px, calc(2.22 * var(--u)))/1.35 var(--font); color: #474747; margin-top: 4px; }
+.st-ig .st-dmore-note a { display: inline; min-height: 0; color: var(--cornflower); font-weight: 600; }
+.st-mbox { flex: none; margin: calc(2.6 * var(--u)) 0 0; padding: calc(2.2 * var(--u)) calc(2.6 * var(--u)); border-radius: 12px; background: #f3f3f3; color: #080808; font: 400 max(11.5px, calc(2.6 * var(--u)))/1.3 var(--font); }
+.st-mbox strong { font-weight: 700; }
+.st-hoch.st-ig.st-type-pattern .st-fig { flex: 0 1 auto; }
+
+/* Schluss (IG7Schluss): Wortmarke gross, Titel, vier Wege, unten Hinweis, Bundeshaus unten */
+.st-type-outro .st-body { justify-content: flex-start; }
+.st-hoch.st-type-outro .st-body { padding-top: 6cqh; }
+.st-outro-mark { --mark-accent: var(--tacha); display: inline-flex; align-items: baseline; gap: 0.28em; margin: 0; font: 800 max(30px, calc(9.26 * var(--u)))/1 var(--font); letter-spacing: -0.015em; color: #ffffff; }
+.st-outro-mark .brand-mark { height: 0.86em; width: auto; }
+.st-hoch.st-type-outro .st-title { margin-top: calc(3.3 * var(--u)); font-size: calc(11.1 * var(--u)); line-height: 0.98; letter-spacing: -0.03em; }
+.st-type-outro .st-sub { margin-top: calc(3.3 * var(--u)); font: 600 max(14px, calc(3.7 * var(--u)))/1.2 var(--font); color: #ffffff; max-width: calc(82 * var(--u)); }
+.st-outro-links { list-style: none; margin: calc(4 * var(--u)) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(1.7 * var(--u)); position: relative; z-index: 1; }
+.st-outro-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: calc(2.4 * var(--u)) calc(3.3 * var(--u)); border-radius: 14px;
+  background: rgb(255 255 255 / 12%); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 30%); color: #ffffff; text-decoration: none;
+}
+.st-outro-link.on { background: #ffffff; box-shadow: none; color: var(--cornflower); }
+/* Schrift beim Zeigen und Fokus ausdrücklich weiss: sonst gewinnt a:hover (--sec, auf Rot rund 1.3:1).
+   Weiss auf Weiss 12 % über Plum 6.3:1; der erste Link bleibt Cornflower auf Weiss (Review R1) */
+.st-outro-link:hover, .st-outro-link:focus-visible { color: #ffffff; }
+.st-outro-link:hover { box-shadow: inset 0 0 0 2px #ffffff; }
+.st-outro-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.st-outro-link.on:hover, .st-outro-link.on:focus-visible { color: var(--cornflower); box-shadow: inset 0 0 0 2px var(--cornflower); }
+.st-outro-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.st-outro-txt strong { font: 700 max(14px, calc(3.7 * var(--u)))/1.1 var(--font); }
+.st-outro-txt span { font: 400 max(10.5px, calc(2.4 * var(--u)))/1.25 var(--font); color: rgb(255 255 255 / 85%); } /* 4.9:1 auch über Plum (R1) */
+.st-outro-link.on .st-outro-txt span { color: #474747; }
+.st-outro-arrow { flex: none; font: 800 max(18px, calc(4.4 * var(--u)))/1 var(--font); }
+.st-hoch.st-type-outro .st-bh { top: auto; bottom: -4cqh; left: calc(-5.5 * var(--u)); right: auto; width: calc(111 * var(--u)); color: rgb(255 255 255 / 14%); }
+.st-type-outro .st-foot { position: relative; z-index: 1; }
+
+/* Quer (ab 900 px): dieselben Inhalte mit festen Grössen */
+.st-quer.st-ig .st-disc { --d: 30px; }
+.st-quer.st-type-decision.st-ig .st-sign-row .st-disc { --d: min(48px, 9cqh); }
+.st-quer.st-ig .st-upper .st-bh { top: 8px; right: 24px; left: auto; width: min(280px, calc(26 * var(--u))); color: rgb(255 255 255 / 10%); }
+.st-quer.st-ig .st-alist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.st-quer.st-ig .st-alist .st-ditem:nth-child(2) { border-top: 0; }
+.st-quer.st-ig .st-mlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.st-quer.st-ig .st-mlist .st-ditem:nth-child(2) { border-top: 0; }
+.st-quer.st-ig .st-dmeta, .st-quer.st-ig .st-glyph-key, .st-quer.st-ig .st-dmore-note, .st-quer .st-chip { font-size: 12px; }
+.st-quer.st-ig .st-alist .st-dname { font-size: 14px; }
+.st-quer.st-ig .st-mlist .st-dname { font-size: 16px; }
+.st-quer .st-mbox { font-size: 13px; }
+.st-quer .st-head-small { font-size: 12px; }
+.st-quer .st-head-name { font-size: 16px; -webkit-line-clamp: 1; line-clamp: 1; }
+.st-quer.st-type-overview.st-ig .st-sub-line { display: block; font: 600 17px/1.2 var(--font); }
+.st-quer.st-type-overview.st-ig .st-heads { margin-top: 16px; gap: 10px; }
+.st-quer.st-type-overview.st-ig .st-head-line { -webkit-line-clamp: unset; display: flex; }
+.st-quer.st-type-outro .st-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: center; }
+.st-quer .st-outro-mark { font-size: 36px; }
+.st-quer.st-type-outro .st-title { font-size: min(56px, 10cqh); margin-top: 12px; }
+.st-quer.st-type-outro .st-sub { font-size: 17px; margin-top: 12px; }
+.st-quer .st-outro-links { margin: 0; gap: 10px; }
+.st-quer .st-outro-link { padding: 12px 18px; }
+.st-quer .st-outro-txt strong { font-size: 17px; }
+.st-quer .st-outro-txt span { font-size: 12.5px; }
+.st-quer.st-type-outro .st-bh { top: auto; bottom: -40px; right: auto; left: 0; width: 46%; color: rgb(255 255 255 / 12%); }
+.st-quer .st-keys .st-key { font-size: 11.5px; gap: 4px 10px; }
+.st-quer .st-score-type { font-size: 13px; }
+.st-quer .st-verdict { font-size: 16px; }
+/* Feinschliff nach Vergleich mit den Tafeln */
+.st-ig .st-title { hyphens: manual; text-wrap: balance; }
+.st-hoch.st-ig.st-type-pattern .st-title { font-size: calc(8.9 * var(--u)); }
+.st-chip { gap: 3px; padding: 1px 7px; border-width: 1.5px; }
+.st-chip.on { border-width: 1.5px; }
+.st-chips { gap: 4px; }
+.st-chip-dot { width: 0.6em; height: 0.6em; }
+.st-hoch.st-ig .st-src-only .st-src { max-width: calc(52 * var(--u)); }
 /* Tafelgenau: Rat, Legislatur, Fraktion */
 /* Kopf: Brotkrume, Kapsel und Titel unten bündig mit der Karte rechts; Titel der Legislatur und der
    Fraktion grösser als auf der Ratsseite */

@@ -4,7 +4,7 @@ import type { Stories, StoryStack } from '../../data/types'
 import { useI18n } from '../../i18n'
 import { zurichDay } from '../../lib/schedule'
 import { sessionTitle } from '../../lib/sessions'
-import { NEIGHBOR_SCALE, STORY_CARD_MS, cardBox, neighborX, tapZone, viewerFrame, viewerReducer } from '../../lib/stories'
+import { NEIGHBOR_SCALE, STORY_CARD_MS, cardBox, viewCards, neighborX, tapZone, viewerFrame, viewerReducer } from '../../lib/stories'
 import { useSwipe } from '../../lib/useSwipe'
 import { prefersReducedMotion } from '../../lib/motion'
 import { Chevron, StoryCardView } from './StoryCard'
@@ -56,7 +56,9 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
   const { lang, m } = useI18n()
   const [reduced] = useState(prefersReducedMotion)
   const [today] = useState(() => zurichDay(new Date()))
-  const n = stack.cards.length
+  // Karten des Stapels samt Schluss (Tafel IG7Schluss)
+  const [cards] = useState(() => viewCards(stack))
+  const n = cards.length
   const [state, dispatch] = useReducer(viewerReducer, { idx: 0, n, playing: !reduced })
   const box = useRef<HTMLDivElement>(null)
   const downX = useRef<number | null>(null)
@@ -217,7 +219,7 @@ export function StoryViewer({ stories, stack, done, onClose }: Props) {
                 : {})}
             >
               <StoryCardView
-                card={stack.cards[i]}
+                card={cards[i]}
                 ctx={{ stories, stack, done, today }}
                 quer={quer}
                 controls={{
