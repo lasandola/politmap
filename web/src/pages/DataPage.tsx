@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { SessionReport } from '../data/types'
-import { formatDateTime, listJoin, useI18n } from '../i18n'
+import { formatDateTime, formatDay, listJoin, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
 import { plannedUpdates, zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
@@ -60,6 +60,17 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
   const titles = [...new Set(reports.map(({ r }) => sessionTitle(r, lang, m)))]
   const latest = reports.map(({ r }) => r.source.downloadedAt).sort().at(-1) ?? base.source.downloadedAt
   const asOf = formatDateTime(latest, m)
+  // Genauer Stand je Rat (nur auf dieser Seite, 16.12.2026): Beginn der letzten Abstimmung mit Uhrzeit
+  // (lastVoteAt, Zürcher Zeit; ältere Exporte: grösster Beginn in votes, dann grösste id) und Abruf
+  const perCouncil = reports.map(({ k, r }) => {
+    const last =
+      r.lastVoteAt ??
+      r.votes.reduce<{ start: string; id: string } | null>((a, v) => (!a || v.start > a.start || (v.start === a.start && Number(v.id) > Number(a.id)) ? v : a), null)?.start ??
+      null
+    // Mit Offset wie die Abrufzeit formatiert; Rückfall ohne Offset: Ortszeit aus dem Text
+    const lastVote = r.lastVoteAt ? formatDateTime(r.lastVoteAt, m) : last ? m.status.standTime(formatDay(last.slice(0, 10), m, true), last.slice(11, 16)) : null
+    return { k, text: t.tiles.perCouncil(m.council[k], lastVote, formatDateTime(r.source.downloadedAt, m)) }
+  })
   const titleOf: Record<(typeof SECTIONS)[number], string> = {
     source: t.source.title,
     coverage: t.coverage.title,
@@ -121,6 +132,11 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
             <dd>
               <time dateTime={latest}>{asOf}</time>
             </dd>
+            {perCouncil.map(({ k, text }) => (
+              <dd key={k} className="doc-tile-note">
+                {text}
+              </dd>
+            ))}
             {planned.length > 0 && <dd className="doc-tile-note">{m.status.checked(planned.length > 1)}</dd>}
             {/* Wöchentlicher Abruf ausserhalb der Session steht immer, sofern der Export einen Zeitplan hat (10.12.2026) */}
             {u && weekday && <dd className="doc-tile-note">{t.tiles.weekly(weekday, u.outsideSession.time)}</dd>}

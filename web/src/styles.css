@@ -3786,6 +3786,18 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-prow-n strong { font: 800 18px var(--font); }
 .rd-cols-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rd-cols-block > .rd-small { margin: 0; }
+/* Schlussabstimmungen nach Muster (Tafel DSLegislatur, 16.12.2026): Zeile pro Session, Name links,
+   Kästchen rechts in den Musterfarben der Karte, grau für die übrigen */
+.rd-fp-rows { list-style: none; margin: 4px 0 0; padding: 0; }
+.rd-fp-row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 7px 0; border-top: 1px solid var(--grey-20); }
+:root[data-theme='dark'] .rd-fp-row { border-top-color: var(--rule); }
+.rd-fp-sn { font: 600 14px/1.3 var(--font); min-width: 0; }
+.rd-fp-sq { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.rd-fp-box { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.rd-fp-none { margin: 0; }
+@media (max-width: 759px) {
+  .rd-fp-row { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 759px) {
   .rd-council { padding: 18px 16px; }
   .rd-prow { grid-template-columns: auto auto minmax(0, 1fr); }

@@ -22,6 +22,6 @@ export function useStandHeads(src: Partial<Record<CouncilKey, StandSource>>): St
     if (!x) return []
     const h = c === 'nr' ? nr : sr
     const head = h?.state === 'ready' ? h.data : null
-    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay }]
+    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt }]
   })
 }

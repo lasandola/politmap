@@ -229,7 +229,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           <div className="home-hero-text">
             {(nrReport || srReport) && (
               <StandCapsule
-                heads={[nrReport, srReport].flatMap((h) => (h ? [{ council: h.council, status: h.status, source: h.source, sittingDays: h.sittingDays, lastSittingDay: h.lastSittingDay, end: h.end }] : []))}
+                heads={[nrReport, srReport].flatMap((h) => (h ? [{ council: h.council, status: h.status, source: h.source, sittingDays: h.sittingDays, lastSittingDay: h.lastSittingDay, lastVoteAt: h.lastVoteAt, end: h.end }] : []))}
               />
             )}
             <div className="home-titles">

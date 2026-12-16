@@ -81,7 +81,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
     if (!st) return []
     const h = c === 'nr' ? nrHead : srHead
     const head = h?.state === 'ready' ? h.data : null
-    return [{ council: COUNCIL[c], status: st.status, source: { downloadedAt: st.downloadedAt }, end: st.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay }]
+    return [{ council: COUNCIL[c], status: st.status, source: { downloadedAt: st.downloadedAt }, end: st.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt }]
   })
 
   usePageHead({

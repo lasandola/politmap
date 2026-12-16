@@ -451,6 +451,9 @@ const pages = {
         [nr != null ? `${nr} im Nationalrat` : null, sr != null ? `${sr} im Ständerat` : null].filter(Boolean).join(', '),
       // Wöchentlicher Abruf ausserhalb der Session, Wochentag aus updates.weekdays (10.12.2026)
       weekly: (weekday: string, time: string) => `Ausserhalb der Session: jeden ${weekday} um ${time} Uhr`,
+      // Genauer Stand je Rat, nur hier (die Kapsel im Kopf zeigt einen Wert für beide Räte, 16.12.2026)
+      perCouncil: (council: string, lastVote: string | null, fetched: string) =>
+        `${council}: ${lastVote ? `letzte Abstimmung ${lastVote}, ` : ''}abgerufen ${fetched}`,
     },
 
     source: {

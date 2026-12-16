@@ -443,6 +443,7 @@ const pages: PageMessages = {
       countedValue: (nr, sr) =>
         [nr != null ? `${nr} in Consiglio nazionale` : null, sr != null ? `${sr} in Consiglio degli Stati` : null].filter(Boolean).join(', '),
       weekly: (weekday, time) => `Fuori sessione: ogni ${weekday} alle ${time}`,
+      perCouncil: (council, lastVote, fetched) => `${council}: ${lastVote ? `ultima votazione il ${lastVote}, ` : ''}scaricato il ${fetched}`,
     },
 
     source: {
