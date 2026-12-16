@@ -40,7 +40,7 @@ const pages: PageMessages = {
       return methodHead.intro
     },
     meta: (v) => `Regole versione ${v.rulesVersion} · Codice ${v.code} · [Dati e fonte](@data)`,
-    stepsTitle: 'In sette passi',
+    stepsTitle: 'Passo dopo passo',
     steps: [
       { id: 'scope', title: 'Caricare.', text: 'Carichiamo tutte le votazioni di una Camera con il voto di ogni parlamentare.' },
       { id: 'filter', title: 'Selezionare.', text: 'Le votazioni quasi unanimi vengono escluse. Contano solo quelle contese.' },
@@ -443,7 +443,6 @@ const pages: PageMessages = {
       countedValue: (nr, sr) =>
         [nr != null ? `${nr} in Consiglio nazionale` : null, sr != null ? `${sr} in Consiglio degli Stati` : null].filter(Boolean).join(', '),
       weekly: (weekday, time) => `Fuori sessione: ogni ${weekday} alle ${time}`,
-      perCouncil: (council, lastVote, fetched) => `${council}: ${lastVote ? `ultima votazione il ${lastVote}, ` : ''}scaricato il ${fetched}`,
     },
 
     source: {
@@ -599,6 +598,162 @@ const pages: PageMessages = {
     },
   },
 
+  foot: {
+    details: 'Nel dettaglio',
+    jump: (title) => `Alla sezione ${title}`,
+  },
+
+  dataBoard: {
+    live: {
+      label: 'Controllo di nuove votazioni',
+      state: {
+        active: (n) => `Attivo · ogni ${n} minuti`,
+        grace: 'Proroga',
+        paused: 'In pausa',
+        delayed: 'In ritardo',
+      },
+      sub: {
+        active: (until) => `fino alle ${until}, poi finché si vota`,
+        grace: (until) => (until ? `per ora fino alle ${until}, più a lungo se si continua a votare` : 'finché si vota'),
+        paused: (next) => (next ? `prossimo aggiornamento completo ${next}` : 'nessun aggiornamento completo previsto'),
+        delayed: 'Un controllo non è avvenuto. I dati mostrati restano validi.',
+      },
+      lastCheck: 'Ultimo controllo',
+      lastFull: 'Ultimo aggiornamento completo',
+      none: 'ancora nessun segnale',
+      time: (t) => t,
+      dayTime: (day, t) => `${day}, ${t}`,
+      nextCheck: (t) => `prossimo ${t}`,
+      notAccepted: 'non avviato',
+      nextFull: (when) => `prossimo ${when}`,
+      published: 'online solo con rapporto di verifica verde',
+      today: 'oggi',
+      tomorrow: 'domani',
+      yesterday: 'ieri',
+      wait: 'Lo stato attuale del controllo appare non appena la pagina è caricata nel browser.',
+    },
+    today: {
+      title: 'Aggiornamenti oggi',
+      sub: 'Quando scarichiamo i dati e se il controllo è in corso. Orari di Zurigo.',
+      noSessionDay: 'Oggi non è un giorno di sessione. Ecco come si svolge un giorno di sessione.',
+      aria: (times, n, from, until) =>
+        `Aggiornamenti in un giorno di sessione: aggiornamenti completi alle ${times}, nel frattempo controllo ogni ${n} minuti dalle ${from} alle ${until}, poi proroga finché si vota.`,
+      now: (t) => `ora ${t}`,
+      legend: {
+        full: 'Aggiornamento completo: scaricare, calcolare, verificare, pubblicare',
+        check: 'Controllo: ci sono nuove votazioni?',
+        window: (from, until) => `Finestra di controllo ${from}–${until}`,
+        grace: 'Proroga, finché la Camera vota ancora',
+      },
+      cards: {
+        current: 'ora',
+        active: { title: 'Attivo', line: (n) => `Controllo ogni ${n} minuti`, text: (from, until) => `Giorno di sessione, dalle ${from} alle ${until}` },
+        grace: {
+          title: 'Proroga',
+          line: (until) => (until ? `Controllo fino alle ${until}` : 'Controllo finché si vota'),
+          text: (until, minutes) => `Dopo le ${until}, finché l’ultima votazione risale a meno di ${minutes} minuti fa`,
+        },
+        paused: { title: 'In pausa', line: (next) => (next ? `Prossimo aggiornamento completo ${next}` : 'Nessun aggiornamento completo previsto'), text: 'Fuori sessione e di notte' },
+        delayed: {
+          title: 'In ritardo',
+          line: (ago) => (ago ? `Ultimo controllo ${ago} fa` : 'Controllo mancante'),
+          text: 'Un controllo non è avvenuto. I dati mostrati restano validi.',
+        },
+      },
+      ago: (minutes) => (minutes < 60 ? `${minutes} minuti` : `${Math.floor(minutes / 60)} ore`),
+      why: (n) =>
+        `I Servizi del Parlamento non segnalano da sé i nuovi dati. Nei giorni di sessione verifichiamo quindi ogni ${n} minuti se ci sono nuove votazioni. Solo allora parte l’aggiornamento completo, e i numeri vengono pubblicati solo con il rapporto di verifica verde.`,
+    },
+    evaluated: {
+      title: 'Che cosa è analizzato',
+      sub: 'I dati stessi: fonte, sessione analizzata e quante votazioni contano.',
+      sourceText: 'Servizio web Open Data ws.parl.ch. I dati grezzi restano invariati, ogni scaricamento è conservato a parte.',
+      conditions: 'Condizioni dei Servizi del Parlamento',
+      chips: ['Fonte indicata', 'Non ufficiale', 'Invariato', 'Ora di scaricamento indicata'],
+      running: (end) => `La sessione dura fino al ${end}. Poi sarà conclusa.`,
+      closed: (end) => `Tutti i giorni di seduta fino al ${end} sono analizzati.`,
+      rules: (v) => `Regole ${v}`,
+      downloads: 'Download',
+      countedNote: (share) => `Contate: votazioni contese, la parte minore raggiunge almeno ${share}`,
+      of: (total) => `su ${total} contate`,
+      notCounted: (n) => `${n} non contate (quasi unanimi o parità di voti)`,
+      lastVote: (t) => `ultima votazione ${t}`,
+      fetched: (t) => `scaricato ${t}`,
+      barLabel: (council, counted, total) => `${council}: ${counted} votazioni contate su ${total}`,
+    },
+    coverage: {
+      ofSessions: (total) => `su ${total} sessioni`,
+      special: (n) => (n === 1 ? 'più una sessione speciale' : `più ${n} sessioni speciali`),
+      since: (session) => `analizzato dalla ${session}`,
+      hint: (leg) => `Una casella è una sessione ordinaria della ${leg}a legislatura. Piena: analizzata, tratteggiata: deve ancora venire.`,
+      gridLabel: (council, done, total) => `${council}: ${done} sessioni ordinarie analizzate su ${total}`,
+    },
+    pipelineNote: 'Gli aggiornamenti automatici vengono pubblicati solo se il rapporto di verifica non segnala errori. Altrimenti resta l’ultimo stato verificato.',
+    rest: {
+      title: 'Download, versioni, licenza',
+      downloads: 'Download',
+      downloadsText: 'Bilancio in JSON e dati grezzi per sessione, pacchetto per legislatura, sempre con QUELLE.txt',
+      versions: 'Versioni',
+      versionsText: (parts) => parts.join(' · '),
+      rules: (v) => `Regole ${v}`,
+      topics: (v) => `Ambiti ${v}`,
+      schedule: (v) => `Calendario ${v}`,
+      code: (v) => `Codice ${v}`,
+      license: 'Licenza e citazione',
+      licenseText: 'Analisi sotto CC BY 4.0, codice consultabile con diritti riservati, dati secondo le condizioni dei Servizi del Parlamento',
+      errorTitle: 'Trovato un errore?',
+      errorText: 'Segnalatecelo: indichiamo le correzioni.',
+      errorLink: 'Segnalare un errore',
+    },
+    detailsTitle: 'Tutte le indicazioni nel dettaglio',
+  },
+
+  methodBoard: {
+    stepsLabel: 'Passo dopo passo',
+    threshold: 'Soglia',
+    thresholdUnit: 'almeno per la parte minore',
+    thresholdText: (min) => `Le votazioni quasi unanimi non dicono nulla su chi forma una maggioranza con chi. Mostriamo quote solo a partire da ${min} votazioni contate.`,
+    countedOf: (total) => `su ${total} contate`,
+    sessionCouncil: (session, council) => `${session}, ${council}`,
+    position: {
+      yes: 'Sì',
+      narrow: (share) => `Sì, di misura (${share})`,
+      split: 'diviso, nessuna parte',
+      votes: (y, n) => `${y} sì, ${n} no`,
+      note: (side, narrow) =>
+        `L’opzione deve raccogliere almeno ${side} dei presenti.${narrow ? ` Sotto il ${narrow} indichiamo la posizione come di misura.` : ''}`,
+      half: 'la metà',
+      barLabel: (y, n, label) => `${y} sì, ${n} no: ${label}`,
+    },
+    axis: {
+      note: (council, leg) => `${council}, ${leg}. Larghezza = seggi. Centro: il gruppo che occupa i seggi centrali (bordato).`,
+      seats: (abbr, seats, center) => `${abbr}: ${seats} seggi${center ? ', centro dell’asse' : ''}`,
+    },
+    more: 'Di più sul metodo',
+    detailsTitle: 'Le regole nel dettaglio',
+  },
+
+  aboutBoard: {
+    notTitle: 'Che cosa Politmap non è',
+    not: ['Singoli parlamentari', 'Classifiche', 'Previsioni', 'Aiuto al voto', 'Pubblicazione ufficiale'],
+    notLabel: 'Che cosa Politmap non è',
+    pilotChip: 'Pilota',
+    groupTitle: 'Nome, lingue, chi c’è dietro',
+    privacyText: 'Nessun dato richiesto, nessun cookie, niente di terzi.',
+    privacyLink: 'Alla protezione dei dati',
+  },
+
+  strategyBoard: {
+    toolsChip: 'In corso',
+    contactTitle: 'Una domanda ai dati?',
+    contactButton: 'Richiesta per e-mail',
+  },
+
+  privacy: {
+    title: 'Nessun dato richiesto',
+    facts: ['Nessun account', 'Nessun modulo', 'Nessun cookie', 'Niente di terzi', 'Server in Svizzera'],
+    detailsTitle: 'Nel dettaglio',
+  },
   strategy: localize(strategy, 'it', 'strategy'),
   about: localize(about, 'it', 'about'),
 }

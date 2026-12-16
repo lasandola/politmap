@@ -26,6 +26,7 @@ const de = {
     data: 'Daten',
     about: 'Über uns',
     strategy: 'Angebot',
+    privacy: 'Datenschutz',
     businesses: 'Geschäfte',
     tabs: 'Navigation am Handy',
     home: 'Übersicht',
@@ -87,6 +88,8 @@ const de = {
   status: {
     provisional: 'Vorläufig',
     final: 'Abgeschlossen',
+    // Name der Statusleiste unter dem Kopf (Landmarke)
+    standRegion: 'Datenstand',
     // Datenstand im Kopf (Kurzform 12.12.2026): bis wann die Daten reichen und wann sie
     // abgerufen wurden. Abruf am letzten Sitzungstag: mit der Zeit der letzten Abstimmung (Supervision AL1)
     stand: (date: string) => `Stand ${date}`,
@@ -98,14 +101,6 @@ const de = {
     inCouncil: (council: string, date: string) => `${council} ${date}`,
     fetched: (time: string) => `abgerufen ${time}`,
     fetchedStart: (time: string) => `Abgerufen ${time}`,
-    // Seite Daten, solange eine Session läuft: wie oft geprüft wird, ohne Liste der Abrufzeiten.
-    // Mit Takt aus dem Export (updates.checks) «alle N Minuten», sonst wie bisher.
-    checked: (often: boolean, interval: number | null): string =>
-      interval
-        ? `Während der Session alle ${interval} Minuten geprüft`
-        : often
-          ? 'Während der Session mehrmals täglich geprüft'
-          : 'Während der Session täglich geprüft',
   },
   lead: {
     kicker: (council: string, title: string, from: string, to: string) => `${council} · ${title} · ${from} bis ${to}`,
@@ -427,6 +422,7 @@ const de = {
       data: 'Quelle, Abrufe und Downloads',
       about: 'Wer Politmap betreibt, Pilotbetrieb',
       strategy: 'Was Politmap Medien und Organisationen anbietet',
+      privacy: 'Welche Angaben die Website erfasst',
     },
   },
   // Abstimmungsliste über die Legislatur (12.12.2026, Tafeln ListeLegislatur, ListeLegislaturMobil)

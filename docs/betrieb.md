@@ -88,6 +88,7 @@ Das Passwort ist nur im Job «upload» sichtbar. Dieser Job nutzt keine fremden 
 - Einbettung in andere Seiten über HTTPS ist erlaubt (`?theme=` für Einbettungen).
 - Cache: Dateien in `assets/` ein Jahr, Seiten und Daten immer neu nachfragen.
 - Fehlende Dateien in `assets/` und `data/` geben 404 statt der App.
+- `pruefung.json` im Web-Ordner schreibt der Auslöser auf dem Hosting, nicht der Upload (unten, «Auslöser des Datenabrufs»); `connect-src 'self'` und `no-cache` decken sie ab.
 
 Lokal geprüft mit Apache 2.4 (mod_rewrite, mod_headers, mod_ssl): Header, Umleitung, Cache, 404, versteckte Dateien, und im Browser keine CSP-Verletzung auf Bilanz, Liste, Detail, Methode.
 
@@ -163,6 +164,23 @@ Ist kein fester Termin fällig, liest es `https://politmap.ch/data/abruf.json` (
 - und die Viertelstunde keine Uhrzeit eines festen Termins ist und in den Takt `checks.intervalMinutes` passt (15: jede Viertelstunde; 30: jede zweite).
 
 Fenster, Takt und Nachlauf stehen nicht im Skript, sondern in `config/schedule.yaml` (über den Export in `abruf.json`). Fehlt `abruf.json`, ist sie unlesbar oder ohne `checks`, startet das Skript keine Prüfung, schreibt eine Zeile und endet ohne Fehler (keine Mail von Plesk). Die Probe (`--probe`) zeigt zusätzlich, ob `abruf.json` lesbar ist.
+
+**Stand der Prüfungen auf der Website (`pruefung.json`):** Nach jedem Lauf, auch wenn nichts fällig ist, schreibt das Skript `pruefung.json` in den Web-Ordner der Website (Seite «Daten»: aktiv, Nachlauf, pausiert, verzögert; letzte und nächste Prüfung). Geschrieben wird atomar (Temporärdatei mit Punkt am Anfang im selben Ordner, dann umbenennen, Rechte 644). Inhalt (Version 1, Zeiten ISO 8601 mit Zürcher Offset):
+
+| Feld | Inhalt |
+| --- | --- |
+| `runAt` | dieser Lauf des Auslösers (alle 15 Minuten) |
+| `lastCheckAt`, `lastCheckOk` | letzter Startversuch von «Prüfen» und ob GitHub ihn angenommen hat (`true`/`false`, `null` ohne Versuch) |
+| `lastFullAt` | letzter von GitHub angenommener Start eines festen Termins (07:00, 13:30, 20:30) an einem Tag, an dem laut `abruf.json` eine Session läuft oder gestern endete (Schlusslauf); an anderen Tagen, ohne lesbare `abruf.json` und beim Wochenlauf bleibt der alte Wert |
+
+Ohne Start in diesem Lauf übernimmt das Skript `lastCheckAt`, `lastCheckOk` und `lastFullAt` aus der vorhandenen Datei. Den Web-Ordner nennt die Umgebungsvariable `POLITMAP_SITE_DIR` oder, wenn sie fehlt, die erste Zeile der Datei `.politmap-site-dir` neben dem Skript (Pfad steht nie im Repo). Fehlt beides oder ist der Ordner nicht beschreibbar, schreibt das Skript eine Zeile auf die Ausgabe und startet trotzdem wie sonst; der Exit-Code ändert sich nie (keine Mail von Plesk). Die Probe meldet, ob `pruefung.json` beschreibbar ist. Der Upload (`deploy/upload.sh`) lädt `pruefung.json` nie hoch und löscht sie nie (Ausnahme bei `mirror --delete`). `PRUEFEN_PAUSED` sieht das Skript nicht (Variable auf GitHub): Es startet «Prüfen» weiter, `lastCheckOk` bleibt `true`. Die Header-Regeln in `web/public/.htaccess` passen ohne Änderung: `connect-src 'self'` erlaubt den Abruf, `no-cache` gilt für alles ausser `assets/`.
+
+**Nach dem Merge von `pruefung.json` (einmalig, Projektleitung):**
+
+1. Das neue `deploy/zeitplan-ausloeser.php` aus `main` über die alte Datei im Ordner `zeitplan/` auf dem Hosting kopieren (Token-Datei und Plesk-Aufgabe bleiben).
+2. Im Ordner `zeitplan/` die Datei `.politmap-site-dir` anlegen, eine Zeile: der absolute Pfad des Web-Ordners der Website (derselbe Ordner, in den der Upload lädt und in dem `index.html` liegt). Rechte 600. Statt der Datei geht auch die Umgebungsvariable `POLITMAP_SITE_DIR`, falls die Plesk-Aufgabe Variablen setzen kann.
+3. `php zeitplan/zeitplan-ausloeser.php --probe` ausführen: Die Ausgabe endet mit «pruefung.json beschreibbar». Sonst Pfad und Schreibrechte des Kontos der geplanten Aufgabe auf den Web-Ordner prüfen.
+4. Nach spätestens 15 Minuten liefert `/pruefung.json` der Website einen aktuellen `runAt`.
 
 **Nach dem Merge der 15-Minuten-Prüfung (einmalig, Projektleitung):** das neue `deploy/zeitplan-ausloeser.php` aus `main` über die alte Datei im Ordner `zeitplan/` auf dem Hosting kopieren (Token-Datei und Plesk-Aufgabe bleiben), dann `php zeitplan/zeitplan-ausloeser.php --probe` ausführen. Bis dahin läuft alles wie bisher: nur die festen Termine. Gestartet wird «Prüfen» erst, wenn nach dem Merge ein Website-Lauf `abruf.json` mit `checks` hochgeladen hat, also nach dem ersten Zeitplan-Lauf mit neuem Code und neuen Daten. Der Token braucht keine weiteren Rechte («Actions: Read and write» gilt für alle Workflows des Repos).
 

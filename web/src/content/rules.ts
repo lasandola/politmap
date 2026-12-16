@@ -18,7 +18,7 @@
 
 export const LANGS = ['de', 'fr', 'it'] as const
 export type ContentLang = (typeof LANGS)[number]
-export const LINK_PAGES = ['report', 'votes', 'method', 'data', 'about', 'strategy']
+export const LINK_PAGES = ['report', 'votes', 'method', 'data', 'about', 'strategy', 'privacy']
 
 export interface FieldSchema {
   kind: 'plain' | 'rich' | 'list' | 'cards'

@@ -13,7 +13,7 @@ export const LANGS = ['de', 'fr', 'it'] as const
 // Öffentliche Adresse der Website. Im Workflow «Website» per SITE_URL überschreibbar.
 export const SITE_URL = (process.env.SITE_URL || 'https://politmap.ch').replace(/\/+$/, '')
 
-const DOC_PAGES = ['method', 'data', 'about', 'strategy']
+const DOC_PAGES = ['method', 'data', 'about', 'strategy', 'privacy']
 
 interface IndexSession {
   id: string

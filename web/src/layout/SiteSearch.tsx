@@ -109,7 +109,7 @@ function pageEntries(data: Data, lang: Lang, m: Messages): PageEntry[] {
       out.push({ label: f.label, sub: m.search.topicPage(where), href: `${reportPath(lang, target.c, splitSessionId(target.s.id).scope)}?thema=${encodeURIComponent(f.id)}`, icon: 'doc' })
     }
   }
-  for (const s of ['method', 'data', 'about', 'strategy'] as const) out.push({ label: m.nav[s], sub: m.search.docs[s], href: sectionPath(lang, s), icon: 'doc' })
+  for (const s of ['method', 'data', 'about', 'strategy', 'privacy'] as const) out.push({ label: m.nav[s], sub: m.search.docs[s], href: sectionPath(lang, s), icon: 'doc' })
   return out
 }
 

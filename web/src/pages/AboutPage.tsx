@@ -1,42 +1,114 @@
+import { useEffect } from 'react'
 import { useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
-import { DocPage, DocSection, RichList, RichP } from './doc/DocLayout'
+import { Link } from '../layout/Link'
+import { navigate, sectionPath } from '../lib/route'
+import { DocPage, FootSection } from './doc/DocLayout'
+import { Rich } from './doc/Rich'
+import { splitLead } from './doc/split'
 
-const SECTIONS = ['what', 'pilot', 'principles', 'name', 'languages', 'who', 'privacy'] as const
-
-// Über uns: was Politmap ist, nach welchen Grundsätzen es arbeitet, woher der Name kommt.
-// Pilotbetrieb (#pilot), Verantwortlich und Kontakt (#who) nach Angaben vom 7.12.2026.
-// Datenschutz (#privacy) nach den Angaben des Betriebs: keine Cookies, nichts von Dritten; Besucherzählung mit
-// Matomo ohne Cookies auf eigenem Server (analytics.sario.li, Metanet, Schweiz, IP gekürzt, Do Not Track; 7.12.2026).
+// Über uns (Tafel DSUeberUns, 16.12.2026): was Politmap ist und nicht ist, Grundsätze als Karten,
+// Pilotbetrieb (#pilot), Name, Sprachen, wer dahinter steht (#who). Alle Texte aus content/seiten/about.json,
+// vollständig. Der Datenschutz hat eine eigene Seite (/{lang}/privacy/); alte Links auf #privacy führen dorthin,
+// der Abschnitt #privacy bleibt als Verweis stehen.
 export function AboutPage() {
   const t = usePages().about
-  const { m } = useI18n()
-  const titleOf: Record<(typeof SECTIONS)[number], string> = {
-    what: t.what.title,
-    pilot: t.pilot.title,
-    principles: t.principles.title,
-    name: t.name.title,
-    languages: t.languages.title,
-    who: t.who.title,
-    privacy: t.privacy.title,
-  }
+  const ab = usePages().aboutBoard
+  const { lang, m } = useI18n()
+  const privacy = sectionPath(lang, 'privacy')
+  useEffect(() => {
+    if (decodeURIComponent(location.hash.slice(1)) === 'privacy') navigate(privacy, true)
+  }, [privacy])
+  const principles = t.principles.items.map(splitLead)
   return (
-    <DocPage crumb={m.nav.about} kicker={t.kicker} title={t.title} intro={t.intro} toc={SECTIONS.map((id) => ({ id, title: titleOf[id] }))} className="about">
-      <DocSection id="what" title={t.what.title}>
-        {t.what.text.map((x, i) => (
-          <RichP key={i} text={x} className="doc-lead" />
-        ))}
-      </DocSection>
-      <DocSection id="pilot" title={t.pilot.title} lead={t.pilot.text} />
-      <DocSection id="principles" title={t.principles.title}>
-        <RichList items={t.principles.items} />
-      </DocSection>
-      <DocSection id="name" title={t.name.title} lead={t.name.text} />
-      <DocSection id="languages" title={t.languages.title} lead={t.languages.text} />
-      <DocSection id="who" title={t.who.title} lead={t.who.text} />
-      <DocSection id="privacy" title={t.privacy.title} lead={t.privacy.lead}>
-        <RichList items={t.privacy.items} />
-      </DocSection>
-    </DocPage>
+    <DocPage
+      crumb={m.nav.about}
+      kicker={t.kicker}
+      title={t.title}
+      intro={t.intro}
+      toc={[]}
+      className="about"
+      top={
+        <>
+          <FootSection id="what" title={t.what.title}>
+            <div className="foot-grid about-what">
+              <div className="foot-text">
+                {t.what.text.map((x, i) => (
+                  <p key={i} className={i === 0 ? 'foot-lead' : undefined}>
+                    <Rich text={x} />
+                  </p>
+                ))}
+              </div>
+              <div className="card foot-card">
+                <span className="eyebrow">{ab.notTitle}</span>
+                <ul className="not-chips" aria-label={ab.notLabel}>
+                  {ab.not.map((x) => (
+                    <li key={x}>
+                      <s>{x}</s>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </FootSection>
+          <FootSection id="principles" title={t.principles.title} tone="grey">
+            <ol className="foot-grid four plain">
+              {principles.map((x, i) => (
+                <li key={i} className="card foot-card num-card">
+                  <span className="num-big" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  {x.title && <strong className="foot-h4">{x.title}</strong>}
+                  <span className="note">
+                    <Rich text={x.text} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </FootSection>
+          <FootSection id="pilot" title={t.pilot.title}>
+            <p className="card foot-alert">
+              <span className="badge status is-open">{ab.pilotChip}</span>
+              <span>
+                <Rich text={t.pilot.text} />
+              </span>
+            </p>
+          </FootSection>
+          <FootSection id="who" title={ab.groupTitle} tone="grey">
+            <div className="foot-grid three">
+              <div className="card foot-card" id="name">
+                <strong className="foot-h4">{t.name.title}</strong>
+                <span className="note">
+                  <Rich text={t.name.text} />
+                </span>
+              </div>
+              <div className="card foot-card" id="languages">
+                <strong className="foot-h4">{t.languages.title}</strong>
+                <span className="lang-chips" aria-hidden="true">
+                  <span className="is-on">DE</span>
+                  <span>FR</span>
+                  <span>IT</span>
+                </span>
+                <span className="note">
+                  <Rich text={t.languages.text} />
+                </span>
+              </div>
+              <div className="card foot-card">
+                <strong className="foot-h4">{t.who.title}</strong>
+                <span className="note">
+                  <Rich text={t.who.text} />
+                </span>
+              </div>
+            </div>
+          </FootSection>
+          <FootSection id="privacy" title={t.privacy.title}>
+            <p className="card foot-alert">
+              <span>{ab.privacyText}</span>
+              <Link href={privacy}>{ab.privacyLink}</Link>
+            </p>
+          </FootSection>
+        </>
+      }
+    />
   )
 }
