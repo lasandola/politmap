@@ -7,6 +7,8 @@ name: Website
 #   aus main. Vor dem Bauen prüft checks/ genau diese Dateien gegen ihre Rohdaten; bei einem
 #   Fehler wird nichts hochgeladen und der letzte gute Stand bleibt online (E-P12).
 # - Ein Zeitplan-Lauf ohne neue Daten erneuert nur data/status.json (checkedAt).
+# - data/abruf.json (laufende Sessionen, letzte Abstimmung) liest der Auslöser auf dem Hosting
+#   für die 15-Minuten-Prüfung (pruefen.yml); sie ändert sich nur mit neuen Daten.
 # - Variable DEPLOY_PAUSED=true hält die automatischen Läufe an (nach einem Rollback).
 # - Der Hosting-Zugang (Secret METANET_FTP_PASSWORD bzw. METANET_SSH_KEY) ist nur im Job
 #   «upload» sichtbar, der keine fremden Actions und keinen API-Schlüssel nutzt. Das FTP-Konto
@@ -91,11 +93,8 @@ jobs:
             [ -s page.txt ] || break
             cat page.txt >> candidates.txt
           done
-          while read -r tag target; do
-            if [ "$target" = main ] || git merge-base --is-ancestor "$target" origin/main 2>/dev/null; then
-              echo "$tag"
-            fi
-          done < candidates.txt > from-main.txt
+          # Regel in deploy/site.py (from_main), dieselbe nutzt «Releases aufräumen» im Zeitplan.
+          python3 -m deploy from-main < candidates.txt > from-main.txt
           if [ -n "$ONLY" ]; then
             # Von Hand gewählter Stand: jeder Tag muss existieren und aus main stammen.
             for tag in $ONLY; do
@@ -262,6 +261,12 @@ jobs:
           uv run python -m deploy status $TAGS --out web/dist/data/status.json \
             --commit "$GITHUB_SHA" --fingerprint "$FP" --trigger "$TRIGGER" --checked-at "$CHECKED"
           cat web/dist/data/status.json
+          # Für den Auslöser auf dem Hosting: laufende Sessionen und letzte Abstimmung aus den
+          # Berichten dieser Releases, Fenster und Takt der Prüfungen aus dem Export (updates).
+          folders=()
+          for tag in $TAGS; do folders+=("rel/$tag/berichte"); done
+          uv run python -m deploy abruf "${folders[@]}" --out web/dist/data/abruf.json
+          cat web/dist/data/abruf.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: website

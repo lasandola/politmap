@@ -80,8 +80,16 @@ jobs:
           LEGISLATURE: ${{ inputs.legislature }}
         run: |
           prefix="daten-$COUNCIL-leg$LEGISLATURE-"
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-            --jq "[.[] | select(.tag_name | startswith(\"$prefix\"))] | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+          # Alle Seiten (wie deploy.yml): die Liste ist nach created_at (Datum des Commits)
+          # sortiert, der zuletzt veröffentlichte Release steht nicht immer auf der ersten.
+          : > releases.jsonl
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
+            [ "$(jq length page.json)" -gt 0 ] || break
+            jq -c '.[] | {tag: .tag_name, at: (.published_at // .created_at)}' page.json >> releases.jsonl
+          done
+          tag=$(jq -rs --arg p "$prefix" \
+            '[.[] | select(.tag | startswith($p))] | sort_by(.at) | last | .tag // empty' releases.jsonl)
           if [ -z "$tag" ]; then
             echo "Kein Release $prefix*: kein Vergleich möglich"
             exit 0
@@ -90,6 +98,12 @@ jobs:
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p berichte.tar.gz -D tmp-previous
           tar -xzf tmp-previous/berichte.tar.gz -C "data/previous/$COUNCIL"
           echo "$tag" > "data/previous/$COUNCIL/RELEASE"
+          # Kennungen der Abstimmungen für den Vergleich (Vorabfrage «Prüfen»); ältere Releases
+          # haben die Datei nicht. Nicht in data/previous/<rat>/: Dort zählt jede JSON-Datei
+          # als Bericht.
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p abstimmungen.json \
+            -O "data/previous/abstimmungen-$COUNCIL.json" \
+            || echo "Release $tag ohne abstimmungen.json"
           echo "Vergleichsbasis: $tag"
       - name: Pipeline ausführen
         env:
@@ -160,21 +174,38 @@ jobs:
               previous="--previous-dir data/previous/$COUNCIL"
               echo "Letzter Release: $(cat "data/previous/$COUNCIL/RELEASE")"
             fi
+            votes=""
+            if [ -f "data/previous/abstimmungen-$COUNCIL.json" ]; then
+              votes="--votes-previous data/previous/abstimmungen-$COUNCIL.json"
+            fi
             uv run monitor changed $previous --current web/public/data/sessions \
-              --reports-from data/last_run.json | tee compare.txt
+              --reports-from data/last_run.json $votes --votes-current data/abstimmungen.json \
+              | tee compare.txt
             grep '^changed=' compare.txt >> "$GITHUB_OUTPUT"
             exit 0
           fi
           id=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['report_id'])")
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-            --jq "[.[] | select(.tag_name | startswith(\"daten-$id-\"))] | sort_by(.published_at // .created_at) | last | .tag_name // empty")
+          # Alle Seiten, wie beim Befehl build oben.
+          : > releases.jsonl
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
+            [ "$(jq length page.json)" -gt 0 ] || break
+            jq -c '.[] | {tag: .tag_name, at: (.published_at // .created_at)}' page.json >> releases.jsonl
+          done
+          tag=$(jq -rs --arg p "daten-$id-" \
+            '[.[] | select(.tag | startswith($p))] | sort_by(.at) | last | .tag // empty' releases.jsonl)
           previous=""
+          votes=""
           if [ -n "$tag" ]; then
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p bilanz.json -D tmp-release
             previous="--previous tmp-release/bilanz.json"
             echo "Letzter Release: $tag"
+            if gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p abstimmungen.json -D tmp-release; then
+              votes="--votes-previous tmp-release/abstimmungen.json"
+            fi
           fi
-          uv run monitor changed $previous --current "web/public/data/sessions/$id.json" | tee compare.txt
+          uv run monitor changed $previous --current "web/public/data/sessions/$id.json" \
+            $votes --votes-current data/abstimmungen.json | tee compare.txt
           grep '^changed=' compare.txt >> "$GITHUB_OUTPUT"
       - name: Snapshot packen
         if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
@@ -195,6 +226,9 @@ jobs:
           EOF
           tar -czf rohdaten.tar.gz -C data/raw/parl_ws -T snapshots.txt -C "$PWD/quelle" QUELLE.txt
           cp "web/public/data/sessions/$id.json" bilanz.json
+          # Kennungen der Abstimmungen jeder neu geladenen Session, aus den Rohdaten: Vergleich
+          # der Vorabfrage im Workflow «Prüfen» (monitor check).
+          cp data/abstimmungen.json abstimmungen.json
           # Index des Rats (Sessionen, Sachbereiche) für den Build der Seiten.
           cp "web/public/data/sessions/index-${id%%-*}.json" .
           # build: alle Berichte (Sessionen, Legislatur, Sachbereiche) und der Index, damit sich
@@ -221,6 +255,7 @@ jobs:
           path: |
             rohdaten.tar.gz
             bilanz.json
+            abstimmungen.json
             index-*.json
             berichte.tar.gz
             aenderungen.json
@@ -295,6 +330,24 @@ jobs:
               other = [n for n in t.getnames() if "/" in n and not n.startswith(f"{council}/")]
           if other:
               problems.append(f"rohdaten.tar.gz enthält {other[:3]}")
+          # Kennungen für die Vorabfrage: Rat und neuster Snapshot wie im Tag, Sessionen mit
+          # sortierten ganzzahligen Kennungen.
+          if not os.path.exists("abstimmungen.json"):
+              problems.append("abstimmungen.json fehlt")
+          else:
+              votes = json.load(open("abstimmungen.json"))
+              if set(votes) != {"council", "snapshot", "sessions"}:
+                  problems.append(f"abstimmungen.json: Felder {sorted(votes)}")
+              elif votes["council"] != council:
+                  problems.append(f"abstimmungen.json ist Rat {votes['council']}, Rat {council}")
+              elif not tag.endswith(f"-{votes['snapshot']}"):
+                  problems.append(f"abstimmungen.json: Snapshot {votes['snapshot']}, Tag {tag}")
+              elif not isinstance(votes["sessions"], dict) or not all(
+                  k.isdigit() and isinstance(v, list) and v == sorted(set(v))
+                  and all(type(i) is int for i in v)
+                  for k, v in votes["sessions"].items()
+              ):
+                  problems.append("abstimmungen.json: sessions nicht {Session: [Kennungen]}")
           if problems:
               print("Inhalt passt nicht zum Release:", *problems, sep="\n  ")
               sys.exit(1)
@@ -310,7 +363,7 @@ jobs:
           prerelease=""
           if [ "$STATUS" != "final" ]; then prerelease="--prerelease"; fi
           # build: zusätzlich alle Berichte (berichte.tar.gz, L4) und die Änderungsliste (AK1).
-          files="rohdaten.tar.gz bilanz.json index-*.json"
+          files="rohdaten.tar.gz bilanz.json abstimmungen.json index-*.json"
           notes="Rohdaten (unverändert, Quelle: Parlamentsdienste der Bundesversammlung, Bern) und Export der Bilanz. Status: $STATUS."
           if [ -f berichte.tar.gz ]; then
             files="$files berichte.tar.gz aenderungen.json"

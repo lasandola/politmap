@@ -29,6 +29,12 @@ get -o /dev/null "$url$js" || fail "$url$js nicht abrufbar"
 online=$(mktemp -d)
 trap 'rm -rf "$online"' EXIT
 files=("$src"/data/status.json "$src"/data/sessions/*.json)
+# Für den Auslöser auf dem Hosting (15-Minuten-Prüfung); ältere Builds (Rollback) haben sie nicht.
+if [ -f "$src/data/abruf.json" ]; then
+  python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$src/data/abruf.json" \
+    || fail "$src/data/abruf.json ist kein gültiges JSON"
+  files+=("$src/data/abruf.json")
+fi
 args=()
 for f in "${files[@]}"; do
   rel=${f#"$src"}

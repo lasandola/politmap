@@ -1,8 +1,9 @@
-"""Bausteine des Workflows «Website»: Auswahl der Releases, Kennung des Stands, CSP, status.json.
+"""Bausteine des Betriebs: Auswahl der Releases, Kennung des Stands, CSP, status.json, abruf.json,
+Aufräumen alter Releases.
 
 Rechnet keine Kennzahl und verändert keine Daten. Es bestimmt nur, welche Releases die Website
-zeigt, trägt die Hashes der Inline-Skripte in die Server-Regeln ein und schreibt eine
-Statusdatei für Überwachung und Website.
+zeigt, trägt die Hashes der Inline-Skripte in die Server-Regeln ein, schreibt Statusdateien für
+Überwachung, Website und Auslöser und wählt Zwischenstände aus, die gelöscht werden dürfen.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import hashlib
 import json
 import re
 import shutil
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 # Legislatur-Release aus `monitor build` (Workflow Pipeline, Befehl build, oder Zeitplan).
@@ -100,6 +101,174 @@ def status(
         "fingerprint": fp,
         "releases": sorted(tags),
     }
+
+
+# Bericht einer Session in einem Release, z. B. nr-5216.json (nicht Legislatur oder Sachbereich).
+SESSION_REPORT = re.compile(r"^(nr|sr)-(\d+)\.json$")
+
+
+def abruf(reports: list[dict], now: datetime | None = None) -> dict:
+    """Inhalt von data/abruf.json: laufende Sessionen für den Auslöser auf dem Hosting.
+
+    reports: Berichte aus den Releases der Website. Aufgeführt sind nur Sessionen mit Status
+    provisional (laufend oder noch ohne Schlusslauf). lastVote ist der späteste Beginn einer
+    Abstimmung der Session (Zürcher Ortszeit wie im Export), null ohne Abstimmungen.
+    sessionTimes, checks und timezone stammen aus dem Export-Feld updates (config/schedule.yaml),
+    nicht aus diesem Code; fehlt checks (Release mit älterem Code), steht null, und der Auslöser
+    prüft nicht. Öffentlich lesbar: keine weiteren Angaben.
+    """
+    now = now or datetime.now(UTC)
+    updates: dict = {}
+    sessions = []
+    for report in reports:
+        info = report.get("updates")
+        if isinstance(info, dict) and ("checks" in info or "checks" not in updates):
+            updates = info
+        if report.get("kind") != "session" or report.get("status") != "provisional":
+            continue
+        council, _, session_id = str(report["id"]).partition("-")
+        starts = [str(v["start"]) for v in report.get("votes") or [] if v.get("start")]
+        sessions.append(
+            {
+                "council": council.lower(),
+                "id": session_id,
+                "start": str(report["start"])[:10],
+                "end": str(report["end"])[:10],
+                "lastVote": max(starts) if starts else None,
+            }
+        )
+    return {
+        "generated": now.astimezone(UTC).replace(microsecond=0).isoformat(),
+        "timezone": updates.get("timezone"),
+        "sessionTimes": updates.get("duringSession"),
+        "checks": updates.get("checks"),
+        "sessions": sorted(sessions, key=lambda s: (s["council"], s["id"])),
+    }
+
+
+def read_reports(folders: list[Path]) -> list[dict]:
+    """Session-Berichte (<rat>-<id>.json) aus den ausgepackten Releases, für abruf()."""
+    reports = []
+    for folder in folders:
+        for path in sorted(folder.iterdir()):
+            if SESSION_REPORT.match(path.name):
+                reports.append(json.loads(path.read_text("utf-8")))
+    return reports
+
+
+# Zeitplan des Datenbezugs; der Block releases (keep_hours) gilt nur dem Aufräumen hier.
+SCHEDULE = Path(__file__).resolve().parent.parent / "config" / "schedule.yaml"
+# Zeile «  keep_hours: 48» im Block releases (ohne YAML-Bibliothek: deploy/ nur Standardbibliothek).
+_KEEP_HOURS = re.compile(r"^\s+keep_hours:\s*(\d+)\s*(#.*)?$")
+# Ziel eines Release (target_commitish): Branch oder Commit, nie eine Option für git.
+_TARGET = re.compile(r"^[\w][\w./-]*$")
+
+
+def release_keep_hours(path: Path = SCHEDULE) -> int:
+    """Stunden, die Zwischenstände ganz bleiben (config/schedule.yaml, releases.keep_hours).
+
+    Liest nur den Block releases in Blockschreibweise; ein Test vergleicht mit dem YAML-Leser.
+    Fehlt der Wert oder ist er nicht > 0: ValueError (der Workflow löscht dann nichts).
+    """
+    block = False
+    for line in path.read_text("utf-8").splitlines():
+        if line.strip() == "" or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            block = line.split("#")[0].strip() == "releases:"
+            continue
+        m = _KEEP_HOURS.match(line) if block else None
+        if m and int(m[1]) > 0:
+            return int(m[1])
+    raise ValueError(f"{path.name}: releases.keep_hours fehlt oder ist nicht > 0")
+
+
+def from_main(target: str, ref: str = "origin/main") -> bool:
+    """Stammt ein Release aus main? Regel des Workflows «Website» (deploy.yml, «Releases wählen»):
+    Ziel ist main oder ein Commit, der in main liegt. Braucht den Git-Verlauf (fetch-depth 0)."""
+    import subprocess  # erst hier: die übrigen Befehle brauchen kein git
+
+    if target == "main":
+        return True
+    if not _TARGET.match(target):
+        return False
+    run = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", target, ref], capture_output=True, check=False
+    )
+    return run.returncode == 0
+
+
+def _stamp(tag: str) -> tuple[tuple[str, int], datetime] | None:
+    m = LEG_TAG.match(tag)
+    if not m:
+        return None
+    try:
+        return (m[1], int(m[2])), datetime.strptime(m[3], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
+    except ValueError:
+        return None
+
+
+def prune_releases(
+    tags: list[str], now: datetime, keep_hours: int, keep: frozenset[str] | set[str] = frozenset()
+) -> list[str]:
+    """Legislatur-Releases, die gelöscht werden dürfen (Job «Releases aufräumen», zeitplan.yml).
+
+    tags: nur Releases aus main (from_main), wie sie die Website zählt; Releases anderer Branches
+    gibt der Aufrufer nicht mit und fasst sie nie an. Nur Tags nach LEG_TAG; alle anderen bleiben.
+    Pro Rat und Legislatur bleiben: der neuste Release, alle jünger als keep_hours und pro
+    Zürcher Kalendertag der letzte. Tags in keep (Stand online, status.json) bleiben immer.
+    Ein Tag mit unlesbarem Zeitstempel bleibt. now muss eine Zeitzone haben. Gibt die zu
+    löschenden Tags sortiert zurück.
+    """
+    from zoneinfo import ZoneInfo  # erst hier: der Job «upload» braucht es nicht
+
+    zurich = ZoneInfo("Europe/Zurich")
+    groups: dict[tuple[str, int], list[tuple[datetime, str]]] = {}
+    for tag in set(tags):
+        parsed = _stamp(tag)
+        if parsed:
+            groups.setdefault(parsed[0], []).append((parsed[1], tag))
+    cutoff = now - timedelta(hours=keep_hours)
+    delete = []
+    for items in groups.values():
+        items.sort()
+        kept = {items[-1][1]} | set(keep)
+        last_of_day: dict = {}
+        for stamp, tag in items:  # aufsteigend: der letzte des Tages gewinnt
+            last_of_day[stamp.astimezone(zurich).date()] = tag
+        kept |= set(last_of_day.values())
+        kept |= {tag for stamp, tag in items if stamp > cutoff}
+        delete += [tag for _, tag in items if tag not in kept]
+    return sorted(delete)
+
+
+def prune_tags(
+    tags: list[str],
+    release_tags: set[str],
+    now: datetime,
+    keep_hours: int,
+    keep: frozenset[str] | set[str] = frozenset(),
+) -> list[str]:
+    """Verwaiste Tags nach LEG_TAG: ohne Release (auch ohne Entwurf), Zeitstempel älter als
+    keep_hours. Bleiben, wenn ein Release gelöscht wurde, das Tag aber nicht. Tags in keep
+    bleiben immer. Sortiert."""
+    cutoff = now - timedelta(hours=keep_hours)
+    out = set()
+    for tag in tags:
+        parsed = _stamp(tag)
+        if parsed and parsed[1] <= cutoff and tag not in release_tags and tag not in keep:
+            out.add(tag)
+    return sorted(out)
+
+
+def live_releases(text: str) -> set[str]:
+    """Tags im Feld releases der status.json online. Unlesbar oder leer: ValueError (dann
+    löscht der Aufräumjob nichts, sonst könnte er den Stand online treffen)."""
+    data = json.loads(text)
+    tags = data.get("releases") if isinstance(data, dict) else None
+    if not isinstance(tags, list) or not tags or not all(isinstance(t, str) for t in tags):
+        raise ValueError("status.json ohne Liste releases")
+    return set(tags)
 
 
 def prune_shells(dist: Path) -> int:

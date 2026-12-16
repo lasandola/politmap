@@ -8,6 +8,7 @@ Spezifikation: https://ws.parl.ch/doc/v3/api-docs
 Guidelines: https://ws.parl.ch/doc/api-guidelines.html
 """
 
+import json
 import os
 import shutil
 from collections.abc import Iterator
@@ -29,14 +30,16 @@ LANGS = ("de", "fr", "it")  # mehr bietet die Schnittstelle nicht
 PAGE_SIZE = 1000  # Maximum gemäss Spezifikation; nie zwischen Seiten ändern
 
 
-def client() -> httpx.Client:
+def client(timeout: float = 120) -> httpx.Client:
+    """Client der Schnittstelle. timeout in Sekunden pro Anfrage; kürzer nur für die
+    Vorabfrage (monitor check), die in wenigen Minuten fertig sein muss."""
     key = os.environ.get("PARL_API_KEY")
     if not key:
         raise RuntimeError("PARL_API_KEY fehlt. Lokal in .env setzen, in CI als GitHub-Secret.")
     return httpx.Client(
         base_url=BASE_URL,
         headers={"X-API-KEY": key, "Accept": "application/json"},
-        timeout=120,
+        timeout=timeout,
         transport=httpx.HTTPTransport(retries=3),
     )
 
@@ -116,10 +119,14 @@ def _store_votes_nc(c: httpx.Client, folder: str, sid: int) -> list[dict]:
     return votes
 
 
+# Verzeichnis aller Abstimmungen des Ständerats, nur ID und Beginn (klein, rund 8 Seiten).
+CS_INDEX = (f"{API_PREFIX}/votes-cs", {"include": "id,start"})
+
+
 def _store_votes_cs(c: httpx.Client, folder: str, session: dict) -> list[dict]:
-    # 1. Verzeichnis aller Abstimmungen, nur ID und Beginn (klein, rund 8 Seiten).
+    # 1. Verzeichnis aller Abstimmungen (CS_INDEX).
     index = []
-    for page, payload, url in paged(c, f"{API_PREFIX}/votes-cs", {"include": "id,start"}):
+    for page, payload, url in paged(c, *CS_INDEX):
         store_raw(SOURCE, f"{folder}/index_p{page:03d}", payload, url)
         index += payload["content"]
     vote_ids = session_vote_ids(index, session)
@@ -186,13 +193,60 @@ def fetch_session_record(council: Council, session: dict) -> Path:
         return _fetch(c, council, session)
 
 
-def sessions_from(min_id: int) -> list[dict]:
+def sessions_from(min_id: int, c: httpx.Client | None = None) -> list[dict]:
     """Alle Sessionen ab einer Session-ID (für den Zeitplan), nach Beginn sortiert."""
-    with client() as c:
-        sessions = []
-        for _, payload, _ in paged(c, f"{API_PREFIX}/sessions", {"q": f"ge(id,{min_id})"}):
-            sessions += payload["content"]
+    if c is None:
+        with client() as own:
+            return sessions_from(min_id, own)
+    sessions = []
+    for _, payload, _ in paged(c, f"{API_PREFIX}/sessions", {"q": f"ge(id,{min_id})"}):
+        sessions += payload["content"]
     return sorted(sessions, key=lambda s: s["start"])
+
+
+def live_vote_ids(c: httpx.Client, council: Council, sessions: list[dict]) -> dict[str, list[int]]:
+    """Vorabfrage (monitor check): Kennungen der Abstimmungen pro Session, ohne Rohdaten.
+
+    Gleiche Zuordnung wie beim Abruf: Nationalrat alle Einträge von /sessions/{id}/votes-nc,
+    Ständerat das Verzeichnis (CS_INDEX) gefiltert mit session_vote_ids. Nur die Kennungen,
+    nichts wird gespeichert. Ein Rat ohne Abstimmungen in der Session ergibt eine leere Liste.
+    """
+    out: dict[str, list[int]] = {}
+    if not sessions:
+        return out
+    if council.api == "nc":
+        for s in sessions:
+            path = f"{API_PREFIX}/sessions/{s['id']}/votes-nc"
+            ids = [v["id"] for _, p, _ in paged(c, path, {"include": "id"}) for v in p["content"]]
+            out[str(s["id"])] = sorted(set(ids))
+        return out
+    index = [v for _, p, _ in paged(c, *CS_INDEX) for v in p["content"]]
+    for s in sessions:
+        out[str(s["id"])] = session_vote_ids(index, s)
+    return out
+
+
+def snapshot_vote_ids(council: Council, folder: Path) -> list[int]:
+    """Kennungen der Abstimmungen, die der Adapter der Session zuordnet, aus den Rohdaten.
+
+    Wie live_vote_ids, aber aus einem gespeicherten Snapshot (für abstimmungen.json im
+    Release). Bewusst aus den Rohdaten, nicht aus dem Export: Der Export kann Abstimmungen
+    auslassen, die Vorabfrage sieht sie trotzdem.
+    """
+    if council.api == "nc":
+        ids = [
+            v["id"]
+            for f in sorted(folder.glob("votes_de_p*.json"))
+            for v in json.loads(f.read_text(encoding="utf-8"))["payload"]["content"]
+        ]
+        return sorted(set(ids))
+    session = json.loads((folder / "session.json").read_text(encoding="utf-8"))["payload"]
+    index = [
+        v
+        for f in sorted(folder.glob("index_p*.json"))
+        for v in json.loads(f.read_text(encoding="utf-8"))["payload"]["content"]
+    ]
+    return session_vote_ids(index, session)
 
 
 def list_sessions(legislature: int) -> list[dict]:

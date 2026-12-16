@@ -35,6 +35,13 @@ def export_info(schedule: dict) -> dict:
         },
         "onlyWithPassedChecks": True,
         "scheduleVersion": str(schedule["version"]),
+        # Kurze Prüfung an Sessionstagen (15./16.12.2026): Takt, Fenster und Nachlauf.
+        "checks": {
+            "intervalMinutes": int(schedule["checks"]["interval_minutes"]),
+            "from": str(schedule["checks"]["from"]),
+            "until": str(schedule["checks"]["until"]),
+            "nightGraceMinutes": int(schedule["checks"]["night_grace_minutes"]),
+        },
     }
 
 
@@ -110,6 +117,26 @@ def plan(
         if last is not None:
             return [last], f"Wochenlauf ausserhalb der Session ({slot or 'manuell'})"
     return [], f"keine Session, {slot} ist kein Wochenlauf"
+
+
+def after_check(sessions: list[dict], now: datetime, day_start: str) -> tuple[list[dict], str]:
+    """Lauf, den der Workflow «Prüfen» nach neuen Abstimmungen startet (monitor due --after-check).
+
+    Läuft heute eine Session (erster bis letzter Tag, vor `day_start` auch der Vortag, gleich
+    wie die Vorabfrage), dann wie zu einer Uhrzeit aus session_times: alle fälligen Sessionen.
+    Sonst nichts. Ohne Termin, damit kein Lauf als doppelt übersprungen wird (BM2).
+    """
+    from .votecheck import running_sessions
+
+    if not running_sessions(sessions, now, day_start):
+        return [], "keine laufende Session (Prüfen)"
+    # Nach Mitternacht gehört der Lauf zum Vortag, wenn die Vorabfrage ihn so gezählt hat.
+    local = now.astimezone(ZURICH)
+    days = [local.date()]
+    if local.strftime("%H:%M") < day_start:
+        days.append(local.date() - timedelta(days=1))
+    due = [s for s in sessions if any(s in due_sessions([s], d) for d in days)]
+    return due, "neue Abstimmungen (Prüfen)"
 
 
 def build_jobs(sessions: list[dict], first_complete: dict[str, int]) -> list[dict]:
@@ -192,6 +219,24 @@ def changed_reports(previous: Path | None, current: Path, names: list[str]) -> t
         if is_changed:
             return True, f"{name.removesuffix('.json')}: {reason}"
     return False, f"{len(names)} Berichte, keine neuen Abstimmungen, Inhalte unverändert"
+
+
+def changed_vote_ids(previous: Path | None, current: Path) -> tuple[bool, str]:
+    """Kennungen der Abstimmungen (abstimmungen.json) gegenüber dem letzten Release.
+
+    Die Vorabfrage (monitor check) vergleicht mit der Datei des letzten Release. Weicht sie bei
+    gleichem Export ab (die Schnittstelle führt eine Abstimmung, die der Export auslässt, oder
+    dem Release fehlt die Datei), braucht es einen Release, sonst meldete jede Prüfung wieder
+    neue Abstimmungen. Verglichen werden die Sessionen dieses Laufs.
+    """
+    cur = json.loads(current.read_text(encoding="utf-8"))["sessions"]
+    if previous is None or not previous.exists():
+        return True, "abstimmungen.json fehlt im letzten Release"
+    old = json.loads(previous.read_text(encoding="utf-8")).get("sessions") or {}
+    diff = sorted((sid for sid in cur if old.get(sid) != cur[sid]), key=int)
+    if diff:
+        return True, "andere Kennungen in abstimmungen.json: " + ", ".join(diff)
+    return False, "abstimmungen.json unverändert"
 
 
 # Ändern sich bei jedem Abruf, ohne dass sich der Inhalt ändert: Zeitpunkt und Kennung des

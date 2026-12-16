@@ -6,7 +6,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -14,13 +14,20 @@ import pytest
 from deploy.site import (
     ASSET_KEEP_DAYS,
     CSP_PLACEHOLDER,
+    abruf,
     add_redaktion,
     apply_csp,
     check_release,
     fingerprint,
+    from_main,
     inline_script_hashes,
+    live_releases,
     prune_assets,
+    prune_releases,
     prune_shells,
+    prune_tags,
+    read_reports,
+    release_keep_hours,
     select_releases,
     status,
 )
@@ -361,3 +368,347 @@ def test_deploy_assets_cli_runs_with_deploy_folder_only(tmp_path):
     )
     assert run.returncode != 0
     assert run.stdout == ""
+
+
+UPDATES = {
+    "timezone": "Europe/Zurich",
+    "duringSession": ["07:00", "13:30", "20:30"],
+    "checks": {"intervalMinutes": 15, "from": "08:00", "until": "23:00", "nightGraceMinutes": 90},
+}
+
+
+def _session_report(rid, status_, starts, updates=UPDATES):
+    return {
+        "id": rid,
+        "kind": "session",
+        "council": rid[:2].upper(),
+        "start": "2026-11-30",
+        "end": "2026-12-18",
+        "status": status_,
+        "updates": updates,
+        "votes": [{"id": str(i), "start": s} for i, s in enumerate(starts)],
+    }
+
+
+def test_abruf_lists_running_sessions_with_last_vote():
+    now = datetime(2026, 12, 15, 12, 30, 5, 99, tzinfo=UTC)
+    reports = [
+        _session_report("sr-5216", "provisional", []),
+        _session_report("nr-5216", "provisional", ["2026-12-15T09:00:00", "2026-12-15T13:15:23"]),
+        _session_report("nr-5215", "final", ["2026-09-26T10:00:00"]),
+        {"id": "nr-leg52", "kind": "legislature", "status": "provisional", "updates": UPDATES},
+    ]
+    assert abruf(reports, now) == {
+        "generated": "2026-12-15T12:30:05+00:00",
+        "timezone": "Europe/Zurich",
+        "sessionTimes": ["07:00", "13:30", "20:30"],
+        "checks": UPDATES["checks"],
+        "sessions": [
+            {
+                "council": "nr",
+                "id": "5216",
+                "start": "2026-11-30",
+                "end": "2026-12-18",
+                "lastVote": "2026-12-15T13:15:23",
+            },
+            {
+                "council": "sr",
+                "id": "5216",
+                "start": "2026-11-30",
+                "end": "2026-12-18",
+                "lastVote": None,
+            },
+        ],
+    }
+
+
+def test_abruf_without_checks_in_export_has_null_checks():
+    """Release mit älterem Code (ohne updates.checks): der Auslöser prüft dann nicht."""
+    old = {k: v for k, v in UPDATES.items() if k != "checks"}
+    data = abruf([_session_report("nr-5216", "provisional", [], old)])
+    assert data["checks"] is None and data["sessionTimes"] == UPDATES["duringSession"]
+    # Ein Rat mit neuerem Code genügt
+    data = abruf(
+        [
+            _session_report("nr-5216", "provisional", [], old),
+            _session_report("sr-5216", "provisional", []),
+        ]
+    )
+    assert data["checks"] == UPDATES["checks"]
+
+
+def test_read_reports_takes_only_session_reports(tmp_path):
+    for name in ("nr-5216.json", "nr-leg52.json", "index-nr.json", "nr-topic-x.json"):
+        (tmp_path / name).write_text(json.dumps({"id": name}), "utf-8")
+    assert read_reports([tmp_path]) == [{"id": "nr-5216.json"}]
+
+
+NOW_UTC = datetime(2026, 12, 16, 12, 0, tzinfo=UTC)
+RELEASE_KEEP_HOURS = 48
+
+
+def test_release_keep_hours_from_schedule_matches_yaml(tmp_path):
+    """deploy/ liest schedule.yaml ohne YAML-Bibliothek; Wert wie beim YAML-Leser."""
+    import yaml
+
+    schedule = ROOT / "config" / "schedule.yaml"
+    data = yaml.safe_load(schedule.read_text("utf-8"))
+    assert release_keep_hours(schedule) == data["releases"]["keep_hours"] == RELEASE_KEEP_HOURS
+    assert data["version"] == "1.1.0"
+    other = tmp_path / "s.yaml"
+    other.write_text("checks:\n  keep_hours: 5\nreleases:\n  # Kommentar\n  keep_hours: 24\n")
+    assert release_keep_hours(other) == 24
+    for bad in ("releases:\n  keep_hours: 0\n", "checks:\n  keep_hours: 5\n", ""):
+        other.write_text(bad)
+        with pytest.raises(ValueError):
+            release_keep_hours(other)
+
+
+def test_keep_hours_not_in_export():
+    from pipeline.schedule import export_info, load_schedule
+
+    assert "releases" not in json.dumps(export_info(load_schedule()))
+    assert "keep_hours" not in json.dumps(export_info(load_schedule()))
+
+
+def _tag(council, leg, when):
+    return f"daten-{council}-leg{leg}-{when:%Y%m%dT%H%M%SZ}"
+
+
+def test_prune_releases_keeps_recent_newest_and_last_per_zurich_day():
+    old_day = datetime(2026, 12, 10, tzinfo=UTC)
+    tags = {
+        # 10.12.: drei Stände, der letzte (Zürich) bleibt
+        "a": _tag("nr", 52, old_day.replace(hour=9)),
+        "b": _tag("nr", 52, old_day.replace(hour=15)),
+        "c": _tag("nr", 52, old_day.replace(hour=22, minute=30)),  # 23:30 Zürich, 10.12.
+        # 23:30 UTC = 00:30 Zürich am 11.12.: eigener Tag
+        "d": _tag("nr", 52, old_day.replace(hour=23, minute=30)),
+        # jünger als 48 h: alle bleiben
+        "e": _tag("nr", 52, NOW_UTC - timedelta(hours=RELEASE_KEEP_HOURS - 1)),
+        "f": _tag("nr", 52, NOW_UTC - timedelta(hours=1)),
+        # SR: nur alte Stände eines Tages; der neuste bleibt immer
+        "g": _tag("sr", 52, old_day.replace(hour=8)),
+        "h": _tag("sr", 52, old_day.replace(hour=12)),
+        # ältere Legislatur eigene Gruppe
+        "i": _tag("nr", 51, datetime(2023, 9, 1, 8, tzinfo=UTC)),
+        "j": _tag("nr", 51, datetime(2023, 9, 1, 12, tzinfo=UTC)),
+    }
+    other = [
+        "daten-nr-5216-20261210T090000Z",  # Session-Release aus run
+        "daten-nr-leg52-20261310T090000Z",  # unlesbarer Zeitstempel
+        "v1.0",
+    ]
+    delete = prune_releases(list(tags.values()) + other, NOW_UTC, RELEASE_KEEP_HOURS)
+    assert delete == sorted([tags["a"], tags["b"], tags["g"], tags["i"]])
+
+
+def test_prune_releases_boundary_and_newest_always_kept():
+    exactly = _tag("nr", 52, NOW_UTC - timedelta(hours=RELEASE_KEEP_HOURS))
+    same_day_later = _tag("nr", 52, NOW_UTC - timedelta(hours=RELEASE_KEEP_HOURS - 2))
+    assert prune_releases([exactly, same_day_later], NOW_UTC, RELEASE_KEEP_HOURS) == [exactly]
+    # Einziger Release, sehr alt: bleibt
+    assert prune_releases(["daten-sr-leg50-20191201T080000Z"], NOW_UTC, 48) == []
+    assert prune_releases([], NOW_UTC, 48) == []
+
+
+def test_prune_releases_only_main_and_live_kept():
+    """Befund Review: Ein Branch-Release darf «letzter des Tages» nicht verdrängen."""
+    day = datetime(2026, 12, 10, tzinfo=UTC)
+    now = datetime(2026, 12, 14, 12, tzinfo=UTC)
+    main_9, main_10 = _tag("nr", 52, day.replace(hour=9)), _tag("nr", 52, day.replace(hour=10))
+    branch_11 = _tag("nr", 52, day.replace(hour=11))
+    # Der Aufrufer gibt nur Releases aus main mit (from_main); der Branch-Release fehlt.
+    assert prune_releases([main_9, main_10], now, 48) == [main_9]
+    # Stand online bleibt, auch wenn er sonst weg dürfte.
+    assert prune_releases([main_9, main_10], now, 48, {main_9}) == []
+    assert branch_11 not in prune_releases([main_9, main_10], now, 48)
+
+
+def test_prune_tags_only_orphans_older_than_keep_hours():
+    old = _tag("nr", 52, NOW_UTC - timedelta(hours=49))
+    young = _tag("nr", 52, NOW_UTC - timedelta(hours=47))
+    with_release = _tag("sr", 52, NOW_UTC - timedelta(days=9))
+    live = _tag("sr", 51, NOW_UTC - timedelta(days=9))
+    tags = [old, young, with_release, live, "v1.0", "daten-nr-5216-20261201T080000Z"]
+    assert prune_tags(tags, {with_release}, NOW_UTC, 48, {live}) == [old]
+
+
+def test_live_releases_requires_list():
+    assert live_releases('{"releases": ["a", "b"]}') == {"a", "b"}
+    for bad in ("", "kaputt", "{}", '{"releases": []}', '{"releases": "a"}', "[]"):
+        with pytest.raises(ValueError):
+            live_releases(bad)
+
+
+def test_from_main_never_passes_options_to_git():
+    assert from_main("main")
+    assert not from_main("--help")
+    assert not from_main("-")
+    assert not from_main("0" * 40)  # unbekannter Commit
+
+
+def _prune_cli(tmp_path, releases, tags, live, now):
+    (tmp_path / "r.txt").write_text("\n".join(releases) + "\n")
+    (tmp_path / "t.txt").write_text("\n".join(tags) + "\n")
+    (tmp_path / "live.json").write_text(live)
+    return subprocess.run(
+        [
+            sys.executable,
+            "-S",
+            "-m",
+            "deploy",
+            "prune-releases",
+            "--now",
+            now.isoformat(),
+            "--releases",
+            str(tmp_path / "r.txt"),
+            "--tags",
+            str(tmp_path / "t.txt"),
+            "--live",
+            str(tmp_path / "live.json"),
+        ],  # fmt: skip
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_prune_releases_cli_main_only_live_and_orphans(tmp_path):
+    day = datetime(2026, 12, 10, tzinfo=UTC)
+    now = datetime(2026, 12, 14, 12, tzinfo=UTC)
+    main_9, main_10 = _tag("nr", 52, day.replace(hour=9)), _tag("nr", 52, day.replace(hour=10))
+    branch_11 = _tag("nr", 52, day.replace(hour=11))
+    branch_8 = _tag("nr", 52, day.replace(hour=8))
+    draft = _tag("nr", 52, day.replace(hour=7))
+    orphan = _tag("sr", 52, day.replace(hour=9))
+    unknown = "0" * 40  # Commit, den git nicht kennt: nicht aus main
+    releases = [
+        f"11 {main_9} main false",
+        f"12 {main_10} main false",
+        f"13 {branch_11} {unknown} false",
+        f"14 {branch_8} - false",
+        f"15 {draft} main true",
+        "kaputt",
+        f"16 {_tag('sr', 51, day)}",  # unvollständig: zählt als Release, wird nie gelöscht
+    ]
+    tags = [main_9, main_10, branch_11, branch_8, draft, orphan, _tag("sr", 51, day), "v1.0"]
+    run = _prune_cli(tmp_path, releases, tags, json.dumps({"releases": [main_10]}), now)
+    assert run.returncode == 0, run.stderr
+    # main 10:00 bleibt (letzter aus main am 10.12.), Branch-Releases und Entwurf bleiben.
+    assert run.stdout == f"release 11 {main_9}\ntag {orphan}\n"
+    # Stand online schützt auch main 09:00
+    run = _prune_cli(tmp_path, releases, tags, json.dumps({"releases": [main_9, main_10]}), now)
+    assert run.stdout == f"tag {orphan}\n"
+    # status.json unlesbar: nichts ausgeben, Exit 1
+    run = _prune_cli(tmp_path, releases, tags, "<html>", now)
+    assert (run.returncode, run.stdout) == (1, "")
+
+
+def test_from_main_cli(tmp_path):
+    run = subprocess.run(
+        [sys.executable, "-S", "-m", "deploy", "from-main"],
+        cwd=ROOT,
+        input=f"a main\nb {'0' * 40}\nc\nd --help\n",
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert run.stdout == "a\n"
+
+
+def _workflow(name):
+    import yaml
+
+    return yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text("utf-8"))
+
+
+PINNED = re.compile(r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$")
+
+
+def test_pruefen_workflow_minimal_and_quiet():
+    wf = _workflow("pruefen.yml")
+    assert set(wf[True]) == {"workflow_dispatch"}  # «on» liest YAML als True
+    assert wf["concurrency"] == {"group": "pruefen", "cancel-in-progress": False}
+    (job,) = wf["jobs"].values()
+    assert job["runs-on"] == "ubuntu-latest"
+    assert job["permissions"] == {"contents": "read", "actions": "write"}
+    assert job["timeout-minutes"] == 5
+    assert job["continue-on-error"] is True  # Fehler enden grün
+    assert "PRUEFEN_PAUSED" in job["if"]
+    assert not job["name"].endswith("run")
+    text = (ROOT / ".github" / "workflows" / "pruefen.yml").read_text("utf-8")
+    assert set(re.findall(r"secrets\.(\w+)", text)) == {"PARL_API_KEY"}
+    for step in job["steps"]:
+        if "uses" in step:
+            assert PINNED.match(step["uses"]), step["uses"]
+            if "checkout" in step["uses"]:
+                assert step["with"]["persist-credentials"] is False
+    start = next(s for s in job["steps"] if s.get("name") == "Zeitplan starten")["run"]
+    assert "-f trigger=pruefen" in start and "-f publish=true" in start
+    assert "monitor check --previous-dir prev" in text
+    assert "display_title" in text and "Zeitplan (Prüfen)" in text
+
+
+def test_zeitplan_trigger_and_cleanup_job():
+    wf = _workflow("zeitplan.yml")
+    inputs = wf[True]["workflow_dispatch"]["inputs"]
+    assert inputs["trigger"]["default"] == ""
+    assert "Zeitplan (Prüfen)" in wf["run-name"]
+    plan = next(s for s in wf["jobs"]["plan"]["steps"] if s.get("id") == "due")["run"]
+    assert "monitor due --after-check" in plan
+    job = wf["jobs"]["aufraeumen"]
+    assert job["needs"] == "update"
+    assert "always()" in job["if"] and "inputs.publish" in job["if"]
+    assert "refs/heads/main" in job["if"]
+    assert job["permissions"] == {"contents": "write"}
+    assert job["continue-on-error"] is True
+    assert not job["name"].endswith("run")
+    assert job["steps"][0]["with"]["fetch-depth"] == 0  # Herkunft aus main wie deploy.yml
+    assert {"deploy", "config"} <= set(job["steps"][0]["with"]["sparse-checkout"].split())
+    run = job["steps"][-1]["run"]
+    assert "python3 -m deploy prune-releases" in run and "--live live.json" in run
+    assert "/data/status.json" in run and 'DEPLOY_PAUSED" = true' in run
+    assert "releases/$2" in run and "git/refs/tags/$3" in run and "git/refs/tags/$2" in run
+    assert "page=$page" in run and "--paginate" not in run
+    site = wf["jobs"]["website"]
+    assert not site["name"].endswith("run")
+    for part in ("inputs.trigger == 'pruefen'", "inputs.publish", "refs/heads/main",
+                 "vars.DEPLOY_PAUSED != 'true'"):  # fmt: skip
+        assert part in site["if"]
+    assert site["permissions"] == {"contents": "read", "actions": "write"}
+    step = site["steps"][-1]["run"]
+    assert "gh workflow run deploy.yml" in step and "--ref main -f upload=true" in step
+    assert "target_commitish" in step and "published_at" in step and "page=$page" in step
+
+
+def test_release_lookups_read_all_pages():
+    """Befund Review: Suche nach dem letzten Release über alle Seiten (page=N wie deploy.yml)."""
+    for name in ("pruefen.yml", "pipeline.yml", "deploy.yml"):
+        text = (ROOT / ".github" / "workflows" / name).read_text("utf-8")
+        assert 'releases?per_page=100"' not in text, name
+        assert "--paginate" not in text, name
+    deploy_wf = (ROOT / ".github" / "workflows" / "deploy.yml").read_text("utf-8")
+    assert "python3 -m deploy from-main" in deploy_wf
+
+
+def test_pruefen_gate_and_start():
+    wf = _workflow("pruefen.yml")
+    (job,) = wf["jobs"].values()
+    steps = {s.get("name"): s for s in job["steps"]}
+    assert "deploy.yml" not in steps["Zeitplan frei?"]["run"]  # kein Ersatz-Start mehr
+    prev = steps["Letzten Stand laden"]["run"]
+    assert "assets" in prev and "nicht ladbar" in prev and "2>/dev/null" not in prev
+    check = steps["Vorabfrage"]["run"]
+    assert "timeout 150 uv run monitor check --previous-dir prev --timeout 20" in check
+    start = steps["Zeitplan starten"]["run"]
+    assert start.index('select(.status != "completed")') < start.index("gh workflow run")
+
+
+def test_deploy_writes_abruf_next_to_status():
+    wf = _workflow("deploy.yml")
+    step = next(
+        s for s in wf["jobs"]["build"]["steps"] if s.get("name") == "Server-Regeln und Status"
+    )
+    assert "deploy abruf" in step["run"] and "web/dist/data/abruf.json" in step["run"]
