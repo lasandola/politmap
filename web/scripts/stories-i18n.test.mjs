@@ -9,10 +9,14 @@ import { createServer } from 'vite'
 const root = fileURLToPath(new URL('..', import.meta.url))
 let server
 const cat = {}
+const full = {}
 
 before(async () => {
   server = await createServer({ root, configFile: false, server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
-  for (const l of ['de', 'fr', 'it']) cat[l] = (await server.ssrLoadModule(`/src/i18n/${l}.ts`)).default.stories
+  for (const l of ['de', 'fr', 'it']) {
+    full[l] = (await server.ssrLoadModule(`/src/i18n/${l}.ts`)).default
+    cat[l] = full[l].stories
+  }
 })
 after(() => server?.close())
 
@@ -60,4 +64,17 @@ test('Liste ohne Ja-Bedeutung: Stimmen mit Wort, ohne Doppelpunkt (Review R14)',
     assert.match(s, /^20 \S+ 13 \S+$/)
     assert.doesNotMatch(s, /:/)
   }
+})
+
+test('«Wer mit wem»: Gleichstand auf Platz 1 wie im Kopf der Session, Stand ohne Umbruch vor der Uhrzeit (Review R4, R7)', () => {
+  const TIED = { de: /, gleichauf mit einem weiteren Muster\.$/, fr: /, à égalité avec un autre schéma\.$/, it: /, a pari merito con un altro schema\.$/ }
+  for (const [l, re] of Object.entries(TIED)) {
+    const g = cat[l].ig.matters
+    const tied = full[l].sessionPage.majTied(1)
+    assert.match(g.topLine('A, B', 3, 9, null, tied), re)
+    assert.doesNotMatch(g.topLine('A, B', 3, 9, null, null), /,\s*\.$|égalité|gleichauf|pari/)
+  }
+  assert.match(full.de.status.standTime('15. Dezember', '13:15'), /13:15\u00a0Uhr$/)
+  assert.match(full.it.status.standTime('15 dicembre', '13:15'), /ore\u00a013:15$/)
+  assert.match(full.de.status.standRelative('today', '13:15'), /13:15\u00a0Uhr$/)
 })

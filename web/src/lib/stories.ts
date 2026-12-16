@@ -12,6 +12,7 @@ import type {
   StoryDraft,
   StoryOverview,
   StoryPatternCouncil,
+  StorySessionDecisions,
   StoryStack,
   StoryVote,
   StoryWholeDay,
@@ -596,4 +597,63 @@ export function neighborX(k: number, cw: number, gap: number): number {
   const step = (cw * NEIGHBOR_SCALE) + gap
   const first = cw / 2 + gap + (cw * NEIGHBOR_SCALE) / 2
   return Math.sign(k) * (first + (Math.abs(k) - 1) * step)
+}
+
+// --- Tafeln IG6Sache und IG7Schluss ------------------------------------------------------------
+// Schlusskarte (Tafel IG7Schluss): kommt nicht aus dem Export, die Website hängt sie an jeden Stapel
+export interface StoryOutro {
+  type: 'outro'
+  scope: StoryStack['kind']
+}
+export type ViewCard = StoryCard | StoryOutro
+
+// Karten eines Stapels, wie Betrachter und Seite sie zeigen: die Karten des Exports, zuletzt der Schluss
+export function viewCards(stack: StoryStack): ViewCard[] {
+  return [...stack.cards, { type: 'outro', scope: stack.kind }]
+}
+
+// Tag kurz ohne Wochentag («14.12.»), Zeilen der Karte «Wer mit wem»
+export function dayNum(iso: string): string {
+  const [, mm, dd] = iso.split('-')
+  return `${Number(dd)}.${Number(mm)}.`
+}
+
+type MatterItem = StorySessionDecisions['items'][number]
+export interface Matter {
+  item: MatterItem
+  vote: StoryVote | null
+  yesMeans: YesMeans | null // von der Entscheidkarte (fehlt in älteren Exporten), für «Ja = Ablehnung»
+}
+
+// Hauptentscheide der Session bis zum Tag des Stapels (Tafel IG6Sache), in der Folge des Exports, mit der
+// Abstimmung von der Entscheidkarte desselben Tags (Rat, Geschäftsnummer und Tag; bei mehreren Karten die
+// mit demselben Entwurf). Ohne Abstimmung bleibt der Eintrag ohne Fraktionen.
+export function sessionMatters(stories: Pick<Stories, 'stacks'>, until: string): Matter[] {
+  const list = stories.stacks.find((s) => s.kind === 'sofar')?.cards.find((c): c is StorySessionDecisions => c.type === 'sessionDecisions')
+  const decisions = stories.stacks.flatMap((s) =>
+    s.kind === 'day' ? s.cards.flatMap((c) => (c.type === 'decision' && c.vote ? [{ date: s.date, card: c }] : [])) : [],
+  )
+  const listed = (list?.items ?? []).filter((it) => it.date <= until)
+  // Noch kein Eintrag der Liste bis zu diesem Tag (frühe Stapel): die Entscheidkarten der Tage bis dahin,
+  // der neuste Tag zuerst
+  if (!listed.length) {
+    return decisions
+      .filter((d) => d.date <= until)
+      .map(({ date, card: c }) => ({
+        item: { council: c.council, businessId: c.businessId, number: c.number, title: c.title, draft: c.draft, businessType: c.businessType, basis: c.basis, class: c.class, date, status: null },
+        vote: c.vote,
+        yesMeans: c.yesMeans ?? null,
+      }))
+  }
+  return listed
+    .map((it) => {
+      const same = decisions.filter((d) => d.date === it.date && d.card.council === it.council && d.card.number === it.number)
+      const hit = same.find((d) => d.card.draft.number === it.draft.number) ?? same[0]
+      return { item: it, vote: hit?.card.vote ?? null, yesMeans: hit?.card.yesMeans ?? null }
+    })
+}
+
+// Seite der Mehrheit einer Abstimmung: angenommen Ja, abgelehnt Nein, Stimmengleichheit keine
+export function majoritySide(v: StoryVote): 'yes' | 'no' | null {
+  return v.result.outcome === 'accepted' ? 'yes' : v.result.outcome === 'rejected' ? 'no' : null
 }

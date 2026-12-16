@@ -11,7 +11,7 @@ import { useStoriesStandHeads } from '../lib/standHeads'
 import { sessionPagePath, storiesPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
-import { entryStacks, isRunning } from '../lib/stories'
+import { entryStacks, isRunning, viewCards } from '../lib/stories'
 import { ShareButton } from '../layout/ShareButton'
 import { StoryCardView } from '../viz/stories/StoryCard'
 import { cardAnchor, stackPageTitle } from '../viz/stories/helpers'
@@ -27,15 +27,17 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
   const [open, setOpen] = useState(false)
   const stack = stories.stacks.find((s) => s.id === stackId)
   const title = sessionTitle(stories, lang, m)
+  // Karten wie im Betrachter: Export und Schluss (Tafel IG7Schluss)
+  const cards = stack ? viewCards(stack) : []
   const [today] = useState(() => zurichDay(new Date()))
   const running = isRunning(stories, today)
   const dayName = stack ? (stack.kind === 'sofar' ? m.stories.sofar(!running) : formatDayLong(stack.date, m)) : ''
   const lead = stack
     ? stack.kind === 'sofar'
-      ? m.stories.page.leadSofar(title, formatDayLong(stack.date, m), stack.cards.length)
-      : m.stories.page.lead(title, formatDayLong(stack.date, m), stack.cards.length)
+      ? m.stories.page.leadSofar(title, formatDayLong(stack.date, m), cards.length)
+      : m.stories.page.lead(title, formatDayLong(stack.date, m), cards.length)
     : ''
-  const short = stack ? m.stories.page.description(title, formatDay(stack.date, m), stack.cards.length, stack.kind === 'sofar') : m.stories.page.missing
+  const short = stack ? m.stories.page.description(title, formatDay(stack.date, m), cards.length, stack.kind === 'sofar') : m.stories.page.missing
   // Datenstand je Rat aus der Stories-Datei, bei vorläufigen Daten mit der letzten Abstimmung (lastVoteAt)
   const standHeads = useStoriesStandHeads(stories)
   usePageHead({
@@ -90,11 +92,11 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
       </PageHero>
       <div className="wrap">
       <ol className="st-list" aria-label={m.stories.page.cards}>
-        {stack.cards.map((card, i) => (
+        {cards.map((card, i) => (
           <li key={i} id={cardAnchor(i)} className="st-list-item">
             <StoryCardView card={card} ctx={{ stories, stack, done: !running, today, index: i }} quer={false} heading="h2" />
             <p className="st-list-share">
-              <ShareButton anchor={cardAnchor(i)} title={m.stories.goTo(i + 1, stack.cards.length)} />
+              <ShareButton anchor={cardAnchor(i)} title={m.stories.goTo(i + 1, cards.length)} />
             </p>
           </li>
         ))}

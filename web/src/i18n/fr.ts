@@ -1595,6 +1595,44 @@ const fr: Messages = {
     goTo: (i, n) => `Carte ${i} sur ${n}`,
     step: (session, day, i, n) => `${session} · ${day} · carte ${i} sur ${n}`,
     keys: { browse: 'feuilleter', space: 'Espace', pause: 'pause', esc: 'Échap', close: 'fermer' },
+    ig: {
+      titleSub: (councils) =>
+        councils.length > 1 ? `Ce qu’ont décidé le ${councils.join(' et le ')}` : `Ce qu’a décidé le ${councils[0]}`,
+      headSmall: (council, sign, partial, star = '', init = null) => {
+        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'suite donnée' : 'pas de suite donnée'}${star}`
+        const w = { yes: 'Oui', no: 'Non', agreed: 'Accord', difference: 'Divergences' }[sign]
+        if (!partial) return `${council} · ${w}${star}`
+        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'à' : 'sur'} un projet`
+      },
+      draft: 'Projet',
+      glyph: { yes: 'Oui', no: 'Non', agreed: '=', difference: '≠' },
+      legend: { yes: 'adopté', no: 'rejeté', agreed: 'd’accord', difference: 'divergences' },
+      matters: {
+        title: 'Qui avec qui – objet par objet',
+        colour: 'En couleur\u202f: groupe du côté de la majorité.',
+        more: (n) => `${n} ${n === 1 ? 'autre décision' : 'autres décisions'} sur politmap.ch`,
+        moreAria: 'vers la session',
+        top: (council) => `Majorité la plus fréquente au ${council}`,
+        topLine: (groups, count, counted, share, tied) => `${groups}, ${count} des ${counted} votes comptés${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}.`,
+        compare: (dir, basis, min, max) =>
+          `${dir === 'above' ? 'Plus fréquent' : 'Moins fréquent'} que lors de toute ${basis === 'legislature' ? 'session précédente de cette législature' : 'session de la législature précédente'} (${min} à ${max}).`,
+        groupsAria: (side, others) => `${side ? `Du côté de la majorité\u202f: ${side}` : 'Aucun côté de la majorité'}${others ? `\u202f; autres\u202f: ${others}` : ''}`,
+      },
+      source: (stand) => `Source\u202f: Services du Parlement · ${stand}`,
+      provisional: 'Provisoire',
+      site: 'politmap.ch',
+      outro: {
+        title: 'Qui avec qui\u202f?',
+        lead: 'Suite sur politmap.ch, vérifiable jusqu’au vote individuel\u202f:',
+        session: 'Toutes les décisions et qui a voté avec qui',
+        business: 'L’objet et chacun de ses votes',
+        list: 'Objets de la session',
+        listSub: 'Liste de tous les projets, avec leur état',
+        method: 'Notre méthode de calcul',
+        methodSub: 'Méthode, données et source',
+        note: 'Analyse propre selon des règles ouvertes, pas une publication officielle.',
+      },
+    },
     page: {
       title: (day) => `Jour après jour\u202f: ${day}`,
       lead: (session, day, n) => `${session}, ${day}\u202f: ${n} cartes sur le Conseil national et le Conseil des États. Les phrases suivent des modèles fixes, les chiffres proviennent des données des Services du Parlement.`,
