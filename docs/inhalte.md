@@ -118,14 +118,16 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
   Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
   steht.
-- **Lesen:** Kopf mit Session-Wahl (die zwei neusten Sessionen, «Alle Geschäfte der Legislatur» mit
-  Auswahl der Session), Kacheln als Filter (ganz, teilweise, nichts freigegeben, Quelle geändert,
-  abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand der Freigabe» mit Anzahl und
-  Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit dem Status jeder Textart. Ein Klick
-  auf die Nummer öffnet das Geschäft (am Desktop daneben, am Handy über der Liste, Esc schliesst):
-  Textart und Sprache wählen, Sätze mit ihren Befunden und Belegen, Befunde ohne Satz, Verlauf, Wortlaut
-  vor dem Neuschreiben. Wortlaut: «freigegeben», «von Hand freigegeben», «gesperrt», «fehlt»,
-  «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text» (nie «frei»).
+- **Lesen:** Kopf mit Session-Wahl («Alle», vorgewählt: alle Geschäfte der Datei, auch über mehrere
+  Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste Session der Datei; nicht in
+  der Adresse, `scopeOptions` in `kiModel.ts`), Kacheln als Filter (ganz, teilweise, nichts
+  freigegeben, Quelle geändert, abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand
+  der Freigabe» mit Anzahl und Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit
+  dem Status jeder Textart. Ein Klick auf die Nummer öffnet das Geschäft (am Desktop daneben, am
+  Handy über der Liste, Esc schliesst): Textart und Sprache wählen, Sätze mit ihren Befunden und
+  Belegen, Befunde ohne Satz, Verlauf, Wortlaut vor dem Neuschreiben. Wortlaut: «freigegeben», «von
+  Hand freigegeben», «gesperrt», «fehlt», «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text»
+  (nie «frei»).
 - **Freigeben:** pro Textart, die Sprachen einzeln abhaken. Eine Freigabe von Hand lässt die Textart in
   dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,

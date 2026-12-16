@@ -35,6 +35,7 @@ import {
   handLangs,
   inSession,
   intervention,
+  legislatureText,
   normalize,
   payload,
   percent,
@@ -45,6 +46,8 @@ import {
   runKey,
   runLabel,
   runRequest,
+  scopeOf,
+  scopeOptions,
   sentenceFindings,
   sentencesOf,
   sessionIds,
@@ -121,7 +124,7 @@ interface RunLock {
 export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, started, setStarted, onSwitch }: KiTexteProps) {
   const [data, setData] = useState<KiData | null>(cache)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [filter, setFilter] = useState<Filter>({ session: '', sub: '', group: '', why: '', q: '' })
+  const [filter, setFilter] = useState<Filter>({ session: 'alle', sub: '', group: '', why: '', q: '' })
   const [shown, setShown] = useState(PAGE)
   // Gewählte Textart; ohne Wahl die erste, die nicht freigegeben ist
   const [kindSel, setKind] = useState<Kind | null>(null)
@@ -183,9 +186,10 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
   }, [size.changes])
 
   const sessions = useMemo(() => (data ? sessionIds(data) : []), [data])
-  const session0 = filter.session || sessions[0] || 'alle'
+  // Session-Wahl: «Alle» (vorgewählt) oder «Aktuelle Session»
+  const scopes = useMemo(() => (data ? scopeOptions(data) : []), [data])
+  const session0 = data ? scopeOf(data, filter.session) : 'alle'
   const f0: Filter = { ...filter, session: session0 }
-  const legislature = sessions.length ? Math.floor(Number(sessions[0]) / 100) : null
   const inScope = useMemo(() => (data ? data.businesses.filter((b) => inSession(b, f0)) : []), [data, f0.session, f0.sub]) // eslint-disable-line react-hooks/exhaustive-deps
   const c = counts(inScope)
   const why = reasonOptions(inScope)
@@ -286,9 +290,9 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
           {data && (
             <>
               <div className="ki-seg" role="group" aria-label="Session">
-                {[...sessions.slice(0, 2), 'alle'].map((s) => (
-                  <button key={s} type="button" aria-pressed={session0 === s} onClick={() => update({ session: s, sub: '' })}>
-                    {s === 'alle' ? `Alle Geschäfte${legislature ? ` der ${legislature}. Legislatur` : ''}` : data.sessions[s]}
+                {scopes.map((o) => (
+                  <button key={o.value} type="button" aria-pressed={session0 === o.value} title={o.name} onClick={() => update({ session: o.value, sub: '' })}>
+                    {o.label}
                   </button>
                 ))}
               </div>
@@ -408,7 +412,6 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
                     submittedAt={submitted[String(cur.id)] ?? null}
                     session={session}
                     lock={lock}
-                    legislature={legislature}
                     dialog={narrow}
                     titleRef={titleRef}
                     onClose={() => open(null)}
@@ -692,14 +695,13 @@ interface DetailProps {
   submittedAt: string | null
   session: Session | null
   lock: RunLock
-  legislature: number | null
   dialog: boolean
   titleRef: RefObject<HTMLHeadingElement | null>
   onClose: () => void
   onRun: () => void
 }
 
-function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submittedAt, session, lock, legislature, dialog, titleRef, onClose, onRun }: DetailProps) {
+function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submittedAt, session, lock, dialog, titleRef, onClose, onRun }: DetailProps) {
   const k = b.kinds[kind]
   const label = KIND_LABEL[kind]
   const sessions = [...b.sessions].sort((x, y) => y - x).map((s) => data.sessions[String(s)] ?? String(s))
@@ -779,7 +781,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
       {b.state === 'offen' ? (
         <>
           <p className="ki-note">
-            Noch kein KI-Text. Er kommt mit dem Rückstand{legislature ? ` der ${legislature}. Legislatur` : ''}, Session für Session, oder einzeln über «Text schreiben lassen».
+            Noch kein KI-Text. Er kommt mit dem Rückstand{legislatureText(b) ? ` ${legislatureText(b)}` : ''}, Session für Session, oder einzeln über «Text schreiben lassen».
           </p>
           <RunButton
             kind="write"
