@@ -261,6 +261,23 @@ Tokens:
 - Vorrendern: das HTML zeigt immer das Endbild. Startzustände (Deckkraft 0, Länge 0) setzt erst das
   Skript nach dem Laden; erstes Sichtbarwerden per IntersectionObserver, einmal.
 - Leistung: höchstens so viele gleichzeitig bewegte Marken wie das Halbrund (200), kein Schritt über 50 ms.
+- Wo Bewegung Daten zeigt:
+  - Session wechseln (Rat-Seite): Punkt in Folien und Massstäben gleitet, hohle Vorher-Marke bleibt,
+    nur bei gleicher Aussage und gleicher Grundlage des Bands. Rat wechseln: Nähe-Leiter,
+    Lagerübergreifend, Geschlossenheit und Themenfelder gleiten oder wachsen von der Grundlinie, Muster
+    blenden über, keine Vorher-Marke zwischen den Räten. Die Seiten werden bei einem Wechsel neu
+    angelegt: `lib/glideMemory.ts` merkt die alten Werte über den Ladezustand, `lib/glide.ts` spielt
+    den Weg nach dem Zeichnen ab; ausserhalb des Bildschirms erst beim Sichtbarwerden. Eine höfliche
+    Live-Region nennt nach dem Wechsel Rat, Session und den sichtbaren Satz.
+  - Muster antippen: auf der Rat-Seite verblassen übrige Abstimmungen, passende leuchten in Zeitfolge
+    auf (`lib/highlight.ts`); in der Legislatur-Karte rutscht der Anteil an die Grundlinie; in der
+    Nähe-Leiter wird die gewählte Fraktion in allen Zeilen markiert.
+  - Reise durch beide Räte: einmaliger Aufbau Runde für Runde beim ersten Sichtbarwerden, nur wenn die
+    Grafik beim Laden ausserhalb des Bildschirms lag; Antippen oder eine Taste springt ans Ende.
+  - Herkunft: ein angetipptes Abstimmungskästchen wächst beim Wechsel zur Karte «So stimmte der Rat»
+    (`data-vt-target`). Zeitleiste: der Auswahlrahmen gleitet zur neuen Session.
+  - Marke «neu» (`lib/seenVotes.ts`): Abstimmungen seit dem letzten Besuch je Rat und Session, statisch,
+    im Browser gespeichert, nie beim ersten Besuch, in Einbettungen oder automatisiert.
 - Ausnahme Hero: Der Hero der Startseite (`viz/PatternHemicycle.tsx`, `.phemi*`) behält seine eigene
   Bewegung und Dauern und nutzt keine Tokens. Ebenso unverändert: Intro, Häppchen, Halbrund der
   Abstimmung, Mehrheitsrechner und Stories.
