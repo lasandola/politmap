@@ -141,7 +141,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
             <Reise item={item} classes={classes} laneLabel="auto" />
           </div>
           <ReiseLegend item={item} classes={classes} patterns={patterns} />
-          <Nugget id="reise" figure={() => <ReiseFigure />} />
+          <Nugget id="differenzen" figure={() => <ReiseFigure />} />
           <StationList item={item} />
         </PageSection>
       )}

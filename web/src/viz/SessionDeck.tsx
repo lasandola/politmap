@@ -8,6 +8,7 @@ import { abbrs } from '../lib/groups'
 import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
 import { SeatHall } from './SeatHall'
+import { Link } from '../layout/Link'
 
 // Kopf der Sessionsbilanz als Folienfolge (PLAN M3.10, Spec «Bilanz-Kopf als Folien»,
 // 11.12.2026). Eine Folie = ein Satz (h2) und ein Bild, das dasselbe zeigt: Musterzeichen, Zähler,
@@ -21,7 +22,7 @@ import { SeatHall } from './SeatHall'
 // Anteilbalken und ein Balken pro Session der Legislatur (perSession des Exports), ohne Punkt und
 // ohne Einordnungswort; die Spanne der abgeschlossenen Sessionen aus scale.
 
-const TOKEN = ['\u0000', '\u0001'] // Platzhalter für Namen im Satz, ersetzt durch Knoten
+const TOKEN = ['\u0000', '\u0001', '\u0002'] // Platzhalter für Namen und die verlinkte Anzahl im Satz, ersetzt durch Knoten
 
 // Felder, die Session und Legislatur gleich führen
 type DeckReport = Pick<SessionHead, 'totals' | 'belowMinimum' | 'status' | 'source' | 'coalitionTypes' | 'headline' | 'minVotes' | 'axisBasis' | 'crossCampScale' | 'councilSeats'>
@@ -34,6 +35,8 @@ interface Props {
   perSession: PatternSessionPoint[] | null
   indexItems: { majority: GroupCode[] }[] | null // Muster derselben Legislatur im Index (nur Session)
   mode?: 'session' | 'legislature'
+  // Ziel der Anzahl im Satz einer Muster-Folie: die Liste genau dieser Abstimmungen (lib/voteFilter.ts)
+  countHref?: (majority: GroupCode[]) => string | null
 }
 
 interface Slide {
@@ -87,6 +90,24 @@ function nameList(names: string[], m: Messages): ReactNode {
   )
 }
 
+// Satz einer Muster-Folie: Namen an der Stelle des ersten Platzhalters, die erste Anzahl als Link zur
+// Liste dieser Abstimmungen (ohne Ziel bleibt sie Text)
+function linkedSentence(text: string, count: number, names: ReactNode, href: string | null, title: string): ReactNode {
+  if (!href) return fill(text, [names])
+  const re = new RegExp(`(^|[^\\d])${count}(?!\\d)`)
+  const at = text.search(re)
+  if (at < 0) return fill(text, [names])
+  const start = text.slice(at).startsWith(String(count)) ? at : at + 1
+  const marked = `${text.slice(0, start)}${TOKEN[2]}${text.slice(start + String(count).length)}`
+  return fill(marked, [
+    names,
+    null,
+    <Link key="n" className="bk-count-link" href={href} title={title}>
+      {count}
+    </Link>,
+  ])
+}
+
 // Maus-Ziehen beginnt nur auf dem Bild einer Folie, nie auf Text
 const PICTURE = '.rd-hall, .bk-num, .bk-boxes, .bk-plot, .lg-share'
 function onPicture(target: Element): boolean {
@@ -97,7 +118,7 @@ function reducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session' }: Props) {
+export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref }: Props) {
   const { lang, m } = useI18n()
   const counted = report.totals.counted
   const below = report.belowMinimum
@@ -156,7 +177,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
     return {
       key: `p${it.index}`,
       short: role === 'tie' ? m.deck.shortTie : (ord[i] ?? ord[ord.length - 1]),
-      sentence: fill(tpl(TOKEN[0], it.count, counted), [codesNode(it.majority)]),
+      sentence: linkedSentence(tpl(TOKEN[0], it.count, counted), it.count, codesNode(it.majority), countHref?.(it.majority) ?? null, m.rd.filter.toList(it.count)),
       text: tpl(codesText(it.majority), it.count, counted),
       count: it.count,
       share: below ? null : it.share,

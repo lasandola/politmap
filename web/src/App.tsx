@@ -16,6 +16,7 @@ import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, us
 import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { BusinessesMissing, BusinessesPage } from './pages/BusinessesPage'
+import { LegBusinessesMissing, LegBusinessesPage } from './pages/LegBusinessesPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
 import { PageLinksContext } from './pages/doc/links'
@@ -94,7 +95,7 @@ export default function App() {
   const both = useSessionBoth(route.page === 'session' || route.page === 'businesses' ? route.sessionId : null)
   const business = useBusiness(route.page === 'business' ? route.businessId : null)
   // Legislatur beider Räte (12.12.2026)
-  const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' ? route.legislature : null)
+  const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' || route.page === 'legBusinesses' ? route.legislature : null)
   const legBothData = legBoth?.state === 'ready' ? legBoth.data : null
   // Seite eines Stapels der Session-Stories (12.12.2026)
   const storiesLoad = useStories(route.page === 'stories' ? route.sessionId : null)
@@ -144,6 +145,13 @@ export default function App() {
       document.title = [legBothData ? pick(legBothData.title, lang).trim() || m.scope.legislatureN(legBothData.legislature) : missing ? m.legBoth.missingTitle : null, m.brand]
         .filter(Boolean)
         .join(' · ')
+      return
+    }
+    // Geschäfte der Legislatur beider Räte
+    if (route.page === 'legBusinesses') {
+      const missing = legBoth?.state === 'ready' && !legBothData
+      const legTitle = legBothData ? pick(legBothData.title, lang).trim() || m.scope.legislatureN(legBothData.legislature) : null
+      document.title = [legTitle ? m.rd.legList.title(legTitle) : missing ? m.rd.biz.crumb : null, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (route.page === 'business') {
@@ -230,7 +238,7 @@ export default function App() {
     report: reportHref,
   }
   // Geschäfte: Geschäftsliste der Session und Seite eines Geschäfts
-  const onBusinesses = route.page === 'business' || route.page === 'businesses'
+  const onBusinesses = route.page === 'business' || route.page === 'businesses' || route.page === 'legBusinesses'
   const active = onBusinesses
     ? 'businesses'
     : isHome
@@ -328,6 +336,17 @@ export default function App() {
           legislature={route.legislature}
           councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id.startsWith(`${c}-`) && s.legislature === Number(route.legislature)))}
         />
+      )
+  else if (route.page === 'legBusinesses')
+    body =
+      !legBoth || legBoth.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.rd.legList.loading}</p>
+      ) : legBoth.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : legBoth.data ? (
+        <LegBusinessesPage key={legBoth.data.id} data={legBoth.data} />
+      ) : (
+        <LegBusinessesMissing key={route.legislature} legislature={route.legislature} />
       )
   else if (route.page === 'business')
     body =

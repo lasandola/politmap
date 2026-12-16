@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { CouncilKey, Group, GroupCode, MajoritySide, PatternItem, ScopeIndex, SessionBoth, SessionHead, StoryStack } from '../data/types'
+import type { CouncilKey, Group, GroupCode, Lang, MajoritySide, PatternItem, ScopeIndex, SessionBoth, SessionHead, StoryStack } from '../data/types'
 import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { ArrowIcon } from '../icons/nav'
 import { Link } from '../layout/Link'
@@ -11,7 +11,7 @@ import { abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
 import { heroItems, heroScope } from '../lib/heroScope'
 import { legPatternCount, sameSides, sideBar, sideGroups } from '../lib/hub'
 import { type IntroCouncil, introData, introHall, introPatterns } from '../lib/intro'
-import { type CouncilSlug, businessPath, legislaturePagePath, reportPath, sectionPath, sessionBusinessesPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
+import { type CouncilSlug, NAV_EVENT, businessPath, legislaturePagePath, reportPath, sectionPath, sessionBusinessesPath, sessionPagePath, splitSessionId, workshopPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { isProvisional, sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -22,6 +22,8 @@ import { type HemiSlide, PatternHemicycle } from '../viz/PatternHemicycle'
 import { TopicIcon } from '../viz/Topics'
 import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { dayShort } from '../viz/stories/helpers'
+import { INTRO_HASH, introWanted, markIntroSeen } from '../lib/introSeen'
+import { filterSearch } from '../lib/voteFilter'
 
 type Latest = { council: CouncilSlug; scope: string } | null
 
@@ -146,12 +148,31 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
     const l = latest[c]
     return l ? [{ council: (c === 'nr' ? 'NR' : 'SR') as CouncilCode, href: `${workshopPath(lang, l.council, l.scope)}#calculator` }] : []
   })
-  const [introChoice, setIntroOpen] = useState<boolean | null>(null)
+  const [introChoice, setIntroOpen] = useState<boolean | null>(() => (location.hash === INTRO_HASH ? true : null))
   const [introAuto] = useState(introWanted)
   const introOpen = introChoice ?? (introAuto && intro !== null)
   useEffect(() => {
-    if (introOpen && introChoice === null) markIntroSeen()
-  }, [introOpen, introChoice])
+    if (introOpen && intro) markIntroSeen()
+  }, [introOpen, intro])
+  // Anker #intro (Hinweis «Neu hier?» auf den Unterseiten): öffnet die Einführung, auch wenn die
+  // Startseite schon offen ist
+  useEffect(() => {
+    const onHash = () => location.hash === INTRO_HASH && setIntroOpen(true)
+    window.addEventListener('hashchange', onHash)
+    window.addEventListener(NAV_EVENT, onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener(NAV_EVENT, onHash)
+    }
+  }, [])
+  // Schliessen: Anker entfernen; kam man über den Hinweis einer Unterseite, zurück auf diese Seite
+  const closeIntro = () => {
+    setIntroOpen(false)
+    if (location.hash !== INTRO_HASH) return
+    const from = (history.state as { introFrom?: string } | null)?.introFrom
+    if (from) history.back()
+    else history.replaceState(history.state, '', location.pathname + location.search)
+  }
 
   // Legislatur für Abschnitt und Absprung: die der neusten Session, Nationalrat vor Ständerat
   const leg = nrLeg ?? srLeg
@@ -226,7 +247,15 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
                       return (
                         <p key={it.index} className={`home-slide${on ? '' : ' is-ghost'}`} aria-hidden={on ? undefined : true}>
                           {/* Anteil aus dem Export; unter minVotes (Anteil null) die exportierten Anzahlen «x von y» */}
-                          <span className="home-slide-value num">{typeof it.share === 'number' ? pct(it.share, m) : m.bilanz.of(it.count, hero.counted)}</span>{' '}
+                          {/* Zur Liste genau der Abstimmungen dieser Mehrheit (lib/voteFilter.ts) */}
+                          <Link
+                            className="home-slide-value num num-link"
+                            href={heroListHref(lang, hero, it.majority)}
+                            tabIndex={on ? undefined : -1}
+                            title={m.rd.filter.toList(it.count)}
+                          >
+                            {typeof it.share === 'number' ? pct(it.share, m) : m.bilanz.of(it.count, hero.counted)}
+                          </Link>{' '}
                           <span className="home-slide-text">
                             <b>{listJoin(abbrs(orderedGroups(hero.head), it.majority, lang), m)}</b>{' '}
                             <span>{m.homeRd.together}</span>
@@ -278,7 +307,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
           )}
         </div>
       </section>
-      {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={() => setIntroOpen(false)} />}
+      {introOpen && intro && <IntroStory data={intro} calcLinks={calcLinks} onClose={closeIntro} />}
 
       {inSession ? storiesBlock : decidedBlock}
       {inSession ? decidedBlock : storiesBlock}
@@ -623,26 +652,11 @@ function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | nul
   )
 }
 
-// Von selbst nur beim ersten Besuch, nicht in Einbettungen (?theme=, ?embed=, iframe) und nicht für
-// automatisierte Browser (Vorrendern, Überwachung). Gemerkt im Browser, kein Cookie.
-const INTRO_KEY = 'politmap.intro'
-
-function introWanted(): boolean {
-  try {
-    const q = new URLSearchParams(location.search)
-    if (q.has('theme') || q.has('embed') || window.self !== window.top || navigator.webdriver) return false
-    return !localStorage.getItem(INTRO_KEY)
-  } catch {
-    return false
-  }
-}
-
-function markIntroSeen() {
-  try {
-    localStorage.setItem(INTRO_KEY, 'seen')
-  } catch {
-    // ohne Speicher erscheint das Intro beim nächsten Besuch wieder von selbst
-  }
+// Liste der Abstimmungen, die die Zahl im Hero zählt: Session oder Legislatur des gezeigten Rats
+function heroListHref(lang: Lang, hero: Hero, majority: GroupCode[]): string {
+  const { council, scope } = splitSessionId(hero.head.id)
+  const target = hero.scope === 'legislature' ? `leg${hero.head.legislature}` : scope
+  return `${sectionPath(lang, 'votes', council, target)}${filterSearch({ majority })}`
 }
 
 function HeroKpi({ value, label }: { value: string; label: string }) {

@@ -4,6 +4,7 @@ import { abbrs } from '../lib/groups'
 import { useScaleText } from '../lib/useScaleText'
 import { PatternGlyph } from './PatternGlyph'
 import { ScaleBand } from './ScaleBand'
+import { Link } from '../layout/Link'
 
 interface Props {
   report: SessionReport
@@ -11,6 +12,7 @@ interface Props {
   groups: Group[]
   selected: number | null
   onSelect: (index: number | null) => void
+  countHref?: (index: number) => string // Liste genau der Abstimmungen dieses Musters
 }
 
 // Rechtes Ende der Bänder: gemeinsam für alle Zeilen, damit sie vergleichbar sind, auf 10 % gerundet
@@ -20,8 +22,10 @@ function scaleMax(items: PatternItem[]): number {
 }
 
 // Die vier Muster: eine Zeile pro Muster mit Zeichen, Fraktionen, Anzahl, Anteil und Band.
-// Antippen hebt die Abstimmungen dieses Musters in den Geschäften und im Ablauf hervor.
-export function PatternRows({ report, patterns, groups, selected, onSelect }: Props) {
+// Antippen hebt die Abstimmungen dieses Musters in den Geschäften und im Ablauf hervor. Die Anzahl ist
+// ein eigener Link zur Liste dieser Abstimmungen: Darum ist die Zeile kein Knopf, sondern trägt einen
+// Knopf über die ganze Fläche (.pr-pick), über dem nur der Link liegt.
+export function PatternRows({ report, patterns, groups, selected, onSelect, countHref }: Props) {
   const { lang, m } = useI18n()
   const scaleText = useScaleText(report)
   const counted = report.totals.counted
@@ -44,16 +48,16 @@ export function PatternRows({ report, patterns, groups, selected, onSelect }: Pr
           const kind = it.type ? m.coalitionType[it.type] : ''
           const band = it.share != null && it.scale ? scaleText(it.scale) : ''
           return (
-            <button
-              key={it.index}
-              type="button"
-              className={`pr-row${on ? ' on' : ''}${selected != null && !on ? ' off' : ''}`}
-              aria-pressed={on}
-              aria-label={`${m.patterns.rowAria(label, it.count, counted, kind)} ${band}`.trim()}
-              onClick={() => onSelect(on ? null : it.index)}
-            >
+            <div key={it.index} className={`pr-row${on ? ' on' : ''}${selected != null && !on ? ' off' : ''}`}>
+              <button
+                type="button"
+                className="pr-pick"
+                aria-pressed={on}
+                aria-label={`${m.patterns.rowAria(label, it.count, counted, kind)} ${band}`.trim()}
+                onClick={() => onSelect(on ? null : it.index)}
+              />
               <PatternGlyph groups={groups} majority={it.majority} />
-              <span className="pr-label">
+              <span className="pr-label" aria-hidden="true">
                 <span className="pr-groups">{label}</span>
                 <span className="pr-sub">
                   {it.others.length ? m.patterns.others(names(it.others)) : m.patterns.othersNone}
@@ -61,10 +65,21 @@ export function PatternRows({ report, patterns, groups, selected, onSelect }: Pr
                 </span>
               </span>
               <span className="pr-count">
-                <span className="pr-n num">{it.count}</span> <span className="pr-of">{m.patterns.of(counted)}</span>
+                {countHref && it.count > 0 ? (
+                  <Link className="pr-n num num-link" href={countHref(it.index)} aria-label={m.rd.filter.toList(it.count)} title={m.rd.filter.toList(it.count)}>
+                    {it.count}
+                  </Link>
+                ) : (
+                  <span className="pr-n num" aria-hidden="true">
+                    {it.count}
+                  </span>
+                )}{' '}
+                <span className="pr-of" aria-hidden="true">
+                  {m.patterns.of(counted)}
+                </span>
               </span>
               {!below && it.share != null && (
-                <span className="pr-share">
+                <span className="pr-share" aria-hidden="true">
                   <ScaleBand value={it.scale?.value ?? it.share} scale={it.scale} max={max} />
                   <span className="pr-share-text">
                     <strong>{pct(it.scale?.value ?? it.share)}</strong>
@@ -73,7 +88,7 @@ export function PatternRows({ report, patterns, groups, selected, onSelect }: Pr
                   </span>
                 </span>
               )}
-            </button>
+            </div>
           )
         })}
       </div>

@@ -34,6 +34,7 @@ export function RdAccordion({
   level = 3,
   count,
   title,
+  icon,
   open,
   onToggle,
   children,
@@ -42,6 +43,7 @@ export function RdAccordion({
   level?: 2 | 3 | 4
   count?: string
   title: string
+  icon?: ReactNode // Zeichen vor dem Titel (Themen)
   open: boolean
   onToggle: () => void
   children: ReactNode
@@ -53,7 +55,16 @@ export function RdAccordion({
         <button type="button" className="accordion-btn rd-acc-btn" aria-expanded={open} aria-controls={`${id}-body`} onClick={onToggle}>
           <span className="rd-acc-label">
             {count && <span className="rd-acc-n">{count}</span>}
-            <span className="rd-acc-t">{title}</span>
+            {icon ? (
+              <span className="rd-acc-t rd-acc-ti">
+                <span className="rd-acc-icon" aria-hidden="true">
+                  {icon}
+                </span>
+                {title}
+              </span>
+            ) : (
+              <span className="rd-acc-t">{title}</span>
+            )}
           </span>
           <svg className="rd-chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

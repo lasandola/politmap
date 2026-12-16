@@ -97,7 +97,11 @@ if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}
 const newestLeg = Math.max(...Object.values(indexes).map((i) => i.legislatures?.at(-1)?.number ?? -Infinity))
 if (Number.isFinite(newestLeg)) {
   const legBoth = readJson(join(dist, 'data', 'sessions', `legislature-${newestLeg}.json`))
-  if (legBoth) pages.push({ path: `leg${newestLeg}/`, kind: 'legislatureBoth', provisional: legBoth.status !== 'final' })
+  if (legBoth) {
+    pages.push({ path: `leg${newestLeg}/`, kind: 'legislatureBoth', provisional: legBoth.status !== 'final' })
+    // Geschäfte der Legislatur beider Räte, nach Session gegliedert (Beschreibung wie bei den Geschäften der Session)
+    pages.push({ path: `leg${newestLeg}/businesses/`, kind: 'businesses', provisional: legBoth.status !== 'final' })
+  }
   else report(`legislature-${newestLeg}.json`, 'fehlt (monitor combine)')
 }
 // Für das Dataset der Daten-Seite: Zeitraum und Downloads
