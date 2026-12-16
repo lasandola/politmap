@@ -22,9 +22,9 @@
     "it": "Su Politmap"
   },
   "intro": {
-    "de": "Politmap zeigt, wie oft im Nationalrat und im Ständerat Mehrheiten über die politischen Lager hinweg entstehen. Session für Session, nach festen Regeln, nur nach Fraktionen.",
-    "fr": "Politmap montre combien de fois des majorités se forment au-delà des camps politiques au Conseil national et au Conseil des États. Session après session, selon des règles fixes, uniquement par groupe.",
-    "it": "Politmap mostra quante volte in Consiglio nazionale e in Consiglio degli Stati si formano maggioranze trasversali agli schieramenti politici. Sessione dopo sessione, secondo regole fisse, solo per gruppi."
+    "de": "Politmap ist die unabhängige, regelbasierte Sessionsbilanz des Bundesparlaments: Sie zeigt nach jeder Session, welche Fraktionen im Nationalrat und im Ständerat gemeinsam Mehrheiten bildeten.",
+    "fr": "Politmap est le bilan de session indépendant et fondé sur des règles du Parlement fédéral : après chaque session, il montre quels groupes ont formé ensemble des majorités au Conseil national et au Conseil des États.",
+    "it": "Politmap è il bilancio di sessione indipendente e basato su regole del Parlamento federale: dopo ogni sessione mostra quali gruppi hanno formato insieme maggioranze in Consiglio nazionale e in Consiglio degli Stati."
   },
   "what": {
     "title": {
@@ -34,10 +34,16 @@
     },
     "text": [
       {
-        "id": "p1",
-        "de": "Ob das Parlament Kompromisse findet oder sich in Lagern gegenübersteht, wird oft diskutiert. Politmap zählt nach, aus den Abstimmungen selbst: Welche Fraktionen standen gemeinsam auf der Seite der Mehrheit?",
-        "fr": "Le Parlement trouve-t-il des compromis ou les camps se font-ils face ? La question est souvent débattue. Politmap fait le compte à partir des votes eux-mêmes : quels groupes étaient ensemble du côté de la majorité ?",
-        "it": "Il Parlamento trova compromessi o gli schieramenti si fronteggiano? Se ne discute spesso. Politmap fa il conto a partire dalle votazioni stesse: quali gruppi stavano insieme dalla parte della maggioranza?"
+        "id": "frage",
+        "de": "Unsere Frage lautet **«Wer mit wem?»**: wer im Parlament mit wem Mehrheiten bildet. Wir zählen es aus den Abstimmungen selbst nach, auf Ebene der Fraktionen und Session für Session.",
+        "fr": "Notre question est **« Qui avec qui ? »** : qui forme des majorités avec qui au Parlement. Nous en faisons le compte à partir des votes eux-mêmes, au niveau des groupes, session après session.",
+        "it": "La nostra domanda è **«Chi con chi?»**: chi forma maggioranze con chi in Parlamento. Lo contiamo a partire dalle votazioni stesse, a livello dei gruppi, sessione dopo sessione."
+      },
+      {
+        "id": "abgrenzung",
+        "de": "Politmap ist keine amtliche Publikation, keine Wahlhilfe und kein Ranking. Wir sind unabhängig vom Parlament und von den Parlamentsdiensten; von ihnen stammen die Daten, die Auswertung ist unsere. Wir zeigen keine einzelnen Ratsmitglieder, keine Positionen zu Sachfragen, keine Ranglisten und keine Prognosen. Unser Platz ist die Ebene dazwischen: die Fraktionen und ihre wechselnden Mehrheiten.",
+        "fr": "Politmap n’est ni une publication officielle, ni une aide au vote, ni un classement. Nous sommes indépendants du Parlement et des Services du Parlement ; les données viennent d’eux, l’analyse est la nôtre. Nous ne montrons ni parlementaires individuels, ni positions sur des questions, ni classements, ni prévisions. Notre place est entre les deux : les groupes et leurs majorités changeantes.",
+        "it": "Politmap non è una pubblicazione ufficiale, né un aiuto al voto, né una classifica. Siamo indipendenti dal Parlamento e dai Servizi del Parlamento: da loro provengono i dati, l’analisi è nostra. Non mostriamo singoli parlamentari, posizioni su singole questioni, classifiche né previsioni. Il nostro posto è il livello intermedio: i gruppi e le loro maggioranze mutevoli."
       },
       {
         "id": "p2",
@@ -55,34 +61,28 @@
     },
     "items": [
       {
-        "id": "gleiche-regeln-fuer-alle",
-        "de": "**Gleiche Regeln für alle.** Jede Fraktion und jede Abstimmung wird nach denselben, offengelegten Regeln ausgewertet. Die Regeln haben eine Version, und jede Bilanz nennt sie.",
-        "fr": "**Les mêmes règles pour tous.** Chaque groupe et chaque vote sont analysés selon les mêmes règles publiées. Les règles ont une version, et chaque bilan l’indique.",
-        "it": "**Le stesse regole per tutti.** Ogni gruppo e ogni votazione sono analizzati secondo le stesse regole pubblicate. Le regole hanno una versione, e ogni bilancio la indica."
+        "id": "geschaeft",
+        "de": "**Mehrheiten bilden sich von Geschäft zu Geschäft.** Es gibt keine festen Blöcke. Wir zeigen, welche Fraktionen jeweils zusammen auf der Seite der Mehrheit standen.",
+        "fr": "**Les majorités se forment objet par objet.** Il n’y a pas de blocs fixes. Nous montrons quels groupes se trouvaient chaque fois ensemble du côté de la majorité.",
+        "it": "**Le maggioranze si formano oggetto per oggetto.** Non ci sono blocchi fissi. Mostriamo quali gruppi stavano di volta in volta insieme dalla parte della maggioranza."
       },
       {
-        "id": "fraktionen-nicht-persone",
-        "de": "**Fraktionen, nicht Personen.** Die Auswertungen auf dieser Website zeigen nur Fraktionen, keine einzelnen Ratsmitglieder, und machen keine Prognosen.",
-        "fr": "**Des groupes, pas des personnes.** Les analyses de ce site ne portent que sur les groupes, pas sur les parlementaires individuellement, et ne font pas de prévisions.",
-        "it": "**Gruppi, non persone.** Le analisi di questo sito riguardano solo i gruppi, non i singoli parlamentari, e non fanno previsioni."
+        "id": "raete",
+        "de": "**Beide Räte entscheiden.** Nationalrat und Ständerat sind gleichwertig, in jedem Bild und jedem Satz.",
+        "fr": "**Les deux conseils décident.** Le Conseil national et le Conseil des États ont le même poids, dans chaque graphique et chaque phrase.",
+        "it": "**Decidono entrambe le Camere.** Consiglio nazionale e Consiglio degli Stati hanno lo stesso peso, in ogni grafico e in ogni frase."
+      },
+      {
+        "id": "gezaehlt",
+        "de": "**Gezählt, nicht gedeutet.** Jede Zahl entsteht nach offengelegten Regeln mit eigener Version, und ein zweites, unabhängiges Programm rechnet sie nach. Kein Sprachmodell rechnet mit: KI schreibt nur gekennzeichnete Erklärtexte zu Geschäften, in einer eigenen Karte.",
+        "fr": "**Compté, pas interprété.** Chaque chiffre découle de règles publiées et versionnées, et un deuxième programme, indépendant, le recalcule. Aucun modèle de langue n’intervient dans le calcul : l’IA ne rédige que des textes explicatifs signalés sur les objets, dans une carte à part.",
+        "it": "**Contato, non interpretato.** Ogni cifra nasce da regole pubbliche con una propria versione, e un secondo programma, indipendente, la ricalcola. Nessun modello linguistico partecipa al calcolo: l’IA scrive solo testi esplicativi segnalati sugli oggetti, in una scheda a parte."
       },
       {
         "id": "nachpruefbar",
-        "de": "**Nachprüfbar.** Jede Bilanz nennt den Stand der Rohdaten und die Version der Regeln. Ein zweites, unabhängiges Programm rechnet die Kennzahlen nach.",
-        "fr": "**Vérifiable.** Chaque bilan indique l’état des données brutes et la version des règles. Un deuxième programme, indépendant, recalcule les chiffres clés.",
-        "it": "**Verificabile.** Ogni bilancio indica lo stato dei dati grezzi e la versione delle regole. Un secondo programma, indipendente, ricalcola le cifre chiave."
-      },
-      {
-        "id": "kein-sprachmodell-fuer-z",
-        "de": "**Kein Sprachmodell für Zahlen.** KI schreibt nur erklärende Texte zu Geschäften. Sie stehen in einer eigenen Karte, sind gekennzeichnet und bestimmen keine Zahl.",
-        "fr": "**Pas de modèle de langue pour les chiffres.** L’IA ne rédige que des textes explicatifs sur les objets. Ils figurent dans une carte à part, sont signalés et ne déterminent aucun chiffre.",
-        "it": "**Nessun modello linguistico per le cifre.** L’IA scrive solo testi esplicativi sugli oggetti. Stanno in una scheda a parte, sono segnalati e non determinano alcuna cifra."
-      },
-      {
-        "id": "keine-amtliche-publikati",
-        "de": "**Keine amtliche Publikation.** Politmap ist unabhängig von den Parlamentsdiensten und vom Parlament. Die Daten stammen von den Parlamentsdiensten, die Auswertung ist unsere.",
-        "fr": "**Pas une publication officielle.** Politmap est indépendant des Services du Parlement et du Parlement. Les données proviennent des Services du Parlement, l’analyse est la nôtre.",
-        "it": "**Non è una pubblicazione ufficiale.** Politmap è indipendente dai Servizi del Parlamento e dal Parlamento. I dati provengono dai Servizi del Parlamento, l’analisi è nostra."
+        "de": "**Nachprüfbar bis zur Abstimmung.** Jede Aussage führt zu den amtlichen Abstimmungen, mit Quelle, Abrufzeit und Regelversion. Eine Bilanz geht erst online, wenn der Prüfbericht die Nachrechnung bestätigt.",
+        "fr": "**Vérifiable jusqu’au vote.** Chaque affirmation renvoie aux votes officiels, avec la source, l’heure de téléchargement et la version des règles. Un bilan n’est publié que si le rapport de contrôle confirme le recalcul.",
+        "it": "**Verificabile fino alla votazione.** Ogni affermazione rimanda alle votazioni ufficiali, con fonte, ora di scaricamento e versione delle regole. Un bilancio va online solo se il rapporto di verifica conferma il ricalcolo."
       }
     ]
   },
@@ -105,9 +105,9 @@
       "it": "Il nome"
     },
     "text": {
-      "de": "Politmap ist eine Karte der Politik: Sie zeigt, welche Fraktionen im Parlament gemeinsam Mehrheiten bilden und wie oft das über die politischen Lager hinweg geschieht. Der Name ist kurz und bleibt in allen Landessprachen gleich.",
-      "fr": "Politmap est une carte de la politique : elle montre quels groupes forment ensemble des majorités au Parlement et à quelle fréquence cela se fait au-delà des camps politiques. Le nom est court et reste le même dans toutes les langues nationales.",
-      "it": "Politmap è una mappa della politica: mostra quali gruppi formano insieme le maggioranze in Parlamento e quanto spesso ciò avviene al di là degli schieramenti politici. Il nome è breve e resta lo stesso in tutte le lingue nazionali."
+      "de": "«Map» steht hier nicht für eine Landkarte, sondern für eine Karte der Mehrheiten: wer im Parlament mit wem Mehrheiten bildet. Der Name ist kurz und bleibt in allen Landessprachen gleich.",
+      "fr": "Ici, « map » ne désigne pas une carte géographique, mais une carte des majorités : qui forme des majorités avec qui au Parlement. Le nom est court et reste le même dans toutes les langues nationales.",
+      "it": "Qui «map» non indica una carta geografica, ma una mappa delle maggioranze: chi forma maggioranze con chi in Parlamento. Il nome è breve e resta lo stesso in tutte le lingue nazionali."
     }
   },
   "languages": {

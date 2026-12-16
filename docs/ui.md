@@ -125,8 +125,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   pulsiert sanft genau zwei Durchläufe à 2.4 s (unter 5 s, WCAG 2.2.2) und steht dann still, bei
   `prefers-reduced-motion: reduce` gar nicht. Kein Häppchen im Band und keines direkt davor oder danach.
   Logik in `lib/live.ts`, Probe `scripts/live.test.mjs`.
-- «Seit ‹Monat Jahr›: Welche Seite setzt sich durch?» (Beginn der Legislatur; der Titel ist per Karte
-  entschieden, 12.12.2026, bewusste Ausnahme zu «Keine Siegersprache»): je Rat eine weisse Karte,
+- «Seit ‹Monat Jahr›: Welche Seite war öfter bei der Mehrheit?» (Beginn der Legislatur; Titel ohne
+  Siegersprache nach dem Kommunikationskonzept, A79): je Rat eine weisse Karte,
   beide gleich gross (am Handy untereinander), aus `majoritySide` im Rats-Index. Balken links,
   ausgeglichen (hohl), rechts mit Breiten aus `count / counted` (Darstellung), darunter je Seite Anteil,
   Musterzeichen nur mit der oberen Zeile und «mehr mit: ‹Fraktionen›» (Namen aus dem Export, ungebeugt,
@@ -261,10 +261,10 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   `.nug`, nicht nach Fensterbreite), in halben Spalten bleibt sie gestapelt. Kein Overlay, kein Tooltip,
   höchstens ein Häppchen pro Abschnitt.
 - Nie im Kopf oder Hero einer Seite, erst unten bei den Inhalten, und nie zwei Häppchen direkt
-  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite setzt sich durch?»), «Session» unter den drei Aussagen und
+  untereinander (A55). Orte: «Fraktion» auf der Startseite (unter dem Untertitel von «Welche Seite war öfter bei der Mehrheit?»), «Session» unter den drei Aussagen und
   «Zwei Räte» bei «Zu den Räten» auf der Session-Seite, «Reise» auf der Ratsseite bei «Entscheide nach
-  Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem, und ist das
-  gewöhnlich?» auf der Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
+  Geschäft», «Kommission» unter «Das Geschäft» und «Mehrheit» unter «Wer mit wem?» auf der
+  Abstimmung, «Legislatur» im Musterabschnitt der Legislatur, «Geschlossenheit» auf
   der Fraktionsseite. Legislatur beider Räte: «Legislatur» unter den drei Aussagen, «Fraktion» am Ende der häufigsten
   Mehrheiten, «Zwei Räte» bei «Zu den Räten» (wie die Session-Seite).
 - Bildsprache des Intros: Punkt = Sitz, Fraktionsfarben nur bei echten Daten mit Schlüsselzeile,

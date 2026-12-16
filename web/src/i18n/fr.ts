@@ -975,7 +975,7 @@ const fr: Messages = {
     barsAria: (n) => `Part par session, ${n} sessions`,
     axis: { winter: (y) => `Hiver ${y}`, spring: (y) => `Printemps ${y}`, summer: (y) => `Été ${y}`, autumn: (y) => `Automne ${y}` },
     toReport: 'Vers le bilan',
-    sidesTitle: (since) => `Depuis ${since}\u202f: quel côté s’impose\u202f?`,
+    sidesTitle: (since) => `Depuis ${since}\u202f: quel côté était plus souvent dans la majorité\u202f?`,
     sidesSub: (sides, both) =>
       `On compte si la majorité réunit proportionnellement plus de sièges d’un côté que de l’autre${
         sides ? `\u202f: ${sides.left} d’un côté, ${sides.right} de l’autre.` : `. Les groupes de chaque côté figurent sur la carte${both ? ' de chaque conseil' : ''}.`

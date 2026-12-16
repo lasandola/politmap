@@ -1051,7 +1051,7 @@ const de = {
     seatsAsOf: (session: string) => `Sitzverteilung in der ${session}`,
     // Seite der Mehrheit (Regeln 0.13.0): Seiten nur nach ihren Fraktionen, ohne Etikett (A34), ohne Zentrum.
     // «mehr mit: Grüne, SP und GLP» mit Doppelpunkt, weil die Namen aus dem Export ungebeugt bleiben.
-    sidesTitle: (since: string) => `Seit ${since}: Welche Seite setzt sich durch?`,
+    sidesTitle: (since: string) => `Seit ${since}: Welche Seite war öfter bei der Mehrheit?`,
     // sides: Fraktionen nur, wenn die Seiten in allen gezeigten Räten gleich sind, sonst stehen sie nur auf
     // den Karten; both: zwei Karten
     sidesSub: (sides: { left: string; right: string } | null, both: boolean) =>

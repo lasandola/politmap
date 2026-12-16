@@ -977,7 +977,7 @@ const it: Messages = {
     barsAria: (n) => `Quota per sessione, ${n} sessioni`,
     axis: { winter: (y) => `Inverno ${y}`, spring: (y) => `Primavera ${y}`, summer: (y) => `Estate ${y}`, autumn: (y) => `Autunno ${y}` },
     toReport: 'Al bilancio',
-    sidesTitle: (since) => `Da ${since}: quale parte prevale?`,
+    sidesTitle: (since) => `Da ${since}: quale parte era più spesso nella maggioranza?`,
     sidesSub: (sides, both) =>
       `Si conta se nella maggioranza ci sono proporzionalmente più seggi di una parte che dell’altra${
         sides ? `: ${sides.left} da una parte, ${sides.right} dall’altra.` : `. I gruppi di ciascuna parte figurano sulla scheda${both ? ' di ogni Camera' : ''}.`
