@@ -121,9 +121,17 @@ $badOverride = [
     'weiche Regel' => ['override' => ['de' => ['number_not_in_quotes']]],
     'Regel kein Text' => ['override' => ['de' => [1]]],
     'Regel doppelt' => ['override' => ['de' => ['person_name', 'person_name']]],
+    'Zitat nicht im amtlichen Text' => ['override' => ['de' => ['quote_not_found']]],
+    'Text fehlt' => ['override' => ['de' => ['missing_text']]],
+    'nie übersteuerbar neben übersteuerbarer' => ['override' => ['de' => ['person_name', 'quote_not_found']]],
 ];
 foreach ($badOverride as $name => $extra) {
     check(str_contains((string) $approve($extra)[1], 'Übersteuern'), "Übersteuern abgelehnt: $name");
+}
+// review.not_overridable (config/texts.yaml): nie übersteuerbar, auch nicht unter HARD_CHECKS
+foreach (NOT_OVERRIDABLE as $never) {
+    check(!in_array($never, HARD_CHECKS, true)
+        && str_contains((string) $approve(['override' => ['fr' => [$never]]])[1], 'nie übersteuern'), "nie übersteuerbar: $never");
 }
 check(!str_contains((string) $approve(['override' => ['de' => ['<script>']]])[1], '<script>')
     && !str_contains((string) $approve(['override' => ['xx' => ['person_name']]])[1], 'xx'), 'Meldung ohne unbekannten Wert');
@@ -216,9 +224,18 @@ check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['wo
 // Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
 $model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');
 check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as const") && str_contains($model, "LANGS = ['de', 'fr', 'it'] as const"), 'Textarten wie im Dashboard');
-// Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py)
+$never = "NO_OVERRIDE: readonly string[] = ['" . implode("', '", NOT_OVERRIDABLE) . "']";
+check(str_contains($model, $never), 'Nie übersteuerbare Regeln wie im Dashboard');
+// Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py):
+// dort alle harten Regeln (review.hard_checks), hier die übersteuerbaren und die nie übersteuerbaren
 $fixture = json_decode((string) file_get_contents(__DIR__ . '/../web/scripts/fixtures/ki-texte.json'), true);
-check(($fixture['hard'] ?? null) === HARD_CHECKS, 'Harte Regeln wie in den Testdaten des Dashboards');
+$hard = $fixture['hard'] ?? [];
+$inFixture = array_values(array_intersect($hard, NOT_OVERRIDABLE));
+sort($inFixture);
+$sortedNever = NOT_OVERRIDABLE;
+sort($sortedNever);
+check(array_values(array_diff($hard, NOT_OVERRIDABLE)) === HARD_CHECKS && $inFixture === $sortedNever,
+    'Harte Regeln wie in den Testdaten des Dashboards');
 
 // Passkeys: Bibliothek als feste Kopie (deploy/redaktion/passkeys/README.md). Ein Update ist ein
 // eigener PR: Dateien aus dem neuen Tag, Prüfsummen hier und README nachführen.

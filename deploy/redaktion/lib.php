@@ -23,11 +23,14 @@ const FRESH_SECONDS = 300;       // Passkey hinzufügen oder löschen nur so lan
 // Die Grenzen sind nur Form und Grösse; die Textregeln prüft inhalte.yml (pipeline.texts apply-draft).
 const KINDS = ['teaser', 'summary', 'summaryEasy'];
 const LANGS = ['de', 'fr', 'it'];
-// Harte Regeln wie review.hard_checks in config/texts.yaml (Probe tests/test_redaktion.py): Nur
-// sie darf eine Freigabe übersteuern (override, seit 0.18.0). Fest hier statt aus ki-texte.json,
+// Übersteuerbare harte Regeln: review.hard_checks ohne review.not_overridable aus
+// config/texts.yaml (Probe tests/test_redaktion.py). Nur sie darf eine Freigabe übersteuern
+// (override, seit 0.18.0); NOT_OVERRIDABLE nie (ohne Satz gibt es nichts freizugeben, und die
+// Website zeigt das Zitat eines Belegs als amtlichen Wortlaut). Fest hier statt aus ki-texte.json,
 // damit die Prüfung nicht von einer fehlenden oder veralteten Dashboard-Datei abhängt.
 const HARD_CHECKS = ['person_name', 'sentence_without_fact', 'unknown_fact', 'fact_marker',
-    'quote_not_found', 'missing_text', 'wrong_language'];
+    'wrong_language'];
+const NOT_OVERRIDABLE = ['missing_text', 'quote_not_found'];
 const MAX_BUSINESSES = 50;          // Geschäfte pro Entwurf
 const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
@@ -287,8 +290,8 @@ function lang_list(mixed $value): ?array
 
 // Übersteuern einer Freigabe (docs/texte.md, Entwurf übernehmen): {Sprache: [harte Regel, …]},
 // nicht leer; jede Sprache bekannt und unter languages derselben Aktion, jede Liste nicht leer,
-// jede Regel aus HARD_CHECKS und je Sprache einmal. Bereinigt in der Folge von LANGS und
-// HARD_CHECKS. Die Meldung wiederholt keinen unbekannten Wert.
+// jede Regel aus HARD_CHECKS (nie aus NOT_OVERRIDABLE) und je Sprache einmal. Bereinigt in der
+// Folge von LANGS und HARD_CHECKS. Die Meldung wiederholt keinen unbekannten Wert.
 function override_map(mixed $value, array $langs): array
 {
     if (!is_array($value) || $value === [] || array_is_list($value)) {
@@ -305,6 +308,9 @@ function override_map(mixed $value, array $langs): array
             return [null, "Übersteuern in $lang ohne Regeln"];
         }
         foreach ($checks as $check) {
+            if (is_string($check) && in_array($check, NOT_OVERRIDABLE, true)) {
+                return [null, "Übersteuern in $lang: $check lässt sich nie übersteuern"];
+            }
             if (!is_string($check) || !in_array($check, HARD_CHECKS, true)) {
                 return [null, "Übersteuern in $lang: nur harte Regeln (" . implode(', ', HARD_CHECKS) . ')'];
             }

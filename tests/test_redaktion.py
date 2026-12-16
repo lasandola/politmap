@@ -42,16 +42,19 @@ def test_lib():
 
 def test_hard_checks_as_config():
     """Die harten Regeln, die der Zugang beim Übersteuern annimmt (HARD_CHECKS in lib.php), sind
-    genau review.hard_checks aus config/texts.yaml, in derselben Folge."""
+    genau review.hard_checks ohne review.not_overridable aus config/texts.yaml, in derselben
+    Folge; NOT_OVERRIDABLE ist genau review.not_overridable (Zugang lehnt sie ab)."""
     lib = ROOT / "deploy" / "redaktion" / "lib.php"
-    result = subprocess.run(
-        [PHP, "-r", f"require {json.dumps(str(lib))}; echo json_encode(HARD_CHECKS);"],
-        capture_output=True,
-        text=True,
-    )
+    code = f"require {json.dumps(str(lib))}; echo json_encode([HARD_CHECKS, NOT_OVERRIDABLE]);"
+    result = subprocess.run([PHP, "-r", code], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     config = yaml.safe_load((ROOT / "config" / "texts.yaml").read_text(encoding="utf-8"))
-    assert json.loads(result.stdout) == config["review"]["hard_checks"]
+    review = config["review"]
+    never = review["not_overridable"]
+    overridable, not_overridable = json.loads(result.stdout)
+    assert overridable == [c for c in review["hard_checks"] if c not in never]
+    assert not_overridable == never
+    assert set(never) <= set(review["hard_checks"])
 
 
 def totp(secret: str, at: float | None = None) -> str:
@@ -361,7 +364,13 @@ def test_ki_dashboard(site):
     assert status == 400 and "Aktion" in body["error"]
     assert FakeGitHub.dispatches == []
     # Übersteuern nur mit harter Regel und für eine freigegebene Sprache
-    for override in ({"it": ["person_name"]}, {"de": ["number_not_in_quotes"]}, {"de": []}):
+    for override in (
+        {"it": ["person_name"]},
+        {"de": ["number_not_in_quotes"]},
+        {"de": []},
+        {"de": ["quote_not_found"]},
+        {"de": ["missing_text"]},
+    ):
         action = {"kind": "summary", "action": "approve", "languages": ["de"], "override": override}
         wrong = {"businesses": {"20254111": {"base": h, "actions": [action]}}}
         status, body = api(c, session, "/redaktion/api/publish", wrong)

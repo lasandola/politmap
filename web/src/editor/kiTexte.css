@@ -269,6 +269,11 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-checks small { flex-basis: 100%; font-weight: 400; font-size: 13px; color: var(--sec); max-width: 22em; }
 .ki-checks label.is-off small { color: var(--note); }
 .ki-checks input, .ki-factpick input { width: 20px; height: 20px; accent-color: var(--primary); }
+/* Sprache wartet auf «harte Regel übersteuern»: fokussierbar (aria-disabled), sichtbar inaktiv */
+.ki-checks input[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+.ki-choice { margin: 4px 0 0; font-weight: 600; color: var(--ink); }
+/* «Freigeben» mit Abstand zum Absatz darüber */
+.ki-approve > .ki-btn { margin-top: 12px; }
 
 .ki-edit textarea {
   width: 100%; min-height: 90px; padding: 8px 10px; border: 1px solid var(--muted-line); border-radius: var(--r-s);
