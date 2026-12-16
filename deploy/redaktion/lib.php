@@ -448,6 +448,31 @@ function run_sources(): array
     return [TEXTS_WORKFLOW => 'KI-Texte', 'inhalte.yml' => 'Inhalte', PUBLISH_RUN['workflow'] => 'Datenlauf'];
 }
 
+// Rückmeldung nach POST api/publish, je nach übermitteltem Teil: Seitentexte sind nach der
+// Übernahme online (Inhalte startet den Upload), KI-Texte erst mit dem nächsten Datenlauf.
+// $busy: Ein Lauf «Inhalte» läuft schon, dieser beginnt danach.
+function publish_message(array $draft, bool $busy): string
+{
+    $pages = array_keys($draft['files'] ?? []);
+    $n = isset($draft['businesses']) ? count($draft['businesses']) : 0;
+    $parts = [];
+    if ($pages !== []) {
+        $parts[] = 'Seitentexte (' . implode(', ', $pages) . ')';
+    }
+    if ($n > 0) {
+        $parts[] = 'KI-Texte von ' . $n . ($n === 1 ? ' Geschäft' : ' Geschäften');
+    }
+    $online = match (true) {
+        $pages !== [] && $n > 0 => ' Die Seitentexte sind danach online; die KI-Texte erscheinen auf der Website erst '
+            . 'mit dem nächsten Datenlauf oder mit «Jetzt veröffentlichen».',
+        $pages !== [] => ' Danach sind sie online.',
+        default => ' Auf der Website erscheinen sie erst mit dem nächsten Datenlauf oder mit «Jetzt veröffentlichen».',
+    };
+    return 'Übermittelt: ' . implode('; ', $parts) . '. GitHub prüft die Texte und übernimmt sie nach main, '
+        . 'wenn alles stimmt (meist 5 bis 10 Minuten).' . $online
+        . ($busy ? ' Eine frühere Übernahme läuft noch; diese beginnt danach.' : '');
+}
+
 // Erster Lauf, der noch auf seinen Start wartet, oder null
 function waiting_run(array $runs): ?array
 {

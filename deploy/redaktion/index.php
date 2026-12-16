@@ -452,9 +452,23 @@ if ($route === 'api/publish') {
     if ($error !== null) {
         json_out(400, ['error' => $error]);
     }
+    // Wie api/lauf: Wartet schon eine Übernahme (concurrency-Gruppe inhalte), verdrängte ein neuer
+    // Start sie still, und ihr Entwurf ginge verloren. Dann nichts ablegen, der Editor behält alles.
+    $token = read_token();
+    [$code, $body] = github('GET', '/actions/workflows/' . WORKFLOW . '/runs?per_page=20', $token);
+    $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+    if (!is_array($runs)) {
+        json_out(502, ['error' => "Läufe auf GitHub nicht lesbar ($code), darum nichts übermittelt." . token_hint($code)]);
+    }
+    if (waiting_run($runs) !== null) {
+        json_out(409, ['error' => 'Es wartet schon eine Übernahme im Workflow «Inhalte». Ein neuer Start würde sie verdrängen, '
+            . 'darum ist nichts übermittelt; die Änderungen bleiben hier. Bitte warten, bis sie läuft (einige Minuten), '
+            . 'und dann noch einmal senden.']);
+    }
+    $busy = array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
     $id = bin2hex(random_bytes(16));
     write_json("$DRAFTS/$id.json", ['created' => $now] + $draft);
-    [$code, $body] = github('POST', '/actions/workflows/' . WORKFLOW . '/dispatches', read_token(), [
+    [$code, $body] = github('POST', '/actions/workflows/' . WORKFLOW . '/dispatches', $token, [
         'ref' => 'main',
         'inputs' => ['entwurf' => $id],
     ]);
@@ -462,17 +476,7 @@ if ($route === 'api/publish') {
         @unlink("$DRAFTS/$id.json");
         json_out(502, ['error' => "GitHub hat den Auftrag nicht angenommen ($code)." . token_hint($code)]);
     }
-    $parts = [];
-    if ($draft['files'] !== []) {
-        $parts[] = implode(', ', array_keys($draft['files']));
-    }
-    if (isset($draft['businesses'])) {
-        $n = count($draft['businesses']);
-        $parts[] = 'KI-Texte von ' . $n . ($n === 1 ? ' Geschäft' : ' Geschäften');
-    }
-    json_out(200, ['message' => 'Übermittelt: ' . implode('; ', $parts) . '. GitHub prüft die Texte und übernimmt sie nach main, '
-        . 'wenn alles stimmt (meist 5 bis 10 Minuten). Seitentexte sind danach online; KI-Texte erscheinen auf der Website '
-        . 'erst mit dem nächsten Datenlauf oder mit «Jetzt veröffentlichen».']);
+    json_out(200, ['message' => publish_message($draft, $busy)]);
 }
 
 // Laufknöpfe des Dashboards: KI-Texte für ein Geschäft schreiben oder neu schreiben, Datenlauf

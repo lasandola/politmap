@@ -6,13 +6,15 @@ import type { Draft } from './kiModel'
 import { type View, viewOf, viewPath } from './view'
 
 // Zwei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken) und KI-Texte
-// (Dashboard, /de/ki-texte/). Sitzung und Entwurf der KI-Texte liegen hier, damit sie einen
-// Wechsel der Ansicht überstehen; die Seitentexte halten ihren Stand selbst (Editor.tsx).
+// (Dashboard, /de/ki-texte/). Sitzung, Entwurf und gestartete Läufe der KI-Texte liegen hier,
+// damit sie einen Wechsel der Ansicht überstehen; die Seitentexte halten ihren Stand selbst.
 export function EditorRoot() {
   const [view, setView] = useState<View>(() => viewOf(location.pathname))
   const [session, setSession] = useState<Session | null>(null)
   const [draft, setDraft] = useState<Draft>({})
   const [submitted, setSubmitted] = useState<Record<string, string>>({})
+  // Gestartete Läufe (Schlüssel runKey, Zeit ISO): Knopf gesperrt bis fertig oder neu geladen
+  const [started, setStarted] = useState<Record<string, string>>({})
 
   useEffect(() => {
     loadSession().then(setSession, () => setSession(null))
@@ -35,7 +37,16 @@ export function EditorRoot() {
   }, [view])
 
   return view === 'ki' ? (
-    <KiTexte session={session} draft={draft} setDraft={setDraft} submitted={submitted} setSubmitted={setSubmitted} onSwitch={onSwitch} />
+    <KiTexte
+      session={session}
+      draft={draft}
+      setDraft={setDraft}
+      submitted={submitted}
+      setSubmitted={setSubmitted}
+      started={started}
+      setStarted={setStarted}
+      onSwitch={onSwitch}
+    />
   ) : (
     <Editor session={session} onSwitch={onSwitch} />
   )

@@ -169,6 +169,16 @@ check(run_state(['status' => 'queued']) === 'wartet' && run_state(['status' => '
     && run_state(['status' => 'completed', 'conclusion' => 'failure']) === 'fehlgeschlagen'
     && run_state(['status' => 'completed', 'conclusion' => 'cancelled']) === 'abgebrochen', 'Status der Läufe');
 check(run_summary(['html_url' => 'javascript:alert(1)', 'status' => 'completed'], 'texte.yml', 'KI-Texte')['url'] === null, 'nur Links auf GitHub');
+// Rückmeldung nach dem Speichern je nach Teil: Seitentexte online, KI-Texte erst mit dem Datenlauf
+$onlyPages = publish_message(['files' => ['about' => [], 'home' => []], 'base' => []], false);
+check(str_contains($onlyPages, 'Seitentexte (about, home)') && str_contains($onlyPages, 'Danach sind sie online')
+    && !str_contains($onlyPages, 'KI-Texte') && !str_contains($onlyPages, 'Datenlauf'), 'Rückmeldung nur Seitentexte');
+$onlyKi = publish_message(['files' => [], 'base' => [], 'businesses' => ['1' => [], '2' => []]], false);
+check(str_contains($onlyKi, 'KI-Texte von 2 Geschäften') && str_contains($onlyKi, 'nächsten Datenlauf')
+    && !str_contains($onlyKi, 'Seitentexte') && !str_contains($onlyKi, 'online'), 'Rückmeldung nur KI-Texte');
+$both = publish_message(['files' => ['data' => []], 'base' => [], 'businesses' => ['1' => []]], true);
+check(str_contains($both, 'Seitentexte (data); KI-Texte von 1 Geschäft') && str_contains($both, 'Die Seitentexte sind danach online')
+    && str_contains($both, 'die KI-Texte erscheinen') && str_contains($both, 'diese beginnt danach'), 'Rückmeldung beide Teile, laufende Übernahme');
 check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['workflow']], 'Liste der Läufe');
 // Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
 $model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');

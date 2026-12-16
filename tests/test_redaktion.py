@@ -340,6 +340,7 @@ def test_ki_dashboard(site):
     assert FakeGitHub.dispatches == []
     status, body = api(c, session, "/redaktion/api/publish", draft)
     assert status == 200 and "KI-Texte von 1 Geschäft" in body["message"], body
+    assert "Seitentexte" not in body["message"]
     [dispatch] = FakeGitHub.dispatches
     assert dispatch["workflow"] == "inhalte.yml"
     draft_id = dispatch["inputs"]["entwurf"]
@@ -347,6 +348,23 @@ def test_ki_dashboard(site):
     fetched = json.loads(text)
     assert status == 200 and fetched["businesses"] == draft["businesses"]
     assert fetched["files"] == {} and fetched["base"] == {}
+
+    # Wartet schon eine Übernahme «Inhalte», wird nichts abgelegt und nichts gestartet: Ein
+    # neuer Start verdrängte den wartenden Entwurf still (docs/betrieb.md, Warteschlange)
+    FakeGitHub.dispatches = []
+    drafts = sorted(p.name for p in (data / "entwuerfe").iterdir())
+    FakeGitHub.runs = {"inhalte.yml": [{"status": "queued"}, {"status": "in_progress"}]}
+    status, body = api(c, session, "/redaktion/api/publish", draft)
+    assert status == 409 and "wartet schon eine Übernahme" in body["error"], body
+    assert "nichts übermittelt" in body["error"]
+    assert FakeGitHub.dispatches == []
+    assert sorted(p.name for p in (data / "entwuerfe").iterdir()) == drafts
+    # Läuft nur eine, beginnt die neue danach
+    FakeGitHub.runs = {"inhalte.yml": [{"status": "in_progress"}]}
+    status, body = api(c, session, "/redaktion/api/publish", draft)
+    assert status == 200 and "beginnt danach" in body["message"], body
+    assert len(FakeGitHub.dispatches) == 1
+    FakeGitHub.runs = {}
 
     # Laufknöpfe: Eingaben für texte.yml, Datenlauf, CSRF, Prüfung der Form
     FakeGitHub.dispatches = []
