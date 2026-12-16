@@ -12,6 +12,38 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    teaser:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summary:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summaryEasy:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: teaser
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summary
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summaryEasy
+    action: rejected
+    languages: []
 texts:
   de:
     teaser:
@@ -163,6 +195,10 @@ checks:
       detail: '«in base all''ordine di entrata delle domande»: Der deutsche Satz sagt nur ''Windhundverfahren'', nicht dass es auf der Reihenfolge der Antragseingänge beruht.'
       kind: addition
     rounds: 2
+    kindHashes:
+      teaser: d77e177a9878
+      summary: 91131cfa2bef
+      summaryEasy: 4ac4a0598902
 rejectedFacts:
 - id: f3
   field: response

@@ -12,6 +12,38 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    teaser:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summary:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summaryEasy:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: teaser
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summary
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summaryEasy
+    action: rejected
+    languages: []
 texts:
   de:
     teaser:
@@ -131,6 +163,10 @@ checks:
       calls: 3
       chf: 0.004498
       structuredOutput: json_schema
+    kindHashes:
+      teaser: a0fa1c7774be
+      summary: 5afdf10121ad
+      summaryEasy: 463dc7c5c622
 rejectedFacts:
 - id: f1
   field: submittedText
