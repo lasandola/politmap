@@ -15,6 +15,8 @@ interface Props {
   points: PatternSessionPoint[] // perSession des Exports, älteste zuerst
   sessionOf: (id: string) => ColumnSession
   label: string // Name der Grafik
+  // Liste der Abstimmungen eines Musters (Stelle j) in einer Session, Ziel der Anzahl in der Karte
+  countHref?: (sessionId: string, j: number) => string | null
 }
 
 const H = 120 // Höhe einer Säule bei 100 %
@@ -28,7 +30,7 @@ const H = 120 // Höhe einer Säule bei 100 %
 // Jede Säule ist mindestens 20 px breit, ihre Trefferfläche reicht über die halbe Lücke (24 px, WCAG
 // 2.5.8); passen nicht alle, rollt die Grafik waagrecht, zu Beginn bei der neusten Session.
 // D3 nur für die Skala; alle Werte aus dem Export, die Seite rechnet keine Anteile nach.
-export function PatternColumns({ names, points, sessionOf, label }: Props) {
+export function PatternColumns({ names, points, sessionOf, label, countHref }: Props) {
   const { m } = useI18n()
   const [active, setActive] = useState<number | null>(null)
   const [pinned, setPinned] = useState(false)
@@ -183,7 +185,18 @@ export function PatternColumns({ names, points, sessionOf, label }: Props) {
                 <li key={r.j}>
                   <i className={`pat-${r.j + 1}`} aria-hidden="true" />
                   <span className="pcol-tip-n">{names[r.j]}</span>
-                  <strong className="num">{r.count}</strong>
+                  <strong className="num">
+                    {(() => {
+                      const href = r.count > 0 ? (countHref?.(p.sessionId, r.j) ?? null) : null
+                      return href ? (
+                        <Link className="num-link" href={href} title={m.rd.filter.toList(r.count)}>
+                          {r.count}
+                        </Link>
+                      ) : (
+                        r.count
+                      )
+                    })()}
+                  </strong>
                   <span className="num pcol-tip-p">{r.share != null ? pct(r.share, m) : ''}</span>
                 </li>
               ))}

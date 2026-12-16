@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { createServer } from 'node:http'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
-import { LANGS, bilanzDescription, clip, newestSession, pageHtml } from './prerender-head.mjs'
+import { LANGS, bilanzDescription, clip, newestSession, pageGraph, pageHtml } from './prerender-head.mjs'
 
 const args = process.argv.slice(2)
 const opt = (name) => {
@@ -97,7 +97,11 @@ if (newest && existsSync(join(dist, 'data', 'sessions', `session-${newest.scope}
 const newestLeg = Math.max(...Object.values(indexes).map((i) => i.legislatures?.at(-1)?.number ?? -Infinity))
 if (Number.isFinite(newestLeg)) {
   const legBoth = readJson(join(dist, 'data', 'sessions', `legislature-${newestLeg}.json`))
-  if (legBoth) pages.push({ path: `leg${newestLeg}/`, kind: 'legislatureBoth', provisional: legBoth.status !== 'final' })
+  if (legBoth) {
+    pages.push({ path: `leg${newestLeg}/`, kind: 'legislatureBoth', provisional: legBoth.status !== 'final' })
+    // Geschäfte der Legislatur beider Räte, nach Session gegliedert (Beschreibung wie bei den Geschäften der Session)
+    pages.push({ path: `leg${newestLeg}/businesses/`, kind: 'businesses', provisional: legBoth.status !== 'final' })
+  }
   else report(`legislature-${newestLeg}.json`, 'fehlt (monitor combine)')
 }
 // Für das Dataset der Daten-Seite: Zeitraum und Downloads
@@ -153,6 +157,8 @@ for (const lang of LANGS) {
         asOf: clean(cap?.querySelector('.stand-cap-line')?.textContent),
         // Eigene kurze Beschreibung der Seite (usePageHead): Stapel der Session-Stories und Geschäfte
         headDescription: document.head.querySelector('meta[name="description"][data-page-head]')?.getAttribute('content') ?? '',
+        // Strukturierte Daten der Seite selbst (usePageHead, z. B. Session als Dataset)
+        pageLd: document.head.querySelector('script[type="application/ld+json"][data-page-head]')?.textContent ?? '',
         inner: root?.innerHTML ?? '',
       }
     })
@@ -177,7 +183,7 @@ for (const lang of LANGS) {
       : p.kind === 'stories' && r.headDescription
         ? clip(r.headDescription, 160)
         : bilanzDescription(lead, status, { headline: !!r.lead || p.kind === 'businesses' })
-    const html = pageHtml(shell, { lang, path: p.path, kind: p.kind, title, description, site, coverage, downloads, htmlLang: r.htmlLang }, r.inner)
+    const html = pageHtml(shell, { lang, path: p.path, kind: p.kind, title, description, site, coverage, downloads, htmlLang: r.htmlLang, pageLd: pageGraph(r.pageLd, origin, site) }, r.inner)
     mkdirSync(join(dist, lang, p.path), { recursive: true })
     writeFileSync(join(dist, lang, p.path, 'index.html'), html)
     written++

@@ -1,10 +1,11 @@
 import type { SourceInfo } from '../data/types'
-import { formatDateTime, useI18n } from '../i18n'
+import { formatFetched, useI18n } from '../i18n'
 import { sectionPath } from '../lib/route'
 import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
 
-// Pflichtangaben gemäss Bedingungen der Parlamentsdienste: Quelle, Downloaddatum,
+// Pflichtangaben gemäss Bedingungen der Parlamentsdienste: Quelle, Downloaddatum («abgerufen», nur hier,
+// auf der Seite Daten und in Downloads; im Kopf steht der Stand),
 // keine amtliche Publikation. Dazu Methode, Daten, Strategie, Über uns und Datenschutz.
 // Seiten beider Räte (Session, Geschäft) haben nicht alle Angaben eines Berichts: Regeln und
 // Rohdaten-Stand stehen dann nur, wenn vorhanden.
@@ -34,8 +35,8 @@ export function Footer({ source }: { source?: FooterSource }) {
         {source && (
           <p className="footer-source">
             {source.rulesVersion
-              ? m.footer.source(source.name, formatDateTime(source.downloadedAt, m), source.rulesVersion)
-              : m.footer.sourceShort(source.name, formatDateTime(source.downloadedAt, m))}
+              ? m.footer.source(source.name, formatFetched(source.downloadedAt), source.rulesVersion)
+              : m.footer.sourceShort(source.name, formatFetched(source.downloadedAt))}
             {source.snapshot && ` ${m.footer.snapshot(source.snapshot)}`}
           </p>
         )}

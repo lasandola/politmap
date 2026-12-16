@@ -21,9 +21,8 @@ const pages = {
     // Hinweis für Fassungen, die noch von Muttersprachigen geprüft werden (de: keiner)
     draft: null as string | null,
     examples: 'Beispielzahlen aus',
-    exampleState: (session: string, provisional: boolean, asOf: string) =>
-      `${session}, ${provisional ? 'vorläufig' : 'abgeschlossen'}. Daten abgerufen am ${asOf}.`,
-    belowMinimum: (min: string) => `Unter ${min} gezählten Abstimmungen zeigen wir keine Anteile, nur Anzahlen.`,
+    exampleState: (session: string, provisional: boolean, stand: string | null) => `${session}, ${provisional ? 'vorläufig' : 'abgeschlossen'}${stand ? `, ${stand}` : ''}.`,
+    belowMinimum: (min: string) => `Unter ${min} gezählten Abstimmungen nur Anzahlen, keine Anteile.`,
     of: (a: number, b: number) => `${a} von ${b}`,
     yes: 'ja',
     no: 'nein',
@@ -445,7 +444,7 @@ const pages = {
     },
     tiles: {
       source: 'Quelle',
-      asOf: 'Letzter Abruf',
+      asOf: 'Abgerufen',
       evaluated: 'Ausgewertet',
       counted: 'Gezählte Abstimmungen',
       countedValue: (nr: number | null, sr: number | null) =>
@@ -537,7 +536,7 @@ const pages = {
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : 'Während einer Session rufen wir die Daten mehrmals täglich ab, ausserhalb der Sessionen einmal pro Woche.',
-      gate: 'Automatische Aktualisierungen gehen nur online, wenn der Prüfbericht keine Fehler zeigt. Sonst bleibt der letzte geprüfte Stand. Bei jeder Bilanz steht, wann die gezeigten Daten abgerufen wurden.',
+      gate: 'Automatische Aktualisierungen gehen nur online, wenn der Prüfbericht keine Fehler zeigt. Sonst bleibt der letzte geprüfte Stand. In der Quellenzeile im Fuss jeder Seite steht, wann die gezeigten Daten abgerufen wurden.',
       weekdays: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
       why: 'Die Parlamentsdienste melden neue Daten nicht von sich aus. Darum fragen wir zu festen Zeiten nach, abgestimmt auf das Ende der Sitzungen.',
     },
@@ -574,7 +573,7 @@ const pages = {
         prompts: 'Aufträge an das Modell',
         schedule: 'Zeitplan der Abrufe',
         code: 'Code',
-        snapshot: 'Rohdaten-Stand',
+        snapshot: 'Rohdaten',
         topics: 'Themenfelder (Zuordnung der Sachbereiche)',
       },
       files: { code: 'Git-Commit', snapshot: 'Zeitpunkt des Abrufs (UTC)', prompts: '`config/prompts/`' },

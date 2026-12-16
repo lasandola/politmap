@@ -92,7 +92,7 @@ const it: Messages = {
     inCouncil: (council, date) => `${council} al ${date}`,
     fetched: (time) => `scaricato il ${time}`,
     fetchedStart: (time) => `Scaricato il ${time}`,
-    updates: (times) => `Scaricamenti previsti durante la sessione: ${times}`,
+    checked: (often) => (often ? 'Durante la sessione verificato più volte al giorno' : 'Durante la sessione verificato ogni giorno'),
   },
   lead: {
     kicker: (council, title, from, to) => `${council} · ${title} · dal ${from} al ${to}`,
@@ -395,11 +395,11 @@ const it: Messages = {
     curia: 'Cerca in Curia Vista',
     curiaUrl: 'https://www.parlament.ch/it/ratsbetrieb/suche-curia-vista',
     sessionBoth: 'Sessione delle due Camere',
-    councilPage: 'Bilancio e votazioni',
-    legislaturePage: 'Bilancio della legislatura',
+    councilPage: 'Maggioranze e votazioni di una Camera',
+    legislaturePage: 'Legislatura di una Camera',
     votesListPage: 'Elenco delle votazioni della legislatura',
     groupPage: (council) => `Gruppo nel ${council}`,
-    topicPage: (where) => `Ambito tematico · bilancio ${where}`,
+    topicPage: (where) => `Ambito tematico · ${where}`,
     docs: {
       method: 'Regole di calcolo, modelli e limiti dell’analisi',
       data: 'Fonte, aggiornamenti e download',
@@ -506,7 +506,7 @@ const it: Messages = {
     next: 'Successiva',
     notFound: 'Questa votazione non esiste in questa sessione.',
   },
-  minimum: (counted, min) => `Solo ${counted} votazioni contate. Sotto le ${min} non mostriamo quote, solo numeri.`,
+  minimum: (counted, min) => `Solo ${counted} votazioni contate. Sotto ${min} votazioni contate solo numeri, nessuna quota.`,
   excluded: (groups) => `Non analizzati perché sotto la dimensione minima: ${groups}.`,
   ai: {
     chip: 'IA',
@@ -577,7 +577,7 @@ const it: Messages = {
         .map((x) => ` Allo stesso modo ${x}.`)
         .join('')}`,
     headlineBelow: (counted, min, provisional) =>
-      `${provisional ? 'Finora ' : ''}${counted} votazioni contate. Sotto ${min} indichiamo solo numeri, non quote.`,
+      `${provisional ? 'Finora ' : ''}${counted} votazioni contate. Sotto ${min} votazioni contate solo numeri, nessuna quota.`,
     headlineNone: 'Ancora nessuna votazione contata.',
     headlineAmong: (k, groups, n, counted) =>
       `Tra i ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi più frequenti della legislatura, ${groups} è il più frequente: ${n} volte su ${counted}.`,
@@ -597,7 +597,7 @@ const it: Messages = {
     coverage: (k) => (k === 1 ? 'seguono lo schema più frequente' : `seguono i ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi`),
     coverageNote: (n, k) =>
       `${n === 1 ? 'La votazione restante si distribuisce' : `Le ${n} votazioni restanti si distribuiscono`} su ${k === 1 ? '1 altra composizione' : `${k} altre composizioni`}.`,
-    belowNote: (min) => `Sotto ${min} votazioni contate indichiamo solo numeri.`,
+    belowNote: (min) => `Sotto ${min} votazioni contate solo numeri, nessuna quota.`,
     of: (n, counted) => `${n} su ${counted}`,
     groupsTitle: 'I gruppi',
     groupsSub: 'Come ha votato un gruppo sull’intera legislatura, con chi ha formato maggioranze?',
@@ -733,7 +733,7 @@ const it: Messages = {
   workshop: {
     title: 'Officina',
     intro: (status, counted) =>
-      `Tutte le cifre dietro il bilancio, per verificare e citare. Ogni grafico risponde a una domanda. ${status}, ${counted} votazioni contate.`,
+      `Tutte le cifre dietro la pagina della Camera, per verificare e citare. Ogni grafico risponde a una domanda. ${status}, ${counted} votazioni contate.`,
     question: (i) => `Domanda ${i}`,
     toc: 'Domande',
     robustNav: (value) => `Quanto è robusto ${value}?`,
@@ -742,7 +742,7 @@ const it: Messages = {
       `La cifra dipende da quale gruppo funge da centro (oggi ${center}). Ecco le stesse ${counted} votazioni con altre definizioni del centro e altre soglie. La regola in vigore è piena.`,
     byTypeNav: 'Per tipo di votazione',
     byTypeTitle: 'È uguale per tutti i tipi?',
-    byTypeIntro: (min) => `Ogni votazione conta allo stesso modo. Qui suddivise per tipo. Sotto ${min} votazioni indichiamo solo numeri.`,
+    byTypeIntro: (min) => `Ogni votazione conta allo stesso modo. Qui suddivise per tipo. Sotto ${min} votazioni contate solo numeri, nessuna quota.`,
     perBusinessNav: 'Oggetti con lo stesso peso',
     perBusinessTitle: 'Ogni oggetto conta allo stesso modo?',
     perBusinessIntro: (min) =>
@@ -769,7 +769,7 @@ const it: Messages = {
     rulesText: 'Soglie e definizioni, con versione.',
     toMethod: 'Metodo',
     toData: 'Dati',
-    snapshot: (id) => `Stato dei dati grezzi ${id}`,
+    snapshot: (id) => `Dati grezzi ${id}`,
     snapshotText: 'Dati invariati dei Servizi del Parlamento, da cui sono calcolate tutte le cifre.',
     back: 'Al bilancio',
     excluded: (items) => `Non valutati, perché sotto la dimensione minima: ${items}.`,
@@ -977,7 +977,7 @@ const it: Messages = {
     barsAria: (n) => `Quota per sessione, ${n} sessioni`,
     axis: { winter: (y) => `Inverno ${y}`, spring: (y) => `Primavera ${y}`, summer: (y) => `Estate ${y}`, autumn: (y) => `Autunno ${y}` },
     toReport: 'Al bilancio',
-    sidesTitle: (since) => `Da ${since}: quale parte prevale?`,
+    sidesTitle: (since) => `Da ${since}: quale parte era più spesso nella maggioranza?`,
     sidesSub: (sides, both) =>
       `Si conta se nella maggioranza ci sono proporzionalmente più seggi di una parte che dell’altra${
         sides ? `: ${sides.left} da una parte, ${sides.right} dall’altra.` : `. I gruppi di ciascuna parte figurano sulla scheda${both ? ' di ogni Camera' : ''}.`
@@ -991,11 +991,11 @@ const it: Messages = {
       `${council}. Più con: ${left}, ${leftValue}. In equilibrio: ${even}. Più con: ${right}, ${rightValue}.`,
     sidesToLeg: (k, neutral, council) => {
       const n = k ? `${['', '', 'due', 'tre', 'quattro'][k] ?? k} ` : ''
-      return `${neutral ? `I ${n}schemi` : `Le ${n}maggioranze più frequenti`} ${council ? `al ${council}` : 'per Camera'} nel bilancio della legislatura`
+      return `${neutral ? `I ${n}schemi` : `Le ${n}maggioranze più frequenti`} ${council ? `al ${council}, sessione per sessione` : 'per Camera nel bilancio della legislatura'}`
     },
     goTitle: 'Bilanci e votazioni',
     goBoth: 'Bilancio · entrambe le Camere',
-    goOne: (council) => `Bilancio · ${council}`,
+    goOne: (council) => council,
     goSessionText: 'I temi e le maggioranze più frequenti di entrambe le Camere e, alla fine della sessione, le decisioni.',
     goSession: 'Alla sessione',
     goLegText: (since, k, neutral, council) => {
@@ -1053,8 +1053,9 @@ const it: Messages = {
     dark: (session, provisional) => `Scuro: ${session}${provisional ? ', provvisoria' : ''}.`,
     dashed: (min) => `Tratteggiato: meno di ${min} votazioni contate, nessuna quota.`,
     crossTitle: 'Trasversale per sessione',
-    crossSub: (share) => `Quota delle maggioranze con gruppi di entrambi i campi. La linea tratteggiata indica il valore dell’intera legislatura, ${share}.`,
-    crossRange: (range) => `Intervallo delle sessioni concluse: ${range}. Il bilancio di una sessione si confronta solo con le sessioni concluse precedenti.`,
+    crossSub: (share, count, counted) =>
+      `Quota delle maggioranze con gruppi di entrambi i campi. La linea tratteggiata indica il valore dell’intera legislatura, ${share} (${count} su ${counted} votazioni contate).`,
+    crossRange: (range) => `Intervallo delle sessioni concluse: ${range}. Ogni sessione si confronta solo con le sessioni concluse precedenti.`,
     barTitle: (session, share, count, counted, provisional) => {
       const s = provisional ? `${session}, provvisoria` : session
       return share ? `${s}: ${share} (${count} di ${counted})` : `${s}: ${count} di ${counted}, troppo poche per una quota`
@@ -1102,9 +1103,9 @@ const it: Messages = {
     privacy: 'Protezione dei dati',
     pilot: 'Politmap è un progetto pilota. Verifiche e miglioramenti vengono introdotti di continuo.',
     source: (name, date, rules) =>
-      `Fonte: ${name}. Dati scaricati il ${date}. Analisi propria, non una pubblicazione ufficiale. Regole versione ${rules}.`,
-    sourceShort: (name, date) => `Fonte: ${name}. Dati scaricati il ${date}. Analisi propria, non una pubblicazione ufficiale.`,
-    snapshot: (id) => `Stato dei dati grezzi ${id}.`,
+      `Fonte: ${name} · scaricato il ${date}. Analisi propria, non una pubblicazione ufficiale. Regole versione ${rules}.`,
+    sourceShort: (name, date) => `Fonte: ${name} · scaricato il ${date}. Analisi propria, non una pubblicazione ufficiale.`,
+    snapshot: (id) => `Dati grezzi ${id}.`,
   },
   sessionPage: {
     kicker: (from, to) => `Sessione · entrambe le Camere · ${from} – ${to}`,
@@ -1178,10 +1179,10 @@ const it: Messages = {
     topicsSub: (n, both) =>
       `Numero di oggetti con votazione${both ? ', entrambe le Camere insieme' : ''}: ${n} in questa sessione. Un oggetto può appartenere a più temi, per questo il totale è più alto.`,
     councilsTitle: 'Alle Camere',
-    councilsSub: 'Le maggioranze si formano di oggetto in oggetto. Il bilancio di ogni Camera mostra quali.',
+    councilsSub: 'Le maggioranze si formano di oggetto in oggetto. La pagina di ogni Camera mostra quali.',
     councilMeta: (counted, businesses) =>
       `${counted === 1 ? '1 votazione contata' : `${counted} votazioni contate`} su ${businesses === 1 ? '1 oggetto' : `${businesses} oggetti`}`,
-    toCouncilCta: { NR: 'Al bilancio del Consiglio nazionale', SR: 'Al bilancio del Consiglio degli Stati' },
+    toCouncilCta: { NR: (s) => `Al Consiglio nazionale · ${s}`, SR: (s) => `Al Consiglio degli Stati · ${s}` },
   },
   legBoth: {
     kicker: (from, to) => `Legislatura · entrambe le Camere · ${from} – ${to}`,
@@ -1304,7 +1305,8 @@ const it: Messages = {
       lead: (n, days, done, newest) =>
         `${done ? 'In questa sessione' : 'Finora'} ${n === 1 ? '1 votazione' : `${n} votazioni`} in ${days === 1 ? 'un giorno di seduta' : `${days} giorni di seduta`}, prima ${newest ? 'le più recenti' : 'le meno recenti'}.`,
       session: 'Sessione',
-      allPatterns: 'Tutte le maggioranze',
+    anyPattern: (k) => (k === 1 ? 'Lo schema' : `Uno dei ${k} schemi`),
+    allPatterns: 'Tutte le maggioranze',
       pattern: (i) => `Modello ${i}`,
       patternOption: (i, names) => `Modello ${i}: ${names}`,
       rest: 'altre',
@@ -1320,6 +1322,47 @@ const it: Messages = {
       next: 'Votazione successiva',
       prev: 'Votazione precedente',
       councilSession: (council, s) => `${council} · ${s}`,
+    },
+    filter: {
+      majority: (names) => `solo le votazioni in cui esattamente ${names} erano nella maggioranza`,
+      counted: 'solo le votazioni contate',
+      business: (number) => `solo le votazioni su ${number}`,
+      businessAny: 'solo le votazioni su questo oggetto',
+      unknown: 'Questo gruppo non esiste in questa analisi',
+      cross: 'solo le votazioni contate con gruppi di entrambi i campi nella maggioranza',
+      unanimous: (abbr) => `solo le votazioni contate in cui il gruppo ${abbr} ha votato compatto`,
+      toList: (n) => (n === 1 ? 'Mostrare questa votazione nella lista' : `Mostrare queste ${n} votazioni nella lista`),
+      toListShare: (share) => `${share}: mostrare queste votazioni nella lista`,
+      legStatus: (v, s, sTotal) => `${v === 1 ? '1 votazione' : `${v} votazioni`} in ${s} sessioni su ${sTotal}`,
+      legNone: 'Nessuna votazione di questa legislatura corrisponde a questo filtro.',
+      sessionCount: (n) => (n === 1 ? '1 votazione corrispondente' : `${n} votazioni corrispondenti`),
+    },
+    newHere: {
+      q: 'Prima volta qui?',
+      link: 'Vedere l’introduzione',
+      close: 'Chiudere l’avviso',
+      label: 'Avviso per la prima visita',
+    },
+    legList: {
+      hitsStatus: (b, s, sTotal) => `${b === 1 ? '1 oggetto' : `${b} oggetti`} in ${s} sessioni su ${sTotal}`,
+      title: (leg) => `Oggetti della ${leg}`,
+      lead: (n, done) =>
+        `${done ? 'In questa legislatura' : 'Finora'} ${n === 1 ? '1 oggetto' : `${n} oggetti`} con votazione in Consiglio nazionale e Consiglio degli Stati, per sessione. Ogni oggetto conta una volta e figura in ogni sessione in cui è stato votato.`,
+      description: (n, done) =>
+        `${done ? 'In questa legislatura' : 'Finora'} ${n === 1 ? '1 oggetto' : `${n} oggetti`} con votazione in Consiglio nazionale e Consiglio degli Stati, per sessione.`,
+      count: (n) => (n === 1 ? '1 oggetto' : `${n} oggetti`),
+      toSession: (s) => `Lista degli oggetti della ${s.charAt(0).toLowerCase()}${s.slice(1)}`,
+      bySession: 'Per sessione',
+      bySessionSub: (most) =>
+        `La sessione più recente per prima e aperta; ogni sessione si carica all’apertura. In ogni sessione prima ${most ? 'gli oggetti con più votazioni' : 'gli oggetti votati per ultimi'}.`,
+      loading: 'Caricamento degli oggetti …',
+      missing: 'Per questa legislatura non c’è ancora una lista degli oggetti.',
+      toLeg: 'Tutti gli oggetti della legislatura',
+    },
+    topicAcc: {
+      all: (n) => (n === 1 ? 'Mostrare l’oggetto' : `Tutti i ${n} oggetti`),
+      finalsNone: 'In questo tema ancora nessuna votazione finale in questa sessione.',
+      finalsLabel: 'Votazioni finali in questo tema',
     },
   },
   businessPage: {
@@ -1345,7 +1388,7 @@ const it: Messages = {
     report: 'Rapporto nel Foglio federale',
     next: 'Avanti',
     toSession: 'Alla sessione (entrambe le Camere)',
-    toCouncil: { NR: (s) => `Bilancio del Consiglio nazionale, ${s}`, SR: (s) => `Bilancio del Consiglio degli Stati, ${s}` },
+    toCouncil: { NR: (s) => `Consiglio nazionale · ${s}`, SR: (s) => `Consiglio degli Stati · ${s}` },
   },
   stories: {
     title: 'Giorno per giorno a Palazzo federale',
@@ -1503,7 +1546,8 @@ const it: Messages = {
       aria: (council, value, groups, word, earlier) =>
         `${council}: ${groups} insieme nella maggioranza nel ${value} delle votazioni conteggiate${word ? `, ${word}` : ''}${earlier ? ` (${earlier})` : ''}`,
     },
-    source: (provisional, fetched) => `${provisional ? 'Provvisorio · ' : ''}Servizi del Parlamento, scaricato il ${fetched}`,
+    source: (provisional, stand) => `${provisional ? 'Provvisorio · ' : ''}${stand} · Servizi del Parlamento`,
+    back: 'Torna alla story',
     councilShort: { NR: 'CN', SR: 'CS' },
     pause: 'Pausa',
     play: 'Riproduci',
@@ -1526,9 +1570,16 @@ const it: Messages = {
       missing: 'Questa pila non esiste per questa sessione.',
     },
   },
+  ld: {
+    place: 'Svizzera',
+    source: 'Servizi web Open Data dei Servizi del Parlamento dell’Assemblea federale',
+    sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+  },
   state: {
     loading: 'Caricamento dei dati …',
     error: 'Non è stato possibile caricare i dati.',
+    retry: 'Riprova',
+    toHome: 'Alla pagina iniziale',
     empty: 'Nessuna sessione ancora analizzata.',
     notFound: 'Questa pagina non esiste.',
     later: 'Questa pagina seguirà.',

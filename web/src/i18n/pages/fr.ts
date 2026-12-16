@@ -17,9 +17,8 @@ const pages: PageMessages = {
     less: 'Moins',
     draft: 'Version provisoire\u202f: cette traduction sera encore relue par une personne de langue maternelle française. En cas de doute, la version allemande fait foi.',
     examples: 'Exemples tirés du',
-    exampleState: (session, provisional, asOf) =>
-      `${session}, ${provisional ? 'provisoire' : 'terminée'}. Données téléchargées le ${asOf}.`,
-    belowMinimum: (min) => `En dessous de ${min} votes comptés, nous n’indiquons pas de parts, seulement des nombres.`,
+    exampleState: (session, provisional, stand) => `${session}, ${provisional ? 'provisoire' : 'terminée'}${stand ? `, ${stand}` : ''}.`,
+    belowMinimum: (min) => `En dessous de ${min} votes comptés, seulement des nombres, pas de parts.`,
     of: (a, b) => `${a} sur ${b}`,
     yes: 'oui',
     no: 'non',
@@ -439,7 +438,7 @@ const pages: PageMessages = {
     },
     tiles: {
       source: 'Source',
-      asOf: 'Dernier téléchargement',
+      asOf: 'Récupéré',
       evaluated: 'Analysé',
       counted: 'Votes comptés',
       countedValue: (nr, sr) =>
@@ -528,7 +527,7 @@ const pages: PageMessages = {
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : 'Pendant une session, nous téléchargeons les données plusieurs fois par jour, en dehors des sessions une fois par semaine.',
-      gate: 'Les mises à jour automatiques ne sont publiées que si le rapport de contrôle ne montre aucune erreur. Sinon, le dernier état contrôlé reste en ligne. Chaque bilan indique quand les données affichées ont été téléchargées.',
+      gate: 'Les mises à jour automatiques ne sont publiées que si le rapport de contrôle ne montre aucune erreur. Sinon, le dernier état contrôlé reste en ligne. La ligne de source au pied de chaque page indique quand les données affichées ont été récupérées.',
       weekdays: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
       why: 'Les Services du Parlement ne signalent pas eux-mêmes les nouvelles données. Nous interrogeons donc l’interface à heures fixes, en fonction de la fin des séances.',
     },
@@ -565,7 +564,7 @@ const pages: PageMessages = {
         prompts: 'Demandes au modèle',
         schedule: 'Calendrier des téléchargements',
         code: 'Code',
-        snapshot: 'État des données brutes',
+        snapshot: 'Données brutes',
         topics: 'Domaines thématiques (attribution des domaines officiels)',
       },
       files: { code: 'Commit Git', snapshot: 'Moment du téléchargement (UTC)', prompts: '`config/prompts/`' },

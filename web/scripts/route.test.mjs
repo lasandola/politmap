@@ -2,7 +2,7 @@
 // neben den bisherigen Adressen. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { businessPath, carriedSearch, sessionBusinessesPath, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
+import { businessPath, carriedSearch, legBusinessesPath, reportVotesPath, sessionBusinessesPath, legislaturePagePath, parseRoute, reportPath, sessionPagePath, storiesPath, withLang } from '../src/lib/route.ts'
 
 test('Session beider Räte: vier Ziffern direkt nach der Sprache', () => {
   assert.deepEqual(parseRoute('/de/5216/'), { page: 'session', lang: 'de', sessionId: '5216' })
@@ -78,4 +78,21 @@ test('Geschäfte der Session beider Räte: /<session>/businesses/, gleiches Pfad
   assert.equal(parseRoute('/de/nr/5216/businesses/').page, 'notFound')
   assert.equal(sessionBusinessesPath('it', 5216), '/it/5216/businesses/')
   assert.deepEqual(parseRoute(sessionBusinessesPath('fr', '5216')), { page: 'businesses', lang: 'fr', sessionId: '5216' })
+})
+
+test('Geschäfte der Legislatur beider Räte: /leg<n>/businesses/', () => {
+  assert.deepEqual(parseRoute('/de/leg52/businesses/'), { page: 'legBusinesses', lang: 'de', legislature: '52' })
+  assert.equal(parseRoute('/de/leg52/businesses/x/').page, 'notFound')
+  assert.equal(legBusinessesPath('fr', 52), '/fr/leg52/businesses/')
+  assert.deepEqual(parseRoute(legBusinessesPath('it', '52')), { page: 'legBusinesses', lang: 'it', legislature: '52' })
+})
+
+test('Listen mit Filter aus einer Zahl: Pfad und Weitergabe', () => {
+  assert.equal(reportVotesPath('de', 'nr-5216', '?mehrheit=g.s'), '/de/nr/5216/votes/?mehrheit=g.s')
+  assert.equal(reportVotesPath('fr', 'sr-leg52'), '/fr/sr/leg52/votes/')
+  assert.equal(reportVotesPath('de', undefined), null)
+  // Der Filter bleibt nur beim Sprachwechsel auf derselben Liste
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?mehrheit=g.s&gezaehlt=1', '/fr/nr/5216/votes/'), 'mehrheit=g.s&gezaehlt=1')
+  assert.equal(carriedSearch('/de/nr/5216/votes/', '?geschlossen=v&theme=dark', '/de/nr/5216/'), 'theme=dark')
+  assert.equal(carriedSearch('/de/nr/leg52/votes/', '?geschaeft=20260023', '/de/nr/leg52/votes/'), '')
 })

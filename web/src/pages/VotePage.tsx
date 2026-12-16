@@ -52,7 +52,7 @@ interface Props {
 
 // Abstimmung im Detail (A57, Tafeln StandAbstimmung und StandAbstimmungMobil): schlanker Kopf mit
 // Ergebnissatz und Sitzbild, darunter «Das Geschäft» (Themen, KI-Karte, Häppchen «Kommission») und
-// «Wer mit wem, und ist das gewöhnlich?» (Begründung, Vergleich mit den Mustern, Häppchen
+// «Wer mit wem?» (Begründung, Vergleich mit den Mustern, Häppchen
 // «Mehrheit»), dann die Tabelle mit dem Datenstand, Abstimmungen zum selben Geschäft und die
 // amtlichen Angaben mit dem Link zur Geschäftsseite. Nie zwei Häppchen direkt untereinander.
 export function VotePage({ report, council, scope, voteId }: Props) {

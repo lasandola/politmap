@@ -4,6 +4,7 @@ import { abbrs } from '../lib/groups'
 import { sessionTitle } from '../lib/sessions'
 import { PatternColumns } from './PatternColumns'
 import { PatternGlyph } from './PatternGlyph'
+import { Link } from '../layout/Link'
 
 interface Props {
   council: string // Name des Rats
@@ -15,12 +16,15 @@ interface Props {
   sessions: (Pick<SessionRef, 'id' | 'title' | 'start'> & { sessionType?: string | null })[]
   hrefOf: (sessionId: string) => string | null
   minVotes: number
+  // Listen genau der gezählten Abstimmungen: Muster über den Zeitraum bzw. in einer Session
+  countHref?: (majority: GroupCode[]) => string | null
+  sessionCountHref?: (sessionId: string, majority: GroupCode[]) => string | null
 }
 
 // Karte eines Rats: die Muster der Legislatur mit Stufenfarbe, Zeichen, Fraktionen
 // und Anzahl, darunter die Säulen Session für Session. Die Stufenfarbe verbindet Zeile und Säule; die
 // Farben gelten nur innerhalb der Karte, weil jeder Rat eigene Muster hat.
-export function CouncilPatternCard({ council, showCouncil = false, groups, items, counted, perSession, sessions, hrefOf, minVotes }: Props) {
+export function CouncilPatternCard({ council, showCouncil = false, groups, items, counted, perSession, sessions, hrefOf, minVotes, countHref, sessionCountHref }: Props) {
   const { lang, m } = useI18n()
   const shown = items.slice(0, 4)
   const names = shown.map((it) => listJoin(abbrs(groups, it.majority, lang), m))
@@ -41,7 +45,19 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
             <PatternGlyph groups={groups} majority={it.majority} size="mini" />
             <span className="rd-prow-names">{names[j]}</span>
             <span className="rd-prow-n">
-              <strong className="num">{it.count}</strong> <span className="rd-small">{m.patterns.of(counted)}</span>
+              <strong className="num">
+                {(() => {
+                  const href = it.count > 0 ? (countHref?.(it.majority) ?? null) : null
+                  return href ? (
+                    <Link className="num-link" href={href} title={m.rd.filter.toList(it.count)}>
+                      {it.count}
+                    </Link>
+                  ) : (
+                    it.count
+                  )
+                })()}
+              </strong>{' '}
+              <span className="rd-small">{m.patterns.of(counted)}</span>
             </span>
           </li>
         ))}
@@ -50,7 +66,13 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
         <div className="rd-cols-block">
           <h3 className="rd-h3">{m.legBoth.colsTitle}</h3>
           <p className="rd-small">{m.legBoth.colsSub(minVotes)}</p>
-          <PatternColumns names={names} points={perSession} sessionOf={sessionOf} label={m.legBoth.colsLabel(council)} />
+          <PatternColumns
+            names={names}
+            points={perSession}
+            sessionOf={sessionOf}
+            label={m.legBoth.colsLabel(council)}
+            countHref={sessionCountHref ? (id, j) => (shown[j] ? sessionCountHref(id, shown[j].majority) : null) : undefined}
+          />
         </div>
       )}
     </article>

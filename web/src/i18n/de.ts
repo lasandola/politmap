@@ -94,7 +94,8 @@ const de = {
     inCouncil: (council: string, date: string) => `${council} ${date}`,
     fetched: (time: string) => `abgerufen ${time}`,
     fetchedStart: (time: string) => `Abgerufen ${time}`,
-    updates: (times: string) => `Während der Session geplante Abrufe: ${times} Uhr`,
+    // Seite Daten, solange eine Session läuft: wie oft geprüft wird, ohne Liste der Abrufzeiten
+    checked: (often: boolean): string => (often ? 'Während der Session mehrmals täglich geprüft' : 'Während der Session täglich geprüft'),
   },
   lead: {
     kicker: (council: string, title: string, from: string, to: string) => `${council} · ${title} · ${from} bis ${to}`,
@@ -406,11 +407,11 @@ const de = {
     curia: 'Zur Suche in Curia Vista',
     curiaUrl: 'https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista',
     sessionBoth: 'Session beider Räte',
-    councilPage: 'Bilanz und Abstimmungen',
-    legislaturePage: 'Bilanz der Legislatur',
+    councilPage: 'Mehrheiten und Abstimmungen eines Rats',
+    legislaturePage: 'Legislatur eines Rats',
     votesListPage: 'Abstimmungsliste der Legislatur',
     groupPage: (council: string) => `Fraktion im ${council}`,
-    topicPage: (where: string) => `Themenfeld · Bilanz ${where}`,
+    topicPage: (where: string) => `Themenfeld · ${where}`,
     docs: {
       method: 'Rechenregeln, Muster und Grenzen der Auswertung',
       data: 'Quelle, Abrufe und Downloads',
@@ -531,8 +532,7 @@ const de = {
     next: 'Nächste',
     notFound: 'Diese Abstimmung gibt es in dieser Session nicht.',
   },
-  minimum: (counted: number, min: number) =>
-    `Nur ${counted} gezählte Abstimmungen. Unter ${min} zeigen wir keine Anteile, nur Anzahlen.`,
+  minimum: (counted: number, min: number) => `Nur ${counted} gezählte Abstimmungen. Unter ${min} gezählten Abstimmungen nur Anzahlen, keine Anteile.`,
   excluded: (groups: string) => `Nicht ausgewertet, weil unter der Mindestgrösse: ${groups}.`,
   ai: {
     chip: 'KI',
@@ -609,7 +609,7 @@ const de = {
         .map((x) => ` Ebenso ${x}.`)
         .join('')}`,
     headlineBelow: (counted: number, min: number, provisional: boolean) =>
-      `${provisional ? 'Bisher ' : ''}${counted} gezählte Abstimmungen. Unter ${min} zeigen wir nur Anzahlen, keine Anteile.`,
+      `${provisional ? 'Bisher ' : ''}${counted} gezählte Abstimmungen. Unter ${min} gezählten Abstimmungen nur Anzahlen, keine Anteile.`,
     headlineNone: 'Noch keine gezählte Abstimmung.',
     // Eine Zusammensetzung ausserhalb der Muster kam mindestens so oft vor (patterns.other.maxCount)
     headlineAmong: (k: number, groups: string, n: number, counted: number) =>
@@ -630,7 +630,7 @@ const de = {
     coverage: (k: number) => (k === 1 ? 'folgen dem häufigsten Muster' : `folgen den ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Mustern`),
     coverageNote: (n: number, k: number) =>
       `Die übrigen ${n === 1 ? '1 Abstimmung verteilt sich' : `${n} Abstimmungen verteilen sich`} auf ${k === 1 ? '1 weitere Zusammensetzung' : `${k} weitere Zusammensetzungen`}.`,
-    belowNote: (min: number) => `Unter ${min} gezählten Abstimmungen zeigen wir nur Anzahlen.`,
+    belowNote: (min: number) => `Unter ${min} gezählten Abstimmungen nur Anzahlen, keine Anteile.`,
     of: (n: number, counted: number) => `${n} von ${counted}`,
     // Abschnitt «Die Fraktionen» vor den weiteren Links (Tafel IARat, 11.12.2026)
     groupsTitle: 'Die Fraktionen',
@@ -781,7 +781,7 @@ const de = {
   workshop: {
     title: 'Werkstatt',
     intro: (status: string, counted: number) =>
-      `Alle Zahlen hinter der Bilanz, zum Nachprüfen und Zitieren. Jede Grafik beantwortet eine Frage. ${status}, ${counted} gezählte Abstimmungen.`,
+      `Alle Zahlen hinter der Seite des Rats, zum Nachprüfen und Zitieren. Jede Grafik beantwortet eine Frage. ${status}, ${counted} gezählte Abstimmungen.`,
     question: (i: number) => `Frage ${i}`,
     toc: 'Fragen',
     robustNav: (value: string) => `Wie robust ist ${value}?`,
@@ -790,7 +790,7 @@ const de = {
       `Die Zahl hängt davon ab, welche Fraktion als Zentrum gilt (heute ${center}). Hier dieselben ${counted} Abstimmungen mit anderen Definitionen des Zentrums und anderen Schwellen. Die geltende Regel ist gefüllt.`,
     byTypeNav: 'Nach Abstimmungsart',
     byTypeTitle: 'Ist es bei allen Arten gleich?',
-    byTypeIntro: (min: number) => `Jede Abstimmung zählt gleich. Hier aufgeschlüsselt nach Art. Unter ${min} Abstimmungen zeigen wir nur Anzahlen.`,
+    byTypeIntro: (min: number) => `Jede Abstimmung zählt gleich. Hier aufgeschlüsselt nach Art. Unter ${min} gezählten Abstimmungen nur Anzahlen, keine Anteile.`,
     perBusinessNav: 'Geschäfte gleich gewichtet',
     perBusinessTitle: 'Zählt jedes Geschäft gleich?',
     perBusinessIntro: (min: number) =>
@@ -817,7 +817,7 @@ const de = {
     rulesText: 'Schwellen und Definitionen, versioniert.',
     toMethod: 'Methode',
     toData: 'Daten',
-    snapshot: (id: string) => `Rohdaten-Stand ${id}`,
+    snapshot: (id: string) => `Rohdaten ${id}`,
     snapshotText: 'Unveränderte Daten der Parlamentsdienste, aus denen alle Zahlen gerechnet sind.',
     back: 'Zur Bilanz',
     excluded: (items: string) => `Nicht ausgewertet, weil unter der Mindestgrösse: ${items}.`,
@@ -1051,7 +1051,7 @@ const de = {
     seatsAsOf: (session: string) => `Sitzverteilung in der ${session}`,
     // Seite der Mehrheit (Regeln 0.13.0): Seiten nur nach ihren Fraktionen, ohne Etikett (A34), ohne Zentrum.
     // «mehr mit: Grüne, SP und GLP» mit Doppelpunkt, weil die Namen aus dem Export ungebeugt bleiben.
-    sidesTitle: (since: string) => `Seit ${since}: Welche Seite setzt sich durch?`,
+    sidesTitle: (since: string) => `Seit ${since}: Welche Seite war öfter bei der Mehrheit?`,
     // sides: Fraktionen nur, wenn die Seiten in allen gezeigten Räten gleich sind, sonst stehen sie nur auf
     // den Karten; both: zwei Karten
     sidesSub: (sides: { left: string; right: string } | null, both: boolean) =>
@@ -1068,11 +1068,11 @@ const de = {
       `${council}. Mehr mit: ${left}, ${leftValue}. Ausgeglichen: ${even}. Mehr mit: ${right}, ${rightValue}.`,
     // council: Rückfall auf die Legislatur eines Rats, wenn die Datei beider Räte fehlt
     sidesToLeg: (k: number | null, neutral: boolean, council: string | null) =>
-      `Die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} ${council ? `im ${council}` : 'je Rat'} in der Bilanz der Legislatur`,
+      `Die ${k ? `${['', '', 'zwei', 'drei', 'vier'][k] ?? k} ` : ''}${neutral ? 'Muster' : 'häufigsten Mehrheiten'} ${council ? `im ${council}, Session für Session` : 'je Rat in der Bilanz der Legislatur'}`,
     // Absprünge: Bilanzen und Abstimmungen
     goTitle: 'Bilanzen und Abstimmungen',
     goBoth: 'Bilanz · beide Räte',
-    goOne: (council: string) => `Bilanz · ${council}`,
+    goOne: (council: string) => council,
     goSessionText: 'Die häufigsten Themen und Mehrheiten beider Räte, am Ende der Session die Beschlüsse.',
     goSession: 'Zur Session',
     goLegText: (since: string, k: number | null, neutral: boolean, council: string | null) =>
@@ -1130,8 +1130,9 @@ const de = {
     dark: (session: string, provisional: boolean) => `Dunkel: ${session}${provisional ? ', vorläufig' : ''}.`,
     dashed: (min: number) => `Gestrichelt: unter ${min} gezählten Abstimmungen, kein Anteil.`,
     crossTitle: 'Lagerübergreifend pro Session',
-    crossSub: (share: string) => `Anteil der Mehrheiten mit Fraktionen aus beiden Lagern. Die gestrichelte Linie zeigt den Wert der ganzen Legislatur, ${share}.`,
-    crossRange: (range: string) => `Spannweite der abgeschlossenen Sessionen: ${range}. Die Bilanz einer Session vergleicht jeweils nur mit den früheren abgeschlossenen Sessionen.`,
+    crossSub: (share: string, count: number, counted: number) =>
+      `Anteil der Mehrheiten mit Fraktionen aus beiden Lagern. Die gestrichelte Linie zeigt den Wert der ganzen Legislatur, ${share} (${count} von ${counted} gezählten Abstimmungen).`,
+    crossRange: (range: string) => `Spannweite der abgeschlossenen Sessionen: ${range}. Jede Session vergleicht nur mit den früheren abgeschlossenen Sessionen.`,
     barTitle: (session: string, share: string | null, count: number, counted: number, provisional: boolean) => {
       const s = provisional ? `${session}, vorläufig` : session
       return share ? `${s}: ${share} (${count} von ${counted})` : `${s}: ${count} von ${counted}, zu wenige für einen Anteil`
@@ -1178,10 +1179,11 @@ const de = {
     nav: 'Über das Projekt',
     privacy: 'Datenschutz',
     pilot: 'Politmap ist ein Pilot. Prüfungen und Verbesserungen setzen wir laufend um.',
+    // Quellenzeile (Kom-Konzept «Datenstand»): «abgerufen» nur hier, auf der Seite Daten und in Downloads
     source: (name: string, date: string, rules: string) =>
-      `Quelle: ${name}. Daten heruntergeladen am ${date}. Eigene Auswertung, keine amtliche Publikation. Regeln Version ${rules}.`,
-    sourceShort: (name: string, date: string) => `Quelle: ${name}. Daten heruntergeladen am ${date}. Eigene Auswertung, keine amtliche Publikation.`,
-    snapshot: (id: string) => `Rohdaten-Stand ${id}.`,
+      `Quelle: ${name} · abgerufen ${date} Uhr. Eigene Auswertung, keine amtliche Publikation. Regeln Version ${rules}.`,
+    sourceShort: (name: string, date: string) => `Quelle: ${name} · abgerufen ${date} Uhr. Eigene Auswertung, keine amtliche Publikation.`,
+    snapshot: (id: string) => `Rohdaten ${id}.`,
   },
   // Session beider Räte (/de/5216/, 11.12.2026) und Geschäft über Räte und Sessionen (/de/business/…/)
   sessionPage: {
@@ -1257,10 +1259,10 @@ const de = {
     topicsSub: (n: number, both: boolean) =>
       `Anzahl Geschäfte mit Abstimmung${both ? ', beide Räte zusammen' : ''}: ${n} in dieser Session. Ein Geschäft kann zu mehreren Themen gehören, die Zahlen ergeben zusammen deshalb mehr.`,
     councilsTitle: 'Zu den Räten',
-    councilsSub: 'Mehrheiten bilden sich von Geschäft zu Geschäft. Die Bilanz jedes Rats zeigt, welche.',
+    councilsSub: 'Mehrheiten bilden sich von Geschäft zu Geschäft. Die Seite jedes Rats zeigt, welche.',
     councilMeta: (counted: number, businesses: number) =>
       `${counted === 1 ? '1 gezählte Abstimmung' : `${counted} gezählte Abstimmungen`} zu ${businesses === 1 ? '1 Geschäft' : `${businesses} Geschäften`}`,
-    toCouncilCta: { NR: 'Zur Bilanz des Nationalrats', SR: 'Zur Bilanz des Ständerats' },
+    toCouncilCta: { NR: (s: string) => `Zum Nationalrat · ${s}`, SR: (s: string) => `Zum Ständerat · ${s}` },
   },
   // Legislatur beider Räte (/de/leg52/, Tafel StandLegislaturBeide, 12.12.2026). Zahlen nur als Parameter.
   legBoth: {
@@ -1386,7 +1388,8 @@ const de = {
       lead: (n: number, days: number, done: boolean, newest: boolean) =>
         `${done ? 'In dieser Session' : 'Bisher'} ${n === 1 ? '1 Abstimmung' : `${n} Abstimmungen`} an ${days === 1 ? 'einem Sitzungstag' : `${days} Sitzungstagen`}, ${newest ? 'die neusten' : 'die ältesten'} zuerst.`,
       session: 'Session',
-      allPatterns: 'Alle Mehrheiten',
+    anyPattern: (k: number) => (k === 1 ? 'Das Muster' : `Eines der ${k} Muster`),
+    allPatterns: 'Alle Mehrheiten',
       pattern: (i: number) => `Muster ${i}`,
       patternOption: (i: number, names: string) => `Muster ${i}: ${names}`,
       rest: 'übrige',
@@ -1402,6 +1405,48 @@ const de = {
       next: 'Nächste Abstimmung',
       prev: 'Vorherige Abstimmung',
       councilSession: (council: string, s: string) => `${council} · ${s}`,
+    },
+    filter: {
+      majority: (names: string) => `nur Abstimmungen, in denen genau ${names} bei der Mehrheit waren`,
+      counted: 'nur gezählte Abstimmungen',
+      business: (number: string) => `nur Abstimmungen zu ${number}`,
+      businessAny: 'nur Abstimmungen zu diesem Geschäft',
+      unknown: 'Diese Fraktion gibt es in dieser Auswertung nicht',
+      cross: 'nur gezählte Abstimmungen mit Fraktionen aus beiden Lagern bei der Mehrheit',
+      unanimous: (abbr: string) => `nur gezählte Abstimmungen, in denen die Fraktion ${abbr} geschlossen stimmte`,
+      toList: (n: number) => (n === 1 ? 'Diese Abstimmung in der Liste zeigen' : `Diese ${n} Abstimmungen in der Liste zeigen`),
+      toListShare: (share: string) => `${share}: diese Abstimmungen in der Liste zeigen`,
+      legStatus: (v: number, s: number, sTotal: number) => `${v === 1 ? '1 Abstimmung' : `${v} Abstimmungen`} in ${s} von ${sTotal} Sessionen`,
+      legNone: 'Keine Abstimmung dieser Legislatur passt zu diesem Filter.',
+      sessionCount: (n: number) => (n === 1 ? '1 passende Abstimmung' : `${n} passende Abstimmungen`),
+    },
+    newHere: {
+      q: 'Neu hier?',
+      link: 'Einführung ansehen',
+      close: 'Hinweis schliessen',
+      label: 'Hinweis für den ersten Besuch',
+    },
+    legList: {
+      hitsStatus: (b: number, s: number, sTotal: number) => `${b === 1 ? '1 Geschäft' : `${b} Geschäfte`} in ${s} von ${sTotal} Sessionen`,
+      title: (leg: string) => `Geschäfte der ${leg}`,
+      lead: (n: number, done: boolean) =>
+        `${done ? 'In dieser Legislatur' : 'Bisher'} ${n === 1 ? '1 Geschäft' : `${n} Geschäfte`} mit Abstimmung in Nationalrat und Ständerat, nach Session gegliedert. Jedes Geschäft zählt einmal und steht bei jeder Session, in der darüber abgestimmt wurde.`,
+      // Beschreibung der Seite (≤ 160 Zeichen mit Stand, den das Vorrendern anhängt)
+      description: (n: number, done: boolean) =>
+        `${done ? 'In dieser Legislatur' : 'Bisher'} ${n === 1 ? '1 Geschäft' : `${n} Geschäfte`} mit Abstimmung in Nationalrat und Ständerat, nach Session gegliedert.`,
+      count: (n: number) => (n === 1 ? '1 Geschäft' : `${n} Geschäfte`),
+      toSession: (s: string) => `Geschäftsliste der ${s}`,
+      bySession: 'Nach Session',
+      bySessionSub: (most: boolean) =>
+        `Neuste Session zuerst und offen; jede Session lädt beim Aufklappen. Innerhalb der Session ${most ? 'die Geschäfte mit den meisten Abstimmungen' : 'die zuletzt abgestimmten Geschäfte'} zuerst.`,
+      loading: 'Die Geschäfte werden geladen …',
+      missing: 'Für diese Legislatur gibt es noch keine Geschäftsliste.',
+      toLeg: 'Alle Geschäfte der Legislatur',
+    },
+    topicAcc: {
+      all: (n: number) => (n === 1 ? 'Das Geschäft zeigen' : `Alle ${n} Geschäfte`),
+      finalsNone: 'In diesem Thema noch keine Schlussabstimmung in dieser Session.',
+      finalsLabel: 'Schlussabstimmungen in diesem Thema',
     },
   },
   businessPage: {
@@ -1428,7 +1473,7 @@ const de = {
     report: 'Bericht im Bundesblatt',
     next: 'Weiter',
     toSession: 'Zur Session (beide Räte)',
-    toCouncil: { NR: (s: string) => `Bilanz Nationalrat, ${s}`, SR: (s: string) => `Bilanz Ständerat, ${s}` },
+    toCouncil: { NR: (s: string) => `Nationalrat · ${s}`, SR: (s: string) => `Ständerat · ${s}` },
   },
   // Session-Stories (Tafeln StoriesEinstieg, StoriesTag, StoriesQuer, 12.12.2026): feste Vorlagen nach
   // Bedingung (lib/stories.ts), Zahlen nur als Parameter. Wortlaut über cms.
@@ -1609,7 +1654,9 @@ const de = {
       aria: (council: string, value: string, groups: string, word: string | null, earlier: string | null): string =>
         `${council}: ${groups} gemeinsam in der Mehrheit bei ${value} der gezählten Abstimmungen${word ? `, ${word}` : ''}${earlier ? ` (${earlier})` : ''}`,
     },
-    source: (provisional: boolean, fetched: string): string => `${provisional ? 'Vorläufig · ' : ''}Parlamentsdienste, abgerufen ${fetched}`,
+    // Stand der Karte (bis wohin die Daten reichen), nicht die Abrufzeit: «Vorläufig · Stand 15. Dezember»
+    source: (provisional: boolean, stand: string): string => `${provisional ? 'Vorläufig · ' : ''}${stand} · Parlamentsdienste`,
+    back: 'Zurück zur Story',
     councilShort: { NR: 'NR', SR: 'SR' },
     pause: 'Anhalten',
     play: 'Abspielen',
@@ -1633,9 +1680,17 @@ const de = {
       missing: 'Diesen Stapel gibt es für diese Session nicht.',
     },
   },
+  // Strukturierte Daten (JSON-LD) der Session-Seite
+  ld: {
+    place: 'Schweiz',
+    source: 'Open Data Web Services der Parlamentsdienste der Bundesversammlung',
+    sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+  },
   state: {
     loading: 'Lade Daten …',
     error: 'Die Daten konnten nicht geladen werden.',
+    retry: 'Erneut versuchen',
+    toHome: 'Zur Startseite',
     empty: 'Noch keine Session ausgewertet.',
     notFound: 'Diese Seite gibt es nicht.',
     later: 'Diese Seite folgt.',

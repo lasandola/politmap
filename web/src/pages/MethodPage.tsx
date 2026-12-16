@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { GroupCode, Scale, SessionReport, VoteType } from '../data/types'
-import { formatDateTime, listJoin, pct, pick, useI18n } from '../i18n'
+import { listJoin, pct, pick, useI18n } from '../i18n'
+import { standSummary } from '../lib/dataStatus'
 import { usePages } from '../i18n/pages'
 import { abbrOf, abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
 import { ruleValues, shareKey } from '../lib/rulesView'
@@ -19,6 +20,7 @@ import { jumpTo } from './doc/scroll'
 import { Rich } from './doc/Rich'
 import { valsOf } from './doc/vals'
 import { type CouncilKey, useExamples } from './doc/useExamples'
+import { ErrorState } from '../layout/States'
 
 // Anker der Abschnitte. Sie sind Teil der Adresse und werden von Bilanz und Werkstatt verlinkt
 // (#cross-camp, #patterns, #scale, #cohesion, #ai-texts); ein Anker in der Adresse öffnet «Genauer».
@@ -69,7 +71,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
 
   if (ex.state === 'loading') return <p className="state wrap" aria-busy="true">{m.state.loading}</p>
   const base = ex.NR ?? ex.SR
-  if (!base) return <p className="state wrap">{m.state.error}</p>
+  if (!base) return <ErrorState wrap />
 
   const council: CouncilKey = ex[chosen] ? chosen : ex.NR ? 'NR' : 'SR'
   const r = ex[council] ?? base
@@ -249,7 +251,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
           ))}
         </div>
       )}
-      <span className="note">{p.common.exampleState(`${reports.length > 1 ? '' : `${cName}, `}${session}`, isProvisional(r), formatDateTime(r.source.downloadedAt, m))}</span>
+      <span className="note">{p.common.exampleState(`${reports.length > 1 ? '' : `${cName}, `}${session}`, isProvisional(r), standSummary([r], m).line)}</span>
     </div>
   )
 

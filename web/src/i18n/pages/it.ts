@@ -17,9 +17,8 @@ const pages: PageMessages = {
     less: 'Meno',
     draft: 'Versione provvisoria: questa traduzione sarà ancora riletta da una persona di madrelingua italiana. In caso di dubbio fa fede la versione tedesca.',
     examples: 'Esempi dal',
-    exampleState: (session, provisional, asOf) =>
-      `${session}, ${provisional ? 'provvisoria' : 'conclusa'}. Dati scaricati il ${asOf}.`,
-    belowMinimum: (min) => `Sotto ${min} votazioni contate non indichiamo quote, solo numeri.`,
+    exampleState: (session, provisional, stand) => `${session}, ${provisional ? 'provvisoria' : 'conclusa'}${stand ? `, ${stand}` : ''}.`,
+    belowMinimum: (min) => `Sotto ${min} votazioni contate solo numeri, nessuna quota.`,
     of: (a, b) => `${a} su ${b}`,
     yes: 'sì',
     no: 'no',
@@ -438,7 +437,7 @@ const pages: PageMessages = {
     },
     tiles: {
       source: 'Fonte',
-      asOf: 'Ultimo download',
+      asOf: 'Scaricato',
       evaluated: 'Analizzato',
       counted: 'Votazioni contate',
       countedValue: (nr, sr) =>
@@ -527,7 +526,7 @@ const pages: PageMessages = {
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : 'Durante una sessione scarichiamo i dati più volte al giorno, fuori sessione una volta alla settimana.',
-      gate: 'Gli aggiornamenti automatici vanno online solo se il rapporto di verifica non mostra errori. Altrimenti resta online l’ultimo stato verificato. Ogni bilancio indica quando sono stati scaricati i dati mostrati.',
+      gate: 'Gli aggiornamenti automatici vanno online solo se il rapporto di verifica non mostra errori. Altrimenti resta online l’ultimo stato verificato. La riga della fonte a piè di ogni pagina indica quando sono stati scaricati i dati mostrati.',
       weekdays: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'],
       why: 'I Servizi del Parlamento non segnalano da sé i nuovi dati. Per questo interroghiamo l’interfaccia a orari fissi, in base alla fine delle sedute.',
     },
@@ -564,7 +563,7 @@ const pages: PageMessages = {
         prompts: 'Richieste al modello',
         schedule: 'Calendario dei download',
         code: 'Codice',
-        snapshot: 'Stato dei dati grezzi',
+        snapshot: 'Dati grezzi',
         topics: 'Ambiti tematici (attribuzione dei settori)',
       },
       files: { code: 'Commit Git', snapshot: 'Momento del download (UTC)', prompts: '`config/prompts/`' },

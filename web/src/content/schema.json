@@ -46,19 +46,20 @@
       }
     },
     "nuggets": {
-      "label": "Startseite, Session-Seite, Ratsseite, Abstimmung, Fraktion und Legislatur: Erklärungen neben Grafiken",
+      "label": "Startseite, Session-Seite, Ratsseite, Geschäft, Abstimmung, Fraktion und Legislatur: Erklärungen neben Grafiken",
       "route": "",
       "fields": {
         "items": {
           "kind": "cards",
           "label": "Erklärungen (aufklappbar neben Grafiken)",
-          "min": 8,
-          "max": 8,
+          "min": 9,
+          "max": 9,
           "ids": [
             "fraktion",
             "mehrheit",
             "raete",
             "reise",
+            "differenzen",
             "kommission",
             "session",
             "geschlossen",

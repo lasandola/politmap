@@ -12,6 +12,7 @@ import { DocPage, DocSection, RichList, RichP } from './doc/DocLayout'
 import { Rich } from './doc/Rich'
 import { type CouncilKey, useExamples } from './doc/useExamples'
 import { shortCommit } from './doc/vals'
+import { ErrorState } from '../layout/States'
 
 const SECTIONS = ['source', 'coverage', 'pipeline', 'updates', 'downloads', 'versions', 'license', 'contact'] as const
 
@@ -53,7 +54,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
 
   if (ex.state === 'loading') return <p className="state wrap" aria-busy="true">{m.state.loading}</p>
   const base = ex.NR ?? ex.SR
-  if (!base) return <p className="state wrap">{m.state.error}</p>
+  if (!base) return <ErrorState wrap />
 
   const reports = (['NR', 'SR'] as CouncilKey[]).flatMap((k) => (ex[k] ? [{ k, r: ex[k] as SessionReport }] : []))
   const titles = [...new Set(reports.map(({ r }) => sessionTitle(r, lang, m)))]
@@ -120,7 +121,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
             <dd>
               <time dateTime={latest}>{asOf}</time>
             </dd>
-            {planned.length > 0 && <dd className="doc-tile-note">{m.status.updates(listJoin(planned, m))}</dd>}
+            {planned.length > 0 && <dd className="doc-tile-note">{m.status.checked(planned.length > 1)}</dd>}
             {/* Wöchentlicher Abruf ausserhalb der Session steht immer, sofern der Export einen Zeitplan hat (10.12.2026) */}
             {u && weekday && <dd className="doc-tile-note">{t.tiles.weekly(weekday, u.outsideSession.time)}</dd>}
           </div>
