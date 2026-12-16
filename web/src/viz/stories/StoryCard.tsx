@@ -417,34 +417,8 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
             )}
           </>
         ),
-        figure: (
-          <div className="st-halls">
-            {COUNCILS.flatMap((c) => {
-              const sc = stories.councils[c]
-              if (!sc || !card.councils[c]) return []
-              const on = card.councils[c]?.sitting !== false
-              const parts = sc.seats.groups.map((g) => `${pick(g.abbr, lang)} ${g.seats}`).join(', ')
-              return [
-                <div key={c} className="st-hall-block">
-                  <p className="st-hall-head">
-                    {on ? m.stories.seats(name(c), sc.seats.total) : name(c)}
-                    {!on && <span className="st-off">{m.stories.notSitting(sofar || x.stack.date < x.today)}</span>}
-                  </p>
-                  {/* 12.12.2026: einfach, ohne Kürzel und Legende; Sitze ohne Fraktion grau am Ende des Bogens */}
-                  <StoryHall
-                    seats={[...councilSeats(sc), ...Array.from({ length: sc.seats.other }, () => ({ code: null, mark: 'fill' as const }))]}
-                    labels={[]}
-                    front={[]}
-                    showLabels={false}
-                    arcAll
-                    dim={!on}
-                    label={m.stories.hallAria(name(c), sc.seats.total, parts, sc.seats.other)}
-                  />
-                </div>,
-              ]
-            })}
-          </div>
-        ),
+        // Tafel IG1Titel: kein Halbrund auf der Titelkarte (16.12.2026, zu viel Information)
+        figure: null,
         // Fussnote zum Stern (Review R12): nur, wenn eine Zeile nach Abstimmung steht; Vorleser hören den
         // Hinweis schon in der Zeile
         key: heads.some((d) => d.basis === 'vote') ? (
