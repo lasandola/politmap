@@ -3,7 +3,7 @@ import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { AiNote } from '../layout/RdParts'
-import { type AiField, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
+import { type AiField, aiReview, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
 
@@ -35,7 +35,7 @@ export function AiTeaser({ business, more }: { business: Business | undefined; m
   if (!texts || !teaser) return null
   return (
     <p className="ai-teaser">
-      <Chip reviewed={isReviewed(texts, teaser.lang)} />
+      <Chip reviewed={isReviewed(texts, 'teaser', teaser.lang)} />
       <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
       {more && (
         <>
@@ -50,8 +50,10 @@ export function AiTeaser({ business, more }: { business: Business | undefined; m
   )
 }
 
-function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof useI18n>['m']): string {
-  if (isReviewed(texts, shownLang) && texts.review.date) return m.ai.reviewed(formatDay(texts.review.date, m, true))
+// Prüfstatus der gezeigten Textart in der gezeigten Sprache (Freigabe von Hand pro Textart)
+function status(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: ReturnType<typeof useI18n>['m']): string {
+  const review = aiReview(texts, kind, shownLang)
+  if (review.reviewed && review.date) return m.ai.reviewed(formatDay(review.date, m, true))
   return texts.checks.aiCheck ? m.ai.unreviewedChecked : m.ai.unreviewed
 }
 
@@ -91,7 +93,9 @@ export function AiSummary({
   const canCollapse = !!teaser && modes.length > 0
   const expanded = !canCollapse || open
   const active = modes.includes(mode as 'summary' | 'summaryEasy') ? mode : modes[0]
-  const shown = expanded && active ? aiSentences(texts, active, lang)! : teaser!
+  const shownKind: AiField = expanded && active ? active : 'teaser'
+  const shown = aiSentences(texts, shownKind, lang)!
+  const reviewed = isReviewed(texts, shownKind, shown.lang)
   const foreign = shown.lang !== lang
   const textLang = foreign ? shown.lang : undefined
   const url = localizedUrl(texts.source.url, lang)
@@ -102,10 +106,10 @@ export function AiSummary({
     <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}${noted ? ' ai-noted' : ''}`} aria-labelledby={page && !noted ? headId : undefined}>
       <div className="ai-head">
         {noted ? (
-          <AiNote reviewed={isReviewed(texts, shown.lang)} />
+          <AiNote reviewed={reviewed} />
         ) : (
           <Heading id={page ? headId : undefined}>
-            <Chip reviewed={isReviewed(texts, shown.lang)} />
+            <Chip reviewed={reviewed} />
             {m.ai.title}
           </Heading>
         )}
@@ -159,7 +163,7 @@ export function AiSummary({
         {expanded && (
           <>
             <p className="ai-label">
-              {m.ai.label} {status(texts, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}
+              {m.ai.label} {status(texts, shownKind, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}
             </p>
             <p className="ai-links">
               {hasEvidence && (
