@@ -590,6 +590,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write  # Commit nach main
+      actions: write   # deploy.yml starten (Dashboard KI-Texte), Pushes mit GITHUB_TOKEN lösen nichts aus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -650,6 +651,22 @@ jobs:
             echo
             cat "$RUNNER_TEMP/texte/zurueckgehalten.md"
           } >> "$GITHUB_STEP_SUMMARY"
+      # Dashboard KI-Texte der Redaktion frisch halten (deploy.yml baut bei Änderungen unter
+      # content/businesses/ neu). Die Texte der Website ändern sich erst mit dem nächsten
+      # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot.
+      - name: Website bauen (Dashboard KI-Texte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAUSED: ${{ vars.DEPLOY_PAUSED }}
+        run: |
+          # Ein Start von Hand umgeht DEPLOY_PAUSED; darum hier prüfen (wie inhalte.yml).
+          if [ "$PAUSED" = true ]; then
+            echo "DEPLOY_PAUSED ist gesetzt: Website-Lauf nicht gestartet." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+            echo "Website-Lauf gestartet (Dashboard KI-Texte)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Website-Lauf nicht gestartet; das Dashboard zeigt die Texte nach dem nächsten Upload."
+          fi
 
   # publish pr: Branch texte/… und Pull Request, Merge nur mit Freigabe.
   pull-request:
