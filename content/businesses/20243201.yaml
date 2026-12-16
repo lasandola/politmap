@@ -12,6 +12,21 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    summary:
+      status: approved
+      date: '2026-12-16'
+      languages: [de, fr, it]
+      hashes:
+        de: 9c4cd533c017
+        fr: 5cb8e750896d
+        it: a455cd972a21
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: summary
+    action: approved
+    languages: [de, fr, it]
 texts:
   de:
     teaser:
@@ -184,6 +199,10 @@ checks:
       sentence: 3
       detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung fügt die Zuordnung «Secondo la motivazione» hinzu, die im deutschen Satz nicht steht. Zwar ist «motivazione» die amtliche Bezeichnung für «Begründung», aber der deutsche Satz sagt «Laut Begründung», nicht «Gemäss der Begründung der Motion» oder ähnlich. Die Einleitung «Secondo la motivazione» suggeriert eine stärkere Zuordnung als im deutschen Original.'
       kind: actor
+    kindHashes:
+      teaser: '792431178413'
+      summary: 01f43606dcb3
+      summaryEasy: 86e06c4be9b2
 rejectedFacts:
 - id: f2
   field: submittedText

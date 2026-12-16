@@ -12,6 +12,21 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    summary:
+      status: approved
+      date: '2026-12-16'
+      languages: [de, fr, it]
+      hashes:
+        de: a835280d2b8a
+        fr: c1c027949c51
+        it: 2a4f5d691601
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: summary
+    action: approved
+    languages: [de, fr, it]
 texts:
   de:
     teaser:
@@ -195,6 +210,10 @@ checks:
       sentence: 3
       detail: '«spesso»: Der deutsche Satz sagt «oft» nicht; «wenn immer möglich» wird zu «spesso» (oft), was eine Häufigkeit statt einer Bedingung ausdrückt.'
       kind: addition
+    kindHashes:
+      teaser: 08a3d2377fe2
+      summary: e803ebc6d8b9
+      summaryEasy: 40deea72ff23
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:19+00:00'
