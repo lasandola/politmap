@@ -510,3 +510,450 @@ def test_missing_folder_is_reported(tmp_path):
     )
     assert "Der Ordner redaktion-daten fehlt" in result.stdout
     assert str(tmp_path) not in result.stdout  # keine Pfade öffentlich (CK4)
+
+
+# ---------------------------------------------------------------- Passkeys (WebAuthn)
+# Ohne Browser: tests/passkey_authenticator.php spielt das Gerät (ES256, Attestierung «none») und
+# erzeugt auch fehlerhafte Antworten. WebAuthn verlangt einen Domainnamen als RP-ID, darum laufen
+# diese Tests über «localhost» statt 127.0.0.1. Im Browser: test_passkey_browser.
+
+AUTHENTICATOR = ROOT / "tests" / "passkey_authenticator.php"
+PASSWORD = "ein langes passwort"
+
+
+def authenticator(job: dict) -> dict:
+    result = subprocess.run(
+        [PHP, str(AUTHENTICATOR)], input=json.dumps(job), capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    return json.loads(result.stdout)
+
+
+def passkey_api(c: Client, path: str, body: dict, csrf: str, headers: dict | None = None):
+    h = {"Content-Type": "application/json", "X-CSRF-Token": csrf} | (headers or {})
+    status, _, text = c.request("/redaktion/api/passkey/" + path, json.dumps(body).encode(), h)
+    return status, json.loads(text) if text.startswith("{") else text
+
+
+def session_csrf(c: Client) -> str:
+    return json.loads(c.request("/redaktion/api/session")[2])["csrf"]
+
+
+def confirm(c: Client, secret: str, password: str = PASSWORD) -> str:
+    # Nächster Code (+30 s): der Code der Einrichtung gilt nicht noch einmal
+    form = {"csrf": c.csrf("/redaktion/konto"), "action": "bestaetigen", "password": password}
+    return c.request("/redaktion/konto", form | {"totp": totp(secret, time.time() + 30)})[2]
+
+
+def add_passkey(c: Client, origin: str, name: str = "Laptop", **job) -> tuple[int, dict, dict]:
+    csrf = session_csrf(c)
+    status, options = passkey_api(c, "hinzufuegen-start", {}, csrf)
+    assert status == 200, options
+    cred = authenticator({"op": "create", "options": options["publicKey"], "origin": origin} | job)
+    fields = {k: cred[k] for k in ("id", "clientDataJSON", "attestationObject")}
+    status, body = passkey_api(c, "hinzufuegen", fields | {"name": name}, csrf)
+    return status, body, cred
+
+
+def passkey_login(base: str, cred: dict, origin: str, next_: str = "", **job):
+    d = Client(base)
+    csrf = d.csrf()
+    status, options = passkey_api(d, "anmelden-start", {}, csrf)
+    if status != 200:
+        return status, options, d, None
+    answer = authenticator(
+        {"op": "get", "options": options["publicKey"], "origin": origin}
+        | {"key": cred["key"], "id": cred["id"], "user": cred["user"]}
+        | job
+    )
+    status, body = passkey_api(d, "anmelden", answer | {"next": next_}, csrf)
+    return status, body, d, answer
+
+
+def state_of(data: Path) -> dict:
+    return json.loads((data / "zustand.json").read_text())
+
+
+@pytest.fixture
+def local(site):
+    base, data = site
+    # Bestätigung und Anmeldung im Browser nehmen den nächsten Code (+30 s): Er ist immer neuer als
+    # der der Einrichtung und liegt in der Toleranz, ohne Warten auf ein neues Zeitfenster
+    local = base.replace("127.0.0.1", "localhost")
+    c, secret, codes = set_up(local, data)
+    return local, data, c, secret, codes
+
+
+def test_passkey_add_needs_fresh_confirmation(local):
+    base, data, c, secret, _ = local
+    origin = base
+    # Nach der Einrichtung keine frische Bestätigung: kein Knopf, Start abgelehnt
+    html = c.request("/redaktion/konto")[2]
+    assert "<h3>Bestätigen</h3>" in html and "data-passkey" not in html
+    # Code ohne pattern: der Zugang entfernt Leerzeichen selbst, wie bei der Anmeldung
+    assert "kein Notfallcode, kein Passkey" in html and 'pattern="' not in html
+    status, body = passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))
+    assert status == 403 and "zuerst unter «Konto»" in body["error"]
+    status, body = passkey_api(c, "hinzufuegen", {}, session_csrf(c))
+    assert status == 403
+    # Falsches Passwort zählt als Fehlversuch
+    assert "stimmt nicht" in confirm(c, secret, "falsch")
+    assert state_of(data)["failures"] == 1
+    html = confirm(c, secret)
+    assert "Bestätigt" in html and 'data-passkey="hinzufuegen"' in html
+    assert "<h3>Bestätigen</h3>" not in html
+    assert '<script src="/redaktion/passkey.js" defer></script>' in html
+    assert 'role="status"' in html and 'role="alert"' in html
+    assert state_of(data)["failures"] == 0
+
+    # Optionen: RP-ID vom Host, Nutzerprüfung und auffindbarer Schlüssel verlangt
+    csrf = session_csrf(c)
+    status, options = passkey_api(c, "hinzufuegen-start", {}, csrf)
+    pk = options["publicKey"]
+    assert status == 200 and pk["rp"]["id"] == "localhost"
+    assert pk["authenticatorSelection"]["userVerification"] == "required"
+    assert pk["authenticatorSelection"]["residentKey"] == "required"
+    assert len(pk["challenge"]) == 43 and pk["excludeCredentials"] == []
+    assert "extensions" not in pk and pk["attestation"] == "none"
+
+    # Fremde Herkunft in den Client-Daten: abgelehnt, die Challenge ist danach verbraucht
+    good = authenticator({"op": "create", "options": pk, "origin": origin})
+    bad = authenticator({"op": "create", "options": pk, "origin": "https://evil.example"})
+    fields = ("id", "clientDataJSON", "attestationObject")
+    assert passkey_api(c, "hinzufuegen", {k: bad[k] for k in fields}, csrf)[0] == 400
+    assert passkey_api(c, "hinzufuegen", {k: good[k] for k in fields}, csrf)[0] == 400
+    # Alte Challenge (eine neuere wurde geholt), Typ get, fremde RP-ID, ohne Nutzerprüfung
+    _, old = passkey_api(c, "hinzufuegen-start", {}, csrf)
+    passkey_api(c, "hinzufuegen-start", {}, csrf)
+    stale = authenticator({"op": "create", "options": old["publicKey"], "origin": origin})
+    assert passkey_api(c, "hinzufuegen", {k: stale[k] for k in fields}, csrf)[0] == 400
+    for job in ({"type": "webauthn.get"}, {"rpId": "evil.example"}, {"flags": 0x01}):
+        assert add_passkey(c, origin, **job)[0] == 400, job
+    assert "passkeys" not in state_of(data) and "rp_id" not in state_of(data)
+
+    # Gültig: gespeichert mit Host als RP-ID, Name nur als Text ausgegeben
+    status, body, cred = add_passkey(c, origin, name="  <b>Laptop</b>​\n" + "x" * 50)
+    assert status == 200, body
+    state = state_of(data)
+    [saved] = state["passkeys"]
+    assert state["rp_id"] == "localhost" and saved["id"] == cred["id"]
+    assert saved["public_key"].startswith("-----BEGIN PUBLIC KEY-----")
+    assert saved["sign_count"] == 0 and saved["last_used"] is None
+    assert saved["name"] == ("<b>Laptop</b> " + "x" * 50)[:40]
+    html = c.request("/redaktion/konto")[2]
+    assert "&lt;b&gt;Laptop&lt;/b&gt;" in html and "<b>Laptop" not in html
+    # Danach steht er in excludeCredentials
+    _, options = passkey_api(c, "hinzufuegen-start", {}, csrf)
+    assert [x["id"] for x in options["publicKey"]["excludeCredentials"]] == [cred["id"]]
+
+    # Ohne angemeldete Sitzung kein Hinzufügen
+    other = Client(base)
+    assert passkey_api(other, "hinzufuegen-start", {}, other.csrf())[0] == 401
+
+
+def test_passkey_login_and_failures(local):
+    base, data, c, secret, codes = local
+    origin = base
+    confirm(c, secret)
+    status, _, cred = add_passkey(c, origin)
+    assert status == 200
+
+    # Anmeldeseite: Knopf vor dem Formular, Skript, kein Autofokus im Passwortfeld
+    html = Client(base).request("/redaktion/de/about/")[2]
+    assert html.index('data-passkey="anmelden"') < html.index('action="/redaktion/anmelden"')
+    assert "Mit Passkey anmelden" in html and 'data-next="/redaktion/de/about/"' in html
+    assert "autofocus" not in html and "passkey.js" in html
+
+    # Anmelden: Ziel wie beim Passwort geprüft, Sitzung mit neuem CSRF-Token
+    status, body, d, answer = passkey_login(base, cred, origin, "/redaktion/fr/about/", signCount=0)
+    assert (status, body) == (200, {"next": "/redaktion/fr/about/"})
+    session = json.loads(d.request("/redaktion/api/session")[2])
+    assert session["mode"] == "server"
+    assert state_of(data)["passkeys"][0]["last_used"] is not None
+    # Anmeldung mit Passkey ist keine frische Bestätigung (Entscheid 16.12.2026)
+    assert passkey_api(d, "hinzufuegen-start", {}, session["csrf"])[0] == 403
+    # Dieselbe Antwort noch einmal: Challenge verbraucht
+    replay = Client(base)
+    rcsrf = replay.csrf()
+    assert passkey_api(replay, "anmelden-start", {}, rcsrf)[0] == 200
+    assert passkey_api(replay, "anmelden", answer, rcsrf)[0] == 403
+    assert passkey_login(base, cred, origin, "https://evil.example/")[1] == {
+        "next": "/redaktion/de/"
+    }
+
+    # Fehlfälle (je höchstens vier, dann ein Erfolg: fünf sperren die Adresse)
+    other = {**cred, "user": "AAAAAAAAAAAAAAAAAAAAAA"}
+    failures = [
+        (cred, {"origin": "https://evil.example"}),
+        (cred, {"origin": "https://sub.localhost"}),
+        (cred, {"type": "webauthn.create"}),
+        (cred, {"rpId": "evil.example"}),
+        (cred, {"flags": 0x01}),  # ohne Nutzerprüfung
+        (cred, {"badSignature": True}),
+        (other, {}),  # andere Benutzerkennung
+        (cred, {"challenge": "A" * 43}),
+    ]
+    for n, (who, job) in enumerate(failures):
+        origin_ = job.pop("origin", origin)
+        status, body, d, _ = passkey_login(base, who, origin_, **job)
+        assert status == 403 and "nicht angenommen" in body["error"], (job, body)
+        assert d.request("/redaktion/api/session")[0] == 401
+        if n % 4 == 3:
+            assert passkey_login(base, cred, origin)[0] == 200
+
+    # Anderer Host: kein Knopf, keine Challenge (Passwort und App-Code gehen weiter)
+    d = Client(base)
+    csrf = d.csrf()
+    host = {"Host": "andere.example"}
+    assert "data-passkey" not in d.request("/redaktion/", headers=host)[2]
+    assert passkey_api(d, "anmelden-start", {}, csrf, host)[0] == 404
+    # Fremde Seite (Origin): wie alle POST abgelehnt
+    assert passkey_api(d, "anmelden-start", {}, csrf, {"Origin": "https://evil.example"})[0] == 403
+    # Hinzufügen unter anderem Host abgelehnt
+    status, body = passkey_api(c, "hinzufuegen-start", {}, session_csrf(c), host)
+    assert status == 403 and "nur unter der Adresse" in body["error"]
+
+    # Umbenennen und löschen (CSRF wie die übrigen Formulare); c ist noch frisch bestätigt
+    konto = {"csrf": c.csrf("/redaktion/konto"), "id": cred["id"]}
+    for action in ("passkey-loeschen", "passkey-loeschen-frage"):
+        assert c.request("/redaktion/konto", konto | {"action": action, "csrf": "x"})[0] == 403
+    html = c.request("/redaktion/konto", konto | {"action": "passkey-umbenennen", "name": "Neu"})[2]
+    assert "umbenannt in «Neu»" in html and state_of(data)["passkeys"][0]["name"] == "Neu"
+    # Zwischenschritt: eigene Seite mit zweitem Formular, ohne Skript, löscht noch nichts
+    status, _, html = c.request("/redaktion/konto", konto | {"action": "passkey-loeschen-frage"})
+    assert status == 200 and "«Neu» wirklich löschen?" in html and "<script" not in html
+    assert 'value="passkey-loeschen"' in html and "Ja, «Neu» löschen" in html
+    assert 'href="/redaktion/konto">Abbrechen' in html
+    assert len(state_of(data)["passkeys"]) == 1
+    html = c.request("/redaktion/konto", konto | {"action": "passkey-loeschen"})[2]
+    assert "gelöscht" in html and state_of(data)["passkeys"] == []
+    assert "rp_id" not in state_of(data)
+    # Gelöschter Passkey: kein Knopf mehr, Anmeldung abgelehnt
+    assert "data-passkey" not in Client(base).request("/redaktion/")[2]
+    assert passkey_login(base, cred, origin)[0] == 404
+
+
+def test_passkey_failures_count_into_lock(local):
+    base, data, c, secret, codes = local
+    confirm(c, secret)
+    _, _, cred = add_passkey(c, base)
+    # Passkey, den der Zugang nicht kennt
+    unknown = {**cred, "id": "B" * 43}
+    for _ in range(5):  # MAX_FAILURES in lib.php
+        status, body, _, _ = passkey_login(base, unknown, base)
+    assert status == 429 and "Zu viele Fehlversuche" in body["error"]
+    # Gesperrt: auch der richtige Passkey und Passwort mit Notfallcode
+    assert passkey_login(base, cred, base)[0] == 429
+    f = Client(base)
+    f.request("/redaktion/anmelden", {"csrf": f.csrf(), "password": PASSWORD, "totp": codes[0]})
+    assert f.request("/redaktion/api/session")[0] == 401
+
+
+def test_passkey_limit(local):
+    base, data, c, secret, _ = local
+    confirm(c, secret)
+    for _ in range(10):
+        assert add_passkey(c, base, name="")[0] == 200
+    assert [p["name"] for p in state_of(data)["passkeys"]][-1] == "Passkey 10"
+    status, body = passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))
+    assert status == 403 and "Höchstens 10" in body["error"]
+
+
+def session_file(c: Client, data: Path) -> Path:
+    [sid] = [k.value for k in c.jar if k.name == "redaktion"]
+    return data / "sitzungen" / f"sess_{sid}"
+
+
+def age_session(c: Client, data: Path, key: str, seconds: int) -> None:
+    """Zeit vorstellen ohne Testschalter im Zugang: verschiebt in der Sitzungsdatei (Format
+    session.serialize_handler=php) den Zeitpunkt «fresh» oder «at» der Challenge «key» zurück."""
+    path = session_file(c, data)
+    text = path.read_text()
+    if key == "fresh":
+        pattern = rf"(\b{key}\|i:)(\d+)"
+    else:
+        pattern = rf'(\b{key}\|a:\d+:{{[^}}]*?s:2:"at";i:)(\d+)'
+    text, n = re.subn(pattern, lambda m: m.group(1) + str(int(m.group(2)) - seconds), text)
+    assert n == 1, (key, text)
+    path.write_text(text)
+
+
+def set_fresh(c: Client, data: Path) -> None:
+    """Sitzung als frisch bestätigt markieren (wie nach «Bestätigen»), ohne zweiten App-Code."""
+    path = session_file(c, data)
+    text = re.sub(r"\bfresh\|i:\d+;", "", path.read_text())
+    path.write_text(text + f"fresh|i:{int(time.time())};")
+
+
+def test_passkey_endpoints_need_json_and_csrf(local):
+    base, data, c, secret, _ = local
+    confirm(c, secret)
+    _, _, cred = add_passkey(c, base)
+    csrf = session_csrf(c)
+    paths = ("anmelden-start", "anmelden", "hinzufuegen-start", "hinzufuegen")
+    d = Client(base)
+    dcsrf = d.csrf()
+    for path in paths:
+        url = "/redaktion/api/passkey/" + path
+        for client, token in ((c, csrf), (d, dcsrf)):
+            if client is d and path.startswith("hinzufuegen"):
+                assert passkey_api(d, path, {}, dcsrf)[0] == 401  # nur angemeldet
+                continue
+            # Falscher Content-Type und GET: 405, auch mit gültigem Token
+            for ctype in ("text/plain", "application/x-www-form-urlencoded", "multipart/form-data"):
+                assert passkey_api(client, path, {}, token, {"Content-Type": ctype})[0] == 405, path
+            assert client.request(url, headers={"X-CSRF-Token": token})[0] == 405, path
+            # Fehlendes, leeres oder falsches X-CSRF-Token: 403
+            status, _, text = client.request(url, b"{}", {"Content-Type": "application/json"})
+            assert status == 403 and "Sitzung abgelaufen" in text, path
+            for bad in ("", "x", token[:-1] + ("0" if token[-1] != "0" else "1")):
+                assert passkey_api(client, path, {}, bad)[0] == 403, (path, bad)
+            # Das Token einer anderen Sitzung gilt nicht
+            other = dcsrf if client is c else csrf
+            assert passkey_api(client, path, {}, other)[0] == 403, path
+    # Nichts davon zählt als Fehlversuch oder ändert die Passkeys
+    state = state_of(data)
+    assert state["failures"] == 0 and [p["id"] for p in state["passkeys"]] == [cred["id"]]
+
+
+def test_passkey_session_and_freshness(local):
+    base, data, c, secret, codes = local
+    confirm(c, secret)
+    _, _, cred = add_passkey(c, base)
+    assert passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))[0] == 200
+
+    # Anmeldung mit Passkey in einer frisch bestätigten Sitzung: neue Sitzungs-ID, alte Datei weg,
+    # neues CSRF-Token, und die Bestätigung gilt danach nicht mehr
+    before = session_file(c, data)
+    old_csrf = session_csrf(c)
+    _, options = passkey_api(c, "anmelden-start", {}, old_csrf)
+    job = {"op": "get", "options": options["publicKey"], "origin": base}
+    answer = authenticator(job | {k: cred[k] for k in ("key", "id", "user")})
+    assert passkey_api(c, "anmelden", answer, old_csrf)[0] == 200
+    after = session_file(c, data)
+    assert after != before and after.exists() and not before.exists()
+    assert session_csrf(c) != old_csrf
+    assert passkey_api(c, "hinzufuegen-start", {}, old_csrf)[0] == 403  # altes Token
+    status, body = passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))
+    assert status == 403 and "bestätigen" in body["error"]
+    html = c.request("/redaktion/konto")[2]
+    assert "<h3>Bestätigen</h3>" in html and "data-passkey" not in html
+
+    # Ohne frische Bestätigung: Umbenennen geht, Löschen nicht (weder Frage noch Löschen)
+    konto = {"csrf": c.csrf("/redaktion/konto"), "id": cred["id"]}
+    rename = konto | {"action": "passkey-umbenennen", "name": "Ohne"}
+    assert "umbenannt in «Ohne»" in c.request("/redaktion/konto", rename)[2]
+    for action in ("passkey-loeschen-frage", "passkey-loeschen"):
+        html = c.request("/redaktion/konto", konto | {"action": action})[2]
+        assert "Zum Löschen zuerst" in html and "wirklich löschen" not in html, action
+    assert [p["name"] for p in state_of(data)["passkeys"]] == ["Ohne"]
+
+    # Anmeldung mit Notfallcode in einer frisch bestätigten Sitzung: gilt nicht als frisch
+    set_fresh(c, data)
+    assert passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))[0] == 200
+    form = {"csrf": c.csrf("/redaktion/konto"), "password": PASSWORD, "totp": codes[0]}
+    assert c.request("/redaktion/anmelden", form)[0] == 303
+    assert passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))[0] == 403
+    konto["csrf"] = c.csrf("/redaktion/konto")  # neue Sitzung, neues Token
+    # … und in einer neuen Sitzung ebenso
+    e = Client(base)
+    e.request("/redaktion/anmelden", {"csrf": e.csrf(), "password": PASSWORD, "totp": codes[1]})
+    assert e.request("/redaktion/api/session")[0] == 200
+    assert passkey_api(e, "hinzufuegen-start", {}, session_csrf(e))[0] == 403
+    assert "<h3>Bestätigen</h3>" in e.request("/redaktion/konto")[2]
+
+    # Bestätigung gilt 5 Minuten (FRESH_SECONDS): kurz davor ja, danach nein, mit Hinweis
+    set_fresh(c, data)
+    age_session(c, data, "fresh", 290)
+    assert passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))[0] == 200
+    age_session(c, data, "fresh", 11)
+    status, body = passkey_api(c, "hinzufuegen-start", {}, session_csrf(c))
+    assert status == 403 and "abgelaufen" in body["error"] and "neu laden" in body["error"]
+    html = c.request("/redaktion/konto")[2]
+    assert "<h3>Bestätigen</h3>" in html and "data-passkey" not in html
+    html = c.request("/redaktion/konto", konto | {"action": "passkey-loeschen-frage"})[2]
+    assert "Die Bestätigung ist abgelaufen" in html and "wirklich löschen" not in html
+
+    # Abgelaufen zwischen Frage und Löschen: nichts gelöscht
+    set_fresh(c, data)
+    html = c.request("/redaktion/konto", konto | {"action": "passkey-loeschen-frage"})[2]
+    assert "wirklich löschen?" in html
+    age_session(c, data, "fresh", 301)
+    html = c.request("/redaktion/konto", konto | {"action": "passkey-loeschen"})[2]
+    assert "Die Bestätigung ist abgelaufen" in html and len(state_of(data)["passkeys"]) == 1
+
+    # Challenge zum Hinzufügen gilt 5 Minuten (CHALLENGE_TTL)
+    set_fresh(c, data)
+    csrf = session_csrf(c)
+    fields = ("id", "clientDataJSON", "attestationObject")
+    for seconds, expected in ((290, 200), (301, 400)):
+        _, options = passkey_api(c, "hinzufuegen-start", {}, csrf)
+        new = authenticator({"op": "create", "options": options["publicKey"], "origin": base})
+        age_session(c, data, "passkey_create", seconds)
+        status, body = passkey_api(c, "hinzufuegen", {k: new[k] for k in fields}, csrf)
+        assert status == expected, (seconds, body)
+    assert "abgelaufen" in body["error"] and len(state_of(data)["passkeys"]) == 2
+
+    # Challenge zur Anmeldung ebenso; abgelaufen zählt als Fehlversuch
+    for seconds, expected in ((290, 200), (301, 403)):
+        d = Client(base)
+        dcsrf = d.csrf()
+        _, options = passkey_api(d, "anmelden-start", {}, dcsrf)
+        job = {"op": "get", "options": options["publicKey"], "origin": base}
+        answer = authenticator(job | {k: cred[k] for k in ("key", "id", "user")})
+        age_session(d, data, "passkey_get", seconds)
+        assert passkey_api(d, "anmelden", answer, dcsrf)[0] == expected, seconds
+    assert state_of(data)["failures"] == 1
+
+
+def test_passkey_sign_count(local):
+    # WebAuthn §7.2 Schritt 17: beide 0 gilt (Gerät ohne Zähler), sonst muss der neue grösser sein
+    base, data, c, secret, _ = local
+    confirm(c, secret)
+    _, _, cred = add_passkey(c, base)
+    count = lambda: state_of(data)["passkeys"][0]["sign_count"]  # noqa: E731
+    assert passkey_login(base, cred, base, signCount=0)[0] == 200 and count() == 0
+    assert passkey_login(base, cred, base, signCount=0)[0] == 200
+    assert passkey_login(base, cred, base, signCount=3)[0] == 200 and count() == 3
+    assert passkey_login(base, cred, base, signCount=0)[0] == 403  # kein Rückschritt auf 0
+    assert passkey_login(base, cred, base, signCount=3)[0] == 403
+    assert passkey_login(base, cred, base, signCount=2)[0] == 403
+    assert count() == 3 and state_of(data)["failures"] == 3
+    assert passkey_login(base, cred, base, signCount=4)[0] == 200 and count() == 4
+
+
+def test_konto_recovery_locked_and_counted(local):
+    base, data, c, secret, _ = local
+    confirm(c, secret)
+    add_passkey(c, base)
+    form = {"csrf": c.csrf("/redaktion/konto"), "action": "recovery"}
+    html = c.request("/redaktion/konto", form | {"password": "falsch"})[2]
+    assert "Passwort stimmt nicht" in html and state_of(data)["failures"] == 1
+    html = c.request("/redaktion/konto", form | {"password": PASSWORD})[2]
+    assert "Neue Notfallcodes" in html
+    state = state_of(data)
+    # Neu gelesen unter der Sperre: Passkeys und last_step bleiben
+    assert len(state["recovery"]) == 8 and len(state["passkeys"]) == 1 and state["last_step"] > 0
+
+
+BROWSER_TEST = ROOT / "tests" / "redaktion_passkey_browser.cjs"
+NODE = shutil.which("node")
+
+
+def test_passkey_browser(local):
+    """Echter Browser mit virtuellem Authenticator. Ohne Node, Playwright oder Browser (CI)
+    übersprungen; die Prüfungen des Zugangs decken die Tests oben ohne Browser ab."""
+    if NODE is None:
+        pytest.skip("Node fehlt")
+    base, data, _, secret, _ = local
+    result = subprocess.run(
+        [NODE, str(BROWSER_TEST), base, PASSWORD, secret],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if result.returncode == 77:
+        pytest.skip(result.stdout.strip() or "Browser-Test nicht möglich")
+    assert result.returncode == 0, result.stdout + result.stderr
+    [passkey] = state_of(data)["passkeys"]
+    assert passkey["name"] == "Virtuell" and passkey["last_used"] is not None
