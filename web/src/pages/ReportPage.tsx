@@ -7,6 +7,7 @@ import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
+import { NumLink } from '../layout/NumLink'
 import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { groupColor, orderedGroups } from '../lib/groups'
@@ -141,7 +142,23 @@ export function ReportPage({ report }: { report: SessionReport }) {
         <div className="kpis b-kpis" role="group" aria-label={m.sections.overview}>
           <Kpi value={String(counted)} label={m.bilanz.counted} note={m.bilanz.countedNote(total, near, tie)} href={counted > 0 ? `${votesList}${filterSearch({ counted: true })}` : null} title={m.rd.filter.toList(counted)} />
           {cov && counted > 0 && (
-            <Kpi value={m.bilanz.of(cov.count, counted)} label={m.bilanz.coverage(k)} note={below ? m.bilanz.belowNote(report.minVotes) : m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}>
+            <Kpi
+              value={m.bilanz.of(cov.count, counted)}
+              label={m.bilanz.coverage(k)}
+              href={cov.count > 0 ? `${votesList}?muster=alle` : null}
+              title={m.rd.filter.toList(cov.count)}
+              note={
+                below ? (
+                  m.bilanz.belowNote(report.minVotes)
+                ) : (
+                  <NumLink
+                    text={m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
+                    n={patterns.other.count}
+                    href={patterns.other.count > 0 ? `${votesList}?muster=rest&gezaehlt=1` : null}
+                  />
+                )
+              }
+            >
               <CompareBars
                 value={cov.scale?.value ?? cov.share}
                 scale={cov.scale}

@@ -86,7 +86,7 @@ const fr: Messages = {
     inCouncil: (council, date) => `${council} au ${date}`,
     fetched: (time) => `téléchargé le ${time}`,
     fetchedStart: (time) => `Téléchargé le ${time}`,
-    updates: (times) => `Téléchargements prévus pendant la session\u202f: ${times}`,
+    checked: (often) => (often ? 'Pendant la session, vérifié plusieurs fois par jour' : 'Pendant la session, vérifié chaque jour'),
   },
   lead: {
     kicker: (council, title, from, to) => `${council} · ${title} · du ${from} au ${to}`,
@@ -392,11 +392,11 @@ const fr: Messages = {
     curia: 'Rechercher dans Curia Vista',
     curiaUrl: 'https://www.parlament.ch/fr/ratsbetrieb/suche-curia-vista',
     sessionBoth: 'Session des deux conseils',
-    councilPage: 'Bilan et votes',
-    legislaturePage: 'Bilan de la législature',
+    councilPage: 'Majorités et votes d’un conseil',
+    legislaturePage: 'Législature d’un conseil',
     votesListPage: 'Liste des votes de la législature',
     groupPage: (council) => `Groupe au ${council}`,
-    topicPage: (where) => `Domaine thématique · bilan ${where}`,
+    topicPage: (where) => `Domaine thématique · ${where}`,
     docs: {
       method: 'Règles de calcul, modèles et limites de l’analyse',
       data: 'Source, téléchargements et mises à jour',
@@ -504,7 +504,7 @@ const fr: Messages = {
     notFound: "Ce vote n'existe pas dans cette session.",
   },
   minimum: (counted, min) =>
-    `Seulement ${counted} votes comptés. En dessous de ${min}, nous n’affichons pas de parts, seulement des nombres.`,
+    `Seulement ${counted} votes comptés. En dessous de ${min} votes comptés, seulement des nombres, pas de parts.`,
   excluded: (groups) => `Non analysés, car en dessous de la taille minimale\u202f: ${groups}.`,
   ai: {
     chip: 'IA',
@@ -575,7 +575,7 @@ const fr: Messages = {
         .map((x) => ` De même ${x}.`)
         .join('')}`,
     headlineBelow: (counted, min, provisional) =>
-      `${provisional ? 'Jusqu’ici, ' : ''}${counted} votes comptés. En dessous de ${min}, nous n’indiquons que des nombres, pas de parts.`,
+      `${provisional ? 'Jusqu’ici, ' : ''}${counted} votes comptés. En dessous de ${min} votes comptés, seulement des nombres, pas de parts.`,
     headlineNone: 'Aucun vote compté pour l’instant.',
     headlineAmong: (k, groups, n, counted) =>
       `Parmi les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas les plus fréquents de la législature, ${groups} est le plus fréquent\u202f: ${n} fois sur ${counted}.`,
@@ -595,7 +595,7 @@ const fr: Messages = {
     coverage: (k) => (k === 1 ? 'suivent le schéma le plus fréquent' : `suivent les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas`),
     coverageNote: (n, k) =>
       `${n === 1 ? 'Le vote restant se répartit' : `Les ${n} votes restants se répartissent`} sur ${k === 1 ? '1 autre composition' : `${k} autres compositions`}.`,
-    belowNote: (min) => `En dessous de ${min} votes comptés, nous n’indiquons que des nombres.`,
+    belowNote: (min) => `En dessous de ${min} votes comptés, seulement des nombres, pas de parts.`,
     of: (n, counted) => `${n} sur ${counted}`,
     groupsTitle: 'Les groupes',
     groupsSub: 'Comment un groupe a-t-il voté sur toute la législature, avec qui a-t-il formé des majorités\u202f?',
@@ -731,7 +731,7 @@ const fr: Messages = {
   workshop: {
     title: 'Atelier',
     intro: (status, counted) =>
-      `Tous les chiffres derrière le bilan, pour vérifier et citer. Chaque graphique répond à une question. ${status}, ${counted} votes comptés.`,
+      `Tous les chiffres derrière la page du conseil, pour vérifier et citer. Chaque graphique répond à une question. ${status}, ${counted} votes comptés.`,
     question: (i) => `Question ${i}`,
     toc: 'Questions',
     robustNav: (value) => `${value}, est-ce robuste ?`,
@@ -740,7 +740,7 @@ const fr: Messages = {
       `Le chiffre dépend du groupe qui sert de centre (aujourd’hui ${center}). Voici les mêmes ${counted} votes avec d’autres définitions du centre et d’autres seuils. La règle en vigueur est pleine.`,
     byTypeNav: 'Par type de vote',
     byTypeTitle: 'Est-ce pareil pour tous les types ?',
-    byTypeIntro: (min) => `Chaque vote compte autant. Ici réparti par type. En dessous de ${min} votes, nous n’indiquons que des nombres.`,
+    byTypeIntro: (min) => `Chaque vote compte autant. Ici réparti par type. En dessous de ${min} votes comptés, seulement des nombres, pas de parts.`,
     perBusinessNav: 'Objets pondérés également',
     perBusinessTitle: 'Chaque objet compte-t-il autant ?',
     perBusinessIntro: (min) =>
@@ -767,7 +767,7 @@ const fr: Messages = {
     rulesText: 'Seuils et définitions, versionnés.',
     toMethod: 'Méthode',
     toData: 'Données',
-    snapshot: (id) => `État des données brutes ${id}`,
+    snapshot: (id) => `Données brutes ${id}`,
     snapshotText: 'Données inchangées des Services du Parlement, à partir desquelles tous les chiffres sont calculés.',
     back: 'Vers le bilan',
     excluded: (items) => `Non évalués, car en dessous de la taille minimale : ${items}.`,
@@ -988,10 +988,10 @@ const fr: Messages = {
     sidesAria: (council, left, leftValue, even, right, rightValue) =>
       `${council}. Davantage avec\u202f: ${left}, ${leftValue}. Équilibré\u202f: ${even}. Davantage avec\u202f: ${right}, ${rightValue}.`,
     sidesToLeg: (k, neutral, council) =>
-      `Les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}` : 'par conseil'} dans le bilan de la législature`,
+      `Les ${k ? `${['', '', 'deux', 'trois', 'quatre'][k] ?? k} ` : ''}${neutral ? 'schémas' : 'majorités les plus fréquentes'} ${council ? `au ${council}, session par session` : 'par conseil dans le bilan de la législature'}`,
     goTitle: 'Bilans et votes',
     goBoth: 'Bilan · les deux conseils',
-    goOne: (council) => `Bilan · ${council}`,
+    goOne: (council) => council,
     goSessionText: 'Les thèmes et les majorités les plus fréquents des deux conseils et, à la fin de la session, les décisions.',
     goSession: 'Vers la session',
     goLegText: (since, k, neutral, council) =>
@@ -1047,8 +1047,9 @@ const fr: Messages = {
     dark: (session, provisional) => `En foncé : ${session}${provisional ? ', provisoire' : ''}.`,
     dashed: (min) => `En pointillé : moins de ${min} votes comptés, pas de part.`,
     crossTitle: 'Transpartisan par session',
-    crossSub: (share) => `Part des majorités avec des groupes des deux camps. La ligne pointillée indique la valeur de toute la législature, ${share}.`,
-    crossRange: (range) => `Fourchette des sessions terminées : ${range}. Le bilan d’une session ne se compare qu’aux sessions terminées qui la précèdent.`,
+    crossSub: (share, count, counted) =>
+      `Part des majorités avec des groupes des deux camps. La ligne pointillée indique la valeur de toute la législature, ${share} (${count} sur ${counted} votes comptés).`,
+    crossRange: (range) => `Fourchette des sessions terminées : ${range}. Chaque session ne se compare qu’aux sessions terminées qui la précèdent.`,
     barTitle: (session, share, count, counted, provisional) => {
       const s = provisional ? `${session}, provisoire` : session
       return share ? `${s} : ${share} (${count} sur ${counted})` : `${s} : ${count} sur ${counted}, trop peu pour une part`
@@ -1096,9 +1097,9 @@ const fr: Messages = {
     privacy: 'Protection des données',
     pilot: 'Politmap est un projet pilote. Nous mettons en place des contrôles et des améliorations en continu.',
     source: (name, date, rules) =>
-      `Source\u202f: ${name}. Données téléchargées le ${date}. Analyse propre, pas une publication officielle. Règles version ${rules}.`,
-    sourceShort: (name, date) => `Source\u202f: ${name}. Données téléchargées le ${date}. Analyse propre, pas une publication officielle.`,
-    snapshot: (id) => `État des données brutes ${id}.`,
+      `Source\u202f: ${name} · récupéré le ${date}. Analyse propre, pas une publication officielle. Règles version ${rules}.`,
+    sourceShort: (name, date) => `Source\u202f: ${name} · récupéré le ${date}. Analyse propre, pas une publication officielle.`,
+    snapshot: (id) => `Données brutes ${id}.`,
   },
   sessionPage: {
     kicker: (from, to) => `Session · deux conseils · ${from} – ${to}`,
@@ -1172,10 +1173,10 @@ const fr: Messages = {
     topicsSub: (n, both) =>
       `Nombre d’objets ayant fait l’objet d’un vote${both ? ', deux conseils réunis' : ''} : ${n} durant cette session. Un objet peut relever de plusieurs thèmes, c’est pourquoi le total est plus élevé.`,
     councilsTitle: 'Vers les conseils',
-    councilsSub: 'Les majorités se forment d’objet en objet. Le bilan de chaque conseil montre lesquelles.',
+    councilsSub: 'Les majorités se forment d’objet en objet. La page de chaque conseil montre lesquelles.',
     councilMeta: (counted, businesses) =>
       `${counted === 1 ? '1 vote compté' : `${counted} votes comptés`} sur ${businesses === 1 ? '1 objet' : `${businesses} objets`}`,
-    toCouncilCta: { NR: 'Vers le bilan du Conseil national', SR: 'Vers le bilan du Conseil des États' },
+    toCouncilCta: { NR: (s) => `Vers le Conseil national · ${s}`, SR: (s) => `Vers le Conseil des États · ${s}` },
   },
   legBoth: {
     kicker: (from, to) => `Législature · deux conseils · ${from} – ${to}`,
@@ -1298,7 +1299,8 @@ const fr: Messages = {
       lead: (n, days, done, newest) =>
         `${done ? 'Durant cette session' : 'Jusqu’ici'}, ${n === 1 ? '1 vote' : `${n} votes`} en ${days === 1 ? 'un jour de séance' : `${days} jours de séance`}, ${newest ? 'les plus récents' : 'les plus anciens'} d’abord.`,
       session: 'Session',
-      allPatterns: 'Toutes les majorités',
+    anyPattern: (k) => (k === 1 ? 'Le schéma' : `L’un des ${k} schémas`),
+    allPatterns: 'Toutes les majorités',
       pattern: (i) => `Modèle ${i}`,
       patternOption: (i, names) => `Modèle ${i}\u202f: ${names}`,
       rest: 'autres',
@@ -1319,6 +1321,9 @@ const fr: Messages = {
       majority: (names) => `uniquement les votes où exactement ${names} étaient dans la majorité`,
       counted: 'uniquement les votes comptés',
       business: (number) => `uniquement les votes sur ${number}`,
+      businessAny: 'uniquement les votes sur cet objet',
+      unknown: 'Ce groupe n’existe pas dans cette analyse',
+      cross: 'uniquement les votes comptés avec des groupes des deux camps dans la majorité',
       unanimous: (abbr) => `uniquement les votes comptés où le groupe ${abbr} a voté de manière unie`,
       toList: (n) => (n === 1 ? 'Afficher ce vote dans la liste' : `Afficher ces ${n} votes dans la liste`),
       toListShare: (share) => `${share}\u202f: afficher ces votes dans la liste`,
@@ -1337,10 +1342,13 @@ const fr: Messages = {
       title: (leg) => `Objets de la ${leg}`,
       lead: (n, done) =>
         `${done ? 'Durant cette législature' : 'Jusqu’ici'}, ${n === 1 ? '1 objet' : `${n} objets`} avec vote au Conseil national et au Conseil des États, par session. Chaque objet compte une fois et figure dans chaque session où il a été voté.`,
+      description: (n, done) =>
+        `${done ? 'Durant cette législature' : 'Jusqu’ici'}, ${n === 1 ? '1 objet' : `${n} objets`} avec vote au Conseil national et au Conseil des États, par session.`,
       count: (n) => (n === 1 ? '1 objet' : `${n} objets`),
       toSession: (s) => `Liste des objets de la ${s.charAt(0).toLowerCase()}${s.slice(1)}`,
       bySession: 'Par session',
-      bySessionSub: 'La session la plus récente en premier et ouverte\u202f; chaque session se charge à l’ouverture. Dans chaque session, les objets avec le plus de votes en premier.',
+      bySessionSub: (most) =>
+        `La session la plus récente en premier et ouverte\u202f; chaque session se charge à l’ouverture. Dans chaque session, ${most ? 'les objets avec le plus de votes' : 'les objets votés en dernier'} en premier.`,
       loading: 'Chargement des objets …',
       missing: 'Il n’y a pas encore de liste des objets pour cette législature.',
       toLeg: 'Tous les objets de la législature',
@@ -1374,7 +1382,7 @@ const fr: Messages = {
     report: 'Rapport dans la Feuille fédérale',
     next: 'Suite',
     toSession: 'Vers la session (les deux conseils)',
-    toCouncil: { NR: (s) => `Bilan du Conseil national, ${s}`, SR: (s) => `Bilan du Conseil des États, ${s}` },
+    toCouncil: { NR: (s) => `Conseil national · ${s}`, SR: (s) => `Conseil des États · ${s}` },
   },
   stories: {
     title: 'Jour après jour au Palais fédéral',
@@ -1532,7 +1540,8 @@ const fr: Messages = {
       aria: (council, value, groups, word, earlier) =>
         `${council}\u202f: ${groups} ensemble dans la majorité pour ${value} des votes comptés${word ? `, ${word}` : ''}${earlier ? ` (${earlier})` : ''}`,
     },
-    source: (provisional, fetched) => `${provisional ? 'Provisoire · ' : ''}Services du Parlement, téléchargé le ${fetched}`,
+    source: (provisional, stand) => `${provisional ? 'Provisoire · ' : ''}${stand} · Services du Parlement`,
+    back: 'Retour à la story',
     councilShort: { NR: 'CN', SR: 'CE' },
     pause: 'Mettre en pause',
     play: 'Lire',
@@ -1555,9 +1564,16 @@ const fr: Messages = {
       missing: 'Cette pile n’existe pas pour cette session.',
     },
   },
+  ld: {
+    place: 'Suisse',
+    source: 'Services web Open Data des Services du Parlement de l’Assemblée fédérale',
+    sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+  },
   state: {
     loading: 'Chargement des données …',
     error: 'Les données n’ont pas pu être chargées.',
+    retry: 'Réessayer',
+    toHome: 'Vers la page d’accueil',
     empty: 'Aucune session analysée pour le moment.',
     notFound: "Cette page n'existe pas.",
     later: 'Cette page suivra.',

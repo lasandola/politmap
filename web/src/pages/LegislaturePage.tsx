@@ -6,6 +6,7 @@ import { ShareButton } from '../layout/ShareButton'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
+import { NumLink } from '../layout/NumLink'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
@@ -157,7 +158,15 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
               <div className="rd-sec-head">
                 <div className="rd-sec-text">
                   <h2 id="leg-cross-h">{m.legislature.crossTitle}</h2>
-                  {crossShare != null && <p className="rd-sub">{m.legislature.crossSub(pct(crossShare))}</p>}
+                  {crossShare != null && cross && (
+                    <p className="rd-sub">
+                      <NumLink
+                        text={m.legislature.crossSub(pct(crossShare), cross.count, report.totals.counted)}
+                        n={cross.count}
+                        href={cross.count > 0 ? `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ cross: true })}` : null}
+                      />
+                    </p>
+                  )}
                 </div>
                 <ShareButton anchor="cross" title={m.legislature.crossTitle} />
               </div>

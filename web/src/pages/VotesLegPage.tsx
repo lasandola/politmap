@@ -12,13 +12,14 @@ import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
 import { useVoteFilter } from '../lib/useVoteFilter'
-import { hasVoteFilter, matchesVoteFilter, sessionCount } from '../lib/voteFilter'
+import { hasVoteFilter, knownGroups, matchesVoteFilter, sessionCount } from '../lib/voteFilter'
 import { searchBusinesses, votesByReport } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { businessPositions, chronological } from '../lib/votes'
 import type { IndexedSession } from '../viz/Timeline'
 import { VoteDays } from './VoteDays'
+import { ErrorState } from '../layout/States'
 
 // Alle Abstimmungen einer Legislatur in einem Rat (12.12.2026, Tafeln ListeLegislatur,
 // ListeLegislaturMobil): nach Session gegliedert, neuste zuerst. Ohne Filter sind alle Sessionen
@@ -97,7 +98,10 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
     setQueryParam(v)
   }
   const q = query.trim()
-  const [vf, clearVf] = useVoteFilter()
+  const [rawVf, clearVf] = useVoteFilter()
+  // Fraktionen aus der Adresse nur, wenn es sie in einer Session dieser Legislatur gibt (Kopfdateien)
+  const headCodes = heads.state === 'ready' ? [...new Set([...heads.data.values()].flatMap((h) => h.groups.map((g) => g.code)))].join(',') : null
+  const vf = useMemo(() => (headCodes == null ? rawVf : knownGroups(rawVf, headCodes ? headCodes.split(',') : [])), [rawVf, headCodes])
   const structural = hasVoteFilter(vf)
   // Neuer Filter (Eingabe oder Adresse): Abschnitte wieder nach Standard offen, Portionen von vorn
   const [prevQ, setPrevQ] = useState(q)
@@ -109,7 +113,8 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
 
   // Suchindex erst mit Filter
   const [index, setIndex] = useState<{ lang: string; res: Res<SearchIndex | null> } | null>(null)
-  const needIndex = q !== ''
+  // Auch mit ?geschaeft=: Nummer und Anzahl je Session aus dem Suchindex
+  const needIndex = q !== '' || vf.business != null
   useEffect(() => {
     if (!needIndex) return
     let alive = true
@@ -128,6 +133,9 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
   const perReport = useMemo(() => votesByReport(hits, ownIds), [hits, ownIds])
   const found = useMemo(() => new Set(hits.filter((h) => Object.keys(h.row[5]).some((k) => ownIds.has(k))).map((h) => h.row[0])), [hits, ownIds])
   const filtering = q !== '' && !!searchIndex
+  // Geschäft aus ?geschaeft=: Zeile im Suchindex (Nummer, Abstimmungen je Bericht); undefined solange er lädt
+  // (oder fehlt: dann wie ohne Index, alle Sessionen bleiben stehen)
+  const bizRow = vf.business == null ? null : searchIndex ? (searchIndex.businesses.find((r) => r[0] === vf.business) ?? null) : undefined
   // Anzahl einer Session unter dem Filter aus der Adresse, ohne den Bericht zu laden (null: unbekannt)
   const headsReady = heads.state === 'ready' ? heads.data : null
   const filterCount = (id: string): number | null => {
@@ -135,12 +143,15 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
     if (!structural || !h) return null
     const point = leg?.perSession?.find((p) => p.sessionId === id)
     const legPatterns = leg?.patterns?.items.map((it, j) => ({ majority: it.majority, count: point ? (point.patterns[j]?.count ?? 0) : null }))
-    return sessionCount(vf, { counted: h.totals.counted, unity: h.unity, legPatterns })
+    const business = vf.business == null || bizRow === undefined ? null : (bizRow?.[5][id] ?? 0)
+    return sessionCount(vf, { counted: h.totals.counted, unity: h.unity, legPatterns, business, cross: point ? point.crossCamp.count : null })
   }
+  // Mit ?geschaeft= fallen Sessionen ohne Abstimmung zum Geschäft immer weg, auch bei weiteren Filtern
+  const bizIn = (id: string) => vf.business == null || bizRow === undefined || (bizRow?.[5][id] ?? 0) > 0
   const visible = filtering
-    ? newestFirst.filter((s) => (perReport.get(s.id)?.votes ?? 0) > 0)
+    ? newestFirst.filter((s) => (perReport.get(s.id)?.votes ?? 0) > 0 && bizIn(s.id))
     : structural && headsReady
-      ? newestFirst.filter((s) => filterCount(s.id) !== 0)
+      ? newestFirst.filter((s) => filterCount(s.id) !== 0 && bizIn(s.id))
       : newestFirst
 
   // Offen oder zu: eigene Wahl, sonst ohne Filter die neuste, mit Filter die zwei neusten mit Treffern
@@ -168,7 +179,7 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
   usePageHead(q || structural ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: legName, noindex: true } : null)
 
   const filterGroups = heads.state === 'ready' ? (heads.data.get(own.at(-1)?.id ?? '')?.groups ?? []) : []
-  const filterParts = useFilterParts(vf, filterGroups)
+  const filterParts = useFilterParts(vf, filterGroups, bizRow === undefined ? undefined : (bizRow?.[1] ?? null))
 
   // Legislatur ohne Sessionen in diesem Rat (z. B. /de/nr/leg51/votes/): wie jede unbekannte Adresse
   if (!own.length) return <p className="state wrap">{m.state.notFound}</p>
@@ -187,7 +198,7 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
         {panel}
         <main className="page wrap" id="main">
           <Breadcrumbs items={crumbs} />
-          <p className="state">{m.state.error}</p>
+          <ErrorState />
         </main>
       </>
     )
@@ -337,7 +348,7 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
                   </div>
                 )
               } else if (res.state === 'error') {
-                body = <p className="state">{m.state.error}</p>
+                body = <ErrorState />
               } else {
                 const report = res.data
                 const all = chronological(report.votes)

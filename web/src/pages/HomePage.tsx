@@ -3,6 +3,7 @@ import type { CouncilKey, Group, GroupCode, Lang, MajoritySide, PatternItem, Sco
 import { formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { ArrowIcon } from '../icons/nav'
 import { Link } from '../layout/Link'
+import { NumLink, NumLinks } from '../layout/NumLink'
 import { ShareButton } from '../layout/ShareButton'
 import { StandCapsule } from '../layout/StandCapsule'
 import { majoritySideOf } from '../lib/compat'
@@ -24,6 +25,7 @@ import { StoriesEntry } from '../viz/stories/StoriesEntry'
 import { dayShort } from '../viz/stories/helpers'
 import { INTRO_HASH, introWanted, markIntroSeen } from '../lib/introSeen'
 import { filterSearch } from '../lib/voteFilter'
+import { ErrorState } from '../layout/States'
 
 type Latest = { council: CouncilSlug; scope: string } | null
 
@@ -208,7 +210,8 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
   // CTA: zur Bilanz der Session; zeigt der Hero für den gewählten Rat die Legislatur, zu deren Bilanz
   const ctaLeg = hero?.scope === 'legislature' && legTarget
   const ctaHref = ctaLeg ? legTarget.href : reportHref
-  const ctaText = ctaLeg ? m.homeRd.toLegislature : newestTitle ? m.home.toSession(newestTitle) : m.home.toReport
+  // «Bilanz» nur für Seiten beider Räte: fehlt die Legislatur beider Räte, heisst das Ziel nach dem Rat
+  const ctaText = ctaLeg ? (legTarget.council ? m.legBoth.toCouncilCta[legTarget.council] : m.homeRd.toLegislature) : newestTitle ? m.home.toSession(newestTitle) : m.home.toReport
 
   const storiesBlock = !state && !bodyLoading && storiesData && (
     <div className="wrap home-stories">
@@ -270,7 +273,7 @@ export function HomePage({ nr, sr, failed, empty, reportHref, newestTitle, lates
               ) : nrReport ? (
                 <LatestKpis report={nrReport} />
               ) : (
-                <p className="state">{m.state.error}</p>
+                <ErrorState />
               )}
             </div>
             <p className="home-actions">
@@ -559,7 +562,14 @@ function HomeSides({
       {halls.length > 0 && <Nugget id="fraktion" figure={() => <FraktionFigure halls={halls} order={order} seatsNote={seatsNote} />} />}
       <div className="home-sides">
         {cards.map(({ council, leg, side }) => (
-          <SideCard key={council} council={council} since={formatMonthYear(leg.from, m)} side={side} names={names} />
+          <SideCard
+            key={council}
+            council={council}
+            since={formatMonthYear(leg.from, m)}
+            side={side}
+            names={names}
+            countedHref={side.counted > 0 ? `${sectionPath(lang, 'votes', council === 'SR' ? 'sr' : 'nr', `leg${leg.number}`)}${filterSearch({ counted: true })}` : null}
+          />
         ))}
       </div>
       {legHref && (
@@ -574,7 +584,9 @@ function HomeSides({
   )
 }
 
-function SideCard({ council, since, side, names }: { council: CouncilCode; since: string; side: MajoritySide; names: (codes: GroupCode[]) => string }) {
+// Gezählte Abstimmungen führen zur Liste der Legislatur (?gezaehlt=1); für die Seiten und «Ausgeglichen»
+// gibt es keinen Filter, darum ohne Link
+function SideCard({ council, since, side, names, countedHref }: { council: CouncilCode; since: string; side: MajoritySide; names: (codes: GroupCode[]) => string; countedHref: string | null }) {
   const { m } = useI18n()
   const w = sideBar(side)
   // Unter der Mindestzahl (Anteile null) nur Anzahlen: grosse Zahl mit Einheit und kein Balken (M5)
@@ -594,7 +606,9 @@ function SideCard({ council, since, side, names }: { council: CouncilCode; since
     <article className="card home-side-card">
       <div className="home-side-top">
         <h3 className="tag tag-outline">{m.council[council]}</h3>
-        <p className="home-side-n">{m.home.sidesCounted(side.counted, since)}</p>
+        <p className="home-side-n">
+          <NumLink text={m.home.sidesCounted(side.counted, since)} n={side.counted} href={countedHref} />
+        </p>
       </div>
       <div className="home-side-legend">
         <div className="home-side-l">
@@ -638,7 +652,13 @@ function VotesCard({ nrReport, srReport, latest }: { nrReport: SessionHead | nul
         <span className="tag tag-neutral">{m.home.goVotes}</span>
       </p>
       <h3>{each ? m.home.goVotesTitleEach : m.home.goVotesTitle}</h3>
-      <p className="home-go-text">{each && counts.length ? m.home.goVotesTextEach(counts) : m.home.goVotesText(counts, reports.some(isProvisional))}</p>
+      {/* Anzahlen je Rat führen zur Liste der neusten Session dieses Rats (gleiche Zahl wie die Liste) */}
+      <p className="home-go-text">
+        <NumLinks
+          text={each && counts.length ? m.home.goVotesTextEach(counts) : m.home.goVotesText(counts, reports.some(isProvisional))}
+          links={reports.map((r) => ({ n: r.totals.votes, href: links.find((l) => l.report === r)?.href ?? null }))}
+        />
+      </p>
       <p className="home-go-two">
         {links.map((l) => (
           <Link key={l.key} className="btn home-btn-grey" href={l.href}>

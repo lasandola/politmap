@@ -4,7 +4,8 @@ import { formatDay, listJoin, pct, pick, useI18n } from '../../i18n'
 import type { Messages } from '../../i18n'
 import { Link } from '../../layout/Link'
 import { COUNCILS } from '../../lib/combined'
-import { businessPath, sessionPagePath } from '../../lib/route'
+import { businessPath, sessionPagePath, storiesPath } from '../../lib/route'
+import { ShareButton } from '../../layout/ShareButton'
 import { sessionTitle } from '../../lib/sessions'
 import {
   type DecisionSay,
@@ -38,7 +39,7 @@ import { TopicIcon } from '../Topics'
 import { LazyBundeshaus } from './lazy'
 import { DecisionMark, KeyMark, StoryBand, StoryBoxes, StoryHall } from './figures'
 import { FitList } from './FitList'
-import { boxLayout, councilSeats, dayShort, fetchedLine, voteSeats } from './helpers'
+import { boxLayout, cardAnchor, councilSeats, dayShort, standOfStories, storyParam, voteSeats } from './helpers'
 
 // Eine Karte der Session-Stories (Tafeln StoriesTag, StoriesFarben, StoriesQuer; Runde 4, 12.12.2026;
 // Karten mit Entscheiden ab Regeln 0.15.0, Spec Stories 2 Abschnitt 5, 14.12.2026).
@@ -53,6 +54,7 @@ export interface CardContext {
   stack: StoryStack
   done: boolean // Session vorbei: keine «bisher»-Wörter
   today: string // heute in Zürich (JJJJ-MM-TT): vergangener Tag in der Vergangenheitsform
+  index?: number // Stelle der Karte im Stapel (ab 0), für ihre Adresse; im Betrachter aus controls
 }
 
 export interface CardControls {
@@ -100,7 +102,7 @@ export function StoryCardView({
   const sofar = card.scope === 'sofar'
   const day = dayShort(stack.date, m)
   const headCouncil = councils.length > 1 ? m.stories.both : councils.length ? m.council[COUNCIL[councils[0]]] : m.stories.both
-  const fetched = fetchedLine(stories, councils.length ? councils : COUNCILS.filter((c) => stories.councils[c]), m)
+  const stand = standOfStories(stories, councils.length ? councils : COUNCILS.filter((c) => stories.councils[c]), m)
   const sessionHref = sessionPagePath(lang, stories.sessionId)
   // Entscheidkarte: Schale des Geschäfts für den KI-Satz und die Anzahl Entwürfe (lädt einmal je Schale)
   const biz = useBusiness(card.type === 'decision' ? String(card.businessId) : null)
@@ -119,7 +121,9 @@ export function StoryCardView({
   }
   const c = controls
   const tab = c && !c.active ? -1 : undefined
-  const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref })
+  const at = ctx.index ?? c?.index
+  const bizHref = (id: number) => `${businessPath(lang, id)}${at != null ? `?story=${storyParam(stories.sessionId, stack.id, at)}` : ''}`
+  const body = cardBody(card, { stories, stack, done, today, lang, m, sofar, business, draftsOf, tab, sessionHref, bizHref })
   const split = quer && cardSplit(card)
   // Daten auf Weiss. Hochkant teilen sich Karten ausser der Einordnung in eine
   // farbige obere Fläche (Entscheid Cornflower, übrige Rot) mit Titel und eine weisse untere mit Zahl und Bild.
@@ -158,6 +162,15 @@ export function StoryCardView({
         </p>
         {c && (
           <div className="st-btns">
+            {at != null && (
+              <ShareButton
+                anchor={cardAnchor(at)}
+                path={storiesPath(lang, stories.sessionId, stack.id)}
+                title={m.stories.goTo(at + 1, c.count)}
+                iconOnly
+                className="st-btn st-share"
+              />
+            )}
             {!c.reduced && (
               <PlayPauseButton playing={c.playing} onClick={c.onToggle} className="st-btn" labels={{ play: m.stories.play, pause: m.stories.pause }} />
             )}
@@ -242,7 +255,7 @@ export function StoryCardView({
             </button>
           )}
         </div>
-        {fetched && <p className="st-src">{m.stories.source(stories.status === 'provisional', fetched)}</p>}
+        {stand && <p className="st-src">{m.stories.source(stories.status === 'provisional', stand)}</p>}
       </footer>
       </div>
     </article>
@@ -330,6 +343,7 @@ interface BodyCtx {
   draftsOf: (businessId: number) => number | null // Anzahl Entwürfe aus der Schale (Einordnung, «bisher»), null solange unbekannt
   tab: number | undefined // -1 für Links in Karten, die im Betrachter nicht vorne liegen
   sessionHref: string
+  bizHref: (businessId: number) => string // Geschäftsseite mit Rückweg zur Karte
 }
 
 // Ständerat im Halbrund der Entscheidkarte: 46 Sitze in drei Reihen (Darstellung)
@@ -476,7 +490,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
             {m.stories.wholeDay.boxKey}
           </p>
         ),
-        href: one ? businessPath(lang, rows[0].businessId) : undefined,
+        href: one ? x.bizHref(rows[0].businessId) : undefined,
         linkText: one ? m.stories.toBusiness : undefined,
       }
     }
@@ -514,7 +528,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
                           </span>
                         )}
                       </span>
-                      <Link className="st-dtext st-dlink" href={businessPath(lang, it.businessId)} tabIndex={x.tab}>
+                      <Link className="st-dtext st-dlink" href={x.bizHref(it.businessId)} tabIndex={x.tab}>
                         <span className="st-dname" title={`${it.number} ${title}`}>
                           <span className="visually-hidden">{m.stories.sign[sign]}{m.punct.colon}</span>
                           {shortOf(it.title, lang, it.businessType).text}
@@ -595,7 +609,7 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
                     node: (
                       <>
                         <DecisionMark sign={sign} />
-                        <Link className="st-dtext st-dlink" href={businessPath(lang, it.businessId)} tabIndex={x.tab}>
+                        <Link className="st-dtext st-dlink" href={x.bizHref(it.businessId)} tabIndex={x.tab}>
                           <span className="st-dname" title={`${it.number} ${title}`}>
                             <span className="visually-hidden">{m.stories.sign[sign]}{m.punct.colon}</span>
                             {shortOf(it.title, lang, it.businessType).text}
@@ -833,7 +847,7 @@ function decisionBody(card: StoryDecision, x: BodyCtx): Body {
         )}
       </div>
     ),
-    href: businessPath(lang, card.businessId),
+    href: x.bizHref(card.businessId),
     linkText: m.stories.toBusiness,
   }
 }

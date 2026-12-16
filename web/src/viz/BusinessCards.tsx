@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
 import { formatDay, listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
+import { GroupNames } from '../layout/NameList'
 import { abbrs } from '../lib/groups'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
@@ -58,7 +59,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           {patterns.items.slice(0, 4).map((it, j) => (
             <li key={it.index}>
               <i className={`pat-${j + 1}`} aria-hidden="true" />
-              {names(it.majority)}
+              <span><GroupNames codes={it.majority} groups={groups} council={council} scope={scope} lang={lang} /></span>
             </li>
           ))}
           <li>

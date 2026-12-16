@@ -10,13 +10,14 @@ import { RdAccordion } from '../layout/RdParts'
 import { StandCapsule } from '../layout/StandCapsule'
 import { businessList, sortList } from '../lib/businessList'
 import { councilsOf } from '../lib/combined'
-import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { legislaturePagePath, sessionBusinessesPath, useSearchParam } from '../lib/route'
+import { useTopicParam } from '../lib/topics'
 import { searchBusinesses } from '../lib/search'
 import { sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
 import { BusinessCard } from './BusinessesPage'
+import { EmptyState, ErrorState } from '../layout/States'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const PAGE = 20 // Karten pro Schritt, nur Anzeige
@@ -40,7 +41,9 @@ type Res<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data
 // Session (BusinessesPage), nach Session gegliedert, neuste zuerst und offen. Ein Abschnitt lädt beim
 // Aufklappen die Berichte beider Räte dieser Session; die Anzahl je Session steht sofort aus
 // legislature-<n>.json (businesses.total der Session-Datei, dieselbe Zahl wie die Liste der Session).
-// Filter ?q= aus dem Suchindex: Sessionen ohne Treffer ausgeblendet, die zwei neusten mit Treffern offen.
+// Filter wie die Liste der Session: ?q=, ?thema= und ?rat= aus dem Suchindex (Themenfelder und Abstimmungen
+// je Bericht), Sessionen ohne Treffer ausgeblendet, die zwei neusten mit Treffern offen; ?order=new ordnet
+// innerhalb der Session nach der letzten Abstimmung statt nach der Anzahl.
 export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
   const { lang, m } = useI18n()
   const title = pick(data.title, lang).trim() || m.scope.legislatureN(data.legislature)
@@ -48,12 +51,21 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
   const provisional = data.status === 'provisional'
   const newestFirst = useMemo(() => [...data.sessions].reverse(), [data.sessions])
   const [query, setQuery] = useSearchParam('q')
+  const [orderParam, setOrder] = useSearchParam('order')
+  const [councilParam, setCouncil] = useSearchParam('rat')
+  const [topicParam, setTopic] = useTopicParam()
+  const order = orderParam === 'new' ? 'new' : 'most'
+  const councilSel: CouncilKey | null = (councilParam === 'nr' || councilParam === 'sr') && councils.includes(councilParam as CouncilKey) ? (councilParam as CouncilKey) : null
+  const topic = data.topicFields.find((t) => t.id === topicParam)?.id ?? null
   const q = query.trim()
+  // Ein Schlüssel für alle Filter: Wechsel öffnet die Abschnitte wieder nach Standard
+  const filterKey = [q, topic ?? '', councilSel ?? ''].join('|')
+  const anyFilter = filterKey !== '||'
   const [openSec, setOpenSec] = useState<Record<number, boolean>>({})
   const [limits, setLimits] = useState<Record<number, number>>({})
-  const [prevQ, setPrevQ] = useState(q)
-  if (prevQ !== q) {
-    setPrevQ(q)
+  const [prevQ, setPrevQ] = useState(filterKey)
+  if (prevQ !== filterKey) {
+    setPrevQ(filterKey)
     setOpenSec({})
     setLimits({})
   }
@@ -61,7 +73,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
   // Suchindex erst mit Filter
   const [index, setIndex] = useState<{ lang: string; res: Res<SearchIndex | null> } | null>(null)
   useEffect(() => {
-    if (!q) return
+    if (!anyFilter) return
     let alive = true
     loadSearchIndex(lang)
       .then((d) => alive && setIndex({ lang, res: { state: 'ready', data: d } }))
@@ -69,15 +81,19 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
     return () => {
       alive = false
     }
-  }, [q, lang])
-  const indexRes: Res<SearchIndex | null> | null = !q ? null : index?.lang === lang ? index.res : { state: 'loading' }
+  }, [anyFilter, lang])
+  const indexRes: Res<SearchIndex | null> | null = !anyFilter ? null : index?.lang === lang ? index.res : { state: 'loading' }
   const searchIndex = indexRes?.state === 'ready' ? indexRes.data : null
-  const hits = useMemo(() => (searchIndex && q ? searchBusinesses(searchIndex, q) : []), [searchIndex, q])
-  const filtering = q !== '' && !!searchIndex
-  // Treffer je Session: Geschäfte mit Abstimmungen im Bericht eines der beiden Räte dieser Session
+  const rows = useMemo(() => {
+    if (!searchIndex) return []
+    const base = q ? searchBusinesses(searchIndex, q).map((h) => h.row) : searchIndex.businesses
+    return topic ? base.filter((r) => r[4].includes(topic)) : base
+  }, [searchIndex, q, topic])
+  const filtering = anyFilter && !!searchIndex
+  // Treffer je Session: Geschäfte mit Abstimmungen im Bericht des gewählten Rats (sonst eines der beiden)
   const hitsOf = (s: LegislatureBothSession) => {
-    const keys = s.councils.map((c) => `${c}-${s.sessionId}`)
-    return new Set(hits.filter((h) => keys.some((k) => k in h.row[5])).map((h) => h.row[0]))
+    const keys = s.councils.filter((c) => !councilSel || c === councilSel).map((c) => `${c}-${s.sessionId}`)
+    return new Set(rows.filter((r) => keys.some((k) => k in r[5])).map((r) => r[0]))
   }
   const found = new Map(newestFirst.map((s) => [s.sessionId, filtering ? hitsOf(s) : null]))
   const visible = filtering ? newestFirst.filter((s) => (found.get(s.sessionId)?.size ?? 0) > 0) : newestFirst
@@ -86,7 +102,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
 
   // Berichte der offenen Abschnitte laden
   const [loaded, setLoaded] = useState<Record<string, Res<SessionReport>>>({})
-  const openIds = visible.filter((s) => isOpen(s.sessionId) && (!q || searchIndex)).flatMap((s) => s.councils.map((c) => `${c}-${s.sessionId}`))
+  const openIds = visible.filter((s) => isOpen(s.sessionId) && (!anyFilter || searchIndex)).flatMap((s) => s.councils.map((c) => `${c}-${s.sessionId}`))
   const openKey = openIds.join(',')
   useEffect(() => {
     let alive = true
@@ -111,19 +127,19 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
     ),
   )
   const lead = m.rd.legList.lead(data.businesses.total, !provisional)
+  // Beschreibung kurz und ohne Stand: den hängt das Vorrendern bei vorläufigen Daten selbst an
   usePageHead({
     lang,
     path: `leg${data.legislature}/businesses/`,
     title: [m.rd.legList.title(title), m.brand].join(' · '),
-    description: withStand(lead, standHeads, m),
-    noindex: q !== '',
+    description: m.rd.legList.description(data.businesses.total, !provisional),
+    noindex: anyFilter || order !== 'most',
   })
   const topicNames = new Map(data.topicFields.map((t) => [t.id, pick(t.label, lang)]))
 
   let status = ''
-  if (q && indexRes?.state === 'loading') status = m.search.loading
-  else if (q && !searchIndex) status = m.votesLeg.indexMissing
-  else if (filtering && !visible.length) status = m.rd.list.none
+  if (anyFilter && indexRes?.state === 'loading') status = m.search.loading
+  else if (anyFilter && !searchIndex) status = m.votesLeg.indexMissing
 
   return (
     <main className="page rd-page businesses-page leg-businesses" id="main">
@@ -144,7 +160,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
       </PageHero>
 
       <div className="wrap rd-filters-wrap">
-        <div className="rd-filters" role="search">
+        <div className="rd-filters" role="group" aria-label={m.votes.filters}>
           <label className="rd-field rd-search">
             <span className="visually-hidden">{m.rd.list.search}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -153,19 +169,55 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
             </svg>
             <input type="search" value={query} placeholder={`${m.rd.list.search}${m.punct.colon}${m.rd.list.searchPlaceholder}`} onChange={(e) => setQuery(e.target.value)} />
           </label>
+          {data.topicFields.length > 0 && (
+            <label className="rd-field">
+              <span className="visually-hidden">{m.rd.list.topic}</span>
+              <select value={topic ?? ''} onChange={(e) => setTopic(e.target.value || null)}>
+                <option value="">{m.topics.all}</option>
+                {data.topicFields.map((t) => (
+                  <option key={t.id} value={t.id}>{`${pick(t.label, lang)} (${t.businesses})`}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="rd-field">
+            <span className="visually-hidden">{m.rd.list.order}</span>
+            <select value={order} onChange={(e) => setOrder(e.target.value === 'new' ? 'new' : '')}>
+              <option value="most">{m.rd.list.orderMost}</option>
+              <option value="new">{m.rd.list.orderNew}</option>
+            </select>
+          </label>
+          {councils.length > 1 && (
+            <div className="rd-seg" role="radiogroup" aria-label={m.rd.list.councils}>
+              {([null, ...councils] as const).map((c) => (
+                <button key={c ?? 'both'} type="button" role="radio" className={`rd-seg-item${councilSel === c ? ' is-on' : ''}`} aria-checked={councilSel === c} onClick={() => setCouncil(c ?? '')}>
+                  {c ? m.council[COUNCIL[c]] : m.rd.list.both}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <p className="rd-status-line" aria-live="polite">
           {status}
           {filtering && visible.length > 0 && m.rd.legList.hitsStatus(new Set(visible.flatMap((s) => [...(found.get(s.sessionId) ?? [])])).size, visible.length, data.sessions.length)}
-          {q && (
-            <button type="button" className="link-button" onClick={() => setQuery('')}>
+          {anyFilter && (
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => {
+                setQuery('')
+                setTopic(null)
+                setCouncil('')
+              }}
+            >
               {m.votes.reset}
             </button>
           )}
         </p>
       </div>
 
-      <PageSection id="nach-session" title={m.rd.legList.bySession} sub={m.rd.legList.bySessionSub} share={false}>
+      <PageSection id="nach-session" title={m.rd.legList.bySession} sub={m.rd.legList.bySessionSub(order === 'most')} share={false}>
+        {filtering && !visible.length && <EmptyState>{m.rd.list.none}</EmptyState>}
         <div className="rd-days lb-sessions">
           {visible.map((s) => {
             const open = isOpen(s.sessionId)
@@ -176,7 +228,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
             const res = ids.map((id) => loaded[id])
             let body: React.ReactNode = null
             if (open) {
-              if (res.some((x) => x?.state === 'error')) body = <p className="state">{m.state.error}</p>
+              if (res.some((x) => x?.state === 'error')) body = <ErrorState />
               else if (res.some((x) => !x || x.state === 'loading'))
                 body = (
                   <div className="ls-loading" aria-busy="true">
@@ -192,8 +244,8 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
                 )
               else {
                 const reps = res.flatMap((x) => (x?.state === 'ready' ? [x.data] : []))
-                const list = sortList(businessList(reps.map((r) => ({ council: (r.council === 'NR' ? 'nr' : 'sr') as CouncilKey, report: r }))), 'most')
-                const items = hit ? list.filter((x) => hit.has(x.businessId)) : list
+                const list = sortList(businessList(reps.map((r) => ({ council: (r.council === 'NR' ? 'nr' : 'sr') as CouncilKey, report: r }))), order)
+                const items = hit ? list.filter((x) => hit.has(x.businessId) && (!councilSel || x.councils.some((c) => c.council === councilSel))) : list
                 const limit = limits[s.sessionId] ?? PAGE
                 const byCouncil = (c: CouncilKey) => reps.find((r) => r.council === COUNCIL[c])
                 body = (
@@ -204,7 +256,7 @@ export function LegBusinessesPage({ data }: { data: LegislatureBoth }) {
                           key={x.businessId}
                           item={x}
                           scope={sid}
-                          councilSel={null}
+                          councilSel={councilSel}
                           topics={x.topicFields.flatMap((id) => (topicNames.has(id) ? [{ id, label: topicNames.get(id)! }] : []))}
                           report={byCouncil}
                         />

@@ -27,6 +27,7 @@ import { stackPageTitle } from './viz/stories/helpers'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
+import { ErrorState } from './layout/States'
 
 // Begleitseiten mit Texten in drei Sprachen erst bei Bedarf laden
 const MethodPage = lazy(() => orReload(import('./pages/MethodPage')).then((x) => ({ default: x.MethodPage })))
@@ -169,6 +170,14 @@ export default function App() {
       document.title = [m.nav.votes, m.council[route.council === 'nr' ? 'NR' : 'SR'], m.scope.legislatureN(Number(legScope.slice(3))), m.brand].join(' · ')
       return
     }
+    // Fraktionsseite: die Fraktion vorn, dann Rat und Zeitraum
+    if (route.page === 'group') {
+      const src = data ?? agg
+      const g = src?.groups.find((x) => x.code.toLowerCase() === route.group)
+      const period = data ? sessionTitle(data, lang, m) : agg ? m.scope.legislatureN(agg.legislature ?? 0) : null
+      document.title = [g ? m.crumbs.group(pick(g.abbr, lang)) : null, src ? m.council[src.council] : null, period, m.brand].filter(Boolean).join(' · ')
+      return
+    }
     if (legScope && agg && (route.page === 'report' || route.page === 'workshop')) {
       document.title = [...(route.page === 'workshop' ? [m.workshop.title] : []), m.council[agg.council], m.scope.legislatureN(agg.legislature ?? 0), m.brand].join(' · ')
       return
@@ -289,7 +298,7 @@ export default function App() {
       !both || both.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.sessionPage.loading}</p>
       ) : both.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : both.data ? (
         <SessionPage key={both.data.id} session={both.data} />
       ) : (
@@ -304,7 +313,7 @@ export default function App() {
       !both || both.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.rd.list.loading}</p>
       ) : both.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : both.data ? (
         <BusinessesPage key={both.data.id} session={both.data} />
       ) : (
@@ -315,7 +324,7 @@ export default function App() {
       !storiesLoad || storiesLoad.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.stories.page.loading}</p>
       ) : storiesLoad.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : storiesLoad.data ? (
         // Vorgerendert und in der Sitemap nur die Stapel der neusten Session (web/seo.ts); ältere ohne Index
         <StoriesPage key={`${route.sessionId}-${route.stack}`} stories={storiesLoad.data} stackId={route.stack} noindex={!!newestScope && newestScope !== route.sessionId} />
@@ -327,7 +336,7 @@ export default function App() {
       !legBoth || legBoth.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.legBoth.loading}</p>
       ) : legBoth.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : legBoth.data ? (
         <LegislatureBothPage key={legBoth.data.id} data={legBoth.data} />
       ) : (
@@ -342,7 +351,7 @@ export default function App() {
       !legBoth || legBoth.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.rd.legList.loading}</p>
       ) : legBoth.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : legBoth.data ? (
         <LegBusinessesPage key={legBoth.data.id} data={legBoth.data} />
       ) : (
@@ -353,7 +362,7 @@ export default function App() {
       !business || business.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.businessPage.loading}</p>
       ) : business.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : business.data ? (
         <BusinessPage key={business.data.businessId} item={business.data} />
       ) : (
@@ -364,7 +373,7 @@ export default function App() {
       aggregate?.state === 'ready' ? (
         <LegislaturePage key={aggregate.data.id} report={aggregate.data} council={route.council} scope={legScope} sessions={index.state === 'ready' ? index.data : []} />
       ) : aggregate?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
       )
@@ -374,14 +383,14 @@ export default function App() {
       aggregate?.state === 'ready' ? (
         <WorkshopPage key={aggregate.data.id} report={aggregate.data} />
       ) : aggregate?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
       )
   else if (route.page === 'group' && (legScope || reportId))
     body =
       aggregate?.state === 'error' || report?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : aggregate?.state === 'ready' && (legScope || report?.state === 'ready') ? (
         <GroupPage
           report={aggregate.data}
@@ -400,13 +409,13 @@ export default function App() {
       index.state === 'ready' ? (
         <VotesLegPage key={`${route.council}-${legScope}`} council={route.council} scope={legScope} sessions={index.data} />
       ) : index.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.state.loading}</p>
       )
   else if (!reportId) body = <p className="state wrap">{m.state.later}</p>
   else if (!report || report.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
-  else if (report.state === 'error') body = <p className="state wrap">{m.state.error}</p>
+  else if (report.state === 'error') body = <ErrorState wrap />
   else if (route.page === 'votes') body = (
       <VotesPage key={report.data.id} report={report.data} council={route.council} scope={route.scope} sessions={index.state === 'ready' ? index.data : []} />
     )

@@ -78,6 +78,11 @@ export function reportPath(lang: Lang, council: CouncilSlug, scope: string): str
   return `${base}${lang}/${council}/${scope}/`
 }
 
+// Startseite einer Sprache
+export function homePath(lang: Lang): string {
+  return `${base}${lang}/`
+}
+
 // Session beider Räte, Ziel von «Bilanz» im Kopf und von a.home-cta (11.12.2026)
 export function sessionPagePath(lang: Lang, scope: string | number): string {
   return `${base}${lang}/${scope}/`
@@ -158,8 +163,8 @@ export const NAV_EVENT = 'monitor:navigate'
 // Listenfilter ?q= gehört nur zu seiner Liste (Suche, 12.12.2026) und bleibt nur beim Wechsel der
 // Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen. Ebenso die
 // Reihenfolge ?order= der Sessionsliste (14.12.2026) und die Filter, mit denen eine Zahl auf ihre
-// Abstimmungen führt (lib/voteFilter.ts)
-const LIST_PARAMS = ['q', 'order', 'mehrheit', 'geschaeft', 'gezaehlt', 'geschlossen']
+// Abstimmungen führt (lib/voteFilter.ts), dazu der Rückweg einer Story-Karte (?story=) zur Geschäftsseite
+const LIST_PARAMS = ['q', 'order', 'mehrheit', 'geschaeft', 'gezaehlt', 'geschlossen', 'lager', 'story']
 export function carriedSearch(fromPath: string, fromSearch: string, toPath: string): string {
   const keep = new URLSearchParams(fromSearch)
   const samePage = withLang(fromPath, 'de') === withLang(toPath, 'de')

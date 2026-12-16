@@ -7,7 +7,7 @@ import { ShareButton } from '../layout/ShareButton'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { RdAccordion } from '../layout/RdParts'
-import { NumLink } from '../layout/NumLink'
+import { NumLink, NumLinks } from '../layout/NumLink'
 import { filterSearch } from '../lib/voteFilter'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
@@ -85,6 +85,24 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     path: `${session.sessionId}/`,
     title: [title, m.brand].join(' · '),
     description: withStand(lead, standHeads, m),
+    // Strukturierte Daten (auch im Vorrendern): nur Fakten aus dem Export, Zeitraum, Quelle und Datei
+    jsonLd: (url, site) => [
+      {
+        '@type': 'Dataset',
+        '@id': `${url}#dataset`,
+        name: [title, m.brand].join(' · '),
+        description: lead,
+        url,
+        inLanguage: m.locale,
+        temporalCoverage: `${session.start}/${session.end}`,
+        spatialCoverage: m.ld.place,
+        creator: { '@type': 'Organization', '@id': `${site}/#org`, name: m.brand, url: `${site}/` },
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        ...(fetched ? { dateModified: fetched } : {}),
+        isBasedOn: { '@type': 'Dataset', name: m.ld.source, description: m.ld.source, url: m.ld.sourceUrl },
+        distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site}/data/sessions/session-${session.sessionId}.json` }],
+      },
+    ],
   })
 
   return (
@@ -163,7 +181,7 @@ export function SessionPage({ session }: { session: SessionBoth }) {
           bare
           session={session}
           councils={councils}
-          cta={(c) => ({ href: reportPath(lang, c, String(session.sessionId)), label: m.sessionPage.toCouncilCta[COUNCIL[c]] })}
+          cta={(c) => ({ href: reportPath(lang, c, String(session.sessionId)), label: m.sessionPage.toCouncilCta[COUNCIL[c]](title) })}
         />
       </section>
       </div>
@@ -187,7 +205,7 @@ export function SessionMissing({ sessionId, councils }: { sessionId: string; cou
         <p className="biz-missing">{m.sessionPage.missing}</p>
         {councils.map((c) => (
           <p key={c} className="biz-missing">
-            <Link href={reportPath(lang, c, sessionId)}>{m.sessionPage.toCouncilCta[c === 'nr' ? 'NR' : 'SR']} →</Link>
+            <Link href={reportPath(lang, c, sessionId)}>{m.council[c === 'nr' ? 'NR' : 'SR']} →</Link>
           </p>
         ))}
         <p className="biz-missing">
@@ -353,11 +371,14 @@ function FinalsStat({ session, councils }: Part) {
 // Kalenderwochen der Session (lib/sessionView.ts), ein Kästchen pro Woche, begonnene gefüllt.
 // Abstimmungen aus totals.votes, Sitzungstage aus der Kopfdatei des Berichts (sonst ohne Tage).
 function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched: string; sittingDays: Partial<Record<CouncilKey, number>> }) {
-  const { m } = useI18n()
+  const { lang, m } = useI18n()
   const { week, weeks } = sessionWeek(session.start, session.end, zurichDay(new Date(fetched)))
-  const parts = councils
-    .filter((c) => session.councils[c]?.totals)
-    .map((c, i) => (i === 0 ? m.sessionPage.stateFirst : m.sessionPage.stateNext)[COUNCIL[c]](session.councils[c]!.totals.votes, sittingDays[c] ?? null))
+  const shown = councils.filter((c) => session.councils[c]?.totals)
+  const parts = shown.map((c, i) => (i === 0 ? m.sessionPage.stateFirst : m.sessionPage.stateNext)[COUNCIL[c]](session.councils[c]!.totals.votes, sittingDays[c] ?? null))
+  // Anzahl je Rat führt zur Liste dieser Session (totals.votes = Länge der Liste), gesucht im Satzteil des Rats
+  const votesText = parts.length > 0 ? `${m.sessionPage.stateVotes(parts.join(', '))} ` : ''
+  const starts = parts.reduce<number[]>((acc, p) => [...acc, votesText.indexOf(p, acc.length ? acc[acc.length - 1] + 1 : 0)], [])
+  const links = shown.map((c, i) => ({ n: session.councils[c]!.totals.votes, href: reportVotesPath(lang, session.reports?.[c], ''), from: Math.max(0, starts[i]) }))
   // Sondersessionen haben in der Regel keine Schlussabstimmungen: dann ohne diesen Zusatz
   const finalsAtEnd = session.sessionType !== SESSION_TYPE_SPECIAL
   return (
@@ -370,7 +391,7 @@ function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched
         ))}
       </div>
       <p className="sx-note">
-        {parts.length > 0 && `${m.sessionPage.stateVotes(parts.join(', '))} `}
+        {votesText && <NumLinks text={votesText} links={links} />}
         {m.sessionPage.stateEnd(formatDay(session.end, m, true), finalsAtEnd)}
       </p>
     </article>

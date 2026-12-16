@@ -9,9 +9,12 @@ export function useFilterParts(f: VoteFilter, groups: readonly Pick<Group, 'code
   const { lang, m } = useI18n()
   const codeOf = (c: string): GroupCode => (groups.find((g) => g.code.toLowerCase() === c)?.code ?? c.toUpperCase()) as GroupCode
   const parts: string[] = []
-  if (f.business != null) parts.push(m.rd.filter.business(businessNumber || String(f.business)))
+  // Geschäft mit Nummer; undefined: Nummer lädt noch (nie die interne Kennung zeigen)
+  if (f.business != null && businessNumber !== undefined) parts.push(businessNumber ? m.rd.filter.business(businessNumber) : m.rd.filter.businessAny)
+  if (f.unknown) parts.push(m.rd.filter.unknown)
   if (f.majority) parts.push(m.rd.filter.majority(listJoin(abbrs(groups, f.majority.map(codeOf), lang), m)))
   if (f.unanimous) parts.push(m.rd.filter.unanimous(abbrs(groups, [codeOf(f.unanimous)], lang)[0]))
+  else if (f.cross) parts.push(m.rd.filter.cross)
   else if (f.counted && !f.majority) parts.push(m.rd.filter.counted)
   return parts
 }

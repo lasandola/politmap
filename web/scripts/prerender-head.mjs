@@ -90,9 +90,21 @@ export function jsonLd({ kind, lang, url, description, site, coverage, downloads
   return null
 }
 
-export function headFor({ lang, path, kind, title, description, site, coverage, downloads, brand }) {
+// JSON-LD, das die App selbst in den Kopf schreibt (lib/pageHead.ts), für das Vorrendern übernehmen: nur
+// der Graph, Adressen des lokalen Servers auf die Website umgeschrieben. Ungültiges JSON: nichts.
+export function pageGraph(text, origin, site) {
+  if (!text) return null
+  try {
+    const graph = JSON.parse(String(text).split(origin).join(site))['@graph']
+    return Array.isArray(graph) && graph.length ? graph : null
+  } catch {
+    return null
+  }
+}
+
+export function headFor({ lang, path, kind, title, description, site, coverage, downloads, brand, pageLd }) {
   const url = `${site}/${lang}/${path}`
-  const ld = jsonLd({ kind, lang, url, description, site, coverage, downloads, brand })
+  const ld = jsonLd({ kind, lang, url, description, site, coverage, downloads, brand }) ?? pageLd ?? null
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,

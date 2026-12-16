@@ -16,6 +16,7 @@ import { sessionTitle } from '../lib/sessions'
 import { finalSide } from '../lib/sessionView'
 import { useTopicParam } from '../lib/topics'
 import { type Load, useReport } from '../lib/useReport'
+import { ErrorState, EmptyState } from '../layout/States'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 const PAGE = 20 // Karten pro Schritt («Weitere … zeigen»), nur Anzeige
@@ -29,7 +30,7 @@ export function BusinessesPage({ session }: { session: SessionBoth }) {
   const nr = useReport(session.reports.nr ?? null)
   const sr = useReport(session.reports.sr ?? null)
   const loads = [nr, sr].filter((x): x is Load<SessionReport> => x !== null)
-  if (loads.some((x) => x.state === 'error')) return <p className="state wrap">{m.state.error}</p>
+  if (loads.some((x) => x.state === 'error')) return <ErrorState wrap />
   if (loads.some((x) => x.state === 'loading'))
     return (
       <p className="state wrap" aria-busy="true">
@@ -170,7 +171,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
       </PageSection>
 
       <PageSection id="in-beratung" title={`${m.rd.list.openTitle} · ${open.length}`} sub={m.rd.list.openSub(order === 'most')}>
-        {open.length === 0 && <p className="state">{m.rd.list.none}</p>}
+        {open.length === 0 && <EmptyState>{m.rd.list.none}</EmptyState>}
         <ul className="rd-cards">{open.slice(0, shownCount).map(card)}</ul>
         {open.length > shownCount && (
           <p className="rd-more">

@@ -5,11 +5,12 @@ import { useI18n } from '../i18n'
 // «Teilen» je Abschnitt: teilt die Adresse der Seite mit dem Sprung zum Abschnitt.
 // Mit Web Share API (Handy) das Teilen-Menü des Geräts, sonst Kopieren in die Zwischenablage mit
 // Rückmeldung. Kein Bild, nur der Link. title: Name des Abschnitts für das Teilen-Menü und den Vorleser.
-export function ShareButton({ anchor, title, iconOnly = false }: { anchor: string; title: string; iconOnly?: boolean }) {
+// path: andere Seite als die aktuelle (z. B. Story-Karte im Betrachter: Seite ihres Stapels)
+export function ShareButton({ anchor, title, iconOnly = false, path, className }: { anchor: string; title: string; iconOnly?: boolean; path?: string; className?: string }) {
   const { m } = useI18n()
   const [done, setDone] = useState(false)
   const share = async () => {
-    const url = `${location.origin}${location.pathname}#${anchor}`
+    const url = `${location.origin}${path ?? location.pathname}#${anchor}`
     try {
       if (typeof navigator.share === 'function') {
         await navigator.share({ title: `${title} · ${m.brand}`, url })
@@ -24,7 +25,7 @@ export function ShareButton({ anchor, title, iconOnly = false }: { anchor: strin
   }
   return (
     <>
-      <button type="button" className={`btn-share${iconOnly ? ' icon-only' : ''}`} onClick={share} aria-label={m.share.aria(title)}>
+      <button type="button" className={className ?? `btn-share${iconOnly ? ' icon-only' : ''}`} onClick={share} aria-label={m.share.aria(title)} title={iconOnly ? m.share.label : undefined}>
         <ShareIcon />
         {!iconOnly && <span aria-hidden="true">{done ? m.share.copied : m.share.label}</span>}
       </button>
