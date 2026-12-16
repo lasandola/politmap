@@ -23,6 +23,11 @@ const FRESH_SECONDS = 300;       // Passkey hinzufügen oder löschen nur so lan
 // Die Grenzen sind nur Form und Grösse; die Textregeln prüft inhalte.yml (pipeline.texts apply-draft).
 const KINDS = ['teaser', 'summary', 'summaryEasy'];
 const LANGS = ['de', 'fr', 'it'];
+// Harte Regeln wie review.hard_checks in config/texts.yaml (Probe tests/test_redaktion.py): Nur
+// sie darf eine Freigabe übersteuern (override, seit 0.18.0). Fest hier statt aus ki-texte.json,
+// damit die Prüfung nicht von einer fehlenden oder veralteten Dashboard-Datei abhängt.
+const HARD_CHECKS = ['person_name', 'sentence_without_fact', 'unknown_fact', 'fact_marker',
+    'quote_not_found', 'missing_text', 'wrong_language'];
 const MAX_BUSINESSES = 50;          // Geschäfte pro Entwurf
 const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
@@ -280,10 +285,47 @@ function lang_list(mixed $value): ?array
     return count(array_unique($value)) === count($value) ? $value : null;
 }
 
+// Übersteuern einer Freigabe (docs/texte.md, Entwurf übernehmen): {Sprache: [harte Regel, …]},
+// nicht leer; jede Sprache bekannt und unter languages derselben Aktion, jede Liste nicht leer,
+// jede Regel aus HARD_CHECKS und je Sprache einmal. Bereinigt in der Folge von LANGS und
+// HARD_CHECKS. Die Meldung wiederholt keinen unbekannten Wert.
+function override_map(mixed $value, array $langs): array
+{
+    if (!is_array($value) || $value === [] || array_is_list($value)) {
+        return [null, 'Übersteuern ohne Sprachen'];
+    }
+    foreach ($value as $lang => $checks) {
+        if (!is_string($lang) || !in_array($lang, LANGS, true)) {
+            return [null, 'Übersteuern mit unbekannter Sprache'];
+        }
+        if (!in_array($lang, $langs, true)) {
+            return [null, "Übersteuern in $lang ohne Freigabe dieser Sprache"];
+        }
+        if (!is_array($checks) || !array_is_list($checks) || $checks === []) {
+            return [null, "Übersteuern in $lang ohne Regeln"];
+        }
+        foreach ($checks as $check) {
+            if (!is_string($check) || !in_array($check, HARD_CHECKS, true)) {
+                return [null, "Übersteuern in $lang: nur harte Regeln (" . implode(', ', HARD_CHECKS) . ')'];
+            }
+        }
+        if (count(array_unique($checks)) !== count($checks)) {
+            return [null, "Übersteuern in $lang: Regel doppelt"];
+        }
+    }
+    $out = [];
+    foreach (LANGS as $lang) {
+        if (isset($value[$lang])) {
+            $out[$lang] = array_values(array_filter(HARD_CHECKS, fn ($c) => in_array($c, $value[$lang], true)));
+        }
+    }
+    return [$out, null];
+}
+
 // KI-Texte im Entwurf (Bauplan Abschnitt 6): pro Geschäft die Basis (SHA-256 der Datei, die das
-// Dashboard gelesen hat), Aktionen pro Textart (approve mit Sprachen, reject, reset) und
-// Bearbeitungen pro Satz (Text mit Belegen oder delete). Nur Form und Grösse; ob die Basis zu
-// main passt und was die Regeln danach sagen, prüft inhalte.yml.
+// Dashboard gelesen hat), Aktionen pro Textart (approve mit Sprachen und optional override,
+// reject, reset) und Bearbeitungen pro Satz (Text mit Belegen oder delete). Nur Form und Grösse;
+// ob die Basis zu main passt und was die Regeln danach sagen, prüft inhalte.yml.
 function validate_businesses(mixed $part): array
 {
     if (!is_array($part) || $part === [] || array_is_list($part)) {
@@ -318,7 +360,7 @@ function validate_businesses(mixed $part): array
         }
         $cleanActions = [];
         foreach ($actions as $a) {
-            if (!is_array($a) || !only_keys($a, ['kind', 'action', 'languages'])
+            if (!is_array($a) || !only_keys($a, ['kind', 'action', 'languages', 'override'])
                 || !in_array($a['kind'] ?? null, KINDS, true)
                 || !in_array($a['action'] ?? null, ['approve', 'reject', 'reset'], true)) {
                 return [null, "$where: Aktion ungültig"];
@@ -333,8 +375,17 @@ function validate_businesses(mixed $part): array
                     return [null, "$where: Freigabe ohne gültige Sprachen"];
                 }
                 $clean['languages'] = $langs;
+                if (array_key_exists('override', $a)) {
+                    [$override, $error] = override_map($a['override'], $langs);
+                    if ($error !== null) {
+                        return [null, "$where: {$a['kind']}: $error"];
+                    }
+                    $clean['override'] = $override;
+                }
             } elseif (($a['languages'] ?? []) !== []) {
                 return [null, "$where: Sprachen nur beim Freigeben"];
+            } elseif (array_key_exists('override', $a)) {
+                return [null, "$where: Übersteuern nur beim Freigeben"];
             }
             $cleanActions[$a['kind']] = $clean;
         }

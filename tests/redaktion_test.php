@@ -98,6 +98,39 @@ $ok = $biz([
         ['kind' => 'summary', 'lang' => 'fr', 'sentence' => 4, 'delete' => true]],
 ]);
 check($ok[1] === null && $ok[0]['files'] === [] && count($ok[0]['businesses']['20254111']['actions']) === 3, 'KI-Entwurf gültig');
+// Harte Regeln übersteuern (override, seit config/texts.yaml 0.18.0): nur beim Freigeben, pro
+// freigegebener Sprache eine Liste harter Regeln; bereinigt in der Folge von LANGS und HARD_CHECKS
+$approve = fn (array $extra, array $langs = ['de', 'fr']) => $biz(['actions' => [['kind' => 'summary', 'action' => 'approve', 'languages' => $langs] + $extra]]);
+$over = $approve(['override' => ['fr' => ['sentence_without_fact', 'person_name'], 'de' => ['person_name']]]);
+check($over[1] === null && $over[0]['businesses']['20254111']['actions'][0] === ['kind' => 'summary', 'action' => 'approve',
+    'languages' => ['de', 'fr'], 'override' => ['de' => ['person_name'], 'fr' => ['person_name', 'sentence_without_fact']]], 'Übersteuern gültig, bereinigt');
+check(json_encode($over[0]['businesses']['20254111']['actions'][0]['override']) === '{"de":["person_name"],"fr":["person_name","sentence_without_fact"]}',
+    'Übersteuern bleibt ein Objekt');
+check($approve([])[0]['businesses']['20254111']['actions'][0] === ['kind' => 'summary', 'action' => 'approve', 'languages' => ['de', 'fr']],
+    'Freigabe ohne Übersteuern ohne Feld override');
+check($approve(['override' => ['it' => HARD_CHECKS]], ['it'])[1] === null, 'jede harte Regel lässt sich nennen');
+$badOverride = [
+    'leer' => ['override' => []],
+    'Liste statt Objekt' => ['override' => [['person_name']]],
+    'Text statt Objekt' => ['override' => 'person_name'],
+    'unbekannte Sprache' => ['override' => ['en' => ['person_name']]],
+    'Sprache ohne Freigabe' => ['override' => ['it' => ['person_name']]],
+    'Regeln leer' => ['override' => ['de' => []]],
+    'Regeln als Text' => ['override' => ['de' => 'person_name']],
+    'Regeln als Objekt' => ['override' => ['de' => ['a' => 'person_name']]],
+    'weiche Regel' => ['override' => ['de' => ['number_not_in_quotes']]],
+    'Regel kein Text' => ['override' => ['de' => [1]]],
+    'Regel doppelt' => ['override' => ['de' => ['person_name', 'person_name']]],
+];
+foreach ($badOverride as $name => $extra) {
+    check(str_contains((string) $approve($extra)[1], 'Übersteuern'), "Übersteuern abgelehnt: $name");
+}
+check(!str_contains((string) $approve(['override' => ['de' => ['<script>']]])[1], '<script>')
+    && !str_contains((string) $approve(['override' => ['xx' => ['person_name']]])[1], 'xx'), 'Meldung ohne unbekannten Wert');
+foreach (['reject', 'reset'] as $action) {
+    check($biz(['actions' => [['kind' => 'teaser', 'action' => $action, 'override' => ['de' => ['person_name']]]]])[1] !== null,
+        "Übersteuern abgelehnt bei $action");
+}
 check(validate_draft(['files' => ['about' => ['t' => 'x']], 'base' => ['about' => $h],
     'businesses' => ['20254111' => ['base' => $h, 'actions' => [['kind' => 'teaser', 'action' => 'reject']]]]])[1] === null,
     'Seiten und KI-Texte zusammen');
@@ -183,6 +216,9 @@ check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['wo
 // Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
 $model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');
 check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as const") && str_contains($model, "LANGS = ['de', 'fr', 'it'] as const"), 'Textarten wie im Dashboard');
+// Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py)
+$fixture = json_decode((string) file_get_contents(__DIR__ . '/../web/scripts/fixtures/ki-texte.json'), true);
+check(($fixture['hard'] ?? null) === HARD_CHECKS, 'Harte Regeln wie in den Testdaten des Dashboards');
 
 // Passkeys: Bibliothek als feste Kopie (deploy/redaktion/passkeys/README.md). Ein Update ist ein
 // eigener PR: Dateien aus dem neuen Tag, Prüfsummen hier und README nachführen.
