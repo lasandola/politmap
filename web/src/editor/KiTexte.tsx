@@ -193,15 +193,17 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
   const inScope = useMemo(() => (data ? data.businesses.filter((b) => inSession(b, f0)) : []), [data, f0.session, f0.sub]) // eslint-disable-line react-hooks/exhaustive-deps
   const c = counts(inScope)
   const why = reasonOptions(inScope)
-  // Gibt es den gewählten Grund in dieser Auswahl nicht mehr, gilt «Jeder Grund»
-  const f: Filter = { ...f0, why: why.some(([w]) => w === f0.why) ? f0.why : '' }
+  // Gibt es den gewählten Grund in dieser Auswahl nicht mehr, gilt «Jeder Grund»; ist die Kachel
+  // des gewählten Stands hier nicht zu sehen (z. B. nach dem Wechsel der Session), gelten alle
+  const groupShown = !f0.group || GROUPS.some((g) => g.key === f0.group && (g.always || c[g.key]))
+  const f: Filter = { ...f0, why: why.some(([w]) => w === f0.why) ? f0.why : '', group: groupShown ? f0.group : '' }
   const list = useMemo(() => (data ? filterList(data.businesses, f) : []), [data, f.session, f.sub, f.group, f.why, f.q]) // eslint-disable-line react-hooks/exhaustive-deps
   const cur = data?.businesses.find((b) => b.id === curId) ?? null
   const kind: Kind = kindSel ?? (cur ? (KINDS.find((x) => cur.kinds[x].state !== 'freigegeben' && cur.kinds[x].state !== 'hand') ?? 'teaser') : 'teaser')
   const overlay = narrow && !!cur
 
   const update = (p: Partial<Filter>) => {
-    setFilter((x) => ({ ...x, session: session0, why: f.why, ...p }))
+    setFilter((x) => ({ ...x, session: session0, why: f.why, group: f.group, ...p }))
     setShown(PAGE)
   }
 
@@ -299,7 +301,7 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
               <div className="ki-tiles" role="group" aria-label="Nach Stand filtern">
                 <button type="button" className="ki-tile" aria-pressed={!f.group} onClick={() => update({ group: '' })}>
                   <b>{inScope.length}</b>
-                  <span>Geschäfte mit Abstimmung</span>
+                  <span>Geschäfte mit Abstimmung{session0 !== 'alle' && data.sessions[session0] ? ` in der ${data.sessions[session0]}` : ''}</span>
                 </button>
                 {GROUPS.filter((g) => g.always || c[g.key]).map((g) => (
                   <button key={g.key} type="button" className="ki-tile" aria-pressed={f.group === g.key} onClick={() => update({ group: f.group === g.key ? '' : g.key })}>

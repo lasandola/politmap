@@ -8,9 +8,9 @@ name: Inhalte
 # - Job «pruefen» holt den Entwurf von der Website, schreibt nur web/src/content/seiten/*.json
 #   und prüft wie die CI (check-content, npm test, Build). Er hat kein Schreibrecht.
 # - KI-Texte (Teil `businesses` aus dem Dashboard, docs/inhalte.md): Derselbe Job lädt die
-#   Rohdaten der Legislatur (Regeln wie «Name eines Ratsmitglieds», Quelle) und übernimmt
-#   Freigaben, Ablehnungen und Bearbeitungen mit `pipeline.texts apply-draft` (Basis-Hash wie
-#   auf main, sonst Abbruch; Abbruch auch, wenn eine Bearbeitung ein Ratsmitglied nennt;
+#   Rohdaten der Legislaturen der Geschäfte im Entwurf (Regeln wie «Name eines Ratsmitglieds»,
+#   Quelle) und übernimmt Freigaben, Ablehnungen und Bearbeitungen mit
+#   `pipeline.texts apply-draft` (Basis-Hash wie auf main, sonst Abbruch; Abbruch auch, wenn eine Bearbeitung ein Ratsmitglied nennt;
 #   Regeln und Status neu), danach tests/test_texts_content.py.
 #   Erlaubt sind danach nur web/src/content/seiten/*.json und content/businesses/<id>.yaml der
 #   Geschäfte im Entwurf, nur geändert, nichts neu.
@@ -96,24 +96,24 @@ jobs:
           MONITOR_REPO: ${{ github.repository }}
         run: |
           uv sync --locked
+          # Legislaturen der Geschäfte im Entwurf und die neuste mit KI-Texten (Namen neu Gewählter
+          # für person_name), gerechnet wie im Dashboard (pipeline/texts/dashboard.py)
           legislatures=$(uv run python - "$RUNNER_TEMP/ids.txt" <<'PY'
-          import re
           import sys
           from pathlib import Path
 
-          import yaml
+          from pipeline.texts import store
+          from pipeline.texts.dashboard import text_legislatures
 
-          found = set()
-          for bid in Path(sys.argv[1]).read_text(encoding="utf-8").split():
-              path = Path("content/businesses") / f"{bid}.yaml"
-              if path.is_file():
-                  record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-                  snapshot = str((record.get("source") or {}).get("snapshot") or "")
-                  if m := re.search(r"session_(\d+)", snapshot):
-                      found.add(int(m.group(1)) // 100)
+          ids = set(Path(sys.argv[1]).read_text(encoding="utf-8").split())
+          records = [r for _, r in store.all_records()]
+          found = text_legislatures(r for r in records if str(r.get("id")) in ids)
+          if found:
+              found.add(max(text_legislatures(records)))
           print(" ".join(str(n) for n in sorted(found)))
           PY
           )
+          [ -n "$legislatures" ] || { echo "::error::Keine Datei unter content/businesses/ zu den Geschäften im Entwurf"; exit 1; }
           for legislature in $legislatures; do
             uv run python -m pipeline.texts download --legislature "$legislature"
           done
