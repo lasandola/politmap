@@ -2,7 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../styles.css'
 import './editor.css'
-import { Editor } from './Editor'
+import './kiTexte.css'
+import { EditorRoot } from './EditorRoot'
 
 // Einstieg des Editors (editor.html), getrennt von der Website: eigener Build nach dist-editor/,
 // nie im Upload der Website, nie in Sitemap oder robots.txt.
@@ -11,6 +12,6 @@ root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Editor />
+    <EditorRoot />
   </StrictMode>,
 )
