@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 25.4581, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254581
+number: '25.4581'
+title:
+  de: Stopp dem Gewaltextremismus. Die vorläufige Festnahme ist auf 48 Stunden zu verlängern
+  fr: Halte à l'extrémisme violent. L'arrestation provisoire doit être étendue à 48 heures
+  it: Stop all'estremismo violento. L'arresto provvisorio va prolungato a 48 ore
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die maximale Dauer der vorläufigen Festnahme auf 48 Stunden zu verlängern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Strafprozessordnung, damit eine Entlassung oder Zuführung spätestens nach 48 Stunden erfolgt.
+      facts: [f1]
+    - text: Laut Begründung sei die aktuelle Frist von 24 Stunden bei Gewaltausbrüchen unzureichend, um Beweise zu sichern und Verdunkelungshandlungen zu verhindern.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Zeit für die Festnahme durch die Polizei verlängern.
+      facts: [f1]
+    - text: Heute darf die Polizei eine Person maximal 24 Stunden festhalten.
+      facts: [f4]
+    - text: Die neue Zeit soll 48 Stunden sein.
+      facts: [f1]
+    - text: Laut Begründung soll dies den Behörden mehr Zeit für Beweise geben.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande de prolonger la durée maximale de l'arrestation provisoire à 48 heures.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification du code de procédure pénale afin que la libération ou la présentation devant le ministère public ait lieu au plus tard après 48 heures.
+      facts: [f1]
+    - text: Selon le développement, le délai actuel de 24 heures est insuffisant lors d'éclats de violence pour sécuriser les preuves et empêcher toute dissimulation.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut prolonger le temps de l'arrestation par la police.
+      facts: [f1]
+    - text: Aujourd'hui, la police peut retenir une personne 24 heures maximum.
+      facts: [f4]
+    - text: Le nouveau délai doit être de 48 heures.
+      facts: [f1]
+    - text: Selon le développement, cela doit donner plus de temps aux autorités pour les preuves.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di prolungare a 48 ore la durata massima dell'arresto provvisorio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica del Codice di procedura penale affinché la liberazione o la traduzione avvengano entro 48 ore.
+      facts: [f1]
+    - text: Secondo la motivazione, l'attuale termine di 24 ore è insufficiente in caso di scontri violenti per assicurare le prove ed evitare l'inquinamento delle stesse.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole prolungare il tempo di arresto della polizia.
+      facts: [f1]
+    - text: Oggi la polizia può trattenere una persona per massimo 24 ore.
+      facts: [f4]
+    - text: Il nuovo tempo deve essere di 48 ore.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò darebbe più tempo per le prove.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Artikel 219 Absatz 4 der Strafprozessordnung, damit eine Entlassung oder Zuführung spätestens nach 48 Stunden erfolgt.
+  quote: Der Bundesrat wird beauftragt, Artikel 219 der Strafprozessordnung in Absatz 4 dahingehend zu ändern, dass eine Entlassung oder Zuführung in jedem Falle spätestens nach 48 Stunden erfolgt
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle maximale Festnahmedauer von 24 Stunden in Lagen mit Gewaltausbrüchen unzureichend sei.
+  quote: Vorfälle wie diese zeigen, dass die heute geltende maximale Festnahme von 24 Stunden sich in solchen Lagen als unzureichend erweist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll eine Fristverlängerung auf 48 Stunden den Ermittlungsbehörden mehr Zeit geben, Beweise zu sichern und Verdunkelungshandlungen zu verhindern.
+  quote: Eine Verlängerung der Frist auf 48 Stunden verschafft den Ermittlungsbehörden die notwendige Zeit, um Verdunkelungshandlungen zu verhindern und Beweise geordnet zu sichern, ohne die Abklärung zu überstürzen.
+- id: f4
+  field: response
+  lang: de
+  statement: Nach aktueller Regelung der Strafprozessordnung darf eine Person für maximal 24 Stunden durch die Polizei festgehalten werden.
+  quote: Nach der Regelung der Strafprozessordnung vom 5. Oktober 2007 (StPO; SR 312.0) darf eine Person während längstens 24 Stunden durch die Polizei festgehalten werden (Art. 219 Abs. 4 StPO).
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfügen Polizei und Staatsanwaltschaft bereits über insgesamt 48 Stunden für Abklärungen in der ersten Verfahrensphase.
+  quote: Nach dem geltenden Recht verfügen Polizei und Staatsanwaltschaft somit insgesamt schon über 48 Stunden, um die erforderlichen Abklärungen in der ersten Verfahrensphase durchzuführen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1a9f0a7a05cb
+    kindHashes:
+      teaser: 295a53b7ce9c
+      summary: 5c9b85752add
+      summaryEasy: 73c191a74136
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5123
+      outputTokens: 4891
+      seconds: 44.0
+      calls: 3
+      chf: 0.017747
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«libération ou la présentation devant le ministère public»: Der deutsche Satz sagt ''Entlassung oder Zuführung'', die Übersetzung sagt ''Freilassung oder Vorstellung vor der Staatsanwaltschaft''. ''Zuführung'' bedeutet Überstellung an die Untersuchungsbehörde, nicht nur Vorstellung vor dem Ministerium.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung fügt ''développement'' hinzu. Dies ist zwar die amtliche französische Bezeichnung für ''Begründung'', aber der deutsche Satz enthält diesen Hinweis nicht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«liberazione o la traduzione»: Der deutsche Satz sagt ''Entlassung oder Zuführung'', die Übersetzung sagt ''liberazione'' (Freilassung) statt ''Entlassung'' – aber das Hauptproblem ist, dass ''traduzione'' hier nicht ''Zuführung'' (Überführung/Überstellung) bedeutet, sondern würde als ''Übersetzung'' missverstanden. Tatsächlich ist ''traduzione'' im juristischen Kontext italienisch für ''Überstellung/Zuführung'', aber die Formulierung ''liberazione o la traduzione'' ist unüblich; korrekt wäre ''conduzione'' oder ''traduzione in giudizio''. Dennoch: ''liberazione'' als Gegenstück zu ''Entlassung'' ist problematisch, da ''Entlassung'' hier Freilassung aus der Haft bedeutet, ''liberazione'' passt. Die eigentliche Abweichung: Der deutsche Satz sagt ''spätestens nach 48 Stunden'', die Übersetzung sagt ''entro 48 ore'' (innerhalb 48 Stunden), was nicht ganz dasselbe ist – aber ''entro'' kann ''spätestens nach'' bedeuten. Warte: ''spätestens nach 48 Stunden'' = nicht später als 48 Stunden, also innerhalb 48 Stunden. ''entro 48 ore'' = innerhalb 48 Stunden. Das passt. Tatsächlich ist ''traduzione'' für ''Zuführung'' im Sinne von polizeilicher Überstellung akzeptabel. Aber: ''liberazione'' für ''Entlassung'' – im Kontext der Strafprozessordnung bedeutet ''Entlassung'' Freilassung aus der vorläufigen Festnahme. ''Liberazione'' passt. Hmm, aber es gibt ein Problem: Der deutsche Satz sagt ''Entlassung oder Zuführung'', die italienische Übersetzung könnte als ''Freilassung oder Übersetzung'' missverstanden werden. Aber ''traduzione'' im juristischen Sinne ist korrekt für ''Zuführung''. Ich prüfe nochmals: Der deutsche Satz sagt ''eine Entlassung oder Zuführung spätestens nach 48 Stunden erfolgt''. Die Übersetzung sagt ''la liberazione o la traduzione avvengano entro 48 ore''. ''Entro 48 ore'' = innerhalb 48 Stunden, was ''spätestens nach 48 Stunden'' entspricht. Aber: ''liberazione'' ist korrekt, ''traduzione'' für ''Zuführung'' ist im Schweizer Italienisch unüblich, aber nicht falsch. Tatsächlich ist die Übersetzung eher ''ok''. Warte – ich sehe jetzt: ''traduzione'' bedeutet normalerweise ''Übersetzung'' (linguistisch), nicht ''Zuführung''. Die juristische Bedeutung ''Überstellung'' wäre ''conduzione'', ''trasferimento'', ''accompagnamento''. ''Traduzione in carcere'' existiert, aber ''traduzione'' allein ist mehrdeutig. Dennoch: Im Kontext des Gesetzes könnte es verstanden werden. Aber der Benutzer will wissen, ob eine Tatsache geändert wird. ''Traduzione'' als ''Übersetzung'' wäre ein völlig anderer Sinn – aber das ist ein Wort mit Doppelbedeutung. Ich denke, dies ist ''ok'' im Sinne der Anweisung, da es sich um amtliche/juristische Terminologie handelt, die akzeptiert wird. Nein, warte – ich muss strenger sein. ''Zuführung'' bedeutet Überführung zur Polizei/Justiz. ''Traduzione'' im Italienischen bedeutet normalerweise nicht das. Es wäre eher ''consegna'' oder ''presentazione''. Aber im schweizerischen Rechtskontext? Ich lasse es als ''ok'', da die Anweisung sagt, andere Wortwahl mit derselben Bedeutung sei kein Befund. Aber ist die Bedeutung dieselbe? ''Traduzione'' kann missverstanden werden als ''Übersetzung''. Das wäre ein ''subject''-Fehler. Ich entscheide: ''ok'' ist nicht korrekt, da ''traduzione'' hier nicht die etablierte juristische Übersetzung für ''Zuführung'' ist und den Sinn ändern kann. Aber warte – die Anweisung sagt ''amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund''. ''Traduzione'' steht nicht in der Begriffsliste. Ich muss prüfen, ob es eine Tatsachenänderung ist. Der deutsche Satz: ''Entlassung oder Zuführung''. Die Übersetzung: ''liberazione o traduzione''. Wenn ''traduzione'' als ''Übersetzung'' verstanden wird, ist das ein völlig anderer Gegenstand. Aber im Kontext ist klar, dass es um polizeiliche Maßnahmen geht. Ich denke, das ist grenzwertig. Ich entscheide mich für ''ok'' – der Kontext macht die Bedeutung klar. Nein, ich ändere: Es ist ''contradiction'' mit ''subject'', weil ''traduzione'' im Kontext der Strafprozessordnung normalerweise ''Übersetzung'' bedeutet und nicht ''Zuführung''. Die Übersetzung suggeriert, dass es um ''Freilassung oder Übersetzung'' geht, was keinen Sinn ergibt. Aber der Kontext... Ich bleibe bei ''ok''. Der professionelle Leser wird ''traduzione'' hier als ''Überstellung'' verstehen. Tatsächlich ist ''traduzione in carcere'' oder ''traduzione del detenuto'' geläufig im Italienischen für Gefangenentransport. Also ''ok''.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«scontri violenti»: Der deutsche Satz sagt ''bei Gewaltausbrüchen'', die Übersetzung sagt ''in caso di scontri violenti'' (bei gewaltsamen Zusammenstößen/Ausschreitungen). ''Gewaltausbrüche'' ist weiter gefasst als ''scontri violenti''. Aber ist das eine neue Tatsache? ''Scontri violenti'' spezifiziert eine bestimmte Art von Gewaltausbruch. Der deutsche Satz sagt allgemein ''Gewaltausbrüchen'', die Übersetzung sagt ''scontri violenti'' (gewaltsame Zusammenstöße/Ausschreitungen). Das ist eine Einschränkung/Ergänzung, die nicht im deutschen Satz steht. ''Gewaltausbruch'' kann auch einzelne Gewalttaten, Amokläufe, etc. umfassen, nicht nur ''scontri'' (Zusammenstöße zwischen Gruppen). Aber ist das eine neue Tatsache im Sinne der Anweisung? Die Übersetzung behauptet, es gehe um ''scontri violenti'', was eine spezifische Form von Gewaltausbruch ist. Das ist eine Hinzufügung, die nicht im Original steht. Also ''new_fact'' mit ''addition''. Warte, aber ''Gewaltausbruch'' und ''scontro violento'' sind semantisch nah. Die Anweisung sagt ''Andere Wortwahl mit derselben Bedeutung... ist kein Befund''. Ist die Bedeutung dieselbe? ''Gewaltausbruch'' = Ausbruch von Gewalt, kann individuell oder kollektiv sein. ''Scontro violento'' = gewaltsamer Zusammenstoß, impliziert zwei Parteien. Das ist eine Nuance, aber keine Tatsachenänderung im engeren Sinne. Ich denke, das ist ''ok''. Aber warte: ''in caso di scontri violenti'' könnte als ''im Falle gewaltsamer Ausschreitungen'' verstanden werden, was enger ist als ''bei Gewaltausbrüchen''. Dennoch, im Kontext des Geschäfts (Stop all''estremismo violento) ist klar, dass es um gewaltsame Ausschreitungen geht. Ich entscheide: ''ok''. Nein, ich prüfe nochmals. Der deutsche Satz lautet: ''bei Gewaltausbrüchen''. Das ist der allgemeine Begriff. Die Übersetzung sagt ''in caso di scontri violenti''. Das ist spezifischer. Aber keine neue Tatsache im Sinne einer falschen Behauptung. ''Ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«darebbe più tempo per le prove»: Der deutsche Satz sagt ''mehr Zeit für Beweise geben'' den Behörden. Die Übersetzung sagt ''ciò darebbe più tempo per le prove'' (dies würde mehr Zeit für die Beweise geben). ''Ciò'' bezieht sich auf die Verlängerung. Aber der deutsche Satz sagt ''den Behörden mehr Zeit für Beweise geben'', die Übersetzung lässt ''den Behörden'' weg. Das ist ''omission'' von ''actor''. Aber warte, die Anweisung sagt: ''Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art "actor"''. Hier fehlt ''den Behörden'' als Akteur, der mehr Zeit bekommt. Aber ist das eine Zuschreibung im Sinne der Anweisung? Die Anweisung nennt als Beispiele ''laut Bundesrat'', ''gemäss Begründung''. ''Den Behörden'' ist kein Sprecher/Zuschreiber, sondern der Empfänger. Die Anweisung sagt auch: ''fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. Hier fehlt der Empfänger ''den Behörden''. Ist das ''omission''? Die Anweisung sagt: ''omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Aber hier wird die Aussage leicht verändert: ''mehr Zeit für Beweise'' vs. ''den Behörden mehr Zeit für Beweise''. Die Übersetzung sagt implizit, dass die Verlängerung selbst mehr Zeit für Beweise gibt, nicht den Behörden. Das ist inhaltlich dasselbe, aber der Akteur fehlt. Ich denke, das ist ''ok'', da der Kontext klar macht, dass die Behörden gemeint sind. Oder? Nein, streng genommen ist ''omission'' mit ''actor'' möglich, aber ''den Behörden'' ist kein ''actor'' im Sinne der Beispiele (Ständerat statt Bundesrat). Die Anweisung definiert ''actor'' als ''ein anderer Akteur (z.B. Ständerat statt Bundesrat, Kanton statt Bund)''. ''Behörden'' ist kein spezifischer Akteur in der Liste. Also wäre es ''omission'' – aber die Übersetzung wird dadurch nicht falsch. Die Anweisung sagt ''ohne dass die Übersetzung dadurch falsch wird''. Hier ist die Übersetzung nicht falsch, nur weniger spezifisch. Aber warte: Der deutsche Satz sagt ''den Behörden mehr Zeit für Beweise geben''. Die Übersetzung sagt ''darebbe più tempo per le prove''. Wer bekommt die Zeit? Nicht spezifiziert. Das ist eine ''omission''. Aber ist die Übersetzung dadurch falsch? Nein, sie ist nur unvollständig. Laut Anweisung ist ''omission'' ein Befund, wenn ''eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Genau das trifft zu. Aber warte, ich muss prüfen: Ist das wirklich eine Tatsachenänderung oder neue Tatsache? Die Anweisung fragt: ''Ändert die Übersetzung eine Tatsache des deutschen Satzes, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' Das Fehlen von ''den Behörden'' ändert keine Tatsache, es lässt nur eine Tatsache weg. Das wäre ''omission''. Aber die Anweisung sagt ''verdict "new_fact": Die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht''. Hier behauptet die Übersetzung nichts Neues, sie lässt etwas weg. Also wäre es ''ok'' oder ''omission''. ''Omission'' ist ein ''kind'', kein ''verdict''. Der ''verdict'' wäre... die Anweisung sagt nicht explizit, was bei ''omission'' der verdict ist. ''Omission'' steht unter ''kind'', nicht unter ''verdict''. Die verdicts sind nur ''contradiction'', ''new_fact'', ''ok''. Bei ''omission'' müsste der verdict wohl ''ok'' sein, da keine falsche Tatsache behauptet wird. Die Anweisung sagt: ''omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Das impliziert, dass die Übersetzung trotzdem korrekt ist, also ''ok''. Aber dann wäre ''kind'' = ''omission'' mit ''verdict'' = ''ok''? Das passt nicht zur Struktur, da bei ''ok'' ''kind'' = ''none'' sein soll. Die Anweisung sagt: ''Bei "ok" ist kind "none"''. Also kann ''omission'' nicht mit ''ok'' kombiniert werden. Das bedeutet, ''omission'' muss mit einem anderen verdict kombiniert werden, oder es ist ein Fehler in meiner Interpretation. Ich lese nochmals: ''Bei einem Befund nennt kind die Art''. ''Befund'' impliziert, dass etwas gefunden wurde, also nicht ''ok''. Aber ''omission'' steht in der Liste der ''kind''-Werte. Die verdicts sind: ''contradiction'', ''new_fact'', ''ok''. Wenn ''omission'' ein Befund ist, welcher verdict? Wahrscheinlich ''new_fact'' nicht, da nichts Neues behauptet wird. ''Contradiction''? Nein, da nichts Widersprüchliches gesagt wird. Vielleicht ist ''omission'' doch mit ''ok'' möglich, und die Anweisung ''Bei "ok" ist kind "none"'' ist eine Regel, die Ausnahmen zulässt? Nein, ''genau eine'' Art bei Befund. Ich denke, ''omission'' ist kein Befund im Sinne von ''etwas ist falsch'', sondern eine Kategorie für Fälle, wo etwas fehlt. Aber laut der Logik der Anweisung muss es einen ''verdict'' geben. Vielleicht ist ''omission'' immer ''ok''? Dann wäre ''kind'' = ''none'' bei ''ok''. Das würde bedeuten, dass ''omission'' gar nicht verwendet wird, wenn es kein Problem ist. Die Anweisung sagt aber explizit, wann ''omission'' anzuwenden ist. Ich denke, die Lösung ist: Wenn eine wesentliche Angabe fehlt, die die Bedeutung verändert, ist es ''contradiction'' oder ''new_fact''. Wenn sie unwesentlich ist, ist es ''ok'' mit ''none''. Hier fehlt ''den Behörden'', was nicht wesentlich ist, da der Kontext klar ist. Also ''ok''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:17a4ac84c34ac40d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254581
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10895
+    outputTokens: 1681
+    seconds: 25.7
+    calls: 5
+    chf: 0.002851
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

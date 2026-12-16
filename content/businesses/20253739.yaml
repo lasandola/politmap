@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 25.3739, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253739
+number: '25.3739'
+title:
+  de: Die Schweiz schliesst sich der Initiative zur Reform der Europäischen Menschenrechtskonvention an
+  fr: Adhésion de la Suisse à l’initiative visant à réformer la Convention européenne des droits de l’homme
+  it: Adesione della Svizzera all’iniziativa per la riforma della Convenzione europea dei diritti dell’uomo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Schweiz eine Initiative zur Reform der Auslegung der Europäischen Menschenrechtskonvention unterstützt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Initiative zur Reform der Auslegung der Europäischen Menschenrechtskonvention zu unterstützen und daran mitzuwirken.
+      facts: [f1]
+    - text: Laut Begründung schränke die Rechtsprechung des EGMR nationale Handlungsspielräume beim Umgang mit kriminellen Migranten zunehmend ein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion. Laut Bundesrat wurde die Schweiz nicht eingeladen, sich an der Initiative zu beteiligen.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung bei der Auslegung der Europäischen Menschenrechtskonvention.
+      facts: [f1]
+    - text: Die Begründung nennt Probleme beim Umgang mit kriminellen Migranten.
+      facts: [f3]
+    - text: Die Schweiz wurde nicht eingeladen, bei dieser Initiative mitzuwirken.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que la Suisse soutienne une initiative pour réformer l'interprétation de la CEDH.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande au Conseil fédéral de soutenir et de participer à une initiative visant à réformer l'interprétation de la Convention européenne des droits de l'homme.
+      facts: [f1]
+    - text: Selon le développement, la jurisprudence de la Cour EDH limiterait de plus en plus les marges d'action nationales concernant les migrants qui commettent des crimes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la Motion. Selon le Conseil fédéral, la Suisse n'a pas été invitée à s'associer à l'initiative.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Une Motion veut un changement dans l'interprétation de la Convention européenne des droits de l'homme.
+      facts: [f1]
+    - text: Selon le développement, il y a des problèmes avec les migrants criminels.
+      facts: [f3]
+    - text: La Suisse n'a pas été invitée à participer à cette initiative.
+      facts: [f4]
+    - text: Le Conseil fédéral demande le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una Mozione chiede che la Svizzera sostenga un'iniziativa per riformare l'interpretazione della CEDU.
+      facts: [f1]
+    summary:
+    - text: La Mozione chiede al Consiglio federale di sostenere e partecipare a un'iniziativa per riformare l'interpretazione della Convenzione europea dei diritti dell'uomo.
+      facts: [f1]
+    - text: Secondo la motivazione, la giurisprudenza della Corte EDU limita sempre più i margini di manovra nazionali nella gestione dei migranti criminali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione. Secondo il Consiglio federale, la Svizzera non è stata invitata a partecipare all’iniziativa.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Una Mozione chiede un cambiamento nell'interpretazione della Convenzione europea dei diritti dell'uomo.
+      facts: [f1]
+    - text: Secondo la motivazione, ci sono problemi nella gestione dei migranti criminali.
+      facts: [f3]
+    - text: La Svizzera non è stata invitata a partecipare a questa iniziativa.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la Mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Initiative zur Reform der Auslegung der Europäischen Menschenrechtskonvention (EMRK) zu unterstützen.
+  quote: Der Bundesrat wird beauftragt, die mit dem offenen Brief von neun europäischen Staaten vom 22. Mai 2025 angestossene Initiative zur Diskussion und Reform der Auslegung der Europäischen Menschenrechtskonvention (EMRK) zu unterstützen und daran mitzuwirken
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Rechtsprechung des EGMR nationale Handlungsspielräume beim Umgang mit kriminellen Migranten zunehmend einschränke.
+  quote: Im offenen Brief wird davor gewarnt, dass die Rechtsprechung des EGMR die nationalen Handlungsspielräume zunehmend einschränke, insbesondere beim Umgang mit kriminellen Migranten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Schweiz nicht eingeladen, sich an der Initiative, die dem offenen Brief vom 22. Mai 2025 zugrunde liegt, zu beteiligen.
+  quote: Die Schweiz wurde nicht eingeladen, sich an dieser Initiative zu beteiligen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.6, Richtwert 60
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 783321f824a1
+    kindHashes:
+      teaser: e48b764b79d3
+      summary: 204680e36376
+      summaryEasy: 509ee1ec524a
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15438
+      outputTokens: 3192
+      seconds: 29.0
+      calls: 9
+      chf: 0.018839
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht, dass die Begründung die Probleme nennt, sondern nur, dass die Begründung Probleme nennt; aber ''il y a'' ist eine stilistische Umformulierung. Jedoch: ''Selon le développement'' fügt hinzu, dass es laut der Begründung so ist, während der deutsche Satz einfach ''Die Begründung nennt...'' sagt. Das ist aber kein neuer Fakt, sondern nur explizit gemacht. Korrektur: ''il y a'' ist eine allgemeine Aussage (''es gibt Probleme''), während der deutsche Satz sagt, dass die Begründung Probleme nennt. Das ist aber inhaltlich gleich. Warte: Der deutsche Satz sagt ''Die Begründung nennt Probleme'', der französische ''Selon le développement, il y a des problèmes''. Das ist inhaltlich identisch. Doch ''il y a'' vs ''nennt'' – beides sagt, dass die Begründung auf diese Probleme hinweist. Aber: ''il y a'' könnte als ''es gibt'' gelesen werden, was objektiv wahr ist, während ''nennt'' nur sagt, dass die Begründung sie erwähnt. Das ist aber keine neue Tatsache, nur eine leichte Umformulierung. Verdict ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«ci sono»: Der deutsche Satz sagt, die Begründung ''nennt Probleme'', nicht dass ''es Probleme gibt''.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, dass der Europäische Gerichtshof für Menschenrechte (EGMR) das Subsidiaritätsprinzip wahrt und die politischen Handlungsspielräume der Staaten, insbesondere in der Migrationspolitik, nicht einschränkt.
+  quote: sich zusammen mit anderen Vertragsstaaten dafür einzusetzen, dass der Europäische Gerichtshof für Menschenrechte (EGMR) sich wieder an das Subsidiaritätsprinzip hält, den Mitgliedstaaten keine Verpflichtungen auferlegt, die sie staatsvertraglich nie eingegangen sind, und ihre politischen Handlungsspielräume nicht einschränkt, insbesondere zur Wahrung der Handlungsfähigkeit in der Migrationspolitik und der Sicherheit der eigenen Bevölkerung.
+  reason: Zitat hat 444 Zeichen
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d85b4bbd859f0c0c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253739
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22893
+    outputTokens: 2408
+    seconds: 37.2
+    calls: 10
+    chf: 0.005542
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«da die Schweiz nicht eingeladen wurde, sich an der Initiative zu beteiligen»: Die Zitate nennen keinen Grund für die Ablehnung; sie geben nur die Tatsache der Nichteinladung und den Ablehnungsantrag wieder, aber nicht, dass dieser die Begründung dafür ist.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die Schweiz nicht eingeladen wurde, sich an der Initiative zu beteiligen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Eine Motion will eine Reform der Europäischen Menschenrechtskonvention.
+      - Die Motion fordert Unterstützung für diese Reform.
+      - Laut Begründung gibt es zu wenig Spielraum beim Umgang mit kriminellen Migranten.
+      - Die Schweiz wurde nicht eingeladen, bei der Initiative mitzuwirken.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6918
+        outputTokens: 688
+        seconds: 11.1
+        calls: 3
+        chf: 0.001659
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5054
+        outputTokens: 1141
+        seconds: 11.8
+        calls: 3
+        chf: 0.006455
+        structuredOutput: json_schema

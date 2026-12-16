@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 24.3923, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243923
+number: '24.3923'
+title:
+  de: Mehrfachbeschäftigte und Teilzeitarbeitende besser versichern
+  fr: Mieux assurer les personnes cumulant plusieurs emplois et les travailleurs à temps partiel
+  it: Garantire una migliore copertura ai lavoratori a tempo parziale o con più impieghi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion will die berufliche Vorsorge für Mehrfachbeschäftigte und Teilzeitangestellte anpassen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass Mehrfachbeschäftigte mit einem Jahreslohn über 22 050 Franken bei der Vorsorgeeinrichtung des Hauptarbeitgebers oder der Auffangeinrichtung versichert werden müssen.
+      facts: [f1]
+    - text: Zudem soll der Koordinationsabzug insbesondere für jüngere Generationen prozentual ausgestaltet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Mehrfachbeschäftigte arbeiten für mehrere Arbeitgeber.
+      facts: [f3]
+    - text: Sie verdienen zusammen mehr als 22 050 Franken pro Jahr.
+      facts: [f1]
+    - text: Die Motion will eine Versicherung bei einer Vorsorgeeinrichtung.
+      facts: [f1]
+    - text: Der Koordinationsabzug soll für junge Menschen prozentual sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La Motion veut adapter la prévoyance professionnelle pour les personnes cumulant plusieurs emplois et les travailleurs à temps partiel.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande que les personnes cumulant plusieurs emplois dont le salaire annuel est supérieur à 22 050 francs soient assurées auprès de l’institution de prévoyance de l’employeur principal ou auprès de l’institution supplétive.
+      facts: [f1]
+    - text: De plus, la déduction de coordination devrait être exprimée en pourcentage, en particulier pour les jeunes générations.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, les personnes cumulant plusieurs emplois travaillent pour plusieurs employeurs.
+      facts: [f3]
+    - text: Elles gagnent ensemble plus de 22 050 francs par an.
+      facts: [f1]
+    - text: La Motion veut une assurance auprès d'une institution de prévoyance.
+      facts: [f1]
+    - text: La déduction de coordination doit être un pourcentage pour les jeunes.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione mira ad adeguare la previdenza professionale per i lavoratori con più impieghi e a tempo parziale.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che i lavoratori con più impieghi con un salario annuo superiore a 22 050 franchi debbano essere assicurati presso l'istituto di previdenza del datore di lavoro principale o presso l'istituto collettore.
+      facts: [f1]
+    - text: Inoltre, la deduzione di coordinamento dovrebbe essere definita su base percentuale, in particolare per le generazioni più giovani.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Secondo la motivazione, i lavoratori con più impieghi lavorano per più datori di lavoro.
+      facts: [f3]
+    - text: Guadagnano insieme più di 22 050 franchi all'anno.
+      facts: [f1]
+    - text: La mozione vuole un'assicurazione presso un istituto di previdenza.
+      facts: [f1]
+    - text: La deduzione di coordinamento deve essere percentuale per i giovani.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des BVG, damit Mehrfachbeschäftigte mit einem Jahreslohn über 22 050 Franken bei der Vorsorgeeinrichtung des Hauptarbeitgebers oder der Auffangeinrichtung versichert werden müssen.
+  quote: Arbeitnehmende, die im Dienste mehrerer Arbeitgeber stehen und deren gesamter Jahreslohn 22 050 Franken übersteigt («Mehrfachbeschäftigte»), müssen entweder bei der Vorsorgeeinrichtung des Hauptarbeitgebers oder bei der Auffangeinrichtung durch die Arbeitgeber versichert werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, dass der Koordinationsabzug insbesondere für jüngere Generationen prozentual ausgestaltet wird.
+  quote: Der Koordinationsabzug soll neu prozentual ausgestaltet sein, insbesondere für die jüngeren Generationen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mehrfachbeschäftigte benachteiligt sind, weil Einkommen nicht summiert und entsprechend versichert werden.
+  quote: Arbeitnehmende, die bei verschiedenen Arbeitgebern angestellt sind («Mehrfachbeschäftigte»), sind heute in der zweiten Säule benachteiligt, da die verschiedenen Einkommen nicht summiert und entsprechend versichert werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: fcf59f96d61f
+    kindHashes:
+      teaser: a70cc3c12f83
+      summary: 469a8070170c
+      summaryEasy: f02c9a201638
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 16274
+      outputTokens: 3741
+      seconds: 30.9
+      calls: 9
+      chf: 0.020987
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Quellenangabe («laut Begründung»)'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:09bcc5fd983bdb89
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243923
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20590
+    outputTokens: 2612
+    seconds: 48.2
+    calls: 10
+    chf: 0.005163
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Wer mehr als 22 050 Franken im Jahr verdient»: Der Zitattext betrifft nur Mehrfachbeschäftigte, deren gesamter Jahreslohn 22 050 Franken übersteigt, nicht alle Verdienenden über diesem Betrag.'
+    previous:
+      de.summaryEasy.2: Wer mehr als 22 050 Franken im Jahr verdient, soll besser versichert werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Die Motion verlangt eine Anpassung des BVG, damit Mehrfachbeschäftigte mit einem Jahreslohn über 22 050 Franken bei der Vorsorgeeinrichtung des Hauptarbeitgebers oder der Auffangeinrichtung versichert werden müssen.
+      - Zudem soll der Koordinationsabzug insbesondere für jüngere Generationen prozentual ausgestaltet werden.
+      - Laut Begründung sind Mehrfachbeschäftigte benachteiligt, da Einkommen nicht summiert und entsprechend versichert werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion will die Vorsorge für Menschen mit mehreren Jobs verbessern.
+      - Mehrfachbeschäftigte über 22 050 Franken im Jahr sollen besser versichert werden.
+      - Ein Teil des Lohns, der Koordinationsabzug, soll prozentual berechnet werden.
+      - Dies soll besonders jüngeren Menschen helfen.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6540
+        outputTokens: 1026
+        seconds: 19.4
+        calls: 3
+        chf: 0.001718
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5151
+        outputTokens: 874
+        seconds: 10.1
+        calls: 3
+        chf: 0.005713
+        structuredOutput: json_schema

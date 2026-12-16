@@ -1,0 +1,342 @@
+# KI-Texte zu Geschäft 25.3689, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253689
+number: '25.3689'
+title:
+  de: Fehlanreize in der Asylpolitik reduzieren
+  fr: Lutter contre les mauvaises incitations dans la politique d’asile
+  it: Ridurre gli incentivi sbagliati nella politica d'asilo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Gesuche für eine Aufenthaltsbewilligung bestimmter Personengruppen frühestens nach 10 Jahren möglich sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Rechtsgrundlagen für vorläufig aufgenommene Personen, Personen mit einem Ausweis N oder ohne Ausweis, damit ein Gesuch für eine Aufenthaltsbewilligung frühestens nach 10 Jahren möglich ist.
+      facts: [f1]
+    - text: Laut Begründung können vorläufig Aufgenommene derzeit bereits nach 5 Jahren ein solches Gesuch einreichen.
+      facts: [f3]
+    - text: Der Bundesrat führt aus, dass eine Frist von zehn Jahren die Integration von Personen erschweren würde, die voraussichtlich lange in der Schweiz bleiben.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Aufenthaltsbewilligung.
+      facts: [f1]
+    - text: Bestimmte Personen sollen erst nach 10 Jahren ein Gesuch stellen dürfen.
+      facts: [f1]
+    - text: Laut Begründung ist dies für vorläufig Aufgenommene oft schon nach 5 Jahren möglich.
+      facts: [f3]
+    - text: Der Bundesrat meint, dass eine längere Frist die Integration erschwert.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que les demandes d'autorisation de séjour pour certains groupes soient possibles après 10 ans au plus tôt.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande d'adapter les bases légales pour que les personnes admises à titre provisoire, les personnes titulaires d'un permis N et les personnes sans permis ne puissent demander une autorisation de séjour qu'après un délai de 10 ans.
+      facts: [f1]
+    - text: Selon le développement, les personnes admises à titre provisoire peuvent actuellement déposer une telle demande après 5 ans déjà.
+      facts: [f3]
+    - text: Le Conseil fédéral explique qu'un délai de dix ans rendrait plus difficile l'intégration des personnes susceptibles de rester longtemps en Suisse.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut de nouvelles règles pour l'autorisation de séjour.
+      facts: [f1]
+    - text: Certaines personnes ne pourraient faire de demande qu'après 10 ans.
+      facts: [f1]
+    - text: Selon le développement, c'est souvent possible après 5 ans pour les personnes admises à titre provisoire.
+      facts: [f3]
+    - text: Le Conseil fédéral pense qu'un délai plus long gêne l'intégration.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le domande di permesso di dimora per certi gruppi siano possibili dopo 10 anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali affinché le persone ammesse provvisoriamente, le persone con un permesso N o senza permesso possano domandare un permesso di dimora al più presto dopo 10 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone ammesse provvisoriamente possono attualmente presentare un tale gesuch già dopo 5 anni.
+      facts: [f3]
+    - text: Il Consiglio federale afferma che un termine di dieci anni renderebbe più difficile l'integrazione di persone che probabilmente rimarranno a lungo in Svizzera.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per il permesso di dimora.
+      facts: [f1]
+    - text: Certe persone dovrebbero fare domanda solo dopo 10 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, per le persone ammesse provvisoriamente è spesso possibile dopo 5 anni.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che un termine più lungo ostacoli l'integrazione.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Rechtsgrundlagen, damit Gesuche für eine Aufenthaltsbewilligung für bestimmte Personengruppen frühestens nach 10 Jahren möglich sind.
+  quote: Der Bundesrat wird beauftragt, die Rechtsgrundlagen anzupassen, damit ein Gesuch für eine Aufenthaltsbewilligung von vorläufig aufgenommenen Personen, Personen mit einem Ausweis N oder ohne Ausweis frühestens nach 10 Jahren möglich ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung definiert vorläufig Aufgenommene als Personen, deren Wegweisung aus der Schweiz derzeit unzulässig, unzumutbar oder unmöglich ist.
+  quote: Vorläufig Aufgenommene sind Personen, die aus der Schweiz weggewiesen wurden, der Vollzug ist aber momentan unzulässig (Verstoss gegen Völkerrecht), unzumutbar (konkrete Gefährdung des Ausländers) oder unmöglich (vollzugstechnische Gründe).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung können vorläufig Aufgenommene derzeit bereits nach 5 Jahren ein Gesuch um eine Aufenthaltsbewilligung einreichen.
+  quote: Heute können vorläufig Aufgenommene unter Berücksichtigung der Integration, der familiären Verhältnisse und der Zumutbarkeit einer Rückkehr in den Herkunftsstaat bereits nach 5 Jahren ein Gesuch um Erteilung einer Aufenthaltsbewilligung einreichen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Möglichkeit, eine Härtefallbewilligung zu beantragen, ein Anreiz für eine rasche Integration in der Schweiz.
+  quote: Die Möglichkeit, eine Härtefallbewilligung beantragen zu können, ist ein Anreiz, sich rasch in der Schweiz zu integrieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass eine Mindestaufenthaltsfrist von zehn Jahren die Integration von Personen erschweren würde, die voraussichtlich lange in der Schweiz bleiben.
+  quote: Die in der Motion vorgesehene Mindestaufenthaltsfrist von zehn Jahren würde zudem dazu führen, dass die Integration von Personen erschwert wird, die sich voraussichtlich für lange Zeit in der Schweiz aufhalten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 108163286a3d
+    kindHashes:
+      teaser: 0db54c0e1e97
+      summary: 6c4edb88bfae
+      summaryEasy: 206aa20e2537
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5572
+      outputTokens: 1493
+      seconds: 20.2
+      calls: 3
+      chf: 0.007822
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt ''oft schon nach 5 Jahren möglich'', aber ''souvent'' (oft) ist eine Häufigkeitsangabe, die im Deutschen als ''oft'' steht – jedoch ist ''souvent'' im Französischen eine Übersetzung von ''oft''. Warte, das ist korrekt. Nein: Der deutsche Satz sagt ''ist dies für vorläufig Aufgenommene oft schon nach 5 Jahren möglich''. Die Übersetzung sagt ''c''est souvent possible après 5 ans''. Das ist korrekt. Aber warte: Der deutsche Satz sagt ''oft schon nach 5 Jahren'', die Übersetzung sagt ''souvent possible après 5 ans''. Das ist inhaltlich gleich. Aber ich muss nochmals prüfen: ''c''est souvent possible après 5 ans'' vs ''ist oft schon nach 5 Jahren möglich''. ''Schon'' fehlt im Französischen. ''Schon'' ist eine zeitliche Betonung (''bereits''), nicht nur Häufigkeit. Ohne ''schon''/''déjà'' fehlt die Betonung, dass 5 Jahre früher als erwartet sind. Aber das ist Nuance/Wortwahl. Warte, im Satz davor [fr.summary.2] steht ''déjà'' für ''bereits''. Hier fehlt ''déjà''. Ist das ein Befund? ''Schon'' betont, dass 5 Jahre überraschend früh sind. ''Souvent'' allein sagt nur, dass es häufig möglich ist, nicht dass 5 Jahre früh sind. Aber im Kontext ist das klar. Ich prüfe nochmals streng: Der deutsche Satz sagt ''oft schon nach 5 Jahren möglich'' = Häufigkeit + zeitliche Betonung ''bereits''. Die Übersetzung sagt ''souvent possible après 5 ans'' = nur Häufigkeit, keine zeitliche Betonung ''déjà''. Aber ''après 5 ans'' impliziert schon die Zeit. Ist ''schon'' wesentlich? Es ist eine Nuance. Ich entscheide ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz sagt «oft», der deutsche Originalsatz sagt jedoch «bereits» (già), nicht «oft».'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:74ac9cd1aea08806
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253689
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13869
+    outputTokens: 2094
+    seconds: 28.7
+    calls: 6
+    chf: 0.003611
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''10''], nur it: []'
+      sentences: [it.summary.1, it.summary.2, it.summary.3, it.summary.4]
+      changedSentences: 3

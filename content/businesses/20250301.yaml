@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 25.301, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250301
+number: '25.301'
+title:
+  de: Massnahmen zur Aufwertung der beiden ehemaligen Halbkantone Basel-Stadt und Basel-Landschaft (volles Ständerecht)
+  fr: Reconnaissance de l'entier des droits politiques aux deux anciens demi-cantons de Bâle-Ville et de Bâle-Campagne
+  it: Misure finalizzate a rendere i due ex Semicantoni di Basilea Città e Basilea Campagna Cantoni a pieno titolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Basel-Stadt fordert die Gleichstellung der ehemaligen Halbkantone Basel-Stadt und Basel-Landschaft im Ständerat.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Basel-Stadt verlangt, dass die ehemaligen Halbkantone Basel-Stadt und Basel-Landschaft bei der Vertretung im Ständerat den übrigen Kantonen gleichgestellt werden.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton Basel-Stadt will eine Änderung der Bundesverfassung.
+      facts: [f2]
+    - text: Basel-Stadt und Basel-Landschaft sollen im Ständerat gleich viele Rechte wie andere Kantone haben.
+      facts: [f1]
+    - text: Laut Begründung haben diese Kantone nur eine halbe Standesstimme.
+      facts: [f3]
+    - text: Gemäss Begründung haben sie nur ein Mitglied im Ständerat.
+      facts: [f3]
+    - text: Laut Begründung haben sie deshalb weniger politisches Gewicht.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Bâle-Ville demande l'égalité des anciens demi-cantons Bâle-Ville et Bâle-Campagne au Conseil des États.
+      facts: [f1]
+    summary:
+    - text: Le canton de Bâle-Ville demande que les anciens demi-cantons Bâle-Ville et Bâle-Campagne soient mis sur un pied d'égalité avec les autres cantons pour la représentation au Conseil des États.
+      facts: [f1]
+    summaryEasy:
+    - text: Bâle-Ville veut modifier la Constitution fédérale.
+      facts: [f2]
+    - text: Bâle-Ville et Bâle-Campagne doivent avoir les mêmes droits que les autres cantons au Conseil des États.
+      facts: [f1]
+    - text: Selon le développement, ces cantons n'ont qu'une demi-voix.
+      facts: [f3]
+    - text: Selon le développement, ils n'ont qu'un membre au Conseil des États.
+      facts: [f3]
+    - text: Selon le développement, ils ont donc moins de poids politique.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Cantone Basilea-Città chiede la parità degli ex Semicantoni Basilea-Città e Basilea-Campagna nel CS.
+      facts: [f1]
+    summary:
+    - text: Il Cantone Basilea-Città chiede che gli ex Semicantoni Basilea-Città e Basilea-Campagna siano posti su un piano di parità rispetto agli altri Cantoni per quanto riguarda la rappresentanza nel CS.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Cantone Basilea-Città vuole una modifica della Costituzione federale.
+      facts: [f2]
+    - text: Basilea-Città e Basilea-Campagna devono avere gli stessi diritti degli altri Cantoni nel CS.
+      facts: [f1]
+    - text: Secondo la motivazione, questi Cantoni hanno solo mezzo voto cantonale.
+      facts: [f3]
+    - text: Secondo la motivazione, hanno un solo membro nel CS.
+      facts: [f3]
+    - text: Secondo la motivazione, hanno quindi un peso politico inferiore.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert die Gleichstellung der ehemaligen Halbkantone Basel-Stadt und Basel-Landschaft mit den übrigen Kantonen bezüglich der Vertretung im Ständerat.
+  quote: Das Bundesparlament und der Bundesrat werden gebeten, die notwendigen Schritte zu unternehmen, damit unter dem Aspekt des Gebots der bundesstaatlichen und föderalen Rechtsgleichheit die ehemaligen Halbkantone Basel-Stadt und Basel-Landschaft den übrigen Kantonen im Hinblick auf die Vertretung im Ständerat gleichgestellt werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung sieht eine Änderung der Artikel 142 Abs. 4 sowie 150 Abs. 1 und 2 der Bundesverfassung vor.
+  quote: Aufwertung als Kantone mit Vollem Ständerecht, Änderung von Art. 142 Abs. 4 und Art. 150 Abs. 1 und 2 der Bundesverfassung
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung verfügen Basel-Stadt und Basel-Landschaft derzeit nur über eine halbe Standesstimme und ein Mitglied im Ständerat.
+  quote: Ungeachtet dessen gehören Basel-Stadt und Basel-Landschaft nach wie vor zu den sechs Kantonen, die lediglich über eine halbe Standesstimme verfügen und die im Ständerat mit nur einem Mitglied vertreten sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Basel-Stadt und Basel-Landschaft dadurch ein geringeres politisches Gewicht haben als Kantone mit vollem Ständerecht.
+  quote: Basel-Stadt und Basel-Landschaft verfügen somit über weniger politisches Gewicht als Kantone mit vollem Ständerecht.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird angeführt, dass das volle Ständerecht ein Gebot der bundesstaatlichen und föderalen Rechtsgleichheit sei.
+  quote: Unbestrittenermassen ist das volle Ständerecht ein Gebot der bundesstaatlichen und föderalen Rechtsgleichheit.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 44020904b255
+    kindHashes:
+      teaser: 0827fb2a5086
+      summary: be9a77acfa1c
+      summaryEasy: 3fb842c6592d
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4980
+      outputTokens: 713
+      seconds: 7.6
+      calls: 3
+      chf: 0.005127
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«modifier la Constitution fédérale»: Der deutsche Satz sagt nur ''eine Änderung der Bundesverfassung'', nicht dass die Verfassung geändert werden soll. Die Initiative zielt auf Gleichstellung, nicht explizit auf Verfassungsänderung als Selbstzweck.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:32+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:7d7fd549c9c5bc09
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250301
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661004'
+    business: 20250317
+    de:
+      name: Basel-Landschaft
+      abbreviation: BL
+    fr:
+      name: Bâle-Campagne
+      abbreviation: BL
+    it:
+      name: Basilea-Campagna
+      abbreviation: BL
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9125
+    outputTokens: 1385
+    seconds: 20.3
+    calls: 5
+    chf: 0.002379
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

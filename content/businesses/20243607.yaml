@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 24.3607, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243607
+number: '24.3607'
+title:
+  de: Weniger Antibiotika-Einsatz in der Kälberhaltung dank gedecktem Aussenbereich
+  fr: Moins d'antibiotiques dans l'élevage des veaux grâce à un espace extérieur couvert
+  it: Minore utilizzo di antibiotici nella detenzione di vitelli grazie a un'area esterna coperta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will die Beitragsberechtigung für Rinder bis 160 Tage auch bei einem gedeckten Aussenbereich ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Anpassung der Direktzahlungsverordnung, damit Rinder bis zum Alter von 160 Tagen auch bei einem gedeckten Aussenbereich RAUS-beitragsberechtigt bleiben.
+      facts: [f1]
+    - text: Laut Begründung könne so der Antibiotikaeinsatz bei Kälbern um bis zu 80 % und die Sterblichkeit um bis zu 50 % gesenkt werden.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung für die Haltung von Kälbern ändern.
+      facts: [f1]
+    - text: Rinder bis 160 Tage sollen auch mit einem gedeckten Aussenbereich Geld vom Staat erhalten.
+      facts: [f1]
+    - text: Laut Begründung sinkt so der Einsatz von Antibiotika um bis zu 80 %.
+      facts: [f2]
+    - text: Die Sterblichkeit der Kälber sinkt laut Begründung um bis zu 50 %.
+      facts: [f2]
+    - text: Die Ablehnung der Motion wird beantragt.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. veut permettre le droit à une contribution pour les bovins jusqu'à 160 jours même avec un espace extérieur couvert.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification de l'ordonnance sur les paiements directs afin que les bovins jusqu'à l'âge de 160 jours puissent continuer à donner droit à une contribution SRPA même si l'espace extérieur est couvert.
+      facts: [f1]
+    - text: Selon le développement, l'utilisation d'antibiotiques chez les veaux pourrait ainsi être réduite jusqu'à 80 % et la mortalité jusqu'à 50 %.
+      facts: [f2]
+    - text: Le rejet de la Motion est demandé.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut changer une règle pour l'élevage des veaux.
+      facts: [f1]
+    - text: Les bovins jusqu'à 160 jours doivent recevoir de l'argent même avec un espace extérieur couvert.
+      facts: [f1]
+    - text: Selon le développement, l'usage d'antibiotiques baisse ainsi jusqu'à 80 %.
+      facts: [f2]
+    - text: La mortalité des veaux baisse selon le développement jusqu'à 50 %.
+      facts: [f2]
+    - text: Le rejet de la Motion est demandé.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di mantenere i contributi per i bovini fino a 160 giorni anche con un'area esterna coperta.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento dell'ordinanza sui pagamenti diretti affinché i bovini fino a 160 giorni rimangano aventi diritto ai contributi URA anche in caso di detenzione in un'area esterna coperta.
+      facts: [f1]
+    - text: Secondo la motivazione, l'utilizzo di antibiotici nei vitelli potrebbe essere ridotto fino all'80% e la mortalità fino al 50%.
+      facts: [f2]
+    - text: Viene chiesto di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola per l'allevamento dei vitelli.
+      facts: [f1]
+    - text: I bovini fino a 160 giorni devono ricevere soldi dallo Stato anche con un'area esterna coperta.
+      facts: [f1]
+    - text: Secondo la motivazione, l'uso di antibiotici scende fino all'80%.
+      facts: [f2]
+    - text: La mortalità dei vitelli scende fino al 50% secondo la motivazione.
+      facts: [f2]
+    - text: Si chiede di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Direktzahlungsverordnung, damit Rinder bis zum Alter von 160 Tagen auch bei einem gedeckten Aussenbereich RAUS-beitragsberechtigt bleiben.
+  quote: Der Bundesrat wird beauftragt, Artikel 75 der Direktzahlungsverordnung, so anzupassen, dass Tiere der Kategorie Rinder bis zum alter von 160 Tage auch bei einem gedeckten Aussenbereich weiter RAUS Beitragsberechtigt sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung konnte durch das Projekt Freiluftkalb der Antibiotikaeinsatz bei Kälbern um bis zu 80 % und die Sterblichkeit um bis zu 50 % gesenkt werden.
+  quote: Das vom Bund finanzierte Projekt "Freiluftkalb" hat gezeigt, dass dank der im Projekt ergriffenen Massnahmen der Antibiotikaeinsatz bei Kälbern um bis zu 80 % reduziert werden kann. Weiter hat sich die Kälbersterblichkeit um bis zu 50 % reduziert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen RAUS-Regelungen nur eine teilweise Überdachung erlauben, was für den Witterungsschutz nicht ausreiche.
+  quote: Die aktuellen Regelungen für das Programm RAUS erlaubt nur eine teilweise Überdachung des Auslaufs, was jedoch in Bezug auf den Witterungsschutz der Jungtiere nicht ausreicht.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die vollständige Überdachung Teil eines Massnahmenbündels, würde aber als Einzelmassnahme nicht dieselben Ergebnisse bei der Antibiotika-Reduktion erzielen.
+  quote: Die vollständige Überdachung ist zwar Teil des Massnahmenbündels für die Reduktion des AB-Einsatzes. Die vollständige Überdachung des Kälberauslaufs würde jedoch als Einzelmassnahme nicht dieselben Ergebnisse hinsichtlich AB-Reduktion erzielen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass durch die Aufhebung der Anforderung einer teilweise ungedeckten Fläche die Kernanforderung des RAUS-Programms nicht mehr erfüllt wäre.
+  quote: Ausserdem wäre die Kernanforderung des RAUS-Programms, nämlich der regelmässige Zugang zu einem Bereich unter freiem Himmel, nicht mehr erfüllt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 67a329f1a297
+    kindHashes:
+      teaser: 71241ae49763
+      summary: b6e1f91336c1
+      summaryEasy: 95b5cc482a42
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10650
+      outputTokens: 2952
+      seconds: 33.0
+      calls: 6
+      chf: 0.015246
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«baisse»: Der deutsche Satz sagt ''sinkt'', die Übersetzung sagt ''baisse'' (sich senken/verringern). Beide drücken dieselbe Bedeutung aus. Warte – ''baisse'' ist Präsens Indikativ, der deutsche Satz hat ''sinkt'' ebenfalls Präsens Indikativ. Aber im deutschen Original steht ''könne... gesenkt werden'' (Konjunktiv/Möglichkeit), während fr.summary.2 ''pourrait être réduite'' hatte. Hier in summaryEasy.3 steht ''baisse'' ohne Modalverb, als Tatsache. Der deutsche Satz sagt aber ''sinkt'' im Sinne einer Möglichkeit/Begründungsangabe. Prüfung: Der deutsche Satz lautet ''Laut Begründung sinkt so der Einsatz von Antibiotika um bis zu 80 %.'' – das ist im Präsens Indikativ, aber als wiedergegebene Behauptung der Begründung. Die französische Übersetzung ''baisse'' ist ebenfalls Indikativ Präsens. Beide sind gleichwertig. Aber: Der deutsche Satz in summary.2 hatte ''könne... gesenkt werden'', hier in summaryEasy.3 ist es ''sinkt''. Das ist eine andere Formulierung im Deutschen selbst (Vereinfachte Fassung). Die Übersetzung ist korrekt.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«fino all''80% e la mortalità fino al 50%»: Der deutsche Satz sagt ''um bis zu 80 %'' und ''um bis zu 50 %'', die Übersetzung suggeriert mit ''fino all''80%'' und ''fino al 50%'' eine Obergrenze des Ergebnisses selbst, nicht des möglichen Reduktionspotenzials. ''Fino al'' ist jedoch geläufig für ''um bis zu'' bei Prozentangaben, daher keine sachliche Änderung. Warte – ''fino al'' kann ''bis zu'' bedeuten, aber ''ridotto fino all''80%'' ist tatsächlich missverständlich: es könnte ''reduziert auf bis zu 80%'' (also Restwert 80%) oder ''reduziert um bis zu 80%'' (also auf 20%) heissen. Der deutsche Satz sagt eindeutig ''um bis zu 80 %'' (Reduktion um 80%). ''Ridotto fino all''80%'' ist mehrdeutig und tendiert zu ''reduziert auf bis zu 80%''. Das ist eine Tatsachenänderung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«fino all''80%»: Der deutsche Satz sagt ''um bis zu 80 %'' (Reduktion um 80%), die Übersetzung sagt ''fino all''80%'' was ''bis zu 80%'' bedeutet, aber im Kontext ''scende fino all''80%'' bedeutet das ''sinkt auf bis zu 80%'' (also Restwert 80%), nicht ''sinkt um bis zu 80%'' (also um 80% reduziert). Das ist eine Tatsachenänderung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e168ab25c2005068
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243607
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16623
+    outputTokens: 2005
+    seconds: 34.1
+    calls: 7
+    chf: 0.004127
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat»: Das Zitat gibt nur die Antwort ''Ablehnung'' an, ohne zu sagen, wer sie beantragt. Die amtlichen Angaben nennen zwar das WBF als zuständige Behörde, aber nicht, dass der Bundesrat selbst die Ablehnung beantragt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat»: Das Zitat gibt nur die Antwort ''Ablehnung'' an, ohne zu sagen, wer sie beantragt. Die amtlichen Angaben nennen zwar das WBF als zuständige Behörde, aber nicht, dass der Bundesrat selbst die Ablehnung beantragt.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.5: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

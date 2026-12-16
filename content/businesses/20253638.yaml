@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 25.3638, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253638
+number: '25.3638'
+title:
+  de: Ersatzfreiheitsstrafen. Für eine zielgerichtete Reform
+  fr: Peines de substitution. Pour une réforme ciblée
+  it: Per una riforma mirata delle pene sostitutive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert eine Reform bei den Ersatzfreiheitsstrafen für Übertretungen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass Übertretungen bis zu einem Betrag von 5000 Franken nicht mehr zu Ersatzfreiheitsstrafen führen und stattdessen über den Betreibungsweg eingefordert werden.
+      facts: [f1, f4]
+    - text: Zudem sollen Handlungen, die anders wirksam sanktioniert werden können, nicht mehr strafrechtlich geahndet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Eine Motion will die Regeln für Ersatzfreiheitsstrafen ändern.
+      facts: [f1, f2]
+    - text: Übertretungen bis 5000 Franken sollen nicht mehr zu Gefängnisstrafen führen.
+      facts: [f1]
+    - text: Laut Begründung sollen diese Beträge über die Betreibung eingefordert werden.
+      facts: [f4]
+    - text: Einige Taten sollen nicht mehr strafrechtlich bestraft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une Mo. demande une réforme des peines privatives de liberté de substitution pour les contraventions.
+      facts: [f1, f2]
+    summary:
+    - text: Selon le développement, la Mo. demande que les contraventions jusqu'à un montant de 5000 francs ne donnent plus lieu à des peines privatives de liberté de substitution, mais soient recouvrées par voie de poursuite.
+      facts: [f1, f4]
+    - text: En outre, les comportements pouvant être sanctionnés efficacement par d'autres voies ne doivent plus être punissables pénalement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f8]
+    summaryEasy:
+    - text: Une Mo. veut changer les règles pour les peines de substitution.
+      facts: [f1, f2]
+    - text: Les contraventions jusqu'à 5000 francs ne doivent plus mener en prison.
+      facts: [f1]
+    - text: Selon le développement, ces montants doivent être recouvrés par poursuite.
+      facts: [f4]
+    - text: Certains actes ne doivent plus être punis par le droit pénal.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede una riforma delle pene detentive sostitutive per le contravvenzioni.
+      facts: [f1, f2]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede che le contravvenzioni fino a un importo di 5000 franchi non portino più a pene detentive sostitutive, ma siano invece riscosse in via d'esecuzione per debiti.
+      facts: [f1, f4]
+    - text: Inoltre, i comportamenti che possono essere sanzionati efficacemente con altri mezzi non dovrebbero più essere punibili penalmente.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f8]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole per le pene detentive sostitutive.
+      facts: [f1, f2]
+    - text: Le contravvenzioni fino a 5000 franchi non devono più portare in prigione.
+      facts: [f1]
+    - text: Secondo la motivazione, questi importi devono essere riscossi tramite l'esecuzione per debiti.
+      facts: [f4]
+    - text: Alcuni comportamenti non devono più essere puniti penalmente.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Übertretungen bis zu einem Betrag von 5000 Franken nicht mehr zu Ersatzfreiheitsstrafen führen.
+  quote: Übertretungen von bis zu 5000 Franken nicht länger zu Ersatzfreiheitsstrafen führen können
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass Handlungen, die als Übertretungen gelten, aber anders wirksam sanktioniert werden können, nicht mehr strafrechtlich geahndet werden.
+  quote: Handlungen, die gegenwärtig als Übertretungen gelten, die jedoch auf andere Weise wirksam sanktioniert werden können, nicht mehr strafrechtlich geahndet werden
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Ersatzfreiheitsstrafen für 42 Prozent der neuen Inhaftierungen in der Schweiz verantwortlich sind.
+  quote: Die Ersatzfreiheitsstrafe ist für 42 Prozent der neuen Inhaftierungen in der Schweiz verantwortlich
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen Beträge bis 5000 Franken ausschliesslich über den Betreibungsweg eingefordert werden.
+  quote: Solche Beträge sollten ausschliesslich über den Betreibungsweg eingefordert werden, wie es auch bei anderen staatlichen Forderungen der Fall ist
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt die Nutzung des öffentlichen Verkehrs ohne gültigen Fahrausweis als Beispiel für eine Tat, deren Strafbarkeit abgeschafft werden könnte.
+  quote: Das bekannteste Beispiel ist die Nutzung des öffentlichen Verkehrs ohne gültigen Fahrausweis
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass ein Verzicht auf Ersatzfreiheitsstrafen nur bei deutlich tieferen Bussen als 5000 Franken in Frage kommt.
+  quote: Der Bundesrat ist daher der Auffassung, dass ein Verzicht auf Ersatzfreiheitsstrafen nur für deutlich tiefere Bussen in Frage kommen kann
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Eintreibung von Bussen auf dem Betreibungsweg nur bei Personen mit Wohnsitz in der Schweiz möglich.
+  quote: Zudem wird die Umsetzung der Motion auch zu berücksichtigen haben, dass eine Eintreibung von Bussen auf dem Betreibungsweg nur gegenüber Personen mit Wohnsitz in der Schweiz möglich ist
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e796baf3c938
+    kindHashes:
+      teaser: e6fb8d0018d8
+      summary: 4451a55d9e5f
+      summaryEasy: e99ebce457f1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4801
+      outputTokens: 1156
+      seconds: 12.9
+      calls: 3
+      chf: 0.006349
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«mener en prison»: Der deutsche Satz sagt ''Gefängnisstrafen'', die Übersetzung sagt ''mener en prison'' (ins Gefängnis führen). Ersatzfreiheitsstrafen sind nicht dasselbe wie Gefängnisstrafen allgemein; es geht um Ersatzfreiheitsstrafen im Speziellen, nicht um Gefängnisstrafen insgesamt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement''. ''Développement'' ist die amtliche französische Bezeichnung für die Begründung eines Vorstosses, aber im deutschen Satz steht explizit ''Begründung'', nicht ''Entwicklung'' oder ähnliches. Allerdings ist ''développement'' laut Begriffsliste die amtliche Übersetzung für ''Begründung'' bei Vorstössen. Da die Begriffsliste dies vorsieht: ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nur ''Laut Begründung'', nicht dass die Betreibung in der Motivation der Motion gefordert wird. Die Übersetzung fügt explizit ''Secondo la motivazione'' hinzu, was eine Zuordnung zur Motivation der Motion behauptet, die im deutschen Satz nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ff67bd0e5a5c15c9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253638
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9774
+    outputTokens: 1636
+    seconds: 21.6
+    calls: 5
+    chf: 0.002609
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

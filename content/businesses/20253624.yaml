@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 25.3624, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253624
+number: '25.3624'
+title:
+  de: Lernenden für die gesamte Lehrzeit die Grenzgängerbewillligung erteilen
+  fr: Accorder aux apprentis une autorisation frontalière pour toute la durée de leur apprentissage
+  it: Rilascio di un permesso per frontalieri per tutta la durata dell’apprendistato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Lernende die Grenzgängerbewilligung G für die gesamte Lehrzeit erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Lernende in der Schweiz die Grenzgängerbewilligung G für die gesamte Dauer ihrer Berufsausbildung erhalten.
+      facts: [f1]
+    - text: Laut Begründung wird die Bewilligung derzeit jährlich verlängert.
+      facts: [f2]
+    - text: Der Bundesrat verweist auf das Freizügigkeitsabkommen, wonach die Erlaubnis auf ein Jahr beschränkt ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Lernende absolvieren eine Berufsausbildung in der Schweiz.
+      facts: [f1]
+    - text: Sie brauchen dafür eine Grenzgängerbewilligung G.
+      facts: [f1]
+    - text: Laut Begründung gilt diese Bewilligung nur für ein Jahr.
+      facts: [f2]
+    - text: Die Motion will die Bewilligung für die ganze Lehrzeit.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les apprentis reçoivent l'autorisation frontalière G pour toute la durée de leur apprentissage.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les apprentis en Suisse reçoivent l'autorisation frontalière G pour toute la durée de leur formation professionnelle.
+      facts: [f1]
+    - text: Selon le développement, l'autorisation est actuellement prolongée chaque année.
+      facts: [f2]
+    - text: Le Conseil fédéral se réfère à l'accord sur la libre circulation des personnes, selon lequel l'autorisation est limitée à un an.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Les apprentis suivent une formation professionnelle en Suisse.
+      facts: [f1]
+    - text: Ils ont besoin d'une autorisation frontalière G.
+      facts: [f1]
+    - text: Selon le développement, cette autorisation ne vaut que pour un an.
+      facts: [f2]
+    - text: La motion veut l'autorisation pour toute la durée de l'apprentissage.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli apprendisti ricevano il permesso per frontalieri G per tutta la durata dell'apprendistato.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che gli apprendisti in Svizzera ottengano un permesso per frontalieri G per tutta la durata della loro formazione professionale.
+      facts: [f1]
+    - text: Secondo la motivazione, il permesso viene attualmente prorogato annualmente.
+      facts: [f2]
+    - text: Il Consiglio federale rimanda all'Accordo sulla libera circolazione delle persone, secondo il quale il permesso è limitato a un anno.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Gli apprendisti seguono una formazione professionale in Svizzera.
+      facts: [f1]
+    - text: Per farlo serve un permesso per frontalieri G.
+      facts: [f1]
+    - text: Secondo la motivazione, questo permesso vale solo un anno.
+      facts: [f2]
+    - text: La mozione vuole il permesso per tutto l'apprendistato.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Lernende, die in der Schweiz eine Berufsausbildung inklusive Berufsfachschule absolvieren, die Grenzgängerbewilligung G für die gesamte Lehrzeit erhalten.
+  quote: Grenzgängerinnen und Grenzgänger, die Lernende sind und in der Schweiz eine Berufsausbildung inklusive Besuch einer Berufsfachschule absolvieren, die Grenzgängerbewilligung G für ihre gesamte Lehrzeit zugesprochen erhalten
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bewilligung für Lernende derzeit jährlich verlängert wird, während andere Grenzgänger Bewilligungen für die gesamte Dauer unterjähriger Verträge oder für fünf Jahre erhalten.
+  quote: Derzeit beträgt für Lernende die Dauer der Bewilligung als Grenzgängerinnen und Grenzgänger ein Jahr. Gemäss Weisungen des SEM und Erläuterungen zur Verordnung über den freien Personenverkehr wird die Bewilligung bis Lehrabschluss jährlich verlängert, sofern die Voraussetzungen weiterhin erfüllt sind.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Dauer der Bewilligung für Lernende, analog zu Studierenden, auf ein Jahr beschränkt und wird jährlich verlängert.
+  quote: Wie bei Studierenden beträgt die Dauer der Bewilligung ein Jahr. Die Bewilligung wird bis Lehrabschluss jährlich verlängert, sofern die Voraussetzungen weiterhin erfüllt sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das Freizügigkeitsabkommen, wonach die Aufenthaltserlaubnis für diese Personen auf ein Jahr beschränkt ist, selbst wenn die Ausbildung länger dauert.
+  quote: Nach Artikel 24 Absatz 4 Anhang I des Freizügigkeitsabkommens zwischen der Schweiz und der Europäischen Union und ihren Mitgliedstaaten (FZA, SR 0.142.112.681) ist die Dauer der Aufenthaltserlaubnis für diese Personen auf ein Jahr beschränkt, auch wenn die Dauer der Ausbildung ein Jahr übersteigt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: cea08bf00092
+    kindHashes:
+      teaser: 02833d22fa5b
+      summary: 30bce4d9ede9
+      summaryEasy: 543fc147228e
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«gilt diese Bewilligung nur für ein Jahr»: Das Zitat sagt, die Dauer der Bewilligung beträgt ein Jahr, aber sie wird bis Lehrabschluss jährlich verlängert – sie gilt also nicht ''nur für ein Jahr'', sondern kann über das erste Jahr hinaus verlängert werden.'
+    usage:
+      inputTokens: 11318
+      outputTokens: 5027
+      seconds: 71.3
+      calls: 7
+      chf: 0.021872
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«selon lequel l''autorisation est limitée à un an»: Der deutsche Satz sagt, das Freizügigkeitsabkommen beschränke die Erlaubnis auf ein Jahr; die Übersetzung sagt, das Abkommen selbst begrenze die Autorisation auf ein Jahr, aber der deutsche Satz legt nahe, dass es sich um die Bewilligungspraxis handelt, nicht um eine direkte Abkommensbegrenzung. Zudem: ''Erlaubnis'' vs ''autorisation'' ist ok, aber ''wonach'' vs ''selon lequel'' ändert den Bezug leicht.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne vaut que pour un an»: Der deutsche Satz sagt ''gilt nur für ein Jahr'', was eine Beschränkung auf ein Jahr bedeutet; die Übersetzung ''ne vaut que pour un an'' entspricht zwar ''nur für ein Jahr'', aber ''ne...que'' ist stärker einschränkend und impliziert, dass sie genau ein Jahr gilt und nichts anderes. Doch eigentlich ist ''ne...que'' die korrekte Übersetzung von ''nur''. Warte: ''gilt nur für ein Jahr'' = ''ne vaut que pour un an'' – das ist korrekt. Aber der deutsche Satz sagt ''gilt diese Bewilligung nur für ein Jahr'', was bedeutet, sie ist auf ein Jahr begrenzt. Die Übersetzung ''ne vaut que pour un an'' bedeutet dasselbe. Hmm, aber ''nur'' im Deutschen kann auch ''erst'' bedeuten im Kontext? Nein, hier ist es klar ''only''. Tatsächlich ist ''ne...que'' korrekt. Aber warte – der deutsche Satz sagt ''gilt diese Bewilligung nur für ein Jahr'', die Übersetzung ''cette autorisation ne vaut que pour un an''. Das ist korrekt. Doch ich muss genauer hinsehen: ''ne vaut que'' impliziert Gültigkeit/Berechtigung, während ''gilt'' allgemeiner ist. Das ist aber nur Nuance. Tatsächlich: ''ne vaut que'' = ''ist nur gültig für''. Das ist korrekt. Aber wartet – der deutsche Satz in summaryEasy.3 ist ''Laut Begründung gilt diese Bewilligung nur für ein Jahr.'' Die Übersetzung sagt ''Selon le développement, cette autorisation ne vaut que pour un an.'' Das ist korrekt. Ich muss aber prüfen: Ist ''ne vaut que'' eine neue Tatsache? Nein. Aber wartet – in fr.summary.3 war der deutsche Satz ''wonach die Erlaubnis auf ein Jahr beschränkt ist'', und die Übersetzung sagt ''selon lequel l''autorisation est limitée à un an''. Hier in fr.summaryEasy.3 ist es ''gilt nur für ein Jahr'' = ''ne vaut que pour un an''. Beides ist korrekt. Doch ich sehe jetzt: In fr.summary.3 habe ich ''contradiction'' gesagt, aber eigentlich ist ''wonach'' = ''selon lequel'' und ''beschränkt ist'' = ''est limitée''. Der Unterschied ist, dass im Deutschen ''die Erlaubnis'' steht, was die Bewilligung meint, und im Französischen ''l''autorisation''. Aber ''Erlaubnis'' und ''Bewilligung'' sind im Deutschen unterschiedlich! Im Deutschen steht in summary.3 ''die Erlaubnis'', in summaryEasy.3 ''diese Bewilligung''. Der deutsche Satz in summary.3 sagt ''die Erlaubnis'', nicht ''die Bewilligung''! Das ist ein wichtiger Unterschied. ''Erlaubnis'' ist allgemeiner, ''Bewilligung'' ist die amtliche Bezeichnung. Aber das ist Wortwahl. Nein, warte – ich muss nochmal fr.summary.3 prüfen: ''wonach die Erlaubnis auf ein Jahr beschränkt ist''. Die Übersetzung: ''selon lequel l''autorisation est limitée à un an''. Das ist korrekt. Aber ''Erlaubnis'' vs ''autorisation'' ist korrekt. Der Fehler, den ich gesehen habe: Der deutsche Satz sagt nicht explizit, dass das Abkommen selbst die Begrenzung enthält, sondern ''wonach'' kann sich auf die Bewilligungspraxis beziehen, die sich aus dem Abkommen ergibt. Die Übersetzung ''selon lequel'' legt nahe, dass das Abkommen selbst die Begrenzung festlegt. Das ist aber eine Nuance, keine Tatsachenänderung. Ich korrigiere: fr.summary.3 ist ''ok''. Aber wartet – nochmal genau: ''wonach'' bezieht sich auf ''Freizügigkeitsabkommen'', und ''selon lequel'' auch. Das ist korrekt. ''die Erlaubnis auf ein Jahr beschränkt ist'' = ''l''autorisation est limitée à un an''. Das ist korrekt. Also ''ok''. Zurück zu fr.summaryEasy.3: ''gilt diese Bewilligung nur für ein Jahr'' = ''cette autorisation ne vaut que pour un an''. ''ne vaut que'' ist die korrekte Übersetzung von ''gilt nur''. Aber ''vaut'' kommt von ''valoir'', was ''gelten'' bedeutet. Das ist korrekt. Hmm, aber ''ne vaut que'' kann auch ''ist nur wert'' bedeuten. Im Kontext von ''pour un an'' ist es aber klar ''gilt nur für''. Also ''ok''. Doch ich muss nochmal überprüfen: Gibt es einen Unterschied zwischen ''nur für ein Jahr'' und ''ne vaut que pour un an''? ''Nur für ein Jahr'' = ''only for one year''. ''Ne vaut que pour un an'' = ''is only valid for one year''. Das ist identisch. Also ''ok''. Moment – ich sehe jetzt einen möglichen Fehler in fr.summaryEasy.3: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung ''Selon le développement''. Das ist korrekt (amtlich). ''gilt diese Bewilligung nur für ein Jahr'' – ''cette autorisation ne vaut que pour un an''. Aber ''ne vaut que'' ist nicht ganz das Gleiche wie ''gilt nur''. ''Gilt nur für'' bedeutet ''is only applicable to/valid for''. ''Ne vaut que pour'' bedeutet ''is only worth/valid for''. Im Kontext einer Bewilligung ist ''valoir pour'' akzeptabel, aber ''gilt'' wäre besser mit ''est valable'' übersetzt. ''Ne vaut que pour un an'' könnte missverstanden werden als ''ist nur ein Jahr lang gültig'', was korrekt ist. Aber streng genommen ist ''valoir pour'' nicht die übliche Formulierung für zeitliche Gültigkeit; ''être valable pour'' wäre besser. Dennoch, ist das eine Tatsachenänderung? Nein, nur Stil/Wortwahl. Also ''ok''. Nein, wartet – ich muss nochmal genauer hinsehen. ''ne vaut que'' vs ''gilt nur'': ''ne vaut que'' impliziert, dass die Autorisation nichts anderes ist als ein Jahr, während ''gilt nur für ein Jahr'' sagt, dass ihre Geltungsdauer ein Jahr ist. Das ist im Ergebnis dasselbe. ''ok''. Aber jetzt fällt mir auf: In fr.summary.3 habe ich ursprünglich ''contradiction'' gesagt. Lass mich das nochmal prüfen. Deutscher Satz: ''Der Bundesrat verweist auf das Freizügigkeitsabkommen, wonach die Erlaubnis auf ein Jahr beschränkt ist.'' Übersetzung: ''Le Conseil fédéral se réfère à l''accord sur la libre circulation des personnes, selon lequel l''autorisation est limitée à un an.'' Hier ist ''wonach'' = ''selon lequel'' korrekt. ''die Erlaubnis'' = ''l''autorisation''. ''auf ein Jahr beschränkt ist'' = ''est limitée à un an''. Alles korrekt. Aber: Im Deutschen steht ''die Erlaubnis'', nicht ''die Bewilligung''. Das ist merkwürdig, da es im Geschäft um ''Grenzgängerbewilligung'' geht. Aber der deutsche Satz ist maßgeblich. Die Übersetzung sagt ''l''autorisation'', was ''Erlaubnis'' entspricht. Das ist korrekt. Also ''ok''. Ich habe mich bei meiner ersten Einschätzung geirrt. Korrigiert: fr.summary.3 ist ''ok''. Zurück zu fr.summaryEasy.3: Ich bleibe bei ''ok''. Aber wartet – noch ein letzter Check: ''ne vaut que pour un an'' vs ''gilt nur für ein Jahr''. Ist ''ne vaut que'' im Französischen eine gängige Formulierung für zeitliche Gültigkeit? ''Valoir'' wird eher für ''gelten'' im Sinne von ''Gültigkeit haben'' verwendet, aber ''être valable'' ist gebräuchlicher. ''Ne vaut que pour'' könnte als ''nur gilt für'' verstanden werden, was akzeptabel ist. Keine Tatsachenänderung. ''ok''. Doch halt – ich muss noch etwas prüfen: In fr.summaryEasy.3 steht ''ne vaut que pour un an'', aber ''pour un an'' kann ''für ein Jahr'' (Dauer) oder ''für ein Jahr'' (Zeitraum) bedeuten. ''Gilt nur für ein Jahr'' ist klar zeitlich. ''Ne vaut que pour un an'' ist ebenfalls zeitlich. ''ok''. Letzte Prüfung von fr.summary.3: ''wonach die Erlaubnis auf ein Jahr beschränkt ist''. ''Wonach'' bezieht sich auf das Abkommen. ''Selon lequel'' ebenfalls. Aber ''wonach'' kann auch ''according to which'' oder ''whereupon'' bedeuten. Hier ist es ''according to which''. ''Selon lequel'' ist korrekt. ''Die Erlaubnis auf ein Jahr beschränkt ist'' – ist das eine Beschränkung durch das Abkommen oder eine Beschränkung in der Praxis aufgrund des Abkommens? Der deutsche Satz legt nahe, dass das Abkommen die Beschränkung enthält. Die Übersetzung sagt dasselbe. ''ok''. Ich korrigiere meine vorherige Fehleinschätzung.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«vale solo un anno»: Der deutsche Satz sagt, die Bewilligung wird jährlich verlängert, nicht dass sie nur ein Jahr gilt.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c8dc0b6b5ef8b58a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253624
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18123
+    outputTokens: 1813
+    seconds: 28.4
+    calls: 9
+    chf: 0.00435
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«arbeiten oft»: Die Zitate sagen nur, dass Lernende eine Ausbildung in der Schweiz absolvieren, nicht dass sie ''oft'' arbeiten oder wie häufig dies vorkommt.'
+    previous:
+      de.summaryEasy.1: Lernende aus dem Ausland arbeiten oft in der Schweiz.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Lernende absolvieren eine Berufsausbildung in der Schweiz.
+      - Sie brauchen dafür eine Grenzgängerbewilligung G.
+      - Laut Begründung gilt diese Bewilligung nur für ein Jahr.
+      - Die Motion will die Bewilligung für die ganze Lehrzeit.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1795
+        outputTokens: 214
+        seconds: 3.8
+        calls: 1
+        chf: 0.000445
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

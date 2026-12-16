@@ -1,0 +1,354 @@
+# KI-Texte zu Geschäft 25.3713, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253713
+number: '25.3713'
+title:
+  de: Massnahmen zur Schuldentilgung der IV gegenüber der AHV
+  fr: Mesures d'amortissement de la dette de l'AI envers l'AVS
+  it: Misure per estinguere il debito dell'AI nei confronti dell'AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine gesetzliche Grundlage zur Rückzahlung der IV-Schuld an die AHV von 10 Milliarden Franken bis 2045.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die IV-Schuld an die AHV in Höhe von 10 Milliarden Franken bis spätestens 2045 zurückgezahlt wird, wobei Massnahmen primär auf der Ausgabenseite ansetzen sollen.
+      facts: [f1, f2]
+    - text: Laut Begründung sei ein Schuldenabbau ohne zusätzliche Massnahmen gemäss IV-Projektionen vom 6.11.2024 unrealistisch.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da eine Sanierung vorwiegend durch Ausgabenkürzungen kaum ohne Rentenkürzungen möglich sei.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Die IV schuldet der AHV 10 Milliarden Franken.
+      facts: [f1]
+    - text: Eine Motion will ein Gesetz für die Rückzahlung bis 2045.
+      facts: [f1]
+    - text: Das Geld soll vor allem durch weniger Ausgaben gespart werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+    - text: Laut Bundesrat sind Rentenkürzungen sonst nötig.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande une base légale pour le remboursement de la dette de l'AI envers l'AVS de 10 milliards de francs d'ici 2045.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que la dette de l’AI envers l’AVS de 10 milliards de francs soit remboursée d'ici 2045 au plus tard, en privilégiant des mesures sur les dépenses.
+      facts: [f1, f2]
+    - text: Selon le développement, un désendettement sans mesures supplémentaires serait irréaliste d'après les prévisions de l’AI du 6 novembre 2024.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion, car un assainissement reposant principalement sur des réductions de dépenses serait difficilement possible sans réduire les rentes.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: L'AI doit 10 milliards de francs à l'AVS.
+      facts: [f1]
+    - text: Une Mo. veut une loi pour le remboursement d'ici 2045.
+      facts: [f1]
+    - text: L'argent doit être économisé surtout par moins de dépenses.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, des baisses de rentes seraient sinon nécessaires.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una base legale per rimborsare il debito dell'AI verso l'AVS di 10 miliardi di franchi entro il 2045.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il debito dell'AI nei confronti dell'AVS, pari a 10 miliardi di franchi, venga rimborsato entro e non oltre il 2045, con misure che riguardino primariamente le uscite.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, una riduzione del debito senza ulteriori misure sarebbe irrealistica secondo le proiezioni dell'AI del 6.11.2024.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché un risanamento basato prevalentemente su tagli alle uscite sarebbe difficilmente possibile senza ridurre le rendite.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: L'AI deve 10 miliardi di franchi all'AVS.
+      facts: [f1]
+    - text: Una mozione vuole una legge per il rimborso entro il 2045.
+      facts: [f1]
+    - text: Il denaro deve essere risparmiato soprattutto riducendo le uscite.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, altrimenti servirebbero riduzioni delle rendite.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Grundlage zur Rückzahlung der IV-Schuld an die AHV in Höhe von 10 Milliarden Franken bis spätestens 2045.
+  quote: Der Bundesrat wird beauftragt, eine gesetzliche Grundlage mit dem Ziel der Rückzahlung der IV-Schuld an die AHV im Umfang von 10 Milliarden Franken bis spätestens 2045 zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderten Massnahmen zur Schuldentilgung sollen primär auf der Ausgabenseite ansetzen.
+  quote: Die vorzuschlagenden Massnahmen haben dabei überwiegend auf der Ausgabenseite anzusetzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Schuldenabbau ohne zusätzliche Massnahmen laut IV-Projektionen vom 6.11.2024 unrealistisch sei.
+  quote: Gemäss den IV-Projektionen vom 6.11.2024 ist selbst im mittleren Szenario bei gleichbleibender Neurentenquote der Schuldenabbau ohne zusätzliche Massnahmen völlig unrealistisch.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Sanierung vorwiegend mit ausgabenseitigen Massnahmen nicht realistisch, da dies kaum ohne Rentenkürzungen möglich sei.
+  quote: erachtet der Bundesrat jedoch die vom Motionär verlangte Sanierung vorwiegend mit ausgabenseitigen Massnahmen als nicht realistisch; sie liesse sich kaum ohne Rentenkürzungen umsetzen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat prüft sowohl einnahmeseitige als auch ausgabenseitige Massnahmen zur finanziellen Verbesserung der IV und zur Entschuldung.
+  quote: Der Bundesrat prüft deshalb neben einnahmeseitigen auch ausgabenseitige Massnahmen für eine nachhaltige Verbesserung der finanziellen Lage der IV und damit auch für die Entschuldung.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [''6.11.2024''], nur fr: [''2024'', ''6'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b69289a0d77f
+    kindHashes:
+      teaser: e1b0c71b307e
+      summary: 97d616529a5e
+      summaryEasy: 304969ad3525
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10311
+      outputTokens: 3517
+      seconds: 36.6
+      calls: 6
+      chf: 0.016738
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«6 novembre 2024»: Der deutsche Satz sagt 6.11.2024, die Übersetzung sagt 6. November 2024 – aber 6.11. ist der 6. November, also kein Widerspruch. Prüfung: Die Übersetzung sagt ''du 6 novembre 2024'', der deutsche Satz ''vom 6.11.2024''. Das ist identisch. Aber: ''d''après les prévisions de l''AI'' vs ''gemäss IV-Projektionen'' – ''prévisions'' vs ''Projektionen'' ist ok. Warte: ''d''après'' vs ''gemäss'' – beides ''gemäss/laut''. Kein Befund. Aber ''d''après'' kann auch ''nach Ansicht von'' bedeuten. Hier im Kontext ''gemäss''. Verdict: ok.'
+      kind: date
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt ''Laut Bundesrat'', die Übersetzung fügt ''Selon le Conseil fédéral'' hinzu – aber der deutsche Satz hat bereits ''Laut Bundesrat''. Prüfung: Der deutsche Satz ist ''Laut Bundesrat sind Rentenkürzungen sonst nötig.'' Die Übersetzung ist ''Selon le Conseil fédéral, des baisses de rentes seraient sinon nécessaires.'' ''Laut Bundesrat'' = ''Selon le Conseil fédéral''. Kein Zusatz. Aber ''seraient'' vs ''sind'' – Konjunktiv vs Indikativ. Der deutsche Satz hat ''sind'', die Übersetzung ''seraient'' (wären). Das ist ein Modusunterschied, aber die Anweisung sagt: ''anderer Modus'' ist kein Befund. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Laut Motivierung/Motivation''. ''Motivazione'' ist zwar die amtliche italienische Bezeichnung für ''Begründung'', aber hier steht im Deutschen explizit ''Begründung'' als Zuschreibung. Da ''motivazione'' jedoch der amtliche Begriff ist, kein Befund.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6c60987c36132006
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253713
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22639
+    outputTokens: 2805
+    seconds: 44.1
+    calls: 9
+    chf: 0.00565
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''6.11.2024''], nur fr: [''2024'', ''6'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3]
+      changedSentences: 3
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    previous:
+      summary:
+      - Die Motion fordert, dass die IV-Schuld an die AHV in Höhe von 10 Milliarden Franken bis spätestens 2045 zurückgezahlt wird, wobei Massnahmen primär auf der Ausgabenseite ansetzen sollen.
+      - Laut Begründung sei ein Schuldenabbau ohne zusätzliche Massnahmen gemäss IV-Projektionen vom 6.11.2024 unrealistisch.
+      - Der Bundesrat beantragt die Ablehnung der Motion, da eine Sanierung vorwiegend durch Ausgabenkürzungen kaum ohne Rentenkürzungen möglich sei.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''6.11.2024''], nur fr: [''2024'', ''6'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3]
+      changedSentences: 1
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 10178
+        outputTokens: 871
+        seconds: 18.1
+        calls: 4
+        chf: 0.002384
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5049
+        outputTokens: 2099
+        seconds: 23.8
+        calls: 3
+        chf: 0.009326
+        structuredOutput: json_schema

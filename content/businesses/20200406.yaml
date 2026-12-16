@@ -1,0 +1,405 @@
+# KI-Texte zu Geschäft 20.406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20200406
+number: '20.406'
+title:
+  de: Unternehmerinnen und Unternehmer, welche Beiträge an die Arbeitslosenversicherung bezahlen, sollen auch gegen Arbeitslosigkeit versichert sein
+  fr: Les entrepreneurs qui versent des cotisations à l'assurance-chômage doivent être assurés eux aussi contre le chômage
+  it: Gli imprenditori che pagano i contributi per l'assicurazione contro la disoccupazione devono anche essere assicurati contro la disoccupazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will Unternehmerinnen und Unternehmer gegen Arbeitslosigkeit versichern.
+      facts: [f2, f3]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Unternehmerinnen und Unternehmer, welche Beiträge an die Arbeitslosenversicherung bezahlen, auch gegen Arbeitslosigkeit und für Kurzarbeit versichert sind.
+      facts: [f2, f3]
+    - text: Alternativ sollen arbeitgeberähnliche Personen die Möglichkeit erhalten, auf die Beiträge und Leistungen zu verzichten.
+      facts: [f3]
+    - text: Der Bundesrat befürwortet den Status Quo, da die Arbeitslosenversicherung unternehmerische Risiken nicht abfedern solle.
+      facts: [f5]
+    - text: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor, dass der Bundesrat die Umsetzung und die finanziellen Konsequenzen fünf Jahre nach Inkrafttreten prüft.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Unternehmer besser versichern.
+      facts: [f2, f3]
+    - text: Sie sollen gegen Arbeitslosigkeit versichert sein.
+      facts: [f3]
+    - text: Sie sollen auch Zugang zur Kurzarbeit haben.
+      facts: [f2]
+    - text: Oder sie dürfen auf die Versicherung verzichten.
+      facts: [f3]
+    - text: Der Bundesrat will diese Änderung nicht.
+      facts: [f5]
+    - text: Die Versicherung soll keine Risiken von Unternehmern decken.
+      facts: [f5]
+    - text: Der Bundesrat soll die Folgen prüfen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut assurer les entrepreneurs contre le chômage.
+      facts: [f2, f3]
+    summary:
+    - text: Une Iv.pa. demande que les entrepreneurs qui versent des cotisations à l'assurance-chômage soient également assurés contre le chômage et pour le travail à temps réduit.
+      facts: [f2, f3]
+    - text: Alternativement, les personnes ayant une position analogue à celle de l'employeur devraient avoir la possibilité de renoncer aux cotisations et aux prestations.
+      facts: [f3]
+    - text: Le Conseil fédéral est favorable au maintien du statu quo, car l'assurance-chômage ne doit pas atténuer les risques entrepreneuriaux.
+      facts: [f5]
+    - text: La CSSS-N prévoit que le Conseil fédéral examine la mise en œuvre et les conséquences financières cinq ans après l'entrée en vigueur.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Iv.pa. veut mieux assurer les entrepreneurs.
+      facts: [f2, f3]
+    - text: Ils doivent être assurés contre le chômage.
+      facts: [f3]
+    - text: Ils doivent aussi avoir accès à l'indemnité de chômage partielle.
+      facts: [f2]
+    - text: Ou ils peuvent renoncer à l'assurance.
+      facts: [f3]
+    - text: Le Conseil fédéral ne veut pas ce changement.
+      facts: [f5]
+    - text: L'assurance ne doit pas couvrir les risques des entrepreneurs.
+      facts: [f5]
+    - text: Le Conseil fédéral doit examiner les conséquences.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'Iv.pa. vuole assicurare gli imprenditori contro la disoccupazione.
+      facts: [f2, f3]
+    summary:
+    - text: Un'Iv.pa. chiede che gli imprenditori che pagano i contributi per l'assicurazione contro la disoccupazione siano assicurati anche contro la disoccupazione e per il lavoro a tempo ridotto.
+      facts: [f2, f3]
+    - text: In alternativa, le persone in posizione analoga a quella di datore di lavoro dovrebbero avere la possibilità di rinunciare ai contributi e alle prestazioni.
+      facts: [f3]
+    - text: Il Consiglio federale è favorevole al mantenimento dello statu quo, poiché l'assicurazione contro la disoccupazione non dovrebbe attenuare i rischi imprenditoriali.
+      facts: [f5]
+    - text: La Commissione della sicurezza sociale e della sanità Consiglio nazionale (CSSS-N) prevede che il Consiglio federale esamini l'attuazione e le conseguenze finanziarie cinque anni dopo l'entrata in vigore.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole assicurare meglio gli imprenditori.
+      facts: [f2, f3]
+    - text: Devono essere assicurati contro la disoccupazione.
+      facts: [f3]
+    - text: Devono avere accesso anche al lavoro a tempo ridotto.
+      facts: [f2]
+    - text: Oppure possono rinunciare all'assicurazione.
+      facts: [f3]
+    - text: Il Consiglio federale non vuole questo cambiamento.
+      facts: [f5]
+    - text: L'assicurazione non deve coprire i rischi degli imprenditori.
+      facts: [f5]
+    - text: Il Consiglio federale deve esaminare le conseguenze.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gleiche Regelung soll für den Zugang zur Kurzarbeit gelten.
+  quote: Dasselbe soll für den Zugang zur Kurzarbeit gelten.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Alternativ soll arbeitgeberähnlichen Personen die Möglichkeit gegeben werden, auf ALV-Beiträge und die entsprechenden Leistungen zu verzichten.
+  quote: Alternativ soll den arbeitgeberähnlichen Personen - analog den Selbständigerwerbenden einer Einzelfirma - die Wahlmöglichkeit gegeben werden, für sich auf ALV Beiträge und entsprechende Versicherungsleistungen zu verzichten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist es nicht Ziel der Arbeitslosenversicherung, unternehmerische Risiken abzufedern, weshalb er die Beibehaltung des Status Quo befürwortet.
+  quote: Es ist nicht das Ziel der Arbeitslosenversicherung (ALV), unternehmerische Risiken abzufedern. Dementsprechend spricht sich der Bundesrat für die Beibehaltung des Status Quo aus.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor, dass der Bundesrat fünf Jahre nach Inkrafttreten der Revision die Umsetzung, Wirksamkeit und finanzielle Konsequenzen prüfen muss.
+  quote: Der Bundesrat muss damit fünf Jahre nach Inkrafttreten der Revision die Umsetzung, Wirksamkeit und finanziellen Konsequenzen der Vorlage überprüfen und allenfalls Anpassungen vorschlagen.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 630 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 714 Zeichen, Ziel 600
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: ff198db77ff4
+    kindHashes:
+      teaser: 05442c6f10d9
+      summary: 01497159b93a
+      summaryEasy: f543bae326da
+    sentences: 36
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«verlangt, dass Unternehmerinnen und Unternehmer, welche Beiträge an die Arbeitslosenversicherung bezahlen, auch gegen Arbeitslosigkeit und für Kurzarbeit versichert sind»: Die Initiative verlangt nicht automatische Versicherung, sondern gibt die Wahlmöglichkeit, entweder Beiträge zu zahlen und Leistungen zu erhalten, oder zu verzichten. ''Verlangt, dass ... versichert sind'' suggeriert eine Pflichtversicherung.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor»: Das Zitat nennt nicht die Kommission des Nationalrates als Urheberin dieser Prüfpflicht; es ist unklar, wer dies vorsieht. Die Zuschreibung an eine bestimmte Kommission ist nicht belegt.'
+    usage:
+      inputTokens: 17773
+      outputTokens: 4739
+      seconds: 56.2
+      calls: 9
+      chf: 0.024881
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«personnes ayant une position analogue à celle de l''employeur»: Der deutsche Satz sagt ''arbeitgeberähnliche Personen'', nicht ''personnes ayant une position analogue à celle de l''employeur'' – die französische Formulierung ist weiter und entspricht nicht dem deutschen Fachbegriff.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«mise en œuvre»: Der deutsche Satz erwähnt nur ''die finanziellen Konsequenzen'', nicht zusätzlich die ''Umsetzung'' als Prüfgegenstand.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«mieux»: Der deutsche Satz sagt nicht ''besser versichern'', sondern nur ''versichern''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«indemnité de chômage partielle»: Der deutsche Satz sagt ''Zugang zur Kurzarbeit'', nicht ''indemnité de chômage partielle'' (Teilzeitarbeitslosengeld).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«cinque anni dopo l''entrata in vigore»: Der deutsche Satz sagt nicht, dass die Prüfung fünf Jahre nach Inkrafttreten erfolgen soll, sondern nur dass sie erfolgen soll.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«possono rinunciare»: Der deutsche Satz sagt ''dürfen verzichten'', was eine Erlaubnis/Ermächtigung ausdrückt, während ''possono'' nur eine Möglichkeit beschreibt, ohne die deontische Komponente von ''dürfen''.'
+      kind: negation
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass Unternehmerinnen und Unternehmer, die ALV-Beiträge bezahlen, im Falle einer Arbeitslosigkeit denselben sofortigen Entschädigungsanspruch wie andere Angestellte erhalten.
+  quote: Das Bundesgesetz über die obligatorische Arbeitslosenversicherung und die Insolvenzentschädigung (Arbeitslosenversicherungsgesetz, AVIG) ist dahingehend anzupassen, als dass Unternehmerinnen und Unternehmer (arbeitgeberähnlichen Personen), die Beiträge in die Arbeitslosenversicherung (ALV) bezahlen müssen, im Falle einer Arbeitslosigkeit denselben (sofortigen) Entschädigungsanspruch haben wie alle anderen Angestellten einer Unternehmung.
+  reason: Zitat hat 441 Zeichen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen in unternehmerischer Tätigkeit derzeit Beiträge an die ALV zahlen, aber keinen sofortigen Entschädigungsanspruch bei Arbeitslosigkeit haben.
+  quote: Eine Person, welche unternehmerisch (in ihrer Eigenschaft als Gesellschafter, als finanziell am Betrieb Beteiligte oder als Mitglieder eines obersten betrieblichen Entscheidungsgremiums die Entscheidungen des Arbeitgebers bestimmen oder massgeblich beeinflussen können) tätig ist, sowie deren Ehegatte, zahlen heute wie alle Arbeitnehmende Beiträge an die Arbeitslosenversicherung (ALV). Im Gegensatz zu Arbeitnehmenden ohne arbeitgeberähnliche Funktion, haben sie jedoch keinen sofortigen Anspruch auf eine Entschädigung im Falle einer Arbeitslosigkeit.
+  reason: Zitat hat 554 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:42:58+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:ba6d84fb2e3e2bc1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20200406
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26025
+    outputTokens: 3034
+    seconds: 55.4
+    calls: 11
+    chf: 0.006419
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 7
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.7]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates»: Der Bundesrat muss überprüfen, nicht die Kommission.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Geld bekommen»: Die Zitate erwähnen Versicherungsleistungen und Kurzarbeit, nicht explizit ''Geld bekommen'' bei Arbeitslosigkeit.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates will»: Der Bundesrat muss prüfen, nicht die Kommission.'
+    previous:
+      de.summary.4: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht eine Überprüfung der Umsetzung und der finanziellen Konsequenzen fünf Jahre nach Inkrafttreten vor.
+      de.summaryEasy.2: Sie sollen Geld bekommen, wenn sie arbeitslos werden.
+      de.summaryEasy.7: Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates will die Folgen prüfen.
+    changedSentences: 3
+    retranslated: [fr.summary.4, fr.summaryEasy.2, fr.summaryEasy.7, it.summary.4, it.summaryEasy.2, it.summaryEasy.7]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass Unternehmerinnen und Unternehmer, welche Beiträge an die Arbeitslosenversicherung bezahlen, auch gegen Arbeitslosigkeit und für Kurzarbeit versichert sind.
+      - Alternativ sollen arbeitgeberähnliche Personen die Möglichkeit erhalten, auf die Beiträge und Leistungen zu verzichten.
+      - Der Bundesrat befürwortet den Status Quo, da die Arbeitslosenversicherung unternehmerische Risiken nicht abfedern solle.
+      - Die Kommission für soziale Sicherheit und Gesundheit des Nationalrates sieht vor, dass der Bundesrat die Umsetzung und die finanziellen Konsequenzen fünf Jahre nach Inkrafttreten prüft.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7093
+        outputTokens: 753
+        seconds: 12.5
+        calls: 3
+        chf: 0.00172
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5832
+        outputTokens: 1842
+        seconds: 29.4
+        calls: 3
+        chf: 0.009025
+        structuredOutput: json_schema

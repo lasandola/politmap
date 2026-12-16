@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 24.4477, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244477
+number: '24.4477'
+title:
+  de: Krankenkassen sollen keine grossen Sportclubs mit millionenschweren Budgets sponsern dürfen
+  fr: Pas de parrainage de sociétés sportives multimillionnaires par les caisses-maladie
+  it: Le casse malati non devono sponsorizzare grosse società sportive dai budget multimilionari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Krankenkassen der Grundversicherung keine grossen Sportclubs mehr sponsern dürfen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, damit Krankenkassen der Grundversicherung nur noch kleine, lokale Initiativen zur Bewegungs- und Gesundheitsförderung sponsern dürfen.
+      facts: [f1]
+    - text: Sponsoring für grosse Sportclubs sowie für Aktivitäten mit anderen Zielen soll ausgeschlossen werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes für Krankenkassen.
+      facts: [f1]
+    - text: Krankenkassen sollen nur noch kleine lokale Projekte für die Gesundheit unterstützen.
+      facts: [f1]
+    - text: Grosse Sportclubs sollen nicht mehr gesponsert werden.
+      facts: [f2]
+    - text: Der Bundesrat will diese Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande que les caisses-maladie de l'assurance de base ne sponsorisent plus de grands clubs sportifs.
+      facts: [f1, f2]
+    summary:
+    - text: La Mo. demande une modification de la loi fédérale sur l’assurance-maladie afin que les caisses-maladie proposant l’assurance de base ne puissent parrainer que de petites initiatives locales visant à promouvoir l’activité physique et la santé.
+      facts: [f1]
+    - text: Le parrainage de grandes sociétés sportives ainsi que d'opérations étrangères à ces objectifs doit être exclu.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut modifier la loi sur l'assurance-maladie.
+      facts: [f1]
+    - text: Les caisses-maladie doivent soutenir seulement de petits projets locaux pour la santé.
+      facts: [f1]
+    - text: Les grandes sociétés sportives ne doivent plus être parrainées.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter cette Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le casse malati dell'assicurazione di base non sponsorizzino più grandi club sportivi.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede di modificare la Legge federale sull’assicurazione malattia (LAMal) affinché le casse malati dell'assicurazione di base possano sponsorizzare solo piccole iniziative locali mirate alla promozione del movimento e della salute.
+      facts: [f1]
+    - text: Lo sponsoring per grandi società sportive e per attività con altri scopi deve essere escluso.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di modificare la legge sulle casse malati.
+      facts: [f1]
+    - text: Le casse malati devono sostenere solo piccoli progetti locali per la salute.
+      facts: [f1]
+    - text: Le grandi società sportive non devono più essere sponsorizzate.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere questa mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, damit Krankenkassen der Grundversicherung nur noch kleine, lokale Initiativen zur Bewegungs- und Gesundheitsförderung sponsern dürfen.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) so zu ändern, dass Krankenkassen, die die Grundversicherung anbieten, nur noch kleine, lokale Initiativen mit dem Ziel der Bewegungs- und Gesundheitsförderung sponsern dürfen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Sponsoring für grosse Sportclubs sowie für Aktivitäten mit anderen Zielen soll ausgeschlossen werden.
+  quote: und dass das Sponsoring somit ausgeschlossen ist für Aktivitäten, die ein anderes Ziel verfolgen, und für grosse Sportclubs.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Sponsoring grosser Sportclubs mit millionenschweren Budgets das Vertrauen der Bevölkerung in das System untergrabe.
+  quote: Die Menschen verstehen nicht, warum das Geld, das sie mit ihren Prämien bezahlen, verwendet werden darf, um beispielsweise grosse Sportclubs, die über millionenschwere Budgets verfügen, zu finanzieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein Verbot kaum kontrollierbar wäre, da eine Abgrenzung zwischen KVG- und VVG-Mitteln schwierig ist.
+  quote: Zudem wäre die Einhaltung eines entsprechenden Verbotes kaum kontrollierbar und schwer umzusetzen. So ist eine Abgrenzung der Werbeausgaben zwischen Zusatzversicherung nach dem Versicherungsvertragsgesetz (VVG; SR 221.229.1) und der Krankenversicherung nach dem KVG schwierig.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d45845f37763
+    kindHashes:
+      teaser: 3422118c4734
+      summary: c3166bac780d
+      summaryEasy: 63190ee7dab3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10009
+      outputTokens: 2215
+      seconds: 23.0
+      calls: 6
+      chf: 0.01265
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«opérations étrangères à ces objectifs»: Der deutsche Satz sagt ''Aktivitäten mit anderen Zielen'', nicht ''opérations étrangères à ces objectifs'' (fremde Operationen zu diesen Zielen). ''Étrangères à'' bedeutet ''fremd zu/unabhängig von'', was inhaltlich anders ist als ''mit anderen Zielen''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«legge sulle casse malati»: Der deutsche Satz sagt ''Gesetz für Krankenkassen'', nicht ''Gesetz über Krankenkassen''; die Motion will das Krankenversicherungsgesetz ändern, nicht ein spezifisches Gesetz über die Kassen selbst'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat fallen Werbeausgaben in den Autonomiebereich der Krankenversicherer und sind aufgrund des vorgesehenen Wettbewerbs systembedingt.
+  quote: Die Aufwände für Werbung fallen in den Autonomiebereich eines Krankenversicherers. [...] das Krankenversicherungsgesetz (KVG; SR 832.10) einen Wettbewerb zwischen den Versicherern vorsieht, womit der Einsatz von Mitteln für Werbung als systembedingt betrachtet wird.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cc6d50addf790bf4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244477
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15449
+    outputTokens: 1745
+    seconds: 24.1
+    calls: 7
+    chf: 0.003788
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«ein neues Gesetz»: Die Motion verlangt eine Änderung des bestehenden KVG, nicht ein neues Gesetz.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«von der Grundversicherung erhalten»: Die Zitate sprechen vom Sponsoring durch Krankenkassen, die die Grundversicherung anbieten, nicht davon, dass Sportclubs Geld ''von der Grundversicherung erhalten''.'
+    previous:
+      de.summaryEasy.1: Eine Motion will ein neues Gesetz für Krankenkassen.
+      de.summaryEasy.3: Grosse Sportclubs sollen kein Geld mehr von der Grundversicherung erhalten.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.3, it.summaryEasy.1, it.summaryEasy.3]

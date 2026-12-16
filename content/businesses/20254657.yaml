@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 25.4657, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254657
+number: '25.4657'
+title:
+  de: Kompass-Initiative vor den neuen Verträgen mit der Europäischen Union vors Volk bringen
+  fr: Soumettre l’initiative boussole au vote du peuple avant les nouveaux accords avec l’Union européenne
+  it: Sottoporre al Popolo l’Iniziativa Bussola prima dei nuovi accordi con l’Unione europea
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Kompass-Initiative vor einer Abstimmung über neue EU-Verträge vors Volk kommt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Kompass-Initiative vor einer möglichen Volksabstimmung über neue Verträge mit der EU zur Abstimmung zu bringen.
+      facts: [f1]
+    - text: Laut Begründung soll dies die künftige Ausrichtung der Schweiz in den EU-Beziehungen demokratisch legitimieren und Transparenz schaffen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Abstimmung über die Kompass-Initiative.
+      facts: [f1]
+    - text: Diese Abstimmung soll vor neuen Verträgen mit der EU stattfinden.
+      facts: [f1]
+    - text: Laut Begründung soll das Volk so über die EU-Beziehungen entscheiden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande de soumettre l’initiative boussole au vote avant tout scrutin sur de nouveaux accords avec l’UE.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande de soumettre l’initiative boussole au vote avant toute votation populaire éventuelle sur de nouveaux accords avec l’UE.
+      facts: [f1]
+    - text: Selon le développement, cela doit légitimer démocratiquement l’orientation future de la Suisse dans ses relations avec l’UE et créer de la transparence.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut une votation sur l’initiative boussole.
+      facts: [f1]
+    - text: Ce vote doit avoir lieu avant de nouveaux accords avec l’UE.
+      facts: [f1]
+    - text: Selon le développement, le peuple doit ainsi décider des relations avec l’UE.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una Mo. chiede di sottoporre l'Iniziativa Bussola al voto prima dei nuovi accordi con l'UE.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede di sottoporre l'Iniziativa Bussola al voto prima di un'eventuale votazione popolare sui nuovi accordi con l'UE.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe legittimare democraticamente il futuro orientamento della Svizzera nelle relazioni con l'UE e garantire trasparenza.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Una Mo. vuole una votazione sull'Iniziativa Bussola.
+      facts: [f1]
+    - text: Il voto deve avvenire prima dei nuovi accordi con l'UE.
+      facts: [f1]
+    - text: Secondo la motivazione, il Popolo deve decidere sulle relazioni con l'UE.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Kompass-Initiative vor einer möglichen Volksabstimmung über neue Verträge mit der EU zur Abstimmung zu bringen.
+  quote: Der Bundesrat wird beauftragt, die sogenannte Kompass-Initiative vor einer allfälligen Volksabstimmung über neue Verträge mit der Europäischen Union dem Volk zur Abstimmung vorzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll die Kompass-Initiative die künftige Ausrichtung der Schweiz in den EU-Beziehungen demokratisch legitimieren.
+  quote: Die Kompass-Initiative verfolgt das Ziel, die künftige Ausrichtung der Schweiz in den Beziehungen zur EU demokratisch zu legitimieren und die Bevölkerung in strategische Grundsatzentscheidungen einzubeziehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Abstimmung vor den neuen bilateralen Verträgen Transparenz schafft und das Risiko späterer Konflikte verringert.
+  quote: Diese Reihenfolge schafft Transparenz, erhöht die politische Legitimation und verringert das Risiko späterer Konflikte oder Referenden gegen ausgehandelte Verträge
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat unterliegen Volksabstimmungen rechtlichen Vorgaben, welche den Ermessensspielraum bei der zeitlichen Koordination begrenzen.
+  quote: Volksabstimmungen unterliegen klaren rechtlichen Vorgaben. Diese begrenzen den Ermessensspielraum von Bundesversammlung und Bundesrat bei der zeitlichen Koordination von Abstimmungen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Botschaft zur Kompass-Initiative bis Ende August 2026 vorliegen wird.
+  quote: Die Botschaft zur Kompass-Initiative wird bis Ende August 2026 vorliegen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 94e130d73e69
+    kindHashes:
+      teaser: 758291d49082
+      summary: 988bddeb5b8d
+      summaryEasy: bea543c5031c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4687
+      outputTokens: 956
+      seconds: 7.8
+      calls: 3
+      chf: 0.00568
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le peuple doit ainsi décider»: Der deutsche Satz sagt, das Volk soll ''so'' über die EU-Beziehungen entscheiden (durch die Abstimmung), nicht dass das Volk generell ''die'' Entscheidung über die EU-Beziehungen tragen soll. Die Übersetzung suggeriert eine stärkere inhaltliche Entscheidungsbefugnis des Volkes als im Deutschen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«futuro orientamento»: Der deutsche Satz sagt «künftige Ausrichtung», nicht «futuro orientamento» (zukünftige Orientierung/Richtung) – aber eigentlich synonym. Kein Befund. Warte: «futuro orientamento» ist keine Ergänzung, sondern Übersetzung von «künftige Ausrichtung». Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5c03044c72d11651
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254657
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8795
+    outputTokens: 1311
+    seconds: 17.4
+    calls: 4
+    chf: 0.002283
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

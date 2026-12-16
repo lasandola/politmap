@@ -1,0 +1,247 @@
+# KI-Texte zu Geschäft 24.3993, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243993
+number: '24.3993'
+title:
+  de: Prämienverbilligung für Kinder und junge Erwachsene
+  fr: Réductions des primes pour les enfants et les jeunes adultes
+  it: Ridurre i premi di minori e giovani adulti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Kantone die Krankenkassenprämien für Kinder und junge Erwachsene um 100% verbilligen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit die Kantone die Prämien für Kinder und junge Erwachsene vollständig verbilligen.
+      facts: [f1]
+    - text: Die Anpassung soll verhindern, dass die Kosten auf andere Familienmitglieder überwälzt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Die Kantone sollen die Prämien für Kinder und junge Erwachsene um 100% verbilligen.
+      facts: [f1]
+    - text: Andere Familienmitglieder sollen dadurch nicht mehr bezahlen müssen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les cantons réduisent de 100 % les primes d'assurance-maladie pour les enfants et les jeunes adultes.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la LAMal afin que les cantons réduisent complètement les primes pour les enfants et les jeunes adultes.
+      facts: [f1]
+    - text: L'adaptation doit empêcher que les coûts ne soient reportés sur d'autres membres de la famille.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut changer la loi.
+      facts: [f1]
+    - text: Les cantons doivent réduire de 100 % les primes pour les enfants et les jeunes adultes.
+      facts: [f1]
+    - text: Les autres membres de la famille ne doivent pas payer plus.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i Cantoni riducano del 100 per cento i premi dell'assicurazione malattie per minori e giovani adulti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sull’assicurazione malattie (LAMal) affinché i Cantoni riducano completamente i premi per i minori e i giovani adulti.
+      facts: [f1]
+    - text: La modifica deve impedire che i costi vengano trasferiti agli altri membri della famiglia.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: I Cantoni devono ridurre del 100 per cento i premi per i minori e i giovani adulti.
+      facts: [f1]
+    - text: Gli altri membri della famiglia non devono pagare di più.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit die Kantone die Prämien für Kinder und junge Erwachsene um 100% verbilligen.
+  quote: Der Bundesrat wird beauftragt, das Krankenversicherungsgesetz (KVG) so anzupassen, dass ergänzend zur aktuellen Prämienverbilligung für untere und mittlere Einkommen die Kantone die Prämien der Kinder und der jungen Erwachsenen um 100% verbilligen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gesetzliche Anpassung soll verhindern, dass die zusätzliche Verbilligung zu einer höheren Prämienlast für andere Familienmitglieder führt.
+  quote: Dabei ist das Gesetz so anzupassen, dass die zusätzliche Verbilligung für Kinder und junge Erwachsene nicht durch eine Überwälzung der Prämienlast auf die restlichen Familienmitglieder geschieht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Mindestverbilligung für Kinder 80 Prozent und für junge Erwachsene in Ausbildung 50 Prozent beträgt.
+  quote: Das aktuelle Krankenversicherungsgesetz sieht vor, dass für untere und mittlere Einkommen die Prämien von Kindern um mindestens 80 Prozent verbilligt werden müssen und jene von jungen Erwachsenen in Ausbildung um 50%.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat können die Kantone bereits jetzt höhere Verbilligungen für Kinder und junge Erwachsene festlegen, sofern sie dies für notwendig halten.
+  quote: Die Kantone können somit bereits heute höhere Verbilligungen für Kinder und junge Erwachsene vorsehen, wenn sie dies als notwendig erachten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte die Folgen einer bereits beschlossenen KVG-Änderung abwarten, bevor weitere Revisionen eingeleitet werden.
+  quote: Der Bundesrat möchte die Auswirkungen dieser Änderung des KVG auf die Kantone sowie auf die Versicherten abwarten und nicht bereits weitere Revisionen anstossen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f8685868e52e
+    kindHashes:
+      teaser: 3f9be7ee4dc1
+      summary: '989649187054'
+      summaryEasy: 8901e75c1cdd
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8970
+      outputTokens: 1662
+      seconds: 9.8
+      calls: 6
+      chf: 0.010368
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d93b1c67f2e11ac2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243993
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13797
+    outputTokens: 1574
+    seconds: 27.2
+    calls: 7
+    chf: 0.003389
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«voll bezahlen»: Die Zitate sprechen von ''verbilligen um 100%'', nicht von ''voll bezahlen''. Die Kantone sollen die Prämien um 100% verbilligen, was eine Reduktion um 100% bedeutet, nicht dass die Kantone die vollen Prämien bezahlen.'
+    previous:
+      de.summaryEasy.2: Die Kantone sollen die Prämien für Kinder und junge Erwachsene voll bezahlen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

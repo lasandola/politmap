@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 24.3505, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243505
+number: '24.3505'
+title:
+  de: Kosten einsparen und Qualität verbessern. Die Spitalplanung muss gemeinsam vom Bund und von den Kantonen durchgeführt werden
+  fr: Réduire les coûts tout en améliorant la qualité. Réalisation commune par la Confédération et les cantons de la planification hospitalière
+  it: Ridurre i costi e migliorare la qualità. La pianificazione ospedaliera deve essere attuata congiuntamente dalla Confederazione e dai Cantoni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Spitalplanung gemeinsam vom Bund und den Kantonen durchgeführt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der gesetzlichen und verfassungsrechtlichen Grundlagen für die Spitalplanung. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Die Motion will eine Änderung der Gesetze.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une Mo. demande que la planification hospitalière soit réalisée conjointement par la Confédération et les cantons.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification des bases légales et constitutionnelles pour la planification hospitalière. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: La Mo. veut changer les lois.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede che la pianificazione ospedaliera sia attuata congiuntamente dalla Confederazione e dai Cantoni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica delle basi legali e costituzionali per la pianificazione ospedaliera. Il Consiglio federale ne propone il respingimento.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: La mozione vuole un cambiamento delle leggi.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der gesetzlichen und verfassungsrechtlichen Grundlagen, damit die Spitalplanung gemeinsam vom Bund und den Kantonen durchgeführt wird.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen und verfassungsrechtlichen Grundlagen zu ändern, damit die Spitalplanung neu vom Bund in enger Zusammenarbeit und grösstmöglicher Einflussnahme der Kantone durchgeführt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Gemäss der Motion soll die letzte Entscheidungskompetenz bei der Spitalplanung beim Bund liegen.
+  quote: Dabei soll die letzte Entscheidungskompetenz beim Bund liegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Übertragung der Entscheidungskompetenz an den Bund eine gezielte Spezialisierung der Spitäler ermöglichen würde.
+  quote: Gleichzeitig würde die Übertragung der letzten Entscheidungskompetenz an den Bund zu eine besser abgestimmten Spitalplanung führen. Dies ermöglicht eine gezielte Spezialisierung der Spitäler.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone gemäss der verfassungsmässigen Kompetenzausscheidung für die Gesundheitsversorgung zuständig.
+  quote: Zu beachten ist dabei jedoch die verfassungsmässige Kompetenzausscheidung zwischen Bund und Kantonen, wonach die Kantone für die Gesundheitsversorgung zuständig sind.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die KVV-Änderung Umsetzungsfristen von vier Jahren in der Akutsomatik sowie sechs Jahren in der Psychiatrie und Rehabilitation vorsieht.
+  quote: Es handelt sich dabei um eine gewichtige Herausforderung für die Kantone, weshalb die KVV-Änderung eine Umsetzungsfrist von vier Jahren in der Akutsomatik bzw. sechs Jahren in der Psychiatrie und Rehabilitation vorsieht.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f0f50beedd9a
+    kindHashes:
+      teaser: dc714cbf7115
+      summary: 4941d32e9e9e
+      summaryEasy: c99f39259875
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 3905
+      outputTokens: 282
+      seconds: 4.0
+      calls: 3
+      chf: 0.003189
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a2968054de5dcc32
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243505
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10014
+    outputTokens: 876
+    seconds: 13.4
+    calls: 5
+    chf: 0.002353
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

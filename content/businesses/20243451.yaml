@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 24.3451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243451
+number: '24.3451'
+title:
+  de: Die Gänsegeier werden auch zum Problem in der Alpwirtschaft
+  fr: Les vautours fauves, encore un problème pour l'économie alpestre
+  it: Anche i grifoni diventano un problema per l'economia alpestre
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Entschädigungen für Nutztiere, die von Gänsegeiern angegriffen wurden oder durch Steinschlag starben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Gesetzgebung anzupassen und Entschädigungen für Nutztiere auf Alpweiden zu leisten, die durch Gänsegeier oder Steinschlag verloren gingen.
+      facts: [f1, f3]
+    - text: Laut Bundesrat gibt es keine Nachweise für Angriffe von Gänsegeiern auf Nutztiere in der Schweiz oder den Alpenländern, und Steinschlag gelte als Elementarschaden.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Geld für Bauern.
+      facts: [f1]
+    - text: Das Geld soll für Nutztiere auf Alpweiden sein.
+      facts: [f1]
+    - text: Die Tiere wurden von Gänsegeiern angegriffen oder starben durch Steinschlag.
+      facts: [f1]
+    - text: Der Bundesrat sagt, es gibt keine Beweise für Angriffe durch Gänsegeier.
+      facts: [f4]
+    - text: Steinschlag ist laut Bundesrat ein Elementarschaden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des indemnités pour les animaux de rente attaqués par des vautours fauves ou morts par chutes de pierres.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande au Conseil fédéral d'adapter la législation et de verser des indemnités pour les animaux de rente perdus sur les alpages à cause de vautours fauves ou de chutes de pierres.
+      facts: [f1, f3]
+    - text: Selon le Conseil fédéral, il n'existe aucune preuve d'attaques d'animaux de rente par des vautours fauves en Suisse ou dans les pays alpins, et les chutes de pierres sont considérées comme un dommage naturel.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut de l'argent pour les agriculteurs.
+      facts: [f1]
+    - text: L'argent est pour les animaux de rente sur les alpages.
+      facts: [f1]
+    - text: Les animaux ont été attaqués par des vautours fauves ou sont morts par chutes de pierres.
+      facts: [f1]
+    - text: Le Conseil fédéral dit qu'il n'y a pas de preuves d'attaques par des vautours fauves.
+      facts: [f4]
+    - text: Les chutes de pierres sont un dommage naturel selon le Conseil fédéral.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede indennizzi per gli animali da reddito attaccati da grifoni o morti per caduta di massi.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede al Consiglio federale di modificare la legislazione per indennizzare gli animali da reddito persi sull'alpeggio a causa di grifoni o caduta di massi.
+      facts: [f1, f3]
+    - text: Secondo il Consiglio federale, non esistono prove di attacchi di grifoni ad animali da reddito in Svizzera o nei Paesi alpini, e la caduta di massi è considerata un danno da eventi naturali.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede soldi per gli agricoltori.
+      facts: [f1]
+    - text: I soldi servirebbero per gli animali da reddito sull'alpeggio.
+      facts: [f1]
+    - text: Gli animali sono stati attaccati da grifoni o sono morti per caduta di massi.
+      facts: [f1]
+    - text: Il Consiglio federale dice che non ci sono prove di attacchi di grifoni.
+      facts: [f4]
+    - text: La caduta di massi è un danno da eventi naturali secondo il Consiglio federale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Entschädigungen für Nutztiere zu leisten, die auf Alpweiden von Gänsegeiern angegriffen wurden oder durch Steinschlag gestorben sind.
+  quote: Der Bundesrat wird beauftragt, Nutztiere, welche auf Alpweiden nachweislich von Gänsegeiern angegriffen wurden oder durch Steinschlag umgekommen sind, zu entschädigen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Gänsegeier in der Lage seien, Schaf- oder Ziegenherden bis in den Tod zu treiben und grosse Schäden zu verursachen.
+  quote: Da ein Gänsegeier pro Tag bis zu 500 Gramm Futter (Aas) benötigt und in unserer Region eine massive Zunahme dieser Vögel beobachtet wird, sind diese durchaus in der Lage, eine Schaf- oder Ziegenherde bis in den Tod zu treiben und grosse Schäden zu verursachen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft fordert eine Anpassung der Gesetzgebung, um den Gänsegeier in die Entschädigungen aufzunehmen.
+  quote: Der Bundesrat wird aufgefordert, die Gesetzgebung anzupassen und ebenfalls den Gänsegeier in die Entschädigungen aufzunehmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keine Nachweise aus der Schweiz oder den umliegenden Alpenländern, dass Gänsegeier Nutztiere angegriffen hätten.
+  quote: Es liegen aus der Schweiz oder den umliegenden Alpenländern keine Nachweise vor, dass Gänsegeier Nutztiere angegriffen hätten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat stuft Verluste von Nutztieren durch Steinschlag als Elementarschaden und nicht als Wildschaden ein.
+  quote: Bei einem Verlust von Nutztieren durch Steinschlag handelt es sich um einen Elementarschaden und nicht um einen Wildschaden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 70d435b4f369
+    kindHashes:
+      teaser: 0b2a60b4829e
+      summary: b033a0752522
+      summaryEasy: 0126cd5f589c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5134
+      outputTokens: 1816
+      seconds: 13.8
+      calls: 3
+      chf: 0.008528
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dans les pays alpins»: Der deutsche Satz sagt ''in der Schweiz oder den Alpenländern'', die Übersetzung sagt ''en Suisse ou dans les pays alpins'' – dies ist korrekt. Aber: ''ou dans les pays alpins'' entspricht ''oder den Alpenländern''. Prüfung: ''Alpenländer'' = ''pays alpins''. Korrekt. Warte: ''ou dans les pays alpins'' – der deutsche Satz hat ''oder den Alpenländern''. Das ist korrekt. Aber: ''il n''existe aucune preuve'' – ''gibt es keine Nachweise''. Korrekt. ''Steinschlag gelte als Elementarschaden'' – ''les chutes de pierres sont considérées comme un dommage naturel''. ''Elementarschaden'' ist ''dommage naturel''. Korrekt. Hmm, aber: ''dans les pays alpins'' – ''Alpenländer'' sind mehrere Länder, ''pays alpins'' auch. Aber Moment: Der deutsche Satz sagt ''in der Schweiz oder den Alpenländern'' – das impliziert Schweiz ist nicht Teil der Alpenländer? Nein, ''oder'' ist disjunktiv. Die Übersetzung sagt ''en Suisse ou dans les pays alpins'' – gleiche Struktur. Aber ''ou dans les pays alpins'' könnte als ''oder in den Alpenländern'' gelesen werden, was korrekt ist. Aber: ''pays alpins'' = ''Alpenländer''. Scheinbar ok. Warte, ich prüfe nochmals: ''en Suisse ou dans les pays alpins'' – ist die Schweiz ein ''pays alpin''? Ja. Aber die Formulierung ist wie im Deutschen. Allerdings: ''dans les pays alpins'' vs ''den Alpenländern'' – ''Alpenländer'' sind spezifisch die Länder der Alpenkonvention oder allgemein Länder mit Alpenanteil. ''pays alpins'' ist korrekt. Ich sehe keinen Fehler. Aber Moment – ''ou dans les pays alpins'': der deutsche Satz hat kein ''dans''/in für die zweite Alternative? Doch, ''in der Schweiz oder den Alpenländern'' – das ''in'' gilt für beide. Im Französischen ist ''en Suisse ou dans les pays alpins'' – korrekt. Ich ändere zu ok. Warte, nochmals: ''les chutes de pierres sont considérées comme un dommage naturel'' – ''Steinschlag gelte als Elementarschaden''. ''gelte'' ist Konjunktiv, ''sont considérées'' ist Indikativ. Aber der deutsche Satz hat ''gelte'' wegen ''Laut Bundesrat''. Im Französischen steht ''Selon le Conseil fédéral'' am Satzanfang, danach folgt ''il n''existe... et les chutes de pierres sont considérées''. Der Indikativ nach ''selon'' ist korrekt im Französischen. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keinen Hinweis, dass dies laut Motivation/Begründung gefordert wird; es ist eine allgemeine Behauptung ohne diese Quellenangabe.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz hat «Laut Bundesrat» am Anfang, die Übersetzung fügt «Secondo il Consiglio federale» als separate Einleitung hinzu, wo im Deutschen nur «Laut Bundesrat» steht. Die Übersetzung teilt den Satz anders auf und fügt eine zusätzliche Quellenangabe ein.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:678e20b1f1ca6b51
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243451
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6950
+    outputTokens: 1826
+    seconds: 28.2
+    calls: 4
+    chf: 0.00212
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

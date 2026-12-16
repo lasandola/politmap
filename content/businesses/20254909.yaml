@@ -1,0 +1,349 @@
+# KI-Texte zu Geschäft 25.4909, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254909
+number: '25.4909'
+title:
+  de: Vereinbarkeit von Politik, Familie und Beruf. Änderung des Sessionsrythmus
+  fr: Modifier le rythme des sessions pour mieux concilier vie politique, vie familiale et vie professionnelle
+  it: Modificare il ritmo delle sessioni per migliorare la conciliabilità tra politica, famiglia e professione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung des Sessionsrhythmus des Parlaments.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass künftig in der Regel jeden Monat eine einwöchige Session durchgeführt wird, ohne dass die Gesamtzahl der Sessionstage steigt. Das Büro beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Das Parlament tagt aktuell viermal im Jahr für drei Wochen.
+      facts: [f4]
+    - text: Eine Motion will das ändern.
+      facts: [f1]
+    - text: Es soll jeden Monat eine Session für eine Woche geben.
+      facts: [f1]
+    - text: Die Gesamtzahl der Tage soll gleich bleiben.
+      facts: [f2]
+    - text: Laut Begründung soll dies die Vereinbarkeit von Politik, Familie und Beruf verbessern.
+      facts: [f3]
+    - text: Das Büro beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adaptation du rythme des sessions du Parlement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande qu'une session d'une semaine soit organisée en général chaque mois, sans augmenter le nombre total de jours de session. Le Bureau propose le Rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Le Parlement siège actuellement quatre fois par an pendant trois semaines.
+      facts: [f4]
+    - text: Une Motion veut changer cela.
+      facts: [f1]
+    - text: Il doit y avoir une session d'une semaine chaque mois.
+      facts: [f1]
+    - text: Le nombre total de jours doit rester le même.
+      facts: [f2]
+    - text: Selon le développement, cela doit améliorer la conciliation entre politique, famille et profession.
+      facts: [f3]
+    - text: Le Bureau propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di modificare il ritmo delle sessioni del Parlamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che in futuro si tenga, di regola, una sessione di una settimana al mese, senza che aumenti il numero complessivo dei giorni di sessione. L'Ufficio propone di respingere la richiesta.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Il Parlamento taglia attualmente quattro volte l'anno per tre settimane.
+      facts: [f4]
+    - text: Una mozione vuole cambiare questo sistema.
+      facts: [f1]
+    - text: Ci dovrebbe essere una sessione di una settimana ogni mese.
+      facts: [f1]
+    - text: Il numero totale di giorni deve restare uguale.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve migliorare la conciliabilità tra politica, famiglia e professione.
+      facts: [f3]
+    - text: L'Ufficio propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass künftig in der Regel jeden Monat eine einwöchige Session durchgeführt wird.
+  quote: Der Sessionsrhythmus der nationalen Parlamente soll so angepasst werden, dass künftig in der Regel jeden Monat eine einwöchige Session durchgeführt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Gesamtzahl der Sessionstage soll durch die Änderung nicht steigen.
+  quote: Insgesamt sollen nicht mehr Sessionstage stattfinden, als dies mit dem aktuellen System der Fall ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle System eine Herausforderung für die Vereinbarkeit von Politik mit Familie, Beruf sowie Aus- und Weiterbildungen darstellt.
+  quote: Das aktuelle Sessionssystem ist in Bezug auf die Vereinbarkeit von Politik und Familie, aber auch von Politik und Beruf eine grosse Herausforderung. Das aktuelle System ist schwierig für die Sicherstellung von Betreuungsaufgaben, für die Organisation von Absenzen vom Arbeitsplatz oder die Vereinbarkeit mit Aus- und Weiterbildungen.
+- id: f4
+  field: response
+  lang: de
+  statement: Aktuell finden jährlich vier ordentliche Sessionen von jeweils drei Wochen statt.
+  quote: 'Jährlich finden vier ordentliche Sessionen à drei Wochen statt: die Frühjahrssession (Februar/März), die Sommersession (Mai/Juni), die Herbstsession (September/Oktober) und die Wintersession (November/Dezember).'
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Büro könnten kürzere Sessionsintervalle dazu führen, dass die Tagesordnung stärker durch Aktualitäten beeinflusst wird, was die Gesetzgebung beeinträchtigen könnte.
+  quote: Kürzere Sessionsintervalle würden die Qualität der parlamentarischen Arbeit nicht zwingend verbessern, sondern könnten vielmehr dazu führen, dass die Tagesordnung durch Aktualitäten beeinflusst wird, was sich nachteilig auf die Kernaufgabe des Parlaments, die Gesetzgebung, auswirken würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Das Büro beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c24ed00b7a88
+    kindHashes:
+      teaser: ece8ecd92a44
+      summary: 0c4c1aee7edd
+      summaryEasy: c42c37df7980
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4645
+      outputTokens: 806
+      seconds: 4.4
+      calls: 3
+      chf: 0.005205
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«taglia»: Der deutsche Satz sagt ''tagt'' (tagt/sitzt), nicht ''taglia'' (schneidet).'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Secondo la motivazione'' (die Begründung als Akteur).'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c5d24c0d4793346c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254909
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: authors.organ
+    key: '10024'
+    business: 20263005
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 12901
+    outputTokens: 1354
+    seconds: 18.8
+    calls: 5
+    chf: 0.003122
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

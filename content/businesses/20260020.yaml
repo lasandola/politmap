@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 26.020, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260020
+number: '26.020'
+title:
+  de: Erklärung des Nationalrats. Für die Achtung der Uno-Charta und der territorialen Integrität der Staaten
+  fr: Déclaration du Conseil national. Respect de la Charte des Nations Unies et de l’intégrité territoriale des États
+  it: Dichiarazione del Consiglio nazionale. Per il rispetto dello Statuto delle Nazioni Unite e dell’integrità territoriale degli Stati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Geschäft betrifft die Achtung der Uno-Charta und der territorialen Integrität der Staaten.
+      facts: [f1]
+    summary:
+    - text: Der Nationalrat verurteilt Verletzungen des völkerrechtlichen Gewaltverbots sowie die Missachtung der Souveränität und territorialen Integrität von Staaten.
+      facts: [f1]
+    - text: Er fordert den Bundesrat auf, Verstösse gegen die UNO-Charta unmissverständlich zu benennen und sich für deren Einhaltung einzusetzen.
+      facts: [f2]
+    - text: Zudem soll der Bundesrat klären, dass Interessen in strategischen Regionen wie der Arktis nur auf diplomatischem und rechtsstaatlichem Weg zu verfolgen sind.
+      facts: [f4]
+    - text: Gemeinsam mit gleichgesinnten Staaten soll er Massnahmen gegen Druck und Zwang ergreifen, die sich gegen das Völkerrecht richten.
+      facts: [f5]
+    summaryEasy:
+    - text: Das Geschäft betrifft die Einhaltung des Völkerrechts.
+      facts: [f1]
+    - text: Der Nationalrat verurteilt Verletzungen der Souveränität von Staaten.
+      facts: [f1]
+    - text: Der Bundesrat soll Verstösse gegen die UNO-Charta klar benennen.
+      facts: [f2]
+    - text: Interessen in der Arktis müssen diplomatisch, rechtsstaatlich und multilateral verfolgt werden.
+      facts: [f4]
+    - text: Der Bundesrat soll mit anderen Staaten gegen Zwang vorgehen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'objet concerne le respect de la Charte des Nations Unies et de l’intégrité territoriale des États.
+      facts: [f1]
+    summary:
+    - text: Le Conseil national condamne les violations de l’interdiction du recours à la force en vertu du droit international ainsi que le non-respect de la souveraineté et de l’intégrité territoriale des États.
+      facts: [f1]
+    - text: Il demande au Conseil fédéral de dénoncer clairement les violations de la Charte des Nations Unies et de s’engager pour son respect.
+      facts: [f2]
+    - text: De plus, le Conseil fédéral doit préciser que les intérêts dans des régions stratégiques comme l’Arctique doivent être poursuivis exclusivement par des moyens diplomatiques et conformes à l’État de droit.
+      facts: [f4]
+    - text: En collaboration avec des États partageant les mêmes idées, il doit prendre des mesures contre les pressions et les contraintes qui s’opposent au droit international.
+      facts: [f5]
+    summaryEasy:
+    - text: L'objet concerne le respect du droit international.
+      facts: [f1]
+    - text: Le Conseil national condamne les violations de la souveraineté des États.
+      facts: [f1]
+    - text: Le Conseil fédéral doit dénoncer clairement les violations de la Charte des Nations Unies.
+      facts: [f2]
+    - text: Les intérêts dans l'Arctique doivent être poursuivis de manière diplomatique, multilatérale et conforme à l'État de droit.
+      facts: [f4]
+    - text: Le Conseil fédéral doit agir contre la contrainte avec d'autres États.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'oggetto riguarda il rispetto dello Statuto delle Nazioni Unite e dell'integrità territoriale degli Stati.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio nazionale condanna le violazioni del divieto dell'uso della forza sancito dal diritto internazionale e la mancata osservanza della sovranità e dell'integrità territoriale degli Stati.
+      facts: [f1]
+    - text: Chiede al Consiglio federale di qualificare inequivocabilmente le violazioni dello Statuto delle Nazioni Unite e di impegnarsi per il loro rispetto.
+      facts: [f2]
+    - text: Inoltre, il Consiglio federale deve chiarire che gli interessi in regioni strategiche come l'Artico devono essere perseguiti esclusivamente per via diplomatica e nel rispetto dello Stato di diritto.
+      facts: [f4]
+    - text: Insieme a Stati che condividono gli stessi principi, deve adottare misure contro pressioni e coercizioni che si rivolgono contro il diritto internazionale.
+      facts: [f5]
+    summaryEasy:
+    - text: L'oggetto riguarda il rispetto del diritto internazionale.
+      facts: [f1]
+    - text: Il Consiglio nazionale condanna le violazioni della sovranità degli Stati.
+      facts: [f1]
+    - text: Il Consiglio federale deve indicare chiaramente le violazioni dello Statuto delle Nazioni Unite.
+      facts: [f2]
+    - text: Gli interessi nell'Artico devono essere perseguiti in modo diplomatico, secondo lo Stato di diritto e in modo multilaterale.
+      facts: [f4]
+    - text: Il Consiglio federale deve agire contro la coercizione con altri Stati.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat verurteilt jede Verletzung des völkerrechtlichen Gewaltverbots sowie die Missachtung der Souveränität und territorialen Integrität von Staaten.
+  quote: verurteilt jede Verletzung des völkerrechtlichen Gewaltverbots sowie jede Missachtung der Souveränität und territorialen Integrität von Staaten aufs Schärfste
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat fordert den Bundesrat auf, Verstösse gegen die UNO-Charta unmissverständlich zu benennen und sich für deren Einhaltung einzusetzen.
+  quote: fordert den Bundesrat auf, derartige Verstösse gegen die UNO-Charta unmissverständlich als solche zu bezeichnen und sich konsequent für deren Einhaltung einzusetzen
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat verlangt vom Bundesrat, gegenüber allen Staaten zu klären, dass Interessen in strategischen Regionen wie der Arktis nur auf diplomatischem und rechtsstaatlichem Weg zu verfolgen sind.
+  quote: fordert den Bundesrat auf, gegenüber allen beteiligten Staaten klarzustellen, dass geopolitische, sicherheitspolitische oder wirtschaftliche Interessen – insbesondere in strategisch sensiblen Regionen wie der Arktis – ausschliesslich auf diplomatischem, rechtsstaatlichem und multilateralem Weg und unter voller Achtung des Völkerrechts zu verfolgen sind
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit gleichgesinnten Staaten Massnahmen gegen Druck und Zwang ergreifen, die sich gegen das Völkerrecht richten.
+  quote: erwartet vom Bundesrat, dass er in Zusammenarbeit mit gleichgesinnten Staaten Massnahmen ergreift, um Druck und Zwang, die sich gegen das Funktionieren des Multilateralismus und das Völkerrecht richten, wirksam entgegenzutreten
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: klar
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 706 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 700 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 2f64beee2840
+    kindHashes:
+      teaser: c6d9ca4d9132
+      summary: ca9febacd881
+      summaryEasy: a5844986048f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10967
+      outputTokens: 2671
+      seconds: 34.6
+      calls: 6
+      chf: 0.014593
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«exclusivement»: Der deutsche Satz sagt ''nur'', was einer Einschränkung entspricht, aber ''exclusivement'' ist stilistisch äquivalent. Kein Befund. Warte: ''doit préciser'' statt ''soll klären'' – Modus, kein Befund. Kein Befund feststellbar.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«multilatérale»: Der deutsche Satz sagt ''diplomatisch, rechtsstaatlich und multilateral'' – warte, der deutsche Satz sagt tatsächlich ''multilateral''. Korrektur: Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«gli interessi in regioni strategiche come l''Artico»: Der deutsche Satz sagt ''Interessen in strategischen Regionen wie der Arktis'', die Übersetzung fügt ''regioni strategiche'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«in modo multilaterale»: Der deutsche Satz sagt nicht ''multilateral'', die Übersetzung fügt diese Tatsache hinzu.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat wird ermutigt, sich bei den Vereinten Nationen und der OSZE für Deeskalation und die Wahrung der territorialen Integrität einzusetzen, insbesondere bezüglich Dänemark und Grönland.
+  quote: ermutigt den Bundesrat, sich bei den Vereinten Nationen sowie im Rahmen des Vorsitzes der Schweiz in der Organisation für Sicherheit und Zusammenarbeit in Europa (OSZE) aktiv für Deeskalation, die Stärkung des Gewaltverbots sowie die Wahrung des Selbstbestimmungsrechts der Völker und der territorialen Integrität von Staaten einzusetzen, insbesondere auch mit Blick auf das Königreich Dänemark und Grönland
+  reason: Zitat hat 407 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:9d0fd0e7bb53e3ad
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260020
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESPARLAMEN
+    business: 20260024
+    de:
+      name: Geschäft des Parlaments
+      abbreviation: PAG
+    fr:
+      name: Objet du Parlement
+      abbreviation: OP
+    it:
+      name: Oggetto del Parlamento
+      abbreviation: OP
+  - field: subType
+    key: ERKLAERUNGDESNATIONA
+    business: 20260024
+    de:
+      name: Erklärung des Nationalrates
+    fr:
+      name: Déclaration du Conseil national
+    it:
+      name: Dichiarazione del Consiglio nazionale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13551
+    outputTokens: 1889
+    seconds: 30.9
+    calls: 7
+    chf: 0.003466
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«nur auf diplomatischem Weg»: Die Zitate fordern diplomatischen, rechtsstaatlichen UND multilateralen Weg, nicht nur diplomatischen Weg'
+    previous:
+      de.summaryEasy.4: Interessen in der Arktis dürfen nur auf diplomatischem Weg verfolgt werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

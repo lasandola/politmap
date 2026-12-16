@@ -1,0 +1,242 @@
+# KI-Texte zu Geschäft 24.4167, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244167
+number: '24.4167'
+title:
+  de: Endlich klare, einheitliche und faire Renditeberechnungen im Mietwohnungsmarkt
+  fr: Marché du logement locatif. Pour un système de calcul du rendement clair, uniforme et équitable
+  it: Finalmente calcoli chiari, unitari ed equi del reddito nel mercato degli alloggi in affitto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein einheitliches System zur Berechnung von Mietrenditen auf Basis der Nettorendite.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert ein transparentes System zur Berechnung von Mietrenditen sowie die Festlegung einer maximalen zulässigen Nettorendite.
+      facts: [f1, f2]
+    - text: Laut Begründung erschweren das fehlende Berechnungssystem und mangelnde Offenlegungspflichten die Identifikation überzogener Renditen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will ein einheitliches System für die Berechnung von Mietrenditen.
+      facts: [f1]
+    - text: Es soll eine maximale Nettorendite für Mietobjekte geben.
+      facts: [f2]
+    - text: Laut Begründung fehlt ein einheitliches Berechnungssystem.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Motion demande un système uniforme pour calculer le rendement locatif sur la base du rendement net.
+      facts: [f1]
+    summary:
+    - text: La Motion demande un système transparent pour calculer le rendement locatif ainsi que la fixation d'un rendement net maximal admissible.
+      facts: [f1, f2]
+    - text: Selon le développement, l'absence de système de calcul et d'obligations de divulgation compliquent l'identification des rendements abusifs.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La Motion veut un système uniforme pour calculer le rendement locatif.
+      facts: [f1]
+    - text: Il doit y avoir un rendement net maximal pour les immeubles locatifs.
+      facts: [f2]
+    - text: Selon le développement, il manque un système de calcul uniforme.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un sistema unitario per il calcolo dei redditi locativi sulla base del reddito netto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un sistema trasparente per il calcolo dei redditi locativi e la definizione di un reddito netto massimo ammissibile.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'assenza di un sistema di calcolo e di obblighi di divulgazione rendono difficile l'individuazione di redditi sproporzionati.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole un sistema unitario per calcolare i redditi locativi.
+      facts: [f1]
+    - text: Deve esserci un reddito netto massimo per gli immobili locati.
+      facts: [f2]
+    - text: Secondo la motivazione manca un sistema di calcolo unitario.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung eines transparenten und einheitlichen Systems zur Berechnung von Mietrenditen auf Basis der Nettorendite.
+  quote: Einführung eines transparenten und einheitlichen Systems zur Berechnung von Mietrenditen basierend auf der Nettorendite, einschliesslich Vorschriften für eine transparente Datengrundlage für die Berechnung, unter anderem für die Bezifferung des Grundstückswertes.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll eine maximale zulässige Nettorendite für Mietobjekte festgelegt werden, welche die Rechtsprechung des Bundesgerichts konkretisiert.
+  quote: Festlegung einer maximalen zulässigen Nettorendite für Mietobjekte, welche die aktuelle Rechtsprechung des Bundesgerichts konkretisiert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit weder das OR noch die VMWG definieren, wann ein Ertrag als übersetzt gilt.
+  quote: Bisher legen weder das OR noch die VMWG fest, wann ein Ertrag im Sinne von Artikel 269 OR als übersetzt gilt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung erschwert das Fehlen eines einheitlichen Berechnungssystems und mangelnde Offenlegungspflichten die Identifikation überzogener Renditen.
+  quote: Im heutigen System ist es aber kaum möglich, eine überzogene Rendite bei Wohnliegenschaften zu identifizieren, weil ein einheitliches Berechnungssystem fehlt und die Eigentümerschaft die notwendigen Informationen auch bei einem Schlichtungsverfahren nicht offenlegen muss.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 83b81aa6291d
+    kindHashes:
+      teaser: 83d48f3de036
+      summary: cb3e3f855300
+      summaryEasy: 05358f8947d1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9324
+      outputTokens: 2031
+      seconds: 18.7
+      calls: 6
+      chf: 0.011687
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e di obblighi di divulgazione»: Der deutsche Satz sagt nur ''mangelnde Offenlegungspflichten'', nicht ''fehlende Offenlegungspflichten'' – das italienische ''assenza'' und ''di obblighi'' suggeriert jedoch, dass sowohl ein Berechnungssystem als auch Offenlegungspflichten völlig fehlen, während der deutsche Satz bei den Offenlegungspflichten nur von Mangel spricht. Zudem: ''assenza di un sistema di calcolo'' statt ''fehlendes Berechnungssystem'' ist akzeptabel, aber die Verknüpfung mit ''e'' statt ''und'' bei unterschiedlichen Ausprägungen (fehlend vs. mangelnd) ist problematisch. Genauer Befund: Die Übersetzung sagt ''assenza di un sistema di calcolo e di obblighi di divulgazione'' – beides sei absent, während der Deutsche nur das System als fehlend und die Offenlegung als mangelhaft bezeichnet.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0157a8967a45b461
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244167
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12450
+    outputTokens: 1336
+    seconds: 17.9
+    calls: 7
+    chf: 0.003024
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«klare Regeln»: Die Begründung sagt, ein einheitliches Berechnungssystem fehlt und die Eigentümerschaft muss Informationen nicht offenlegen; es geht nicht um ''klare Regeln'' im Allgemeinen, sondern um fehlende Berechnungssysteme und Offenlegungspflichten.'
+    previous:
+      de.summaryEasy.3: Laut Begründung fehlen heute klare Regeln für die Berechnung.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

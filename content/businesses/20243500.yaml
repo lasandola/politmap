@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 24.3500, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243500
+number: '24.3500'
+title:
+  de: Aussagekräftige Statistik über die Qualifikationen von Schulpersonal
+  fr: Pour des statistiques parlantes sur les qualifications du personnel des écoles
+  it: Statistiche attendibili sulle qualifiche del personale scolastico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine aussagekräftigere Statistik über die Qualifikationen von Schulpersonal für Kantonsvergleiche.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Statistik Schulpersonal obligatorische Schule so publiziert, dass Kantonsvergleiche möglich sind.
+      facts: [f1]
+    - text: Dazu sollen die Definitionen der Qualifikationen einheitlich sein und die Vollzeitäquivalente in ein Verhältnis zu den Schulkinder gesetzt werden.
+      facts: [f2, f3]
+    - text: Laut Bundesrat würde eine Vereinheitlichung der Statistiken einen unverhältnismässigen Aufwand verursachen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will bessere Daten über das Schulpersonal.
+      facts: [f1]
+    - text: Man will die Kantone besser miteinander vergleichen können.
+      facts: [f1]
+    - text: Die Begriffe für die Qualifikationen sollen überall gleich sein.
+      facts: [f2]
+    - text: Die Vollzeitäquivalente sollen im Verhältnis zu den Schulkindern stehen.
+      facts: [f3]
+    - text: Laut Bundesrat wäre der Aufwand für diese Änderungen zu gross.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande des statistiques plus parlantes sur les qualifications du personnel des écoles pour des comparaisons.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral publie les statistiques sur le personnel des écoles au niveau de l’école obligatoire de manière à permettre des comparaisons intercantonales.
+      facts: [f1]
+    - text: Pour ce faire, les définitions des qualifications doivent être uniformes et les équivalents plein temps doivent être rapportés au nombre d’élèves.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, une uniformisation des statistiques entraînerait une charge de travail disproportionnée.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Mo. veut de meilleures données sur le personnel des écoles.
+      facts: [f1]
+    - text: Le but est de mieux comparer les cantons.
+      facts: [f1]
+    - text: Les termes pour les qualifications doivent être identiques partout.
+      facts: [f2]
+    - text: Les équivalents plein temps doivent être rapportés au nombre d'élèves.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l'effort pour ces changements serait trop grand.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede statistiche più attendibili sulle qualifiche del personale scolastico per i confronti tra Cantoni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale pubblichi la statistica sul personale scolastico in modo da rendere possibili i confronti tra Cantoni.
+      facts: [f1]
+    - text: A tal fine, le definizioni delle qualifiche devono essere uniformi e gli equivalenti a tempo pieno devono essere messi in rapporto agli alunni.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, un'uniformazione delle statistiche causerebbe un onere sproporzionato.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole dati migliori sul personale scolastico.
+      facts: [f1]
+    - text: Si vuole poter confrontare meglio i Cantoni.
+      facts: [f1]
+    - text: I termini per le qualifiche devono essere uguali ovunque.
+      facts: [f2]
+    - text: Gli equivalenti a tempo pieno devono essere indicati in proporzione agli alunni.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, l'onere per queste modifiche sarebbe troppo grande.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Statistik Schulpersonal obligatorische Schule so publizieren, dass Kantonsvergleiche möglich sind.
+  quote: Der Bundesrat wird beauftragt, die Statistik Schulpersonal obligatorische Schule (Tabelle 9) aussagekräft zu publizieren, damit Kantonsvergleiche möglich sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Definition bezüglich Qualifikation im Handbuch der Erhebung soll für alle Kantone einheitlich und unmissverständlich sein.
+  quote: 'Schulpersonal Handbuch der Erhebung: Kapitel C4 ist so zu formulieren, dass die Definition bezüglich Qualifikation klar definiert ist und für alle Kantone gleich und unmissverständlich Gültigkeit hat.'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Vollzeitäquivalente der Tabelle 9 sollen in ein Verhältnis zu den Schulkinder gesetzt werden.
+  quote: Die Tabelle 9 weisst VZE (Vollzeitäquivalent) aus, diese sind im Verhältniss zu den Schulkinder zu setzen, damit eine Vergleichbarkeit möglich ist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung erlaubt die Tabelle 9 derzeit keine Kantonsvergleiche, da es kantonale Unterschiede bei den Voraussetzungen der Lehrtätigkeiten und der Erhebungsmethode gibt.
+  quote: In der besagten Tabelle 9 weist das BFS darauf hin, dass bei den Voraussetzungen der Lehrtätigkeiten sowie bei der Methode, mit der die Daten erhoben werden, es kantonale Unterschiede geben kann, damit erlaubt die Tabelle 9 keine Kantonsvergleiche.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Verpflichtung der Kantone zur Vereinheitlichung der Personalstatistiken nur für die Vergleichbarkeit der Qualifikationen einen unverhältnismässigen Aufwand verursachen.
+  quote: Eine Verpflichtung der Kantone, ihre Personalstatistiken einzig zum Zwecke der Vergleichbarkeit der Statistiken über die Qualifikationen des Schulpersonals zu vereinheitlichen, würde einen unverhältnismässigen Aufwand verursachen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass eine Darstellung des Verhältnisses von Vollzeitäquivalenten zu Schülerzahlen unter Berücksichtigung des Qualifikationsstatus mit den aktuellen Daten nicht möglich ist.
+  quote: Eine Darstellung mit Berücksichtigung des Qualifikationsstatus ist aufgrund der heute verfügbaren Daten nicht möglich.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e6e055c1a053
+    kindHashes:
+      teaser: 523bfc92f70f
+      summary: 4fafa6c36b4e
+      summaryEasy: 17943cf0bb26
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Vereinheitlichung der Statistiken»: Das Zitat spricht von einer Verpflichtung der Kantone, ihre Personalstatistiken zu vereinheitlichen, nicht von einer Vereinheitlichung der Statistiken allgemein.'
+    usage:
+      inputTokens: 15568
+      outputTokens: 4317
+      seconds: 27.7
+      calls: 9
+      chf: 0.022292
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6a84421c2bcd61f3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243500
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21504
+    outputTokens: 2850
+    seconds: 54.5
+    calls: 11
+    chf: 0.005441
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Lehrpersonen»: Die Zitate sprechen von ''Schulpersonal'' und ''VZE (Vollzeitäquivalent)'', nicht spezifisch von ''Lehrpersonen''.'
+    previous:
+      de.summaryEasy.4: Die Anzahl der Lehrpersonen soll im Verhältnis zu den Kindern stehen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat die Statistik Schulpersonal obligatorische Schule so publiziert, dass Kantonsvergleiche möglich sind.
+      - Dazu sollen die Definitionen der Qualifikationen einheitlich sein und die Vollzeitäquivalente in ein Verhältnis zu den Schulkinder gesetzt werden.
+      - Laut Bundesrat würde eine Vereinheitlichung der Statistiken einen unverhältnismässigen Aufwand verursachen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''9'']'
+      sentences: [it.summary.1, it.summary.2, it.summary.3, it.summary.4]
+      changedSentences: 3
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8117
+        outputTokens: 1047
+        seconds: 27.3
+        calls: 4
+        chf: 0.002042
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5263
+        outputTokens: 1123
+        seconds: 7.1
+        calls: 3
+        chf: 0.006527
+        structuredOutput: json_schema

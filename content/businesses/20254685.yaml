@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 25.4685, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254685
+number: '25.4685'
+title:
+  de: Fehlanreize in der Sozialhilfe im Asylbereich beseitigen
+  fr: Aide sociale dans le domaine de l'asile. Supprimer les mauvaises incitations
+  it: Aiuto sociale. Eliminare gli incentivi sbagliati nel settore dell'asilo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Sozialhilfe für bestimmte Gruppen von Asylmigranten unter dem Niveau für Einheimische liegt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, damit die Sozialhilfe für Asylsuchende, vorläufig Aufgenommene und Personen mit Schutzstatus S stets unter dem Ansatz für die einheimische Bevölkerung liegt.
+      facts: [f1]
+    - text: Laut Begründung sollen anerkannte Flüchtlinge von dieser Regelung ausgenommen sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Sozialhilfe für bestimmte Asylmigranten senken.
+      facts: [f1]
+    - text: Die Hilfe soll tiefer sein als für die einheimische Bevölkerung.
+      facts: [f1]
+    - text: Laut Begründung sollen anerkannte Flüchtlinge nicht betroffen sein.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande que l'aide sociale pour certains migrants de l'asile soit inférieure à celle des résidents.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification de la loi pour que les prestations d'aide sociale accordées aux requérants d'asile, aux personnes admises à titre provisoire et aux personnes bénéficiant du statut S se trouvent toujours en deçà de celles accordées à la population.
+      facts: [f1]
+    - text: Selon le développement, les personnes reconnues comme réfugiés doivent être exclues de cette réglementation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Mo. veut baisser l'aide sociale pour certains migrants de l'asile.
+      facts: [f1]
+    - text: L'aide doit être plus basse que pour la population.
+      facts: [f1]
+    - text: Selon le développement, les réfugiés reconnus ne doivent pas être touchés.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'aiuto sociale per certi gruppi di migranti nell'asilo sia inferiore a quello per i residenti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica di legge affinché l'aiuto sociale per i richiedenti l'asilo, le persone ammesse provvisoriamente e le persone con statuto S sia sempre inferiore a quello per la popolazione residente.
+      facts: [f1]
+    - text: Secondo la motivazione, i rifugiati riconosciuti devono essere esclusi da questa regolamentazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole ridurre l'aiuto sociale per certi migranti.
+      facts: [f1]
+    - text: L'aiuto deve essere più basso che per i residenti.
+      facts: [f1]
+    - text: Secondo la motivazione, i rifugiati riconosciuti non devono essere colpiti.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit die Sozialhilfe für Asylsuchende, vorläufig Aufgenommene und Personen mit Schutzstatus S stets unter dem Ansatz für die einheimische Bevölkerung liegt.
+  quote: Der Bundesrat wird beauftragt, der Bundesversammlung eine Gesetzesänderung zu unterbreiten, die vorsieht, dass die Sozialhilfe für Asylsuchende, vorläufig Aufgenommene und Personen mit Schutzstatus S stets unter dem Ansatz für die einheimische Bevölkerung liegen muss
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bundesbeiträge an die Sozialhilfe für Asylmigranten im Jahr 2023 einen Milliarde Franken betrugen und bis 2028 auf 2,4 Milliarden Franken ansteigen werden.
+  quote: Gleichzeitig belaufen sich die Bundesbeiträge an die Sozialhilfe für Asylmigranten im Jahr 2023 auf 1 Milliarde Franken und im Budget 2025 auf fast 2 Milliarden Franken. Diese Beträge werden in den kommenden Jahren weiter ansteigen und 2028 2,4 Milliarden Franken erreichen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Anerkannte Flüchtlinge sollen von der geforderten Einschränkung ausgenommen sein.
+  quote: Anerkannte Flüchtlinge sind von dieser Einschränkung ausgenommen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Kantone für die Bemessung, Ausrichtung und Ausgestaltung der Sozialhilfeleistungen zuständig sind.
+  quote: Die Kantone sind zuständig für die Bemessung, Ausrichtung und Ausgestaltung der Sozialhilfeleistungen und wenden dabei grundsätzlich kantonales Recht an.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die Gleichstellung von Schutzbedürftigen mit einer Aufenthaltsbewilligung mit anderen Ausländern mit Aufenthaltsbewilligung in der Sozialhilfe als angemessen.
+  quote: der Bundesrat die Gleichstellung von Schutzbedürftigen mit einer Aufenthaltsbewilligung mit den übrigen Ausländerinnen und Ausländern mit einer Aufenthaltsbewilligung in der Sozialhilfe als angemessen erachtet
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 2ce9347a8dcc
+    kindHashes:
+      teaser: daba8eb38a1b
+      summary: a35e91e657a7
+      summaryEasy: a9c81e161daf
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4675
+      outputTokens: 788
+      seconds: 4.5
+      calls: 3
+      chf: 0.005169
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Le Conseil fédéral propose»: Der deutsche Satz sagt ''Der Bundesrat beantragt'', aber die Übersetzung sagt ''propose'' (schlägt vor) statt ''beantragt'' (dem Parlament einen Antrag stellen).'
+      kind: actor
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1e61d13491eaef5f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254685
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10416
+    outputTokens: 1817
+    seconds: 27.1
+    calls: 5
+    chf: 0.00281
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

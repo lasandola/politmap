@@ -1,0 +1,369 @@
+# KI-Texte zu Geschäft 24.3484, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243484
+number: '24.3484'
+title:
+  de: Mehr Gerechtigkeit, Verhältnismässigkeit und Transparenz bei den Gesundheitskosten
+  fr: Plus d'équité, de proportionnalité et de transparence dans les coûts de la santé
+  it: Maggiore equità, proporzionalità e trasparenza nei costi della salute
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Prüfung zur Erweiterung des Aufsichtsauftrags des Bundesamts für Gesundheit.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass geprüft wird, ob der Aufsichtsauftrag des Bundesamts für Gesundheit im Krankenversicherungsaufsichtsgesetz erweitert werden kann.
+      facts: [f2]
+    - text: Laut Begründung sollen Einsparungen im Gesundheitswesen für die Prämienzahler durch niedrigere Prämien direkt spürbar sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will mehr Kontrolle bei den Gesundheitskosten.
+      facts: [f2]
+    - text: Der Aufsichtsauftrag des Bundesamts für Gesundheit soll geprüft werden.
+      facts: [f2]
+    - text: Laut Begründung sollen Einsparungen zu tieferen Prämien führen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'examen d'un élargissement du mandat de surveillance de l'OFSP.
+      facts: [f2]
+    summary:
+    - text: La motion demande d'examiner si le mandat de contrôle et de surveillance de l'OFSP peut être renforcé par la loi sur la surveillance de l'assurance maladie (LSAMal).
+      facts: [f2]
+    - text: Selon le développement, les économies dans le domaine de la santé doivent être directement perceptibles pour les payeurs de primes par des primes moins élevées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut plus de contrôle des coûts de la santé.
+      facts: [f2]
+    - text: Le mandat de contrôle de l'OFSP doit être examiné.
+      facts: [f2]
+    - text: Selon le développement, les économies doivent mener à des primes plus basses.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di esaminare l'ampliamento del mandato di vigilanza dell'UFSP.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede di valutare se sia possibile ampliare il mandato di controllo e vigilanza dell'UFSP nella legge sulla vigilanza sull'assicurazione malattie (LVAMal).
+      facts: [f2]
+    - text: Secondo la motivazione, i risparmi nel sistema sanitario dovrebbero essere tangibili per chi paga i premi attraverso una riduzione di questi ultimi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole più controllo sui costi della salute.
+      facts: [f2]
+    - text: Il mandato di vigilanza dell'UFSP deve essere valutato.
+      facts: [f2]
+    - text: Secondo la motivazione, i risparmi devono portare a premi più bassi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob der Aufsichtsauftrag des Bundesamts für Gesundheit im Krankenversicherungsaufsichtsgesetz erweitert werden kann.
+  quote: Damit sichergestellt werden kann, dass Veränderungen der Prämien der OKP tatsächlich mit den Massnahmen zur Senkung der Gesundheitskosten in Zusammenhang stehen, sollte ebenso die Möglichkeit geprüft werden, den Kontroll- und Aufsichtsauftrag des Bundesamts für Gesundheit im Krankenversicherungsaufsichtsgesetz zu erweitern.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Einsparungen im Gesundheitswesen für die Prämienzahler durch niedrigere Prämien direkt spürbar sein sollten.
+  quote: Die Massnahmen zur Kosteneinsparung im Gesundheitswesen sollten aber für die Prämienzahlerinnen und Prämienzahler dank niedrigerer Prämien direkt spürbar sein.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat berücksichtigen Versicherer bei der Schätzung der künftigen Kosten für die Prämienfestlegung die beschlossenen Kostensenkungsmassnahmen.
+  quote: Die Versicherer legen die Prämien der obligatorische Krankenpflegeversicherung für das nächste Jahr aufgrund einer Schätzung der künftigen Kosten fest, bei der die verschiedenen von Bundesrat oder Parlament beschlossenen Kostensenkungsmassnahmen berücksichtigt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt bei grösseren Revisionen ein Monitoring durch, um die finanziellen Auswirkungen zu überprüfen.
+  quote: Deshalb führt der Bund bei grösseren Revisionen ein Monitoring durch, um zu überprüfen, ob die erwarteten finanziellen Auswirkungen erreicht werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f0c10be51730
+    kindHashes:
+      teaser: be5d5761dab8
+      summary: e666ae35b930
+      summaryEasy: 812f48b857d0
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt»: Das Zitat enthält nur das Wort «Ablehnung» ohne Angabe, wer ablehnt. Die amtlichen Angaben nennen keine Urheberschaft für den Antrag.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat will»: Das Zitat enthält nur das Wort «Ablehnung» ohne Angabe, wer ablehnt. Die amtlichen Angaben nennen keine Urheberschaft für den Antrag.'
+    usage:
+      inputTokens: 15024
+      outputTokens: 2730
+      seconds: 20.0
+      calls: 9
+      chf: 0.017204
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«attraverso una riduzione di questi ultimi»: Der deutsche Satz sagt nicht, dass die Prämien gesenkt werden sollen, sondern dass Einsparungen durch niedrigere Prämien spürbar sein sollen.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, damit Kostensenkungsmassnahmen sich ab dem Folgejahr verhältnismässig auf die OKP-Prämien auswirken.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf zur Änderung des Bundesgesetzes über die Krankenversicherung (KVG) vorzulegen, der vorsieht, dass sich die Einführung von Massnahmen zur Senkung der Gesundheitskosten (einschliesslich der befristeten Massnahmen) ab dem Folgejahr in verhältnismässiger und systematischer Weise auf die Prämien der obligatorischen Krankenpflegeversicherung (OKP) niederschlägt.
+  reason: Zitat hat 403 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:358e7a196c601fef
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243484
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27282
+    outputTokens: 2627
+    seconds: 40.0
+    calls: 13
+    chf: 0.006507
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«mehr prüfen dürfen»: Das Zitat spricht von einer möglichen Erweiterung des ''Kontroll- und Aufsichtsauftrags'', nicht davon, dass das BAG ''mehr prüfen darf'' (Befugnis vs. Auftrag).'
+    previous:
+      de.summaryEasy.2: Das Bundesamt für Gesundheit soll mehr prüfen dürfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion verlangt, dass geprüft wird, ob der Aufsichtsauftrag des Bundesamts für Gesundheit im Krankenversicherungsaufsichtsgesetz erweitert werden kann.
+      - Laut Begründung sollen Einsparungen im Gesundheitswesen für die Prämienzahler durch niedrigere Prämien direkt spürbar sein.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will mehr Kontrolle bei den Gesundheitskosten.
+      - Der Aufsichtsauftrag des Bundesamts für Gesundheit soll geprüft werden.
+      - Laut Begründung sollen Einsparungen zu tieferen Prämien führen.
+      - Der Bundesrat will die Motion ablehnen.
+    translationCorrection:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: importantes
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: importanti
+      sentences: [fr.summary.3, it.summary.3]
+      changedSentences: 2
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 11216
+        outputTokens: 1092
+        seconds: 15.8
+        calls: 5
+        chf: 0.00268
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5123
+        outputTokens: 1062
+        seconds: 7.7
+        calls: 3
+        chf: 0.00626
+        structuredOutput: json_schema

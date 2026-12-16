@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3639, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243639
+number: '24.3639'
+title:
+  de: Ein "Supported Re-Entry"-Programm zur erfolgreichen Wiedereingliederung von Personen, die ins Arbeitsleben zurückkehren
+  fr: Un programme "Supported Re-Entry" pour réinsérer les candidates et les candidats au retour à la vie active avec succès
+  it: Programma "Supported Re-Entry" per il reinserimento di chi intende riprendere a lavorare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Programm für Personen, die nach einer mehrjährigen Auszeit ins Berufsleben zurückkehren.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat über das SECO ein kostenlos oder niedrigschwelliges Programm mit mehrmonatigem Coaching lanciert und finanziert.
+      facts: [f1, f2]
+    - text: Laut Bundesrat gibt es bereits Massnahmen der Arbeitslosenversicherung wie Job Coaching Programme oder Weiterbildungskurse.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will ein Programm für die Rückkehr in den Beruf.
+      facts: [f1]
+    - text: Das Programm soll kostenlos oder niedrigschwellig sein.
+      facts: [f2]
+    - text: Es soll eine Begleitung durch Coaches geben.
+      facts: [f2]
+    - text: Der Bundesrat sagt, es gibt bereits passende Angebote.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un programme pour les personnes revenant à la vie active après une absence de plusieurs années.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral lance et finance, via le SECO, un programme gratuit ou à bas seuil avec un coaching de plusieurs mois.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, il existe déjà des mesures de l'assurance-chômage telles que des programmes de Job Coaching ou des cours de formation continue.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut un programme pour le retour au travail.
+      facts: [f1]
+    - text: Le programme doit être gratuit ou à bas seuil.
+      facts: [f2]
+    - text: Il doit y avoir un accompagnement par des coaches.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'il existe déjà des offres adaptées.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un programma per chi intende tornare a lavorare dopo diversi anni di assenza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale lanci e finanzi, per il tramite della SECO, un programma gratuito o a bassa soglia con un coaching di diversi mesi.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale esistono già misure dell'assicurazione contro la disoccupazione, come programmi di job coaching o corsi di formazione continua.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un programma per tornare a lavorare.
+      facts: [f1]
+    - text: Il programma deve essere gratuito o a bassa soglia.
+      facts: [f2]
+    - text: Deve esserci un sostegno con dei coach.
+      facts: [f2]
+    - text: Il Consiglio federale dice che esistono già offerte adatte.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll über das SECO ein Programm für Personen lancieren und finanzieren, die nach einer mehrjährigen Auszeit ins Berufsleben zurückkehren wollen.
+  quote: Der Bundesrat wird beauftragt, nach dem Vorbild des Projekts "Supported Employment" für Über-50-Jährige über das SECO ein Programm zu lancieren und zu finanzieren für Personen, die nach einer mehrjährigen Auszeit ins Berufsleben zurückkehren wollen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geplante Programm soll kostenlos oder niedrigschwellig sein, besondere Bedürfnisse berücksichtigen und ein mehrmonatiges Coaching vorsehen.
+  quote: Das Programm soll kostenlos oder niedrigschwellig sein, besondere Bedürfnisse berücksichtigen und eine mehrmonatige Begleitung (Coaching) vorsehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass das Programm eine langfristige Begleitung anbietet und eventuell Entschädigungen für Arbeitgeber vorsieht.
+  quote: Wie das erste Programm soll es kostenlos (oder gegen einen symbolischen finanziellen Beitrag) eine langfristige Begleitung (in Form eines Job-Coachings) anbieten und allenfalls eine Entschädigung für Arbeitgeber vorsehen, die in die Wiedereingliederung von Rückkehrerinnen und Rückkehrern investieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits Massnahmen der Arbeitslosenversicherung wie Job Coaching Programme, Weiterbildungskurse oder Einarbeitungszuschüsse.
+  quote: So können versicherte Stellensuchende, falls arbeitsmarktlich indiziert, zum Beispiel Job Coaching Programme, Weiterbildungskurse oder, sofern die Vermittlung erschwert ist, Einarbeitungszuschüsse in Anspruch nehmen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Bedarf für ein neues Programm, da bestehende Instrumente vorhanden sind und eine Entscheidung zum Pilotversuch «Supported Employment» noch aussteht.
+  quote: In Anbetracht der bestehenden Instrumente und des noch bevorstehenden Einführungsentscheids zum Pilotversuch «Supported Employment» sieht der Bundesrat keinen Bedarf für die Schaffung eines neuen «Supported Re-Entry» Programms.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 970a0457c95d
+    kindHashes:
+      teaser: bab820a20f6c
+      summary: 7c729efbe784
+      summaryEasy: 527ccc2e2037
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10169
+      outputTokens: 1733
+      seconds: 13.9
+      calls: 6
+      chf: 0.0113
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:92c5e92860a5186e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243639
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15873
+    outputTokens: 1660
+    seconds: 22.5
+    calls: 7
+    chf: 0.003839
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«kostenlos»: Das Zitat sagt «kostenlos oder niedrigschwellig», nicht nur «kostenlos».'
+    previous:
+      de.summaryEasy.2: Das Programm soll kostenlos sein.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 24.3784, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243784
+number: '24.3784'
+title:
+  de: Bericht zur Bedeutung chronischer Insomnie
+  fr: Rapport sur l'insomnie chronique
+  it: Rapporto sull'impatto dell'insonnia cronica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Bedeutung chronischer Insomnie.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Bedeutung der Chronischen Insomnie für das Gesundheitssystem, die Volkswirtschaft und die Gesellschaft.
+      facts: [f1]
+    - text: Der Bericht soll aufzeigen, wie die Schweiz bei der Diagnose, Behandlung und Verminderung der negativen Folgen steht.
+      facts: [f2]
+    - text: Laut Begründung werde die Chronische Insomnie in der Schweiz bisher ungenügend anerkannt und therapiert.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über chronische Insomnie.
+      facts: [f1]
+    - text: Der Bericht soll die Folgen für die Gesellschaft und die Wirtschaft zeigen.
+      facts: [f1]
+    - text: Er soll zeigen, wie die Schweiz die Krankheit erkennt und behandelt.
+      facts: [f2]
+    - text: Laut Begründung wird die Krankheit in der Schweiz zu wenig anerkannt.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur l'importance de l'insomnie chronique.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral un rapport sur l'importance de l'insomnie chronique pour le système de santé, l'économie et la société.
+      facts: [f1]
+    - text: Le rapport doit montrer où en est la Suisse en matière de diagnostic, de traitement et de réduction des conséquences négatives.
+      facts: [f2]
+    - text: Selon le développement, l'insomnie chronique n'est jusqu'à présent pas suffisamment reconnue et traitée en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Po. demande un rapport sur l'insomnie chronique.
+      facts: [f1]
+    - text: Le rapport doit montrer les conséquences pour la société et l'économie.
+      facts: [f1]
+    - text: Il doit montrer comment la Suisse reconnaît et traite la maladie.
+      facts: [f2]
+    - text: Selon le développement, la maladie est trop peu reconnue en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le Po.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto sull'impatto dell'insonnia cronica.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale un rapporto sull'impatto dell'insonnia cronica sul sistema sanitario, sull'economia nazionale e sulla società.
+      facts: [f1]
+    - text: Il rapporto deve illustrare la situazione in Svizzera in rapporto a diagnosi, trattamento e riduzione delle conseguenze negative della malattia.
+      facts: [f2]
+    - text: Secondo la motivazione, l'insonnia cronica in Svizzera è riconosciuta e trattata in misura ancora insufficiente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto sull'insonnia cronica.
+      facts: [f1]
+    - text: Il rapporto deve mostrare le conseguenze per la società e l'economia.
+      facts: [f1]
+    - text: Deve mostrare come la Svizzera riconosce e cura la malattia.
+      facts: [f2]
+    - text: Secondo la motivazione, la malattia è troppo poco riconosciuta in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il Postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Bedeutung der Chronischen Insomnie für das Gesundheitssystem, die Volkswirtschaft und die Gesellschaft darlegen.
+  quote: Der Bundesrat wird beauftragt, im Rahmen eines Berichtes darzulegen, welche Bedeutung die Chronische Insomnie für das Gesundheitssystem, die Volkswirtschaft und Gesellschaft hat.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll aufzeigen, wie die Schweiz bei der Diagnose, Behandlung und Verminderung der negativen Folgen der Chronischen Insomnie steht.
+  quote: Der Bericht soll Klarheit schaffen, wo die Schweiz bei der Diagnose, Behandlung und Verminderung der negativen Konsequenzen der Chronischen Insomnie steht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Chronische Insomnie in der Schweiz bisher ungenügend anerkannt und therapiert werde.
+  quote: Sie wird bis heute in der Schweiz nur ungenügend anerkannt und therapiert.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1fe4f78f9174
+    kindHashes:
+      teaser: c4ee9e7a1374
+      summary: 0aa5c8fe911f
+      summaryEasy: 3c67d47bd459
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 4812
+      outputTokens: 903
+      seconds: 5.6
+      calls: 3
+      chf: 0.005596
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen insbesondere aktuelle Vergütungsdaten zur Therapie mit Schlafmedikamenten und Daten zur Vergütung qualifizierter Psychotherapie in den Bericht einfliessen.
+  quote: Einfliessen in den Bericht sollen insb. aktuelle Vergütungsdaten zur Therapie(dauer) mit Schlafmedikamenten (v.a. Benzos und Z-Drugs, die max. 4 Wochen eingesetzt werden sollen), zudem gewonnene Erkenntnisse zum Umgang mit Medikamenten aus dem Projekt «PEPra» vom BAG und Ärzteschaft (FMH) und die vom BAG bei «Infodrog» in Auftrag gegebene Situationsanalyse zu Mischkonsum, zudem Daten zur Vergütung qualifizierter Psychotherapie.
+  reason: Zitat hat 431 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:87c19ca3cad1d3b6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243784
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8620
+    outputTokens: 1447
+    seconds: 27.2
+    calls: 4
+    chf: 0.002303
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

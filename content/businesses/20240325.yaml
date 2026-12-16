@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 24.325, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240325
+number: '24.325'
+title:
+  de: Für klare Regeln bei Lebensmittelimporten
+  fr: Pour des règles claires en matière d'importation de denrées alimentaires
+  it: Per un disciplinamento in materia di importazione di derrate alimentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt ein Importverbot für Lebensmittel, die nicht den Schweizer Vorschriften entsprechen.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt ein Verbot des Imports von Lebensmitteln, deren Herstellung nicht den Schweizer Vorschriften entspricht.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton Jura will neue Regeln für Lebensmittel aus dem Ausland.
+      facts: [f1]
+    - text: Produkte sollen nur importiert werden dürfen, wenn sie Schweizer Vorschriften erfüllen.
+      facts: [f1]
+    - text: Laut Begründung dürfen Produkte mit Eiern aus Käfighaltung importiert werden.
+      facts: [f2]
+    - text: Die Begründung nennt als Beispiel Eier aus Käfighaltung.
+      facts: [f2]
+    - text: Das führt laut Begründung zu einem unlauteren Wettbewerb für Schweizer Produzenten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Jura demande l'interdiction d'importer des denrées alimentaires non conformes aux règles suisses.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande l'interdiction d'importer des denrées alimentaires dont la production ne correspond pas aux prescriptions suisses.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Jura veut de nouvelles règles pour les aliments importés.
+      facts: [f1]
+    - text: Les produits devraient être importés seulement s'ils respectent les règles suisses.
+      facts: [f1]
+    - text: Selon le développement, des produits avec des oeufs de poules élevées en batterie peuvent être importés.
+      facts: [f2]
+    - text: Selon le développement, les œufs issus de l'élevage en batterie sont cités comme exemple.
+      facts: [f2]
+    - text: Cela conduit, selon le développement, à une concurrence déloyale pour les producteurs suisses.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Canton Giura chiede il divieto di importazione di derrate alimentari non conformi alle norme svizzere.
+      facts: [f1]
+    summary:
+    - text: Il Canton Giura chiede il divieto di importazione di derrate alimentari la cui produzione non sia conforme alle norme svizzere.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Canton Giura vuole nuove regole per i prodotti alimentari dall'estero.
+      facts: [f1]
+    - text: I prodotti dovrebbero essere importati solo se rispettano le norme svizzere.
+      facts: [f1]
+    - text: Secondo la motivazione, è possibile importare prodotti con uova di galline allevate in batteria.
+      facts: [f2]
+    - text: Secondo la motivazione, un esempio sono le uova di galline allevate in batteria.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò comporta una concorrenza sleale per i produttori svizzeri.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlament des Kantons Jura fordert ein Verbot des Imports von Lebensmitteln, deren Herstellung nicht den Schweizer Vorschriften entspricht.
+  quote: fordert das Parlament des Kantons Jura die Bundesversammlung auf, den Import von Lebensmitteln, deren Herstellung nicht den Schweizer Vorschriften entspricht, zu verbieten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit Produkte importiert werden dürfen, die Eier aus Käfighaltung enthalten, obwohl diese Haltung in der Schweiz verboten ist.
+  quote: Es ist jedoch weiterhin möglich, aus dem Ausland Produkte in die Schweiz zu importieren, die Eier aus Käfighaltung enthalten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung werden jährlich Soja und Weizen aus Südamerika importiert, für deren Anbau Wälder gerodet wurden, während die Zerstörung von Wäldern für Landwirtschaftsflächen in der Schweiz untersagt ist.
+  quote: Möglich ist allerdings, jedes Jahr tonnenweise Soja und Weizen aus Südamerika zu importieren, für deren Anbau Wälder gerodet wurden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung argumentiert, dass die Nichtanwendung Schweizer Regeln auf Importprodukte zu einem unlauteren Wettbewerb für inländische Produzenten führt.
+  quote: Diese Regeln gelten jedoch nicht für importierte Produkte, was einen unlauteren Wettbewerb für Schweizer Produzentinnen und Produzenten zur Folge hat
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft sieht die Notwendigkeit, dass importierte Produkte dieselben strikten Standards erfüllen wie die von Schweizer Landwirten.
+  quote: Wenn wir von Schweizer Bäuerinnen und Bauern die Einhaltung strikter Standards erwarten, ist es das Mindeste, dass auch die importierten Produkte diese Standards erfüllen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1f8e4b06c10e
+    kindHashes:
+      teaser: 5712bc21ab0f
+      summary: eac180c54e73
+      summaryEasy: 3e72036a1244
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9198
+      outputTokens: 1881
+      seconds: 24.9
+      calls: 6
+      chf: 0.011162
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«è possibile»: Der deutsche Satz sagt ''dürfen importiert werden'' (Erlaubnis), die Übersetzung sagt ''è possibile'' (Möglichkeit), was eine andere Nuance ist; zudem fehlt die Einschränkung ''dürfen'' als Modalverb der Erlaubnis, aber die Übersetzung fügt mit ''è possibile'' eine Möglichkeitsaussage hinzu, die im Deutschen nicht steht'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:40:57+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:79b89e847b60004f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240325
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 14521
+    outputTokens: 1368
+    seconds: 38.4
+    calls: 8
+    chf: 0.003451
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«in der Schweiz verboten»: Das Zitat sagt nicht, dass Käfighaltung in der Schweiz verboten ist, sondern nur, dass Eier aus Käfighaltung in importierten Produkten enthalten sein können.'
+    previous:
+      de.summaryEasy.4: Gemäss Begründung ist diese Haltung in der Schweiz verboten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 24.3430, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243430
+number: '24.3430'
+title:
+  de: Krankenversicherung. Aktive Massnahmen zugunsten geeigneter und wirksamer Leistungen ergreifen
+  fr: Assurance-maladie. Prendre des mesures actives en faveur de prestations appropriées et efficaces
+  it: Assicurazione malattie. Adottare misure attive a favore di prestazioni appropriate ed efficaci
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass überholte oder wenig wirksame medizinische Leistungen systematisch gestrichen oder limitiert werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Ergänzung des KVG, um überholte, überflüssige oder nur bedingt wirksame medizinische Leistungen systematisch zu streichen oder zu limitieren.
+      facts: [f1]
+    - text: Zudem soll der Bundesrat den zuständigen Kommissionen jährlich über die Fortschritte berichten.
+      facts: [f2]
+    - text: Laut Bundesrat ist die bestehende gesetzliche Grundlage grundsätzlich ausreichend.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will das Gesetz über die Krankenversicherung ändern.
+      facts: [f1]
+    - text: Überflüssige oder wenig wirksame medizinische Leistungen sollen gestrichen oder begrenzt werden.
+      facts: [f1]
+    - text: Der Bundesrat soll jedes Jahr über die Fortschritte berichten.
+      facts: [f2]
+    - text: Der Bundesrat findet die aktuellen Gesetze ausreichend.
+      facts: [f6]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande que les prestations médicales obsolètes ou peu efficaces soient systématiquement supprimées ou limitées.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande un complément à la LAMal afin de supprimer ou de limiter systématiquement les prestations médicales obsolètes, inutiles ou efficaces uniquement dans certaines circonstances.
+      facts: [f1]
+    - text: En outre, le Conseil fédéral doit rendre compte annuellement des progrès accomplis aux commissions compétentes.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la base légale existante est fondamentalement suffisante.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Mo. veut modifier la loi sur l'assurance-maladie.
+      facts: [f1]
+    - text: Les prestations médicales inutiles ou peu efficaces doivent être supprimées ou limitées.
+      facts: [f1]
+    - text: Le Conseil fédéral doit faire un rapport annuel sur les progrès.
+      facts: [f2]
+    - text: Le Conseil fédéral juge les lois actuelles suffisantes.
+      facts: [f6]
+    - text: Il propose le Rejet de la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che le prestazioni mediche obsolete o poco efficaci siano sistematicamente stralciate o limitate.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un'integrazione della LAMal per stralciare o limitare sistematicamente le prestazioni mediche obsolete, inutili o efficaci soltanto in determinate circostanze.
+      facts: [f1]
+    - text: Inoltre, il Consiglio federale dovrebbe riferire annualmente alle commissioni competenti sui progressi compiuti.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la base legale vigente è fondamentalmente sufficiente.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: Le prestazioni mediche inutili o poco efficaci devono essere eliminate o limitate.
+      facts: [f1]
+    - text: Il Consiglio federale deve riferire ogni anno sui progressi.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene sufficienti le leggi attuali.
+      facts: [f6]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung des KVG, um überholte, überflüssige oder nur bedingt wirksame medizinische Leistungen systematisch zu streichen oder zu limitieren.
+  quote: Der Bundesrat wird beauftragt, das KVG im Abschnitt «Ausserordentliche Massnahmen zur Eindämmung der Kostenentwicklung» durch einen Artikel zu ergänzen, der festlegt, dass überholte, überflüssige oder nur unter bestimmten Umständen wirksame medizinische Leistungen auf Bundesebene systematisch und in jedem Fall gestrichen oder limitiert werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll den zuständigen Kommissionen jährlich über die Fortschritte dieser Massnahmen berichten.
+  quote: Der Bundesrat soll den zuständigen Kommissionen alljährlich Bericht über die Fortschritte bei der Umsetzung der entsprechenden Massnahmen erstatten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass wirksame Leistungen oft in Situationen erbracht werden, in denen sie überflüssig sind und zu Kostensteigerungen ohne Mehrwert führen.
+  quote: Eines der Hauptprobleme besteht darin, dass wirksame und notwendige Leistungen, die für ganz bestimmte Fälle vorgesehen sind, häufig in Situationen erbracht werden, in denen sie zumindest überflüssig sind, unweigerlich aber zu einem Kostenanstieg ohne Mehrwert führen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen Leistungen der obligatorischen Krankenpflegeversicherung wirksam, zweckmässig und wirtschaftlich sein und periodisch überprüft werden.
+  quote: Leistungen der obligatorischen Krankenpflegeversicherung müssen nach Artikel 32 Absatz 1 und 2 des Bundesgesetzes über die Krankenversicherung (KVG; SR 832.10) wirksam, zweckmässig und wirtschaftlich (WZW) sein und periodisch überprüft werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass durch Überprüfungen von Arzneimitteln seit 2012 Einsparungen von 1,5 Milliarden Franken erzielt wurden.
+  quote: Im Rahmen dieser Überprüfungen wurden mit Streichungen und Limitierungen wesentliche Kosteneinsparungen erzielt (Einsparungen von 1.5 Mrd. Franken mittels Überprüfung der Arzneimittel seit 2012, jährlich rund 140 Mio. Franken durch Tarifsenkungen in der Analysenliste, 40 Mio. Franken nach Revision der Liste für Mittel und Gegenstände und rund 75 Mio. Franken durch das HTA-Programm).
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die bestehende gesetzliche Grundlage als grundsätzlich ausreichend.
+  quote: Der Bundesrat erachtet die bestehende gesetzliche Grundlage als grundsätzlich ausreichend.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4311987a190f
+    kindHashes:
+      teaser: 3298147441ab
+      summary: 1f3237aa1b79
+      summaryEasy: 5bac2bdd61c0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5192
+      outputTokens: 1128
+      seconds: 20.1
+      calls: 3
+      chf: 0.006499
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«inutiles ou efficaces uniquement dans certaines circonstances»: Der deutsche Satz sagt ''überflüssige oder nur bedingt wirksame'', nicht ''inutiles oder nur in bestimmten Umständen wirksame''. ''Inutiles'' ist stärker als ''überflüssig'', und ''efficaces uniquement dans certaines circonstances'' ist enger als ''nur bedingt wirksame''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«inutili o efficaci soltanto in determinate circostanze»: Der deutsche Satz sagt ''überflüssige oder nur bedingt wirksame'', nicht ''inutili'' (nutzlos/wirkungslos) oder ''efficaci soltanto in determinate circostanze'' (nur in bestimmten Umständen wirksam). ''Nur bedingt wirksam'' bedeutet nicht ''nutzlos'' und nicht ''nur in bestimmten Umständen wirksam''.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fb5e4bd3b80767f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243430
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8951
+    outputTokens: 1642
+    seconds: 23.0
+    calls: 4
+    chf: 0.002447
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

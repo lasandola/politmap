@@ -12,75 +12,185 @@ review:
   date: null
   languages: []
   note: null
-texts: {}
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt einen leichteren oder automatischen Zugang zu Ergänzungsleistungen für Anspruchsberechtigte.
+      facts: [f2]
+    summary:
+    - text: Der Kanton Jura verlangt einen leichteren oder automatischen Zugang zu Ergänzungsleistungen für Anspruchsberechtigte.
+      facts: [f2]
+    - text: Laut einer Untersuchung der Pro Senectute von 2023 beziehen rund 230 000 anspruchsberechtigte Pensionierte diese Leistungen nicht.
+      facts: [f3]
+    - text: Die Begründung nennt als Gründe dafür Unwissenheit, Scham oder den administrativen Aufwand.
+      facts: [f4]
+    - text: Laut Begründung hätten zudem Zehntausende Pensionierte ihren Anspruch durch Änderungen des ELG per 1. Januar 2024 verloren.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton Jura will den Zugang zu Ergänzungsleistungen vereinfachen.
+      facts: [f2]
+    - text: Das soll für Anspruchsberechtigte leichter oder automatisch geschehen.
+      facts: [f2]
+    - text: Laut Pro Senectute beziehen rund 230 000 Pensionierte diese Leistungen nicht.
+      facts: [f3]
+    - text: Laut Begründung sind Gründe Unwissenheit, Scham oder Papierarbeit.
+      facts: [f4]
+    - text: Laut Begründung verloren Zehntausende Pensionierte ihren Anspruch per 1. Januar 2024.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Jura demande un accès facilité ou automatique aux prestations complémentaires pour les ayants droit.
+      facts: [f2]
+    summary:
+    - text: Le Jura demande un accès facilité ou automatique aux prestations complémentaires pour les ayants droit.
+      facts: [f2]
+    - text: Selon le développement, une enquête de Pro Senectute de 2023 indique que rund 230 000 retraités ayants droit ne perçoivent pas ces prestations.
+      facts: [f3]
+    - text: Le développement cite comme raisons l'ignorance, la honte ou la charge administrative.
+      facts: [f4]
+    - text: Selon le développement, des dizaines de milliers de retraités auraient perdu leur droit suite aux modifications de la LPC au 1er janvier 2024.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Jura veut simplifier l'accès aux prestations complémentaires.
+      facts: [f2]
+    - text: L'accès doit être plus facile ou automatique pour les ayants droit.
+      facts: [f2]
+    - text: Selon Pro Senectute, environ 230 000 retraités ne perçoivent pas ces prestations.
+      facts: [f3]
+    - text: Selon le développement, les raisons sont l'ignorance, la honte ou la paperasse.
+      facts: [f4]
+    - text: Selon le développement, des dizaines de milliers de retraités ont perdu leur droit au 1er janvier 2024.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Cantone del Giura chiede un accesso più agevole o automatico alle prestazioni complementari per chi ne ha diritto.
+      facts: [f2]
+    summary:
+    - text: Il Cantone del Giura chiede un accesso più agevole o automatico alle prestazioni complementari per chi ne ha diritto.
+      facts: [f2]
+    - text: Secondo un'indagine di Pro Senectute del 2023, circa 230 000 pensionati aventi diritto non beneficiano di queste prestazioni.
+      facts: [f3]
+    - text: Secondo la motivazione, le ragioni sono l'ignoranza, la vergogna o l'onere amministrativo.
+      facts: [f4]
+    - text: Secondo la motivazione, decine di migliaia di pensionati avrebbero inoltre perso il proprio diritto a causa di modifiche alla LPC entrate in vigore il 1° gennaio 2024.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Cantone del Giura vuole semplificare l'accesso alle prestazioni complementari.
+      facts: [f2]
+    - text: L'accesso deve essere più facile o automatico per chi ne ha diritto.
+      facts: [f2]
+    - text: Secondo Pro Senectute, circa 230 000 pensionati non beneficiano di queste prestazioni.
+      facts: [f3]
+    - text: Secondo la motivazione, i motivi sono l'ignoranza, la vergogna o la burocrazia.
+      facts: [f4]
+    - text: Secondo la motivazione, decine di migliaia di pensionati hanno perso il diritto il 1° gennaio 2024.
+      facts: [f5]
 facts:
 - id: f2
-  field: statementOfReasons
+  field: submittedText
   lang: de
-  statement: Laut einer Untersuchung der Pro Senectute von 2023 gibt es rund 230 000 anspruchsberechtigte Pensionierte, die die Ergänzungsleistungen nicht beziehen.
-  quote: Laut einer Untersuchung der Pro Senectute von 2023 nehmen rund 230 000 anspruchsberechtigte Pensionierte die Ergänzungsleistungen nicht in Anspruch, sei dies aus Unwissenheit, Scham oder Entmutigung durch übermässigen administrativen Aufwand.
+  statement: Ziel der Anpassung ist ein leichterer oder automatischer Zugang zu Ergänzungsleistungen für Anspruchsberechtigte.
+  quote: dass jene, die Anspruch auf Ergänzungsleistungen haben, leichter oder sogar automatisch Zugang zu diesen haben.
 - id: f3
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass viele Pensionierte ihren Anspruch durch Änderungen des ELG per 1. Januar 2024 ganz oder teilweise verloren haben.
+  statement: Laut einer Untersuchung der Pro Senectute von 2023 gibt es rund 230 000 anspruchsberechtigte Pensionierte, die die Leistungen nicht beziehen.
+  quote: Laut einer Untersuchung der Pro Senectute von 2023 nehmen rund 230 000 anspruchsberechtigte Pensionierte die Ergänzungsleistungen nicht in Anspruch
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Unwissenheit, Scham oder administrativer Aufwand Gründe für den Nichtbezug sind.
+  quote: sei dies aus Unwissenheit, Scham oder Entmutigung durch übermässigen administrativen Aufwand.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft weist darauf hin, dass Zehntausende Pensionierte ihren Anspruch durch Änderungen des ELG per 1. Januar 2024 verloren haben.
   quote: Hinzu kommen Zehntausende von Pensionierten, die ihren Anspruch auf Ergänzungsleistungen mit den Änderungen des ELG per 1. Januar 2024 ganz oder teilweise verloren haben.
 checks:
   status: fail
   rules:
-  - check: missing_text
-    level: fail
-    lang: de
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: de
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+  - check: readability
+    level: warn
     lang: de
     text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: sentence_over_target
+    level: warn
     lang: fr
     text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
     lang: it
     text: summaryEasy
-    detail: Text fehlt
-  ai: null
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: be3afdf169ac
+    kindHashes:
+      teaser: 99322fb1a0d9
+      summary: adeaf8173d55
+      summaryEasy: 420f47eb9137
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Pro Senectute»: Das Zitat sagt ''Laut einer Untersuchung der Pro Senectute von 2023'', der Satz lässt das Jahr 2023 weg.'
+    usage:
+      inputTokens: 12797
+      outputTokens: 8264
+      seconds: 117.9
+      calls: 7
+      chf: 0.03247
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Laut Begründung'', die französische Übersetzung fügt ''Selon le développement'' hinzu, was bereits im vorherigen Satz stand, aber hier neu ist gegenüber dem deutschen Original'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«aventi diritto»: Der deutsche Satz sagt nicht explizit ''anspruchsberechtigt'', sondern nur ''Pensionierte''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«circa»: Der deutsche Satz sagt ''rund'', die Übersetzung sagt ''circa'' – beides bedeutet etwa, aber im deutschen Satz fehlt die explizite Angabe des Untersuchungsjahres 2023.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«hanno perso»: Der deutsche Satz verwendet Konjunktiv ''verloren'' (als Vermutung in der Begründung), die Übersetzung sagt Indikativ ''hanno perso'' als feststehende Tatsache.'
+      kind: proposal
+    rounds: 2
 rejectedFacts:
 - id: f1
   field: submittedText
   lang: de
-  statement: Das Parlament des Kantons Jura fordert eine Anpassung des Gesetzes über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung (ELG, 831.30), um den Zugang für Anspruchsberechtigte zu erleichtern oder zu automatisieren.
-  quote: fordert die Bundesversammlung dazu auf, schnellstmöglich das Gesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung (ELG, 831.30) dahingehend anzupassen, dass jene, die Anspruch auf Ergänzungsleistungen haben, leichter oder sogar automatisch Zugang zu diesen haben.
+  statement: Das Parlament des Kantons Jura fordert eine Anpassung des Gesetzes über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung (ELG, 831.30).
+  quote: fordert die Bundesversammlung dazu auf, schnellstmöglich das Gesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung (ELG, 831.30) dahingehend anzupassen
   reason: Zitat steht nicht wörtlich im Feld
-error: nur 2 geprüfte Fakten
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:04+00:00'
@@ -94,7 +204,7 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.0
+  configVersion: 0.17.1
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -202,9 +312,78 @@ generated:
       name: Parlamento
       abbreviation: Parl
   usage:
-    inputTokens: 2740
-    outputTokens: 765
-    seconds: 14.1
-    calls: 2
-    chf: 0.000854
+    inputTokens: 19185
+    outputTokens: 2621
+    seconds: 41.0
+    calls: 10
+    chf: 0.004885
     structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«ihr Geld»: Die Zitate sprechen von «Ergänzungsleistungen», nicht von «Geld» im Allgemeinen.'
+    previous:
+      de.summaryEasy.3: Laut Pro Senectute beziehen rund 230 000 Pensionierte ihr Geld nicht.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Der Kanton Jura will den Zugang zu Ergänzungsleistungen vereinfachen.
+      - Das soll für Anspruchsberechtigte leichter oder automatisch geschehen.
+      - Laut Pro Senectute beziehen rund 230 000 Pensionierte diese Leistungen nicht.
+      - Laut Begründung sind Gründe Unwissenheit, Scham oder Papierarbeit.
+      - Laut Begründung verloren Zehntausende Pensionierte ihren Anspruch per 1. Januar 2024.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1558
+        outputTokens: 364
+        seconds: 7.5
+        calls: 1
+        chf: 0.000457
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

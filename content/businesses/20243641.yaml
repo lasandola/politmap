@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.3641, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243641
+number: '24.3641'
+title:
+  de: Schaffung von Anlauf- und Meldestellen für Gewaltopfer in Institutionen für Menschen mit Behinderungen
+  fr: Création de centres de consultation et services de signalement pour les personnes handicapées victimes de violence institutionnelle
+  it: Istituire servizi di assistenza e segnalazione per le persone con disabilità istituzionalizzate vittime di violenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt obligatorische Anlauf- und Meldestellen für Gewaltopfer in Institutionen für Menschen mit Behinderungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Revision des IFEG, um unabhängige und vertrauliche Anlauf- und Meldestellen für Betroffene und Angehörige obligatorisch zu machen.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Meldestellen für Gewaltopfer.
+      facts: [f1]
+    - text: Diese Stellen sollen in Heimen für Menschen mit Behinderungen sein.
+      facts: [f1]
+    - text: Die Stellen sollen unabhängig und vertraulich arbeiten.
+      facts: [f2]
+    - text: Betroffene und Angehörige sollen Zugang haben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande des centres de consultation et services de signalement obligatoires pour les victimes de violence.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une révision de la LIPPI pour rendre obligatoires des centres de consultation et services de signalement indépendants et confidentiels pour les personnes concernées et leurs proches.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut de nouveaux services de signalement.
+      facts: [f1]
+    - text: Ces services doivent être dans les institutions pour personnes handicapées.
+      facts: [f1]
+    - text: Ces services doivent être indépendants et confidentiels.
+      facts: [f2]
+    - text: Les victimes et leurs proches doivent y avoir accès.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione obbligatoria di servizi di assistenza e segnalazione per le vittime di violenza nelle istituzioni per persone con disabilità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una revisione della LIPIn per rendere obbligatori i servizi di assistenza e segnalazione indipendenti e confidenziali per le persone colpite e i loro familiari.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuovi servizi di segnalazione per le vittime di violenza.
+      facts: [f1]
+    - text: Questi servizi devono essere nelle istituzioni per persone con disabilità.
+      facts: [f1]
+    - text: I servizi devono lavorare in modo indipendente e confidenziale.
+      facts: [f2]
+    - text: Le persone colpite e i familiari devono avere l'accesso.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Revision des IFEG, um Anlauf- und Meldestellen für Gewaltopfer in Institutionen für Menschen mit Behinderungen obligatorisch zu machen.
+  quote: Der Bundesrat wird beauftragt mit einer Revision des IFEG dafür zu sorgen, dass Anlauf- und Meldestellen für Gewaltopfer in Institutionen für Menschen mit Behinderungen obligatorisch werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderten Stellen sollen unabhängig, vertraulich und für Betroffene sowie deren Angehörige zugänglich sein.
+  quote: Diese Anlauf- und Meldestellen müssen unabhängig von Institutionen arbeiten, vertraulich sein und für alle Menschen mit Behinderungen und ihre Angehörigen zugänglich sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat externe Anlauf- und Meldestellen als wirksames Instrument zur Prävention und Intervention bei institutioneller Gewalt ansieht.
+  quote: In seinen Schlussfolgerungen stellt der Bundesrat fest, dass externe Anlauf- und Meldestellen, die sich sowohl an gewaltbetroffene Menschen mit Behinderungen als auch an Angehörige und das Personal von Institutionen richten, ein wichtiges und wirksames Instrument in der Prävention von und der Intervention bei institutioneller Gewalt sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat haben die Kantone seit 2008 die umfassende fachliche und finanzielle Zuständigkeit für Institutionen für Menschen mit Behinderungen.
+  quote: Die Kantone haben mit dem Inkrafttreten der Neugestaltung des Finanzausgleichs und der Aufgabenteilung im Jahr 2008 die umfassende fachliche und finanzielle Zuständigkeit für Institutionen für Menschen mit Behinderungen übernommen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht verfassungsrechtliche Fragen bezüglich der Kompetenzen von Bund und Kantonen bei der Umsetzung der Motion.
+  quote: Die vorliegende Motion wirft jedoch grundsätzliche verfassungsrechtliche Fragen zu den Zuständigkeiten und Kompetenzen von Bund und Kantonen in diesem Bereich auf.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 158 Zeichen, höchstens 150 (Ziel 120)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 5ac040d82104
+    kindHashes:
+      teaser: 9bcea3921828
+      summary: 7daef2270302
+      summaryEasy: fdc707939317
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5868
+      outputTokens: 948
+      seconds: 9.4
+      calls: 4
+      chf: 0.006365
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«des victimes de violence»: Zitat steht nicht im Satz. Der deutsche Satz sagt ''Gewaltopfer in Institutionen für Menschen mit Behinderungen'', die Übersetzung lässt ''in Institutionen für Menschen mit Behinderungen'' weg und verallgemeinert zu ''des victimes de violence'''
+      kind: subject
+      unconfirmable: Zitat steht nicht im Satz
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«de nouveaux services de signalement»: Der deutsche Satz sagt ''neue Meldestellen für Gewaltopfer'', die Übersetzung lässt ''für Gewaltopfer'' weg'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e65fc37230237622
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243641
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9828
+    outputTokens: 1392
+    seconds: 20.1
+    calls: 5
+    chf: 0.002522
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 24.3933, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243933
+number: '24.3933'
+title:
+  de: Dem Kaufkraftverlust der Renten in der zweiten Säule entgegenwirken
+  fr: Lutter contre la perte de pouvoir d'achat des rentiers dans le deuxième pilier
+  it: Contrastare la perdita del potere d'acquisto delle rendite del 2° pilastro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Renten aus der beruflichen Vorsorge regelmässig an die Teuerung angepasst werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen für einen regelmässigen Teuerungsausgleich bei Renten der beruflichen Vorsorge.
+      facts: [f1]
+    - text: Laut Begründung erfolgt dieser Ausgleich derzeit nur nach Ermessen der Pensionskassen.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass der Mindestumwandlungssatz bereits eine Verzinsungskomponente enthält und ein obligatorischer Ausgleich erhebliche Mehrkosten verursachen würde.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Renten der beruflichen Vorsorge sollen regelmässig an die Teuerung angepasst werden.
+      facts: [f1]
+    - text: Aktuell entscheiden die Pensionskassen selbst über diesen Ausgleich.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass dies zu hohen Kosten führen würde.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les rentes de la prévoyance professionnelle soient régulièrement adaptées au renchérissement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une adaptation des bases légales pour une compensation régulière du renchérissement des rentes de la prévoyance professionnelle.
+      facts: [f1]
+    - text: Selon le développement, cette compensation ne s'effectue actuellement qu'à la discrétion des caisses de pension.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que le taux de conversion minimal contient déjà une composante d'intérêt et qu'une compensation obligatoire entraînerait des coûts supplémentaires considérables.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut changer la loi.
+      facts: [f1]
+    - text: Les rentes de la prévoyance professionnelle doivent être régulièrement adaptées au renchérissement.
+      facts: [f1]
+    - text: Selon le développement, les caisses de pension décident elles-mêmes aujourd'hui.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela coûterait trop cher.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le rendite della previdenza professionale siano regolarmente adeguate al rincaro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento delle basi legali per un regolare adeguamento al rincaro delle rendite della previdenza professionale.
+      facts: [f1]
+    - text: Secondo la motivazione, tale compensazione avviene attualmente solo a discrezione delle casse pensioni.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che l'aliquota minima di conversione contenga già una componente d'interesse e che un adeguamento obbligatorio causerebbe costi supplementari considerevoli.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: Le rendite della previdenza professionale devono essere adeguate regolarmente al rincaro.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi decidono le casse pensioni.
+      facts: [f2]
+    - text: Il Consiglio federale dice che questo porterebbe a costi alti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit Renten aus der beruflichen Vorsorge regelmässig an die Teuerung angepasst werden.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen so anzupassen, dass die Renten aus der Beruflichen Vorsorge (BVG) regelmässig der Teuerung angepasst werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Renten der zweiten Säule derzeit nur nach Ermessen der Pensionskassen an die Teuerung angepasst werden.
+  quote: Im Unterschied zu den Renten aus der 1. Säule werden die Renten der 2. Säule nicht obligatorisch der Teuerung angepasst. Der Ausgleich erfolgt im Ermessen der Pensionskassen (Art 36 Abs.2 BVG).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft schlägt vor, den Teuerungsausgleich in Anlehnung an den Mischindex der AHV und IV-Renten zu gestalten.
+  quote: Ein Teuerungsausgleich in der zweiten Säule könnte zum Beispiel in Anlehnung an den Mischindex erfolgen, der für die Anpassung der AHV und IV-Renten verwendet wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat beinhaltet der gesetzliche Mindestumwandlungssatz bereits eine Verzinsungskomponente, die als Teuerungsausgleich fungiert.
+  quote: 'Denn der Rentenumwandlungssatz beinhaltet ein Zinsversprechen, das höher ist als die Inflation: Es umfasst auch eine Realverzinsung.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein obligatorischer Teuerungsausgleich erhebliche Mehrkosten verursachen würde.
+  quote: Wollte man über den bereits in den Renten enthaltenen Teuerungsausgleich und Realzins hinaus noch einen weiteren obligatorischen Teuerungsausgleich einführen, dann hätte dies erhebliche Mehrkosten zur Folge.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 5b5693d39f9c
+    kindHashes:
+      teaser: dde9cfdce15d
+      summary: 32cdc306cebd
+      summaryEasy: 178000d07e51
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10335
+      outputTokens: 2448
+      seconds: 21.6
+      calls: 6
+      chf: 0.013545
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«trop cher»: Der deutsche Satz sagt ''zu hohen Kosten'', nicht ''zu teuer''; ''zu hohe Kosten'' ist stärker als ''trop cher'' im Sinne von unverhältnismässig, aber die Übersetzung ist akzeptabel. Warte: ''zu hohen Kosten'' vs ''trop cher'' – beides bedeutet hohe Kosten. Nein, hier ist kein Befund. Lass mich neu prüfen: Der deutsche Satz sagt ''zu hohen Kosten führen würde'', die Übersetzung sagt ''cela coûterait trop cher''. ''Zu hohe Kosten'' und ''trop cher'' sind inhaltlich gleich. Aber: Der deutsche Satz hat ''würde'' (Konjunktiv), die Übersetzung hat ''coûterait'' (Konditional) – das ist gleichbedeutend. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar, dass die Pensionskassen selbst entscheiden.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:878272d0654d6f36
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243933
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21613
+    outputTokens: 3081
+    seconds: 50.2
+    calls: 10
+    chf: 0.005555
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''2'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [], nur it: [''2'']'
+      sentences: [it.summary.1, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
+      changedSentences: 3
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summaryEasy
+    previous:
+      summary:
+      - Die Motion fordert eine Anpassung der gesetzlichen Grundlagen für einen regelmässigen Teuerungsausgleich bei Renten der zweiten Säule.
+      - Laut Begründung erfolgt dieser Ausgleich derzeit nur nach Ermessen der Pensionskassen.
+      - Der Bundesrat argumentiert, dass der Mindestumwandlungssatz bereits eine Verzinsungskomponente als Teuerungsausgleich enthalte und ein obligatorischer Ausgleich erhebliche Mehrkosten verursachen würde.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will Renten der zweiten Säule regelmässig an die Teuerung anpassen.
+      - Laut Begründung entscheiden die Pensionskassen selbst über diesen Ausgleich.
+      - Laut Bundesrat gibt es bereits einen Teuerungsausgleich im Rentenumwandlungssatz.
+      - Ein Pflicht-Ausgleich würde laut Bundesrat zu hohen Kosten führen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: Teuerung'
+      sentences: [fr.summaryEasy.2]
+      changedSentences: 1
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 8751
+        outputTokens: 956
+        seconds: 17.7
+        calls: 4
+        chf: 0.002133
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5107
+        outputTokens: 1249
+        seconds: 11.5
+        calls: 3
+        chf: 0.006811
+        structuredOutput: json_schema

@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 24.3799, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243799
+number: '24.3799'
+title:
+  de: Administrativaufwendungen im Auftrag des Bundes sind nicht gratis
+  fr: Les tâches administratives sur mandat de la Confédération ne sont pas gratuites
+  it: I compiti amministrativi su mandato della Confederazione non sono gratuiti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Gesetzesgrundlage für die Entschädigung von Unternehmen bei Administrativaufwendungen im Auftrag des Bundes.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Unternehmen, insbesondere KMU und Gewerbe, für administrative Aufgaben im Auftrag des Bundes angemessen entschädigt werden.
+      facts: [f1, f2]
+    - text: Laut Bundesrat würde dies zu grosser neuer Bürokratie führen und die Entschädigungen könnten sehr hohe Beträge erreichen, die über Bundesmittel finanziert werden müssten.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will Geld für Unternehmen.
+      facts: [f1]
+    - text: Sie sollen Geld für administrative Aufgaben für den Bund bekommen.
+      facts: [f1]
+    - text: Laut Begründung gilt das vor allem für KMU und Gewerbe.
+      facts: [f2]
+    - text: Der Bundesrat sagt, das würde zu viel Bürokratie führen.
+      facts: [f3]
+    - text: Die Kosten wären sehr hoch.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Mo. demande une base légale pour dédommager les entreprises pour les tâches administratives sur mandat de la Confédération.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la Mo. demande que les entreprises, en particulier les PME et le secteur des arts et métiers, soient dédommagées de manière adéquate pour les tâches administratives effectuées sur mandat de la Confédération.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, cela entraînerait une nouvelle bureaucratie importante et les indemnités pourraient atteindre des montants très élevés, qui devraient être financés par des fonds fédéraux.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Mo. veut de l'argent pour les entreprises.
+      facts: [f1]
+    - text: Elles doivent être payées pour les tâches administratives pour la Confédération.
+      facts: [f1]
+    - text: Selon le développement, cela concerne surtout les PME et le secteur des arts et métiers.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela créerait trop de bureaucratie.
+      facts: [f3]
+    - text: Les coûts seraient très élevés.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una base legale per l'indennizzo delle imprese per i compiti amministrativi su mandato della Confederazione.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede che le imprese, in particolare le PMI e il settore arti e mestieri, siano indennizzate in modo adeguato per i compiti amministrativi svolti su mandato della Confederazione.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, ciò porterebbe a un forte aumento della burocrazia e gli indennizzi potrebbero raggiungere cifre molto elevate, che dovrebbero essere finanziati con fondi federali.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede denaro per le imprese.
+      facts: [f1]
+    - text: Devono ricevere soldi per i compiti amministrativi per la Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò riguarda soprattutto le PMI e il settore arti e mestieri.
+      facts: [f2]
+    - text: Il Consiglio federale dice che ciò porterebbe a troppa burocrazia.
+      facts: [f3]
+    - text: I costi sarebbero molto alti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesgrundlage, damit Unternehmen für Administrativaufwendungen im Auftrag des Bundes angemessen entschädigt werden.
+  quote: Der Bundesrat wird beauftragt, eine Gesetzesgrundlage dafür zu schaffen, dass alle Unternehmen für Administrativaufwendungen, welche im Auftrag des Bundes getätigt werden, von diesem auch angemessen entschädigt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere KMU und Gewerbe für die vom Bund auferlegten administrativen Aufgaben entschädigt werden sollen.
+  quote: So sollen vor allem KMU und Gewerbe für die seitens des Bundes auferlegten Administrativaufgaben angemessen entschädigt werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Entschädigung der Aufwände für hunderttausende Unternehmen zu grosser neuer Bürokratie führen.
+  quote: Eine Entschädigung der administrativen Aufwände von hunderttausenden Unternehmen durch den Bund würde grosse neue Bürokratie mit sich bringen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt zu bedenken, dass die Entschädigungen über Bundesmittel finanziert werden müssten und sehr hohe Beträge erreichen könnten.
+  quote: Die Entschädigungen müssten über Bundesmittel entrichtet werden, womit sie entweder von den Steuerzahlenden getragen oder mittels Ausgabenkürzungen finanziert würden. Die Gesamtsumme der Entschädigungen könnte sehr hohe Beträge erreichen
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: importante
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8e3fd59a8246
+    kindHashes:
+      teaser: f75e008e773d
+      summary: 4507a22201f5
+      summaryEasy: 27c4ffa6ff9d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 15175
+      outputTokens: 3497
+      seconds: 23.3
+      calls: 9
+      chf: 0.019596
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt «Laut Bundesrat», aber die Übersetzung fügt «Selon» hinzu, was dem deutschen Satz entspricht – jedoch steht im Deutschen «Laut Bundesrat» am Anfang, was korrekt übersetzt ist. Kein Befund.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf38a126a63fbb98
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243799
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21681
+    outputTokens: 2210
+    seconds: 42.8
+    calls: 11
+    chf: 0.00522
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«sehr hohe Beträge»: Die Zitate sagen «sehr hohe Beträge», nicht «sehr hohe Beträge» im Sinne einer festen Aussage – aber tatsächlich steht das im Zitat. Die Formulierung «sehr hohe Beträge kosten» ist jedoch nicht wörtlich im Zitat; das Zitat sagt «sehr hohe Beträge erreichen» als Möglichkeit («könnte»). Der Satz stellt es als feste Behauptung dar.'
+    previous:
+      de.summary.2: Laut Bundesrat würde dies zu grosser neuer Bürokratie führen und sehr hohe Beträge kosten, die über Bundesmittel finanziert werden müssten.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: banned_term
+      lang: fr
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, dass Unternehmen, insbesondere KMU und Gewerbe, für administrative Aufgaben im Auftrag des Bundes angemessen entschädigt werden.
+      - Laut Bundesrat würde dies zu grosser neuer Bürokratie führen und die Entschädigungen könnten sehr hohe Beträge erreichen, die über Bundesmittel finanziert werden müssten.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5970
+        outputTokens: 580
+        seconds: 11.0
+        calls: 3
+        chf: 0.001426
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5037
+        outputTokens: 1164
+        seconds: 8.8
+        calls: 3
+        chf: 0.006514
+        structuredOutput: json_schema

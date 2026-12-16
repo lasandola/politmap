@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 25.4671, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254671
+number: '25.4671'
+title:
+  de: Für eine Gleichbehandlung von schweizerischen Vertreibern. Schluss mit den kommerziellen Vorteilen für ausländische Plattformen
+  fr: Pour une égalité de traitement envers les distributeurs suisses, stop aux avantages commerciaux pour les plateformes étrangères
+  it: Parità di trattamento per i rivenditori svizzeri, niente più vantaggi commerciali per le piattaforme estere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Vereinheitlichung der Bedingungen für Kleinsendungen der Schweizerischen Post.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Rahmenbedingungen anpasst, damit die Schweizerische Post Format, Gewicht und Portokosten für Kleinsendungen im In- und Ausland vereinheitlicht.
+      facts: [f1]
+    - text: Laut Begründung führen die Differenzen bei den Massen und Gewichten zu einem Hindernis für den freien Wettbewerb.
+      facts: [f2, f3]
+    - text: Der Bundesrat sieht keinen substanziellen Wettbewerbsnachteil und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Schweizerische Post.
+      facts: [f1]
+    - text: Grösse, Gewicht und Kosten für kleine Pakete sollen überall gleich sein.
+      facts: [f1]
+    - text: Laut Begründung ist dies ein Hindernis für den Wettbewerb.
+      facts: [f3]
+    - text: Der Bundesrat sieht diesen Nachteil nicht.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'harmonisation des conditions pour les petits envois de la Poste suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte le cadre légal afin que la Poste suisse harmonise le format, le poids et les frais de port pour les petits envois nationaux et internationaux.
+      facts: [f1]
+    - text: Selon le développement, les différences de dimensions et de poids constituent un obstacle à la libre concurrence.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral ne voit pas de désavantage concurrentiel substantiel et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour la Poste suisse.
+      facts: [f1]
+    - text: Taille, poids et coûts des petits colis doivent être identiques partout.
+      facts: [f1]
+    - text: Selon le développement, c'est un obstacle pour la concurrence.
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas ce désavantage.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'uniformazione delle condizioni per i piccoli invii della Posta Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adatti il quadro legale affinché la Posta Svizzera uniformi formato, peso e spese di porto per i piccoli invii nazionali e internazionali.
+      facts: [f1]
+    - text: Secondo la motivazione, le differenze relative a dimensioni e pesi costituiscono un ostacolo alla libera concorrenza.
+      facts: [f2, f3]
+    - text: Il Consiglio federale non riscontra uno svantaggio competitivo sostanziale e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per la Posta Svizzera.
+      facts: [f1]
+    - text: Dimensioni, peso e costi per i piccoli pacchi devono essere uguali ovunque.
+      facts: [f1]
+    - text: Secondo la motivazione, questo ostacola la concorrenza.
+      facts: [f3]
+    - text: Il Consiglio federale non vede questo svantaggio.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Rahmenbedingungen so anpassen, dass die Schweizerische Post die Definition von Format, Gewicht und Portokosten für Kleinsendungen innerhalb der Schweiz und aus dem Ausland vereinheitlicht.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Rahmenbedingungen anzupassen, damit die Schweizerische Post für sogenannte «Kleinsendungen» innerhalb der Schweiz und für solche aus dem Ausland die Definition des Formats und des Gewichts sowie die Portokosten für schweizerische Händler und für Sendungen aus Drittländern vereinheitlicht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass inländische Kleinsendungen auf 17,6 x 25 x 5 cm und 500 g begrenzt sind, während internationale Kleinsendungen bis zu 90 cm gross und 2 kg schwer sein dürfen.
+  quote: In der Schweiz ist eine Kleinsendung auf 17,6 x 25 x 5 cm und 500 g begrenzt. Demgegenüber dürfen Kleinsendungen auf internationaler Ebene gemäss den Bestimmungen des Weltpostvertrags sowie dessen ergänzenden Bestimmungen bis zu 90 cm gross und 2 kg schwer sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die aktuelle Situation zu einem Wettbewerbsnachteil für schweizerische Händler gegenüber ausländischen Plattformen.
+  quote: Man kann die derzeitige Situation eindeutig als Hindernis für den freien Wettbewerb interpretieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Aus Sicht des Bundesrates besteht kein substanzieller Wettbewerbsnachteil, da das Durchschnittsgewicht der Kleinwaren aus China bei lediglich 70 Gramm liegt.
+  quote: Das Durchschnittsgewicht der Kleinwaren aus China lag bei lediglich 70 Gramm, womit sie faktisch den nationalen Kleinwaren bis 500 Gramm entsprechen. Aufgrund der unterschiedlichen Definition von Kleinwarensendungen besteht somit aus Sicht des Bunderates kein substanzieller Wettbewerbsnachteil für Händler in der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass nationale und internationale Tarife auf unterschiedlichen Grundlagen basieren und daher nicht direkt vergleichbar sind.
+  quote: Die nationalen und die UPU‑Tarife basieren somit auf unterschiedlichen Grundlagen und sind daher nicht direkt vergleichbar.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 41a74951d63c
+    kindHashes:
+      teaser: 3b98b5aac7ec
+      summary: 4b7388ceeee2
+      summaryEasy: cd777b29692c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10874
+      outputTokens: 2144
+      seconds: 23.6
+      calls: 6
+      chf: 0.012956
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«partout»: Der deutsche Satz sagt nicht ''überall'', sondern lässt offen, wo die Vereinheitlichung gilt (im Kontext: In- und Ausland)'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«piccoli pacchi»: Der deutsche Satz sagt ''kleine Pakete'', aber die amtliche Fassung und der deutsche Originalsatz sprechen von ''Kleinsendungen'', was ein spezifischer Postbegriff ist. Zudem fehlt die Unterscheidung In- und Ausland.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:66cca41fb31a35a0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254671
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19147
+    outputTokens: 1981
+    seconds: 36.4
+    calls: 8
+    chf: 0.004622
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Wettbewerbsnachteil»: Die Zitate sprechen von einem ''Hindernis für den freien Wettbewerb'', nicht von einem ''Wettbewerbsnachteil'' für schweizerische Händler. Der Begriff ''Nachteil'' und die explizite Zuschreibung an ''schweizerische Händler'' stehen so nicht in den Zitaten.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«hätten Schweizer Händler sonst einen Nachteil»: Das Zitat spricht von einem ''Hindernis für den freien Wettbewerb'', nicht von einem ''Nachteil'' für ''Schweizer Händler''. Die konkrete Zuschreibung an Schweizer Händler und der Konditionalsatz (''sonst'') sind nicht im Zitat belegt.'
+    previous:
+      de.summary.2: Laut Begründung führt die aktuelle Differenz bei den Massen und Gewichten zu einem Wettbewerbsnachteil für schweizerische Händler.
+      de.summaryEasy.3: Laut Begründung hätten Schweizer Händler sonst einen Nachteil.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

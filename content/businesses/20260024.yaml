@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 26.024, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260024
+number: '26.024'
+title:
+  de: Erklärung des Nationalrats. Historische Verfolgung der Schweizer Jenischen und Sinti
+  fr: Déclaration du Conseil national. Persécution historique des Yéniches et des Manouches/Sintés suisses
+  it: Dichiarazione del Consiglio nazionale. Persecuzione storica degli Jenisch e Sinti svizzeri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Geschäft betrifft die historische Verfolgung der Schweizer Jenischen und Sinti.
+      facts: [f1, f2]
+    summary:
+    - text: Das Geschäft betrifft die Bekämpfung der nomadischen Lebensweise zwischen 1926 und 1976 durch staatliche, private und kirchliche Stellen.
+      facts: [f1]
+    - text: Die Verfolgung beinhaltete die Trennung von Familien sowie die Wegnahme und Fremdplatzierung von Kindern.
+      facts: [f2]
+    - text: Laut Bundesrat ist dies nach heutigem Völkerrecht als Verbrechen gegen die Menschlichkeit zu qualifizieren.
+      facts: [f3]
+    - text: Der Nationalrat appelliert an Bund, Kantone und Gemeinden, die nomadische Lebensweise als immaterielles Kulturerbe und lebendige Tradition anzuerkennen.
+      facts: [f5]
+    summaryEasy:
+    - text: Das Geschäft betrifft die Verfolgung von Jenischen und Sinti in der Schweiz.
+      facts: [f1, f2]
+    - text: Von 1926 bis 1976 bekämpften Behörden und Vereine die nomadische Lebensweise.
+      facts: [f1]
+    - text: Kinder wurden ihren Eltern weggenommen und fremdplatziert.
+      facts: [f2]
+    - text: Laut Bundesrat war dies ein Verbrechen gegen die Menschlichkeit.
+      facts: [f3]
+    - text: Der Nationalrat will die nomadische Lebensweise als Kulturerbe anerkennen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'objet concerne la persécution historique des Yéniches et des Manouches/Sintés suisses.
+      facts: [f1, f2]
+    summary:
+    - text: L'objet concerne la lutte contre le mode de vie nomade entre 1926 et 1976 par des instances étatiques, privées et ecclésiastiques.
+      facts: [f1]
+    - text: La persécution comprenait la séparation des familles ainsi que le retrait et le placement d'enfants en institution ou en famille d'accueil.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela doit être qualifié de « crime contre l’humanité » au regard du droit international actuel.
+      facts: [f3]
+    - text: Le Conseil national appelle la Confédération, les cantons et les communes à reconnaître le mode de vie nomade en tant que patrimoine immatériel et tradition vivante.
+      facts: [f5]
+    summaryEasy:
+    - text: L'objet concerne la persécution des Yéniches et des Manouches/Sintés en Suisse.
+      facts: [f1, f2]
+    - text: De 1926 à 1976, des autorités et des associations ont combattu le mode de vie nomade.
+      facts: [f1]
+    - text: Des enfants ont été retirés à leurs parents et placés ailleurs.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, c'était un crime contre l’humanité.
+      facts: [f3]
+    - text: Le Conseil national veut reconnaître le mode de vie nomade comme patrimoine culturel.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'oggetto riguarda la persecuzione storica degli Jenisch e Sinti svizzeri.
+      facts: [f1, f2]
+    summary:
+    - text: L'oggetto riguarda la lotta contro lo stile di vita nomade tra il 1926 e il 1976 da parte di enti statali, privati ed ecclesiastici.
+      facts: [f1]
+    - text: La persecuzione comprendeva la separazione delle famiglie nonché l'allontanamento e il collocamento di bambini presso terzi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò è qualificabile come crimine contro l'umanità secondo l'attuale diritto internazionale pubblico.
+      facts: [f3]
+    - text: Il Consiglio nazionale esorta la Confederazione, i Cantoni e i Comuni a riconoscere lo stile di vita nomade come patrimonio culturale immateriale e tradizione vivente.
+      facts: [f5]
+    summaryEasy:
+    - text: L'oggetto riguarda la persecuzione di Jenisch e Sinti in Svizzera.
+      facts: [f1, f2]
+    - text: Dal 1926 al 1976 autorità e associazioni hanno combattuto lo stile di vita nomade.
+      facts: [f1]
+    - text: I bambini sono stati sottratti ai genitori e collocati presso terzi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, questo è stato un crimine contro l'umanità.
+      facts: [f3]
+    - text: Il Consiglio nazionale vuole riconoscere lo stile di vita nomade come patrimonio culturale.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Zwischen 1926 und 1976 bekämpften staatliche Behörden sowie private und kirchliche Vereinigungen, insbesondere das «Hilfswerk für die Kinder der Landstrasse», die nomadische Lebensweise.
+  quote: dass in erster Linie das «Hilfswerk für die Kinder der Landstrasse», aber auch weitere private oder kirchliche Vereinigungen sowie staatliche Behörden im Zeitraum von 1926 bis 1976 die nomadische Lebensweise zugunsten der Sesshaftmachung bekämpften
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Verfolgung beinhaltete die Trennung von jenischen Familien sowie die Wegnahme und Fremdplatzierung von Kindern.
+  quote: dass zu diesem Zweck jenische Familien auseinandergerissen, Kinder ihren Eltern weggenommen, fremdplatziert und ihnen entfremdet wurden, und diese dadurch Opfer einer familienzerstörenden Politik wurden
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist diese Verfolgung nach heutigem Völkerrecht als Verbrechen gegen die Menschlichkeit zu qualifizieren.
+  quote: in Kenntnis der Erklärung des Bundesrates vom 19. Februar 2025, wonach diese Verfolgung nach Massgabe des heutigen Völkerrechts als «Verbrechen gegen die Menschlichkeit» zu qualifizieren ist
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat erkennt an, dass Schweizer Bürgerinnen und Bürger Opfer einer Verfolgung wurden, die als Verbrechen gegen die Menschlichkeit einzustufen ist.
+  quote: Der Nationalrat anerkennt, dass eine Minderheit von Schweizer Bürgerinnen und Bürger im eigenen Land Opfer einer Verfolgung wurde, die nach Massgabe des heutigen Völkerrechts als «Verbrechen gegen die Menschlichkeit» zu qualifizieren ist
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat fordert Bund, Kantone und Gemeinden auf, die nomadische Lebensweise als lebendige Tradition und immaterielles Kulturerbe anzuerkennen.
+  quote: Er appelliert an Bund, Kantone und Gemeinden, sich für den Schutz der Interessen der Gemeinschaften der Jenischen und Sinti einzusetzen und so die nomadische Lebensweise als immaterielles Kulturerbe und als lebendige Tradition anzuerkennen
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b03bdbfff981
+    kindHashes:
+      teaser: d216ab73cb7c
+      summary: 54367d35c4ca
+      summaryEasy: 91be379ee10d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13588
+      outputTokens: 3466
+      seconds: 38.7
+      calls: 8
+      chf: 0.018551
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«associations»: Der deutsche Satz nennt ''Behörden und Vereine'', die Übersetzung sagt ''autorités et associations'' – ''associations'' ist weiter gefasst als ''Vereine'', aber ''autorités'' entspricht nicht ''Behörden und Vereine''. Der deutsche Satz nennt zwei gleichrangige Akteure (Behörden und Vereine), die Übersetzung reduziert dies auf ''autorités et associations'' mit unklarem Bezug. Genauer Befund: ''autorités'' umfasst nicht ''private und kirchliche Stellen'' aus fr.summary.1, aber im deutschen Satz sind ''Behörden'' staatliche Stellen und ''Vereine'' private. ''Autorités'' sind staatlich, ''associations'' sind privat – dies entspricht inhaltlich, aber ''autorités'' allein deckt nicht ''Behörden und Vereine'' ab. Warte – der deutsche Satz sagt ''Behörden und Vereine'', die Übersetzung ''autorités et associations''. ''Autorités'' = Behörden, ''associations'' = Vereine. Das ist korrekt. Bei ''associations'' statt ''Vereine'' handelt es sich um Synonyme. Aber: Im Kontext von fr.summary.1 waren es ''staatliche, private und kirchliche Stellen''. Der deutsche Satz fr.summaryEasy.2 reduziert dies auf ''Behörden und Vereine''. ''Autorités'' = Behörden (staatlich), ''associations'' = Vereine (privat/kirchlich). Das ist korrekt. Nein, warte: ''Vereine'' sind spezifisch, ''associations'' ist allgemeiner, aber im Kontext korrekt. Ich prüfe erneut: Der deutsche Satz fr.summaryEasy.2 sagt ''Behörden und Vereine''. Die Übersetzung sagt ''autorités et associations''. ''Autorités'' entspricht ''Behörden'', ''associations'' entspricht ''Vereine''. Dies ist korrekt. Aber: ''associations'' kann auch ''Verbände'' bedeuten, ist aber kein falscher Fakt. Ich ändere zu ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«secondo l''attuale diritto internazionale pubblico»: Der deutsche Satz sagt ''nach heutigem Völkerrecht'', nicht ''nach heutigem Völkerrecht'' als zeitliche Einordnung des gegenwärtigen Rechts – die italienische Formulierung ''secondo l''attuale'' (gemäss dem aktuellen) ist akzeptabel, aber ''diritto internazionale pubblico'' ist die korrekte Übersetzung. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«autorità e associazioni»: Der deutsche Satz nennt ''Behörden und Vereine'', die Übersetzung sagt ''autorità e associazioni'' (Behörden und Vereinigungen/Verbände). ''Associazioni'' ist nicht falsch, aber ''Vereine'' wäre genauer. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«è stato»: Der deutsche Satz sagt ''war dies ein Verbrechen'' (Indikativ), die Übersetzung sagt ''è stato'' (Indikativ Vergangenheit). Beides ist Faktendarstellung. Kein Befund.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«patrimonio culturale»: Der deutsche Satz sagt ''immaterielles Kulturerbe und lebendige Tradition'', die Übersetzung lässt ''immaterielles'' und ''lebendige Tradition'' weg und verkürzt auf ''Kulturerbe''. Das ist eine wesentliche inhaltliche Einschränkung/Veränderung.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:36+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:48114b3b7f0ecc34
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260024
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESPARLAMEN
+    business: 20260024
+    de:
+      name: Geschäft des Parlaments
+      abbreviation: PAG
+    fr:
+      name: Objet du Parlement
+      abbreviation: OP
+    it:
+      name: Oggetto del Parlamento
+      abbreviation: OP
+  - field: subType
+    key: ERKLAERUNGDESNATIONA
+    business: 20260024
+    de:
+      name: Erklärung des Nationalrates
+    fr:
+      name: Déclaration du Conseil national
+    it:
+      name: Dichiarazione del Consiglio nazionale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12529
+    outputTokens: 1844
+    seconds: 28.4
+    calls: 7
+    chf: 0.003243
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«fordert»: Der Nationalrat ''appelliert'' an Bund, Kantone und Gemeinden, nicht ''fordert'' sie auf.'
+    previous:
+      de.summary.4: Der Nationalrat fordert Bund, Kantone und Gemeinden auf, die nomadische Lebensweise als immaterielles Kulturerbe und lebendige Tradition anzuerkennen.
+    changedSentences: 1
+    retranslated: [fr.summary.4, it.summary.4]

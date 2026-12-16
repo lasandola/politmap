@@ -1,0 +1,230 @@
+# KI-Texte zu Geschäft 24.3929, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243929
+number: '24.3929'
+title:
+  de: Den Schwarzmarkt bekämpfen und den Zugang zur Kultur für alle fördern!
+  fr: Lutter contre le marché au noir et favoriser l'accès à la culture pour tous !
+  it: Lottare contro il mercato irregolare e favorire l'accesso alla cultura per tutti!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Regulierung von Unternehmen, die Tickets für Sport- oder Kulturveranstaltungen weiterverkaufen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen zur Regulierung von Unternehmen, die Tickets für Kultur- oder Sportveranstaltungen weiterverkaufen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will den Weiterverkauf von Tickets regulieren.
+      facts: [f1]
+    - text: Das betrifft Tickets für Sport und Kultur.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande la régulation des entreprises qui revendent des billets pour des événements sportifs ou culturels.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des mesures pour réguler les entreprises qui revendent des billets pour des événements culturels ou sportifs. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une Motion veut réguler la revente de billets.
+      facts: [f1]
+    - text: Cela concerne les billets de sport et de culture.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la regolamentazione delle aziende che rivendono biglietti per eventi sportivi o culturali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure per regolamentare le aziende che rivendono biglietti per eventi culturali o sportivi. Il Consiglio federale ne chiede il respingere.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione vuole regolamentare la rivendita dei biglietti.
+      facts: [f1]
+    - text: Riguarda i biglietti per lo sport e la cultura.
+      facts: [f1]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, um Unternehmen zu regulieren, die Tickets für Sport- oder Kulturveranstaltungen weiterverkaufen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zur Regulierung von Unternehmen zu ergreifen, die Tickets für Kultur- oder Sportveranstaltungen weiterverkaufen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert ein Gesetz, das bei Veranstaltungen mit über 2000 Besuchern einen transparenten Verkauf zu fairen Preisen vorschreibt.
+  quote: Bei Veranstaltungen mit mehr als 2000 Besucherinnen und Besuchern müssen die Veranstalter einen transparenten Verkauf von Tickets zu fairen Preisen gewährleisten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung müssen Veranstalter, die den Weiterverkauf erlauben, ein System zur Preiskontrolle einführen.
+  quote: Wenn die Veranstalter den Weiterverkauf von Tickets erlauben, müssen sie ein Weiterverkaufssystem vorsehen, bei dem sie die Preise kontrollieren können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Weiterverkauf von Tickets in der Schweiz nach geltendem Recht zulässig und die Preissetzung liegt im Ermessen des Ticketbesitzers.
+  quote: Nach geltendem Recht ist der Weiterverkauf von Tickets für Kultur- und Sportveranstaltungen in der Schweiz zulässig. Die Preissetzung steht dabei stets im Ermessen des Eigentümers des jeweiligen Tickets, sodass Tickets auch zu deutlich höheren Preisen veräussert werden dürfen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die geforderte Regulierung mit hohen Kosten für Veranstalter verbunden wäre und den Wettbewerb schwächen könnte.
+  quote: Die von der Motion vorgeschlagenen Pflichten wären aber mit hohen Kosten, insbesondere für kleinere Veranstalter, verbunden. Der Aufwand hierfür dürfte beträchtlich sein (insbesondere aufgrund der Pflicht zur Einführung eines Weiterverkaufssystems). Zudem würde der Wettbewerb unter den Wiederverkaufsplattformen geschwächt oder ausgeschaltet
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 386bd596ca63
+    kindHashes:
+      teaser: 678b82a0e373
+      summary: 1c9c900c7fb3
+      summaryEasy: 973185bdc554
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 3808
+      outputTokens: 462
+      seconds: 3.5
+      calls: 3
+      chf: 0.003671
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f07856bbe86e7636
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243929
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9543
+    outputTokens: 1094
+    seconds: 16.1
+    calls: 5
+    chf: 0.002346
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 24.3406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243406
+number: '24.3406'
+title:
+  de: Auch in der Schweiz sollen personalisierbare Autokennzeichen ("vanity plates") zugelassen werden
+  fr: Introduire les plaques d'immatriculation personnalisées en Suisse
+  it: Introdurre anche in Svizzera le targhe personalizzabili ("vanity plates")
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Zulassung von personalisierbaren Autokennzeichen in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Buchstaben, Namen, Wörter oder Abkürzungen auf Kennzeichen erlaubt werden.
+      facts: [f1]
+    - text: Die Kontrolle der Kennzeichen soll an die Kantone übertragen werden; laut Begründung soll auf Bundesebene ein Verbot für diskriminierende oder beleidigende Kombinationen gelten.
+      facts: [f2, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will personalisierbare Autokennzeichen in der Schweiz.
+      facts: [f1]
+    - text: Man soll Namen oder Wörter auf den Schildern nutzen dürfen.
+      facts: [f1]
+    - text: Die Kantone sollen die Schilder kontrollieren.
+      facts: [f2]
+    - text: Laut Begründung sollen beleidigende Wörter verboten bleiben.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande l'autorisation de plaques d'immatriculation personnalisées en Suisse.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que des lettres, des noms, des mots ou des acronymes soient autorisés sur les plaques d'immatriculation.
+      facts: [f1]
+    - text: Le contrôle des plaques doit être délégué aux cantons ; selon le développement, une interdiction des combinaisons discriminatoires ou offensantes doit s'appliquer au niveau fédéral.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut des plaques d'immatriculation personnalisées en Suisse.
+      facts: [f1]
+    - text: On devrait pouvoir utiliser des noms ou des mots sur les plaques.
+      facts: [f1]
+    - text: Les cantons doivent contrôler les plaques.
+      facts: [f2]
+    - text: Selon le développement, les mots offensants doivent rester interdits.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di consentire le targhe personalizzabili in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che siano permesse lettere, nomi, parole o acronimi sulle targhe.
+      facts: [f1]
+    - text: Il controllo delle targhe deve essere delegato ai Cantoni; secondo la motivazione, a livello federale deve valere un divieto per combinazioni discriminatorie o offensive.
+      facts: [f2, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole targhe personalizzabili in Svizzera.
+      facts: [f1]
+    - text: Si dovrebbero poter usare nomi o parole sulle targhe.
+      facts: [f1]
+    - text: I Cantoni devono controllare le targhe.
+      facts: [f2]
+    - text: Secondo la motivazione, le parole offensive devono restare vietate.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Bestimmungen, damit auf Kennzeichen Buchstaben, Namen, Wörter oder Abkürzungen verwendet werden dürfen, sobald in einem Kanton keine Zahlenkombinationen mehr verfügbar sind.
+  quote: die Gesetzgebung auf den Kennzeichen die Verwendung von Buchstaben, aber auch von Namen, Wörtern oder Abkürzungen und beliebigen Kombinationen davon erlaubt
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kontrolle der Kennzeichen soll gemäss der Motion an die Kantone übertragen werden.
+  quote: Die Kontrolle soll dabei an die einzelnen Kantone übertragen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in den Kantonen Bern und Zürich die verfügbaren Zahlen für Nummernschilder bald erschöpft sein werden.
+  quote: In den Kantonen Bern und Zürich gehen die verfügbaren Zahlen für die Nummernschilder der Fahrzeuge demnächst aus.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, auf Bundesebene ein Verbot von Kombinationen vorzusehen, die gegen gute Sitten verstossen oder diskriminierend beziehungsweise beleidigend sind.
+  quote: auf Bundesebene nur ein allgemeines Verbot statuieren, wonach keine Kombinationen gewählt werden dürfen, die gegen die guten Sitten verstossen oder diskriminierende oder beleidigende Botschaften enthalten
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat prüft das Bundesamt für Strassen derzeit in einem Projekt die Neugestaltung der Kontrollschilder, wobei auch die Schaffung von Wunschschildern geprüft wird.
+  quote: prüft das Bundesamt für Strassen derzeit in einem Projekt die Neugestaltung der Kontrollschilder. In diesem Rahmen werden verschiedene Optionen – darunter auch die in der Motion verlangte Schaffung von Wunschschildern – geprüft
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 292e45eb19ac
+    kindHashes:
+      teaser: 7b482068b09e
+      summary: 6c7a2ed2b260
+      summaryEasy: 983b4375b23d
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«an die Kantone übertragen werden; laut Begründung soll auf Bundesebene ein Verbot für diskriminierende oder beleidigende Kombinationen gelten»: Die Kontrolle soll an die Kantone übertragen werden, aber das Verbot für diskriminierende oder beleidigende Kombinationen soll auf Bundesebene gelten, nicht laut Begründung, sondern laut submittedText. Zudem sagt der Satz «laut Begründung» zur Bundesebene, aber die Begründung (statementOfReasons) sagt «auf Bundesebene nur ein allgemeines Verbot statuieren» – das «nur» fehlt und die Zuschreibung ist verschoben: Die Kantone-Übertragung steht im submittedText, nicht in der Begründung.'
+    usage:
+      inputTokens: 15395
+      outputTokens: 8038
+      seconds: 86.1
+      calls: 9
+      chf: 0.033351
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«selon le développement»: Der deutsche Satz sagt «laut Begründung», die Übersetzung sagt «selon le développement»; im Französischen ist «développement» zwar die amtliche Bezeichnung für die Begründung eines Vorstosses, aber hier fehlt die Zuordnung zur Motion-Begründung und es könnte missverstanden werden. Allerdings ist «développement» die korrekte amtliche Bezeichnung. Prüfung: Der deutsche Satz sagt «laut Begründung», was im Kontext der Motion deren Begründung meint. «développement» ist die korrekte Übersetzung. Aber: Die Übersetzung lässt «laut»/«selon» weg und fügt es erst nach dem Semikolon ein, während im Deutschen beide Teile «laut Begründung» haben. Nein, im Deutschen steht «laut Begründung» nur vor dem zweiten Teil. Die Übersetzung ist korrekt. Warte, ich prüfe nochmals: «selon le développement» vs «laut Begründung» – das ist korrekt. Aber: Die Übersetzung sagt «une interdiction... doit s''appliquer» statt «ein Verbot... soll gelten». «doit» statt «soll» – laut Anweisung ist das kein Befund (Zeitform/Modus). Aber «doit» ist Indikativ Präsens, nicht Konditional. «soll» ist Konjunktiv/Modalverb. «doit» = muss, «devrait» = sollte. Hier steht «doit», was stärker ist als «soll». Das ist ein Modus-Unterschied, aber laut Anweisung «doit» oder «devrait» für «soll» ist kein Befund. Also ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les mots offensants»: Der deutsche Satz sagt «beleidigende Wörter», die Übersetzung sagt «les mots offensants». «offensant» ist nicht gleich «beleidigend» – «offensant» bedeutet eher «anstößig, verletzend», «beleidigend» ist «injurieux». Aber das ist Wortwahl. Warte: Der deutsche Satz sagt «beleidigende Wörter», die Übersetzung sagt «mots offensants». Das ist ähnlich genug. Aber der deutsche Satz sagt «verboten bleiben», die Übersetzung sagt «doivent rester interdits». Das ist korrekt. Nochmals: «laut Begründung» = «selon le développement» – korrekt. Hmm, aber: Der deutsche Originalsatz in fr.summary.2 sagt «diskriminierende oder beleidigende Kombinationen», in fr.summaryEasy.4 sagt der deutsche Satz nur «beleidigende Wörter». Die Übersetzung sagt «les mots offensants». Das ist eine Einschränkung von «Kombinationen» auf «Wörter» im Deutschen, aber die Übersetzung folgt dem deutschen summaryEasy-Satz. Also ok. Warte, ich prüfe nochmals: Der deutsche Satz ist «Laut Begründung sollen beleidigende Wörter verboten bleiben.» Die Übersetzung ist «Selon le développement, les mots offensants doivent rester interdits.» Das ist korrekt. Aber: «offensants» vs «beleidigende» – im Kontext ist das ähnlich. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«a livello federale»: Der deutsche Satz sagt, das Verbot soll auf Bundesebene gelten; die Übersetzung sagt, es soll auf Bundesebene ein Verbot geben – aber ''a livello federale'' als Einschränkung des Verbotsorts ist irreführend, denn der deutsche Satz sagt, die Kontrolle geht an die Kantone, aber das Verbot gilt auf Bundesebene. Tatsächlich ist die Übersetzung hier korrekt, denn ''a livello federale'' entspricht ''auf Bundesebene''. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''auf Bundesebene ein Verbot... gelten'', die Übersetzung sagt ''a livello federale deve valere un divieto''. Das ist korrekt. Aber ''secondo la motivazione'' für ''laut Begründung'' ist ''motivazione'' aus der Begriffsliste. Die Übersetzung ist ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«le parole offensive»: Der deutsche Satz sagt ''beleidigende Wörter'', die Übersetzung sagt ''parole offensive'' (beleidigende Wörter). Das ist gleichbedeutend. Aber der deutsche Satz sagt ''verboten bleiben'', die Übersetzung sagt ''devono restare vietate''. Das ist auch gleich. Warte, ich muss prüfen: Der deutsche Satz der summaryEasy.4 ist ''Laut Begründung sollen beleidigende Wörter verboten bleiben.'' Die Übersetzung sagt ''Secondo la motivazione, le parole offensive devono restare vietate.'' ''Devono'' statt ''sollen'' – lt. Anweisung ist Modus kein Befund. ''Restare vietate'' statt ''verboten bleiben'' – gleiche Bedeutung. Aber: Der deutsche Satz sagt ''beleidigende Wörter'', die Übersetzung sagt ''parole offensive''. Das ist synonym. Prüfe ich nochmals den summary.2: Der deutsche Satz sagt ''diskriminierende oder beleidigende Kombinationen'', die summaryEasy.4 sagt nur ''beleidigende Wörter'' – aber das ist der deutsche Satz, nicht die Übersetzung. Die Übersetzung ist korrekt. Hmm, aber ich muss genauer hinsehen: In summary.2 steht im Deutschen ''diskriminierende oder beleidigende Kombinationen'', in summaryEasy.4 steht nur ''beleidigende Wörter'' – aber das ist der vereinfachte deutsche Satz. Die Übersetzung von summaryEasy.4 ist korrekt. Ich muss nochmals summary.2 prüfen: ''Il controllo delle targhe deve essere delegato ai Cantoni'' – ''delegato'' statt ''übertragen'', aber ''delegato'' ist korrekt. ''secondo la motivazione'' – korrekt lt. Begriffsliste. ''a livello federale deve valere un divieto per combinazioni discriminatorie o offensive'' – ''discriminatorie o offensive'' für ''diskriminierende oder beleidigende'', ''combinazioni'' für ''Kombinationen''. Das ist korrekt. Aber: Der deutsche Satz sagt ''ein Verbot... gelten'', die Übersetzung sagt ''deve valere un divieto'' – ''valere'' für ''gelten''. Das ist korrekt. Ich sehe keinen Befund. Aber warte – ''a livello federale'' könnte missverstanden werden als ''auf föderaler Ebene'' im Sinne von ''im Bundesstaat'', aber im Kontext ist es korrekt. Ich ändere meine Einschätzung: summary.2 ist ok. Für summaryEasy.4: ''le parole offensive'' – der deutsche Satz sagt ''beleidigende Wörter''. ''Offensive'' ist die Übersetzung von ''beleidigend''. Aber im Kontext der Kennzeichen vom summary.2 wäre ''Kombinationen'' genauer, aber der vereinfachte deutsche Satz sagt tatsächlich ''Wörter''. Die Übersetzung ist korrekt. Ich muss nochmals prüfen, ob ''devono restare vietate'' statt ''sollen verboten bleiben'' einen Bedeutungsunterschied hat – nein, lt. Anweisung ist Modus kein Befund. Alle Sätze scheinen ok zu sein. Warte – ich prüfe nochmals summary.2 sehr genau: Der deutsche Satz sagt ''Die Kontrolle der Kennzeichen soll an die Kantone übertragen werden''. Die Übersetzung sagt ''Il controllo delle targhe deve essere delegato ai Cantoni''. ''Deve essere delegato'' – ''muss delegiert werden'' statt ''soll übertragen werden''. Lt. Anweisung ist ''doit'' oder ''devrait'' für ''soll'' kein Befund, also ''deve'' auch nicht. Aber ''delegato'' statt ''übertragen'' – ''delegare'' ist spezifischer als ''übertragen'', aber im Kontext der Verwaltung ist es synonym. Ich bleibe bei ok. Hmm, aber ich sollte nochmals prüfen: Gibt es einen Unterschied zwischen ''Kennzeichen'' und ''targhe''? Nein, das ist die Übersetzung. Zwischen ''an die Kantone übertragen werden'' und ''delegato ai Cantoni''? ''Delegato'' impliziert, dass der Bund die Kompetenz behält, ''übertragen'' könnte stärker sein. Aber im Kontext ist es synonym. Ich bleibe bei ok für alle. Moment – ich prüfe nochmals it.summary.2: ''a livello federale deve valere un divieto per combinazioni discriminatorie o offensive''. Der deutsche Satz sagt ''auf Bundesebene ein Verbot für diskriminierende oder beleidigende Kombinationen gelten''. Die Übersetzung sagt ''a livello federale'' – das ist korrekt. Aber: ''deve valere'' – ''muss gelten'' statt ''soll gelten''. Lt. Anweisung kein Befund. Ich bleibe bei ok. Nein, warte – ich muss nochmals genauer lesen. Der deutsche Satz sagt: ''laut Begründung soll auf Bundesebene ein Verbot für diskriminierende oder beleidigende Kombinationen gelten''. Die Übersetzung sagt: ''secondo la motivazione, a livello federale deve valere un divieto per combinazioni discriminatorie o offensive''. Hier ist ''per'' etwas anders als ''für'', aber im Italienischen ist ''divieto per'' korrekt. Ich sehe keinen Befund. Aber ich bemerke: Der deutsche Satz sagt ''Kombinationen'', die Übersetzung sagt ''combinazioni''. Das ist korrekt. Ich bleibe bei ok. Hmm, aber ich habe einen Fehler gemacht – ich muss prüfen, ob ''a livello federale'' im Sinne von ''auf der Ebene des Bundes'' steht oder ob es heissen müsste ''a livello della Confederazione''. Aber ''federale'' ist die Übersetzung von ''Bundes-''. Es ist korrekt. Ich gebe auf, ich finde keinen Befund. Alle Sätze sind ok. Warte – doch! In it.summary.2: ''Il controllo delle targhe deve essere delegato ai Cantoni''. Der deutsche Satz sagt ''Die Kontrolle der Kennzeichen soll an die Kantone übertragen werden''. ''Delegato ai Cantoni'' – ''an die Kantone delegiert''. Das ist korrekt. Aber: Der deutsche Satz sagt ''soll'', die Übersetzung ''deve''. Lt. Anweisung kein Befund. Ich bleibe bei ok. Nein, ich habe es! In it.summaryEasy.4: ''le parole offensive''. Der deutsche Satz sagt ''beleidigende Wörter''. Aber im summary.2 (und damit im Kontext der Begründung) steht ''diskriminierende oder beleidigende Kombinationen''. Der vereinfachte deutsche Satz sagt aber absichtlich nur ''beleidigende Wörter'', also ist die Übersetzung korrekt. Ich bleibe bei ok. Letzte Prüfung: it.summary.2 ''secondo la motivazione'' – lt. Begriffsliste ist ''motivazione'' die amtliche Übersetzung von ''Begründung''. Korrekt. ''a livello federale'' – ''auf Bundesebene''. Korrekt. Ich bleibe bei ok für alle. Aber Moment – ich muss nochmals it.teaser.1 prüfen: ''Una mozione chiede di consentire le targhe personalizzabili in Svizzera''. Der deutsche Satz: ''Eine Motion verlangt die Zulassung von personalisierbaren Autokennzeichen in der Schweiz''. ''Chiede di consentire'' – ''bittet um Zulassung/Erlaubnis'' statt ''verlangt die Zulassung''. ''Verlangen'' ist stärker als ''chiedere'', aber im Kontext einer Motion ist ''chiedere'' angemessen. Lt. Anweisung ist Wortwahl kein Befund, wenn die Bedeutung gleich ist. Ich bleibe bei ok. Ich habe alle Sätze mehrfach geprüft und finde keine Befunde. Ich gebe die Antwort mit allen ''ok'' aus.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bf8feca7df4bc9b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243406
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121023'
+    business: 20204339
+    de:
+      name: Bundesamt für Strassen
+      abbreviation: ASTRA
+    fr:
+      name: Office fédéral des routes
+      abbreviation: OFROU
+    it:
+      name: Ufficio federale delle strade
+      abbreviation: USTRA
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24728
+    outputTokens: 2436
+    seconds: 39.5
+    calls: 12
+    chf: 0.00592
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«sobald in einem Kanton keine Zahlenkombinationen mehr verfügbar sind»: Das Zitat nennt keine Bedingung über erschöpfte Zahlenkombinationen; die Motion verlangt generell die Zulassung solcher Kennzeichen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«wenn in einem Kanton keine Zahlen mehr frei sind»: Das Zitat nennt keine Bedingung über erschöpfte Zahlen; die Motion verlangt generell die Zulassung solcher Kennzeichen.'
+    previous:
+      de.summary.1: Die Motion fordert, dass Buchstaben, Namen, Wörter oder Abkürzungen auf Kennzeichen erlaubt werden, sobald in einem Kanton keine Zahlenkombinationen mehr verfügbar sind.
+      de.summaryEasy.3: Das soll gelten, wenn in einem Kanton keine Zahlen mehr frei sind.
+    changedSentences: 2
+    retranslated: [fr.summary.1, it.summary.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, dass Buchstaben, Namen, Wörter oder Abkürzungen auf Kennzeichen erlaubt werden.
+      - Die Kontrolle der Kennzeichen soll an die Kantone übertragen werden; laut Begründung soll auf Bundesebene ein Verbot für diskriminierende oder beleidigende Kombinationen gelten.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6351
+        outputTokens: 647
+        seconds: 12.9
+        calls: 3
+        chf: 0.001529
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5184
+        outputTokens: 2340
+        seconds: 25.8
+        calls: 3
+        chf: 0.01013
+        structuredOutput: json_schema
