@@ -104,8 +104,8 @@ sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews 
 Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, übersteuerte harte
 Regeln ab 0.18.0, `texts.py`): Grundlage ist allein `docs/texte.md`, Abschnitte «Für den
 Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro
-Textart», dazu `review.hard_checks`, `release.per_kind` und `checks.levels` aus der
-Konfiguration. An jedem Export: Eine gesperrte
+Textart», dazu `review.hard_checks`, `review.not_overridable`, `release.per_kind` und
+`checks.levels` aus der Konfiguration. An jedem Export: Eine gesperrte
 Textart (`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, und der Status ist
 `warn`; `review.kinds` nennt nur erschienene Textarten, mit Datum und Sprachen in der
 Reihenfolge de, fr, it. Mit der Datei `content/businesses/<id>.yaml` vergleicht die Prüfung je
@@ -134,15 +134,20 @@ Bytes der Datei):
   Release): kein Vergleich, auch nicht der gesperrten Textarten ohne KI-Prüfung, nur der Hinweis
   `text_file_not_compared`.
 
-Übersteuert (seit 0.18.0): O(K, L) sind die Einträge von `review.kinds[K].overrides[L]` der
-Datei, die Text sind, nur bei `status` `approved` und L in H(K), also mit gültigem Hash der
-Sätze von L (`texts.overridden_rules`); sonst leer, auch wenn `overrides` kein Objekt oder
-`overrides[L]` keine Liste ist. Ein harter Befund an K ist für L aufgehoben, wenn sein `check`
-in O(K, L) steht, ohne `lang` erst mit dem `check` in O(K, L) jeder Sprache; ohne Textart nur
-in einer voll freigegebenen Textart mit dem `check` in O(K, L) jeder Sprache (die Sprache des
-Befunds zählt nicht). `missing_text` ist nie übersteuert, auch wenn es unter `overrides` steht.
-Fehlt `review.hard_checks`, ist jede Regel hart und lässt sich so übersteuern. `overrides`
-stehen nicht im Export: `review.kinds` dort behält die Form `{date, languages}`.
+Übersteuert (seit 0.18.0): N sind die nie übersteuerbaren Regeln aus `review.not_overridable`
+(`missing_text`, `quote_not_found`; fehlt der Eintrag, nur `missing_text`;
+`texts.not_overridable`). O(K, L) sind die Einträge von `review.kinds[K].overrides[L]` der
+Datei, die Text sind und nicht in N stehen, nur bei `status` `approved` und L in H(K), also mit
+gültigem Hash der Sätze von L (`texts.overridden_rules`); sonst leer, auch wenn `overrides` kein
+Objekt oder `overrides[L]` keine Liste ist. Eine Regel aus N hebt so nie etwas auf, auch wenn
+eine Datei sie unter `overrides` führt. Ein harter Befund an K ist für L aufgehoben, wenn sein
+`check` in O(K, L) steht, ohne `lang` erst mit dem `check` in O(K, L) jeder Sprache; ohne
+Textart nur in einer voll freigegebenen Textart mit dem `check` in O(K, L) jeder Sprache (die
+Sprache des Befunds zählt nicht). Fehlt `review.hard_checks`, ist jede Regel hart und lässt
+sich so übersteuern, ausser denen in N. Ob eine Regel beim Übernehmen des Entwurfs einen Befund
+hatte («Übersteuern nur mit Befund»), prüft die Nachrechnung nicht: Das betrifft nur das
+Übernehmen, nicht gespeicherte Dateien. `overrides` stehen nicht im Export: `review.kinds` dort
+behält die Form `{date, languages}`.
 
 Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der Doku selbst
 gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die Doku die

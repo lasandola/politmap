@@ -120,9 +120,16 @@ def _hard_checks(cfg: dict) -> set[str] | None:
     return None if hard is None else {str(x) for x in hard}
 
 
-# docs/texte.md, Freigabe von Hand: missing_text lässt sich nie übersteuern (ohne Satz gibt es
-# nichts freizugeben, Freigaberegel Schritt 3), auch wenn die Regel unter overrides steht.
-NEVER_OVERRIDDEN = frozenset({"missing_text"})
+# docs/texte.md, Freigabe von Hand («Nie übersteuerbar»): fehlt review.not_overridable in
+# config/texts.yaml, ist nur missing_text nie übersteuerbar (ohne Satz nichts freizugeben).
+NOT_OVERRIDABLE_DEFAULT = frozenset({"missing_text"})
+
+
+def not_overridable(cfg: dict) -> frozenset[str]:
+    """N: die nie übersteuerbaren Regeln, review.not_overridable in config/texts.yaml (seit
+    0.18.0). Fehlt der Eintrag, nur missing_text (docs/texte.md, Freigabe pro Textart)."""
+    never = (cfg.get("review") or {}).get("not_overridable")
+    return NOT_OVERRIDABLE_DEFAULT if never is None else frozenset(str(x) for x in never)
 
 
 # Gespeicherte Texte mit ihren Befunden (docs/texte.md, «Ablage und Status»)
@@ -219,12 +226,16 @@ def hand_released(stored: dict, langs: tuple[str, ...]) -> dict[str, list[str]]:
 
 
 def overridden_rules(
-    stored: dict, released: dict[str, list[str]], langs: tuple[str, ...]
+    stored: dict,
+    released: dict[str, list[str]],
+    langs: tuple[str, ...],
+    never: frozenset[str] | set[str],
 ) -> dict[str, dict[str, set[str]]]:
     """O(K, L) seit config/texts.yaml 0.18.0 (docs/texte.md, Freigabe pro Textart): pro Textart
-    und Sprache die Einträge der Liste review.kinds[K].overrides[L], die Text sind, wenn
-    review.kinds[K].status approved ist und L in H(K) steht (released). Sonst leer, auch wenn
-    overrides fehlt, kein Objekt ist oder overrides[L] keine Liste ist."""
+    und Sprache die Einträge der Liste review.kinds[K].overrides[L], die Text sind und nicht in
+    N (never, not_overridable) stehen, wenn review.kinds[K].status approved ist und L in H(K)
+    steht (released). Sonst leer, auch wenn overrides fehlt, kein Objekt ist oder overrides[L]
+    keine Liste ist. Eine Regel aus N hebt so nie etwas auf, auch unter overrides."""
     entries = (stored.get("review") or {}).get("kinds") or {}
     out: dict[str, dict[str, set[str]]] = {}
     for kind in KINDS:
@@ -236,13 +247,15 @@ def overridden_rules(
         for lang in langs:
             rules = given.get(lang)
             valid = lang in (released.get(kind) or []) and isinstance(rules, list)
-            out[kind][lang] = {x for x in rules if isinstance(x, str)} if valid else set()
+            out[kind][lang] = (
+                {x for x in rules if isinstance(x, str) and x not in never} if valid else set()
+            )
     return out
 
 
 def _overridden(code: object, rules: set[str]) -> bool:
-    """Ein harter Befund ist übersteuert, wenn sein check in O(K, L) steht; missing_text nie."""
-    return isinstance(code, str) and code not in NEVER_OVERRIDDEN and code in rules
+    """Ein harter Befund ist übersteuert für (K, L), wenn sein check in O(K, L) steht."""
+    return isinstance(code, str) and code in rules
 
 
 def _rejected(stored: dict, kind: str) -> bool:
@@ -356,7 +369,7 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
     hard = _hard_checks(cfg)
     mine = released.get(kind) or []
     full = set(langs) <= set(mine)
-    rules = overridden_rules(stored, released, langs)[kind]
+    rules = overridden_rules(stored, released, langs, not_overridable(cfg))[kind]
     for x in findings:
         code = x.get("check")
         is_hard = hard is None or code in hard

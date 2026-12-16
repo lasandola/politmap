@@ -30,6 +30,7 @@ from checks.texts import (
     hand_released,
     kind_hash,
     lang_hash,
+    not_overridable,
     overridden_rules,
 )
 
@@ -418,25 +419,41 @@ ALL = {"date": "2026-12-16", "languages": list(LANGS)}
 SUMMARY = "nr-5216: businesses[26.001].texts.summary"
 
 
+def test_not_overridable_follows_doc():
+    """N (docs/texte.md, «Nie übersteuerbar»): review.not_overridable mit missing_text und
+    quote_not_found; fehlt der Eintrag, nur missing_text."""
+    assert set(CFG["review"]["not_overridable"]) == {"missing_text", "quote_not_found"}
+    assert not_overridable(CFG) == {"missing_text", "quote_not_found"}
+    cfg = copy.deepcopy(CFG)
+    cfg["review"].pop("not_overridable")
+    assert not_overridable(cfg) == {"missing_text"}
+    assert not_overridable({}) == {"missing_text"}
+
+
 def test_overridden_rules_follow_doc():
-    """O(K, L): Einträge von overrides[L], die Text sind, nur bei approved und L in H(K); sonst
-    leer (overrides fehlt, kein Objekt, overrides[L] keine Liste)."""
+    """O(K, L): Einträge von overrides[L], die Text sind und nicht in N stehen, nur bei approved
+    und L in H(K); sonst leer (overrides fehlt, kein Objekt, overrides[L] keine Liste)."""
     file = stored()
-    entry = approved("summary", overrides={"de": ["person_name", 7], "fr": ["fact_marker"]})
+    given = {"de": ["person_name", 7, "quote_not_found", "missing_text"], "fr": ["fact_marker"]}
+    entry = approved("summary", overrides=given)
     entry["hashes"]["fr"] = "000000000000"  # fr nicht mehr gültig freigegeben
     file["review"]["kinds"] = {
         "summary": entry,
         "teaser": approved("teaser", ("de",), overrides={"de": "person_name", "fr": ["x"]}),
         "summaryEasy": {**approved("summaryEasy", overrides={"de": ["x"]}), "status": "rejected"},
     }
-    got = overridden_rules(file, hand_released(file, LANGS), LANGS)
+    never = not_overridable(CFG)
+    got = overridden_rules(file, hand_released(file, LANGS), LANGS, never)
     assert got == {
         "teaser": {"de": set(), "fr": set(), "it": set()},
         "summary": {"de": {"person_name"}, "fr": set(), "it": set()},
         "summaryEasy": {"de": set(), "fr": set(), "it": set()},
     }
+    # N aus dem Aufruf: nur missing_text (Konfiguration ohne not_overridable)
+    got = overridden_rules(file, hand_released(file, LANGS), LANGS, {"missing_text"})
+    assert got["summary"]["de"] == {"person_name", "quote_not_found"}
     file["review"]["kinds"]["summary"]["overrides"] = ["de"]
-    got = overridden_rules(file, hand_released(file, LANGS), LANGS)
+    got = overridden_rules(file, hand_released(file, LANGS), LANGS, never)
     assert got["summary"] == {"de": set(), "fr": set(), "it": set()}
 
 
@@ -551,15 +568,16 @@ def test_hard_finding_without_lang_needs_override_in_every_language(tmp_path):
 
 
 def test_hard_finding_without_kind_needs_full_release_and_every_language(tmp_path):
-    """Harter Befund ohne Textart (Schritt 4): K muss voll von Hand freigegeben sein und den check
-    in O(K, L) jeder Sprache haben; die Sprache des Befunds spielt dafür keine Rolle."""
-    every = {lang: ["quote_not_found"] for lang in LANGS}
+    """Harter Befund ohne Textart (Schritt 4, z. B. person_name in einem Fakt): K muss voll von
+    Hand freigegeben sein und den check in O(K, L) jeder Sprache haben; die Sprache des Befunds
+    spielt dafür keine Rolle."""
+    every = {lang: ["person_name"] for lang in LANGS}
     full = {kind: approved(kind, overrides=every) for kind in KINDS}
-    file = stored("fail", [rule("quote_not_found", None, "de")], kinds=full)
+    file = stored("fail", [rule("person_name", None, "de")], kinds=full)
     rep = report(export_texts(file, review_kinds={kind: ALL for kind in KINDS}))
     assert errors(run(rep, file, tmp_path)) == {}
     # Mutationsprobe: summaryEasy übersteuert nur in de (der Sprache des Befunds)
-    file["review"]["kinds"]["summaryEasy"]["overrides"] = {"de": ["quote_not_found"]}
+    file["review"]["kinds"]["summaryEasy"]["overrides"] = {"de": ["person_name"]}
     f = run(rep, file, tmp_path / "nur_de")
     assert errors(f) == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
     assert "nicht übersteuert in fr, it" in f.errors()[0].message
@@ -601,7 +619,8 @@ def test_missing_text_is_never_overridden(tmp_path, finding, texts_de):
 
 
 def test_hard_checks_missing_every_rule_can_be_overridden(tmp_path):
-    """Ohne review.hard_checks ist jede Regel hart und lässt sich übersteuern."""
+    """Ohne review.hard_checks ist jede Regel hart und lässt sich übersteuern, ausser denen unter
+    review.not_overridable."""
     cfg = copy.deepcopy(CFG)
     cfg["review"].pop("hard_checks")
     entry = approved("summary", overrides={"de": ["number_not_in_quotes"]})
@@ -610,6 +629,58 @@ def test_hard_checks_missing_every_rule_can_be_overridden(tmp_path):
     assert errors(run(rep, file, tmp_path, cfg)) == {}
     entry["overrides"] = {"fr": ["number_not_in_quotes"]}
     assert errors(run(rep, file, tmp_path / "b", cfg)) == {"text_withheld": [SUMMARY]}
+    # Mutationsprobe: quote_not_found steht in N, auch ohne hard_checks nie übersteuert
+    entry = approved("summary", overrides={"de": ["quote_not_found"]})
+    file = stored("fail", [rule("quote_not_found", "summary", "de")], kinds={"summary": entry})
+    assert errors(run(rep, file, tmp_path / "c", cfg)) == {"text_withheld": [SUMMARY]}
+
+
+KIND_WHERE = {kind: f"nr-5216: businesses[26.001].texts.{kind}" for kind in KINDS}
+
+
+@pytest.mark.parametrize("code", ["quote_not_found", "missing_text"])
+@pytest.mark.parametrize("kind", ["summary", None], ids=["an_k", "ohne_textart"])
+def test_not_overridable_rule_under_overrides_lifts_nothing(tmp_path, code, kind):
+    """«Nie übersteuerbar»: Steht eine Regel aus N (review.not_overridable) in einer Datei unter
+    overrides, hebt sie nichts auf, auch mit voller gültiger Freigabe und der Regel in jeder
+    Sprache. Beispiel der Doku: quote_not_found ohne Textart, lang de, jede Textart voll
+    freigegeben, overrides in jeder Sprache: keine Textart darf erscheinen."""
+    every = {lang: [code] for lang in LANGS}
+    file = stored("fail", [rule(code, kind, "de")])
+    file["review"]["kinds"] = {k: approved(k, overrides=every) for k in KINDS}
+    rep = report(export_texts(file, review_kinds={k: ALL for k in KINDS}))
+    f = run(rep, file, tmp_path)
+    shown = [kind] if kind else list(KINDS)
+    assert errors(f) == {"text_withheld": [KIND_WHERE[k] for k in shown]}
+    msg = f.errors()[0].message
+    if kind:
+        assert f"{code} (de, hart, nicht übersteuert)" in msg
+    else:
+        assert f"{code} (ohne Textart, hart, nicht übersteuert in de, fr, it)" in msg
+    assert "Testbefund" not in msg
+    # Gegenprobe der Doku: mit person_name statt der Regel aus N dürfen alle Textarten erscheinen
+    file["checks"]["rules"] = [rule("person_name", kind, "de")]
+    every = {lang: ["person_name"] for lang in LANGS}
+    file["review"]["kinds"] = {k: approved(k, overrides=every) for k in KINDS}
+    assert errors(run(rep, file, tmp_path / "person_name")) == {}
+
+
+@pytest.mark.parametrize("kind", ["summary", None], ids=["an_k", "ohne_textart"])
+def test_without_not_overridable_only_missing_text(tmp_path, kind):
+    """Fehlt review.not_overridable, ist nur missing_text nie übersteuerbar: quote_not_found
+    lässt sich dann übersteuern (mit der Konfiguration des Repos nicht), missing_text nie."""
+    cfg = copy.deepcopy(CFG)
+    cfg["review"].pop("not_overridable")
+    for code, ok in (("quote_not_found", True), ("missing_text", False)):
+        every = {lang: [code] for lang in LANGS}
+        file = stored("fail", [rule(code, kind, "de")])
+        file["review"]["kinds"] = {k: approved(k, overrides=every) for k in KINDS}
+        rep = report(export_texts(file, review_kinds={k: ALL for k in KINDS}))
+        shown = [kind] if kind else list(KINDS)
+        red = {"text_withheld": [KIND_WHERE[k] for k in shown]}
+        assert errors(run(rep, file, tmp_path / code, cfg)) == ({} if ok else red)
+        # Mit review.not_overridable des Repos ist beides rot
+        assert errors(run(rep, file, tmp_path / f"{code}_repo")) == red
 
 
 def test_overrides_not_in_export(tmp_path):
