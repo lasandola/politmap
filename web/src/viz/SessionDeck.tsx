@@ -39,8 +39,8 @@ interface Props {
   mode?: 'session' | 'legislature'
   // Ziel der Anzahl im Satz einer Muster-Folie: die Liste genau dieser Abstimmungen (lib/voteFilter.ts)
   countHref?: (majority: GroupCode[]) => string | null
-  // Bewegung beim Wechsel (Etappe 2): Rat der Seite, damit der Punkt nur innerhalb eines Rats gleitet
-  // (B2), und Rat mit Zeitraum für die Ansage des neuen Satzes
+  // Bewegung beim Wechsel: Rat der Seite, damit der Punkt nur innerhalb eines Rats gleitet, und Rat
+  // mit Zeitraum für die Ansage des neuen Satzes
   council?: string
   announce?: { council: string; period: string }
 }

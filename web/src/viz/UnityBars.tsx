@@ -23,7 +23,7 @@ export function UnityBars({ report }: { report: ReportHead }) {
   const classes = CLASSES.filter((c) => c !== 'notPresent' || showNotPresent)
   const below = report.belowMinimum
   const label = (c: UnityClass) => m.cohesion[c]
-  // Bewegung beim Ratswechsel (B1): dasselbe Segment (Fraktion, Klasse) gleitet und dehnt sich von
+  // Bewegung beim Ratswechsel: dasselbe Segment (Fraktion, Klasse) gleitet und dehnt sich von
   // seiner alten Lage im Balken zur neuen (gemessen, FLIP); neue Segmente und Fraktionen blenden ein
   const ref = useRef<HTMLDivElement>(null)
   useGlide(ref, {

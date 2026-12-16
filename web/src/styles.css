@@ -332,6 +332,9 @@ button.link { background: none; border: 0; padding: 0; text-decoration: underlin
 .timeline a .cell { cursor: pointer; }
 .timeline a:focus-visible { outline: none; }
 .timeline a:focus-visible .cell { stroke: var(--ink); stroke-width: 2px; }
+/* Gewählte Session: der Rahmen (.tl-sel) deckt das Feld; der Fokusring liegt mit Abstand darum */
+.timeline .tl-ring { fill: none; stroke: var(--ink); stroke-width: 2px; opacity: 0; }
+.timeline:has(a[aria-current]:focus-visible) .tl-ring { opacity: 1; }
 
 /* Inhalt */
 main.page { display: flex; flex-direction: column; gap: 28px; padding-block: 28px 40px; }
@@ -2026,6 +2029,12 @@ a, button, input, .vote-row, .key-row, .scope, .scope-pill, .pr-row, .biz-card, 
     border-color var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out),
     opacity var(--motion-feedback) var(--ease-out), text-decoration-color var(--motion-feedback) var(--ease-out);
 }
+/* Hero der Startseite: Übergänge unverändert wie vor den Tokens, auch bei reduzierter Bewegung
+   (docs/ui.md «Bewegung»: der Hero bleibt eigen). Gleiche Selektoren und Gewichte wie oben. */
+:where(.home-hero) a, :where(.home-hero) button, :where(.home-hero) input, :where(.home-hero) .vote-row, :where(.home-hero) .key-row, :where(.home-hero) .scope, :where(.home-hero) .scope-pill, :where(.home-hero) .pr-row, :where(.home-hero) .biz-card, :where(.home-hero) .topic-chip, :where(.home-hero) .chip, :where(.home-hero) .badge, :where(.home-hero) .lang-switch a, :where(.home-hero) .site-nav a {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, opacity 160ms ease, text-decoration-color 160ms ease;
+}
 .vcell, .vc { transition: opacity var(--motion-switch) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out), outline-color var(--motion-feedback) var(--ease-out); }
 .unity-seg, .calc-group circle { transition-duration: var(--motion-switch); }
 /* Hell/Dunkel: kurz alle Farben überblenden (lib/theme.ts setzt die Klasse beim Umschalten) */
@@ -2038,7 +2047,7 @@ a, button, input, .vote-row, .key-row, .scope, .scope-pill, .pr-row, .biz-card, 
 .tip, .chart-tip { animation: tip-in var(--motion-feedback) var(--ease-out) both; }
 .guide-stage { animation-timing-function: var(--ease-out); }
 
-/* Seitenwechsel (B8, lib/route.ts): die Seite überblendet, ohne zu verschieben. Kopf, Tab-Leiste und
+/* Seitenwechsel (lib/route.ts): die Seite überblendet, ohne zu verschieben. Kopf, Tab-Leiste und
    Kapsel Datenstand tragen ihren Namen nur, wenn sie am selben Ort bleiben (lib/motion.ts). */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
 ::view-transition-group(*) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
@@ -4936,22 +4945,22 @@ main.page.home { background: var(--surface); }
 .rd-reise-grid.is-narrow .rd-reise-head > div:empty { display: none; }
 .rd-reise-grid.is-narrow .rd-reise-label { max-width: var(--rd-view); }
 
-/* Bewegung: Etappe 2 (B1, B2). Gleiten per Web Animations API (lib/glide.ts), hier nur Ursprung der
-   Skalierung und die Vorher-Marke: hohl und blass beim Wert der vorigen Session, bis zur nächsten Auswahl */
+/* Bewegung, Gleiten beim Wechsel von Rat und Session (docs/ui.md «Bewegung»). Per Web Animations API
+   (lib/glide.ts), hier nur Ursprung der Skalierung und die Vorher-Marke: hohl und blass beim Wert der vorigen Session, bis zur nächsten Auswahl */
 .bk-dot.bk-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); opacity: 0.5; }
 .sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); opacity: 0.5; }
 .rd-report .pr-row .sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--primary); }
 .ctrend .ptrend-bar { transform-box: fill-box; transform-origin: 50% 100%; }
 .unity-seg, .tcount-bar { transform-origin: 0 50%; }
 
-/* Bewegung: Etappe 3 (B3 bis B6, docs/ui.md «Bewegung»). Verblassen auf 25 % und Hervorheben
+/* Bewegung, Hervorheben und Verblassen (docs/ui.md «Bewegung»). Verblassen auf 25 % und Hervorheben
    gelten auch bei reduzierter Bewegung, dort nur ohne Übergang (Tokens 0ms). */
-/* B3 Muster der Rat-Seite: Karten und Teile der Balken verblassen in --motion-switch; der Rahmen
+/* Muster der Rat-Seite: Karten und Teile der Balken verblassen in --motion-switch; der Rahmen
    ::after leuchtet nach einer Wahl in Zeitfolge kurz auf (BusinessCards, Web Animations API) */
 .biz-card { transition-property: background-color, color, border-color, box-shadow, opacity, text-decoration-color; transition-duration: var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-switch), var(--motion-feedback); }
 .rd-stack i { position: relative; transition: opacity var(--motion-switch) var(--ease-out); }
 .rd-stack i::after { content: ''; position: absolute; inset: -2px; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); opacity: 0; pointer-events: none; }
-/* B4 Säulen der Legislatur: Zeile der Musterliste als Umschalter über die ganze Fläche (Link darüber),
+/* Säulen der Legislatur: Zeile der Musterliste als Umschalter über die ganze Fläche (Link darüber),
    der gewählte Anteil rutscht an die Grundlinie (translateY), die übrigen verblassen */
 .rd-prow.can-pick { position: relative; }
 .rd-prow-pick { position: absolute; inset: 1px -8px 0; min-height: 24px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
@@ -4963,19 +4972,18 @@ main.page.home { background: var(--surface); }
 .rd-prow.off > .rd-sw { opacity: 0.25; transition: opacity var(--motion-switch) var(--ease-out); }
 .pcol-stack i { transition: transform var(--motion-data) var(--ease-move), opacity var(--motion-switch) var(--ease-out); }
 .pcol-stack i.off { opacity: 0.25; }
-/* B5 Reise: Startzustand erst nach dem Laden per Klasse (lib/reiseBuild.ts), die Linie mit pathLength 1 */
+/* Aufbau der Reise: Startzustand erst nach dem Laden per Klasse (lib/reiseBuild.ts), die Linie mit pathLength 1 */
 .rd-reise.is-build .rd-route:not(.is-open) { stroke-dasharray: 1 2; }
 .rd-reise.is-pre .rd-route:not(.is-open) { stroke-dashoffset: 1; }
 .rd-reise.is-pre :is(.rd-node-at, .rd-sq, .rd-route.is-open, .rd-end, .rd-next) { opacity: 0; }
-/* B6 Nähe-Leiter: gewählte Fraktion in den anderen Zeilen mit Ring, die übrigen Punkte verblassen */
+/* Nähe-Leiter: gewählte Fraktion in den anderen Zeilen mit Ring, die übrigen Punkte verblassen */
 .ladder-mk, .ladder-ring { transition: opacity var(--motion-switch) var(--ease-out); }
 .ladder-mk.is-off { opacity: 0.25; }
 .ladder-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
 .ladder-mk.is-hi .ladder-ring { opacity: 1; }
 
-/* Bewegung: Etappe 4 */
-/* B7 Herkunft der Abstimmung: das angetippte Kästchen (vt-shared, lib/motion.ts) wächst zur Karte
-   «So stimmte der Rat» im Kopf der Abstimmung. Der Rahmen gleitet und wächst (data, ease-move); das
+/* Bewegung, Herkunft der Abstimmung (docs/ui.md «Bewegung»): das angetippte Kästchen (vt-shared,
+   lib/motion.ts) wächst zur Karte «So stimmte der Rat» im Kopf der Abstimmung. Der Rahmen gleitet und wächst (data, ease-move); das
    Kästchen blendet rasch aus (feedback), die Karte ein (switch), beide im eigenen Seitenverhältnis.
    Bei reduzierter Bewegung gibt es keinen Seitenwechsel als View Transition. */
 ::view-transition-group(vt-shared) { animation-duration: var(--motion-data); animation-timing-function: var(--ease-move); }
@@ -4983,7 +4991,7 @@ main.page.home { background: var(--surface); }
 ::view-transition-old(vt-shared) { animation-duration: var(--motion-feedback); }
 ::view-transition-new(vt-shared) { animation-duration: var(--motion-switch); }
 
-/* B9 Marke «neu» (lib/seenVotes.ts, layout/NewMark.tsx): statisch, ohne Puls und ohne Übergang. Punkt
+/* Marke «neu» (lib/seenVotes.ts, layout/NewMark.tsx): statisch, ohne Puls und ohne Übergang. Punkt
    und kurzes Wort in --primary (zu --surface hell 13.9:1, dunkel 9.81:1); im Ablauf nur ein Punkt an
    der Ecke des Kästchens mit Ring in --surface, erklärt in einer Zeile darüber. */
 .vnew { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font: 600 12px/1.2 var(--font); color: var(--primary); white-space: nowrap; }

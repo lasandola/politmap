@@ -1,7 +1,7 @@
 import { pageKind, parseRoute } from './route.ts'
 
-// Gedächtnis der Marken über einen Wechsel von Rat, Session oder Zeitraum hinweg (Bewegung, Etappe 2,
-// B1 und B2). Beim Wechsel legt die App die Seite neu an (Key je Bericht, dazwischen «Lädt…»); die
+// Gedächtnis der Marken über einen Wechsel von Rat, Session oder Zeitraum hinweg (docs/ui.md
+// «Bewegung»). Beim Wechsel legt die App die Seite neu an (Key je Bericht, dazwischen «Lädt…»); die
 // Grafik der neuen Seite holt hier die Werte der vorigen, gleitet von dort zum neuen Wert und zeichnet
 // den alten als Vorher-Marke. Gültig ist ein Eintrag nur, wenn er von der unmittelbar vorigen Adresse
 // stammt und diese denselben Seitentyp hat (Rat-Seite zu Rat-Seite); sonst gibt es keinen Rest.
@@ -9,7 +9,7 @@ import { pageKind, parseRoute } from './route.ts'
 
 export type Values = Map<string, number[]>
 
-// Welche Art Wechsel führte auf diese Seite? Rat (B1), Session oder Zeitraum (B2), sonst keiner
+// Welche Art Wechsel führte auf diese Seite? Rat, Session oder Zeitraum, sonst keiner
 export type SwitchKind = 'council' | 'scope' | null
 
 interface Entry {

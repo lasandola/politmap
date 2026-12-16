@@ -1,8 +1,10 @@
-// Probe für src/lib/highlight.ts und src/lib/reiseBuild.ts (Bewegung, Etappe 3): Staffel in Zeitfolge,
-// Rutschen an die Grundlinie, Sichtbarkeitsregel und Zeitachse des Aufbaus der Reise. Aufruf: npm test.
+// Probe für src/lib/highlight.ts, src/lib/reiseBuild.ts und das Lesen der Dauern in src/lib/motion.ts
+// (docs/ui.md «Bewegung»): Staffel in Zeitfolge, Rutschen an die Grundlinie, Sichtbarkeitsregel und
+// Zeitachse des Aufbaus der Reise, Dauern in ms und s. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { STAGGER_TOTAL, baselineShift, cssTime, staggerDelays } from '../src/lib/highlight.ts'
+import { STAGGER_TOTAL, baselineShift, staggerDelays } from '../src/lib/highlight.ts'
+import { cssTime } from '../src/lib/motion.ts'
 import { at, routeStops, shouldBuild } from '../src/lib/reiseBuild.ts'
 
 test('Staffel: früheste zuerst, gleiche Zeit in gegebener Folge, ohne Zeit nichts', () => {

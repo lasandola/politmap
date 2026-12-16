@@ -11,7 +11,7 @@ export function TopicCounts({ report }: { report: AggregateHead }) {
   const { lang, m } = useI18n()
   const rows = topicFieldsOf(report).map((f) => ({ f, n: topicStat(report, f.id)?.counted ?? 0 }))
   const max = Math.max(1, ...rows.map((r) => r.n))
-  // Bewegung beim Ratswechsel (B1): derselbe Themenbalken wächst oder schrumpft von links zur Länge
+  // Bewegung beim Ratswechsel: derselbe Themenbalken wächst oder schrumpft von links zur Länge
   // des anderen Rats (gemessen, FLIP)
   const ref = useRef<HTMLUListElement>(null)
   useGlide(ref, {

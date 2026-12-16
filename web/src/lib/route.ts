@@ -176,7 +176,7 @@ export function carriedSearch(fromPath: string, fromSearch: string, toPath: stri
   return keep.toString()
 }
 
-// Seitentyp für den Seitenwechsel (B8): Begleitseiten zählen je einzeln, sonst die Art der Seite.
+// Seitentyp für den Seitenwechsel: Begleitseiten zählen je einzeln, sonst die Art der Seite.
 // Rat, Session, Zeitraum oder Sprache ändern den Typ nicht.
 export function pageKind(pathname: string): string {
   const r = parseRoute(pathname)
@@ -185,7 +185,7 @@ export function pageKind(pathname: string): string {
 
 export interface NavigateOptions {
   replace?: boolean // Adresse ersetzen statt neuer Verlaufseintrag (Weiterleitungen), nie mit Übergang
-  from?: Element | null // angetipptes Element, das als geteiltes Element mitwandert (B7, Gegenseite in Etappe 4)
+  from?: Element | null // angetipptes Element, das als geteiltes Element mitwandert (Gegenseite: SHARED_TARGET)
 }
 
 // Was beim Seitenwechsel stehen bleibt (docs/ui.md, Bewegung): Kopf, Tab-Leiste am Handy und die

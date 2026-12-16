@@ -57,7 +57,7 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
     share.set(`${p.a}|${p.b}`, p.share)
     share.set(`${p.b}|${p.a}`, p.share)
   }
-  // Bewegung beim Ratswechsel (B1): derselbe Punkt (Fraktion in der Zeile einer Fraktion) gleitet
+  // Bewegung beim Ratswechsel: derselbe Punkt (Fraktion in der Zeile einer Fraktion) gleitet
   // waagrecht zum Wert des anderen Rats; Fraktionen nur in einem Rat blenden ein
   const values: Record<string, number[]> = {}
   for (const p of report.agreementMatrix) {
@@ -138,7 +138,7 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
                   ))}
                   <line x1={x(0)} x2={x(1)} y1={top} y2={top} style={{ stroke: 'var(--muted-line)', strokeWidth: 1.2 }} />
                   {marks.map((mk) => (
-                    // B6: gewählte Fraktion in den anderen Zeilen hervorgehoben, die übrigen Punkte verblassen
+                    // Gewählte Fraktion in den anderen Zeilen hervorgehoben, die übrigen Punkte verblassen
                     <g key={mk.code} className={`ladder-mk${selected && !on ? (mk.code === selected ? ' is-hi' : ' is-off') : ''}`}>
                       <circle className="ladder-ring" cx={mk.x} cy={top + mk.dy} r={r + 2.5} />
                       <circle data-glide={`${g.code}|${mk.code}`} cx={mk.x} cy={top + mk.dy} r={r} style={{ fill: groupColor(mk.code), stroke: 'var(--bg)', strokeWidth: 1.5 }}>

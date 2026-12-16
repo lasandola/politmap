@@ -255,7 +255,10 @@ Tokens:
 - Reduzierte Bewegung: ein Sammelblock am Ende von `styles.css` setzt alle `--motion-*` auf 0ms; keine
   View Transition, kein Aufbau, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
   nur ohne Übergang. Blöcke, die ein Endbild erzwingen (`transform: none`), stehen bei ihrem Baustein.
-  Skripte fragen nur `lib/motion.ts` (`prefersReducedMotion()`, `useMotion()`), nie selbst.
+  Skripte fragen nur `lib/motion.ts` (`prefersReducedMotion()`, `useMotion()`), nie selbst; Dauern
+  und Kurven der Tokens lesen sie ebenso nur dort (`motionMs()`, `motionEase()`).
+- Hero der Startseite (`.home-hero`, Halbrund `.phemi`): bleibt eigen, ohne Tokens. Links und Knöpfe
+  darin behalten ihre Übergänge (160 ms, `ease`), auch bei reduzierter Bewegung.
 - Automatisiert (`automated()`: webdriver, `?theme=`, `?embed=`, iframe): Endbild, keine Bewegung, damit
   Bildvergleiche, Vorrendern und Überwachung stabil bleiben.
 - Vorrendern: das HTML zeigt immer das Endbild. Startzustände (Deckkraft 0, Länge 0) setzt erst das

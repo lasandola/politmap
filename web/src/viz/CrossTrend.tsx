@@ -20,7 +20,7 @@ export function CrossTrend({ perSession, value, titleOf, axisOf }: Props) {
   const n = perSession.length
   const first = perSession[0]
   const last = perSession.at(-1)
-  // Bewegung beim Ratswechsel (B1): der Balken derselben Session wächst oder schrumpft von der
+  // Bewegung beim Ratswechsel: der Balken derselben Session wächst oder schrumpft von der
   // Grundlinie aus zum Wert des anderen Rats, die Linie der Legislatur gleitet; neue Balken blenden ein
   const ref = useRef<HTMLDivElement>(null)
   const height = (v: number) => Math.max(1, v * H)

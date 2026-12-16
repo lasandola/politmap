@@ -3,7 +3,7 @@ import { navigate } from '../lib/route'
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string
-  // Element, das beim Seitenwechsel als geteiltes Element mitwandert (B7, z. B. das Kästchen einer
+  // Element, das beim Seitenwechsel als geteiltes Element mitwandert (z. B. das Kästchen einer
   // Abstimmung): aus dem angetippten Link, beim Antippen gelesen
   share?: (a: HTMLAnchorElement) => Element | null
 }

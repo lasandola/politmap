@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n'
 
-// Marke «neu» (B9, lib/seenVotes.ts): statisch, ohne Puls. Punkt und kurzes Wort, für Screenreader mit
+// Marke «neu» (lib/seenVotes.ts): statisch, ohne Puls. Punkt und kurzes Wort, für Screenreader mit
 // «seit dem letzten Besuch». Entsteht erst im Browser, nie im vorgerenderten HTML.
 export function NewMark() {
   const { m } = useI18n()

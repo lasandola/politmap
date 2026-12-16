@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { automated } from './motion.ts'
 
-// Marke «neu» (B9): Abstimmungen, die seit dem letzten Besuch dieses Rats und dieser Session
+// Marke «neu»: Abstimmungen, die seit dem letzten Besuch dieses Rats und dieser Session
 // dazukamen. Gespeichert wird im Browser (ein Eintrag, kein Cookie) je Rat und Session nur der Beginn
 // der jüngsten Abstimmung des Datenstands, den man gesehen hat (start aus dem Export). Beim ersten
 // Besuch keine Marken; beim nächsten Laden der Website gelten die gezeigten als gesehen. Nie in

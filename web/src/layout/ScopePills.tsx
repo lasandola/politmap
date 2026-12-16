@@ -25,7 +25,7 @@ interface Props {
 export function ScopePills({ sessions, scope, legislature, council }: Props) {
   const { lang, m } = useI18n()
   // Nach einem Sessionwechsel aus der Zeitleiste bleibt sie offen, damit der Rahmen zur neuen Session
-  // gleiten kann (B10, viz/Timeline.tsx); Esc oder ein Klick daneben schliessen sie wie immer
+  // gleiten kann (viz/Timeline.tsx); Esc oder ein Klick daneben schliessen sie wie immer
   const [open, setOpen] = useState(timelineReturning)
   const panelId = useId()
   const ref = useRef<HTMLDivElement>(null)

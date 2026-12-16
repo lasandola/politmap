@@ -34,7 +34,7 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
   const { lang, m } = useI18n()
   const shown = items.slice(0, 4)
   const names = shown.map((it) => listJoin(abbrs(groups, it.majority, lang), m))
-  // Muster antippen (B4): sein Anteil rutscht in den Säulen an die Grundlinie, die übrigen verblassen
+  // Muster antippen: sein Anteil rutscht in den Säulen an die Grundlinie, die übrigen verblassen
   const [pick, setPick] = useState<number | null>(null)
   const canPick = perSession.length > 0
   const sessionOf = (id: string) => {

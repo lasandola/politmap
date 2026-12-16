@@ -776,7 +776,7 @@ const de = {
     legendLabel: 'Farben der Muster',
     legendOther: 'übrige',
   },
-  // Marke «neu» (B9): Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
+  // Marke «neu»: Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
   seen: {
     mark: 'neu',
     since: 'seit dem letzten Besuch',
@@ -1741,7 +1741,7 @@ const de = {
     source: 'Open Data Web Services der Parlamentsdienste der Bundesversammlung',
     sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
   },
-  // Bewegung, Etappe 2: Ansage nach einem Wechsel von Rat oder Session (Live-Region, höflich)
+  // Bewegung: Ansage nach einem Wechsel von Rat oder Session (Live-Region, höflich)
   motion: {
     switched: (council: string, period: string, sentence: string) => `Angezeigt: ${council}, ${period}. ${sentence}`,
   },

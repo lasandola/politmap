@@ -15,8 +15,7 @@ import {
   routePath,
   squareRows,
 } from '../lib/reise'
-import { motionAllowed, prefersReducedMotion, automated } from '../lib/motion'
-import { tokenMs } from '../lib/highlight'
+import { automated, motionAllowed, motionEase, motionMs, prefersReducedMotion } from '../lib/motion'
 import { at, routeStops, shouldBuild } from '../lib/reiseBuild'
 import { navigate, votePath } from '../lib/route'
 
@@ -160,7 +159,7 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
 
 type BuildPhase = 'end' | 'pre' | 'run'
 
-// Aufbau der Reise (B5, docs/ui.md «Bewegung»): nur wenn die Grafik beim Laden nicht im Bild lag und
+// Aufbau der Reise (docs/ui.md «Bewegung»): nur wenn die Grafik beim Laden nicht im Bild lag und
 // Bewegung erlaubt ist. Bis zum ersten Sichtbarwerden hält die Klasse is-pre den Startzustand (das
 // vorgerenderte HTML zeigt immer das Endbild); dann zeichnet die Web Animations API die Linie
 // (stroke-dashoffset, linear) und blendet Knoten und Kästchen an ihrem Halt ein, gesamt
@@ -199,9 +198,10 @@ function useBuild(ref: RefObject<HTMLDivElement | null>, width: number): BuildPh
       setPhase('end')
       return
     }
-    const total = tokenMs('--motion-build')
-    const fade = Math.min(total, tokenMs('--motion-feedback'))
+    const total = motionMs('--motion-build')
+    const fade = Math.min(total, motionMs('--motion-feedback'))
     const span = total - fade
+    const easeOut = motionEase('--ease-out')
     const list: Animation[] = []
     for (const p of el.querySelectorAll<SVGPathElement>('[data-bk]')) {
       const stops = (p.dataset.bk ?? '').split(',').map((x) => x.split(':').map(Number))
@@ -213,7 +213,7 @@ function useBuild(ref: RefObject<HTMLDivElement | null>, width: number): BuildPh
     }
     for (const m of el.querySelectorAll<SVGElement>('[data-bt]')) {
       const bd = Number(m.dataset.bd ?? 0) * span
-      list.push(m.animate([{ opacity: 0 }, { opacity: 1 }], { delay: Number(m.dataset.bt) * span, duration: Math.max(fade, bd), easing: bd ? 'linear' : 'ease-out', fill: 'backwards' }))
+      list.push(m.animate([{ opacity: 0 }, { opacity: 1 }], { delay: Number(m.dataset.bt) * span, duration: Math.max(fade, bd), easing: bd ? 'linear' : easeOut, fill: 'backwards' }))
     }
     anims.current = list
     setPhase('run')
@@ -340,7 +340,7 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
   const last = nodes.at(-1)
   const tail = row?.tail
   const midY = (lanes.sr + lanes.nr) / 2
-  // Aufbau (B5): Zeitpunkt jeder Marke als Anteil der Dauer, die Linie mit Haltepunkten je Knoten
+  // Aufbau: Zeitpunkt jeder Marke als Anteil der Dauer, die Linie mit Haltepunkten je Knoten
   const f = (u: number) => at(u, lastU).toFixed(4)
   const stops = routeStops(pts, nodes.map((n) => n.round), lastU)
   const tailTo = last && tail?.kind === 'agreed' && tail.finalPending ? rounds.length : last ? last.round + 1 : 0
@@ -350,7 +350,7 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
   const go = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    // Das Kästchen wächst beim Wechsel zum Musterzeichen der Abstimmung (B7)
+    // Das Kästchen wächst beim Wechsel zum Musterzeichen der Abstimmung
     navigate(href, { from: e.currentTarget.querySelector('rect') })
   }
   return (

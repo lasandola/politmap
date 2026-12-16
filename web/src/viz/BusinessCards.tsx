@@ -5,8 +5,8 @@ import { Link } from '../layout/Link'
 import { NewMark } from '../layout/NewMark'
 import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
-import { staggerDelays, tokenMs } from '../lib/highlight'
-import { motionAllowed } from '../lib/motion'
+import { staggerDelays } from '../lib/highlight'
+import { motionAllowed, motionEase, motionMs } from '../lib/motion'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
 import { useNewVotes } from '../lib/seenVotes'
@@ -43,7 +43,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
   const { council, scope } = splitSessionId(report.id)
-  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session (B9)
+  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
   const fresh = useNewVotes(report.id, report.votes)
 
   const { cards, notCounted } = useMemo(() => {
@@ -111,7 +111,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
                   <span className="num">{b.number}</span>
                 </p>
               )}
-              {/* Eine Abstimmung: ihr Balken wächst beim Wechsel zum Musterzeichen der Abstimmung (B7) */}
+              {/* Eine Abstimmung: ihr Balken wächst beim Wechsel zum Musterzeichen der Abstimmung */}
               <Link className="biz-title" href={href} title={title} share={c.counted === 1 ? shareStack : undefined}>
                 {title}
               </Link>
@@ -155,7 +155,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   )
 }
 
-// B3 (docs/ui.md «Bewegung»): Nach einer neuen Wahl leuchten die Abstimmungen des Musters in den
+// Muster der Rat-Seite (docs/ui.md «Bewegung»): Nach einer neuen Wahl leuchten die Abstimmungen des Musters in den
 // Karten in Zeitfolge kurz nacheinander auf (Rahmen per ::after, nur Deckkraft); das Verblassen der
 // übrigen macht CSS. Nicht beim Laden, nicht bei reduzierter Bewegung, nicht in automatisierten
 // Browsern: dort bleibt nur das Verblassen.
@@ -169,15 +169,16 @@ function useLitStagger(grid: RefObject<HTMLDivElement | null>, selected: number 
     const marks = [...el.querySelectorAll<HTMLElement>(`.rd-stack i[data-pat="${selected}"]`)]
     const delays = staggerDelays(
       marks.map((x) => x.dataset.t ?? null),
-      tokenMs('--motion-stagger'),
+      motionMs('--motion-stagger'),
     )
-    const duration = tokenMs('--motion-switch')
+    const duration = motionMs('--motion-switch')
+    const easing = motionEase('--ease-out')
     const anims: Animation[] = []
     marks.forEach((x, i) => {
       const delay = delays[i]
       if (delay == null || typeof x.animate !== 'function') return
       try {
-        anims.push(x.animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration, delay, easing: 'ease-out', pseudoElement: '::after' }))
+        anims.push(x.animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration, delay, easing, pseudoElement: '::after' }))
       } catch {
         // Ohne Animation von Pseudo-Elementen bleibt es beim Verblassen
       }

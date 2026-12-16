@@ -15,7 +15,7 @@ interface Props {
   style: CSSProperties
   pinned: boolean
   detailHref: string
-  // Kästchen, zu dem der Tooltip gehört: wächst beim Wechsel zur Abstimmung zu deren Musterzeichen (B7)
+  // Kästchen, zu dem der Tooltip gehört: wächst beim Wechsel zur Abstimmung zu deren Musterzeichen
   detailFrom?: () => Element | null
   rules?: Record<string, unknown> // Typmuster für den Untertitel
   onClose: () => void

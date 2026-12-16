@@ -1,6 +1,6 @@
-// Hervorheben und Verblassen (docs/ui.md, Abschnitt «Bewegung», Etappe 3): reine Rechnungen für die
-// Staffel der Muster (B3) und das Rutschen eines Anteils an die Grundlinie der Säulen (B4). Dauern
-// stehen als Tokens in styles.css; hier nur Reihenfolge und Weg.
+// Hervorheben und Verblassen (docs/ui.md, Abschnitt «Bewegung»): reine Rechnungen für die Staffel der
+// Muster auf der Rat-Seite und das Rutschen eines Anteils an die Grundlinie der Säulen der Legislatur.
+// Dauern stehen als Tokens in styles.css (gelesen in lib/motion.ts); hier nur Reihenfolge und Weg.
 
 // Staffel gesamt höchstens so lang (docs/ui.md, Token --motion-stagger)
 export const STAGGER_TOTAL = 400
@@ -26,18 +26,4 @@ export function baselineShift(heights: number[], pick: number | null, gap: numbe
   if (pick == null || pick < 0 || pick >= heights.length) return heights.map(() => 0)
   const below = heights.slice(0, pick).reduce((a, h) => a + h + gap, 0)
   return heights.map((_, j) => (j === pick ? below : j < pick ? -(heights[pick] + gap) : 0))
-}
-
-// Dauer eines Tokens in ms. Der Bau kürzt «240ms» zu «.24s», darum beide Einheiten lesen.
-export function cssTime(value: string): number {
-  const m = /^\s*(-?[\d.]+)(ms|s)?\s*$/.exec(value)
-  if (!m) return 0
-  const n = parseFloat(m[1])
-  return Number.isFinite(n) ? (m[2] === 's' ? n * 1000 : n) : 0
-}
-
-// Dauer eines Tokens aus :root (--motion-*), nach «Bewegung reduzieren» 0
-export function tokenMs(name: string): number {
-  if (typeof document === 'undefined') return 0
-  return cssTime(getComputedStyle(document.documentElement).getPropertyValue(name))
 }

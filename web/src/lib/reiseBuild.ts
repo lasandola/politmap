@@ -1,4 +1,4 @@
-// Aufbau der Reise durch beide Räte (B5, docs/ui.md «Bewegung»): einmal beim ersten Sichtbarwerden
+// Aufbau der Reise durch beide Räte (docs/ui.md «Bewegung»): einmal beim ersten Sichtbarwerden
 // zeichnet sich die Linie Runde für Runde, Knoten und Kästchen erscheinen an ihrem Halt. Hier nur
 // reine Rechnungen: ob aufgebaut wird und wann (Anteil 0 bis 1 der gesamten Dauer --motion-build).
 

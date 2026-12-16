@@ -35,7 +35,7 @@ export function PatternRows({ report, patterns, groups, selected, onSelect, coun
   const max = scaleMax(patterns.items)
   const names = (codes: string[]) => listJoin(abbrs(groups, codes as Group['code'][], lang), m)
   const withBand = !below && patterns.items.some((it) => it.scale)
-  // Bewegung (Etappe 2): beim Ratswechsel blenden die Zeilen über, beim Sessionswechsel gleitet der
+  // Bewegung: beim Ratswechsel blenden die Zeilen über, beim Sessionswechsel gleitet der
   // Punkt eines Musters, das es vorher auch gab (dieselben Fraktionen, derselbe Rat)
   const root = useRef<HTMLDivElement>(null)
   useSwitchFade(root)

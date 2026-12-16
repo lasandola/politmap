@@ -120,7 +120,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
     if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, lastVoteAt: head.data.lastVoteAt, end: head.data.end }]
     return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
-  // Marke «neu» (B9): Schlussabstimmungen je Rat seit dem letzten Besuch dieses Rats und dieser
+  // Marke «neu»: Schlussabstimmungen je Rat seit dem letzten Besuch dieses Rats und dieser
   // Session; gesehen gilt der Datenstand des Rats (lastVoteAt der Kopfdatei), sonst die gezeigten
   const finalVotes = useMemo(
     () => ({ nr: session.finals.flatMap((f) => f.votes.nr ?? []), sr: session.finals.flatMap((f) => f.votes.sr ?? []) }),
@@ -274,7 +274,7 @@ export function SessionMissing({ sessionId, councils }: { sessionId: string; cou
   )
 }
 
-// Neue Schlussabstimmungen je Rat (B9)
+// Neue Schlussabstimmungen je Rat
 type Fresh = Record<CouncilKey, ReadonlySet<string>>
 
 interface Part {

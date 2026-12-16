@@ -1,4 +1,4 @@
-// Probe für die Marke «neu» (src/lib/seenVotes.ts, B9): gespeicherter Eintrag robust lesen, neue
+// Probe für die Marke «neu» (src/lib/seenVotes.ts): gespeicherter Eintrag robust lesen, neue
 // Abstimmungen seit dem zuletzt gesehenen Beginn, erster Besuch ohne Marken, Eintrag nie rückwärts
 // und klein. Aufruf: npm test. Zeiten erfunden, nur für die Probe.
 import assert from 'node:assert/strict'

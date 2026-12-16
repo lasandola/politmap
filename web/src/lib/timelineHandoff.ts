@@ -1,4 +1,4 @@
-// Sessionwechsel aus der Zeitleiste (B10, viz/Timeline.tsx): Die neue Seite baut ihre Zeitleiste neu
+// Sessionwechsel aus der Zeitleiste (viz/Timeline.tsx): Die neue Seite baut ihre Zeitleiste neu
 // auf. Damit der Rahmen von der alten Session zur neuen gleitet, merkt sich der Klick Ziel, Feld und
 // Fokus; die Auswahl in der Kopfzeile (layout/ScopePills.tsx) öffnet die Zeitleiste dann wieder.
 // Nur im Speicher der Seite, gilt kurz und nur für die Zieladresse.

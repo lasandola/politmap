@@ -38,29 +38,40 @@ export function motionAllowed(): boolean {
   return !prefersReducedMotion() && !automated()
 }
 
-// Name des geteilten Elements eines Seitenwechsels (B7): das angetippte Element auf der alten Seite
+// Name des geteilten Elements eines Seitenwechsels: das angetippte Element auf der alten Seite
 // trägt ihn bis zum Bild des alten Zustands, die Gegenseite auf der neuen Seite nur im neuen Bild.
 // Die Gegenseite trägt dazu das Attribut SHARED_TARGET (z. B. das Musterzeichen im Kopf der
 // Abstimmung); den Namen setzt nur withViewTransition, und nur für einen Wechsel mit from.
 export const SHARED_NAME = 'vt-shared'
 export const SHARED_TARGET = 'data-vt-target'
 
-// Wert eines Tokens aus styles.css (:root), z. B. '--ease-move'; Dauern in ms (0 bei reduzierter
-// Bewegung, Sammelblock). Für Bewegungen mit der Web Animations API, damit die Werte nur dort stehen.
+// Tokens aus styles.css (:root) für Bewegungen mit der Web Animations API, nur hier gelesen, damit die
+// Werte nur dort stehen. Dauern bei reduzierter Bewegung 0 (Sammelblock in styles.css).
 export function motionToken(name: string): string {
   if (typeof document === 'undefined') return ''
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 }
 
+// Dauer als Zahl in ms. Der Bau kürzt «240ms» zu «.24s», darum beide Einheiten lesen.
+export function cssTime(value: string): number {
+  const m = /^\s*(-?[\d.]+)(ms|s)?\s*$/.exec(value)
+  if (!m) return 0
+  const n = parseFloat(m[1])
+  return Number.isFinite(n) ? (m[2] === 's' ? n * 1000 : n) : 0
+}
+
+// Dauer eines Tokens (--motion-*) in ms
 export function motionMs(name: string): number {
-  const v = motionToken(name)
-  const n = parseFloat(v)
-  if (!Number.isFinite(n)) return 0
-  return v.endsWith('ms') ? n : v.endsWith('s') ? n * 1000 : n
+  return cssTime(motionToken(name))
+}
+
+// Kurve eines Tokens (--ease-out, --ease-move); fallback nur, wenn styles.css fehlt
+export function motionEase(name: '--ease-out' | '--ease-move', fallback = 'ease'): string {
+  return motionToken(name) || fallback
 }
 
 export interface ViewTransitionOptions {
-  // Angetipptes Element, das als geteiltes Element zur neuen Seite wandert (B7)
+  // Angetipptes Element, das als geteiltes Element zur neuen Seite wandert
   from?: Element | null
   // Elemente, die stehen bleiben sollen: Selektor und fester Name. Sie bekommen den Namen nur, wenn
   // sie vorher sichtbar sind und danach am selben Ort stehen; sonst gehören sie zur Überblendung.
@@ -159,7 +170,7 @@ export function withViewTransition(update: () => void, opts: ViewTransitionOptio
       }
       update()
       if (opts.ready) await waitUntil(opts.ready, opts.waitMs ?? 400)
-      // Gegenseite des geteilten Elements (B7): nur sichtbar, sonst blendet das alte Element aus
+      // Gegenseite des geteilten Elements: nur sichtbar, sonst blendet das alte Element aus
       if (from) {
         const target = document.querySelector<HTMLElement>(`[${SHARED_TARGET}]`)
         if (target && visible(target.getBoundingClientRect())) {

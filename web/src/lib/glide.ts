@@ -1,9 +1,9 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { GlideMemory, type SwitchKind, type Values, between, differs } from './glideMemory.ts'
-import { motionAllowed } from './motion.ts'
+import { motionAllowed, motionEase, motionMs } from './motion.ts'
 import { NAV_EVENT } from './route.ts'
 
-// Gleiten der Marken beim Wechsel von Rat, Session oder Zeitraum (docs/ui.md, Bewegung; B1, B2).
+// Gleiten der Marken beim Wechsel von Rat, Session oder Zeitraum (docs/ui.md, Bewegung).
 // Die Seite zeichnet immer das Endbild (Vorrendern, reduzierte Bewegung). Erst danach legt das Skript
 // eine Bewegung per Web Animations API darüber: vom alten Wert, als Versatz zur neuen Lage, bis
 // «none» (FLIP). Nur transform und opacity. Liegt die Grafik ausserhalb des Bildschirms, wartet die
@@ -16,19 +16,6 @@ if (typeof window !== 'undefined') {
   const track = () => memory.track(location.pathname)
   window.addEventListener(NAV_EVENT, track)
   window.addEventListener('popstate', track)
-}
-
-// Dauer eines Tokens in ms (styles.css, bei reduzierter Bewegung 0)
-function token(name: string): number {
-  if (typeof document === 'undefined') return 0
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-  const n = parseFloat(v)
-  return Number.isFinite(n) ? (v.endsWith('ms') ? n : n * 1000) : 0
-}
-
-function easing(name: string, fallback: string): string {
-  const v = typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-  return v || fallback
 }
 
 type Mark = HTMLElement | SVGElement
@@ -98,8 +85,8 @@ export function useGlide(ref: RefObject<Element | null>, opts: GlideOptions): Va
     const geoChanged = geo.current !== o.geometry
     geo.current = o.geometry
     const allowed = motionAllowed()
-    const dur = allowed ? token('--motion-data') : 0
-    const ease = easing('--ease-move', 'cubic-bezier(0.5, 0, 0.2, 1)')
+    const dur = allowed ? motionMs('--motion-data') : 0
+    const ease = motionEase('--ease-move')
     const rect = root.getBoundingClientRect()
     const visible = rect.bottom > 0 && rect.top < innerHeight
 
@@ -139,9 +126,9 @@ export function useGlide(ref: RefObject<Element | null>, opts: GlideOptions): Va
       else if (!from && first && prev && o.enter) {
         // Neu am Ziel: einblenden, nachdem das Wegfallende weg ist
         const anim = el.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: token('--motion-switch'),
-          delay: token('--motion-feedback'),
-          easing: easing('--ease-out', 'ease-out'),
+          duration: motionMs('--motion-switch'),
+          delay: motionMs('--motion-feedback'),
+          easing: motionEase('--ease-out'),
           fill: 'backwards',
         })
         if (!visible) {
@@ -197,7 +184,7 @@ export function useSwitchKind(): SwitchKind {
   return kind
 }
 
-// Ganzer Block blendet über, wenn der Rat wechselte (Muster sind je Rat eigene, B1): kein Gleiten
+// Ganzer Block blendet über, wenn der Rat wechselte (Muster sind je Rat eigene): kein Gleiten
 export function useSwitchFade(ref: RefObject<Element | null>, on: SwitchKind = 'council') {
   const kind = useSwitchKind()
   useLayoutEffect(() => {
@@ -206,9 +193,9 @@ export function useSwitchFade(ref: RefObject<Element | null>, on: SwitchKind = '
     const r = el.getBoundingClientRect()
     if (r.bottom <= 0 || r.top >= innerHeight) return
     const anim = el.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: token('--motion-switch'),
-      delay: token('--motion-feedback'),
-      easing: easing('--ease-out', 'ease-out'),
+      duration: motionMs('--motion-switch'),
+      delay: motionMs('--motion-feedback'),
+      easing: motionEase('--ease-out'),
       fill: 'backwards',
     })
     return () => anim.cancel()

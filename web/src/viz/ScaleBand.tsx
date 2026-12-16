@@ -7,7 +7,7 @@ import { beforeValue } from '../lib/glideMemory'
 // ist der Wert dieser Auswahl. max: rechtes Ende der Spur als Anteil (gleich für vergleichbare
 // Zeilen). Rein dekorativ, der Text daneben sagt dasselbe. Ohne Massstab (scale null, z. B. erste
 // Session einer Legislatur) weder Einordnung noch Band: dann zeichnet die Komponente nichts.
-// glide (B2): Gedächtnis beim Wechsel der Session, z. B. «nr|g.s»; der Punkt gleitet vom vorigen
+// glide: Gedächtnis beim Wechsel der Session, z. B. «nr|g.s»; der Punkt gleitet vom vorigen
 // Wert, der als hohle, blasse Vorher-Marke stehen bleibt. Nur bei Bändern derselben Grundlage.
 export function ScaleBand({ value, scale, max = 1, glide }: { value: number; scale: Scale | null | undefined; max?: number; glide?: string | null }) {
   const ref = useRef<HTMLSpanElement>(null)

@@ -14,7 +14,7 @@ interface Props {
   belowMinimum: boolean
   minSessions: number | null // source.rules.scale.min_sessions
   size: 'slide' | 'card'
-  // Gedächtnis beim Wechsel der Session (B2): dieselbe Sache im selben Rat, z. B. «nr|cross»; ohne
+  // Gedächtnis beim Wechsel der Session: dieselbe Sache im selben Rat, z. B. «nr|cross»; ohne
   // keine Bewegung und keine Vorher-Marke
   glide?: string | null
 }
@@ -29,7 +29,7 @@ export function CompareBars({ value, scale, bars, provisional, belowMinimum, min
   const word: CompareWord = compareWord(scale, belowMinimum)
   const band = scale ?? null
   const dot = belowMinimum ? null : value
-  // B2: der Punkt gleitet vom Wert der vorigen Session, der bleibt als Vorher-Marke stehen. Vergleichbar
+  // Wechsel der Session: der Punkt gleitet vom Wert der vorigen Session, der bleibt als Vorher-Marke stehen. Vergleichbar
   // nur mit Band derselben Grundlage oder beide ohne Band (Skala 0 bis 100 %). Die Skala reicht auch
   // für die Vorher-Marke.
   const slot = glide && dot != null ? `cmp|${glide}|${band ? band.basis : 'fixed'}` : null

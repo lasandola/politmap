@@ -173,7 +173,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
         }
         title={title}
         aside={
-          // Gegenseite des geteilten Elements (B7): das angetippte Kästchen wächst zu dieser Karte im Kopf
+          // Gegenseite des geteilten Elements: das angetippte Kästchen wächst zu dieser Karte im Kopf
           <section className="card rd-hero-card rd-seats" aria-labelledby="seats-h" {...{ [SHARED_TARGET]: '' }}>
             <div className="rd-seats-head">
               <h2 id="seats-h">{m.detail.seatsTitle}</h2>

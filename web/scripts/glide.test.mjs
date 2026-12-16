@@ -1,5 +1,5 @@
 // Probe für das Gedächtnis der Marken beim Wechsel von Rat und Session (src/lib/glideMemory.ts,
-// Bewegung Etappe 2): Art des Wechsels, nur von der unmittelbar vorigen Seite desselben Typs,
+// docs/ui.md «Bewegung»): Art des Wechsels, nur von der unmittelbar vorigen Seite desselben Typs,
 // Stand mitten im Gleiten, Vorher-Marke. Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'

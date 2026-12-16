@@ -27,7 +27,7 @@ export function SessionFlow({ report, selected, topic }: Props) {
   const [pinned, setPinned] = useState<string | null>(null)
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null)
   const { council, scope } = splitSessionId(report.id)
-  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session (B9): Punkt am Kästchen
+  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session: Punkt am Kästchen
   const fresh = useNewVotes(report.id, report.votes)
 
   const days = useMemo(() => {
@@ -36,7 +36,7 @@ export function SessionFlow({ report, selected, topic }: Props) {
     return rows.map((votes, i) => ({ day: report.sittingDays[i], n: i + 1, runs: businessRuns(votes) }))
   }, [report])
 
-  // Kästchen des gezeigten Tooltips: geteiltes Element beim Wechsel zur Abstimmung (B7)
+  // Kästchen des gezeigten Tooltips: geteiltes Element beim Wechsel zur Abstimmung
   const cellRef = useRef<HTMLElement | null>(null)
   const place = (el: HTMLElement) => {
     cellRef.current = el
