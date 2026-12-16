@@ -18,7 +18,8 @@ Zuständig: Agent `cms`. Inhaltsmodell und Prüfung: `docs/inhalte.md`. Redaktio
 
 - `web/src/editor/` ist ein zweiter Vite-Einstieg, nicht im öffentlichen Build.
 - `deploy/redaktion/` (geschützter Redaktionszugang, PHP) legt Entwürfe ab; `inhalte.yml` prüft
-  technisch und übernimmt nur `seiten/*.json` nach `main` (Details: `docs/betrieb.md`).
+  technisch und übernimmt nur `seiten/*.json` und, aus dem Dashboard KI-Texte, `content/businesses/<id>.yaml`
+  der Geschäfte im Entwurf nach `main` (Details: `docs/inhalte.md`, `docs/betrieb.md`).
 - Änderungen am Editor, an der Redaktion oder am Schema selbst sind normale PRs mit Review.
 - Wer im Browser etwas Neues speichert (localStorage, sessionStorage), ergänzt in `about.json` den
   Datenschutzabschnitt «Im Browser».

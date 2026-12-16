@@ -1,6 +1,6 @@
 # Redaktionelle Texte
 
-Stand: 11. Dezember 2026.
+Stand: 16. Dezember 2026.
 
 Die Texte der statischen Seiten liegen nicht mehr im Code, sondern als Inhaltsdateien in
 `web/src/content/seiten/`. So lassen sie sich später im Editor bearbeiten (Entscheid 7.12.2026),
@@ -86,7 +86,8 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
 - **Veröffentlichen:** Der Zugang (`deploy/redaktion/index.php`) legt die geänderten Seiten als Entwurf
   ab und startet auf GitHub den Workflow «Inhalte» (`.github/workflows/inhalte.yml`) mit der Nummer
   des Entwurfs. Der Workflow holt den Entwurf über HTTPS, schreibt nur
-  `web/src/content/seiten/<seite>.json`, prüft wie die CI (`check-content`, `npm test`, Build) und
+  `web/src/content/seiten/<seite>.json` (KI-Texte siehe «Dashboard KI-Texte»), prüft wie die CI
+  (`check-content`, `npm test`, Build) und
   übernimmt die Änderung dann ohne Pull Request nach main (Entscheid 7.12.2026). Danach startet er
   den Upload, ausser `DEPLOY_PAUSED` ist gesetzt. Online nach meist 5 bis 10 Minuten.
 - **Was sich geändert hat** (Supervision CE3): Liste «Feld, vorher, neu» in der Zusammenfassung des
@@ -103,3 +104,73 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   Nummer (128 Bit) zwei Stunden abrufbar; er enthält nur Text, der danach öffentlich ist.
 - **Nach dem Veröffentlichen** zeigt der Editor bis zum nächsten Upload noch den alten Stand, weil er
   die Texte aus dem Build liest. Erst nach dem Upload neu laden und weiterarbeiten.
+
+## Dashboard KI-Texte
+
+Zweite Ansicht des Editors für die KI-Texte pro Geschäft (`content/businesses/<id>.yaml`, Methode in
+[texte.md](texte.md)): oben im Editor der Umschalter «Seitentexte | KI-Texte», Adresse
+`/redaktion/de/ki-texte/` (lokal `/de/ki-texte/`). Code: `web/src/editor/KiTexte.tsx`, Datenmodell und
+Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
+
+- **Daten:** `GET api/ki-texte` liefert die Datei, die `monitor texts dashboard` beim Website-Lauf
+  schreibt (`redaktion/ki-texte.json`, nur angemeldet; ohne Datei 404). Sie nennt alle Geschäfte der
+  Legislatur mit Abstimmung, auch solche ohne Text, mit Sätzen, Belegen, Befunden (hart markiert),
+  Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
+  Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
+  steht.
+- **Lesen:** Kopf mit Session-Wahl (die zwei neusten Sessionen, «Alle Geschäfte der Legislatur» mit
+  Auswahl der Session), Kacheln als Filter (ganz, teilweise, nichts freigegeben, Quelle geändert,
+  abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand der Freigabe» mit Anzahl und
+  Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit dem Status jeder Textart. Ein Klick
+  auf die Nummer öffnet das Geschäft (am Desktop daneben, am Handy über der Liste, Esc schliesst):
+  Textart und Sprache wählen, Sätze mit ihren Befunden und Belegen, Befunde ohne Satz, Verlauf, Wortlaut
+  vor dem Neuschreiben. Wortlaut: «freigegeben», «von Hand freigegeben», «gesperrt», «fehlt»,
+  «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text» (nie «frei»).
+- **Freigeben:** pro Textart, die Sprachen einzeln abhaken. Eine Freigabe von Hand lässt die Textart in
+  dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
+  ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
+  Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter: Das Häkchen ist für diese
+  Sprache aus, mit dem Grund daneben. Irrt eine harte Regel, wird die Regel per Pull Request korrigiert.
+- **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu) und **Eingriff aufheben**
+  (zurück zur automatischen Prüfung).
+- **Bearbeiten:** Jeder Satz wird zum Textfeld, die Belege sind eine Auswahl aus der Belegliste des
+  Geschäfts; «Satz löschen» entfernt ihn. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
+  dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
+  neu. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+- **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte (Leiste
+  unten, mit Liste und «Entfernen»). Ablehnen oder Aufheben und Bearbeiten derselben Textart schliessen
+  sich aus. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
+  `base` = Hash der Datei, `actions` mit `approve` und Sprachen, `reject` oder `reset`, `edits` mit Satz,
+  Text und Belegen oder `delete`). Der Zugang prüft Form und Grösse
+  (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege) und startet «Inhalte» wie bei den
+  Seitentexten. Bis zum nächsten Website-Lauf zeigt das Dashboard den alten Stand; ein übermitteltes
+  Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow lehnte ab, weil sich die Datei
+  inzwischen geändert hat).
+- **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislatur und
+  führt `python -m pipeline.texts apply-draft` aus: Der Hash muss zur Datei auf main passen (sonst
+  Abbruch, Dashboard neu laden), geändert werden nur `review.kinds`, `review.history` und die Sätze,
+  danach Regeln und Status neu, dann `tests/test_texts_content.py`. Erlaubt sind danach nur
+  `web/src/content/seiten/*.json` und `content/businesses/<id>.yaml` der Geschäfte im Entwurf, nur
+  geändert. Die Zusammenfassung des Laufs nennt neue harte Befunde; der Commit nennt nur Nummer,
+  Textart, Aktion, Sprache und Satznummer, nie Satztext. Danach baut der Website-Lauf neu (frische
+  Daten im Dashboard), die KI-Texte der Website ändern sich dabei nicht.
+- **Auf der Website** erscheinen Freigaben und Bearbeitungen erst mit dem nächsten Datenlauf (Zeitplan)
+  oder mit «Jetzt veröffentlichen». Das sagt auch der Hinweis oben im Dashboard.
+- **Laufknöpfe:** «Text schreiben lassen» (Geschäft noch ohne Text, etwa 2 Rappen), «Neu schreiben
+  lassen» (nur gesperrte Textart ohne Eingriff, mit den Befunden als Hinweis, etwa 1 Rappen), «Von Grund
+  auf neu schreiben lassen» (Quelle geändert oder abgelehnt, löscht die Eingriffe, etwa 2 Rappen) und
+  «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10 bis 20 Minuten auf GitHub). Jeder Knopf zeigt
+  zuerst, was passiert und was es kostet; erst «Lauf starten» startet. `POST api/lauf` startet
+  `texte.yml` (`mode` run, `publish` direct, `session` = neuste Session des Geschäfts, `ids` = Nummer,
+  `kinds` und `force` nur wenn gesetzt) bzw. den Datenlauf (Ziel als Konstante `PUBLISH_RUN` in
+  `deploy/redaktion/lib.php`, vorläufig `zeitplan.yml` mit `publish`). Wartet in derselben Gruppe schon
+  ein Lauf, startet nichts (ein neuer Start verdrängte ihn), das Dashboard meldet es. «Letzte Läufe»
+  (`GET api/laeufe`) zeigt die neusten Läufe von KI-Texte, Inhalte und Datenlauf mit Status und Link.
+- **Lokal:** `npm run editor`, dann <http://localhost:5174/de/ki-texte/>. Daten aus der Datei in der
+  Umgebungsvariable `KI_TEXTE` (z. B. `KI_TEXTE=/pfad/ki-texte.json npm run editor`), sonst
+  `web/.ki-texte.json` (nicht im Git), sonst die erfundenen Testdaten `web/scripts/fixtures/ki-texte.json`.
+  Speichern und Laufknöpfe sind lokal nur ein Trockenlauf: nichts an GitHub, keine Kosten; der Entwurf
+  liegt danach zum Nachprüfen im temporären Ordner (`politmap-ki-entwurf.json`).
+- **Sicherheit:** wie bei den Seitentexten. Das Token des Zugangs konnte schon vorher jeden Workflow
+  starten; neu startet der Zugang selbst `texte.yml` (Kosten pro Klick, Deckel in `config/texts.yaml`)
+  und den Datenlauf. Nach main kommen KI-Texte nur über «Inhalte» mit denselben Prüfungen.
