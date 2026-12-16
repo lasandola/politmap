@@ -6,6 +6,7 @@ import { zurichDay } from '../../lib/schedule'
 import { sessionTitle } from '../../lib/sessions'
 import { NEIGHBOR_SCALE, STORY_CARD_MS, cardBox, neighborX, tapZone, viewerFrame, viewerReducer } from '../../lib/stories'
 import { useSwipe } from '../../lib/useSwipe'
+import { prefersReducedMotion } from '../../lib/motion'
 import { Chevron, StoryCardView } from './StoryCard'
 import { dayShort } from './helpers'
 
@@ -23,10 +24,6 @@ interface Props {
   stack: StoryStack
   done: boolean
   onClose: () => void
-}
-
-function reducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 function useWindowSize() {
@@ -57,7 +54,7 @@ function focusDefault(root: HTMLElement | null, reduced: boolean) {
 
 export function StoryViewer({ stories, stack, done, onClose }: Props) {
   const { lang, m } = useI18n()
-  const [reduced] = useState(reducedMotion)
+  const [reduced] = useState(prefersReducedMotion)
   const [today] = useState(() => zurichDay(new Date()))
   const n = stack.cards.length
   const [state, dispatch] = useReducer(viewerReducer, { idx: 0, n, playing: !reduced })

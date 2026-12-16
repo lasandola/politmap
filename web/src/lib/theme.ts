@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from './motion.ts'
+
 // Hell oder dunkel. index.html setzt das Thema vor dem ersten Zeichnen; der Schalter im Kopf
 // ändert es und merkt sich die Wahl. Einbettungen mit ?theme=light|dark bleiben fest.
 export type Theme = 'light' | 'dark'
@@ -17,7 +19,7 @@ let fadeTimer = 0
 export function applyTheme(t: Theme) {
   const root = document.documentElement
   // Farben kurz überblenden statt hart umschalten (7.12.2026: sanftere Übergänge)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!prefersReducedMotion()) {
     root.classList.add('theme-fade')
     clearTimeout(fadeTimer)
     fadeTimer = window.setTimeout(() => root.classList.remove('theme-fade'), 400)

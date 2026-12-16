@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { prefersReducedMotion } from './motion.ts'
 
 function hashId(ids: readonly string[]): string | null {
   const h = decodeURIComponent(location.hash.slice(1))
@@ -7,8 +8,7 @@ function hashId(ids: readonly string[]): string | null {
 
 function scrollToId(id: string) {
   requestAnimationFrame(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
   })
 }
 

@@ -1,4 +1,4 @@
-import { type MouseEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type MouseEvent, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { BusinessAcross, CouncilKey, DraftText, Lang } from '../data/types'
 import { formatDay, pick, useI18n } from '../i18n'
 import { patternOfVoteIndex } from '../lib/patterns'
@@ -15,6 +15,8 @@ import {
   routePath,
   squareRows,
 } from '../lib/reise'
+import { automated, motionAllowed, motionEase, motionMs, prefersReducedMotion } from '../lib/motion'
+import { at, routeStops, shouldBuild } from '../lib/reiseBuild'
 import { navigate, votePath } from '../lib/route'
 
 // «Reise durch beide Räte»: pro Vorlage
@@ -115,6 +117,18 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
   ]
   // «Schluss» nur, wenn bei einer Vorlage eine Schlussabstimmung sicher aussteht (lib/reise.ts)
   const anyFinal = reise.rows.some((r) => r.tail?.kind === 'agreed' && r.tail.finalPending)
+  // Ende der Zeitachse des Aufbaus: letzte Runde oder das weiteste offene Ende
+  const lastU = Math.max(
+    reise.rounds.length - 1,
+    ...reise.rows.map((r) => {
+      const t = r.tail
+      const end = r.nodes.at(-1)
+      if (t?.kind === 'agreed' && t.finalPending) return reise.rounds.length
+      if (end && (t?.kind === 'difference' || t?.kind === 'pending')) return end.round + 1
+      return 0
+    }),
+  )
+  const phase = useBuild(ref, width)
   const inner = (
     <div className={`rd-reise-grid${wide ? '' : ' is-narrow'}`} style={{ ['--rd-label' as string]: wide ? `${LABEL_COL}px` : '0px', ['--rd-view' as string]: `${available}px` }}>
       <div className="rd-reise-head">
@@ -124,13 +138,13 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
       {rows.map(({ key, row, votes }) => (
         <div key={key} className="rd-reise-row">
           <RowLabel row={row} hasDrafts={reise.hasDrafts} title={pick(item.business.title, lang).trim()} />
-          <RowGraphic g={g} rounds={reise.rounds} row={row} votes={votes} long={long} item={item} />
+          <RowGraphic g={g} rounds={reise.rounds} row={row} votes={votes} long={long} item={item} lastU={lastU} />
         </div>
       ))}
     </div>
   )
   return (
-    <div ref={ref} className="rd-reise">
+    <div ref={ref} className={`rd-reise${phase === 'pre' ? ' is-pre is-build' : phase === 'run' ? ' is-build' : ''}`}>
       {width > 0 &&
         (scroll ? (
           <div className="rd-reise-scroll" role="region" aria-label={m.rd.biz.scroll} tabIndex={0}>
@@ -141,6 +155,88 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
         ))}
     </div>
   )
+}
+
+type BuildPhase = 'end' | 'pre' | 'run'
+
+// Aufbau der Reise (docs/ui.md «Bewegung»): nur wenn die Grafik beim Laden nicht im Bild lag und
+// Bewegung erlaubt ist. Bis zum ersten Sichtbarwerden hält die Klasse is-pre den Startzustand (das
+// vorgerenderte HTML zeigt immer das Endbild); dann zeichnet die Web Animations API die Linie
+// (stroke-dashoffset, linear) und blendet Knoten und Kästchen an ihrem Halt ein, gesamt
+// --motion-build. Antippen der Grafik oder eine Taste springt ans Ende. Einmal je Besuch der Seite.
+function useBuild(ref: RefObject<HTMLDivElement | null>, width: number): BuildPhase {
+  const [phase, setPhase] = useState<BuildPhase>('end')
+  const [seen, setSeen] = useState(false)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    if (shouldBuild({ reduced: prefersReducedMotion(), automated: automated(), box: r, viewHeight: innerHeight })) setPhase('pre')
+  }, [ref])
+  useEffect(() => {
+    const el = ref.current
+    if (phase !== 'pre' || seen || !el || typeof IntersectionObserver !== 'function') return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[0]
+        const view = e.rootBounds?.height ?? innerHeight
+        if (e.isIntersecting && (e.intersectionRatio >= 0.25 || e.intersectionRect.height >= view * 0.4)) {
+          io.disconnect()
+          setSeen(true)
+        }
+      },
+      { threshold: [0, 0.1, 0.25, 0.5] },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref, phase, seen])
+  const anims = useRef<Animation[]>([])
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (phase !== 'pre' || !seen || !el || width <= 0) return
+    if (!motionAllowed() || typeof el.animate !== 'function') {
+      setPhase('end')
+      return
+    }
+    const total = motionMs('--motion-build')
+    const fade = Math.min(total, motionMs('--motion-feedback'))
+    const span = total - fade
+    const easeOut = motionEase('--ease-out')
+    const list: Animation[] = []
+    for (const p of el.querySelectorAll<SVGPathElement>('[data-bk]')) {
+      const stops = (p.dataset.bk ?? '').split(',').map((x) => x.split(':').map(Number))
+      const f0 = stops[0][0]
+      const f1 = stops.at(-1)![0]
+      if (!(f1 > f0)) continue
+      const keys = stops.map(([fi, offset]) => ({ strokeDashoffset: offset, offset: (fi - f0) / (f1 - f0) }))
+      list.push(p.animate(keys, { delay: f0 * span, duration: (f1 - f0) * span, easing: 'linear', fill: 'backwards' }))
+    }
+    for (const m of el.querySelectorAll<SVGElement>('[data-bt]')) {
+      const bd = Number(m.dataset.bd ?? 0) * span
+      list.push(m.animate([{ opacity: 0 }, { opacity: 1 }], { delay: Number(m.dataset.bt) * span, duration: Math.max(fade, bd), easing: bd ? 'linear' : easeOut, fill: 'backwards' }))
+    }
+    anims.current = list
+    setPhase('run')
+  }, [ref, phase, seen, width])
+  // Während des Aufbaus: Antippen der Grafik oder eine Taste springt ans Ende
+  useEffect(() => {
+    const el = ref.current
+    if (phase !== 'run' || !el) return
+    const list = anims.current
+    const skip = () => list.forEach((a) => a.finish())
+    el.addEventListener('pointerdown', skip)
+    document.addEventListener('keydown', skip)
+    let live = true
+    Promise.all(list.map((a) => a.finished))
+      .catch(() => {})
+      .finally(() => live && setPhase('end'))
+    return () => {
+      live = false
+      el.removeEventListener('pointerdown', skip)
+      document.removeEventListener('keydown', skip)
+    }
+  }, [ref, phase])
+  return phase
 }
 
 function Header({ g, rounds, item, lang, endLabel, wide }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; item: BusinessAcross; lang: Lang; endLabel: string; wide: boolean }) {
@@ -235,7 +331,7 @@ function RowLabel({ row, hasDrafts, title }: { row: ReiseRow | null; hasDrafts: 
   )
 }
 
-function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; row: ReiseRow | null; votes: StationVote[][]; long: boolean; item: BusinessAcross }) {
+function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeometry; rounds: { date: string; council: CouncilKey }[]; row: ReiseRow | null; votes: StationVote[][]; long: boolean; item: BusinessAcross; lastU: number }) {
   const { lang, m } = useI18n()
   const lanes = lanesOf(votes, rounds, g.per)
   const y = (c: CouncilKey) => lanes[c]
@@ -244,12 +340,18 @@ function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; r
   const last = nodes.at(-1)
   const tail = row?.tail
   const midY = (lanes.sr + lanes.nr) / 2
+  // Aufbau: Zeitpunkt jeder Marke als Anteil der Dauer, die Linie mit Haltepunkten je Knoten
+  const f = (u: number) => at(u, lastU).toFixed(4)
+  const stops = routeStops(pts, nodes.map((n) => n.round), lastU)
+  const tailTo = last && tail?.kind === 'agreed' && tail.finalPending ? rounds.length : last ? last.round + 1 : 0
+  const tailAttrs = last ? { 'data-bt': f(last.round), 'data-bd': (at(tailTo, lastU) - at(last.round, lastU)).toFixed(4) } : {}
   // Ziel einer Abstimmung: Bericht der Station am Tag der Runde
   const reportOf = (i: number) => item.stations.find((s) => s.council === rounds[i].council && s.start <= rounds[i].date && rounds[i].date <= s.end)
   const go = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    navigate(href)
+    // Das Kästchen wächst beim Wechsel zum Musterzeichen der Abstimmung
+    navigate(href, { from: e.currentTarget.querySelector('rect') })
   }
   return (
     <svg className="rd-reise-svg" width={g.width} height={lanes.height} aria-hidden="true">
@@ -261,17 +363,17 @@ function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; r
           </text>
         </g>
       ))}
-      {pts.length > 1 && <path className="rd-route" d={routePath(pts)} />}
+      {pts.length > 1 && <path className="rd-route" d={routePath(pts)} pathLength={1} data-bk={stops.map((x) => `${x.f.toFixed(4)}:${x.offset}`).join(',') || undefined} />}
       {last && tail?.kind === 'agreed' && tail.finalPending && (
         <>
-          <path className="rd-route is-open" d={routePath([pts.at(-1)!, { x: g.xEnd - 16, y: midY }])} />
-          <rect className="rd-end" x={g.xEnd - 16} y={lanes.sr - 14} width={32} height={lanes.nr - lanes.sr + 28} rx={16} />
+          <path className="rd-route is-open" d={routePath([pts.at(-1)!, { x: g.xEnd - 16, y: midY }])} {...tailAttrs} />
+          <rect className="rd-end" data-bt={f(tailTo)} x={g.xEnd - 16} y={lanes.sr - 14} width={32} height={lanes.nr - lanes.sr + 28} rx={16} />
         </>
       )}
       {last && (tail?.kind === 'difference' || tail?.kind === 'pending') && (
         <>
-          <path className="rd-route is-open" d={routePath([pts.at(-1)!, { x: g.xs[last.round] + g.step, y: y(tail.to) }])} />
-          <circle className="rd-next" cx={g.xs[last.round] + g.step} cy={y(tail.to)} r={9} />
+          <path className="rd-route is-open" d={routePath([pts.at(-1)!, { x: g.xs[last.round] + g.step, y: y(tail.to) }])} {...tailAttrs} />
+          <circle className="rd-next" data-bt={f(tailTo)} cx={g.xs[last.round] + g.step} cy={y(tail.to)} r={9} />
         </>
       )}
       {votes.map((list, i) => {
@@ -286,7 +388,7 @@ function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; r
           const sy = c === 'sr' ? lanes.sr - 16 - (r + 1) * (SQ + SQ_GAP) + SQ_GAP : lanes.nr + 16 + r * (SQ + SQ_GAP)
           const key = v.voteType === 'overall' || v.voteType === 'final'
           const what = [m.voteType[v.voteType], m.vote.result(v.result.yes, v.result.no)].join(', ')
-          const rect = <rect className={`rd-sq ${patternClass(patternOfVoteIndex(v))}${key ? ' is-key' : ''}`} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
+          const rect = <rect className={`rd-sq ${patternClass(patternOfVoteIndex(v))}${key ? ' is-key' : ''}`} data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
           if (!st) return <g key={v.id}>{rect}</g>
           const href = votePath(lang, c, String(st.sessionId), v.id)
           return (
@@ -298,7 +400,9 @@ function RowGraphic({ g, rounds, row, votes, long, item }: { g: ReiseGeometry; r
         })
       })}
       {nodes.map((n, i) => (
-        <Node key={i} x={g.xs[n.round]} y={y(n.council)} cls={n.cls} title={draftText(n.name, lang)} />
+        <g key={i} className="rd-node-at" data-bt={f(n.round)}>
+          <Node x={g.xs[n.round]} y={y(n.council)} cls={n.cls} title={draftText(n.name, lang)} />
+        </g>
       ))}
     </svg>
   )

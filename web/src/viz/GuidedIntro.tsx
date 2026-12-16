@@ -6,6 +6,7 @@ import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
 import { coalitionSentence } from '../lib/sentences'
 import { chronological, patternOfVote } from '../lib/votes'
+import { prefersReducedMotion } from '../lib/motion'
 import { Hemicycle } from './Hemicycle'
 import { MajorityPatternLarge } from './MajorityPattern'
 
@@ -25,8 +26,7 @@ export function GuidedIntro({ report, vote }: { report: SessionReport; vote: Vot
     setStep(next)
     const el = box.current
     if (el && el.getBoundingClientRect().top < 0) {
-      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+      el.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     }
   }
   const example = report.exampleVote
@@ -149,8 +149,7 @@ export function GuidedIntro({ report, vote }: { report: SessionReport; vote: Vot
 // Schritt 3: Das Halbrund erscheint nach Fraktion und sortiert sich dann in Mehrheit und
 // Minderheit. Ausgelöst durch das Antippen von «Weiter»; bei «Bewegung reduzieren» direkt.
 function SortingHemicycle({ vote, report }: { vote: VoteSummary; report: SessionReport }) {
-  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  const [sorted, setSorted] = useState(reduce)
+  const [sorted, setSorted] = useState(prefersReducedMotion)
   useEffect(() => {
     if (sorted) return
     const t = window.setTimeout(() => setSorted(true), 450)

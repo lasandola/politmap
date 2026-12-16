@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useGlide } from '../lib/glide'
 import type { GroupCode, ReportHead } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { groupColor, orderedGroups } from '../lib/groups'
@@ -34,7 +35,8 @@ function placeLabels(marks: Omit<Mark, 'lane' | 'lx'>[], width: number, charW: n
 
 // Nähe-Leiter (V3): pro Fraktion eine Zeile von 0 bis 100 %, darauf die anderen Fraktionen dort,
 // wo der Anteil gleicher Positionen liegt. Zeilen in der festen Folge, kein Zentrum, keine Enden mit
-// Namen. Antippen einer Zeile schreibt sie als Satz darüber.
+// Namen. Antippen einer Zeile schreibt sie als Satz darüber und hebt die Fraktion in den anderen
+// Zeilen hervor.
 export function AgreementLadder({ report }: { report: ReportHead }) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(816)
@@ -55,6 +57,21 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
     share.set(`${p.a}|${p.b}`, p.share)
     share.set(`${p.b}|${p.a}`, p.share)
   }
+  // Bewegung beim Ratswechsel: derselbe Punkt (Fraktion in der Zeile einer Fraktion) gleitet
+  // waagrecht zum Wert des anderen Rats; Fraktionen nur in einem Rat blenden ein
+  const values: Record<string, number[]> = {}
+  for (const p of report.agreementMatrix) {
+    if (p.share == null) continue
+    values[`${p.a}|${p.b}`] = [p.share]
+    values[`${p.b}|${p.a}`] = [p.share]
+  }
+  useGlide(ref, {
+    slot: 'ladder',
+    values,
+    offset: (el, from, to) => (el.tagName.toLowerCase() === 'circle' ? `translateX(${(x(from[0]) - x(to[0])).toFixed(2)}px)` : null),
+    geometry: trackW,
+    enter: true,
+  })
   const abbr = (code: GroupCode) => pick(groups.find((g) => g.code === code)?.abbr, lang) || code
 
   const sentence = (code: GroupCode) => {
@@ -102,7 +119,7 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
         {rows.map(({ g, marks, top, h }) => {
           const on = selected === g.code
           return (
-            <li key={g.code}>
+            <li key={g.code} data-glide={`row:${g.code}`}>
               <button
                 type="button"
                 className={`ladder-row${on ? ' on' : ''}`}
@@ -121,8 +138,10 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
                   ))}
                   <line x1={x(0)} x2={x(1)} y1={top} y2={top} style={{ stroke: 'var(--muted-line)', strokeWidth: 1.2 }} />
                   {marks.map((mk) => (
-                    <g key={mk.code}>
-                      <circle cx={mk.x} cy={top + mk.dy} r={r} style={{ fill: groupColor(mk.code), stroke: 'var(--bg)', strokeWidth: 1.5 }}>
+                    // Gewählte Fraktion in den anderen Zeilen hervorgehoben, die übrigen Punkte verblassen
+                    <g key={mk.code} className={`ladder-mk${selected && !on ? (mk.code === selected ? ' is-hi' : ' is-off') : ''}`}>
+                      <circle className="ladder-ring" cx={mk.x} cy={top + mk.dy} r={r + 2.5} />
+                      <circle data-glide={`${g.code}|${mk.code}`} cx={mk.x} cy={top + mk.dy} r={r} style={{ fill: groupColor(mk.code), stroke: 'var(--bg)', strokeWidth: 1.5 }}>
                         <title>{mk.label}</title>
                       </circle>
                       <text

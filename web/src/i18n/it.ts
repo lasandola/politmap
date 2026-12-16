@@ -724,6 +724,11 @@ const it: Messages = {
     legendLabel: 'Colori degli schemi',
     legendOther: 'altri',
   },
+  seen: {
+    mark: 'nuovo',
+    since: 'dall’ultima visita',
+    flowNote: 'Punto in alto a destra: nuovo dall’ultima visita',
+  },
   flow: {
     title: 'Svolgimento',
     intro: 'Ogni casella è una votazione, nell’ordine della Camera. Un clic mostra l’oggetto.',
@@ -1242,6 +1247,7 @@ const it: Messages = {
     colsSub: (min) =>
       `Quota degli schemi sulle votazioni contate di ogni sessione. Tratteggio obliquo: provvisorio. Linea tratteggiata: meno di ${min} votazioni contate, nessuna quota. Passare sopra, toccare o la tastiera mostra la sessione.`,
     colsLabel: (council) => `${council}: schemi sessione per sessione`,
+    colsPick: (names) => `Evidenziare lo schema ${names} nelle colonne`,
     tipCounted: (n, provisional) => `${provisional ? 'provvisorio · ' : ''}${n} votazioni contate`,
     tipOther: 'altri',
     fpTitle: 'Votazioni finali',
@@ -1614,6 +1620,9 @@ const it: Messages = {
     place: 'Svizzera',
     source: 'Servizi web Open Data dei Servizi del Parlamento dell’Assemblea federale',
     sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+  },
+  motion: {
+    switched: (council, period, sentence) => `Visualizzato: ${council}, ${period}. ${sentence}`,
   },
   state: {
     loading: 'Caricamento dei dati …',

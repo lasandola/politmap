@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useMemo, useState } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -6,6 +6,7 @@ import { PageHero } from '../components/PageHero'
 import { ShareButton } from '../layout/ShareButton'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
+import { NewMark } from '../layout/NewMark'
 import { NumLink, NumLinks } from '../layout/NumLink'
 import { ScopePills } from '../layout/ScopePills'
 import { filterSearch } from '../lib/voteFilter'
@@ -17,6 +18,7 @@ import { type CouncilSlug, businessPath, reportPath, reportVotesPath, sessionBus
 import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../lib/sessionView'
 import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
 import { zurichDay } from '../lib/schedule'
+import { useNewVotes } from '../lib/seenVotes'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead, useStories } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
@@ -118,6 +120,19 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
     if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, lastVoteAt: head.data.lastVoteAt, end: head.data.end }]
     return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
+  // Marke «neu»: Schlussabstimmungen je Rat seit dem letzten Besuch dieses Rats und dieser
+  // Session; gesehen gilt der Datenstand des Rats (lastVoteAt der Kopfdatei), sonst die gezeigten
+  const finalVotes = useMemo(
+    () => ({ nr: session.finals.flatMap((f) => f.votes.nr ?? []), sr: session.finals.flatMap((f) => f.votes.sr ?? []) }),
+    [session],
+  )
+  const lastVote = (c: CouncilKey) => {
+    const head = c === 'nr' ? nrHead : srHead
+    return head?.state === 'ready' ? (head.data.lastVoteAt ?? null) : null
+  }
+  const freshNr = useNewVotes(session.reports.nr ?? null, finalVotes.nr, lastVote('nr'))
+  const freshSr = useNewVotes(session.reports.sr ?? null, finalVotes.sr, lastVote('sr'))
+  const fresh = { nr: freshNr, sr: freshSr }
   // Session-Stories dieser Session; ohne Datei kein Einstieg
   const stories = useStories(String(session.sessionId))
 
@@ -199,7 +214,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
         </div>
       </section>
 
-      <Finals session={session} councils={councils} />
+      <Finals session={session} councils={councils} fresh={fresh} />
 
       <Topics session={session} sub={m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)} />
 
@@ -258,6 +273,9 @@ export function SessionMissing({ sessionId, councils }: { sessionId: string; cou
     </main>
   )
 }
+
+// Neue Schlussabstimmungen je Rat
+type Fresh = Record<CouncilKey, ReadonlySet<string>>
 
 interface Part {
   session: SessionBoth
@@ -480,7 +498,7 @@ function MostStat({ session, councils }: Part) {
 }
 
 // «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst, auf Grau
-function Finals({ session, councils }: Part) {
+function Finals({ session, councils, fresh }: Part & { fresh: Fresh }) {
   const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
   const finals = finalsForDisplay(session.finals)
@@ -499,7 +517,7 @@ function Finals({ session, councils }: Part) {
           <div className={`tg-finals${all ? ' all' : ''}`}>
             <div className="tg-finals-grid" id="sx-finals-grid">
               {shown.map((f, i) => (
-                <FinalCard key={`${f.businessId}-${f.draft?.number ?? ''}`} f={f} session={session} councils={councils} extra={i >= FIRST_NARROW} />
+                <FinalCard key={`${f.businessId}-${f.draft?.number ?? ''}`} f={f} session={session} councils={councils} extra={i >= FIRST_NARROW} fresh={fresh} />
               ))}
             </div>
             <div className="tg-actions tg-center">
@@ -529,7 +547,7 @@ function Finals({ session, councils }: Part) {
   )
 }
 
-function FinalCard({ f, session, councils, extra }: Part & { f: SessionBothFinal; extra: boolean }) {
+function FinalCard({ f, session, councils, extra, fresh }: Part & { f: SessionBothFinal; extra: boolean; fresh: Fresh }) {
   const { lang, m } = useI18n()
   const title = pick(f.draft?.title, lang).trim() || pick(f.title, lang).trim()
   const fields = f.topicFields.flatMap((id) => {
@@ -566,7 +584,7 @@ function FinalCard({ f, session, councils, extra }: Part & { f: SessionBothFinal
       </div>
       <div className="tg-rows">
         {councils.map((c) => (
-          <FinalRow key={c} f={f} c={c} council={session.councils[c]!} />
+          <FinalRow key={c} f={f} c={c} council={session.councils[c]!} fresh={fresh[c]} />
         ))}
       </div>
       <p className="tg-final-foot">
@@ -581,7 +599,7 @@ function FinalCard({ f, session, councils, extra }: Part & { f: SessionBothFinal
 }
 
 // Zeile je Rat: Rat als Kapsel, Ja : Nein gross, Balken mit dem Anteil Ja, darunter die Fraktionen
-function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; council: SessionBothCouncil }) {
+function FinalRow({ f, c, council, fresh }: { f: SessionBothFinal; c: CouncilKey; council: SessionBothCouncil; fresh: ReadonlySet<string> }) {
   const { lang, m } = useI18n()
   const name = m.council[COUNCIL[c]]
   const v = decisiveVote(f, c)
@@ -618,6 +636,7 @@ function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; counc
         <span className="visually-hidden">{t.resultSpoken(side.yes, side.no)}</span>
       </span>
       <span className="tg-row-res">
+        {fresh.has(v.id) && <NewMark />}
         <span className="tg-track" aria-hidden="true">
           <i style={{ width: `${share}%` }} />
         </span>
