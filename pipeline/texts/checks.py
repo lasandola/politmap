@@ -11,7 +11,9 @@ nur die Datei selbst und läuft deshalb auch in CI.
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from . import glossary as gloss
 from .markers import marker_pattern
@@ -22,19 +24,20 @@ SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word", "glossary_form
 
 # Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
 # Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
+# Seit 0.19.1 gilt eine Gruppe nach einem Trenner nur, wenn die Ziffern davor 1 bis 3 sind
+# (ohne Ziffer davor) und jede Gruppe genau 3 Ziffern hat: «1 200 000» ist eine Zahl, «bis
+# 2030 200 Stellen» sind zwei (Fehleranalyse vom 16.12.2026: 25.4111, 25.4608).
 _GROUP = "\u2019' \u00a0\u2000-\u200a\u202f"
-_NUMBER = re.compile(rf"\d+(?:[{_GROUP}]\d{{3}}(?!\d))*(?:[.,]\d+)*")
+_NUMBER = re.compile(rf"(?<!\d)(?:\d{{1,3}}(?:[{_GROUP}]\d{{3}}(?!\d))+|\d+)(?:[.,]\d+)*")
+# Datum in Ziffern (T.M.JJJJ), in Vergleichsform ohne führende Nullen
+_NUMERIC_DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
+_LETTERS = re.compile(r"[^\W\d_]+")
 _WORD = re.compile(r"[^\W_]+(?:['’-][^\W_]+)*")
 _VOWELS = {
     "de": "aeiouyäöü",
     "fr": "aeiouyàâäéèêëîïôöùûüœæ",
     "it": "aeiouàèéìíòóùú",
 }
-_MONTHS = set(
-    "januar februar märz april mai juni juli august september oktober november dezember "
-    "janvier février mars avril juin juillet août septembre octobre novembre décembre "
-    "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre dicembre".split()
-)
 _ABBREVIATIONS = set(
     "art abs bst ziff lit nr mio mrd bzw ca vgl kt iv mo po pa dr prof al etc cf let cpv lett "
     "cap ecc vol fr chf ch no mme mm st".split()
@@ -42,15 +45,17 @@ _ABBREVIATIONS = set(
 _BREAK = re.compile(r"([.!?])\s+([A-ZÄÖÜÀ-Ý«\"][^\W\d_]*)")
 
 
-def several_sentences(text: str) -> bool:
-    """Grobe Erkennung mehrerer Sätze in einem Satzobjekt (Abkürzungen, Daten ausgenommen)."""
+def several_sentences(text: str, months: Iterable[str] = ()) -> bool:
+    """Grobe Erkennung mehrerer Sätze in einem Satzobjekt (Abkürzungen, Daten ausgenommen).
+    months: Monatsnamen aller Sprachen (numbers.months), «5. Juni» beendet keinen Satz."""
+    months = {m.casefold() for m in months}
     for m in _BREAK.finditer(text):
         if m.group(1) == ".":
             prev = re.search(r"([^\W_]+)$", text[: m.start()])
             token = prev.group(1).lower() if prev else ""
             if token in _ABBREVIATIONS or len(token) == 1:
                 continue
-            if token.isdigit() and m.group(2).lower() in _MONTHS:
+            if token.isdigit() and m.group(2).casefold() in months:
                 continue
         return True
     return False
@@ -74,13 +79,76 @@ def language_of(text: str, settings: TextSettings) -> str | None:
 
 
 def number_set(text: str) -> set[str]:
-    """Zahlen in Vergleichsform: ohne Tausendertrennzeichen, Komma als Punkt."""
+    """Zahlen in Vergleichsform: ohne Tausendertrennzeichen, Komma als Punkt, ohne führende
+    Nullen; ein Datum T.M.JJJJ (Tag 1 bis 31, Monat 1 bis 12) auch ohne führende Nullen im
+    Monat (seit 0.19.1: «05.06.2026» wird 5.6.2026)."""
     out = set()
     for raw in _NUMBER.findall(text):
         n = re.sub(f"[{_GROUP}]", "", raw).replace(",", ".")
+        date = _NUMERIC_DATE.fullmatch(n)
+        if date and 1 <= int(date[1]) <= 31 and 1 <= int(date[2]) <= 12:
+            out.add(f"{int(date[1])}.{int(date[2])}.{date[3]}")
+            continue
         head, _, tail = n.partition(".")
         out.add((head.lstrip("0") or "0") + (f".{tail}" if tail else ""))
     return out
+
+
+@lru_cache(maxsize=16)
+def _names_pattern(names: tuple[str, ...]) -> re.Pattern | None:
+    if not names:
+        return None
+    alternation = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    return re.compile(rf"(?<![^\W_])(?:{alternation})(?![^\W_])", re.IGNORECASE)
+
+
+@lru_cache(maxsize=16)
+def _month_date_pattern(months: tuple[str, ...]) -> re.Pattern:
+    alternation = "|".join(re.escape(m) for m in sorted(months, key=len, reverse=True))
+    return re.compile(
+        rf"(?<![\d.,])(\d{{1,2}})(?:\.|er|°|º)?\s+({alternation})\s+(\d{{4}})(?!\d)",
+        re.IGNORECASE,
+    )
+
+
+def number_text(text: str, lang: str | None, settings: TextSettings | None) -> str:
+    """Text, aus dem die Zahlenregeln Zahlen lesen (docs/texte.md, «Zahlen lesen», seit
+    0.19.1). Ohne settings unverändert. Sonst: Jeder Name aus numbers.names (ganzes Wort,
+    ohne Gross-/Kleinschreibung, «COVID-19») wird Leerzeichen; jedes Datum mit Monatsname aus
+    numbers.months der Sprache wird T.M.JJJJ: Tag mit 1 oder 2 Ziffern (ohne Ziffer, Punkt
+    oder Komma davor, Wert 1 bis 31), danach ohne Abstand «.», «er», «°» oder «º» oder nichts,
+    Leerraum, Monatsname, Leerraum, Jahr mit 4 Ziffern (ohne Ziffer danach). «1. Januar 2027»,
+    «1er janvier 2027» und «1° gennaio 2027» werden 1.1.2027."""
+    if settings is None:
+        return text
+    names = _names_pattern(tuple(settings.number_names))
+    if names is not None:
+        text = names.sub(" ", text)
+    months = settings.month_numbers.get(lang or "")
+    if not months:
+        return text
+
+    def numeric(m: re.Match) -> str:
+        if not 1 <= int(m[1]) <= 31:
+            return m[0]
+        return f"{int(m[1])}.{months[m[2].casefold()]}.{m[3]}"
+
+    return _month_date_pattern(tuple(months)).sub(numeric, text)
+
+
+def word_numbers(text: str, lang: str | None, settings: TextSettings | None) -> set[str]:
+    """Zahlen aus Zahlwörtern der Sprache (numbers.words): jedes Wort aus Buchstaben (ohne
+    Ziffern, Apostroph und Bindestrich trennen) ohne Gross-/Kleinschreibung. Sie belegen eine
+    Ziffer, lösen aber keinen Befund aus (seit 0.19.1)."""
+    table = settings.number_words.get(lang or "") if settings else None
+    if not table:
+        return set()
+    return {table[w.casefold()] for w in _LETTERS.findall(text) if w.casefold() in table}
+
+
+def sentence_numbers(text: str, lang: str | None, settings: TextSettings | None) -> set[str]:
+    """Zahlen eines Satzes für number_not_in_quotes: number_set nach number_text."""
+    return number_set(number_text(text, lang, settings))
 
 
 _YEAR = r"(?:19|20)\d\d"
@@ -153,13 +221,22 @@ def _number_parts(text: str) -> set[str]:
     return out
 
 
-def quote_numbers(record: dict) -> set[str]:
-    """Belegte Zahlen: aus allen Zitaten der Belegliste und dem amtlichen Titel."""
+def _evidence(record: dict, settings: TextSettings | None) -> list[tuple[str, str]]:
+    """Belegtexte mit Sprache: Zitate der Belegliste (Sprache des Fakts, sonst die erste
+    Sprache) und der amtliche Titel in jeder Sprache."""
+    base = settings.languages[0] if settings else "de"
+    out = [(x.get("quote", "") or "", x.get("lang") or base) for x in record.get("facts") or []]
+    out += [(t or "", lang) for lang, t in (record.get("title") or {}).items()]
+    return out
+
+
+def quote_numbers(record: dict, settings: TextSettings | None = None) -> set[str]:
+    """Belegte Zahlen: aus allen Zitaten der Belegliste und dem amtlichen Titel, mit settings
+    nach number_text gelesen und mit den Zahlwörtern ihrer Sprache (word_numbers)."""
     out: set[str] = set()
-    for x in record.get("facts") or []:
-        out |= _number_parts(x.get("quote", ""))
-    for t in (record.get("title") or {}).values():
-        out |= _number_parts(t or "")
+    for text, lang in _evidence(record, settings):
+        out |= _number_parts(number_text(text, lang, settings))
+        out |= word_numbers(text, lang, settings)
     return out
 
 
@@ -340,13 +417,12 @@ def rule_findings(
     """Alle regelbasierten Befunde. Ohne source und names fehlen SOURCE_CHECKS."""
     f: list[dict] = []
     facts = {x["id"]: x for x in record.get("facts") or []}
-    allowed_numbers = quote_numbers(record)
+    allowed_numbers = quote_numbers(record, settings)
     units = settings.units
     allowed_units: set[str] = set()
-    for text in [x.get("quote", "") for x in facts.values()] + list(
-        (record.get("title") or {}).values()
-    ):
-        allowed_units |= unit_pairs(text or "", units)
+    for text, text_lang in _evidence(record, settings):
+        allowed_units |= unit_pairs(number_text(text, text_lang, settings), units)
+    months = set().union(*settings.month_numbers.values())
     position_facts = {
         i for i, x in facts.items() if x.get("field") in ("responseProposal", "response")
     }
@@ -369,6 +445,7 @@ def rule_findings(
         return marker_rx.sub(" ", text)
 
     numbers_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
+    words_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     facts_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     for lang in settings.languages:
         title = (record.get("title") or {}).get(lang, "")
@@ -386,7 +463,10 @@ def rule_findings(
                     )
                 )
             plain_joined = unmarked(joined)
-            numbers_by_kind[kind][lang] = numbers_for_comparison(plain_joined, units)
+            numbers_by_kind[kind][lang] = numbers_for_comparison(
+                number_text(plain_joined, lang, settings), units
+            )
+            words_by_kind[kind][lang] = word_numbers(plain_joined, lang, settings)
             facts_by_kind[kind][lang] = {i for s in sentences for i in s.get("facts") or []}
             max_chars = settings.limit(kind, "max_chars")
             limit_chars = settings.limit(kind, "limit_chars", max_chars)
@@ -449,7 +529,7 @@ def rule_findings(
                             **where,
                         )
                     )
-                missing = sorted(number_set(text) - allowed_numbers)
+                missing = sorted(sentence_numbers(text, lang, settings) - allowed_numbers)
                 if missing:
                     f.append(
                         _finding(
@@ -459,7 +539,9 @@ def rule_findings(
                             **where,
                         )
                     )
-                wrong_units = sorted(unit_pairs(text, units) - allowed_units)
+                wrong_units = sorted(
+                    unit_pairs(number_text(text, lang, settings), units) - allowed_units
+                )
                 if wrong_units:
                     f.append(
                         _finding(
@@ -498,7 +580,7 @@ def rule_findings(
                             **where,
                         )
                     )
-                if several_sentences(text):
+                if several_sentences(text, months):
                     f.append(
                         _finding(settings, "several_sentences", "vermutlich mehrere Sätze", **where)
                     )
@@ -546,17 +628,22 @@ def rule_findings(
     base = settings.languages[0]
     for kind in TEXT_KINDS:
         for lang in settings.languages[1:]:
+            # Eine Zahl der einen Sprache fehlt in der anderen, wenn sie dort weder als Ziffer
+            # noch als Zahlwort steht (seit 0.19.1)
             a, b = numbers_by_kind[kind].get(base), numbers_by_kind[kind].get(lang)
-            if a is not None and b is not None and a != b:
-                f.append(
-                    _finding(
-                        settings,
-                        "numbers_differ_between_languages",
-                        f"nur {base}: {sorted(a - b)}, nur {lang}: {sorted(b - a)}",
-                        lang=lang,
-                        text=kind,
+            if a is not None and b is not None:
+                only_a = a - b - words_by_kind[kind][lang]
+                only_b = b - a - words_by_kind[kind][base]
+                if only_a or only_b:
+                    f.append(
+                        _finding(
+                            settings,
+                            "numbers_differ_between_languages",
+                            f"nur {base}: {sorted(only_a)}, nur {lang}: {sorted(only_b)}",
+                            lang=lang,
+                            text=kind,
+                        )
                     )
-                )
             a, b = facts_by_kind[kind].get(base), facts_by_kind[kind].get(lang)
             if a is not None and b is not None and a != b:
                 f.append(

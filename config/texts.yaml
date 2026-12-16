@@ -71,7 +71,11 @@
 #        älterer Prompt-Version (regenerate.on_prompt_change false), bis er gemessen ist.
 # 0.18.1 Messlauf nach dem Audit (16.12.2026): Antrag des Bundesrats in it als Verb («propone di
 #        respingere»), nicht als Hauptwort mit Artikel («chiede il respingere», 3 von 30). Prompts 11.
-version: "0.18.1"
+# 0.19.1 Zahlenregeln ohne Fehlalarm (Fehleranalyse vom 16.12.2026, M1): Zifferngruppen nach
+#        Leerzeichen nur als Tausender («2030 200» sind zwei Zahlen), Datum mit Monatsname als
+#        T.M.JJJJ, Zahlwörter belegen Ziffern, Namen mit Ziffern («COVID-19») sind keine Zahl
+#        (numbers). Ändert Befunde der Zahlenregeln, keinen Text und keine Prompts.
+version: "0.19.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -150,6 +154,69 @@ units:
   billion: "milliarden|milliarde|milliards?|mrd\\.?|mia\\.?|miliard[io]"
   percent: "%|prozent|pour ?cent|per ?cento|percento"
   percentage_point: "prozentpunkte?n?|points? de pourcentage|punti percentuali|punto percentuale"
+
+# Zahlen lesen (0.19.1, docs/texte.md «Zahlen lesen», pipeline/texts/checks.py) für
+# number_not_in_quotes, unit_not_in_quotes und numbers_differ_between_languages. Grundlage:
+# Fehleranalyse vom 16.12.2026 (numbers_differ 13 von 13 falsch, number_not_in_quotes 10 von 15).
+# Jede Liste gilt für Texte ihrer Sprache (Sätze, Zitate in der Sprache des Fakts, Titel),
+# ohne Gross-/Kleinschreibung.
+numbers:
+  # Monatsnamen, Januar bis Dezember: «1. Januar 2027», «1er janvier 2027» und «1° gennaio
+  # 2027» gelten als 1.1.2027 (26.4063, 25.3713). Auch für several_sentences («5. Juni»).
+  months:
+    de: [januar, februar, märz, april, mai, juni, juli, august, september, oktober, november,
+         dezember]
+    fr: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre,
+         décembre]
+    it: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre,
+         novembre, dicembre]
+  # Zahlwörter und Ordinalzahlen: Sie belegen eine Ziffer, lösen aber selbst keinen Befund aus
+  # («sechsten» im Zitat belegt «6e», «six mois» gleicht «6 Monate»; 24.3964, 26.3531). Dazu
+  # die Sektoren (26.3530: «2. und 3. Sektor», «secteurs secondaire et tertiaire»). Ohne 1
+  # (Artikel «ein», «un», «uno»; «prima» heisst auch «vor») und ohne Wörter, die in
+  # Geschäftstexten oft anderes bedeuten: de «achte», «achten» (Verb), fr «neuf» (neu), it
+  # «secondo» (gemäss), «terzi» (Dritte, «Stati terzi»).
+  words:
+    de:
+      "2": [zwei, zweite, zweiten, zweiter, zweites, zweitem]
+      "3": [drei, dritte, dritten, dritter, drittes, drittem]
+      "4": [vier, vierte, vierten, vierter, viertes, viertem]
+      "5": [fünf, fünfte, fünften, fünfter, fünftes, fünftem]
+      "6": [sechs, sechste, sechsten, sechster, sechstes, sechstem]
+      "7": [sieben, siebte, siebten, siebter, siebtes, siebtem]
+      "8": [acht, achter, achtes, achtem]
+      "9": [neun, neunte, neunten, neunter, neuntes, neuntem]
+      "10": [zehn, zehnte, zehnten, zehnter, zehntes, zehntem]
+      "11": [elf, elfte, elften, elfter, elftes, elftem]
+      "12": [zwölf, zwölfte, zwölften, zwölfter, zwölftes, zwölftem]
+    fr:
+      "2": [deux, deuxième, deuxièmes, second, seconde, seconds, secondes, secondaire,
+            secondaires]
+      "3": [trois, troisième, troisièmes, tertiaire, tertiaires]
+      "4": [quatre, quatrième, quatrièmes]
+      "5": [cinq, cinquième, cinquièmes]
+      "6": [six, sixième, sixièmes]
+      "7": [sept, septième, septièmes]
+      "8": [huit, huitième, huitièmes]
+      "9": [neuvième, neuvièmes]
+      "10": [dix, dixième, dixièmes]
+      "11": [onze, onzième, onzièmes]
+      "12": [douze, douzième, douzièmes]
+    it:
+      "2": [due, secondario, secondaria, secondari, secondarie]
+      "3": [tre, terzo, terza, terze, terziario, terziaria, terziari, terziarie]
+      "4": [quattro, quarto, quarta, quarti, quarte]
+      "5": [cinque, quinto, quinta, quinti, quinte]
+      "6": [sei, sesto, sesta, sesti, seste]
+      "7": [sette, settimo, settima, settimi, settime]
+      "8": [otto, ottavo, ottava, ottavi, ottave]
+      "9": [nove, nono, nona, noni, none]
+      "10": [dieci, decimo, decima, decimi, decime]
+      "11": [undici, undicesimo, undicesima, undicesimi, undicesime]
+      "12": [dodici, dodicesimo, dodicesima, dodicesimi, dodicesime]
+  # Namen mit Ziffern: Die Ziffern sind keine Zahl (25.4737, 26.3854: «COVID-19» aus der
+  # amtlichen it-Fassung, de «Long Covid»). Nur nach Prüfung eintragen.
+  names: [COVID-19]
 
 readability:
   # Richtwerte für die einfache Sprache, nur Hinweis. Am Testset zu eichen.

@@ -31,9 +31,9 @@ from .checks import (
     fail_findings,
     intervened_kinds,
     kind_hashes,
-    number_set,
     quote_numbers,
     released_kinds,
+    sentence_numbers,
     texts_hash,
 )
 from .llm import AnswerPending, LlmClient, ModelError, Usage
@@ -923,7 +923,9 @@ def _check_changed(sid: str, replacement: list[dict], wanted: dict) -> None:
     )
     if same_facts and normalize(texts[0]) == normalize(clean(wanted["text"])):
         raise ValueError(f"{sid}: unverändert, der Befund verlangt eine Änderung")
-    found = set().union(*(number_set(t) for t in texts))
+    found = set().union(
+        *(sentence_numbers(t, wanted.get("lang"), wanted.get("settings")) for t in texts)
+    )
     left = sorted(found & set(wanted.get("numbers") or []) - set(wanted.get("allowed") or []))
     if left:
         raise ValueError(f"{sid}: Zahl ohne Beleg steht noch im Satz: {', '.join(left)}")
@@ -960,7 +962,7 @@ def must_change(
     Fakten bisher, Zahlen ohne Beleg, die belegten Zahlen (Zitate, amtlicher Titel) und mit
     settings das Muster der Belegmarken."""
     out: dict[str, dict] = {}
-    allowed = sorted(quote_numbers(record))
+    allowed = sorted(quote_numbers(record, settings))
     strip = marker_pattern(["title", *settings.source_fields]) if settings else None
     for x in fails:
         if x.get("sentence") is None or not x.get("lang") or not x.get("text"):
@@ -977,6 +979,8 @@ def must_change(
                 "numbers": [],
                 "allowed": allowed,
                 "strip": strip,
+                "lang": x["lang"],
+                "settings": settings,
             },
         )
         item["numbers"] += _sentence_numbers(x)
