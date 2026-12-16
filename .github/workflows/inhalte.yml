@@ -82,8 +82,9 @@ jobs:
           echo "ids=${ids% }" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: steps.apply.outputs.ids != ''
-      # KI-Texte aus dem Dashboard: Rohdaten der Legislatur aus den Releases (das Dashboard zeigt
-      # nur die 52. Legislatur), dann Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein
+      # KI-Texte aus dem Dashboard: Rohdaten der Legislaturen der Geschäfte im Entwurf aus den
+      # Releases (Legislatur aus source.snapshot ihrer Datei; das Dashboard zeigt alle Legislaturen
+      # ab der ersten mit KI-Texten), dann Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein
       # Exit-Code ungleich 0 bricht ab, main bleibt unverändert: z. B. Datei inzwischen geändert,
       # oder eine Bearbeitung nennt vermutlich ein Ratsmitglied (mehr Befunde person_name als
       # vorher; Namen dürfen nie ins öffentliche Repo). Andere neue harte Befunde sind erlaubt,
@@ -93,10 +94,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MONITOR_REPO: ${{ github.repository }}
-          LEGISLATURE: "52"
         run: |
           uv sync --locked
-          uv run python -m pipeline.texts download --legislature "$LEGISLATURE"
+          legislatures=$(uv run python - "$RUNNER_TEMP/ids.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          import yaml
+
+          found = set()
+          for bid in Path(sys.argv[1]).read_text(encoding="utf-8").split():
+              path = Path("content/businesses") / f"{bid}.yaml"
+              if path.is_file():
+                  record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+                  snapshot = str((record.get("source") or {}).get("snapshot") or "")
+                  if m := re.search(r"session_(\d+)", snapshot):
+                      found.add(int(m.group(1)) // 100)
+          print(" ".join(str(n) for n in sorted(found)))
+          PY
+          )
+          for legislature in $legislatures; do
+            uv run python -m pipeline.texts download --legislature "$legislature"
+          done
           status=0
           uv run python -m pipeline.texts apply-draft "$RUNNER_TEMP/entwurf.json" \
             --summary "$RUNNER_TEMP/aenderungen-ki.md" || status=$?
