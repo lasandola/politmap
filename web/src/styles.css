@@ -4738,3 +4738,185 @@ main.page.home { background: var(--surface); }
 /* Band der Musterzeilen wie die Tafel: feine Spur, Punkt 13 px in Primär mit weissem Rand */
 .rd-report .pr-row .sb-track { top: 8px; height: 2px; }
 .rd-report .pr-row .sb-dot { top: 2.5px; width: 13px; height: 13px; margin-left: -6.5px; background: var(--primary); box-shadow: 0 0 0 2px var(--surface); }
+/* Tafelgenau: Geschäfte, Abstimmungen */
+/* Abstände der Abschnitte wie auf den Tafeln (64 px, Handy 48 px), nur auf diesen Seiten */
+.business-page .rd-sec, .vote-page .rd-sec, .votes-page .rd-sec, .businesses-page .rd-sec { padding-block: 64px; }
+@media (max-width: 640px) { .business-page .rd-sec, .vote-page .rd-sec, .votes-page .rd-sec, .businesses-page .rd-sec { padding-block: 40px; } }
+
+/* Geschäft: Kopf (Tafeln DSGeschaeft, DSGeschaeftMobil). Titel 40 px, Statuskarte rechts auf Höhe der
+   Titelunterkante; Themen-Chips nur unter 1000 px (die Desktop-Tafel nennt sie in den Angaben). */
+.business-page .rd-hero-title h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+@media (min-width: 1000px) {
+  .business-page .rd-hero.with-aside .rd-hero-in { --hero-aside: 380px; column-gap: 40px; align-items: end; }
+  .business-page .rd-hero .rd-topics { display: none; }
+}
+@media (max-width: 640px) { .business-page .rd-hero-title h1 { font-size: 26px; line-height: 1.18; font-weight: 700; letter-spacing: 0; } }
+.business-page .rd-biz-status { flex-direction: row; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; }
+.rd-biz-status-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1.5px dashed var(--open-line); color: var(--done); }
+.rd-biz-status-ico .status-icon { width: 20px; height: 20px; }
+.rd-biz-status.is-done .rd-biz-status-ico { border: 0; background: var(--done-bg); box-shadow: inset 0 0 0 1px var(--done-line); }
+.rd-biz-status-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.business-page .rd-biz-status strong { font: 700 19px/1.3 var(--font); color: var(--ink); }
+@media (max-width: 640px) {
+  .business-page .rd-biz-status { padding: 14px 16px; gap: 12px; }
+  .rd-biz-status-ico { width: 36px; height: 36px; }
+  .business-page .rd-biz-status strong { font-size: 17px; }
+}
+
+/* Worum es geht: Fassung als grosse Pillen über dem KI-Hinweis, Text 18 px, Knöpfe wie Tafel */
+.ai-pills { display: flex; flex-direction: column; gap: 16px; }
+.ai-pills .ai-head { margin: 0; }
+.ai-pills .ai-body { display: flex; flex-direction: column; gap: 16px; }
+.ai-pills .ai-body > p { margin: 0; }
+.rd-ai-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.rd-ai-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.rd-ai-pill {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 8px 16px; border: 0; border-radius: var(--r-pill);
+  background: var(--panel); color: var(--ink); font: 700 14px/1.2 var(--font); cursor: pointer;
+}
+.rd-ai-pill:hover { background: var(--grey-30); }
+:root[data-theme='dark'] .rd-ai-pill:hover { background: #333333; }
+.rd-ai-pill[aria-checked='true'] { background: var(--primary); color: var(--on-primary); }
+.rd-ai-pill[aria-disabled='true'] { background: transparent; color: var(--sec); box-shadow: inset 0 0 0 1.5px var(--rule); cursor: not-allowed; text-decoration: line-through; text-decoration-thickness: 1px; }
+@media (pointer: coarse) { .rd-ai-pill { min-height: 44px; } }
+.rd-ai-missing { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
+.ai-pills .rd-ai-note { align-self: flex-start; }
+.ai-pills .ai-text, .ai-pills .ai-teaser-text { font: 400 18px/1.5 var(--font); }
+.ai-page-btns { gap: 10px; }
+.ai-page-label { font: 400 13px/1.45 var(--font); color: var(--sec); max-width: 640px; }
+.ai-page-label a { color: var(--sec); }
+@media (max-width: 640px) {
+  .ai-pills .ai-text, .ai-pills .ai-teaser-text { font-size: 16px; line-height: 1.45; }
+  .ai-pills .rd-ai-note { align-self: stretch; }
+  .business-page #reise .rd-sec-head { flex-wrap: nowrap; align-items: flex-start; }
+  .business-page #reise .rd-sec-text { flex: 1 1 auto; }
+}
+
+/* Angaben zum Geschäft */
+.business-page .rd-facts .rd-h3 { font-size: 18px; }
+
+/* Reise: Unterzeile kurz am Handy; Schritte am Handy, der Weg je Vorlage dort auf Wunsch */
+.rd-reise-sub-short { display: none; }
+.rd-steps, .rd-reise-more { display: none; }
+.business-page .rd-reise-card { padding: 20px 24px 8px; }
+.business-page .rd-legend { gap: 8px; }
+.business-page .rd-legend-row { gap: 8px 24px; }
+.rd-reise-detail { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+@media (max-width: 640px) {
+  .rd-reise-sub-long { display: none; }
+  .rd-reise-sub-short { display: inline; }
+  .rd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--rd-steps, 4), minmax(0, 1fr)); gap: 8px; }
+  .rd-reise-more { display: block; margin: 0; }
+  .rd-reise-detail:not(.is-open) { display: none; }
+  .business-page .rd-reise-card { padding-inline: 14px; }
+}
+@media (max-width: 359px) { .rd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; } }
+.rd-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rd-step-track { display: block; height: 6px; border-radius: var(--r-pill); background: var(--rule); }
+.rd-step.is-done .rd-step-track { background: var(--primary); }
+.rd-step-c { font: 700 13px/1.25 var(--font); color: var(--sec); hyphens: manual; overflow-wrap: anywhere; }
+.rd-step.is-done .rd-step-c { color: var(--ink); }
+.rd-step-s { font: 400 12px/1.25 var(--font); color: var(--sec); }
+.rd-step-n { font: 600 12px/1.25 var(--font); color: var(--ink); }
+.rd-step-sq { display: flex; flex-wrap: wrap; gap: 2px; }
+.rd-step-sq i { width: 6px; height: 6px; border-radius: 1px; background: var(--primary); }
+
+/* Alle Abstimmungen und Weiter */
+.business-page .rd-stations > .rd-h3 { font: 700 24px/1.2 var(--font); margin-top: 12px; }
+@media (max-width: 640px) {
+  .business-page .rd-next-all { display: none; }
+  .business-page #weiter .rd-btns { flex-direction: column; gap: 10px; }
+  .business-page #weiter .rd-btns .btn { justify-content: center; text-align: center; }
+  .business-page .rd-next-session { order: -1; background: var(--primary); color: var(--on-primary); }
+  .business-page .rd-next-session:hover { background: var(--primary-hover); color: var(--on-primary); }
+}
+.business-page .rd-legend-row { font-size: 14px; }
+.business-page .rd-legend-row li { gap: 6px; }
+@media (min-width: 641px) { .business-page #weiter .rd-btns .btn { padding-inline: 22px; } }
+
+/* Geschäfte der Session (Tafel DSGeschaefte) */
+.businesses-page .rd-filters-wrap { padding-top: 56px; }
+.businesses-page #abgeschlossen { padding-block: 40px 24px; }
+.businesses-page #in-beratung { padding-top: 24px; }
+.rd-empty-ico { display: flex; align-items: center; gap: 14px; padding: 22px 24px; background: var(--surface); }
+.rd-empty-i { flex: none; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; color: var(--done); }
+.rd-empty-i .status-icon { width: 22px; height: 22px; }
+.rd-more .btn svg { width: 20px; height: 20px; }
+@media (max-width: 640px) { .businesses-page .rd-filters-wrap { padding-top: 32px; } .businesses-page #abgeschlossen { padding-block: 32px 16px; } .businesses-page #in-beratung { padding-top: 16px; } }
+.rd-lead-l strong { font-weight: 700; color: var(--on-brand); }
+.rd-bcard { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 16px 28px; padding: 20px 24px; }
+.rd-cline { grid-template-columns: 110px 140px minmax(0, 1fr); gap: 4px 12px; }
+.rd-ctag { font-size: 13px; }
+.rd-ckey { font-size: 14px; }
+@media (max-width: 900px) { .rd-bcard { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .rd-bcard { padding: 16px 18px; } .rd-cline { grid-template-columns: auto minmax(0, 1fr); } }
+
+/* Abstimmung (Tafel DSAbstimmung): Titel 40 px, Sitzbild breiter rechts, darin zuerst das Halbrund */
+.vote-page .rd-hero-title h1 { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+@media (min-width: 1000px) { .vote-page .rd-hero.with-aside .rd-hero-in { --hero-aside: 520px; column-gap: 40px; } }
+@media (max-width: 640px) { .vote-page .rd-hero-title h1 { font-size: 28px; line-height: 1.15; } }
+.vote-page .rd-seats { padding: 24px 28px; border-radius: 16px; gap: 14px; }
+.vote-page .rd-seats .hemi-svg { order: 1; }
+.vote-page .rd-seats .hemi-legend { order: 2; justify-content: center; }
+.vote-page .rd-seats .hemi-controls { order: 3; justify-content: center; }
+.vote-page .rd-seats .hemicycle > .note { order: 4; text-align: center; }
+.vote-page .rd-lead-main { font-size: 20px; line-height: 1.4; }
+.vote-page .rd-lead-main strong { font-weight: 700; }
+
+/* Wer mit wem: Zeichen | Einordnung und Vergleich | Band */
+.rd-why.has-glyph { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px 28px; align-items: center; padding: 24px; }
+.rd-why-glyph { display: flex; justify-content: center; }
+.rd-why-glyph .pg-cell { width: 16px; height: 16px; }
+.rd-why-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rd-why .badge { align-self: flex-start; }
+.rd-why .vote-usual { background: none; padding: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 8px 28px; align-items: center; }
+.rd-why .vote-usual p { font: 400 18px/1.4 var(--font); max-width: none; }
+.rd-why .usual-band { flex-direction: column; align-items: flex-start; gap: 4px; }
+.rd-why .usual-band .scale-band { width: 100%; --ring: var(--surface); }
+.rd-why-note { margin: 0; font: 400 14px/1.45 var(--font); color: var(--sec); max-width: 760px; }
+.rd-why-note a { color: var(--sec); }
+@media (max-width: 900px) {
+  .rd-why.has-glyph { grid-template-columns: minmax(0, 1fr); }
+  .rd-why-glyph { justify-content: flex-start; }
+  .rd-why .vote-usual { grid-template-columns: minmax(0, 1fr); }
+  .rd-why .usual-band .scale-band { width: 260px; max-width: 100%; }
+}
+@media (max-width: 640px) { .rd-why .vote-usual p { font-size: 16px; } }
+
+/* Stimmen pro Fraktion: Schrift wie Tafel */
+@media (min-width: 641px) {
+  .vote-page .vote-table { font-size: 16px; }
+  .vote-page .vote-table th, .vote-page .vote-table td { padding: 12px; }
+  .vote-page .vote-table thead th { font: 600 14px var(--font); color: var(--ink); }
+}
+
+/* Das Geschäft: ein Satz mit KI-Kennzeichnung */
+.rd-biz-ai { margin: 0; display: flex; align-items: center; gap: 10px; font: 400 16px/1.45 var(--font); }
+.rd-biz-ai .rd-ai-icon { width: 32px; height: 32px; }
+.rd-biz-ai strong { font-weight: 700; }
+.vote-page .rd-lead-main { display: block; }
+.vote-page .rd-seats-head { align-self: stretch; }
+
+/* Abstimmungen der Session (Tafel DSAbstimmungen): Filter und Legende über dem Abschnitt */
+.votes-page .rd-filters-wrap { padding-top: 56px; gap: 16px; }
+.votes-page #nach-tag { padding-top: 32px; }
+.rd-run-h { font-size: 17px; }
+.rd-days .rd-row-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rd-run-more { align-self: flex-start; margin: 0 0 0 14px; min-height: 32px; font: 400 14px var(--font); color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
+.rd-run-more:hover { color: var(--ink); }
+@media (pointer: coarse) { .rd-run-more { min-height: 44px; } }
+.rd-day-more { margin: 0; }
+.rd-day-more .btn svg { width: 20px; height: 20px; }
+.rd-acc-body > .rd-run + .rd-run, .rd-acc-body .rd-run { margin-top: 0; }
+@media (max-width: 640px) { .votes-page .rd-filters-wrap { padding-top: 32px; } .votes-page #nach-tag { padding-top: 24px; } }
+@media (min-width: 641px) {
+  .rd-filters .rd-field select { max-width: 260px; text-overflow: ellipsis; }
+  .votes-page .rd-acc-n { font-size: 15px; }
+  .votes-page .rd-acc-t { font-size: 24px; }
+}
+.rd-days .rd-chev, .rd-stations .rd-chev { width: 28px; height: 28px; }
+@media (max-width: 640px) { .ai-pills .ai-head .rd-ai-note { display: flex; width: 100%; } }
+/* Reise schmaler als die Desktop-Breite (auch Tablet): Titel der Vorlage über der Grafik statt in einer Spalte von 0 px */
+.rd-reise-grid.is-narrow .rd-reise-row, .rd-reise-grid.is-narrow .rd-reise-head { grid-template-columns: max-content; row-gap: 10px; }
+.rd-reise-grid.is-narrow .rd-reise-head > div:empty { display: none; }
+.rd-reise-grid.is-narrow .rd-reise-label { max-width: var(--rd-view); }

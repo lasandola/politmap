@@ -9,6 +9,9 @@ import { markParts, markRanges } from '../lib/search'
 import { businessRuns } from '../lib/votes'
 import { shownSubject } from '../lib/voteText'
 
+const RUNS = 3 // Geschäfte je Tag vor «Alle n Abstimmungen dieses Tages», nur Anzeige
+const ROWS = 4 // Abstimmungen je Geschäft vor «Alle n Abstimmungen zu …», nur Anzeige
+
 interface Props {
   report: SessionReport
   council: CouncilSlug
@@ -31,6 +34,8 @@ interface Props {
 export function VoteDays({ report, council, scope, votes, runsOpen = false, mark, level = 2, newestFirst = false }: Props) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [fullDay, setFullDay] = useState<Record<string, boolean>>({})
+  const [fullRun, setFullRun] = useState<Record<string, boolean>>({})
   const byDay = report.sittingDays.map((day, i) => ({ day, n: i + 1, votes: votes.filter((v) => v.sittingDay === i + 1) })).filter((d) => d.votes.length > 0)
   const days = newestFirst ? byDay.map((d) => ({ ...d, votes: [...d.votes].reverse() })).reverse() : byDay
   const title = (text: string) =>
@@ -63,21 +68,49 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
             onToggle={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
           >
             {isOpen &&
-              businessRuns(votes).map((run) => {
-                const first = run.items[0]
+              (() => {
+                const runs = businessRuns(votes)
+                // Tafel DSAbstimmungen: je Tag zuerst die ersten Geschäfte mit je einigen Abstimmungen, der Rest
+                // auf Knopfdruck an Ort (die Zahl im Knopf ist genau das, was danach erscheint). Bei Suche alles.
+                const whole = runsOpen || !!mark || fullDay[key]
+                const shownRuns = whole ? runs : runs.slice(0, RUNS)
                 return (
-                  <div key={first.id} className="rd-run">
-                    <H className="rd-run-h">
-                      {first.business.number && <span className="rd-run-n">{first.business.number}</span>} {title(pick(first.business.title, lang).trim())}
-                    </H>
-                    <ul className="rd-rows">
-                      {run.items.map((v) => (
-                        <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} />
-                      ))}
-                    </ul>
-                  </div>
+                  <>
+                    {shownRuns.map((run) => {
+                      const first = run.items[0]
+                      const runKey = `${key}-${first.id}`
+                      const cut = !whole && !fullRun[runKey] && !!first.business.number && run.items.length > ROWS + 1
+                      return (
+                        <div key={first.id} className="rd-run">
+                          <H className="rd-run-h">
+                            {first.business.number && <span className="rd-run-n">{first.business.number}</span>} {title(pick(first.business.title, lang).trim())}
+                          </H>
+                          <ul className="rd-rows">
+                            {(cut ? run.items.slice(0, ROWS) : run.items).map((v) => (
+                              <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} />
+                            ))}
+                          </ul>
+                          {cut && (
+                            <button type="button" className="link-button rd-run-more" onClick={() => setFullRun((o) => ({ ...o, [runKey]: true }))}>
+                              {m.rd.votes.runAll(run.items.length, first.business.number!)}
+                            </button>
+                          )}
+                        </div>
+                      )
+                    })}
+                    {!whole && (runs.length > RUNS || shownRuns.some((r) => !fullRun[`${key}-${r.items[0].id}`] && !!r.items[0].business.number && r.items.length > ROWS + 1)) && (
+                      <p className="rd-day-more">
+                        <button type="button" className="btn btn-secondary" onClick={() => setFullDay((o) => ({ ...o, [key]: true }))}>
+                          {m.rd.votes.dayAll(votes.length)}
+                          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </button>
+                      </p>
+                    )}
+                  </>
                 )
-              })}
+              })()}
           </RdAccordion>
         )
       })}

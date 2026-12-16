@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import type { GroupCode, SessionReport } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
-import {} from '../layout/RdParts'
+import { BoldCount } from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
@@ -105,10 +105,11 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
         title={m.rd.votes.title(name)}
         titleAside={councilSwitch}
       >
-        <p className="rd-lead-sub rd-lead-l">{m.rd.votes.lead(all.length, days, done, newestFirst)}</p>
+        <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.votes.lead(all.length, days, done, newestFirst)} /></p>
       </PageHero>
 
-      <PageSection id="nach-tag" title={m.rd.votes.byDay} share={false}>
+      {/* Filter und Legende über dem Abschnitt wie auf der Tafel DSAbstimmungen */}
+      <div className="wrap rd-filters-wrap">
         <div className="rd-filters" role="group" aria-label={m.votes.filters}>
           <label className="rd-field rd-search">
             <span className="visually-hidden">{m.rd.list.search}</span>
@@ -200,6 +201,9 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
             </button>
           )}
         </p>
+      </div>
+
+      <PageSection id="nach-tag" title={m.rd.votes.byDay} share={false}>
         {shown.length === 0 && <EmptyState>{m.votes.none}</EmptyState>}
         <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
       </PageSection>

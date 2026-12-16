@@ -116,7 +116,7 @@ export function Reise({ item, classes, laneLabel }: { item: BusinessAcross; clas
   // «Schluss» nur, wenn bei einer Vorlage eine Schlussabstimmung sicher aussteht (lib/reise.ts)
   const anyFinal = reise.rows.some((r) => r.tail?.kind === 'agreed' && r.tail.finalPending)
   const inner = (
-    <div className="rd-reise-grid" style={{ ['--rd-label' as string]: wide ? `${LABEL_COL}px` : '0px', ['--rd-view' as string]: `${available}px` }}>
+    <div className={`rd-reise-grid${wide ? '' : ' is-narrow'}`} style={{ ['--rd-label' as string]: wide ? `${LABEL_COL}px` : '0px', ['--rd-view' as string]: `${available}px` }}>
       <div className="rd-reise-head">
         {wide && <div />}
         <Header g={g} rounds={reise.rounds} item={item} lang={lang} endLabel={anyFinal ? m.rd.biz.end : ''} wide={wide} />
@@ -157,12 +157,17 @@ function Header({ g, rounds, item, lang, endLabel, wide }: { g: ReiseGeometry; r
   })
   const fmt = new Intl.DateTimeFormat(m.locale, wide ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'numeric' })
   const day = (iso: string) => fmt.format(new Date(`${iso}T12:00:00`))
+  const placed = bands.map((b) => ({ ...b, x1: g.xs[b.from] - g.step / 2 + 1, w: g.xs[b.to] - g.xs[b.from] + g.step - 2 }))
+  const fits = (b: { title: string; w: number }) => b.w >= b.title.length * 6.1 + 10
+  // Passt ein Name nicht, stehen alle Bänder ohne Jahr (wie auf der Tafel: «Herbstsession», «Wintersession»);
+  // die Daten darunter und die Liste der Abstimmungen nennen das Jahr
+  const short = placed.some((b) => b.title && !fits(b))
   return (
     <svg className="rd-reise-dates" width={g.width} height={56} aria-hidden="true">
-      {bands
-        .map((b) => ({ ...b, x1: g.xs[b.from] - g.step / 2 + 3, w: g.xs[b.to] - g.xs[b.from] + g.step - 6 }))
+      {placed
+        .map((b) => (short ? { ...b, title: b.title.replace(/\s+\d{4}$/, '') } : b))
         // Band nur, wenn der Name der Session hineinpasst (sonst bleiben die Daten allein)
-        .filter((b) => b.title && b.w >= b.title.length * 6.6 + 12)
+        .filter((b) => b.title && fits(b))
         .map((b) => (
           <g key={`${b.from}`}>
             <rect className="rd-band" x={b.x1} y={4} width={b.w} height={20} rx={10} />
@@ -309,7 +314,7 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
   return (
     <div className="rd-legend">
       {(present.size > 0 || open) && (
-        <ul className="rd-legend-row" aria-label={m.rd.biz.decisions}>
+        <ul className="rd-legend-row rd-legend-dec" aria-label={m.rd.biz.decisions}>
           {order
             .filter((c) => present.has(c))
             .map((c) => (
@@ -328,14 +333,20 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
               {m.rd.biz.open}
             </li>
           )}
+          <li>
+            <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
+            {m.rd.biz.squareKey}
+          </li>
         </ul>
       )}
-      <ul className="rd-legend-row" aria-label={m.rd.biz.squares}>
-        <li>
-          <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
-          {m.rd.biz.squareKey}
-        </li>
-      </ul>
+      {!(present.size > 0 || open) && (
+        <ul className="rd-legend-row" aria-label={m.rd.biz.squares}>
+          <li>
+            <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
+            {m.rd.biz.squareKey}
+          </li>
+        </ul>
+      )}
       {patterns.map((p) => (
         <ul key={p.council} className="rd-legend-row" aria-label={m.rd.biz.patternsOf(m.council[COUNCIL[p.council]])}>
           <li className="rd-legend-k" aria-hidden="true">
