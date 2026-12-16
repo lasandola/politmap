@@ -745,22 +745,24 @@ def _run_each(
                 print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (source_changed)")
                 continue
             write = action == "generate"
-            # Nur neu schreiben: Text mit aktueller Prüfung und gesperrter Textart (rewrite_kinds)
+            # Nur neu schreiben: Text mit aktueller Prüfung oder nicht übersetzt (gesperrte
+            # deutsche Fassung) und gesperrter Textart (rewrite_kinds)
             rewrite_only = False
+            state = None
             if not write:
                 result.generated[bid] = "skipped"
                 state = _check_state(existing, src, checker, only_writer=writer.key)
-                if state == "current" and settings.rewrite_rounds:
+                if state in ("current", "untranslated") and settings.rewrite_rounds:
                     # Heutige Regeln, wie nach dem Neuschreiben (sonst entscheiden alte Befunde)
                     apply_rule_checks(existing, settings, src, names)
-                rewrite_only = state == "current" and bool(rewrite_kinds(existing, settings))
+                    rewrite_only = bool(rewrite_kinds(existing, settings))
                 if state and not rewrite_only:
                     result.checked[bid] = state
                     continue
             if budget.exhausted():
                 if write:
                     result.generated[bid] = "budget"
-                result.checked[bid] = "current" if rewrite_only else "budget"
+                result.checked[bid] = state if rewrite_only else "budget"
                 if rewrite_only:
                     result.rewritten[bid] = "budget"
                 continue
@@ -773,7 +775,7 @@ def _run_each(
                 )
                 result.generated[bid] = outcome
                 waiting.extend(paths)
-            state = "current" if rewrite_only else None
+            state = state if rewrite_only else None
             state = state or _check_state(record, src, checker, only_writer=writer.key)
             if state:
                 result.checked[bid] = state
@@ -816,6 +818,12 @@ def _run_each(
                         label,
                         waiting,
                     )
+                    if (
+                        result.rewritten[bid] == "accepted"
+                        and result.checked[bid] == "untranslated"
+                    ):
+                        # Danach übersetzt und geprüft (rewrite_record)
+                        result.checked[bid] = "checked"
             budget.finish(start)
     finally:
         for client, _ in clients.values():

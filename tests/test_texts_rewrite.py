@@ -45,9 +45,13 @@ def _second_texts() -> dict:
     return texts
 
 
-def _server(log: list, flags, second=_second_texts):
+def _fixed(sid, s):
+    return [{"text": FIXED, "facts": ["f1"]}]
+
+
+def _server(log: list, flags, second=_second_texts, first=lambda: TEXTS, fix=_fixed):
     """Nachgebauter Server. flags(n) gibt die Befunde der n-ten deutschen Prüfung (ab 1),
-    second() die Texte beim Neuschreiben."""
+    first() die Texte beim ersten Schreiben, second() beim Neuschreiben, fix die Korrektur."""
     state = {"de_checks": 0, "writes": 0}
 
     def handler(request):
@@ -58,10 +62,10 @@ def _server(log: list, flags, second=_second_texts):
             state["de_checks"] += 1
             content = check_answer(user, flags(state["de_checks"]))
         elif "korrigierst nur" in system:
-            content = answer(system, user, fix=lambda sid, s: [{"text": FIXED, "facts": ["f1"]}])
+            content = answer(system, user, fix=fix)
         elif "drei kurze Texte" in system:
             state["writes"] += 1
-            content = answer(system, user, texts=TEXTS if state["writes"] == 1 else second())
+            content = answer(system, user, texts=first() if state["writes"] == 1 else second())
         else:
             content = answer(system, user)
         return httpx.Response(
@@ -399,3 +403,186 @@ def test_previous_leaves_out_sentences_with_a_name(source, monkeypatch):  # noqa
     rewrite = out["generated"]["rewrite"]
     assert rewrite["previous"]["summary"][0] == ""
     assert named not in json.dumps(rewrite, ensure_ascii=False)
+
+
+# Nicht übersetzt (untranslated_reason): Regelbefund in de, den die Korrektur nicht behebt
+
+
+def _unknown_fact(*kinds) -> dict:
+    """Texte mit einem Fakt, der nicht in der Belegliste steht (unknown_fact, fail in de)."""
+    texts = copy.deepcopy(TEXTS)
+    for kind in kinds:
+        texts["de"][kind][0]["facts"] = ["f9"]
+    return texts
+
+
+def _no_fix(sid, s):
+    """Korrektur, die wieder einen unbekannten Fakt nennt: Antwort ungültig."""
+    return [{"text": "Gemeinden bekommen Geld.", "facts": ["f9"]}]
+
+
+# Verhalten bis 0.16.0: jede gesperrte deutsche Textart verhindert die Übersetzung
+WHOLE = _settings(
+    lambda r: (r["release"].update(per_kind=False), r["correction"].update(rewrite=0))
+)
+
+
+def test_untranslated_kinds_and_conditions():
+    def untranslated(r):
+        r["generated"]["translation"] = {"from": "de", "languages": [], "skipped": "…"}
+        r["checks"]["ai"] = None
+        r["checks"]["rules"] = [
+            {"check": "unknown_fact", "level": "fail", "lang": "de", "text": "summaryEasy"},
+            {"check": "missing_text", "level": "fail", "lang": "fr", "text": "teaser"},
+            {"check": "readability", "level": "warn", "lang": "de", "text": "summary"},
+        ]
+
+    assert rewrite_kinds(_record(x=untranslated), SETTINGS) == ("summaryEasy",)
+    assert rewrite_kinds(_record(x=untranslated), NO_REWRITE) == ()
+
+    def without_kind(r):
+        untranslated(r)
+        r["checks"]["rules"].append({"check": "quote_not_found", "level": "fail", "lang": "de"})
+
+    def with_ai(r):
+        untranslated(r)
+        r["checks"]["ai"] = {"model": {"family": "mistral"}, "findings": []}
+
+    for change in (without_kind, with_ai):
+        assert rewrite_kinds(_record(x=change), SETTINGS) == (), change.__name__
+
+
+def test_untranslated_reason_with_release_per_kind():
+    from pipeline.texts.generate import untranslated_reason
+
+    def fails(*kinds):
+        rules = [{"check": "unknown_fact", "level": "fail", "lang": "de", "text": k} for k in kinds]
+        return _record(x=lambda r: r["checks"].update(rules=rules))
+
+    assert untranslated_reason(fails("summaryEasy"), SETTINGS) is None
+    assert untranslated_reason(fails("summary", "summaryEasy"), SETTINGS) is None
+    assert untranslated_reason(fails("teaser"), SETTINGS) == (
+        "deutsche Fassung nach der Korrektur mit Befund fail: unknown_fact"
+    )
+    assert untranslated_reason(fails(None), SETTINGS) is not None
+    assert untranslated_reason(fails("summaryEasy"), WHOLE) is not None
+
+
+def test_new_text_with_blocked_german_kind_is_translated_and_rewritten(api, raw, tmp_path):  # noqa: F811
+    """Sperrt ein Regelbefund nur die einfache Sprache, wird übersetzt und geprüft; danach
+    schreibt der Schreiber die einfache Sprache neu."""
+    log: list = []
+    api["transport"] = _server(
+        log,
+        lambda n: [],
+        second=lambda: TEXTS,
+        first=lambda: _unknown_fact("summaryEasy"),
+        fix=_no_fix,
+    )
+    content = tmp_path / "content"
+    result = _run(SETTINGS, raw, content)
+    assert result.error is None
+    kinds = _systems(log)
+    assert kinds[:4] == ["facts", "texts", "correct", "correct"]
+    assert kinds[4:9] == ["translate", "translate", "check", "check", "check"]
+    assert result.rewritten[20260001] == "accepted"
+    record = store.load(20260001, content)
+    assert record["generated"]["rewrite"]["kinds"] == ["summaryEasy"]
+    assert released_kinds(record, SETTINGS)[0] == ("teaser", "summary", "summaryEasy")
+
+
+def test_untranslated_text_of_an_earlier_run_is_rewritten(api, raw, tmp_path):  # noqa: F811
+    """Text eines früheren Laufs, nicht übersetzt: Der Lauf schreibt die gesperrte Textart
+    neu, übersetzt und prüft alle Textarten."""
+    log: list = []
+    api["transport"] = _server(
+        log,
+        lambda n: [],
+        second=lambda: TEXTS,
+        first=lambda: _unknown_fact("summaryEasy"),
+        fix=_no_fix,
+    )
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    before = store.load(20260001, content)
+    assert before["generated"]["translation"]["skipped"].endswith("fail: unknown_fact")
+    assert before["checks"]["ai"] is None and released_kinds(before, SETTINGS)[0] == ()
+    log.clear()
+    result = _run(SETTINGS, raw, content)
+    assert _systems(log) == ["texts", "translate", "translate", "check", "check", "check"]
+    assert result.generated[20260001] == "skipped"
+    assert result.checked[20260001] == "checked"
+    assert result.rewritten[20260001] == "accepted"
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["kinds"] == ["summaryEasy"]
+    # Im Hinweis und im Protokoll nur die Befunde der deutschen Fassung
+    assert {(x["lang"], x["text"]) for x in rewrite["before"]} == {("de", "summaryEasy")}
+    assert "(fr)" not in log[0]["messages"][1]["content"]
+    assert record["generated"]["translation"] == {"from": "de", "languages": ["fr", "it"]}
+    assert record["texts"]["de"]["teaser"] == TEXTS["de"]["teaser"]
+    assert len(record["texts"]["it"]["summary"]) == len(TEXTS["de"]["summary"])
+    assert released_kinds(record, SETTINGS)[0] == ("teaser", "summary", "summaryEasy")
+    assert record["checks"]["ai"]["usage"]["calls"] == 3
+    assert result.budget.per_model["mistral-small-4"].calls == 3
+
+
+def test_untranslated_rewrite_frees_the_clean_kinds(api, raw, tmp_path):  # noqa: F811
+    """Bleibt die neu geschriebene Textart gesperrt, werden die übrigen trotzdem frei."""
+    log: list = []
+    still = lambda: _unknown_fact("summaryEasy")  # noqa: E731
+    api["transport"] = _server(log, lambda n: [], second=still, first=still, fix=_no_fix)
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    result = _run(SETTINGS, raw, content)
+    assert result.rewritten[20260001] == "accepted"
+    record = store.load(20260001, content)
+    assert record["generated"]["rewrite"]["released"] == ["teaser", "summary"]
+    assert record["texts"]["de"]["summaryEasy"][0]["facts"] == ["f9"]
+    assert released_kinds(record, SETTINGS)[0] == ("teaser", "summary")
+
+
+def test_untranslated_rewrite_stops_when_every_kind_stays_blocked(api, raw, tmp_path):  # noqa: F811
+    """Teaser bleibt in de gesperrt (sperrt das ganze Geschäft): keine Übersetzung, keine
+    Prüfung, Stand von vorher."""
+    log: list = []
+    every = lambda: _unknown_fact("teaser", "summary", "summaryEasy")  # noqa: E731
+    api["transport"] = _server(log, lambda n: [], second=every, first=every, fix=_no_fix)
+    content = tmp_path / "content"
+    result = _run(SETTINGS, raw, content)
+    assert result.error is None
+    assert result.checked[20260001] == "untranslated"
+    assert result.rewritten[20260001] == "rejected"
+    assert _systems(log)[-1] == "texts" and "translate" not in _systems(log)
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["kinds"] == ["teaser", "summary", "summaryEasy"]
+    assert rewrite["stopped"].startswith("deutsche Fassung mit Befund fail in teaser")
+    assert rewrite["accepted"] is False and rewrite["usage"]["checker"]["calls"] == 0
+    assert record["checks"]["ai"] is None
+    assert record["generated"]["translation"]["skipped"]
+
+
+def test_untranslated_rewrite_rejected_after_the_check(api, raw, tmp_path):  # noqa: F811
+    """Sperrt die Prüfung danach den Teaser: Stand von vorher (nicht übersetzt, ohne
+    Prüfung), der Verbrauch des Prüfers steht im Protokoll und im Kostendeckel."""
+    log: list = []
+    api["transport"] = _server(
+        log,
+        lambda n: [_teaser_finding()],
+        second=lambda: TEXTS,
+        first=lambda: _unknown_fact("summaryEasy"),
+        fix=_no_fix,
+    )
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    result = _run(SETTINGS, raw, content)
+    assert result.checked[20260001] == "untranslated"
+    assert result.rewritten[20260001] == "rejected"
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["accepted"] is False and rewrite["released"] == []
+    assert record["checks"]["ai"] is None and set(record["texts"]) == {"de"}
+    assert record["generated"]["translation"]["skipped"]
+    assert rewrite["usage"]["checker"]["calls"] == 3
+    assert result.budget.per_model["mistral-small-4"].calls == 3
