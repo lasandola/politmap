@@ -599,6 +599,7 @@ const fr: Messages = {
     of: (n, counted) => `${n} sur ${counted}`,
     groupsTitle: 'Les groupes',
     groupsSub: 'Comment un groupe a-t-il voté sur toute la législature, avec qui a-t-il formé des majorités\u202f?',
+    groupsSubSession: 'Cohésion et concordance de chaque groupe durant cette session.',
     nextTitle: 'Pour continuer',
     allVotes: 'Tous les votes',
     workshopShort: 'Atelier pour spécialistes',
@@ -672,6 +673,8 @@ const fr: Messages = {
   patterns: {
     title: (k) => (k === 1 ? 'Le schéma le plus fréquent de cette session' : `Les ${['', '', 'deux', 'trois', 'quatre'][k] ?? k} schémas de cette session`),
     sub: 'Un clic met en évidence les votes dans les objets et dans le déroulement.',
+    subCounted: (n) => `En haut les groupes de la majorité, en bas les autres. ${n === 1 ? '1 vote compté' : `${n} votes comptés`}.`,
+    bandNote: (prev) => (prev ? 'Bande\u202f: sessions de la législature précédente, point\u202f: cette session.' : 'Bande\u202f: sessions précédentes de cette législature, point\u202f: cette session.'),
     howTo: 'Mode de lecture',
     toMethodPatterns: 'Les schémas dans la méthode',
     toMethodScale: 'Comment la bande est calculée',
@@ -702,6 +705,8 @@ const fr: Messages = {
     allVotes: (n) => `Les ${n} votes`,
     toVote: 'Vers le vote',
     showAll: (n) => `Afficher les ${n} objets`,
+    introOrder: 'Les objets avec le plus de votes comptés d’abord. La barre montre combien de fois chaque schéma a formé la majorité.',
+    showAllCounted: (n) => `Les ${n} objets avec des votes comptés`,
     showFewer: 'Afficher moins',
     notCounted: (items) => `Sans vote compté, car presque unanime ou à égalité : ${items}`,
     countedOf: (n, all) => `${n} comptés sur ${all}`,
@@ -1187,6 +1192,8 @@ const fr: Messages = {
   legBoth: {
     kicker: (from, to) => `Législature · deux conseils · ${from} – ${to}`,
     kickerSince: (from) => `Législature · deux conseils · depuis le ${from}`,
+    bilanzKicker: (from, to) => `Bilan · deux conseils · ${from} – ${to}`,
+    bilanzKickerSince: (from) => `Bilan · deux conseils · depuis ${from}`,
     lead: (total, nr, sr, both) =>
       `Le Conseil national et le Conseil des États ont voté sur ${total} durant cette législature\u202f: ${nr} au Conseil national, ${sr} au Conseil des États, dont ${both} dans les deux.`,
     leadOne: (council, total) => `Le ${council} a voté sur ${total} durant cette législature.`,

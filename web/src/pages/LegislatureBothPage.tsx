@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { CouncilKey, LegislatureBoth, LegislatureBothSession, ScopeIndex, SessionHead } from '../data/types'
-import { formatDay, listJoin, pct, pick, useI18n } from '../i18n'
+import { formatDay, formatMonthYear, listJoin, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
@@ -15,7 +15,7 @@ import { usePageHead } from '../lib/pageHead'
 import { useStandHeads } from '../lib/standHeads'
 import { type CouncilSlug, legBusinessesPath, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
-import { legSessionLine, legSessionsState } from '../lib/sessionView'
+import { legSessionLine } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useReportHead } from '../lib/useReport'
@@ -39,7 +39,6 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
   const lead = nr && sr ? m.legBoth.lead(total, nr.businesses, sr.businesses, data.businesses.both) : councils.length ? m.legBoth.leadOne(m.council[COUNCIL[councils[0]]], total) : ''
   const [leadA, ...leadB] = lead.split(total)
   const provisional = data.status === 'provisional'
-  const state = legSessionsState(data.sessions)
   const hubs = useHubs(data.legislature, data.reports)
   const k = Math.max(0, ...hubs.map((h) => Math.min(4, h.patterns.items.length)))
   const newest = data.sessions.at(-1)
@@ -69,8 +68,7 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
         crumbs={[{ label: title }]}
         tags={
           <>
-            <span className="tag tag-outline">{provisional ? m.legBoth.kickerSince(formatDay(data.start, m, true)) : m.legBoth.kicker(formatDay(data.start, m, true), formatDay(data.end, m, true))}</span>
-            {state.count > 0 && <span className="tag tag-outline">{m.legBoth.sessions(state.count, state.running)}</span>}
+            <span className="tag tag-outline">{provisional ? m.legBoth.bilanzKickerSince(formatMonthYear(data.start, m)) : m.legBoth.bilanzKicker(formatMonthYear(data.start, m), formatMonthYear(data.end, m))}</span>
             <StandCapsule heads={standHeads} />
           </>
         }
@@ -139,7 +137,7 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
             {m.rd.legList.toLeg} <span aria-hidden="true">→</span>
           </Link>
           {councils.map((c) => (
-            <Link key={c} className="btn btn-secondary" href={reportPath(lang, c, `leg${data.legislature}`)}>
+            <Link key={c} className="btn btn-tertiary" href={reportPath(lang, c, `leg${data.legislature}`)}>
               {m.legBoth.toCouncilCta[COUNCIL[c]]} <span aria-hidden="true">→</span>
             </Link>
           ))}

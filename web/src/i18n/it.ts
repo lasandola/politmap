@@ -601,6 +601,7 @@ const it: Messages = {
     of: (n, counted) => `${n} su ${counted}`,
     groupsTitle: 'I gruppi',
     groupsSub: 'Come ha votato un gruppo sull’intera legislatura, con chi ha formato maggioranze?',
+    groupsSubSession: 'Coesione e concordanza di ciascun gruppo in questa sessione.',
     nextTitle: 'Continua',
     allVotes: 'Tutte le votazioni',
     workshopShort: 'Laboratorio per specialisti',
@@ -674,6 +675,8 @@ const it: Messages = {
   patterns: {
     title: (k) => (k === 1 ? 'Lo schema più frequente in questa sessione' : `I ${['', '', 'due', 'tre', 'quattro'][k] ?? k} schemi in questa sessione`),
     sub: 'Un clic evidenzia le votazioni negli oggetti e nello svolgimento.',
+    subCounted: (n) => `In alto i gruppi della maggioranza, in basso gli altri. ${n === 1 ? '1 votazione contata' : `${n} votazioni contate`}.`,
+    bandNote: (prev) => (prev ? 'Fascia: sessioni della legislatura precedente, punto: questa sessione.' : 'Fascia: sessioni precedenti di questa legislatura, punto: questa sessione.'),
     howTo: 'Come leggere',
     toMethodPatterns: 'Gli schemi nel metodo',
     toMethodScale: 'Come si calcola la fascia',
@@ -704,6 +707,8 @@ const it: Messages = {
     allVotes: (n) => `Tutte le ${n} votazioni`,
     toVote: 'Alla votazione',
     showAll: (n) => `Mostra tutti i ${n} oggetti`,
+    introOrder: 'Prima gli oggetti con più votazioni contate. La barra mostra quante volte ciascuno schema ha formato la maggioranza.',
+    showAllCounted: (n) => `Tutti i ${n} oggetti con votazioni contate`,
     showFewer: 'Mostra meno',
     notCounted: (items) => `Senza votazione contata, perché quasi unanime o in parità: ${items}`,
     countedOf: (n, all) => `${n} contate su ${all}`,
@@ -1193,6 +1198,8 @@ const it: Messages = {
   legBoth: {
     kicker: (from, to) => `Legislatura · entrambe le Camere · ${from} – ${to}`,
     kickerSince: (from) => `Legislatura · entrambe le Camere · dal ${from}`,
+    bilanzKicker: (from, to) => `Bilancio · entrambe le Camere · ${from} – ${to}`,
+    bilanzKickerSince: (from) => `Bilancio · entrambe le Camere · da ${from}`,
     lead: (total, nr, sr, both) =>
       `Il Consiglio nazionale e il Consiglio degli Stati hanno votato in questa legislatura su ${total}: ${nr} nel Consiglio nazionale, ${sr} nel Consiglio degli Stati, di cui ${both} in entrambi.`,
     leadOne: (council, total) => `Il ${council} ha votato in questa legislatura su ${total}.`,

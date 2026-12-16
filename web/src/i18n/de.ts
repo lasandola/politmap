@@ -635,6 +635,7 @@ const de = {
     // Abschnitt «Die Fraktionen» vor den weiteren Links (Tafel IARat, 11.12.2026)
     groupsTitle: 'Die Fraktionen',
     groupsSub: 'Wie stimmte eine Fraktion über die ganze Legislatur, mit wem bildete sie Mehrheiten?',
+    groupsSubSession: 'Geschlossenheit und Übereinstimmung jeder Fraktion in dieser Session.',
     nextTitle: 'Weiter',
     allVotes: 'Alle Abstimmungen',
     workshopShort: 'Werkstatt für Fachleute',
@@ -720,6 +721,9 @@ const de = {
   patterns: {
     title: (k: number) => (k === 1 ? 'Das häufigste Muster in dieser Session' : `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster in dieser Session`),
     sub: 'Antippen hebt die Abstimmungen in den Geschäften und im Ablauf hervor.',
+    // Unterzeile der Ratsseite (Tafel DSRat)
+    subCounted: (n: number) => `Oben die Fraktionen der Mehrheit, unten die übrigen. ${n === 1 ? '1 gezählte Abstimmung' : `${n} gezählte Abstimmungen`}.`,
+    bandNote: (prev: boolean): string => (prev ? 'Band: Sessionen der Vorlegislatur, Punkt: diese Session.' : 'Band: frühere Sessionen dieser Legislatur, Punkt: diese Session.'),
     howTo: 'So lesen',
     toMethodPatterns: 'Muster in der Methode',
     toMethodScale: 'So entsteht das Band',
@@ -752,6 +756,8 @@ const de = {
     allVotes: (n: number) => `Alle ${n} Abstimmungen`,
     toVote: 'Zur Abstimmung',
     showAll: (n: number) => `Alle ${n} Geschäfte zeigen`,
+    introOrder: 'Geschäfte mit den meisten gezählten Abstimmungen zuerst. Der Balken zeigt, welches Muster wie oft die Mehrheit bildete.',
+    showAllCounted: (n: number) => `Alle ${n} Geschäfte mit gezählten Abstimmungen`,
     showFewer: 'Weniger zeigen',
     notCounted: (items: string) => `Ohne gezählte Abstimmung, weil fast einstimmig oder mit Stimmengleichheit: ${items}`,
     countedOf: (n: number, all: number) => `${n} gezählte von ${all}`,
@@ -1276,6 +1282,9 @@ const de = {
     kicker: (from: string, to: string) => `Legislatur · beide Räte · ${from} bis ${to}`,
     // Vorläufig: data.end ist nur das Ende der laufenden Session, darum nur der Beginn
     kickerSince: (from: string) => `Legislatur · beide Räte · seit ${from}`,
+    // Kopf der Legislatur beider Räte (Tafel DSLegislatur): Monat und Jahr
+    bilanzKicker: (from: string, to: string) => `Bilanz · beide Räte · ${from} bis ${to}`,
+    bilanzKickerSince: (from: string) => `Bilanz · beide Räte · seit ${from}`,
     lead: (total: string, nr: number, sr: number, both: number) =>
       `Nationalrat und Ständerat haben in dieser Legislatur über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
     leadOne: (council: string, total: string) => `Der ${council} hat in dieser Legislatur über ${total} abgestimmt.`,
