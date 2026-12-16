@@ -12,6 +12,28 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    summaryEasy:
+      status: approved
+      date: '2026-12-16'
+      languages: [de, fr, it]
+      hashes:
+        de: 9e9471fabe21
+        fr: 234d489619e8
+        it: f6edbbf5710d
+      edited: [de]
+  history:
+  - date: '2026-12-16'
+    kind: summaryEasy
+    action: edited
+    languages: [de]
+    sentences:
+    - 4
+    - 5
+  - date: '2026-12-16'
+    kind: summaryEasy
+    action: approved
+    languages: [fr, it]
 texts:
   de:
     teaser:
@@ -31,9 +53,9 @@ texts:
       facts: [f1]
     - text: Laut Bundesrat braucht es dann kein einjähriges Pflegeverhältnis mehr.
       facts: [f2]
-    - text: Auch Erwachsene sollen künftig adoptiert werden können.
+    - text: Auch Erwachsene können durch den zweiten Elternteil adoptiert werden.
       facts: [f3]
-    - text: Das gilt auch, wenn die Partner nicht mehr zusammen sind.
+    - text: Dies für den Fall, wenn die Elternteile nicht mehr zusammen sind.
       facts: [f3]
   fr:
     teaser:
@@ -98,6 +120,11 @@ facts:
 checks:
   status: fail
   rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
   - check: over_target
     level: warn
     lang: fr
@@ -114,6 +141,10 @@ checks:
     lang: it
     text: teaser
     detail: 127 Zeichen, Ziel 120
+  - check: ai_check_outdated
+    level: fail
+    text: summaryEasy
+    detail: Textart nach der KI-Prüfung geändert
   ai:
     model:
       key: kimi-k2.6
@@ -163,6 +194,10 @@ checks:
       detail: '«unione»: Der deutsche Satz sagt ''Partnerschaft'', nicht ''unione'' (Ehe/Verbindung). ''Partnerschaft'' ist ein spezifischer Rechtsbegriff.'
       kind: subject
     rounds: 2
+    kindHashes:
+      teaser: 20ae6a66ee14
+      summary: '741533578293'
+      summaryEasy: 01cb6f28610c
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:45:57+00:00'

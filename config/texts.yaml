@@ -61,6 +61,9 @@
 # 0.17.1 Zeitdeckel pro Lauf im Workflow (budget.max_minutes_per_run, 16.12.2026): Ein Lauf mit
 #        100 Geschäften brauchte über 5 Stunden; beim Zeitlimit des Jobs (6 Stunden) gingen alle
 #        bezahlten Texte verloren. Ändert keinen Text und keine Prüfung.
+# 0.17.2 Sprachregel ohne Fehlalarm (wrong_language, 16.12.2026): Wortlisten hier statt im Code,
+#        Wörter mehrerer Sprachen zählen nicht (ignore), mehr Funktionswörter, erkannt erst mit
+#        Vorsprung (min_lead). Ändert die Befunde wrong_language, keinen Text.
 # 0.18.0 Audit der KI-Texte vom 16.12.2026 (Entscheid 16.12.2026): fr und it schreiben amtliche
 #        Bezeichnungen aus und klein, wo sie Gattungswörter sind (translate), Einschränkungen,
 #        Forderungen und Zahlungsrichtung bleiben in jeder Textart (write, correct). Neue Regel
@@ -389,6 +392,43 @@ german_word:
   ignore:
     fr: []
     it: []
+
+# Sprache eines Texts (wrong_language, harte Regel, pipeline/texts/checks.py language_of,
+# docs/texte.md). Gezählt wird jedes Wort des Texts, das in der Liste einer Sprache steht (ohne
+# Gross-/Kleinschreibung). Erkannt ist die Sprache mit den meisten Treffern, wenn sie mindestens
+# min_lead Treffer mehr hat als jede andere; sonst keine (kein Befund). Nur häufige
+# Funktionswörter und am Ende jeder Liste wenige häufige Wörter der Geschäftstexte (Bundesrat,
+# verlangt), die in keiner der anderen beiden Sprachen gängig sind. Ein Wort, das in
+# mehr als einer Liste oder unter ignore steht, zählt für keine Sprache. Bis 0.17.1 standen die
+# Listen im Code, mit «des» (auch de), «il», «non» (auch fr) und «alle» (auch de) in einer
+# Liste, und zwei Treffer genügten ohne Vorsprung: Ein deutscher Kurztext mit zweimal «des»
+# galt als fr (24.4281).
+wrong_language:
+  min_lead: 2
+  words:
+    de: [der, die, das, dem, den, ein, eine, einer, einen, einem, eines, und, oder, ist, sind,
+         nicht, mit, von, vom, für, auf, im, am, zum, zur, beim, bei, über, nach, auch, als,
+         dass, sich, soll, sollen, wird, werden, wurde, wurden, würde, hat, haben, kann, können,
+         muss, müssen, sowie, durch, gegen, unter, zwischen, seit, ohne, nur, noch, damit, wenn,
+         wie, aus, kein, keine, diese, dieser, dieses, dies, zudem, sie, er, um, zu, ab, vor,
+         mehr, bundesrat, verlangt, beantragt, fordert, will, laut, gemäss, ablehnung]
+    fr: [les, une, et, est, sont, pas, avec, pour, sur, au, aux, de, dans, par, que, ces,
+         cette, ses, leur, leurs, être, ont, été, doit, doivent, sera, peut, peuvent, devrait,
+         devraient, soient, avoir, entre, contre, sans, selon, mais, ou, où, lors, afin, ainsi,
+         aussi, elle, ils, elles, en, cela, comme, dès, outre, moins, dont, chaque, à,
+         conseil, fédéral, fédérale, veut, demande, propose, rejet]
+    it: [lo, gli, una, è, dei, del, della, delle, dello, degli, di, che, dal, dalla, dai, nel,
+         nella, nei, nelle, sul, sulla, sui, sulle, alla, allo, agli, ai, sono, hanno, essere,
+         deve, devono, sarà, dovrebbe, dovrebbero, può, possono, sia, siano, anche, come, più,
+         tra, fra, senza, loro, questo, questa, questi, queste, ciò, inoltre, poiché, fino,
+         ogni, nonché, consiglio, federale, chiede, vuole, propone, respingere]
+  # Geprüft an allen Texten in content/businesses/ (16.12.2026) und an der Sprache selbst:
+  # fr und it: la, le, il, un, non, si, se, ne, a, qui, sa, ma, ce, con, su, al (fr «al.»
+  # für alinéa); de und fr: des, du, an («par an»), sein («au sein de»), plus; de und it: in,
+  # da, alle, per («per Bahn»), uno («UNO»), so; de und fr «es»; in allen dreien bis («5bis»)
+  # und einzelne Buchstaben in Verweisen (Bst. e, let. a, lett. i): a, e, i, o.
+  ignore: [la, le, il, un, non, si, se, ne, a, qui, sa, ma, ce, con, su, al, des, du, an, sein,
+           plus, in, da, alle, per, uno, so, es, bis, e, i, o]
 
 # Schreibweise amtlicher Bezeichnungen in fr und it (glossary_form, 0.18.0,
 # pipeline/texts/checks.py). generic_fields: Felder der Begriffsliste, deren Namen Gattungswörter

@@ -12,6 +12,27 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    summary:
+      status: approved
+      date: '2026-12-16'
+      languages: [de, fr, it]
+      hashes:
+        de: 07a37dc84140
+        fr: 72c3054c017e
+        it: 9fffe92edc12
+      edited: [de]
+  history:
+  - date: '2026-12-16'
+    kind: summary
+    action: edited
+    languages: [de]
+    sentences:
+    - 3
+  - date: '2026-12-16'
+    kind: summary
+    action: approved
+    languages: [fr, it]
 texts:
   de:
     teaser:
@@ -22,7 +43,7 @@ texts:
       facts: [f1]
     - text: Es wird vorgeschlagen, die maximale tägliche Arbeitszeit von 14 auf 17 Stunden zu verlängern und die Mindestruhezeit von 11 auf 9 Stunden zu senken.
       facts: [f2]
-    - text: Zudem sollen bewilligungsfreie Sonntagsarbeit an maximal sechs Tagen pro Jahr sowie das Recht auf Nichterreichbarkeit geregelt werden.
+    - text: Zudem sollen bewilligungsfreie Sonntagsarbeit an maximal sechs Sonntagen pro Jahr sowie das Recht auf Nichterreichbarkeit geregelt werden.
       facts: [f3, f4]
     - text: Der Bundesrat beantragt, den Geltungsbereich auf Personen zu beschränken, die ihre Arbeitszeit zu einem namhaften Teil selbst festlegen können.
       facts: [f5]
@@ -146,7 +167,11 @@ facts:
   quote: In Übereinstimmung mit den Anpassungen im Arbeitsgesetz soll auch im Obligationenrecht der Begriff «Telearbeit» definiert werden. Zudem sollen die Punkte aufgeführt werden, welche zwischen Arbeitgeber und Arbeitnehmenden zu vereinbaren sind.
 checks:
   status: fail
-  rules: []
+  rules:
+  - check: ai_check_outdated
+    level: fail
+    text: summary
+    detail: Textart nach der KI-Prüfung geändert
   ai:
     model:
       key: kimi-k2.6
@@ -217,6 +242,10 @@ checks:
       detail: '«Vale»: Der deutsche Satz sagt ''Das gilt für Personen'', was eine allgemeine Regelung beschreibt. ''Vale'' impliziert fälschlich, dass dies bereits gilt oder der aktuelle Stand ist, während der deutsche Satz mit ''Der Bundesrat will die Regeln nur für bestimmte Personen anwenden'' und ''Das gilt für Personen'' eine Einschränkung des Bundesrats beschreibt, nicht eine allgemein geltende Regel.'
       kind: actor
     rounds: 2
+    kindHashes:
+      teaser: 85dd4f7ae41f
+      summary: c68c73512ce1
+      summaryEasy: cda296e715a9
 source:
   snapshot: parl_ws/sr/session_5216/20261215T123050Z
   downloadedAt: '2026-12-15T12:31:33+00:00'

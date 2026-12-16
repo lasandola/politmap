@@ -132,14 +132,16 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
   Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
   steht.
-- **Lesen:** Kopf mit Session-Wahl (die zwei neusten Sessionen, «Alle Geschäfte der Legislatur» mit
-  Auswahl der Session), Kacheln als Filter (ganz, teilweise, nichts freigegeben, Quelle geändert,
-  abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand der Freigabe» mit Anzahl und
-  Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit dem Status jeder Textart. Ein Klick
-  auf die Nummer öffnet das Geschäft (am Desktop daneben, am Handy über der Liste, Esc schliesst):
-  Textart und Sprache wählen, Sätze mit ihren Befunden und Belegen, Befunde ohne Satz, Verlauf, Wortlaut
-  vor dem Neuschreiben. Wortlaut: «freigegeben», «von Hand freigegeben», «gesperrt», «fehlt»,
-  «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text» (nie «frei»).
+- **Lesen:** Kopf mit Session-Wahl («Alle», vorgewählt: alle Geschäfte der Datei, auch über mehrere
+  Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste Session der Datei; nicht in
+  der Adresse, `scopeOptions` in `kiModel.ts`), Kacheln als Filter (ganz, teilweise, nichts
+  freigegeben, Quelle geändert, abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand
+  der Freigabe» mit Anzahl und Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit
+  dem Status jeder Textart. Ein Klick auf die Nummer öffnet das Geschäft (am Desktop daneben, am
+  Handy über der Liste, Esc schliesst): Textart und Sprache wählen, Sätze mit ihren Befunden und
+  Belegen, Befunde ohne Satz, Verlauf, Wortlaut vor dem Neuschreiben. Wortlaut: «freigegeben», «von
+  Hand freigegeben», «gesperrt», «fehlt», «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text»
+  (nie «frei»).
 - **Freigeben:** pro Textart, die Sprachen einzeln abhaken. Eine Freigabe von Hand lässt die Textart in
   dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
@@ -171,7 +173,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   online, KI-Texte erst mit dem Datenlauf. Bis zum nächsten Website-Lauf zeigt das Dashboard den
   alten Stand; ein übermitteltes Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow
   lehnte ab, weil sich die Datei inzwischen geändert hat).
-- **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislatur und
+- **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislaturen der Geschäfte im Entwurf (aus `source.snapshot` ihrer Datei) und
   führt `python -m pipeline.texts apply-draft` aus: Der Hash muss zur Datei auf main passen (sonst
   Abbruch, Dashboard neu laden), geändert werden nur `review.kinds`, `review.history` und die Sätze,
   danach Regeln und Status neu, dann `tests/test_texts_content.py`. Erlaubt sind danach nur

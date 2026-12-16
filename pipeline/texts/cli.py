@@ -114,7 +114,12 @@ def register(sub: argparse._SubParsersAction) -> None:
     dash.add_argument("--out", type=Path, required=True, help="Ziel (JSON)")
     dash.add_argument("--raw", type=Path, help="Rohdaten (Ordner mit parl_ws/), optional")
     dash.add_argument("--content", type=Path, default=store.CONTENT, help=argparse.SUPPRESS)
-    dash.add_argument("--legislature", type=int, help="Legislatur (Standard: die neuste im Export)")
+    dash.add_argument(
+        "--legislature",
+        type=int,
+        help="nur diese Legislatur (Standard: von der ersten mit einer Datei unter "
+        "content/businesses/ bis zur neusten in Export und Rohdaten)",
+    )
     dash.add_argument("--commit", help="Stand von main (Standard: git rev-parse --short HEAD)")
 
     draft = actions.add_parser(

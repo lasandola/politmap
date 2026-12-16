@@ -266,6 +266,39 @@ class TextSettings:
     def allowed_phrases(self, lang: str) -> list[str]:
         return list((self.raw["terms"].get("allowed") or {}).get(lang, []))
 
+    @cached_property
+    def language_words(self) -> dict[str, frozenset[str]]:
+        """Wörter der Spracherkennung pro Sprache (wrong_language.words, in Kleinbuchstaben),
+        ohne Wörter unter wrong_language.ignore und ohne Wörter, die in mehr als einer Liste
+        stehen: Ein Wort mehrerer Sprachen ist kein Hinweis auf eine davon."""
+        lists = {
+            str(lang): {str(w).lower() for w in words or []}
+            for lang, words in (self._language_config["words"] or {}).items()
+        }
+        ignore = {str(w).lower() for w in self._language_config.get("ignore") or []}
+        out = {}
+        for lang, words in lists.items():
+            others = set().union(*(v for k, v in lists.items() if k != lang))
+            out[lang] = frozenset(words - ignore - others)
+        return out
+
+    @property
+    def language_min_lead(self) -> int:
+        """Vorsprung in Treffern, ab dem eine Sprache erkannt ist (wrong_language.min_lead)."""
+        value = int(self._language_config["min_lead"])
+        if value < 1:
+            raise SystemExit("wrong_language.min_lead muss mindestens 1 sein")
+        return value
+
+    @property
+    def _language_config(self) -> dict:
+        cfg = self.raw.get("wrong_language") or {}
+        if "words" not in cfg or "min_lead" not in cfg:
+            raise SystemExit(
+                "wrong_language.words und wrong_language.min_lead fehlen in texts.yaml"
+            )
+        return cfg
+
     def abbreviations(self, lang: str) -> list[str]:
         """Abkürzungen, nach denen eine Belegmarke kein Satzende ist (markers.py)."""
         markers = self.raw.get("markers") or {}

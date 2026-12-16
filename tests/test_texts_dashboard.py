@@ -10,6 +10,7 @@ from pipeline.texts.__main__ import main
 from tests.test_texts_apply_draft import stored  # noqa: F401
 from tests.test_texts_rewrite import SETTINGS
 from tests.test_texts_run import api, raw  # noqa: F401
+from tests.texts_fixtures import write_snapshot
 
 TOP = {"generatedAt", "commit", "configVersion", "sessions", "labels", "hard", "businesses"}
 ENTRY = {
@@ -225,3 +226,98 @@ def test_cli_dashboard(stored, export, tmp_path, capsys):  # noqa: F811
     assert sorted(b["id"] for b in data["businesses"]) == [20260001, 20269000]
     with pytest.raises(SystemExit, match="Ordner fehlt"):
         main(["dashboard", "--export", str(tmp_path / "fehlt"), "--out", str(out)])
+
+
+@pytest.fixture
+def legs(tmp_path):
+    """Exporte zweier Legislaturen: NR 5216 (Geschäfte 1 und 2) und NR 5301 (2 weiter, dazu ein
+    neues ohne Datei). Der Export der 51. ist kaputt: Wird er gelesen, scheitert der Test."""
+    folder = tmp_path / "legs"
+    folder.mkdir()
+    files = {
+        "nr-5216.json": _report("nr-5216", 5216, {"20260001": {}, "20260002": {}}),
+        "nr-5301.json": _report("nr-5301", 5301, {"20260002": {}, "20270001": {}}),
+    }
+    for name, data in files.items():
+        (folder / name).write_text(json.dumps(data), encoding="utf-8")
+    (folder / "nr-5101.json").write_text("kein JSON", encoding="utf-8")
+    return folder
+
+
+def _from_session(content, bid: int, session: int) -> None:
+    """Datei, als wäre sie aus einem Abruf dieser Session geschrieben (source.snapshot)."""
+    record = store.load(bid, content)
+    record["source"]["snapshot"] = f"parl_ws/nr/session_{session}/20270301T120000Z"
+    store.write(record, content)
+
+
+def _ids(data: dict) -> list[int]:
+    return sorted(b["id"] for b in data["businesses"])
+
+
+def test_dashboard_files_only_in_older_legislature(stored, legs):  # noqa: F811
+    root = stored["raw"][0].parents[3]
+    write_snapshot(root, 20270002, "20270302T120000Z", council="sr", session=5301)
+    write_snapshot(root, 20110002, "20110302T120000Z", council="nr", session=5101)
+    data = _build(stored, legs)
+    # 52. (Dateien) bis 53. (neuste), aus Export und Rohdaten; 51. ohne Datei nicht
+    assert list(data["sessions"]) == ["5216", "5301"]
+    assert _ids(data) == [20260001, 20260002, 20260003, 20270001, 20270002]
+    assert _entry(data, 20260002)["sessions"] == [5216, 5301]
+    assert _entry(data, 20260001)["sessions"] == [5215, 5216]
+    assert _entry(data, 20260001)["file"] == "content/businesses/20260001.yaml"
+    assert _entry(data, 20270002)["state"] == "offen"
+
+
+def test_dashboard_files_in_both_legislatures(stored, legs):  # noqa: F811
+    _from_session(stored["content"], 20260002, 5301)
+    data = dashboard.build(SETTINGS, legs, content=stored["content"], commit="x", now=NOW)
+    assert list(data["sessions"]) == ["5216", "5301"]
+    assert _ids(data) == [20260001, 20260002, 20270001]
+    assert _entry(data, 20260002)["sessions"] == [5216, 5301]
+
+
+def test_dashboard_files_only_in_newest_legislature(stored, legs):  # noqa: F811
+    for bid in (20260001, 20260002):
+        _from_session(stored["content"], bid, 5301)
+    data = dashboard.build(SETTINGS, legs, content=stored["content"], commit="x", now=NOW)
+    assert list(data["sessions"]) == ["5301"]
+    assert _ids(data) == [20260002, 20270001]
+    assert _entry(data, 20260002)["sessions"] == [5301]
+
+
+def test_dashboard_without_files_takes_newest_legislature(legs, tmp_path):
+    empty = tmp_path / "leer"
+    empty.mkdir()
+    data = dashboard.build(SETTINGS, legs, content=empty, commit="x", now=NOW)
+    assert list(data["sessions"]) == ["5301"]
+    assert _ids(data) == [20260002, 20270001]
+    assert {b["state"] for b in data["businesses"]} == {"offen"}
+
+
+def test_dashboard_with_legislature_takes_only_it(stored, legs, tmp_path, capsys):  # noqa: F811
+    _from_session(stored["content"], 20260002, 5301)
+    data = dashboard.build(
+        SETTINGS, legs, content=stored["content"], legislature=53, commit="x", now=NOW
+    )
+    assert list(data["sessions"]) == ["5301"] and _ids(data) == [20260002, 20270001]
+    out = tmp_path / "ki-texte.json"
+    args = ["dashboard", "--export", str(legs), "--out", str(out), "--legislature", "52"]
+    main([*args, "--content", str(stored["content"]), "--commit", "x"])
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert list(data["sessions"]) == ["5216"] and _ids(data) == [20260001, 20260002]
+    assert "2 Geschäfte in 1 Sessionen" in capsys.readouterr().out
+
+
+def test_legislatures_for():
+    def rec(snapshot):
+        return {"id": 1, "source": {"snapshot": snapshot}}
+
+    older = [rec("parl_ws/sr/session_5108/20231001T120000Z"), {"id": 2}, rec(None)]
+    newer = [rec("parl_ws/nr/session_5301/20270301T120000Z")]
+    assert dashboard.legislatures_for(None, 53, older) == [51, 52, 53]  # lückenlos
+    assert dashboard.legislatures_for(None, 53, newer) == [53]
+    assert dashboard.legislatures_for(None, 52, newer) == [52]  # erste nach der neusten
+    assert dashboard.legislatures_for(None, 53, []) == [53]
+    assert dashboard.legislatures_for(51, 53, newer) == [51]
+    assert dashboard.legislatures_for(None, None, older) is None

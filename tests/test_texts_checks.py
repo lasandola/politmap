@@ -3,6 +3,7 @@ from collections import Counter
 
 from pipeline.texts.checks import (
     apply_rule_checks,
+    language_of,
     number_set,
     readability,
     rule_findings,
@@ -12,7 +13,7 @@ from pipeline.texts.checks import (
     unit_pairs,
     year_intervals,
 )
-from pipeline.texts.settings import load_text_settings
+from pipeline.texts.settings import TextSettings, load_text_settings
 from pipeline.texts.source import html_to_text, normalize
 
 SETTINGS = load_text_settings()
@@ -172,6 +173,79 @@ def test_wrong_language():
     found = checks_of(r)
     assert ("wrong_language", "fr", "summary") in found
     assert ("wrong_language", "it", "summary") not in found
+
+
+# Kurze Sätze wie in content/businesses/ (Kurztexte), je mit wenigen Hinweisen
+SHORT = {
+    "de": [
+        # 24.4281: galt bis texts.yaml 0.17.1 als fr («des» zweimal, de nur «eine»)
+        "Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Lesbarkeit des "
+        "Voranschlags des Bundes.",
+        "Der Bundesrat will die Kosten für die Gemeinden senken.",
+        "Die Motion verlangt einen Bericht zur Lage im Asylbereich.",
+    ],
+    "fr": [
+        "Le Conseil fédéral veut moderniser le système des poursuites et faire progresser la "
+        "numérisation.",
+        "Le Conseil fédéral s'occupe du rapport entre différents salaires minimaux.",
+        "Le Conseil fédéral veut renforcer la place économique suisse pour les réassurances.",
+    ],
+    "it": [
+        "Il Consiglio federale vuole modernizzare il settore delle esecuzioni e promuovere la "
+        "digitalizzazione.",
+        "Il Consiglio federale esamina il rapporto tra diversi salari minimi.",
+        "Il Consiglio federale chiede la garanzia per le modifiche costituzionali a Berna, "
+        "Vaud, Giura e Ginevra.",
+    ],
+}
+
+
+def test_language_of_short_sentences():
+    for lang, sentences in SHORT.items():
+        for text in sentences:
+            assert language_of(text, SETTINGS) == lang, text
+
+
+def test_wrong_language_in_short_teaser():
+    # Der Satz oben ohne Befund, ein ganzer Satz einer anderen Sprache mit Befund
+    r = record()
+    r["texts"]["de"]["teaser"] = [sentence(SHORT["de"][0])]
+    assert ("wrong_language", "de", "teaser") not in checks_of(r)
+    for lang, other in (("de", "fr"), ("de", "it"), ("fr", "de"), ("fr", "it"), ("it", "fr")):
+        r = record()
+        r["texts"][lang]["teaser"] = [sentence(SHORT[other][0])]
+        found = [x for x in rule_findings(r, SETTINGS) if x["check"] == "wrong_language"]
+        assert [(x["lang"], x["text"], x["detail"]) for x in found] == [
+            (lang, "teaser", f"Text ist {other}")
+        ]
+
+
+def test_language_words_shared_count_for_no_language():
+    vocab = SETTINGS.language_words
+    for word in ("des", "la", "le", "il", "un", "non", "alle", "per", "da", "in", "e", "con"):
+        assert not any(word in listed for listed in vocab.values()), word
+    langs = list(vocab)
+    for i, a in enumerate(langs):
+        for b in langs[i + 1 :]:
+            assert not vocab[a] & vocab[b]
+    # Ein Wort in zwei Listen zählt für keine, ignore ebenso
+    raw = copy.deepcopy(SETTINGS.raw)
+    raw["wrong_language"]["words"]["fr"].append("dass")
+    raw["wrong_language"]["ignore"].append("une")
+    settings = TextSettings(raw=raw, prompts=SETTINGS.prompts)
+    assert "dass" not in settings.language_words["de"]
+    assert "dass" not in settings.language_words["fr"]
+    assert "une" not in settings.language_words["fr"]
+
+
+def test_language_of_needs_lead():
+    # Zwei Treffer, aber nur einer Vorsprung: keine Sprache
+    assert language_of("Der Fonds de roulement", SETTINGS) is None  # de 1, fr 1
+    assert language_of("Die Lage und les", SETTINGS) is None  # de 2, fr 1
+    assert language_of("Die Lage und die Kosten", SETTINGS) == "de"  # de 3
+    # Wörter mehrerer Sprachen allein ergeben keine Sprache
+    assert language_of("des la le il non alle per", SETTINGS) is None
+    assert language_of("", SETTINGS) is None
 
 
 def test_several_sentences():
