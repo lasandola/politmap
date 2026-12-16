@@ -61,8 +61,8 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 | Kennung | Prüfung | Datei |
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py` |
-| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
+| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. Zeitpunkt der letzten Abstimmung (`lastVoteAt`, ab Regeln 0.16.0) aus dem Snapshot der Session. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -206,6 +206,22 @@ Hinweis (`not_in_export`). Die Kopie in der Kopfdatei prüft `head_mismatch`.
 | `majority_side_rule` | `majority_side` in den Regeln anders, als die Methode es beschreibt: nicht nachrechenbar |
 | `scope_sum` | auch `majoritySide.<seite>.count`: Legislatur ≠ Summe der Sessionen |
 
+Zeitpunkt der letzten Abstimmung (`lastVoteAt`, Regeln ab 0.16.0, `last_vote.py`): Grundlage ist
+allein `docs/methode.md`, Abschnitt «Grundsätze». Nur Sessionsberichte: letzte Abstimmung nach
+grösstem `start` als Text, dann grösster `id` als Zahl (auch gefiltert und ohne Geschäft), Wert
+= die ersten 19 Zeichen von `start` mit dem Offset von Europe/Zurich (doppelte Ortszeit: die
+frühere, fehlende: Offset vor der Umstellung, `fold=0`). P4 aus `votes` des Exports, P2 aus dem
+Snapshot der Session. Fehlt das Feld ab Regeln 0.16.0, ist das ein Fehler (`missing_field`),
+sonst ein Hinweis (`not_in_export`). In Legislatur und Sachbereich meldet es das Schema
+(`schema_unknown_key`), die Kopie in der Kopfdatei `head_mismatch`.
+
+| Kennung | Befund |
+|---|---|
+| `last_vote_at_mismatch` | `lastVoteAt` weicht von der Nachrechnung ab (P4 aus dem Export, P2 aus den Rohdaten) |
+| `last_vote_at_position` | `lastVoteAt` steht nicht direkt nach `sittingDays` |
+| `last_vote_at_offset` | `start` der letzten Abstimmung trägt selbst einen Offset (die Pipeline müsste abbrechen) |
+| `last_vote_at_input` | `start` oder `id` einer Abstimmung nicht lesbar, nicht nachrechenbar |
+
 Index pro Rat (Supervision BV1, `index.py`): Auswahl und Startseite lesen Zahlen aus
 `index-<rat>.json` statt aus den Berichten. Jede Angabe dort muss dem Bericht gleichen, aus dem
 sie stammt: pro Session Status, gezählte Abstimmungen, Daten, Art und Achsengrundlage; für die
@@ -334,7 +350,9 @@ Abschnitt «Beide Räte zusammen». Aus den Sessionsberichten `<rat>-<id>.json` 
 (Rat aus `config/councils.yaml`, Art `session`) wird jede Datei ein zweites Mal ausgerechnet
 und Feld für Feld verglichen, Typen streng (`true` ist nicht `1`); Felder, die die Methode
 nicht nennt, sind ein Fehler. Geprüft werden alle Zählungen, Paarung und Reihenfolge der
-Schlussabstimmungen (natürliche Sortierung), `opposed` pro Abstimmung und Paar,
+Schlussabstimmungen (natürliche Sortierung), `opposed` pro Abstimmung und Paar, `pattern`
+und `filtered` pro Schlussabstimmung als Kopie aus dem Bericht (ohne `pattern` im Bericht null)
+mit der Folge der Schlüssel aus der Methode,
 `finalsSummary`, Themenfelder mit `items` und `withoutField`, Status und Daten, die Kopien
 aus den Berichten, bei den Schalen die Zuordnung `businessId` mod `shards` (64), jede Schale 0
 bis 63, jedes Geschäft mit Abstimmung genau einmal, Schlüssel aufsteigend, der jüngste Bericht
@@ -348,7 +366,8 @@ Session-Dateien gerechnet: Kopf ohne `sessionType`, `councils` wie bei der Sessi
 Legislaturbericht, `businesses` (`both` = in allen Legislaturberichten, 0 mit nur einem),
 Themenfelder ohne `items`, `withoutField`, `sessions` (alle Sessionen, deren Berichte
 `legislature` = n tragen, aufsteigend; je Kopf, Räte, `businesses`, `finals` und die Liste
-`opposed` der Paare) und `finalsSummary` als Summe über `sessions`. Eine Datei pro Legislatur
+`opposed` der Paare, `finalVotes` mit `id`, `pattern`, `filtered` je Paar und Rat aus der
+Session-Datei, Schlüssel in der Folge der Methode) und `finalsSummary` als Summe über `sessions`. Eine Datei pro Legislatur
 mit Legislaturbericht, keine ohne.
 
 Fehlen die Dateien ganz, ist das kein Fehler: Der Pipeline-Lauf eines Rats prüft ohne

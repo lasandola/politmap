@@ -111,6 +111,7 @@
       "extends": "ReportBase",
       "required": {
         "sittingDays": "[]string",
+        "lastVoteAt": "string|null",
         "cohesion": "[]#Cohesion",
         "votes": "[]#Vote"
       },
@@ -694,7 +695,7 @@
       "required": {"code": "string|null", "label": "#LocalizedText|null"}
     },
     "BothFinalVote": {
-      "required": {"id": "string", "start": "string", "result": "#BothVoteResult", "groups": "[]#BothVoteGroup", "opposed": "boolean"}
+      "required": {"id": "string", "start": "string", "result": "#BothVoteResult", "groups": "[]#BothVoteGroup", "opposed": "boolean", "pattern": "number|null", "filtered": "boolean"}
     },
     "BothVoteResult": {
       "required": {"yes": "number", "no": "number", "abstain": "number", "outcome": "string"}
@@ -741,8 +742,12 @@
         "councils": "[]string",
         "businesses": "number",
         "finals": "#BothFinalsSummary",
-        "opposed": "[]boolean"
+        "opposed": "[]boolean",
+        "finalVotes": "[]{}[]#LegislatureBothFinalVote"
       }
+    },
+    "LegislatureBothFinalVote": {
+      "required": {"id": "string", "pattern": "number|null", "filtered": "boolean"}
     },
     "BusinessShard": {
       "required": {"id": "string", "kind": "string", "shard": "number", "shards": "number", "businesses": "{}#ShardBusiness"}

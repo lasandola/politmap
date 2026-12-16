@@ -93,6 +93,8 @@ export interface SessionReport {
   status: Status
   lastSittingDay?: string // nur bei provisional
   sittingDays: string[]
+  // ab Regeln 0.16.0: Beginn der letzten Abstimmung, Zürcher Zeit mit Offset (auch in .head.json)
+  lastVoteAt?: string | null
   source: SourceInfo
   groups: Group[]
   // Feste Anzeigefolge der Fraktionen (rules.yaml display.group_order, Entscheid),
@@ -321,7 +323,7 @@ export interface TopicFieldInfo {
 // Gleiche Kennzahlen wie die Session, aber Abstimmungen nur kompakt (Details in der
 // Bilanz der Session), Geschlossenheit ohne Einzelwerte, ohne amtliche Zusammenfassungen.
 export interface AggregateReport
-  extends Omit<SessionReport, 'kind' | 'votes' | 'cohesion' | 'sittingDays' | 'lastSittingDay'> {
+  extends Omit<SessionReport, 'kind' | 'votes' | 'cohesion' | 'sittingDays' | 'lastSittingDay' | 'lastVoteAt'> {
   kind: 'legislature' | 'topic'
   topicId?: string // nur topic: Schlüssel in topics
   sessions?: string[] // Session-IDs, z. B. 'nr-5216'; in legislature immer, in topic, wenn vorhanden

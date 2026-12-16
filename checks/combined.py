@@ -341,6 +341,9 @@ def expected_session(sid: int, reps: list[Rep]) -> dict:
                         "result": _result(v),
                         "groups": _positions(v),
                         "opposed": vote_opposed(v),
+                        # ab Regeln 0.16.0 reine Kopien aus dem Bericht; ohne pattern null
+                        "pattern": v.get("pattern"),
+                        "filtered": v.get("filtered"),
                     }
                     for v in sorted(by_council[r.council], key=_vote_key)
                 ]
@@ -408,6 +411,17 @@ def _pair_key(f: object) -> tuple:
 # Erwartete Legislatur-Datei ---------------------------------------------------------------
 
 
+FINAL_VOTE_REF = ("id", "pattern", "filtered")
+
+
+def _key_order(exp: object, act: object, path: str, out: list) -> None:
+    """Reihenfolge der Schlüssel, wo methode.md sie vorschreibt (gleiche Schlüssel, andere Folge).
+    Fehlende und fremde Schlüssel meldet diff."""
+    if isinstance(exp, dict) and isinstance(act, dict) and set(exp) == set(act):
+        if list(exp) != list(act):
+            out.append((path, "Reihenfolge der Schlüssel", list(exp), list(act)))
+
+
 def _is_number(value: object, n: int) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value == n
 
@@ -425,6 +439,14 @@ def _session_entry(s: dict) -> dict:
         "businesses": s["businesses"]["total"],
         "finals": dict(s["finalsSummary"]),
         "opposed": [f["opposed"] for f in s["finals"]],
+        # ab Regeln 0.16.0: je Paar und Rat die Schlussabstimmungen mit id, pattern, filtered
+        "finalVotes": [
+            {
+                c: [{k: v[k] for k in FINAL_VOTE_REF} for v in votes]
+                for c, votes in f["votes"].items()
+            }
+            for f in s["finals"]
+        ],
     }
 
 
@@ -863,6 +885,7 @@ def _compare_legislature(exp: dict, act: dict, out: _Out, councils: set) -> None
         sid = e["sessionId"]
         if sid in found:
             diff(e, found[sid], f"sessions[{sid}]", items, councils)
+            _key_order(e, found[sid], f"sessions[{sid}]", items)
     out.diffs("legislature_both_mismatch", items)
 
 
@@ -923,7 +946,14 @@ def _compare_session(exp: dict, act: dict, out: _Out, councils: set) -> None:
     items = []
     for key, f in zip(exp_keys, exp["finals"], strict=True):
         if key in found:
-            diff(f, found[key], f"finals[{key[0]}/{key[1]}]", items, councils)
+            where = f"finals[{key[0]}/{key[1]}]"
+            diff(f, found[key], where, items, councils)
+            act_votes = found[key].get("votes") if isinstance(found[key], dict) else None
+            for c, votes in f["votes"].items():
+                got = act_votes.get(c) if isinstance(act_votes, dict) else None
+                if isinstance(got, list) and len(got) == len(votes):
+                    for i, (e, a) in enumerate(zip(votes, got, strict=True)):
+                        _key_order(e, a, f"{where}.votes.{c}[{i}]", items)
     out.diffs("session_both_mismatch", items)
 
 
