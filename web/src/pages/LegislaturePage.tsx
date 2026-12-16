@@ -7,6 +7,7 @@ import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
+import { ScopePills } from '../layout/ScopePills'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
@@ -77,6 +78,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
         tags={<StandCapsule heads={standHeads} />}
         title={m.bilanz.kicker(council_, legLabel)}
         titleAside={<CouncilSwitch council={council} scope={scope} />}
+        lead={<ScopePills sessions={sessions} scope={scope} legislature={legNumber} council={council} />}
         aside={
           counted > 0 ? (
             <SessionDeck
@@ -97,8 +99,8 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
       />
 
       <div className="wrap rd-facts">
-        {/* Faktenzeile fest ausserhalb der Folien */}
-        <p className="lg-facts">
+        {/* Faktenzeile fest ausserhalb der Folien; Klasse kpis: Ziffern für Überwachung und Rauchtest */}
+        <p className="kpis lg-facts">
           {nSessions > 0 && (
             <span>
               <strong className="num">{nSessions}</strong> {m.legislature.sessionsN(nSessions)}

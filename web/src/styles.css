@@ -1656,18 +1656,10 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 .b-headline h1 { flex: 1 1 560px; max-width: 880px; margin: 0; font: var(--fw-title) 40px/1.18 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
 .b-glyphs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 10px; }
 .b-top-business { margin: 0; max-width: 880px; font: 400 16px/1.5 var(--sans); color: var(--sec); }
-/* Faktenzeile der Sessionsbilanz (.kpis, Überwachung): drei Karten, alle gleich hoch, auch umbrochen (11.12.2026) */
-.b-kpis { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; align-items: stretch; grid-auto-rows: 1fr; }
-.b-kpis .kpi { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px; gap: 8px; align-items: stretch; min-width: 0; --ring: var(--surface); }
 .kpi-top { margin: 0; display: flex; align-items: baseline; gap: 4px 9px; flex-wrap: wrap; }
-.b-kpis .kpi-value { font: var(--fw-title) 30px/1.05 var(--serif); letter-spacing: -0.015em; }
-.b-kpis .kpi-label { font: 600 14px/1.35 var(--sans); color: var(--ink); }
 .kpi-note { margin: 0; font: 400 13.5px/1.45 var(--sans); color: var(--sec); }
 .kpi-note a { color: var(--ink); text-decoration-color: var(--muted-line); }
 .b-head .guide-wrap { margin-top: 8px; }
-@media (min-width: 1000px) {
-  .b-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 /* Kopf der Sessionsbilanz als Folien (PLAN M3.10, viz/SessionDeck.tsx, viz/CompareBars.tsx).
    Handy (unter 760) und Tablet eine Spalte, ab 1000 px zwei. Nur bestehende Tokens: Fläche
@@ -1798,9 +1790,6 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
   .bk-cmp { margin-top: 10px; padding-top: 10px; }
   .bk-cap { margin-top: 4px; }
   .bk-ctrl { margin-top: 12px; }
-  .b-kpis { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px; }
-  .b-kpis .kpi { padding: 16px 18px; }
-  .b-kpis .kpi-value { font-size: 26px; }
 }
 /* Sehr schmal (unter 360): Zähler unter das Zeichen, sonst stossen Kürzel und Zähler zusammen */
 @media (max-width: 359px) {
@@ -3682,14 +3671,14 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-hall.faint .rd-seat-off { opacity: 0.55; }
 :root[data-theme='dark'] .rd-hall .rd-seat-rest { fill: #4a4a4a; }
 
-/* Faktenzeile unter dem Kopf (bleibt für Überwachung und Vorrendern) */
+/* Faktenzeile unter dem Kopf (Legislatur des Rats; Ratsseite nur ohne Muster), Klasse kpis für
+   Überwachung und Vorrendern */
 .rd-facts { display: flex; flex-direction: column; gap: 20px; padding-block: 32px 0; }
-.rd-facts .b-kpis { margin-top: 0; }
-@media (max-width: 759px) { .rd-facts .b-kpis { grid-auto-rows: auto; } }
-.rd-facts .b-kpis .kpi { border-radius: var(--r-m); box-shadow: var(--shadow-card); }
-.rd-facts .b-kpis .kpi-value { font: 800 30px/1.05 var(--font); }
 .rd-facts .lg-facts { margin: 0; }
 .rd-facts .lg-facts strong { font: 800 22px var(--font); }
+.rd-kpis-note { margin: 0; font: 400 15px/1.5 var(--font); color: var(--sec); }
+/* Klasse kpis um die Musterzeilen der Ratsseite (Überwachung): ohne das Raster der alten Faktenzeile */
+.kpis.rd-pkpis, .kpis.rd-kpis-note { display: block; }
 .rd-page .guide-wrap { margin: 0; }
 .rd-page .guide-wrap .di { background: var(--guide-bg); }
 .rd-page .guide-wrap { --accent-bg: var(--done-bg); --accent: var(--primary); --accent-on: var(--on-primary); --accent-text: var(--sec); }
@@ -3737,6 +3726,14 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-page .pg-mini { gap: 2px; }
 .rd-page .pg-mini .pg-cell { width: 10px; height: 10px; border-radius: 2px; }
 .rd-page .pg-mini .pg-line ~ .pg-cell.on::after { inset: 1.5px; }
+
+/* Ratsseite: Themenfeld im Kopf von «Entscheide nach Geschäft» */
+.rd-topic-select select { max-width: min(260px, 100%); text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .rd-sec-tools:has(.rd-topic-select) { width: 100%; flex-wrap: nowrap; }
+  .rd-topic-select { flex: 1 1 0; }
+  .rd-topic-select select { width: 100%; max-width: none; }
+}
 
 /* Ratsseite: Musterzeilen als Karten */
 .rd-report .pr-head { display: none; }

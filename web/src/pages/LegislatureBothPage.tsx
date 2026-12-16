@@ -6,6 +6,7 @@ import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { ScopePills } from '../layout/ScopePills'
 import { NumLink } from '../layout/NumLink'
 import { councilsOf } from '../lib/combined'
 import { abbrs, orderedGroups } from '../lib/groups'
@@ -22,6 +23,7 @@ import { useReportHead } from '../lib/useReport'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { LegislaturNugget } from '../viz/NuggetPlaces'
 import { PatternGlyph } from '../viz/PatternGlyph'
+import type { IndexedSession } from '../viz/Timeline'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
@@ -29,7 +31,7 @@ const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 // häufigsten Mehrheit je Rat als weisse Karten, die Muster je Rat mit Säulen Session für Session und
 // Häppchen «Legislatur», die Schlussabstimmungen Session für Session, Weiter. Muster und Mehrheiten
 // bleiben pro Rat (Rats-Index); übrige Zahlen aus legislature-<n>.json.
-export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
+export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const title = pick(data.title, lang).trim() || m.scope.legislatureN(data.legislature)
   const councils = councilsOf(data)
@@ -92,7 +94,9 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
           </div>
         }
         aside={hubs.length > 0 ? <HeroCards hubs={hubs} /> : undefined}
-      />
+      >
+        <ScopePills sessions={sessions} scope={`leg${data.legislature}`} legislature={data.legislature} />
+      </PageHero>
 
       {hubs.length > 0 && (
         <PageSection id="patterns" title={m.legBoth.patternsTitle(k)} sub={m.legBoth.patternsSub}>

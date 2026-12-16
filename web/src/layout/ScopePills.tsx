@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
-import { type CouncilSlug, legislaturePagePath, sessionPagePath, splitSessionId } from '../lib/route'
+import { type CouncilSlug, legislaturePagePath, reportPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useWidth } from '../lib/useWidth'
 import { type IndexedSession, Timeline } from '../viz/Timeline'
@@ -10,13 +10,17 @@ interface Props {
   sessions: IndexedSession[] // beide Räte, wie im Index
   scope: string // Session ('5215') oder Legislatur ('leg52')
   legislature: number
+  // Ratsseite und Legislatur eines Rats (Tafeln DSRat, DSLegislatur): Zeitleiste nur mit den
+  // Sessionen dieses Rats, beide Pillen führen auf die Seiten dieses Rats
+  council?: CouncilSlug
 }
 
 // Zeitraum der Seiten beider Räte als zwei Pillen im roten Kopf, unter der Unterzeile (Tafel
 // DSSession): «Session» und «Legislatur». Die gewählte Pille ist weiss. «Session» klappt die
 // Zeitleiste der Sessionen als weisse Karte darunter auf; «Legislatur» führt auf die Legislatur
 // beider Räte, solange ein Rat sie ausgewertet hat, sonst gesperrt. Esc schliesst die Zeitleiste.
-export function ScopePills({ sessions, scope, legislature }: Props) {
+// Mit council: dieselben Pillen für die Seiten eines Rats (Ratsseite, Legislatur des Rats).
+export function ScopePills({ sessions, scope, legislature, council }: Props) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState(false)
   const panelId = useId()
@@ -24,11 +28,20 @@ export function ScopePills({ sessions, scope, legislature }: Props) {
   const isLeg = /^leg\d+$/.test(scope)
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
-  const evaluated = [nrIndex, srIndex].some((x) => !!x?.legislatures.find((l) => l.number === legislature)?.id)
-  // Sessionen beider Räte, jede einmal (Nationalrat vor Ständerat, wie im Index)
-  const own = sessions.filter((s, i) => sessions.findIndex((x) => splitSessionId(x.id).scope === splitSessionId(s.id).scope) === i)
-  const selectedId = isLeg ? `nr-${scope}` : (own.find((s) => splitSessionId(s.id).scope === scope)?.id ?? `nr-${scope}`)
-  const pathFor = (_c: CouncilSlug, sc: string) => sessionPagePath(lang, sc)
+  // Legislatur beider Räte, sobald ein Rat sie ausgewertet hat; mit council nur dieser Rat
+  const evaluated = (council ? [council === 'nr' ? nrIndex : srIndex] : [nrIndex, srIndex]).some((x) => !!x?.legislatures.find((l) => l.number === legislature)?.id)
+  // Mit council: Sessionen dieses Rats. Sonst Sessionen beider Räte, jede einmal (Nationalrat vor
+  // Ständerat, wie im Index)
+  const own = council
+    ? sessions.filter((s) => splitSessionId(s.id).council === council)
+    : sessions.filter((s, i) => sessions.findIndex((x) => splitSessionId(x.id).scope === splitSessionId(s.id).scope) === i)
+  const selectedId = council
+    ? `${council}-${scope}`
+    : isLeg
+      ? `nr-${scope}`
+      : (own.find((s) => splitSessionId(s.id).scope === scope)?.id ?? `nr-${scope}`)
+  const pathFor = (c: CouncilSlug, sc: string) => (council ? reportPath(lang, c, sc) : sessionPagePath(lang, sc))
+  const legHref = council ? reportPath(lang, council, `leg${legislature}`) : legislaturePagePath(lang, legislature)
 
   useEffect(() => {
     if (!open) return
@@ -65,7 +78,7 @@ export function ScopePills({ sessions, scope, legislature }: Props) {
             {m.scope.legislature}
           </span>
         ) : evaluated ? (
-          <Link className="scope-pill-b" href={legislaturePagePath(lang, legislature)} title={m.scope.legislatureN(legislature)}>
+          <Link className="scope-pill-b" href={legHref} title={m.scope.legislatureN(legislature)}>
             {m.scope.legislature}
           </Link>
         ) : (
