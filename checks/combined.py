@@ -36,7 +36,9 @@ SEARCH_FILE = re.compile(r"^search-(?P<lang>[a-z]{2})\.json$")
 STORIES_FILE = re.compile(r"^stories-(?P<session>\d+)\.json$")
 SHARD_DIR = "businesses"
 SHARDS = 64  # Anzahl Schalen, fest in docs/methode.md (Dateiformat, keine Schwelle)
-WITH_GROUPS = ("final", "overall")  # nur diese Abstimmungen tragen in den Stationen groups
+# Nur diese Abstimmungen tragen in den Stationen groups (methode.md, Stationen). «proposal» gibt
+# es erst ab Regeln 0.17.0; ältere Berichte haben den Typ nicht, darum ohne Abfrage der Version.
+WITH_GROUPS = ("final", "overall", "proposal")
 LIMIT = 20  # Abweichungen pro Datei in den Befunden, der Rest als Anzahl
 SKIP = object()  # Methode legt den Wert nicht fest: nicht vergleichen
 

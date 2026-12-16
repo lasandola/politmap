@@ -1,6 +1,7 @@
 import { type MouseEvent, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { BusinessAcross, CouncilKey, DraftText, Lang } from '../data/types'
 import { formatDay, pick, useI18n } from '../i18n'
+import { isBusinessKey } from '../lib/keyVote'
 import { patternOfVoteIndex } from '../lib/patterns'
 import {
   type DecisionClass,
@@ -386,7 +387,7 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
           const inRow = Math.min(g.per, list.length - r * g.per)
           const sx = g.xs[i] - (inRow * (SQ + SQ_GAP) - SQ_GAP) / 2 + col * (SQ + SQ_GAP)
           const sy = c === 'sr' ? lanes.sr - 16 - (r + 1) * (SQ + SQ_GAP) + SQ_GAP : lanes.nr + 16 + r * (SQ + SQ_GAP)
-          const key = v.voteType === 'overall' || v.voteType === 'final'
+          const key = isBusinessKey(v)
           const what = [m.voteType[v.voteType], m.vote.result(v.result.yes, v.result.no)].join(', ')
           const rect = <rect className={`rd-sq ${patternClass(patternOfVoteIndex(v))}${key ? ' is-key' : ''}`} data-bt={f(i)} x={sx} y={sy} width={SQ} height={SQ} rx={1.5} />
           if (!st) return <g key={v.id}>{rect}</g>
@@ -415,6 +416,15 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
   const present = new Set(reise.rows.flatMap((r) => r.nodes.map((n) => n.cls)))
   const order: DecisionClass[] = ['adopted', 'difference', 'agreed', 'rejected', 'other']
   const open = reise.rows.some((r) => r.tail && r.tail.kind !== 'last' && !(r.tail.kind === 'agreed' && !r.tail.finalPending))
+  // Umrandet sind die entscheidenden Abstimmungen des Geschäfts; die Legende nennt nur vorkommende Typen
+  const keyTypes = new Set(item.stations.flatMap((s) => s.votes.filter(isBusinessKey).map((v) => v.voteType)))
+  const keyText = keyTypes.size ? m.rd.biz.squareKey(keyTypes.has('final') || keyTypes.has('overall'), keyTypes.has('proposal')) : null
+  const keyItem = keyText && (
+    <li>
+      <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
+      {keyText}
+    </li>
+  )
   return (
     <div className="rd-legend">
       {(present.size > 0 || open) && (
@@ -437,18 +447,12 @@ export function ReiseLegend({ item, classes, patterns }: { item: BusinessAcross;
               {m.rd.biz.open}
             </li>
           )}
-          <li>
-            <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
-            {m.rd.biz.squareKey}
-          </li>
+          {keyItem}
         </ul>
       )}
-      {!(present.size > 0 || open) && (
+      {!(present.size > 0 || open) && keyItem && (
         <ul className="rd-legend-row" aria-label={m.rd.biz.squares}>
-          <li>
-            <span className="rd-swatch rd-pat-1 is-key" aria-hidden="true" />
-            {m.rd.biz.squareKey}
-          </li>
+          {keyItem}
         </ul>
       )}
       {patterns.map((p) => (

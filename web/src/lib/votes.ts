@@ -1,8 +1,11 @@
 import type { Business, Group, GroupCode, Lang, VoteSummary, VoteType } from '../data/types'
 import { pick } from '../i18n'
 
-export const VOTE_TYPES: VoteType[] = ['final', 'overall', 'entry', 'detail', 'procedural']
+export const VOTE_TYPES: VoteType[] = ['final', 'overall', 'proposal', 'entry', 'detail', 'procedural']
 
+// Wichtige Entscheide der Session (Grafik KeyVotes, Markierung im Teppich): nur Schluss- und
+// Gesamtabstimmungen. Vorstösse bewusst nicht, sonst gingen die Gesetze unter den vielen Vorstössen
+// unter. Pro Geschäft gilt dagegen isBusinessKey (lib/keyVote.ts).
 export const isKeyVote = (v: VoteSummary) => v.voteType === 'final' || v.voteType === 'overall'
 
 // Kurzbezeichnung des Geschäfts einer Abstimmung: die Nummer, ohne Nummer (Abstimmung ohne Geschäft,

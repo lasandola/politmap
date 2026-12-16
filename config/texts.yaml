@@ -69,6 +69,8 @@
 #        Forderungen und Zahlungsrichtung bleiben in jeder Textart (write, correct). Neue Regel
 #        glossary_form (warn) mit glossary_form.generic_fields. Prompts 10. Bestand bleibt bei
 #        älterer Prompt-Version (regenerate.on_prompt_change false), bis er gemessen ist.
+# 0.18.1 Messlauf nach dem Audit (16.12.2026): Antrag des Bundesrats in it als Verb («propone di
+#        respingere»), nicht als Hauptwort mit Artikel («chiede il respingere», 3 von 30). Prompts 11.
 # 0.19.0 Harte Regeln von Hand übersteuern (Entscheid 16.12.2026: «harte Regeln von Hand
 #        übersteuern können bei Bedarf, komplett»): Eine Freigabe nennt pro Sprache die harten
 #        Regeln, die als von Hand geprüft gelten (override im Entwurf, review.kinds.overrides).
@@ -96,7 +98,8 @@ version: "0.19.0"
 #    (check_translation).
 # 10: Bezeichnungen ausgeschrieben und nach der Rechtschreibung der Zielsprache (translate),
 #     Einschränkungen, Forderungen und wer wem zahlt (write, correct).
-prompt_version: "10"
+# 11: Antrag des Bundesrats als Verb in fr und it (translate).
+prompt_version: "11"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -291,7 +294,7 @@ release:
 # solange die Sätze (Text und Belege) gleich sind wie bei der Freigabe (Hash je Sprache).
 # hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe, ausser die
 # Freigabe übersteuert sie ausdrücklich pro Sprache (override, seit 0.19.0, Entscheid 16.12.2026;
-# bis 0.18.0 liess sich eine harte Regel nicht übersteuern). Alle übrigen Befunde fail (Regeln,
+# bis 0.18.1 liess sich eine harte Regel nicht übersteuern). Alle übrigen Befunde fail (Regeln,
 # KI-Prüfung, ai_check_outdated) sind weich: Sie sperren eine Textart in einer Sprache nur,
 # solange sie dort nicht gültig von Hand freigegeben ist.
 # not_overridable: harte Regeln, die sich nie übersteuern lassen. missing_text: Ohne Satz gibt es

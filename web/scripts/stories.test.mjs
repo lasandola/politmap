@@ -37,6 +37,10 @@ import {
   viewerFrame,
   viewerReducer,
   voteVerdict,
+  viewCards,
+  sessionMatters,
+  majoritySide,
+  dayNum,
 } from '../src/lib/stories.ts'
 import { firstTeaser } from '../src/lib/aiTexts.ts'
 
@@ -481,4 +485,56 @@ test('Langer Kurzname: Schriftstufe kleiner statt Kürzung (Review R11)', () => 
   assert.equal(longName('Arbeitsbedingungen'), true)
   assert.equal(longName('Bilaterale III'), false)
   assert.equal(longName('Voranschlag 2027'), false)
+})
+
+test('Tafeln IG6Sache und IG7Schluss: Schluss am Stapel, Entscheide mit Abstimmung bis zum Tag', () => {
+  const v1 = vote([g('S', 40, 0, 'yes'), g('V', 0, 60, 'no')], { yes: 120, no: 70, outcome: 'accepted' }, ['V'])
+  const v2 = vote([g('S', 0, 40, 'no'), g('V', 60, 0, 'yes')], { yes: 60, no: 100, outcome: 'rejected' }, ['V'])
+  const day14 = { id: '2026-12-14', kind: 'day', date: '2026-12-14', cards: [decision({ vote: v1 }), decision({ council: 'sr', number: '25.054', businessId: 2, vote: null })] }
+  const day10 = { id: '2026-12-10', kind: 'day', date: '2026-12-10', cards: [decision({ number: '26.041', businessId: 3, draft: { number: 1, title: null }, vote: v2 })] }
+  const listItem = (extra) => ({ ...item(extra), status: null })
+  const sofar = {
+    id: 'sofar',
+    kind: 'sofar',
+    date: '2026-12-16',
+    cards: [
+      {
+        type: 'sessionDecisions',
+        scope: 'sofar',
+        items: [
+          listItem({ council: 'nr', number: '26.099', businessId: 9, date: '2026-12-16' }),
+          listItem({ council: 'nr', number: '26.023', businessId: 20260023, draft: { number: 9, title: null }, date: '2026-12-14' }),
+          listItem({ council: 'sr', number: '25.054', businessId: 2, date: '2026-12-14' }),
+        ],
+      },
+    ],
+  }
+  const stories = { stacks: [day14, day10, sofar] }
+  const cards = viewCards(day14)
+  assert.equal(cards.length, 3)
+  assert.deepEqual(cards.at(-1), { type: 'outro', scope: 'day' })
+  const m14 = sessionMatters(stories, '2026-12-14')
+  // nur bis zum Stapeltag, Folge des Exports; ohne Abstimmung ohne Fraktionen
+  assert.deepEqual(m14.map((x) => [x.item.number, x.vote ? x.vote.result.yes : null]), [['26.023', 120], ['25.054', null]])
+  // früher Stapel ohne Eintrag der Liste: Entscheidkarten der Tage bis dahin
+  const m10 = sessionMatters(stories, '2026-12-10')
+  assert.deepEqual(m10.map((x) => [x.item.number, x.item.date]), [['26.041', '2026-12-10']])
+  assert.equal(majoritySide(v1), 'yes')
+  assert.equal(majoritySide(v2), 'no')
+  assert.equal(majoritySide(vote([], { yes: 1, no: 1, outcome: 'undetermined' }, [])), null)
+  assert.equal(dayNum('2026-12-07'), '7.12.')
+})
+
+test('«Wer mit wem»: Ja-Bedeutung von der Entscheidkarte, Stern nach Abstimmung (Review R2, R3)', () => {
+  const v = vote([g('S', 40, 0, 'yes'), g('V', 0, 60, 'no')], { yes: 120, no: 70, outcome: 'accepted' }, ['V'])
+  const day = { id: '2026-12-16', kind: 'day', date: '2026-12-16', cards: [decision({ basis: 'vote', class: 'rejected', yesMeans: 'reject', vote: v })] }
+  const older = { id: '2026-12-15', kind: 'day', date: '2026-12-15', cards: [decision({ number: '26.041', businessId: 3, vote: v })] }
+  const [a] = sessionMatters({ stacks: [day] }, '2026-12-16')
+  assert.equal(a.yesMeans, 'reject')
+  assert.equal(a.item.basis, 'vote')
+  // Ja hiess Ablehnung: Zeile wie «Ausserdem entschieden» mit «Ja = Ablehnung»
+  assert.equal(scoreMode(a.item.class, a.yesMeans, a.vote.result.outcome), 'reject')
+  // ältere Exporte ohne yesMeans: null statt undefined
+  const [b] = sessionMatters({ stacks: [older] }, '2026-12-15')
+  assert.equal(b.yesMeans, null)
 })

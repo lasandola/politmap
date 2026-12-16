@@ -272,9 +272,11 @@ const pages: PageMessages = {
       },
       columns: { type: 'Tipo', votes: 'Contate', cross: 'Trasversali', share: 'Quota' },
       tooFew: 'troppo poche',
+      businessTypes: { 'Mo.': 'mozione', 'Po.': 'postulato', 'Pet.': 'petizione', 'Kt.Iv.': 'iniziativa cantonale' },
       more: {
-        types: (types, rest) =>
-          `Riconosciamo i tipi dall’oggetto della votazione (\`vote_types\`): ${types}. Tutto il resto vale come ${rest}.`,
+        types: (types, rest, byType = null) =>
+          `Riconosciamo i tipi dall’oggetto della votazione (\`vote_types\`): ${types}.${byType ? ` Se nessuno corrisponde, decide il tipo dell’oggetto parlamentare (\`vote_types_by_business_type\`): ${byType}.` : ''} Tutto il resto vale come ${rest}.`,
+        byBusinessTypeItem: (type, businessTypes) => `${type} per ${businessTypes}`,
         minimum: (v) => `Il tipo serve solo alla ripartizione. Anche qui vale il minimo di ${v.minVotes}.`,
         perBusiness: (v) =>
           `Per controllo calcoliamo la cifra chiave e le quote degli schemi anche facendo contare ogni oggetto allo stesso modo, indipendentemente dal numero di votazioni. Una quota è indicata solo a partire da ${v.minBusinesses} oggetti (\`filter.min_businesses\`); le votazioni senza oggetto non contano.`,
@@ -741,6 +743,21 @@ const pages: PageMessages = {
     groupTitle: 'Nome, lingue, chi c’è dietro',
     privacyText: 'Nessun dato richiesto, nessun cookie, niente di terzi.',
     privacyLink: 'Alla protezione dei dati',
+    originTitle: 'Com’è nato',
+    originEyebrow: 'Origine',
+    originHeading: 'Politmap nasce come lavoro di diploma',
+    originText: 'Politmap risale al lavoro di diploma «Politik für alle!» di Sario Haladjian, Interaction Design HF alla Schule für Gestaltung Zürich, 2024. Il lavoro pensava la politica come un insieme, in un solo luogo: elezioni, votazioni, firme per iniziative e referendum e ciò che accade in Parlamento. Politmap ne riprende una parte, chi forma maggioranze con chi in Parlamento, e il design system.',
+    originLink: 'Al lavoro di diploma',
+    newTab: '(si apre in una nuova scheda)',
+    stepsLabel: 'Tappe di Politmap',
+    done: 'raggiunto',
+    upcoming: 'previsto',
+    // Stationen: Jahreszahlen sind feste Tatsachen, keine Zahlen aus Regeln oder Daten (digits-allow.json)
+    steps: [
+      { when: '2024', title: 'Lavoro di diploma «Politik für alle!»', text: 'Interaction Design HF, Schule für Gestaltung Zürich. La politica come un insieme, in un solo luogo.', done: true },
+      { when: 'Dicembre 2026', title: 'Pilota', text: 'Primo bilancio di sessione con dati reali, entrambe le Camere, secondo regole aperte.', done: true },
+      { when: 'Autunno 2027', title: 'Bilancio di legislatura', text: 'Tutta la 52ª legislatura in un colpo d’occhio.', done: false },
+    ],
   },
 
   strategyBoard: {

@@ -1,14 +1,15 @@
 import type { CouncilKey, LocalizedText, SessionReport, VoteSummary } from '../data/types'
+import { businessKeyRank } from './keyVote.ts'
 
 // Geschäfte der Session beider Räte: reine Helfer ohne
 // React, geprüft in scripts/businessList.test.mjs. Es entsteht keine Kennzahl: pro Geschäft nur die
-// Anzahl Abstimmungen aus den Berichten, die jüngste Schluss- oder Gesamtabstimmung je Rat und die
+// Anzahl Abstimmungen aus den Berichten, die entscheidende Abstimmung je Rat (lib/keyVote.ts) und die
 // Zeit der letzten Abstimmung. Sortiert wird nur für die Anzeige.
 
 export interface ListCouncil {
   council: CouncilKey
   votes: number
-  key: VoteSummary | null // jüngste Schlussabstimmung, sonst jüngste Gesamtabstimmung
+  key: VoteSummary | null // jüngste Schlussabstimmung, sonst jüngste Gesamtabstimmung, sonst jüngste über einen Vorstoss
 }
 
 export interface ListItem {
@@ -27,6 +28,15 @@ export type ListOrder = 'most' | 'new'
 type Input = { council: CouncilKey; report: Pick<SessionReport, 'votes' | 'businesses'> }
 
 const later = (a: VoteSummary | null, b: VoteSummary) => (!a || b.start.localeCompare(a.start) > 0 ? b : a)
+
+// Stärkerer Typ gewinnt (final vor overall vor proposal), bei gleichem Typ die spätere Abstimmung
+function stronger(a: VoteSummary | null, b: VoteSummary): VoteSummary | null {
+  const rb = businessKeyRank(b.voteType)
+  if (rb == null) return a
+  const ra = a ? businessKeyRank(a.voteType) : null
+  if (ra == null || rb < ra) return b
+  return rb === ra ? later(a, b) : a
+}
 
 export function businessList(reports: readonly Input[]): ListItem[] {
   const map = new Map<number, ListItem>()
@@ -50,8 +60,7 @@ export function businessList(reports: readonly Input[]): ListItem[] {
       c.votes++
       item.total++
       if (v.start > item.last) item.last = v.start
-      if (v.voteType === 'final') c.key = c.key?.voteType === 'final' ? later(c.key, v) : v
-      else if (v.voteType === 'overall' && c.key?.voteType !== 'final') c.key = later(c.key, v)
+      c.key = stronger(c.key, v)
     }
   }
   for (const item of map.values()) item.finalBoth = item.councils.length === 2 && item.councils.every((c) => c.key?.voteType === 'final')

@@ -18,6 +18,8 @@ export interface RuleValues {
   sideShareSensitivity: number[] // group_position.side_share_sensitivity
   minMembers: PerCouncil | null // group_position.min_members
   voteTypes: string[] // Schlüssel in vote_types (ohne «detail», das alles Übrige ist)
+  // vote_types_by_business_type (ab Regeln 0.17.0): Typ nach Abkürzung des Geschäftstyps, z. B. proposal
+  voteTypesByBusinessType: { type: string; codes: string[] }[]
   axisMethod: string | null // axis.method
   positiveGroup: string | null // axis.positive_group
   bootstrapSamples: number | null // axis.bootstrap_samples
@@ -71,6 +73,9 @@ export function ruleValues(source: Pick<SourceInfo, 'rules' | 'rulesVersion'>): 
     sideShareSensitivity: nums(gp.side_share_sensitivity),
     minMembers: perCouncil(gp.min_members),
     voteTypes: Object.keys(obj(r.vote_types)),
+    voteTypesByBusinessType: Object.entries(obj(r.vote_types_by_business_type))
+      .map(([type, codes]) => ({ type, codes: strs(codes) }))
+      .filter((x) => x.codes.length > 0),
     axisMethod: str(axis.method),
     positiveGroup: str(axis.positive_group),
     bootstrapSamples: num(axis.bootstrap_samples),

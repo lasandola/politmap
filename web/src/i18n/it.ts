@@ -90,8 +90,8 @@ const it: Messages = {
     final: 'Conclusa',
     standRegion: 'Stato dei dati',
     stand: (date) => `Stato al ${date}`,
-    standTime: (date, time) => `${date}, ore ${time}`,
-    standRelative: (rel, time) => `Stato: ${rel === 'today' ? 'oggi' : 'ieri'}${time ? `, ore ${time}` : ''}`,
+    standTime: (date, time) => `${date}, ore\u00a0${time}`,
+    standRelative: (rel, time) => `Stato: ${rel === 'today' ? 'oggi' : 'ieri'}${time ? `, ore\u00a0${time}` : ''}`,
     standCouncils: (parts) => `Stato: ${parts.join(', ')}`,
     inCouncil: (council, date) => `${council} al ${date}`,
     fetched: (time) => `scaricato il ${time}`,
@@ -133,6 +133,7 @@ const it: Messages = {
   voteType: {
     final: 'Votazione finale',
     overall: 'Votazione sul complesso',
+    proposal: 'Intervento parlamentare',
     entry: 'Entrata in materia o rinvio',
     detail: 'Deliberazione di dettaglio',
     procedural: "Mozione d'ordine",
@@ -140,6 +141,7 @@ const it: Messages = {
   voteTypeShort: {
     final: 'Finale',
     overall: 'Complesso',
+    proposal: 'Intervento',
     entry: 'Entrata',
     detail: 'Dettaglio',
     procedural: 'Ordine',
@@ -274,6 +276,7 @@ const it: Messages = {
     inType: {
       final: 'nella votazione finale',
       overall: 'nella votazione sul complesso',
+      proposal: 'nella votazione relativa all’intervento parlamentare',
       entry: 'sull’entrata in materia o il rinvio',
       detail: 'nella deliberazione di dettaglio',
       procedural: 'su una mozione d’ordine',
@@ -1275,7 +1278,7 @@ const it: Messages = {
       topics: 'Temi',
       curia: 'Curia Vista',
       reiseSub:
-        'Ogni progetto passa da un Consiglio all’altro finché sono d’accordo. Punti: decisioni ufficiali. Quadratini: le votazioni relative, colorate secondo il modello del rispettivo Consiglio, bordate le votazioni sul complesso e finali.',
+        'Ogni progetto passa da un Consiglio all’altro finché sono d’accordo. Punti: decisioni ufficiali. Quadratini: le votazioni relative, colorate secondo il modello del rispettivo Consiglio, bordate quelle decisive: votazioni sul complesso e finali, per gli interventi parlamentari la votazione sull’intervento.',
       reiseSubNoDrafts: 'Dove e quando si è votato su questo oggetto. Quadratini: le votazioni, colorate secondo il modello del rispettivo Consiglio.',
       noDrafts: 'In questa esportazione mancano le decisioni ufficiali sui progetti; il grafico mostra solo le votazioni.',
       draft: (n) => `Progetto ${n}`,
@@ -1293,7 +1296,8 @@ const it: Messages = {
       open: 'ancora aperto',
       squares: 'Quadratini: una votazione, colore secondo il modello',
       squareRest: 'non conteggiata o altra maggioranza',
-      squareKey: 'bordato: votazione sul complesso o finale',
+      squareKey: (bill, proposal) =>
+        `bordato: ${bill && proposal ? 'votazione sul complesso, finale o su un intervento parlamentare' : proposal ? 'votazione su un intervento parlamentare' : 'votazione sul complesso o finale'}`,
       patternsOf: (council) => `Modelli nel ${council}:`,
       tailAgreed: 'Consigli d’accordo, votazione finale ancora aperta.',
       tailAgreedOnly: 'Consigli d’accordo.',
@@ -1601,6 +1605,44 @@ const it: Messages = {
     goTo: (i, n) => `Scheda ${i} di ${n}`,
     step: (session, day, i, n) => `${session} · ${day} · scheda ${i} di ${n}`,
     keys: { browse: 'sfogliare', space: 'Spazio', pause: 'pausa', esc: 'Esc', close: 'chiudere' },
+    ig: {
+      titleSub: (councils) =>
+        councils.length > 1 ? `Cosa hanno deciso il ${councils.join(' e il ')}` : `Cosa ha deciso il ${councils[0]}`,
+      headSmall: (council, sign, partial, star = '', init = null) => {
+        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'dato seguito' : 'non dato seguito'}${star}`
+        const w = { yes: 'Sì', no: 'No', agreed: 'Intesa', difference: 'Divergenze' }[sign]
+        if (!partial) return `${council} · ${w}${star}`
+        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'a' : 'su'} un disegno`
+      },
+      draft: 'Disegno',
+      glyph: { yes: 'Sì', no: 'No', agreed: '=', difference: '≠' },
+      legend: { yes: 'accolto', no: 'respinto', agreed: 'intesa', difference: 'divergenze' },
+      matters: {
+        title: 'Chi con chi – oggetto per oggetto',
+        colour: 'A colori: gruppo dalla parte della maggioranza.',
+        more: (n) => `${n} ${n === 1 ? 'altra decisione' : 'altre decisioni'} su politmap.ch`,
+        moreAria: 'alla sessione',
+        top: (council) => `Maggioranza più frequente nel ${council}`,
+        topLine: (groups, count, counted, share, tied) => `${groups}, ${count} delle ${counted} votazioni contate${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}.`,
+        compare: (dir, basis, min, max) =>
+          `${dir === 'above' ? 'Più frequente' : 'Meno frequente'} che in ogni ${basis === 'legislature' ? 'sessione precedente di questa legislatura' : 'sessione della legislatura precedente'} (da ${min} a ${max}).`,
+        groupsAria: (side, others) => `${side ? `Dalla parte della maggioranza: ${side}` : 'Nessuna parte della maggioranza'}${others ? `; altri: ${others}` : ''}`,
+      },
+      source: (stand) => `Fonte: Servizi del Parlamento · ${stand}`,
+      provisional: 'Provvisorio',
+      site: 'politmap.ch',
+      outro: {
+        title: 'Chi con chi?',
+        lead: 'Continua su politmap.ch, verificabile fino alla singola votazione:',
+        session: 'Tutte le decisioni e chi ha votato con chi',
+        business: 'L’oggetto e ogni sua votazione',
+        list: 'Oggetti della sessione',
+        listSub: 'Elenco di tutti i disegni, con lo stato',
+        method: 'Come calcoliamo',
+        methodSub: 'Metodo, dati e fonte',
+        note: 'Analisi propria secondo regole aperte, non una pubblicazione ufficiale.',
+      },
+    },
     page: {
       title: (day) => `Giorno per giorno: ${day}`,
       lead: (session, day, n) => `${session}, ${day}: ${n} schede su Consiglio nazionale e Consiglio degli Stati. Le frasi seguono modelli fissi, le cifre provengono dai dati dei Servizi del Parlamento.`,

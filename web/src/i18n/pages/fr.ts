@@ -273,9 +273,11 @@ const pages: PageMessages = {
       },
       columns: { type: 'Type', votes: 'Comptés', cross: 'Au-delà des camps', share: 'Part' },
       tooFew: 'trop peu',
+      businessTypes: { 'Mo.': 'motion', 'Po.': 'postulat', 'Pet.': 'pétition', 'Kt.Iv.': 'initiative cantonale' },
       more: {
-        types: (types, rest) =>
-          `Nous reconnaissons les types à l’objet du vote (\`vote_types\`)\u202f: ${types}. Tout le reste est classé comme ${rest}.`,
+        types: (types, rest, byType = null) =>
+          `Nous reconnaissons les types à l’objet du vote (\`vote_types\`)\u202f: ${types}.${byType ? ` Si aucun ne correspond, le type de l’objet parlementaire décide (\`vote_types_by_business_type\`)\u202f: ${byType}.` : ''} Tout le reste est classé comme ${rest}.`,
+        byBusinessTypeItem: (type, businessTypes) => `${type} pour ${businessTypes}`,
         minimum: (v) => `Le type sert uniquement à la ventilation. Le minimum de ${v.minVotes} s’applique ici aussi.`,
         perBusiness: (v) =>
           `À titre de contrôle, nous calculons aussi le chiffre clé et les parts des schémas en faisant compter chaque objet autant, quel que soit son nombre de votes. Une part n’est indiquée qu’à partir de ${v.minBusinesses} objets (\`filter.min_businesses\`)\u202f; les votes sans objet ne comptent pas.`,
@@ -742,6 +744,21 @@ const pages: PageMessages = {
     groupTitle: 'Nom, langues, qui est derrière',
     privacyText: 'Aucune donnée requise, pas de cookies, rien de tiers.',
     privacyLink: 'Vers la protection des données',
+    originTitle: 'Comment tout a commencé',
+    originEyebrow: 'Origine',
+    originHeading: 'Politmap est né d’un travail de diplôme',
+    originText: 'Politmap remonte au travail de diplôme «\u202fPolitik für alle!\u202f» de Sario Haladjian, Interaction Design HF à la Schule für Gestaltung Zürich, 2024. Ce travail pensait la politique comme un tout, en un seul lieu\u202f: élections, votations, signatures pour les initiatives et les référendums et ce qui se passe au Parlement. Politmap en reprend une partie, qui forme des majorités avec qui au Parlement, ainsi que le design system.',
+    originLink: 'Vers le travail de diplôme',
+    newTab: '(s’ouvre dans un nouvel onglet)',
+    stepsLabel: 'Étapes de Politmap',
+    done: 'atteint',
+    upcoming: 'prévu',
+    // Stationen: Jahreszahlen sind feste Tatsachen, keine Zahlen aus Regeln oder Daten (digits-allow.json)
+    steps: [
+      { when: '2024', title: 'Travail de diplôme «\u202fPolitik für alle!\u202f»', text: 'Interaction Design HF, Schule für Gestaltung Zürich. La politique comme un tout, en un seul lieu.', done: true },
+      { when: 'Décembre 2026', title: 'Pilote', text: 'Premier bilan de session avec des données réelles, les deux conseils, selon des règles publiques.', done: true },
+      { when: 'Automne 2027', title: 'Bilan de législature', text: 'Toute la 52e législature en un coup d’œil.', done: false },
+    ],
   },
 
   strategyBoard: {

@@ -93,9 +93,9 @@ const de = {
     // Datenstand im Kopf (Kurzform 12.12.2026): bis wann die Daten reichen und wann sie
     // abgerufen wurden. Abruf am letzten Sitzungstag: mit der Zeit der letzten Abstimmung (Supervision AL1)
     stand: (date: string) => `Stand ${date}`,
-    standTime: (date: string, time: string) => `${date}, ${time} Uhr`,
+    standTime: (date: string, time: string) => `${date}, ${time}\u00a0Uhr`,
     // Kapsel im Browser, letzte Abstimmung heute oder gestern (Zürcher Zeit, 16.12.2026)
-    standRelative: (rel: 'today' | 'yesterday', time: string | null) => `Stand ${rel === 'today' ? 'heute' : 'gestern'}${time ? `, ${time} Uhr` : ''}`,
+    standRelative: (rel: 'today' | 'yesterday', time: string | null) => `Stand ${rel === 'today' ? 'heute' : 'gestern'}${time ? `, ${time}\u00a0Uhr` : ''}`,
     // Session-Seite, Räte mit verschiedenem Stand: «Stand Nationalrat 10. Dezember, Ständerat 9. Dezember»
     standCouncils: (parts: string[]) => `Stand ${parts.join(', ')}`,
     inCouncil: (council: string, date: string) => `${council} ${date}`,
@@ -138,6 +138,7 @@ const de = {
   voteType: {
     final: 'Schlussabstimmung',
     overall: 'Gesamtabstimmung',
+    proposal: 'Vorstoss',
     entry: 'Eintreten oder Rückweisung',
     detail: 'Detailberatung',
     procedural: 'Ordnungsantrag',
@@ -145,6 +146,7 @@ const de = {
   voteTypeShort: {
     final: 'Schluss',
     overall: 'Gesamt',
+    proposal: 'Vorstoss',
     entry: 'Eintreten',
     detail: 'Detail',
     procedural: 'Ordnung',
@@ -281,6 +283,7 @@ const de = {
     inType: {
       final: 'in der Schlussabstimmung',
       overall: 'in der Gesamtabstimmung',
+      proposal: 'in der Abstimmung über den Vorstoss',
       entry: 'über Eintreten oder Rückweisung',
       detail: 'in der Detailberatung',
       procedural: 'über einen Ordnungsantrag',
@@ -1366,7 +1369,7 @@ const de = {
       topics: 'Themen',
       curia: 'Curia Vista',
       reiseSub:
-        'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Punkte: amtliche Beschlüsse. Kästchen: die Abstimmungen dazu, gefärbt nach Muster des jeweiligen Rats, umrandet Gesamt- und Schlussabstimmungen.',
+        'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Punkte: amtliche Beschlüsse. Kästchen: die Abstimmungen dazu, gefärbt nach Muster des jeweiligen Rats, umrandet die entscheidenden: Gesamt- und Schlussabstimmungen, bei Vorstössen die Abstimmung über den Vorstoss.',
       reiseSubNoDrafts: 'Wo und wann über dieses Geschäft abgestimmt wurde. Kästchen: die Abstimmungen, gefärbt nach Muster des jeweiligen Rats.',
       noDrafts: 'Die amtlichen Beschlüsse zu den Vorlagen fehlen in diesem Export; die Grafik zeigt nur die Abstimmungen.',
       draft: (n: string) => `Vorlage ${n}`,
@@ -1384,7 +1387,9 @@ const de = {
       open: 'noch offen',
       squares: 'Kästchen: Abstimmung, Farbe nach Muster',
       squareRest: 'nicht gezählt oder übrige Mehrheit',
-      squareKey: 'umrandet: Gesamt- oder Schlussabstimmung',
+      // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
+      squareKey: (bill: boolean, proposal: boolean) =>
+        `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
       patternsOf: (council: string) => `Muster im ${council}:`,
       tailAgreed: 'Räte einig, Schlussabstimmung noch offen.',
       tailAgreedOnly: 'Räte einig.',
@@ -1718,6 +1723,49 @@ const de = {
     goTo: (i: number, n: number): string => `Karte ${i} von ${n}`,
     step: (session: string, day: string, i: number, n: number): string => `${session} · ${day} · Karte ${i} von ${n}`,
     keys: { browse: 'blättern', space: 'Leertaste', pause: 'anhalten', esc: 'Esc', close: 'schliessen' },
+    // Tafeln IG1 bis IG7 (Stories im Format 9:16, 16.12.2026): Titel, Entscheid, Ausserdem, Wer mit wem, Schluss
+    ig: {
+      titleSub: (councils: string[]): string =>
+        councils.length > 1 ? `Was ${councils.join(' und ')} entschieden haben` : `Was der ${councils[0]} entschieden hat`,
+      // Kleine Zeile über dem Kurznamen; partial: mehrere Entwürfe, der Entscheid gilt nur für einen
+      headSmall: (council: string, sign: 'yes' | 'no' | 'agreed' | 'difference', partial: boolean, star = '', init: 'parlInit' | 'cantonInit' | null = null): string => {
+        if (init && (sign === 'yes' || sign === 'no')) return `${council} · ${sign === 'yes' ? 'Folge gegeben' : 'keine Folge gegeben'}${star}`
+        const w = { yes: 'Ja', no: 'Nein', agreed: 'Einigung', difference: 'Differenzen' }[sign]
+        if (!partial) return `${council} · ${w}${star}`
+        return `${council} · ${w}${star} ${sign === 'yes' || sign === 'no' ? 'zu' : 'bei'} einer Vorlage`
+      },
+      draft: 'Vorlage',
+      // Zeichen im Kreis (Listen) und ihre Erklärung
+      glyph: { yes: 'Ja', no: 'Nein', agreed: '=', difference: '≠' },
+      legend: { yes: 'angenommen', no: 'abgelehnt', agreed: 'einig', difference: 'Differenzen' },
+      matters: {
+        title: 'Wer mit wem – Geschäft für Geschäft',
+        colour: 'Farbig: Fraktion auf der Seite der Mehrheit.',
+        more: (n: number): string => `${n} ${n === 1 ? 'weiterer Entscheid' : 'weitere Entscheide'} auf politmap.ch`,
+        moreAria: 'zur Session',
+        top: (council: string): string => `Häufigste Mehrheit im ${council}`,
+        // tied: Zusatz bei Gleichstand auf Platz 1 (sessionPage.majTied, wie im Kopf der Session)
+        topLine: (groups: string, count: number, counted: number, share: string | null, tied: string | null): string =>
+          `${groups}, ${count} von ${counted} gezählten Abstimmungen${share ? ` (${share})` : ''}${tied ? `, ${tied}` : ''}.`,
+        compare: (dir: 'above' | 'below', basis: 'legislature' | 'previous_legislature', min: string, max: string): string =>
+          `${dir === 'above' ? 'Häufiger' : 'Seltener'} als in jeder ${basis === 'legislature' ? 'früheren Session dieser Legislatur' : 'Session der Vorlegislatur'} (${min} bis ${max}).`,
+        groupsAria: (side: string, others: string): string => `${side ? `Seite der Mehrheit: ${side}` : 'Keine Seite der Mehrheit'}${others ? `; übrige: ${others}` : ''}`,
+      },
+      source: (stand: string): string => `Quelle: Parlamentsdienste · ${stand}`,
+      provisional: 'Vorläufig',
+      site: 'politmap.ch',
+      outro: {
+        title: 'Wer mit wem?',
+        lead: 'Weiter auf politmap.ch, nachprüfbar bis zur einzelnen Abstimmung:',
+        session: 'Alle Entscheide und wer mit wem stimmte',
+        business: 'Das Geschäft und jede Abstimmung dazu',
+        list: 'Geschäfte der Session',
+        listSub: 'Liste aller Vorlagen, mit Stand',
+        method: 'So rechnen wir',
+        methodSub: 'Methode, Daten und Quelle',
+        note: 'Eigene Auswertung nach offenen Regeln, keine amtliche Publikation.',
+      },
+    },
     page: {
       title: (day: string): string => `Tag für Tag: ${day}`,
       lead: (session: string, day: string, n: number): string => `${session}, ${day}: ${n} Karten zu Nationalrat und Ständerat. Die Sätze folgen festen Vorlagen, die Zahlen stammen aus den Daten der Parlamentsdienste.`,

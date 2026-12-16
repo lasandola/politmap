@@ -241,6 +241,10 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
     return x && x.votes > 0 ? [{ k, ...x }] : []
   })
   const ruleTypes = rules.voteTypes.filter((k): k is VoteType => (VOTE_TYPES as string[]).includes(k)).map((k) => m.voteType[k])
+  // Typ nach Geschäftstyp (ab Regeln 0.17.0): Name des amtlichen Typs, sonst die Abkürzung aus den Regeln
+  const byBusinessType = rules.voteTypesByBusinessType
+    .filter((x): x is { type: VoteType; codes: string[] } => (VOTE_TYPES as string[]).includes(x.type))
+    .map((x) => t.voteTypes.more.byBusinessTypeItem(m.voteType[x.type], join(x.codes.map((c) => t.voteTypes.businessTypes[c] ?? c))))
   const pb = r.perBusinessEqual
 
   // Beispielabstimmung: Typen aus den Regeln
@@ -646,7 +650,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
         more={
           <RichList
             items={[
-              t.voteTypes.more.types(join(ruleTypes), m.voteType.detail),
+              t.voteTypes.more.types(join(ruleTypes), m.voteType.detail, byBusinessType.length ? byBusinessType.join(m.punct.semicolon) : null),
               t.voteTypes.more.minimum(v),
               t.voteTypes.more.perBusiness(v),
               pb ? t.voteTypes.more.perBusinessLive(cName, pb.businesses, pb.share != null ? pct(pb.share) : null) : null,

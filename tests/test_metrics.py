@@ -176,19 +176,113 @@ def test_qualified_detection(subject, meaning, qualified):
 
 
 def test_vote_types():
-    assert vote_type("Schlussabstimmung", RULES) == "final"
-    assert vote_type("Gesamtabstimmung", RULES) == "overall"
-    assert vote_type("Ordnungsantrag Muster", RULES) == "procedural"
-    assert vote_type("Eintreten", RULES) == "entry"
-    assert vote_type("Rückweisungsantrag (gilt auch für Vorlage 2)", RULES) == "entry"
-    assert vote_type("Art. 3 Abs. 2", RULES) == "detail"
+    assert vote_type("Schlussabstimmung", "BRG", RULES) == "final"
+    assert vote_type("Gesamtabstimmung", "BRG", RULES) == "overall"
+    assert vote_type("Ordnungsantrag Muster", "BRG", RULES) == "procedural"
+    assert vote_type("Eintreten", "BRG", RULES) == "entry"
+    assert vote_type("Rückweisungsantrag (gilt auch für Vorlage 2)", "BRG", RULES) == "entry"
+    assert vote_type("Art. 3 Abs. 2", "BRG", RULES) == "detail"
     # Der deutsche Gegenstand kann französisch oder italienisch sein (Abstimmung 39015).
-    assert vote_type("Vote sur l'ensemble", RULES) == "overall"
-    assert vote_type("Vote sur l’ensemble", RULES) == "overall"
-    assert vote_type("Votazione sul complesso", RULES) == "overall"
-    assert vote_type("Vote final", RULES) == "final"
-    assert vote_type("Entrée en matière", RULES) == "entry"
-    assert vote_type("Art. 3 al. 2", RULES) == "detail"
+    assert vote_type("Vote sur l'ensemble", "BRG", RULES) == "overall"
+    assert vote_type("Vote sur l’ensemble", "BRG", RULES) == "overall"
+    assert vote_type("Votazione sul complesso", "BRG", RULES) == "overall"
+    assert vote_type("Vote final", "BRG", RULES) == "final"
+    assert vote_type("Entrée en matière", "BRG", RULES) == "entry"
+    assert vote_type("Art. 3 al. 2", "BRG", RULES) == "detail"
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [
+        # Formen des Ständerats (Regeln 0.17.0)
+        "Abstimmung über das Eintreten",
+        "Abstimmung über Eintreten",
+        "Abstimmung zum Eintreten",
+        "Abstimmung über das Eintreten (Entwurf 1)",
+        "Abstimmung über das Eintreten auf Bundesbeschluss 1",
+        "Abstimmung über die Rückweisung an den Bundesrat",
+        "Abstimmung über Rückweisung an den BR",
+        "Abstimmen über das Eintreten",
+        "Äbstimmung über das Eintreten",
+        # Französische Formen im deutschen Gegenstand des Nationalrats
+        "Entrer en matière",
+        "Entreé en matière",
+        "Proposition de renvoi au Conseil fédéral",
+        "Premier vote sur le renvoi au Conseil fédéral",
+        "Deuxième vote sur le renvoi au Conseil fédéral",
+    ],
+)
+def test_entry_forms(subject):
+    assert vote_type(subject, "BRG", RULES) == "entry"
+    # Das Muster des Gegenstands geht dem Geschäftstyp vor.
+    assert vote_type(subject, "Mo.", RULES) == "entry"
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [
+        "Abstimmung über den Ordnungsantrag",
+        "Abstimmung über den Antrag der Einigungskonferenz",
+        "Einzelantrag (Rückweisung an den Bundesrat)",
+        "Anhang 4 - Rückweisung",
+    ],
+)
+def test_entry_forms_not_matched(subject):
+    assert vote_type(subject, "BRG", RULES) != "entry"
+
+
+@pytest.mark.parametrize(
+    ("subject", "business_type", "kind"),
+    [
+        (None, "Mo.", "proposal"),
+        ("", "Po.", "proposal"),
+        ("Abstimmung über die Motion", "Mo.", "proposal"),
+        ("Abstimmung über Punkt 2 der Motion", "Mo.", "proposal"),
+        ("Vote sur le postulat", "Po.", "proposal"),
+        ("Abstimmung über die Petition", "Pet.", "proposal"),
+        ("Abstimmung über die Kt. Iv.", "Kt.Iv.", "proposal"),
+        # Muster zuerst: Ordnungsantrag und Rückweisung bleiben, was sie sind
+        ("Ordnungsantrag Muster (Überweisung an die Kommission)", "Mo.", "procedural"),
+        ("Rückweisungsantrag", "Mo.", "entry"),
+        ("Abstimmung über das Eintreten", "Kt.Iv.", "entry"),
+        # pa. Iv. bewusst nicht, ebenso andere Typen und Abstimmungen ohne Geschäft
+        ("Abstimmung über die pa. Iv.", "pa. Iv.", "detail"),
+        ("", "pa. Iv.", "detail"),
+        ("", "Ip.", "detail"),
+        ("Art. 1", "BRG", "detail"),
+        ("", None, "detail"),
+        # Abkürzung genau verglichen
+        ("", "mo.", "detail"),
+        ("", "Kt. Iv.", "detail"),
+    ],
+)
+def test_vote_type_by_business_type(subject, business_type, kind):
+    assert vote_type(subject, business_type, RULES) == kind
+
+
+def test_business_type_list_only_in_rules():
+    """Die Liste steht in rules.yaml; ohne Eintrag gibt es keinen Vorstoss."""
+    from pipeline.config import Rules
+
+    raw = {**RULES.raw, "vote_types_by_business_type": {"proposal": []}}
+    assert vote_type("", "Mo.", Rules(version="test", raw=raw)) == "detail"
+
+
+def test_proposal_only_changes_vote_type_breakdown(session):
+    """Der Geschäftstyp ändert nur byVoteType, nicht Kernzahl, Koalitionen und Achse."""
+    votes, ballots = session
+    plain = analyze(votes, ballots, RULES)
+    typed = analyze(votes.with_columns(business_type=pl.lit("Mo.")), ballots, RULES)
+    assert set(plain.summary["by_vote_type"]) == {"detail"}
+    assert set(typed.summary["by_vote_type"]) == {"proposal"}
+    assert typed.summary["by_vote_type"]["proposal"] == plain.summary["by_vote_type"]["detail"]
+    for key in plain.summary:
+        if key != "by_vote_type":
+            assert typed.summary[key] == plain.summary[key], key
+    assert typed.order_stability == plain.order_stability
+    assert typed.center_bootstrap == plain.center_bootstrap
+    outcomes = vote_outcomes(votes.with_columns(business_type=pl.lit("Mo.")), RULES)
+    assert set(outcomes["vote_type"]) == {"proposal"}
 
 
 def test_axis_order_and_orientation(session):
@@ -775,3 +869,13 @@ def test_last_vote_at_zurich_offset():
     assert last_vote_at([]) is None
     with pytest.raises(ValueError):
         last_vote_at([{"id": "1", "start": "2026-12-15T13:15:00+00:00"}])
+
+
+def test_vote_type_proposal_only_without_numbered_draft():
+    # Abstimmungen über das Geschäft selbst: Entwurf fehlt oder hat die Nummer 0
+    assert vote_type(None, "Mo.", RULES) == "proposal"
+    assert vote_type(None, "Mo.", RULES, "0") == "proposal"
+    # Artikel eines Entwurfs zu einer Standesinitiative bleiben Detail
+    assert vote_type("Art. 101 Abs. 1", "Kt.Iv.", RULES, "1") == "detail"
+    # Gegenstandsmuster gelten unabhängig vom Entwurf
+    assert vote_type("Gesamtabstimmung", "Kt.Iv.", RULES, "1") == "overall"

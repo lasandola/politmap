@@ -29,8 +29,9 @@ LEGISLATURE_OUT = re.compile(r"^legislature-\d+\.json$")
 BUSINESS_DIR = "businesses"
 # Dateiformat, keine Regel: feste Zahl der Schalen, jede Schale nennt sie selbst (`shards`).
 SHARDS = 64
-# Nur bei diesen Abstimmungstypen stehen die Positionen der Fraktionen in den Stationen.
-STATION_GROUP_TYPES = ("final", "overall")
+# Nur bei diesen Abstimmungstypen stehen die Positionen der Fraktionen in den Stationen (die
+# entscheidenden Abstimmungen eines Geschäfts: Schluss-, Gesamtabstimmung, Vorstoss).
+STATION_GROUP_TYPES = ("final", "overall", "proposal")
 PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
 GROUP_KEYS = ("code", "abbr", "name", "seats")
 # Schlussabstimmungen im Einzelnen in legislature-<n>.json (sessions[].finalVotes)

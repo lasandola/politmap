@@ -29,11 +29,12 @@ interface HallProps {
   arcAll?: boolean // auch Sitze ohne Fraktion im Bogen (grau, am Ende)
   labelSize?: number // Schrift der Kürzel in Einheiten der Grafik (kleine Halbrunde grösser, damit sie lesbar bleibt)
   rows?: number // feste Zahl Reihen (Ständerat auf der Entscheidkarte), sonst nach Sitzzahl
+  bottom?: boolean // Zeichnung unten in ihrer Fläche (Legende direkt darunter), sonst mittig
 }
 
 // Halbrund: Sitze der Fraktionen im Bogen (Winkel von links nach rechts), Kürzel aussen in der Mitte
 // des Sektors; Sitze ohne ausgewertete Fraktion und Präsidium vorne in der Mitte, beschriftet
-export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT, arcAll = false, rows }: HallProps) {
+export function StoryHall({ seats, labels, front, width = 320, dim = false, className, label, showLabels = true, labelSize = FONT, arcAll = false, rows, bottom = false }: HallProps) {
   const arc = arcAll ? seats : seats.filter((s) => s.code !== null)
   // Rand für die Kürzel an den Bogenenden: nach der Länge des ersten und letzten Kürzels
   const charW = labelSize * 0.62
@@ -62,7 +63,7 @@ export function StoryHall({ seats, labels, front, width = 320, dim = false, clas
   })
   const placed = placeArcLabels(sectors, cx, cy, R + r + labelSize * 0.6, labelSize)
   return (
-    <svg className={`st-svg st-hall${dim ? ' dim' : ''}${className ? ` ${className}` : ''}`} viewBox={`0 0 ${width} ${H.toFixed(1)}`} role="img" aria-label={label}>
+    <svg className={`st-svg st-hall${dim ? ' dim' : ''}${className ? ` ${className}` : ''}`} viewBox={`0 0 ${width} ${H.toFixed(1)}`} preserveAspectRatio={bottom ? 'xMidYMax meet' : undefined} role="img" aria-label={label}>
       <g className="st-seats">
         {arc.map((s, i) => (
           <Seat key={i} mark={s.mark} code={s.code} x={pts[i].x} y={pts[i].y} r={r} />
