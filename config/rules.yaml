@@ -14,7 +14,10 @@
 # (stories.decision_classes und folgende, Bericht businesses[<id>].drafts), keine Schwelle
 # einer bestehenden Kennzahl geändert, stories.min_day_cards entfällt. Ja-Bedeutung auch für
 # Gesamt- und Schlussabstimmungen (stories.yes_means_*_text), Exportfeld yesMeans.
-version: "0.15.0"
+# 0.16.0: Zeitpunkt der letzten Abstimmung im Sessionsbericht (lastVoteAt) und Muster der
+# Schlussabstimmungen in session-<id>.json und legislature-<n>.json (pattern, filtered,
+# sessions[].finalVotes), reine Kopien, keine Schwelle und keine Kennzahl geändert.
+version: "0.16.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.

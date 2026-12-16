@@ -16,6 +16,7 @@ import { usePageHead } from '../lib/pageHead'
 import { useStandHeads } from '../lib/standHeads'
 import { type CouncilSlug, legBusinessesPath, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
+import { finalsByPattern } from '../lib/legFinals'
 import { legSessionLine } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -44,6 +45,16 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
   const hubs = useHubs(data.legislature, data.reports)
   const k = Math.max(0, ...hubs.map((h) => Math.min(4, h.patterns.items.length)))
   const newest = data.sessions.at(-1)
+  // Schlussabstimmungen je Rat nach den gezeigten Mustern seiner Karte (ohne finalVotes kein Block)
+  const finalsOf = (h: Hub) => {
+    const c: CouncilKey = h.council === 'NR' ? 'nr' : 'sr'
+    const rows = finalsByPattern(data.sessions, c, h.patterns.items.slice(0, 4))
+    const byId = new Map(data.sessions.map((s) => [s.sessionId, s]))
+    return rows?.map((r) => {
+      const s = byId.get(r.sessionId)
+      return { key: String(r.sessionId), title: s ? sessionTitle(s, lang, m) : String(r.sessionId), slots: r.slots, provisional: s?.status === 'provisional' }
+    })
+  }
   // Datenstand im Kopf wie auf allen Seiten: je Rat Sitzungstage aus seiner jüngsten Session
   const standHeads = useStandHeads(
     Object.fromEntries(
@@ -117,6 +128,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
                 }}
                 minVotes={h.minVotes}
                 countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
+                finals={finalsOf(h)}
                 sessionCountHref={(id, majority) => {
                   const { council, scope } = splitSessionId(id)
                   return `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`

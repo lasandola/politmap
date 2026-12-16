@@ -244,11 +244,15 @@ def test_aggregates_are_compact(built):
     for rid in ("nr-leg52", "nr-leg52-t1"):
         r = reports[rid]
         assert "sittingDays" not in r and r["source"]["snapshotUrl"] is None
+        assert "lastVoteAt" not in r
         assert all("groups" not in v and v["sessionId"].startswith("nr-52") for v in r["votes"])
         assert all("values" not in c for c in r["cohesion"])
         assert all("officialSummaryHtml" not in b for b in r["businesses"].values())
     session = reports["nr-5215"]
     assert session["sittingDays"] and all("groups" in v for v in session["votes"])
+    last = max(session["votes"], key=lambda v: (v["start"], int(v["id"])))
+    assert session["lastVoteAt"].startswith(last["start"][:19])
+    assert session["lastVoteAt"][19:] in ("+01:00", "+02:00")
     assert session["businesses"]["1"]["officialSummaryHtml"]["de"] == "<p>Amtlich</p>"
 
 

@@ -3575,13 +3575,14 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 
 /* Unterseiten: Rat, Legislatur, Fraktion und die übrigen mit rotem Kopf (.rd-hero) und weissen Karten,
    darunter Abschnitte (.rd-sec) auf Weiss oder Grau 20. Muster in vier Stufen Cornflower, übrige
-   Grau 30; dunkel eigene Stufen. Lila nur im Häppchen «Kurz erklärt», nirgends sonst auf diesen Seiten. */
+   Grau 30; dunkel eigene Stufen. --pat-ring: innerer Rand der hellen Stufen in kleinen Kästchen
+   (≥ 3:1 zu --surface, WCAG 1.4.11): hell #3d6f87 5.49:1, dunkel #8fb0c2 7.43:1. Lila nur im Häppchen «Kurz erklärt», nirgends sonst auf diesen Seiten. */
 .rd-page {
-  --pat-1: #003046; --pat-2: #3d6f87; --pat-3: #8fb0c2; --pat-4: #c9dae3; --pat-rest: var(--grey-30);
+  --pat-1: #003046; --pat-2: #3d6f87; --pat-3: #8fb0c2; --pat-4: #c9dae3; --pat-rest: var(--grey-30); --pat-ring: #3d6f87;
   /* Einstieg «Wie eine Mehrheit entsteht»: Cornflower statt Lila */
   --guide-bg: var(--done-bg);
 }
-:root[data-theme='dark'] .rd-page { --pat-1: #c9dae3; --pat-2: #8fb0c2; --pat-3: #4f7e96; --pat-4: #2c4a5a; --pat-rest: #444444; }
+:root[data-theme='dark'] .rd-page { --pat-1: #c9dae3; --pat-2: #8fb0c2; --pat-3: #4f7e96; --pat-4: #2c4a5a; --pat-rest: #444444; --pat-ring: #8fb0c2; }
 .rd-page .pat-1 { background: var(--pat-1); }
 .rd-page .pat-2 { background: var(--pat-2); }
 .rd-page .pat-3 { background: var(--pat-3); }
@@ -3786,6 +3787,23 @@ main.page.rd-page { gap: 0; padding-block: 0; }
 .rd-prow-n strong { font: 800 18px var(--font); }
 .rd-cols-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rd-cols-block > .rd-small { margin: 0; }
+/* Schlussabstimmungen nach Muster (Tafel DSLegislatur, 16.12.2026): Zeile pro Session, Name links,
+   Kästchen rechts in den Musterfarben der Karte, leer für die übrigen. Kontrast zu --surface
+   (WCAG 1.4.11): pat-1 und pat-2 als Fläche (hell 13.9:1 und 5.49:1, dunkel 11.87:1 und 7.43:1),
+   pat-3 und pat-4 mit innerem Rand --pat-ring, übrige nur Rand --cell-line (hell 3.95:1, dunkel 3.97:1).
+   Gleich in der Legende darüber (.rd-sw) und im Tooltip der Säulen. */
+.rd-fp-rows { list-style: none; margin: 4px 0 0; padding: 0; }
+.rd-fp-row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 7px 0; border-top: 1px solid var(--grey-20); }
+:root[data-theme='dark'] .rd-fp-row { border-top-color: var(--rule); }
+.rd-fp-sn { font: 600 14px/1.3 var(--font); min-width: 0; }
+.rd-fp-sq { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.rd-fp-box { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.rd-page :is(.rd-fp-box, .rd-sw, .pcol-tip li i):is(.pat-3, .pat-4) { box-shadow: inset 0 0 0 1px var(--pat-ring); }
+.rd-page :is(.rd-fp-box, .pcol-tip li i).pat-rest { background: transparent; box-shadow: inset 0 0 0 1px var(--cell-line); }
+.rd-fp-none { margin: 0; }
+@media (max-width: 759px) {
+  .rd-fp-row { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 759px) {
   .rd-council { padding: 18px 16px; }
   .rd-prow { grid-template-columns: auto auto minmax(0, 1fr); }

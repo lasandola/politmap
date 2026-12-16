@@ -1,4 +1,4 @@
-import type { CouncilKey, Status } from '../data/types'
+import type { CouncilKey, Status, Stories } from '../data/types'
 import type { StandHead } from './dataStatus'
 import { useReportHead } from './useReport'
 
@@ -22,6 +22,23 @@ export function useStandHeads(src: Partial<Record<CouncilKey, StandSource>>): St
     if (!x) return []
     const h = c === 'nr' ? nr : sr
     const head = h?.state === 'ready' ? h.data : null
-    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay }]
+    return [{ council: KEY[c], status: x.status, source: { downloadedAt: x.downloadedAt }, end: x.end, sittingDays: head?.sittingDays, lastSittingDay: head?.lastSittingDay, lastVoteAt: head?.lastVoteAt }]
+  })
+}
+
+// Datenstand der Session-Stories (Kapsel der Stapelseite, Fuss jeder Karte): Status, Abruf und
+// Sitzungstage je Rat aus der Stories-Datei, bei vorläufigen Daten lastVoteAt aus der Kopfdatei der
+// Session des Rats (wie useStandHeads; geladen einmal je Session, data/load.ts).
+export function useStoriesStandHeads(stories: Stories): StandHead[] {
+  const provisional = stories.status === 'provisional'
+  const nr = useReportHead(provisional && stories.councils.nr ? `nr-${stories.sessionId}` : null)
+  const sr = useReportHead(provisional && stories.councils.sr ? `sr-${stories.sessionId}` : null)
+  return (['nr', 'sr'] as const).flatMap((c) => {
+    const src = stories.source[c]
+    const own = stories.councils[c]
+    if (!src || !own) return []
+    const h = c === 'nr' ? nr : sr
+    const head = h?.state === 'ready' ? h.data : null
+    return [{ council: KEY[c], status: stories.status, source: src, sittingDays: own.sittingDays.length ? own.sittingDays : stories.sittingDays, end: stories.end, lastVoteAt: head?.lastVoteAt }]
   })
 }

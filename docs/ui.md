@@ -76,10 +76,13 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Legende «nicht gezählt (fast einstimmig oder Stimmengleichheit)».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
-- Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`): «Vorläufig · Stand ‹letzter
-  Sitzungstag›» (am Sitzungstag selbst mit der Zeit der letzten Abstimmung) bzw. «Abgeschlossen · Stand
-  ‹letzter Sitzungstag mit Jahr›». Haben beide Räte denselben Stand, steht er nur einmal, sonst «Stand
-  Nationalrat …, Ständerat …». Die Abrufzeit («abgerufen …») nur in der Quellenzeile im Fuss und auf
+- Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle
+  Räte der Seite, nie getrennt nach Nationalrat und Ständerat. «Vorläufig · Stand ‹Tag›, ‹Uhrzeit›» mit
+  dem jüngsten `lastVoteAt` der Räte (Ratsseiten: der Wert des Rats), im Browser nach dem Laden «Stand
+  heute, …» bzw. «gestern» (Zürcher Kalendertag; vorgerendert und in Beschreibungen immer das Datum);
+  ohne `lastVoteAt` (ältere Exporte) nur der letzte Sitzungstag. «Abgeschlossen · Stand ‹letzter
+  Sitzungstag mit Jahr›». Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
+  der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
   der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Die geplanten
   Abrufe stehen nur auf der Seite Daten im Abschnitt «Aktualisierung», solange eine Session läuft.
   «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
@@ -156,7 +159,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Seitenstruktur (A52): Startseite `/{lang}/` als Wegweiser (12.12.2026, siehe «Startseite»); Session-Seite
   beider Räte `/{lang}/{session}/`; Legislatur beider Räte `/{lang}/leg{n}/` (12.12.2026, Tafeln
   StandLegislaturBeide*, aus `legislature-<n>.json`, gleiche Bausteine wie die Session-Seite, Kästchen
-  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
+  als Kästchenzeile pro Session in der ersten Aussage und als Zeile pro Session mit Link zur Session-Seite; dazu die vier häufigsten Mehrheiten mit Verlauf je Rat und Ratsschalter (bis 12.12.2026 auf der Startseite); in der Karte je Rat unter «Session für Session» der Block «Schlussabstimmungen» (Tafel DSLegislatur, 16.12.2026): Zeile pro Session, ein Kästchen pro Schlussabstimmung (massgeblich die letzte des Paars im Rat, `sessions[].finalVotes`) in der Farbe ihres Musters, grau für übrige und gefilterte, «keine» ohne Schlussabstimmung, für Screenreader die Anzahl je Muster; ohne `finalVotes` kein Block; «Bilanz» aktiv); darunter die Ratsseite (Bilanz) `/{lang}/{rat}/{zeitraum}/` mit Liste,
   Abstimmung, Fraktion und Werkstatt; Geschäftsseite `/{lang}/business/{id}/`; Geschäfte der Legislatur
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).

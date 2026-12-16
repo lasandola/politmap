@@ -41,6 +41,7 @@ import { BrandMark, BrandName } from '../../layout/BrandMark'
 import { DecisionMark, KeyMark, StoryBand, StoryBoxes, StoryHall } from './figures'
 import { FitList } from './FitList'
 import { boxLayout, cardAnchor, councilSeats, dayShort, standOfStories, storyParam, voteSeats } from './helpers'
+import { useStoriesStandHeads } from '../../lib/standHeads'
 
 // Eine Karte der Session-Stories (Tafeln StoriesTag, StoriesFarben, StoriesQuer; Runde 4, 12.12.2026;
 // Karten mit Entscheiden ab Regeln 0.15.0, Spec Stories 2 Abschnitt 5, 14.12.2026).
@@ -103,7 +104,8 @@ export function StoryCardView({
   const sofar = card.scope === 'sofar'
   const day = dayShort(stack.date, m)
   const headCouncil = councils.length > 1 ? m.stories.both : councils.length ? m.council[COUNCIL[councils[0]]] : m.stories.both
-  const stand = standOfStories(stories, councils.length ? councils : COUNCILS.filter((c) => stories.councils[c]), m)
+  const standHeads = useStoriesStandHeads(stories)
+  const stand = standOfStories(standHeads, m)
   const sessionHref = sessionPagePath(lang, stories.sessionId)
   // Entscheidkarte: Schale des Geschäfts für den KI-Satz und die Anzahl Entwürfe (lädt einmal je Schale)
   const biz = useBusiness(card.type === 'decision' ? String(card.businessId) : null)

@@ -3,10 +3,11 @@ import type { Stories, StoryStack } from '../data/types'
 import { formatDay, formatDayLong, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { type StandHead, StandCapsule } from '../layout/StandCapsule'
+import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
+import { useStoriesStandHeads } from '../lib/standHeads'
 import { sessionPagePath, storiesPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
@@ -35,11 +36,8 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
       : m.stories.page.lead(title, formatDayLong(stack.date, m), stack.cards.length)
     : ''
   const short = stack ? m.stories.page.description(title, formatDay(stack.date, m), stack.cards.length, stack.kind === 'sofar') : m.stories.page.missing
-  // Datenstand je Rat aus der Stories-Datei: Sitzungstage der Session, Abruf je Rat
-  const standHeads: StandHead[] = (['nr', 'sr'] as const).flatMap((c) => {
-    const src = stories.source[c]
-    return src && stories.councils[c] ? [{ council: c === 'nr' ? ('NR' as const) : ('SR' as const), status: stories.status, source: src, sittingDays: stories.sittingDays, end: stories.end }] : []
-  })
+  // Datenstand je Rat aus der Stories-Datei, bei vorläufigen Daten mit der letzten Abstimmung (lastVoteAt)
+  const standHeads = useStoriesStandHeads(stories)
   usePageHead({
     lang,
     path: `${stories.sessionId}/stories/${stackId}/`,

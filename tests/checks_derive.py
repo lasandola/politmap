@@ -12,8 +12,10 @@ from __future__ import annotations
 import copy
 import statistics
 from collections import Counter
+from datetime import datetime
 from fractions import Fraction
 from itertools import combinations
+from zoneinfo import ZoneInfo
 
 from checks.config import Rules
 
@@ -41,12 +43,22 @@ def _minority(v: dict) -> float:
     return min(yes, no) / (yes + no) if yes + no else 0.0
 
 
+def _zurich_iso(start: str) -> str:
+    """Erste 19 Zeichen von start plus Offset von Europe/Zurich (frühere bei doppelter Ortszeit)."""
+    local = datetime.fromisoformat(start[:19]).replace(tzinfo=ZoneInfo("Europe/Zurich"), fold=0)
+    return start[:19] + local.strftime("%z")[:3] + ":" + local.strftime("%z")[3:]
+
+
 def derive_session(rep: dict, keep: list[str], rules: Rules) -> dict:
     """Sessionsbericht mit nur den Abstimmungen keep, Summen nach der Methode angepasst."""
     out = copy.deepcopy(rep)
     keep_set = set(keep)
     votes = [v for v in out["votes"] if v["id"] in keep_set]
     out["votes"] = votes
+    if "lastVoteAt" in out:
+        # Zeit der letzten Abstimmung aus den behaltenen Abstimmungen (docs/methode.md)
+        last = max(votes, key=lambda v: (v["start"], int(v["id"])), default=None)
+        out["lastVoteAt"] = _zurich_iso(last["start"]) if last else None
     minimum = rules.min_counted_votes
     counted = [v for v in votes if not v["filtered"]]
     n = len(counted)

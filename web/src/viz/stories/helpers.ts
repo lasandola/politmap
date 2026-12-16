@@ -1,12 +1,10 @@
-import type { CouncilKey, GroupCode, Lang, Stories, StoriesCouncil, StoryStack, StoryVote } from '../../data/types'
+import type { GroupCode, Lang, Stories, StoriesCouncil, StoryStack, StoryVote } from '../../data/types'
 import { type Messages, formatDay } from '../../i18n'
-import { standLine } from '../../lib/dataStatus'
+import { type StandHead, standSummary } from '../../lib/dataStatus'
 import { sessionTitle } from '../../lib/sessions'
 import { boxCells, boxColumnsFor } from '../../lib/stories'
 
 // Hilfen der Story-Karten ohne Komponenten (figures.tsx und StoryCard.tsx zeichnen): Sitze, Kästchen, Daten
-
-const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
 export type SeatMark = 'fill' | 'ring' | 'small' | 'dash' | 'pale' | 'away' | 'other' | 'president'
 
@@ -55,15 +53,11 @@ export function dayShort(iso: string, m: Messages, year?: string): string {
 export const cardAnchor = (i: number) => `karte-${i + 1}`
 export const storyParam = (sessionId: number | string, stack: string, i: number) => `${sessionId}.${stack}.${i + 1}`
 
-// Stand der Karte (Kom-Konzept «Datenstand»): bis wohin die Daten reichen, der letzte Sitzungstag je Rat,
-// abgeschlossen mit Jahr. Gleicher Tag in allen Räten nur einmal, sonst je Rat. Nie die Abrufzeit.
-export function standOfStories(stories: Stories, councils: CouncilKey[], m: Messages): string | null {
-  const done = stories.status !== 'provisional'
-  const dates = councils.flatMap((c) => {
-    const day = stories.councils[c]?.sittingDays.at(-1)
-    return day ? [{ council: m.council[COUNCIL[c]], date: formatDay(day, m, done) }] : []
-  })
-  return standLine(dates, m)
+// Stand der Karte: derselbe eine Wert wie die Kapsel im Kopf über alle Räte der Session (Entscheid
+// 16.12.2026, lib/standPoint.ts), absolut: vorläufig die jüngste letzte Abstimmung mit Uhrzeit (ohne
+// lastVoteAt der letzte Sitzungstag), abgeschlossen der letzte Sitzungstag mit Jahr. Nie die Abrufzeit.
+export function standOfStories(heads: StandHead[], m: Messages): string | null {
+  return heads.length ? standSummary(heads, m).line : null
 }
 
 // Titel der Seite eines Stapels (Browser, Vorrendern): kurzer Tag ohne Wochentag und Jahr (das Jahr steht

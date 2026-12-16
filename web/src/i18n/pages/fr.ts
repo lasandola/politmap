@@ -444,6 +444,7 @@ const pages: PageMessages = {
       countedValue: (nr, sr) =>
         [nr != null ? `${nr} au Conseil national` : null, sr != null ? `${sr} au Conseil des États` : null].filter(Boolean).join(', '),
       weekly: (weekday, time) => `Hors session\u202f: chaque ${weekday} à ${time}`,
+      perCouncil: (council, lastVote, fetched) => `${council}\u202f: ${lastVote ? `dernier vote le ${lastVote}, ` : ''}téléchargé le ${fetched}`,
     },
 
     source: {

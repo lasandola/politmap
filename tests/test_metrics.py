@@ -347,6 +347,11 @@ def test_export_report_invariants(session):
     }
     final = build_report(late, result, RULES, titles, "20261218T233000Z")
     assert final["status"] == "final" and "lastSittingDay" not in final
+    # Letzte Abstimmung: Zürcher Zeit mit Offset, auch bei endgültiger Bilanz
+    last = max(final["votes"], key=lambda v: (v["start"], int(v["id"])))
+    assert final["lastVoteAt"] == last["start"][:19] + "+01:00"
+    assert report["lastVoteAt"] == final["lastVoteAt"]
+    assert list(final).index("lastVoteAt") == list(final).index("sittingDays") + 1
     same_day = {
         **tables,
         "votes": votes.with_columns(downloaded_at=pl.lit("2026-12-18T22:30:00+00:00")),
@@ -752,3 +757,21 @@ def test_display_order_covers_groups_yaml():
     twice = {**RULES.raw, "display": {"group_order": [*labels, "V"]}}
     with pytest.raises(ValueError, match="doppelt"):
         display_order(Rules(RULES.version, twice), labels)
+
+
+def test_last_vote_at_zurich_offset():
+    """Grösstes start, dann id als Zahl; Sommer- und Winterzeit, ohne Sekundenbruchteile."""
+    from pipeline.export.session import last_vote_at
+
+    votes = [
+        {"id": "9", "start": "2026-06-10T09:15:30.500000"},
+        {"id": "10", "start": "2026-06-10T09:15:30.500000"},
+        {"id": "8", "start": "2026-06-10T08:00:00"},
+    ]
+    assert last_vote_at(votes) == "2026-06-10T09:15:30+02:00"
+    assert last_vote_at([{"id": "1", "start": "2026-12-15T13:15:00"}]) == (
+        "2026-12-15T13:15:00+01:00"
+    )
+    assert last_vote_at([]) is None
+    with pytest.raises(ValueError):
+        last_vote_at([{"id": "1", "start": "2026-12-15T13:15:00+00:00"}])

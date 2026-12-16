@@ -33,6 +33,8 @@ SHARDS = 64
 STATION_GROUP_TYPES = ("final", "overall")
 PATTERN_ITEM_KEYS = ("index", "majority", "others", "type", "count", "share")
 GROUP_KEYS = ("code", "abbr", "name", "seats")
+# Schlussabstimmungen im Einzelnen in legislature-<n>.json (sessions[].finalVotes)
+FINAL_VOTE_KEYS = ("id", "pattern", "filtered")
 STORIES_OUT = re.compile(r"^stories-\d+\.json$")
 SEARCH_PREFIX = "search-"
 SEARCH_OUT = re.compile(r"^search-[a-z]{2}\.json$")
@@ -387,6 +389,10 @@ def _finals(
                             "result": _result(v),
                             "groups": _positions(v),
                             "opposed": opposed(v),
+                            # Kopien aus dem Bericht: Musterkennung (Index in patterns.items
+                            # der Basis patterns.basis, null = übrige) und gefiltert
+                            "pattern": v.get("pattern"),
+                            "filtered": v["filtered"],
                         }
                         for v in vs
                     ]
@@ -460,6 +466,14 @@ def combine_legislature(leg: int, reports: dict[str, dict], sessions: list[dict]
                 "businesses": s["businesses"]["total"],
                 "finals": dict(s["finalsSummary"]),
                 "opposed": [e["opposed"] for e in s["finals"]],
+                # pro Paar wie opposed: je Rat die Schlussabstimmungen mit Muster und Filter
+                "finalVotes": [
+                    {
+                        c: [{k: v.get(k) for k in FINAL_VOTE_KEYS} for v in vs]
+                        for c, vs in e["votes"].items()
+                    }
+                    for e in s["finals"]
+                ],
             }
         )
     with_sessions = [c for c in _council_order() if any(c in s["councils"] for s in session_list)]

@@ -115,7 +115,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
   const standHeads: StandHead[] = councils.flatMap((c) => {
     const head = c === 'nr' ? nrHead : srHead
     const x = session.councils[c]
-    if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, end: head.data.end }]
+    if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, lastVoteAt: head.data.lastVoteAt, end: head.data.end }]
     return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
   // Session-Stories dieser Session; ohne Datei kein Einstieg

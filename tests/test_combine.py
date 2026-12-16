@@ -219,6 +219,23 @@ def test_finals_pairing_and_opposed(folder):
     assert finals[1]["draft"] is None and "sr" not in finals[1]["votes"]
     assert finals[1]["opposed"] is False  # gespalten und Enthaltung zählen nicht
     assert s["finalsSummary"] == {"entries": 2, "opposed": 1, "nr": 2, "sr": 1}
+    # Muster und Filter unverändert aus dem Bericht
+    assert pair["votes"]["nr"][0]["pattern"] == 0 and pair["votes"]["nr"][0]["filtered"] is False
+    assert list(pair["votes"]["nr"][0]) == [
+        "id", "start", "result", "groups", "opposed", "pattern", "filtered"
+    ]  # fmt: skip
+
+
+def test_finals_pattern_copied(tmp_path):
+    votes = [
+        _vote(1, 20260001, "2026-09-15T08:00:00", vote_type="final", filtered=True),
+        _vote(2, 20260001, "2026-09-15T08:05:00", vote_type="final"),
+    ]
+    votes[1]["pattern"] = 3
+    del votes[0]["pattern"]  # ältere Berichte ohne Muster: null
+    _write(tmp_path, _report("nr", 5215, votes, [_business(20260001, [])]))
+    nr = combine(tmp_path)["session-5215.json"]["finals"][0]["votes"]["nr"]
+    assert [(v["pattern"], v["filtered"]) for v in nr] == [(None, True), (3, False)]
 
 
 def test_opposed_rule():
@@ -548,6 +565,19 @@ def test_legislature_sessions_and_finals(leg_folder):
     assert s15["businesses"] == session["businesses"]["total"]
     assert s15["finals"] == session["finalsSummary"]
     assert s15["opposed"] == [e["opposed"] for e in session["finals"]]
+    # finalVotes: pro Paar wie opposed, je Rat alle Schlussabstimmungen mit Muster und Filter
+    assert s15["finalVotes"] == [
+        {
+            c: [{"id": v["id"], "pattern": v["pattern"], "filtered": v["filtered"]} for v in vs]
+            for c, vs in e["votes"].items()
+        }
+        for e in session["finals"]
+    ]
+    assert s14["finalVotes"] == [{"sr": [{"id": "1", "pattern": 0, "filtered": False}]}]
+    assert list(s15) == [
+        "sessionId", "title", "sessionType", "start", "end", "status", "councils",
+        "businesses", "finals", "opposed", "finalVotes",
+    ]  # fmt: skip
     assert s14["finals"] == {"entries": 1, "opposed": 1, "sr": 1}
     assert d["finalsSummary"] == {
         "entries": s14["finals"]["entries"] + s15["finals"]["entries"],

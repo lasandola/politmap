@@ -39,6 +39,7 @@ from .heads import HEAD_SUFFIX, check_heads, is_head, load_heads
 from .index import NAME as INDEX_NAME
 from .index import check_index, load_indexes
 from .invariants import check_report, check_scopes, min_businesses
+from .last_vote import check_last_vote_at, check_last_vote_at_raw
 from .majority_side import (
     check_majority_side,
     check_majority_side_recomputed,
@@ -294,6 +295,8 @@ class Verifier:
             check_headline_coverage(rep, strict, self.f, self.tol.share)
         # Seite der Mehrheit (ab Regeln 0.13.0) aus Abstimmungen und Fraktionen des Exports
         check_majority_side(rep, rules, self.f, self.tol.share)
+        # Zeitpunkt der letzten Abstimmung (ab Regeln 0.16.0) aus votes des Exports
+        check_last_vote_at(rep, self.f)
         check_texts(rep, self.f)
 
     def _recompute(
@@ -379,6 +382,7 @@ class Verifier:
         check_majority_side_recomputed(rep, expected, basis.__dict__, rules, self.f, self.tol.share)
         if kind == "session":
             self._check_status(rep, loaded[_session_id(rep["id"])])
+            check_last_vote_at_raw(rep, loaded[_session_id(rep["id"])].votes, self.f)
         self._queue_patterns(rep, rules, strict, cache_key, basis_id, slug, loaded, scope)
         self.summaries.append(_summary(rep, scope, rules))
         names = set()

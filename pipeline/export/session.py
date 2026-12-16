@@ -101,6 +101,21 @@ def session_scope(
     }
 
 
+def last_vote_at(vote_items: list[dict]) -> str | None:
+    """Beginn der letzten Abstimmung als ISO 8601 mit Offset (Europe/Zurich), auf Sekunden.
+
+    Letzte = grösstes `start`, bei gleichem Beginn die grösste `id` als Zahl. `start` ist die
+    Zürcher Ortszeit der Rohdaten ohne Offset; Bruchteile von Sekunden fallen weg.
+    """
+    if not vote_items:
+        return None
+    last = max(vote_items, key=lambda v: (v["start"], int(v["id"])))
+    local = datetime.fromisoformat(last["start"])
+    if local.tzinfo is not None:
+        raise ValueError(f"Abstimmung {last['id']}: start mit Offset {last['start']}")
+    return local.replace(microsecond=0, tzinfo=ZURICH).isoformat()
+
+
 def display_order(rules: Rules, labels: dict) -> list[str]:
     """Feste Anzeigefolge; bricht ab, wenn ein Code aus groups.yaml fehlt oder doppelt ist."""
     order = list(rules.get("display", "group_order"))
@@ -360,6 +375,8 @@ def build_report(
         **({"sessions": scope["sessions"]} if scope.get("sessions") else {}),
         **({"lastSittingDay": days[-1]} if is_session and status == "provisional" and days else {}),
         **({"sittingDays": days} if is_session else {}),
+        # Zeitpunkt der letzten Abstimmung (grösstes start, dann id), Zürcher Zeit mit Offset
+        **({"lastVoteAt": last_vote_at(vote_items)} if is_session else {}),
         "source": {
             "name": SOURCE_NAME,
             "downloadedAt": downloaded,

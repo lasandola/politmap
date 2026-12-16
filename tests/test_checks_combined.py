@@ -36,7 +36,7 @@ def _t(text: str) -> dict:
 
 
 def _vote(vid, bid, start, vote_type="detail", draft="1", outcome="accepted", groups=None,
-          filtered=False, number=None):  # fmt: skip
+          filtered=False, number=None, pattern=0):  # fmt: skip
     groups = groups or [("S", "yes"), ("V", "no")]
     v = {
         "id": str(vid),
@@ -65,7 +65,7 @@ def _vote(vid, bid, start, vote_type="detail", draft="1", outcome="accepted", gr
         ],  # fmt: skip
         "coalitionType": "one_camp",
         "filtered": filtered,
-        "pattern": None if filtered else 0,
+        "pattern": None if filtered else pattern,
     }
     if draft is not None:
         v["draft"] = {"number": draft, "title": _t(f"Erlass {draft}")}
@@ -170,8 +170,9 @@ def _reports() -> dict[str, dict]:
             _vote(20, 100, "2026-12-01T09:00:00", number="24.500"),
             _vote(31, 100, "2026-12-17T09:00:00", "final", draft="10", number="24.500"),
             _vote(32, 100, "2026-12-17T08:00:00", "final", draft="9", number="24.500"),
+            # übrige Zusammensetzung: pattern null
             _vote(33, 100, "2026-12-18T08:00:00", "final", groups=[("S", "yes"), ("V", "abstain")],
-                  number="24.500"),
+                  number="24.500", pattern=None),
             # Geschäft ohne Eintrag in businesses, Schlussabstimmung ohne draft
             _vote(34, 164, "2026-12-03T09:00:00", "final", draft=None, outcome="undetermined",
                   number="26.001"),
@@ -283,6 +284,12 @@ def test_session_by_hand(export):
     assert first["votes"]["nr"][0]["opposed"] is True
     assert first["votes"]["sr"][0]["opposed"] is False  # Enthaltung zählt nicht
     assert first["opposed"] is True
+    # pattern und filtered: Kopien aus dem Bericht, Schlüssel in der Folge der Methode
+    assert list(first["votes"]["nr"][0]) == [
+        "id", "start", "result", "groups", "opposed", "pattern", "filtered"
+    ]  # fmt: skip
+    assert (first["votes"]["nr"][0]["pattern"], first["votes"]["nr"][0]["filtered"]) == (0, False)
+    assert first["votes"]["sr"][0]["pattern"] is None  # übrige Zusammensetzung
     assert s["finals"][3]["opposed"] is True  # abgelehnt, S dafür
     assert s["finals"][4]["opposed"] is False  # gespalten zählt nicht
     fallback = s["finals"][5]
@@ -363,6 +370,34 @@ MUTATIONS = [
         "session_both_mismatch",
     ),
     ("session-5216.json", _set(["finals", 4, "opposed"], True), "session_both_mismatch"),
+    # pattern und filtered der Schlussabstimmungen (ab Regeln 0.16.0)
+    (
+        "session-5216.json",
+        _set(["finals", 0, "votes", "nr", 0, "pattern"], 1),
+        "session_both_mismatch",
+    ),
+    (
+        "session-5216.json",
+        _set(["finals", 0, "votes", "sr", 0, "pattern"], 0),
+        "session_both_mismatch",
+    ),
+    (
+        "session-5216.json",
+        _set(["finals", 0, "votes", "nr", 0, "filtered"], 0),
+        "session_both_mismatch",
+    ),
+    (
+        "session-5216.json",
+        lambda d: d["finals"][0]["votes"]["nr"][0].pop("pattern"),
+        "session_both_mismatch",
+    ),
+    (
+        "session-5216.json",
+        lambda d: d["finals"][0]["votes"]["nr"].__setitem__(
+            0, dict(reversed(d["finals"][0]["votes"]["nr"][0].items()))
+        ),
+        "session_both_mismatch",
+    ),
     ("session-5216.json", _set(["finals", 0, "title"], _t("neu SR")), "session_both_mismatch"),
     ("session-5216.json", _set(["finalsSummary", "sr"], 3), "session_both_mismatch"),
     ("session-5216.json", lambda d: d["finals"].reverse(), "session_both_finals"),
@@ -616,6 +651,14 @@ def test_legislature_by_hand(leg_export):
     assert s15["finals"] == {"entries": 0, "opposed": 0, "nr": 0}
     assert s16["finals"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
     assert s16["opposed"] == [True, True, True, True, False, False]
+    # finalVotes: gleiche Folge wie opposed, je Rat id, pattern, filtered der Session-Datei
+    assert s15["finalVotes"] == []
+    assert s16["finalVotes"][0] == {
+        "nr": [{"id": "21", "pattern": 0, "filtered": False}],
+        "sr": [{"id": "33", "pattern": None, "filtered": False}],
+    }
+    assert s16["finalVotes"][5] == {"sr": [{"id": "34", "pattern": 0, "filtered": False}]}
+    assert list(s16)[-2:] == ["opposed", "finalVotes"]
     assert s16["businesses"] == 4 and s15["businesses"] == 1
     assert s16["status"] == "provisional" and s15["status"] == "final"
     assert d["finalsSummary"] == {"entries": 6, "opposed": 4, "nr": 3, "sr": 4}
@@ -651,6 +694,27 @@ LEG_MUTATIONS = [
     (lambda d: d["sessions"][0]["finals"].pop("nr"), "legislature_both_mismatch"),
     (_set(["sessions", 1, "opposed", 4], True), "legislature_both_mismatch"),
     (lambda d: d["sessions"][1]["opposed"].pop(), "legislature_both_mismatch"),
+    # finalVotes (ab Regeln 0.16.0)
+    (_set(["sessions", 1, "finalVotes", 0, "sr", 0, "pattern"], 0), "legislature_both_mismatch"),
+    (
+        _set(["sessions", 1, "finalVotes", 0, "nr", 0, "filtered"], True),
+        "legislature_both_mismatch",
+    ),
+    (_set(["sessions", 1, "finalVotes", 0, "nr", 0, "id"], "20"), "legislature_both_mismatch"),
+    (lambda d: d["sessions"][1]["finalVotes"].reverse(), "legislature_both_mismatch"),
+    (
+        lambda d: d["sessions"][1]["finalVotes"][0]["sr"].append(
+            {"id": "31", "pattern": 0, "filtered": False}
+        ),
+        "legislature_both_mismatch",
+    ),
+    (lambda d: d["sessions"][1].pop("finalVotes"), "legislature_both_mismatch"),
+    (
+        lambda d: d["sessions"].__setitem__(
+            1, {"finalVotes": d["sessions"][1].pop("finalVotes"), **d["sessions"][1]}
+        ),
+        "legislature_both_mismatch",
+    ),
     (_set(["sessions", 0, "status"], "provisional"), "legislature_both_mismatch"),
     (_set(["finalsSummary", "entries"], 7), "legislature_both_mismatch"),
     (_set(["finalsSummary", "sr"], 3), "legislature_both_mismatch"),
