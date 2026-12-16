@@ -505,14 +505,20 @@ def generate_record(
 
 def untranslated_reason(record: dict, settings: TextSettings) -> str | None:
     """Grund, die Übersetzung auszulassen: Mit Korrektur (correction.enabled) hat die deutsche
-    Fassung nach der Regelkorrektur noch Befunde fail (Regeln, Sprache de). Der Text bleibt
-    gesperrt, Übersetzung und KI-Prüfung würden nur kosten. None = übersetzen."""
+    Fassung nach der Regelkorrektur noch Befunde fail (Regeln, Sprache de). Mit Freigabe pro
+    Textart (release.per_kind) nur, wenn sie das ganze Geschäft sperren (released_kinds: ein
+    Befund im Teaser oder ohne Textart): Sonst würde eine fehlerfreie Textart ohne Übersetzung
+    nie frei. Übersetzung und KI-Prüfung würden nur kosten. None = übersetzen."""
     if not settings.correction_rounds:
         return None
     base = settings.base_language
-    checks = sorted({x["check"] for x in rule_fails(record) if x.get("lang") == base})
-    if not checks:
+    fails = [x for x in rule_fails(record) if x.get("lang") == base]
+    if not fails:
         return None
+    blocked = {x.get("text") for x in fails}
+    if settings.release_per_kind and None not in blocked and "teaser" not in blocked:
+        return None
+    checks = sorted({x["check"] for x in fails})
     return f"deutsche Fassung nach der Korrektur mit Befund fail: {', '.join(checks)}"
 
 
@@ -1766,7 +1772,11 @@ def rewrite_kinds(record: dict, settings: TextSettings) -> tuple[str, ...]:
     Fehler, mit übersetzter Fassung und aktueller KI-Prüfung aus einer anderen Modellfamilie,
     und nur, wenn jeder Befund fail an einer Textart hängt (wie bei der Freigabe pro Textart).
     Ein Befund ohne Textart, etwa ein Zitat, das nicht in der Quelle steht, lässt sich durch
-    neues Schreiben nicht beheben."""
+    neues Schreiben nicht beheben.
+
+    Nicht übersetzt (untranslated_reason, die deutsche Fassung war gesperrt): Es gibt weder
+    Übersetzung noch KI-Prüfung. Neu geschrieben werden die Textarten mit Regelbefund fail in
+    de; die Familie des Prüfers prüft der Lauf (run)."""
     gen = record.get("generated") or {}
     checks = record.get("checks") or {}
     ai = checks.get("ai") or {}
@@ -1778,13 +1788,17 @@ def rewrite_kinds(record: dict, settings: TextSettings) -> tuple[str, ...]:
         or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
         or record.get("error")
         or gen.get("rewrite")
-        or (gen.get("translation") or {}).get("skipped")
-        or not ai
-        or ai.get("textsHash") != texts_hash(record)
         or not writer
-        or not checker
-        or writer == checker
     ):
+        return ()
+    if (gen.get("translation") or {}).get("skipped"):
+        base = settings.base_language
+        failing = [x for x in rule_fails(record) if x.get("lang") == base]
+        blocked = {x.get("text") for x in failing}
+        if ai or not failing or not blocked <= set(TEXT_KINDS):
+            return ()
+        return tuple(k for k in TEXT_KINDS if k in blocked)
+    if not ai or ai.get("textsHash") != texts_hash(record) or not checker or writer == checker:
         return ()
     failing = fail_findings(record, settings)
     blocked = {x.get("text") for x in failing}
@@ -1831,14 +1845,27 @@ def rewrite_record(
     Textarten frei sind als vorher und keine bisher freie gesperrt ist (released_kinds);
     sonst bleiben Texte und Prüfung von vorher. Protokoll in generated.rewrite, auch bei einem
     Fehler, damit kein zweiter Versuch folgt. Der Verbrauch zählt immer: Schreiber zu
-    generated.usage, Prüfer zu checks.ai.usage."""
+    generated.usage, Prüfer zu checks.ai.usage (ohne frühere Prüfung nur in rewrite.usage).
+
+    War die deutsche Fassung gesperrt und darum nicht übersetzt (untranslated_reason), werden
+    die gesperrten Textarten neu geschrieben und danach alle Textarten übersetzt und geprüft;
+    so werden auch die schon fehlerfreien frei. Ende ohne Übersetzung, wenn danach ein
+    Regelbefund in de noch das ganze Geschäft sperrt (untranslated_reason)."""
     kinds = rewrite_kinds(record, settings)
     if not kinds:
         return record
     base = settings.base_language
+    # Nicht übersetzt: neu geschrieben werden die gesperrten Textarten, übersetzt alle
+    untranslated = bool((record["generated"].get("translation") or {}).get("skipped"))
+    if untranslated and (record["generated"].get("writer") or {}).get("family") == checker.family:
+        return record
     before = copy.deepcopy(record)
     released = set(released_kinds(record, settings)[0])
-    findings = [x for x in fail_findings(record, settings) if x.get("text") in kinds]
+    findings = [
+        x
+        for x in fail_findings(record, settings)
+        if x.get("text") in kinds and (not untranslated or x.get("lang") == base)
+    ]
     # Sätze mit einem Namen (person_name) nicht ins Protokoll übernehmen: Die Datei ist öffentlich
     named = {(x["text"], x.get("sentence")) for x in findings if x["check"] == "person_name"}
     log: dict = {
@@ -1880,19 +1907,21 @@ def rewrite_record(
             record["generated"]["markers"] = {k: old.get(k, 0) + markers[k] for k in markers}
         apply_rule_checks(record, settings, src, names)
         still = {x.get("text") for x in rule_fails(record) if x.get("lang") == base}
-        if set(kinds) <= still:
-            # Jede neue Textart hat schon in de einen Regelbefund: Übersetzung und Prüfung
-            # würden nur kosten (wie untranslated_reason beim ersten Schreiben)
+        # Hat jede neue Textart schon in de einen Regelbefund, oder sperrt einer das ganze
+        # Geschäft (untranslated_reason), würden Übersetzung und Prüfung nur kosten
+        if untranslated_reason(record, settings) or not untranslated and set(kinds) <= still:
             raise _Unchanged(f"deutsche Fassung mit Befund fail in {', '.join(kinds)}")
         for lang in settings.languages[1:]:
             ids = []
-            for kind in kinds:
+            for kind in TEXT_KINDS if untranslated else kinds:
                 new = record["texts"][base][kind]
                 record["texts"].setdefault(lang, {})[kind] = [dict(s) for s in new]
                 ids += [f"{lang}.{kind}.{n}" for n in range(1, len(new) + 1)]
             texts = _translate(src, record, settings, writer, writer_client, written, lang, ids)
             for sid, text in texts.items():
                 _set_translation(record, settings, sid, text)
+        if untranslated:
+            record["generated"]["translation"] = {"from": base, "languages": settings.languages[1:]}
         apply_rule_checks(record, settings, src, names)
         translation = record["generated"].setdefault("translation", {})
         first_correction = translation.pop("correction", None)
@@ -1915,7 +1944,7 @@ def rewrite_record(
     log["accepted"] = after > released
     log["released"] = [k for k in TEXT_KINDS if k in (after if log["accepted"] else released)]
     old_written = before["generated"].get("usage")
-    old_checked = before["checks"]["ai"].get("usage")
+    old_checked = (before["checks"].get("ai") or {}).get("usage")
     if log["accepted"]:
         # Die Website nennt das Datum des Texts (generated.date), erstes Schreiben in firstDate
         record["generated"].setdefault("firstDate", record["generated"].get("date"))
@@ -1925,7 +1954,11 @@ def rewrite_record(
         # Mehr frei als vorher oder gar nicht: Texte und Prüfung von vorher
         record = before
     record["generated"]["usage"] = _merge_usage(old_written, written.as_dict(), writer.price)
-    record["checks"]["ai"]["usage"] = _merge_usage(old_checked, checked.as_dict(), checker.price)
+    if record["checks"].get("ai"):
+        # Verworfen ohne frühere Prüfung (nicht übersetzt): Verbrauch nur in rewrite.usage
+        record["checks"]["ai"]["usage"] = _merge_usage(
+            old_checked, checked.as_dict(), checker.price
+        )
     log["usage"] = {
         "writer": written.as_dict(writer.price),
         "checker": checked.as_dict(checker.price),

@@ -144,7 +144,8 @@ def test_correction_cannot_add_facts(source):
     def fix(sid, s):
         return [{"text": "Gemeinden erhalten Geld.", "facts": ["f9"]}]
 
-    record, log = _write(source, texts=_texts(_long_teaser), fix=fix)
+    whole = settings_with(lambda r: r["release"].update(per_kind=False))
+    record, log = _write(source, settings=whole, texts=_texts(_long_teaser), fix=fix)
     corr = record["generated"]["correction"]
     assert "Fakten nicht in der Belegliste: f9" in corr["error"]
     assert corr["changedSentences"] == 0
@@ -155,6 +156,26 @@ def test_correction_cannot_add_facts(source):
     assert record["generated"]["usage"]["calls"] == 4
     assert record["generated"]["translation"]["skipped"].endswith("fail: too_long")
     assert "error" not in record
+
+
+def test_blocked_kind_is_still_translated_with_release_per_kind(source):
+    """Freigabe pro Textart (seit 0.16.1): Sperrt der Regelbefund nur die Zusammenfassung,
+    wird trotzdem übersetzt, damit Teaser und einfache Sprache frei werden können. Sperrt er
+    den Teaser, wäre nichts frei: keine Übersetzung."""
+
+    def fix(sid, s):
+        return [{"text": "Gemeinden erhalten Geld.", "facts": ["f9"]}]
+
+    def long_summary(t):
+        t["de"]["summary"][0]["text"] = LONG_TEASER.strip() * 6
+
+    record, log = _write(source, texts=_texts(long_summary), fix=fix)
+    assert [x["text"] for x in rule_fails(record) if x["lang"] == "de"] == ["summary"]
+    assert _systems(log)[-2:] == ["translate", "translate"]
+    assert record["generated"]["translation"] == {"from": "de", "languages": ["fr", "it"]}
+    record, log = _write(source, texts=_texts(_long_teaser), fix=fix)
+    assert "translate" not in _systems(log)
+    assert record["generated"]["translation"]["skipped"].endswith("fail: too_long")
 
 
 def test_correction_cannot_touch_other_sentences():
@@ -902,15 +923,17 @@ def test_second_opinion_is_limited(source):
 
 def test_blocked_german_text_is_not_translated_or_checked(api, raw, tmp_path):  # noqa: F811
     """R4: Bleibt die deutsche Fassung nach der Korrektur gesperrt, keine Übersetzung und
-    keine KI-Prüfung; der nächste Lauf prüft auch nicht."""
+    keine KI-Prüfung; der nächste Lauf prüft auch nicht. Seit 0.16.1 folgt einmal das
+    Neuschreiben; bleibt der Teaser zu lang, endet es vor der Übersetzung."""
     log: list = []
     api["transport"] = fake_server(log, texts=_texts(_long_teaser))  # Korrektur ändert nichts
     sel = runner.select(SETTINGS, raw, ids="20260001")
     writer, checker = SETTINGS.model("gemma-4-31b"), SETTINGS.model("mistral-small-4")
     content = tmp_path / "content"
     result = runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
-    assert _systems(log) == ["facts", "texts", "correct"]
+    assert _systems(log) == ["facts", "texts", "correct", "texts"]
     assert result.checked[20260001] == "untranslated"
+    assert result.rewritten[20260001] == "rejected"
     record = store.load(20260001, content)
     assert record["generated"]["translation"] == {
         "from": "de",
@@ -918,7 +941,8 @@ def test_blocked_german_text_is_not_translated_or_checked(api, raw, tmp_path):  
         "skipped": "deutsche Fassung nach der Korrektur mit Befund fail: too_long",
     }
     assert set(record["texts"]) == {"de"} and record["checks"]["status"] == "fail"
-    assert record["generated"]["usage"]["calls"] == 3
+    assert record["generated"]["rewrite"]["stopped"].endswith("fail in teaser")
+    assert record["generated"]["usage"]["calls"] == 4
     md = runner.summary_markdown(result, SETTINGS, content)
     assert "nicht übersetzt (deutsche Fassung gesperrt) 1" in md
     log.clear()

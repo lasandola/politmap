@@ -50,7 +50,11 @@
 # 0.16.0 Neuschreiben (correction.rewrite, Entscheid 15.12.2026): Bleibt nach der KI-Korrektur
 #        eine Textart gesperrt, schreibt das Modell sie einmal neu, auch bei Texten früherer
 #        Läufe. Prompts unverändert, Texte ohne Sperre bleiben stehen.
-version: "0.16.0"
+# 0.16.1 Gesperrte deutsche Fassung: mit Freigabe pro Textart nur unübersetzt, wenn der Befund
+#        das ganze Geschäft sperrt (Teaser oder ohne Textart); das Neuschreiben gilt auch für
+#        unübersetzte Texte (danach alle Textarten übersetzt und geprüft). Lücke vom 16.12.2026
+#        (zwei Geschäfte der Herbstsession ohne Text).
+version: "0.16.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -210,7 +214,9 @@ attribution:
 # Befunden als Hinweis (docs/texte.md, Neuschreiben). Danach Übersetzung, Regeln und die ganze
 # KI-Prüfung noch einmal, ohne weitere Korrektur. Das Ergebnis gilt nur, wenn danach mehr
 # Textarten frei sind und keine bisher freie gesperrt ist. Auch für Texte früherer Läufe mit
-# aktueller Prüfung, einmal pro Geschäft (generated.rewrite). Kosten Wintersession 2026: rund
+# aktueller Prüfung, einmal pro Geschäft (generated.rewrite). Seit 0.16.1 auch für Texte, deren
+# deutsche Fassung gesperrt und darum nicht übersetzt war: neu geschrieben werden die gesperrten
+# Textarten, danach alle übersetzt und geprüft. Kosten Wintersession 2026: rund
 # 1 Rappen pro Geschäft mit Sperre (Schreiben 0.1, Prüfen 1 Rappen; geschätzt).
 correction:
   enabled: true
