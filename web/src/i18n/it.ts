@@ -724,6 +724,11 @@ const it: Messages = {
     legendLabel: 'Colori degli schemi',
     legendOther: 'altri',
   },
+  seen: {
+    mark: 'nuovo',
+    since: 'dall’ultima visita',
+    flowNote: 'Punto in alto a destra: nuovo dall’ultima visita',
+  },
   flow: {
     title: 'Svolgimento',
     intro: 'Ogni casella è una votazione, nell’ordine della Camera. Un clic mostra l’oggetto.',
