@@ -37,6 +37,9 @@ const fail = (msg) => {
 const KINDS = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
 const LANGS = ['de', 'fr', 'it']
 const ACTIONS = { approve: 'freigegeben', reject: 'abgelehnt', reset: 'Eingriff aufgehoben' }
+// Nie übersteuerbar (review.not_overridable in config/texts.yaml, wie NO_OVERRIDE im Dashboard
+// und NOT_OVERRIDABLE im Zugang; Probe scripts/apply-draft.test.mjs)
+const NO_OVERRIDE = ['missing_text', 'quote_not_found']
 const kiLines = []
 for (const [id, item] of Object.entries(businesses)) {
   if (!/^[1-9][0-9]{0,11}$/.test(id) || !isObj(item)) fail(`KI-Texte: Geschäft ${id.slice(0, 20)} ungültig`)
@@ -54,8 +57,9 @@ for (const [id, item] of Object.entries(businesses)) {
     if (!isObj(a) || !KINDS[a.kind] || !ACTIONS[a.action]) fail(`Geschäft ${number}: Aktion ungültig`)
     const langs = a.action === 'approve' ? a.languages : []
     if (!Array.isArray(langs) || (a.action === 'approve' && !langs.length) || langs.some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Sprachen ungültig`)
-    // Übersteuerte harte Regeln (override, nur beim Freigeben): nur Codes in die Liste; ob es
-    // harte Regeln sind, prüft pipeline.texts apply-draft gegen review.hard_checks
+    // Übersteuerte harte Regeln (override, nur beim Freigeben): nur Codes in die Liste, nie eine
+    // Regel aus NO_OVERRIDE; ob es harte Regeln sind, prüft pipeline.texts apply-draft gegen
+    // review.hard_checks
     const over = a.override
     if (over !== undefined && (a.action !== 'approve' || !isObj(over) || !Object.keys(over).length)) fail(`Geschäft ${number}: Übersteuern ungültig`)
     const overridden = []
@@ -65,6 +69,8 @@ for (const [id, item] of Object.entries(businesses)) {
       if (!langs.includes(l) || !Array.isArray(checks) || !checks.length || checks.some((c) => typeof c !== 'string' || !/^[a-z][a-z_]{0,39}$/.test(c))) {
         fail(`Geschäft ${number}: Übersteuern ungültig`)
       }
+      const never = checks.find((c) => NO_OVERRIDE.includes(c))
+      if (never) fail(`Geschäft ${number}: Übersteuern ungültig, ${never} lässt sich nie übersteuern`)
       overridden.push(`${l}: ${checks.join(', ')}`)
     }
     if (over && Object.keys(over).some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Übersteuern ungültig`)

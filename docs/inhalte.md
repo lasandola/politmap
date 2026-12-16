@@ -147,23 +147,41 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
   Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter, ausser die Freigabe
   übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml` 0.18.0, Entscheid
-  der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von Hand»). Im Feld
-  «… freigeben» steht bei einer Sprache mit hartem Befund «harte Regel: …» und ein eigenes Häkchen
-  «harte Regel übersteuern» mit den Regeln, für die es gilt; die Sprache lässt sich erst freigeben,
-  wenn es gesetzt ist. Die Freigabe nennt dann für diese Sprache alle harten Regeln, die dort gelten
-  (auch Befunde ohne Textart, etwa ein Zitat nicht im amtlichen Text; ein solcher Befund ist erst
-  übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder
-  übersteuert). Übersteuern nur, wenn die Regel irrt; sonst den Satz bearbeiten oder neu schreiben
-  lassen. Das Übersteuern verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte
-  Regel sperrt wieder. Eine Sprache ohne Text lässt sich nie freigeben («Text fehlt» lässt sich nicht
-  übersteuern). Übersteuerte Befunde zeigt das Dashboard als «übersteuert» statt «hart»
-  (`findings[].overridden`), die übersteuerten Regeln einer gültigen Freigabe neben dem Zustand
-  (`kinds[K].overridden`). Vorgewählt sind nur Sprachen ohne gültige Freigabe und ohne harten Befund;
-  das Übersteuern ist nie vorgewählt. Gültig freigegebene Sprachen stehen abgehakt und aus da, mit
-  ihrem Übersteuern (eine neue Freigabe fügt Sprachen hinzu, aufheben geht nur mit «Eingriff
-  aufheben»). «Von Hand freigegeben» zeigt das Dashboard nur, wo die Freigabe gilt (`langs` = `hand`,
-  Hash passt); eine verfallene Sprache steht als «ohne Wirkung» daneben und braucht bei hartem Befund
-  ein neues Übersteuern. Logik in `approveOptions` und `approveChoice` (`kiModel.ts`).
+  der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von Hand»). Nie
+  übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
+  (`review.not_overridable`; die Website zeigt das Zitat als amtlichen Wortlaut, und die
+  Nachrechnung sperrt jedes Zitat, das nicht im amtlichen Text steht).
+  - Im Feld «… freigeben» steht bei einer Sprache mit hartem Befund «harte Regel: … · lässt sich
+    erst mit «harte Regel übersteuern» freigeben» und darunter das Häkchen «harte Regel
+    übersteuern» mit den Regeln, für die es gilt: nur Regeln mit aktuellem hartem Befund in dieser
+    Textart und Sprache (auch Befunde ohne Textart, etwa ein Name in einem Beleg; ein solcher
+    Befund ist erst übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und
+    ihn in jeder übersteuert). Die beiden Häkchen hängen zusammen: Übersteuern an setzt die
+    Sprache, Sprache aus oder Übersteuern aus nimmt beides weg (`toggleLang`, `toggleOverride`).
+    Das Häkchen der Sprache bleibt bis dahin per Tastatur erreichbar (`aria-disabled`), damit der
+    Fokus beim Abwählen nicht verloren geht. Über «Freigeben» steht, was in den Entwurf kommt
+    (Sprachen und Übersteuern, `choiceText`, als Statuszeile).
+  - Hat eine Sprache einen Befund, der sich nie übersteuern lässt, steht «nicht freizugeben, nie
+    übersteuerbar: …» da, und es gibt kein Übersteuern (auch nicht für andere Regeln dieser
+    Sprache, sie bliebe gesperrt); lässt sich keine Sprache neu freigeben, sagt es die Statuszeile.
+    Bei «Zitat steht nicht im amtlichen Text» sagt das Feld, was hilft (`blockedHint`): Der Befund
+    hängt an einem Beleg der Belegliste, nicht an einem Satz; Bearbeiten und «Neu schreiben
+    lassen» ändern sie nicht, eine neue Belegliste schreibt nur «Von Grund auf neu schreiben
+    lassen» (nach dem Ablehnen einer Textart). Eine Sprache ohne Text lässt sich nie freigeben.
+  - Übersteuern nur, wenn die Regel irrt; sonst den Satz bearbeiten oder neu schreiben lassen. Das
+    Beispiel mit dem gleichlautenden Wort steht nur da, wo die Namensregel greift. Das Übersteuern
+    verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte Regel sperrt wieder.
+  - Anzeige: Ob ein harter Befund «übersteuert» oder «hart» ist, rechnet das Dashboard pro Textart
+    und Sprache aus `kinds[K].overridden` (docs/texte.md, «Übersteuert erkennen»; `overriddenIn`),
+    nicht aus `findings[].overridden`: Ein Befund ohne Textart kann in einer Textart übersteuert sein
+    und in einer anderen nicht. Die übersteuerten Regeln einer gültigen Freigabe stehen neben dem
+    Zustand.
+  - Vorgewählt sind nur Sprachen ohne gültige Freigabe und ohne harten Befund; das Übersteuern ist
+    nie vorgewählt. Gültig freigegebene Sprachen stehen abgehakt und aus da, mit ihrem Übersteuern
+    (eine neue Freigabe fügt Sprachen hinzu, aufheben geht nur mit «Eingriff aufheben»). «Von Hand
+    freigegeben» zeigt das Dashboard nur, wo die Freigabe gilt (`langs` = `hand`, Hash passt); eine
+    verfallene Sprache steht als «ohne Wirkung» daneben und braucht bei hartem Befund ein neues
+    Übersteuern. Logik in `approveOptions`, `approveChoice` und `approveSelection` (`kiModel.ts`).
 - **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint dann
   nichts vom Geschäft, das Dashboard sagt es) und **Eingriff aufheben** (zurück zur automatischen
   Prüfung).
@@ -174,10 +192,12 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Ratsmitglied (mehr Befunde `person_name` als vorher), übernimmt der Workflow den ganzen Entwurf
   nicht, damit kein Name ins öffentliche Repo kommt; ausser derselbe Entwurf gibt diese Textart in
   dieser Sprache frei und übersteuert «Name eines Ratsmitglieds» (die Regel kennt nur Nachnamen und
-  trifft auch gleichlautende Wörter). Darum bietet das Feld «… freigeben» bei einer bearbeiteten
-  Sprache das Häkchen «harte Regel übersteuern» immer an, dann auch für «Name eines Ratsmitglieds»;
-  gesetzt kommt die Sprache in die Freigabe. Das Bearbeitungsfeld sagt es. Nur setzen, wenn der Satz
-  sicher kein Ratsmitglied nennt. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+  trifft auch gleichlautende Wörter). Darum hat eine bearbeitete Sprache im Feld «… freigeben» ein
+  eigenes Häkchen «Namensregel übersteuern» («nur setzen, wenn der bearbeitete Satz sicher kein
+  Ratsmitglied nennt»), sofern die Namensregel hart ist; es schickt `person_name` im `override`.
+  Das Häkchen «harte Regel übersteuern» nennt auch hier nur Regeln mit aktuellem hartem Befund, ohne
+  die Namensregel. Jedes der beiden bringt die bearbeitete Sprache in die Freigabe. Das
+  Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
 - **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte (Leiste
   unten, mit Liste und «Entfernen»). Ablehnen oder Aufheben und Bearbeiten derselben Textart schliessen
   sich aus. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
@@ -185,11 +205,16 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   `{Sprache: [Regeln]}`, `reject` oder `reset`, `edits` mit Satz, Text und Belegen oder `delete`). Der
   Zugang prüft Form und Grösse (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege;
   `override` nur bei `approve`, als nicht leeres Objekt, jede Sprache unter `languages` derselben
-  Aktion, jede Liste nicht leer, jede Regel aus `HARD_CHECKS` in `deploy/redaktion/lib.php` und je
-  Sprache einmal) und startet «Inhalte» wie bei den Seitentexten. `HARD_CHECKS` steht fest im Zugang
-  (wie `KINDS` und `LANGS`), nicht aus `ki-texte.json` gelesen, damit die Prüfung auch ohne oder mit
-  veralteter Dashboard-Datei gleich bleibt; `tests/test_redaktion.py` vergleicht die Liste mit
-  `review.hard_checks` in `config/texts.yaml`. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
+  Aktion, jede Liste nicht leer, jede Regel aus `HARD_CHECKS` in `deploy/redaktion/lib.php`, nie
+  eine aus `NOT_OVERRIDABLE`, und je Sprache einmal) und startet «Inhalte» wie bei den
+  Seitentexten. `HARD_CHECKS` (die übersteuerbaren harten Regeln) und `NOT_OVERRIDABLE` stehen fest
+  im Zugang (wie `KINDS` und `LANGS`), nicht aus `ki-texte.json` gelesen, damit die Prüfung auch ohne
+  oder mit veralteter Dashboard-Datei gleich bleibt; `tests/test_redaktion.py` vergleicht sie mit
+  `review.hard_checks` ohne `review.not_overridable` bzw. mit `review.not_overridable` in
+  `config/texts.yaml`, `tests/redaktion_test.php` `NOT_OVERRIDABLE` mit `NO_OVERRIDE` in
+  `kiModel.ts`. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund (und
+  `person_name` über «Namensregel übersteuern»); die Pipeline behält beim Übernehmen ohnehin nur
+  Übersteuern einer Regel, die dann einen Befund fail für diese Textart und Sprache hat. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
   verdrängte sie still); der Editor behält Entwurf bzw. Änderungen und zeigt die Meldung. Das gilt auch
   für die Seitentexte. Die Rückmeldung richtet sich nach dem Teil: Seitentexte sind nach der Übernahme
   online, KI-Texte erst mit dem Datenlauf. Bis zum nächsten Website-Lauf zeigt das Dashboard den
@@ -203,7 +228,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   geändert. Die Zusammenfassung des Laufs nennt neue harte Befunde und die übersteuerten Regeln; der
   Commit nennt nur Nummer, Textart, Aktion, Sprache, Satznummer und übersteuerte Regeln
   (`web/scripts/apply-draft.mjs`, z. B. «26.4901: Zusammenfassung freigegeben (de, fr), übersteuert
-  fr: sentence_without_fact»), nie Satztext. Danach baut der Website-Lauf neu (frische
+  fr: sentence_without_fact»), nie Satztext. `apply-draft.mjs` lehnt ein Übersteuern von
+  `missing_text` oder `quote_not_found` ab, bevor eine Datei geschrieben wird. Danach baut der Website-Lauf neu (frische
   Daten im Dashboard), die KI-Texte der Website ändern sich dabei nicht.
 - **Auf der Website** erscheinen Freigaben und Bearbeitungen erst mit dem nächsten Datenlauf (Zeitplan)
   oder mit «Jetzt veröffentlichen». Das sagt auch der Hinweis oben im Dashboard.

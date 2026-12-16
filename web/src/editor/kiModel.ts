@@ -52,7 +52,8 @@ export interface Finding {
   label?: string
   level: string
   hard?: boolean
-  // Harter Befund, überall wo er gilt von Hand übersteuert (sperrt nicht, `hard` bleibt)
+  // Harter Befund, überall wo er gilt von Hand übersteuert (`hard` bleibt). Die Anzeige rechnet
+  // pro Textart und Sprache (overriddenIn), nicht aus diesem Wert
   overridden?: boolean
   source?: string
   lang?: Lang | null
@@ -285,9 +286,16 @@ export function hardFindings(b: Business, kind: Kind, lang: Lang): Finding[] {
   return b.findings.filter((f) => isFail(f) && f.hard && (f.kind == null || (f.kind === kind && (f.lang == null || f.lang === lang))))
 }
 
-// Harter Befund, den eine gültige Freigabe überall übersteuert (Dashboard: findings[].overridden)
-export function isOverridden(f: Finding): boolean {
-  return isFail(f) && !!f.hard && f.overridden === true
+// Harter Befund, in dieser Textart und Sprache von Hand übersteuert (docs/texte.md, «Übersteuert
+// erkennen»): an der Textart K, wenn sein check in kinds[K].overridden seiner Sprache steht (ohne
+// Sprache: der gewählten); ohne Textart, wenn er dort in jeder Sprache steht. Pro Textart gerechnet,
+// nicht aus findings[].overridden (das gilt nur, wenn er überall übersteuert ist). Regeln aus
+// NO_OVERRIDE sind nie übersteuert.
+export function overriddenIn(b: Business, f: Finding, kind: Kind, lang: Lang): boolean {
+  if (!isFail(f) || !f.hard || NO_OVERRIDE.includes(f.check)) return false
+  const over = b.kinds[kind].overridden
+  if (f.kind == null) return LANGS.every((l) => over[l]?.includes(f.check))
+  return f.kind === kind && !!over[f.lang ?? lang]?.includes(f.check)
 }
 
 export function sentenceFindings(b: Business, kind: Kind, lang: Lang, n: number): Finding[] {
@@ -506,22 +514,31 @@ export function shownSentences(draft: Draft, b: Business, kind: Kind, lang: Lang
   })
 }
 
-// Freigeben pro Sprache (docs/inhalte.md, Freigeben). Ohne Text nie (missing_text lässt sich nicht
-// übersteuern). Mit hartem Befund nur, wenn das Häkchen «harte Regel übersteuern» dieser Sprache
-// gesetzt ist; die Freigabe nennt dann alle harten Regeln, die dort gelten (override). Eine
-// Bearbeitung im Entwurf gibt die Sprache ohnehin frei; übersteuern lässt sie sich trotzdem, und
-// dann auch «Name eines Ratsmitglieds», weil der Workflow eine Bearbeitung mit neuem Befund
-// person_name nur mit diesem Übersteuern übernimmt. approved: gültig von Hand freigegeben
+// Freigeben pro Sprache (docs/inhalte.md, Freigeben). Ohne Text nie. Mit hartem Befund nur, wenn
+// das Häkchen «harte Regel übersteuern» dieser Sprache gesetzt ist; es nennt nur Regeln mit
+// aktuellem hartem Befund in dieser Textart und Sprache (override), und es setzt und entfernt
+// das Häkchen der Sprache mit (toggleLang, toggleOverride). Regeln aus NO_OVERRIDE lassen sich nie
+// übersteuern: Eine Sprache mit einem solchen Befund lässt sich nicht freigeben. Eine Bearbeitung
+// im Entwurf gibt die Sprache ohnehin frei; übersteuern lässt sie sich trotzdem, und dazu gibt es
+// das eigene Häkchen «Namensregel übersteuern», weil der Workflow eine Bearbeitung mit neuem
+// Befund person_name nur mit diesem Übersteuern übernimmt. approved: gültig von Hand freigegeben
 // (langs = hand); eine neue Freigabe fügt Sprachen hinzu, die alten bleiben mit ihrem Übersteuern.
 export const NAME_CHECK = 'person_name'
-const NO_OVERRIDE = 'missing_text'
+// Nie übersteuerbar, wie review.not_overridable in config/texts.yaml (Proben: scripts/ki-model.test.mjs
+// gegen die Konfiguration, tests/redaktion_test.php gegen NOT_OVERRIDABLE im Zugang): Ohne Satz gibt
+// es nichts freizugeben, und die Website zeigt das Zitat eines Belegs als amtlichen Wortlaut (die
+// Nachrechnung sperrt es ohnehin)
+export const NO_OVERRIDE: readonly string[] = ['missing_text', 'quote_not_found']
+const QUOTE_CHECK = 'quote_not_found'
 export interface ApproveOption {
-  allowed: boolean // lässt sich freigeben (mit hartem Befund nur mit Übersteuern)
+  allowed: boolean // Häkchen der Sprache möglich (mit hartem Befund nur mit Übersteuern)
   reason: string | null // warum nicht
   hard: Finding[] // harte Befunde in dieser Sprache
-  note: string | null // «harte Regel: …»
-  checks: string[] // Regeln, die das Übersteuern nennt (Folge wie `hard` der Daten)
+  blocked: string[] // davon Regeln, die sich nie übersteuern lassen (NO_OVERRIDE)
+  note: string | null // «harte Regel: …» und was es braucht
+  checks: string[] // Regeln, die «harte Regel übersteuern» nennt (Folge wie `hard` der Daten)
   needsOverride: boolean // Freigabe nur mit «harte Regel übersteuern»
+  nameOverride: boolean // bearbeitete Sprache: eigenes Häkchen «Namensregel übersteuern»
   viaEdit: boolean
   approved: boolean
 }
@@ -541,17 +558,34 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
     const viaEdit = draftEdits(draft, b, kind, l).length > 0
     const approved = b.kinds[kind].langs[l] === 'hand'
     const hasText = sentencesOf(b, kind, l).length > 0
-    const own = hard.map((f) => f.check).filter((c) => c !== NO_OVERRIDE)
-    let checks: string[] = []
-    if (hasText && viaEdit) checks = hardOrder(nameRule ? [...own, NAME_CHECK] : own, hardList)
-    else if (hasText && !approved) checks = hardOrder(own, hardList)
+    const label = new Map(hard.map((f) => [f.check, findingLabel(f, labels)]))
+    const names = (checks: string[]) => checks.map((c) => label.get(c) ?? c).join(', ')
+    const all = hardOrder(hard.map((f) => f.check), hardList)
+    const blocked = all.filter((c) => NO_OVERRIDE.includes(c))
+    // Offen für eine neue Freigabe: mit Text, und noch nicht gültig freigegeben oder bearbeitet
+    const open = hasText && (viaEdit || !approved)
+    // Bei einer bearbeiteten Sprache hat die Namensregel ihr eigenes Häkchen
+    const checks = open && !blocked.length ? all.filter((c) => !NO_OVERRIDE.includes(c) && !(viaEdit && c === NAME_CHECK)) : []
+    const needsOverride = open && !viaEdit && checks.length > 0
+    const stuck = hasText && !viaEdit && !approved && blocked.length > 0
+    const others = all.filter((c) => !NO_OVERRIDE.includes(c))
+    // Nicht freizugeben: der Grund nennt die nie übersteuerbare Regel, der Hinweis die übrigen
+    const parts = open
+      ? [
+          others.length ? `harte Regel: ${names(others)}` : '',
+          blocked.length && !stuck ? `harte Regel, nie übersteuerbar: ${names(blocked)}` : '',
+          needsOverride ? 'lässt sich erst mit «harte Regel übersteuern» freigeben' : '',
+        ].filter(Boolean)
+      : []
     out[l] = {
-      allowed: hasText,
-      reason: hasText ? null : 'kein Text in dieser Sprache',
+      allowed: hasText && !stuck,
+      reason: !hasText ? 'kein Text in dieser Sprache' : stuck ? `nicht freizugeben, nie übersteuerbar: ${names(blocked)}` : null,
       hard,
-      note: hasText && hard.length && (viaEdit || !approved) ? `harte Regel: ${[...new Set(hard.map((f) => findingLabel(f, labels)))].join(', ')}` : null,
+      blocked,
+      note: parts.length ? parts.join(' · ') : null,
       checks,
-      needsOverride: hasText && !viaEdit && !approved && checks.length > 0,
+      needsOverride,
+      nameOverride: hasText && viaEdit && nameRule,
       viaEdit,
       approved,
     }
@@ -561,7 +595,7 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
 
 // Häkchen «harte Regel übersteuern» für diese Sprache anbieten
 export function canOverride(o: ApproveOption): boolean {
-  return o.allowed && o.checks.length > 0 && (o.needsOverride || o.viaEdit)
+  return o.allowed && o.checks.length > 0
 }
 
 // Freigeben-Häkchen der Sprache wählbar (bei hartem Befund erst mit Übersteuern)
@@ -569,21 +603,84 @@ export function selectable(o: ApproveOption, overridden: boolean): boolean {
   return o.allowed && !o.viaEdit && !o.approved && (!o.needsOverride || overridden)
 }
 
-// Aktion aus den Häkchen: gewählte Sprachen (langs) und Sprachen mit «harte Regel übersteuern»
-// (over). Eine bearbeitete Sprache mit Übersteuern kommt in die Freigabe, weil override nur für
-// Sprachen der Freigabe gilt.
-export function approveChoice(opts: Record<Lang, ApproveOption>, langs: readonly Lang[], over: readonly Lang[]): { languages: Lang[]; override: Overrides } {
-  const ticked = (l: Lang) => over.includes(l) && canOverride(opts[l])
-  const languages = LANGS.filter((l) => (langs.includes(l) && selectable(opts[l], ticked(l))) || (opts[l].viaEdit && ticked(l)))
+// Häkchen im Feld «… freigeben»: gewählte Sprachen (langs), Sprachen mit «harte Regel
+// übersteuern» (over) und bearbeitete Sprachen mit «Namensregel übersteuern» (names)
+export interface ApproveSelection {
+  langs: Lang[]
+  over: Lang[]
+  names: Lang[]
+}
+const only = (list: readonly Lang[], l: Lang, on: boolean): Lang[] => LANGS.filter((x) => (x === l ? on : list.includes(x)))
+
+// Häkchen der Sprache: aus nimmt auch ihr Übersteuern weg; an nur, wenn sie wählbar ist
+export function toggleLang(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, l: Lang, on: boolean): ApproveSelection {
+  if (on && !selectable(opts[l], sel.over.includes(l))) return sel
+  return { ...sel, langs: only(sel.langs, l, on), over: on || opts[l].viaEdit ? sel.over : only(sel.over, l, false) }
+}
+
+// «harte Regel übersteuern»: an setzt auch die Sprache, aus nimmt sie weg (ohne Übersteuern lässt
+// sie sich nicht freigeben). Eine bearbeitete Sprache bleibt ohnehin freigegeben.
+export function toggleOverride(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, l: Lang, on: boolean): ApproveSelection {
+  if (!canOverride(opts[l])) return sel
+  const over = only(sel.over, l, on)
+  if (opts[l].viaEdit) return { ...sel, over }
+  return { ...sel, over, langs: only(sel.langs, l, on && selectable(opts[l], true)) }
+}
+
+export function toggleName(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, l: Lang, on: boolean): ApproveSelection {
+  return opts[l].nameOverride ? { ...sel, names: only(sel.names, l, on) } : sel
+}
+
+// Aktion aus den Häkchen. Eine bearbeitete Sprache mit Übersteuern kommt in die Freigabe, weil
+// override nur für Sprachen der Freigabe gilt. Das Übersteuern nennt nur Regeln mit aktuellem
+// hartem Befund, die Namensregel bei einer bearbeiteten Sprache nur über ihr eigenes Häkchen.
+export function approveChoice(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, hardList: readonly string[] = []): { languages: Lang[]; override: Overrides } {
+  const ticked = (l: Lang) => sel.over.includes(l) && canOverride(opts[l])
+  const named = (l: Lang) => sel.names.includes(l) && opts[l].nameOverride
+  const languages = LANGS.filter((l) => (sel.langs.includes(l) && selectable(opts[l], ticked(l))) || (opts[l].viaEdit && (ticked(l) || named(l))))
   const override: Overrides = {}
-  for (const l of languages) if (ticked(l)) override[l] = opts[l].checks
+  for (const l of languages) {
+    const checks = hardOrder([...(ticked(l) ? opts[l].checks : []), ...(named(l) ? [NAME_CHECK] : [])], hardList.length ? hardList : [NAME_CHECK])
+    if (checks.length) override[l] = checks
+  }
   return { languages, override }
 }
 
 // Vorgewählt sind nur Sprachen, die sich ohne Übersteuern freigeben lassen und noch keine gültige
-// Freigabe haben
+// Freigabe haben; Übersteuern nie. Mit einer Freigabe im Entwurf deren Sprachen und Übersteuern.
 export function approveDefault(opts: Record<Lang, ApproveOption>): Lang[] {
   return LANGS.filter((l) => selectable(opts[l], false))
+}
+export function approveSelection(opts: Record<Lang, ApproveOption>, pending: Action | null): ApproveSelection {
+  if (pending?.action !== 'approve') return { langs: approveDefault(opts), over: [], names: [] }
+  const rules = (l: Lang) => pending.override?.[l] ?? []
+  return {
+    langs: LANGS.filter((l) => pending.languages.includes(l)),
+    over: LANGS.filter((l) => rules(l).some((c) => c !== NAME_CHECK || !opts[l].nameOverride)),
+    names: LANGS.filter((l) => opts[l].nameOverride && rules(l).includes(NAME_CHECK)),
+  }
+}
+
+// Was «Freigeben» in den Entwurf legt, in Worten (Statuszeile im Feld, damit keine Sprache still
+// wegfällt), z. B. «Freigeben legt in den Entwurf: de, fr; übersteuert fr Satz ohne Beleg.»
+export function choiceText(choice: { languages: Lang[]; override: Overrides }, labels: Record<string, string>, opts?: Record<Lang, ApproveOption>): string {
+  const open = (o: ApproveOption) => selectable(o, true) || canOverride(o) || o.nameOverride
+  if (!choice.languages.length) return opts && !LANGS.some((l) => open(opts[l])) ? 'Hier lässt sich keine Sprache neu freigeben.' : 'Noch keine Sprache gewählt.'
+  const over = overrideText(choice.override, labels)
+  return `Freigeben legt in den Entwurf: ${choice.languages.join(', ')}${over ? `; übersteuert ${over}` : ''}.`
+}
+
+// Was bei einem Befund hilft, der sich nie übersteuern lässt (nur «Zitat steht nicht im amtlichen
+// Text»; ohne Text sagt das Feld «kein Text in dieser Sprache»). Der Befund hängt an einem Beleg
+// der Belegliste (ohne Textart): Bearbeiten und «Neu schreiben lassen» ändern sie nicht, eine
+// neue Belegliste schreibt nur «Von Grund auf neu schreiben lassen» (docs/texte.md).
+export function blockedHint(opts: Record<Lang, ApproveOption>, labels: Record<string, string>): string | null {
+  const quote = LANGS.flatMap((l) => opts[l].hard).filter((f) => f.check === QUOTE_CHECK)
+  if (!quote.length) return null
+  const name = `«${findingLabel(quote[0], labels)}»`
+  const why = `${name} lässt sich nie übersteuern: Die Website zeigt das Zitat als amtlichen Wortlaut.`
+  if (quote.every((f) => f.kind != null && f.sentence != null)) return `${why} Den Satz mit einem anderen Beleg bearbeiten oder neu schreiben lassen.`
+  return `${why} Der Befund hängt an einem Beleg der Belegliste, nicht an einem Satz; Bearbeiten und «Neu schreiben lassen» ändern die Belegliste nicht. Hilft nur «Von Grund auf neu schreiben lassen» (neue Belegliste); der Knopf erscheint, wenn eine Textart abgelehnt ist (ablehnen, speichern, nach dem nächsten Website-Lauf).`
 }
 
 // Übersteuern in Worten, z. B. «fr Satz ohne Beleg; it Name eines Ratsmitglieds»

@@ -7,6 +7,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { NO_OVERRIDE } from '../src/editor/kiModel.ts'
 
 const web = join(import.meta.dirname, '..')
 
@@ -105,6 +106,12 @@ test('KI-Texte: alter Stand, fremde Ids und ungültige Aktionen brechen ab, bevo
     const r = approve(bad)
     assert.notEqual(r.code, 0, JSON.stringify(bad))
     assert.match(r.err, /Übersteuern ungültig/)
+  }
+  // Nie übersteuerbar (review.not_overridable), auch neben einer übersteuerbaren Regel
+  for (const never of NO_OVERRIDE) {
+    const r = approve({ de: ['person_name', never] })
+    assert.notEqual(r.code, 0, never)
+    assert.match(r.err, new RegExp(`Übersteuern ungültig, ${never} lässt sich nie übersteuern`))
   }
   assert.notEqual(approve({ de: ['person_name'] }, 'reject').code, 0)
   assert.equal(approve({ de: ['person_name'] }).code, 0)
