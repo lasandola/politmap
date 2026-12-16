@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 26.3244, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263244
+number: '26.3244'
+title:
+  de: Schweizer Teilnahme an Return-Hub-Projekten
+  fr: Participation de la Suisse à des projets de centres de retour
+  it: Partecipazione svizzera a progetti per "return hub"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Beteiligung der Schweiz an Projekten für sogenannte «Return Hubs».
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat sich an der Umsetzung von Projekten für «Return Hubs» beteiligt und die nötigen Voraussetzungen schafft.
+      facts: [f1]
+    - text: Laut Begründung sollen abgewiesene Asylbewerber in Zentren ausserhalb Europas auf die Rückführung in ihr Herkunftsland warten, um das nationale Asylsystem und die Unterbringungskapazitäten zu entlasten.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da er zahlreiche Hürden und Risiken identifiziert hat.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will Zentren ausserhalb Europas für abgewiesene Asylbewerber.
+      facts: [f2]
+    - text: Laut Begründung sollen Personen dort auf die Rückführung warten.
+      facts: [f2]
+    - text: Laut Begründung soll dies das Asylsystem entlasten.
+      facts: [f3]
+    - text: Der Bundesrat sieht dabei viele Risiken und Hürden.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande la participation de la Suisse à des projets de « hubs » de retour.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral participe à la mise en œuvre de projets de « hubs » de retour et crée les conditions nécessaires.
+      facts: [f1]
+    - text: Selon le développement, les demandeurs d’asile déboutés devraient attendre leur retour dans leur pays d’origine dans des centres situés hors d’Europe, afin de décharger le système d'asile national et les capacités d'hébergement.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion, car il a identifié de nombreux obstacles et risques.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une Motion veut des centres hors d'Europe pour les demandeurs d'asile déboutés.
+      facts: [f2]
+    - text: Selon le développement, des personnes devraient y attendre leur retour.
+      facts: [f2]
+    - text: Selon le développement, cela doit décharger le système d'asile.
+      facts: [f3]
+    - text: Le Conseil fédéral voit beaucoup de risques et d'obstacles.
+      facts: [f4]
+    - text: Il propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la partecipazione della Svizzera a progetti per cosiddetti «return hub».
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale partecipi all'attuazione di progetti per «return hub» e crei le condizioni necessarie.
+      facts: [f1]
+    - text: Secondo la motivazione, i richiedenti l'asilo respinti dovrebbero attendere il rimpatrio nel Paese d'origine in centri al di fuori dell'Europa, al fine di sgravare il sistema nazionale d'asilo e le capacità ricettive.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché ha identificato numerosi ostacoli e rischi.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole centri fuori dall'Europa per i richiedenti l'asilo respinti.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone dovrebbero attendere lì il rimpatrio.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe sgravare il sistema d'asilo.
+      facts: [f3]
+    - text: Il Consiglio federale vede in ciò molti rischi e ostacoli.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll sich an der Umsetzung von Projekten für sogenannte «Return Hubs» beteiligen und die dafür notwendigen Voraussetzungen schaffen.
+  quote: Der Bundesrat wird beauftragt, sich an der Umsetzung von Projekten für sogenannte «Return Hubs» zu beteiligen. Er schafft die dafür notwendigen rechtlichen und operativen Voraussetzungen, damit sich die Schweiz an solchen Rückkehrzentren beteiligen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass abgewiesene Asylbewerber in Zentren ausserhalb Europas auf die Rückführung in ihr Herkunftsland warten sollen.
+  quote: Abgewiesene Asylbewerberinnen und Asylbewerber sollen künftig in Zentren ausserhalb Europas gebracht werden sollen, wo sie auf die Rückführung in ihr Herkunftsland warten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll durch die Beteiligung an Return Hubs das nationale Asylsystem und die Unterbringungskapazitäten entlastet werden.
+  quote: Insbesondere soll damit eine wirksame Lösung für die Rückführung von Personen gefunden werden, die kein Aufenthaltsrecht mehr in der Schweiz haben, um so das nationale Asylsystem und die Unterbringungskapazitäten zu entlasten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden bei der Analyse von Externalisierungsvorhaben zahlreiche Hürden, Risiken sowie ein ungewisses Kosten-Nutzen-Verhältnis identifiziert.
+  quote: Obwohl Verlagerungen von Asylverfahren und Wegweisungen in einen Drittstaat bei entsprechenden Gesetzesanpassungen rechtlich nicht unmöglich sind, wurden zahlreiche Hürden und Risiken identifiziert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verfolgt vorerst die Entwicklungen auf europäischer Ebene und prüft eine Beteiligung erst, wenn konkrete, rechtlich umsetzbare Modelle vorliegen.
+  quote: Aufgrund des Misserfolgs bisheriger Projekte, der Schwierigkeit, einen Partnerstaat zu finden, des ungewissen Kosten-Nutzen-Verhältnisses und der möglichen Abhängigkeit oder gar Erpressbarkeit von einem Drittstaat, verfolgt der Bundesrat vorerst weiterhin die Entwicklungen auf europäischer Ebene.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 3dc9a654ff7e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10607
+      outputTokens: 1800
+      seconds: 43.1
+      calls: 6
+      chf: 0.011764
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a3152cd2288ad69b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263244
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17696
+    outputTokens: 2089
+    seconds: 32.1
+    calls: 8
+    chf: 0.004375
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«das nationale Asylsystem zu entlasten»: Die Zitate sprechen von Entlastung des «nationalen Asylsystems und der Unterbringungskapazitäten», nicht nur des Asylsystems allein.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«ein ungewisses Kosten-Nutzen-Verhältnis»: Die Zitate nennen «Hürden und Risiken», aber nicht ein ungewisses Kosten-Nutzen-Verhältnis.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Rückreise»: Das Zitat spricht von «Rückführung», nicht von «Rückreise».'
+    previous:
+      de.summary.2: Laut Begründung sollen abgewiesene Asylbewerber in Zentren ausserhalb Europas auf die Rückführung in ihr Herkunftsland warten, um das nationale Asylsystem zu entlasten.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da er Hürden, Risiken sowie ein ungewisses Kosten-Nutzen-Verhältnis sieht.
+      de.summaryEasy.2: Laut Begründung sollen Personen dort auf die Rückreise warten.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.2, it.summary.2, it.summary.3, it.summaryEasy.2]

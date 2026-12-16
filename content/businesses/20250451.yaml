@@ -1,0 +1,458 @@
+# KI-Texte zu Geschäft 25.451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250451
+number: '25.451'
+title:
+  de: Datenerfassung in der Landwirtschaft. Jetzt zusätzliche Bürokratie verhindern!
+  fr: Saisie des données agricoles. Empêcher toute bureaucratie supplémentaire
+  it: No a un'ulteriore burocratizzazione della registrazione dei dati nel settore dell'agricoltura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Streichung der Mitteilungspflicht für Nährstofflieferungen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Mitteilungspflicht für Nährstofflieferungen im Landwirtschaftsgesetz zu streichen.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Pflicht für Nährstofflieferungen streichen.
+      facts: [f1]
+    - text: Wer Pflanzenschutzmittel verkauft, soll Daten an den Bund geben.
+      facts: [f2]
+    - text: Diese Daten betreffen das Inverkehrbringen und den Verwendungszweck.
+      facts: [f2]
+    - text: Der Verwendungszweck wird in Kategorien wie Landwirtschaft oder Gartenbau unterteilt.
+      facts: [f3]
+    - text: Laut Begründung soll dies den administrativen Aufwand begrenzen.
+      facts: [f4]
+    - text: Die Pflicht soll am 1. Januar 2026 beginnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande la suppression de l'obligation de communiquer concernant les livraisons d'éléments fertilisants.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande de supprimer l'obligation de communiquer concernant les livraisons d'éléments fertilisants dans la LAgr.
+      facts: [f1]
+    summaryEasy:
+    - text: Une Iv.pa. veut supprimer une obligation pour les livraisons d'éléments fertilisants.
+      facts: [f1]
+    - text: Quiconque vend des produits phytosanitaires doit donner des données à la Confédération.
+      facts: [f2]
+    - text: Ces données concernent la mise sur le marché et l'usage prévu.
+      facts: [f2]
+    - text: L'usage prévu est divisé en catégories comme l'agriculture ou l'horticulture.
+      facts: [f3]
+    - text: Selon le développement, cela doit limiter la charge administrative.
+      facts: [f4]
+    - text: Selon le développement, l'obligation doit débuter le 1er janvier 2026.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede la soppressione dell'obbligo di comunicazione per le forniture di sostanze nutritive.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di eliminare dalla legge sull'agricoltura l'obbligo di comunicazione relativo alle forniture di sostanze nutritive.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole eliminare un obbligo per le forniture di sostanze nutritive.
+      facts: [f1]
+    - text: Chi vende prodotti fitosanitari deve dare i dati alla Confederazione.
+      facts: [f2]
+    - text: Questi dati riguardano l'immissione in commercio e lo scopo d'uso.
+      facts: [f2]
+    - text: Lo scopo d'uso è diviso in categorie come agricoltura o orticoltura.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò deve limitare l'onere amministrativo.
+      facts: [f4]
+    - text: Secondo la motivazione, l'obbligo dovrebbe iniziare il 1° gennaio 2026.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, die Mitteilungspflicht für Nährstofflieferungen im Landwirtschaftsgesetz zu streichen.
+  quote: |-
+    Art. 164a Mitteilungspflicht für Nährstofflieferungen
+    Der Artikel ist zu streichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Wer Pflanzenschutzmittel in Verkehr bringt, soll verpflichtet werden, dem Bund Daten über das Inverkehrbringen sowie den Verwendungszweck mitzuteilen.
+  quote: Wer Pflanzenschutzmittel in Verkehr bringt, ist verpflichtet, dem Bund Daten über das Inverkehrbringen mitzuteilen. Dabei ist der Verwendungszweck durch berufliche und gewerbliche Verwenderinnen und Verwender sowie durch die öffentliche Hand anzugeben.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Verwendungszweck von Pflanzenschutzmitteln soll in Kategorien wie Forstwirtschaft, Landwirtschaft, Gartenbau, öffentliche Hand oder übrige Verwendung unterteilt werden.
+  quote: |-
+    Der Verwendungszweck unterscheidet sichnach:
+    Forstwirtschaft
+    Landwirtschaft
+    Gartenbau
+    Öffentliche Hand
+    Übrige Verwendung
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Deklaration des Verwendungszwecks zum Zeitpunkt der Inverkehrbringung ausreichen soll, um den administrativen Aufwand zu begrenzen.
+  quote: Um die Rückverfolgbarkeit von Pflanzenschutzmitteln sicherzustellen, ohne gleichzeitig den administrativen Aufwand für die Landwirtschaft, das Gewerbe und die öffentliche Hand zu erhöhen, soll deshalb eine Deklaration des Verwendungszwecks (Gartenbau, Forstwirtschaft, öffentliche Hand, Landwirtschaft) zum Zeitpunkt der Inverkehrbringung reichen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen Futtermittel- und Mineraldüngerlieferungen von der Meldepflicht befreit werden.
+  quote: Futtermittel- und Mineraldüngerlieferung müssen daher von der Meldepflicht befreit werden.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Mitteilungspflicht für den Handel von Pflanzenschutzmitteln und Nährstoffen soll am 1. Januar 2026 in Kraft treten.
+  quote: Die Mitteilungspflicht für den Handel von Pflanzenschutzmitteln und Nährstoffen soll am 1. Januar 2026 in Kraft treten.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 51.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e5b8bceacd91
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«im Landwirtschaftsgesetz»: Das Zitat nennt nicht, in welchem Gesetz Art. 164a steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«unterteilt»: Das Zitat listet Kategorien auf, sagt aber nicht, dass der Verwendungszweck ''unterteilt'' wird.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Die Pflicht soll am 1. Januar 2026 beginnen»: Das Zitat sagt, die Mitteilungspflicht für den Handel von Pflanzenschutzmitteln UND Nährstoffen soll 2026 in Kraft treten; die Initiative will aber nur die Mitteilungspflicht für Nährstofflieferungen streichen, nicht die für Pflanzenschutzmittel. Der Satz suggeriert fälschlich, es gehe um eine einzelne Pflicht.'
+    usage:
+      inputTokens: 13333
+      outputTokens: 2014
+      seconds: 69.0
+      calls: 9
+      chf: 0.014042
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Quiconque»: Der deutsche Satz sagt ''Wer...verkauft'', nicht ''Wer auch immer/Quiconque'' – die Übersetzung fügt eine Allgemeingültigkeit hinzu, die nicht explizit im Deutschen steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung'', die Übersetzung fügt diese hinzu'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«alla Confederazione»: Der deutsche Satz sagt ''an den Bund'', was korrekt wäre, aber der Kontext des Geschäfts zeigt, dass es um die Mitteilungspflicht für Nährstofflieferungen geht, nicht um Pflanzenschutzmittel. Zudem: Der deutsche Satz sagt ''soll'', die Übersetzung ''deve''.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung'' oder ''secondo la motivazione'', sondern stellt die Pflicht als direkte Feststellung dar.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:25:58+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c41c5523c7aabe29
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250451
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  usage:
+    inputTokens: 32419
+    outputTokens: 1994
+    seconds: 36.9
+    calls: 12
+    chf: 0.007281
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«anpassen»: Die Zitate sprechen von Streichen eines Artikels und Mitteilungspflicht für Daten, nicht von Anpassen der Datenerfassung.'
+    previous:
+      de.teaser.1: Eine parlamentarische Initiative will die Datenerfassung in der Landwirtschaft anpassen.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [teaser, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      teaser:
+      - Eine parlamentarische Initiative will die Mitteilungspflichten für Daten in der Landwirtschaft ändern.
+      summaryEasy:
+      - Eine parlamentarische Initiative will Regeln für Daten in der Landwirtschaft ändern.
+    translationCorrection:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 6
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 6
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.summaryEasy.6, it.summaryEasy.6]
+      changedSentences: 2
+    accepted: true
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 14531
+        outputTokens: 933
+        seconds: 16.5
+        calls: 5
+        chf: 0.003279
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5067
+        outputTokens: 1160
+        seconds: 40.4
+        calls: 3
+        chf: 0.00652
+        structuredOutput: json_schema

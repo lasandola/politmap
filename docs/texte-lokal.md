@@ -198,6 +198,8 @@ Jede Datei in `content/businesses/` lässt sich mit einem Texteditor öffnen. Ob
      note: null                # z. B. «Fehlalarm Name: Stark ist hier ein Adjektiv»
    ```
 
+   `reviewed` kennzeichnet nur, es hebt keine Sperre auf. Eine Textart mit weichem Befund gibt man im Dashboard KI-Texte der Redaktion frei (pro Sprache, `review.kinds`, docs/texte.md «Freigabe von Hand»); dort sind auch Bearbeiten und Ablehnen möglich, ohne die Datei von Hand zu ändern.
+
 5. **Prüfungen neu laufen lassen**, damit die Befunde zu den Texten passen. Nach Änderungen an Texten auch die KI-Prüfung:
 
    ```sh

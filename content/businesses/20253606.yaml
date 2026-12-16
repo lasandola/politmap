@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 25.3606, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253606
+number: '25.3606'
+title:
+  de: Munitionsproduktion am Standort Schweiz sichern!
+  fr: Garantir la production de munitions en Suisse
+  it: Garantire la produzione delle munizioni presso il sito di produzione svizzero!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat über einen Rückkauf der Munitionsfabrik SwissP Defence verhandelt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, mit der Firma Beretta über einen Rückkauf oder den Erwerb von Anteilen der SwissP Defence zu verhandeln.
+      facts: [f1]
+    - text: Damit sollen die inländische Munitionsproduktion und der Standort Thun gesichert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will die Munitionsproduktion in der Schweiz sichern.
+      facts: [f2]
+    - text: Der Standort Thun soll erhalten bleiben.
+      facts: [f2]
+    - text: Der Bundesrat soll mit der Firma Beretta verhandeln.
+      facts: [f1]
+    - text: Es geht um einen Rückkauf der Munitionsfabrik SwissP Defence oder um Anteile.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Mo. demande que le Conseil fédéral négocie un rachat de la fabrique de munitions SwissP Defence.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande au Conseil fédéral de négocier avec l'entreprise Beretta un rachat ou l'acquisition de parts de SwissP Defence.
+      facts: [f1]
+    - text: L'objectif est de garantir la production indigène de munitions et le site de Thoune.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Mo. veut garantir la production de munitions en Suisse.
+      facts: [f2]
+    - text: Le site de Thoune doit être maintenu.
+      facts: [f2]
+    - text: Le Conseil fédéral doit négocier avec l'entreprise Beretta.
+      facts: [f1]
+    - text: Il s'agit d'un rachat de la fabrique SwissP Defence ou de parts.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale negozi il riacquisto della fabbrica di munizioni SwissP Defence.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di negoziare con l'azienda Beretta il riacquisto o l'acquisizione di quote di SwissP Defence.
+      facts: [f1]
+    - text: L'obiettivo è garantire la produzione nazionale di munizioni e il sito di produzione di Thun.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una Mo. vuole garantire la produzione di munizioni in Svizzera.
+      facts: [f2]
+    - text: Il sito di produzione di Thun deve essere mantenuto.
+      facts: [f2]
+    - text: Il Consiglio federale deve negoziare con l'azienda Beretta.
+      facts: [f1]
+    - text: Si tratta del riacquisto della fabbrica di munizioni SwissP Defence o di quote di essa.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, mit der Firma Beretta über einen Rückkauf oder den Erwerb von Anteilen der SwissP Defence zu verhandeln.
+  quote: Der Bundesrat wird beauftragt, das Gespräch mit der italienischen Firma Beretta zu suchen und über einen Rückkauf der Munitionsfabrik SwissP Defence oder wenigstens über Anteile dieser Schweizer Aktiengesellschaft zu verhandeln.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Motion ist die Sicherung der inländischen Munitionsproduktion und des Standorts Thun.
+  quote: Damit soll die sicherheitsrelevante inländische Munitionsproduktion und der heute damit verbundene Standort Thun gesichert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Beretta die Produktion in Thun einstellen oder ins Ausland verlegen könnte.
+  quote: ist bekannt, dass Beretta die Munitionsproduktion SwissP Defence in Thun einstellen oder die Produktion ins Ausland verlegen könnte.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass im Bundeshaushalt keine Mittel für einen (Teil-)Rückkauf vorgesehen sind.
+  quote: Im Bundeshaushalt sind zudem keine Mittel für einen (Teil-)Rückkauf des Unternehmens eingestellt.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind geeignete rechtliche Rahmenbedingungen die Voraussetzung für eine wirtschaftliche Produktion und den Erhalt des Standorts Thun.
+  quote: Der Bundesrat erachtet deshalb geeignete rechtliche Rahmenbedingungen als zwingende Voraussetzung für eine wirtschaftliche Produktion und dadurch einen langfristigen Erhalt des Produktionsstandorts Thun.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d21c916ed73a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13317
+      outputTokens: 2504
+      seconds: 72.1
+      calls: 9
+      chf: 0.015502
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat hat 448 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e88866601582c95c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253606
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17871
+    outputTokens: 2066
+    seconds: 34.5
+    calls: 10
+    chf: 0.004401
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«zurückkaufen»: Der Satz behauptet, der Bundesrat soll zurückkaufen, aber das Zitat sagt nur, er soll über einen Rückkauf oder den Erwerb von Anteilen verhandeln, nicht dass er tatsächlich zurückkauft.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll die Firma SwissP Defence zurückkaufen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion will die Munitionsproduktion in der Schweiz sichern.
+      - Der Bundesrat soll über einen Rückkauf der Firma SwissP Defence verhandeln.
+      - Das soll den Standort Thun schützen.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5573
+        outputTokens: 565
+        seconds: 8.8
+        calls: 3
+        chf: 0.001341
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4583
+        outputTokens: 816
+        seconds: 17.9
+        calls: 3
+        chf: 0.005198
+        structuredOutput: json_schema

@@ -1,0 +1,252 @@
+# KI-Texte zu Geschäft 26.3511, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263511
+number: '26.3511'
+title:
+  de: Ein einheitliches Einreicheportal für Humanforschungsprojekte
+  fr: Un portail unique de dépôt des demandes portant sur des projets de recherche sur l'être humain
+  it: Creare un portale unico per la presentazione di progetti nel settore della ricerca umana
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein einheitliches Einreicheportal für Humanforschungsprojekte.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Einführung eines einheitlichen Einreicheportals für Humanforschungsprojekte im Zuge der Revision des Humanforschungsgesetzes.
+      facts: [f1]
+    - text: Laut Begründung führen unterschiedliche Anforderungen und Abläufe zu uneinheitlichen Bewertungen und längeren Verfahren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will ein gemeinsames Portal für Humanforschungsprojekte.
+      facts: [f1]
+    - text: Das soll das Einreichen von Gesuchen vereinfachen.
+      facts: [f1]
+    - text: Laut Begründung dauern die Verfahren heute oft zu lange.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande un portail unique de dépôt pour les projets de recherche sur l'être humain.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'introduction d'un portail unique de dépôt pour les projets de recherche sur l'être humain dans le cadre de la révision de la loi relative à la recherche sur l'être humain.
+      facts: [f1]
+    - text: Selon le développement, la diversité des exigences et des procédures conduit à des évaluations non uniformes et à des procédures plus longues.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut un portail commun pour les projets de recherche sur l'être humain.
+      facts: [f1]
+    - text: Cela doit simplifier le dépôt des demandes.
+      facts: [f1]
+    - text: Selon le développement, les procédures durent souvent trop longtemps aujourd'hui.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un portale unico per la presentazione di progetti di ricerca umana.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'introduzione di un portale unico per la presentazione di progetti di ricerca umana nell'ambito della revisione della legge sulla ricerca umana.
+      facts: [f1]
+    - text: Secondo la motivazione, i diversi requisiti e le diverse procedure portano a valutazioni non uniformi e a procedure prolungate.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole un portale comune per i progetti di ricerca umana.
+      facts: [f1]
+    - text: Questo deve semplificare la presentazione delle domande.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi le procedure durano spesso troppo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung eines einheitlichen Einreicheportals für Humanforschungsprojekte im Zuge der Revision des Humanforschungsgesetzes.
+  quote: Der Bundesrat wird beauftragt zur Vereinfachung des Einreiche - und Bewilligungs-Prozesses im Rahmen der laufenden Revisionsarbeiten am Humanforschungsgesetzes ein Einreicheportal (One-Stop-only) für Human-Forschungsprojekte einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass unterschiedliche Anforderungen und Abläufe bei den Zuständigkeiten zu uneinheitlichen Bewertungen und längeren Verfahren führen.
+  quote: Aufgrund unterschiedlicher Anforderungen und Abläufe kommt es zu uneinheitlichen Bewertungen und verlängerten Genehmigungsverfahren, insbesondere bei multizentrischen oder internationalen Studien.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden 92% der Humanforschungsprojekte bereits über ein gemeinsames Einreicheportal der sieben kantonalen Ethikkommissionen abgewickelt.
+  quote: Der Grossteil der Humanforschungsprojekte (92%), welche dem Humanforschungsgesetz (HFG, SR 810.30) unterliegen, werden nur von den kantonalen Ethikkommissionen (EK) beurteilt und bewilligt (Art. 51 Abs. 1 HFG). Gesuche für diese Projekte müssen bereits heute einzig über das gemeinsame Einreicheportal der 7 kantonalen EK eingereicht werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein übergeordnetes Portal das Ziel der Motion nicht erfüllen könne, da unterschiedliche Fachbehörden spezifische Anforderungen prüfen.
+  quote: Ein übergeordnetes gemeinsames Einreicheportal als gemeinsamer Briefkasten für die beiden Gesuchseingaben an die EK und Swissmedic kann daher das Grundanliegen der Motion nicht erfüllen. Es bleiben unterschiedliche Bewilligungsgesuche, die von verschiedenen Fachbehörden nach spezifischen Anforderungen der entsprechenden Gesetze geprüft und entschieden werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 14cfcee730b6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4772
+      outputTokens: 726
+      seconds: 19.6
+      calls: 3
+      chf: 0.005041
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen die Bewilligungsprozesse im Rahmen der HFG-Revision effizienter gestaltet werden, unter anderem durch die Abschaffung des Multizenterverfahrens.
+  quote: Dem Anliegen der Motion soll nach Auffassung des Bundesrates viel mehr mit den in der laufenden Revision des HFG geplanten Anpassungen nachgekommen werden, wonach die Bewilligungsprozesse für alle Humanforschungsprojekte effizienter und konsistenter ausgestaltet werden sollen. Der Fokus liegt dabei auf dem Bewilligungsprozess der kantonalen EK; so soll beispielsweise das Multizenterverfahren abgeschafft
+  reason: Zitat hat 406 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1adb2535ac9859a5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263511
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10018'
+    business: 20263007
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20264320
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8842
+    outputTokens: 1426
+    seconds: 27.6
+    calls: 4
+    chf: 0.002339
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

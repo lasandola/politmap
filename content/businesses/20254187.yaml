@@ -1,0 +1,287 @@
+# KI-Texte zu Geschäft 25.4187, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254187
+number: '25.4187'
+title:
+  de: Einführung einer KMU-Regulierungskostenbremse
+  fr: Mise en place d'un frein aux coûts liés à la réglementation pour protéger les PME
+  it: Introduzione di un freno ai costi della regolamentazione per tutelare le PMI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer KMU-Regulierungskostenbremse.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Vorlage für eine KMU-Regulierungskostenbremse, um Gesetze und Verträge mit hohen Kosten für KMU an strengere Bedingungen zu knüpfen.
+      facts: [f1, f2]
+    - text: Die Kostenbremse soll greifen, wenn eine bestimmte Anzahl an KMU betroffen ist oder eine Kostenschwelle überschritten wird.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine Kostenbremse für KMU einführen.
+      facts: [f1]
+    - text: Gesetze mit hohen Kosten für KMU sollen strenger geprüft werden.
+      facts: [f2]
+    - text: Dies gilt bei einer bestimmten Anzahl betroffener KMU oder hohen Kosten.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande l'instauration d'un frein aux coûts liés à la réglementation pour les PME.
+      facts: [f1]
+    summary:
+    - text: La Motion demande un projet visant à mettre en place un frein aux coûts liés à la réglementation pour protéger les PME, afin de soumettre les lois et traités entraînant des coûts élevés pour les PME à des exigences plus strictes.
+      facts: [f1, f2]
+    - text: Le frein doit s'activer lorsqu'un certain nombre de PME sont frappées ou lorsqu'un seuil de coûts est dépassé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut introduire un frein aux coûts pour les PME.
+      facts: [f1]
+    - text: Les lois avec des coûts élevés pour les PME doivent être mieux contrôlées.
+      facts: [f2]
+    - text: Cela s'applique pour un certain nombre de PME ou des coûts élevés.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di un freno ai costi della regolamentazione per tutelare le PMI.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un progetto per l'introduzione di un freno ai costi della regolamentazione per tutelare le PMI, affinché leggi e trattati con costi elevati per le PMI siano soggetti a requisiti più rigorosi.
+      facts: [f1, f2]
+    - text: Il freno ai costi della regolamentazione dovrebbe essere applicato se è coinvolto un certo numero di PMI o se viene superata una certa soglia di costi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole introdurre un freno ai costi per le PMI.
+      facts: [f1]
+    - text: Le leggi con costi alti per le PMI devono essere controllate meglio.
+      facts: [f2]
+    - text: Questo vale per molte PMI o per costi elevati.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Vorlage für eine KMU-Regulierungskostenbremse zu erarbeiten.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage zur Einführung einer KMU-Regulierungskostenbremse auszuarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bundesgesetze und völkerrechtliche Verträge mit erheblichen Kosten für KMU sollen durch ein qualifiziertes Mehr der Räte oder durch entsprechende Entlastungen genehmigt werden.
+  quote: Damit müssen Bundesgesetze und völkerrechtliche Verträge, die für KMU erhebliche zusätzliche Regulierungskosten verursachen, erhöhte Anforderungen im Gesetzgebungsprozess erfüllen. Diese Anforderungen können durch ein qualifiziertes Mehr der beiden Räte oder dadurch erfüllt werden, dass bestehende Erlasse im mindestens gleichem Umfang aufgehoben oder geändert werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Kostenbremse soll greifen, wenn eine bestimmte Anzahl an KMU betroffen ist oder eine definierte Kostenschwelle überschritten wird.
+  quote: Die KMU-Regulierungskostenbremse soll greifen, wenn eine zu definierende Anzahl Schweizer KMU betroffen ist resp. wenn die erwarteten Mehrkosten für KMU über einer zu definierenden Kostenschwelle liegen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Regulierungskosten laut einer Hochrechnung des Schweizerischen Gewerbeverbands jährlich rund 70 Mrd. Fr. betragen.
+  quote: Laut einer Hochrechnung des Schweizerischen Gewerbeverbands verursacht die Regulierung durch Gesetze, Verordnungen etc. jährliche Kosten von rund 70 Mrd. Fr., was mehr als zehn Prozent des BIP ausmacht.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein qualifiziertes Mehr das Abstimmungsverfahren nicht mehr sachneutral gestalten, da andere Anliegen wie der Umwelt- oder Arbeitnehmerschutz nachrangig behandelt würden.
+  quote: Damit wäre das Abstimmungsverfahren nicht mehr sachneutral. Andere legitime Anliegen, wie etwa der Umwelt- oder Arbeitnehmerschutz würden systematisch als nachrangig behandelt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist darauf, dass mit dem Unternehmensentlastungsgesetz die Pflicht zur Schätzung der Regulierungskosten bereits gesetzlich verankert wurde.
+  quote: Mit der Verabschiedung des Unternehmensentlastungsgesetzes (UEG, SR 930.31) wurden zudem zentrale Anliegen der Motion bereits aufgenommen. So wurde die Pflicht zur Schätzung der Regulierungskosten gesetzlich verankert.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 811ac7d024fe
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4991
+      outputTokens: 828
+      seconds: 32.5
+      calls: 3
+      chf: 0.005479
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«frappées»: Der deutsche Satz sagt ''betroffen ist'', nicht ''betroffen/getroffen'' im Sinne von ''frappées'' (geschlagen/getroffen). ''Frappées'' impliziert einen negativen Einschlag, während ''betroffen'' neutraler ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«molte»: Der deutsche Satz sagt ''eine bestimmte Anzahl'', nicht ''viele'' (molte).'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a2862875637fe656
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254187
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20263100
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10266
+    outputTokens: 1505
+    seconds: 23.9
+    calls: 4
+    chf: 0.002655
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

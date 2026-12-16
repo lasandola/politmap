@@ -315,7 +315,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
                     <AiIcon size={18} />
                   </span>
                   <span>
-                    <strong>{`${isReviewed(aiTexts!, teaser.lang) ? m.rd.aiReviewed : m.rd.aiUnreviewed}${m.punct.colon}`}</strong>
+                    <strong>{`${isReviewed(aiTexts!, 'teaser', teaser.lang) ? m.rd.aiReviewed : m.rd.aiUnreviewed}${m.punct.colon}`}</strong>
                     <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
                     {/* Kennzeichnung wie auf der Geschäftsseite: amtlicher Text massgebend, Link zur Methode */}
                     <span className="rd-biz-ai-meta">

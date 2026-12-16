@@ -48,8 +48,13 @@ def totp(secret: str, at: float | None = None) -> str:
     return f"{value % 1_000_000:06d}"
 
 
+WORKFLOWS = ("inhalte.yml", "texte.yml", "zeitplan.yml")
+WORKFLOW = re.compile(r"/actions/workflows/([a-z]+\.yml)(/runs|/dispatches)?(\?.*)?$")
+
+
 class FakeGitHub(BaseHTTPRequestHandler):
-    dispatches: list[dict] = []
+    dispatches: list[dict] = []  # Rumpf plus «workflow»
+    runs: dict[str, list[dict]] = {}  # Läufe pro Workflow
     token = "gut"
 
     def log_message(self, *args):
@@ -58,15 +63,20 @@ class FakeGitHub(BaseHTTPRequestHandler):
     def _ok_token(self) -> bool:
         return self.headers.get("Authorization") == f"Bearer {self.token}"
 
+    def _workflow(self) -> tuple[str | None, str | None]:
+        m = WORKFLOW.search(self.path)
+        return (m.group(1), m.group(2) or "") if m and m.group(1) in WORKFLOWS else (None, None)
+
     def do_GET(self):
         if not self._ok_token():
             self.send_response(401)
             self.end_headers()
             return
-        if self.path.endswith("/actions/workflows/inhalte.yml"):
+        workflow, rest = self._workflow()
+        if workflow and rest == "":
             body = b'{"state":"active"}'
-        elif "/actions/workflows/inhalte.yml/runs" in self.path:
-            body = json.dumps({"workflow_runs": []}).encode()
+        elif workflow and rest == "/runs":
+            body = json.dumps({"workflow_runs": FakeGitHub.runs.get(workflow, [])}).encode()
         else:
             self.send_response(404)
             self.end_headers()
@@ -79,13 +89,12 @@ class FakeGitHub(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length) or b"{}")
-        if not self._ok_token() or not self.path.endswith(
-            "/actions/workflows/inhalte.yml/dispatches"
-        ):
+        workflow, rest = self._workflow()
+        if not self._ok_token() or rest != "/dispatches":
             self.send_response(401)
             self.end_headers()
             return
-        FakeGitHub.dispatches.append(body)
+        FakeGitHub.dispatches.append({"workflow": workflow, **body})
         self.send_response(204)
         self.end_headers()
 
@@ -101,6 +110,7 @@ def site(tmp_path):
     github = ThreadingHTTPServer(("127.0.0.1", 0), FakeGitHub)
     threading.Thread(target=github.serve_forever, daemon=True).start()
     FakeGitHub.dispatches = []
+    FakeGitHub.runs = {}
     web = tmp_path / "httpdocs"
     shutil.copytree(ROOT / "deploy" / "redaktion", web / "redaktion")
     (web / "redaktion" / "editor.html").write_text("<!doctype html><title>Editor</title>", "utf-8")
@@ -270,6 +280,165 @@ def test_full_flow(site):
     assert c.request("/redaktion/abmelden", {"csrf": c.csrf("/redaktion/konto")})[0] == 303
     assert c.request("/redaktion/api/session")[0] == 401
     assert "Anmelden" in c.request("/redaktion/de/")[2]
+
+
+def api(c: Client, session: dict, path: str, body: dict | None = None, csrf: bool = True):
+    headers = {"Content-Type": "application/json"}
+    if csrf:
+        headers["X-CSRF-Token"] = session["csrf"]
+    data = None if body is None else json.dumps(body).encode()
+    status, _, text = c.request(path, data, headers if body is not None else None)
+    return status, json.loads(text) if text.startswith("{") else text
+
+
+def test_ki_dashboard(site):
+    base, data = site
+    web = data.parent / "httpdocs" / "redaktion"
+    c, _, _ = set_up(base, data)
+    session = json.loads(c.request("/redaktion/api/session")[2])
+
+    # Adresse der Ansicht (mit Bindestrich) liefert den Editor, auch als Ziel nach der Anmeldung
+    status, _, html = c.request("/redaktion/de/ki-texte/")
+    assert status == 200 and "<title>Editor</title>" in html
+    status, _, html = Client(base).request("/redaktion/de/ki-texte/")
+    assert 'name="next" value="/redaktion/de/ki-texte/"' in html
+
+    # Daten nur angemeldet, 404 ohne Datei, nie direkt als Datei
+    status, body = api(c, session, "/redaktion/api/ki-texte")
+    assert status == 404 and "Website-Lauf" in body["error"]
+    dashboard = {"generatedAt": "2026-12-16T10:58:00Z", "businesses": [], "marker": "ki-geheim"}
+    (web / "ki-texte.json").write_text(json.dumps(dashboard), "utf-8")
+    assert api(c, session, "/redaktion/api/ki-texte") == (200, dashboard)
+    assert Client(base).request("/redaktion/api/ki-texte")[0] == 401
+    for client in (c, Client(base)):
+        assert "ki-geheim" not in client.request("/redaktion/ki-texte.json")[2]
+
+    # Entwurf mit KI-Texten: geprüft, abgelegt, Workflow «Inhalte» gestartet
+    h = "b" * 64
+    draft = {
+        "businesses": {
+            "20254111": {
+                "base": h,
+                "actions": [{"kind": "summary", "action": "approve", "languages": ["de", "fr"]}],
+                "edits": [
+                    {
+                        "kind": "summary",
+                        "lang": "de",
+                        "sentence": 2,
+                        "text": "Ein Satz.",
+                        "facts": ["f1"],
+                    },
+                    {"kind": "teaser", "lang": "it", "sentence": 1, "delete": True},
+                ],
+            }
+        }
+    }
+    assert api(c, session, "/redaktion/api/publish", draft, csrf=False)[0] == 403
+    bad = {"businesses": {"20254111": {"base": h, "actions": [{"kind": "x", "action": "reject"}]}}}
+    status, body = api(c, session, "/redaktion/api/publish", bad)
+    assert status == 400 and "Aktion" in body["error"]
+    assert FakeGitHub.dispatches == []
+    status, body = api(c, session, "/redaktion/api/publish", draft)
+    assert status == 200 and "KI-Texte von 1 Geschäft" in body["message"], body
+    assert "Seitentexte" not in body["message"]
+    [dispatch] = FakeGitHub.dispatches
+    assert dispatch["workflow"] == "inhalte.yml"
+    draft_id = dispatch["inputs"]["entwurf"]
+    status, _, text = Client(base).request(f"/redaktion/api/entwurf/{draft_id}")
+    fetched = json.loads(text)
+    assert status == 200 and fetched["businesses"] == draft["businesses"]
+    assert fetched["files"] == {} and fetched["base"] == {}
+
+    # Wartet schon eine Übernahme «Inhalte», wird nichts abgelegt und nichts gestartet: Ein
+    # neuer Start verdrängte den wartenden Entwurf still (docs/betrieb.md, Warteschlange)
+    FakeGitHub.dispatches = []
+    drafts = sorted(p.name for p in (data / "entwuerfe").iterdir())
+    FakeGitHub.runs = {"inhalte.yml": [{"status": "queued"}, {"status": "in_progress"}]}
+    status, body = api(c, session, "/redaktion/api/publish", draft)
+    assert status == 409 and "wartet schon eine Übernahme" in body["error"], body
+    assert "nichts übermittelt" in body["error"]
+    assert FakeGitHub.dispatches == []
+    assert sorted(p.name for p in (data / "entwuerfe").iterdir()) == drafts
+    # Läuft nur eine, beginnt die neue danach
+    FakeGitHub.runs = {"inhalte.yml": [{"status": "in_progress"}]}
+    status, body = api(c, session, "/redaktion/api/publish", draft)
+    assert status == 200 and "beginnt danach" in body["message"], body
+    assert len(FakeGitHub.dispatches) == 1
+    FakeGitHub.runs = {}
+
+    # Laufknöpfe: Eingaben für texte.yml, Datenlauf, CSRF, Prüfung der Form
+    FakeGitHub.dispatches = []
+    rewrite = {
+        "type": "texte",
+        "session": 5215,
+        "ids": ["25.4111"],
+        "kinds": ["summary"],
+        "force": "rewrite",
+    }
+    assert api(c, session, "/redaktion/api/lauf", rewrite, csrf=False)[0] == 403
+    status, body = api(c, session, "/redaktion/api/lauf", {**rewrite, "force": "alles"})
+    assert status == 400
+    status, body = api(c, session, "/redaktion/api/lauf", rewrite)
+    assert status == 200 and "25.4111" in body["message"], body
+    assert FakeGitHub.dispatches == [
+        {
+            "workflow": "texte.yml",
+            "ref": "main",
+            "inputs": {
+                "session": "5215",
+                "ids": "25.4111",
+                "mode": "run",
+                "publish": "direct",
+                "force": "rewrite",
+                "kinds": "summary",
+            },
+        }
+    ]
+    status, body = api(c, session, "/redaktion/api/lauf", {"type": "veroeffentlichen"})
+    assert status == 200
+    assert FakeGitHub.dispatches[-1] == {
+        "workflow": "zeitplan.yml",
+        "ref": "main",
+        "inputs": {"publish": True, "texte": False},
+    }
+
+    # Wartet schon ein Lauf derselben Gruppe, startet nichts (ein neuer verdrängte ihn)
+    FakeGitHub.dispatches = []
+    FakeGitHub.runs = {
+        "texte.yml": [
+            {
+                "status": "queued",
+                "created_at": "2026-12-16T10:00:00Z",
+                "html_url": "https://github.com/x/y/actions/runs/2",
+            },
+            {
+                "status": "in_progress",
+                "created_at": "2026-12-16T09:00:00Z",
+                "html_url": "https://github.com/x/y/actions/runs/1",
+            },
+        ],
+        "inhalte.yml": [
+            {
+                "status": "completed",
+                "conclusion": "success",
+                "created_at": "2026-12-16T09:30:00Z",
+                "html_url": "https://github.com/x/y/actions/runs/3",
+            }
+        ],
+    }
+    status, body = api(c, session, "/redaktion/api/lauf", rewrite)
+    assert status == 409 and "wartet schon" in body["error"]
+    assert FakeGitHub.dispatches == []
+
+    # Letzte Läufe, neuste zuerst, mit Status in Worten
+    status, body = api(c, session, "/redaktion/api/laeufe")
+    assert status == 200 and body["errors"] == []
+    assert [(r["label"], r["state"]) for r in body["runs"]] == [
+        ("KI-Texte", "wartet"),
+        ("Inhalte", "erfolgreich"),
+        ("KI-Texte", "läuft"),
+    ]
+    assert Client(base).request("/redaktion/api/laeufe")[0] == 401
 
 
 def test_login_totp_recovery_and_lock(site):

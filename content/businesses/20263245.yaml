@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 26.3245, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263245
+number: '26.3245'
+title:
+  de: Ressourceneffiziente Nutzung des Schweizer Graslands
+  fr: Exploiter les surfaces herbagères suisses dans le respect des ressources
+  it: Utilizzo della superficie inerbita svizzera efficiente dal profilo delle risorse
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Förderung der ressourceneffizienten Nutzung des Schweizer Graslands.
+      facts: [f1]
+    summary:
+    - text: Das Postulat will eine ressourceneffiziente, standortangepasste und tierfreundliche Milch- und Fleischproduktion in der AP 30+ unterstützen.
+      facts: [f1]
+    - text: Die Begründung schlägt unter anderem Abtränkprämien, Weidemastbeiträge sowie Förderbeiträge basierend auf der Nettoproteineffizienz vor.
+      facts: [f2]
+    - text: Laut Bundesrat würde ein Ausbau des Beitragssystems die Komplexität des Direktzahlungssystems und den administrativen Aufwand erhöhen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert eine bessere Nutzung des Schweizer Graslands.
+      facts: [f1]
+    - text: Die Produktion von Milch und Fleisch soll tierfreundlich sein.
+      facts: [f1]
+    - text: Laut Begründung werden neue Förderbeiträge vorgeschlagen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dies würde zu mehr Aufwand führen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'examiner comment mieux encourager l'utilisation efficiente du grasland suisse.
+      facts: [f1]
+    summary:
+    - text: Le Po. veut soutenir une production laitière et carnée économe en ressources, adaptée aux conditions locales et respectueuse du bien-être animal dans la PA30+.
+      facts: [f1]
+    - text: Selon le développement, sont proposés notamment des primes de sevrage, des contributions pour l'engraissement au pâturage ainsi que des contributions basées sur l'efficacité protéique nette.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, une extension du système de contributions augmenterait la complexité du système des paiements directs et la charge administrative.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Po. demande une meilleure utilisation du grasland suisse.
+      facts: [f1]
+    - text: La production de lait et de viande doit être respectueuse des animaux.
+      facts: [f1]
+    - text: Selon le développement, de nouvelles contributions sont proposées.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela augmenterait la charge administrative.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare una migliore promozione dell'utilizzo efficiente della superficie inerbita svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato mira a sostenere una produzione di latte e carne efficiente dal profilo delle risorse, adeguata alle condizioni locali e rispettosa del benessere degli animali nella PA30+.
+      facts: [f1]
+    - text: Secondo la motivazione, vengono proposti, tra l'altro, premi per lo svezzamento, contributi per l'ingrasso al pascolo e contributi di promozione basati sull'efficienza della proteina netta.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un ampliamento del sistema dei contributi aumenterebbe la complessità del sistema dei pagamenti diretti e l'onere amministrativo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un migliore utilizzo della superficie inerbita svizzera.
+      facts: [f1]
+    - text: La produzione di latte e carne deve rispettare gli animali.
+      facts: [f1]
+    - text: Secondo la motivazione, sono proposti nuovi contributi di promozione.
+      facts: [f2]
+    - text: Il Consiglio federale dice che ciò porterebbe a più oneri.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie die Nutzung des Schweizer Graslands in der AP 30+ besser gefördert werden kann, um eine ressourceneffiziente, standortangepasste und tierfreundliche Milch- und Fleischproduktion zu unterstützen.
+  quote: Der Bundesrat wird beauftragt zu prüfen, wie die Nutzung des Schweizer Graslands in der AP 30+ besser berücksichtigt und gefördert werden kann, mit dem Ziel die graslandbasierte Milch- und Fleischproduktion ressourceneffizient, standortangepasst und tierfreundlich zu fördern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt unter anderem Abtränkprämien, Weidemastbeiträge sowie Förderbeiträge basierend auf der Nettoproteineffizienz vor.
+  quote: |-
+    Gezielte Förderung graslandbasierter Milch- und Rindfleischproduktion sowie Verbesserung der Tiergesundheit durch Abtränkprämien und Weidemastbeiträge
+    Förderbeiträge für ressourceneffiziente Graslandnutzung (Indikator zu Nettoproteineffizienz)
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden derzeit jährlich rund 110 Millionen Franken für GMF-Beiträge zur Förderung einer effizienten Nutzung von Wiesen- und Weidefutter in der Rindviehhaltung aufgewendet.
+  quote: Sie wird heute mit GMF-Beiträgen in der Höhe von rund 110 Millionen Franken pro Jahr gefördert. Das Ziel dieser Beiträge ist eine effiziente und standortangepasste Nutzung von Wiesen- und Weidefutter in der Rindviehhaltung.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass ein Ausbau des Beitragssystems die Komplexität des Direktzahlungssystems erhöhen und den administrativen Aufwand steigern würde.
+  quote: Ein Ausbau des Beitragssystems im Sinn des Postulats (zusätzliche Abtränkprämien, Weidemastbeiträge, Förderung der Kooperation von Milchvieh-, Ammenkuh- und Weidemastbetrieben etc.) würde jedoch die Komplexität des Direktzahlungssystems erhöhen und wäre mit zusätzlichem administrativem Aufwand für die Landwirtschaftsbetriebe und den Vollzug verbunden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: ef80515fe209
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5440
+      outputTokens: 970
+      seconds: 23.1
+      calls: 3
+      chf: 0.006174
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per lo svezzamento»: Der deutsche Satz sagt ''Abtränkprämien'', nicht ''Svezzung'' (Entwöhnung vom Saugen/Aufzucht), und ''premi'' (Prämien) statt der im Deutschen verwendeten Bezeichnung'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:47f0e1eede9a7113
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263245
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11384
+    outputTokens: 1856
+    seconds: 29.6
+    calls: 5
+    chf: 0.003019
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

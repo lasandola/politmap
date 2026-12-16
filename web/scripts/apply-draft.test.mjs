@@ -3,23 +3,31 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
 const web = join(import.meta.dirname, '..')
 
+// Erfundenes Geschäft für den Teil KI-Texte (nur Nummer und ein Satz, wie content/businesses/)
+const YAML = "id: 20264901\nnumber: '26.4901'\ntexts:\n  de:\n    summary:\n    - text: Geheimer Satztext.\n      facts: [f1]\n"
+const yamlHash = createHash('sha256').update(YAML).digest('hex')
+
 function run(draft) {
   const root = mkdtempSync(join(tmpdir(), 'entwurf-'))
-  cpSync(join(web, 'src', 'content'), join(root, 'src', 'content'), { recursive: true })
-  cpSync(join(web, 'scripts', 'apply-draft.mjs'), join(root, 'scripts', 'apply-draft.mjs'))
+  const w = join(root, 'web')
+  cpSync(join(web, 'src', 'content'), join(w, 'src', 'content'), { recursive: true })
+  cpSync(join(web, 'scripts', 'apply-draft.mjs'), join(w, 'scripts', 'apply-draft.mjs'))
+  mkdirSync(join(root, 'content', 'businesses'), { recursive: true })
+  writeFileSync(join(root, 'content', 'businesses', '20264901.yaml'), YAML)
   const file = join(root, 'entwurf.json')
   writeFileSync(file, JSON.stringify(draft))
   const report = join(root, 'aenderungen.md')
-  const res = spawnSync(process.execPath, [join(root, 'scripts', 'apply-draft.mjs'), file, report], { encoding: 'utf-8' })
-  const about = JSON.parse(readFileSync(join(root, 'src', 'content', 'seiten', 'about.json'), 'utf-8'))
-  return { code: res.status, err: res.stderr, about, report: res.status === 0 ? readFileSync(report, 'utf-8') : '' }
+  const res = spawnSync(process.execPath, [join(w, 'scripts', 'apply-draft.mjs'), file, report], { encoding: 'utf-8' })
+  const about = JSON.parse(readFileSync(join(w, 'src', 'content', 'seiten', 'about.json'), 'utf-8'))
+  const yaml = readFileSync(join(root, 'content', 'businesses', '20264901.yaml'), 'utf-8')
+  return { code: res.status, err: res.stderr, about, yaml, report: res.status === 0 ? readFileSync(report, 'utf-8') : '' }
 }
 
 const raw = readFileSync(join(web, 'src', 'content', 'seiten', 'about.json'))
@@ -47,4 +55,44 @@ test('Entwurf auf altem Stand wird abgelehnt (z. B. nach neuem Namen auf main)',
 test('Entwurf ohne Stand oder mit fremder Seite wird abgelehnt', () => {
   assert.notEqual(run({ files: { about: changed() } }).code, 0)
   assert.notEqual(run({ files: { '../x': {} }, base: { '../x': hash } }).code, 0)
+})
+
+test('KI-Texte: Aktionen ohne Satztext in der Liste, Dateien unverändert (die ändert pipeline.texts)', () => {
+  const businesses = {
+    20264901: {
+      base: yamlHash,
+      actions: [{ kind: 'summary', action: 'approve', languages: ['de', 'fr'] }],
+      edits: [
+        { kind: 'summary', lang: 'de', sentence: 1, text: 'Neuer geheimer Satz.', facts: ['f1'] },
+        { kind: 'teaser', lang: 'it', sentence: 1, delete: true },
+      ],
+    },
+  }
+  // So liefert PHP einen Entwurf ohne Seitentexte
+  const r = run({ files: {}, base: {}, businesses })
+  assert.equal(r.code, 0, r.err)
+  assert.equal(r.yaml, YAML)
+  assert.match(r.report, /26\.4901: Zusammenfassung freigegeben \(de, fr\)/)
+  assert.match(r.report, /26\.4901: Zusammenfassung de, Satz 1 bearbeitet/)
+  assert.match(r.report, /26\.4901: Kurztext it, Satz 1 gelöscht/)
+  assert.ok(!r.report.includes('geheim'), r.report)
+  // Zusammen mit Seitentexten; PHP schickt leere Listen auch als []
+  const both = run({ files: { about: changed() }, base: { about: hash }, businesses })
+  assert.equal(both.code, 0, both.err)
+  assert.match(both.report, /### about[\s\S]*### KI-Texte/)
+  assert.equal(run({ files: [], businesses }).code, 0)
+})
+
+test('KI-Texte: alter Stand, fremde Ids und ungültige Aktionen brechen ab, bevor eine Seite geschrieben wird', () => {
+  const page = { files: { about: changed() }, base: { about: hash } }
+  const old = run({ ...page, businesses: { 20264901: { base: 'a'.repeat(64), actions: [{ kind: 'teaser', action: 'reject' }] } } })
+  assert.notEqual(old.code, 0)
+  assert.match(old.err, /26\.4901 hat sich auf main geändert/)
+  assert.notEqual(old.about.title.de, changed().title.de)
+  assert.notEqual(run({ businesses: { '../x': { base: yamlHash, actions: [{ kind: 'teaser', action: 'reject' }] } } }).code, 0)
+  assert.notEqual(run({ businesses: { 20269999: { base: yamlHash, actions: [{ kind: 'teaser', action: 'reject' }] } } }).code, 0)
+  assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'title', action: 'reject' }] } } }).code, 0)
+  assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'teaser', action: 'approve', languages: ['en'] }] } } }).code, 0)
+  assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [], edits: [] } } }).code, 0)
+  assert.notEqual(run({ files: {}, businesses: {} }).code, 0)
 })

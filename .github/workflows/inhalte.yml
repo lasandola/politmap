@@ -7,9 +7,19 @@ name: Inhalte
 #   Schreibrecht auf den Code). Eingabe: die Nummer des Entwurfs.
 # - Job «pruefen» holt den Entwurf von der Website, schreibt nur web/src/content/seiten/*.json
 #   und prüft wie die CI (check-content, npm test, Build). Er hat kein Schreibrecht.
-# - Job «uebernehmen» wendet nur diesen Patch an, wenn er ausschliesslich Inhaltsdateien
+# - KI-Texte (Teil `businesses` aus dem Dashboard, docs/inhalte.md): Derselbe Job lädt die
+#   Rohdaten der Legislatur (Regeln wie «Name eines Ratsmitglieds», Quelle) und übernimmt
+#   Freigaben, Ablehnungen und Bearbeitungen mit `pipeline.texts apply-draft` (Basis-Hash wie
+#   auf main, sonst Abbruch; Abbruch auch, wenn eine Bearbeitung ein Ratsmitglied nennt;
+#   Regeln und Status neu), danach tests/test_texts_content.py.
+#   Erlaubt sind danach nur web/src/content/seiten/*.json und content/businesses/<id>.yaml der
+#   Geschäfte im Entwurf, nur geändert, nichts neu.
+# - Job «uebernehmen» wendet nur diesen Patch an, wenn er ausschliesslich diese Dateien
 #   betrifft, committet nach main (Änderungsliste im Commit und in der Zusammenfassung,
-#   Supervision CE3) und startet deploy.yml, ausser DEPLOY_PAUSED ist true.
+#   Supervision CE3; bei KI-Texten nur Nummer, Textart, Aktion, Sprache und Satznummer, nie
+#   Satztext) und startet deploy.yml, ausser DEPLOY_PAUSED ist true. KI-Texte erscheinen auf
+#   der Website erst mit dem nächsten Datenlauf (Export); der Website-Lauf frischt das
+#   Dashboard auf.
 # - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
 
 on:
@@ -30,9 +40,9 @@ jobs:
   pruefen:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     outputs:
-      changed: ${{ steps.apply.outputs.changed }}
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,6 +63,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # Seitentexte schreiben; KI-Texte hier nur Form und Stand prüfen und ohne Satztext auflisten
       - name: Entwurf in die Inhaltsdateien schreiben
         id: apply
         working-directory: web
@@ -62,27 +73,72 @@ jobs:
             echo "## Änderungen"
             cat "$RUNNER_TEMP/aenderungen.md"
           } >> "$GITHUB_STEP_SUMMARY"
-          git diff --binary -- src/content/seiten > "$RUNNER_TEMP/inhalte.patch"
-          other=$(git status --porcelain | grep -v '^ M web/src/content/seiten/[a-z]*\.json$' || true)
+          # Geschäfte mit KI-Texten im Entwurf (für die erlaubten Dateien hier und in «uebernehmen»)
+          ids=$(jq -r '(.businesses // {}) | keys[]' "$RUNNER_TEMP/entwurf.json" | tr '\n' ' ')
+          for id in $ids; do
+            [[ "$id" =~ ^[1-9][0-9]{0,11}$ ]] || { echo "::error::Geschäft im Entwurf ungültig"; exit 1; }
+          done
+          printf '%s\n' $ids | sed '/^$/d' > "$RUNNER_TEMP/ids.txt"
+          echo "ids=${ids% }" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        if: steps.apply.outputs.ids != ''
+      # KI-Texte aus dem Dashboard: Rohdaten der Legislatur aus den Releases (das Dashboard zeigt
+      # nur die 52. Legislatur), dann Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein
+      # Exit-Code ungleich 0 bricht ab, main bleibt unverändert: z. B. Datei inzwischen geändert,
+      # oder eine Bearbeitung nennt vermutlich ein Ratsmitglied (mehr Befunde person_name als
+      # vorher; Namen dürfen nie ins öffentliche Repo). Andere neue harte Befunde sind erlaubt,
+      # sperren die Textart und stehen in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
+      - name: KI-Texte übernehmen und prüfen
+        if: steps.apply.outputs.ids != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MONITOR_REPO: ${{ github.repository }}
+          LEGISLATURE: "52"
+        run: |
+          uv sync --locked
+          uv run python -m pipeline.texts download --legislature "$LEGISLATURE"
+          status=0
+          uv run python -m pipeline.texts apply-draft "$RUNNER_TEMP/entwurf.json" \
+            --summary "$RUNNER_TEMP/aenderungen-ki.md" || status=$?
+          if [ -s "$RUNNER_TEMP/aenderungen-ki.md" ]; then
+            {
+              echo "## KI-Texte"
+              cat "$RUNNER_TEMP/aenderungen-ki.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ "$status" -eq 0 ] || { echo "::error::KI-Texte nicht übernommen (Grund in der Zusammenfassung)"; exit "$status"; }
+          uv run pytest -q -p no:cacheprovider tests/test_texts_content.py
+      # Erlaubt: geänderte Seitentexte und die Dateien der Geschäfte im Entwurf, nichts Neues
+      - name: Nur erlaubte Dateien
+        id: patch
+        env:
+          IDS: ${{ steps.apply.outputs.ids }}
+        run: |
+          allowed='^ M web/src/content/seiten/[a-z]+\.json$'
+          for id in $IDS; do allowed="$allowed|^ M content/businesses/$id\.yaml$"; done
+          other=$(git status --porcelain --untracked-files=all | grep -v -E "$allowed" || true)
           [ -z "$other" ] || { echo "::error::Entwurf ändert andere Dateien: $other"; exit 1; }
+          git diff --binary -- web/src/content/seiten content/businesses > "$RUNNER_TEMP/inhalte.patch"
           if [ -s "$RUNNER_TEMP/inhalte.patch" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          git diff --quiet -- web/src/content/seiten || echo "pages=true" >> "$GITHUB_OUTPUT"
       - run: npm ci
-        if: steps.apply.outputs.changed == 'true'
+        if: steps.patch.outputs.pages == 'true'
         working-directory: web
       - name: Prüfen wie die CI (Inhalte, Tests, Build)
-        if: steps.apply.outputs.changed == 'true'
+        if: steps.patch.outputs.pages == 'true'
         working-directory: web
         run: |
           npm run check-content
           npm test
           npm run build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.apply.outputs.changed == 'true'
+        if: steps.patch.outputs.changed == 'true'
         with:
           name: inhalte
           path: |
             ${{ runner.temp }}/inhalte.patch
             ${{ runner.temp }}/aenderungen.md
+            ${{ runner.temp }}/ids.txt
           retention-days: 30
 
   uebernehmen:
@@ -108,16 +164,33 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           patch="$RUNNER_TEMP/inhalte/inhalte.patch"
-          # Jede Datei im Patch muss eine bestehende Inhaltsdatei sein, sonst Abbruch
-          bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^web/src/content/seiten/[a-z]+\.json$' || true)
+          # Jede Datei im Patch muss eine bestehende Inhaltsdatei sein: Seitentexte oder die
+          # KI-Texte eines Geschäfts aus dem Entwurf. Nichts anlegen, löschen oder umbenennen.
+          allowed='^web/src/content/seiten/[a-z]+\.json$'
+          while read -r id; do
+            [ -n "$id" ] || continue
+            [[ "$id" =~ ^[1-9][0-9]{0,11}$ ]] || { echo "::error::Geschäft im Entwurf ungültig"; exit 1; }
+            allowed="$allowed|^content/businesses/$id\.yaml$"
+          done < <(cat "$RUNNER_TEMP/inhalte/ids.txt" 2>/dev/null || true)
+          bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E "$allowed" || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
+          [ -z "$(git apply --summary "$patch")" ] || { echo "::error::Patch legt Dateien an, löscht oder benennt sie um"; exit 1; }
           git apply --check "$patch" || { echo "::error::main hat sich inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
           git apply "$patch"
-          files=$(git diff --name-only | xargs -n1 basename | sed 's/\.json$//' | paste -sd, - | sed 's/,/, /g')
+          # Titel: Seiten mit Namen, KI-Texte mit Geschäftsnummer (aus der Datei, nie Satztext)
+          pages=$(git diff --name-only -- web/src/content/seiten | xargs -r -n1 basename | sed 's/\.json$//' | paste -sd, - | sed 's/,/, /g')
+          biz=$(git diff --name-only -- content/businesses)
+          numbers=$(for f in $biz; do sed -n -E "s/^number: *'?([0-9][0-9.]*)'? *\$/\1/p" "$f" | head -n 1; done | paste -sd, - | sed 's/,/, /g')
+          count=$(wc -w <<<"$biz")
+          [ "$count" -le 5 ] || numbers="$count Geschäfte"
+          if [ -n "$pages" ] && [ -n "$numbers" ]; then title="Texte: $pages; KI-Texte $numbers (Redaktion)"
+          elif [ -n "$numbers" ]; then title="KI-Texte: $numbers (Redaktion)"
+          else title="Texte: $pages (Redaktion)"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           {
-            echo "Texte: $files (Redaktion)"
+            echo "$title"
             echo
             echo "Aus dem Redaktionszugang, Entwurf $ENTWURF, geprüft in $RUN_URL"
             echo

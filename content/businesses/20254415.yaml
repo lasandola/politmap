@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 25.4415, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254415
+number: '25.4415'
+title:
+  de: Anpassungen Sanktionenvollzug
+  fr: Mesures en matière d'exécution des sanctions
+  it: Modifiche concernenti l'esecuzione delle sanzioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Anpassungen der gesetzlichen Grundlagen für den Sanktionenvollzug.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat zweckmässige Anpassungen der gesetzlichen Grundlagen für den Sanktionenvollzug vorlegt.
+      facts: [f1]
+    - text: Diese sollen sich am Entwurf 1 der Vorlage 22.071 orientieren und die Analyse der Kantone sowie Konkordate berücksichtigen.
+      facts: [f2, f4]
+    - text: Zudem soll geprüft werden, ob Kosten und Nutzen für stationäre Massnahmen nach Artikel 59 StGB in einem angemessenen Verhältnis stehen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will Regeln für den Sanktionenvollzug ändern.
+      facts: [f1]
+    - text: Der Bundesrat soll sich dabei an einem bestehenden Entwurf orientieren.
+      facts: [f2]
+    - text: Er soll mit den Kantonen zusammenarbeiten.
+      facts: [f4]
+    - text: Er soll Kosten und Nutzen bei bestimmten Massnahmen prüfen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Motion demande des adaptations des bases légales régissant l'exécution des sanctions.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral présente des adaptations appropriées des bases légales régissant l'exécution des sanctions.
+      facts: [f1]
+    - text: Celles-ci doivent s'orienter sur la partie 1 du projet 22.071 et tenir compte de l'analyse des cantons ainsi que des concordats.
+      facts: [f2, f4]
+    - text: En outre, il doit être examiné si les coûts et le bénéfice des mesures institutionnelles selon l'article 59 CP sont dans un rapport adéquat.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La Motion veut changer les règles pour l'exécution des sanctions.
+      facts: [f1]
+    - text: Le Conseil fédéral doit s'orienter sur un projet existant.
+      facts: [f2]
+    - text: Il doit collaborer avec les cantons.
+      facts: [f4]
+    - text: Il doit examiner les coûts et le bénéfice de certaines mesures.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione richiede modifiche delle basi legali concernenti l'esecuzione delle sanzioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti opportune modifiche delle basi legali concernenti l'esecuzione delle sanzioni.
+      facts: [f1]
+    - text: Queste devono ispirarsi alla parte 1 del progetto 22.071 e tenere conto dell'analisi dei Cantoni e dei concordati.
+      facts: [f2, f4]
+    - text: Inoltre deve essere valutato se i costi e i benefici per le misure terapeutiche stazionarie di cui all'articolo 59 CP siano in un rapporto ragionevole.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole cambiare le regole per l'esecuzione delle sanzioni.
+      facts: [f1]
+    - text: Il Consiglio federale deve ispirarsi a un progetto esistente.
+      facts: [f2]
+    - text: Deve collaborare con i Cantoni.
+      facts: [f4]
+    - text: Deve valutare costi e benefici di determinate misure.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll zweckmässige Anpassungen der gesetzlichen Grundlagen für den Sanktionenvollzug vorlegen.
+  quote: Der Bundesrat wird beauftragt, zweckmässige Anpassungen der gesetzlichen Grundlagen für den Sanktionenvollzug vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Anpassungen sollen sich am Entwurf 1 der Vorlage 22.071 orientieren.
+  quote: Er orientiert sich dabei am Entwurf 1 der Vorlage 22.071 (Massnahmenpaket Sanktionenvollzug).
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob Anpassungen nötig sind, damit Kosten und Nutzen für stationäre Massnahmen nach Artikel 59 StGB in einem angemessenen Verhältnis stehen.
+  quote: Er prüft zudem, ob weitere Anpassungen notwendig sind, damit Nutzen und Kosten für stationäre Massnahmen nach Artikel 59 StGB in einem angemessenen Verhältnis stehen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die weiteren Anpassungen sollen die Analyse der Kantone berücksichtigen und in Zusammenarbeit mit diesen sowie unter Berücksichtigung der Konkordate erfolgen.
+  quote: Diese weiteren Anpassungen sollen die Ergebnisse der Analyse der Kantone zu den Massnahmen nach Artikel 59 StGB berücksichtigen und in Zusammenarbeit mit den Kantonen und unter Berücksichtigung der Konkordate ausgearbeitet werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: cd11b15b64dd
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5093
+      outputTokens: 1207
+      seconds: 41.6
+      calls: 3
+      chf: 0.006677
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«partie 1»: Der deutsche Satz sagt «Entwurf 1», nicht «Teil 1»'
+      kind: number
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le Conseil fédéral»: Der deutsche Satz sagt nicht «Der Bundesrat», sondern allgemein «sich orientieren» ohne Akteur'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«collaborer avec»: Der deutsche Satz sagt nur «die Analyse der Kantone berücksichtigen», nicht «mit den Kantonen zusammenarbeiten»'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«certaines mesures»: Der deutsche Satz spezifiziert «stationäre Massnahmen nach Artikel 59 StGB», nicht «bestimmte Massnahmen» allgemein'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«parte 1 del progetto 22.071»: Der deutsche Satz sagt ''Entwurf 1 der Vorlage 22.071'', nicht ''Teil 1 des Projekts 22.071''. ''Entwurf'' (progetto/disegno) bezieht sich auf die Art der Vorlage, nicht auf einen nummerierten Teil.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«collaborare con»: Der deutsche Satz sagt nur ''sich an einem bestehenden Entwurf orientieren'', nicht ''mit den Kantonen zusammenarbeiten''. Die Zusammenarbeit mit den Kantonen wird in summary.2 erwähnt, aber nicht in summaryEasy.2.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:58+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:d3f7aec92b740ac2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254415
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10025'
+    business: 20254395
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7401
+    outputTokens: 1401
+    seconds: 31.2
+    calls: 5
+    chf: 0.002041
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.4]
+      changedSentences: 1

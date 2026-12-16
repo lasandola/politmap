@@ -1,0 +1,384 @@
+# KI-Texte zu Geschäft 25.4179, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254179
+number: '25.4179'
+title:
+  de: Unabhängigere Regulierungskostenschätzung
+  fr: Davantage d'indépendance dans l'estimation des coûts de la réglementation
+  it: Una stima più indipendente dei costi della regolamentazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass das SECO die Federführung bei der Regulierungskostenschätzung übernimmt.
+      facts: [f3]
+    summary:
+    - text: Die Motion verlangt, dass das SECO die Federführung bei der Regulierungskostenschätzung übernimmt, um eine objektivere Datenerhebung zu gewährleisten.
+      facts: [f3]
+    - text: Laut Begründung neigen zuständige Verwaltungseinheiten dazu, diese Kosten kleinzureden.
+      facts: [f2]
+    - text: Der Bundesrat hält die Verantwortung der Fachämter für die Berechnungen für unerlässlich und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will die Berechnung von Regulierungskosten ändern.
+      facts: [f3]
+    - text: Laut Begründung soll das SECO diese Daten erheben.
+      facts: [f3]
+    - text: Dies soll die Daten objektiver machen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le SECO assume la responsabilité de l'estimation des coûts de la réglementation.
+      facts: [f3]
+    summary:
+    - text: Selon le développement, la motion demande que le SECO assume la responsabilité de l'estimation des coûts de la réglementation afin de garantir une collecte de données plus objective.
+      facts: [f3]
+    - text: Selon le développement, les unités administratives responsables ont tendance à minimiser ces coûts.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que la responsabilité des offices spécialisés pour les calculs est indispensable et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion veut changer le calcul des coûts de la réglementation.
+      facts: [f3]
+    - text: Selon le développement, le SECO doit collecter ces données.
+      facts: [f3]
+    - text: Selon le développement, cela doit rendre les données plus objectives.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la SECO assuma la guida della stima dei costi della regolamentazione.
+      facts: [f3]
+    summary:
+    - text: La mozione chiede che la SECO assuma la guida della stima dei costi della regolamentazione per garantire una raccolta dati più obiettiva.
+      facts: [f3]
+    - text: Secondo la motivazione, le unità amministrative responsabili tendono a minimizzare questi costi.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene indispensabile la responsabilità degli uffici competenti per i calcoli e chiede di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il calcolo dei costi della regolamentazione.
+      facts: [f3]
+    - text: Secondo la motivazione, la SECO dovrebbe raccogliere questi dati.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò renderebbe i dati più obiettivi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass zuständige Verwaltungseinheiten dazu neigen, Regulierungskosten in ihren Verlautbarungen kleinzureden.
+  quote: 'In der Praxis zeigt sich aber folgendes Problem: Die Regulierungskosten werden in den Verlautbarungen der für den jeweiligen Erlass zuständigen Verwaltungseinheit oft kleingeredet.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll die Federführung durch das SECO eine objektivere Erhebung der Daten für das Parlament und Vernehmlassungsteilnehmer gewährleisten.
+  quote: Aber das SECO – das heute ohnehin schon für die Zurverfügungstellung der methodischen Grundlagen zuständig ist – muss die Federführung haben. Dadurch werden die Daten, welche Vernehmlassungsteilnehmern und dem Parlament präsentiert werden, künftig auf eine objektivere Weise erhoben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die integrale Verantwortung der Fachämter für die Ausarbeitung von Vorlagen, einschliesslich der Berechnungen, für unerlässlich.
+  quote: Die federführenden Ämter sind dabei sowohl für die Erarbeitung des Erlasses, der notwendigen Analysen und Berechnungen sowie für die Darstellung der Ergebnisse im erläuternden Bericht und der Botschaft verantwortlich. Diese integrale Verantwortung der Fachämter für die Ausarbeitung von Vorlagen ist in den Augen des Bundesrates unerlässlich.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Durchführung der Schätzungen durch das WBF/SECO einen erheblichen zusätzlichen Ressourceneinsatz erfordern.
+  quote: Müsste das SECO diese Schätzungen durchführen, wäre ein erheblicher zusätzlicher Ressourceneinsatz notwendig, um das notwendige Wissen in unterschiedlichen Regulierungsbereichen abzudecken.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 461b332092c5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5239
+      outputTokens: 1110
+      seconds: 43.1
+      calls: 3
+      chf: 0.006473
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung; die Motion verlangt dies selbst, nicht ''laut Begründung'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als Fakt der Motion dar'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la SECO dovrebbe raccogliere questi dati»: Der deutsche Satz sagt, das SECO soll die Daten erheben; die Übersetzung fügt ''dovrebbe'' (sollte) hinzu, was eine andere Modalität impliziert, aber die größere Abweichung ist: Der deutsche Satz sagt ''diese Daten erheben'', die Übersetzung sagt ''raccogliere questi dati'' (diese Daten sammeln/erheben). Das Hauptproblem ist jedoch, dass im Deutschen ''soll'' steht, im Italienischen ''dovrebbe'' (sollte/könnte) – aber laut Anweisung sind Modusunterschiede kein Befund. Die Übersetzung ist daher ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Dies soll die Daten objektiver machen'' ohne Quellenangabe; die Übersetzung fügt ''Secondo la motivazione'' (Laut Begründung) hinzu, was eine Tatsache behauptet, die im deutschen Satz nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Unternehmensentlastungsgesetzes, damit die Federführung bei Regulierungskostenschätzungen künftig beim Eidgenössischen Departement für Wirtschaft, Bildung und Forschung liegt.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Entlastung der Unternehmen von Regulierungskosten (Unternehmensentlastungsgesetz, UEG) zu ändern, sodass die Federführung bei den nach Artikel 5 UEG sowie nach Artikel 111 Absatz 4 des Bundesgesetzes über die Bundesversammlung zu erstellenden Regulierungskostenschätzungen künftig beim Eidgenössischen Departement für Wirtschaft, Bildung und Forschung liegt.
+  reason: Zitat hat 415 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6982ed3541d34cb2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254179
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14023
+    outputTokens: 1748
+    seconds: 33.8
+    calls: 6
+    chf: 0.003504
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will die Berechnung von Regulierungskosten ändern.
+      - Laut Begründung soll das SECO diese Daten erheben.
+      - Dies soll die Daten objektiver machen.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1731
+        outputTokens: 254
+        seconds: 6.8
+        calls: 1
+        chf: 0.000448
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 25.4776, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254776
+number: '25.4776'
+title:
+  de: Ausländische Online-Handelsplattformen. Transparenz über in der Schweiz verbotene Produkte herstellen
+  fr: Plateformes étrangères de commerce en ligne. Instaurer la transparence sur les produits interdits en Suisse
+  it: Piattaforme di commercio online estere. Creare trasparenza sui prodotti vietati in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt mehr Transparenz über in der Schweiz verbotene Produkte auf ausländischen Online-Handelsplattformen.
+      facts: [f2]
+    summary:
+    - text: Die Motion will mehr Transparenz über verbotene Produkte, da mangelnde Kennzeichnung laut Begründung zu Wettbewerbsverzerrungen führe; der Bundesrat beantragt die Ablehnung.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Eine Motion will mehr Klarheit bei Online-Shops aus dem Ausland.
+      facts: [f2]
+    - text: Laut Begründung führt mangelnde Kennzeichnung zu Wettbewerbsverzerrungen.
+      facts: [f2]
+    - text: Der Bundesrat lehnt dies ab.
+      facts: [f6]
+    - text: Er sagt, Produkte müssen immer den Gesetzen entsprechen.
+      facts: [f5]
+    - text: Eine Kennzeichnungspflicht widerspreche diesem Grundsatz.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande plus de transparence sur les produits interdits en Suisse sur les plateformes étrangères de commerce en ligne.
+      facts: [f2]
+    summary:
+    - text: La Motion veut plus de transparence sur les produits interdits, car le manque d'étiquetage conduit, selon le développement, à des distorsions de la concurrence; le Conseil fédéral propose le Rejet.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Une Motion veut plus de clarté pour les boutiques en ligne étrangères.
+      facts: [f2]
+    - text: Selon le développement, le manque d'étiquetage conduit à des distorsions de la concurrence.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette cela.
+      facts: [f6]
+    - text: Il dit que les produits doivent toujours respecter les lois.
+      facts: [f5]
+    - text: Une obligation de signalement serait contraire à ce principe.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede più trasparenza sui prodotti vietati in Svizzera sulle piattaforme di commercio online estere.
+      facts: [f2]
+    summary:
+    - text: La mozione mira a una maggiore trasparenza sui prodotti vietati, poiché la mancanza di etichettatura porterebbe a distorsioni della concorrenza secondo la motivazione; il Consiglio federale ne chiede di respingere.
+      facts: [f2, f6]
+    summaryEasy:
+    - text: Una mozione vuole più chiarezza nei negozi online esteri.
+      facts: [f2]
+    - text: Secondo la motivazione, la mancanza di etichettatura porta a distorsioni della concorrenza.
+      facts: [f2]
+    - text: Il Consiglio federale respinge la richiesta.
+      facts: [f6]
+    - text: Dice che i prodotti devono sempre rispettare le leggi.
+      facts: [f5]
+    - text: Un obbligo di etichettatura contraddirebbe questo principio.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass mangelnde Kennzeichnung zu Wettbewerbsverzerrungen zulasten regelkonformer Anbieter führe.
+  quote: Diese Intransparenz führt zu Wettbewerbsverzerrungen zulasten regelkonformer Anbieter und untergräbt latent das Vertrauen in die Verlässlichkeit bestehender Normen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gilt das Anbieten eines Produkts über einen Onlineshop bereits heute als Inverkehrbringen gemäss dem Bundesgesetz über die Produktesicherheit.
+  quote: Der Verkauf und das Anbieten eines Produkts über einen Onlineshop gilt bereits heute als Inverkehrbringen gemäss dem Bundesgesetz über die Produktesicherheit (PrSG; SR 930.11).
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, wesentliche Elemente europäischer Regulierungen zur Produktesicherheit und Marktüberwachung in Revisionen des PrSG und des THG zu übernehmen, die 2026 lanciert werden sollen.
+  quote: Soweit sinnvoll und notwendig sollen mit diesen Revisionen, die 2026 lanciert werden sollen, wesentliche Elemente aus den europäischen Regulierungen zur Produktesicherheit und Marktüberwachung übernommen werden
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die vorgeschlagene Kennzeichnungspflicht als widersprüchlich zum Grundsatz, dass ein Produkt immer den anwendbaren rechtlichen Anforderungen entsprechen muss.
+  quote: Ein Produkt muss immer den anwendbaren rechtlichen Anforderungen entsprechen, wenn es in Verkehr gebracht wird. Entsprechend läuft die vom Motionär vorgeschlagene Kennzeichnungspflicht diesem Grundsatz zuwider.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8b0d0beb790f
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9266
+      outputTokens: 1617
+      seconds: 60.9
+      calls: 6
+      chf: 0.010411
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«respinge la richiesta»: Der deutsche Satz sagt, der Bundesrat ''lehnt dies ab'' (Ablehnungsantrag), nicht dass er die Anfrage bereits ablehnt. ''Respinge la richiesta'' suggeriert eine vollzogene Ablehnung statt eines Antrags.'
+      kind: proposal
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert rechtliche Grundlagen, um ausländische Online-Handelsplattformen zu verpflichten, Produkte, deren Inverkehrbringen in der Schweiz rechtlich nicht gestattet wäre, deutlich zu kennzeichnen.
+  quote: Der Bundesrat wird beauftragt, rechtliche Grundlagen vorzulegen, welche ausländische Online-Handelsplattformen wie Temu, Shein und ähnliche verpflichten, auf ihren Angebotsseiten, die sich an Schweizer Konsumentinnen und Konsumenten richten, alle Produkte, deren Inverkehrbringen in die Schweiz aufgrund von Produktesicherheits-, Markenschutz-, Umweltschutz- oder anderweitigen rechtlichen Vorgaben nicht gestattet wäre, klar und deutlich zu kennzeichnen
+  reason: Zitat hat 454 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dee04d61cb630a30
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254776
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17497
+    outputTokens: 1751
+    seconds: 38.3
+    calls: 8
+    chf: 0.0042
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Kennzeichnungspflicht»: Die Kennzeichnungspflicht wird in den Zitaten nicht erwähnt; die Zitate sprechen nur von ''Transparenz'' und ''Intransparenz'', nicht von einer konkreten Pflicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«sollen verbotene Produkte dort klar gekennzeichnet werden»: Die Zitate sagen nicht, dass verbotene Produkte gekennzeichnet werden sollen; die Begründung beklagt nur die Intransparenz, ohne eine Kennzeichnung zu fordern.'
+    previous:
+      de.summary.1: Die Motion will eine Kennzeichnungspflicht für verbotene Produkte einführen, da mangelnde Transparenz laut Begründung zu Wettbewerbsverzerrungen führe; der Bundesrat beantragt die Ablehnung.
+      de.summaryEasy.2: Laut Begründung sollen verbotene Produkte dort klar gekennzeichnet werden.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

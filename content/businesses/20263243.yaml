@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 26.3243, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263243
+number: '26.3243'
+title:
+  de: Gleichbehandlung von Online-Plattformen bei Rücknahme- und Entsorgungspflichten gemäss VREG
+  fr: Obligations de reprise et d'élimination prévues par l'OREA. Égalité de traitement des plateformes en ligne
+  it: Parità di trattamento in materia di obblighi di ripresa e di smaltimento per le piattaforme online secondo l'ORSAE
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Online-Plattformen bei der Entsorgung elektronischer Geräte wie Hersteller oder Händler gelten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Online-Plattformen als Herstellerinnen oder Händlerinnen gelten, wenn sie Produkte auf dem Markt bereitstellen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Laut Begründung vertreiben Online-Plattformen Geräte aus dem Ausland.
+      facts: [f2]
+    - text: Gemäss Begründung müssen sie diese oft nicht entsorgen.
+      facts: [f2]
+    - text: Eine Motion will das ändern.
+      facts: [f1]
+    - text: Online-Plattformen sollen dann wie Hersteller oder Händler gelten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les plateformes en ligne soient considérées comme des fabricants ou commerçants pour l'élimination des appareils électroniques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les plateformes en ligne soient considérées comme des fabricants ou des commerçants lorsqu'elles mettent des produits à disposition sur le marché. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Selon le développement, les plateformes en ligne vendent des appareils venant de l'étranger.
+      facts: [f2]
+    - text: Selon le développement, elles n'ont souvent pas à les éliminer.
+      facts: [f2]
+    - text: Une motion veut changer cela.
+      facts: [f1]
+    - text: Les plateformes en ligne doivent alors être considérées comme des fabricants ou des commerçants.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le piattaforme online siano considerate come fabbricanti o commercianti per lo smaltimento di apparecchi elettronici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le piattaforme online siano considerate come fabbricanti o commercianti se mettono a disposizione prodotti sul mercato. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Secondo la motivazione, le piattaforme online vendono apparecchi provenienti dall'estero.
+      facts: [f2]
+    - text: Secondo la motivazione, spesso non devono smaltirli.
+      facts: [f2]
+    - text: Una mozione vuole cambiare ciò.
+      facts: [f1]
+    - text: Le piattaforme online dovrebbero essere considerate come fabbricanti o commercianti.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Online-Plattformen als Herstellerinnen oder Händlerinnen gelten, wenn sie Produkte auf dem Markt bereitstellen.
+  quote: Die Verordnung über die Rückgabe, die Rücknahme und die Entsorgung elektrischer und elektronischer Geräte (VREG; SR 814.620) sei dahingehend zu ergänzen, dass auch Online-Plattformen als Herstellerinnen oder Händlerinnen gelten, wenn sie Produkte auf dem Markt bereitstellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Online-Plattformen derzeit elektrische und elektronische Geräte aus dem Ausland vertreiben, ohne an die Rücknahme- und Entsorgungspflichten gebunden zu sein.
+  quote: Online-Plattformen vertreiben elektrische und elektronische Geräte aus dem Ausland, ohne an die Rücknahme- und Entsorgungspflichten gebunden zu sein, die für Schweizer Hersteller gelten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat unterscheiden Betreiber elektronischer Plattformen sich von Online-Versandhandelsunternehmen, indem sie ausländische Verkäufer mit Verbrauchern zusammenbringen.
+  quote: Betreiber elektronischer Plattformen ermöglichen das Inverkehrbringen von Produkten, indem sie ausländische Verkäufer mit Verbrauchern zu einem Vertragsabschluss auf der Plattform zusammenbringen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die geforderten Anpassungen auf Verordnungsstufe im Widerspruch zum Umweltschutzgesetz stehen.
+  quote: Die mit der Motion geforderten Anpassungen auf Verordnungsstufe stehen im Widerspruch zum USG.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 48fc0ff0ad6b
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4947
+      outputTokens: 642
+      seconds: 16.8
+      calls: 3
+      chf: 0.004894
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ecc2c38e47ebb914
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263243
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9816
+    outputTokens: 1295
+    seconds: 25.9
+    calls: 5
+    chf: 0.002481
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

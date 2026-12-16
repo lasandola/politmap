@@ -1,0 +1,417 @@
+# KI-Texte zu Geschäft 25.4910, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254910
+number: '25.4910'
+title:
+  de: Miliztauglichkeit des Parlamentes stärken. Wintersession um zwei Wochen vorverlegen
+  fr: Renforcer le caractère de milice du Parlement en avançant de deux semaines la session d'hiver
+  it: Rafforzare il carattere di milizia del Parlamento anticipando di due settimane la sessione invernale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Wintersession des Parlaments zwei Wochen vorverlegt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass das Büro des Nationalrats die Termine so festlegt, dass die Wintersession zwei Wochen früher stattfindet und meist spätestens am 10. Dezember endet.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Vereinbarkeit von beruflichen Aufgaben, parlamentarischen Verpflichtungen sowie Müttern und Vätern verbessern.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion. Laut Bundesrat würde eine Vorverschiebung die Kommissionssitzungsplanung und die Qualität der Sessionsvorbereitung beeinträchtigen.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine Motion will die Wintersession des Parlaments zwei Wochen vorverlegen.
+      facts: [f1]
+    - text: Die Session soll meist spätestens am 10. Dezember enden.
+      facts: [f1]
+    - text: Laut Begründung profitieren dadurch berufliche Aufgaben sowie Mütter und Väter.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f3]
+    - text: Laut Bundesrat würde die Vorbereitung der Session darunter leiden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Motion demande d'avancer de deux semaines la session d'hiver du Parlement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Bureau Conseil national fixe les dates de sorte que la session d'hiver ait lieu deux semaines plus tôt et s'achève généralement au plus tard le 10 décembre.
+      facts: [f1]
+    - text: Selon le développement, cela améliorerait la conciliation entre les tâches professionnelles, les obligations parlementaires ainsi que pour les mères et les pères.
+      facts: [f2]
+    - text: Le Conseil fédéral demande le rejet de la Motion. Selon le Conseil fédéral, une avancement nuirait à la planification des séances de commission et à la qualité de la préparation des sessions.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une Motion veut avancer la session d'hiver du Parlement de deux semaines.
+      facts: [f1]
+    - text: La session doit finir généralement au plus tard le 10 décembre.
+      facts: [f1]
+    - text: Selon le développement, cela aide pour le travail et les parents.
+      facts: [f2]
+    - text: Le Conseil fédéral demande le rejet.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la préparation de la session en souffrirait.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di anticipare di due settimane la sessione invernale del Parlamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'Ufficio Consiglio nazionale fissi le date in modo che la sessione invernale inizi due settimane prima e si concluda, di regola, al più tardi il 10 dicembre.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò migliorerebbe la conciliabilità tra compiti professionali, impegni parlamentari e vita dei genitori.
+      facts: [f2]
+    - text: Il Consiglio federale chiede di respingere la Mo. Secondo il Consiglio federale, un anticipo pregiudicherebbe la pianificazione delle sedute delle commissioni e la qualità della preparazione della sessione.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Una mozione vuole anticipare di due settimane la sessione invernale del Parlamento.
+      facts: [f1]
+    - text: La sessione dovrebbe finire di regola entro il 10 dicembre.
+      facts: [f1]
+    - text: Secondo la motivazione, ne trarrebbero beneficio il lavoro e i genitori.
+      facts: [f2]
+    - text: Il Consiglio federale chiede di respingere.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la preparazione della sessione ne risentirebbe.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Büro des Nationalrats soll die Termine so festlegen, dass die Wintersession zwei Wochen früher stattfindet und meist spätestens am 10. Dezember endet.
+  quote: Das Büro des Nationalrats wird beauftragt, die Sessionsdaten und die Termine der Kommissionssitzungen im vierten Quartal des Jahres künftig so festzulegen, dass die Wintersession zwei Wochen früher stattfindet und in der Regel spätestens am 10. Dezember endet.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Vorverlegung der Wintersession die Vereinbarkeit von beruflichen Aufgaben und parlamentarischen Verpflichtungen sowie die Zeit mit der Familie verbessern würde.
+  quote: Eine Vorverlegung der Wintersession um zwei Wochen würde es den Parlamentsmitgliedern ermöglichen, ihre beruflichen Aufgaben mit mehr Flexibilität zu erfüllen, ohne dass dies zu einer Beeinträchtigung ihrer parlamentarischen Arbeit führt. Auch Mütter und Väter profitieren.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Vorverschiebung der Wintersession die Kommissionssitzungsplanung und die Qualität der Sessionsvorbereitung beeinträchtigen.
+  quote: Eine Vorverschiebung der Wintersession wäre unter Einhaltung dieser Rahmenbedingungen je nach Kalenderjahr möglich, hätte jedoch Auswirkungen auf die Kommissionssitzungsplanung und die Qualität der Sessionsvorbereitung.
+checks:
+  status: fail
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: amélior
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: ee2b535391d9
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Vereinbarkeit»: Das Zitat spricht von ''ermöglichen, ihre beruflichen Aufgaben mit mehr Flexibilität zu erfüllen'', nicht von ''Vereinbarkeit'' als solcher. Der Satz behauptet außerdem, dass parlamentarische Verpflichtungen selbst profitieren würden, während das Zitat sagt, dass die parlamentarische Arbeit nicht beeinträchtigt wird.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«berufliche Aufgaben»: Das Zitat sagt, dass die Parlamentsmitglieder ihre beruflichen Aufgaben mit mehr Flexibilität erfüllen können, nicht dass die beruflichen Aufgaben selbst profitieren.'
+    usage:
+      inputTokens: 15766
+      outputTokens: 4446
+      seconds: 200.3
+      calls: 9
+      chf: 0.022798
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour les mères et les pères»: Der deutsche Satz sagt ''Mütter und Väter'' (als direkte Objekte, die von der Vereinbarkeit profitieren), nicht ''für Mütter und Väter'' (als zusätzliche Gruppe, für die die Vereinbarkeit gilt). Es geht um die Vereinbarkeit von beruflichen Aufgaben, parlamentarischen Verpflichtungen sowie Müttern und Vätern – die Mütter und Väter sind selbst Gegenstand der Vereinbarkeit, nicht eine separate Gruppe.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour le travail»: Der deutsche Satz sagt ''berufliche Aufgaben'' (professionelle/büroliche Aufgaben), nicht ''le travail'' (die Arbeit allgemein). Zudem sagt der deutsche Satz ''profitieren'', nicht ''aide''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«la préparation de la session»: Der deutsche Satz sagt nur ''die Vorbereitung der Session'', ohne ''la préparation'' als spezifischen qualitativen Aspekt zu betonen; die Übersetzung ergänzt implizit, dass die Vorbereitung selbst leidet, während der deutsche Satz ''die Vorbereitung der Session'' als Ganzes meint. Allerdings: Der deutsche Satz sagt tatsächlich ''die Vorbereitung der Session'', was im Französischen ''la préparation de la session'' entspricht. Nach genauer Prüfung: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«vita dei genitori»: Der deutsche Satz sagt ''Müttern und Vätern'', nicht ''Elternleben''. Die Übersetzung behauptet, es gehe um die Vereinbarkeit mit dem Elternleben, nicht mit den Eltern selbst.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il lavoro»: Der deutsche Satz sagt ''berufliche Aufgaben'' (Aufgaben im Beruf), die Übersetzung sagt ''il lavoro'' (die Arbeit/der Job). Zudem fehlt ''beruflich'' als Eigenschaft; es ist eine andere Bedeutungsebene. Außerdem behauptet die Übersetzung ''ne trarrebbero beneficio'', während der deutsche Satz ''profitieren'' ohne ''Nutzen'' sagt – aber das ist Nuance. Hauptbefund: ''il lavoro'' statt ''berufliche Aufgaben'' verschiebt den Bezug.'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass eine Vorverschiebung aufgrund der Budgetvorberatung in den Finanzkommissionen nicht realistisch sei und eine Änderung des Finanzhaushaltgesetztes erfordern würde.
+  quote: Zudem wäre eine Vorverschiebung der Wintersession wegen der Vorberatung des Budgets in den Finanzkommissionen (FK) nicht realistisch. Im Falle einer Vorverschiebung müssten Ausgleichsmassnahmen ergriffen werden, was sich auf den Zeitplan für die Verabschiedung des Voranschlags durch den Bundesrat auswirken und eine Änderung des FHG erfordern würde.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:42db7ccc0053276d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254910
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 29366
+    outputTokens: 3072
+    seconds: 83.4
+    calls: 11
+    chf: 0.007102
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Familie»: Das Zitat nennt ausdrücklich nur «berufliche Aufgaben» und «Mütter und Väter», nicht «Familie» allgemein.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt die Ablehnung»: Der Bundesrat beantragt nicht die Ablehnung; er stellt fest, dass eine Vorverschiebung möglich wäre, aber Auswirkungen hätte. Die Ablehnung ist nur der «responseProposal» ohne explizite Begründung durch den Bundesrat.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Zeit für die Familie»: Das Zitat nennt «berufliche Aufgaben» und «Mütter und Väter», nicht «Zeit für die Familie».'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat will»: Der «responseProposal» lautet «Ablehnung», aber es ist nicht ersichtlich, dass der Bundesrat selbst die Ablehnung beantragt; der Bundesrat schreibt im «response», dass eine Vorverschiebung möglich wäre.'
+    previous:
+      de.summary.2: Laut Begründung würde dies die Vereinbarkeit von Beruf, Familie und parlamentarischen Verpflichtungen verbessern.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da eine Vorverschiebung die Kommissionssitzungsplanung und die Qualität der Sessionsvorbereitung beeinträchtigen würde.
+      de.summaryEasy.3: Laut Begründung soll dies die Arbeit und die Zeit für die Familie erleichtern.
+      de.summaryEasy.4: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 4
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.2, it.summary.3, it.summaryEasy.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion verlangt, dass das Büro des Nationalrats die Termine so festlegt, dass die Wintersession zwei Wochen früher stattfindet und meist spätestens am 10. Dezember endet.
+      - Laut Begründung würde dies die Vereinbarkeit von beruflichen Aufgaben, parlamentarischen Verpflichtungen sowie Müttern und Vätern verbessern.
+      - Der Bundesrat beantragt die Ablehnung der Motion. Laut Bundesrat würde eine Vorverschiebung die Kommissionssitzungsplanung und die Qualität der Sessionsvorbereitung beeinträchtigen.
+      summaryEasy:
+      - Eine Motion will die Wintersession des Parlaments zwei Wochen vorverlegen.
+      - Die Session soll meist spätestens am 10. Dezember enden.
+      - Laut Begründung profitieren dadurch berufliche Aufgaben sowie Mütter und Väter.
+      - Der Bundesrat beantragt die Ablehnung.
+      - Laut Bundesrat würde die Vorbereitung der Session darunter leiden.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 8522
+        outputTokens: 1026
+        seconds: 32.3
+        calls: 3
+        chf: 0.002115
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5396
+        outputTokens: 1448
+        seconds: 57.1
+        calls: 3
+        chf: 0.007582
+        structuredOutput: json_schema

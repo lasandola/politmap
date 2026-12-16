@@ -342,6 +342,28 @@ class TextSettings:
         return bool((self.raw.get("release") or {}).get("per_kind", False))
 
     @property
+    def hard_checks(self) -> frozenset[str]:
+        """Harte Regeln (review.hard_checks, seit 0.17.0): Ein Befund fail dieser Prüfungen
+        sperrt auch nach einer Freigabe von Hand. Ohne Eintrag ist jede Regel hart (keine
+        Freigabe von Hand hebt einen Befund auf)."""
+        raw = (self.raw.get("review") or {}).get("hard_checks")
+        return frozenset(str(x) for x in raw) if raw is not None else frozenset({"*"})
+
+    def is_hard(self, check: str) -> bool:
+        hard = self.hard_checks
+        return "*" in hard or check in hard
+
+    @property
+    def max_sentence_chars(self) -> int:
+        """Höchstlänge eines Satzes aus dem Dashboard (review.max_sentence_chars)."""
+        return int((self.raw.get("review") or {}).get("max_sentence_chars") or 1000)
+
+    def review_text(self, section: str, key: str, default: str | None = None) -> str:
+        """Deutsche Bezeichnung aus review.<section> (labels, reasons, kind_labels)."""
+        value = ((self.raw.get("review") or {}).get(section) or {}).get(key)
+        return str(value) if value is not None else (default if default is not None else key)
+
+    @property
     def check_follow_up_rounds(self) -> int:
         """Nachfragen bei der KI-Prüfung für fehlende Urteile (ai_check.follow_up_rounds)."""
         return int((self.raw.get("ai_check") or {}).get("follow_up_rounds") or 0)

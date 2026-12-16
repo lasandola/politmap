@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 26.018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260018
+number: '26.018'
+title:
+  de: Wirtschaftspartnerschaftsabkommen zwischen den EFTA-Staaten und Malaysia. Genehmigung
+  fr: Accord de partenariat économique entre les États de l’AELE et la Malaisie. Approbation
+  it: Accordo di partenariato economico tra gli Stati dell'AELS e la Malaysia. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Wirtschaftspartnerschaftsabkommen zwischen den EFTA-Staaten und Malaysia genehmigen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung des Wirtschaftspartnerschaftsabkommens zwischen den EFTA-Staaten und Malaysia, das am 23. Juni 2025 unterzeichnet wurde.
+      facts: [f1, f5]
+    - text: Laut Bundesrat soll das Abkommen Schweizer Unternehmen dabei unterstützen, ihre Absatzmärkte weiter zu diversifizieren.
+      facts: [f2]
+    - text: Zollerleichterungen sollen für 99,9 Prozent der heutigen Schweizer Ausfuhren nach Malaysia gelten, teilweise unter Einhaltung von Übergangsfristen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit Malaysia genehmigen.
+      facts: [f1]
+    - text: Das Abkommen wurde am 23. Juni 2025 unterzeichnet.
+      facts: [f5]
+    - text: Laut Bundesrat hilft es Schweizer Firmen, neue Märkte zu finden.
+      facts: [f2]
+    - text: Für 99,9 Prozent der heutigen Schweizer Ausfuhren nach Malaysia werden Zollerleichterungen gelten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver l'accord de partenariat économique entre les États de l'AELE et la Malaisie.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande l'approbation de l'accord de partenariat économique entre les États de l'AELE et la Malaisie, signé le 23 juin 2025.
+      facts: [f1, f5]
+    - text: Selon le Conseil fédéral, l'accord doit aider les entreprises suisses à diversifier davantage leurs débouchés.
+      facts: [f2]
+    - text: Des allégements douaniers devraient s'appliquer à 99,9 % des exportations suisses actuelles vers la Malaisie, parfois sous réserve de périodes transitoires.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut approuver un accord avec la Malaisie.
+      facts: [f1]
+    - text: L'accord a été signé le 23 juin 2025.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, cela aide les entreprises suisses à trouver de nouveaux marchés.
+      facts: [f2]
+    - text: Des allégements douaniers s'appliqueront à 99,9 % des exportations suisses actuelles vers la Malaisie.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare l'Accordo di partenariato economico tra gli Stati dell'AELS e la Malaysia.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede l'approvazione dell'Accordo di partenariato economico tra gli Stati dell'AELS e la Malaysia, firmato il 23 giugno 2025.
+      facts: [f1, f5]
+    - text: Secondo il Consiglio federale, l'accordo deve sostenere le imprese svizzere nel diversificare ulteriormente i loro mercati di sbocco.
+      facts: [f2]
+    - text: Le agevolazioni doganali dovrebbero valere per il 99,9 per cento delle attuali esportazioni svizzere verso la Malaysia, in alcuni casi al termine di periodi transitori.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole approvare un accordo con la Malaysia.
+      facts: [f1]
+    - text: L'accordo è stato firmato il 23 giugno 2025.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, aiuta le ditte svizzere a trovare nuovi mercati.
+      facts: [f2]
+    - text: Per il 99,9 per cento delle attuali esportazioni svizzere verso la Malaysia valgono agevolazioni doganali.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zum Wirtschaftspartnerschaftsabkommen zwischen den EFTA-Staaten und Malaysia verabschiedet.
+  quote: Der Bundesrat hat am 28. Januar 2026 die Botschaft zum Wirtschaftspartnerschaftsabkommens zwischen den EFTA-Staaten und Malaysia verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Abkommen Schweizer Unternehmen dabei unterstützen, ihre Absatzmärkte weiter zu diversifizieren.
+  quote: Es ermöglicht Schweizer Unternehmen, ihre Absatzmärkte weiter zu diversifizieren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zollerleichterungen sollen für 99,9 Prozent der aktuellen Schweizer Ausfuhren nach Malaysia gelten, teilweise unter Einhaltung von Übergangsfristen.
+  quote: Für 99,9 Prozent der heutigen Schweizer Ausfuhren nach Malaysia werden Zollerleichterungen gelten, teilweise mit Übergangsfristen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen wurde am 23. Juni 2025 in Tromsø, Norwegen unterzeichnet.
+  quote: Das Freihandelsabkommen zwischen den EFTA-Staaten und Malaysia wurde am 23. Juni 2025 in Tromsø, Norwegen unterzeichnet.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 02b2faf425df
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10247
+      outputTokens: 5904
+      seconds: 344.6
+      calls: 6
+      chf: 0.02386
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«trouver de nouveaux marchés»: Der deutsche Satz sagt ''neue Märkte zu finden'', was ''neue Märkte'' bedeutet, während ''trouver de nouveaux marchés'' dieselbe Bedeutung hat – aber ''diversifizieren'' vs. ''trouver'' ist keine Änderung der Tatsache. Bei genauerem Hinschauen: Der deutsche Originalsatz in summary.2 sagt ''weiter zu diversifizieren'', der summaryEasy.3-Deutsche sagt ''neue Märkte zu finden''. Dies ist eine vereinfachte Version, die keine neue Tatsache behauptet, sondern nur anders formuliert. Doch ''neue Märkte zu finden'' vs. ''Absatzmärkte weiter zu diversifizieren'' – ''trouver'' ist keine neue Tatsache. Warte: Der deutsche Satz für summaryEasy.3 ist ''Laut Bundesrat hilft es Schweizer Firmen, neue Märkte zu finden.'' – das ist der Referenzsatz. Die Übersetzung sagt ''trouver de nouveaux marchés'' = ''neue Märkte zu finden''. Das ist korrekt.'
+      kind: wording
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«s''appliqueront»: Der deutsche Satz verwendet ''werden...gelten'' (Futur), die Übersetzung ''s''appliqueront'' (Futur). Das ist gleich. Aber: Der deutsche Satz in summary.3 sagt ''sollen'', die summaryEasy.4-Deutsche sagt ''werden...gelten''. Die Übersetzung von summaryEasy.4 mit ''s''appliqueront'' entspricht dem deutschen ''werden...gelten''. Kein Befund. Warte: ''s''appliqueront'' ist Futur, ''devraient s''appliquer'' in summary.3 ist Konditional. Der deutsche summaryEasy.4-Satz ist definitiver als der summary.3-Satz. Die Übersetzung folgt dem deutschen Satz. Kein Befund.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«a trovare nuovi mercati»: Der deutsche Satz sagt ''neue Märkte zu finden'', was ''neue Märkte'' bedeutet; die Übersetzung sagt dasselbe. Aber der deutsche Satz sagt ''hilft... neue Märkte zu finden'', die Übersetzung ''aiuta... a trovare nuovi mercati'' – das ist gleich. Warte: Der deutsche Satz ist ''Laut Bundesrat hilft es Schweizer Firmen, neue Märkte zu finden.'' Die Übersetzung ist korrekt. Nein, warte – ich prüfe nochmals: ''neue Märkte'' vs ''nuovi mercati'' ist gleich. Aber der deutsche Originaltext in summary.2 sagt ''Absatzmärkte weiter zu diversifizieren'', nicht ''neue Märkte zu finden''. Hier ist summaryEasy.3 ein eigener Satz. Der deutsche Satz für summaryEasy.3 ist ''Laut Bundesrat hilft es Schweizer Firmen, neue Märkte zu finden.'' – das ist eine Vereinfachung, die inhaltlich anders ist als ''Absatzmärkte weiter zu diversifizieren'', aber als eigener Satz ist er frei formuliert. Die Übersetzung stimmt mit ihrem deutschen Satz überein.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«valgono»: Der deutsche Satz sagt ''sollen... gelten'' (Zukunft/Möglichkeit), die Übersetzung sagt ''valgono'' (Gegenwart/indikativ, sie gelten bereits). Die Übersetzung lässt das ''sollen''/''werden'' aus und behauptet, die Zollerleichterungen gelten bereits jetzt, während der deutsche Satz sagt, sie sollen gelten.'
+      kind: omission
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen umfasst verschiedene Bereiche wie den Handel mit Industriegütern, Landwirtschaftsprodukten, Dienstleistungen, Investitionen sowie den Schutz der Umwelt und der Arbeitnehmerrechte.
+  quote: Es enthält Bestimmungen zu Handel mit Industriegütern, zu verarbeiteten und unverarbeiteten Landwirtschaftsprodukten, technischen Handelshemmnissen, sanitären und phytosanitären Massnahmen, Ursprungsregeln, Handelserleichterungen, Handel mit Dienstleistungen, Investitionen, Schutz des geistigen Eigentums, Wettbewerb, öffentlichem Beschaffungswesen, Streitschlichtung und der technischen Zusammenarbeit. Das Abkommen enthält zudem ein umfassendes und rechtsverbindliches Kapitel zum Schutz der Umwelt und der Arbeitnehmerrechte.
+  reason: Zitat hat 529 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:69501ba4925eb49d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260018
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13456
+    outputTokens: 1774
+    seconds: 33.2
+    calls: 7
+    chf: 0.003401
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«aktuellen»: Die Zitate sprechen von «heutigen» Ausfuhren, nicht von «aktuellen».'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«gibt es»: Die Zitate sagen «werden Zollerleichterungen gelten» (Zukunft), nicht «gibt es» (Gegenwart).'
+    previous:
+      de.summary.3: Zollerleichterungen sollen für 99,9 Prozent der aktuellen Schweizer Ausfuhren nach Malaysia gelten, teilweise unter Einhaltung von Übergangsfristen.
+      de.summaryEasy.4: Für 99,9 Prozent der Schweizer Ausfuhren nach Malaysia gibt es Zollerleichterungen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

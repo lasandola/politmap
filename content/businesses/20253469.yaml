@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 25.3469, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253469
+number: '25.3469'
+title:
+  de: Heimabgabe der Taschenmunition an Armeeangehörige
+  fr: Remettre des munitions de poche aux militaires
+  it: Custodia al domicilio della munizione da tasca da parte dei militari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Armeeangehörigen die Taschenmunition passend zur persönlichen Waffe wieder abgegeben wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die erneute Abgabe von Taschenmunition an Armeeangehörige, um laut Begründung die Armee wieder wehrfähig zu machen.
+      facts: [f1, f2]
+    - text: Laut Bundesrat wurde die Abgabe aufgrund eines Parlamentsentscheids von 2007 beendet.
+      facts: [f3]
+    - text: Der Bundesrat hält an der Einschätzung fest, dass eine Wiedereinführung nicht gerechtfertigt ist, und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will, dass Soldaten wieder Taschenmunition für ihre persönliche Waffe bekommen.
+      facts: [f1]
+    - text: Laut Begründung soll das die Armee wieder wehrfähig machen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass diese Abgabe seit 2007 beendet ist.
+      facts: [f3]
+    - text: Er findet eine Wiedereinführung nicht gerechtfertigt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les militaires reçoivent à nouveau des munitions de poche adaptées à leur arme personnelle.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que des munitions de poche soient à nouveau remises aux militaires afin de rendre l'armée à nouveau capable de se défendre, selon le développement.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, la remise a été interrompue en raison d'une décision du Parlement de 2007.
+      facts: [f3]
+    - text: Le Conseil fédéral maintient son évaluation selon laquelle une réintroduction n'est pas justifiée et propose le Rejet de la Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une Motion veut que les soldats reçoivent à nouveau des munitions de poche.
+      facts: [f1]
+    - text: Selon le développement, cela doit rendre l'armée à nouveau capable de se défendre.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cette remise est terminée depuis 2007.
+      facts: [f3]
+    - text: Il estime qu'une réintroduction n'est pas justifiée.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una Mo. chiede che ai militari venga nuovamente consegnata la munizione da tasca per la loro arma personale.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede di consegnare nuovamente la munizione da tasca ai militari per rendere l'esercito di nuovo capace di difesa, secondo la motivazione.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, la consegna è stata interrotta a causa di una decisione del Parlamento del 2007.
+      facts: [f3]
+    - text: Il Consiglio federale mantiene la valutazione che una reintroduzione non sia giustificata e propone di respingere la Mo.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una Mo. vuole che i soldati ricevano di nuovo la munizione da tasca.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe rendere l'esercito di nuovo capace di difesa.
+      facts: [f2]
+    - text: Il Consiglio federale dice che questa consegna è terminata nel 2007.
+      facts: [f3]
+    - text: Ritiene che una reintroduzione non sia giustificata.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Armeeangehörigen die Taschenmunition passend zur persönlichen Waffe wieder abgegeben wird.
+  quote: Folglich müssen unverzüglich die notwendigen Maßnahmen aufgegleist werden, damit den Armeeangehörigen die Taschenmunition, passend zur persönlichen Waffe, wieder abgegeben werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Abgabe der Taschenmunition die Wehrfähigkeit der Armee steigere und die Sicherheit der Soldaten bei einer Mobilisierung gewährleiste.
+  quote: Die Entwicklung Europas und die Aufrüstung unserer Nachbarn bedingt, dass auch die Schweiz handelt und die Armee wieder wehrfähig macht! Dazu gehört auch wieder den Soldatinnen und Soldaten ihre Taschenmunition passend zur Dienst -Waffe auch außerhalb des Militärdienstes als Leihgabe abzugeben.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Abgabe von Taschenmunition aufgrund eines Parlamentsentscheids von 2007 beendet und gesetzlich angepasst.
+  quote: Das Parlament nahm 2007 die Motion 07.3277 der Sicherheitspolitische Kommission des Ständerates "Abgabe von Taschenmunition" an. Der Bundesrat wurde damit beauftragt, auf die Abgabe von Taschenmunition zu verzichten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält an seiner Einschätzung von 2022 fest, dass eine Wiedereinführung der Taschenmunition nicht gerechtfertigt ist.
+  quote: Aus Sicht des Bundesrats hat sich an seiner Einschätzung der Notwendigkeit der Wiedereinführung der Taschenmunition seit 2022 jedoch nichts geändert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die zentrale Aufgabe darin, Munition laufend zu beschaffen und zentral vorzuhalten.
+  quote: Der Bundesrat erachtet es als zentrale Daueraufgabe der Armee, dass die benötigte Munition laufend beschafft und zentral vorgehalten werden kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 98305c8d755d
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«aufgrund eines Parlamentsentscheids»: Die Zitate sagen, dass der Bundesrat 2007 beauftragt wurde, auf die Abgabe zu verzichten, nicht dass die Abgabe aufgrund eines Parlamentsentscheids beendet wurde. Die Motion wurde angenommen, der Bundesrat wurde beauftragt – es wird nicht gesagt, dass der Parlamentsentscheid selbst die Abgabe beendete.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«dass diese Abgabe seit 2007 beendet ist»: Die Zitate sagen, dass der Bundesrat 2007 beauftragt wurde, auf die Abgabe zu verzichten, nicht dass die Abgabe seit 2007 beendet ist. Der Zeitpunkt der tatsächlichen Beendigung wird nicht genannt.'
+    usage:
+      inputTokens: 16529
+      outputTokens: 3931
+      seconds: 167.1
+      calls: 10
+      chf: 0.02171
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«depuis 2007»: Der deutsche Satz sagt ''seit 2007 beendet'', die französische Übersetzung sagt ''terminée depuis 2007'' – aber der deutsche Satz enthält keine Information über den Grund (Parlamentsentscheid), während die französische Version impliziert, die Abgabe sei 2007 beendet worden; jedoch ist ''seit 2007'' vs. ''depuis 2007'' inhaltlich gleich. Der deutsche Originalsatz [fr.summaryEasy.3] ist verkürzt gegenüber [fr.summary.2], enthält aber ''seit 2007''. Die französische Übersetzung entspricht dem deutschen Satz.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«è terminata nel 2007»: Der deutsche Satz sagt ''seit 2007 beendet'', nicht ''im Jahr 2007 beendet''. Die Abgabe wurde 2007 beendet, aber die Übersetzung suggeriert mit ''terminata nel 2007'' ein Abschlussdatum, während ''seit 2007'' den Zustand ab diesem Zeitpunkt betont. Zudem fehlt der Grund (''aufgrund eines Parlamentsentscheids'').'
+      kind: date
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e4567f749eb81f4a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253469
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22998
+    outputTokens: 2847
+    seconds: 49.9
+    calls: 11
+    chf: 0.005738
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«um die Wehrfähigkeit und Sicherheit bei einer Mobilisierung zu steigern»: Die Zitate sprechen von «Wehrfähigkeit» und «Mobilisierung» nicht explizit; die Begründung nennt «Entwicklung Europas», «Aufrüstung unserer Nachbarn» und «Leihgabe», nicht «Mobilisierung».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«bei einer Mobilisierung»: Die Begründung spricht von «Entwicklung Europas» und «Aufrüstung unserer Nachbarn», nicht explizit von «Mobilisierung».'
+    previous:
+      de.summary.1: Die Motion fordert die erneute Abgabe von Taschenmunition an Armeeangehörige, um die Wehrfähigkeit und Sicherheit bei einer Mobilisierung zu steigern.
+      de.summaryEasy.2: Laut Begründung soll das die Sicherheit bei einer Mobilisierung erhöhen.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert die erneute Abgabe von Taschenmunition an Armeeangehörige, um laut Begründung die Armee wieder wehrfähig zu machen.
+      - Laut Bundesrat wurde die Abgabe aufgrund eines Parlamentsentscheids von 2007 beendet.
+      - Der Bundesrat hält an der Einschätzung fest, dass eine Wiedereinführung nicht gerechtfertigt ist, und beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will, dass Soldaten wieder Taschenmunition für ihre persönliche Waffe bekommen.
+      - Laut Begründung soll das die Armee wieder wehrfähig machen.
+      - Der Bundesrat sagt, dass diese Abgabe seit 2007 beendet ist.
+      - Er findet eine Wiedereinführung nicht gerechtfertigt.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 6700
+        outputTokens: 1075
+        seconds: 16.9
+        calls: 3
+        chf: 0.00177
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5134
+        outputTokens: 1430
+        seconds: 67.4
+        calls: 3
+        chf: 0.00737
+        structuredOutput: json_schema

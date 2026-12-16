@@ -3,11 +3,17 @@
 Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur, wenn
 - die Prüfung nicht fail ergab (checks.status ok oder warn) oder der Befund fail nur
   Zusammenfassung oder einfache Sprache betrifft (Freigabe pro Textart, seit config/texts.yaml
-  0.15.0): Dann erscheinen die übrigen Textarten, die gesperrte bleibt in allen Sprachen leer,
+  0.15.0) oder ein weicher Befund von Hand übersteuert ist (Freigabe von Hand, seit 0.17.0):
+  Dann erscheinen die freien Textarten, die gesperrte bleibt in allen Sprachen leer
+  (release_state in pipeline/texts/checks.py),
 - er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
 - er jede erscheinende Textart in allen Sprachen des Exports hat.
 Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
+
+texts.fileHash nennt die Datei, aus der exportiert wurde (die ersten 12 Hex-Zeichen ihres
+SHA-256): So erkennt die Nachrechnung einen Export, der älter ist als die Datei (etwa nach
+einer Freigabe im Dashboard, wenn die Website aus den alten Releases gebaut wird).
 """
 
 from collections import Counter
@@ -15,13 +21,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..texts import store
-from ..texts.checks import released_kinds
+from ..texts.checks import release_state
 from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
 
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
 EXPORTED_REVIEW = ("unreviewed", "reviewed")
+# Länge von texts.fileHash (Hex-Zeichen), wie die übrigen Hashes der KI-Texte
+FILE_HASH_CHARS = 12
 
 
 def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> list[dict]:
@@ -40,14 +48,18 @@ def export_record(
     source: BusinessSource | None,
     labels: dict[str, str] | None = None,
     settings: TextSettings | None = None,
+    file_hash: str | None = None,
 ) -> tuple[dict | None, str]:
     """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
 
     labels: lesbarer Name pro Modellschlüssel (config/texts.yaml models.<key>.label).
+    file_hash: SHA-256 (Hex) der Datei content/businesses/<id>.yaml, aus der record gelesen
+    wurde; der Export nennt die ersten FILE_HASH_CHARS Zeichen (fileHash).
     """
     checks = record.get("checks") or {}
     review = record.get("review") or {}
-    released, reason = released_kinds(record, settings or load_text_settings())
+    state = release_state(record, settings or load_text_settings())
+    released, reason = state.released, state.reason
     if not released:
         return None, reason
     if review.get("status") not in EXPORTED_REVIEW:
@@ -78,15 +90,27 @@ def export_record(
         }
         for kind in KINDS
     }
+    # Gültig von Hand freigegebene Textarten (review.kinds), nur erschienene: Die Website
+    # zeigt «von Menschen geprüft» pro Textart und Sprache.
+    hand = {
+        kind: {
+            "date": ((review.get("kinds") or {}).get(kind) or {}).get("date"),
+            "languages": langs,
+        }
+        for kind in released
+        if (langs := state.kinds[kind].hand)
+    }
     out |= {
         "review": {
             "status": review["status"],
             "date": review.get("date"),
             "languages": list(review.get("languages") or []),
-        },
+        }
+        | ({"kinds": hand} if hand else {}),
         "checks": {
-            # Mit gesperrter Textart warn: Die erschienenen Textarten haben keinen Befund fail.
-            "status": "warn" if withheld else checks["status"],
+            # Mit gesperrter Textart oder Freigabe von Hand trotz fail warn: Die erschienenen
+            # Textarten haben keinen Befund fail, ausser weichen, die ein Mensch übersteuert hat.
+            "status": "warn" if withheld or checks["status"] == "fail" else checks["status"],
             # Lief eine KI-Prüfung durch eine zweite Modellfamilie? Im MVP nein.
             "aiCheck": bool(checks.get("ai")),
             "warnings": sorted(
@@ -111,6 +135,8 @@ def export_record(
             "url": src.get("url"),
         },
     }
+    if file_hash is not None:
+        out["fileHash"] = file_hash[:FILE_HASH_CHARS].lower()
     return out, ""
 
 
@@ -127,9 +153,9 @@ class BusinessTexts:
         sources = load_sources(snapshots, LANGS, settings.source_fields)
         labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
         out = cls()
-        for _, record in store.all_records(content):
+        for record, digest in store.all_records_hashed(content):
             bid = int(record["id"])
-            exported, reason = export_record(record, sources.get(bid), labels, settings)
+            exported, reason = export_record(record, sources.get(bid), labels, settings, digest)
             if exported is None:
                 out.skipped[bid] = reason
             else:

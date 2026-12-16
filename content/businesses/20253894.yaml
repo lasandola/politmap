@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 25.3894, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253894
+number: '25.3894'
+title:
+  de: Die Dienstflotte für Berufsoffiziere und Berufsunteroffiziere den heutigen Gegebenheiten anpassen
+  fr: Adapter le parc de véhicules de service des officiers et sous-officiers de carrière aux réalités actuelles
+  it: Adeguare in base alle esigenze attuali la flotta di servizio per gli ufficiali di professione e per i sottufficiali di professione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Anpassung der Dienstflotte für Berufsoffiziere und Berufsunteroffiziere.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Prüfung, wie die Dienstflotte für Berufsoffiziere und Berufsunteroffiziere an heutige Gegebenheiten angepasst werden kann.
+      facts: [f1]
+    - text: Laut Begründung sei der Fahrzeugbestand zu hoch, weshalb eine Halbierung angestrebt werde.
+      facts: [f2]
+    - text: Gemäss Bundesrat sind die aktuellen Bestimmungen notwendig, da das Personal Einsatzorte selbstständig erreichen müsse.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will die Dienstautos für Berufsoffiziere und Berufsunteroffiziere prüfen.
+      facts: [f1]
+    - text: Laut Begründung gibt es zu viele Autos.
+      facts: [f2]
+    - text: Laut Begründung soll die Flotte halbiert werden.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die Autos sind für Einsätze nötig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur l'adaptation de la flotte de service des officiers et sous-officiers de carrière.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande un examen sur la manière dont la flotte de service des officiers et sous-officiers de carrière peut être adaptée aux réalités actuelles.
+      facts: [f1]
+    - text: Selon le développement, le parc de véhicules est trop élevé, c'est pourquoi une réduction de moitié est visée.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les dispositions actuelles sont nécessaires car le personnel doit pouvoir se rendre aux lieux d'engagement de manière autonome.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut examiner les véhicules de service des officiers et sous-officiers de carrière.
+      facts: [f1]
+    - text: Selon le développement, il y a trop de voitures.
+      facts: [f2]
+    - text: Selon le développement, la flotte doit être réduite de moitié.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les voitures sont nécessaires pour les engagements.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto sull'adeguamento della flotta di servizio per gli ufficiali e i sottufficiali di professione.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede un esame su come la flotta di servizio per gli ufficiali di professione e per i sottufficiali di professione possa essere adeguata alle esigenze attuali.
+      facts: [f1]
+    - text: Secondo la motivazione, il parco veicoli sarebbe troppo elevato, motivo per cui si mirerebbe a dimezzarlo.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le disposizioni attuali sono necessarie poiché il personale deve poter raggiungere autonomamente i luoghi d'impiego.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato vuole esaminare le auto di servizio per gli ufficiali e i sottufficiali di professione.
+      facts: [f1]
+    - text: Secondo la motivazione ci sono troppe auto.
+      facts: [f2]
+    - text: Secondo la motivazione la flotta dovrebbe essere dimezzata.
+      facts: [f2]
+    - text: Il Consiglio federale dice che le auto servono per gli impieghi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen und berichten, wie die Dienstflotte für Berufsoffiziere und Berufsunteroffiziere an heutige Gegebenheiten angepasst werden kann.
+  quote: Der Bundesrat wird beauftragt zu prüfen und Bericht zu erstatten, wie die Dienstflotte für Berufsoffiziere und Berufsunteroffiziere den heutigen Gegebenheiten angepasst werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der aktuelle Fahrzeugbestand zu hoch sei und eine Halbierung der Flotte angestrebt wird.
+  quote: Aus heutiger Sicht ist dieser Fahrzeugbestand zu hoch angesetzt, es ist nicht zwingend notwendig, dass jede Person ein eigenes Fahrzeug besitzt. Aus diesem Grund wird der Bundesrat beauftragt Massnahmen zu prüfen, wie der Fahrzeugbestand reduziert werden kann. Anzustreben ist eine Halbierung der Fahrzeugflotte.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung belief sich der durchschnittliche Wert der gesamten Dienstfahrzeugflotte auf rund 24 Millionen Franken.
+  quote: Der durchschnittliche Wert der gesamten Dienstfahrzeugflotte belief sich auf rund 24 Millionen Franken.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Zuteilung von Dienstfahrzeugen notwendig, da das militärische Berufspersonal Ausbildungs- und Einsatzorte jederzeit selbstständig erreichen muss.
+  quote: Daher müssen sie die verschiedenen Ausbildungs- und Einsatzorte zu jeder Tages- und Nachtzeit selbstständig erreichen können, was mit öffentlichen Verkehrsmitteln oder einem Car-Sharing nicht gewährleistet ist.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die abweichenden personalrechtlichen Bestimmungen für das militärische Berufspersonal als zeitgemäss, gerechtfertigt und notwendig.
+  quote: erachtet er die vom übrigen Bundespersonal abweichende personalrechtliche Bestimmungen für das militärische Berufspersonal als zeitgemäss, gerechtfertigt und notwendig, um den Bedürfnissen der Armee zu entsprechen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b7fe3212b97b
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Gemäss Bundesrat»: Die Zitate stammen aus der Antwort des Bundesrats, aber die Formulierung ''Gemäss Bundesrat'' als Zuschreibung ist nicht falsch. Allerdings behauptet der Satz, die Bestimmungen seien ''notwendig'', während das Zitat ''zeitgemäss, gerechtfertigt und notwendig'' sagt. Der Satz kürzt korrekt. Warte: Der Satz sagt ''Gemäss Bundesrat sind die aktuellen Bestimmungen notwendig'' – das ist eine korrekte Zusammenfassung. Aber: ''das Personal müsse Einsatzorte selbstständig erreichen'' – das Zitat sagt ''müssen sie... selbstständig erreichen können''. Der Konjunktiv ''müsse'' ist eine indirekte Rede-Wiedergabe. Der Satz ist ok.'
+    usage:
+      inputTokens: 11709
+      outputTokens: 2533
+      seconds: 112.0
+      calls: 7
+      chf: 0.014624
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«gli impieghi»: Der deutsche Satz sagt, die Autos sind für Einsätze nötig, nicht für ''Impieghi'' (Beschäftigungen/Arbeitsplätze). ''Einsätze'' bedeutet Einsätze im Sinne von Einsatzorten/Missionen, nicht Beschäftigungen.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f56f6d95d2d06f30
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253894
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20607
+    outputTokens: 1995
+    seconds: 35.3
+    calls: 10
+    chf: 0.004919
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat erachtet»: Die Zitate stammen aus einer Antwort des VBS (Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport), nicht des Bundesrats. Der Bundesrat als Ganzes wird nicht genannt.'
+    previous:
+      de.summary.3: Der Bundesrat erachtet die aktuellen Bestimmungen als notwendig, da das Personal Einsatzorte selbstständig erreichen müsse.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Das Postulat fordert eine Prüfung, wie die Dienstflotte für Berufsoffiziere und Berufsunteroffiziere an heutige Gegebenheiten angepasst werden kann.
+      - Laut Begründung sei der Fahrzeugbestand zu hoch, weshalb eine Halbierung angestrebt werde.
+      - Gemäss Bundesrat sind die aktuellen Bestimmungen notwendig, da das Personal Einsatzorte selbstständig erreichen müsse.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1879
+        outputTokens: 184
+        seconds: 3.2
+        calls: 1
+        chf: 0.000449
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

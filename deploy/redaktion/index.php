@@ -9,8 +9,11 @@
 // - «Veröffentlichen» legt den Entwurf hier ab und startet auf GitHub den Workflow inhalte.yml
 //   (Token nur mit «Actions: Read and write», kein Schreibrecht auf den Code). Der Workflow holt
 //   den Entwurf über api/entwurf/<id>, prüft ihn und übernimmt nur Dateien unter
-//   web/src/content/seiten/ nach main. Wer das Hosting übernimmt, kann so höchstens Text
-//   einreichen, der dieselben Prüfungen besteht (Vorschlag Deploy-Thread, 7.12.2026).
+//   web/src/content/seiten/ und content/businesses/<id>.yaml der Geschäfte im Entwurf nach main.
+//   Wer das Hosting übernimmt, kann so höchstens Text einreichen, der dieselben Prüfungen besteht
+//   (Vorschlag Deploy-Thread, 7.12.2026).
+// - Dashboard KI-Texte (/redaktion/de/ki-texte/): Daten aus ki-texte.json in diesem Ordner (legt
+//   der Website-Lauf ab, nur angemeldet über api/ki-texte), Läufe über api/lauf und api/laeufe.
 
 declare(strict_types=1);
 
@@ -166,7 +169,9 @@ if (preg_match('#^api/entwurf/([^/]+)$#', $route, $m)) {
     if ($draft === null || (int) ($draft['created'] ?? 0) < time() - DRAFT_TTL) {
         json_out(404, ['error' => 'nicht gefunden oder abgelaufen']);
     }
-    json_out(200, ['created' => $draft['created'], 'files' => $draft['files'], 'base' => $draft['base'] ?? []]);
+    json_out(200, ['created' => $draft['created'], 'files' => ($draft['files'] ?? []) ?: new stdClass(),
+        'base' => ($draft['base'] ?? []) ?: new stdClass()]
+        + (isset($draft['businesses']) ? ['businesses' => $draft['businesses']] : []));
 }
 
 // ---------------------------------------------------------------- Ordner und Sitzung
@@ -366,7 +371,7 @@ if ($route === 'anmelden' && $method === 'POST') {
             $_SESSION['since'] = $_SESSION['seen'] = $now;
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
             $next = (string) ($_POST['next'] ?? '');
-            header('Location: ' . (preg_match('#^/redaktion/(de|fr|it)/[a-z/]*$#', $next) ? $next : '/redaktion/de/'), true, 303);
+            header('Location: ' . (preg_match('#^/redaktion/(de|fr|it)/[a-z0-9/-]*$#', $next) ? $next : '/redaktion/de/'), true, 303);
             exit;
         }
         $state = register_failure($state, $now, $ip);
@@ -392,7 +397,7 @@ if (!$loggedIn) {
     $flash = $_SESSION['flash'] ?? [];
     unset($_SESSION['flash']);
     $wait = is_locked($state, $now, $ip);
-    $next = preg_match('#^(de|fr|it)/[a-z/]*$#', $route) ? '/redaktion/' . $route : '';
+    $next = preg_match('#^(de|fr|it)/[a-z0-9/-]*$#', $route) ? '/redaktion/' . $route : '';
     page('Anmelden', implode('', array_map(fn ($e) => '<p class="error">' . h($e) . '</p>', $flash))
         . ($wait > 0 ? '<p class="error">Zu viele Fehlversuche. Wieder möglich in ' . (int) ceil($wait / 60) . ' Minuten.</p>' : '')
         . '<form method="post" action="/redaktion/anmelden">' . csrf_field()
@@ -408,32 +413,129 @@ if ($route === 'api/session') {
     json_out(200, ['mode' => 'server', 'user' => 'Redaktion', 'csrf' => $_SESSION['csrf']]);
 }
 
-if ($route === 'api/publish') {
-    if ($method !== 'POST' || !str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
+// POST mit JSON und CSRF-Token im Kopf (zusätzlich zu SameSite=Strict und Herkunft)
+function api_post(): void
+{
+    if ($GLOBALS['method'] !== 'POST' || !str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
         json_out(405, ['error' => 'nur POST mit JSON']);
     }
     $given = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    if (!hash_equals($_SESSION['csrf'], $given)) {
+    if (!is_string($given) || !hash_equals($_SESSION['csrf'], $given)) {
         json_out(403, ['error' => 'Sitzung abgelaufen. Bitte Seite neu laden.']);
     }
+}
+
+function token_hint(int $code): string
+{
+    return $code === 401 ? ' Das GitHub-Token ist ungültig oder abgelaufen; unter «Konto» ersetzen.' : '';
+}
+
+// Daten des Dashboards KI-Texte: liegen im Website-Ordner, kommen aber nur angemeldet hier heraus
+// (.htaccess leitet auch /redaktion/ki-texte.json durch diese Datei, die Route dafür gibt es nicht)
+if ($route === 'api/ki-texte') {
+    if ($method !== 'GET') {
+        json_out(405, ['error' => 'nur GET']);
+    }
+    $file = __DIR__ . '/ki-texte.json';
+    if (!is_file($file)) {
+        json_out(404, ['error' => 'Noch keine Daten: ki-texte.json entsteht beim nächsten Website-Lauf.']);
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    readfile($file);
+    exit;
+}
+
+if ($route === 'api/publish') {
+    api_post();
     $raw = (string) file_get_contents('php://input', false, null, 0, MAX_DRAFT_BYTES + 1);
     [$draft, $error] = validate_draft(json_decode($raw, true));
     if ($error !== null) {
         json_out(400, ['error' => $error]);
     }
+    // Wie api/lauf: Wartet schon eine Übernahme (concurrency-Gruppe inhalte), verdrängte ein neuer
+    // Start sie still, und ihr Entwurf ginge verloren. Dann nichts ablegen, der Editor behält alles.
+    $token = read_token();
+    [$code, $body] = github('GET', '/actions/workflows/' . WORKFLOW . '/runs?per_page=20', $token);
+    $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+    if (!is_array($runs)) {
+        json_out(502, ['error' => "Läufe auf GitHub nicht lesbar ($code), darum nichts übermittelt." . token_hint($code)]);
+    }
+    if (waiting_run($runs) !== null) {
+        json_out(409, ['error' => 'Es wartet schon eine Übernahme im Workflow «Inhalte». Ein neuer Start würde sie verdrängen, '
+            . 'darum ist nichts übermittelt; die Änderungen bleiben hier. Bitte warten, bis sie läuft (einige Minuten), '
+            . 'und dann noch einmal senden.']);
+    }
+    $busy = array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
     $id = bin2hex(random_bytes(16));
     write_json("$DRAFTS/$id.json", ['created' => $now] + $draft);
-    [$code, $body] = github('POST', '/actions/workflows/' . WORKFLOW . '/dispatches', read_token(), [
+    [$code, $body] = github('POST', '/actions/workflows/' . WORKFLOW . '/dispatches', $token, [
         'ref' => 'main',
         'inputs' => ['entwurf' => $id],
     ]);
     if ($code !== 204) {
         @unlink("$DRAFTS/$id.json");
-        $hint = $code === 401 ? ' Das GitHub-Token ist ungültig oder abgelaufen; unter «Konto» ersetzen.' : '';
-        json_out(502, ['error' => "GitHub hat den Auftrag nicht angenommen ($code).$hint"]);
+        json_out(502, ['error' => "GitHub hat den Auftrag nicht angenommen ($code)." . token_hint($code)]);
     }
-    json_out(200, ['message' => 'Übermittelt: ' . implode(', ', array_keys($draft['files'])) . '. GitHub prüft die Texte und stellt sie online, '
-        . 'wenn alles stimmt (meist 5 bis 10 Minuten). Stand unter «Konto».']);
+    json_out(200, ['message' => publish_message($draft, $busy)]);
+}
+
+// Laufknöpfe des Dashboards: KI-Texte für ein Geschäft schreiben oder neu schreiben, Datenlauf
+// starten. Jeder Klick ist ein Auftrag für genau diesen Lauf. Wartet in derselben concurrency-Gruppe
+// schon ein Lauf, startet nichts: Ein neuer Start verdrängte den wartenden (GitHub bricht ihn ab).
+if ($route === 'api/lauf') {
+    api_post();
+    $raw = (string) file_get_contents('php://input', false, null, 0, 4097);
+    [$run, $error] = validate_run(json_decode($raw, true));
+    if ($error !== null) {
+        json_out(400, ['error' => $error]);
+    }
+    $token = read_token();
+    [$code, $body] = github('GET', '/actions/workflows/' . $run['workflow'] . '/runs?per_page=20', $token);
+    $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+    if (!is_array($runs)) {
+        json_out(502, ['error' => "Läufe auf GitHub nicht lesbar ($code), darum nichts gestartet." . token_hint($code)]);
+    }
+    $waiting = waiting_run($runs);
+    if ($waiting !== null) {
+        json_out(409, ['error' => 'Es wartet schon ein Lauf «' . $run['label'] . '». Ein neuer Start würde ihn verdrängen; '
+            . 'darum nichts gestartet. Bitte warten, bis er läuft, und dann noch einmal.']);
+    }
+    $busy = array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
+    [$code] = github('POST', '/actions/workflows/' . $run['workflow'] . '/dispatches', $token, [
+        'ref' => 'main',
+        'inputs' => $run['inputs'],
+    ]);
+    if ($code !== 204) {
+        json_out(502, ['error' => "GitHub hat den Lauf nicht angenommen ($code)." . token_hint($code)]);
+    }
+    json_out(200, ['message' => 'Gestartet: ' . $run['what'] . '.'
+        . ($busy ? ' Er beginnt, sobald der laufende «' . $run['label'] . '» fertig ist.' : '')
+        . ' Stand unter «Letzte Läufe».']);
+}
+
+// Letzte Läufe von KI-Texte, Inhalte und Datenlauf (lesen genügt)
+if ($route === 'api/laeufe') {
+    if ($method !== 'GET') {
+        json_out(405, ['error' => 'nur GET']);
+    }
+    $token = read_token();
+    $list = [];
+    $errors = [];
+    foreach (run_sources() as $workflow => $label) {
+        [$code, $body] = github('GET', '/actions/workflows/' . $workflow . '/runs?per_page=5', $token);
+        $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+        if (!is_array($runs)) {
+            $errors[] = "$label: GitHub antwortet nicht wie erwartet ($code)." . token_hint($code);
+            continue;
+        }
+        foreach ($runs as $r) {
+            if (is_array($r)) {
+                $list[] = run_summary($r, $workflow, $label);
+            }
+        }
+    }
+    usort($list, fn ($a, $b) => strcmp((string) $b['created'], (string) $a['created']));
+    json_out(200, ['runs' => $list, 'errors' => $errors]);
 }
 
 if (str_starts_with($route, 'api/')) {
@@ -510,7 +612,7 @@ if ($route === '') {
     header('Location: /redaktion/de/', true, 302);
     exit;
 }
-if (!preg_match('#^(de|fr|it)/[a-z0-9/]*$#', $route)) {
+if (!preg_match('#^(de|fr|it)/[a-z0-9/-]*$#', $route)) {
     page('Nicht gefunden', '<p><a href="/redaktion/de/">Zum Editor</a></p>', 404);
 }
 $html = @file_get_contents(__DIR__ . '/editor.html');

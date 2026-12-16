@@ -1,0 +1,367 @@
+# KI-Texte zu Geschäft 26.3525, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263525
+number: '26.3525'
+title:
+  de: Kompensation von Absatzrückgängen im Agrarbereich
+  fr: Compensation de la baisse des ventes dans le secteur agricole
+  it: Compensare il calo delle vendite nel settore agricolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt einen Vorschlag zum Ausgleich von Verlusten im Agrarsektor durch höhere Importe und Produktionskosten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Vorschlag erarbeitet, um materielle Einbussen im Agrarsektor aufgrund von steigenden Importen und Produktionskosten auszugleichen.
+      facts: [f1]
+    - text: Laut Begründung stehen die inländische Agrarproduktion durch steigende Kosten, Umweltauflagen und geplante Zollsenkungen unter Druck.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Laut Begründung steigen die Produktionskosten.
+      facts: [f2]
+    - text: Laut Begründung setzt das die Produktion in der Schweiz unter Druck.
+      facts: [f2]
+    - text: Eine Motion verlangt einen Plan gegen diese Verluste.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Mo. demande une proposition pour compenser les pertes du secteur agricole dues aux importations et aux coûts.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral élabore une proposition pour compenser les pertes matérielles du secteur agricole dues à l'augmentation des importations et des coûts de production.
+      facts: [f1]
+    - text: Selon le développement, la production agricole indigène est sous pression en raison de la hausse des coûts, des exigences environnementales et des baisses de droits de douane prévues.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, les coûts de production augmentent.
+      facts: [f2]
+    - text: Selon le développement, cela met la production en Suisse sous pression.
+      facts: [f2]
+    - text: Une Mo. demande un plan contre ces pertes.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una proposta per compensare le perdite nel settore agricolo dovute a maggiori importazioni e costi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori una proposta per compensare le perdite materiali nel settore agricolo a causa dell'aumento delle importazioni e dei costi di produzione.
+      facts: [f1]
+    - text: Secondo la motivazione, la produzione agricola indigena è sotto pressione a causa dell'aumento dei costi, delle norme ambientali e delle previste riduzioni dei dazi doganali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, i costi di produzione aumentano.
+      facts: [f2]
+    - text: Secondo la motivazione, questo mette sotto pressione la produzione in Svizzera.
+      facts: [f2]
+    - text: Una mozione chiede un piano contro queste perdite.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Vorschlag erarbeiten, um materielle Verluste im Agrarsektor durch höhere Importe und Produktionskosten auszugleichen.
+  quote: Der Bundesrat wird beauftragt, einen Vorschlag zu Kompensationsmöglichkeiten zu unterbreiten, welcher materielle Einbussen im Agrarsektor aufgrund von steigenden Importen und Produktionskosten ausgleichen soll.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung stehen die inländische Agrarproduktion durch steigende Kosten, Umweltauflagen und geplante Zollsenkungen unter Druck.
+  quote: Steigende Produktionskosten, strengere Umweltauflagen und geplante Zollsenkungen setzen die inländische Agrarproduktion unter Druck.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Wettbewerbsfähigkeit der Landwirtschaft durch befristete zusätzliche Mittel im Rahmen der bestehenden Agrarpolitik zu stärken.
+  quote: Der Bundesrat ist deshalb bereit, die Wettbewerbsfähigkeit der Schweizer Landwirtschaft im Hinblick auf kommende Freihandelsabkommen mit gezielten Begleitmassnahmen zu stärken. Dafür sollen befristet zusätzliche Mittel im Rahmen der bestehenden Agrarpolitik bereitgestellt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Bis Ende Oktober 2027 soll eine Verordnungsänderung bezüglich der Versteigerung von Importkontingenten vorbereitet werden.
+  quote: Dazu wird bis Ende Oktober 2027 eine Verordnungsänderung zur Versteigerung der Importkontingente vorbereitet.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 457684f3ccde
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Plan»: Der Zitat spricht von einem ''Vorschlag zu Kompensationsmöglichkeiten'', nicht von einem ''Plan''.'
+    usage:
+      inputTokens: 14193
+      outputTokens: 8933
+      seconds: 272.9
+      calls: 9
+      chf: 0.035315
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«dues aux importations»: Der deutsche Satz sagt «durch höhere Importe», die Übersetzung sagt «dues aux importations» (durch Importe), was die Richtung der Kausalität ändert: Im Deutschen sind höhere Importe eine Ursache der Verluste, im Französischen sind Importe schlicht die Ursache, aber «höhere» fehlt zudem. Zentraler Befund: Die Übersetzung lässt «höhere» weg und suggeriert damit, Importe schlechthin seien die Ursache, nicht steigende Importe.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«un plan contre ces pertes»: Der deutsche Satz sagt «einen Plan gegen diese Verluste», die Übersetzung sagt «un plan contre ces pertes». «Plan» ist keine amtliche Übersetzung von «Vorschlag», aber semantisch nah. Der eigentliche Befund: Der deutsche Satz sagt «eine Motion verlangt», die Übersetzung sagt «Une Mo. demande» – das ist korrekt. Aber «Plan» statt «Vorschlag» ist «wording». Nein, warte: Der deutsche Satz sagt «einen Plan gegen diese Verluste» – nein, der deutsche Satz lautet: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung sagt «Une Mo. demande un plan contre ces pertes.» Das ist wörtlich. Aber: Der deutsche Satz im Original sagt «einen Vorschlag», nicht «einen Plan». Prüfe nochmals: Der deutsche Satz unter fr.summaryEasy.3 lautet: «Eine Motion verlangt einen Plan gegen diese Verluste.» – nein, ich muss den deutschen Satz genau lesen: «Eine Motion verlangt einen Plan gegen diese Verluste.» Das steht da. Die Übersetzung sagt «un plan contre ces pertes». Das ist wörtlich. Also «ok»? Nein, warte – der deutsche Referenzsatz ist: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung: «Une Mo. demande un plan contre ces pertes.» Das ist identisch. Aber: Vergleiche mit fr.teaser.1 und fr.summary.1: Dort steht im Deutschen «einen Vorschlag», nicht «einen Plan». Der deutsche Satz unter fr.summaryEasy.3 sagt aber tatsächlich «einen Plan». Das ist ein anderer deutscher Satz. Also ist die Übersetzung korrekt. Aber Moment – ist «Plan» im Deutschen überhaupt richtig? Der amtliche Titel und die anderen Sätze sprechen von «Vorschlag». Aber der deutsche Satz gilt als richtig. Also «ok». Nein, warte nochmals: Ich muss prüfen, ob «Plan» im Deutschen eine Tatsache ändert gegenüber dem, was die Motion tatsächlich verlangt. Aber die Anweisung sagt: «Der deutsche Satz gilt als richtig.» Also ist «Plan» der maßgebliche deutsche Text. Die Übersetzung sagt «plan». Das ist «ok». Aber Moment – «plan» im Französischen ist nicht «Plan» im Deutschen? Doch, «plan» = «Plan». Also «ok». Nein, ich habe einen Fehler gemacht. Lies den deutschen Satz nochmals: «Eine Motion verlangt einen Plan gegen diese Verluste.» Die Übersetzung: «Une Mo. demande un plan contre ces pertes.» Das ist wörtlich. Also «ok».'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«maggiori importazioni e costi»: Der deutsche Satz sagt ''höhere Importe und Produktionskosten'', die Übersetzung lässt ''Produktionskosten'' weg und sagt nur ''costi'' (Kosten), was unspezifischer ist und den Bezug zu Produktionskosten verändert. Zudem suggeriert ''perdite'' (Verluste) etwas anderes als ''Verluste'' im Deutschen im Kontext – hier ist aber das Hauptproblem, dass ''Produktionskosten'' zu allgemeinen ''costi'' werden.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«norme ambientali»: Der deutsche Satz sagt ''Umweltauflagen'', die Übersetzung sagt ''norme ambientali'' (Umweltnormen/ Umweltstandards), was enger ist als ''Umweltauflagen'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la produzione in Svizzera»: Der deutsche Satz sagt ''die Produktion in der Schweiz'', die Übersetzung sagt ''la produzione in Svizzera''. ''In der Schweiz'' ist geografisch, aber der deutsche Satz meint ''inländische Produktion'' aus it.summary.2, also ''die Produktion in der Schweiz'' als inländische Produktion. Dennoch: Der deutsche Satz sagt ''die Produktion in der Schweiz'', die Übersetzung sagt dasselbe. Warte: Der deutsche Originalsatz in summaryEasy.2 ist ''Laut Begründung setzt das die Produktion in der Schweiz unter Druck.'' Die Übersetzung ist korrekt. Aber: it.summary.2 sagt ''inländische Agrarproduktion'', it.summaryEasy.2 sagt ''die Produktion in der Schweiz''. Das ist konsistent. Verdict ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«un piano»: Der deutsche Satz sagt ''einen Plan'', die Übersetzung sagt ''un piano''. Das ist korrekt. Aber: Der deutsche Satz sagt ''Eine Motion verlangt einen Plan gegen diese Verluste'', die Übersetzung sagt ''Una mozione chiede un piano contro queste perdite''. Das ist korrekt. Warte: Ich muss prüfen, ob ''piano'' = ''Plan'' und ''contro queste perdite'' = ''gegen diese Verluste''. Das stimmt. Verdict ok.'
+      kind: proposal
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert eine Gesamtsicht und eine separate Vorlage, um Herausforderungen der Agrarproduktion zielgerichtet anzugehen, unabhängig von einzelnen Freihandelsabkommen.
+  quote: Es braucht daher eine Gesamtsicht, in der sichergestellt werden kann, dass die Herausforderungen für die inländische Agrarproduktion konkret und zielgerichtet angegangen werden können. [...] Es soll daher eine separate Vorlage unabhängig von einem einzelnen Freihandelsabkommen ausgearbeitet werden.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e17553261aa32e6d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263525
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10004'
+    business: 20263524
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17180
+    outputTokens: 1828
+    seconds: 48.2
+    calls: 9
+    chf: 0.004167
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«mehr Importe»: Die Zitate sprechen von ''steigenden Importen'' als Ursache für Einbussen, nicht von ''mehr Importen'' als bestehendem Fakt. Die Begründung nennt ''geplante Zollsenkungen'', nicht bestehende höhere Importe.'
+    previous:
+      de.summaryEasy.1: Laut Begründung hat die Landwirtschaft höhere Kosten und mehr Importe.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Laut Begründung steigen die Produktionskosten.
+      - Laut Begründung setzt das die Produktion in der Schweiz unter Druck.
+      - Eine Motion verlangt einen Plan gegen diese Verluste.
+      - Der Bundesrat beantragt die Annahme der Motion.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1669
+        outputTokens: 260
+        seconds: 10.2
+        calls: 1
+        chf: 0.000438
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

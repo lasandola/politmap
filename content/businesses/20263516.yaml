@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 26.3516, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263516
+number: '26.3516'
+title:
+  de: Keine stationären therapeutischen Massnahmen bei Landesverweisung
+  fr: Pas de mesures thérapeutiques institutionnelles en cas d'expulsion
+  it: Nessuna misura terapeutica stazionaria in caso di espulsione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Landesverweisung Vorrang vor stationären therapeutischen Massnahmen hat.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass nach Verbüssung einer Freiheitsstrafe die Landesverweisung Vorrang vor stationären therapeutischen Massnahmen hat.
+      facts: [f2]
+    - text: Nach Anordnung der Landesverweisung sollen stationäre therapeutische Massnahmen in der Schweiz aufgehoben oder nicht vollzogen werden können.
+      facts: [f3]
+    - text: Laut Begründung sei die Wiedereingliederung in die Gesellschaft bei einer Landesverweisung faktisch unmöglich.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion betrifft den Vorrang der Landesverweisung.
+      facts: [f2]
+    - text: Die Landesverweisung soll Vorrang vor stationären therapeutischen Massnahmen haben.
+      facts: [f2]
+    - text: Solche Massnahmen in der Schweiz sollen dann aufgehoben werden.
+      facts: [f3]
+    - text: Laut Begründung ist eine Wiedereingliederung in die Schweiz dann nicht möglich.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que l'expulsion ait la primauté sur les mesures thérapeutiques institutionnelles.
+      facts: [f2]
+    summary:
+    - text: La Motion demande qu'après l'exécution d'une peine privative de liberté, l'expulsion ait la primauté sur les mesures thérapeutiques institutionnelles.
+      facts: [f2]
+    - text: Après l'ordre d'expulsion, les mesures thérapeutiques institutionnelles en Suisse devraient pouvoir être levées ou non exécutées.
+      facts: [f3]
+    - text: Selon le développement, la réinsertion dans la société est factuellement impossible en cas d'expulsion.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion concerne la primauté de l'expulsion.
+      facts: [f2]
+    - text: L'expulsion doit primer sur les mesures thérapeutiques institutionnelles.
+      facts: [f2]
+    - text: Ces mesures en Suisse devraient alors être levées.
+      facts: [f3]
+    - text: Selon le développement, une réinsertion en Suisse n'est alors pas possible.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'espulsione abbia la precedenza rispetto alle misure terapeutiche stazionarie.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che, dopo l'espiazione di una pena detentiva, l'espulsione abbia la precedenza rispetto alle misure terapeutiche stazionarie.
+      facts: [f2]
+    - text: Dopo l'ordine di espulsione, le misure terapeutiche stazionarie in Svizzera dovrebbero poter essere revocate o non eseguite.
+      facts: [f3]
+    - text: Secondo la motivazione, il reinserimento nella società sarebbe di fatto impossibile in caso di espulsione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione riguarda la priorità dell'espulsione.
+      facts: [f2]
+    - text: L'espulsione deve avere la precedenza sulle misure terapeutiche stazionarie.
+      facts: [f2]
+    - text: Tali misure in Svizzera dovrebbero quindi essere revocate.
+      facts: [f3]
+    - text: Secondo la motivazione, il reinserimento in Svizzera non è possibile.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll festgelegt werden, dass nach Verbüssung einer Freiheitsstrafe die Landesverweisung Vorrang vor stationären therapeutischen Massnahmen hat.
+  quote: der Grundsatz festgelegt wird, wonach nach Verbüssung einer allfälligen Freiheitsstrafe der Vollzug der Landesverweisung Vorrang hat gegenüber dem Vollzug stationärer therapeutischer Massnahmen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, dass stationäre therapeutische Massnahmen in der Schweiz aufgehoben oder nicht vollzogen werden können, wenn eine Landesverweisung angeordnet wurde.
+  quote: nach Anordnung der Landesverweisung die stationäre therapeutische Massnahme in der Schweiz aufgehoben oder nicht vollzogen werden kann
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Wiedereingliederung in die Gesellschaft bei einer Landesverweisung faktisch unmöglich ist, da diese in der Schweiz erfolgen soll.
+  quote: Es ist nämlich praktisch unmöglich, für eine Person, die das Land verlassen muss, die gesellschaftliche Wiedereingliederung in der Schweiz vorzubereiten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dienen Massnahmen der Verhinderung von Rückfällen und dem Schutz der Gesellschaft, was laut Bundesgericht nicht nur für das Gebiet der Schweiz gilt.
+  quote: Die Massnahme soll somit zur Verhinderung von Rückfällen beitragen und damit dem Schutz der Gesellschaft dienen. Das gilt nach der Rechtsprechung des Bundesgerichts nicht nur für das Gebiet der Schweiz
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a7e6be538fa8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10355
+      outputTokens: 4050
+      seconds: 196.8
+      calls: 6
+      chf: 0.018363
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ou non exécutées»: Der deutsche Satz sagt ''aufgehoben oder nicht vollzogen werden können'', die Übersetzung fügt ''ou non exécutées'' hinzu, was im Deutschen nicht steht – allerdings ist ''nicht vollzogen werden'' ähnlich. Prüfung: Der deutsche Satz hat ''nicht vollzogen werden können'', die französische Übersetzung hat ''levées ou non exécutées''. ''Non exécutées'' entspricht ''nicht vollzogen''. Korrektur: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«développement»: Der deutsche Satz sagt ''Laut Begründung'', was im Französischen amtlich ''motivazione'' wäre, nicht ''développement''. ''Développement'' ist die französische Entsprechung für ''Begründung'' bei einem Vorstoss. Laut Anweisung: ''Im Französischen heisst die Begründung eines Vorstosses amtlich «développement»''. Also ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«être levées»: Der deutsche Satz sagt ''sollen dann aufgehoben werden'', die Übersetzung sagt ''devraient alors être levées'' – ''devraient'' statt ''sollen''. Laut Anweisung: «doit» oder «devrait» für «soll» sind kein Befund. Also ok.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«en Suisse»: Der deutsche Satz sagt ''eine Wiedereingliederung in die Schweiz'', die Übersetzung sagt ''une réinsertion en Suisse''. Das scheint gleich. Aber: Der deutsche Satz lautet genau ''eine Wiedereingliederung in die Schweiz'', die Übersetzung hat ''une réinsertion en Suisse''. Warte – der deutsche Originalsatz in fr.summary.3 sagt ''die Wiedereingliederung in die Gesellschaft'', nicht ''in die Schweiz''. Vergleich: fr.summary.3 = ''Wiedereingliederung in die Gesellschaft'', fr.summaryEasy.4 = ''Wiedereingliederung in die Schweiz''. Das ist ein Unterschied zwischen summary und summaryEasy, aber die Frage ist nur, ob die Übersetzung den deutschen Satz korrekt wiedergibt. Der deutsche Satz für fr.summaryEasy.4 lautet ''eine Wiedereingliederung in die Schweiz'', die Übersetzung sagt ''une réinsertion en Suisse''. Das passt. Aber ''réinsertion'' statt ''Wiedereingliederung'' ist nur Wortwahl. Also ok? Nein, warte: ''réinsertion'' vs ''réintégration'' – ''réinsertion'' ist korrekt für ''Wiedereingliederung''. Also ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«quindi»: Der deutsche Satz sagt nicht, dass die Massnahmen deshalb aufgehoben werden sollen (Kausalität fehlt).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«in Svizzera»: Der deutsche Satz sagt «Wiedereingliederung in die Schweiz», die Übersetzung sagt «reinserimento in Svizzera» – aber «in die Schweiz» bezieht sich auf den Ort der Massnahme, nicht auf die Wiedereingliederung selbst; zudem fehlt «faktisch»/«di fatto».'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Strafgesetzbuches, um den Widerspruch zwischen stationären therapeutischen Massnahmen und der obligatorischen Landesverweisung zu beheben.
+  quote: Der Bundesrat wird beauftragt, eine dahingehende Änderung des Strafgesetzbuches (StGB) vorzulegen, dass der Widerspruch zwischen dem Vollzug stationärer therapeutischen Massnahmen im Sinne von Artikel 59 StGB und der in Artikel 66a StGB vorgesehenen, gerichtlich angeordneten obligatorischen Landesverweisung beseitigt wird.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1dec98a45c0e62ef
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263516
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17682
+    outputTokens: 1872
+    seconds: 30.3
+    calls: 8
+    chf: 0.004285
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«wenn eine Landesverweisung angeordnet wurde»: Das Zitat sagt «nach Anordnung der Landesverweisung», nicht «wenn eine Landesverweisung angeordnet wurde». Der Satz lässt offen, ob dies zusätzliche Bedingungen impliziert, aber das ist keine neue Tatsache. Korrektur: Der Satz ist eigentlich ok, da «nach Anordnung» und «wenn angeordnet wurde» inhaltlich gleichbedeutend sind. Nach genauer Prüfung: ok'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Regeln für die Landesverweisung ändern»: Die Zitate sprechen von einem Grundsatz für den Vorrang der Landesverweisung gegenüber therapeutischen Massnahmen, nicht von einer Änderung von Regeln für die Landesverweisung allgemein.'
+    previous:
+      de.summary.2: Stationäre therapeutische Massnahmen in der Schweiz sollen aufgehoben oder nicht vollzogen werden können, wenn eine Landesverweisung angeordnet wurde.
+      de.summaryEasy.1: Eine Motion will Regeln für die Landesverweisung ändern.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.1, it.summary.2, it.summaryEasy.1]

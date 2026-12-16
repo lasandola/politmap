@@ -9,12 +9,13 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from ..paths import RAW
 from . import compare, store
 from . import run as runner
 from .budget import Budget
 from .checks import apply_rule_checks
 from .llm import make_client
-from .settings import load_text_settings
+from .settings import TEXT_KINDS, load_text_settings
 from .source import find_snapshots, load_sources
 from .topics import load_topic_fields
 
@@ -81,8 +82,43 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="auch fehlerfreie Texte eines anderen Modells neu schreiben",
     )
     run.add_argument("--no-lms", action="store_true")
+    forced = run.add_mutually_exclusive_group()
+    forced.add_argument(
+        "--rewrite",
+        metavar="TEXTARTEN",
+        help="nur mit --ids: diese gesperrten Textarten jetzt neu schreiben, z. B. "
+        "summary,summaryEasy (auch nach einem früheren Neuschreiben, nie mit Eingriff)",
+    )
+    forced.add_argument(
+        "--regenerate",
+        action="store_true",
+        help="nur mit --ids: Geschäfte von Grund auf neu schreiben (löscht review.kinds, "
+        "review.status unreviewed, Verlauf bleibt)",
+    )
 
     actions.add_parser("status", help="Übersicht über content/businesses/")
+
+    dash = actions.add_parser(
+        "dashboard", help="Daten für das Dashboard KI-Texte (JSON, nur hinter dem Login)"
+    )
+    dash.add_argument(
+        "--export", type=Path, required=True, help="Ordner mit den Exporten <rat>-<session>.json"
+    )
+    dash.add_argument("--out", type=Path, required=True, help="Ziel (JSON)")
+    dash.add_argument("--raw", type=Path, help="Rohdaten (Ordner mit parl_ws/), optional")
+    dash.add_argument("--content", type=Path, default=store.CONTENT, help=argparse.SUPPRESS)
+    dash.add_argument("--legislature", type=int, help="Legislatur (Standard: die neuste im Export)")
+    dash.add_argument("--commit", help="Stand von main (Standard: git rev-parse --short HEAD)")
+
+    draft = actions.add_parser(
+        "apply-draft", help="Entwurf aus dem Dashboard KI-Texte übernehmen (Freigabe von Hand)"
+    )
+    draft.add_argument("draft", type=Path, help="Entwurf (JSON) aus /redaktion/api/publish")
+    draft.add_argument("--summary", type=Path, help="Zusammenfassung (Markdown) in diese Datei")
+    draft.add_argument(
+        "--raw", type=Path, default=RAW, help="Rohdaten (für Zitate und Namen), Standard data/raw"
+    )
+    draft.add_argument("--content", type=Path, default=store.CONTENT, help=argparse.SUPPRESS)
 
     topics = actions.add_parser("topics", help="Themenfelder der Geschäfte (regelbasiert)")
     selection(topics)
@@ -184,7 +220,21 @@ def _check(args, settings) -> None:
     print(dict(counts) or "Keine Dateien in content/businesses/")
 
 
+def _forced_kinds(args) -> tuple[str, ...] | None:
+    """--rewrite und --regenerate: nur mit --ids (ein Klick im Dashboard, ein Geschäft)."""
+    if (args.rewrite is not None or args.regenerate) and not args.ids:
+        raise SystemExit("--rewrite und --regenerate nur zusammen mit --ids")
+    if args.rewrite is None:
+        return None
+    kinds = [x.strip() for x in args.rewrite.split(",") if x.strip()]
+    unknown = [k for k in kinds if k not in TEXT_KINDS]
+    if not kinds or unknown or len(set(kinds)) != len(kinds):
+        raise SystemExit(f"--rewrite: Textarten mit Komma, je einmal aus {', '.join(TEXT_KINDS)}")
+    return tuple(k for k in TEXT_KINDS if k in kinds)
+
+
 def _run(args, settings) -> None:
+    rewrite = _forced_kinds(args)
     sel = _selection(args, settings)
     writer = settings.model(args.writer or settings.default("writer"))
     checker = settings.model(args.checker or settings.default("checker"))
@@ -196,6 +246,8 @@ def _run(args, settings) -> None:
         force=args.force,
         no_lms=args.no_lms,
         replace_other_writer=args.replace_writer,
+        regenerate=args.regenerate,
+        rewrite=rewrite,
     )
     summary = runner.summary_markdown(result, settings)
     if args.summary:
@@ -213,6 +265,60 @@ def _run(args, settings) -> None:
         print(f"Direkt veröffentlichbar: {len(data['publishable'])}, Liste: {args.publishable}")
     if result.error:
         raise SystemExit(f"Abbruch: {result.error}")
+
+
+def _dashboard(args, settings) -> None:
+    from . import dashboard
+
+    if not args.export.is_dir():
+        raise SystemExit(f"--export: Ordner fehlt: {args.export}")
+    data = dashboard.build(
+        settings,
+        args.export,
+        raw=args.raw,
+        content=args.content,
+        legislature=args.legislature,
+        commit=args.commit,
+    )
+    if not data["businesses"]:
+        raise SystemExit("Keine Geschäfte gefunden: Exporte oder Rohdaten prüfen")
+    dashboard.write(data, args.out)
+    print(f"{dashboard.summary_line(data)} -> {args.out}")
+
+
+def _apply_draft(args, settings) -> None:
+    from . import review
+
+    def fail(message: str) -> None:
+        if args.summary:
+            args.summary.parent.mkdir(parents=True, exist_ok=True)
+            args.summary.write_text(review.summary_markdown(review.Result(), message), "utf-8")
+        raise SystemExit(f"Entwurf nicht übernommen: {message}")
+
+    try:
+        draft = review.parse(review.load(args.draft), settings)
+        sources, names = {}, None
+        if draft:
+            snapshots = find_snapshots(args.raw)
+            if not snapshots:
+                raise review.DraftError(f"keine Rohdaten unter {args.raw} (--raw)")
+            sources = load_sources(
+                snapshots, settings.languages, settings.source_fields, set(draft), glossary=False
+            )
+            names = runner.names_for(snapshots, settings)
+        result = review.apply_draft(draft, settings, sources, names, args.content)
+    except review.DraftError as e:
+        fail(str(e))
+        return
+    text = review.summary_markdown(result)
+    if args.summary:
+        args.summary.parent.mkdir(parents=True, exist_ok=True)
+        args.summary.write_text(text, encoding="utf-8")
+    for line in review.commit_lines(result):
+        print(line)
+    print(f"Entwurf übernommen: {len(result.changes)} Änderungen, {len(result.written)} Dateien")
+    if result.hard:
+        print(f"Neue harte Befunde: {len(result.hard)} (siehe Zusammenfassung)")
 
 
 def _status() -> None:
@@ -333,6 +439,10 @@ def run(args: argparse.Namespace) -> None:
         _check(args, settings)
     elif command == "run":
         _run(args, settings)
+    elif command == "dashboard":
+        _dashboard(args, settings)
+    elif command == "apply-draft":
+        _apply_draft(args, settings)
     elif command == "topics":
         _topics(args, settings)
     elif command == "compare":
