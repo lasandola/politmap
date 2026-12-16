@@ -27,15 +27,57 @@ texts:
     summaryEasy:
     - text: Eine Motion will Arbeitsplätze in der Schweiz schützen.
       facts: [f1]
-    - text: Unternehmen mit Mehrheitsbeteiligung des Bundes sollen keine Stellen ins Ausland verlagern.
+    - text: Unternehmen mit Bundesbeteiligung sollen keine Stellen ins Ausland verlegen.
       facts: [f1]
-    - text: Die Schweizerische Post plant laut Begründung den Abbau von 200 IT-Stellen in der Schweiz.
+    - text: Laut Begründung will die Schweizerische Post bis 2030 200 IT-Stellen in der Schweiz abbauen.
       facts: [f2]
-    - text: Stattdessen sollen bis 2030 200 neue Stellen in Portugal entstehen.
+    - text: Laut Begründung sollen bis 2030 200 neue Stellen in Portugal entstehen.
       facts: [f2]
-    - text: Der Bundesrat befürchtet eine schlechtere Konkurrenzfähigkeit der Unternehmen.
-      facts: [f5]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les entreprises détenues majoritairement par la Confédération ne délocalisent pas d'emplois.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification des bases légales afin d'empêcher la délocalisation d'emplois à l'étranger par des entreprises ayant leur siège en Suisse et détenues majoritairement par la Confédération.
+      facts: [f1]
+    - text: Selon le développement, La Poste Suisse prévoit de créer 200 postes de travail informatiques au Portugal d'ici à 2030 et de supprimer simultanément un nombre équivalent de postes en Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral explique qu'une restriction de la liberté entrepreneuriale pourrait nuire à la compétitivité des entreprises et propose le Rejet de la Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Motion veut protéger les emplois en Suisse.
+      facts: [f1]
+    - text: Les entreprises avec participation de la Confédération ne doivent pas délocaliser de postes.
+      facts: [f1]
+    - text: Selon le développement, La Poste Suisse veut supprimer 200 postes informatiques en Suisse d'ici à 2030.
+      facts: [f2]
+    - text: Selon le développement, 200 nouveaux postes doivent être créés au Portugal d'ici à 2030.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le aziende a partecipazione maggioritaria della Confederazione non delocalizzino posti di lavoro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali per impedire la delocalizzazione di posti di lavoro all'estero da parte di aziende con sede in Svizzera e a partecipazione maggioritaria della Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, la Posta Svizzera intende creare 200 posti di lavoro nel settore IT in Portogallo entro il 2030 e, contemporaneamente, eliminararne un numero equivalente in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale afferma che una limitazione della libertà imprenditoriale potrebbe compromettere la competitività delle aziende e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole proteggere i posti di lavoro in Svizzera.
+      facts: [f1]
+    - text: Le aziende a partecipazione della Confederazione non devono delocalizzare posti di lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, la Posta Svizzera vuole eliminare 200 posti IT in Svizzera entro il 2030.
+      facts: [f2]
+    - text: Secondo la motivazione, entro il 2030 devono nascere 200 nuovi posti in Portogallo.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
 facts:
 - id: f1
@@ -73,55 +115,85 @@ checks:
   rules:
   - check: number_not_in_quotes
     level: fail
-    lang: de
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 200, 2030'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
     text: summaryEasy
     sentence: 3
-    detail: 'Zahl ohne Beleg: 200'
-  - check: missing_attribution
+    detail: 'Zahl ohne Beleg: 200, 2030'
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: number_not_in_quotes
     level: fail
-    lang: de
+    lang: fr
     text: summaryEasy
     sentence: 4
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    detail: 'Zahl ohne Beleg: 200, 2030'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 200, 2030'
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 200, 2030'
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: number_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 200, 2030'
   - check: readability
     level: warn
-    lang: de
-    text: summaryEasy
-    detail: Lesbarkeit 53.3, Richtwert 60
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
     lang: it
     text: summaryEasy
-    detail: Text fehlt
-  - check: ai_check_missing
-    level: warn
-    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
-  ai: null
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 825c8b465b01
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«plant»: Das Zitat sagt, die Post hat ''entschieden'', nicht dass sie ''plant''.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«und beantragt die Ablehnung der Motion»: Die Ablehnung steht im responseProposal, nicht im response-Zitat; der Satz suggeriert aber, beide Zitate stammen aus derselben Aussage des Bundesrats.'
+    usage:
+      inputTokens: 5572
+      outputTokens: 895
+      seconds: 10.0
+      calls: 3
+      chf: 0.006028
+      structuredOutput: json_schema
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:26:58+00:00'
@@ -129,13 +201,13 @@ source:
   hash: sha256:21d5809056a96beb
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254111
 generated:
-  date: '2026-12-15'
+  date: '2026-12-16'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.16.1
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -231,11 +303,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 7942
-    outputTokens: 1123
-    seconds: 19.2
-    calls: 4
-    chf: 0.002038
+    inputTokens: 21719
+    outputTokens: 2701
+    seconds: 64.0
+    calls: 9
+    chf: 0.005424
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -256,5 +328,82 @@ generated:
     error: 'gemma-4-31b: keine gültige Antwort (de.summaryEasy.3: Zahl ohne Beleg steht noch im Satz: 200)'
   translation:
     from: de
-    languages: []
-    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: missing_attribution, number_not_in_quotes'
+    languages: [fr, it]
+  firstDate: '2026-12-15'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Eine Motion will Arbeitsplätze in der Schweiz schützen.
+      - Unternehmen mit Mehrheitsbeteiligung des Bundes sollen keine Stellen ins Ausland verlagern.
+      - Die Schweizerische Post plant laut Begründung den Abbau von 200 IT-Stellen in der Schweiz.
+      - Stattdessen sollen bis 2030 200 neue Stellen in Portugal entstehen.
+      - Der Bundesrat befürchtet eine schlechtere Konkurrenzfähigkeit der Unternehmen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 200, 2030'
+      sentences: [fr.summary.2, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.2, it.summaryEasy.3, it.summaryEasy.4]
+      changedSentences: 2
+    accepted: true
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 13777
+        outputTokens: 1578
+        seconds: 44.8
+        calls: 5
+        chf: 0.003387
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5572
+        outputTokens: 895
+        seconds: 10.0
+        calls: 3
+        chf: 0.006028
+        structuredOutput: json_schema
