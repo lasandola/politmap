@@ -70,6 +70,10 @@ export interface KindInfo {
   langs: Record<Lang, KindState>
   // gültig übersteuert: nur Sprachen mit gültiger Freigabe von Hand (Hash passt)
   overridden: Overrides
+  // Sprachen, in denen ein Satz oder ein Beleg dieser Sätze ein Ratsmitglied mit Vor- und
+  // Nachnamen nennt (seit config/texts.yaml 0.19.0, nur wenn mit Rohdaten gebaut, sonst leer):
+  // gesperrt, person_name dort nie übersteuerbar (docs/texte.md, «Voller Name»)
+  fullName: Lang[]
 }
 export interface ReviewKind {
   status: 'approved' | 'rejected'
@@ -139,7 +143,8 @@ export function normalize(raw: unknown): KiData {
       const ks = (typeof ki.state === 'string' ? ki.state : state === 'ohne' ? 'ohne' : 'offen') as KindState
       const langs = {} as Record<Lang, KindState>
       for (const l of LANGS) langs[l] = (isObj(ki.langs) && typeof ki.langs[l] === 'string' ? ki.langs[l] : ks) as KindState
-      kinds[k] = { state: ks, online: typeof ki.online === 'boolean' ? ki.online : undefined, why: strs(ki.why), langs, overridden: overridesOf(ki.overridden) }
+      const fullName = LANGS.filter((l) => strs(ki.fullName).includes(l))
+      kinds[k] = { state: ks, online: typeof ki.online === 'boolean' ? ki.online : undefined, why: strs(ki.why), langs, overridden: overridesOf(ki.overridden), fullName }
     }
     businesses.push({
       id: b.id,
@@ -290,9 +295,12 @@ export function hardFindings(b: Business, kind: Kind, lang: Lang): Finding[] {
 // erkennen»): an der Textart K, wenn sein check in kinds[K].overridden seiner Sprache steht (ohne
 // Sprache: der gewählten); ohne Textart, wenn er dort in jeder Sprache steht. Pro Textart gerechnet,
 // nicht aus findings[].overridden (das gilt nur, wenn er überall übersteuert ist). Regeln aus
-// NO_OVERRIDE sind nie übersteuert.
+// NO_OVERRIDE sind nie übersteuert, die Namensregel nie in einer Sprache mit vollem Namen
+// (die Daten nennen sie dort ohnehin nicht unter overridden).
 export function overriddenIn(b: Business, f: Finding, kind: Kind, lang: Lang): boolean {
   if (!isFail(f) || !f.hard || NO_OVERRIDE.includes(f.check)) return false
+  const full = b.kinds[kind].fullName
+  if (f.check === NAME_CHECK && (f.kind == null ? full.length > 0 : full.includes(f.lang ?? lang))) return false
   const over = b.kinds[kind].overridden
   if (f.kind == null) return LANGS.every((l) => over[l]?.includes(f.check))
   return f.kind === kind && !!over[f.lang ?? lang]?.includes(f.check)
@@ -505,9 +513,12 @@ export function clearEdit(draft: Draft, b: Business, slot: { kind: Kind; lang: L
 // sonst ginge ein gesetztes Häkchen beim Speichern still verloren, und eine Bearbeitung mit neuem
 // Befund person_name liesse den ganzen Entwurf scheitern. override gilt nur für Sprachen der
 // Freigabe: Mit der ersten Regel kommt die Sprache in die Freigabe, mit der letzten geht sie
-// wieder hinaus, ausser sie stand schon vorher darin (held). Ohne Bearbeitung nichts.
-export function setEditOverride(draft: Draft, b: Business, kind: Kind, lang: Lang, checks: readonly string[], on: boolean, hardList: readonly string[] = []): Draft {
-  if (!draftEdits(draft, b, kind, lang).length) return draft
+// wieder hinaus, ausser sie stand schon vorher darin (held). Ohne Bearbeitung nichts. Die
+// Namensregel nie in einer Sprache mit vollem Namen (fullName): Der Workflow lehnte ab.
+export function setEditOverride(draft: Draft, b: Business, kind: Kind, lang: Lang, wanted: readonly string[], on: boolean, hardList: readonly string[] = []): Draft {
+  const named = fullNameIn(b, kind, lang)
+  const checks = named ? wanted.filter((c) => c !== NAME_CHECK) : wanted
+  if ((wanted.length && !checks.length) || !draftEdits(draft, b, kind, lang).length) return draft
   return withBiz(draft, b, (d) => {
     const cur = d.actions.find((x) => x.kind === kind)
     if (cur && cur.action !== 'approve') return d
@@ -515,6 +526,7 @@ export function setEditOverride(draft: Draft, b: Business, kind: Kind, lang: Lan
     const held = { ...d.held }
     if (!(key in held)) held[key] = cur?.languages.includes(lang) ? [...(cur.override?.[lang] ?? [])] : null
     const rules = new Set(cur?.override?.[lang] ?? [])
+    if (named) rules.delete(NAME_CHECK)
     for (const c of checks) {
       if (on) rules.add(c)
       else rules.delete(c)
@@ -605,8 +617,13 @@ export function shownSentences(draft: Draft, b: Business, kind: Kind, lang: Lang
 // Befund person_name nur mit diesem Übersteuern übernimmt. Beide Häkchen einer bearbeiteten
 // Sprache schreiben direkt in den Entwurf (setEditOverride), die übrigen erst mit «Freigeben».
 // approved: gültig von Hand freigegeben (langs = hand); eine neue Freigabe fügt Sprachen hinzu,
-// die alten bleiben mit ihrem Übersteuern.
+// die alten bleiben mit ihrem Übersteuern. Nennt ein Satz oder Beleg ein Ratsmitglied mit vollem
+// Namen (kinds[K].fullName), hilft nur Bearbeiten ohne den Namen: ohne Bearbeitung nicht
+// freizugeben, kein Übersteuern (die Sprache bliebe gesperrt), und nie «Namensregel übersteuern»,
+// auch nicht bei einer bearbeiteten Sprache (der Workflow lehnte den ganzen Entwurf ab).
 export const NAME_CHECK = 'person_name'
+export const FULL_NAME = 'Satz oder Beleg nennt ein Ratsmitglied mit vollem Namen'
+export const FULL_NAME_HINT = `${FULL_NAME}: nur Bearbeiten ohne Namen hilft`
 // Nie übersteuerbar, wie review.not_overridable in config/texts.yaml (Proben: scripts/ki-model.test.mjs
 // gegen die Konfiguration, tests/redaktion_test.php gegen NOT_OVERRIDABLE im Zugang): Ohne Satz gibt
 // es nichts freizugeben, und die Website zeigt das Zitat eines Belegs als amtlichen Wortlaut (die
@@ -624,6 +641,7 @@ export interface ApproveOption {
   checks: string[] // Regeln, die «harte Regel übersteuern» nennt (Folge wie `hard` der Daten)
   needsOverride: boolean // Freigabe nur mit «harte Regel übersteuern»
   nameOverride: boolean // bearbeitete Sprache: eigenes Häkchen «Namensregel übersteuern»
+  fullName: boolean // Satz oder Beleg nennt ein Ratsmitglied mit vollem Namen (kinds[K].fullName)
   viaEdit: boolean
   approved: boolean
 }
@@ -645,23 +663,29 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
     const hasText = sentencesOf(b, kind, l).length > 0
     const all = hardOrder(hard.map((f) => f.check), hardList)
     const blocked = all.filter((c) => NO_OVERRIDE.includes(c))
+    const named = fullNameIn(b, kind, l)
     // Offen für eine neue Freigabe: mit Text, und noch nicht gültig freigegeben oder bearbeitet
     const open = hasText && (viaEdit || !approved)
+    // Übersteuerbar: ohne NO_OVERRIDE, die Namensregel nicht bei vollem Namen
+    const rules = all.filter((c) => !NO_OVERRIDE.includes(c) && !(named && c === NAME_CHECK))
+    // Ohne Bearbeitung sperrt ein voller Name wie eine nie übersteuerbare Regel
+    const stuck = hasText && !viaEdit && !approved && (blocked.length > 0 || named)
     // Bei einer bearbeiteten Sprache hat die Namensregel ihr eigenes Häkchen
-    const checks = open && !blocked.length ? all.filter((c) => !NO_OVERRIDE.includes(c) && !(viaEdit && c === NAME_CHECK)) : []
+    const checks = open && !stuck && !blocked.length ? rules.filter((c) => !(viaEdit && c === NAME_CHECK)) : []
     const needsOverride = open && !viaEdit && checks.length > 0
-    const stuck = hasText && !viaEdit && !approved && blocked.length > 0
+    const why = [blocked.length ? `nicht freizugeben, nie übersteuerbar: ${ruleNames(hard, blocked, labels)}` : '', named ? FULL_NAME_HINT : ''].filter(Boolean).join(' · ')
     const o: ApproveOption = {
       allowed: hasText && !stuck,
-      reason: !hasText ? 'kein Text in dieser Sprache' : stuck ? `nicht freizugeben, nie übersteuerbar: ${ruleNames(hard, blocked, labels)}` : null,
+      reason: !hasText ? 'kein Text in dieser Sprache' : stuck ? why : null,
       hard,
       blocked,
       note: null,
       open,
-      rules: all.filter((c) => !NO_OVERRIDE.includes(c)),
+      rules,
       checks,
       needsOverride,
-      nameOverride: hasText && viaEdit && nameRule,
+      nameOverride: hasText && viaEdit && nameRule && !named,
+      fullName: named,
       viaEdit,
       approved,
     }
@@ -681,7 +705,8 @@ const ruleNames = (hard: Finding[], checks: readonly string[], labels: Record<st
 // Hinweis bei der Sprache im Feld «… freigeben», mit den Regeln, die dort gerade übersteuert sind
 // (Häkchen gesetzt oder, bei einer bearbeiteten Sprache, im Entwurf): «harte Regel: …» für die
 // übrigen, «übersteuert: …» für diese; «lässt sich erst mit …» nur, solange nichts übersteuert ist.
-// Nicht freizugeben: der Grund nennt die nie übersteuerbare Regel, der Hinweis die übrigen.
+// Nicht freizugeben: der Grund nennt die nie übersteuerbare Regel bzw. den vollen Namen, der
+// Hinweis die übrigen; bei einer bearbeiteten Sprache steht der volle Name im Hinweis.
 export function langNote(o: ApproveOption, over: readonly string[], labels: Record<string, string>): string | null {
   if (!o.open) return null
   const done = o.rules.filter((c) => over.includes(c))
@@ -690,6 +715,7 @@ export function langNote(o: ApproveOption, over: readonly string[], labels: Reco
     left.length ? `harte Regel: ${ruleNames(o.hard, left, labels)}` : '',
     done.length ? `übersteuert: ${ruleNames(o.hard, done, labels)}` : '',
     o.blocked.length && o.allowed ? `harte Regel, nie übersteuerbar: ${ruleNames(o.hard, o.blocked, labels)}` : '',
+    o.fullName && o.allowed ? FULL_NAME_HINT : '',
     o.needsOverride && !done.length ? 'lässt sich erst mit «harte Regel übersteuern» freigeben' : '',
   ].filter(Boolean)
   return parts.length ? parts.join(' · ') : null
@@ -739,7 +765,7 @@ export function approveChoice(opts: Record<Lang, ApproveOption>, sel: ApproveSel
   const languages = LANGS.filter((l) => (opts[l].viaEdit ? !!ap?.languages.includes(l) : sel.langs.includes(l) && selectable(opts[l], ticked(l))))
   const override: Overrides = {}
   for (const l of languages) {
-    const checks = opts[l].viaEdit ? (ap?.override?.[l] ?? []) : ticked(l) ? opts[l].checks : []
+    const checks = (opts[l].viaEdit ? (ap?.override?.[l] ?? []) : ticked(l) ? opts[l].checks : []).filter((c) => !(opts[l].fullName && c === NAME_CHECK))
     if (checks.length) override[l] = hardOrder(checks, hardList.length ? hardList : [NAME_CHECK])
   }
   return { languages, override }
@@ -825,6 +851,18 @@ export function blockedHint(opts: Record<Lang, ApproveOption>, labels: Record<st
   const why = `${name} lässt sich nie übersteuern: Die Website zeigt das Zitat als amtlichen Wortlaut.`
   if (quote.every((f) => f.kind != null && f.sentence != null)) return `${why} Den Satz mit einem anderen Beleg bearbeiten oder neu schreiben lassen.`
   return `${why} Der Befund hängt an einem Beleg der Belegliste, nicht an einem Satz; Bearbeiten und «Neu schreiben lassen» ändern die Belegliste nicht. Hilft nur «Von Grund auf neu schreiben lassen» (neue Belegliste); der Knopf erscheint, wenn eine Textart abgelehnt ist (ablehnen, speichern, nach dem nächsten Website-Lauf).`
+}
+
+// Was bei einem vollen Namen hilft (kinds[K].fullName), für das Feld «… freigeben»; ohne: null
+export function fullNameHint(opts: Record<Lang, ApproveOption>): string | null {
+  const langs = LANGS.filter((l) => opts[l].fullName)
+  if (!langs.length) return null
+  return `Ein voller Name (Vor- und Nachname) eines Ratsmitglieds lässt sich nie übersteuern, auch nicht mit «Namensregel übersteuern» (${langs.join(', ')}). Den Satz ohne den Namen bearbeiten; steht der Name in einem Beleg, einen Beleg ohne Namen wählen.`
+}
+
+// Sprache mit vollem Namen in dieser Textart (kinds[K].fullName)
+export function fullNameIn(b: Business, kind: Kind, lang: Lang): boolean {
+  return b.kinds[kind].fullName.includes(lang)
 }
 
 // Übersteuern in Worten, z. B. «fr Satz ohne Beleg; it Name eines Ratsmitglieds»

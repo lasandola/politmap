@@ -4,7 +4,9 @@
 // Schreibt nur src/content/seiten/<seite>.json für Seiten aus schema.json; alles andere bricht ab.
 // KI-Texte (Teil `businesses`, Dashboard): hier nur Form und Stand prüfen und die Aktionen ohne
 // Satztext auflisten (Commit-Text, mit übersteuerten harten Regeln); die Dateien ändert danach
-// `python -m pipeline.texts apply-draft`.
+// `python -m pipeline.texts apply-draft`. Namen von Ratsmitgliedern (neue Namen in einer
+// Bearbeitung, ein voller Name bei override person_name) prüft erst die Pipeline: Die Namen
+// kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

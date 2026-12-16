@@ -15,6 +15,7 @@ import {
   type RunKind,
   type RunRequest,
   ACTION_LABEL,
+  FULL_NAME,
   GROUPS,
   KINDS,
   KIND_LABEL,
@@ -42,6 +43,8 @@ import {
   draftSize,
   filterList,
   findingLabel,
+  fullNameHint,
+  fullNameIn,
   handLangs,
   inSession,
   intervention,
@@ -727,6 +730,9 @@ const EXPLAIN = {
   edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter. Ein neuer harter Befund aus der Bearbeitung erscheint nach dem nächsten Website-Lauf; dann lässt er sich mit «harte Regel übersteuern» freigeben.',
   editName:
     'Ausnahme Namensregel: Erkennt sie in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den ganzen Entwurf nicht, damit kein Name ins öffentliche Repo kommt. Irrt die Regel, gleich hier unter «… freigeben» bei dieser Sprache «Namensregel übersteuern» setzen. Ein voller Name lässt sich nie übersteuern.',
+  // Sprache mit vollem Namen (kinds[K].fullName): kein «Namensregel übersteuern»
+  editFullName:
+    'In dieser Textart und Sprache nennt ein Satz oder Beleg ein Ratsmitglied mit vollem Namen (Vor- und Nachname); das lässt sich nie übersteuern. Jeden Satz mit dem Namen ohne ihn schreiben und nur Belege ohne Namen wählen, sonst bleibt die Sprache gesperrt. Nennt die Bearbeitung einen neuen Namen, übernimmt der Workflow den ganzen Entwurf nicht.',
 }
 
 // Harter Befund: «hart» und sperrend; in dieser Textart und Sprache von Hand übersteuert:
@@ -782,7 +788,10 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, picks,
   if (rk?.status === 'rejected') handNote = ` · von Hand abgelehnt${on}`
   else if (rk?.status === 'approved') {
     handNote = hand.length ? ` · von Hand freigegeben${on} (${langList(hand)})` : ` · Freigabe von Hand${on}`
-    if (stale.length) handNote += ` · ohne Wirkung in ${langList(stale)} (Text seither geändert oder harte Regel)`
+    if (stale.length) {
+      const named = stale.every((l) => fullNameIn(b, kind, l))
+      handNote += ` · ohne Wirkung in ${langList(stale)} (${named ? 'voller Name' : 'Text seither geändert oder harte Regel'})`
+    }
   }
   const kept = overrideText(k.overridden, data.labels)
   if (kept) handNote += ` · harte Regel übersteuert: ${kept}`
@@ -911,6 +920,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, picks,
           </div>
           <p className="ki-small">
             In {lang}: {STATE_LABEL[k.langs[lang]]}
+            {fullNameIn(b, kind, lang) ? ` · ${FULL_NAME}` : ''}
             {handNote}
             {rk?.edited?.length ? ` · bearbeitet (${langList(rk.edited)})` : ''}
           </p>
@@ -943,6 +953,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, picks,
                           text={s.text}
                           facts={s.facts}
                           nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
+                          fullName={fullNameIn(b, kind, lang)}
                           onDone={(e) => {
                             if (e) setDraft((d) => setEditKeeping(d, b, e, picks[pickKey(b, kind)] ?? null, labels, data.hard))
                             setEditing(null)
@@ -1135,6 +1146,7 @@ function Actions({
   const looseFinding = offered.some((l) => opts[l].hard.some((f) => f.kind == null && !NO_OVERRIDE.includes(f.check)))
   const stacked = LANGS.some((l) => canOverride(opts[l]) || opts[l].nameOverride)
   const blocked = blockedHint(opts, labels)
+  const named = fullNameHint(opts)
   const ruleNames = (checks: string[]) => checks.map((c) => labels[c] || c).join(', ')
   const editOver = (l: Lang) => draftOverride(draft, b, kind, l)
   const id = useId()
@@ -1238,11 +1250,12 @@ function Actions({
           )}
           {LANGS.some((l) => opts[l].nameOverride) && (
             <p className="ki-small">
-              «Namensregel übersteuern» bei einer bearbeiteten Sprache: Erkennt die Regel in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den Entwurf nur so. Die
-              Regel sucht Nachnamen und trifft auch gleichlautende Wörter.
+              «Namensregel übersteuern» bei einer bearbeiteten Sprache: Erkennt die Regel in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den Entwurf nur so. Das
+              hilft nur bei Fehlalarmen der Nachnamen (gleichlautende Wörter), nie bei einem vollen Namen.
             </p>
           )}
           {blocked && <p className="ki-small ki-warn">{blocked}</p>}
+          {named && <p className="ki-small ki-warn">{named}</p>}
           <p className="ki-small ki-choice" role="status">
             {choiceText(own, labels, opts)}
             {loose ? ' Noch nicht übernommen.' : ''}
@@ -1302,6 +1315,7 @@ function EditForm({
   text,
   facts,
   nameRule,
+  fullName,
   onDone,
 }: {
   b: Business
@@ -1311,6 +1325,7 @@ function EditForm({
   text: string
   facts: string[]
   nameRule: boolean
+  fullName: boolean
   onDone: (e: Parameters<typeof setEdit>[2] | null) => void
 }) {
   const [value, setValue] = useState(text)
@@ -1354,8 +1369,9 @@ function EditForm({
       )}
       <p className="ki-small">
         {EXPLAIN.edit}
-        {nameRule ? ` ${EXPLAIN.editName}` : ''}
+        {nameRule && !fullName ? ` ${EXPLAIN.editName}` : ''}
       </p>
+      {fullName && <p className="ki-small ki-warn">{EXPLAIN.editFullName}</p>}
       <div className="ki-row">
         <button
           type="button"
