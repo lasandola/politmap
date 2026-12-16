@@ -1330,6 +1330,7 @@ const de = {
     colsSub: (min: number) =>
       `Anteil der Muster an den gezählten Abstimmungen jeder Session. Schraffiert: vorläufig. Gestrichelt: unter ${min} gezählten Abstimmungen, kein Anteil. Zeigen, Antippen oder Tastatur blendet die Session ein.`,
     colsLabel: (council: string) => `${council}: Muster Session für Session`,
+    colsPick: (names: string) => `Muster ${names} in den Säulen hervorheben`,
     tipCounted: (n: number, provisional: boolean) => `${provisional ? 'vorläufig · ' : ''}${n} gezählte Abstimmungen`,
     tipOther: 'übrige',
     // Schlussabstimmungen nach Muster je Rat (Tafel DSLegislatur, 16.12.2026); Farben wie die Muster der Karte

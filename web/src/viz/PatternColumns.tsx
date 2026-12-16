@@ -3,6 +3,7 @@ import { scaleLinear } from 'd3'
 import type { PatternSessionPoint } from '../data/types'
 import { pct, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
+import { baselineShift } from '../lib/highlight'
 
 export interface ColumnSession {
   title: string
@@ -17,9 +18,12 @@ interface Props {
   label: string // Name der Grafik
   // Liste der Abstimmungen eines Musters (Stelle j) in einer Session, Ziel der Anzahl in der Karte
   countHref?: (sessionId: string, j: number) => string | null
+  // Gewähltes Muster (Stelle j): sein Anteil rutscht in jeder Säule an die Grundlinie, der Rest verblasst
+  pick?: number | null
 }
 
 const H = 120 // Höhe einer Säule bei 100 %
+const STACK_GAP = 1 // Lücke zwischen den Teilen einer Säule (styles.css, .pcol-stack)
 
 // Muster Session für Session: eine Säule pro Session, gestapelt die Anteile der
 // Muster (vier Stufen Cornflower), schraffiert vorläufig, gestrichelt unter der Mindestzahl (kein
@@ -30,7 +34,7 @@ const H = 120 // Höhe einer Säule bei 100 %
 // Jede Säule ist mindestens 20 px breit, ihre Trefferfläche reicht über die halbe Lücke (24 px, WCAG
 // 2.5.8); passen nicht alle, rollt die Grafik waagrecht, zu Beginn bei der neusten Session.
 // D3 nur für die Skala; alle Werte aus dem Export, die Seite rechnet keine Anteile nach.
-export function PatternColumns({ names, points, sessionOf, label, countHref }: Props) {
+export function PatternColumns({ names, points, sessionOf, label, countHref, pick = null }: Props) {
   const { m } = useI18n()
   const [active, setActive] = useState<number | null>(null)
   const [pinned, setPinned] = useState(false)
@@ -159,7 +163,18 @@ export function PatternColumns({ names, points, sessionOf, label, countHref }: P
           >
             <span className="pcol-stack" aria-hidden="true">
               {!pt.belowMinimum &&
-                rowsOf(pt).map((r) => <i key={r.j} className={`pat-${r.j + 1}`} style={{ height: `${y(r.share ?? 0).toFixed(1)}px` }} />)}
+                (() => {
+                  const rows = rowsOf(pt)
+                  const hs = rows.map((r) => Number(y(r.share ?? 0).toFixed(1)))
+                  const shift = baselineShift(hs, pick != null && pick < rows.length ? pick : null, STACK_GAP)
+                  return rows.map((r, j) => (
+                    <i
+                      key={r.j}
+                      className={`pat-${r.j + 1}${pick != null ? (r.j === pick ? ' pick' : ' off') : ''}`}
+                      style={{ height: `${hs[j]}px`, transform: shift[j] ? `translateY(${shift[j].toFixed(1)}px)` : undefined }}
+                    />
+                  ))
+                })()}
             </span>
           </button>
         ))}
