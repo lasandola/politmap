@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { Lang } from '../data/types'
+import { withViewTransition } from './motion.ts'
 
 // Adressschema (mit dem Bau-Thread vereinbart):
 //   /{lang}/{rat}/{zeitraum}/            Bilanz, z. B. /de/nr/5216/, später /de/nr/leg52/, /de/nr/all/
@@ -174,13 +176,45 @@ export function carriedSearch(fromPath: string, fromSearch: string, toPath: stri
   return keep.toString()
 }
 
-export function navigate(href: string, replace = false) {
+// Seitentyp für den Seitenwechsel (B8): Begleitseiten zählen je einzeln, sonst die Art der Seite.
+// Rat, Session, Zeitraum oder Sprache ändern den Typ nicht.
+export function pageKind(pathname: string): string {
+  const r = parseRoute(pathname)
+  return r.page === 'later' ? `later:${r.section}` : r.page
+}
+
+export interface NavigateOptions {
+  replace?: boolean // Adresse ersetzen statt neuer Verlaufseintrag (Weiterleitungen), nie mit Übergang
+  from?: Element | null // angetipptes Element, das als geteiltes Element mitwandert (B7, Gegenseite in Etappe 4)
+}
+
+// Was beim Seitenwechsel stehen bleibt (docs/ui.md, Bewegung): Kopf, Tab-Leiste am Handy und die
+// Kapsel Datenstand, jeweils nur, wenn sie vorher und nachher am selben Ort stehen
+const KEEP = [
+  ['.site-header', 'site-header'],
+  ['.tabbar', 'site-tabbar'],
+  ['.app-body .stand-cap', 'stand-cap'],
+] as const
+
+// Neue Seite fertig: kein Lade-Platzhalter mehr im Inhalt
+function bodyReady(): boolean {
+  return !document.querySelector('.app-body [aria-busy="true"]')
+}
+
+export function navigate(href: string, opts: boolean | NavigateOptions = false) {
+  const { replace = false, from = null } = typeof opts === 'boolean' ? { replace: opts } : opts
   const url = new URL(href, location.href)
   if (!url.search && location.search) url.search = carriedSearch(location.pathname, location.search, url.pathname)
-  if (replace) history.replaceState(null, '', url)
-  else history.pushState(null, '', url)
-  window.dispatchEvent(new Event(NAV_EVENT))
-  if (!replace && !url.hash) window.scrollTo(0, 0)
+  const change = () => {
+    if (replace) history.replaceState(null, '', url)
+    else history.pushState(null, '', url)
+    window.dispatchEvent(new Event(NAV_EVENT))
+    if (!replace && !url.hash) window.scrollTo(0, 0)
+  }
+  // Überblenden nur beim Wechsel des Seitentyps; bleibt er gleich (anderer Rat, andere Session, anderer
+  // Zeitraum), wechselt die Seite ohne Übergang (dort gleiten später die Marken)
+  if (replace || pageKind(location.pathname) === pageKind(url.pathname)) return change()
+  withViewTransition(() => flushSync(change), { from, keep: KEEP, ready: bodyReady })
 }
 
 // Ein Parameter der Adresse als Zustand (z. B. der Listenfilter ?q=): Eingaben schreiben ihn ohne neuen

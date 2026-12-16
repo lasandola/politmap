@@ -9,6 +9,7 @@ import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
 import { SeatHall } from './SeatHall'
 import { Link } from '../layout/Link'
+import { prefersReducedMotion } from '../lib/motion'
 
 // Kopf der Sessionsbilanz als Folienfolge (PLAN M3.10, Spec «Bilanz-Kopf als Folien»,
 // 11.12.2026). Eine Folie = ein Satz (h2) und ein Bild, das dasselbe zeigt: Musterzeichen, Zähler,
@@ -116,10 +117,6 @@ function onPicture(target: Element): boolean {
   return !!target.closest(PICTURE)
 }
 
-function reducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref }: Props) {
   const { lang, m } = useI18n()
   const counted = report.totals.counted
@@ -199,7 +196,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
   const n = slides.length
   const [idx, setIdx] = useState(0)
   const [said, setSaid] = useState('')
-  const [reduced] = useState(reducedMotion)
+  const [reduced] = useState(prefersReducedMotion)
   const backRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const refocus = useRef<'back' | 'next' | null>(null)

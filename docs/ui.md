@@ -1,6 +1,6 @@
 # Gestaltung, Wortlaut und Responsiv
 
-Stand: 15. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+Stand: 16. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
 dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Leitlinien
@@ -38,8 +38,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   in der Werkstatt und der Abstimmungsliste der Legislatur.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
 - Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband (wo es
-  noch steht) sticky darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
-  bei «reduzierte Bewegung».
+  noch steht) sticky darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
+  Bewegung nach dem Abschnitt «Bewegung».
 
 ## Fraktionen
 
@@ -207,6 +207,63 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   von 7: Titel», `aria-current="step"`) und springen wie Zurück und Weiter; der Balken bleibt schmal, die
   Trefferfläche reicht in den Rand. Leere Segmente in `--intro-seg`, mindestens 3:1 zur Fläche
   (WCAG 1.4.11), nicht `--hero-line` (10.12.2026).
+
+## Bewegung
+
+Entscheid A104. Werte in `web/src/styles.css` (`:root`), Abfragen in `web/src/lib/motion.ts`.
+
+- Ändern statt Erscheinen: bewegt wird, was sich in den Daten ändert. Was nur auftaucht (Seite,
+  Listenzeilen, Auswahlkarte), steht sofort da. Ausnahme: kurze Rückmeldung auf Bedienung (Zeigen,
+  Fokus, Antippen, Klappe, Tooltip), höchstens 160 ms und höchstens 4 px Weg.
+- Dieselbe Sache bleibt dieselbe Marke (Fraktion, Abstimmung, Session) und gleitet zum neuen Wert;
+  stabile React-Keys. Folge aus den Daten (Zeit, `displayOrder`), nie zufällig.
+- Bewegung trägt nie allein eine Aussage; nach einem Wechsel bleibt der alte Wert als hohle, blasse
+  Vorher-Marke. Zahlen im Text springen, sie zählen nie hoch. Keine Federkurven auf Skalen.
+- Lesende bestimmen das Tempo (A46): von selbst laufen nur Hero und Stories. Kurz und unterbrechbar:
+  ein neuer Klick startet vom aktuellen Stand.
+- Nicht: Schleifen, Unschärfe, Parallaxe, hochzählende Zahlen, Bewegung unter dem Zeiger, an das
+  Scrollen gekoppelte Datenwerte.
+
+Tokens:
+
+| Token | Wert | Wofür |
+| --- | --- | --- |
+| `--motion-feedback` | 140ms | Zeigen, Fokus, Antippen, Klappe, Farbe und Rahmen |
+| `--motion-switch` | 240ms | Ansicht umschalten, Hervorheben und Verblassen, Seitenwechsel |
+| `--motion-data` | 600ms | Marken gleiten zu neuen Werten |
+| `--motion-build` | 1200ms | Aufbau in Folge, gesamte Dauer |
+| `--motion-stagger` | 30ms | je Schritt einer Staffel, gesamt höchstens 400ms |
+| `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Erscheinen, Rückmeldung |
+| `--ease-move` | `cubic-bezier(0.5, 0, 0.2, 1)` | Gleiten zwischen zwei Werten |
+
+`linear` nur für Fortschritt und Zeichnen entlang der Zeit. Ein Wechsel: ausblenden, was wegfällt
+(feedback), gleiten, was bleibt (data), einblenden, was neu ist (switch), überlappend, gesamt unter 1 s.
+
+- Bausteine: Gleiten (`transform`), Wachsen (`scaleX`/`scaleY` von der Grundlinie), Zeichnen
+  (`pathLength` und `stroke-dashoffset`), Verblassen (nicht gewählte Marken 25 % Deckkraft),
+  Vorher-Marke, Seitenwechsel. Nur `transform` und `opacity` animieren, nie Breite, Höhe oder Layout.
+  Zustandswechsel als CSS-Übergang, Staffeln und FLIP mit der Web Animations API, keine Bibliothek und
+  keine d3-transition. `will-change` nur während einer Bewegung. Bedienelemente bewegen sich nie.
+- Seitenwechsel (`navigate` in `lib/route.ts`): View Transition nur, wenn der Browser sie kennt,
+  Bewegung erlaubt ist und sich der Seitentyp ändert. Bleibt er gleich (anderer Rat, andere Session,
+  anderer Zeitraum, andere Sprache), wechselt die Seite ohne Übergang. Die Seite überblendet in
+  `--motion-switch` ohne Verschieben; Kopf, Tab-Leiste und Kapsel Datenstand behalten ihren Namen nur,
+  wenn sie vorher sichtbar sind und danach am selben Ort stehen (sonst gehören sie zur Überblendung).
+  Das alte Bild bleibt höchstens 400 ms stehen, bis die neue Seite keinen Lade-Platzhalter mehr hat.
+  Zurück und Vor im Browser ohne Übergang. `navigate(href, { from })` gibt ein angetipptes Element als
+  geteiltes Element mit (Name `vt-shared`). Ohne «types».
+- Reduzierte Bewegung: ein Sammelblock am Ende von `styles.css` setzt alle `--motion-*` auf 0ms; keine
+  View Transition, kein Aufbau, sofort das Endbild. Vorher-Marke, Hervorheben und Verblassen bleiben,
+  nur ohne Übergang. Blöcke, die ein Endbild erzwingen (`transform: none`), stehen bei ihrem Baustein.
+  Skripte fragen nur `lib/motion.ts` (`prefersReducedMotion()`, `useMotion()`), nie selbst.
+- Automatisiert (`automated()`: webdriver, `?theme=`, `?embed=`, iframe): Endbild, keine Bewegung, damit
+  Bildvergleiche, Vorrendern und Überwachung stabil bleiben.
+- Vorrendern: das HTML zeigt immer das Endbild. Startzustände (Deckkraft 0, Länge 0) setzt erst das
+  Skript nach dem Laden; erstes Sichtbarwerden per IntersectionObserver, einmal.
+- Leistung: höchstens so viele gleichzeitig bewegte Marken wie das Halbrund (200), kein Schritt über 50 ms.
+- Ausnahme Hero: Der Hero der Startseite (`viz/PatternHemicycle.tsx`, `.phemi*`) behält seine eigene
+  Bewegung und Dauern und nutzt keine Tokens. Ebenso unverändert: Intro, Häppchen, Halbrund der
+  Abstimmung, Mehrheitsrechner und Stories.
 
 ## Responsiv
 
