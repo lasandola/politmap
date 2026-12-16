@@ -12,75 +12,138 @@ review:
   date: null
   languages: []
   note: null
-texts: {}
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Kürzung der Redezeit für bestimmte Vorstösse von fünf auf drei Minuten.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Redezeit für bestimmte Vorstösse von fünf auf drei Minuten zu kürzen.
+      facts: [f1]
+    - text: Laut Begründung hat der Nationalrat Schwierigkeiten, Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+      facts: [f2]
+    - text: Laut Begründung habe ein Pilotversuch gezeigt, dass eine kürzere Redezeit die Anzahl der behandelten Vorstösse steigert.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Redezeit für bestimmte Vorstösse kürzen.
+      facts: [f1]
+    - text: Die Redezeit soll von fünf auf drei Minuten sinken.
+      facts: [f1]
+    - text: Laut Begründung hat der Nationalrat oft Mühe mit den gesetzlichen Fristen.
+      facts: [f2]
+    - text: Laut Begründung zeigte ein Pilotversuch einen Vorteil.
+      facts: [f3]
+    - text: Laut Begründung erlauben kürzere Reden mehr behandelte Vorstösse.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande de réduire le temps de parole pour certains objets de cinq à trois minutes.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande de réduire le temps de parole pour certains objets de cinq à trois minutes.
+      facts: [f1]
+    - text: Selon le développement, le CN a des difficultés à traiter les objets de catégorie IV dans le délai légal de deux ans.
+      facts: [f2]
+    - text: Selon le développement, un projet pilote a montré qu'un temps de parole plus court augmente le nombre d'objets traités.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut réduire le temps de parole pour certains objets.
+      facts: [f1]
+    - text: Le temps de parole passerait de cinq à trois minutes.
+      facts: [f1]
+    - text: Selon le développement, le CN a souvent du mal avec les délais légaux.
+      facts: [f2]
+    - text: Selon le développement, un projet pilote a montré un avantage.
+      facts: [f3]
+    - text: Selon le développement, des discours plus courts permettent de traiter plus d'objets.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'Iv.pa. chiede di ridurre il tempo di parola per determinati interventi da cinque a tre minuti.
+      facts: [f1]
+    summary:
+    - text: Un'Iv.pa. chiede di ridurre il tempo di parola per determinati interventi da cinque a tre minuti.
+      facts: [f1]
+    - text: Secondo la motivazione, il CN ha difficoltà a trattare gli interventi di categoria IV entro il termine legale di due anni.
+      facts: [f2]
+    - text: Secondo la motivazione, un progetto pilota ha dimostrato che un tempo di parola più breve aumenta il numero di interventi trattati.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole ridurre il tempo di parola per certi interventi.
+      facts: [f1]
+    - text: Il tempo di parola deve scendere da cinque a tre minuti.
+      facts: [f1]
+    - text: Secondo la motivazione, il CN ha spesso difficoltà con i termini legali.
+      facts: [f2]
+    - text: Secondo la motivazione, un progetto pilota ha mostrato un vantaggio.
+      facts: [f3]
+    - text: Secondo la motivazione, discorsi più brevi permettono di trattare più interventi.
+      facts: [f3]
 facts:
-- id: f2
-  field: statementOfReasons
-  lang: de
-  statement: Die Begründung führt an, dass der Nationalrat Schwierigkeiten hat, alle Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
-  quote: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln.
-- id: f3
-  field: statementOfReasons
-  lang: de
-  statement: Laut der Begründung führte ein Pilotversuch zur Verkürzung der Redezeit dazu, dass mehr Vorstösse in der gleichen Zeit behandelt werden konnten.
-  quote: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
-checks:
-  status: fail
-  rules:
-  - check: missing_text
-    level: fail
-    lang: de
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: de
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: de
-    text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summaryEasy
-    detail: Text fehlt
-  ai: null
-rejectedFacts:
 - id: f1
   field: submittedText
   lang: de
-  statement: Die parlamentarische Initiative fordert, die Redezeit für die Beratung von parlamentarischen Initiativen sowie Motionen und Postulaten von fünf auf drei Minuten zu begrenzen.
-  quote: Das Geschäftsreglement des Nationalrates (GRN) ist so zu ändern, dass für die Beratung von parlamentarischen Initativen (1. Phase) und von Vorstössen der Ratsmitglieder und Fraktionen, die auf separaten Listen aufgeführt sind (Motionen und Postulate), die Redezeit der Rednerinnen und Redner (Urheberin oder Urheber, Berichterstatterin oder Berichterstatter der Kommission, Sprecherin oder Sprecher der Kommissionsminderheit, Bundesrat, Ratsmitglied, das zuerst die Ablehnung beantragt hat) auf drei Minuten begrenzt ist, gegenüber fünf Minuten heute.
-  reason: Zitat hat 551 Zeichen
-error: nur 2 geprüfte Fakten
+  statement: Die parlamentarische Initiative fordert eine Kürzung der Redezeit für bestimmte Vorstösse von fünf auf drei Minuten.
+  quote: die Redezeit der Rednerinnen und Redner (Urheberin oder Urheber, Berichterstatterin oder Berichterstatter der Kommission, Sprecherin oder Sprecher der Kommissionsminderheit, Bundesrat, Ratsmitglied, das zuerst die Ablehnung beantragt hat) auf drei Minuten begrenzt ist, gegenüber fünf Minuten heute
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung hat der Nationalrat Schwierigkeiten, Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+  quote: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Pilotversuch im Jahr 2020 gezeigt habe, dass eine Verkürzung der Redezeit die Anzahl der behandelten Vorstösse steigert.
+  quote: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %)
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8b7b14e176af
+    kindHashes:
+      teaser: e0554ecc1b6f
+      summary: 01d7dcc93ecd
+      summaryEasy: 1d4c86f9d6d4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5265
+      outputTokens: 1007
+      seconds: 9.6
+      calls: 3
+      chf: 0.00618
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt nicht ''oft'', sondern allgemein, dass der Nationalrat Mühe mit den gesetzlichen Fristen hat.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«permettent de»: Der deutsche Satz sagt ''erlauben'' (ermöglichen/erlauben), nicht ''permettent de'' (ermöglichen es zu). Die Übersetzung suggeriert einen Kausalmechanismus (''ermöglichen es, ... zu behandeln''), während der deutsche Satz sagt, kürzere Reden ''erlauben mehr behandelte Vorstösse'' (d.h. führen zu mehr behandelten Vorstössen).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz sagt nicht «oft», sondern nur dass der Nationalrat Mühe mit den gesetzlichen Fristen hat.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:05+00:00'
@@ -94,7 +157,7 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.0
+  configVersion: 0.17.1
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -214,9 +277,52 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 2580
-    outputTokens: 760
-    seconds: 12.9
-    calls: 2
-    chf: 0.00082
+    inputTokens: 10660
+    outputTokens: 1851
+    seconds: 41.0
+    calls: 6
+    chf: 0.002872
     structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 2020'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

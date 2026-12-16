@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 25.4813, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254813
+number: '25.4813'
+title:
+  de: Stopp dem Gewaltextremismus. Bessere nachrichtendienstliche Kontrolle von gewalttätig-extremistischen Personen
+  fr: Halte à l'extrémisme violent. Meilleur contrôle des personnes extrémistes violentes par le SRC
+  it: Fermare l'estremismo violento. Miglior controllo delle persone estremiste violente nel quadro delle attività informative
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert eine bessere nachrichtendienstliche Kontrolle von gewalttätig-extremistischen Personen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt eine Änderung des Nachrichtendienstgesetzes, damit der Nachrichtendienst des Bundes genehmigungspflichtige Beschaffungsmassnahmen anordnen kann, wenn eine konkrete Bedrohung gegeben ist.
+      facts: [f2]
+    - text: Laut Begründung sind solche Massnahmen für gewalttätigen Extremismus aktuell explizit ausgeschlossen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da eine laufende Revision des Gesetzes die Ausweitung auf den gewalttätigen Extremismus bereits vorsieht.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine Motion will die Kontrolle von gewalttätigen Extremisten verbessern.
+      facts: [f2]
+    - text: Der Nachrichtendienst des Bundes soll mehr Massnahmen nutzen dürfen.
+      facts: [f2]
+    - text: Das ist laut Begründung heute für gewalttätigen Extremismus verboten.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+    - text: Er plant diese Änderung bereits in einer Gesetzesrevision.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande un meilleur contrôle des personnes extrémistes violentes par le SRC.
+      facts: [f2]
+    summary:
+    - text: La Motion demande une modification de la loi sur le renseignement afin que le SRC puisse ordonner des mesures de recherche soumises à autorisation lorsqu'une menace concrète existe.
+      facts: [f2]
+    - text: Selon le développement, de telles mesures sont actuellement explicitement exclues pour l'extrémisme violent.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion, car une révision en cours de la loi prévoit déjà l'extension à l'extrémisme violent.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une motion veut améliorer le contrôle des extrémistes violents.
+      facts: [f2]
+    - text: Le SRC devrait pouvoir utiliser plus de mesures.
+      facts: [f2]
+    - text: C'est aujourd'hui interdit pour l'extrémisme violent selon le développement.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+    - text: Il prévoit déjà ce changement dans une révision de la loi.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede un miglior controllo delle persone estremiste violente da parte del servizio di intelligence.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sulle attività informative affinché il SIC possa ordinare misure di acquisizione soggette ad autorizzazione in presenza di una minaccia concreta.
+      facts: [f2]
+    - text: Secondo la motivazione, tali misure sono attualmente esplicitamente escluse per l'estremismo violento.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché una revisione della legge in corso prevede già l'estensione all'estremismo violento.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Una mozione vuole migliorare il controllo degli estremisti violenti.
+      facts: [f2]
+    - text: Il SIC dovrebbe poter usare più misure.
+      facts: [f2]
+    - text: Secondo la motivazione, oggi è vietato per l'estremismo violento.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+    - text: Prevede già questa modifica in una revisione della legge.
+      facts: [f3]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass genehmigungspflichtige Beschaffungsmassnahmen im aktuellen Nachrichtendienstgesetz für gewalttätigen Extremismus explizit ausgeschlossen sind.
+  quote: Das aktuelle Bundesgesetz über den Nachrichtendienst (Nachrichtendienstgesetz, NDG) schliesst genehmigungspflichtige Beschaffungsmassnahmen (z. B. Telefonüberwachung) heute für gewalttätigen Extremismus explizit aus.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Artikel 27 des Bundesgesetzes über den Nachrichtendienst, damit der NDB genehmigungspflichtige Beschaffungsmassnahmen anordnen kann, wenn eine konkrete Bedrohung gegeben ist.
+  quote: 'Der NDB kann eine genehmigungspflichtige Beschaffungsmassnahme anordnen, wenn: eine konkrete Bedrohung im Sinne von Artikel 19 Absatz 2 Buchstaben a–d a-e gegeben ist oder die Wahrung weiterer wichtiger Landesinteressen nach Artikel 3 dies erfordert;'
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht eine laufende Revision des NDG vor, die Einschränkung der genehmigungspflichtigen Beschaffungsmassnahmen aufzuheben, um den Anwendungsbereich auch auf den gewalttätigen Extremismus auszuweiten.
+  quote: Die entsprechende Revisionsvorlage sieht im Artikel 27 NDG die Aufhebung der bisherigen Einschränkung der genehmigungspflichtigen Beschaffungsmassnahmen (GEBM) auf die Buchstaben a bis d von Artikel 19 Absatz 2 NDG vor.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.8, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: fd20473ea346
+    kindHashes:
+      teaser: c49b923e884c
+      summary: 178c9c61cf2d
+      summaryEasy: 445d54402ee6
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«der Bundesrat»: Der Zitatgeber ist die zuständige Behörde VBS, nicht der Bundesrat. Die amtlichen Angaben nennen das VBS als zuständige Behörde, nicht den Bundesrat.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat»: Der Zitatgeber ist die zuständige Behörde VBS, nicht der Bundesrat. Die amtlichen Angaben nennen das VBS als zuständige Behörde.'
+    usage:
+      inputTokens: 14690
+      outputTokens: 3264
+      seconds: 35.9
+      calls: 9
+      chf: 0.018606
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:636b73d8fc6fcf36
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254813
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19286
+    outputTokens: 2095
+    seconds: 32.0
+    calls: 10
+    chf: 0.004695
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«genehmigungspflichtige Beschaffungsmassnahmen bei konkreten Bedrohungen»: Das Zitat nennt konkrete Bedrohungen im Sinne von Artikel 19 Absatz 2 Buchstaben a–d a-e, nicht allgemein ''konkrete Bedrohungen''. Die Motion will die Erweiterung auf Buchstabe e (gewalttätiger Extremismus), was derzeit ausgeschlossen ist.'
+    previous:
+      de.summary.1: Die Motion verlangt eine Änderung des Nachrichtendienstgesetzes, damit der Nachrichtendienst des Bundes genehmigungspflichtige Beschaffungsmassnahmen bei konkreten Bedrohungen anordnen kann.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion verlangt eine Änderung des Nachrichtendienstgesetzes, damit der Nachrichtendienst des Bundes genehmigungspflichtige Beschaffungsmassnahmen anordnen kann, wenn eine konkrete Bedrohung gegeben ist.
+      - Laut Begründung sind solche Massnahmen für gewalttätigen Extremismus aktuell explizit ausgeschlossen.
+      - Der Bundesrat beantragt die Ablehnung der Motion, da eine laufende Revision des Gesetzes die Ausweitung auf den gewalttätigen Extremismus bereits vorsieht.
+      summaryEasy:
+      - Eine Motion will die Kontrolle von gewalttätigen Extremisten verbessern.
+      - Der Nachrichtendienst des Bundes soll mehr Massnahmen nutzen dürfen.
+      - Das ist laut Begründung heute für gewalttätigen Extremismus verboten.
+      - Der Bundesrat will die Motion ablehnen.
+      - Er plant diese Änderung bereits in einer Gesetzesrevision.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 5963
+        outputTokens: 532
+        seconds: 8.0
+        calls: 3
+        chf: 0.001405
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4358
+        outputTokens: 696
+        seconds: 9.6
+        calls: 3
+        chf: 0.004703
+        structuredOutput: json_schema

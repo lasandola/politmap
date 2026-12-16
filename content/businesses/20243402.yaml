@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 24.3402, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243402
+number: '24.3402'
+title:
+  de: Bundesamt für Wohnungswesen neu zuteilen. Aktionsplan für bezahlbare Mieten neu aufgleisen
+  fr: Rattacher l'Office fédéral du logement au Département fédéral de l'intérieur et relancer un plan d'action pour des loyers abordables
+  it: Trasferimento dell'Ufficio federale delle abitazioni e riavvio del piano d'intervento contro la penuria di alloggi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Verschiebung des Bundesamtes für Wohnungswesen und einen neuen Aktionsplan für bezahlbare Mieten.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert, das Bundesamt für Wohnungswesen vom Eidgenössischen Departement für Wirtschaft, Bildung und Forschung in das Eidgenössische Departement des Innern zu verschieben.
+      facts: [f1]
+    - text: Zudem soll der Prozess zur Erarbeitung von Massnahmen gegen Wohnungsknappheit und hohe Wohnungsmieten neu gestartet werden.
+      facts: [f2]
+    - text: Der Bundesrat erachtet die aktuelle Ansiedlung als sachgerecht und beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion will das Bundesamt für Wohnungswesen in ein anderes Departement verschieben.
+      facts: [f1]
+    - text: Es sollen neue Massnahmen gegen zu hohe Mieten und zu wenige Wohnungen gesucht werden.
+      facts: [f2]
+    - text: Der Bundesrat findet die aktuelle Lösung gut.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande le transfert de l'OFL et un nouveau plan d'action pour des loyers abordables.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande de transférer l'Office fédéral du logement (OFL) du Département fédéral de l'économie, de la formation et de la recherche (DEFR) au Département fédéral de l'intérieur (DFI).
+      facts: [f1]
+    - text: De plus, le processus d'élaboration de mesures contre la pénurie de logements et les loyers élevés doit être relancé.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que le rattachement actuel est approprié et propose le rejet de la Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une Motion veut transférer l'OFL dans un autre département.
+      facts: [f1]
+    - text: Il faut chercher de nouvelles mesures contre les loyers trop élevés.
+      facts: [f2]
+    - text: Le Conseil fédéral trouve la solution actuelle bonne.
+      facts: [f5]
+    - text: Il propose le rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede il trasferimento dell'UFAB e un nuovo piano d'intervento per pigioni accessibili.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede di trasferire l'Ufficio federale delle abitazioni dal Dipartimento federale dell'economia, della formazione e della ricerca al Dipartimento federale dell'interno.
+      facts: [f1]
+    - text: Inoltre, deve essere riavviato il processo per l'elaborazione di misure contro la penuria di alloggi e le pigioni elevate.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene l'attuale collocazione appropriata e propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione vuole trasferire l'UFAB in un altro dipartimento.
+      facts: [f1]
+    - text: Servono nuove misure contro le pigioni troppo alte e la mancanza di alloggi.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene buona la soluzione attuale.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, das Bundesamt für Wohnungswesen vom Departement für Wirtschaft, Bildung und Forschung in das Departement für innere Angelegenheiten zu verschieben.
+  quote: das Bundesamt für Wohnungswesen vom Departement für Wirtschaft, Bildung und Forschung in das Departement für innere Angelegenheiten zu verschieben
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, den Prozess zur Erarbeitung von Massnahmen gegen Wohnungsknappheit und hohe Wohnungsmieten neu zu starten.
+  quote: Den Prozess über die Erarbeitung von Massnahmen gegen Wohnungsknappheit und hohe Wohnungsmieten neu zu starten
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Ansiedlung des Bundesamtes für Wohnungswesen dazu führt, dass die Interessen der Immobilienbranche im Zentrum stehen.
+  quote: Die Ansiedlung des Bundesamtes für Wohnungswesen (BWO) im Departement für Wirtschaft, Bildung und Forschung (WBF) führt offensichtlich dazu, dass bei der Bekämpfung der hohen Immobilienpreise einseitig die Interessen der Immobilienbranche im Zentrum stehen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Verschiebung in das Departement des Innern angebracht, da Wohnkosten ein sozialpolitisches Problem und eine Frage des gesellschaftlichen Zusammenhalts seien.
+  quote: Eine Verschiebung in das Departement des Innern (EDI) scheint angebracht. Wohnkosten werden zunehmen zu einem Problem sozialpolitischen Problem wird und damit zu einem des gesellschaftlichen Zusammenhalts
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die aktuelle Ansiedlung des Bundesamtes für Wohnungswesen im Departement für Wirtschaft, Bildung und Forschung als sachgerecht und zweckmässig.
+  quote: Er erachtet die derzeitige Ansiedlung des Bundesamtes für Wohnungswesen BWO im Eidgenössischen Departement für Wirtschaft, Bildung und Forschung WBF nach wie vor als sachgerecht und zweckmässig
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Neustart der bisherigen Arbeiten nicht zu anderen Resultaten führen.
+  quote: Ein Neustart der bisherigen Arbeiten würde nicht zu anderen Resultaten führen und ist deshalb nicht zielführend
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 9b20491ca3db
+    kindHashes:
+      teaser: 0cd560bb024c
+      summary: e991e40cd37c
+      summaryEasy: b9a5111d4803
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4895
+      outputTokens: 934
+      seconds: 9.9
+      calls: 3
+      chf: 0.005739
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«chercher»: Der deutsche Satz sagt nur, dass neue Massnahmen gesucht werden sollen, nicht dass man sie ''suchen'' muss; die Übersetzung fügt ''chercher'' hinzu, was im Deutschen nicht explizit steht. Zudem fehlt ''neu''/''nouvelles'' als explizite Übersetzung von ''neu'', aber dies ist weniger relevant. Hauptpunkt: ''Es sollen neue Massnahmen... gesucht werden'' ist passivisch, ''Il faut chercher'' ist aktivisch und fügt das Subjekt ''man'' implizit hinzu.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Servono»: Der deutsche Satz sagt ''Es sollen gesucht werden'', die Übersetzung sagt ''Man braucht/Sie sind nötig'' – eine stärkere Notwendigkeit wird behauptet, die im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:40:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:aa2ed5147869fef2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243402
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8380
+    outputTokens: 1608
+    seconds: 33.1
+    calls: 4
+    chf: 0.002319
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

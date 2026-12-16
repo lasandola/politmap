@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 25.4655, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254655
+number: '25.4655'
+title:
+  de: Senkung der Arzneimittelpreise nach Ablauf des Patentschutzes
+  fr: Pour une réduction du prix des médicaments dès l’expiration des brevets
+  it: Per la riduzione dei prezzi dei farmaci alla scadenza dei brevetti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine gesetzliche automatische Preissenkung für Originalpräparate nach Ablauf des Patentschutzes.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Grundsatz einer automatischen Preissenkung für Originalpräparate nach Ablauf des Patentschutzes gesetzlich festlegt.
+      facts: [f1]
+    - text: Laut Begründung machen Medikamente etwa 22 Prozent der Erstattungen der Grundversicherung aus, was über 9 Milliarden Franken pro Jahr entspricht.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Medikamente billiger machen.
+      facts: [f1]
+    - text: Das gilt für Originalpräparate nach dem Ablauf des Patentschutzes.
+      facts: [f1]
+    - text: Laut Begründung kosten Medikamente über 9 Milliarden Franken pro Jahr.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande une réduction automatique et légale du prix des médicaments originaux après expiration du brevet.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral établisse par la loi le principe d'une réduction automatique du prix des médicaments originaux une fois les brevets expirés.
+      facts: [f1]
+    - text: Selon le développement, les médicaments représentent environ 22 % des remboursements de l'assurance obligatoire des soins, soit plus de 9 milliards de francs par an.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut rendre les médicaments moins chers.
+      facts: [f1]
+    - text: Cela concerne les médicaments originaux après l'expiration du brevet.
+      facts: [f1]
+    - text: Selon le développement, les médicaments coûtent plus de 9 milliards de francs par an.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una riduzione automatica dei prezzi per i preparati originali dopo la scadenza del brevetto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale stabilisca a livello normativo un principio di riduzione automatica del prezzo del farmaco originale una volta scaduto il brevetto.
+      facts: [f1]
+    - text: Secondo la motivazione, i medicamenti rappresentano circa il 22% del totale rimborsato dall'assicurazione di base, pari a oltre 9 miliardi di franchi l'anno.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole rendere i farmaci più economici.
+      facts: [f1]
+    - text: Questo riguarda i preparati originali dopo la scadenza del brevetto.
+      facts: [f1]
+    - text: Secondo la motivazione, i farmaci costano oltre 9 miliardi di franchi l'anno.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll den Grundsatz einer automatischen Preissenkung für Originalpräparate nach Ablauf des Patentschutzes gesetzlich festlegen.
+  quote: Der Bundesrat wird beauftragt, den Grundsatz der automatischen Preissenkung für das Originalpräparat nach Ablauf von dessen Patentschutz gesetzlich festzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Medikamente etwa 22 Prozent der gesamten Erstattungen der Grundversicherung ausmachen, was über 9 Milliarden Franken pro Jahr entspricht.
+  quote: Einer der wichtigsten Ausgabenfaktoren sind die Medikamente; sie machen etwa 22 Prozent der gesamten Erstattungen der Grundversicherung aus, was über 9 Milliarden Franken pro Jahr entspricht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Möglichkeit vorbehalten bleiben, Ausnahmen für einzelne unentbehrliche Arzneimittel bei Versorgungsrisiken vorzusehen.
+  quote: Die Möglichkeit, Ausnahmen für einzelne unentbehrliche Arzneimittel vorzusehen, wenn Versorgungsrisiken bestehen, soll vorbehalten bleiben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verspricht Einsparpotenziale in Höhe von mehreren Hundert Millionen Franken durch die Reform.
+  quote: Es handelt sich um eine konkrete und sofortige Reform, die die Glaubwürdigkeit und Effizienz der Krankenversicherung stärkt und Einsparpotenziale in Höhe von mehreren Hundert Millionen Franken verspricht.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat überprüft das Bundesamt für Gesundheit die Wirtschaftlichkeit und den Preis von Arzneimitteln der Spezialitätenliste zum Zeitpunkt des Patentablaufs.
+  quote: Das Bundesamt für Gesundheit (BAG) überprüft die Arzneimittel der Spezialitätenliste zum Zeitpunkt des Ablaufs des Patentschutzes daraufhin, ob sie die Aufnahmebedingungen noch erfüllen, insbesondere wird dabei die Wirtschaftlichkeit und somit der Preis überprüft
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 16286c11c5b9
+    kindHashes:
+      teaser: 61daccef5428
+      summary: 23e8234de306
+      summaryEasy: cb66b00c8ee2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4548
+      outputTokens: 962
+      seconds: 7.0
+      calls: 3
+      chf: 0.005615
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«coûtent»: Der deutsche Satz sagt, Medikamente machen über 9 Milliarden aus/entsprechen über 9 Milliarden, nicht dass sie ''kosten''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«circa il 22%»: Der deutsche Satz sagt ''etwa 22 Prozent'', die Übersetzung sagt ''circa il 22%'' – bei genauer Betrachtung ist ''circa'' äquivalent zu ''etwa'', aber ''il 22%'' mit bestimmtem Artikel ist eine leichte Nuance. Kein Befund – beide sind ungefähre Angaben.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«costano oltre 9 miliardi di franchi l''anno»: Der deutsche Satz sagt, Medikamente machen ''über 9 Milliarden Franken pro Jahr'' aus (22% der Erstattungen), nicht dass sie ''kosten'' über 9 Milliarden. Die Übersetzung ändert ''entspricht''/''ausmachen'' zu ''kosten'', was eine andere Aussage ist.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:38b5a4ebe023a664
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254655
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9525
+    outputTokens: 1329
+    seconds: 22.2
+    calls: 4
+    chf: 0.002437
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

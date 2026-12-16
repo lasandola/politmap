@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 24.3667, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243667
+number: '24.3667'
+title:
+  de: Die Rolle von Hebammen in der frühen Förderung und in der Chancengleichheit
+  fr: Le rôle des sages-femmes dans l'encouragement précoce et l'égalité des chances
+  it: Sostegno alla prima infanzia e pari opportunità. Il ruolo delle levatrici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Rolle von Hebammen in der frühen Förderung und Chancengleichheit.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Untersuchung dazu, wie Hebammen vulnerable Familien in der Frühkindphase unterstützen können und wo sie bereits eingebunden sind.
+      facts: [f2]
+    - text: Laut Bundesrat liege die Kompetenz für die Umsetzung solcher Ansätze sowie die Finanzierung bei den Kantonen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will einen Bericht über Hebammen.
+      facts: [f1]
+    - text: Es geht um die Unterstützung von Familien in schwierigen Lagen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die Kantone seien dafür zuständig.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur le rôle des sages-femmes dans l'encouragement précoce et l'égalité des chances.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande un examen de la manière dont les sages-femmes peuvent soutenir les familles vulnérables durant la petite enfance et de leur intégration actuelle.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la compétence pour la mise en œuvre de telles approches ainsi que le financement relèvent des cantons.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut un rapport sur les sages-femmes.
+      facts: [f1]
+    - text: Il s'agit du soutien aux familles en situation difficile.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les cantons sont responsables.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto sul ruolo delle levatrici nel sostegno alla prima infanzia e nelle pari opportunità.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede un'indagine su come le levatrici possano sostenere le famiglie vulnerabili nella prima infanzia e dove siano già integrate.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la competenza per l'attuazione di tali approcci e il relativo finanziamento spettano ai Cantoni.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto sulle levatrici.
+      facts: [f1]
+    - text: Riguarda il sostegno alle famiglie in situazioni difficili.
+      facts: [f2]
+    - text: Il Consiglio federale dice che i Cantoni sono responsabili.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten, einen Bericht über die Rolle von Hebammen in der Frühen Förderung und der Chancengleichheit zu erstellen.
+  quote: Der Bundesrat wird gebeten, einen Bericht über die Rolle von Hebammen in der «Frühen Förderung und der Chancengleichheit» zu erstellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll untersuchen, wie Hebammen vulnerable Familien in der Frühkindphase unterstützen können und in welchen Kantonen sie bereits eingebunden sind.
+  quote: Welche Rolle können Hebammen in der Frühen Förderung und Chancengleichheit spielen? Wie können sie speziell vulnerable Familien in der Frühkindphase unterstützen?
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone grundsätzlich für Finanzierungsfragen bei der Unterstützung in sozialen Belastungssituationen zuständig.
+  quote: Die Vergütung von Tätigkeiten der Hebammen zur Unterstützung in sozialen Belastungssituationen ist nicht durch die obligatorische Krankenpflegeversicherung abgedeckt. Für Finanzierungsfragen in diesem Bereich sind grundsätzlich die Kantone zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass die Kompetenz für die Implementierung entsprechender Ansätze bei den Kantonen liege.
+  quote: Allerdings liegt die Kompetenz für die Implementierung entsprechender Ansätze bei den Kantonen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 40400418f94c
+    kindHashes:
+      teaser: e75371d2df62
+      summary: 0b399b6b2906
+      summaryEasy: d2597570be9f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4604
+      outputTokens: 726
+      seconds: 4.1
+      calls: 3
+      chf: 0.00494
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Hebammen Präventionsmassnahmen und Vernetzungsarbeit derzeit nicht über das KVG abrechnen können.
+  quote: Z.B. können Hebammen heute Präventionsmassnahmen, d.h. längere Konsultationen und die Vernetzungsarbeit mit Stellen wie der KESB oder Mütter- und Väterberatungen nicht durch das KVG abrechnen und machen dies heute gratis.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6bde463f148f025a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243667
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661022'
+    business: 20230310
+    de:
+      name: Uri
+      abbreviation: UR
+    fr:
+      name: Uri
+      abbreviation: UR
+    it:
+      name: Uri
+      abbreviation: UR
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8525
+    outputTokens: 1279
+    seconds: 19.1
+    calls: 4
+    chf: 0.002217
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

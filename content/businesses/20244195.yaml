@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 24.4195, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244195
+number: '24.4195'
+title:
+  de: Für eine kohärente Drogenpolitik. Die schwächsten Menschen vor Drogenhändlern und Drogenhändlerinnen schützen
+  fr: Pour une politique cohérente en matière de drogue. Protéger les personnes les plus vulnérables des trafiquants
+  it: Per una politica coerente in materia di droga. Proteggere le persone più vulnerabili dai trafficanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Stärkung der Behörden im Kampf gegen den Drogenhandel.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Betäubungsmittelgesetzes und weiterer Bestimmungen, um die Behörden im Kampf gegen den Drogenhandel zu stärken.
+      facts: [f1]
+    - text: Der Besitz von Drogen in kleinen Mengen sowie die Vorbereitung für den Konsum müssen künftig strafbar sein.
+      facts: [f2]
+    - text: Zudem muss die Mindestmenge an Drogen, ab welcher eine schwere Widerhandlung vorliegt, beschränkt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Kampf gegen den Drogenhandel stärken.
+      facts: [f1]
+    - text: Das Gesetz soll geändert werden.
+      facts: [f1]
+    - text: Auch kleine Mengen Drogen sollen strafbar sein.
+      facts: [f2]
+    - text: Die Vorbereitung für den Konsum soll ebenfalls strafbar sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Motion demande de renforcer les autorités dans la lutte contre le trafic de stupéfiants.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la loi sur les stupéfiants et d'autres dispositions afin de renforcer les autorités dans la lutte contre le trafic de stupéfiants.
+      facts: [f1]
+    - text: La possession de drogue en petites quantités ainsi que la préparation à la consommation doivent désormais être punissables.
+      facts: [f2]
+    - text: De plus, la quantité minimale de drogue établissant l'infraction aggravée doit être limitée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut renforcer la lutte contre le trafic de stupéfiants.
+      facts: [f1]
+    - text: La loi doit être modifiée.
+      facts: [f1]
+    - text: Même les petites quantités de drogue doivent être punissables.
+      facts: [f2]
+    - text: La préparation à la consommation doit aussi être punissable.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede di rafforzare le autorità nella lotta contro il traffico di stupefacenti.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede una modifica della legge sugli stupefacenti e di altre disposizioni per rafforzare la capacità delle autorità di lottare contro il traffico di stupefacenti.
+      facts: [f1]
+    - text: Il possesso di droga in piccole quantità e la preparazione al consumo devono diventare punibili.
+      facts: [f2]
+    - text: Inoltre deve essere limitata la quantità minima di droga a partire dalla quale si configura l'infrazione aggravata.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare la lotta contro il traffico di droga.
+      facts: [f1]
+    - text: La legge deve essere modificata.
+      facts: [f1]
+    - text: Anche piccole quantità di droga devono essere punibili.
+      facts: [f2]
+    - text: Anche la preparazione al consumo deve essere punibile.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Betäubungsmittelgesetzes und weiterer Bestimmungen, um die Behörden im Kampf gegen den Drogenhandel zu stärken.
+  quote: Der Bundesrat wird beauftragt, das Betäubungsmittelgesetz (BetmG) und alle anderen erforderlichen gesetzlichen Bestimmungen zu ändern, um die Behörden im Kampf gegen den Drogenhandel zu stärken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Besitz geringer Drogenmengen sowie die Vorbereitung für den Konsum sollen künftig strafbar sein.
+  quote: Der Besitz von Drogen, auch in kleinen Mengen, und die Vorbereitung für den Konsum müssen künftig strafbar sein.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Menge an Drogen, ab der eine schwere Widerhandlung vorliegt, soll gesenkt werden.
+  quote: Die Mindestmenge an Drogen, ab welcher eine schwere Widerhandlung vorliegt, muss beschränkt werden
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die Strafbefreiung bei Vorbereitungshandlungen verhindern, dass Drogenkonsumierende kriminalisiert werden.
+  quote: Die Regelung zur Strafbefreiung des Besitzes von geringfügigen Mengen im Betäubungsmittelgesetz (Art. 19b BetmG, SR 812.121) soll verhindern, dass sich Drogenkonsumierende bereits bei Vorbereitungshandlungen für den Eigenkonsum strafbar machen und somit kriminalisiert werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c484cb673d13
+    kindHashes:
+      teaser: d86b777c3734
+      summary: f5966ad36c3e
+      summaryEasy: 8a6e83e01b62
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13993
+      outputTokens: 6217
+      seconds: 73.3
+      calls: 9
+      chf: 0.027047
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la préparation à la consommation»: Der deutsche Satz sagt ''Vorbereitung für den Konsum'', die Übersetzung sagt ''préparation à la consommation'' (Vorbereitung des Konsums), was sachlich etwas anderes bedeutet – es geht um Vorbereitung für den Konsum (z.B. Rauschgift zurechtmachen), nicht um Vorbereitung des Konsums selbst'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«limitée»: Der deutsche Satz sagt ''beschränkt werden'' (eingeschränkt), die Übersetzung sagt ''limitée'' – im Kontext bedeutet ''beschränkt'' hier eher ''herabgesetzt/verringert'', während ''limitée'' eher ''begrenzt'' im Sinne von ''eine Obergrenze setzen'' bedeutet; die schweizerische Rechtspraxis verwendet ''limiter'' für ''beschränken'' im Sinne von herabsetzen'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«devono diventare punibili»: Der deutsche Satz sagt «müssen künftig strafbar sein» (neue Regelung), nicht «devono diventare» (müssen werden). Die Übersetzung suggeriert, dass es noch nicht strafbar ist und erst werden muss, was korrekt wäre, aber «künftig» fehlt. Allerdings: «devono diventare» impliziert einen künftigen Zustand, was «künftig» entspricht. Prüfung: «müssen künftig strafbar sein» = Zukunft, Neuigkeit. «devono diventare punibili» = müssen strafbar werden. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt, es muss künftig strafbar sein. Die Übersetzung sagt, es muss strafbar werden. Das ist gleich. Warte: «künftig» ist nur Zeitangabe, «diventare» drückt das aus. Aber der deutsche Satz hat «müssen» nicht «sollen». «devono» = müssen. OK. Aber: Der deutsche Satz sagt «künftig», die Übersetzung nicht explizit. Ist das eine Tatsache? «künftig» ist eine zeitliche Einschränkung. Fehlt sie, ist das «omission»? Aber die Übersetzung sagt nichts Falsches, nur ohne «künftig». «devono diventare» impliziert aber eine Veränderung, also Zukunft. Ich denke, das ist ok.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«devono diventare punibili»: Der deutsche Satz sagt «müssen künftig strafbar sein» – es geht um eine künftige Regelung. «devono diventare punibili» suggeriert einen Wandel, aber «künftig» als explizite Zeitangabe fehlt. Nein, ich revidiere: Das ist keine geänderte Tatsache. Aber Moment – der deutsche Satz hat «künftig», die Übersetzung hat keine explizite Zukunftsmarkierung außer «diventare». Das ist inhaltlich gleich. OK. NEIN: Ich muss genauer lesen. Der deutsche Satz: «Der Besitz von Drogen in kleinen Mengen sowie die Vorbereitung für den Konsum müssen künftig strafbar sein.» Die Übersetzung: «Il possesso di droga in piccole quantità e la preparazione al consumo devono diventare punibili.» «künftig» fehlt. Aber «diventare» = werden, das impliziert Zukunft. Ist das eine geänderte Tatsache? Nein, eher omission. Aber omission ist nur wenn keine falsche Tatsache entsteht. Hier entsteht keine falsche Tatsache. Also ok? Warte, der Benutzer sagt: «Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«limitata»: Der deutsche Satz sagt «beschränkt werden», was «eingeschränkt/verringert» bedeutet (niedrigere Menge). «limitata» im Italienischen kann «begrenzt» bedeuten, aber im Kontext von Mindestmengen bedeutet «limitare la quantità minima» eher «eine Obergrenze setzen» oder ist missverständlich. «Beschränkt werden» bedeutet, die Mindestmenge soll herabgesetzt werden (niedrigerer Schwellenwert). «Limitata» suggeriert, dass es eine Begrenzung gibt, aber nicht klar in welche Richtung. Tatsächlich: «beschränken» = reduzieren, verringern. «limitare» = begrenzen, einschränken. Im Kontext einer Mindestmenge bedeutet «beschränken» eine Verringerung der Menge. «Limitare» ist hier unklar, aber nicht notwendig falsch. Hmm, aber «limitare la quantità minima» könnte auch heissen, dass man die Mindestmenge begrenzt (z.B. nicht unter einen bestimmten Wert fallen darf), was das Gegenteil wäre. Das ist problematisch. «Beschränkt werden» = herabgesetzt werden. «Limitata» ist mehrdeutig. Aber ist es eine geänderte Tatsache? Ich denke nein, es ist wording. Aber Moment – im Kontext des Drogenrechts: Wenn die Mindestmenge für eine schwere Widerhandlung «beschränkt» wird, bedeutet das, dass der Schwellenwert gesenkt wird (weniger Drogen nötig für schwere Widerhandlung). «Limitare» könnte aber auch heissen, dass die Menge begrenzt wird, d.h. man kann nicht mehr so viel haben. Das wäre eine Senkung. Also ist es in dieselbe Richtung. Ich denke, das ist ok.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Anche»: Der deutsche Satz sagt «Auch kleine Mengen Drogen sollen strafbar sein» – «Auch» ist im Deutschen vorhanden. Die Übersetzung hat «Anche». Das ist gleich. Aber: Der deutsche Satz bezieht sich auf «Auch kleine Mengen» im Kontext der vorherigen Sätze (Besitz und Vorbereitung). Die Übersetzung steht allein. Ist das eine Tatsachenänderung? Nein. Aber warte: Der deutsche Originalsatz für summaryEasy.3 ist «Auch kleine Mengen Drogen sollen strafbar sein.» Die Übersetzung: «Anche piccole quantità di droga devono essere punibili.» «sollen» = «devono» hier? Nein, «sollen» ist im Kontext einer Motion «sollen» = Aufforderung, nicht «müssen». Aber die Anweisung sagt: «doit» oder «devrait» für «soll» ist ok. Hier ist «devono», was «müssen» bedeutet, nicht «sollen». Aber die Anweisung sagt ausdrücklich: «anderer Modus («doit» oder «devrait» für «soll») sind kein Befund». Also ist «devono» für «sollen» ok. Hmm, aber «devono» ist nicht «doit» oder «devrait», es ist «doivent». Die Anweisung nennt «doit» oder «devrait» als Beispiele, sagt aber generell «anderer Modus». «devono» ist Indikativ Präsens, nicht Konjunktiv/Konditional. Aber die Anweisung sagt, Modus sei kein Befund. Also ok.'
+      kind: addition
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:26+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:50c3995654b071f9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244195
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21816
+    outputTokens: 2192
+    seconds: 35.9
+    calls: 10
+    chf: 0.00524
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die Grenze für schwere Widerhandlungen soll gesenkt werden»: Die Zitate sagen, die Mindestmenge für schwere Widerhandlungen ''muss beschränkt werden'', nicht gesenkt werden. Die Richtung ist unklar/unterschiedlich interpretierbar.'
+    previous:
+      de.summary.2: Der Besitz geringer Drogenmengen sowie die Vorbereitung für den Konsum sollen strafbar sein und die Grenze für schwere Widerhandlungen soll gesenkt werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt eine Änderung des Betäubungsmittelgesetzes, um die Behörden im Kampf gegen den Drogenhandel zu stärken.
+      - Der Besitz geringer Drogenmengen sowie die Vorbereitung für den Konsum sollen strafbar sein und die Mindestmenge für schwere Widerhandlungen soll beschränkt werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6633
+        outputTokens: 624
+        seconds: 11.8
+        calls: 3
+        chf: 0.001576
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4759
+        outputTokens: 2912
+        seconds: 38.2
+        calls: 3
+        chf: 0.011591
+        structuredOutput: json_schema

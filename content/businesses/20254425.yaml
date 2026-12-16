@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 25.4425, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254425
+number: '25.4425'
+title:
+  de: Förderung der einheimischen Produktion bei Veranstaltungen, die mit Bundesgeldern unterstützt werden
+  fr: Favorisons la production indigène dans les manifestations bénéficiant de soutiens publics
+  it: Promuoviamo la produzione indigena durante le manifestazioni che beneficiano di contributi dello Stato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Strategie zur Förderung einheimischer Lebensmittel bei Bundes-Events.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Strategie, um Veranstalter mit Bundesgeldern zur bevorzugten Nutzung von Schweizer Lebensmitteln und Weinen zu verpflichten.
+      facts: [f1]
+    - text: Laut Begründung werden bei öffentlich unterstützten Veranstaltungen oft ausländische Weine und importierte Lebensmittel angeboten.
+      facts: [f2]
+    - text: Der Bundesrat verweist auf die Organisationsautonomie der Kantone und geht von einem sehr grossen Aufwand für eine Bestandsaufnahme aus.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will Schweizer Lebensmittel bei Veranstaltungen fördern.
+      facts: [f1]
+    - text: Diese Events erhalten Geld vom Bund.
+      facts: [f1]
+    - text: Laut Begründung gibt es dort oft importierte Lebensmittel und Weine.
+      facts: [f2]
+    - text: Der Bundesrat sagt, eine Prüfung wäre mit sehr grossem Aufwand verbunden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral une stratégie pour promouvoir les aliments indigènes lors d'événements fédéraux.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral une stratégie pour obliger les organisateurs bénéficiant de fonds fédéraux à privilégier les produits alimentaires et les vins suisses.
+      facts: [f1]
+    - text: Selon le développement, des vins étrangers et des aliments importés sont souvent proposés lors de manifestations soutenues par les pouvoirs publics.
+      facts: [f2]
+    - text: Le Conseil fédéral renvoie à l'autonomie d'organisation des cantons et estime qu'un état des lieux représenterait un effort très important.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut promouvoir les aliments suisses lors d'événements.
+      facts: [f1]
+    - text: Ces événements reçoivent de l'argent de la Confédération.
+      facts: [f1]
+    - text: Selon le développement, on y trouve souvent des aliments et des vins importés.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'un examen demanderait beaucoup de travail.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale una strategia per promuovere i prodotti alimentari indigeni agli eventi federali.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale una strategia per obbligare gli organizzatori che ricevono fondi federali a privilegiare l'uso di prodotti alimentari e vini svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, in occasione di manifestazioni sostenute pubblicamente vengono spesso offerti vini esteri e prodotti alimentari importati.
+      facts: [f2]
+    - text: Il Consiglio federale rimanda all'autonomia organizzativa dei Cantoni e presume un dispendio molto elevato per un punto della situazione.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato vuole promuovere i prodotti alimentari svizzeri alle manifestazioni.
+      facts: [f1]
+    - text: Questi eventi ricevono denaro dalla Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, vi sono spesso prodotti alimentari e vini importati.
+      facts: [f2]
+    - text: Il Consiglio federale dice che una verifica richiederebbe un impegno molto grande.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Situation prüfen und eine Strategie entwickeln, um Veranstalter mit Bundesgeldern zur bevorzugten Nutzung von Schweizer Lebensmitteln und Weinen zu verpflichten.
+  quote: Der Bundesrat wird beauftragt, die aktuelle Situation zu erfassen und eine Strategie samt Fahrplan zu entwickeln, damit Veranstalterinnen und Veranstalter, die direkt oder indirekt Bundesgelder erhalten, verpflichtet werden können, überwiegend Schweizer Lebensmittel und Schweizer Weine anzubieten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei öffentlich unterstützten Veranstaltungen oft ausländische Weine und importierte Lebensmittel angeboten werden.
+  quote: In diesem Zusammenhang ist es bedauerlich, dass bei Veranstaltungen, die von der öffentlichen Hand unterstützt werden, ausländische Weine und überwiegend aus importierten Rohstoffen hergestellte Lebensmittel angeboten werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wirken die zuständigen Behörden unter Einhaltung des Beschaffungsrechts bereits heute auf die Verwendung inländischer Produkte hin.
+  quote: Er ist davon überzeugt, dass die zuständigen Behörden unter Beachtung beschaffungsrechtlicher Vorgaben bereits heute an entsprechenden Ereignissen auf die Verwendung inländischer Produkte hinwirken.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf die Organisationsautonomie der Kantone bei der Ausrichtung mitfinanzierter Grossanlässe.
+  quote: Der Bundesrat hält fest, dass der Bund die Organisationsautonomie der Kantone beachtet und ihnen sogar bei der Umsetzung von Bundesrecht möglichst grosse Gestaltungsfreiheit zu belassen hat (Art. 46 Abs. 3 BV). Dies gilt auch für die Ausrichtung vom Bund mitfinanzierter Grossanlässe.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet einen sehr grossen Aufwand für die Erstellung einer Bestandsaufnahme und eines Massnahmenplans.
+  quote: Es ist davon auszugehen, dass die Erstellung einer Bestandsaufnahme und eines Massnahmenplans für alle vom Bund direkt oder indirekt geförderten Veranstaltungen in jedem Fall einen sehr grossen Aufwand generieren würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: important
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 96bdf8f20c90
+    kindHashes:
+      teaser: 6f7c62297921
+      summary: 408bf357aa90
+      summaryEasy: 47343e9d7e66
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10495
+      outputTokens: 3390
+      seconds: 26.4
+      calls: 6
+      chf: 0.016467
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«le Conseil fédéral»: Der deutsche Satz sagt, der Bundesrat geht von einem sehr grossen Aufwand aus; die Übersetzung sagt, der Bundesrat schätzt, eine Bestandsaufnahme würde einen sehr grossen Aufwand darstellen. ''geht von einem sehr grossen Aufwand aus'' vs ''estime qu''un état des lieux représenterait un effort très important'' – der Akteur ist derselbe, aber ''geht von... aus'' ist nicht gleich ''schätzt, dass... darstellen würde''. Warte, prüfe nochmals: Der deutsche Satz sagt der Bundesrat ''geht von einem sehr grossen Aufwand für eine Bestandsaufnahme aus'' – das ist eine Annahme/Ausgangslage. Die französische Übersetzung sagt ''estime qu''un état des lieux représenterait un effort très important'' – das ist eine Bewertung/Schätzung. Aber eigentlich ist das inhaltlich ähnlich genug. Nein, warte – ich muss genauer prüfen: ''geht von einem sehr grossen Aufwand aus'' = nimmt an, dass der Aufwand sehr gross ist. ''estime qu''un état des lieux représenterait un effort très important'' = schätzt, dass eine Bestandsaufnahme einen sehr grossen Aufwand darstellen würde. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt ''für eine Bestandsaufnahme'', die französische Übersetzung sagt ''un état des lieux'' – das ist korrekt. Hmm, aber eigentlich ist ''geht von... aus'' nicht ganz dasselbe wie ''estime que... représenterait''. Aber das ist wohl im Rahmen der Akzeptanz. Warte – ich sehe gerade: Der deutsche Satz sagt ''der Bundesrat verweist auf die Organisationsautonomie der Kantone UND geht von einem sehr grossen Aufwand aus''. Die französische Übersetzung sagt ''renvoie à l''autonomie d''organisation des cantons ET estime qu''un état des lieux représenterait un effort très important''. Das ist korrekt. OK. Aber Moment – ''représenterait'' ist Konditional, ''geht von... aus'' ist Indikativ Präsens. Das ist aber nur Modus/Zeitform, kein Befund. Also ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«un examen»: Der deutsche Satz sagt ''eine Prüfung wäre mit sehr grossem Aufwand verbunden'', die Übersetzung sagt ''un examen demanderait beaucoup de travail''. ''Prüfung'' ist nicht gleich ''examen'' im Sinne von Untersuchung/Prüfung – aber eigentlich ist ''examen'' eine mögliche Übersetzung. Warte, nein: Der deutsche Satz im Original-Geschäft sagt ''Bestandsaufnahme'', nicht ''Prüfung''. Aber hier ist der deutsche Satz der Referenzsatz: ''Der Bundesrat sagt, eine Prüfung wäre mit sehr grossem Aufwand verbunden.'' Die französische Übersetzung sagt ''un examen demanderait beaucoup de travail''. ''Prüfung'' und ''examen'' sind hier ähnlich. Aber: Der deutsche Satz sagt ''mit sehr grossem Aufwand verbunden'', die Übersetzung sagt ''demanderait beaucoup de travail''. Das ist ähnlich genug. Aber warte – im Kontext des Geschäfts geht es um ''Bestandsaufnahme'', nicht ''Prüfung''. Aber der deutsche Satz hier sagt explizit ''Prüfung'', also ist das die Referenz. Hmm, aber ''examen'' für ''Prüfung'' ist korrekt. Nein, ich muss nochmals prüfen: Der deutsche Originalsatz in fr.summaryEasy.4 lautet: ''Der Bundesrat sagt, eine Prüfung wäre mit sehr grossem Aufwand verbunden.'' Die französische Übersetzung: ''Le Conseil fédéral dit qu''un examen demanderait beaucoup de travail.'' ''Prüfung'' = ''examen'' ist akzeptabel. ''mit sehr grossem Aufwand verbunden'' = ''demanderait beaucoup de travail'' ist etwas anders formuliert, aber inhaltlich ähnlich. Aber: ''travail'' vs ''Aufwand'' – ''travail'' ist Arbeit, ''Aufwand'' ist Aufwand. Das ist aber nur Nuance. Ich denke, das ist ok. Warte, aber im Kontext des Geschäfts ist der deutsche Satz in fr.summary.3 ''Bestandsaufnahme'' und hier in fr.summaryEasy.4 ''Prüfung''. Die Übersetzung von ''Prüfung'' als ''examen'' ist korrekt. Aber ist ''examen'' hier irreführend? Nein. OK, ich belasse es bei ok. Nein, Moment – ich muss nochmals genau lesen: ''Der Bundesrat sagt, eine Prüfung wäre mit sehr grossem Aufwand verbunden.'' Das ist eine indirekte Rede mit Konjunktiv. ''Le Conseil fédéral dit qu''un examen demanderait beaucoup de travail.'' Das ist auch indirekte Rede mit Konditional. Das passt. OK.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e3044db8001f2ef7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254425
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18274
+    outputTokens: 2151
+    seconds: 44.7
+    calls: 10
+    chf: 0.004515
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: important
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: important
+      sentences: [fr.summary.3, fr.summaryEasy.4]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«befürchtet»: Der Bundesrat ''hält fest'' und ''ist davon auszugehen'', aber ''befürchtet'' drückt Besorgnis aus, die in den Zitaten nicht steht.'
+    previous:
+      de.summary.3: Der Bundesrat verweist auf die Organisationsautonomie der Kantone und befürchtet einen sehr grossen Aufwand für eine Bestandsaufnahme.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: banned_term
+      lang: fr
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat eine Strategie, um Veranstalter mit Bundesgeldern zur bevorzugten Nutzung von Schweizer Lebensmitteln und Weinen zu verpflichten.
+      - Laut Begründung werden bei öffentlich unterstützten Veranstaltungen oft ausländische Weine und importierte Lebensmittel angeboten.
+      - Der Bundesrat verweist auf die Organisationsautonomie der Kantone und geht von einem sehr grossen Aufwand für eine Bestandsaufnahme aus.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1707
+        outputTokens: 129
+        seconds: 2.7
+        calls: 1
+        chf: 0.000393
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

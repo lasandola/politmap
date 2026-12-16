@@ -1,0 +1,469 @@
+# KI-Texte zu Geschäft 24.4240, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244240
+number: '24.4240'
+title:
+  de: Die Produktesicherheit muss auch bei der Einfuhr von Gegenständen für den Eigengebrauch gewährleistet sein
+  fr: La sécurité des produits doit également être garantie lors de l'importation pour un usage domestique privé
+  it: La sicurezza dei prodotti deve essere garantita anche quando vengono importati per uso domestico privato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt mehr Produktesicherheit bei der Einfuhr von Gegenständen für den Eigengebrauch.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt, dass Aufsichtsbehörden Verwaltungsmassnahmen wie die Sperrung von Links, Verwarnungen und Verkaufsverbote ergreifen können.
+      facts: [f2]
+    - text: Laut Begründung gilt das Lebensmittelrecht derzeit nicht für die Einfuhr von Konsumgütern für den Eigengebrauch.
+      facts: [f3]
+    - text: Der Bundesrat sieht rechtliche Probleme bei Geoblocking und hält Kontrollen privater Importe für nicht durchführbar.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Sicherheit von Produkten beim privaten Import verbessern.
+      facts: [f3]
+    - text: Behörden sollen Links sperren oder Verkaufsverbote erlassen können.
+      facts: [f2]
+    - text: Das Lebensmittelrecht gilt aktuell nicht für Waren für den Eigengebrauch.
+      facts: [f3]
+    - text: Laut Bundesrat sind Kontrollen privater Importe zu teuer.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande plus de sécurité des produits lors de l'importation d'objets pour un usage domestique privé.
+      facts: [f2, f3]
+    summary:
+    - text: La Mo. demande que les autorités de contrôle puissent prendre des mesures administratives telles que le blocage de liens, des avertissements et des interdictions de vente.
+      facts: [f2]
+    - text: Selon le développement, la législation sur les denrées alimentaires ne s'applique pas actuellement à l'importation de biens de consommation destinés à un usage domestique privé.
+      facts: [f3]
+    - text: Le Conseil fédéral voit des problèmes juridiques concernant le géoblocage et considère que les contrôles des importations privées ne sont pas réalisables.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, une Mo. veut améliorer la sécurité des produits lors de l'importation privée.
+      facts: [f3]
+    - text: Les autorités devraient pouvoir bloquer des liens ou interdire des ventes.
+      facts: [f2]
+    - text: Selon le développement, le droit des denrées alimentaires ne s'applique pas aux biens pour usage privé.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les contrôles des importations privées coûtent trop cher.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede maggiore sicurezza dei prodotti per l'importazione di oggetti per uso domestico privato.
+      facts: [f2, f3]
+    summary:
+    - text: La Mo. chiede che le autorità di controllo possano adottare misure amministrative come il blocco dei link, avvertimenti e divieti di vendita.
+      facts: [f2]
+    - text: Secondo la motivazione, la legislazione sulle derrate alimentari non si applica attualmente all'importazione di beni di consumo destinati all'uso domestico privato.
+      facts: [f3]
+    - text: Il Consiglio federale vede problemi giuridici nel geoblocking e ritiene che i controlli sulle importazioni private non siano attuabili.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, una mozione vuole migliorare la sicurezza dei prodotti nell'importazione privata.
+      facts: [f3]
+    - text: Le autorità dovrebbero poter bloccare i link o vietare le vendite.
+      facts: [f2]
+    - text: Secondo la motivazione, il diritto alimentare non vale per l'uso privato.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, i controlli privati costano troppo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Aufsichtsbehörden sollen Verwaltungsmassnahmen wie die Sperrung von Links, Verwarnungen und Verkaufsverbote ergreifen können.
+  quote: Die Aufsichtsbehörden müssen die notwendigen Verwaltungsmassnahmen ergreifen können. Dazu gehören die Sperrung von Links zu ausländischen E-Commerce-Plattformen, behördliche Verwarnungen und Verkaufsverbote.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Lebensmittelrecht derzeit nicht für die Einfuhr von Konsumgütern in die Schweiz gilt, die für den Eigengebrauch vorgesehen sind.
+  quote: So gilt das Lebensmittelrecht nicht für die Einfuhr von Konsumgütern in die Schweiz, die für den Eigengebrauch vorgesehen sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Kontrolle privater Importe aufgrund des hohen Aufwands und der notwendigen Laboranalysen mit den vorhandenen Ressourcen nicht durchführbar.
+  quote: Um die Nichtkonformität eines Produktes nachweisen zu können, sind Fachwissen und oft Laboranalysen notwendig. Die anfallenden Kosten würden sich pro Produkt/Probe auf mehrere hundert Franken belaufen. Eine vergleichbare Kontrolle wie bei den in der Schweiz in Verkehr gebrachten Produkten wäre mit den vorhandenen Ressourcen nicht durchführbar.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht rechtliche Probleme bei der Beschränkung von Online-Einkäufen mittels Geoblocking aufgrund des Grundsatzes der Verhältnismässigkeit.
+  quote: Die Beschränkung auf Online-Einkäufe je nach Standort (Geoblocking) eines Internetshops ist nach dem Grundsatz der Verhältnismässigkeit rechtlich problematisch, da viele der angebotenen Produkte die rechtlichen Anforderungen der Schweiz erfüllen und zu Unrecht am Import gehindert würden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f60b45acd036
+    kindHashes:
+      teaser: 5dff9b6a87db
+      summary: eac87cd5afe3
+      summaryEasy: ef8ddb26d91a
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Lebensmittelrecht»: Das Zitat spricht vom Lebensmittelrecht, nicht vom allgemeinen Warenrecht. Der Satz lässt ''Lebensmittelrecht'' weg und spricht nur von ''Waren'', was zu allgemein ist.'
+    usage:
+      inputTokens: 15710
+      outputTokens: 3871
+      seconds: 63.8
+      calls: 9
+      chf: 0.021039
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«coûtent trop cher»: Der deutsche Satz sagt, Kontrollen seien ''zu teuer'' (unerschwinglich/nicht finanzierbar), die Übersetzung sagt ''kosten zu viel'' (zu hohe Kosten), was ''nicht durchführbar'' aus fr.summary.3 ersetzt durch ein anderes Argument. Zudem fehlt ''laut Bundesrat'' als Zuschreibung, was aber bereits durch ''Selon le Conseil fédéral'' abgedeckt ist. Der Hauptbefund: Der deutsche Satz sagt ''zu teuer'' als Synonym für ''nicht durchführbar'', die Übersetzung macht daraus ein eigenständiges Kostenargument.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«derrate alimentari»: Der deutsche Satz sagt «Lebensmittelrecht», nicht «Lebensmittelgesetzgebung» als Ganzes; «derrate alimentari» bezeichnet aber konkret «Lebensmittel»/«Nahrungsmittel», nicht das Recht. Zudem fehlt «derzeit»/«attualmente» in der Übersetzung nicht – es steht da. Warte: «attualmente» steht. Aber «derrate alimentari» = Nahrungsmittel, nicht Lebensmittelrecht. Das ist ein anderer Gegenstand.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per l''uso privato»: Der deutsche Satz sagt «für Waren für den Eigengebrauch», nicht «für den privaten Gebrauch» als allgemeinen Zweck. Die Übersetzung macht daraus «non vale per l''uso privato» = gilt nicht für den privaten Gebrauch, was einen anderen Bezug hat als «für Waren für den Eigengebrauch».'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt «Laut Bundesrat», nicht «Secondo il Consiglio federale». Warte, das ist dasselbe. Aber der deutsche Satz sagt «zu teuer», die Übersetzung sagt «costano troppo» = kosten zu viel. Das ist ähnlich. Aber: Der deutsche Satz sagt «Kontrollen privater Importe», die Übersetzung sagt «i controlli privati» = private Kontrollen, nicht Kontrollen privater Importe. Das ist ein anderer Gegenstand: private Kontrollen vs. Kontrollen privater Importe.'
+      kind: actor
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Produktesicherheitsgesetzes, des Lebensmittelgesetzes sowie weiterer sektorieler Gesetze und Verordnungen, um den Geltungsbereich auf Gebrauchsgegenstände für den Eigengebrauch auszuweiten, sofern diese über ausländische Online-Plattformen eingeführt werden.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Produktesicherheit (PrSG), das Lebensmittelgesetz sowie weitere sektorielle Gesetze und Verordnungen (insbesondere die Spielzeugverordnung) so anzupassen, dass der Geltungsbereich der entsprechenden Bestimmungen auf Gebrauchsgegenstände für den Eigengebrauch ausgedehnt wird, sofern diese Gegenstände über ausländische Online-Plattformen, die sich an Konsumentinnen und Konsumenten in der Schweiz richten, eingeführt werden.
+  reason: Zitat hat 481 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d32561d3947a9b28
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244240
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 33199
+    outputTokens: 3069
+    seconds: 46.1
+    calls: 14
+    chf: 0.007867
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: Waren'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«aktuell»: Das Zitat sagt nicht ''aktuell'', sondern stellt es als allgemeine geltende Regelung dar.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«gilt dies für Waren für den Eigengebrauch»: Das Zitat sagt das Gegenteil: Das Lebensmittelrecht gilt NICHT für die Einfuhr von Konsumgütern für den Eigengebrauch.'
+    previous:
+      de.summary.2: Laut Begründung gilt das Lebensmittelrecht aktuell nicht für die Einfuhr von Konsumgütern für den Eigengebrauch.
+      de.summaryEasy.2: Laut Begründung gilt dies für Waren für den Eigengebrauch.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion verlangt, dass Aufsichtsbehörden Verwaltungsmassnahmen wie Verkaufsverbote, Verwarnungen oder die Sperrung von Links ergreifen können.
+      - Laut Begründung gilt das Lebensmittelrecht nicht für die Einfuhr von Konsumgütern für den Eigengebrauch.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will die Sicherheit von Produkten beim Import verbessern.
+      - Laut Begründung gilt das Lebensmittelrecht nicht für Eigengebrauch.
+      - Behörden sollen Links sperren oder Verkaufsverbote aussprechen können.
+      - Der Bundesrat will die Motion ablehnen.
+    translationCorrection:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.summaryEasy.1, it.summaryEasy.1]
+      changedSentences: 2
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 12616
+        outputTokens: 1049
+        seconds: 14.1
+        calls: 5
+        chf: 0.002943
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5648
+        outputTokens: 1559
+        seconds: 23.5
+        calls: 3
+        chf: 0.008066
+        structuredOutput: json_schema

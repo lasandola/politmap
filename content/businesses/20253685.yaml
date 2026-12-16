@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 25.3685, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253685
+number: '25.3685'
+title:
+  de: Stärkung des Pharma- und Biotechnologie-Standorts Schweiz
+  fr: Renforcer la position de la Suisse en tant que pôle pharmaceutique et biotechnologique
+  it: Rafforzare la Svizzera come polo farmaceutico e biotecnologico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Strategie zur Stärkung des Pharma- und Biotechnologie-Standorts Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Strategie zur Stärkung des Pharma- und Biotechnologie-Standorts Schweiz zu erarbeiten und umzusetzen.
+      facts: [f1]
+    - text: Laut Begründung könnte die Wettbewerbsfähigkeit der Industrie durch drohende Zölle oder sinkende Vergütungen in den USA gefährdet sein.
+      facts: [f2]
+    - text: Der Bundesrat hält eine spezifische Strategie aufgrund bestehender Massnahmen nicht für zielführend und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will den Pharma-Standort Schweiz stärken.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür eine Strategie erstellen.
+      facts: [f1]
+    - text: Laut Begründung drohen Zölle in den USA.
+      facts: [f2]
+    - text: Der Bundesrat hält eine eigene Strategie nicht für sinnvoll.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande une stratégie pour renforcer la Suisse en tant que pôle pharmaceutique et biotechnologique.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral d’élaborer et de mettre en œuvre une stratégie visant à renforcer la position de la Suisse en tant que pôle pharmaceutique et biotechnologique.
+      facts: [f1]
+    - text: Selon le développement, la compétitivité de l’industrie pourrait être menacée par des droits de douane ou une baisse de prix aux États-Unis.
+      facts: [f2]
+    - text: Le Conseil fédéral ne juge pas une stratégie spécifique utile en raison des mesures existantes et propose le Rejet de la Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Motion veut renforcer le pôle pharmaceutique suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer une stratégie pour cela.
+      facts: [f1]
+    - text: Selon le développement, des droits de douane sont menacés aux États-Unis.
+      facts: [f2]
+    - text: Le Conseil fédéral ne trouve pas une stratégie propre utile.
+      facts: [f5]
+    - text: Il propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una strategia per rafforzare la Svizzera come polo farmaceutico e biotecnologico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di elaborare e attuare una strategia per rafforzare la Svizzera come polo farmaceutico e biotecnologico.
+      facts: [f1]
+    - text: Secondo la motivazione, la competitività dell'industria potrebbe essere messa a rischio da dazi imminenti o da un calo delle retribuzioni negli USA.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene opportuno elaborare una strategia specifica a causa delle misure esistenti e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare il polo farmaceutico svizzero.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe creare una strategia.
+      facts: [f1]
+    - text: Secondo la motivazione, negli USA sono minacciati dazi doganali.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene utile una strategia specifica.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, eine Strategie zur Stärkung des Pharma- und Biotechnologie-Standorts Schweiz zu erarbeiten und umzusetzen.
+  quote: Der Bundesrat wird aufgefordert, eine Strategie zur Stärkung des Pharma- und Biotechnologie-Standorts Schweiz zu erarbeiten und umzusetzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Pharma- und Biotechnologie-Industrie durch Herausforderungen wie drohende Zölle oder eine sinkende Vergütung in den USA in ihrer Wettbewerbsfähigkeit gefährdet sein könnte.
+  quote: Die Pharma- und Biotechnologie-Industrie ist aktuell mit diversen Herausforderungen konfrontiert, welche die Wettbewerbsfähigkeit des Standorts Schweiz reduzieren können. So die drohenden Zölle, eine möglicherweise sinkende Vergütung sowie eine mögliche Reduktion der Forschungsunterstützung in den USA.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt eine Bereichsstudie im Rahmen des Unternehmensentlastungsgesetzes eine Analyse zur Pharmaregulierung durch, deren Resultate Ende 2026 vorliegen werden.
+  quote: Mit der Umsetzung des Unternehmensentlastungsgesetzes werden derzeit die ersten Bereichsstudien zur Analyse möglicher Verbesserungsmassnahmen und deren volkswirtschaftliche Auswirkungen durchgeführt. Eine solche Bereichsstudie widmet sich der Pharmaregulierung. Die Resultate werden Ende 2026 vorliegen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die Erarbeitung einer spezifischen Strategie für die Pharma- und Life Sciences-Branche aufgrund bestehender Massnahmen nicht für zielführend.
+  quote: Aufgrund der zahlreichen laufenden Massnahmen zur Stärkung des Standorts erachtet der Bundesrat die Erarbeitung einer spezifischen Pharma- und Life Sciences-Strategie nicht als zielführend.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: sinnvoll
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: debb4e9d1f0b
+    kindHashes:
+      teaser: f2ae830c56f8
+      summary: e395a0c52bfc
+      summaryEasy: 6503b8f8141d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10130
+      outputTokens: 2269
+      seconds: 23.6
+      calls: 6
+      chf: 0.012885
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«baisse de prix»: Der deutsche Satz sagt ''sinkende Vergütungen'', nicht ''baisse de prix'' (Preissenkung). Vergütungen und Preise sind verschiedene Konzepte.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des droits de douane sont menacés»: Der deutsche Satz sagt ''drohen Zölle'' (Zölle drohen), die Übersetzung sagt ''des droits de douane sont menacés'' (Zölle sind bedroht). Die Übersetzung behauptet eine Passivkonstruktion, die im Deutschen nicht steht, und lässt die Quelle ''laut Begründung'' unklar.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«doganali»: Der deutsche Satz sagt nur ''Zölle'', nicht ''Zollzölle'' oder ''Einfuhrzölle''; ''dazi doganali'' spezifiziert zusätzlich, dass es sich um Zollzölle handelt.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht eine Analyse der Rahmenbedingungen vor, um Verschiebungen ins Ausland zu verhindern und den Medikamentenzugang für die Bevölkerung zu sichern.
+  quote: Zur Erhaltung der Standortattraktivität der Schweiz ist es angesichts dieser neuen Ausgangslage angezeigt, eine Analyse der veränderten Rahmenbedingungen sowie der aktuellen Herausforderungen vorzunehmen und Massnahmen zu erarbeiten, wie die volkswirtschaftlichen Rahmenbedingungen für die Pharma- und Biotechnologie-Industrie verbessert, Verschiebungen ins Ausland verhindert und der rasche Zugang der Schweizer Bevölkerung zu Medikamenten weiterhin sichergestellt werden können.
+  reason: Zitat hat 480 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:512764ffb458464d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253685
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15243
+    outputTokens: 1668
+    seconds: 20.3
+    calls: 7
+    chf: 0.003716
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Probleme mit Zöllen in den USA»: Die Zitat nennt «drohende Zölle», nicht bestehende Probleme; Zölle sind eine drohende Herausforderung, nicht ein aktuelles Problem.'
+    previous:
+      de.summaryEasy.3: Laut Begründung gibt es Probleme mit Zöllen in den USA.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,365 @@
+# KI-Texte zu Geschäft 26.061, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260061
+number: '26.061'
+title:
+  de: Rechtshilfe in Strafsachen sowie des dazugehörenden Briefwechsels. Abkommen mit Singapur
+  fr: Entraide judiciaire en matière pénale et de l’échange de lettres y afférant. Accord avec Singapour
+  it: Assistenza giudiziaria in materia penale e del relativo scambio di lettere. Accordo con Singapore
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Zusammenarbeit mit Singapur bei der Bekämpfung internationaler Kriminalität intensivieren.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt das Abkommen Rechtshilfe in Strafsachen sowie des dazugehörenden Briefwechsels. Abkommen mit Singapur, um die internationale Rechtshilfe zu vereinfachen und zu beschleunigen.
+      facts: [f2]
+    summaryEasy:
+    - text: Die Schweiz und Singapur wollen Kriminalität gemeinsam bekämpfen.
+      facts: [f1]
+    - text: Ein Vertrag soll die Rechtshilfe zwischen den Ländern schneller machen.
+      facts: [f2]
+    - text: Das Ziel ist die Verfolgung von Geldwäscherei und Finanzkriminalität.
+      facts: [f3]
+    - text: Die Schweiz hilft nur, wenn Todes- und Körperstrafen ausgeschlossen sind.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut intensifier la collaboration avec Singapour pour lutter contre la criminalité internationale.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande l'approbation de l'Accord avec Singapour relatif à l'entraide judiciaire en matière pénale et de l'échange de lettres y afférant, afin de simplifier et d'accélérer l'entraide judiciaire internationale.
+      facts: [f2]
+    summaryEasy:
+    - text: La Suisse et Singapour veulent lutter ensemble contre la criminalité.
+      facts: [f1]
+    - text: Un accord doit rendre l'entraide judiciaire plus rapide entre les pays.
+      facts: [f2]
+    - text: Le but est de poursuivre le blanchiment d'argent et la criminalité financière.
+      facts: [f3]
+    - text: La Suisse n'aide que si la peine de mort et les châtiments corporels sont exclus.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole intensificare la collaborazione con Singapore nella lotta alla criminalità internazionale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone l'accordo di assistenza giudiziaria in materia penale e il relativo scambio di lettere. L'accordo con Singapore mira a semplificare e accelerare l'assistenza giudiziaria internazionale.
+      facts: [f2]
+    summaryEasy:
+    - text: Svizzera e Singapore vogliono combattere insieme la criminalità.
+      facts: [f1]
+    - text: Un contratto deve rendere più rapida l'assistenza giudiziaria tra i Paesi.
+      facts: [f2]
+    - text: L'obiettivo è perseguire il riciclaggio di denaro e la criminalità finanziaria.
+      facts: [f3]
+    - text: La Svizzera presta assistenza solo se sono escluse la pena di morte e le pene corporali.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz und Singapur beabsichtigen, die Zusammenarbeit bei der Bekämpfung der internationalen Kriminalität zu intensivieren.
+  quote: Die Schweiz und Singapur wollen bei der Bekämpfung der internationalen Kriminalität enger zusammenarbeiten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der bilaterale Rechtshilfevertrag die internationale Rechtshilfe zwischen den beiden Ländern vereinfachen und beschleunigen.
+  quote: Der Vertrag soll die Zusammenarbeit zwischen den beiden Ländern im Bereich der internationalen Rechtshilfe vereinfachen und beschleunigen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen zielt insbesondere auf die Verfolgung von Geldwäscherei sowie Wirtschafts- und Finanzkriminalität ab.
+  quote: Da beide Länder über bedeutende Finanzplätze verfügen, ist eine gute Zusammenarbeit zwischen den Staaten im Bereich der internationalen Rechtshilfe ein wichtiger Schritt, insbesondere bei der Verfolgung und Bestrafung von Wirtschafts- und Finanzkriminalität sowie von Geldwäscherei.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Singapur wird künftig schweizerische Staatsanwaltschaften als zuständige Behörden für Einziehungen und Kontosperrungen anerkennen.
+  quote: So anerkennt Singapur künftig schweizerische Staatsanwaltschaften als zuständige Behörden für Kontosperrungen und Einziehungen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen sieht die Möglichkeit vor, Rechtshilfeersuchen elektronisch zu übermitteln.
+  quote: Zudem enthält das Abkommen eine Bestimmung, welche die elektronische Übermittlung von Rechtshilfeersuchen ermöglicht.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz kann die Rechtshilfe verweigern, wenn das Verfahren in Singapur nicht den Anforderungen der Europäischen Menschenrechtskonvention entspricht.
+  quote: Beispielsweise kann die Schweiz die Gewährung der Rechtshilfe verweigern, wenn das Strafverfahren in Singapur die Anforderungen der Europäischen Menschenrechtskonvention (EMRK) nicht erfüllt.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Unterstützung von Strafverfahren durch die Schweiz erfolgt nur, sofern Körperstrafen oder die Todesstrafe ausgeschlossen werden können.
+  quote: Auch wird die Schweiz nur Strafverfahren unterstützen, bei denen die Todesstrafe oder Körperstrafen ausgeschlossen werden können.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 818cc76aa1fa
+    kindHashes:
+      teaser: fc6094925daf
+      summary: 532260d668d8
+      summaryEasy: '123798715498'
+    sentences: 18
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Das Ziel ist die Verfolgung von Geldwäscherei und Finanzkriminalität»: Das Zitat nennt Geldwäscherei und Finanzkriminalität als einen wichtigen Anwendungsbereich, nicht als das alleinige Ziel des Abkommens.'
+    usage:
+      inputTokens: 14272
+      outputTokens: 2591
+      seconds: 23.7
+      calls: 9
+      chf: 0.016336
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''obiettivo è»: Der deutsche Satz sagt nur, dass das Ziel die Verfolgung von Geldwäscherei und Finanzkriminalität ist, nicht dass dies der Hauptzweck des Abkommens ist. Die Übersetzung suggeriert mit ''L''obiettivo è'', dass dies das Ziel des Abkommens sei, was im Deutschen nicht so steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5216/20261216T193102Z
+  downloadedAt: '2026-12-16T19:32:11+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8978cdcc1dc928c7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260061
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19470
+    outputTokens: 2021
+    seconds: 35.5
+    calls: 10
+    chf: 0.004702
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«nur, wenn keine Todesstrafe droht»: Das Zitat sagt, die Schweiz unterstützt nur Strafverfahren, bei denen die Todesstrafe oder Körperstrafen ausgeschlossen werden können – nicht dass ''nur'' keine Todesstrafe drohen muss, sondern beides (Todes- und Körperstrafen) ausgeschlossen sein muss.'
+    previous:
+      de.summaryEasy.4: Die Schweiz hilft nur, wenn keine Todesstrafe droht.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Die Schweiz und Singapur wollen Kriminalität gemeinsam bekämpfen.
+      - Ein Vertrag soll die Rechtshilfe zwischen den Ländern schneller machen.
+      - Das Ziel ist die Verfolgung von Geldwäscherei und Finanzkriminalität.
+      - Die Schweiz hilft nur, wenn Todes- und Körperstrafen ausgeschlossen sind.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6196
+        outputTokens: 674
+        seconds: 12.6
+        calls: 3
+        chf: 0.001509
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5078
+        outputTokens: 983
+        seconds: 6.2
+        calls: 3
+        chf: 0.005996
+        structuredOutput: json_schema

@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 24.4354, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244354
+number: '24.4354'
+title:
+  de: Entschädigung für den Rentenbetrug an den Frauen
+  fr: Dédommagement pour l'escroquerie concernant les rentes des femmes
+  it: Indennizzo per la truffa sulle rendite ai danni delle donne
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Verdoppelung der Rentenzuschläge aus der AHV 21-Vorlage als Entschädigung für Frauen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die rechtlichen Anpassungen für eine Verdoppelung der mit der AHV 21-Vorlage eingeführten Rentenzuschläge vorzuschlagen.
+      facts: [f1]
+    - text: Laut Begründung sollen Frauen, insbesondere die Übergangsgeneration, für das verlorene Rentenjahr entschädigt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will mehr Geld für Frauen in der Rente.
+      facts: [f1]
+    - text: Die Rentenzuschläge aus der AHV 21-Vorlage sollen verdoppelt werden.
+      facts: [f1]
+    - text: Laut Begründung sollen Frauen so für ein verlorenes Rentenjahr entschädigt werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande de doubler les suppléments de rente de l'AVS 21 pour dédommager les femmes.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande au Conseil fédéral de proposer les adaptations légales nécessaires pour doubler les suppléments de rente introduits par le projet AVS 21.
+      facts: [f1]
+    - text: Selon le développement, les femmes, en particulier celles de la génération transitoire, doivent être indemnisées pour l'année de retraite perdue.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Mo. veut plus d'argent pour les femmes à la retraite.
+      facts: [f1]
+    - text: Les suppléments de rente de l'AVS 21 doivent être doublés.
+      facts: [f1]
+    - text: Selon le développement, cela doit dédommager les femmes pour une année de retraite perdue.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede il raddoppio dei supplementi di rendita del progetto AVS 21 come indennizzo per le donne.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di proporre gli adeguamenti legali necessari per raddoppiare i supplementi di rendita introdotti con il progetto AVS 21.
+      facts: [f1]
+    - text: Secondo la motivazione, le donne, in particolare quelle della generazione di transizione, devono essere indennizzate per l’anno di rendita perso.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede più soldi per le donne in pensione.
+      facts: [f1]
+    - text: I supplementi di rendita del progetto AVS 21 devono essere raddoppiati.
+      facts: [f1]
+    - text: Secondo la motivazione, le donne devono ricevere un indennizzo per un anno di rendita perso.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die rechtlichen Anpassungen für eine Verdoppelung der mit der AHV 21-Vorlage eingeführten Rentenzuschläge vorzuschlagen.
+  quote: Um die Frauen für das verlorene Rentenjahr zu entschädigen, wird der Bundesrat dazu aufgefordert, die notwendigen rechtlichen Anpassungen für eine Verdoppelung der Rentenzuschläge vorzuschlagen, welche mit der AHV 21-Vorlage eingeführt wurden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Frauen, insbesondere die Übergangsgeneration, für das verlorene Rentenjahr entschädigt werden sollen.
+  quote: Frauen, insbesondere diejenigen der Übergangsgeneration, sollen deshalb für das verlorene Rentenjahr entschädigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wurden die Finanzprognosen des Bundesrates zur Erhöhung des Frauenrentenalters falsch berechnet.
+  quote: In der Zwischenzeit hat sich gezeigt, dass die Finanzprognosen, mit welchen sich der Bundesrat für die Erhöhung des Frauenrentenalters eingesetzt hatten, falsch waren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es im Rahmen der AHV 21 Ausgleichsmassnahmen für besonders betroffene Frauen, wie verbesserte Bedingungen für den Vorbezug der Altersrente.
+  quote: Im Zuge der Reform AHV 21, die am 1. Januar 2024 in Kraft getreten ist, wird die Erhöhung des Rentenalters durch Ausgleichsmassnahmen für besonders betroffene Frauen flankiert.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1a2f39ac9641
+    kindHashes:
+      teaser: b886bbf94df4
+      summary: ad5d24dc6674
+      summaryEasy: 8bb198e4f449
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5767
+      outputTokens: 816
+      seconds: 7.1
+      calls: 4
+      chf: 0.005908
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f04539be689f4855
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244354
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9499
+    outputTokens: 1501
+    seconds: 24.5
+    calls: 5
+    chf: 0.0025
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

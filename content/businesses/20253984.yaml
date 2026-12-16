@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 25.3984, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253984
+number: '25.3984'
+title:
+  de: Für gesunde Bundesfinanzen. Subventionsüberprüfung optimieren
+  fr: Optimiser l'examen des subventions pour garantir la santé des finances fédérales
+  it: Per finanze federali sane. Ottimizzare l'esame dei sussidi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Subventionsprüfung anpasst, um schädliche Subventionen abzubauen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Subventionsprüfung, damit ein Paket zum Abbau schädlicher Subventionen entsteht.
+      facts: [f1]
+    - text: In der Begründung wird vorgeschlagen, den sechsjährigen Prüfzyklus zu verkürzen und das Format der Ergebnisse zu optimieren.
+      facts: [f2]
+    - text: Der Bundesrat lehnt es ab, die Subventionsüberprüfung in ein systematisches Entlastungsprogramm umzuwandeln.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Prüfung von Subventionen ändern.
+      facts: [f1]
+    - text: Ziel ist der Abbau von schädlichen Subventionen.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+    - text: Er will die Prüfung nicht in ein Entlastungsprogramm umbauen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Motion demande au Conseil fédéral d'adapter l'examen des subventions pour réduire les subventions nuisibles.
+      facts: [f1]
+    summary:
+    - text: La Motion demande d'adapter l'examen des subventions afin de mettre en place un ensemble de mesures permettant de réduire les subventions nuisibles.
+      facts: [f1]
+    - text: Selon le développement, il est proposé de raccourcir la périodicité des contrôles, fixée à six ans, et d'optimiser le format des résultats.
+      facts: [f2]
+    - text: Le Conseil fédéral refuse de transformer l'examen des subventions en un programme d'allégement systématique.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut changer l'examen des subventions.
+      facts: [f1]
+    - text: Le but est de réduire les subventions nuisibles.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+    - text: Il ne veut pas en faire un programme d'allégement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di adeguare il riesame dei sussidi per eliminarli se dannosi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento del riesame dei sussidi per elaborare un pacchetto volto all'eliminazione di quelli dannosi.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone di ridurre il ciclo di riesame di sei anni e di ottimizzare il formato dei risultati.
+      facts: [f2]
+    - text: Il Consiglio federale rifiuta di trasformare il riesame dei sussidi in un programma di sgravio sistematico.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il riesame dei sussidi.
+      facts: [f1]
+    - text: L'obiettivo è eliminare i sussidi dannosi.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+    - text: Non vuole trasformare il riesame in un programma di sgravio.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Subventionsprüfung so anzupassen, dass ein Paket zum Abbau schädlicher Subventionen entsteht.
+  quote: Der Bundesrat wird beauftragt, die Subventionsprüfung gemäss Subventionsgesetz (SuG) so anzupassen, dass daraus ein Paket für einen Abbau von schädlichen Subventionen hervorgeht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, den sechsjährigen Prüfzyklus zu verkürzen und das Format der Ergebnisse zu optimieren.
+  quote: U.a. könnte der Bundesrat prüfen, ob es sinnvoll wäre, den sechsjährigen Prüfzyklus zu verkürzen. Ebenso muss der Bundesrat Optimierungen bzgl. des Formats der Ergebnisse der Subventionsüberprüfung prüfen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen Finanzhilfen künftig grundsätzlich nicht mehr als 50 Prozent der Kosten der unterstützten Aufgabe betragen.
+  quote: Zudem will er neu im Subventionsgesetz (SuG; SR 616.1) festschreiben, dass Finanzhilfen künftig 50 Prozent der Kosten der unterstützten Aufgabe grundsätzlich nicht übersteigen dürfen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt es ab, die Subventionsüberprüfung in ein systematisches Entlastungsprogramm umzuwandeln.
+  quote: Er erachtet es aber nicht als zielführend, die Subventionsüberprüfung zu einem systematischen Entlastungsprogramm umzubauen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1ac9a8629f5e
+    kindHashes:
+      teaser: 2c3f144f2e43
+      summary: 2013d7ea279f
+      summaryEasy: ac9985e5b815
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14772
+      outputTokens: 3124
+      seconds: 37.7
+      calls: 9
+      chf: 0.018235
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«raccourcir la périodicité des contrôles, fixée à six ans»: Der deutsche Satz sagt, der sechsjährige Prüfzyklus solle verkürzt werden; die Übersetzung sagt, die auf sechs Jahre festgelegte Periodizität der Kontrollen solle verkürzt werden, was den Fokus auf ''Kontrollen'' statt ''Prüfzyklus'' verschiebt und ''fixée à six ans'' als Einschränkung hinzufügt, die im Deutschen nicht steht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ridurre il ciclo di riesame di sei anni»: Der deutsche Satz sagt, der sechsjährige Prüfzyklus solle verkürzt werden; die Übersetzung sagt, der Zyklus von sechs Jahren solle reduziert werden, was bedeutet, die Dauer von sechs Jahren sei zu reduzieren, nicht der Zyklus sei zu verkürzen. Tatsächlich ist ''ridurre il ciclo di riesame di sei anni'' mehrdeutig, kann aber als ''den Prüfzyklus um sechs Jahre reduzieren'' verstanden werden, was eine andere Tatsache wäre. Korrekt wäre ''accorciare il ciclo di riesame di sei anni'' oder ''ridurre la durata del ciclo di riesame di sei anni''.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:deb1307cfdedc7d6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253984
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20824
+    outputTokens: 2183
+    seconds: 47.6
+    calls: 10
+    chf: 0.005038
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«In der Begründung wird vorgeschlagen»: Die Zitate sagen «könnte prüfen» und «muss prüfen», nicht dass die Begründung selbst einen Vorschlag macht.'
+    previous:
+      de.summary.2: In der Begründung wird vorgeschlagen, den sechsjährigen Prüfzyklus zu verkürzen und das Format der Ergebnisse zu optimieren.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert eine Anpassung der Subventionsprüfung, damit daraus ein Paket zum Abbau schädlicher Subventionen entsteht.
+      - Laut Begründung könnte der Bundesrat prüfen, ob der sechsjährige Prüfzyklus verkürzt und das Format der Ergebnisse optimiert werden kann.
+      - Der Bundesrat lehnt es ab, die Prüfung in ein systematisches Entlastungsprogramm umzuwandeln, und beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6425
+        outputTokens: 606
+        seconds: 9.0
+        calls: 3
+        chf: 0.001527
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4946
+        outputTokens: 1145
+        seconds: 13.0
+        calls: 3
+        chf: 0.006403
+        structuredOutput: json_schema

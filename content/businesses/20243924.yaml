@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 24.3924, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243924
+number: '24.3924'
+title:
+  de: Berücksichtigung der Care-Arbeit endlich auch in der zweiten Säule
+  fr: Prendre en compte le travail d'éducation et d'assistance dans le deuxième pilier
+  it: Tenere finalmente conto del lavoro di cura anche nel 2° pilastro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass unbezahlte Sorge-Arbeit in der beruflichen Vorsorge versichert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Einführung von Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge, wobei sich die Höhe an der Praxis der AHV orientieren soll.
+      facts: [f1, f2]
+    - text: Die Finanzierung soll zentral über den Sicherheitsfonds erfolgen.
+      facts: [f3]
+    - text: Laut Begründung sollen so Rentenlücken geschlossen werden, die Frauen benachteiligen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die berufliche Vorsorge eine Versicherung für Erwerbseinkommen sei.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Eine Motion will eine Versicherung für unbezahlte Sorge-Arbeit.
+      facts: [f1]
+    - text: Es sollen Gutschriften für die Erziehung und Betreuung geben.
+      facts: [f1]
+    - text: Die Höhe soll sich an der AHV orientieren.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die berufliche Vorsorge ist nur für Erwerbseinkommen.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que le travail de care non rémunéré soit assuré dans la prévoyance professionnelle.
+      facts: [f1]
+    summary:
+    - text: La Motion demande l'introduction de bonifications pour tâches éducatives et d'assistance dans la prévoyance professionnelle, dont le montant devrait s'inspirer de la pratique de l'AVS.
+      facts: [f1, f2]
+    - text: Le financement devrait s'effectuer de manière centralisée par l'intermédiaire du fonds de garantie.
+      facts: [f3]
+    - text: Selon le développement, cela permettrait de combler les écarts de rente qui pénalisent les femmes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion, car la prévoyance professionnelle est une assurance pour les revenus d'une activité lucrative.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Une Motion veut une assurance pour le travail de care non rémunéré.
+      facts: [f1]
+    - text: Il faudrait des bonifications pour l'éducation et l'assistance.
+      facts: [f1]
+    - text: Le montant devrait s'inspirer de l'AVS.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que la prévoyance professionnelle est seulement pour les revenus d'activité lucrative.
+      facts: [f5]
+    - text: Il demande le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il lavoro di cura non retribuito sia assicurato nella previdenza professionale.
+      facts: [f1]
+    summary:
+    - text: La Mozione chiede l'introduzione di accrediti per compiti educativi e assistenziali nella previdenza professionale, il cui importo dovrebbe orientarsi alla prassi dell'AVS.
+      facts: [f1, f2]
+    - text: Il finanziamento dovrebbe avvenire in modo centralizzato attraverso il fondo di garanzia.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò dovrebbe colmare le lacune pensionistiche che penalizzano le donne.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché la previdenza professionale è un'assicurazione per i redditi da attività lucrativa.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Una mozione chiede un'assicurazione per il lavoro di cura non retribuito.
+      facts: [f1]
+    - text: Sono previsti accrediti per l'educazione e l'assistenza.
+      facts: [f1]
+    - text: L'importo deve basarsi sull'AVS.
+      facts: [f2]
+    - text: Il Consiglio federale dice che la previdenza professionale è solo per i redditi da attività lucrativa.
+      facts: [f5]
+    - text: Chiede di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Anpassung des BVG und der BVV 2, um unbezahlte Sorge-Arbeit durch Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge zu versichern.
+  quote: Die unbezahlte Sorge-Arbeit soll in der beruflichen Vorsorge mittels der Einführung von Erziehungs- und Betreuungsgutschriften anerkannt und versichert werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Höhe der Gutschriften soll sich an der Praxis der AHV orientieren und einkommensabhängig gestaltet werden.
+  quote: Die Festlegung der Höhe der Erziehungs- und Betreuungsgutschriften soll an die Praktik der Gutschriften in der AHV anknüpfen, wo gemäss Art. 29sexies und Art. 29septies AHVG und den Bestimmungen in der Verordnung über die AHV die Gutschriften je Kind bzw. betreutem Angehörigen festgelegt sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung soll zentral über den Sicherheitsfonds mittels einer dauerhaften Umlagekomponente erfolgen.
+  quote: Die Finanzierung soll über eine dauerhafte Umlagekomponente zentral über den Sicherheitsfonds erfolgen. Sie soll durch einen prozentualen Anteil an den Freizügigkeitsleistungen aller Vorsorgeleistungen sichergestellt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen durch die Massnahme Rentenlücken geschlossen werden, die Frauen aufgrund von Betreuungsarbeit und fehlendem Versicherungsschutz benachteiligen.
+  quote: Sie bietet eine Lösung für das Problem der Rentenlücken, durch welche Frauen in unserem Land nach der Erwerbszeit gegenüber Männern finanziell massiv benachteiligt sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die berufliche Vorsorge eine Versicherung für Erwerbseinkommen, weshalb unbezahlte Tätigkeiten nicht versichert werden können.
+  quote: Gemäss Bundesverfassung ist die berufliche Vorsorge eine Versicherung für die Erwerbseinkommen von Erwerbstätigen. Daher ist es nicht möglich, unbezahlte Tätigkeiten wie die Betreuung von Angehörigen zu versichern oder Zeiten ohne Erwerbstätigkeit abzudecken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Umsetzung der Motion eine Änderung der Bundesverfassung sowie neue Finanzierungsquellen erfordern würde.
+  quote: Um die Motion umzusetzen, wäre eine Änderung der Bundesverfassung notwendig, namentlich eine Anpassung der Kategorien von Personen, die in der beruflichen Vorsorge versichert sind. Zudem müssten neue Finanzierungsquellen hinzugefügt werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 874175d4476d
+    kindHashes:
+      teaser: 3269974129d7
+      summary: 8be0e5b20bec
+      summaryEasy: a328bb7db5b4
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 18094
+      outputTokens: 9992
+      seconds: 83.0
+      calls: 10
+      chf: 0.040832
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», nicht «Selon le développement». «Développement» ist zwar die amtliche französische Bezeichnung für die Begründung eines Vorstosses, aber der deutsche Satz verwendet «Begründung», nicht die amtliche Bezeichnung «Entwicklung». Die Übersetzung verwendet jedoch die korrekte amtliche französische Bezeichnung «développement», was der Begriffsliste entspricht. Daher ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«seulement»: Der deutsche Satz sagt «die berufliche Vorsorge ist für Erwerbseinkommen», nicht «nur für Erwerbseinkommen». Das Wort «seulement» («nur») ist eine Zusatzbehauptung, die im deutschen Satz nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7577c2457c4f03a3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243924
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 30805
+    outputTokens: 3194
+    seconds: 55.7
+    calls: 12
+    chf: 0.007439
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''2'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [], nur it: [''2'']'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 7
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«im BVG und in der BVV 2»: Die Zitate erwähnen weder BVG noch BVV 2, sondern nur die berufliche Vorsorge allgemein.'
+    previous:
+      de.summary.1: Die Motion fordert die Einführung von Erziehungs- und Betreuungsgutschriften im BVG und in der BVV 2, wobei sich die Höhe an der Praxis der AHV orientieren soll.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summaryEasy
+    previous:
+      summaryEasy:
+      - Eine Motion will die Sorge-Arbeit in der zweiten Säule versichern.
+      - Es sollen Gutschriften für die Erziehung und Betreuung geben.
+      - Die Höhe soll sich an der AHV orientieren.
+      - Laut Begründung sollen so Rentenlücken bei Frauen geschlossen werden.
+      - Der Bundesrat will die Motion ablehnen.
+      - Er sagt, die berufliche Vorsorge ist nur für Erwerbseinkommen da.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7429
+        outputTokens: 628
+        seconds: 11.3
+        calls: 3
+        chf: 0.001737
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5272
+        outputTokens: 1109
+        seconds: 11.2
+        calls: 3
+        chf: 0.00649
+        structuredOutput: json_schema

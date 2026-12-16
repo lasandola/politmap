@@ -1,0 +1,266 @@
+# KI-Texte zu Geschäft 25.4721, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254721
+number: '25.4721'
+title:
+  de: Wuchermieten stoppen!
+  fr: Mettre fin aux loyers abusifs !
+  it: Mettere fine agli affitti abusivi!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung des Mietrechts für eine automatische und periodische Überprüfung der Mietzinse.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Mietzinse im Sinne einer periodischen Revisionspflicht automatisch überprüft werden. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will das Mietrecht ändern.
+      facts: [f1]
+    - text: Mietzinse sollen automatisch und regelmässig überprüft werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adaptation du droit du bail pour un examen automatique et périodique des loyers.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les loyers soient soumis à un examen automatique, selon une obligation de révision périodique. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une Motion veut modifier le droit du bail.
+      facts: [f1]
+    - text: Les loyers doivent être vérifiés automatiquement et régulièrement.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di modificare il diritto di locazione per una verifica automatica e periodica delle pigioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le pigioni siano verificate automaticamente, come per un obbligo di revisione periodica. Il Consiglio federale propone di respingere.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il diritto di locazione.
+      facts: [f1]
+    - text: Le pigioni devono essere verificate in modo automatico e regolare.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Mietrechts, damit Mietzinse automatisch und periodisch überprüft werden.
+  quote: Das Mietrecht ist so anzupassen, dass die Mietzinse im Sinne einer periodischen Revisionspflicht (wie bei der AHV, Mehrwertsteuer und Gewinnsteuer) automatisch und periodisch überprüft werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Mieten im Vergleich zu den gesetzlichen Vorgaben um mindestens 34 % zu hoch seien.
+  quote: Gegenüber den aktuell gültigen gesetzlichen Vorgaben, die eine Kostenmiete und eine beschränkte Rendite von 2 % über dem Referenzzinssatz bezogen auf das Eigenkapital vorsehen (zurzeit 3,25 %), sind die Mieten um mindestens 34 % zu hoch.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung zahlen Mietende pro Jahr über 10 Milliarden Franken zu viel an Mieten.
+  quote: Mietende zahlen demnach unter Berücksichtigungen der wertvermehrenden Investitionen über 10 Milliarden Franken zu viel an Mieten pro Jahr, das sind 370 Franken pro Monat.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die Mietzinsentwicklung durch verschiedene Faktoren wie Kostensteigerungen, die Baukostenteuerung und die Immobilienpreisentwicklung beeinflusst.
+  quote: Für die Mietzinsentwicklung ist jedoch nicht nur der Referenzzinssatz, sondern das Zusammenwirken mehrerer Faktoren massgeblich, darunter namentlich Kostensteigerungen bei Gebühren, Objektsteuern, Baurechtszinsen, Versicherungsprämien oder Unterhalt sowie die Baukostenteuerung und die Immobilienpreisentwicklung.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet eine generelle staatliche Mietzinsüberprüfung im Bereich des Zivilrechts als sachfremd und nicht angemessen.
+  quote: Im Unterschied zum geförderten Wohnungsbau, bei dem die ausgerichteten Finanzhilfen eine behördliche Mietzinskontrolle rechtfertigen können, erachtet es der Bundesrat als sachfremd und nicht angemessen, im Bereich des Zivilrechts eine generelle staatliche Mietzinsüberprüfung einzuführen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 0096ad052f03
+    kindHashes:
+      teaser: 31af9bdfc02c
+      summary: 2fe2070024d8
+      summaryEasy: f825fe11ff30
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 3975
+      outputTokens: 462
+      seconds: 2.5
+      calls: 3
+      chf: 0.003771
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7bebf708a0a0afb9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254721
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11983
+    outputTokens: 1129
+    seconds: 18.7
+    calls: 5
+    chf: 0.002848
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

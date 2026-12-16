@@ -83,6 +83,20 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   Authenticator-App (TOTP, RFC 6238); statt des Codes gilt jeder Notfallcode einmal. Nach fünf
   Fehlversuchen 15 Minuten Sperre für diese Adresse, nach zwanzig für alle. Abmeldung nach 30 Minuten ohne Aktivität, spätestens nach 8 Stunden.
   Die Seiten sind für Suchmaschinen gesperrt und lassen sich nicht in andere Seiten einbetten.
+- **Passkeys** (Entscheid 16.12.2026, zusätzlich; Passwort, App-Code und Notfallcodes gelten weiter):
+  Auf der Anmeldeseite steht oben «Mit Passkey anmelden» (nur wenn ein Passkey eingerichtet ist und
+  der Browser es kann), darunter das Formular. Unter «Konto» hinzufügen (höchstens zehn, Name
+  höchstens 40 Zeichen), umbenennen und löschen. Hinzufügen und Löschen nur in den ersten 5 Minuten
+  nach einer Bestätigung mit Passwort und App-Code (Formular «Bestätigen» oder Anmeldung mit
+  Passwort und App-Code); eine Anmeldung mit Passkey oder Notfallcode zählt nicht (Entscheid
+  16.12.2026). Löschen fragt in einem zweiten Schritt «Wirklich löschen?», Umbenennen geht ohne
+  Bestätigung. Der Zähler des Geräts darf nur steigen (beide 0 heisst «ohne Zähler»; WebAuthn §7.2
+  Schritt 17). Ein Passkey gilt nur unter der Adresse, unter der der erste
+  eingerichtet wurde (`rp_id` in `zustand.json`; ohne Passkeys gilt beim nächsten wieder die
+  Adresse der Anfrage). Fehlversuche zählen in dieselbe Sperre. Technik: Bibliothek
+  report-uri/passkeys-php als feste Kopie in `deploy/redaktion/passkeys/` (README dort),
+  Browserteil `deploy/redaktion/passkey.js`, Proben in `tests/redaktion_test.php` und
+  `tests/test_redaktion.py` (Browser-Test nur mit Playwright, sonst übersprungen).
 - **Veröffentlichen:** Der Zugang (`deploy/redaktion/index.php`) legt die geänderten Seiten als Entwurf
   ab und startet auf GitHub den Workflow «Inhalte» (`.github/workflows/inhalte.yml`) mit der Nummer
   des Entwurfs. Der Workflow holt den Entwurf über HTTPS, schreibt nur

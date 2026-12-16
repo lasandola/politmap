@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 24.3913, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243913
+number: '24.3913'
+title:
+  de: Stipendien, die zum Leben reichen
+  fr: Des bourses couvrant les frais de subsistance
+  it: Borse di studio sufficienti al sostentamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anschubfinanzierung des Bundes für existenzsichernde Aus- und Weiterbildungsbeiträge.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen für eine Anschubfinanzierung an Gemeinden und Kantone, damit Aus- und Weiterbildungsbeiträge existenzsichernd gewährt werden können.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will Geld vom Bund für Kantone und Gemeinden.
+      facts: [f1]
+    - text: Damit sollen Beiträge für Aus- und Weiterbildungen zum Leben reichen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    - text: Laut Bundesrat liegen solche Finanzhilfen in der Zuständigkeit der Kantone.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande un financement incitatif de la Confédération pour des aides à la formation couvrant les frais de subsistance.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande des bases légales pour un financement incitatif aux communes et aux cantons, afin que des aides à la formation et à la formation continue couvrant les frais de subsistance puissent être octroyées.
+      facts: [f1]
+    - text: Le Conseil fédéral beantrage le Rejet de la Mo.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Mo. veut de l'argent de la Confédération pour les cantons et communes.
+      facts: [f1]
+    - text: Cela doit permettre des aides à la formation suffisantes pour vivre.
+      facts: [f1]
+    - text: Le Conseil fédéral beantrage le Rejet de la Mo.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, ces aides financières relèvent de la compétence des cantons.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una Mo. chiede sovvenzioni di avviamento della Confederazione per contributi di formazione sufficienti al sostentamento.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede basi legali per sovvenzioni di avviamento a Comuni e Cantoni, affinché i contributi di formazione e di formazione continua siano sufficienti al sostentamento.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f4]
+    summaryEasy:
+    - text: Una Mo. chiede soldi alla Confederazione per Cantoni e Comuni.
+      facts: [f1]
+    - text: I contributi per formazione e formazione continua devono bastare per vivere.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, tali aiuti finanziari sono di competenza dei Cantoni.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen für eine Anschubfinanzierung an Gemeinden und Kantone zu schaffen, damit existenzsichernde Aus- und Weiterbildungsbeiträge über alle Erwerbsjahre gewährt werden können.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen zu schaffen, die es dem Bund ermöglichen, Gemeinden und Kantone in Form einer Anschubfinanzierung zu unterstützen, welche Aus- und Weiterbildungsbeiträge existenzsichernd und über die ganzen Erwerbsjahre gewähren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass existenzsichernde Beiträge für Aus- und Weiterbildungen wichtig sind, um lebenslanges Lernen zu garantieren, die Arbeitsintegration von Erwachsenen zu verbessern und dem Fachkräftemangel entgegenzuwirken.
+  quote: Doch genau solche Ausbildungsbeiträge sind essenziell, um lebenslanges Lernen zu garantieren, die Arbeitsintegration speziell von Erwachsenen zu verbessern und letztendlich auch um dem Fachkräftemangel entgegenzuwirken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung stellt die Kombination aus reduzierter Erwerbsarbeit, Kinderbetreuung und hohen Ausbildungskosten für viele Personen eine finanzielle Hürde dar.
+  quote: Eine qualifizierte Aus-, Weiter- und Zweitausbildung oder Umschulung verlangt vielfach die Reduktion der Erwerbsarbeit und erschwert die Kinderbetreuung. Hinzu kommen oft hohe Kosten für die entsprechende Ausbildung, den Reiseweg, Kost und Logis.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegen die Finanzhilfen für Ausbildungen ausserhalb der Tertiärstufe sowie für die Deckung der Lebenshaltungskosten oder berufliche Umschulungen in der alleinigen Zuständigkeit der Kantone.
+  quote: Die Beiträge an die Finanzierung von Ausbildungen ausserhalb der Tertiärstufe sowie die Finanzhilfen zur Deckung der Lebenshaltungskosten oder für berufliche Umschulungen liegen in der alleinigen Zuständigkeit der Kantone.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet seine Ablehnung damit, dass eine Erweiterung der Bundesbeteiligung an Stipendien über den Tertiärbereich hinaus der bestehenden Kompetenzverteilung widersprechen würde.
+  quote: Jegliche Erweiterung der Bundesbeteiligung an der Finanzierung von Stipendien über den Tertiärbereich hinaus würde der bestehenden Kompetenzverteilung und der mit den Kantonen beschlossenen Überprüfung zuwiderlaufen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a999c2dfbfa6
+    kindHashes:
+      teaser: ba2c3d391832
+      summary: ab37dc43f996
+      summaryEasy: 2741250d6d2b
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9160
+      outputTokens: 1929
+      seconds: 13.3
+      calls: 6
+      chf: 0.011283
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«contributi di formazione sufficienti al sostentamento»: Der deutsche Satz sagt ''Anschubfinanzierung des Bundes für existenzsichernde Aus- und Weiterbildungsbeiträge'', die Übersetzung macht daraus ''sovvenzioni di avviamento... per contributi di formazione'' – die Anschubfinanzierung ist für die Beiträge, nicht die Beiträge selbst sind die Anschubfinanzierung; zudem fehlt ''Aus- und Weiterbildung'' als Ganzes, es steht nur ''formazione'''
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e634f9818eefd48b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243913
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18448
+    outputTokens: 1552
+    seconds: 28.8
+    calls: 8
+    chf: 0.00431
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«die Aufgabe der Kantone»: Das Zitat sagt «alleinige Zuständigkeit», nicht «Aufgabe». «Aufgabe» impliziert eine Pflicht, während «Zuständigkeit» nur den Kompetenzbereich meint.'
+    previous:
+      de.summaryEasy.4: Laut Bundesrat sind solche Finanzhilfen die Aufgabe der Kantone.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

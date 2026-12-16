@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 24.3460, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243460
+number: '24.3460'
+title:
+  de: Wegwerfware Kleidung - muss das sein? Das grosse Ausmass der Plastikverschmutzung durch Textilien anerkennen
+  fr: Le prêt-à-porter voué au prêt-à-jeter ? Pour une reconnaissance de la gravité de la pollution plastique d'origine textile
+  it: Il prêt-à-porter destinato a diventare prêt-à-jeter? Riconoscere la gravità dell'inquinamento dovuto alla plastica contenuta nei tessuti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen die Plastikverschmutzung durch Textilien und eine Strategie zur Wiederverwertung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Plastikverschmutzung durch Textilien anzuerkennen, eine Kommunikationskampagne für die Schweizer Textilindustrie zu starten und eine nationale Strategie zur Wiederverwertung von Kleidern einzuführen.
+      facts: [f1]
+    - text: Laut Begründung trägt Fast Fashion massgeblich zur Plastikverschmutzung bei.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Massnahmen gegen die Plastikverschmutzung durch Textilien.
+      facts: [f1]
+    - text: Sie fordert eine Strategie zur Wiederverwertung von Kleidern.
+      facts: [f1]
+    - text: Laut Begründung ist billige Mode ein Grund für den Plastikmüll.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande des mesures contre la pollution plastique textile et une stratégie de récupération.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de reconnaître la gravité de la pollution plastique d'origine textile, de lancer une campagne de communication pour valoriser l'industrie suisse de l'habillement et du textile et de mettre en œuvre une stratégie nationale de récupération des vêtements.
+      facts: [f1]
+    - text: Selon le développement, la fast fashion contribue بشكل significatif à la pollution plastique.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion demande des mesures contre la pollution plastique d'origine textile.
+      facts: [f1]
+    - text: Elle demande une stratégie pour récupérer les vêtements.
+      facts: [f1]
+    - text: Selon le développement, la mode bon marché cause ces déchets plastiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una Mo. chiede misure contro l'inquinamento da plastica dei tessuti e una strategia di recupero.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede al Consiglio federale di riconoscere la gravità dell'inquinamento dovuto alla plastica contenuta nei tessuti, di lanciare una campagna di comunicazione per l'industria tessile e dell'abbigliamento svizzera e di avviare una strategia nazionale di recupero dei vestiti.
+      facts: [f1]
+    - text: Secondo la motivazione, la fast fashion contribuisce in modo significativo all'inquinamento da plastica.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Una Mozione chiede misure contro l'inquinamento da plastica dei tessuti.
+      facts: [f1]
+    - text: Chiede una strategia per il recupero dei vestiti.
+      facts: [f1]
+    - text: Secondo la motivazione, la moda economica causa rifiuti di plastica.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Plastikverschmutzung durch Textilien anzuerkennen, eine Kommunikationskampagne für die Schweizer Textilindustrie zu starten und eine nationale Strategie zur Wiederverwertung von Kleidern einzuführen.
+  quote: Der Bundesrat wird beauftragt, das grosse Ausmass der Plastikverschmutzung durch Textilien anzuerkennen, eine Kommunikationskampagne zur Aufwertung der Schweizer Bekleidungs- und Textilindustrie zu lancieren und eine nationale Strategie zur Wiederverwertung von Kleidern umzusetzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Textil- und Bekleidungsindustrie weltweit für circa 10 Prozent der Treibhausgasemissionen verantwortlich ist.
+  quote: Die Textil- und Bekleidungsindustrie ist weltweit für etwa 10 Prozent der Treibhausgasemissionen verantwortlich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung trägt sogenannte Fast Fashion massgeblich zur Plastikverschmutzung bei.
+  quote: 'Die kurzlebige Mode trägt massgeblich zu dieser Plastikverschmutzung bei. Die Verschmutzung nimmt zu, und es werden immer mehr Kleider gekauft. Die Lawine von Billigprodukten hat einen Namen: Fast Fashion.'
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für eine nationale Strategie zur Wiederverwertung, da bereits ein funktionierendes Sammelsystem für Alttextilien existiere.
+  quote: In der Schweiz gibt es bereits ein gut funktionierendes Sammelsystem für Alttextilien. Gebrauchte Textilien werden gesammelt, nach Möglichkeit als Secondhand-Kleidung wieder getragen und schliesslich recycelt. Der Bundesrat erachtet es daher nicht als notwendig, eine nationale Strategie zur Wiederverwertung von Kleidern umzusetzen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat hätte eine Kampagne zur Aufwertung der heimischen Industrie kaum Einfluss auf die ökologischen Auswirkungen, da Fast-Fashion-Kleidung aus dem Ausland stamme.
+  quote: Allerdings werden in der Schweiz kaum noch Textilien für den Massenmarkt produziert; die Fast-Fashion-Kleidung, die schnell, in grossen Mengen und zu niedrigen Preisen hergestellt wird, stammt aus dem Ausland. Eine Kommunikationskampagne zur Aufwertung der Schweizer Bekleidungs- und Textilindustrie (Produktion) hätte daher kaum einen Einfluss auf die ökologischen Auswirkungen unserer Kleider.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 3f2ba5956ed1
+    kindHashes:
+      teaser: b600fccee8a2
+      summary: e7216ecfd7a3
+      summaryEasy: 1a3029c5b45d
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» ohne Angabe, wer den Antrag stellt. Die amtlichen Angaben nennen den Bundesrat als zuständige Behörde, aber nicht als Urheber des Antrags.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» ohne Angabe, wer den Antrag stellt. Die amtlichen Angaben nennen den Bundesrat als zuständige Behörde, aber nicht als Urheber des Antrags.'
+    usage:
+      inputTokens: 14965
+      outputTokens: 3028
+      seconds: 36.3
+      calls: 9
+      chf: 0.018063
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«cause ces déchets plastiques»: Der deutsche Satz sagt billige Mode sei ''ein Grund für'' den Plastikmüll, die Übersetzung sagt sie ''verursacht'' (''cause'') diesen Plastikmüll – eine stärkere, direktere Kausalität.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«causa rifiuti di plastica»: Der deutsche Satz sagt ''ist ein Grund für'' (contributing factor), nicht ''verursacht'' (causa). ''Causa'' ist stärker als ''Grund'' und ''rifiuti di plastica'' (Plastikabfälle/Müll) ist etwas anderes als ''Plastikverschmutzung''.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2964a7b96ca2383e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243460
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21356
+    outputTokens: 2410
+    seconds: 42.7
+    calls: 10
+    chf: 0.005235
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«stoppen»: Die Zitate sprechen von Anerkennung, Kommunikationskampagne und Strategie zur Wiederverwertung, nicht von einem Stopp der Plastikverschmutzung.'
+    previous:
+      de.summaryEasy.1: Eine Motion will die Plastikverschmutzung durch Kleidung stoppen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, die Plastikverschmutzung durch Textilien anzuerkennen, eine Kommunikationskampagne für die Schweizer Textilindustrie zu starten und eine nationale Strategie zur Wiederverwertung von Kleidern einzuführen.
+      - Laut Begründung trägt Fast Fashion massgeblich zur Plastikverschmutzung bei.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert Massnahmen gegen die Plastikverschmutzung durch Textilien.
+      - Sie fordert eine Strategie zur Wiederverwertung von Kleidern.
+      - Laut Begründung ist billige Mode ein Grund für den Plastikmüll.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 6835
+        outputTokens: 835
+        seconds: 12.3
+        calls: 3
+        chf: 0.001701
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5077
+        outputTokens: 1032
+        seconds: 16.7
+        calls: 3
+        chf: 0.006142
+        structuredOutput: json_schema

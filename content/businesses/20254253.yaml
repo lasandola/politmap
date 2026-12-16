@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 25.4253, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254253
+number: '25.4253'
+title:
+  de: Reduktion des maximal versicherbaren BVG-Lohnes und des damit verbundenen Steuerfreibetrags
+  fr: Réduire le salaire LPP assurable maximal et la franchise fiscale qui en découle
+  it: Ridurre il salario massimo assicurabile secondo la LPP e la relativa deduzione fiscale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Senkung des maximal versicherbaren BVG-Lohnes und des Steuerfreibetrags.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion will den maximal versicherbaren BVG-Lohn auf den fünffachen oberen Grenzbetrag von 453’600 Franken (Stand 2025) beschränken. Der Bundesrat beantragt die Annahme.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine Motion will die Obergrenze für den BVG-Lohn senken.
+      facts: [f3]
+    - text: Laut Begründung soll die Grenze 453’600 Franken betragen (Stand 2025).
+      facts: [f3]
+    - text: Laut Begründung soll dies Steuervorteile für sehr hohe Einkommen begrenzen.
+      facts: [f2, f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande la réduction du salaire LPP assurable maximal et de la franchise fiscale qui en découle.
+      facts: [f2, f3]
+    summary:
+    - text: Selon le développement, la Motion veut limiter le salaire LPP assurable maximal au quintuple du montant limite supérieur, soit 453 600 francs (état 2025). Le Conseil fédéral en demande l'Adoption.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Selon le développement, une Motion veut baisser la limite du salaire LPP.
+      facts: [f3]
+    - text: Selon le développement, cette limite doit être de 453 600 francs (en 2025).
+      facts: [f3]
+    - text: Selon le développement, cela doit limiter les avantages fiscaux pour les très hauts revenus.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral propose l'Adoption de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di ridurre il salario massimo assicurabile LPP e la relativa deduzione fiscale.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione vuole limitare il salario massimo assicurabile LPP al quintuplo dell'importo limite superiore, pari a 453 600 franchi (stato al 2025). Il Consiglio federale ne propone l'accoglimento.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Una mozione vuole abbassare il limite del salario LPP.
+      facts: [f3]
+    - text: Secondo la motivazione, il limite deve essere di 453 600 franchi (stato al 2025).
+      facts: [f3]
+    - text: Secondo la motivazione, ciò deve limitare i vantaggi fiscali per i redditi molto elevati.
+      facts: [f2, f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Grenze beim Zehnfachen des oberen Grenzbetrags als unverhältnismässig hoch eingestuft wird und zur Steueroptimierung für sehr hohe Einkommen genutzt werde.
+  quote: 'Die aktuell geltende Grenze beim Zehnfachen des oberen Grenzbetrags (Stand 2025: 907’200 Franken) ist unverhältnismässig hoch. Sie erlaubt Einkäufe in Millionenhöhe, die steuerlich abziehbar sind, und hat sich damit zu einem Vehikel der Steueroptimierung für die höchsten Einkommen entwickelt.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: 'Laut der Begründung würde eine Beschränkung auf den fünffachen oberen Grenzbetrag (Stand 2025: 453’600 Franken) Steuerprivilegien reduzieren, aber eine sehr gute Vorsorge ermöglichen.'
+  quote: 'Eine Beschränkung auf den fünffachen oberen Grenzbetrag (Stand 2025: 453’600 Franken) reduziert diese übermässigen Steuerprivilegien, wahrt aber weiterhin die Möglichkeit einer sehr guten Vorsorge.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Senkung der Obergrenze des versicherbaren Lohnes die Systemgerechtigkeit der Sozialversicherungen stärken.
+  quote: Eine Senkung der Obergrenze des versicherbaren Lohnes stärkt die Systemgerechtigkeit der Sozialversicherungen, da damit die Steuervorteile für eine Minderheit von sehr hohen Einkommen begrenzt werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme»: amtlich «Accogliere»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme (teilweise)»: amtlich «Accogliere (in parte)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7d8ac4da30d7
+    kindHashes:
+      teaser: f2943c18191d
+      summary: 5d0c683b33ba
+      summaryEasy: 364c7e30a59a
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4773
+      outputTokens: 816
+      seconds: 9.3
+      calls: 3
+      chf: 0.005312
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«quintuple du montant limite supérieur, soit 453 600 francs»: Der deutsche Satz sagt ''fünffachen oberen Grenzbetrag von 453''600 Franken'', die Übersetzung macht daraus fälschlich ''quintuple du montant limite supérieur, soit 453 600 francs'' – der Wert 453''600 ist der fünffache Betrag, nicht der obere Grenzbetrag selbst'
+      kind: number
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement'' – im Französischen ist ''développement'' zwar die amtliche Bezeichnung für die Begründung eines Vorstosses, aber hier steht im Deutschen ''Laut Begründung'' als Zuschreibung der Behauptung, nicht als Beschreibung des Dokumententyps. Die Übersetzung ändert den Bezug von einer konkreten Aussage (''laut Begründung'') zu einer allgemeinen Einleitung (''selon le développement'').'
+      kind: subject
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des BVG, um den versicherbaren Lohn bzw. das versicherbare Einkommen in Artikel 79c auf den fünffachen oberen Grenzbetrag zu beschränken.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die berufliche Alters, Hinterlassenen- und Invalidenvorsorge (BVG) dahingehend zu ändern, dass der nach dem Reglement der Vorsorgeeinrichtung versicherbare Lohn der Arbeitnehmerinnen und Arbeitnehmer bzw. das versicherbare Einkommen der Selbständigerwerbenden in Artikel 79c auf den fünffachen oberen Grenzbetrag gemäss Artikel 8 Absatz 1 beschränkt wird.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:343c26095114daf1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254253
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11295
+    outputTokens: 1591
+    seconds: 31.2
+    calls: 6
+    chf: 0.002895
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.summary.1, fr.summaryEasy.1]
+      changedSentences: 2

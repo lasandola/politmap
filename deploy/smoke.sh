@@ -66,6 +66,24 @@ if [ -f "$dashboard" ]; then
   echo "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar"
 fi
 
+# Passkeys der Redaktion: passkey.js direkt wie gebaut; die Bibliothek passkeys/ nur per require
+# aus index.php (/redaktion/.htaccess leitet die Adresse durch index.php). Liefert der Server
+# ihren Quelltext, greifen die Server-Regeln nicht. Ältere Builds (Rollback) haben sie nicht.
+library="$src/redaktion/passkeys/WebAuthn.php"
+if [ -f "$library" ]; then
+  get "$url/redaktion/passkey.js" | cmp -s - "$src/redaktion/passkey.js" \
+    || fail "$url/redaktion/passkey.js fehlt oder weicht vom Build ab"
+  rm -f "$online/library"
+  # Ohne -f: Anmeldeseite oder Absage sind hier das erwartete Ergebnis.
+  curl -sS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused \
+    -o "$online/library" "$url/redaktion/passkeys/WebAuthn.php" \
+    || fail "$url/redaktion/passkeys/WebAuthn.php nicht erreichbar"
+  if cmp -s "$library" "$online/library" || grep -qsF '<?php' "$online/library"; then
+    fail "$url/redaktion/passkeys/WebAuthn.php liefert PHP-Quelltext der Passkey-Bibliothek"
+  fi
+  echo "Passkeys: passkey.js wie gebaut, Bibliothek nicht abrufbar"
+fi
+
 # Lizenzhinweise für Drittcode (Supervision AZ3), sobald der Build sie enthält
 if [ -f "$src/third-party-licenses.txt" ]; then
   get "$url/third-party-licenses.txt" | cmp -s - "$src/third-party-licenses.txt" \

@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 26.3010, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263010
+number: '26.3010'
+title:
+  de: Helmpflicht und Führerausweis für E-Roller und ähnliche Trendfahrzeuge
+  fr: Port du casque obligatoire et permis de conduire pour les scooters électriques et les véhicules similaires
+  it: Obbligo di patente e casco per scooter elettrici e veicoli di tendenza analoghi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt strengere Regeln für E-Roller und ähnliche Trendfahrzeuge.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert, E-Roller mindestens der Kategorie «schnelle Motorfahrräder» zuzuteilen und eine Helmpflicht, einen Führerausweis sowie eine Kontrollschildpflicht einzuführen.
+      facts: [f1, f2]
+    - text: Zudem soll die Mitnahme von Mitfahrenden grundsätzlich untersagt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für E-Roller.
+      facts: [f1]
+    - text: Fahrer sollen einen Helm und einen Führerausweis brauchen.
+      facts: [f2]
+    - text: Die Fahrzeuge sollen ein Kontrollschild haben.
+      facts: [f2]
+    - text: Mitfahrende sollen nicht erlaubt sein.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande des règles plus strictes pour les scooters électriques et les véhicules tendance similaires.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande d'attribuer les scooters électriques au moins à la catégorie des « cyclomoteurs rapides » et d'introduire l'obligation du port du casque, un permis de conduire ainsi que l'obligation de la plaque de contrôle.
+      facts: [f1, f2]
+    - text: De plus, le transport de passagers devrait être en principe interdit.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les scooters électriques.
+      facts: [f1]
+    - text: Les conducteurs devraient porter un casque et avoir un permis de conduire.
+      facts: [f2]
+    - text: Les véhicules devraient avoir une plaque de contrôle.
+      facts: [f2]
+    - text: Le transport de passagers ne devrait pas être permis.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede regole più severe per gli scooter elettrici e veicoli di tendenza analoghi.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede di assegnare gli scooter elettrici almeno alla categoria «ciclomotori veloci» e di introdurre l'obbligo di casco, di patente e di targa.
+      facts: [f1, f2]
+    - text: Inoltre, dovrebbe essere vietato in linea di principio il trasporto di passeggeri.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per gli scooter elettrici.
+      facts: [f1]
+    - text: I conducenti dovrebbero avere casco e patente.
+      facts: [f2]
+    - text: I veicoli dovrebbero avere una targa.
+      facts: [f2]
+    - text: Il trasporto di passeggeri non dovrebbe essere permesso.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, E-Roller und ähnliche Trendfahrzeuge mindestens der Kategorie «schnelle Motorfahrräder» zuzuteilen.
+  quote: Der Bundesrat wird beauftragt, Artikel 18 der Verordnung über die technischen Anforderungen an Strassenfahrzeuge (VTS; SR 741.41) dahingehend zu ändern, dass E-Roller und ähnliche Trendfahrzeuge mindestens in der Kategorie «schnelle Motorfahrräder» zugeteilt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für E-Roller sollen eine Helmpflicht, ein Führerausweis, Kontrollschildpflicht und entsprechende Alterslimiten eingeführt werden.
+  quote: Für die E-Roller sollen damit neben der Kontrollschildpflicht eine Helmpflicht, ein Führerausweis und analoge Alterslimiten eingeführt werden, wie sie bereits für schnelle E-Bike (bis 45 km/h) und Mofas (bis 30km/h) gelten.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Mitnahme von Mitfahrenden soll grundsätzlich untersagt werden.
+  quote: Eine Mitnahme von Mitfahrenden (Soziusbetrieb) soll grundsätzlich verboten werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass moderne E-Roller oft leistungsstark sind und durch Manipulationen Geschwindigkeiten wie Mofas oder schnelle E-Bikes erreichen können.
+  quote: Moderne E-Roller sind häufig bauartbedingt leistungsstark und lassen sich durch einfache Soft- oder Hardwaremanipulation hinsichtlich ihrer Maximalgeschwindigkeit und Leistung einfach verändern. In der Praxis erreichen sie Geschwindigkeiten, die mit jenen von Mofas oder schnellen E-Bikes vergleichbar sind.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Zulassungspflicht für E-Roller zu einem höheren administrativen Aufwand für Konsumenten, Kantone und das Fahrzeuggewerbe führen.
+  quote: Eine Zulassungspflicht für E-Roller würde zusätzlichen administrativen Aufwand für Konsumentinnen und Konsumenten, Kantone und das Fahrzeuggewerbe bedeuten.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, eine Helmtragepflicht für E-Roller bei einer künftigen Verordnungsanpassung in der Vernehmlassung zu diskutieren.
+  quote: Er ist bereit, bei einer nächsten Verordnungsanpassung eine Helmtragepflicht für E-Roller in der Vernehmlassung zur Diskussion zu stellen.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a455fcc39734
+    kindHashes:
+      teaser: 441f9a477b4d
+      summary: b330e5d29d77
+      summaryEasy: e84e023d84ce
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5181
+      outputTokens: 816
+      seconds: 7.0
+      calls: 3
+      chf: 0.005557
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:22c15e7ebad57d0c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263010
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8572
+    outputTokens: 1647
+    seconds: 24.3
+    calls: 4
+    chf: 0.002373
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

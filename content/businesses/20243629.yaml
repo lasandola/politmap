@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3629, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243629
+number: '24.3629'
+title:
+  de: Obligatorische Krankenpflegeversicherung. Der Staat nur noch als Schiedsrichter
+  fr: Assurance obligatoire des soins. Ramener le rôle de l'Etat à celui d'un arbitre
+  it: Assicurazione obbligatoria delle cure medico-sanitarie. Lo Stato deve rimanere soltanto un giudice arbitrale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert einen Wechsel vom KVG zum VVG in der obligatorischen Krankenpflegeversicherung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Entwurf für einen Erlass vorlegt, der einen vollständigen Wechsel vom KVG zum VVG ermöglicht, während das Versicherungsobligatorium beibehalten wird.
+      facts: [f1]
+    - text: Die Begründung plädiert für eine vertragliche Lösung zwischen Versicherungen, Destinatären und Leistungserbringern, bei der dem Staat nur noch die Funktion eines Schiedsrichters und eine Aufsichtsfunktion zukommt.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine Änderung bei der Krankenversicherung.
+      facts: [f1]
+    - text: Man soll vom KVG zum VVG wechseln können.
+      facts: [f1]
+    - text: Die Versicherungspflicht soll bleiben.
+      facts: [f1]
+    - text: Laut Begründung soll der Staat nur noch Schiedsrichter und Aufsicht sein.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Motion demande un passage de la LAMal à la LCA dans l'assurance obligatoire des soins.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral présente un projet d’acte permettant un passage complet de la LAMal à la LCA, tout en maintenant l’obligation de s’assurer.
+      facts: [f1]
+    - text: Selon le développement, une solution contractuelle entre assureurs, assurés et fournisseurs de prestations est préconisée, dans laquelle l’État n’exercerait plus qu’une fonction d’arbitrage et de surveillance.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La Motion veut un changement pour l'assurance-maladie.
+      facts: [f1]
+    - text: Il faudrait passer de la LAMal à la LCA.
+      facts: [f1]
+    - text: L'obligation de s'assurer doit rester.
+      facts: [f1]
+    - text: Selon le développement, l'État ne doit plus être qu'un arbitre et un organe de surveillance.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede il passaggio dalla LAMal alla LCA nell'assicurazione obbligatoria delle cure medico-sanitarie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un progetto di atto normativo che renda possibile un passaggio completo dalla LAMal alla LCA, mantenendo l'obbligo assicurativo.
+      facts: [f1]
+    - text: Secondo la motivazione, si auspica una soluzione contrattuale tra assicurazioni, destinatari e fornitori di prestazioni, in cui allo Stato spetti soltanto il ruolo di giudice arbitrale e di vigilanza.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole un cambiamento nell'assicurazione malattie.
+      facts: [f1]
+    - text: Si dovrebbe poter passare dalla LAMal alla LCA.
+      facts: [f1]
+    - text: L'obbligo assicurativo deve restare.
+      facts: [f1]
+    - text: Secondo la motivazione, lo Stato dovrebbe essere solo un giudice arbitrale e di vigilanza.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert einen Entwurf für einen Erlass, der in der obligatorischen Krankenpflegeversicherung einen vollständigen Wechsel vom KVG zum VVG ermöglicht, während das Versicherungsobligatorium beibehalten wird.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf zu einem Erlass der Bundesversammlung vorzulegen, der in der obligatorischen Krankenpflegeversicherung (OKP) - unter Beibehaltung des Versicherungsobligatoriums - einen vollständigen Wechsel vom KVG zum VVG ermöglicht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung plädiert für eine vertragliche Lösung zwischen Versicherungen, Destinatären und Leistungserbringern, bei der der Staat nur noch als Schiedsrichter und Aufsicht fungiert.
+  quote: Eine solche Lösung kann nur eine vertragliche Lösung zwischen Versicherungen, Destinatären und Leistungserbringern sein, wo Staat und Privat getrennt sind und dem Staat nur noch die Funktion eines Schiedsrichters und eine Aufsichtsfunktion zukommt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Systemwechsel dazu führen, dass der Solidaritätsgrundsatz der sozialen Krankenversicherung ausser Kraft gesetzt würde und Prämien für viele kranke oder ältere Personen nicht mehr finanzierbar wären.
+  quote: Im Falle eines vom Motionär angestrebten Systemwechsels muss davon ausgegangen werden, dass die Prämien für viele ältere oder kranke Personen nicht mehr finanzierbar wären, und der Solidaritätsgrundsatz der sozialen Krankenversicherung ausser Kraft gesetzt würde.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass im Geltungsbereich des VVG Versicherer Gewinne erwirtschaften und abführen dürfen, was im KVG nicht zulässig ist.
+  quote: Es ist vielmehr festzuhalten, dass die Versicherer im Geltungsbereich des VVG Gewinne erwirtschaften und abführen dürfen, was in der sozialen Krankenversicherung nach KVG nicht zulässig ist.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8b68638e36f3
+    kindHashes:
+      teaser: edb42a85b8ca
+      summary: f92e3d906146
+      summaryEasy: 1eec0d37cd8b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14767
+      outputTokens: 2953
+      seconds: 25.9
+      calls: 9
+      chf: 0.017719
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«si auspica»: Der deutsche Satz sagt ''plädiert für'', die Übersetzung sagt ''si auspica'' (man erhofft/wünscht sich), was eine subjektive Erwartungshaltung suggeriert, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:196a1b77bc5a6518
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243629
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23566
+    outputTokens: 2274
+    seconds: 27.6
+    calls: 11
+    chf: 0.005623
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«nur noch die Aufsicht führen»: Das Zitat nennt zwei Funktionen: Schiedsrichter und Aufsichtsfunktion. Der Satz lässt die Schiedsrichter-Funktion weg.'
+    previous:
+      de.summaryEasy.4: Laut Begründung soll der Staat nur noch die Aufsicht führen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat einen Entwurf für einen Erlass vorlegt, der in der obligatorischen Krankenpflegeversicherung einen vollständigen Wechsel vom KVG zum VVG ermöglicht, während das Versicherungsobligatorium beibehalten wird.
+      - Laut Begründung soll der Staat dabei nur noch als Schiedsrichter und Aufsicht fungieren.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6654
+        outputTokens: 551
+        seconds: 7.0
+        calls: 3
+        chf: 0.001551
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4997
+        outputTokens: 883
+        seconds: 9.4
+        calls: 3
+        chf: 0.005647
+        structuredOutput: json_schema

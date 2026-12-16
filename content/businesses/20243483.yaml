@@ -1,0 +1,371 @@
+# KI-Texte zu Geschäft 24.3483, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243483
+number: '24.3483'
+title:
+  de: Die Ost-West-Bahnverbindung über den Jurasüdfuss stärken, ohne andere Verbindungen zu verschlechtern
+  fr: Renforcer la liaison ferroviaire est-ouest, via la ligne du Pied-du-Jura, sans détériorer d'autres offres
+  it: Rafforzare il collegamento ferroviario est–ovest ai piedi del Giura senza mettere a repentaglio altre offerte
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht zur Stärkung des Fernverkehrs am Jurasüdfuss.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht, um der Verschlechterung des Fernverkehrs am Jurasüdfuss durch den Fahrplan 2025 entgegenzuwirken.
+      facts: [f1]
+    - text: Dabei sollen unerlässliche Infrastrukturmassnahmen aus dem Angebotskonzept 2035 für die Strecke Genf–Basel sowie kleinere Massnahmen zur raschen Wiedereinführung der Linie via Neuenburg geprüft werden.
+      facts: [f2, f3]
+    - text: Laut Begründung wird die Linie IC5 zwischen Genf und Olten durch den Fahrplan 2025 für mindestens 10 Jahre unterbrochen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+    summaryEasy:
+    - text: Ein Postulat will den Fernverkehr am Jurasüdfuss verbessern.
+      facts: [f1]
+    - text: Der Fahrplan 2025 verschlechtert laut Begründung die Verbindungen.
+      facts: [f1, f4]
+    - text: Laut Begründung wird die Linie IC5 zwischen Genf und Olten für mindestens 10 Jahre unterbrochen.
+      facts: [f4]
+    - text: Der Bundesrat soll prüfen, welche Massnahmen die Strecke Genf–Basel stärken.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport pour renforcer le trafic grande ligne du Pied-du-Jura.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande un rapport pour contrer la détérioration du trafic grande ligne du Pied-du-Jura due à l'horaire 2025.
+      facts: [f1]
+    - text: Il s'agit d'examiner les mesures d'infrastructures indispensables de l'offre 2035 pour la ligne Genève–Bâle ainsi que de petites mesures pour la réintroduction rapide de la ligne via Neuchâtel.
+      facts: [f2, f3]
+    - text: Selon le développement, la ligne IC5 entre Genève et Olten sera interrompue pendant au moins 10 ans avec l'horaire 2025.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulat veut améliorer le trafic grande ligne du Pied-du-Jura.
+      facts: [f1]
+    - text: Selon le développement, l'horaire 2025 détériore les connexions.
+      facts: [f1, f4]
+    - text: Selon le développement, la ligne IC5 entre Genève et Olten sera interrompue pendant au moins 10 ans.
+      facts: [f4]
+    - text: Le Conseil fédéral doit examiner les mesures pour renforcer la ligne Genève–Bâle.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto per rafforzare il traffico a lunga percorrenza ai piedi del Giura.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un rapporto per contrastare il deterioramento del traffico a lunga percorrenza ai piedi del Giura dovuto all'orario 2025.
+      facts: [f1]
+    - text: In tal senso dovrebbero essere esaminate le misure infrastrutturali indispensabili del programma d'offerta 2035 per la tratta Ginevra–Basilea e misure di minore entità per la rapida reintroduzione della linea via Neuchâtel.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la linea IC5 tra Ginevra e Olten sarà interrotta per almeno 10 anni a causa dell'orario 2025.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulato vuole migliorare il traffico a lunga percorrenza ai piedi del Giura.
+      facts: [f1]
+    - text: Secondo la motivazione, l'orario 2025 peggiora i collegamenti.
+      facts: [f1, f4]
+    - text: Secondo la motivazione, la linea IC5 tra Ginevra e Olten sarà interrotta per almeno 10 anni.
+      facts: [f4]
+    - text: Il Consiglio federale deve esaminare quali misure rafforzano la tratta Ginevra–Basilea.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht vorlegen, um der Verschlechterung des Fernverkehrs am Jurasüdfuss durch den Fahrplan 2025 entgegenzuwirken.
+  quote: Mit dem Ziel, der Verschlechterung des Fernverkehrs am Jurasüdfuss mit der Einführung des Fahrplans 2025 entgegenzuwirken, wird der Bundesrat beauftragt, einen Bericht vorzulegen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll aufzeigen, welche Infrastrukturmassnahmen aus dem Angebotskonzept 2035 für die Stärkung der Strecke Genf–Basel unerlässlich sind.
+  quote: welche Infrastrukturmassnahmen, die im Angebotskonzept 2035 vorgesehen sind, für die Wiederherstellung und Stärkung der Strecke Genf–Basel unerlässlich sind
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert zu prüfen, welche kurzfristigen Massnahmen die Jurasüdfusslinie zwischen Genf und Basel via Neuenburg rasch wieder einführen könnten.
+  quote: welche kleineren Infrastrukturmassnahmen umgehend getroffen werden könnten und es erlauben würden, die Fehlplanungen des Fahrplans 2025 zu korrigieren und somit die Jurasüdfusslinie zwischen Genf und Basel via Neuenburg rasch wieder einzuführen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Linie IC5 zwischen Genf und Olten durch den Fahrplan 2025 für mindestens 10 Jahre unterbrochen wird.
+  quote: Mit der Einführung des Fahrplans 2025 wird die Linie IC5 zwischen Genf und Olten für eine Dauer von bis zu mindestens 10 Jahren unterbrochen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird durch die Doppelspur zwischen Grellingen und Duggingen ab 2026 ein Halbstundentakt zwischen Basel und Biel ermöglicht.
+  quote: Mit der Inbetriebnahme der Doppelspur zwischen Grellingen und Duggingen im Laufe des Jahres 2026 wird die Einführung des Halbstundentakts zwischen Basel und Biel ermöglicht.
+- id: f6
+  field: response
+  lang: de
+  statement: Das Parlament hat im März 2024 einen Kredit von 100 Millionen Franken für Verbesserungsmassnahmen am Fahrplan 2025 in der Westschweiz bewilligt.
+  quote: das Parlament im März 2024 einen Kredit in Höhe von 100 Millionen Franken für Verbesserungsmassnahmen am Fahrplan 2025 in der Westschweiz verabschiedet
+- id: f7
+  field: response
+  lang: de
+  statement: Der Einsatz von Doppelstockzügen auf der Jurasüdfuss-Linie ist bereits im Angebotskonzept 2035 vorgesehen.
+  quote: Damit die steigende Nachfrage bewältigt werden kann, ist der Einsatz von Doppelstockzügen auf der Jurasüdfuss-Linie bereits im Angebotskonzept 2035 enthalten.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c82008458831
+    kindHashes:
+      teaser: 6da9b60839eb
+      summary: 2a55df9453ee
+      summaryEasy: b9b16c3dcfff
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11405
+      outputTokens: 2748
+      seconds: 22.9
+      calls: 6
+      chf: 0.015087
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«de l''offre 2035»: Der deutsche Satz sagt ''aus dem Angebotskonzept 2035'', nicht ''de l''offre 2035'' – ''Angebotskonzept'' ist eine spezifische Bezeichnung, die nicht mit ''offre'' (Angebot) gleichgesetzt werden kann'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«doit examiner»: Der deutsche Satz sagt ''soll prüfen'' (Aufforderung/Postulat), nicht ''doit examiner'' (muss prüfen/Muss-Vorschrift). Das Postulat ist eine Aufforderung, keine bestehende Pflicht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«misure di minore entità per la rapida reintroduzione»: Der deutsche Satz sagt ''kleinere Massnahmen zur raschen Wiedereinführung'', nicht ''misure di minore entità'' (Massnahmen von geringerem Ausmass). Die Übersetzung suggeriert, die Massnahmen selbst seien kleiner, statt dass es sich um kleinere Massnahmen handelt (im Sinne von weniger umfangreich, aber nicht unbedingt ''di minore entità''). Zudem wird ''unerlässliche'' mit ''indispensabili'' wiedergegeben, was ok ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''orario 2025 peggiora i collegamenti»: Der deutsche Satz sagt ''Der Fahrplan 2025 verschlechtert laut Begründung die Verbindungen'' – die Übersetzung lässt ''laut Begründung''/''Secondo la motivazione'' am Anfang stehen, was ok ist, aber der deutsche Satz hat ''die Verbindungen'' allgemein, während die Übersetzung ''i collegamenti'' (die Verbindungen) wiedergibt. Das ist ok. Warte – tatsächlich ist die Übersetzung korrekt. Nein, ich muss prüfen: Der deutsche Satz sagt ''Der Fahrplan 2025 verschlechtert laut Begründung die Verbindungen'' – ''laut Begründung'' steht nachgestellt, im Italienischen steht ''Secondo la motivazione'' vorangestellt. Das ist in Ordnung. Aber: ''peggiora i collegamenti'' vs ''verschlechtert die Verbindungen'' – das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il Consiglio federale deve esaminare»: Der deutsche Satz sagt ''Der Bundesrat soll prüfen'' – das Postulat verlangt dies vom Bundesrat. Die Übersetzung ''Il Consiglio federale deve esaminare'' (Der Bundesrat muss prüfen) behauptet fälschlich, der Bundesrat selbst sei derjenige, der dies will/muss, statt dass das Postulat dies vom Bundesrat verlangt. Der deutsche Satz hat ''soll'' (Aufforderung durch das Postulat), die Übersetzung hat ''deve'' (Muss, als Eigeninitiative des Bundesrates).'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fcb18576ee1c3b11
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243483
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19746
+    outputTokens: 2213
+    seconds: 33.1
+    calls: 8
+    chf: 0.004834
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«kurzfristige Massnahmen für die Linie via Neuenburg»: Die Zitate sprechen von «kleineren Infrastrukturmassnahmen umgehend» zur Korrektur von «Fehlplanungen des Fahrplans 2025» und Wiedereinführung der «Jurasüdfusslinie zwischen Genf und Basel via Neuenburg», nicht von «kurzfristigen Massnahmen für die Linie via Neuenburg» als separatem Prüfgegenstand. Die Formulierung verschiebt den Fokus.'
+    previous:
+      de.summary.2: Dabei sollen unerlässliche Infrastrukturmassnahmen aus dem Angebotskonzept 2035 für die Strecke Genf–Basel sowie kurzfristige Massnahmen für die Linie via Neuenburg geprüft werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

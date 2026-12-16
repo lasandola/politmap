@@ -1,0 +1,251 @@
+# KI-Texte zu Geschäft 25.4266, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254266
+number: '25.4266'
+title:
+  de: Hypotheken und Pensionierung. Rentnerinnen und Rentner sollen in ihrem Eigenheim bleiben können und beim Werterhalt und bei der energetischen Sanierung unterstützt werden
+  fr: Hypothèques et retraite. Garantir le maintien dans son logement et soutenir le maintien de la valeur et les rénovations énergétiques
+  it: Ipoteche e pensionamento. Consentire ai pensionati di continuare a vivere nell'abitazione di proprietà e sostenerli nel preservarne il valore e nell'eseguire risanamenti energetici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Probleme von Eigenheimbesitzern bei der Pensionierung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Probleme von Personen, die zum Zeitpunkt ihrer Pensionierung ein Eigenheim besitzen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um Probleme von Hausbesitzern bei der Pensionierung.
+      facts: [f1]
+    - text: Es sollen Massnahmen für den Unterhalt und die Sanierung von Gebäuden geprüft werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande un rapport du Conseil fédéral sur les problèmes des propriétaires au moment de la retraite.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande que le Conseil fédéral présente un rapport sur les problèmes rencontrés par les personnes propriétaires au moment d’entrer en retraite.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit des problèmes des propriétaires à la retraite.
+      facts: [f1]
+    - text: Des mesures pour l'entretien et la rénovation des bâtiments doivent être examinées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto sui problemi dei proprietari di case al pensionamento.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale un rapporto in merito ai problemi delle persone che hanno un’abitazione di proprietà al momento del pensionamento.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda i problemi dei proprietari di case al pensionamento.
+      facts: [f1]
+    - text: Vanno verificate misure per la manutenzione e il risanamento degli edifici.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Probleme von Eigenheimbesitzern zum Zeitpunkt ihrer Pensionierung aufzeigen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, mit welchen Problemen Personen, die ein Eigenheim besitzen, zum Zeitpunkt ihrer Pensionierung konfrontiert sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es sollen Massnahmen geprüft werden, die verhindern, dass Gebäudeunterhalt und energetische Sanierungen aufgrund von Hypothekenverpflichtungen aufgeschoben werden.
+  quote: Massnahmen, mit denen verhindert werden kann, dass wegen der Verpflichtungen einer Hypothek der Unterhalt und die Sanierung der Gebäude, insbesondere im Energiebereich, hinausgeschoben werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Menschen Schwierigkeiten haben, ihr Eigenheim zu behalten, da das Einkommen nach der Pensionierung meist niedriger ist.
+  quote: Da das Einkommen nach der Pensionierung gewöhnlich niedriger ist als während des Erwerbslebens, haben zahlreiche Menschen Schwierigkeiten, ihr Eigenheim zu behalten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gewährleisten die Tragbarkeitskriterien, dass Kreditnehmer ihre Hypotheken auch bei steigenden Zinsen bedienen und Amortisationen leisten können.
+  quote: Die Tragbarkeitskriterien gewährleisten, dass Kreditnehmer und Kreditnehmerinnen auch langfristig und bei steigenden Zinsen oder Ausgaben in der Lage sind, ihre Hypothekarkredite zu bedienen, Amortisationen zu leisten und die Nebenkosten des Wohneigentums zu tragen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 04d741931a77
+    kindHashes:
+      teaser: 9ab456b6f600
+      summary: bea14123ef17
+      summaryEasy: bd83c7e4cf80
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4262
+      outputTokens: 734
+      seconds: 4.3
+      calls: 3
+      chf: 0.004759
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Des mesures pour l''entretien et la rénovation des bâtiments»: Der deutsche Satz sagt nur, es sollen Massnahmen geprüft werden, ohne zu spezifizieren für was. Die Übersetzung fügt hinzu, dass es um den Unterhalt und die Sanierung von Gebäuden geht – eine Tatsache, die im deutschen Satz nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll unter anderem die Voraussetzungen für die Gewährung von Hypothekarkrediten für Rentner sowie das Risiko von Zwangsverkäufen untersuchen.
+  quote: 'Der Bericht soll insbesondere auf die folgenden Fragen vertieft eingehen: die Voraussetzungen, die Rentnerinnen und Rentner für die Gewährung und die Fortführung von Hypothekarkrediten heute erfüllen müssen; das Ausmass der Schwierigkeiten bei der Erneuerung oder der Fortführung einer Hypothek, einschliesslich der Auswirkungen der geltenden Vorschriften zur Berechnung der Tragbarkeit; das Risiko von Armut oder eines Zwangsverkaufs des Eigenheims, insbesondere wenn zusätzliche Amortisationen verlangt werden'
+  reason: Zitat hat 511 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8ce40dadc9e09bbd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254266
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10828
+    outputTokens: 1309
+    seconds: 22.5
+    calls: 5
+    chf: 0.002689
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

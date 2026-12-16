@@ -1,5 +1,5 @@
 <?php
-// Probe für deploy/redaktion/lib.php (Einmalcodes, Notfallcodes, Sperre, Entwürfe).
+// Probe für deploy/redaktion/lib.php (Einmalcodes, Notfallcodes, Sperre, Entwürfe, Passkeys).
 // Aufruf: php tests/redaktion_test.php (läuft in pytest über tests/test_redaktion.py)
 
 declare(strict_types=1);
@@ -183,6 +183,88 @@ check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['wo
 // Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
 $model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');
 check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as const") && str_contains($model, "LANGS = ['de', 'fr', 'it'] as const"), 'Textarten wie im Dashboard');
+
+// Passkeys: Bibliothek als feste Kopie (deploy/redaktion/passkeys/README.md). Ein Update ist ein
+// eigener PR: Dateien aus dem neuen Tag, Prüfsummen hier und README nachführen.
+$lib = __DIR__ . '/../deploy/redaktion/passkeys';
+$pinned = [
+    'WebAuthn.php' => 'e9345041e9cb37139f079efe993a12f932c4f05c3be09269bd905bf0e03fc26d',
+    'WebAuthnException.php' => 'a0896861cd7673e93b22c3cd376c2ec60d5bee02a1f70758f8432e45380f03c1',
+    'Binary/ByteBuffer.php' => '0ed3e628906103d01ef236055c3ac4d9b38d750475585f4b804187cee1935538',
+    'CBOR/CborDecoder.php' => '38420a22ad68586e3447c9e8364e0ea5b468a5e613fe41897577f7a3e38c96e6',
+    'Attestation/AttestationObject.php' => 'ea2ffd37f5fb1ca7e979758f5ff16d160f4bbde640d4b17bfce084fb109f2781',
+    'Attestation/AuthenticatorData.php' => '7a8247cb3ce00425df7044e2b6440e984521bf624a68856e781ba78b2ed33263',
+    'LICENSE' => '09ca0951c42a90df77a5c5a1e5ad4d672223da3f6e8f4eca8c7f65d8b7241747',
+    'NOTICE.md' => '6a1531ed9f6dff41351513bb663bc88a44176f17839cd7c98279d82d4a816303',
+];
+foreach ($pinned as $file => $sha) {
+    check(is_file("$lib/$file") && hash_file('sha256', "$lib/$file") === $sha, "Bibliothek unverändert: $file");
+}
+$present = [];
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($lib, FilesystemIterator::SKIP_DOTS)) as $f) {
+    $present[] = substr($f->getPathname(), strlen($lib) + 1);
+}
+sort($present);
+$expected = [...array_keys($pinned), 'README.md'];
+sort($expected);
+check($present === $expected, 'Bibliothek: keine weiteren Dateien');
+$readme = (string) file_get_contents("$lib/README.md");
+check(str_contains($readme, 'v2.0.1') && str_contains($readme, 'f8cddbfe00f9ecff1eebeb6bcae18b111f6bc468'), 'Bibliothek: Version und Commit im README');
+
+check(b64u_encode("\xfb\xff\x00") === '-_8A' && b64u_decode('-_8A') === "\xfb\xff\x00", 'base64url hin und zurück');
+check(b64u_decode('ab+/') === null && b64u_decode('abc=') === null && b64u_decode('a') === null
+    && b64u_decode('') === null && b64u_decode(null) === null && b64u_decode(['x']) === null, 'base64url streng');
+check(rp_host('Redaktion.Site.Example:443') === 'redaktion.site.example' && rp_host('localhost:8080') === 'localhost'
+    && rp_host('site.example.') === 'site.example', 'RP-ID: klein, ohne Port und Schlusspunkt');
+check(rp_host('127.0.0.1:80') === null && rp_host('[::1]:80') === null && rp_host('') === null
+    && rp_host('a b.example') === null && rp_host('-x.example') === null && rp_host('x_y.example') === null, 'RP-ID: keine Adressen aus Ziffern, keine ungültigen Namen');
+check(passkey_origins('site.example', 'site.example', false) === ['https://site.example']
+    && passkey_origins('localhost', 'localhost:8080', false) === ['https://localhost']
+    && passkey_origins('localhost', 'localhost:8080', true) === ['https://localhost', 'http://localhost:8080']
+    && passkey_origins('site.example', 'site.example', true) === ['https://site.example'], 'Herkunft: https, http nur im Testmodus auf localhost');
+$ch = random_bytes(32);
+$cd = fn (array $d) => json_encode($d + ['type' => 'webauthn.get', 'challenge' => b64u_encode($ch), 'origin' => 'https://site.example'], JSON_UNESCAPED_SLASHES);
+$origins = ['https://site.example'];
+check(client_data_ok($cd([]), 'webauthn.get', $ch, $origins), 'Client-Daten gültig');
+check(!client_data_ok($cd(['type' => 'webauthn.create']), 'webauthn.get', $ch, $origins), 'Client-Daten: Typ');
+check(!client_data_ok($cd(['challenge' => b64u_encode(random_bytes(32))]), 'webauthn.get', $ch, $origins), 'Client-Daten: Challenge');
+check(!client_data_ok($cd(['origin' => 'https://sub.site.example']), 'webauthn.get', $ch, $origins)
+    && !client_data_ok($cd(['origin' => 'http://site.example']), 'webauthn.get', $ch, $origins)
+    && !client_data_ok($cd(['origin' => 'https://site.example:8443']), 'webauthn.get', $ch, $origins), 'Client-Daten: Herkunft genau');
+check(!client_data_ok($cd(['crossOrigin' => true]), 'webauthn.get', $ch, $origins) && !client_data_ok('kein json', 'webauthn.get', $ch, $origins), 'Client-Daten: eingebettet oder kaputt');
+$entry = new_challenge('get', $ch, $t);
+check(challenge_bytes($entry, 'get', $t + CHALLENGE_TTL) === $ch, 'Challenge 5 Minuten gültig');
+check(challenge_bytes($entry, 'get', $t + CHALLENGE_TTL + 1) === null, 'Challenge danach abgelaufen');
+check(challenge_bytes($entry, 'create', $t) === null && challenge_bytes(null, 'get', $t) === null
+    && challenge_bytes($entry, 'get', $t - 1) === null, 'Challenge: Art und Zeit');
+check(challenge_bytes(new_challenge('get', 'kurz', $t), 'get', $t) === null, 'Challenge: 32 Bytes');
+check(is_fresh($t, $t + FRESH_SECONDS) && !is_fresh($t, $t + FRESH_SECONDS + 1) && !is_fresh(null, $t)
+    && !is_fresh((string) $t, $t), 'frische Bestätigung 5 Minuten');
+check(sign_count_ok(0, 0) && sign_count_ok(0, 1) && sign_count_ok(5, 6), 'Zähler: beide 0 oder steigend');
+check(!sign_count_ok(5, 0) && !sign_count_ok(5, 5) && !sign_count_ok(5, 4) && !sign_count_ok(1, 0),
+    'Zähler: nach einem Wert über 0 kein Rückschritt auf 0 (WebAuthn §7.2 Schritt 17)');
+check(auth_sign_count(str_repeat("\0", 33) . pack('N', 4294967295)) === 4294967295 && auth_sign_count('kurz') === null, 'Zähler aus den Authenticator-Daten');
+check(passkey_name("  Büro\n\tLaptop\u{200B} ", 1) === 'Büro Laptop' && passkey_name('', 3) === 'Passkey 3'
+    && passkey_name(['x'], 2) === 'Passkey 2' && passkey_name("\xff", 4) === 'Passkey 4', 'Name: sauber, sonst Vorgabe');
+check(mb_strlen(passkey_name(str_repeat('é', 60), 1)) === PASSKEY_NAME_MAX, 'Name höchstens 40 Zeichen');
+check(find_passkey([['id' => 'a'], ['id' => 'b']], 'b') === 1 && find_passkey([['id' => 'a']], 'c') === null
+    && find_passkey(['x'], 'x') === null, 'Passkey finden');
+check(safe_next('/redaktion/fr/about/') === '/redaktion/fr/about/' && safe_next('https://evil.example/') === '/redaktion/de/'
+    && safe_next('/redaktion/de/../konto') === '/redaktion/de/' && safe_next(null) === '/redaktion/de/', 'Ziel nach der Anmeldung');
+
+// Die Bibliothek selbst: Challenge 32 Bytes, Optionen wie gewünscht, Prüfung lehnt Unsinn ab
+require_once "$lib/WebAuthn.php";
+$wa = new ReportUri\Passkeys\WebAuthn('Politmap Redaktion', 'site.example', true);
+$get = json_decode(json_encode($wa->getGetArgs([], 120, true, true, true, true, true, 'required')), true)['publicKey'];
+check(strlen($wa->getChallenge()->getBinaryString()) === 32 && $get['userVerification'] === 'required'
+    && $get['rpId'] === 'site.example' && !isset($get['allowCredentials']), 'Bibliothek: Anmeldeoptionen');
+$threw = false;
+try {
+    $wa->processGet('{}', str_repeat("\0", 37), 'x', '', $wa->getChallenge(), null, true, true);
+} catch (ReportUri\Passkeys\WebAuthnException) {
+    $threw = true;
+}
+check($threw, 'Bibliothek: ungültige Anmeldung wirft');
 
 echo $failed === 0 ? "alle Proben bestanden\n" : "$failed Proben fehlgeschlagen\n";
 exit($failed === 0 ? 0 : 1);

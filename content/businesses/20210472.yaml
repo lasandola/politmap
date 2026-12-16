@@ -1,0 +1,345 @@
+# KI-Texte zu Geschäft 21.472, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210472
+number: '21.472'
+title:
+  de: Rehabilitierung der Schweizerinnen und Schweizer, die in der französischen Résistance gekämpft haben
+  fr: Réhabilitation des Suisses ayant combattu dans la Résistance française
+  it: Riabilitare gli Svizzeri che hanno combattuto nella Resistenza francese
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung von Sanktionen gegen Schweizer Kämpfer der Résistance.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Sanktionen gegen Schweizerinnen und Schweizer, die im Zweiten Weltkrieg in der französischen Résistance gekämpft haben.
+      facts: [f1]
+    - text: Der Bundesrat befürwortet die Rehabilitierung der Freiwilligen im Widerstand.
+      facts: [f3]
+    - text: Laut Bundesrat und Begründung umfasst diese formelle Rehabilitierung keine finanziellen Entschädigungen oder Wiedergutmachungen.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Sanktionen aufheben.
+      facts: [f1]
+    - text: Es geht um Schweizer Personen im Widerstand im Zweiten Weltkrieg.
+      facts: [f1]
+    - text: Der Bundesrat befürwortet diese Rehabilitierung.
+      facts: [f3]
+    - text: Laut Begründung gibt es keine Geldzahlungen.
+      facts: [f4, f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande l'abrogation des sanctions contre des combattants suisses de la Résistance.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande l'abrogation des sanctions contre les Suissesses et Suisses ayant combattu dans la Résistance française durant la Seconde Guerre mondiale.
+      facts: [f1]
+    - text: Le Conseil fédéral est favorable à la réhabilitation des volontaires de la Résistance.
+      facts: [f3]
+    - text: Selon le Conseil fédéral et le développement, cette réhabilitation formelle ne comprend aucune indemnité financière ni réparation.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut annuler des sanctions.
+      facts: [f1]
+    - text: Il s'agit de Suisses dans la Résistance durant la Seconde Guerre mondiale.
+      facts: [f1]
+    - text: Le Conseil fédéral soutient cette réhabilitation.
+      facts: [f3]
+    - text: Selon le développement, il n'y a pas de paiements d'argent.
+      facts: [f4, f5]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare chiede l'abrogazione delle sanzioni contro i combattenti svizzeri della Resistenza.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede l'abrogazione delle sanzioni contro le cittadine e i cittadini svizzeri che hanno combattuto nella Resistenza francese durante la Seconda guerra mondiale.
+      facts: [f1]
+    - text: Il Consiglio federale è favorevole alla riabilitazione dei volontari della resistenza.
+      facts: [f3]
+    - text: Secondo il Consiglio federale e la motivazione, questa riabilitazione formale non comprende indennità finanziarie o risarcimenti.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole abrogare delle sanzioni.
+      facts: [f1]
+    - text: Riguarda persone svizzere nella Resistenza della Seconda guerra mondiale.
+      facts: [f1]
+    - text: Il Consiglio federale è favorevole a questa riabilitazione.
+      facts: [f3]
+    - text: Secondo la motivazione non sono previsti pagamenti in denaro.
+      facts: [f4, f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage fordert die Aufhebung der Sanktionen gegen Schweizerinnen und Schweizer, die im Zweiten Weltkrieg in der französischen Résistance gekämpft haben.
+  quote: Die Sanktionen gegen die Schweizerinnen und Schweizer, die während des Zweiten Weltkriegs in der französischen Résistance gekämpft haben, sind aufzuheben.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sieht der Gesetzesentwurf vor, die Strafurteile gegen Schweizer Freiwillige im französischen und italienischen Widerstand aufzuheben.
+  quote: Der Gesetzesentwurf zu deren Rehabilitierung schlägt vor, diese Strafurteile aufzuheben.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat befürwortet die Rehabilitierung der Freiwilligen im französischen und italienischen Widerstand.
+  quote: Auch der Bundesrat befürwortet die Rehabilitierung und unterstützt den entsprechenden Gesetzesentwurf des Parlamentes.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Nach Ansicht des Bundesrates werden im Rahmen der Rehabilitierung keine finanziellen Entschädigungen ausbezahlt.
+  quote: Auch finanzielle Entschädigungen werden keine ausbezahlt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die formelle Rehabilitierung keine Wiedergutmachung einschliesst.
+  quote: Diese formelle Rehabilitierung, die keine Wiedergutmachung einschliesst, erlaubt es uns, unsere Anerkennung dieser Kämpferinnen und Kämpfer zu zeigen
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 3d7625cb291d
+    kindHashes:
+      teaser: 2c28ca9f678b
+      summary: 71071cb00677
+      summaryEasy: 4d1784df1b80
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Freiwilligen im Widerstand»: Die Zitate sprechen von ''Rehabilitierung'' der Kämpfer der französischen Résistance, nicht von ''Freiwilligen im Widerstand''.'
+    usage:
+      inputTokens: 18843
+      outputTokens: 9110
+      seconds: 169.4
+      calls: 12
+      chf: 0.038636
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«volontaires»: Der deutsche Satz sagt ''Freiwillige im Widerstand'', nicht ''Freiwilligen der Résistance'' – die französische Übersetzung fügt den spezifischen Bezug zur Résistance hinzu, der im Deutschen nicht explizit steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«volontari della resistenza»: Der deutsche Satz sagt ''Freiwilligen im Widerstand'', die Übersetzung sagt ''volontari della resistenza'' (Freiwilligen der Resistenza), was einen spezifischeren Bezug zur Resistenza-Bewegung herstellt, aber im Kontext des Geschäfts akzeptabel'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Resistenza della Seconda guerra mondiale»: Der deutsche Satz sagt ''im Widerstand im Zweiten Weltkrieg'', die Übersetzung spezifiziert ''Resistenza'' statt allgemein ''Widerstand'', was eine andere Bedeutung hat'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass das Gesetz keine finanziellen Entschädigungen vorsieht und die Begnadigungskommission der Bundesversammlung nicht einbezogen wird.
+  quote: Gleich wie das Bundesgesetz von 2009 über die Rehabilitierung der Freiwilligen im Spanischen Bürgerkrieg sowie das Bundesgesetz von 2003 über die Aufhebung von Strafurteilen gegen Flüchtlingshelfer zur Zeit des Nationalsozialismus soll dieses Gesetz keine finanziellen Entschädigungen vorsehen. Zudem soll ein vereinfachtes Verfahren wie jenes für die republikanischen Spanienkämpferinnen und -kämpfer es erlauben, das Engagement dieser Schweizerinnen und Schweizer symbolisch zu ehren. Es ist somit nicht vorgesehen, die Begnadigungskommission der Bundesversammlung einzubeziehen.
+  reason: Zitat hat 581 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:42:59+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:ab4ed639ec276aea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210472
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26409
+    outputTokens: 2277
+    seconds: 42.3
+    calls: 12
+    chf: 0.006193
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«französischen und italienischen Widerstand»: Die Zitate sprechen nur von der französischen Résistance, nicht vom italienischen Widerstand.'
+    previous:
+      de.summary.2: Der Bundesrat befürwortet die Rehabilitierung der Freiwilligen im französischen und italienischen Widerstand.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt die Aufhebung der Sanktionen gegen Schweizerinnen und Schweizer, die im Zweiten Weltkrieg in der französischen Résistance gekämpft haben.
+      - Der Bundesrat befürwortet die Rehabilitierung der Freiwilligen im Widerstand.
+      - Laut Bundesrat und Begründung umfasst diese formelle Rehabilitierung keine finanziellen Entschädigungen oder Wiedergutmachungen.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6950
+        outputTokens: 664
+        seconds: 10.4
+        calls: 3
+        chf: 0.001656
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6219
+        outputTokens: 1186
+        seconds: 16.5
+        calls: 4
+        chf: 0.007289
+        structuredOutput: json_schema

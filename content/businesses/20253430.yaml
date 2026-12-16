@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 25.3430, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253430
+number: '25.3430'
+title:
+  de: Kein Verbot von internationalen Adoptionen
+  fr: Renoncer à l'interdiction des adoptions internationales
+  it: Rinunciare al divieto di adozione internazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass internationale Adoptionen in der Schweiz weiterhin möglich bleiben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, internationale Adoptionen weiterhin zu ermöglichen und dabei die Transparenz sowie die Kontrollmechanismen zu erhöhen.
+      facts: [f1]
+    - text: Zudem sollen das Recht auf Kenntnis der Abstammung und die Unterstützung bei der Herkunftssuche gestärkt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will internationale Adoptionen in der Schweiz erlauben.
+      facts: [f1]
+    - text: Die Kontrollen und die Transparenz sollen dabei steigen.
+      facts: [f1]
+    - text: Adoptierte sollen mehr Hilfe bei der Suche nach ihrer Herkunft bekommen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les adoptions internationales restent possibles en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de continuer à permettre les adoptions internationales tout en augmentant la transparence et les mécanismes de contrôle.
+      facts: [f1]
+    - text: En outre, le droit de connaître son ascendance et le soutien lors de la recherche des origines doivent être renforcés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut autoriser les adoptions internationales en Suisse.
+      facts: [f1]
+    - text: Les contrôles et la transparence doivent augmenter.
+      facts: [f1]
+    - text: Les personnes adoptées doivent avoir plus d'aide pour chercher leurs origines.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le adozioni internazionali rimangano possibili in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di continuare a consentire le adozioni internazionali, aumentando al contempo la trasparenza e i meccanismi di controllo.
+      facts: [f1]
+    - text: Inoltre, devono essere rafforzati il diritto di conoscere le proprie origini e il sostegno nella ricerca delle stesse.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole permettere le adozioni internazionali in Svizzera.
+      facts: [f1]
+    - text: I controlli e la trasparenza devono aumentare.
+      facts: [f1]
+    - text: Le persone adottate devono ricevere più aiuto per cercare le proprie origini.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, internationale Adoptionen in der Schweiz weiterhin zu ermöglichen und gleichzeitig Kontrollmechanismen sowie Transparenz zu erhöhen.
+  quote: Der Bundesrat wird beauftragt, umgehend auf seinen Grundsatzentscheid zurückzukommen, internationale Adoptionen zu verbieten, und für einen Rechtsrahmen zu sorgen, mit dem internationale Adoptionen in der Schweiz weiterhin möglich sind, die Kontrollmechanismen und die Transparenz aber gleichzeitig erhöht werden, um das Missbrauchsrisiko zu senken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt eine Stärkung des Rechts auf Kenntnis der Abstammung und Unterstützung bei der Herkunftssuche für Adoptierte.
+  quote: Im Rahmen dieser Vernehmlassungsvorlage ist auch das Recht Adoptierter auf Kenntnis ihrer Abstammung und die Unterstützung bei der Herkunftssuche zu stärken.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann selbst eine tiefgreifende Reform des Systems künftige Missbräuche nicht ausschliessen.
+  quote: Die Expertengruppe stellt fest, dass selbst eine wirksame und tiefgreifende Reform des derzeitigen Systems künftige Missbräuche nicht ausschliessen kann.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat das EJPD beauftragt, eine Vernehmlassungsvorlage zu erarbeiten, die sowohl einen Ausstieg aus der internationalen Adoption als auch eine Reform des Rechtsrahmens enthält.
+  quote: 'Um eine breite gesellschaftliche Diskussion zu diesem sensiblen und komplexen Thema zu fördern, wird die Vorlage zwei Varianten enthalten: die vom Bundesrat bevorzugte Variante des Ausstiegs aus der internationalen Adoption und eine Variante zur Reform des schweizerischen internationalen Adoptionsrechts.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat das EJPD zudem beauftragt, eine Gesetzesrevision bezüglich der Herkunftssuche zu prüfen.
+  quote: In seinem Entscheid vom 29. Januar 2025 hat der Bundesrat das EJPD ebenfalls beauftragt, eine Gesetzesrevision im Zusammenhang mit der Herkunftssuche zu prüfen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 2d26c427ef74
+    kindHashes:
+      teaser: 4e1c853d0035
+      summary: 9320bf8e5f11
+      summaryEasy: f073afcfd298
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4772
+      outputTokens: 1185
+      seconds: 21.8
+      calls: 3
+      chf: 0.006418
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«veut autoriser»: Der deutsche Satz sagt ''will ... erlauben'' im Sinne von ''weiterhin möglich lassen/ermöglichen'', die Übersetzung suggeriert eine neue Erlaubnis/Einführung statt Beibehaltung'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les personnes adoptées»: Der deutsche Satz sagt ''Adoptierte'' allgemein, die Übersetzung fügt explizit ''personnes'' hinzu, was zwar naheliegend ist aber nicht im deutschen Satz steht; zudem fehlt ''mehr'' völlig, stattdessen ''avoir plus d''aide'' – ''plus'' entspricht ''mehr'', aber ''d''aide'' statt ''Hilfe bei der Suche'' verändert den Fokus leicht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le persone adottate»: Der deutsche Satz sagt ''Adoptierte'', nicht spezifisch ''Le persone adottate'' (adoptierte Personen); ''Adoptierte'' ist korrekt, aber ''persone'' ist eine Hinzufügung. Warte – eigentlich ist ''Adoptierte'' = ''persone adottate''. Prüfung: Der deutsche Satz sagt ''Adoptierte sollen mehr Hilfe...'', der italienische sagt ''Le persone adottate devono ricevere...''. ''Adoptierte'' bezieht sich auf adoptierte Personen. Kein Befund. Aber: ''devono'' vs ''sollen'' ist Modus, kein Befund. Nein, warte – ''Adoptierte'' kann auch als Substantivierung verstanden werden. Kein Befund. Aber prüfe nochmals: Der deutsche Satz sagt ''Adoptierte'', der italienische ''persone adottate'' – das ist korrekt. Verdict: ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:40+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:1179c595c92999c4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253430
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7900
+    outputTokens: 1290
+    seconds: 16.7
+    calls: 4
+    chf: 0.002096
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

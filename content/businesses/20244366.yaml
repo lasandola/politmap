@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 24.4366, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244366
+number: '24.4366'
+title:
+  de: Arbeit muss sich lohnen. Für eine Korrelation zwischen Beschäftigungsgrad und Sozialleistungen
+  fr: Le travail doit payer. Pour une corrélation entre taux d'activité et prestations sociales
+  it: Il lavoro deve pagare. Per una correlazione tra grado d'occupazione e prestazioni sociali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Untersuchung zur Abstufung von Sozialleistungen und Steuerabzügen nach Beschäftigungsgrad.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt eine Prüfung, ob bestimmte Steuerabzüge und Sozialleistungen nach dem Beschäftigungsgrad abgestuft werden könnten.
+      facts: [f1]
+    - text: Zudem sollen objektive Gründe für einen tieferen Beschäftigungsgrad sowie nötige Gesetzesanpassungen untersucht werden.
+      facts: [f2, f3]
+    - text: Laut Bundesrat richten sich Leistungen der Sozialversicherungen bereits nach dem versicherten Erwerbseinkommen, weshalb eine Abhängigkeit vom Beschäftigungsgrad nicht sinnvoll sei.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat will eine Untersuchung zu Sozialleistungen und Steuerabzügen.
+      facts: [f1]
+    - text: Es geht darum, diese Leistungen an den Beschäftigungsgrad zu knüpfen.
+      facts: [f1]
+    - text: Es soll geprüft werden, welche Gründe für eine geringe Arbeitstätigkeit sprechen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, die Leistungen hängen bereits vom Einkommen ab.
+      facts: [f5]
+    - text: Er hält eine Kopplung an den Beschäftigungsgrad nicht für sinnvoll.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'analyser la modulation des prestations sociales et déductions fiscales selon le taux d'activité.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande d'examiner si certaines déductions fiscales et prestations sociales pourraient être modulées en fonction du taux d'activité.
+      facts: [f1]
+    - text: En outre, les motifs objectifs justifiant un taux d'activité réduit ainsi que les adaptations légales nécessaires doivent être analysés.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, les prestations des assurances sociales dépendent déjà du revenu d'activité assuré, c'est pourquoi un lien avec le taux d'activité ne serait pas pertinent.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Po. demande une analyse sur les prestations sociales et les déductions fiscales.
+      facts: [f1]
+    - text: Il s'agit de lier ces prestations au taux d'activité.
+      facts: [f1]
+    - text: Il faut examiner les motifs d'une faible activité professionnelle.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les prestations dépendent déjà du revenu.
+      facts: [f5]
+    - text: Il ne juge pas utile de les lier au taux d'activité.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un'analisi sulla differenziazione di prestazioni sociali e deduzioni fiscali.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede di esaminare se determinate deduzioni fiscali e prestazioni sociali potrebbero essere differenziate a seconda del grado d’occupazione.
+      facts: [f1]
+    - text: Inoltre devono essere analizzate le situazioni specifiche e oggettive che giustificano un grado d’occupazione ridotto e le necessarie modifiche di legge.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, le prestazioni delle assicurazioni sociali si basano già sul reddito da lavoro assicurato, per cui una dipendenza dal grado d’occupazione non sarebbe opportuna.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulato chiede un'analisi su prestazioni sociali e deduzioni fiscali.
+      facts: [f1]
+    - text: Si tratta di legare queste prestazioni al grado d’occupazione.
+      facts: [f1]
+    - text: Vanno esaminati i motivi per un'attività lavorativa ridotta.
+      facts: [f2]
+    - text: Il Consiglio federale dice che le prestazioni dipendono già dal reddito.
+      facts: [f5]
+    - text: Non ritiene quindi opportuno legarle al grado d’occupazione.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll untersuchen, inwiefern bestimmte Steuerabzüge und Sozialleistungen nach dem Beschäftigungsgrad der betroffenen Personen abgestuft werden könnten.
+  quote: Wie weit könnten bestimmte Sozialleistungen und Steuerabzüge nach dem Beschäftigungsgrad der betroffenen Personen abgestuft werden?
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, welche objektiven Situationen, wie etwa Betreuung minderjähriger Kinder oder Ausbildung, einen tieferen Beschäftigungsgrad rechtfertigen.
+  quote: Welche besonderen und objektiven Situationen rechtfertigen einen tieferen Beschäftigungsgrad (Ausbildung, Betreuung minderjähriger Kinder usw.)?
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Untersuchung soll auch klären, welche Anpassungen an Reglementen und Gesetzen nötig wären, beispielsweise für die Angabe des Beschäftigungsgrades in Lohnausweisen.
+  quote: Welche Anpassungen an Gesetzen und Reglementen sind notwendig insbesondere im Hinblick auf eine Einführung der Angabe des Beschäftigungsgrades in den Lohnausweisen oder in anderen relevanten Verwaltungsdokumenten?
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Abstufung der Sozialleistungen nach Beschäftigungsgrad die Beteiligung am Arbeitsmarkt fördern könnte.
+  quote: Die Einführung von Mechanismen, die die Sozialleistungen nach Beschäftigungsgrad abstufen, könnte die Beteiligung am Arbeitsmarkt fördern und gleichzeitig eine gerechte Verteilung der Ressourcen gewährleisten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat richten sich Beiträge und Geldleistungen der bundesrechtlichen Sozialversicherungen grundsätzlich nach der Höhe des versicherten Erwerbseinkommens.
+  quote: Die Beiträge und Geldleistungen dieser Versicherungen richten sich grundsätzlich nach der Höhe des versicherten Erwerbseinkommens.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass es weder sinnvoll noch notwendig sei, Leistungen unmittelbar vom Beschäftigungsgrad abhängig zu machen.
+  quote: Diese unmittelbar vom Beschäftigungsgrad abhängig zu machen, ist deshalb weder notwendig noch sinnvoll.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: sinnvoll
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c5d62a2b3b56
+    kindHashes:
+      teaser: 25bbaa995495
+      summary: 0615acd533a6
+      summaryEasy: dcfb48cec712
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5361
+      outputTokens: 1035
+      seconds: 5.0
+      calls: 3
+      chf: 0.006322
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«situazioni specifiche e oggettive»: Der deutsche Satz sagt ''objektive Gründe'', nicht ''spezifische und objektive Situationen'''
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b76b90771e864267
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244366
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8424
+    outputTokens: 1715
+    seconds: 22.6
+    calls: 4
+    chf: 0.002371
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

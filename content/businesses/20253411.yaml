@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 25.3411, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253411
+number: '25.3411'
+title:
+  de: Infrastrukturbauten ermöglichen
+  fr: Autoriser la construction de certaines infrastructures énergétiques
+  it: Permettere la costruzione di impianti infrastrutturali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass bestimmte Infrastrukturbauten auch ausserhalb des Siedlungsgebietes möglich sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt Anpassungen der Raumplanungsverordnung, um Infrastrukturbauten wie Luftwärmepumpen, Trafostationen oder Fernwärmeleitungen ausserhalb des Siedlungsgebietes, in Freihaltezonen und NHG-Gebieten zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung sollen insbesondere in NHG-Gebieten ausserhalb des Siedlungsgebietes auch Luftwärmepumpen und Trafostationen möglich sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für den Bau von Anlagen.
+      facts: [f1]
+    - text: Es geht um Luftwärmepumpen, Trafostationen und Fernwärmeleitungen.
+      facts: [f1]
+    - text: Diese Bauten sollen auch ausserhalb des Siedlungsgebietes möglich sein.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que certaines infrastructures soient possibles aussi en dehors des zones urbanisées.
+      facts: [f1]
+    summary:
+    - text: La motion demande des adaptations de l'ordonnance sur l'aménagement du territoire pour permettre la construction d'infrastructures telles que les pompes à chaleur à air, les stations de transformation ou les conduites de chauffage à distance en dehors des zones urbanisées, dans les zones à maintenir sans constructions et dans les zones protégées par la LPN.
+      facts: [f1]
+    - text: Selon le développement, les pompes à chaleur à air et les stations de transformation devraient être possibles, notamment dans les zones protégées par la LPN situées en dehors des zones urbanisées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour construire des installations.
+      facts: [f1]
+    - text: Il s'agit de pompes à chaleur à air, de stations de transformation et de conduites de chauffage à distance.
+      facts: [f1]
+    - text: Ces constructions doivent être possibles aussi en dehors des zones urbanisées.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che certe opere infrastrutturali siano possibili anche al di fuori dei comprensori insediativi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede adeguamenti dell'ordinanza sulla pianificazione del territorio per permettere la costruzione di impianti infrastrutturali, come pompe di calore ad aria, stazioni di trasformazione o condotte del teleriscaldamento, al di fuori dei comprensori insediativi, nelle zone da mantenere libere e nei territori LPN.
+      facts: [f1]
+    - text: Secondo la motivazione, dovrebbero essere possibili anche le pompe di calore ad aria e le stazioni di trasformazione, in particolare nei territori LPN al di fuori dei comprensori insediativi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per la costruzione di impianti.
+      facts: [f1]
+    - text: Riguarda pompe di calore ad aria, stazioni di trasformazione e condotte del teleriscaldamento.
+      facts: [f1]
+    - text: Queste opere devono essere possibili anche fuori dai comprensori insediativi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Anpassungen der Raumplanungsverordnung, um bestimmte Infrastrukturbauten ausserhalb des Siedlungsgebietes, in Freihaltezonen und NHG-Gebieten zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Ausführungsbestimmungen in der Raumplanungsverordnung so festzulegen, dass notwendige Infrastrukturbauten wie Luftwärmepumpen, Trafostationen oder Fernwärmeleitungen auch ausserhalb des Siedlungsgebietes und in Freihaltezonen sowie in NHG Gebieten möglich sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Erleichterungen bei der Bewilligung von Energieinfrastrukturen ausserhalb der Bauzonen bereits durch ein Bundesgesetz eingeführt wurden.
+  quote: Mit dem Bundesgesetz vom 29. September 2023 über eine sichere Stromversorgung mit erneuerbaren Energien, das von den Schweizer Stimmberechtigten am 9. Juni 2024 angenommen wurde, sind gewisse Erleichterungen bei der Bewilligung von bestimmten Energieinfrastrukturen ausserhalb der Bauzonen eingeführt worden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Luftwärmepumpen und Trafostationen insbesondere in NHG-Gebieten ausserhalb des Siedlungsgebietes ähnlich wie bestimmte Solaranlagen behandelt werden.
+  quote: Gleiches sollte auch für andere Infrastrukturbauten wie zum Beispiel Luftwärmepumpen und Trafostationen insbesondere auch in NHG-Gebieten ausserhalb des Siedlungsgebietes gelten.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 608 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 79784d4b9e7e
+    kindHashes:
+      teaser: 3c7db8507dba
+      summary: e736d8ee2558
+      summaryEasy: 4377178b53b1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12276
+      outputTokens: 2020
+      seconds: 26.2
+      calls: 7
+      chf: 0.013426
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelles règles»: Der deutsche Satz sagt ''neue Regeln für den Bau von Anlagen'', die Übersetzung sagt ''de nouvelles règles pour construire des installations'' - ''für den Bau'' vs ''pour construire'' ist äquivalent. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«anche le pompe di calore ad aria e le stazioni di trasformazione»: Der deutsche Satz sagt ''insbesondere ... auch Luftwärmepumpen und Trafostationen'', die Übersetzung suggeriert dagegen, dass diese zusätzlich zu anderen bereits genannten Dingen möglich sein sollen (''anche''), was die Hervorhebung ''insbesondere'' verändert.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5fb2908370378eb5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253411
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11797
+    outputTokens: 1568
+    seconds: 21.9
+    calls: 7
+    chf: 0.002987
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«ähnlich wie bestimmte Solaranlagen behandelt werden»: Die Begründung erwähnt Solaranlagen nicht; sie fordert lediglich, dass Gleiches für Luftwärmepumpen und Trafostationen gelten soll, ohne den Vergleich mit Solaranlagen explizit zu machen.'
+    previous:
+      de.summary.2: Laut Begründung sollen Luftwärmepumpen und Trafostationen in NHG-Gebieten ausserhalb des Siedlungsgebietes ähnlich wie bestimmte Solaranlagen behandelt werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

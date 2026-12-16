@@ -1,0 +1,381 @@
+# KI-Texte zu Geschäft 24.3549, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243549
+number: '24.3549'
+title:
+  de: Hürden für die Unternehmensnachfolge abbauen, Nachteile gegenüber der Firmengründung eliminieren
+  fr: Supprimer les obstacles à la succession d'entreprise, en éliminant notamment les inconvénients par rapport à la création d'entreprise
+  it: Ridurre gli ostacoli alle successioni aziendali, eliminare gli svantaggi rispetto alla creazione di aziende
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Hürden bei der Unternehmensnachfolge senkt und Nachteile gegenüber Firmengründungen beseitigt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen gegen Hürden bei der Unternehmensnachfolge und Nachteile im Vergleich zu Firmengründungen.
+      facts: [f1]
+    - text: Laut Begründung gibt es bei Nachfolgen in der Familie Finanzierungsprobleme und bei Firmenübernahmen können keine Gelder aus der 3. Säule bezogen werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat sieht keine Nachteile beim Bezug von Geldern aus der Säule 3a und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will die Übergabe von Firmen erleichtern.
+      facts: [f1]
+    - text: Die Übergabe soll gleiche Vorteile wie eine Firmengründung haben.
+      facts: [f1]
+    - text: Laut Begründung gibt es Probleme bei der Finanzierung in Familien.
+      facts: [f2]
+    - text: Der Bundesrat sieht keine Nachteile beim Geld aus der Säule 3a.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande au Conseil fédéral de réduire les obstacles à la succession d'entreprise.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des mesures contre les obstacles à la succession d'entreprise et les inconvénients par rapport à la création d'entreprise.
+      facts: [f1]
+    - text: Selon le développement, il existe des problèmes de financement lors de successions familiales et il est impossible de retirer des fonds du 3e pilier pour la reprise d'entreprises.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral ne voit aucun inconvénient pour le retrait des fonds du pilier 3a et propose le Rejet de la Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Motion veut faciliter la transmission des entreprises.
+      facts: [f1]
+    - text: La transmission doit avoir les mêmes avantages qu'une création d'entreprise.
+      facts: [f1]
+    - text: Selon le développement, il y a des problèmes de financement dans les familles.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas d'inconvénients pour l'argent du pilier 3a.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di ridurre gli ostacoli alle successioni aziendali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure contro gli ostacoli alle successioni aziendali e gli svantaggi rispetto alla creazione di aziende.
+      facts: [f1]
+    - text: Secondo la motivazione, vi sono problemi di finanziamento nelle successioni familiari e, in caso di rilevamento di aziende, non è possibile prelevare fondi dal terzo pilastro.
+      facts: [f2, f3]
+    - text: Il Consiglio federale non riscontra svantaggi nel prelievo di fondi dal pilastro 3a e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole facilitare il passaggio di proprietà delle aziende.
+      facts: [f1]
+    - text: Il passaggio deve avere gli stessi vantaggi della creazione di un'azienda.
+      facts: [f1]
+    - text: Secondo la motivazione, ci sono problemi di finanziamento nelle famiglie.
+      facts: [f2]
+    - text: Il Consiglio federale non vede svantaggi per i soldi del pilastro 3a.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, um Hürden bei der Unternehmensnachfolge zu senken und Nachteile im Vergleich zu Firmengründungen zu beseitigen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, um die Hürden für eine erfolgreiche Unternehmensnachfolge abzubauen und Nachteile gegenüber der Firmengründung zu eliminieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es bei Nachfolgelösungen innerhalb der Familie Finanzierungsprobleme bei der Auszahlung anderer Familienmitglieder geben kann.
+  quote: Gerade dort bestehen erhebliche Schwierigkeiten, beispielsweise Finanzierungsprobleme bei der Auszahlung anderer Familienmitglieder im Rahmen einer Nachfolgelösung innerhalb der Familie.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können bei einer Firmengründung Gelder aus der 3. Säule bezogen werden, was bei einer Firmenübernahme nicht möglich sei.
+  quote: Beispielsweise können bei einer Firmengründung Gelder aus der 3. Säule bezogen werden, bei der Firmenübernahme nicht.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Bürgschaften über vier vom Bund unterstützte Genossenschaften gewährt, wobei knapp ein Viertel dieser Bürgschaften für Nachfolgeregelungen genutzt wird.
+  quote: Knapp ein Viertel der gewährten Bürgschaften wird zur Finanzierung von Nachfolgeregelungen verwendet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass es beim Bezug von Geldern aus der Säule 3a keine Nachteile bei der Unternehmensübertragung gegenüber der Firmengründung gibt.
+  quote: Gegenüber der Firmengründung existieren bei der Unternehmensübertragung keine Nachteile beim Bezug von Geldern aus der Säule 3a.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4fde8c647b33
+    kindHashes:
+      teaser: e5156c1d3963
+      summary: c5af3a26a8c6
+      summaryEasy: 7ed139088a9f
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«bei Firmenübernahmen können keine Gelder aus der 3. Säule bezogen werden»: Die Zitate sagen, dass bei Firmengründung Gelder aus der 3. Säule bezogen werden können, bei Firmenübernahme nicht – nicht allgemein ''bei Firmenübernahmen können keine Gelder bezogen werden'', sondern im Vergleich zur Firmengründung.'
+    usage:
+      inputTokens: 17819
+      outputTokens: 11337
+      seconds: 146.7
+      calls: 10
+      chf: 0.044702
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«il est impossible de retirer des fonds du 3e pilier»: Der deutsche Satz sagt, man könne keine Gelder aus der 3. Säule bezogen werden (Einschränkung), die Übersetzung sagt, es sei unmöglich, sie zu entnehmen (absolute Unmöglichkeit, stärkere Aussage). Zudem: «3e pilier» statt «3. Säule» – im Deutschen steht explizit «3. Säule», im Französischen «3e pilier» (dasselbe Konzept, aber die deutsche Version nennt «Säule», nicht «Pfeiler»).'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«dans les familles»: Der deutsche Satz sagt «bei Nachfolgen in der Familie» (also im Kontext von Unternehmensnachfolge in Familien), die Übersetzung sagt nur «dans les familles» (in Familien), was allgemeiner ist und den Bezug zur Unternehmensnachfolge vermissen lässt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«ridurre gli ostacoli alle successioni aziendali»: Der deutsche Satz fordert auch die Beseitigung von Nachteilen gegenüber Firmengründungen («und Nachteile gegenüber Firmengründungen beseitigt»)'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«gli stessi vantaggi della creazione di un''azienda»: Der deutsche Satz sagt «gleiche Vorteile wie eine Firmengründung», die Übersetzung sagt «gli stessi vantaggi della creazione di un''azienda» (gleiche Vorteile der Firmengründung) – aber der entscheidende Punkt ist: der deutsche Satz sagt die Übergabe soll gleiche Vorteile haben, die Übersetzung sagt der Übergang muss die gleichen Vorteile haben. Tatsächlich ist «deve avere» (muss haben) stärker als «soll», aber das ist Modus. Inhaltlich: Der deutsche Satz sagt die Übergabe soll Vorteile haben, die Übersetzung sagt der Übergang muss Vorteile haben wie eine Gründung. Prüfung: «gli stessi vantaggi della creazione» = die gleichen Vorteile der Gründung. Der deutsche Satz sagt «gleiche Vorteile wie eine Firmengründung». Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt «Die Übergabe soll gleiche Vorteile wie eine Firmengründung haben». Die Übersetzung sagt «Il passaggio deve avere gli stessi vantaggi della creazione di un''azienda». «deve» ist «muss» statt «soll», aber Modus ist kein Befund. Inhaltlich gleich. Warte – ich prüfe nochmals: «gli stessi vantaggi della creazione di un''azienda» = die gleichen Vorteile der Erstellung eines Unternehmens. Das ist «gleiche Vorteile wie eine Firmengründung». OK.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«nelle famiglie»: Der deutsche Satz sagt «Probleme bei der Finanzierung in Familien» (bei der Finanzierung in Familien), die Übersetzung sagt «problemi di finanziamento nelle famiglie» (Finanzierungsprobleme in den Familien). Der deutsche Satz sagt es gibt Probleme bei der Finanzierung, und zwar in Familien. Die Übersetzung sagt es gibt Finanzierungsprobleme in Familien. Das ist inhaltlich ähnlich, aber «problemi di finanziamento» (Finanzierungsprobleme) ist spezifischer als «Probleme bei der Finanziierung» (Probleme bei der Finanzierung). Tatsächlich ist das aber gleichbedeutend. Warte – der deutsche Satz ist «Laut Begründung gibt es Probleme bei der Finanzierung in Familien». Die Übersetzung: «Secondo la motivazione, ci sono problemi di finanziamento nelle famiglie». «Probleme bei der Finanzierung» = «problemi di finanziamento». «in Familien» = «nelle famiglie». Das ist inhaltlich gleich. OK.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«per i soldi del pilastro 3a»: Der deutsche Satz sagt «beim Geld aus der Säule 3a» (beim Bezug/Holen von Geld), die Übersetzung sagt «per i soldi del pilastro 3a» (für das Geld der Säule 3a). Der Bundesrat sieht keine Nachteile beim Bezug/Holen, nicht für das Geld selbst.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3ac8a087608aee50
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243549
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26273
+    outputTokens: 2510
+    seconds: 37.6
+    calls: 10
+    chf: 0.006259
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«beim Bezug von Geldern aus der 3. Säule Nachteile gegenüber Firmengründungen»: Die Zitate nennen Finanzierungsprobleme bei der Auszahlung anderer Familienmitglieder und dass bei Firmenübernahme keine Gelder aus der 3. Säule bezogen werden können, aber nicht ''Nachteile gegenüber Firmengründungen'' beim Bezug von Geldern aus der 3. Säule als allgemeine Aussage.'
+    previous:
+      de.summary.2: Laut Begründung gibt es bei Nachfolgen in der Familie Finanzierungsprobleme und beim Bezug von Geldern aus der 3. Säule Nachteile gegenüber Firmengründungen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert Massnahmen gegen Hürden bei der Unternehmensnachfolge und Nachteile im Vergleich zu Firmengründungen.
+      - Laut Begründung gibt es bei Nachfolgen in der Familie Finanzierungsprobleme und bei Firmenübernahmen können keine Gelder aus der 3. Säule bezogen werden.
+      - Der Bundesrat sieht keine Nachteile beim Bezug von Geldern aus der Säule 3a und beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7919
+        outputTokens: 691
+        seconds: 12.3
+        calls: 3
+        chf: 0.00186
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5222
+        outputTokens: 2805
+        seconds: 46.6
+        calls: 3
+        chf: 0.011548
+        structuredOutput: json_schema
