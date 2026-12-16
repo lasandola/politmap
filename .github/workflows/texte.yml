@@ -14,7 +14,9 @@ name: KI-Texte
 #   weiterer Start verdrängt ihn. Darum ein Lauf mit allen Sessionen statt einer pro Session.
 # - Nur `python -m pipeline.texts …` (lädt weder Polars noch DuckDB), nie `monitor`.
 # - mode run: Job «erzeugen» lädt die Rohdaten der Legislaturen aus den Releases, schreibt und
-#   prüft die Texte jeder Session (Kostendeckel in config/texts.yaml) und prüft sie wie die CI
+#   prüft die Texte jeder Session (Kosten- und Zeitdeckel in config/texts.yaml: Frist jetzt +
+#   budget.max_minutes_per_run für alle Sessionen, mit Abstand zum Zeitlimit des Jobs, damit
+#   Patch und Übernahme sicher laufen) und prüft sie wie die CI
 #   (Regelprüfungen, tests/test_texts_content.py). Er hat kein Schreibrecht. Übernommen
 #   werden nur Dateien unter content/businesses/:
 #   - publish direct (Standard): nur Geschäfte, die `pipeline.texts run --publishable` unter
@@ -260,8 +262,9 @@ jobs:
       # Text im ganzen Lauf (neuste zuerst); der nächste Lauf macht weiter. --limit genügt dafür
       # nicht: Es zählt auch Geschäfte, die schon Text haben. Hat eine Session nicht mehr als die
       # übrigen, läuft sie ganz (auch geänderte Quellen).
-      # Nach einem technischen Fehler oder erreichtem Kostendeckel beginnt keine weitere Session
-      # (der Deckel gilt pro Aufruf, also pro Session).
+      # Nach einem technischen Fehler oder erreichtem Kosten- oder Zeitdeckel beginnt keine
+      # weitere Session (der Kostendeckel gilt pro Aufruf, also pro Session; die Frist des
+      # Zeitdeckels gilt für alle Sessionen zusammen und wird einmal vor der Schleife gesetzt).
       - name: Texte schreiben und prüfen (Infomaniak)
         id: texte
         if: inputs.mode == 'run'
@@ -326,6 +329,15 @@ jobs:
           state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
           PY
           }
+          # Zeitdeckel: Frist (Unix-Sekunden) = jetzt + budget.max_minutes_per_run, für jeden
+          # Aufruf von run gleich. Ohne Wert in config/texts.yaml kein Zeitdeckel.
+          deadline=$(uv run python - <<'PY'
+          import time
+          from pipeline.texts.settings import load_text_settings
+          minutes = load_text_settings().max_minutes_per_run
+          print(int(time.time() + minutes * 60) if minutes else "")
+          PY
+          )
           remaining=$MAX_NEW
           stop=""
           skipped=""
@@ -343,6 +355,7 @@ jobs:
               # (geprüfte Texte bleiben unberührt, decide in pipeline/texts/generate.py).
               args=(run --set "$SET" --force --no-lms --summary "$summary" --publishable "$list")
               [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+              [ -z "$deadline" ] || args+=(--deadline "$deadline")
               check=(check --set "$SET")
               what="Prüfsatz $SET"
             else
@@ -362,6 +375,7 @@ jobs:
               args=(run --session "$session" --no-lms --summary "$summary" --publishable "$list")
               [ -z "$ids" ] || args+=(--ids "$ids")
               [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+              [ -z "$deadline" ] || args+=(--deadline "$deadline")
               # Erzwungen (geprüft in «Eingaben prüfen»: nur mit ids und einer Session)
               [ "$FORCE" != rewrite ] || args+=(--rewrite "$KINDS")
               [ "$FORCE" != regenerate ] || args+=(--regenerate)
@@ -387,6 +401,8 @@ jobs:
               stop="technischer Fehler"
             elif [ -f "$summary" ] && grep -q 'Kostendeckel erreicht' "$summary"; then
               stop="Kostendeckel erreicht"
+            elif [ -f "$summary" ] && grep -q 'Zeitdeckel erreicht' "$summary"; then
+              stop="Zeitdeckel erreicht"
             fi
             uv run python -m pipeline.texts "${check[@]}"
           done

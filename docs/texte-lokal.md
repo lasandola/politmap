@@ -109,7 +109,8 @@ uv run python -m pipeline.texts run --session 5216 --summary data/texts/lauf.md 
 - `run` wählt alle Geschäfte mit Abstimmungen in der Session (Nationalrat und Ständerat zusammen), schreibt pro Geschäft mit `defaults.writer` (Belegliste, deutsche Texte, Übersetzung nach fr und it) und prüft sofort mit `defaults.checker` (enge Frage pro Satz, `docs/texte.md` Punkt 5); Befunde korrigiert der Schreiber einmal, dann folgt das nächste Geschäft. Danach die Regelprüfungen und die Zusammenfassung für den Pull Request nach `--summary`.
 - `--publishable` schreibt die Liste der Geschäfte, die direkt online dürfen (JSON, Regel und Format in [texte.md](texte.md), Direkte Veröffentlichung).
 - Andere Auswahl: `--ids 26.046,26.4050`, `--set pruefsatz` (unten) oder `--limit 20`. Andere Modelle: `--writer`, `--checker`.
-- Exit-Code 0 auch bei Texten mit `fail` (auf der Website erscheinen höchstens ihre Textarten ohne Befund, [texte.md](texte.md), Freigabe pro Textart) und bei erreichtem Kostendeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
+- `--deadline <Unix-Sekunden>`: Zeitdeckel, nach der Frist beginnt kein neues Geschäft ([texte.md](texte.md), Zeitdeckel). Der Workflow setzt ihn, lokal ohne Angabe kein Zeitdeckel.
+- Exit-Code 0 auch bei Texten mit `fail` (auf der Website erscheinen höchstens ihre Textarten ohne Befund, [texte.md](texte.md), Freigabe pro Textart) und bei erreichtem Kosten- oder Zeitdeckel (Hinweis in der Zusammenfassung). Ungleich 0 nur bei einem technischen Fehler (Zugang, Guthaben, Server); die Zusammenfassung nennt ihn, fertige Geschäfte bleiben gespeichert.
 - Ein abgebrochener Lauf lässt sich einfach neu starten. Geschäfte mit fehlerfreiem Text und aktueller KI-Prüfung werden übersprungen. Geschriebene, noch nicht KI-geprüfte Texte werden nur geprüft, nicht neu geschrieben. Geschäfte mit `error` werden neu geschrieben (das kostet erneut).
 - Fehlerfreie Texte eines anderen Modells (z. B. die Texte aus dem Chat) bleiben stehen und werden nicht neu geprüft. Neu schreiben: `--replace-writer`. Geprüfte Texte werden nie überschrieben; ändert sich die Quelle, steht beim Text `source_changed`.
 - Die 52. Legislatur rückwirkend: Session für Session von der ältesten zur neusten, ein Lauf und ein Pull Request pro Session. Danach nach jeder neuen Session ein Lauf.
@@ -233,6 +234,7 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | «infomaniak antwortet mit HTTP 404» | Produkt-ID oder Modellname falsch; Modellnamen mit `monitor texts models --endpoint infomaniak` prüfen |
 | «Anfrage abgelehnt (HTTP …)» beim Geschäft | Den Text des Servers zeigt nur das Log (stderr), nie die Datei oder die Zusammenfassung |
 | «Kostendeckel erreicht» | Lauf erneut starten (macht mit den offenen Geschäften weiter) oder `budget.max_chf_per_run` anpassen (Version erhöhen) |
+| «Zeitdeckel erreicht» | Nur mit `--deadline` (Workflow): Lauf erneut starten, er macht mit den offenen Geschäften weiter |
 | «Preis fehlt» | `price_chf_per_mtok` beim Modell in `config/texts.yaml` eintragen |
 | «Illegal instruction» beim Start | Rechner ohne AVX2: `uv run python -m pipeline.texts …` statt `monitor texts …` |
 | «Server lmstudio nicht erreichbar» | `lms server start --port 1234` |

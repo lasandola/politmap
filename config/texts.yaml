@@ -58,7 +58,10 @@
 #        review.kinds mit Hash je Sprache, harte Regeln (review.hard_checks) sperren auch nach
 #        einer Freigabe, weiche nicht. KI-Prüfung pro Textart aktuell (checks.ai.kindHashes).
 #        Modelle ändern keine Textart mit Eingriff. Erzwungene Läufe (--rewrite, --regenerate).
-version: "0.17.0"
+# 0.17.1 Zeitdeckel pro Lauf im Workflow (budget.max_minutes_per_run, 16.12.2026): Ein Lauf mit
+#        100 Geschäften brauchte über 5 Stunden; beim Zeitlimit des Jobs (6 Stunden) gingen alle
+#        bezahlten Texte verloren. Ändert keinen Text und keine Prüfung.
+version: "0.17.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -672,6 +675,15 @@ budget:
   # nächste Lauf wiederholt: docs/texte.md (Kostendeckel).
   max_chf_per_run: 10
   min_reserve_share: 0.01
+  # Zeitdeckel pro Lauf im Workflow KI-Texte in Minuten. Der Workflow setzt vor der ersten
+  # Session die Frist jetzt + max_minutes_per_run und gibt sie jedem Aufruf mit
+  # (`run --deadline`, Unix-Sekunden); ohne --deadline (lokal) kein Zeitdeckel. Vor jedem
+  # Geschäft: Ein neues beginnt nur, wenn jetzt + Reserve vor der Frist liegt. Reserve =
+  # Mittel der Dauer der bisherigen Geschäfte im Aufruf, vor dem ersten 0. Ein angefangenes
+  # Geschäft wird fertig, offene macht der nächste Lauf wie beim Kostendeckel. 300 lässt bis
+  # zum Zeitlimit des Jobs (360) 60 Minuten für Vorbereitung (unter 1 Minute), das Überziehen
+  # des letzten Geschäfts und Prüfen, Patch und Upload (unter 1 Minute); docs/betrieb.md.
+  max_minutes_per_run: 300
 
 # Prüfsätze für Messläufe: feste Listen von Geschäften, gerechnet mit
 # `monitor texts run --set <Name>` oder im Workflow KI-Texte mit der Eingabe set

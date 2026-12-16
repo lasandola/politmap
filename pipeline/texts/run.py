@@ -8,14 +8,14 @@ regelbasierten Prüfungen und eine
 Zusammenfassung in Markdown, auf Wunsch dazu die Liste der Geschäfte, die direkt online
 dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Auf der Website erscheinen
 höchstens ihre Textarten ohne Befund fail (Freigabe pro Textart, docs/texte.md). Der
-Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste Geschäft) beendet den Lauf
-ohne Fehler.
+Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste Geschäft) und, mit Frist
+(--deadline), der Zeitdeckel beenden den Lauf ohne Fehler.
 """
 
 import copy
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from ..paths import ROOT
@@ -296,6 +296,13 @@ def _rewrite_one(
 
 
 def _stop_note(budget: Budget, n_open: int) -> None:
+    if budget.reason == "time":
+        left = max(0.0, budget.remaining_seconds() or 0.0)
+        print(
+            f"Zeitdeckel erreicht (bis zur Frist {left / 60:.1f} Min., Reserve "
+            f"{budget.time_reserve() / 60:.1f} Min.): {n_open} offen"
+        )
+        return
     print(
         f"Kostendeckel erreicht (CHF {budget.spent:.4f}, Reserve CHF {budget.reserve():.4f}): "
         f"{n_open} offen"
@@ -315,7 +322,7 @@ def generate_many(
     regenerate: bool = False,
 ) -> dict[int, str]:
     """Texte für die Auswahl. Ergebnis pro Geschäft: generated, error, skipped,
-    source_changed, pending (Ablauf «chat») oder budget (Kostendeckel erreicht).
+    source_changed, pending (Ablauf «chat») oder budget (Kosten- oder Zeitdeckel erreicht).
     regenerate: jedes Geschäft von Grund auf neu (decide), Verlauf bleibt."""
     content = content or store.CONTENT
     out: dict[int, str] = {}
@@ -490,6 +497,12 @@ def _chf(value: float) -> str:
     return f"CHF {value:.4f}"
 
 
+def _stop_labels(labels: dict[str, str], budget: Budget) -> dict[str, str]:
+    """Bezeichnungen mit dem Grund des Stopps: «offen (Zeitdeckel)» statt «offen
+    (Kostendeckel)», wenn die Zeit der Grund war."""
+    return labels | {"budget": f"offen ({budget.stop_label})"}
+
+
 def _counts(outcomes: dict[int, str], labels: dict[str, str]) -> str:
     c = Counter(outcomes.values())
     return ", ".join(f"{labels.get(k, k)} {c[k]}" for k in labels if c[k]) or "keine"
@@ -508,6 +521,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
     content = content or store.CONTENT
     labels = {k: m.get("label", "") for k, m in settings.raw["models"].items()}
     b = result.budget
+    generated_labels = _stop_labels(GENERATED_LABELS, b)
     sel = result.selection
     rows = []
     status: Counter = Counter()
@@ -518,7 +532,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         record = store.load(bid, content)
         if record is None:
             status["kein Text"] += 1
-            note = GENERATED_LABELS.get(result.generated.get(bid, ""), "")
+            note = generated_labels.get(result.generated.get(bid, ""), "")
             rows.append(
                 f"| [{src.number or bid}]({src.url}) | – | – | – | – | {note or '–'} | nein |"
             )
@@ -542,7 +556,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         warns = sorted(
             {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "warn"}
         )
-        run_note = GENERATED_LABELS.get(result.generated.get(bid, ""), "")
+        run_note = generated_labels.get(result.generated.get(bid, ""), "")
         direct = "ja" if bid in direct_ids else "nein"
         rows.append(
             f"| [{src.number or bid}]({src.url}) | {st} | {record['review']['status']} | "
@@ -555,8 +569,8 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         f"- Auswahl: {sel.label}, {len(sel.sources)} Geschäfte",
         _model_line("Schreiben", result.writer, labels),
         _model_line("Prüfen", result.checker, labels),
-        f"- Texte: {_counts(result.generated, GENERATED_LABELS)}",
-        f"- KI-Prüfung: {_counts(result.checked, CHECKED_LABELS)}"
+        f"- Texte: {_counts(result.generated, generated_labels)}",
+        f"- KI-Prüfung: {_counts(result.checked, _stop_labels(CHECKED_LABELS, b))}"
         + (f", davon mit Nachfrage für fehlende Urteile {follow_ups}" if follow_ups else ""),
         *(
             [
@@ -585,7 +599,11 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         *(
             [
                 "- Neuschreiben gesperrter Textarten: "
-                + (_counts(result.rewritten, REWRITE_LABELS) if result.rewritten else "keines")
+                + (
+                    _counts(result.rewritten, _stop_labels(REWRITE_LABELS, b))
+                    if result.rewritten
+                    else "keines"
+                )
             ]
             if settings.rewrite_rounds or result.rewritten
             else []
@@ -597,6 +615,16 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         ),
         f"- Kosten (geschätzt aus Tokens × Preis): {_chf(b.spent)}"
         + (f" von höchstens {_chf(b.max_chf)}" if b.max_chf is not None else ""),
+        *(
+            [
+                "- Zeitdeckel: Frist "
+                + datetime.fromtimestamp(b.deadline, UTC).strftime("%Y-%m-%d %H:%M")
+                + f" UTC, Mittel {b.time_reserve() / 60:.1f} Min. aus "
+                + f"{len(b.item_seconds)} Geschäft(en)"
+            ]
+            if b.deadline is not None
+            else []
+        ),
         f"- Konfiguration {settings.version}, Prompts {settings.prompt_version} "
         f"({settings.prompt_hash})",
     ]
@@ -619,7 +647,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         open_n = len({k for d in outcomes for k, v in d.items() if v == "budget"})
         lines += [
             "",
-            f"**Kostendeckel erreicht.** {open_n} Geschäfte offen. Der nächste Lauf mit "
+            f"**{b.stop_label} erreicht.** {open_n} Geschäfte offen. Der nächste Lauf mit "
             "derselben Auswahl schreibt nur Geschäfte, die noch keinen fehlerfreien Text "
             "dieses Modells zur aktuellen Quelle und Prompt-Version haben. Geschriebene, "
             "noch nicht KI-geprüfte Texte prüft er nur, ohne sie neu zu schreiben. Texte "
@@ -672,6 +700,7 @@ def run(
     content: Path | None = None,
     regenerate: bool = False,
     rewrite: tuple[str, ...] | None = None,
+    deadline: float | None = None,
 ) -> RunResult:
     """Schreiben und KI-Prüfung pro Geschäft, dann Regelprüfung. Technische Fehler stehen
     in result.error.
@@ -689,6 +718,9 @@ def run(
     geprüft, nicht neu geschrieben. Texte anderer Modelle bleiben unverändert (ausser den
     Regelprüfungen), ihr Neuschreiben ist ein eigener Schritt.
 
+    deadline (Unix-Sekunden): Zeitdeckel, kein neues Geschäft, wenn jetzt + Mittel der
+    bisherigen Geschäftsdauern die Frist erreicht (budget.py). Ohne Frist kein Zeitdeckel.
+
     Ausnahme: Laufen beide Modelle in LM Studio (lokal, kostenlos) und lädt der Lauf sie
     selbst, wird zuerst alles geschrieben und dann alles geprüft, damit nur einmal pro
     Modell geladen wird, ohne Neuschreiben.
@@ -703,7 +735,7 @@ def run(
     both_lms = _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms)
     if both_lms and rewrite is not None:
         raise SystemExit("--rewrite braucht den Ablauf Geschäft für Geschäft (--no-lms)")
-    result = RunResult(selection, writer, checker, settings.new_budget())
+    result = RunResult(selection, writer, checker, settings.new_budget(deadline))
     names = names_for(selection.snapshots, settings)
     try:
         if both_lms:
