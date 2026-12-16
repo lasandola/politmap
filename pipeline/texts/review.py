@@ -9,7 +9,7 @@ und die Befunde der Regeln (danach neu, mit Rohdaten). Kein Sprachmodell.
 Die Zusammenfassung ist öffentlich (Log, Commit): Nummer, Textart, Aktion, Sprachen, Nummern
 der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext und nie Namen. Eine
 Bearbeitung, die einen Befund person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen
-von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.18.0): Derselbe Entwurf
+von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.19.0): Derselbe Entwurf
 gibt diese Textart in dieser Sprache frei und übersteuert person_name ausdrücklich (override),
 die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist. Regeln unter
 review.not_overridable (missing_text, quote_not_found) machen ein override ungültig. Übernommen
@@ -391,7 +391,7 @@ def apply_business(
                 )
             )
 
-    # Übersteuern nur mit Befund (seit 0.18.0): Schreibt der Entwurf den Eintrag einer
+    # Übersteuern nur mit Befund (seit 0.19.0): Schreibt der Entwurf den Eintrag einer
     # Textart, bleiben in overrides[L] nur Regeln mit einem Befund fail für (K, L) nach den
     # Bearbeitungen. Sonst verdeckte ein Übersteuern ohne Befund still spätere Befunde.
     present = _present_checks(record, settings, source, names)

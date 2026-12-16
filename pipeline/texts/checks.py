@@ -271,7 +271,7 @@ def hand_languages(record: dict, kind: str, settings: TextSettings) -> list[str]
 def hand_overrides(
     record: dict, kind: str, settings: TextSettings, hand: list[str] | None = None
 ) -> dict[str, list[str]]:
-    """Gültig übersteuerte harte Regeln O(K, L) (seit 0.18.0): review.kinds[kind].overrides[L]
+    """Gültig übersteuerte harte Regeln O(K, L) (seit 0.19.0): review.kinds[kind].overrides[L]
     für jede Sprache L, in der die Textart gültig von Hand freigegeben ist (hand_languages).
     Verfällt die Freigabe einer Sprache (Text geändert), verfällt auch ihr Übersteuern. Nur
     Sprachen mit mindestens einer Regel, Regeln wie gespeichert (Texte, keine anderen Werte),
@@ -881,7 +881,7 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
     Mit release.per_kind gilt für jede Textart K und Sprache L: K ist nicht abgelehnt
     (review.kinds), L hat Sätze, kein harter Befund fail (review.hard_checks) an K in L oder
     ohne Sprache, ausser K ist in L gültig von Hand freigegeben und übersteuert seinen check
-    (hand_overrides, seit 0.18.0), kein weicher Befund fail an K in L oder ohne Sprache, ausser
+    (hand_overrides, seit 0.19.0), kein weicher Befund fail an K in L oder ohne Sprache, ausser
     K ist in L gültig von Hand freigegeben (hand_languages). Ein Befund fail ohne Textart sperrt
     jede Textart, die nicht in allen Sprachen gültig von Hand freigegeben ist; ist er hart,
     auch eine voll freigegebene, ausser sie übersteuert seinen check in jeder Sprache. Ohne

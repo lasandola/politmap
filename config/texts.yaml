@@ -64,7 +64,7 @@
 # 0.17.2 Sprachregel ohne Fehlalarm (wrong_language, 16.12.2026): Wortlisten hier statt im Code,
 #        Wörter mehrerer Sprachen zählen nicht (ignore), mehr Funktionswörter, erkannt erst mit
 #        Vorsprung (min_lead). Ändert die Befunde wrong_language, keinen Text.
-# 0.18.0 Harte Regeln von Hand übersteuern (Entscheid 16.12.2026: «harte Regeln von Hand
+# 0.19.0 Harte Regeln von Hand übersteuern (Entscheid 16.12.2026: «harte Regeln von Hand
 #        übersteuern können bei Bedarf, komplett»): Eine Freigabe nennt pro Sprache die harten
 #        Regeln, die als von Hand geprüft gelten (override im Entwurf, review.kinds.overrides).
 #        Gilt nur mit gültiger Freigabe (Hash), verfällt mit jeder Änderung des Texts; ein neuer
@@ -75,7 +75,7 @@
 #        Eine Textart mit gültig übersteuerter Regel erscheint; das Dashboard nennt übersteuerte
 #        Regeln (kinds.overridden, findings.overridden) und die nie übersteuerbaren
 #        (notOverridable).
-version: "0.18.0"
+version: "0.19.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -270,7 +270,7 @@ release:
 # sie ab oder bearbeitet Sätze; eine Bearbeitung gibt die Sprache frei. Eine Freigabe gilt nur,
 # solange die Sätze (Text und Belege) gleich sind wie bei der Freigabe (Hash je Sprache).
 # hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe, ausser die
-# Freigabe übersteuert sie ausdrücklich pro Sprache (override, seit 0.18.0, Entscheid 16.12.2026;
+# Freigabe übersteuert sie ausdrücklich pro Sprache (override, seit 0.19.0, Entscheid 16.12.2026;
 # bis 0.17.2 liess sich eine harte Regel nicht übersteuern). Alle übrigen Befunde fail (Regeln,
 # KI-Prüfung, ai_check_outdated) sind weich: Sie sperren eine Textart in einer Sprache nur,
 # solange sie dort nicht gültig von Hand freigegeben ist.
@@ -299,7 +299,7 @@ review:
     summary: Zusammenfassung
     summaryEasy: einfache Sprache
   # Befunde (check) und ihre Bezeichnung. Ohne Eintrag zeigt das Dashboard den Code.
-  # overridden ist kein Befund: Bezeichnung eines von Hand übersteuerten harten Befunds (0.18.0).
+  # overridden ist kein Befund: Bezeichnung eines von Hand übersteuerten harten Befunds (0.19.0).
   labels:
     overridden: übersteuert
     missing_text: Text fehlt

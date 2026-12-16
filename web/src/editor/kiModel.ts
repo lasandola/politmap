@@ -61,7 +61,7 @@ export interface Finding {
   sentence?: number | null
   detail?: string | null
 }
-// Übersteuerte harte Regeln pro Sprache (Freigabe von Hand mit override, seit config/texts.yaml 0.18.0)
+// Übersteuerte harte Regeln pro Sprache (Freigabe von Hand mit override, seit config/texts.yaml 0.19.0)
 export type Overrides = Partial<Record<Lang, string[]>>
 export interface KindInfo {
   state: KindState

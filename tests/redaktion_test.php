@@ -98,7 +98,7 @@ $ok = $biz([
         ['kind' => 'summary', 'lang' => 'fr', 'sentence' => 4, 'delete' => true]],
 ]);
 check($ok[1] === null && $ok[0]['files'] === [] && count($ok[0]['businesses']['20254111']['actions']) === 3, 'KI-Entwurf gültig');
-// Harte Regeln übersteuern (override, seit config/texts.yaml 0.18.0): nur beim Freigeben, pro
+// Harte Regeln übersteuern (override, seit config/texts.yaml 0.19.0): nur beim Freigeben, pro
 // freigegebener Sprache eine Liste harter Regeln; bereinigt in der Folge von LANGS und HARD_CHECKS
 $approve = fn (array $extra, array $langs = ['de', 'fr']) => $biz(['actions' => [['kind' => 'summary', 'action' => 'approve', 'languages' => $langs] + $extra]]);
 $over = $approve(['override' => ['fr' => ['sentence_without_fact', 'person_name'], 'de' => ['person_name']]]);

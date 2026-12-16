@@ -401,7 +401,7 @@ class TextSettings:
     @property
     def not_overridable(self) -> tuple[str, ...]:
         """Harte Regeln, die sich nie von Hand übersteuern lassen (review.not_overridable, seit
-        0.18.0), in der Folge der Konfiguration. Ohne Eintrag nur missing_text: Ohne Satz gibt
+        0.19.0), in der Folge der Konfiguration. Ohne Eintrag nur missing_text: Ohne Satz gibt
         es nichts freizugeben."""
         raw = (self.raw.get("review") or {}).get("not_overridable")
         return tuple(str(x) for x in raw) if raw is not None else ("missing_text",)

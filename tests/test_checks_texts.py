@@ -1,7 +1,7 @@
 """KI-Texte im Export gegen content/businesses (checks/texts.py, docs/texte.md).
 
 Freigabe pro Textart und Freigabe von Hand (config/texts.yaml 0.17.0, übersteuerte harte Regeln
-seit 0.18.0): Die Testdaten sind von Hand gebaut, nach «Ablage und Status», «Für den Export»,
+seit 0.19.0): Die Testdaten sind von Hand gebaut, nach «Ablage und Status», «Für den Export»,
 «Freigabe pro Textart», «Freigabe von Hand» und «KI-Prüfung pro Textart». Jeder Fall mit Fehler
 ist eine Mutationsprobe: ein absichtlich falscher Export, der rot werden muss.
 
@@ -88,7 +88,7 @@ def approved(
     overrides: object = None,
 ):
     """Eintrag review.kinds[kind] mit gültigen Hashes der Sätze (nach der Doku gerechnet).
-    overrides: übersteuerte harte Regeln {Sprache: [Regeln]} (seit 0.18.0), None: ohne Feld."""
+    overrides: übersteuerte harte Regeln {Sprache: [Regeln]} (seit 0.19.0), None: ohne Feld."""
     texts = (file or {}).get("texts") or {
         lang: {k: sentences(k, lang) for k in KINDS} for lang in LANGS
     }
@@ -413,7 +413,7 @@ def test_without_per_kind_release_hand_release_does_not_count(tmp_path):
     assert "text_withheld" in found
 
 
-# Harte Regeln von Hand übersteuern (config/texts.yaml 0.18.0) -------------------------------
+# Harte Regeln von Hand übersteuern (config/texts.yaml 0.19.0) -------------------------------
 
 ALL = {"date": "2026-12-16", "languages": list(LANGS)}
 SUMMARY = "nr-5216: businesses[26.001].texts.summary"

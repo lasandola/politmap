@@ -1,4 +1,4 @@
-"""Harte Regeln von Hand übersteuern (config/texts.yaml 0.18.0, Entscheid 16.12.2026, docs/texte.md
+"""Harte Regeln von Hand übersteuern (config/texts.yaml 0.19.0, Entscheid 16.12.2026, docs/texte.md
 «Freigabe von Hand»): Freigaberegel, Entwurf (override), Namen-Regel, Dashboard und Export.
 
 Testdaten ohne echte Namen: «Muster» ist ein erfundener Name aus den Rohdaten der Tests.

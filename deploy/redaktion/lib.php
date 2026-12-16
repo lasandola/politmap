@@ -25,7 +25,7 @@ const KINDS = ['teaser', 'summary', 'summaryEasy'];
 const LANGS = ['de', 'fr', 'it'];
 // Übersteuerbare harte Regeln: review.hard_checks ohne review.not_overridable aus
 // config/texts.yaml (Probe tests/test_redaktion.py). Nur sie darf eine Freigabe übersteuern
-// (override, seit 0.18.0); NOT_OVERRIDABLE nie (ohne Satz gibt es nichts freizugeben, und die
+// (override, seit 0.19.0); NOT_OVERRIDABLE nie (ohne Satz gibt es nichts freizugeben, und die
 // Website zeigt das Zitat eines Belegs als amtlichen Wortlaut). Fest hier statt aus ki-texte.json,
 // damit die Prüfung nicht von einer fehlenden oder veralteten Dashboard-Datei abhängt.
 const HARD_CHECKS = ['person_name', 'sentence_without_fact', 'unknown_fact', 'fact_marker',

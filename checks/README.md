@@ -102,7 +102,7 @@ und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum
 sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
 
 Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, übersteuerte harte
-Regeln ab 0.18.0, `texts.py`): Grundlage ist allein `docs/texte.md`, Abschnitte «Für den
+Regeln ab 0.19.0, `texts.py`): Grundlage ist allein `docs/texte.md`, Abschnitte «Für den
 Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro
 Textart», dazu `review.hard_checks`, `review.not_overridable`, `release.per_kind` und
 `checks.levels` aus der Konfiguration. An jedem Export: Eine gesperrte
@@ -134,7 +134,7 @@ Bytes der Datei):
   Release): kein Vergleich, auch nicht der gesperrten Textarten ohne KI-Prüfung, nur der Hinweis
   `text_file_not_compared`.
 
-Übersteuert (seit 0.18.0): N sind die nie übersteuerbaren Regeln aus `review.not_overridable`
+Übersteuert (seit 0.19.0): N sind die nie übersteuerbaren Regeln aus `review.not_overridable`
 (`missing_text`, `quote_not_found`; fehlt der Eintrag, nur `missing_text`;
 `texts.not_overridable`). O(K, L) sind die Einträge von `review.kinds[K].overrides[L]` der
 Datei, die Text sind und nicht in N stehen, nur bei `status` `approved` und L in H(K), also mit

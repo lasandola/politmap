@@ -146,7 +146,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
   Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter, ausser die Freigabe
-  übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml` 0.18.0, Entscheid
+  übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml` 0.19.0, Entscheid
   der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von Hand»). Nie
   übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
   (`review.not_overridable`; die Website zeigt das Zitat als amtlichen Wortlaut, und die

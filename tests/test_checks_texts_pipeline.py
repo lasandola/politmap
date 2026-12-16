@@ -1,4 +1,4 @@
-"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0, Übersteuern harter Regeln 0.18.0):
+"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0, Übersteuern harter Regeln 0.19.0):
 Pipeline gegen Nachrechnung.
 
 Dateien aus einem Lauf mit Attrappen (die KI-Prüfung meldet die Zusammenfassung), ein Entwurf

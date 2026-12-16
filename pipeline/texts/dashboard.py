@@ -5,7 +5,7 @@ content/businesses/, die Exporte der Sessionen (<rat>-<session>.json) und auf Wu
 Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion liegt: Sie
 enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
 Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
-Export. Von Hand übersteuerte harte Regeln (seit 0.18.0) stehen pro Textart und Sprache unter
+Export. Von Hand übersteuerte harte Regeln (seit 0.19.0) stehen pro Textart und Sprache unter
 kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard. Die Regeln
 unter review.not_overridable stehen oben unter notOverridable und gelten nie als übersteuert.
 """
