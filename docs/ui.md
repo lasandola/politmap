@@ -79,7 +79,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   ‹letzter Sitzungstag mit Jahr›». Haben beide Räte denselben Stand, steht er nur einmal, sonst «Stand
   Nationalrat …, Ständerat …». Die Abrufzeit («abgerufen …») nur in der Quellenzeile im Fuss und auf
   der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Die geplanten
-  Abrufe stehen nur auf der Seite Daten unter «Letzter Abruf», solange eine Session läuft (10.12.2026).
+  Abrufe stehen nur auf der Seite Daten im Abschnitt «Aktualisierung», solange eine Session läuft.
+  «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
   Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
   Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
 - Hero der Startseite: Unter dem Halbrund «Nationalrat · Sitze in der Wintersession …», während einer
