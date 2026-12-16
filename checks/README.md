@@ -124,8 +124,11 @@ Bytes der Datei):
   jeder Sprache einen Fakt aus `responseProposal` oder `response` (Regel 8). `review.kinds` gleicht
   H(K) der Datei (Datum aus der Datei), `checks.status` ist `warn` mit gesperrter Textart oder
   Datei `fail`, sonst der Status der Datei (fehlt er in der Datei, folgt aus ihm nichts). Eine
-  gesperrte Textart ohne KI-Prüfung ist nur erlaubt, wenn jede gesperrte abgelehnt ist oder die
-  einfache Sprache ist, die Regel 8 sperrt, oder jede erschienene voll von Hand freigegeben ist.
+  gesperrte Textart ohne KI-Prüfung ist nur erlaubt, wenn jede gesperrte abgelehnt ist, die
+  einfache Sprache ist, die Regel 8 sperrt, oder (mit Rohdaten) einen vollen Namen nennt (V(K),
+  unten), oder jede erschienene voll von Hand freigegeben ist. Ohne Rohdaten ist V(K) nicht
+  nachrechenbar: Eine solche Sperre ohne andere Ausnahme ist dann nur der Hinweis
+  `text_withheld_unverified` (warning), mit Rohdaten ein Fehler.
 - **fehlt** (Export vor 0.17.0, eingeschränkt): Nur wenn die Sätze der erschienenen Textarten
   die der Datei sind (Text ohne Leerraum am Rand), die Befunde fail samt KI-Prüfung bei Datei
   `fail` wie oben; `review.kinds`, Ablehnung, Regel 8 und Status nicht. Eine gesperrte Textart
@@ -149,6 +152,16 @@ hatte («Übersteuern nur mit Befund»), prüft die Nachrechnung nicht: Das betr
 Übernehmen, nicht gespeicherte Dateien. `overrides` stehen nicht im Export: `review.kinds` dort
 behält die Form `{date, languages}`.
 
+Voller Name (seit 0.19.0, nur mit `--raw`, `texts.full_name_languages`): V(K) sind die
+Sprachen L, in denen ein Satz von K in L der Datei oder Zitat oder Aussage (`quote`,
+`statement`) eines Fakts aus `facts`, den ein Satz von K in L nennt, einen vollen Namen enthält.
+Die Namen sind dieselben wie für `person_name` im ganzen Export (`raw.full_names`: «Vorname
+Nachname» und «Nachname Vorname» aus den Einzelstimmen, nur im Speicher), gesucht als Teilstring
+(Gross/klein zählt) oder in der Vergleichsform der Zitate. Mit vollem Vergleich ist eine
+erschienene Textart aus V(K) ein Fehler `text_withheld`, auch übersteuert und ohne
+gespeicherten Befund (ohne `release.per_kind` jede erschienene), und eine gesperrte Textart aus
+V(K) braucht keine KI-Prüfung. Meldungen nennen nur die Sprachen, nie den Namen.
+
 Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der Doku selbst
 gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die Doku die
 Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der Pipeline
@@ -156,7 +169,8 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 
 | Kennung | Befund |
 |---|---|
-| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8), nie mit Satztext |
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8, voller Name mit Sprachen), nie mit Satztext oder Namen |
+| `text_withheld_unverified` | Hinweis (warning), nur ohne Rohdaten: gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 gesperrt, erschienene nicht voll freigegeben; ob ein voller Name (V(K)) sie sperrt, entscheidet erst die Prüfung mit `--raw` (erwartet Nachrechnung mit Rohdaten, im Export die offenen Textarten) |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
 | `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |

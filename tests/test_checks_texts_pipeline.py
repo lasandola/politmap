@@ -11,12 +11,14 @@ Export muss bestehen, ein manipulierter auffallen.
 
 import copy
 import hashlib
+import json
 from datetime import date
 
 import pytest
 
 from checks import texts as check_side
 from checks.findings import Findings
+from checks.raw import full_names
 from pipeline.export.texts import BusinessTexts
 from pipeline.texts import review, store
 from pipeline.texts import run as runner
@@ -81,14 +83,27 @@ def _export(files, compact: bool = False) -> dict:
     return rep
 
 
-def _recount(rep: dict, files) -> set[tuple[str, str]]:
-    """Fehler der Nachrechnung (Code, Stelle). Der Speicher der Datei wird geleert, weil die
-    Dateien sich zwischen den Schritten ändern."""
+def _recount(rep: dict, files, names=None, hints: bool = False) -> set[tuple[str, str]]:
+    """Fehler der Nachrechnung (Code, Stelle), mit hints auch die Hinweise. names: volle Namen
+    aus den Rohdaten (None: ohne Rohdaten). Der Speicher der Datei wird geleert, weil die Dateien
+    sich zwischen den Schritten ändern."""
     check_side._stored.cache_clear()
     found = Findings()
-    check_side.check_texts(rep, found, content=files["content"])
+    check_side.check_texts(rep, found, content=files["content"], member_names=names)
     check_side.check_quotes(rep, files["raw"], found)
-    return {(x.code, x.where) for x in found.errors()}
+    keep = ("error", "warning") if hints else ("error",)
+    return {(x.code, x.where) for x in found.items if x.severity in keep}
+
+
+def _raw_names(files) -> set[str]:
+    """Volle Namen wie die Nachrechnung aus den Einzelstimmen der Snapshots (raw.full_names;
+    die Testdaten haben nur votings/, keinen ganzen Snapshot). Erfundene Namen."""
+    names: set[str] = set()
+    for folder in files["raw"]:
+        for f in sorted((folder / "votings").glob("*.json")):
+            for entry in json.loads(f.read_text(encoding="utf-8"))["payload"]["content"]:
+                names.update(full_names(entry["assemblyMember"]))
+    return names
 
 
 def _apply(files, drafts: dict) -> review.Result:
@@ -330,3 +345,32 @@ def test_full_name_stays_out_even_when_overridden(files):
     assert "Anna Muster" not in str(rep)
     _schema_ok(t)
     assert _recount(rep, files) == set()
+
+
+def test_full_name_from_new_raw_data_without_ai_check(files):
+    """Der Randfall: Datei ohne KI-Prüfung, Status warn, ohne gespeicherten Befund person_name;
+    die Zusammenfassung nennt einen vollen Namen, den erst die Rohdaten kennen (erfundener Name
+    aus den Testdaten). Der Export sperrt sie nach V(K). Die Nachrechnung mit den Namen derselben
+    Rohdaten besteht ohne text_withheld; ohne Rohdaten bleibt nur der Hinweis
+    text_withheld_unverified."""
+    record = store.load(APPROVED, files["content"])
+    record["texts"]["de"]["summary"][0]["text"] = "Laut Anna Muster soll das Gesetz gelten."
+    record["checks"].pop("ai", None)
+    record["checks"]["status"] = "warn"
+    record["checks"]["rules"] = [
+        {"check": "ai_check_missing", "level": "warn", "detail": "ohne KI-Prüfung"}
+    ]
+    store.write(record, files["content"])
+    rep = _export(files)
+    t = _texts(rep, APPROVED)
+    assert t["checks"]["withheld"] == ["summary"] and t["checks"]["aiCheck"] is not True
+    assert t["fileHash"] == _file_hash(files, APPROVED)
+    assert "Anna Muster" not in str(rep)
+    _schema_ok(t)
+    names = _raw_names(files)
+    assert names and _recount(rep, files, names, hints=True) == set()
+    where = "nr-5216: businesses[26.999].texts.checks.aiCheck"
+    assert _recount(rep, files, hints=True) == {("text_withheld_unverified", where)}
+    # Mutationsprobe: ohne dieses Ratsmitglied in den Rohdaten erklärt nichts die Sperre: rot
+    others = {n for n in names if "Muster" not in n}
+    assert _recount(rep, files, others) == {("text_withheld", where)}
