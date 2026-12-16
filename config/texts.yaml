@@ -54,7 +54,11 @@
 #        das ganze Geschäft sperrt (Teaser oder ohne Textart); das Neuschreiben gilt auch für
 #        unübersetzte Texte (danach alle Textarten übersetzt und geprüft). Lücke vom 16.12.2026
 #        (zwei Geschäfte der Herbstsession ohne Text).
-version: "0.16.1"
+# 0.17.0 Freigabe von Hand pro Textart und Sprache (Dashboard KI-Texte, Entscheid 16.12.2026):
+#        review.kinds mit Hash je Sprache, harte Regeln (review.hard_checks) sperren auch nach
+#        einer Freigabe, weiche nicht. KI-Prüfung pro Textart aktuell (checks.ai.kindHashes).
+#        Modelle ändern keine Textart mit Eingriff. Erzwungene Läufe (--rewrite, --regenerate).
+version: "0.17.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -137,8 +141,9 @@ readability:
   summaryEasy_min: {de: 60, fr: 60, it: 60}
 
 checks:
-  # fail: Die betroffene Textart erscheint nicht, bis ein Mensch sie geprüft hat oder ein
-  # neuer Lauf sie ohne Befund schreibt (seit 0.15.0 pro Textart, siehe release).
+  # fail: Die betroffene Textart erscheint nicht, bis ein neuer Lauf sie ohne Befund schreibt
+  # oder, nur bei weichen Befunden, ein Mensch sie in dieser Sprache von Hand freigibt (seit
+  # 0.15.0 pro Textart, siehe release; seit 0.17.0 Freigabe von Hand, siehe review).
   # warn: Hinweis für das Review.
   levels:
     missing_text: fail
@@ -243,6 +248,85 @@ correction:
 release:
   per_kind: true
 
+# Freigabe von Hand im Dashboard KI-Texte (0.17.0, docs/texte.md «Freigabe von Hand»): Ein
+# Mensch gibt eine Textart pro Sprache frei (review.kinds in content/businesses/<id>.yaml), lehnt
+# sie ab oder bearbeitet Sätze; eine Bearbeitung gibt die Sprache frei. Eine Freigabe gilt nur,
+# solange die Sätze (Text und Belege) gleich sind wie bei der Freigabe (Hash je Sprache).
+# hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe (Entscheid
+# 16.12.2026). Irrt eine harte Regel, wird die Regel per Pull Request korrigiert, nicht
+# übersteuert. Alle übrigen Befunde fail (Regeln, KI-Prüfung, ai_check_outdated) sind weich: Sie
+# sperren eine Textart in einer Sprache nur, solange sie dort nicht gültig von Hand freigegeben ist.
+review:
+  hard_checks:
+    - person_name
+    - sentence_without_fact
+    - unknown_fact
+    - fact_marker
+    - quote_not_found
+    - missing_text
+    - wrong_language
+  # Höchstlänge eines Satzes, den das Dashboard schickt (Zeichen nach Entfernen von Leerraum am
+  # Rand). Kein Prüfwert der Texte: Längenbefunde kommen wie immer aus limits.
+  max_sentence_chars: 1000
+  # Deutsche Bezeichnungen im Dashboard (pipeline/texts/dashboard.py), ohne Einfluss auf Texte.
+  kind_labels:
+    teaser: Kurztext
+    summary: Zusammenfassung
+    summaryEasy: einfache Sprache
+  # Befunde (check) und ihre Bezeichnung. Ohne Eintrag zeigt das Dashboard den Code.
+  labels:
+    missing_text: Text fehlt
+    wrong_language: falsche Sprache
+    unknown_fact: Beleg unbekannt
+    fact_marker: Belegmarke im Text
+    sentence_without_fact: Satz ohne Beleg
+    quote_not_found: Zitat steht nicht im amtlichen Text
+    number_not_in_quotes: Zahl ohne Beleg
+    unit_not_in_quotes: Zahl mit Einheit ohne Beleg
+    federal_council_position_missing: Antrag des Bundesrats fehlt
+    too_long: zu lang
+    over_target: länger als das Ziel
+    sentence_count: Anzahl Sätze
+    sentence_too_long: Satz zu lang
+    sentence_over_target: Satz länger als das Ziel
+    banned_term: Wertungswort
+    loaded_term: Kampfbegriff
+    caution_term: Wort mit möglicher Wertung
+    person_name: Name eines Ratsmitglieds
+    german_word: deutsches Wort in der Übersetzung
+    ai_check_missing: ohne KI-Prüfung
+    ai_check_outdated: KI-Prüfung veraltet
+    numbers_differ_between_languages: Zahlen unterscheiden sich zwischen den Sprachen
+    facts_differ_between_languages: andere Belege je Sprache
+    readability: Lesbarkeit
+    several_sentences: mehrere Sätze in einem
+    missing_attribution: nennt nicht, wer das sagt
+    glossary_term: amtlicher Begriff fehlt
+    ai_contradiction: "KI: widerspricht den Belegen"
+    ai_new_fact: "KI: Tatsache ohne Beleg"
+    ai_unsupported: "KI: Beleg passt nicht"
+    ai_number: "KI: Zahl"
+    ai_unattributed: "KI: nicht zugeschrieben"
+    ai_evaluative: "KI: wertend"
+    ai_person_name: "KI: Name"
+    ai_decision: "KI: Entscheid des Parlaments"
+    ai_translation: "KI: Übersetzung weicht ab"
+    ai_other: "KI: anderer Befund"
+    ai_note: KI-Hinweis
+  # Weitere Gründe einer Sperre im Dashboard (kein Befund in der Datei)
+  reasons:
+    teaser_blocked: weil der Kurztext gesperrt ist
+    position_missing: Antrag des Bundesrats fehlt in der einfachen Sprache, solange die Zusammenfassung gesperrt ist
+    translation_missing: "Übersetzung fehlt ({languages})"
+    ai_check_missing: ohne KI-Prüfung
+    ai_check_outdated: KI-Prüfung veraltet
+    ai_check_same_family: KI-Prüfung aus derselben oder unbekannter Modellfamilie
+    rejected: abgelehnt
+    review_rejected: Geschäft abgelehnt (review.status rejected)
+    source_changed: Quelle geändert
+    status_fail: Prüfung fail ohne Befund
+    too_few_facts: "zu wenig amtlicher Text: {n} belegte Fakten, mindestens {min} nötig"
+    too_few_facts_one: "zu wenig amtlicher Text: {n} belegter Fakt, mindestens {min} nötig"
 ai_check:
   follow_up_rounds: 1
   # fr und it: Diese Arten einer Abweichung vom deutschen Satz sperren (0.13.0). Auslassungen

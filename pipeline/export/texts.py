@@ -3,7 +3,9 @@
 Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur, wenn
 - die Prüfung nicht fail ergab (checks.status ok oder warn) oder der Befund fail nur
   Zusammenfassung oder einfache Sprache betrifft (Freigabe pro Textart, seit config/texts.yaml
-  0.15.0): Dann erscheinen die übrigen Textarten, die gesperrte bleibt in allen Sprachen leer,
+  0.15.0) oder ein weicher Befund von Hand übersteuert ist (Freigabe von Hand, seit 0.17.0):
+  Dann erscheinen die freien Textarten, die gesperrte bleibt in allen Sprachen leer
+  (release_state in pipeline/texts/checks.py),
 - er nicht verworfen oder wegen geänderter Quelle markiert ist (review.status),
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
 - er jede erscheinende Textart in allen Sprachen des Exports hat.
@@ -15,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..texts import store
-from ..texts.checks import released_kinds
+from ..texts.checks import release_state
 from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
 
@@ -47,7 +49,8 @@ def export_record(
     """
     checks = record.get("checks") or {}
     review = record.get("review") or {}
-    released, reason = released_kinds(record, settings or load_text_settings())
+    state = release_state(record, settings or load_text_settings())
+    released, reason = state.released, state.reason
     if not released:
         return None, reason
     if review.get("status") not in EXPORTED_REVIEW:
@@ -78,15 +81,27 @@ def export_record(
         }
         for kind in KINDS
     }
+    # Gültig von Hand freigegebene Textarten (review.kinds), nur erschienene: Die Website
+    # zeigt «von Menschen geprüft» pro Textart und Sprache.
+    hand = {
+        kind: {
+            "date": ((review.get("kinds") or {}).get(kind) or {}).get("date"),
+            "languages": langs,
+        }
+        for kind in released
+        if (langs := state.kinds[kind].hand)
+    }
     out |= {
         "review": {
             "status": review["status"],
             "date": review.get("date"),
             "languages": list(review.get("languages") or []),
-        },
+        }
+        | ({"kinds": hand} if hand else {}),
         "checks": {
-            # Mit gesperrter Textart warn: Die erschienenen Textarten haben keinen Befund fail.
-            "status": "warn" if withheld else checks["status"],
+            # Mit gesperrter Textart oder Freigabe von Hand trotz fail warn: Die erschienenen
+            # Textarten haben keinen Befund fail, ausser weichen, die ein Mensch übersteuert hat.
+            "status": "warn" if withheld or checks["status"] == "fail" else checks["status"],
             # Lief eine KI-Prüfung durch eine zweite Modellfamilie? Im MVP nein.
             "aiCheck": bool(checks.get("ai")),
             "warnings": sorted(

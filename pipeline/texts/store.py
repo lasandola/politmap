@@ -4,6 +4,7 @@ Die Dateien sind für das Review im Pull Request gedacht: oben Status und Texte,
 Belege, Prüfungen und Herkunft. Geprüfte Texte werden nie automatisch überschrieben.
 """
 
+import hashlib
 from pathlib import Path
 
 import yaml
@@ -83,6 +84,11 @@ def load(business_id: int, folder: Path = CONTENT) -> dict | None:
 
 def all_records(folder: Path = CONTENT) -> list[tuple[Path, dict]]:
     return [(p, read(p)) for p in sorted(folder.glob("*.yaml"))]
+
+
+def file_hash(path: Path) -> str:
+    """SHA-256 der Datei (Hex), Basis eines Entwurfs aus dem Dashboard (fileHash, base)."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def new_review() -> dict:
