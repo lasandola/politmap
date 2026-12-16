@@ -12,6 +12,7 @@ import { type CouncilSlug, businessPath, reportPath, sectionPath, votePath } fro
 import { coalitionSentence } from '../lib/sentences'
 import { sessionTitle } from '../lib/sessions'
 import { chronological, committeeNames, localizedUrl, sidesOf, voteKind, voteLabel } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { shownSubject, yesMeaning } from '../lib/voteText'
 import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -94,14 +95,14 @@ export function VotePage({ report, council, scope, voteId }: Props) {
         ? m.detail.headline(m.detail.outcome[o], vote.result.yes, vote.result.no, sentence)
         : m.detail.headlineBare(m.detail.outcome[o], vote.result.yes, vote.result.no)
   const day = report.sittingDays[vote.sittingDay - 1] ?? vote.start.slice(0, 10)
-  const subject = voteSubline(vote.draft, shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]), lang, m)
+  const subject = voteSubline(vote.draft, localSubject(shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]), lang), lang, m)
   const kind = voteKind(vote)
   const glyph = o !== 'undetermined' && !vote.filtered && sides.majority.length > 0 ? <PatternGlyph groups={groups} majority={sides.majority} /> : null
   // Kopfsatz wie auf der Tafel: fett bis zum ersten Doppelpunkt («Angenommen mit 132 zu 63:»), danach normal
   const colonAt = headline.indexOf(':')
   const headSplit = colonAt > 0 ? { lead: headline.slice(0, colonAt + 1), rest: headline.slice(colonAt + 1) } : { lead: headline, rest: '' }
   // Ist der Titel der Entwurf selbst, nennt die Zeile nur noch den Gegenstand (z. B. «Art. 10»)
-  const shown = shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]).trim()
+  const shown = localSubject(shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]), lang).trim()
   const heroSubject = pick(vote.draft?.title, lang).trim() ? shown : subject
   const list2 = (codes: typeof sides.majority) => listJoin(abbrs(report.groups, codes, lang), m)
 

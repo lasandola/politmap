@@ -12,6 +12,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   der Achse erscheint in keiner Grafik (M2).
 - Alles kommt automatisiert aus den Daten: amtliche Titel unverändert (gekürzt mit «…», voll beim
   Darüberfahren), keine redaktionellen Schlagzeilen (A39).
+- Gegenstand einer Abstimmung: Die Schnittstelle liefert ihn nur in der Sprache, in der ihn die
+  Parlamentsdienste erfasst haben (in de, fr und it gleich). Feste Formeln wie «Abstimmung über das
+  Postulat» / «Vote sur le postulat» erscheinen in der Sprache der Seite (`web/src/i18n/subjects.ts`),
+  jeder andere Gegenstand im Wortlaut der Quelle. Rechnung und Abstimmungstyp nutzen immer den Wortlaut
+  der Quelle.
 
 ## Look
 

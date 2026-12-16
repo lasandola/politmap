@@ -6,6 +6,7 @@ import { NameList } from '../layout/NameList'
 import { abbrs, orderedGroups } from '../lib/groups'
 import { splitSessionId, votePath } from '../lib/route'
 import { businessPositions, businessRef, businessRuns, isKeyVote, patternOfVote, sidesOf, subjectText, voteKind } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { AiTeaser } from './AiText'
 import { MajorityPattern } from './MajorityPattern'
 
@@ -44,7 +45,7 @@ export function KeyVotes({ report }: { report: SessionReport }) {
             const pos = n > 1 ? j + 1 : 0
             const at = positions.get(v.id)
             const day = formatDayShort(report.sittingDays[v.sittingDay - 1] ?? v.start.slice(0, 10), m)
-            const subject = voteSubline(v.draft, subjectText(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang, m)
+            const subject = voteSubline(v.draft, localSubject(subjectText(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang), lang, m)
             const { majority } = sidesOf(v)
             const kind = voteKind(v)
             // Ganze Karte anklickbar wie in der Abstimmungsliste: der Titel ist der Link, seine Fläche deckt die Karte

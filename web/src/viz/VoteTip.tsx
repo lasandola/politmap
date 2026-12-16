@@ -5,6 +5,7 @@ import { Link } from '../layout/Link'
 import { NameList } from '../layout/NameList'
 import { abbrs } from '../lib/groups'
 import { committeeNames, localizedUrl, patternOfVote, sidesOf, subjectText, voteKind } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { MajorityPattern } from './MajorityPattern'
 
 interface Props {
@@ -32,7 +33,7 @@ export function VoteTip({ vote, groups, business, topics, style, pinned, detailH
   const committees = committeeNames(business, lang)
   // Doppelpunkt nach der Bezeichnung, im Französischen mit schmalem Leerzeichen davor
   const colon = m.punct.colon.trimEnd()
-  const subject = voteSubline(vote.draft, subjectText(pick(vote.subject, lang), vote.voteType, rules, m.voteType[vote.voteType]), lang, m)
+  const subject = voteSubline(vote.draft, localSubject(subjectText(pick(vote.subject, lang), vote.voteType, rules, m.voteType[vote.voteType]), lang), lang, m)
   const kind = voteKind(vote)
   return (
     <div className="tip" role={pinned ? 'dialog' : 'tooltip'} style={style}>

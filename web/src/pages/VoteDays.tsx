@@ -7,6 +7,7 @@ import { patternOfVoteIndex } from '../lib/patterns'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
 import { businessRuns } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { shownSubject } from '../lib/voteText'
 
 const RUNS = 3 // Geschäfte je Tag vor «Alle n Abstimmungen dieses Tages», nur Anzeige
@@ -121,7 +122,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
 function VoteRow({ v, report, council, scope }: { v: VoteSummary; report: SessionReport; council: CouncilSlug; scope: string }) {
   const { lang, m } = useI18n()
   // Kurz wie auf der Tafel: Gegenstand und Nummer der Vorlage (der Titel der Vorlage steht auf der Abstimmung)
-  const subject = [shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), v.draft?.number ? m.rd.biz.draft(v.draft.number) : '']
+  const subject = [localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang), v.draft?.number ? m.rd.biz.draft(v.draft.number) : '']
     .filter(Boolean)
     .join(' · ')
   const pat = patternOfVoteIndex(v)

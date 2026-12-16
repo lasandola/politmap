@@ -3,6 +3,7 @@ import { pick, useI18n, voteSubline } from '../i18n'
 import { Link } from '../layout/Link'
 import { type CouncilSlug, sectionPath, votePath } from '../lib/route'
 import { businessRef, chronological, subjectText } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { CellLegend, VoteCell } from './VoteCell'
 
 const WINDOW = 7
@@ -37,7 +38,7 @@ export function SameBusiness({ report, vote, council, scope }: Props) {
         {shown.map((v, j) => {
           const i = start + j
           const current = v.id === vote.id
-          const sub = voteSubline(v.draft, subjectText(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang, m)
+          const sub = voteSubline(v.draft, localSubject(subjectText(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang), lang, m)
           return (
             <li key={v.id} className={current ? 'current' : undefined}>
               <span className="same-cell" aria-hidden="true">

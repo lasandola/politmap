@@ -15,6 +15,7 @@ import { sessionTitle } from '../lib/sessions'
 import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
 import { chronological } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { Link } from '../layout/Link'
 import { GroupNames } from '../layout/NameList'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
@@ -65,7 +66,9 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
     if (!q) return true
     // Auch im KI-Teaser suchen, angezeigt wird er in der Liste nicht. Gegenstand der Ordnungsanträge nicht
     const teaser = aiTeaserText(v.businessId != null ? report.businesses?.[String(v.businessId)] : undefined, lang)
-    const subject = v.voteType === 'procedural' ? '' : pick(v.subject, lang)
+    // Gegenstand im Wortlaut der Quelle und, bei einer festen Formel, in der Sprache der Seite
+    const raw = v.voteType === 'procedural' ? '' : pick(v.subject, lang)
+    const subject = raw && `${raw} ${localSubject(raw, lang)}`
     return textMatches([v.business.number, pick(v.business.title, lang), subject, teaser].join(' '), q)
   })
 
