@@ -1,0 +1,255 @@
+# KI-Texte zu Geschäft 25.402, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250402
+number: '25.402'
+title:
+  de: Indirekter Gegenentwurf zur Feuerwerks-Initiative
+  fr: Contre-projet indirect à l'initiative sur les feux d'artifice
+  it: Controprogetto indiretto all'iniziativa sui fuochi d'artificio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die schädlichen Einflüsse von Feuerwerken minimieren.
+      facts: [f6]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass der Bund die Bewilligung zum Erwerb und zur Verwendung von pyrotechnischen Gegenständen zu Vergnügungszwecken regelt, die übermässigen Lärm erzeugen.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die schädlichen Einflüsse von Feuerwerken verringern.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut minimiser les effets nocifs des feux d'artifice, selon le développement.
+      facts: [f6]
+    summary:
+    - text: L'Iv.pa. demande que la Confédération règle l'autorisation d'acquisition et d'utilisation des objets pyrotechniques de divertissement qui produisent un bruit excessif.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut réduire les effets nocifs des feux d'artifice, selon le développement.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole minimizzare gli effetti nocivi dei fuochi d'artificio, secondo la motivazione.
+      facts: [f6]
+    summary:
+    - text: L'iniziativa parlamentare richiede che la Confederazione disciplini l'autorizzazione all'acquisto e all'uso di pezzi pirotecnici da spettacolo che causano troppo rumore.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole ridurre gli effetti nocivi dei fuochi d'artificio, secondo la motivazione.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wissenschaft, Bildung und Kultur des Nationalrates will insbesondere Feuerwerkskörper verbieten, die ausschliesslich einen Knall erzeugen.
+  quote: Die WBK-N will insbesondere Feuerwerkskörper verbieten, die ausschliesslich einen Knall erzeugen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die WBK-N beabsichtigt, die Ausweis- und Erwerbsscheinpflicht auszuweiten und die Kompetenzen der Kantone bei der Beschränkung der Feuerwerksverwendung klarer zu regeln.
+  quote: Zudem will sie die Ausweis- und Erwerbsscheinpflicht ausweiten und klarer regeln, welche Kompetenzen die Kantone bei der Beschränkung der Verwendung von Feuerwerk haben.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat gehen sowohl die Volksinitiative als auch der indirekte Gegenvorschlag zu weit.
+  quote: Die Volksinitiative sowie der indirekte Gegenvorschlag gehen ihm zu weit.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat befürwortet ein Verbot von Feuerwerkskörpern, die ohne Lichteffekte ausschliesslich zur Knallerzeugung bestimmt sind.
+  quote: Der Bundesrat befürwortet hingegen das Verbot von nur knallenden Feuerwerkskörpern ohne Lichteffekte.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Der Bund soll die Bewilligung zum Erwerb und zur Verwendung von pyrotechnischen Gegenständen zu Vergnügungszwecken regeln, die übermässigen Lärm erzeugen.
+  quote: Der Bund regelt die Bewilligung zum Erwerb und zur Verwendung von pyrotechnischen Gegenständen zu Vergnügungszwecken, die übermässigen Lärm erzeugen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein indirekter Gegenvorschlag auf Gesetzesebene die schädlichen Einflüsse von Feuerwerken minimieren soll.
+  quote: Deswegen soll ein Indirekter Gegenvorschlag der Initiative gegenübergestellt werden, der auf Gesetzesebene die schädlichen Einflüsse minimiert.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 6.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 42.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: fd94b415d8e0
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 4038
+      outputTokens: 282
+      seconds: 7.5
+      calls: 3
+      chf: 0.003269
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:36+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:acf530eb6599e09f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250402
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20240419
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8376
+    outputTokens: 919
+    seconds: 18.5
+    calls: 4
+    chf: 0.002043
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

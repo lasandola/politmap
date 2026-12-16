@@ -1,6 +1,8 @@
 // Verbindung des Editors zum Server. Auf dem Hosting (/redaktion/) beantwortet der PHP-Teil diese
-// Adressen nur nach der Anmeldung mit App-Code; lokal (npm run editor) schreibt Vite die Dateien
-// direkt in src/content/seiten/.
+// Adressen nur nach der Anmeldung mit App-Code; lokal (npm run editor) schreibt Vite die Seitentexte
+// direkt in src/content/seiten/ und nimmt KI-Entwürfe und Läufe nur als Trockenlauf an.
+import type { BizDraft, RunInfo, RunRequest } from './kiModel'
+
 export interface Session {
   mode: 'local' | 'server'
   user?: string
@@ -9,6 +11,22 @@ export interface Session {
 
 const base = `${import.meta.env.BASE_URL}api`
 
+async function call<T>(path: string, session: Session | null, body?: unknown): Promise<T> {
+  const res = await fetch(`${base}/${path}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    credentials: 'same-origin',
+    headers: {
+      Accept: 'application/json',
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(body !== undefined && session?.csrf ? { 'X-CSRF-Token': session.csrf } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  const json = (await res.json().catch(() => ({}))) as T & { error?: string }
+  if (!res.ok) throw new Error(json.error ?? `Fehler ${res.status}`)
+  return json
+}
+
 export async function loadSession(): Promise<Session> {
   const res = await fetch(`${base}/session`, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
   if (!res.ok) throw new Error(`Sitzung: ${res.status}`)
@@ -16,14 +34,35 @@ export async function loadSession(): Promise<Session> {
 }
 
 export async function publish(session: Session | null, files: Record<string, unknown>, fileHashes: Record<string, string>): Promise<{ message: string }> {
-  const res = await fetch(`${base}/publish`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...(session?.csrf ? { 'X-CSRF-Token': session.csrf } : {}) },
-    // base: Hash der Datei, auf der die Änderung beruht (pro Seite)
-    body: JSON.stringify({ files, base: fileHashes }),
-  })
-  const body = (await res.json().catch(() => ({}))) as { message?: string; error?: string }
-  if (!res.ok) throw new Error(body.error ?? `Fehler ${res.status}`)
-  return { message: body.message ?? 'Gespeichert.' }
+  // base: Hash der Datei, auf der die Änderung beruht (pro Seite)
+  const res = await call<{ message?: string }>('publish', session, { files, base: fileHashes })
+  return { message: res.message ?? 'Gespeichert.' }
+}
+
+// Dashboard KI-Texte: Daten (Bauplan Abschnitt 5), nur angemeldet
+export async function loadKiTexte(): Promise<unknown> {
+  return call<unknown>('ki-texte', null)
+}
+
+// Freigaben, Ablehnungen und Bearbeitungen: Teil `businesses` des Entwurfs, Basis = fileHash
+export async function publishBusinesses(session: Session | null, businesses: Record<string, BizDraft>): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('publish', session, { businesses })
+  return { message: res.message ?? 'Übermittelt.' }
+}
+
+// Laufknöpfe: KI-Texte schreiben oder neu schreiben, Datenlauf starten
+export async function startRun(session: Session | null, req: RunRequest): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('lauf', session, req)
+  return { message: res.message ?? 'Gestartet.' }
+}
+
+export interface RunsResponse {
+  runs: RunInfo[]
+  errors?: string[]
+  local?: boolean
+}
+
+export async function loadRuns(): Promise<RunsResponse> {
+  const res = await call<RunsResponse>('laeufe', null)
+  return { runs: Array.isArray(res.runs) ? res.runs : [], errors: res.errors ?? [], local: res.local }
 }

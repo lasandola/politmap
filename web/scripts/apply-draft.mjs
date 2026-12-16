@@ -2,8 +2,10 @@
 // Inhaltsdateien und schreibt eine lesbare Liste der Änderungen (Workflow inhalte.yml).
 // Aufruf: node scripts/apply-draft.mjs <entwurf.json> <aenderungen.md>
 // Schreibt nur src/content/seiten/<seite>.json für Seiten aus schema.json; alles andere bricht ab.
+// KI-Texte (Teil `businesses`, Dashboard): hier nur Form und Stand prüfen und die Aktionen ohne
+// Satztext auflisten (Commit-Text); die Dateien ändert danach `python -m pipeline.texts apply-draft`.
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [draftFile, reportFile] = process.argv.slice(2)
@@ -12,12 +14,53 @@ if (!draftFile || !reportFile) {
   process.exit(2)
 }
 const dir = join(import.meta.dirname, '..', 'src', 'content')
+const businessDir = join(import.meta.dirname, '..', '..', 'content', 'businesses')
 const pages = Object.keys(JSON.parse(readFileSync(join(dir, 'schema.json'), 'utf-8')).pages)
 const draft = JSON.parse(readFileSync(draftFile, 'utf-8'))
-const files = draft?.files
-if (!files || typeof files !== 'object' || Array.isArray(files) || Object.keys(files).length === 0) {
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
+// Ohne Seitentexte kommt `files` leer ({} oder [] aus PHP)
+const files = draft?.files ?? {}
+const businesses = draft?.businesses ?? {}
+const noFiles = (Array.isArray(files) && files.length === 0) || (isObj(files) && Object.keys(files).length === 0)
+if ((!noFiles && !isObj(files)) || !isObj(businesses) || (noFiles && Object.keys(businesses).length === 0)) {
   console.error('Entwurf ohne Dateien')
   process.exit(1)
+}
+const fail = (msg) => {
+  console.error(msg)
+  process.exit(1)
+}
+
+// --- KI-Texte zuerst prüfen (vor dem Schreiben der Seiten): Form wie deploy/redaktion/lib.php,
+// Stand wie die Datei auf main
+const KINDS = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
+const LANGS = ['de', 'fr', 'it']
+const ACTIONS = { approve: 'freigegeben', reject: 'abgelehnt', reset: 'Eingriff aufgehoben' }
+const kiLines = []
+for (const [id, item] of Object.entries(businesses)) {
+  if (!/^[1-9][0-9]{0,11}$/.test(id) || !isObj(item)) fail(`KI-Texte: Geschäft ${id.slice(0, 20)} ungültig`)
+  const file = join(businessDir, `${id}.yaml`)
+  if (!existsSync(file)) fail(`::error::Geschäft ${id}: keine Datei auf main`)
+  const current = readFileSync(file)
+  const number = /^number:\s*'?([0-9][0-9.]*)'?\s*$/m.exec(current.toString('utf-8'))?.[1] ?? id
+  if (item.base !== createHash('sha256').update(current).digest('hex')) {
+    fail(`::error::Geschäft ${number} hat sich auf main geändert, seit das Dashboard geladen wurde. Dashboard neu laden und die Änderung noch einmal machen.`)
+  }
+  const actions = item.actions ?? []
+  const edits = item.edits ?? []
+  if (!Array.isArray(actions) || !Array.isArray(edits) || actions.length + edits.length === 0) fail(`Geschäft ${number}: keine Änderung`)
+  for (const a of actions) {
+    if (!isObj(a) || !KINDS[a.kind] || !ACTIONS[a.action]) fail(`Geschäft ${number}: Aktion ungültig`)
+    const langs = a.action === 'approve' ? a.languages : []
+    if (!Array.isArray(langs) || (a.action === 'approve' && !langs.length) || langs.some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Sprachen ungültig`)
+    kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}`)
+  }
+  for (const e of edits) {
+    if (!isObj(e) || !KINDS[e.kind] || !LANGS.includes(e.lang) || !Number.isInteger(e.sentence) || e.sentence < 1) fail(`Geschäft ${number}: Bearbeitung ungültig`)
+    if (e.delete !== true && typeof e.text !== 'string') fail(`Geschäft ${number}: Bearbeitung ohne Text`)
+    // Nie den Satztext: Der Commit nennt nur Nummer, Textart, Sprache und Satz
+    kiLines.push(`- ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} ${e.delete === true ? 'gelöscht' : 'bearbeitet'}`)
+  }
 }
 
 // Felder mit ihrem Pfad; Listenelemente über ihre id, damit Verschieben als solches erkennbar ist
@@ -37,7 +80,7 @@ function flatten(value, path, out) {
 const escape = (s) => s.replace(/[&\\`*_{}[\]()#+!|<>~-]/g, (c) => `&#${c.charCodeAt(0)};`)
 const quote = (s) => (s === undefined ? '–' : `«${escape(s)}»`)
 const report = []
-for (const [page, doc] of Object.entries(files)) {
+for (const [page, doc] of Object.entries(noFiles ? {} : files)) {
   if (!pages.includes(page)) {
     console.error(`Unbekannte Seite im Entwurf: ${page}`)
     process.exit(1)
@@ -64,5 +107,8 @@ for (const [page, doc] of Object.entries(files)) {
   writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`)
   if (rows.length) report.push(`### ${page}`, '', '| Feld | vorher | neu |', '|---|---|---|', ...rows, '')
 }
+if (kiLines.length) report.push('### KI-Texte', '', ...kiLines, '')
+
 writeFileSync(reportFile, report.length ? report.join('\n') : 'Keine Änderung gegenüber main.\n')
-console.log(report.length ? `${report.filter((l) => l.startsWith('| ') && !l.startsWith('| Feld')).length} Felder geändert` : 'keine Änderung')
+const fields = report.filter((l) => l.startsWith('| ') && !l.startsWith('| Feld')).length
+console.log([fields ? `${fields} Felder geändert` : '', kiLines.length ? `${kiLines.length} Änderungen an KI-Texten` : ''].filter(Boolean).join(', ') || 'keine Änderung')

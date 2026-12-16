@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 25.3904, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253904
+number: '25.3904'
+title:
+  de: Prüfung einer einheitlichen Referenzgrösse für Vermögenssteuerwerte bei Eigenheimen für den NFA
+  fr: Référence uniforme pour le calcul de la valeur fiscale des logements en propriété dans le cadre de la RPT
+  it: Esame di un parametro uniforme di riferimento per definire il valore delle proprietà abitative ai fini dell’imposta sulla sostanza nell’ambito della NPC
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Prüfung einer einheitlichen Referenzgrösse für Vermögenssteuerwerte bei Eigenheimen für den NFA.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, im Rahmen des nächsten Wirkungsberichts NFA die Einführung einer einheitlichen Referenzgrösse für Vermögenssteuerwerte bei Eigenheimen zu prüfen und Massnahmen vorzuschlagen.
+      facts: [f1]
+    - text: Laut Begründung werden bei Eigenheimen derzeit kantonale Schätzwerte statt einheitlicher Bundeswerte berücksichtigt.
+      facts: [f3]
+    - text: Laut Begründung wird als mögliche Referenzgrösse der Repartitionswert genannt, der bereits bei der interkantonalen Steuerausscheidung angewendet wird.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung für den NFA.
+      facts: [f1]
+    - text: Es geht um die Steuerwerte von Eigenheimen.
+      facts: [f1]
+    - text: Laut Begründung gibt es unterschiedliche Schätzmethoden.
+      facts: [f2]
+    - text: Das soll laut Begründung geändert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Po. demande l'examen d'une valeur de référence uniforme pour la valeur fiscale des logements en propriété pour la RPT.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral d'examiner, dans le cadre du prochain rapport sur l'efficacité de la RPT, l'adoption d'une valeur de référence uniforme pour la valeur fiscale des logements en propriété et de proposer des mesures.
+      facts: [f1]
+    - text: Selon le développement, des valeurs estimatives cantonales sont actuellement prises en compte pour les logements en propriété au lieu de valeurs fédérales uniformes.
+      facts: [f3]
+    - text: Selon le développement, la valeur de répartition, déjà utilisée pour la répartition fiscale intercantonale, est mentionnée comme valeur de référence possible.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'Adoption du Po.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Po. demande un examen pour la RPT.
+      facts: [f1]
+    - text: Il s'agit des valeurs fiscales des logements en propriété.
+      facts: [f1]
+    - text: Selon le développement, les méthodes d'estimation sont différentes.
+      facts: [f2]
+    - text: Cela doit être changé selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption du Po.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede l'esame di un parametro uniforme di riferimento per i valori delle proprietà abitative per la NPC.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare l'introduzione di un parametro uniforme di riferimento per i valori delle proprietà abitative ai fini dell'imposta sulla sostanza nell'ambito del prossimo rapporto sull'efficacia della NPC e di proporre misure adeguate.
+      facts: [f1]
+    - text: Secondo la motivazione, per le proprietà abitative vengono attualmente considerati i valori di stima cantonali invece di valori federali uniformi.
+      facts: [f3]
+    - text: Secondo la motivazione, come possibile parametro di riferimento viene citato il valore di ripartizione, già impiegato nella ripartizione fiscale intercantonale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un esame per la NPC.
+      facts: [f1]
+    - text: Riguarda i valori fiscali delle proprietà abitative.
+      facts: [f1]
+    - text: Secondo la motivazione esistono diversi metodi di stima.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve essere cambiato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im Rahmen des nächsten Wirkungsberichts NFA die Einführung einer einheitlichen Referenzgrösse für Vermögenssteuerwerte bei Eigenheimen prüfen.
+  quote: Der Bundesrat wird beauftragt anlässlich des nächsten Wirkungsberichts NFA die Einführung einer einheitlichen Referenzgrösse für Vermögenssteuerwerte bei Eigenheimen (z.B.Repartitionswert) zu prüfen, entsprechenden Massnahmen vorzuschlagen und Bericht zu erstatten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist die Analyse der aktuellen Situation und die Aufzeigung von Lösungen gegen negative Auswirkungen unterschiedlicher kantonaler Schätzungsmethoden.
+  quote: Die aktuelle Situation soll analysiert und mögliche Lösungen zur Beseitigung der heutigen negativen Auswirkungen aufgrund der sehr unterschiedlichen Schätzungsmethoden in den Kantonen aufgezeigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei Eigenheimen derzeit kantonal unterschiedliche Schätzwerte statt einheitlicher Bundeswerte für die Berechnung des Ressourcenpotentials beim NFA genutzt werden.
+  quote: Einzig bei den Vermögenswerten für die Eigenheime werden die kantonalen Vermögenswerte der Liegenschaften bzw. kantonalen Schätzwerte berücksichtigt, und keine einheitlichen Bundeswerte.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte der Repartitionswert, der bereits bei der interkantonalen Steuerausscheidung genutzt wird, als einheitliche Referenzgrösse dienen.
+  quote: Der Repartitionswert würde eine solche einheitliche Referenzgrösse darstellen. Dieser wird bereits bei der interkantonalen Steuerausscheidung angewendet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 640 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: abbc007290b7
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10487
+      outputTokens: 2478
+      seconds: 115.8
+      calls: 6
+      chf: 0.013726
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«esistono diversi metodi di stima»: Der deutsche Satz sagt ''unterschiedliche Schätzmethoden'', was ''verschiedene Schätzmethoden'' bedeutet. Die Übersetzung mit ''esistono'' (''es gibt'') behauptet zusätzlich deren Existenz als Tatsache, während der deutsche Satz nur deren Vorhandensein konstatiert. Zudem ist ''diversi'' stilistisch etwas anders als ''unterschiedliche'', aber nicht falsch. Die Hauptabweichung ist jedoch, dass ''esistono'' eine stärkere existentielle Behauptung einführt, die im Deutschen nicht explizit steht. Warte – eigentlich ist ''es gibt'' im Deutschen genau ''ci sono''/''esistono''. Der deutsche Satz sagt ''gibt es'', was ''es gibt'' bedeutet. Also ist ''esistono'' korrekt. Nein, der deutsche Satz lautet: ''Laut Begründung gibt es unterschiedliche Schätzmethoden.'' Die Übersetzung: ''Secondo la motivazione esistono diversi metodi di stima.'' Das ist korrekt. ''gibt es'' = ''esistono/ci sono'', ''unterschiedliche'' = ''diversi''. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf4401fa53acfa39
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253904
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14568
+    outputTokens: 1889
+    seconds: 30.5
+    calls: 8
+    chf: 0.003669
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«für die Berechnung des Ressourcenpotentials beim NFA»: Das Zitat erwähnt nicht die Berechnung des Ressourcenpotentials, sondern nur dass kantonale Schätzwerte berücksichtigt werden.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«unterschiedliche Schätzmethoden»: Das Zitat spricht von ''kantonalen Schätzwerte'' und ''sehr unterschiedlichen Schätzungsmethoden in den Kantonen'' in einem anderen Zitat, aber nicht in diesem Zitat. Das zitierte Zitat sagt nur, dass kantonale Werte statt einheitlicher Bundeswerte genutzt werden, nicht dass die Methoden unterschiedlich sind.'
+    previous:
+      de.summary.2: Laut Begründung werden derzeit für die Berechnung des Ressourcenpotentials beim NFA unterschiedliche kantonale Schätzwerte statt einheitlicher Bundeswerte genutzt.
+      de.summaryEasy.3: Laut Begründung nutzen die Kantone unterschiedliche Schätzmethoden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

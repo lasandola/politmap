@@ -15,12 +15,13 @@ ohne Fehler.
 import copy
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from ..paths import ROOT
 from . import store
 from .budget import Budget
-from .checks import apply_rule_checks, name_pattern, texts_hash
+from .checks import ai_current, apply_rule_checks, intervened_kinds, name_pattern, texts_hash
 from .generate import (
     decide,
     generate_record,
@@ -32,7 +33,7 @@ from .generate import (
     rule_fails,
 )
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
-from .settings import Model, SetupError, TextSettings
+from .settings import TEXT_KINDS, Model, SetupError, TextSettings, load_text_settings
 from .source import (
     BusinessSource,
     find_snapshots,
@@ -126,13 +127,20 @@ def _write_one(
     names,
     content: Path,
     label: str,
+    previous: dict | None = None,
 ) -> tuple[str, dict | None, list[Path]]:
-    """Schreibt die Texte eines Geschäfts. Ergebnis: generated, error oder pending."""
+    """Schreibt die Texte eines Geschäfts. Ergebnis: generated, error oder pending.
+    previous: bisherige Datei bei --regenerate; ihr Verlauf (review.history) bleibt, mit einem
+    Eintrag regenerated. review.kinds und review.status beginnen neu."""
     try:
         record = generate_record(src, settings, writer, client, names, info)
     except AnswerPending as e:
         print(f"{label} {src.number} wartet auf {len(e.paths)} Antwort(en)")
         return "pending", None, list(e.paths)
+    if previous is not None:
+        history = list((previous.get("review") or {}).get("history") or [])
+        history.append({"date": date.today().isoformat(), "action": "regenerated"})
+        record["review"]["history"] = history
     path = store.write(record, content)
     u = record["generated"]["usage"]
     budget.add(writer, u)
@@ -156,6 +164,7 @@ def _check_state(
     checker: Model,
     only_writer: str | None = None,
     force: bool = False,
+    settings: TextSettings | None = None,
 ) -> str | None:
     """Warum keine KI-Prüfung nötig oder möglich ist, None = prüfen."""
     if not record or record.get("error") or not record.get("texts"):
@@ -173,7 +182,12 @@ def _check_state(
         # Deutsche Fassung gesperrt, nicht übersetzt (untranslated_reason): nicht prüfen
         return "untranslated"
     ai = (record.get("checks") or {}).get("ai")
-    if ai and ai.get("textsHash") == texts_hash(record) and not force:
+    # Aktuell für jede Textart ohne Eingriff von Hand (kindHashes, sonst textsHash): Eine
+    # Bearbeitung zählt als Prüfung ihrer Sprache, sie löst keine neue KI-Prüfung aus.
+    held = intervened_kinds(record)
+    free = [k for k in TEXT_KINDS if k not in held]
+    settings = settings or load_text_settings()
+    if ai and all(ai_current(record, k, settings) for k in free) and not force:
         return "current"
     return None
 
@@ -241,11 +255,13 @@ def _rewrite_one(
     content: Path,
     label: str,
     waiting: list[Path],
+    forced: tuple[str, ...] | None = None,
 ) -> str:
     """Neuschreiben der gesperrten Textarten (rewrite_record). Ergebnis: accepted (mehr
     Textarten frei), rejected (Stand von vorher) oder failed (Fehler, Stand von vorher).
-    Der Verbrauch zählt zum Kostendeckel, auch bei einem verworfenen Versuch."""
-    kinds = rewrite_kinds(record, settings)
+    Der Verbrauch zählt zum Kostendeckel, auch bei einem verworfenen Versuch. forced: nur
+    diese Textarten, auch nach einem früheren Neuschreiben (--rewrite)."""
+    kinds = rewrite_kinds(record, settings, forced)
     try:
         record = rewrite_record(
             src,
@@ -257,6 +273,7 @@ def _rewrite_one(
             checker_client,
             info,
             names,
+            forced,
         )
     except AnswerPending as e:
         # Ablauf «chat»: Neuschreiben erst mit den Antworten; Datei unverändert
@@ -295,15 +312,19 @@ def generate_many(
     no_lms: bool = False,
     replace_other_writer: bool = True,
     content: Path | None = None,
+    regenerate: bool = False,
 ) -> dict[int, str]:
     """Texte für die Auswahl. Ergebnis pro Geschäft: generated, error, skipped,
-    source_changed, pending (Ablauf «chat») oder budget (Kostendeckel erreicht)."""
+    source_changed, pending (Ablauf «chat») oder budget (Kostendeckel erreicht).
+    regenerate: jedes Geschäft von Grund auf neu (decide), Verlauf bleibt."""
     content = content or store.CONTENT
     out: dict[int, str] = {}
     todo = []
+    previous: dict[int, dict | None] = {}
     for bid, src in sorted(selection.sources.items()):
         existing = store.load(bid, content)
-        action = decide(existing, src, writer, settings, force, replace_other_writer)
+        previous[bid] = existing if regenerate else None
+        action = decide(existing, src, writer, settings, force, replace_other_writer, regenerate)
         if action == "source_changed":
             existing["review"]["status"] = "source_changed"
             store.write(existing, content)
@@ -333,7 +354,7 @@ def generate_many(
             start = budget.start()
             label = f"[{i}/{len(todo)}]"
             outcome, _, paths = _write_one(
-                src, settings, writer, client, info, budget, names, content, label
+                src, settings, writer, client, info, budget, names, content, label, previous[src.id]
             )
             budget.finish(start)
             out[src.id] = outcome
@@ -368,7 +389,7 @@ def check_ai_many(
     todo = []
     for bid, src in sorted(selection.sources.items()):
         record = store.load(bid, content)
-        state = _check_state(record, src, checker, only_writer, force)
+        state = _check_state(record, src, checker, only_writer, force, settings)
         if state:
             out[bid] = state
         else:
@@ -461,6 +482,7 @@ REWRITE_LABELS = {
     "failed": "ohne gültige Antwort",
     "pending": "wartet auf Antwort",
     "budget": "offen (Kostendeckel)",
+    "skipped": "nicht neu geschrieben (nicht gesperrt, mit Eingriff oder ohne aktuelle KI-Prüfung)",
 }
 
 
@@ -565,7 +587,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
                 "- Neuschreiben gesperrter Textarten: "
                 + (_counts(result.rewritten, REWRITE_LABELS) if result.rewritten else "keines")
             ]
-            if settings.rewrite_rounds
+            if settings.rewrite_rounds or result.rewritten
             else []
         ),
         "- Status der Texte in der Auswahl: "
@@ -619,8 +641,9 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         lines.append("| – | 0 | 0 | 0 | CHF 0.0000 |")
     lines += [
         "",
-        "`fail`: Die Textart mit dem Befund erscheint nicht auf der Website, bis ein Mensch "
-        "sie geprüft hat (Befund ohne Textart oder im Teaser: das ganze Geschäft). "
+        "`fail`: Die Textart mit dem Befund erscheint nicht auf der Website (Befund ohne "
+        "Textart oder im Teaser: das ganze Geschäft), bis ein Lauf sie ohne Befund schreibt "
+        "oder, bei einem weichen Befund, ein Mensch sie im Dashboard KI-Texte freigibt. "
         "`warn`: Hinweis für das Review. Methode: docs/texte.md.",
         "",
         "<details><summary>Status je Geschäft</summary>",
@@ -647,9 +670,16 @@ def run(
     no_lms: bool = False,
     replace_other_writer: bool = False,
     content: Path | None = None,
+    regenerate: bool = False,
+    rewrite: tuple[str, ...] | None = None,
 ) -> RunResult:
     """Schreiben und KI-Prüfung pro Geschäft, dann Regelprüfung. Technische Fehler stehen
     in result.error.
+
+    Erzwungene Läufe (Klick im Dashboard, docs/texte.md «Erzwungene Läufe»): regenerate
+    schreibt jedes gewählte Geschäft von Grund auf neu (löscht review.kinds, review.status
+    unreviewed, Verlauf bleibt); rewrite schreibt diese Textarten neu, soweit sie gesperrt und
+    ohne Eingriff sind, auch wenn das Neuschreiben schon lief.
 
     Pro Geschäft: Deckel mit Reserve prüfen, Texte schreiben, sofort mit dem zweiten Modell
     prüfen, bleibt eine Textart gesperrt, sie einmal neu schreiben (correction.rewrite, auch
@@ -668,10 +698,15 @@ def run(
             f"Schreiben ({writer.key}) und Prüfen ({checker.key}) brauchen verschiedene "
             f"Modellfamilien, beide sind {writer.family}."
         )
+    if regenerate and rewrite is not None:
+        raise SystemExit("--regenerate nicht zusammen mit --rewrite")
+    both_lms = _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms)
+    if both_lms and rewrite is not None:
+        raise SystemExit("--rewrite braucht den Ablauf Geschäft für Geschäft (--no-lms)")
     result = RunResult(selection, writer, checker, settings.new_budget())
     names = names_for(selection.snapshots, settings)
     try:
-        if _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms):
+        if both_lms:
             result.generated = generate_many(
                 selection,
                 settings,
@@ -682,6 +717,7 @@ def run(
                 no_lms=no_lms,
                 replace_other_writer=replace_other_writer,
                 content=content,
+                regenerate=regenerate,
             )
             result.checked = check_ai_many(
                 selection,
@@ -694,7 +730,17 @@ def run(
                 content=content,
             )
         else:
-            _run_each(result, settings, force, no_lms, replace_other_writer, names, content)
+            _run_each(
+                result,
+                settings,
+                force,
+                no_lms,
+                replace_other_writer,
+                names,
+                content,
+                regenerate,
+                rewrite,
+            )
         check_rules(selection, settings, names, content)
     except Exception as e:  # noqa: BLE001 – wird in der Zusammenfassung gemeldet, Exit ≠ 0
         result.error = error_message(e, [writer.endpoint, checker.endpoint])
@@ -718,6 +764,8 @@ def _run_each(
     replace_other_writer: bool,
     names,
     content: Path | None,
+    regenerate: bool = False,
+    forced: tuple[str, ...] | None = None,
 ) -> None:
     """Schreiben und Prüfen Geschäft für Geschäft (siehe run)."""
     content = content or store.CONTENT
@@ -737,11 +785,15 @@ def _run_each(
         for i, (bid, src) in enumerate(sources, start=1):
             label = f"[{i}/{len(sources)}]"
             existing = store.load(bid, content)
-            action = decide(existing, src, writer, settings, force, replace_other_writer)
+            action = decide(
+                existing, src, writer, settings, force, replace_other_writer, regenerate
+            )
             if action == "source_changed":
                 existing["review"]["status"] = "source_changed"
                 store.write(existing, content)
                 result.generated[bid] = result.checked[bid] = "source_changed"
+                if forced is not None:
+                    result.rewritten[bid] = "skipped"
                 print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (source_changed)")
                 continue
             write = action == "generate"
@@ -751,13 +803,16 @@ def _run_each(
             state = None
             if not write:
                 result.generated[bid] = "skipped"
-                state = _check_state(existing, src, checker, only_writer=writer.key)
-                if state in ("current", "untranslated") and settings.rewrite_rounds:
+                state = _check_state(existing, src, checker, writer.key, settings=settings)
+                wanted = settings.rewrite_rounds or forced is not None
+                if state in ("current", "untranslated") and wanted:
                     # Heutige Regeln, wie nach dem Neuschreiben (sonst entscheiden alte Befunde)
                     apply_rule_checks(existing, settings, src, names)
-                    rewrite_only = bool(rewrite_kinds(existing, settings))
+                    rewrite_only = bool(rewrite_kinds(existing, settings, forced))
                 if state and not rewrite_only:
                     result.checked[bid] = state
+                    if forced is not None:
+                        result.rewritten[bid] = "skipped"
                     continue
             if budget.exhausted():
                 if write:
@@ -771,12 +826,21 @@ def _run_each(
             if write:
                 client, info = client_for(writer)
                 outcome, record, paths = _write_one(
-                    src, settings, writer, client, info, budget, names, content, label
+                    src,
+                    settings,
+                    writer,
+                    client,
+                    info,
+                    budget,
+                    names,
+                    content,
+                    label,
+                    existing if regenerate else None,
                 )
                 result.generated[bid] = outcome
                 waiting.extend(paths)
             state = state if rewrite_only else None
-            state = state or _check_state(record, src, checker, only_writer=writer.key)
+            state = state or _check_state(record, src, checker, writer.key, settings=settings)
             if state:
                 result.checked[bid] = state
             else:
@@ -797,7 +861,7 @@ def _run_each(
                     writer_client,
                 )
                 record = store.load(bid, content)
-            if record is not None and rewrite_kinds(record, settings):
+            if record is not None and rewrite_kinds(record, settings, forced):
                 if budget.exhausted():
                     result.rewritten[bid] = "budget"
                 else:
@@ -817,6 +881,7 @@ def _run_each(
                         content,
                         label,
                         waiting,
+                        forced,
                     )
                     if (
                         result.rewritten[bid] == "accepted"
@@ -824,6 +889,8 @@ def _run_each(
                     ):
                         # Danach übersetzt und geprüft (rewrite_record)
                         result.checked[bid] = "checked"
+            elif forced is not None:
+                result.rewritten[bid] = "skipped"
             budget.finish(start)
     finally:
         for client, _ in clients.values():

@@ -1,0 +1,251 @@
+# KI-Texte zu Geschäft 25.3309, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253309
+number: '25.3309'
+title:
+  de: Das Trauerspiel "Aufklärungsdrohne ADS 15" stoppen
+  fr: Drones de reconnaissance ADS 15. Un gâchis auquel il faut mettre fin
+  it: Fermare subito la sciagura dei "droni da ricognizione ADS 15"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt den sofortigen Stopp des Projekts Aufklärungsdrohne ADS 15.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Stopp des Projekts Aufklärungsdrohne ADS 15 und die Liquidation des gelieferten Materials. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will das Projekt Aufklärungsdrohne ADS 15 stoppen.
+      facts: [f1]
+    - text: Das gelieferte Material soll liquidiert werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande l'arrêt immédiat du projet de drones de reconnaissance ADS 15.
+      facts: [f1]
+    summary:
+    - text: La Motion demande l'arrêt du projet de drones de reconnaissance ADS 15 et la liquidation du matériel livré. Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une Motion veut stopper le projet de drones de reconnaissance ADS 15.
+      facts: [f1]
+    - text: Le matériel livré doit être liquidé.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'interruzione immediata del progetto dei «droni da ricognizione ADS 15».
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di sospendere il progetto dei «droni da ricognizione ADS 15» e di liquidare il materiale già consegnato. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione vuole fermare il progetto dei «droni da ricognizione ADS 15».
+      facts: [f1]
+    - text: Il materiale consegnato deve essere liquidato.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den sofortigen Stopp des Projekts Aufklärungsdrohne ADS 15 sowie die Liquidation des gelieferten Materials.
+  quote: Der Bundesrat wird beauftragt, das Projekt «Aufklärungsdrohne ADS 15» sofort zu stoppen, keinen weiteren Franken in dieses Projekt zu zahlen und das bereits gelieferte Material zu liquidieren
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der ursprüngliche Kredit von 298 Millionen Franken nahezu aufgebraucht sei.
+  quote: Der ursprüngliche Kredit von 298 Millionen Franken ist praktisch ausgeschöpft und die Erfolgsaussichten für das Projekt sind gleich null.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut einem Bericht der Eidgenössischen Finanzkontrolle erfüllt das ADS 15 grundlegende technische Anforderungen nicht.
+  quote: Das ADS 15 erfüllt grundlegende technische Anforderungen nicht. Die Systemkomponenten weisen eine geringe Reife auf.
+- id: f4
+  field: response
+  lang: de
+  statement: Das VBS hat entschieden, das Projekt in reduzierter Form weiterzuführen und verzichtet dabei auf drei Funktionalitäten.
+  quote: Aufgrund der technischen Probleme und Verzögerungen hat das VBS mögliche Vorgehensoptionen im laufenden Beschaffungsprojekt Aufklärungsdrohnensystem 15 (ADS 15) geprüft und entschieden, das Projekt in reduzierter Form weiterzuführen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Projektabbruch voraussichtlich zu einem langjährigen Rechtsstreit mit der Herstellerin führen.
+  quote: Dieser würde neben einer Fähigkeitslücke im Bereich Aufklärung und Überwachung mit hoher Verweildauer voraussichtlich auch zu einem langjährigen Rechtsstreit mit der Herstellerin mit ungewissem Ausgang führen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b73ccb9d7ef0
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 7975
+      outputTokens: 955
+      seconds: 20.3
+      calls: 6
+      chf: 0.00765
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f5aaced830d80822
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253309
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121073'
+    business: 20260051
+    de:
+      name: Generalsekretariat VBS
+      abbreviation: GS-VBS
+    fr:
+      name: Secrétariat général DDPS
+      abbreviation: SG-DDPS
+    it:
+      name: Segreteria generale DDPS
+      abbreviation: SG-DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15284
+    outputTokens: 1184
+    seconds: 23.7
+    calls: 8
+    chf: 0.00353
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«verkauft oder entsorgt»: Das Zitat sagt nur ''liquidieren'', nicht ''verkauft oder entsorgt'''
+    previous:
+      de.summaryEasy.2: Das gelieferte Material soll verkauft oder entsorgt werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

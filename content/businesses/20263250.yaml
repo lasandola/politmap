@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 26.3250, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263250
+number: '26.3250'
+title:
+  de: Weineinfuhren. Für eine Dekonsolidierung der WTO-Kontingente
+  fr: Importations de vin. Pour une déconsolidation des contingents auprès de l'OMC
+  it: Importazioni di vino. Deconsolidamento dei contingenti presso l'OMC
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Senkung der Einfuhrkontingente für Wein und höhere Zölle ausserhalb dieser Kontingente.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, bei der WTO ein Verfahren zur Halbierung der Einfuhrkontingente für Wein sowie zur Erhöhung der Zölle ausserhalb dieser Kontingente um mindestens 100 Prozent einzuleiten.
+      facts: [f1]
+    - text: Laut Begründung führen die seit 1995 unveränderten Kontingente und der gesunkene Weinkonsum zur Verdrängung von Schweizer Wein und zum Verlust von Arbeitsplätzen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da Verhandlungen in der WTO aufgrund zu erwartender Ausgleichsforderungen nicht im Interesse der Landwirtschaft oder Wirtschaft lägen.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will die Menge an importiertem Wein senken.
+      facts: [f1]
+    - text: Die Zölle für Wein ausserhalb der Kontingente sollen um mindestens 100 Prozent steigen.
+      facts: [f1]
+    - text: Laut Begründung wird Schweizer Wein durch Importwein verdrängt.
+      facts: [f3]
+    - text: Laut Begründung gibt es einen Verlust von Arbeitsplätzen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande la réduction des contingents d'importation de vin et l'augmentation des taxes hors contingent.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de lancer auprès de l'OMC une procédure visant à réduire de moitié les contingents d'importation de vin et à augmenter d'au moins 100 % les taxes d'importation hors contingent.
+      facts: [f1]
+    - text: Selon le développement, les contingents inchangés depuis 1995 et la baisse de la consommation de vin entraînent l'éviction du vin suisse et la perte d'emplois.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion, car des négociations à l'OMC ne seraient pas dans l'intérêt de l'agriculture ou de l'économie en raison des compensations qui seraient vraisemblablement exigées.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Mo. veut réduire la quantité de vin importé.
+      facts: [f1]
+    - text: Les taxes hors contingent doivent augmenter d'au moins 100 %.
+      facts: [f1]
+    - text: Selon le développement, le vin importé remplace le vin suisse.
+      facts: [f3]
+    - text: Selon le développement, il y a une perte d'emplois.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di ridurre i contingenti d'importazione per il vino e di aumentare i dazi fuori contingente.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede al Consiglio federale di avviare presso l'OMC una procedura per dimezzare i contingenti d'importazione per il vino e per aumentare di almeno il 100 per cento i dazi al di fuori di tali contingenti.
+      facts: [f1]
+    - text: Secondo la motivazione, i contingenti invariati dal 1995 e il calo del consumo di vino portano alla sostituzione del vino svizzero e alla perdita di posti di lavoro.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la Mo., poiché i negoziati presso l'OMC non sarebbero nell'interesse dell'agricoltura o dell'economia a causa delle probabili richieste di compensazione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole ridurre la quantità di vino importato.
+      facts: [f1]
+    - text: I dazi per il vino fuori contingente devono aumentare di almeno il 100 per cento.
+      facts: [f1]
+    - text: Secondo la motivazione, il vino importato sostituisce quello svizzero.
+      facts: [f3]
+    - text: Secondo la motivazione, c'è una perdita di posti di lavoro.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, bei der WTO ein Verfahren zur Halbierung der Einfuhrkontingente für Wein sowie zur Erhöhung der Zölle ausserhalb dieser Kontingente um mindestens 100 Prozent einzuleiten.
+  quote: Der Bundesrat wird beauftragt, bei der WTO das Verfahren zur Senkung der Einfuhrkontingente für Wein um 50 Prozent sowie zur Erhöhung der Einfuhrzölle für Wein ausserhalb der Kontingente um mindestens 100 Prozent einzuleiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zollkontingente von insgesamt 170 Millionen Litern seit 1995 unverändert sind, während der Weinkonsum in der Schweiz gesunken ist.
+  quote: Während die Zollkontingente für die Einfuhr von Wein seit 1995 unverändert geblieben sind, ist der Weinkonsum in der Schweiz von und 290-300 Millionen Litern zu Beginn der 2000er-Jahre bis 2024 auf rund 218 Millionen Liter gesunken, was einem Rückgang von mehr als 25 Prozent entspricht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die Diskrepanz zwischen den alten Zollkontingenten und dem aktuellen Konsum zur Verdrängung von Schweizer Wein und zum Verlust von Arbeitsplätzen.
+  quote: 'Eine solche Massnahme trägt langfristig auch dazu bei, die negativen Auswirkungen der derzeitigen Rodungen zu vermeiden: zum einen ist das die beschleunigte Verdrängung von Schweizer Wein durch Importwein, zum anderen der Verlust von Arbeitsplätzen in der Wertschöpfungskette der Schweizer Weinproduktion'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssten Anpassungen der Verpflichtungen mit allen WTO-Mitgliedern verhandelt werden, deren Interesse als Hauptlieferant anerkannt ist.
+  quote: Gemäss Artikel XXVIII des Allgemeinen Zoll- und Handelsabkommens (GATT, SR 0.632.21) müssten entsprechende Anpassungen der Verpflichtungen mit allen WTO-Mitgliedern verhandelt werden, deren Interesse als Hauptlieferant anerkannt ist.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass Verhandlungen in der WTO nicht im Interesse der Landwirtschaft oder Wirtschaft liegen, da Ausgleichsforderungen in Form zusätzlicher Zollkonzessionen zu erwarten wären.
+  quote: Der Bundesrat war stets der Ansicht, dass es aufgrund der zu erwartenden Ausgleichsforderungen in Form zusätzlicher Zollkonzessionen weder im Interesse der Landwirtschaft noch der Wirtschaft insgesamt sei, Verhandlungen in der WTO über eine Senkung des Zollkontingents aufzunehmen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c659fb9ba56e
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«seit 1995 unveränderten Kontingente und der gesunkene Weinkonsum»: Die Zitate nennen gesunkenen Weinkonsum und unveränderte Kontingente seit 1995, aber nicht, dass diese beiden Faktoren gemeinsam zur Verdrängung führen. Die Verdrängung wird als Folge der Rodungen genannt, nicht direkt als Folge der beiden genannten Faktoren.'
+    usage:
+      inputTokens: 18964
+      outputTokens: 8699
+      seconds: 366.9
+      calls: 10
+      chf: 0.037475
+      structuredOutput: none
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3ed48b448b048ee8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263250
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 38156
+    outputTokens: 3345
+    seconds: 61.2
+    calls: 13
+    chf: 0.008969
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''50'', ''50 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''50'', ''50 percent'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, it.summary.1, it.summary.2, it.summary.3]
+      changedSentences: 4
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«seit 1995 unveränderten Kontingenten und dem gesunkenen Weinkonsum»: Die Zitate nennen 1995 für die Kontingente, aber den gesunkenen Weinkonsum erst ab den 2000er-Jahren, nicht seit 1995. Der Zusammenhang ''seit 1995 unverändert ... und gesunkener Konsum'' stellt eine zeitliche Gleichzeitigkeit her, die so nicht belegt ist.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«dies»: Das Pronomen ''dies'' bezieht sich auf die Senkung der Kontingente/Erhöhung der Zölle, aber das Zitat sagt, dass die Massnahme (''eine solche Massnahme'') dazu beiträgt, die negativen Auswirkungen zu vermeiden – nicht dass ''dies'' (die aktuelle Situation) zu Arbeitsplatzverlust führt. Die Verdrängung und Arbeitsplatzverluste werden als gegenwärtige negative Auswirkungen beschrieben, die vermieden werden sollen, nicht als Folge der geplanten Motion.'
+    previous:
+      de.summary.2: Laut Begründung führt die Differenz zwischen den seit 1995 unveränderten Kontingenten und dem gesunkenen Weinkonsum zur Verdrängung von Schweizer Wein und zum Verlust von Arbeitsplätzen.
+      de.summaryEasy.4: Laut Begründung führt dies zu einem Verlust von Arbeitsplätzen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, bei der WTO ein Verfahren zur Halbierung der Einfuhrkontingente für Wein sowie zur Erhöhung der Zölle ausserhalb dieser Kontingente um mindestens 100 Prozent einzuleiten.
+      - Laut Begründung führen die seit 1995 unveränderten Kontingente und der gesunkene Weinkonsum zur Verdrängung von Schweizer Wein und zum Verlust von Arbeitsplätzen.
+      - Der Bundesrat beantragt die Ablehnung der Motion, da Verhandlungen in der WTO aufgrund zu erwartender Ausgleichsforderungen nicht im Interesse der Landwirtschaft oder Wirtschaft lägen.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8630
+        outputTokens: 785
+        seconds: 13.7
+        calls: 3
+        chf: 0.00204
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5382
+        outputTokens: 1708
+        seconds: 68.3
+        calls: 3
+        chf: 0.008353
+        structuredOutput: json_schema

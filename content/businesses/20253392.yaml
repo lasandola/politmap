@@ -1,0 +1,235 @@
+# KI-Texte zu Geschäft 25.3392, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253392
+number: '25.3392'
+title:
+  de: Ambitionsniveau der Armee mit den verfügbaren Finanzen ins Gleichgewicht bringen
+  fr: Rééquilibrer le rapport entre les ambitions de l'armée et les finances disponibles
+  it: Stabilire un equilibrio tra i propositi dell'esercito e le risorse finanziarie disponibili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über das Gleichgewicht von Ambitionsniveau und Ressourcen der Armee.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, das Ambitionsniveau der Armee mit der langfristigen personellen und finanziellen Ressourcenausstattung in Einklang zu bringen und darüber zu berichten.
+      facts: [f1]
+    - text: Laut Begründung sei das aktuelle Ambitionsniveau höher, als es finanziert und wirksam umgesetzt werden könne.
+      facts: [f2]
+    - text: Der Bundesrat strebt ein Verhältnis von 60 Prozent Betriebsausgaben zu 40 Prozent Rüstungsausgaben und Investitionen an.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Armee.
+      facts: [f1]
+    - text: Die Ziele der Armee sollen zu den verfügbaren Mitteln passen.
+      facts: [f1]
+    - text: Laut Begründung sind die Ziele aktuell zu hoch für das Geld.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur l'équilibre entre les ambitions et les ressources de l'armée.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral de mettre en accord le niveau des ambitions de l'armée avec sa dotation en ressources humaines et financières à long terme et d'en rendre compte.
+      facts: [f1]
+    - text: Selon le développement, le niveau actuel des ambitions serait plus élevé que ce qui peut être financé et mis en œuvre efficacement.
+      facts: [f2]
+    - text: Le Conseil fédéral vise un rapport de 60 % de dépenses d'exploitation pour 40 % de dépenses d'armement et d'investissement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f5]
+    summaryEasy:
+    - text: Un Po. demande un rapport sur l'armée.
+      facts: [f1]
+    - text: Les objectifs de l'armée doivent correspondre aux moyens disponibles.
+      facts: [f1]
+    - text: Selon le développement, les objectifs sont actuellement trop élevés pour le budget.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le Po.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'equilibrio tra propositi e risorse dell'esercito.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di stabilire un equilibrio tra i propositi dell'esercito e le risorse finanziarie e di personale disponibili a lungo termine e di presentare un rapporto al riguardo.
+      facts: [f1]
+    - text: Secondo la motivazione, i propositi attuali dell'esercito sono più elevati di quanto possa essere finanziato e attuato in modo efficace.
+      facts: [f2]
+    - text: Il Consiglio federale mira a un rapporto tra il 60 per cento di spese d'esercizio e il 40 per cento di spese per armamenti e investimenti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sull'esercito.
+      facts: [f1]
+    - text: I propositi dell'esercito devono adattarsi ai mezzi disponibili.
+      facts: [f1]
+    - text: Secondo la motivazione, i propositi sono troppo alti per i soldi disponibili.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Ambitionsniveau der Armee mit der langfristigen personellen und finanziellen Ressourcenausstattung in Einklang bringen und darüber berichten.
+  quote: Der Bundesrat wird beauftragt, das Ambitionsniveau der Armee mit der langfristigen personellen und finanziellen Ressourcenausstattung ins Gleichgewicht zu bringen und darüber Bericht zu erstatten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle Ambitionsniveau der Armee höher sei, als es finanziert und wirksam umgesetzt werden könne.
+  quote: Zurzeit ist das Ambitionsniveau aber weit höher, als jemals ausfinanziert und wirksam zum Einsatz gebracht werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert, dass das Parlament bei Investitionen über die Folgekosten für Betrieb, Infrastruktur, Updates und Werterhaltung informiert wird.
+  quote: Bei jeder Investition muss daher das Parlament deshalb über die Folgekosten für Betrieb, Infrastruktur, Updates und Werterhaltung während der voraussichtlichen Anzahl Betriebsjahre des Systems informiert werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat strebt er ein Verhältnis von 60 Prozent Betriebsausgaben zu 40 Prozent Rüstungsausgaben und Investitionen an.
+  quote: Dabei strebt der Bundesrat ein ausgewogenes Gleichgewicht der Armeefinanzen im Verhältnis von 60 Prozent Betriebsausgaben zu 40 Prozent Rüstungsausgaben und Investitionen an.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4ca1eda7b4da
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4924
+      outputTokens: 904
+      seconds: 28.9
+      calls: 3
+      chf: 0.005666
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«vise un rapport de»: Der deutsche Satz sagt ''strebt ein Verhältnis von ... an'', nicht ''zielt auf einen Bericht von ... ab'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«investimenti»: Der deutsche Satz nennt nur ''Rüstungsausgaben'', nicht zusätzlich ''Investitionen''. Die italienische Übersetzung fügt eine zusätzliche Kategorie ein.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5235d6ed8fd3619b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253392
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8967
+    outputTokens: 1347
+    seconds: 22.6
+    calls: 4
+    chf: 0.002332
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

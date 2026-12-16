@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 25.3940, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253940
+number: '25.3940'
+title:
+  de: Mehr Rechtssicherheit im Verrechnungssteuergesetz (VStG) und im Bundesgesetz über die Stempelabgaben (StG)
+  fr: Sécurité du droit dans le cadre de la loi sur l'impôt anticipé (LIA) et de la loi sur les droits de timbre (LT)
+  it: Maggiore certezza del diritto nella legge federale sull’imposta preventiva (LIP) e nella legge federale sulle tasse di bollo (LTB)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt mehr Rechtssicherheit im Verrechnungssteuergesetz und im Bundesgesetz über die Stempelabgaben.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass Bestimmungen zur Verjährung, zur Veröffentlichung der behördlichen Praxis und zum Schutz vor Bestrafung aus dem Mehrwertsteuergesetz übernommen werden.
+      facts: [f1, f2]
+    - text: Laut Begründung beeinträchtigen nicht veröffentlichte Praxisfestlegungen der ESTV die Rechtssicherheit der steuerpflichtigen Personen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will zwei Steuergesetze ändern.
+      facts: [f1]
+    - text: Regeln aus dem Mehrwertsteuergesetz sollen übernommen werden.
+      facts: [f1]
+    - text: Es geht um Fristen und die Veröffentlichung von Regeln.
+      facts: [f1, f2]
+    - text: Laut Begründung fehlt es aktuell an Rechtssicherheit für Steuerzahler.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande plus de sécurité du droit dans la LIA et la LT.
+      facts: [f1]
+    summary:
+    - text: La motion demande que des dispositions de la LTVA sur la prescription, la publication de la pratique des autorités et la protection contre les sanctions soient reprises.
+      facts: [f1, f2]
+    - text: Selon le développement, des définitions de la pratique non publiées par l'AFC portent atteinte à la sécurité juridique des personnes assujetties à l'impôt.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut modifier deux lois sur les impôts.
+      facts: [f1]
+    - text: Des règles de la LTVA doivent être reprises.
+      facts: [f1]
+    - text: Il s'agit de délais et de la publication de règles.
+      facts: [f1, f2]
+    - text: Selon le développement, la sécurité juridique manque pour les contribuables.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede maggiore certezza del diritto nella LIP e nella LTB.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che vengano riprese dalla LIVA le disposizioni sulla prescrizione, sulla pubblicazione della prassi delle autorità e sulla protezione contro le sanzioni.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, le definizioni delle prassi non pubblicate dall'AFC pregiudicano la certezza del diritto dei contribuenti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole cambiare due leggi sulle tasse.
+      facts: [f1]
+    - text: Vogliono usare regole della LIVA.
+      facts: [f1]
+    - text: Riguarda i termini e la pubblicazione delle regole.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, oggi manca la certezza del diritto per i contribuenti.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Verrechnungssteuergesetzes und des Bundesgesetzes über die Stempelabgaben, um Bestimmungen zur Verjährung aus dem Mehrwertsteuergesetz zu übernehmen.
+  quote: 'Der Bundesrat wird beauftragt, dem Parlament eine Änderung des Verrechnungssteuergesetzes (SR 642.21) und des Bundesgesetzes über die Stempelabgaben (SR 641.10) zu unterbreiten, mit welcher: die Bestimmungen von Artikel 42 Absätze 3 und 6 des Mehrwertsteuergesetzes (MWSTG, SR 641.20) betreffend die relative und absolute Verjährung übernommen werden'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, die Pflicht zur unverzüglichen Veröffentlichung der behördlichen Praxis sowie einen Schutz vor Bestrafung analog zum Mehrwertsteuergesetz einzuführen.
+  quote: die Pflicht zur unverzüglichen Veröffentlichung der behördlichen Praxis gemäss Artikel 65 Abs. 3 MWSTG übernommen wird; der Schutz vor Bestrafung in Analogie zu Artikel 96 Absatz 3 MWSTG gewährleistet wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung beeinträchtigen nicht veröffentlichte Praxisfestlegungen der ESTV bei der Verrechnungssteuer und den Stempelabgaben die Rechtssicherheit der steuerpflichtigen Personen.
+  quote: Bei der Verrechnungssteuer und den Stempelabgaben hingegen existieren nicht veröffentlichte Praxisfestlegungen der ESTV, welche teilweise nur an Fachtagungen oder in Fachpublikationen kommuniziert werden. Dies beeinträchtigt die Rechtssicherheit der steuerpflichtigen Personen
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet eine absolute Verjährungsfrist von zehn Jahren für die Verrechnungssteuer als zu kurz, da dies den Sicherungszweck der Steuer unterlaufen würde.
+  quote: Eine Verjährungsfrist der Verrechnungssteuer von zehn Jahren würde den Sicherungszweck der Verrechnungssteuer unterlaufen, da die Verjährungsfrist für die Verrechnungssteuer dann kürzer wäre als jene von 15 Jahren für die Kantons- und Gemeindesteuern und die direkte Bundessteuer.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Gesetzesanpassung für die Publikation von Praxisfestlegungen nicht nötig, da die ESTV diese künftig systematischer gestalten will.
+  quote: Die ESTV ist daher bestrebt, die Praxisfestlegungen in den Bereichen der Verrechnungssteuer und Stempelabgaben in Zukunft systematischer, kundenfreundlicher und bedürfnisorientierter zu gestalten und zu publizieren. Dafür muss der bestehende Rechtsrahmen nicht angepasst werden.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die Übernahme des Schutzes vor Bestrafung für nicht erforderlich, da bereits gesetzliche Möglichkeiten zur Klärung abweichender Meinungen bestehen.
+  quote: 'Die Übernahme des Inhalts und des Wortlauts von Artikel 96 Absatz 3 MWSTG betreffend Schutz vor Bestrafung ist aus Sicht des Bundesrates nicht erforderlich: Steuerpflichtige haben bereits heute gesetzliche Möglichkeiten, eine von der Rechtsauffassung der ESTV abweichende Meinung geltend zu machen'
+- id: f8
+  field: response
+  lang: de
+  statement: Im Falle einer Annahme im Nationalrat beabsichtigt der Bundesrat, eine absolute Verjährungsfrist von 15 Jahren für die Verrechnungssteuer, die Stempelabgaben und die Mehrwertsteuer vorzuschlagen.
+  quote: Sollte die Motion im Nationalrat angenommen werden, beabsichtigt der Bundesrat im Zweitrat einen Änderungsantrag einzureichen, wonach die absolute Verjährungsfrist für die Verrechnungssteuer, die Stempelabgaben und die Mehrwertsteuer auf 15 Jahre festzulegen sei.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 42e0d1a06786
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5617
+      outputTokens: 1024
+      seconds: 45.6
+      calls: 3
+      chf: 0.006442
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«la publication de règles»: Es geht um die Veröffentlichung der behördlichen Praxis, nicht von Regeln allgemein'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«la sécurité juridique manque»: Der deutsche Satz sagt, es fehle aktuell an Rechtssicherheit; die Übersetzung behauptet, Rechtssicherheit fehle schlechthin (nicht ''aktuell'')'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Vogliono»: Der deutsche Satz sagt nicht, wer die Regeln übernehmen will; die Übersetzung fügt ''Vogliono'' (sie wollen) als Akteur hinzu.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Riguarda i termini»: Der deutsche Satz sagt ''Fristen'' (Fristen/Deadlines), die Übersetzung sagt ''i termini'' (Begriffe/Terme), was einen anderen Gegenstand bezeichnet.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b484ede513fe0e29
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253940
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11470
+    outputTokens: 1993
+    seconds: 38.7
+    calls: 4
+    chf: 0.003091
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

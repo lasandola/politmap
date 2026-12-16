@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 25.4666, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254666
+number: '25.4666'
+title:
+  de: Kleinsendungen. Für grössere Produktesicherheit und gegen unlauteren Wettbewerb zulasten der Schweizer KMU
+  fr: Pour une meilleure sécurité des petits colis et contre la concurrence déloyale envers les PME suisses
+  it: Per una maggiore sicurezza dei piccoli pacchi e contro la concorrenza sleale nei confronti delle PMI svizzere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt verstärkte Kontrollen bei Kleinsendungen aus Asien zur Verbesserung der Produktesicherheit.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Kontrollen bei Kleinsendungen aus Asien verstärkt und Vorschläge zur Finanzierung dieser Massnahmen macht.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will mehr Kontrollen bei kleinen Paketen aus Asien.
+      facts: [f1]
+    - text: Das soll die Sicherheit der Produkte verbessern.
+      facts: [f1]
+    - text: Der Bundesrat soll Vorschläge zur Finanzierung dieser Kontrollen machen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande des contrôles renforcés sur les petits colis en provenance d'Asie pour améliorer la sécurité des produits.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral renforce les contrôles sur les petits colis en provenance d'Asie et fasse des propositions pour le financement de ces mesures.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut plus de contrôles sur les petits colis d'Asie.
+      facts: [f1]
+    - text: Cela doit améliorer la sécurité des produits.
+      facts: [f1]
+    - text: Le Conseil fédéral doit faire des propositions pour financer ces contrôles.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede controlli rafforzati sui piccoli pacchi dall'Asia per migliorare la sicurezza dei prodotti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale intensifichi i controlli sui piccoli pacchi provenienti dall'Asia e presenti proposte per il finanziamento di tali misure.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole più controlli sui piccoli pacchi dall'Asia.
+      facts: [f1]
+    - text: Questo deve migliorare la sicurezza dei prodotti.
+      facts: [f1]
+    - text: Il Consiglio federale deve fare proposte per finanziare questi controlli.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird beauftragt, die Kontrollen bei Kleinsendungen aus Asien zu verstärken, um die Produktesicherheit und Konformität zu verbessern sowie unlauteren Wettbewerb gegen Schweizer KMU zu beenden.
+  quote: Der Bundesrat wird beauftragt, bei Kleinsendungen aus Asien die Kontrollen zu verstärken. Es soll damit die Produktesicherheit verbessert und die Konformität mit den Schweizer Mindestanforderungen sichergestellt werden sowie dem unlauteren Wettbewerb zulasten der Schweizer KMU ein Ende gesetzt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass der Bundesrat Vorschläge zur Finanzierung der zusätzlichen Kontrollen durch einen kleinen Betrag auf diesen Sendungen macht.
+  quote: Der Bundesrat soll Lösungen vorschlagen, wie die zusätzlichen Kontrollen mit einem kleinen auf solchen Sendungen geschuldeten Betrag finanziert werden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Kleinsendungen aus Asien ohne angemessene Konformitätsprüfung, falsch angemeldet oder Fälschungen sind.
+  quote: Oft werden sie zu Vorzugstarifen versendet und ohne dass eine angemessene Konformitätsprüfung erfolgt ist. Hinzu kommen zahlreiche nicht oder falsch angemeldete Sendungen, die sich folglich jeglicher Kontrolle entziehen. Oft handelt es sich auch um Fälschungen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind für die Gewährleistung der Produktesicherheit jeweils die Inverkehrbringer zuständig.
+  quote: Für die Gewährleistung der Produktesicherheit ist jeweils der Inverkehrbringer zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat prüft im Rahmen von Teilrevisionen des Produktesicherheitsgesetzes und des Gesetzes über die technischen Handelshemmnisse die Übernahme von EU-Elementen zum Online-Handel.
+  quote: Daher prüft der Bundesrat im Rahmen der Teilrevisionen des PrSG und des THG die Übernahme grundlegender Elemente aus den EU-Regelungen zum Online-Handel, etwa der Zollabgabe, die die EU für online bestellte Pakete aus Drittländern einführen will.
+- id: f6
+  field: response
+  lang: de
+  statement: Zur Optimierung der Grenzkontrollen wird die Zusammenarbeit mit dem Bundesamt für Zoll und Grenzsicherheit verstärkt.
+  quote: Parallel dazu wird die Zusammenarbeit mit dem Bundesamt für Zoll und Grenzsicherheit (BAZG) verstärkt, um die Kontrollen an der Grenze zu optimieren.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior, renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior, rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d8735b3a58c0
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9259
+      outputTokens: 1499
+      seconds: 49.5
+      calls: 6
+      chf: 0.010052
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9f9644cd72b75661
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254666
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260064
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16901
+    outputTokens: 1497
+    seconds: 29.0
+    calls: 8
+    chf: 0.003979
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Die Kontrollen sollen durch einen kleinen Betrag auf den Paketen bezahlt werden»: Die Zitate sagen, der Bundesrat soll Lösungen vorschlagen, wie die Kontrollen finanziert werden können; es ist nicht festgelegt, dass die Kontrollen tatsächlich so bezahlt werden sollen.'
+    previous:
+      de.summaryEasy.3: Die Kontrollen sollen durch einen kleinen Betrag auf den Paketen bezahlt werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

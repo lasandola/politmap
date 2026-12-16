@@ -1,0 +1,327 @@
+# KI-Texte zu Geschäft 25.3446, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253446
+number: '25.3446'
+title:
+  de: Wiedereinführung der geistigen Landesverteidigung
+  fr: Réinstaurer la défense spirituelle
+  it: Reintroduzione della Difesa spirituale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Programm zur Stärkung der Geistigen Landesverteidigung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament ein umfassendes Programm zur Stärkung der Geistigen Landesverteidigung vorlegt.
+      facts: [f1]
+    - text: Laut Begründung dient dies der Abwehr totalitärer Ideologien durch die Betonung Schweizer Werte sowie der Bekämpfung zunehmender ausländischer Desinformation.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Geistige Landesverteidigung stärken.
+      facts: [f1]
+    - text: Laut Begründung sollen Schweizer Werte betont werden.
+      facts: [f2]
+    - text: Laut Begründung geht es gegen Desinformation aus dem Ausland.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un programme pour renforcer la défense spirituelle du pays.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral soumette au Parlement un vaste programme visant à renforcer la défense spirituelle du pays.
+      facts: [f1]
+    - text: Selon le développement, cela sert à s'opposer aux idéologies totalitaires en affirmant les valeurs de la Suisse ainsi qu'à lutter contre la désinformation étrangère croissante.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut renforcer la défense spirituelle du pays.
+      facts: [f1]
+    - text: Selon le développement, les valeurs de la Suisse doivent être affirmées.
+      facts: [f2]
+    - text: Selon le développement, il s'agit de lutter contre la désinformation étrangère.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un programma per rafforzare la Difesa spirituale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento un programma esaustivo per rafforzare la Difesa spirituale.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò serve a contrastare le ideologie totalitarie attraverso l'enfasi sui valori della Svizzera e a combattere la crescente disinformazione estera.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare la Difesa spirituale.
+      facts: [f1]
+    - text: Secondo la motivazione, occorre dare importanza ai valori della Svizzera.
+      facts: [f2]
+    - text: Secondo la motivazione, l'obiettivo è contrastare la disinformazione estera.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament ein umfassendes Programm zur Stärkung der Geistigen Landesverteidigung vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament ein umfassendes Programm zur Stärkung der Geistigen Landesverteidigung vorzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Geistige Landesverteidigung zur Stärkung der nationalen Identität und zur Abwehr totalitärer Ideologien diente.
+  quote: Ziel war die Abwehr totalitärer Ideologien, indem Schweizer Werte betont wurden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung nimmt ausländische totalitäre Desinformation derzeit zu.
+  quote: Ausländische totalitäre Desinformation nimmt zu.
+- id: f4
+  field: response
+  lang: de
+  statement: Aus Sicht des Bundesrats ist eine Wiedereinführung der geistigen Landesverteidigung in der Form des 20. Jahrhunderts nicht zielführend.
+  quote: Eine Wiedereinführung der geistigen Landesverteidigung, wie sie sich im 20. Jahrhundert entwickelt hat, ist aus Sicht des Bundesrats allerdings nicht zielführend.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, Massnahmen zur Abwehr von Beeinflussung und Desinformation in der derzeit erarbeiteten Sicherheitspolitischen Strategie vorzusehen.
+  quote: Sie wird auch Massnahmen zur Abwehr von Beeinflussung und Desinformation vorsehen, die eine enge Koordination der sicherheitspolitischen Mittel und eine enge internationale Zusammenarbeit erfordert.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7bc5ad7bc754
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Bekämpfung zunehmender ausländischer Desinformation»: Die Zitate sagen, dass ''ausländische totalitäre Desinformation zunimmt'', nicht dass die Motion deren ''Bekämpfung'' zum Ziel hat. Das Ziel ist die Abwehr totalitärer Ideologien durch Betonung Schweizer Werte.'
+    usage:
+      inputTokens: 12978
+      outputTokens: 4955
+      seconds: 248.8
+      calls: 9
+      chf: 0.022652
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung verwendet den amtlichen Terminus «développement» falsch – im Französischen heisst die Begründung eines Vorstosses amtlich «développement», aber hier ist die Übersetzung dennoch ok? Nein, warte: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – das ist korrekt nach der Anweisung. Aber prüfe ich nochmals: «développement» ist der amtliche Terminus. Also ok? Nein, Moment – ich prüfe nochmals genau: Der Hinweis sagt «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement»». Also ist das korrekt. Aber warte, es gibt ein anderes Problem: «en affirmant les valeurs de la Suisse» vs «durch die Betonung Schweizer Werte» – das ist gleichbedeutend. «ainsi qu''à lutter» vs «sowie der Bekämpfung» – hier ist «ainsi qu''à» etwas ungeschickt, aber «sowie» = «ainsi que». Die Bedeutung ist gleich. Also ok? Nein, warte – ich sehe gerade: «croissante» (zunehmende) bezieht sich auf «désinformation étrangère», im Deutschen ist «zunehmender» bei «ausländischer Desinformation». Das ist gleich. Aber: «s''opposer aux idéologies totalitaires» vs «der Abwehr totalitärer Ideologien» – «s''opposer» ist «sich widersetzen/entgegenstellen», «Abwehr» ist etwas stärker, aber im Kontext ähnlich. Hmm, aber eigentlich ist das keine Tatsachenänderung. Ich bleibe bei ok. Warte, doch nicht – ich muss nochmals prüfen: «affirmant» ist Partizip Präsens, «Betonung» ist Substantiv. Das ist kein Faktaunterschied. Also ok.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:947b6fad779433b8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253446
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23021
+    outputTokens: 2081
+    seconds: 36.8
+    calls: 11
+    chf: 0.005437
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«nationalen Identität»: Die Zitate sprechen von «Schweizer Werten» und «totalitärer Ideologien», nicht von «nationaler Identität».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nationale Identität schützen»: Das Zitat spricht von «Schweizer Werte betont wurden», nicht von «nationaler Identität schützen».'
+    previous:
+      de.summary.2: Laut Begründung dient dies der Stärkung der nationalen Identität und der Abwehr totalitärer Ideologien sowie zunehmender ausländischer Desinformation.
+      de.summaryEasy.2: Laut Begründung soll dies die nationale Identität schützen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat dem Parlament ein umfassendes Programm zur Stärkung der Geistigen Landesverteidigung vorlegt.
+      - Laut Begründung dient dies der Abwehr totalitärer Ideologien durch die Betonung Schweizer Werte sowie der Bekämpfung zunehmender ausländischer Desinformation.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6426
+        outputTokens: 517
+        seconds: 11.1
+        calls: 3
+        chf: 0.001492
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4347
+        outputTokens: 1719
+        seconds: 87.5
+        calls: 3
+        chf: 0.007765
+        structuredOutput: json_schema

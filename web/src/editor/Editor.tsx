@@ -11,7 +11,9 @@ import nuggets from '../content/seiten/nuggets.json'
 import strategy from '../content/seiten/strategy.json'
 import { navigate } from '../lib/route'
 import { type Doc, addItem, fieldOf, fromHtml, getAt, itemOf, moveItem, removeItem, setText, textFields, toHtml } from './model'
-import { type Session, loadSession, publish } from './api'
+import { type Session, publish } from './api'
+import type { View } from './view'
+import { ViewSwitch } from './ViewSwitch'
 
 // Editor für die redaktionellen Texte (7.12.2026). Er zeigt die echte Website mit denselben
 // Komponenten. Ein Klick auf einen Text öffnet ihn an Ort und Stelle; Karten und Aufzählungen
@@ -65,21 +67,16 @@ function scanMarkers(root: HTMLElement) {
   }
 }
 
-export function Editor() {
+export function Editor({ session, onSwitch }: { session: Session | null; onSwitch: (v: View) => void }) {
   const [{ page, lang }, setPlace] = useState(initial)
   const [, bump] = useReducer((x: number) => x + 1, 0)
   const [selected, setSelected] = useState<Selected>(null)
   const [editing, setEditing] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
   const [hover, setHover] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
-  const [session, setSession] = useState<Session | null>(null)
   const [status, setStatus] = useState<{ kind: 'ok' | 'error' | 'busy'; text: string } | null>(null)
   const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [touched, setTouched] = useState<Record<string, Set<ContentLang>>>({})
   const preview = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    loadSession().then(setSession, () => setSession(null))
-  }, [])
 
   // Seite und Sprache in der Adresse: Die App liest sie von dort
   useEffect(() => {
@@ -225,6 +222,7 @@ export function Editor() {
       <aside className="ed-panel" aria-label="Redaktion">
         <header className="ed-head">
           <strong>Politmap · Redaktion</strong>
+          <ViewSwitch view="seiten" onSwitch={onSwitch} />
           {session?.mode === 'server' ? (
             // Konto: Stand der Veröffentlichungen, Notfallcodes, Token, Abmelden (deploy/redaktion/index.php)
             <a className="ed-user" href={`${import.meta.env.BASE_URL}konto`}>

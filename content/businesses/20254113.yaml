@@ -1,0 +1,231 @@
+# KI-Texte zu Geschäft 25.4113, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254113
+number: '25.4113'
+title:
+  de: Gezielte Aufnahme besonders vulnerabler Personen aus dem Gazastreifen ermöglichen
+  fr: Accueillir les personnes particulièrement vulnérables de la bande de Gaza
+  it: Accoglienza mirata di persone particolarmente vulnerabili provenienti dalla Striscia di Gaza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass besonders vulnerable Personen aus dem Gazastreifen in die Schweiz kommen können.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen ergreift, um besonders vulnerable Personen aus dem Gazastreifen, wie verletzte Kinder und Waisenkinder, in die Schweiz zu bringen.
+      facts: [f1]
+    - text: Dabei sollen praktische Hindernisse bei der Beantragung humanitärer Visa überwunden werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will Hilfe für Menschen aus dem Gazastreifen.
+      facts: [f1]
+    - text: Besonders verletzte Kinder und Waisenkinder sollen in die Schweiz kommen.
+      facts: [f1]
+    - text: Sie sollen hier medizinische Hilfe oder Schutz erhalten.
+      facts: [f1]
+    - text: Die Beantragung von Visa soll einfacher werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande que des personnes particulièrement vulnérables de la bande de Gaza puissent venir en Suisse.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral prenne des mesures pour accueillir en Suisse les personnes particulièrement vulnérables de la bande de Gaza, comme les enfants blessés et les orphelins.
+      facts: [f1]
+    - text: Il s'agit notamment de surmonter les obstacles pratiques lors de la demande de visas humanitaires.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut aider des personnes de la bande de Gaza.
+      facts: [f1]
+    - text: Surtout les enfants blessés et orphelins doivent venir en Suisse.
+      facts: [f1]
+    - text: Ils doivent recevoir ici des soins médicaux ou une protection.
+      facts: [f1]
+    - text: La demande de visas doit devenir plus simple.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che persone particolarmente vulnerabili della Striscia di Gaza possano venire in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adotti misure per trasferire in Svizzera persone particolarmente vulnerabili provenienti dalla Striscia di Gaza, come bambini feriti e orfani.
+      facts: [f1]
+    - text: In tal senso, devono essere superati gli ostacoli pratici per la richiesta di visti umanitari.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole aiutare le persone della Striscia di Gaza.
+      facts: [f1]
+    - text: Bambini feriti e orfani dovrebbero venire in Svizzera.
+      facts: [f1]
+    - text: Dovrebbero ricevere qui cure mediche o protezione.
+      facts: [f1]
+    - text: La richiesta di visti deve diventare più semplice.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, um besonders vulnerable Personen aus dem Gazastreifen, wie verletzte Kinder und Waisenkinder, in die Schweiz zu bringen.
+  quote: Der Bundesrat wird aufgefordert, die notwendigen Massnahmen zu ergreifen, um besonders vulnerable Personen aus dem Gazastreifen, wie verletzte Kinder und Waisenkinder, in die Schweiz zu bringen, ihnen hier medizinische Versorgung zu ermöglichen oder ihnen Schutz und Aufenthalt zu gewähren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Überwindung praktischer Hindernisse bei der Beantragung humanitärer Visa.
+  quote: Dabei sind insbesondere die bestehenden praktischen Zugangshindernisse zu überwinden, die derzeit eine Antragstellung für humanitäre Visa faktisch verunmöglichen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine persönliche Vorsprache bei einer Auslandsvertretung für humanitäre Visa unter den aktuellen Bedingungen nicht möglich ist.
+  quote: Trotz ihrer Schutzbedürftigkeit bleibt diesen Personen der Zugang zu humanitären Visa für die Schweiz faktisch verwehrt, da eine persönliche Vorsprache bei einer Auslandsvertretung erforderlich wäre, was unter den aktuellen Bedingungen nicht möglich ist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Als mögliche Umsetzungsmassnahmen werden Evakuierungen mit internationalen Organisationen, mobile Visaverfahren oder Kooperationen mit Drittstaaten genannt.
+  quote: Denkbar sind beispielsweise Evakuierungen in Zusammenarbeit mit internationalen Organisationen, mobile Visaverfahren oder Kooperationen mit Drittstaaten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 05cf9342bc30
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4704
+      outputTokens: 1247
+      seconds: 53.4
+      calls: 3
+      chf: 0.006563
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«veut aider»: Der deutsche Satz sagt ''will Hilfe'', nicht ''will helfen'' – die Motion will Hilfe (als Gegenstand), nicht aktiv helfen'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«aiutare le persone della Striscia di Gaza»: Der deutsche Satz sagt ''Hilfe für Menschen aus dem Gazastreifen'', die Übersetzung sagt ''Menschen der Striscia di Gaza helfen'' – das Ziel ist dieselbe Gruppe, aber ''aiutare'' (helfen) ist enger als ''Hilfe für'' (Hilfe für, nicht unbedingt direkte personelle Hilfe). Allerdings: Der deutsche Satz ist ungenau formuliert, ''will Hilfe für'' bedeutet eigentlich ''will, dass Hilfe für... geleistet wird''. Die Übersetzung ''vuole aiutare'' (will helfen) ist akzeptabel, da das Ziel identisch ist. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Bambini feriti»: Der deutsche Satz sagt ''Besonders verletzte Kinder und Waisenkinder'', die Übersetzung lässt ''besonders'' weg und fügt stattdessen nur ''feriti'' (verletzt) hinzu. Aber: ''Besonders verletzte Kinder'' im Deutschen ist mehrdeutig – es kann ''besonders vulnerable, verletzte Kinder'' oder ''besonders verletzte, Kinder und Waisenkinder'' heissen. Die Übersetzung interpretiert als ''verletzte Kinder und Waisenkinder'', was eine plausible Lesart ist. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5b451785dd5f9867
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254113
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6466
+    outputTokens: 1283
+    seconds: 24.9
+    calls: 4
+    chf: 0.001806
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

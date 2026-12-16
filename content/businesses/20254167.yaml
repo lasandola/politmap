@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 25.4167, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254167
+number: '25.4167'
+title:
+  de: Straffung der auf die verschiedenen Departemente verteilten Dienststellen des Bundes
+  fr: Rationaliser l'administration fédérale. Centraliser les services répartis entre les différents départements
+  it: Razionalizzare i servizi della Confederazione sparsi tra i vari dipartimenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Zentralisierung von Dienstleistungen in der Bundesverwaltung zur Kostensenkung.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert Massnahmen zur Verbesserung von Synergien und zur Förderung der Zentralisierung von Dienstleistungen in Bereichen wie Finanzen, Personal, Übersetzungen und IT-Support, um die Kosten der Bundesverwaltung zu senken.
+      facts: [f1, f2]
+    - text: Laut Begründung kosten die fast 40'000 Vollzeitstellen der Bundesverwaltung jährlich rund 6 Milliarden Franken.
+      facts: [f3]
+    - text: Der Bundesrat empfiehlt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Kosten der Bundesverwaltung senken.
+      facts: [f2]
+    - text: Dafür sollen Dienstleistungen zentralisiert werden.
+      facts: [f1]
+    - text: Das betrifft zum Beispiel Finanzen, Personal, Übersetzungen und IT-Support.
+      facts: [f1]
+    - text: Der Bundesrat empfiehlt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande la centralisation de services dans l'administration fédérale pour réduire les coûts.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande des mesures pour améliorer les synergies et promouvoir la centralisation de services dans des domaines tels que les finances, le personnel, les traductions et le support informatique, afin de réduire les coûts de l'administration fédérale.
+      facts: [f1, f2]
+    - text: Selon le développement, les près de 40 000 équivalents plein temps de l'administration fédérale coûtent environ 6 milliards de francs par an.
+      facts: [f3]
+    - text: Le Conseil fédéral recommande l'adoption de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut réduire les coûts de l'administration fédérale.
+      facts: [f2]
+    - text: Pour cela, des services doivent être centralisés.
+      facts: [f1]
+    - text: Cela concerne par exemple les finances, le personnel, les traductions et le support informatique.
+      facts: [f1]
+    - text: Le Conseil fédéral recommande l'adoption de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede la centralizzazione dei servizi nell'amministrazione federale per ridurre i costi.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede misure per migliorare le sinergie e favorire la centralizzazione di servizi in settori quali finanze, personale, traduzioni e supporto IT, al fine di ridurre i costi dell'amministrazione federale.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i quasi 40'000 posti a tempo pieno dell'amministrazione federale costano circa 6 miliardi di franchi all'anno.
+      facts: [f3]
+    - text: Il Consiglio federale raccomanda di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole ridurre i costi dell'amministrazione federale.
+      facts: [f2]
+    - text: Per questo i servizi devono essere centralizzati.
+      facts: [f1]
+    - text: Questo riguarda ad esempio finanze, personale, traduzioni e supporto IT.
+      facts: [f1]
+    - text: Il Consiglio federale raccomanda di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen zur Verbesserung von Synergien und zur Förderung der Zentralisierung von Dienstleistungen in Bereichen wie Finanzen, Personal, Übersetzungen und IT-Support.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen, um Synergien zu verbessern und die Zentralisierung von heute auf verschiedene Departemente aufgeteilten Dienstleistungen zu fördern, z.B. in den Bereichen Finanzen, Personal, Übersetzungen und IT-Support
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der beantragten Massnahmen ist die Senkung der Kosten der Bundesverwaltung.
+  quote: mit dem Ziel, die ständig steigenden Kosten der Bundesverwaltung zu senken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bundesverwaltung fast 40'000 Vollzeitstellen zählt, welche jährlich rund 6 Milliarden Franken kosten.
+  quote: Die Bundesverwaltung wächst und wächst und zählt heute fast 40'000 Vollzeitstellen (VZÄ), die rund 6 Milliarden Franken pro Jahr kosten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führen Mandate an externe Berater zu jährlichen Ausgaben von etwa 180 Millionen Franken.
+  quote: Gleichzeitig nehmen auch die Mandate an externe Beraterinnen und Berater zu, was zu jährlichen Ausgaben von rund 180 Millionen Franken führt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat im Rahmen des Entlastungspaket 2027 bereits Zentralisierungen in den Bereichen Finanzen, Informatik, Personal, Beschaffungen und Übersetzungen beschlossen.
+  quote: Mit dem Entlastungspaket 2027 hat er in den Bereichen Finanzen, Informatik, Personal, Beschaffungen und Übersetzungen bereits Entlastungsmassnahmen, darunter Zentralisierungen, beschlossen.
+- id: f6
+  field: response
+  lang: de
+  statement: Die vom Bundesrat beschlossenen Massnahmen sollen mehrheitlich bis 2028 umgesetzt sein.
+  quote: Diese Massnahmen werden grossmehrheitlich bis 2028 umgesetzt sein.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a17579b29ddf
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9695
+      outputTokens: 1745
+      seconds: 63.9
+      calls: 6
+      chf: 0.011052
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3067503cac577e5f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254167
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20264070
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20264070
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12511
+    outputTokens: 1847
+    seconds: 39.5
+    calls: 7
+    chf: 0.003241
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt die Annahme»: Die Zitate zeigen keine beantragende Stelle; die amtlichen Angaben nennen nur den Geschäftstyp ''Motion'' ohne Angabe, wer den Antrag stellt. Die ''responseProposal: Annahme'' ist die Empfehlung des Bundesrats, nicht sein Antrag auf Annahme.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«und IT-Support»: Der Satz lässt ''Übersetzungen'' aus und behauptet damit fälschlich, dass nur Finanzen, Personal und IT-Support betroffen seien.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat beantragt die Annahme»: Die Zitate zeigen keine beantragende Stelle; die amtlichen Angaben nennen nur den Geschäftstyp ''Motion'' ohne Angabe, wer den Antrag stellt. Die ''responseProposal: Annahme'' ist die Empfehlung des Bundesrats, nicht sein Antrag auf Annahme.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Annahme der Motion.
+      de.summaryEasy.3: Das betrifft zum Beispiel die Bereiche Finanzen, Personal und IT-Support.
+      de.summaryEasy.4: Der Bundesrat beantragt die Annahme der Motion.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.3, it.summaryEasy.4]

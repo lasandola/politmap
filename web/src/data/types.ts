@@ -419,11 +419,20 @@ export interface AiSentence {
   facts: AiFact[]
 }
 
+export type AiTextKind = 'teaser' | 'summary' | 'summaryEasy'
+
 export interface BusinessTexts {
   teaser: Record<TextLang, AiSentence[]>
   summary: Record<TextLang, AiSentence[]>
   summaryEasy: Record<TextLang, AiSentence[]> // einfache Sprache
-  review: { status: 'unreviewed' | 'reviewed'; date: string | null; languages: TextLang[] }
+  review: {
+    status: 'unreviewed' | 'reviewed' // ganzes Geschäft
+    date: string | null
+    languages: TextLang[]
+    // Von Hand freigegebene Textarten (Dashboard KI-Texte), nur gültige Freigaben mit ihren Sprachen;
+    // ältere Exporte haben das Feld nicht
+    kinds?: Partial<Record<AiTextKind, { date: string; languages: TextLang[] }>>
+  }
   checks: {
     status: 'ok' | 'warn' // fail wird nie exportiert, mit gesperrter Textart warn
     aiCheck: boolean // false = ohne zweite KI-Prüfung (MVP, Entscheid)
@@ -440,6 +449,7 @@ export interface BusinessTexts {
     promptVersion: string
   }
   source: { snapshot: string; downloadedAt: string; fields: string[]; url: string }
+  fileHash?: string // Datei, aus der exportiert wurde (12 Hex-Zeichen, für die Nachrechnung)
 }
 
 // Index pro Rat (public/data/sessions/index-<rat>.json) für den Auswahlbereich

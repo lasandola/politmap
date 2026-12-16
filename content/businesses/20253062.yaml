@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 25.3062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253062
+number: '25.3062'
+title:
+  de: Den Begriff der Zwangskontrolle in unserer Gesetzgebung verankern
+  fr: Inscrire la notion de contrôle coercitif dans notre législation
+  it: Iscrivere la nozione di controllo coercitivo nella nostra legislazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Begriff der Zwangskontrolle in das Straf- und Zivilgesetzbuch aufnimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aufnahme des Begriffs der Zwangskontrolle in das Straf- und Zivilgesetzbuch.
+      facts: [f1]
+    - text: Laut Begründung müssten im Familienrecht Lücken geschlossen werden, da Gewalttätern zu oft Elternrechte gewährt würden.
+      facts: [f3]
+    - text: Unter Zwangskontrolle wird ein kontrollierendes und manipulatives Verhalten in einer Beziehung verstanden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Der Begriff Zwangskontrolle soll ins Straf- und Zivilgesetzbuch.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande au Conseil fédéral d'inscrire la notion de contrôle coercitif dans le Code pénal et le Code civil.
+      facts: [f1]
+    summary:
+    - text: La Motion demande l'introduction de la notion de contrôle coercitif dans le Code pénal et le Code civil.
+      facts: [f1]
+    - text: Selon le développement, des lacunes devraient être comblées en droit de la famille, car des droits parentaux seraient trop souvent accordés à des auteurs de violences.
+      facts: [f3]
+    - text: On entend par contrôle coercitif un comportement de contrôle et de manipulation dans une relation.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut modifier la loi.
+      facts: [f1]
+    - text: La notion de contrôle coercitif doit être inscrite dans le Code pénal et le Code civil.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di introdurre la nozione di controllo coercitivo nel Codice penale e civile.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'introduzione della nozione di controllo coercitivo nel Codice penale e nel Codice civile.
+      facts: [f1]
+    - text: Secondo la motivazione, occorrerebbe colmare delle lacune nel diritto di famiglia, poiché agli autori di violenze vengono troppo spesso concessi diritti parentali.
+      facts: [f3]
+    - text: Per controllo coercitivo s²intende un comportamento di controllo e manipolazione in una relazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una modifica della legge.
+      facts: [f1]
+    - text: La nozione di controllo coercitivo deve essere iscritta nel Codice penale e nel Codice civile.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den Begriff der Zwangskontrolle in das Straf- und das Zivilgesetzbuch aufzunehmen.
+  quote: Der Bundesrat wird beauftragt, den Begriff der Zwangskontrolle in das Straf- und das Zivilgesetzbuch aufzunehmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung müssen auch im Familienrecht Lücken im Zivilgesetzbuch geschlossen werden, da Gewalttätern zu oft Elternrechte gewährt werden.
+  quote: Auch im Familienrecht bestehen noch Lücken, weshalb auch unser Zivilgesetzbuch geändert werden muss. Die Gerichte gewähren in ihren Entscheiden immer noch zu häufig Gewalttäterinnen und Gewalttätern Elternrechte, worunter die Sicherheit und das Wohlergehen der Kinder leiden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat definiert Zwangskontrolle als ein kontrollierendes und manipulatives Verhalten in einer Beziehung.
+  quote: Unter Zwangskontrolle wird ein kontrollierendes und manipulatives Verhalten in einer Beziehung verstanden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat steht das Bestimmtheitsgebot im Strafrecht einer Einführung eines neuen Tatbestandes gegen Zwangskontrolle entgegen.
+  quote: Im Strafrecht gilt das Bestimmtheitsgebot, wonach eine Strafnorm hinreichend präzis und so formuliert sein muss, dass die rechtsunterworfene Person erkennen kann, welches Verhalten strafbar ist. Dieses Gebot steht einer Einführung eines neuen Tatbestandes gegen Zwangskontrolle im Strafrecht entgegen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d741ac0b5080
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 14640
+      outputTokens: 4807
+      seconds: 140.6
+      calls: 9
+      chf: 0.023205
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«devraient être comblées»: Der deutsche Satz sagt ''müssten geschlossen werden'' (Notwendigkeit), die Übersetzung sagt ''devraient être comblées'' (sollten geschlossen werden, Konditional)'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«diritti parentali»: Der deutsche Satz spricht von ''Elternrechte'', die Übersetzung spezifiziert ''diritti parentali'' (elterliche Rechte/Parentalrechte), was eine Präzisierung darstellt, aber im Kontext der italienischen Rechtsterminologie ''diritti parentali'' eine spezifischere Bedeutung als allgemeine Elternrechte hat. Jedoch ist ''Elternrechte'' im Deutschen bereits ''diritti parentali''. Prüfung: ''Elternrechte'' = ''diritti parentali'' – dies ist korrekte amtliche Übersetzung. Kein Befund. Warte: ''diritti parentali'' ist korrekt. Aber prüfe nochmals: Der deutsche Satz sagt ''Elternrechte'', die Übersetzung ''diritti parentali''. Dies ist korrekt. Kein Befund. OK.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass psychischer Druck und ständige Kontrolle im Strafgesetzbuch derzeit nicht unter Strafe gestellt sind.
+  quote: 'Häusliche Gewalt beschränkt sich nicht nur auf körperliche Übergriffe. Sie beginnt oft mit wiederholtem psychischem Druck und ständiger Kontrolle: Kontrolle des Telefons, der Kontakte, der Kleidung oder auch Beleidigungen, Herabwürdigung oder sozialer Isolation. Auch auf Kinder hat die Zwangskontrolle schwerwiegende Auswirkungen. Doch diese verwerflichen Handlungen sind in unserem Strafgesetzbuch nicht unter Strafe gestellt.'
+  reason: Zitat hat 428 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fb8eb6305b27b3f9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253062
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260047
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24161
+    outputTokens: 1956
+    seconds: 39.5
+    calls: 10
+    chf: 0.005615
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat definiert»: Das Zitat sagt nur, was ''unter Zwangskontrolle verstanden wird'', ohne zu nennen, wer dies versteht. Die Zuschreibung an den Bundesrat steht nicht im Zitat.'
+    previous:
+      de.summary.3: Der Bundesrat definiert Zwangskontrolle als ein kontrollierendes und manipulatives Verhalten in einer Beziehung.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will den Begriff Zwangskontrolle in zwei Gesetze aufnehmen.
+      - Das sind das Strafgesetzbuch und das Zivilgesetzbuch.
+      - Zwangskontrolle ist laut Bundesrat ein kontrollierendes Verhalten in einer Beziehung.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7223
+        outputTokens: 350
+        seconds: 6.5
+        calls: 3
+        chf: 0.001585
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4733
+        outputTokens: 1030
+        seconds: 25.5
+        calls: 3
+        chf: 0.00593
+        structuredOutput: json_schema

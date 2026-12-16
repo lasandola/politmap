@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 26.3017, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263017
+number: '26.3017'
+title:
+  de: Finma. Konsultationsmechanismus des Parlamentes
+  fr: Finma. Mécanisme de consultation du Parlement
+  it: Finma. Meccanismo di consultazione del Parlamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Konsultation des Parlaments bei FINMA-Verordnungen und -Rundschreiben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert einen Erlassentwurf, wonach das Parlament oder seine Kommissionen bei der Erstellung und Änderung von FINMA-Verordnungen und -Rundschreiben konsultiert werden sollen.
+      facts: [f1]
+    - text: Laut Begründung könnten so Fragen zur gesetzlichen Grundlage frühzeitig geklärt und die Gewaltenteilung gestärkt werden.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin einen Widerspruch zur Unabhängigkeit der FINMA und befürchtet Verzögerungen bei der Regulierung.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regelung.
+      facts: [f1]
+    - text: Das Parlament soll bei FINMA-Regeln mitreden dürfen.
+      facts: [f1]
+    - text: Laut Begründung soll das die Gewaltenteilung stärken.
+      facts: [f2]
+    - text: Der Bundesrat ist dagegen.
+      facts: [f6]
+    - text: Er sagt, die FINMA muss unabhängig bleiben.
+      facts: [f4]
+    - text: Zudem könnten neue Regeln dann zu lange dauern.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Mo. demande une consultation du Parl pour les ordonnances et les circulaires de la FINMA.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande un projet d'acte prévoyant que le Parl ou ses commissions soient consultés lors de l'adoption et de la modification d'ordonnances et de circulaires de la FINMA.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait de clarifier précocement les questions relatives à la base légale et de renforcer la séparation des pouvoirs.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit une contradiction avec l'indépendance de la FINMA et redoute des retards dans la réglementation.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut une nouvelle règle.
+      facts: [f1]
+    - text: Le Parl doit pouvoir donner son avis sur les règles de la FINMA.
+      facts: [f1]
+    - text: Selon le développement, cela doit renforcer la séparation des pouvoirs.
+      facts: [f2]
+    - text: Le Conseil fédéral est contre.
+      facts: [f6]
+    - text: Il dit que la FINMA doit rester indépendante.
+      facts: [f4]
+    - text: De plus, les nouvelles règles pourraient prendre trop de temps.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una consultazione del Parlamento per le ordinanze e le circolari della FINMA.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un disegno di atto legislativo secondo cui il Parlamento o le sue commissioni debbano essere consultati per l'emanazione o la modifica di ordinanze e circolari della FINMA.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe di chiarire tempestivamente le questioni sulla base legale e di rafforzare la separazione dei poteri.
+      facts: [f2]
+    - text: Il Consiglio federale vi vede una contraddizione con l'indipendenza della FINMA e teme ritardi nella regolamentazione.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola.
+      facts: [f1]
+    - text: Il Parlamento deve poter dare il proprio parere sulle regole FINMA.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve rafforzare la separazione dei poteri.
+      facts: [f2]
+    - text: Il Consiglio federale è contrario.
+      facts: [f6]
+    - text: Dice che la FINMA deve restare indipendente.
+      facts: [f4]
+    - text: Inoltre, le nuove regole potrebbero richiedere troppo tempo.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert einen Erlassentwurf, der eine Konsultation des Parlaments oder seiner Kommissionen beim Erlass und der Änderung von FINMA-Verordnungen und -Rundschreiben vorsieht.
+  quote: |-
+    Der Bundesrat wird beauftragt, der Bundesversammlung einen Erlassentwurf zu unterbreiten, der vorsieht, dass das Parlament respektive die zuständigen Kommissionen in folgenden Fällen konsultiert werden:
+    Erlass und Änderung von FINMA-Verordnungen;
+    Erlass und Änderung von FINMA-Rundschreiben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Konsultationsmechanismus dazu beitragen könnte, Fragen zur gesetzlichen Grundlage frühzeitig zu klären und die Gewaltenteilung zu stärken.
+  quote: 'Ein Konsultationsmechanismus des Parlaments könnte hier Abhilfe schaffen: Er könnte dazu beitragen, Fragen zur gesetzlichen Grundlage frühzeitig zu klären und das Prinzip der Gewaltenteilung zu stärken.'
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dienen FINMA-Rundschreiben ausschliesslich der Rechtsanwendung und enthalten keine rechtsetzenden Bestimmungen.
+  quote: FINMA-Rundschreiben ausschliesslich der Rechtsanwendung dienen und keine rechtsetzenden Bestimmungen enthalten dürfen
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht in einem Konsultationsmechanismus einen Widerspruch zur gesetzlich festgelegten Selbstständigkeit und Unabhängigkeit der FINMA.
+  quote: Darüber hinaus erscheint ein Konsultationsmechanismus widersprüchlich mit Blick auf die durch die Bundesversammlung selbst beschlossene Ausgestaltung der FINMA als in ihrer Aufsichtstätigkeit selbstständige und unabhängige Finanzmarktaufsichtsbehörde
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass der geforderte Mechanismus zu Verzögerungen bei der Regulierung führen könnte.
+  quote: Weitere mögliche negative Auswirkungen sind im Umstand zu sehen, dass der mit der Motion verlangte Konsultationsmechanismus zu Verzögerungen bei der Regulierung führen kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7c86d2679326
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5682
+      outputTokens: 1227
+      seconds: 35.5
+      calls: 3
+      chf: 0.00709
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione» – aber gemäss Begriffsliste ist «motivazione» die amtliche italienische Bezeichnung für «Begründung» eines Vorstosses. Daher ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione» – aber gemäss Begriffsliste ist «motivazione» die amtliche italienische Bezeichnung für «Begründung» eines Vorstosses. Daher ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ca13289cb9f122f2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263017
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12219
+    outputTokens: 1723
+    seconds: 38.3
+    calls: 5
+    chf: 0.003133
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

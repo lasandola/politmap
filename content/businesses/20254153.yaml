@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 25.4153, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254153
+number: '25.4153'
+title:
+  de: Marschhalt bei neuen Empfehlungen zum mässigen Alkoholkonsum
+  fr: Halte aux nouvelles recommandations sur la consommation modérée d'alcool !
+  it: Stop a nuove raccomandazioni sul consumo moderato di alcol!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat neue Richtlinien zum mässigen Alkoholkonsum zurückstellt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Verabschiedung neuer Richtlinien zum mässigen Alkoholkonsum zurückzustellen, die Ergebnisse der UNATI-Studie einzubeziehen und betroffene Kreise anzuhören.
+      facts: [f1, f2]
+    - text: Laut Begründung sei die Zero-Strategie der WHO wissenschaftlich nicht haltbar.
+      facts: [f3]
+    - text: Der Bundesrat hält ein Abwarten auf die UNATI-Studie für wenig zielführend und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln zum Alkoholkonsum stoppen.
+      facts: [f1]
+    - text: Der Bundesrat soll die UNATI-Studie einbeziehen.
+      facts: [f1]
+    - text: Betroffene Gruppen sollen angehört werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+    - text: Er hält die UNATI-Studie für nicht übertragbar auf alle Menschen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande au Conseil fédéral de reporter l'adoption de nouvelles directives sur la consommation modérée d'alcool.
+      facts: [f1]
+    summary:
+    - text: La Motion demande de reporter l'adoption de nouvelles directives sur la consommation modérée d'alcool, de prendre en compte les résultats de l'étude de l'UNATI et de consulter les parties concernées.
+      facts: [f1, f2]
+    - text: Selon le développement, la stratégie « zéro alcool » de l'OMS ne serait pas défendable scientifiquement.
+      facts: [f3]
+    - text: Le Conseil fédéral estime qu'il n'est pas opportun d'attendre l'étude de l'UNATI et propose le rejet de la Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Motion veut stopper les nouvelles règles sur la consommation d'alcool.
+      facts: [f1]
+    - text: Le Conseil fédéral doit prendre en compte l'étude de l'UNATI.
+      facts: [f1]
+    - text: Les groupes concernés doivent être consultés.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+    - text: Il juge l'étude de l'UNATI non transposable à toute la population.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di sospendere nuove direttive sul consumo moderato di alcol.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di sospendere l’adozione di nuove direttive sul consumo moderato di alcol, di tenere conto dei risultati dello studio UNATI e di consultare le cerchie interessate.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, la strategia «zero alcol» dell’OMS non sarebbe sostenibile dal punto di vista scientifico.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene poco utile attendere lo studio UNATI e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole fermare nuove regole sul consumo di alcol.
+      facts: [f1]
+    - text: Il Consiglio federale deve tenere conto dello studio UNATI.
+      facts: [f1]
+    - text: I gruppi interessati devono essere consultati.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+    - text: Ritiene che lo studio UNATI non sia applicabile a tutti.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, neue Richtlinien zum mässigen Alkoholkonsum zurückzustellen und die Ergebnisse der UNATI-Studie einzubeziehen.
+  quote: Der Bundesrat wird beauftragt, die Verabschiedung neuer Richtlinien zum mässigen Alkoholkonsum zurück zu stellen und die Ergebnisse der laufenden UNATI-Studie mit einzubeziehen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vor der Verabschiedung neuer Richtlinien sollen die betroffenen Kreise angehört werden.
+  quote: Vor der Verabschiedung neuer Richtlinien sind die betroffenen Kreise anzuhören.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zero-Strategie der WHO wissenschaftlich nicht haltbar sei.
+  quote: Die Zero-Strategie der WHO wird seitens der Bundesbehörden offenbar nicht kritisch hinterfragt, obwohl sie wissenschaftlich nicht haltbar ist.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat beruhen die Globale Strategie zur Reduktion des schädlichen Alkoholkonsums sowie der Globale Aktionsplan Alkohol auf einer ausreichenden wissenschaftlichen Basis.
+  quote: sieht der Bundesrat keine Anhaltspunkte dafür, dass die 2010 von der Weltgesundheitsversammlung verabschiedete Globale Strategie zur Reduktion des schädlichen Alkoholkonsums sowie der 2022 lancierte Globale Aktionsplan Alkohol auf einer unzureichenden wissenschaftlichen Basis beruhen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält ein Abwarten auf die UNATI-Studie für wenig zielführend, da die Ergebnisse aufgrund des Studiendesigns nicht auf die Gesamtbevölkerung übertragbar seien.
+  quote: Ein Abwarten auf die genannte UNATI-Studie aus Spanien (Universität Navarra) erscheint aus Sicht des Bundesrates wenig zielführend, da deren Ergebnisse aufgrund des eingeschränkten Altersbereichs und des spezifischen Studiendesigns nicht auf die Gesamtbevölkerung übertragbar sind.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c09a054399c3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10343
+      outputTokens: 2352
+      seconds: 86.2
+      calls: 6
+      chf: 0.013262
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«« zéro alcool »»: Der deutsche Satz spricht von der ''Zero-Strategie'', nicht von einer ''Null-Alkohol-Strategie'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '««zero alcol»»: Der deutsche Satz sagt «Zero-Strategie», nicht «zero alcol»; die Übersetzung fügt einen neuen Begriff ein, der im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve tenere conto»: Der deutsche Satz sagt «soll einbeziehen» (Aufforderung der Motion), nicht dass der Bundesrat dies tatsächlich «deve» tun muss.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«devono essere consultati»: Der deutsche Satz sagt «sollen angehört werden» (Aufforderung der Motion), nicht dass sie tatsächlich «devono» konsultiert werden müssen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«non sia applicabile a tutti»: Der deutsche Satz sagt «nicht übertragbar auf alle Menschen», was «nicht auf alle übertragbar» bedeutet; die Übersetzung sagt «nicht anwendbar auf alle», was eine andere Bedeutung ist (nicht anwendbar ≠ nicht übertragbar).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a61f4c2a12a265f2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254153
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20264320
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18087
+    outputTokens: 1593
+    seconds: 30.0
+    calls: 7
+    chf: 0.004255
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«UNATI»: Der Zitat spricht von der ''UNATI-Studie'', nicht von einer ''Studie der UNATI''. UNATI ist ein Akronym für die Universität Navarra, nicht eine separate Organisation.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll eine Studie der UNATI einbeziehen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

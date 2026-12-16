@@ -32,6 +32,11 @@ name: KI-Texte
 #   einem Aufruf über alle seine Sessionen (`pipeline.texts run --set`), nur mit mode run und
 #   publish pr, ohne session, ids und max_new. Sessionen und Legislatur liest der Schritt
 #   «Prüfsatz lesen» aus der Konfiguration (Rohdaten, Bezeichnung, Branch).
+# - force und kinds (Knöpfe im Dashboard KI-Texte, docs/texte.md «Erzwungene Läufe»): nur mit
+#   mode run, ids und einer Session. force rewrite schreibt die gesperrten Textarten unter kinds
+#   jetzt neu (`--rewrite`), auch wenn das Neuschreiben schon lief, nie Textarten mit Eingriff
+#   von Hand. force regenerate schreibt die Geschäfte von Grund auf neu (`--regenerate`, löscht
+#   review.kinds). Leer: wie immer.
 # - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
 #   kein Commit, kein Pull Request.
 # - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
@@ -56,6 +61,12 @@ on:
         required: false
       max_new:
         description: "run ohne ids: höchstens so viele Geschäfte ohne Text im ganzen Lauf (optional, Zeitplan: TEXTE_MAX_NEW)"
+        required: false
+      kinds:
+        description: "run mit force rewrite: Textarten mit Komma, z. B. summary,summaryEasy (nur mit ids und einer Session)"
+        required: false
+      force:
+        description: "run, nur mit ids und einer Session: leer = wie immer; rewrite = gesperrte kinds jetzt neu schreiben; regenerate = von Grund auf neu (löscht Freigaben von Hand)"
         required: false
       mode:
         description: "run: Texte schreiben und übernehmen; compare: Blindvergleich"
@@ -110,10 +121,13 @@ jobs:
           PUBLISH: ${{ inputs.publish }}
           MODELS: ${{ inputs.models }}
           N: ${{ inputs.n }}
+          KINDS: ${{ inputs.kinds }}
+          FORCE: ${{ inputs.force }}
         run: |
           fail() { echo "::error::$1"; exit 1; }
           IDS=${IDS// /}
           MODELS=${MODELS// /}
+          KINDS=${KINDS// /}
           case "$MODE" in run|compare) ;; *) fail "mode muss run oder compare sein" ;; esac
           case "$PUBLISH" in direct|pr) ;; *) fail "publish muss direct oder pr sein" ;; esac
           chars='^[0-9 ,]*$'
@@ -138,6 +152,17 @@ jobs:
           [ -z "$IDS" ] || [[ "$IDS" =~ ^[0-9]+(\.[0-9]+)?(,[0-9]+(\.[0-9]+)?)*$ ]] || fail "ids: Geschäftsnummern oder IDs mit Komma, z. B. 26.046,20260047"
           [ -z "$LIMIT" ] || [[ "$LIMIT" =~ ^[1-9][0-9]{0,3}$ ]] || fail "limit: Zahl von 1 bis 9999"
           [ -z "$MAX_NEW" ] || [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || fail "max_new: Zahl von 1 bis 9999"
+          # Erzwungene Läufe (Dashboard KI-Texte): nur für einzelne Geschäfte einer Session
+          case "$FORCE" in ""|rewrite|regenerate) ;; *) fail "force: leer, rewrite oder regenerate" ;; esac
+          kind='(teaser|summary|summaryEasy)'
+          [ -z "$KINDS" ] || [[ "$KINDS" =~ ^$kind(,$kind)*$ ]] || fail "kinds: Textarten mit Komma aus teaser, summary, summaryEasy"
+          if [ -n "$FORCE$KINDS" ]; then
+            [ "$MODE" = run ] || fail "kinds und force nur mit mode run"
+            [ -n "$IDS" ] && [ "$count" -eq 1 ] || fail "kinds und force nur mit ids und einer Session"
+            [ -z "$SET$MAX_NEW" ] || fail "kinds und force nicht zusammen mit set oder max_new"
+          fi
+          [ "$FORCE" != rewrite ] || [ -n "$KINDS" ] || fail "force rewrite braucht kinds"
+          [ -z "$KINDS" ] || [ "$FORCE" = rewrite ] || fail "kinds nur mit force rewrite"
           if [ "$MODE" = compare ]; then
             key='[a-z0-9][a-z0-9._-]*'
             [[ "$MODELS" =~ ^$key(:$key)?(,$key(:$key)?)+$ ]] || fail "models: mindestens zwei Schlüssel aus config/texts.yaml, z. B. gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b"
@@ -162,6 +187,8 @@ jobs:
             echo "publish=$PUBLISH"
             echo "models=$MODELS"
             echo "n=$N"
+            echo "kinds=$KINDS"
+            echo "force=$FORCE"
           } >> "$GITHUB_OUTPUT"
       # Der Lauf startet von main. Liegen Texte noch in einem offenen Pull Request, würde er
       # dieselben Geschäfte noch einmal schreiben und bezahlen (auch über Sessionen hinweg).
@@ -247,6 +274,8 @@ jobs:
           IDS: ${{ steps.inputs.outputs.ids }}
           LIMIT: ${{ steps.inputs.outputs.limit }}
           MAX_NEW: ${{ steps.inputs.outputs.max_new }}
+          KINDS: ${{ steps.inputs.outputs.kinds }}
+          FORCE: ${{ steps.inputs.outputs.force }}
         run: |
           if [ -z "$INFOMANIAK_API_KEY" ] || [ -z "$INFOMANIAK_PRODUCT_ID" ]; then
             echo "::error::Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID fehlen (Einrichtung: docs/betrieb.md, Abschnitt KI-Texte)"
@@ -333,6 +362,9 @@ jobs:
               args=(run --session "$session" --no-lms --summary "$summary" --publishable "$list")
               [ -z "$ids" ] || args+=(--ids "$ids")
               [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
+              # Erzwungen (geprüft in «Eingaben prüfen»: nur mit ids und einer Session)
+              [ "$FORCE" != rewrite ] || args+=(--rewrite "$KINDS")
+              [ "$FORCE" != regenerate ] || args+=(--regenerate)
               check=(check --session "$session")
               what="Session $session"
             fi
@@ -558,6 +590,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write  # Commit nach main
+      actions: write   # deploy.yml starten (Dashboard KI-Texte), Pushes mit GITHUB_TOKEN lösen nichts aus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -618,6 +651,22 @@ jobs:
             echo
             cat "$RUNNER_TEMP/texte/zurueckgehalten.md"
           } >> "$GITHUB_STEP_SUMMARY"
+      # Dashboard KI-Texte der Redaktion frisch halten (deploy.yml baut bei Änderungen unter
+      # content/businesses/ neu). Die Texte der Website ändern sich erst mit dem nächsten
+      # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot.
+      - name: Website bauen (Dashboard KI-Texte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAUSED: ${{ vars.DEPLOY_PAUSED }}
+        run: |
+          # Ein Start von Hand umgeht DEPLOY_PAUSED; darum hier prüfen (wie inhalte.yml).
+          if [ "$PAUSED" = true ]; then
+            echo "DEPLOY_PAUSED ist gesetzt: Website-Lauf nicht gestartet." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+            echo "Website-Lauf gestartet (Dashboard KI-Texte)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Website-Lauf nicht gestartet; das Dashboard zeigt die Texte nach dem nächsten Upload."
+          fi
 
   # publish pr: Branch texte/… und Pull Request, Merge nur mit Freigabe.
   pull-request:

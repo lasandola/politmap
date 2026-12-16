@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 26.3021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263021
+number: '26.3021'
+title:
+  de: Risikoabsicherung in der Luftraumsicherung bis 2030
+  fr: Sécurisation de l'espace aérien. Couverture des risques jusqu'en 2030
+  it: Copertura dei rischi nella sicurezza dello spazio aereo fino al 2030
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat ein aktualisiertes Risikoszenario für die Luftraumsicherung bis 2030.
+      facts: [f1]
+    summary:
+    - text: Das Postulat der Sicherheitspolitischen Kommission Nationalrat verlangt die Prüfung eines befristeten Weiterbetriebs der F-5 Tiger bis Ende 2030 sowie einer Nutzungsverlängerung der F/A-18 Flotte über 2030 hinaus.
+      facts: [f1, f2]
+    - text: Laut Begründung führen Preiserhöhungen dazu, dass voraussichtlich nur 30 statt 36 F-35A Flugzeuge beschafft werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Plan für die Sicherheit im Luftraum bis 2030.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob die Flugzeuge F-5 Tiger und F/A-18 länger genutzt werden können.
+      facts: [f1, f2]
+    - text: Laut Begründung werden wegen höherer Preise wohl nur 30 statt 36 F-35A Flugzeuge gekauft.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un scénario de risque actualisé pour la sécurisation de l'espace aérien jusqu'en 2030.
+      facts: [f1]
+    summary:
+    - text: Le postulat de la CPS-N demande l'examen d'une poursuite temporaire de l'exploitation des F-5 Tiger jusqu'à fin 2030 ainsi que d'une prolongation de la durée d'utilisation de la flotte de F/A-18 au-delà de 2030.
+      facts: [f1, f2]
+    - text: Selon le développement, des augmentations de prix font qu'on ne prévoit l'acquisition que de 30 au lieu de 36 avions F-35A.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un plan pour la sécurité de l'espace aérien jusqu'en 2030.
+      facts: [f1]
+    - text: Il faut examiner si les avions F-5 Tiger et F/A-18 peuvent être utilisés plus longtemps.
+      facts: [f1, f2]
+    - text: Selon le développement, seulement 30 au lieu de 36 avions F-35A seront achetés car les prix augmentent.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale uno scenario dei rischi aggiornato per la sicurezza dello spazio aereo fino al 2030.
+      facts: [f1]
+    summary:
+    - text: Il postulato della Commissione della politica di sicurezza Consiglio nazionale chiede di verificare il mantenimento in servizio a tempo determinato degli F-5 Tiger fino alla fine del 2030 e un prolungamento della durata di utilizzazione della flotta di F/A-18 oltre il 2030.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'aumento dei prezzi comporta che probabilmente verranno acquistati solo 30 velivoli F-35A invece di 36.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un piano per la sicurezza dello spazio aereo fino al 2030.
+      facts: [f1]
+    - text: Si deve verificare se gli aerei F-5 Tiger e F/A-18 possono essere usati più a lungo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, a causa dei prezzi più alti verranno comprati solo 30 invece di 36 F-35A.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein aktualisiertes Risikoszenario für die Jahre 2028–2030 vorlegen und dabei einen befristeten Weiterbetrieb der F-5 Tiger bis Ende 2030 prüfen.
+  quote: Der Bundesrat wird beauftragt, angesichts der Preiserhöhung bei den F-35, der weiterhin bestehenden Block-4-Risiken und der dadurch drohenden geringeren Stückzahl ein aktualisiertes Risikoszenario für die Jahre 2028–2030 vorzulegen und dabei insbesondere die Möglichkeit eines befristeten Weiterbetriebs der F-5 Tiger bis Ende 2030 als Risikoabsicherung zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob die Nutzungsverlängerung der F/A-18 Flotte über das Jahr 2030 hinaus erweitert werden kann.
+  quote: Zudem soll auch eine erweiterte Nutzungsverlängerung der F/A-18 Flotte über 2030 hinaus geprüft werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aufgrund von Preiserhöhungen voraussichtlich nur 30 statt der geplanten 36 F-35A Flugzeuge beschafft werden.
+  quote: Gleichzeitig hat der Bundesrat im Dezember 2025 entschieden, wegen massiver, einseitig angekündigter Preiserhöhungen durch die USA (bis zu 1,3 Mrd. CHF) nur noch die maximal mögliche Anzahl F-35A innerhalb des 6-Mrd.-Finanzrahmens zu beschaffen – also voraussichtlich 30 anstatt der geplanten 36 Flugzeuge.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wird die vollständige Block-4-Fähigkeit der F-35A frühestens im Jahr 2031 einsatzbereit sein.
+  quote: die vollständige Block-4-Fähigkeit laut aktuellem GAO-Bericht (September 2025) frühestens 2031 einsatzbereit sein wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein paralleler Betrieb von F-5, F/A-18 und F-35A weder wirtschaftlich vertretbar noch militärisch sinnvoll.
+  quote: Ein paralleler Weiterbetrieb aller drei Flugzeugtypen (F-5, F/A-18 und F-35A) ist weder militärisch sinnvoll noch wirtschaftlich vertretbar.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein Weiterbetrieb der F-5 über 2027 hinaus Kosten in dreistelliger Millionenhöhe verursachen würde.
+  quote: Ein Weiterbetrieb über 2027 hinaus würde Kosten in dreistelliger Millionenhöhe verursachen, ohne dass das Flugzeug über eine moderne Bewaffnung und Avionik verfügen würde.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e4945d7c43f3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6533
+      outputTokens: 938
+      seconds: 26.3
+      calls: 4
+      chf: 0.006734
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«plan»: Der deutsche Satz sagt ''Risikoszenario'', die Übersetzung sagt ''plan'' (Plan). Ein Risikoszenario ist kein Plan.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«un piano»: Der deutsche Satz sagt ''einen Plan'', das Postulat verlangt aber ein ''aktualisiertes Risikoszenario'', nicht einen allgemeinen Plan'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d3c7176aa91c59a6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263021
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9569
+    outputTokens: 1935
+    seconds: 33.9
+    calls: 4
+    chf: 0.002688
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

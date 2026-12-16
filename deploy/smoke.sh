@@ -49,6 +49,23 @@ for f in "${files[@]}"; do
 done
 echo "Daten geprüft: ${#files[@]} Dateien wie gebaut"
 
+# Dashboard KI-Texte der Redaktion (gesperrte Sätze können Namen enthalten): nur nach der
+# Anmeldung über index.php. Ohne Anmeldung darf weder die Datei selbst noch die Schnittstelle
+# genau diese Datei liefern (etwa wenn nginx statische Dateien an .htaccess vorbei ausliefert).
+dashboard="$src/redaktion/ki-texte.json"
+if [ -f "$dashboard" ]; then
+  for path in /redaktion/ki-texte.json /redaktion/api/ki-texte; do
+    # Ohne -f: Eine Absage (401, 403, 404) ist hier das erwartete Ergebnis.
+    rm -f "$online/dashboard"
+    curl -sS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused \
+      -o "$online/dashboard" "$url$path" || fail "$url$path nicht erreichbar"
+    if cmp -s "$dashboard" "$online/dashboard"; then
+      fail "$url$path liefert das Dashboard KI-Texte ohne Anmeldung"
+    fi
+  done
+  echo "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar"
+fi
+
 # Lizenzhinweise für Drittcode (Supervision AZ3), sobald der Build sie enthält
 if [ -f "$src/third-party-licenses.txt" ]; then
   get "$url/third-party-licenses.txt" | cmp -s - "$src/third-party-licenses.txt" \

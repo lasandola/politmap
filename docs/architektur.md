@@ -30,13 +30,15 @@ politmap/
     metrics/           clean -> metrics: Fraktionsposition, Agreement-Index, Achse, Koalitionen
     export/            metrics -> JSON für das Frontend
     texts/             KI-Texte pro Geschäft und Prüfungen (docs/texte.md); Lauf pro Session
-                       über Infomaniak auf dem Runner, ohne Polars: python -m pipeline.texts run
+                       über Infomaniak auf dem Runner, ohne Polars: python -m pipeline.texts run;
+                       Daten für das Dashboard KI-Texte (dashboard) und Entwürfe daraus
+                       übernehmen (apply-draft), ohne Sprachmodell
   config/
     rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
     topics.yaml        Themenfelder aus den amtlichen Sachbereichen
     texts.yaml         Modelle, Grenzen und Prüfungen der KI-Texte, prompts/ dazu
     glossary.yaml      Begriffsliste der KI-Texte (amtliche Übersetzungen, eigene Version)
-  content/businesses/  KI-Texte pro Geschäft, geprüft im Pull Request
+  content/businesses/  KI-Texte pro Geschäft, geprüft im Pull Request oder im Dashboard KI-Texte
   data/                nicht im Git: raw/, clean/, metrics/ als Parquet, monitor.duckdb
   web/                 React-App (Vite, TypeScript)
     src/viz/           eigene Visualisierungskomponenten

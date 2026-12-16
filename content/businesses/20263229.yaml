@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 26.3229, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263229
+number: '26.3229'
+title:
+  de: Keine Aufenthaltsbewilligungen für Kriminelle
+  fr: Pas de permis de séjour pour les criminels
+  it: Nessun permesso di dimora per i criminali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Vorbestrafte keine Aufenthaltsbewilligungen erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesanpassungen, damit Vorbestrafte keine Aufenthaltsbewilligungen erhalten und vorab Strafregisterauszüge aus dem Herkunfts- und Heimatstaat beigezogen werden.
+      facts: [f1]
+    - text: Laut Begründung soll die Praxis des Kantons Tessin schweizweit eingeführt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will neue Gesetze.
+      facts: [f1]
+    - text: Vorbestrafte sollen keine Aufenthaltsbewilligungen bekommen.
+      facts: [f1]
+    - text: Der Staat soll Strafregisterauszüge aus dem Heimatland prüfen.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que les personnes condamnées n'obtiennent pas de permis de séjour.
+      facts: [f1]
+    summary:
+    - text: La Motion demande des modifications législatives pour que les personnes condamnées ne puissent pas obtenir de permis de séjour et que des extraits de casier judiciaire du pays d'origine et du pays de résidence soient exigés au préalable.
+      facts: [f1]
+    - text: Selon le développement, la pratique du Tessin doit être introduite dans tout le pays.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles lois.
+      facts: [f1]
+    - text: Les condamnés ne doivent pas recevoir de permis de séjour.
+      facts: [f1]
+    - text: L'État doit vérifier les extraits de casier judiciaire du pays d'origine.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che le persone con precedenti penali non ottengano permessi di dimora.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche legislative affinché le persone con precedenti penali non ottengano permessi di dimora e vengano preventivamente consultati gli estratti del casellario giudiziale del Paese di origine e di provenienza.
+      facts: [f1]
+    - text: Secondo la motivazione, la prassi del Canton Ticino dovrebbe essere introdotta in tutta la Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole nuove leggi.
+      facts: [f1]
+    - text: Chi ha precedenti penali non deve avere permessi di dimora.
+      facts: [f1]
+    - text: Lo Stato deve controllare i casellari giudiziali del Paese d'origine.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesanpassungen, damit Vorbestrafte keine Aufenthaltsbewilligungen erhalten und vorab Strafregisterauszüge aus dem Herkunfts- und Heimatstaat beigezogen werden.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Gesetzesanpassungen vorzulegen und die notwendigen Massnahmen zu ergreifen, damit Vorbestrafte keine Aufenthaltsbewilligungen mehr erhalten und vor jeder Bewilligungserteilung Strafregisterauszüge aus dem Herkunfts- und Heimatstaat beigezogen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die systematische Praxis des Kantons Tessin schweizweit eingeführt werden soll.
+  quote: Die bewährte Tessiner Praxis soll deshalb schweizweit eingeführt werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat erhalten straffällige Personen grundsätzlich keine Aufenthaltsbewilligung, sofern dies nicht verfassungs- oder völkerrechtlichen Pflichten widerspricht.
+  quote: So erhalten straffällige Personen grundsätzlich keine Aufenthaltsbewilligung, wenn eine Verweigerung nicht verfassungs- oder völkerrechtlichen Pflichten widersprechen würde.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung eines systematischen Einholens von Strafregisterauszügen bei Drittstaatsangehörigen mit einem erhöhten Bearbeitungsaufwand und einer längeren Verfahrensdauer.
+  quote: Ein systematisches Einholen der ausländischen Strafregisterauszüge vor jeder Bewilligungserteilung würde den Bearbeitungsaufwand ausdehnen, was sich negativ auf die Verfahrensdauer auswirken würde.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein systematisches Vorgehen beim Einholen von Strafregisterauszügen bei Personen, die sich auf das Freizügigkeitsabkommen berufen, dieses Abkommen verletzen.
+  quote: Dieses Vorgehen darf jedoch keinen systematischen Charakter haben; das würde das FZA verletzen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat sich für exploratorische Gespräche mit der EU über einen Beitritt der Schweiz zu ECRIS und ECRIS-TCN ausgesprochen.
+  quote: hat sich der Bundesrat jedoch für die Aufnahme von exploratorischen Gesprächen mit der EU im Hinblick auf einen Beitritt der Schweiz zu ECRIS (European Criminal Records Information System) und ECRIS-TCN (Third Country Nationals and Stateless Persons) ausgesprochen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c50cb372b6f6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4779
+      outputTokens: 1022
+      seconds: 16.5
+      calls: 3
+      chf: 0.005933
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«et du pays de résidence»: Der deutsche Satz verlangt Strafregisterauszüge aus dem Herkunfts- und Heimatstaat, nicht aus dem Herkunfts- und Wohnsitzland'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''État»: Der deutsche Satz sagt, der Staat soll prüfen; die Übersetzung sagt dasselbe, aber ''L''État'' ist nicht spezifischer als ''Der Staat'' – jedoch fehlt die Prüfung des Herkunftsstaats, nur ''pays d''origine'' statt Herkunfts- und Heimatland. Korrektur: Die Übersetzung sagt nur ''pays d''origine'', nicht auch Heimatland'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«del Paese di origine e di provenienza»: Der deutsche Satz sagt «Herkunfts- und Heimatstaat», nicht «Paese di origine e di provenienza» (Ursprungs- und Herkunftsland). «Provenienza» ist eine Zusatzinformation, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Lo Stato»: Der deutsche Satz sagt nicht, wer prüfen soll. Die Übersetzung fügt «Lo Stato» (der Staat) als Akteur hinzu, was im Deutschen nicht steht.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:869c2ccf532b2304
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263229
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9632
+    outputTokens: 1565
+    seconds: 29.0
+    calls: 4
+    chf: 0.002552
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

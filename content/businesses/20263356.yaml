@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 26.3356, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263356
+number: '26.3356'
+title:
+  de: Einführung einer Sunset-Klausel für PFAS
+  fr: Instauration d'une clause postcontractuelle pour les PFAS
+  it: Introduzione di una clausola sunset per le PFAS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Prüfung einer Sunset-Klausel für PFAS-haltige Produkte.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert, dass Hersteller und Importeure die Notwendigkeit und Nicht-Ersetzbarkeit von PFAS-haltigen Produkten nachweisen müssen, ansonsten soll die Zulassung automatisch enden.
+      facts: [f1, f2]
+    - text: Laut Begründung umfasst PFAS über 10'000 langlebige Chemikalien, die sich in der Umwelt und in der Bevölkerung anreichern.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da er die Bestimmungen im Chemikalienrecht möglichst mit dem Recht der Europäischen Union harmonisieren will.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Ein Postulat will eine neue Regel für PFAS-Produkte.
+      facts: [f1]
+    - text: Laut Begründung sind PFAS über 10'000 Chemikalien.
+      facts: [f3]
+    - text: Laut Begründung bleiben diese Stoffe lange in der Umwelt.
+      facts: [f3]
+    - text: Firmen müssten beweisen, dass sie PFAS wirklich brauchen.
+      facts: [f1]
+    - text: Ohne diesen Beweis wäre das Produkt verboten.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande l'examen d'une clause sunset pour les produits contenant des PFAS.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande que les fabricants et importateurs prouvent la nécessité et l'absence d'alternative pour les produits contenant des PFAS, faute de quoi l'homologation prendrait fin automatiquement.
+      facts: [f1, f2]
+    - text: Selon le développement, les PFAS comprennent plus de 10 000 substances chimiques à longue durée de vie qui s'accumulent dans l'environnement et dans la population.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Po., car il souhaite harmoniser au mieux les dispositions du droit des produits chimiques avec le droit de l'Union européenne.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Un Po. veut une nouvelle règle pour les produits PFAS.
+      facts: [f1]
+    - text: Selon le développement, les PFAS sont plus de 10 000 substances chimiques.
+      facts: [f3]
+    - text: Selon le développement, ces substances restent longtemps dans l'environnement.
+      facts: [f3]
+    - text: Les entreprises devraient prouver qu'elles ont vraiment besoin de PFAS.
+      facts: [f1]
+    - text: Sans cette preuve, le produit serait interdit.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede di valutare l'introduzione di una clausola sunset per i prodotti contenenti PFAS.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede che i produttori e gli importatori debbano dimostrare la necessità e l'insostituibilità dei prodotti contenenti PFAS, altrimenti l'autorizzazione dovrebbe cessare automaticamente.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, le PFAS comprendono oltre 10'000 sostanze chimiche persistenti che si accumulano nell'ambiente e nella popolazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato, poiché intende armonizzare il più possibile le disposizioni del diritto in materia di prodotti chimici con il diritto dell'Unione europea.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Un Postulato vuole una nuova regola per i prodotti PFAS.
+      facts: [f1]
+    - text: Secondo la motivazione, le PFAS sono oltre 10'000 sostanze chimiche.
+      facts: [f3]
+    - text: Secondo la motivazione, queste sostanze restano a lungo nell'ambiente.
+      facts: [f3]
+    - text: Le aziende dovrebbero provare di aver bisogno delle PFAS.
+      facts: [f1]
+    - text: Senza questa prova, il prodotto sarebbe vietato.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert die Prüfung einer Sunset-Klausel für PFAS-haltige Produkte, bei der Hersteller und Importeure die Notwendigkeit und Nicht-Ersetzbarkeit der Verwendung nachweisen müssen.
+  quote: Der Bundesrat wird beauftragt, für PFAS-haltige Produkte die Einführung einer sogenannten Sunset-Klausel zu prüfen. Dabei sollen Hersteller und Importeure verpflichtet werden, innerhalb einer angemessenen Frist nachzuweisen, dass eine Verwendung von PFAS wesentlich und nicht ersetzbar ist.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ohne den entsprechenden Nachweis soll die Zulassung automatisch enden und die Verwendung nach Ablauf der Frist unzulässig werden.
+  quote: Wird dieser Nachweis nicht erbracht, endet die Zulassung automatisch und die entsprechende Verwendung gilt nach Ablauf der Frist als unzulässig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass PFAS eine Gruppe von über 10'000 langlebigen Chemikalien umfasst, die sich in der Umwelt und in der Bevölkerung anreichern.
+  quote: PFAS umfassen eine sehr grosse Gruppe von über 10'000 verschiedener und sehr langlebiger Chemikalien. Sie reichern sich in der Umwelt und in der der Bevölkerung an.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen die Bestimmungen über Beschränkungen und Verbote im Chemikalienrecht möglichst mit dem Recht der Europäischen Union harmonisiert werden.
+  quote: Der Bundesrat will am eingeschlagenen Weg festhalten, die Bestimmungen über Beschränkungen und Verbote im Chemikalienrecht möglichst mit dem Recht der Europäischen Union (EU) zu harmonisieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für parallele Arbeiten zu einer Sunset-Klausel, da in der EU bereits ein umfassender Beschränkungsvorschlag für PFAS erarbeitet wird.
+  quote: Aufgrund dieser fortgeschrittenen Arbeiten erachtet es der Bundesrat nicht als angezeigt, in der Schweiz parallele Arbeiten zu einer Sunset-Klausel zu starten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: Notwendig
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 5baf3e84e895
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5442
+      outputTokens: 1385
+      seconds: 49.1
+      calls: 3
+      chf: 0.00742
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«interdit»: Der deutsche Satz sagt ''verboten'', was ''interdit'' bedeutet; aber der deutsche Satz sagt ''wäre verboten'' im Sinne von ''dürfte nicht mehr zugelassen sein'', während die Übersetzung ''serait interdit'' sagt. Beide sind inhaltlich gleich. Warte: Der deutsche Originalsatz sagt ''wäre das Produkt verboten'' – das ist korrekt übersetzt. Aber: Der deutsche Satz in summaryEasy.5 ist ''Ohne diesen Beweis wäre das Produkt verboten'' und die Übersetzung ''Sans cette preuve, le produit serait interdit.'' – das ist korrekt. Nein, ich muss prüfen: Im Kontext von fr.summary.1 steht ''l''homologation prendrait fin automatiquement'' (Zulassung endet automatisch), hier in fr.summaryEasy.5 steht ''serait interdit'' (wäre verboten). ''Zulassung endet'' vs. ''verboten'' – das ist ein Unterschied. Aber der deutsche Satz für fr.summaryEasy.5 lautet explizit ''Ohne diesen Beweis wäre das Produkt verboten.'' – also ist die Übersetzung korrekt. Hmm, aber ''verboten'' im Deutschen ist stärker als ''Zulassung endet''. Der deutsche Satz sagt aber tatsächlich ''verboten''. Also ok.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«vietato»: Der deutsche Satz sagt «wäre verboten», aber im Kontext des Postulats (vgl. it.summary.1) geht es um Ende der Zulassung, nicht um ein Verbot. Die Übersetzung sagt aber «il prodotto sarebbe vietato», was ein Verbot bedeutet, nicht nur das Ende der Zulassung.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e59b5c08472637e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263356
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10438
+    outputTokens: 1893
+    seconds: 24.0
+    calls: 5
+    chf: 0.002845
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

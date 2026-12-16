@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 26.3067, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263067
+number: '26.3067'
+title:
+  de: Liste der sicheren Herkunftsstaaten ausweiten
+  fr: Élargir la liste des États de provenance sûrs
+  it: Ampliare l'elenco degli Stati d'origine o di provenienza sicuri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass fünf weitere Staaten als sichere Herkunftsstaaten eingestuft werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Ägypten, Algerien, Marokko, Tunesien und die Türkei in die Liste der verfolgungssicheren Heimat- oder Herkunftsstaaten aufzunehmen.
+      facts: [f1]
+    - text: Laut Bundesrat erfüllen keiner dieser Staaten die Bedingungen für eine solche Einstufung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Liste der sicheren Herkunftsstaaten erweitern.
+      facts: [f1]
+    - text: Ägypten, Algerien, Marokko, Tunesien und die Türkei sollen auf die Liste.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass diese Staaten die Bedingungen nicht erfüllen.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que cinq États supplémentaires soient classés comme États de provenance sûrs.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'ajouter l'Égypte, l'Algérie, le Maroc, la Tunisie et la Turquie à la liste des États d'origine ou de provenance sûrs en matière de persécution.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, aucun de ces États ne remplit les conditions pour un tel classement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut élargir la liste des États de provenance sûrs.
+      facts: [f1]
+    - text: L'Égypte, l'Algérie, le Maroc, la Tunisie et la Turquie doivent y figurer.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que ces États ne remplissent pas les conditions.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di classificare altri cinque Stati come Stati d'origine o di provenienza sicuri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di integrare l'elenco degli Stati d'origine o di provenienza sicuri con l'Egitto, l'Algeria, il Marocco, la Tunisia e la Turchia.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, nessuno di questi Stati adempie alle condizioni per tale classificazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole ampliare l'elenco degli Stati d'origine o di provenienza sicuri.
+      facts: [f1]
+    - text: Egitto, Algeria, Marocco, Tunisia e Turchia devono essere inseriti nella lista.
+      facts: [f1]
+    - text: Il Consiglio federale dice che questi Stati non adempiono alle condizioni.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Ägypten, Algerien, Marokko, Tunesien und die Türkei in die Liste der verfolgungssicheren Heimat- oder Herkunftsstaaten aufzunehmen.
+  quote: |-
+    Der Bundesrat wird beauftragt, die Liste der verfolgungssicheren Heimat- oder Herkunftsstaaten um folgende Staaten zu ergänzen (Anh. 2 AsylV1):
+    Ägypten
+    Algerien
+    Marokko
+    Tunesien
+    Türkei
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die EU Ägypten, Marokko und Tunesien im Februar 2026 als sichere Herkunftsstaaten deklariert hat.
+  quote: Die EU hat Ägypten, Marokko und Tunesien im Februar 2026 als sichere Herkunftsstaat deklariert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist die Türkei aufgrund ihrer Bindung an die Europäische Menschenrechtskonvention und ihres Status als EU-Beitrittskandidat als sicherer Herkunftsstaat zu deklarieren.
+  quote: Es ist folglich angezeigt, die Türkei als sicheren Herkunftsstaat zu deklarieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erfüllen keiner der fünf genannten Staaten die Bedingungen zur Einstufung als sicherer Heimat- oder Herkunftsstaat.
+  quote: Keiner der fünf in der Motion genannten Staaten erfüllt die im aktuellen Safe-Country-Konzept genannten Bedingungen zur Einstufung als sicherer Heimat- oder Herkunftsstaat.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass für Asylsuchende aus einem als Safe Country bezeichneten Land in der Schweiz die Rekursfrist von sieben auf fünf Arbeitstage verkürzt ist.
+  quote: Der einzige Unterschied für Asylsuchende aus einem als Safe Country bezeichneten Land in der Schweiz ist, dass die Rekursfrist von sieben auf fünf Arbeitstage verkürzt ist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e9b151a75b5d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4876
+      outputTokens: 1116
+      seconds: 43.4
+      calls: 3
+      chf: 0.006274
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«aucun de ces États ne remplit»: Der deutsche Satz sagt ''keiner dieser Staaten'' (Singular-Verb ''erfüllt''), die Übersetzung sagt ''aucun de ces États ne remplit'' – grammatikalisch korrekt, aber ''keiner'' ist Singular, ''aucun'' ist Singular. Warte: Der deutsche Satz hat ''erfüllen'' mit Plural-Verb nach ''keiner dieser Staaten''. Die französische Übersetzung hat Singular ''remplit''. Das ist ein grammatischer Unterschied, aber kein sachlicher? Nein, ''keiner'' ist grammatisch Singular, nimmt aber oft Plural-Verb. In der Schweiz ist ''keiner dieser Staaten erfüllen'' umgangssprachlich/regionalsprachlich. Die französische Version ''aucun... ne remplit'' ist korrektes Standardfranzösisch. Aber sachlich: ''keiner'' = ''aucun'', beides Singular-Bedeutung. Kein sachlicher Unterschied. Warte, ich muss nochmals prüfen: ''keiner dieser Staaten erfüllen'' – das ist im Deutschen eigentlich grammatisch falsch (sollte ''erfüllt'' sein), aber im Schweizerdeutschen gebräuchlich. Die Übersetzung ''aucun... ne remplit'' ist korrekt. Keine Tatsachenänderung. Aber Moment – der deutsche Satz sagt ''keiner dieser Staaten'' (Singular), die Übersetzung ''aucun de ces États'' (Singular). Sachlich identisch. verdict: ok.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e822562a420bd167
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263067
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20263722
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9071
+    outputTokens: 1407
+    seconds: 30.5
+    calls: 4
+    chf: 0.002377
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

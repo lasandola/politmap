@@ -217,6 +217,24 @@ def test_sensitivity_broad_keys_by_pattern():
     assert _hits(doc) == {"schema_unknown_key": {"sensitivity{}.broad_x"}}
 
 
+def test_review_kinds_in_texts():
+    """review.kinds (texts.yaml 0.17.0): optional, nur Textarten als Schlüssel, je date und
+    languages. Mutationsprobe: weitere Schlüssel (etwa die Hashes der Datei) sind unbekannt."""
+    doc = example("session")
+    texts = _example(("ref", "BusinessTexts"))
+    doc["businesses"]["k1"]["texts"] = texts
+    assert _hits(doc) == {}
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de", "fr"]}}
+    texts["review"]["kinds"] = kinds
+    assert _hits(doc) == {}
+    path = "businesses{}.texts.review.kinds"
+    kinds["summary"]["hashes"] = {"de": "1a2b3c4d5e6f"}
+    kinds["other"] = {"date": "2026-12-16", "languages": ["de"]}
+    assert _hits(doc) == {"schema_unknown_key": {f"{path}.summary.hashes", f"{path}.other"}}
+    texts["review"]["kinds"] = {"teaser": {"date": None, "languages": "de"}}
+    assert _hits(doc) == {"schema_type": {f"{path}.teaser.date", f"{path}.teaser.languages"}}
+
+
 def _check(reports=None, heads=None, indexes=None) -> Findings:
     f = Findings()
     check_export_schema(reports or {}, heads or {}, indexes or {}, CURRENT, f)

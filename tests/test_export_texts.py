@@ -110,6 +110,27 @@ def test_attach_compact(capsys):
     assert out["summary"]["fr"][0]["facts"]  # Original unverändert
 
 
+def test_export_names_the_file(tmp_path):
+    """texts.fileHash: die ersten 12 Hex-Zeichen (klein) des SHA-256 über die Bytes der Datei,
+    aus der exportiert wurde; auch in Legislatur und Sachbereich (compact)."""
+    import hashlib
+
+    from pipeline.texts import store
+
+    digest = "ABCDEF0123456789" + "0" * 48
+    out, _ = export_record(_record(), SOURCE, file_hash=digest)
+    assert out["fileHash"] == "abcdef012345"
+    assert "fileHash" not in export_record(_record(), SOURCE)[0]
+    compact = {"businesses": {"1": {"id": 1}}}
+    BusinessTexts(texts={1: out}).attach(compact, compact=True)
+    assert compact["businesses"]["1"]["texts"]["fileHash"] == "abcdef012345"
+    # Gelesen und gehasht werden dieselben Bytes
+    store.write(_record(), tmp_path)
+    (record, full), *_ = store.all_records_hashed(tmp_path)
+    data = (tmp_path / "1.yaml").read_bytes()
+    assert full == hashlib.sha256(data).hexdigest() and record["id"] == 1
+
+
 def test_export_record_label():
     out, _ = export_record(_record(), SOURCE, {"claude-chat": "Claude Opus 5.5 (Anthropic)"})
     assert out["generated"]["label"] == "Claude Opus 5.5 (Anthropic)"
