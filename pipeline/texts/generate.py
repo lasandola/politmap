@@ -26,8 +26,11 @@ from pathlib import Path
 from ..paths import DATA
 from . import glossary as gloss
 from .checks import (
+    ai_current,
     apply_rule_checks,
     fail_findings,
+    intervened_kinds,
+    kind_hashes,
     number_set,
     quote_numbers,
     released_kinds,
@@ -754,10 +757,14 @@ def retranslate_fails(
     if not settings.correction_rounds:
         return
     base = settings.base_language
+    # Textarten mit Eingriff von Hand ändert kein Modell (docs/texte.md, Freigabe von Hand)
+    held = intervened_kinds(record)
     fails = [
         x
         for x in rule_fails(record)
-        if x.get("lang") not in (None, base) and x["check"] not in NOT_BY_TRANSLATION
+        if x.get("lang") not in (None, base)
+        and x["check"] not in NOT_BY_TRANSLATION
+        and x.get("text") not in held
     ]
     if not fails:
         return
@@ -1571,6 +1578,8 @@ def ai_check(
         "date": date.today().isoformat(),
         "promptVersion": settings.prompt_version,
         "textsHash": texts_hash(record),
+        # Seit 0.17.0 pro Textart: Eine Bearbeitung von Hand macht nur ihre Textart veraltet
+        "kindHashes": kind_hashes(record, settings),
         "sentences": len(ids),
         "findings": findings,
         "usage": usage.as_dict(checker.price),
@@ -1688,7 +1697,8 @@ def review_record(
     """KI-Prüfung (mit ai_check.confirm samt zweiter Meinung) und höchstens einer Korrektur
     der Befunde (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung.
     Korrigiert und neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen
-    geprüften oder abgelehnten Text ändert kein Modell (wie decide).
+    geprüften oder abgelehnten Text ändert kein Modell (wie decide). Befunde in Textarten mit
+    Eingriff von Hand (review.kinds) gehen nicht an die Korrektur.
 
     Nach der Korrektur laufen Regeln und die ganze KI-Prüfung noch einmal (nicht, wenn die
     Korrektur nichts geändert hat); was dann an Befunden bleibt, sperrt. Scheitert der
@@ -1701,8 +1711,10 @@ def review_record(
     apply_rule_checks(record, settings, src, names)
     first = record["checks"]["ai"]
     gen = record.get("generated") or {}
+    held = intervened_kinds(record)
+    fixable = [x for x in first["findings"] if x.get("text") not in held]
     if (
-        not first["findings"]
+        not fixable
         or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
         or writer is None
         or writer_client is None
@@ -1714,7 +1726,7 @@ def review_record(
     saved = copy.deepcopy(record["texts"])
     saved_markers = copy.deepcopy(gen.get("markers"))
     usage = Usage.from_dict(gen.get("usage"))
-    log: dict = {"rounds": 1, "before": [dict(x) for x in first["findings"]]}
+    log: dict = {"rounds": 1, "before": [dict(x) for x in fixable]}
 
     def restore() -> None:
         record["texts"] = saved
@@ -1724,7 +1736,7 @@ def review_record(
             record["generated"]["markers"] = saved_markers
 
     try:
-        log |= _correct_ai(src, record, settings, writer, writer_client, first["findings"], usage)
+        log |= _correct_ai(src, record, settings, writer, writer_client, fixable, usage)
     except ModelError as e:
         usage.add(e.usage)
         restore()
@@ -1765,46 +1777,61 @@ class _Unchanged(Exception):
     """Neuschreiben ohne Aussicht auf mehr freie Textarten: abbrechen, Stand von vorher."""
 
 
-def rewrite_kinds(record: dict, settings: TextSettings) -> tuple[str, ...]:
+def rewrite_kinds(
+    record: dict, settings: TextSettings, forced: tuple[str, ...] | None = None
+) -> tuple[str, ...]:
     """Textarten, die das Neuschreiben (correction.rewrite) neu schreibt, sonst leer.
 
     Nur einmal pro Geschäft (generated.rewrite), nur bei review.status unreviewed, ohne
     Fehler, mit übersetzter Fassung und aktueller KI-Prüfung aus einer anderen Modellfamilie,
     und nur, wenn jeder Befund fail an einer Textart hängt (wie bei der Freigabe pro Textart).
     Ein Befund ohne Textart, etwa ein Zitat, das nicht in der Quelle steht, lässt sich durch
-    neues Schreiben nicht beheben.
+    neues Schreiben nicht beheben. Nie eine Textart mit Eingriff von Hand (review.kinds); die
+    KI-Prüfung muss für alle Textarten ohne Eingriff aktuell sein (ai_current).
 
     Nicht übersetzt (untranslated_reason, die deutsche Fassung war gesperrt): Es gibt weder
     Übersetzung noch KI-Prüfung. Neu geschrieben werden die Textarten mit Regelbefund fail in
-    de; die Familie des Prüfers prüft der Lauf (run)."""
+    de; die Familie des Prüfers prüft der Lauf (run).
+
+    forced (Lauf mit --rewrite, ein Klick im Dashboard): diese Textarten, soweit sie gesperrt
+    sind, auch wenn das Neuschreiben schon lief oder correction.rewrite aus ist."""
     gen = record.get("generated") or {}
     checks = record.get("checks") or {}
     ai = checks.get("ai") or {}
     writer = (gen.get("writer") or {}).get("family")
     checker = (ai.get("model") or {}).get("family")
+    if forced is None and (not settings.rewrite_rounds or gen.get("rewrite")):
+        return ()
     if (
-        not settings.rewrite_rounds
-        or checks.get("status") != "fail"
+        checks.get("status") != "fail"
         or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
         or record.get("error")
-        or gen.get("rewrite")
         or not writer
     ):
         return ()
+    held = intervened_kinds(record)
+    free = [k for k in TEXT_KINDS if k not in held]
     if (gen.get("translation") or {}).get("skipped"):
         base = settings.base_language
         failing = [x for x in rule_fails(record) if x.get("lang") == base]
         blocked = {x.get("text") for x in failing}
         if ai or not failing or not blocked <= set(TEXT_KINDS):
             return ()
-        return tuple(k for k in TEXT_KINDS if k in blocked)
-    if not ai or ai.get("textsHash") != texts_hash(record) or not checker or writer == checker:
+        wanted = blocked if forced is None else set(forced)
+        return tuple(k for k in free if k in wanted)
+    if not ai or not checker or writer == checker:
+        return ()
+    if not all(ai_current(record, k, settings) for k in free):
         return ()
     failing = fail_findings(record, settings)
     blocked = {x.get("text") for x in failing}
     if not failing or not blocked <= set(TEXT_KINDS):
         return ()
-    return tuple(k for k in TEXT_KINDS if k in blocked)
+    if forced is None:
+        wanted = blocked
+    else:
+        wanted = set(forced) - set(released_kinds(record, settings)[0])
+    return tuple(k for k in free if k in wanted)
 
 
 def rewrite_hint(record: dict, settings: TextSettings, kinds, findings: list[dict]) -> str:
@@ -1835,8 +1862,10 @@ def rewrite_record(
     checker_client: LlmClient,
     checker_info: dict | None = None,
     names=None,
+    forced: tuple[str, ...] | None = None,
 ) -> dict:
     """Schreibt die gesperrten Textarten einmal neu (rewrite_kinds), nach der KI-Korrektur.
+    forced: nur diese Textarten, auch wenn das Neuschreiben schon lief (Lauf mit --rewrite).
 
     Der Schreiber bekommt Belegliste und Auftrag wie beim ersten Text, dazu die Befunde
     (rewrite_hint). Übernommen werden nur die gesperrten Textarten, in fr und it neu übersetzt
@@ -1851,7 +1880,7 @@ def rewrite_record(
     die gesperrten Textarten neu geschrieben und danach alle Textarten übersetzt und geprüft;
     so werden auch die schon fehlerfreien frei. Ende ohne Übersetzung, wenn danach ein
     Regelbefund in de noch das ganze Geschäft sperrt (untranslated_reason)."""
-    kinds = rewrite_kinds(record, settings)
+    kinds = rewrite_kinds(record, settings, forced)
     if not kinds:
         return record
     base = settings.base_language
@@ -1873,6 +1902,7 @@ def rewrite_record(
     named = {(x["text"], x.get("sentence")) for x in findings if x["check"] == "person_name"}
     log: dict = {
         "date": date.today().isoformat(),
+        **({"forced": True} if forced is not None else {}),
         "kinds": list(kinds),
         "before": [
             {k: x[k] for k in ("check", "lang", "text", "sentence") if k in x} for x in findings
@@ -1978,18 +2008,22 @@ def decide(
     settings,
     force: bool,
     replace_other_writer: bool = True,
+    regenerate: bool = False,
 ) -> str:
-    """generate, skip oder source_changed. Geprüfte Texte werden nie überschrieben.
+    """generate, skip oder source_changed. Geprüfte Texte werden nie überschrieben, ebenso
+    Texte mit Eingriff von Hand (review.kinds): Ändert sich ihre Quelle, source_changed.
 
     replace_other_writer=False (Lauf `monitor texts run`): Ein fehlerfreier Text eines
     anderen Modells mit gleicher Quelle und Prompt-Version bleibt stehen. Neu schreiben
     ist dann ein eigener Schritt.
+    regenerate (Lauf mit --regenerate, ein Klick im Dashboard): immer neu schreiben, von
+    Grund auf, auch geprüfte, abgelehnte und Texte mit Eingriff.
     """
-    if existing is None:
+    if existing is None or regenerate:
         return "generate"
     review = (existing.get("review") or {}).get("status", "unreviewed")
     changed = (existing.get("source") or {}).get("hash") != src.hash()
-    if review in ("reviewed", "rejected", "source_changed"):
+    if review in ("reviewed", "rejected", "source_changed") or intervened_kinds(existing):
         return "source_changed" if changed and review != "source_changed" else "skip"
     gen = existing.get("generated") or {}
     same_writer = (gen.get("writer") or {}).get("key") == writer.key

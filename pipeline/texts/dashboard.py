@@ -1,0 +1,490 @@
+"""Daten für das Dashboard KI-Texte der Redaktion (docs/texte.md, «Dashboard-Daten»).
+
+`python -m pipeline.texts dashboard --export <Ordner> --out <Datei> [--raw <Rohdaten>]` liest
+content/businesses/, die Exporte der Sessionen (<rat>-<session>.json) und auf Wunsch die
+Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion liegt: Sie
+enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
+Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
+Export.
+"""
+
+import json
+import re
+import subprocess
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+
+from ..paths import ROOT
+from . import store
+from .checks import (
+    BLOCKED,
+    HAND,
+    MISSING,
+    REJECTED,
+    RELEASED,
+    KindRelease,
+    ai_findings_as_rules,
+    release_state,
+)
+from .settings import TEXT_KINDS, TextSettings
+from .source import (
+    BUSINESS_URL,
+    business_ids,
+    find_snapshots,
+    load_sources,
+    snapshot_session,
+)
+
+STATES = {
+    RELEASED: "freigegeben",
+    HAND: "hand",
+    BLOCKED: "gesperrt",
+    MISSING: "fehlt",
+    REJECTED: "abgelehnt",
+}
+# Reihenfolge im Dashboard: zuerst, was Arbeit braucht
+ORDER = {"nichts": 0, "ohne": 1, "quelle": 2, "abgelehnt": 3, "teil": 4, "ganz": 5, "offen": 6}
+EXPORT_FILE = re.compile(r"(nr|sr)-(\d{4})\.json")
+HISTORY = {
+    "approved": "freigegeben",
+    "edited": "bearbeitet",
+    "rejected": "abgelehnt",
+    "reset": "Eingriff aufgehoben",
+    "regenerated": "von Grund auf neu geschrieben",
+}
+
+
+@dataclass
+class Catalog:
+    """Sessionen der Legislatur und ihre Geschäfte, aus Export und Rohdaten."""
+
+    sessions: dict[int, str] = field(default_factory=dict)
+    members: dict[int, set[int]] = field(default_factory=dict)
+    info: dict[int, dict] = field(default_factory=dict)  # number, title, url
+    # online: Textarten mit Text im Export der neusten Session des Geschäfts
+    online: dict[int, tuple[int, set[str]]] = field(default_factory=dict)
+
+
+def _legislature_of(session: int) -> int:
+    return session // 100
+
+
+def read_exports(folder: Path, legislature: int | None, catalog: Catalog) -> None:
+    """Sessionen, Geschäfte, Titel und was online ist, aus den Exporten <rat>-<session>.json."""
+    files = sorted(
+        (int(m.group(2)), m.group(1), p)
+        for p in folder.glob("*.json")
+        if (m := EXPORT_FILE.fullmatch(p.name))
+    )
+    for session, _, path in files:
+        if legislature is not None and _legislature_of(session) != legislature:
+            continue
+        report = json.loads(path.read_text(encoding="utf-8"))
+        name = (report.get("title") or {}).get("de")
+        if name:
+            catalog.sessions.setdefault(session, name)
+        for key, b in (report.get("businesses") or {}).items():
+            bid = int(key)
+            catalog.members.setdefault(bid, set()).add(session)
+            info = catalog.info.setdefault(bid, {})
+            info.setdefault("number", b.get("number"))
+            info.setdefault("title", (b.get("title") or {}).get("de"))
+            info.setdefault("url", (b.get("urls") or {}).get("curiaVista"))
+            texts = b.get("texts")
+            shown = (
+                {
+                    k
+                    for k in TEXT_KINDS
+                    if k not in ((texts.get("checks") or {}).get("withheld") or [])
+                }
+                if texts
+                else set()
+            )
+            seen, before = catalog.online.get(bid, (0, set()))
+            if session > seen:
+                catalog.online[bid] = (session, shown)
+            elif session == seen:
+                catalog.online[bid] = (session, before | shown)
+
+
+def _session_name(folder: Path) -> tuple[str | None, int | None]:
+    path = folder / "session.json"
+    if not path.is_file():
+        return None, None
+    payload = json.loads(path.read_text(encoding="utf-8")).get("payload")
+    payload = payload[0] if isinstance(payload, list) and payload else payload
+    if not isinstance(payload, dict):
+        return None, None
+    return payload.get("name"), payload.get("legislature")
+
+
+def read_raw(snapshots: list[Path], legislature: int | None, catalog: Catalog) -> None:
+    """Sessionen und Geschäfte aus den Rohdaten (Geschäfte mit Abstimmungen, beide Räte)."""
+    for folder in snapshots:
+        session = snapshot_session(folder)
+        if session is None:
+            continue
+        name, leg = _session_name(folder)
+        if legislature is not None and (leg or _legislature_of(session)) != legislature:
+            continue
+        if name:
+            catalog.sessions.setdefault(session, name)
+        for bid in business_ids(folder):
+            catalog.members.setdefault(bid, set()).add(session)
+            info = catalog.info.setdefault(bid, {})
+            if info.get("title") is None:
+                path = folder / "businesses" / f"{bid}_de.json"
+                payload = json.loads(path.read_text(encoding="utf-8")).get("payload") or {}
+                info["number"] = info.get("number") or payload.get("number")
+                info["title"] = payload.get("title")
+
+
+def newest_legislature(export: Path | None, snapshots: list[Path]) -> int | None:
+    found = [
+        _legislature_of(int(m.group(2)))
+        for p in (export.glob("*.json") if export else [])
+        if (m := EXPORT_FILE.fullmatch(p.name))
+    ]
+    found += [_legislature_of(s) for f in snapshots if (s := snapshot_session(f)) is not None]
+    return max(found) if found else None
+
+
+def _error_text(error: str | None, settings: TextSettings) -> str | None:
+    if not error:
+        return None
+    m = re.fullmatch(r"nur (\d+) geprüfte Fakten", error)
+    if not m:
+        return error
+    n = int(m.group(1))
+    key = "too_few_facts_one" if n == 1 else "too_few_facts"
+    return settings.review_text("reasons", key).format(n=n, min=settings.raw["facts"]["min"])
+
+
+def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> list[str]:
+    """Gründe einer Sperre, deutsch: Befunde (review.labels) und weitere Gründe."""
+    texts = record.get("texts") or {}
+    base = settings.base_language
+    missing = [lang for lang in settings.languages if not (texts.get(lang) or {}).get(kind)]
+    translation = bool(missing) and base not in missing
+    labels = sorted(
+        {
+            settings.review_text("labels", x["check"])
+            for x in kr.findings
+            if not (x["check"] == "missing_text" and (translation or kr.state == MISSING))
+        }
+    )
+    reasons = [settings.review_text("reasons", code) for code in kr.reasons]
+    if translation and kr.state == BLOCKED:
+        reasons.append(
+            settings.review_text("reasons", "translation_missing").format(
+                languages=", ".join(missing)
+            )
+        )
+    return labels + [r for r in reasons if r not in labels]
+
+
+def _findings(record: dict, settings: TextSettings) -> list[dict]:
+    """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung und «hard». Das
+    Detail nennt keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
+    checks = record.get("checks") or {}
+    out = []
+    for source, items in (
+        ("regel", checks.get("rules") or []),
+        ("ki", ai_findings_as_rules(record, settings)),
+    ):
+        for x in items:
+            level = x.get("level")
+            if level not in ("fail", "warn"):
+                continue
+            check = x.get("check", "")
+            out.append(
+                {
+                    "check": check,
+                    "label": settings.review_text("labels", check),
+                    "level": level,
+                    "hard": level == "fail" and settings.is_hard(check),
+                    "source": source,
+                    "lang": x.get("lang"),
+                    "kind": x.get("text"),
+                    "sentence": x.get("sentence"),
+                    "detail": x.get("detail") or "",
+                }
+            )
+    return out
+
+
+def _history(record: dict, settings: TextSettings) -> list[dict]:
+    """Verlauf: Schreiben und Prüfen (generated, checks.ai), dann Eingriffe von Hand
+    (review.history), nach Datum (stabil)."""
+    labels = {k: m.get("label") for k, m in settings.raw["models"].items()}
+    gen = record.get("generated") or {}
+    ai = (record.get("checks") or {}).get("ai") or {}
+    first = gen.get("firstDate") or gen.get("date")
+    writer = gen.get("writer") or {}
+    out = [
+        {
+            "what": "geschrieben",
+            "date": first,
+            "detail": labels.get(writer.get("key")) or writer.get("model") or "",
+        }
+    ]
+    if corr := gen.get("correction"):
+        detail = f"{corr.get('changedSentences', 0)} Sätze geändert"
+        out.append(
+            {
+                "what": "Regelkorrektur",
+                "date": first,
+                "detail": detail + (" · ungültige Antwort" if corr.get("error") else ""),
+            }
+        )
+    if (gen.get("translation") or {}).get("skipped"):
+        out.append(
+            {"what": "nicht übersetzt", "date": first, "detail": "deutsche Fassung gesperrt"}
+        )
+    if ai:
+        model = ai.get("model") or {}
+        out.append(
+            {
+                "what": "KI-Prüfung",
+                "date": ai.get("date"),
+                "detail": labels.get(model.get("key")) or model.get("model") or "",
+            }
+        )
+    if aic := gen.get("aiCorrection"):
+        detail = f"{aic.get('changedSentences', 0)} Sätze geändert"
+        out.append(
+            {
+                "what": "KI-Korrektur",
+                "date": ai.get("date") or first,
+                "detail": detail + (" · ungültige Antwort" if aic.get("error") else ""),
+            }
+        )
+    if rw := gen.get("rewrite"):
+        parts = [
+            "übernommen" if rw.get("accepted") else "verworfen",
+            ", ".join(rw.get("kinds") or []),
+        ]
+        if rw.get("forced"):
+            parts.append("auf Klick")
+        if note := rw.get("stopped") or rw.get("error"):
+            parts.append(str(note))
+        out.append({"what": "neu geschrieben", "date": rw.get("date"), "detail": " · ".join(parts)})
+    for x in (record.get("review") or {}).get("history") or []:
+        kind = x.get("kind")
+        detail = settings.review_text("kind_labels", kind) if kind else ""
+        if x.get("languages"):
+            detail += f": {', '.join(x['languages'])}"
+        if x.get("sentences"):
+            detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
+        out.append(
+            {
+                "what": HISTORY.get(x.get("action"), str(x.get("action"))),
+                "date": x.get("date"),
+                "detail": detail,
+            }
+        )
+    return sorted(out, key=lambda x: str(x.get("date") or ""))
+
+
+def business_entry(
+    record: dict,
+    path: Path,
+    sessions: list[int],
+    settings: TextSettings,
+    online: set[str],
+    source_hash: str | None,
+    url: str | None,
+) -> dict:
+    """Eintrag eines Geschäfts mit Datei."""
+    review = record.get("review") or {}
+    rel = release_state(record, settings, source_hash)
+    changed = source_hash is not None and (record.get("source") or {}).get("hash") != source_hash
+    if record.get("error"):
+        state = "ohne"
+    elif review.get("status") == "rejected":
+        state = "abgelehnt"
+    elif review.get("status") == "source_changed" or changed:
+        state = "quelle"
+    elif len(rel.released) == len(TEXT_KINDS):
+        state = "ganz"
+    else:
+        state = "teil" if rel.released else "nichts"
+    kinds = {}
+    for kind in TEXT_KINDS:
+        kr = rel.kinds[kind]
+        kind_state = {"ohne": "ohne", "abgelehnt": "abgelehnt"}.get(state, STATES[kr.state])
+        kinds[kind] = {
+            "state": kind_state,
+            "online": kind in online,
+            "why": [] if state == "ohne" else _why(record, kind, kr, settings),
+            "langs": {} if state == "ohne" else {k: STATES[v] for k, v in kr.langs.items()},
+        }
+    texts = record.get("texts") or {}
+    rewrite = (record.get("generated") or {}).get("rewrite") or {}
+    return {
+        "id": int(record["id"]),
+        "number": record.get("number"),
+        "title": (record.get("title") or {}).get("de"),
+        "sessions": sessions,
+        "url": (record.get("source") or {}).get("url") or url or BUSINESS_URL.format(record["id"]),
+        "file": _rel(path),
+        "fileHash": store.file_hash(path),
+        "state": state,
+        "error": _error_text(record.get("error"), settings),
+        "kinds": kinds,
+        "texts": {
+            lang: {
+                kind: [
+                    {"text": s.get("text", ""), "facts": list(s.get("facts") or [])}
+                    for s in (texts.get(lang) or {}).get(kind) or []
+                ]
+                for kind in TEXT_KINDS
+            }
+            for lang in settings.languages
+            if lang in texts
+        },
+        "facts": {
+            x["id"]: {"quote": x.get("quote", ""), "field": x.get("field"), "lang": x.get("lang")}
+            for x in record.get("facts") or []
+        },
+        "findings": _findings(record, settings),
+        "review": review,
+        "history": _history(record, settings),
+        "previous": {
+            kind: [{"text": t} for t in items]
+            for kind, items in (rewrite.get("previous") or {}).items()
+        },
+    }
+
+
+def open_entry(bid: int, info: dict, sessions: list[int]) -> dict:
+    """Eintrag eines Geschäfts der Legislatur ohne Datei (noch ohne Text)."""
+    return {
+        "id": bid,
+        "number": info.get("number"),
+        "title": info.get("title"),
+        "sessions": sessions,
+        "url": info.get("url") or BUSINESS_URL.format(bid),
+        "file": None,
+        "fileHash": None,
+        "state": "offen",
+        "error": None,
+        "kinds": {
+            k: {"state": "offen", "online": False, "why": [], "langs": {}} for k in TEXT_KINDS
+        },
+        "texts": {},
+        "facts": {},
+        "findings": [],
+        "review": None,
+        "history": [],
+        "previous": {},
+    }
+
+
+def _rel(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return f"content/businesses/{path.name}"
+
+
+def _number_key(number: str | None) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", number or ""))
+
+
+def git_commit() -> str | None:
+    """Kurzer Hash des ausgecheckten Commits (Stand von main im Workflow), None ohne git."""
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out.stdout.strip() or None
+
+
+def build(
+    settings: TextSettings,
+    export: Path | None,
+    raw: Path | None = None,
+    content: Path | None = None,
+    legislature: int | None = None,
+    commit: str | None = None,
+    now: datetime | None = None,
+) -> dict:
+    """Inhalt der Dashboard-Datei (docs/texte.md, «Dashboard-Daten»)."""
+    content = content or store.CONTENT
+    snapshots = find_snapshots(raw) if raw is not None else []
+    legislature = legislature or newest_legislature(export, snapshots)
+    catalog = Catalog()
+    if export is not None:
+        read_exports(export, legislature, catalog)
+    read_raw(snapshots, legislature, catalog)
+    records = {int(r["id"]): (p, r) for p, r in store.all_records(content)}
+    sources = (
+        load_sources(
+            snapshots,
+            settings.languages,
+            settings.source_fields,
+            set(records) & set(catalog.members),
+            glossary=False,
+        )
+        if snapshots
+        else {}
+    )
+    businesses = []
+    for bid in sorted(catalog.members):
+        sessions = sorted(catalog.members[bid])
+        info = catalog.info.get(bid, {})
+        if bid not in records:
+            businesses.append(open_entry(bid, info, sessions))
+            continue
+        path, record = records[bid]
+        src = sources.get(bid)
+        online = catalog.online.get(bid, (0, set()))[1]
+        businesses.append(
+            business_entry(
+                record,
+                path,
+                sessions,
+                settings,
+                online,
+                src.hash() if src else None,
+                info.get("url"),
+            )
+        )
+    businesses.sort(
+        key=lambda x: (ORDER[x["state"]], -max(x["sessions"]), _number_key(x["number"]), x["id"])
+    )
+    stamp = (now or datetime.now(UTC)).replace(microsecond=0)
+    return {
+        "generatedAt": stamp.isoformat().replace("+00:00", "Z"),
+        "commit": commit if commit is not None else git_commit(),
+        "configVersion": settings.version,
+        "sessions": {str(k): v for k, v in sorted(catalog.sessions.items())},
+        "labels": dict((settings.raw.get("review") or {}).get("labels") or {}),
+        "hard": list((settings.raw.get("review") or {}).get("hard_checks") or []),
+        "businesses": businesses,
+    }
+
+
+def write(data: dict, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    out.write_text(text + "\n", encoding="utf-8")
+
+
+def summary_line(data: dict) -> str:
+    counts: dict[str, int] = {}
+    for b in data["businesses"]:
+        counts[b["state"]] = counts.get(b["state"], 0) + 1
+    states = ", ".join(f"{k} {counts[k]}" for k in ORDER if counts.get(k))
+    return (
+        f"Dashboard KI-Texte: {len(data['businesses'])} Geschäfte in {len(data['sessions'])} "
+        f"Sessionen ({states or 'keine'})"
+    )

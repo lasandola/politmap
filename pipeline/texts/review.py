@@ -1,0 +1,444 @@
+"""Entwurf aus dem Dashboard KI-Texte übernehmen (docs/texte.md, «Freigabe von Hand»).
+
+`python -m pipeline.texts apply-draft <entwurf.json> --summary <md> [--raw <Rohdaten>]`:
+Freigeben, Ablehnen, Eingriff aufheben und Sätze bearbeiten, pro Geschäft gegen den Stand der
+Datei, den das Dashboard gezeigt hat (base = SHA-256 der Datei). Geändert werden nur
+review.kinds, review.history, die Sätze, checks.ai.kindHashes (Nachtrag vor der Bearbeitung)
+und die Befunde der Regeln (danach neu, mit Rohdaten). Kein Sprachmodell.
+
+Die Zusammenfassung ist öffentlich (Log, Commit): Nummer, Textart, Aktion, Sprachen, Nummern
+der Sätze und neue harte Befunde, nie Satztext und nie Namen. Eine Bearbeitung, die einen Befund
+person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen von Ratsmitgliedern dürfen nie
+ins öffentliche Repo.
+"""
+
+import copy
+import json
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from . import store
+from .checks import (
+    apply_rule_checks,
+    fail_findings,
+    hand_languages,
+    kind_hashes,
+    lang_hash,
+    rule_findings,
+    texts_hash,
+)
+from .settings import TEXT_KINDS, TextSettings
+from .source import BusinessSource
+
+ACTIONS = ("approve", "reject", "reset")
+ACTION_WORDS = {
+    "approve": "freigegeben",
+    "reject": "abgelehnt",
+    "reset": "Eingriff aufgehoben",
+    "edit": "bearbeitet",
+}
+_ID = re.compile(r"[0-9]{1,12}")
+_HASH = re.compile(r"[0-9a-f]{64}")
+# Teile des Entwurfs für Seitentexte (inhalte.yml); hier ohne Bedeutung
+IGNORED = {"files", "base"}
+
+
+class DraftError(ValueError):
+    """Ungültiger Entwurf oder Konflikt mit der Datei; Meldung deutsch, ohne Satztext."""
+
+
+@dataclass
+class Change:
+    """Was ein Entwurf an einem Geschäft ändert (für Zusammenfassung und Commit)."""
+
+    number: str
+    kind: str
+    action: str  # approve, reject, reset, edit
+    languages: list[str]
+    sentences: list[int] = field(default_factory=list)
+
+
+@dataclass
+class Result:
+    changes: list[Change] = field(default_factory=list)
+    hard: list[str] = field(default_factory=list)  # neue harte Befunde, ohne Detail
+    written: list[Path] = field(default_factory=list)
+
+
+def _keys(obj: dict, allowed: set[str], where: str) -> None:
+    extra = sorted(set(obj) - allowed)
+    if extra:
+        raise DraftError(f"{where}: unbekannte Angabe {', '.join(extra)}")
+
+
+def parse(data, settings: TextSettings) -> dict[int, dict]:
+    """Form des Entwurfs prüfen. Ergebnis: Geschäft -> {base, actions, edits}."""
+    if not isinstance(data, dict):
+        raise DraftError("Entwurf: JSON-Objekt erwartet")
+    _keys(data, {"businesses"} | IGNORED, "Entwurf")
+    businesses = data.get("businesses") or {}
+    if not isinstance(businesses, dict):
+        raise DraftError("Entwurf: businesses muss ein Objekt sein")
+    langs = settings.languages
+    out: dict[int, dict] = {}
+    for key, item in businesses.items():
+        if not isinstance(key, str) or not _ID.fullmatch(key):
+            raise DraftError(f"Entwurf: ungültige Geschäfts-ID {key!r}")
+        where = f"Geschäft {key}"
+        if not isinstance(item, dict):
+            raise DraftError(f"{where}: Objekt erwartet")
+        _keys(item, {"base", "actions", "edits"}, where)
+        base = item.get("base")
+        if not isinstance(base, str) or not _HASH.fullmatch(base):
+            raise DraftError(f"{where}: base muss der SHA-256 der Datei sein (64 Hex-Zeichen)")
+        actions, edits = item.get("actions") or [], item.get("edits") or []
+        if not isinstance(actions, list) or not isinstance(edits, list):
+            raise DraftError(f"{where}: actions und edits müssen Listen sein")
+        if not actions and not edits:
+            raise DraftError(f"{where}: keine Aktion und keine Bearbeitung")
+        seen_kinds: dict[str, str] = {}
+        for i, a in enumerate(actions, start=1):
+            at = f"{where}, Aktion {i}"
+            if not isinstance(a, dict):
+                raise DraftError(f"{at}: Objekt erwartet")
+            _keys(a, {"kind", "action", "languages"}, at)
+            kind, action = a.get("kind"), a.get("action")
+            if kind not in TEXT_KINDS:
+                raise DraftError(f"{at}: unbekannte Textart {kind!r}")
+            if action not in ACTIONS:
+                raise DraftError(f"{at}: unbekannte Aktion {action!r} (approve, reject, reset)")
+            if kind in seen_kinds:
+                raise DraftError(f"{at}: zweite Aktion für {kind}")
+            seen_kinds[kind] = action
+            chosen = a.get("languages")
+            if action == "approve":
+                if (
+                    not isinstance(chosen, list)
+                    or not chosen
+                    or not all(isinstance(x, str) and x in langs for x in chosen)
+                    or len(set(chosen)) != len(chosen)
+                ):
+                    raise DraftError(
+                        f"{at}: approve braucht languages, je einmal aus {', '.join(langs)}"
+                    )
+            elif chosen:
+                raise DraftError(f"{at}: {action} ohne languages")
+        seen_edits: set[tuple] = set()
+        for i, e in enumerate(edits, start=1):
+            at = f"{where}, Bearbeitung {i}"
+            if not isinstance(e, dict):
+                raise DraftError(f"{at}: Objekt erwartet")
+            _keys(e, {"kind", "lang", "sentence", "text", "facts", "delete"}, at)
+            kind, lang, n = e.get("kind"), e.get("lang"), e.get("sentence")
+            if kind not in TEXT_KINDS:
+                raise DraftError(f"{at}: unbekannte Textart {kind!r}")
+            if lang not in langs:
+                raise DraftError(f"{at}: unbekannte Sprache {lang!r}")
+            if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+                raise DraftError(f"{at}: sentence muss eine Satznummer ab 1 sein")
+            if (kind, lang, n) in seen_edits:
+                raise DraftError(f"{at}: {kind} {lang} Satz {n} doppelt")
+            seen_edits.add((kind, lang, n))
+            if seen_kinds.get(kind) in ("reject", "reset"):
+                raise DraftError(f"{at}: {kind} wird bearbeitet und zugleich {seen_kinds[kind]}")
+            if e.get("delete") is not None:
+                if e.get("delete") is not True or "text" in e or "facts" in e:
+                    raise DraftError(f"{at}: delete nur als true, ohne text und facts")
+                continue
+            text, facts = e.get("text"), e.get("facts")
+            if not isinstance(text, str) or not text.strip():
+                raise DraftError(f"{at}: text fehlt")
+            if len(text.strip()) > settings.max_sentence_chars:
+                raise DraftError(
+                    f"{at}: Satz länger als {settings.max_sentence_chars} Zeichen "
+                    "(review.max_sentence_chars)"
+                )
+            if (
+                not isinstance(facts, list)
+                or not all(isinstance(x, str) for x in facts)
+                or len(set(facts)) != len(facts)
+            ):
+                raise DraftError(f"{at}: facts muss eine Liste von Beleg-IDs sein, je einmal")
+        out[int(key)] = {"base": base, "actions": actions, "edits": edits}
+    return out
+
+
+def _entry(review: dict, kind: str) -> dict:
+    return (review.get("kinds") or {}).get(kind) or {}
+
+
+def _hard_keys(record: dict, settings: TextSettings) -> Counter:
+    return Counter(
+        (x.get("check"), x.get("lang"), x.get("text"))
+        for x in fail_findings(record, settings)
+        if settings.is_hard(x.get("check", ""))
+    )
+
+
+def _name_keys(record: dict, settings: TextSettings, source: BusinessSource, names) -> Counter:
+    """Befunde person_name pro (Textart, Sprache), mit den heutigen Namen gerechnet. Vorher und
+    nachher mit denselben Rohdaten, damit ein veralteter gespeicherter Befund nichts verdeckt."""
+    return Counter(
+        (x.get("text"), x.get("lang"))
+        for x in rule_findings(record, settings, source, names)
+        if x.get("check") == "person_name"
+    )
+
+
+def apply_business(
+    record: dict,
+    draft: dict,
+    settings: TextSettings,
+    source: BusinessSource,
+    names,
+    today: str,
+) -> tuple[dict, list[Change], list[str]]:
+    """Entwurf auf eine Datei anwenden (Kopie). Ergebnis: neuer Stand, Änderungen, neue
+    harte Befunde (ohne Detail). Ohne Änderung bleibt der Stand gleich."""
+    record = copy.deepcopy(record)
+    number = str(record.get("number") or record["id"])
+    langs = settings.languages
+    review = record.setdefault("review", store.new_review())
+    texts = record.setdefault("texts", {})
+    fact_ids = {x["id"] for x in record.get("facts") or []}
+    before_hard = _hard_keys(record, settings)
+    before_names = _name_keys(record, settings, source, names) if names is not None else None
+    # Nachtrag: Passt die KI-Prüfung noch zu den Texten vor der Bearbeitung, gilt sie danach
+    # für jede nicht bearbeitete Textart weiter (kindHashes aus dem Stand vor der Bearbeitung).
+    ai = (record.get("checks") or {}).get("ai")
+    if ai and not ai.get("kindHashes") and ai.get("textsHash") == texts_hash(record):
+        ai["kindHashes"] = kind_hashes(record, settings)
+    valid = {kind: hand_languages(record, kind, settings) for kind in TEXT_KINDS}
+
+    # Bearbeitungen: Satznummern nach dem Stand der Datei; erst ersetzen, dann löschen
+    changes: list[Change] = []
+    edited: dict[str, set[str]] = {}
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for e in draft["edits"]:
+        groups.setdefault((e["kind"], e["lang"]), []).append(e)
+    for kind in TEXT_KINDS:
+        for lang in langs:
+            items = groups.get((kind, lang))
+            if not items:
+                continue
+            old = list((texts.get(lang) or {}).get(kind) or [])
+            new = [dict(s) for s in old]
+            deleted = []
+            for e in items:
+                n = e["sentence"]
+                if n > len(old):
+                    raise DraftError(
+                        f"Geschäft {number}: {kind} {lang} hat keinen Satz {n}, neu laden"
+                    )
+                if e.get("delete"):
+                    deleted.append(n)
+                    continue
+                unknown = [f for f in e["facts"] if f not in fact_ids]
+                if unknown:
+                    raise DraftError(
+                        f"Geschäft {number}: {kind} {lang} Satz {n}: Beleg "
+                        f"{', '.join(unknown)} steht nicht in der Belegliste"
+                    )
+                new[n - 1] = {"text": e["text"].strip(), "facts": list(e["facts"])}
+            for n in sorted(deleted, reverse=True):
+                del new[n - 1]
+            if new == old:
+                continue
+            texts.setdefault(lang, {})[kind] = new
+            edited.setdefault(kind, set()).add(lang)
+            touched = sorted(e["sentence"] for e in items)
+            changes.append(Change(number, kind, "edit", [lang], touched))
+            entry = {"date": today, "kind": kind, "action": "edited", "languages": [lang]}
+            entry["sentences"] = touched
+            if deleted:
+                entry["deleted"] = sorted(deleted)
+            review.setdefault("history", []).append(entry)
+
+    # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo: Hat eine Textart in einer
+    # Sprache nach der Bearbeitung mehr Befunde person_name als vorher, ist der ganze Entwurf
+    # ungültig (keine Datei geändert). Andere neue harte Befunde stehen nur in der
+    # Zusammenfassung. Die Meldung nennt weder Satz noch Namen.
+    if edited:
+        if before_names is None:
+            raise DraftError(
+                f"Geschäft {number}: Bearbeitung ohne Namen der Ratsmitglieder aus den "
+                "Rohdaten nicht prüfbar (person_name), nicht übernommen"
+            )
+        after_names = _name_keys(record, settings, source, names)
+        order = [(kind, lang) for kind in TEXT_KINDS for lang in langs]
+        order += sorted(set(after_names) - set(order), key=str)
+        named = [
+            " ".join(str(x) for x in key if x)
+            for key in order
+            if after_names.get(key, 0) > before_names.get(key, 0)
+        ]
+        if named:
+            raise DraftError(
+                "; ".join(
+                    f"{number} {where}: Bearbeitung nennt vermutlich ein Ratsmitglied, "
+                    "nicht übernommen"
+                    for where in named
+                )
+            )
+
+    actions = {a["kind"]: a for a in draft["actions"]}
+    kinds = review.setdefault("kinds", {})
+    for kind in TEXT_KINDS:
+        action = actions.get(kind)
+        mine = edited.get(kind, set())
+        if action and action["action"] == "reject":
+            current = _entry(review, kind)
+            if current.get("status") == "rejected":
+                continue
+            kinds[kind] = {
+                "status": "rejected",
+                "date": today,
+                "languages": [],
+                "hashes": {},
+                "edited": list(current.get("edited") or []),
+            }
+            changes.append(Change(number, kind, "reject", []))
+            review.setdefault("history", []).append(
+                {"date": today, "kind": kind, "action": "rejected", "languages": []}
+            )
+            continue
+        if action and action["action"] == "reset":
+            if kind not in kinds:
+                continue
+            del kinds[kind]
+            changes.append(Change(number, kind, "reset", []))
+            review.setdefault("history", []).append(
+                {"date": today, "kind": kind, "action": "reset", "languages": []}
+            )
+            continue
+        chosen = set(action["languages"]) if action else set()
+        for lang in sorted(chosen):
+            if not (texts.get(lang) or {}).get(kind):
+                raise DraftError(f"Geschäft {number}: {kind} {lang} hat keine Sätze zum Freigeben")
+        # Gültige frühere Freigaben bleiben (bearbeitete Sprachen gelten neu)
+        keep = set(valid[kind]) - mine
+        new_langs = keep | chosen | mine
+        if not new_langs or (not mine and chosen <= keep):
+            continue  # nichts Neues
+        current = _entry(review, kind)
+        kinds[kind] = {
+            "status": "approved",
+            "date": today,
+            "languages": [lang for lang in langs if lang in new_langs],
+            "hashes": {lang: lang_hash(record, kind, lang) for lang in langs if lang in new_langs},
+            "edited": [lang for lang in langs if lang in mine | set(current.get("edited") or [])],
+        }
+        # Eine Bearbeitung gibt ihre Sprache schon frei (Eintrag edited im Verlauf)
+        added = [lang for lang in langs if lang in chosen - keep - mine]
+        if added:
+            changes.append(Change(number, kind, "approve", added))
+            review.setdefault("history", []).append(
+                {"date": today, "kind": kind, "action": "approved", "languages": added}
+            )
+    if not kinds:
+        review.pop("kinds", None)
+    if not changes:
+        return record, [], []
+    # Feste Reihenfolge in der Datei: bisherige Felder, dann kinds, dann history
+    order = ["status", "date", "languages", "note", "kinds", "history"]
+    record["review"] = {k: review[k] for k in order if k in review} | {
+        k: v for k, v in review.items() if k not in order
+    }
+    apply_rule_checks(record, settings, source, names)
+    after_hard = _hard_keys(record, settings)
+    new_hard = []
+    for key, count in sorted(after_hard.items(), key=lambda kv: tuple(str(v) for v in kv[0])):
+        if count > before_hard.get(key, 0):
+            check, lang, kind = key
+            where = ", ".join(str(x) for x in (kind, lang) if x)
+            label = settings.review_text("labels", check)
+            new_hard.append(f"{number}: {check} ({label}){f', {where}' if where else ''}")
+    return record, changes, new_hard
+
+
+def apply_draft(
+    draft: dict[int, dict],
+    settings: TextSettings,
+    sources: dict[int, BusinessSource],
+    names,
+    content: Path | None = None,
+    today: str | None = None,
+) -> Result:
+    """Alle Geschäfte des Entwurfs prüfen und anwenden; geschrieben wird erst, wenn alle
+    gültig sind (sonst DraftError, keine Datei geändert)."""
+    content = content or store.CONTENT
+    today = today or date.today().isoformat()
+    result = Result()
+    pending: list[dict] = []
+    for bid, item in sorted(draft.items()):
+        path = store.path_for(bid, content)
+        if not path.is_file():
+            raise DraftError(f"Geschäft {bid}: keine Datei content/businesses/{bid}.yaml")
+        if store.file_hash(path) != item["base"]:
+            raise DraftError(
+                f"Geschäft {bid}: Datei inzwischen geändert, Dashboard neu laden und den "
+                "Entwurf noch einmal erstellen"
+            )
+        record = store.read(path)
+        if int(record.get("id", -1)) != bid:
+            raise DraftError(f"Geschäft {bid}: Datei nennt eine andere ID")
+        if bid not in sources:
+            raise DraftError(
+                f"Geschäft {bid}: nicht in den Rohdaten (für Zitate und Namen nötig, --raw)"
+            )
+        new, changes, hard = apply_business(record, item, settings, sources[bid], names, today)
+        result.changes += changes
+        result.hard += hard
+        if changes:
+            pending.append(new)
+    for record in pending:
+        result.written.append(store.write(record, content))
+    return result
+
+
+def summary_markdown(result: Result, error: str | None = None) -> str:
+    """Zusammenfassung für Log und Commit: nie Satztext, nie Namen."""
+    if error:
+        return f"## KI-Texte: Entwurf nicht übernommen\n\n{error}\n"
+    lines = ["## KI-Texte: Entwurf übernommen", ""]
+    if not result.changes:
+        return "\n".join(lines + ["Keine Änderung (alles schon so gespeichert).", ""])
+    lines += [
+        "| Geschäft | Textart | Aktion | Sprachen | Sätze |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for c in result.changes:
+        sentences = ", ".join(str(n) for n in c.sentences) or "–"
+        lines.append(
+            f"| {c.number} | {c.kind} | {ACTION_WORDS[c.action]} | "
+            f"{', '.join(c.languages) or '–'} | {sentences} |"
+        )
+    lines.append("")
+    if result.hard:
+        lines += [
+            "Neue harte Befunde (sperren auch nach der Freigabe, docs/texte.md):",
+            *[f"- {x}" for x in result.hard],
+            "",
+        ]
+    else:
+        lines += ["Keine neuen harten Befunde.", ""]
+    return "\n".join(lines)
+
+
+def commit_lines(result: Result) -> list[str]:
+    """Kurzform pro Änderung, z. B. für den Commit-Text: Nummer, Textart, Aktion, Sprachen."""
+    out = []
+    for c in result.changes:
+        langs = f" ({', '.join(c.languages)})" if c.languages else ""
+        out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}")
+    return out
+
+
+def load(path: Path) -> object:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise DraftError(f"Entwurf nicht lesbar: {type(e).__name__}") from None

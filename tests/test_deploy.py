@@ -244,6 +244,131 @@ def test_redaktion_htaccess_is_strict():
     assert "RewriteRule ^ index.php [L]" in text
 
 
+def test_redaktion_htaccess_sends_dashboard_through_index():
+    """ki-texte.json (Dashboard KI-Texte) nie direkt, nur über index.php nach der Anmeldung."""
+    text = (ROOT / "deploy" / "redaktion" / ".htaccess").read_text("utf-8")
+    rules = [line.split() for line in text.splitlines() if line.startswith("RewriteRule ")]
+    assert rules[-1] == ["RewriteRule", "^", "index.php", "[L]"]
+    # Alle Regeln mit eigenem Muster (Durchreichen, data/, assets/, Punktdateien) lassen die
+    # Datei aus; «^» ist die Umleitung auf HTTPS und die letzte Regel nach index.php.
+    for rule in rules:
+        if rule[1] != "^":
+            assert not re.search(rule[1], "ki-texte.json"), rule
+    passthrough = next(r for r in rules if r[2] == "-" and r[3] == "[L]")
+    assert re.search(passthrough[1], "zugang.css") and re.search(passthrough[1], "index.php")
+
+
+def test_website_rebuilds_for_business_texts():
+    """Ändert sich nur content/businesses/, baut deploy.yml neu (Dashboard KI-Texte)."""
+    import yaml
+
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "deploy.yml").read_text("utf-8"))
+    assert "content/businesses/**" in wf[True]["push"]["paths"]  # «on» liest YAML als True
+    steps = {s.get("name", ""): s for s in wf["jobs"]["decide"]["steps"]}
+    assert (
+        '--tree "$(git rev-parse HEAD:content/businesses)"'
+        in steps["Entscheiden, was zu tun ist"]["run"]
+    )
+    build = {s.get("name", ""): s for s in wf["jobs"]["build"]["steps"]}
+    run = build["Redaktion"]["run"]
+    assert run.index("python -m deploy redaktion") < run.index("pipeline.texts dashboard")
+    assert "web/dist/redaktion/ki-texte.json" in run
+    # Pushes mit GITHUB_TOKEN lösen nichts aus: texte.yml startet deploy.yml selbst, nur der
+    # Job «uebernehmen» hat dafür actions: write.
+    texte = yaml.safe_load((ROOT / ".github" / "workflows" / "texte.yml").read_text("utf-8"))
+    for name, job in texte["jobs"].items():
+        rights = job.get("permissions") or {}
+        assert (rights.get("actions") == "write") == (name == "uebernehmen"), name
+    last = texte["jobs"]["uebernehmen"]["steps"][-1]
+    assert "gh workflow run deploy.yml" in last["run"] and "DEPLOY_PAUSED" in str(last["env"])
+
+
+def test_schedule_publish_without_ai_texts():
+    """«Jetzt veröffentlichen»: Zeitplan mit publish, ohne slot und mit texte aus (keine KI)."""
+    import yaml
+
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "zeitplan.yml").read_text("utf-8"))
+    inputs = wf[True]["workflow_dispatch"]["inputs"]
+    assert inputs["texte"]["type"] == "boolean" and inputs["texte"]["default"] is True
+    assert "inputs.texte" in wf["jobs"]["texte"]["if"]
+    php = (ROOT / "deploy" / "zeitplan-ausloeser.php").read_text("utf-8")
+    assert "'texte'" not in php  # der Auslöser startet wie bisher mit KI-Texten
+
+
+def _smoke_site(tmp_path, exposed: bool):
+    """Gebauter Stand und ein kleiner Server, der ihn so ausliefert wie das Hosting."""
+    import http.server
+    import threading
+
+    site = tmp_path / "site"
+    (site / "data" / "sessions").mkdir(parents=True)
+    (site / "redaktion").mkdir()
+    (site / "index.html").write_text('<script src="/assets/index-a.js"></script>', "utf-8")
+    (site / "data" / "status.json").write_text("{}", "utf-8")
+    (site / "data" / "sessions" / "nr-1.json").write_text("{}", "utf-8")
+    (site / "redaktion" / "ki-texte.json").write_text('{"businesses": []}', "utf-8")
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            path = self.path
+            if path.startswith("/redir/"):
+                self.send_response(301)
+                self.send_header("Location", "https://example.invalid" + path[6:])
+                self.end_headers()
+                return
+            if path == "/de/":
+                body = (site / "index.html").read_bytes()
+            elif path == "/assets/index-a.js":
+                body = b"x()"
+            elif path.startswith("/data/"):
+                body = (site / path.lstrip("/")).read_bytes()
+            elif path == "/redaktion/ki-texte.json" and exposed:
+                body = (site / "redaktion" / "ki-texte.json").read_bytes()
+            else:
+                self.send_response(401 if path.startswith("/redaktion/") else 404)
+                self.end_headers()
+                return
+            self.send_response(200)
+            for header in ("Strict-Transport-Security", "Content-Security-Policy"):
+                self.send_header(header, "x")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(body)
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return site, server
+
+
+@pytest.mark.parametrize("exposed", [False, True])
+def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
+    import shutil
+
+    if not shutil.which("curl") or not shutil.which("bash"):
+        pytest.skip("curl oder bash fehlt")
+    site, server = _smoke_site(tmp_path, exposed)
+    url = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        run = subprocess.run(
+            ["bash", str(ROOT / "deploy" / "smoke.sh"), str(site), url],
+            env={"PATH": "/usr/bin:/bin", "HTTP_URL": f"{url}/redir"},
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+    finally:
+        server.shutdown()
+    if exposed:
+        assert run.returncode == 1
+        assert "Dashboard KI-Texte ohne Anmeldung" in run.stderr
+    else:
+        assert run.returncode == 0, run.stderr
+        assert "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar" in run.stdout
+
+
 NOW = 1_800_000_000
 DAY = 86400
 

@@ -1,8 +1,8 @@
 """Regelbasierte Prüfungen der KI-Texte. Unabhängig vom Modell, ohne Sprachmodell.
 
-Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht ohne
-menschliche Prüfung, Befunde ohne Textart sperren das ganze Geschäft, released_kinds) oder
-warn (Hinweis für das Review).
+Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht, Befunde
+ohne Textart sperren das ganze Geschäft; einen weichen Befund hebt eine gültige Freigabe von
+Hand in seiner Sprache auf, release_state) oder warn (Hinweis für das Review).
 Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
 (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
@@ -11,6 +11,7 @@ nur die Datei selbst und läuft deshalb auch in CI.
 import hashlib
 import json
 import re
+from dataclasses import dataclass, field
 
 from . import glossary as gloss
 from .markers import marker_pattern
@@ -196,6 +197,76 @@ def readability(text: str, lang: str, sentences: int) -> float | None:
 def texts_hash(record: dict) -> str:
     raw = json.dumps(record.get("texts") or {}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def _plain_sentences(sentences: list[dict] | None) -> list[dict]:
+    """Sätze für die Hashes: nur Text und Belege, unverändert (docs/texte.md, Freigabe von
+    Hand)."""
+    return [
+        {"text": s.get("text", ""), "facts": [str(i) for i in s.get("facts") or []]}
+        for s in sentences or []
+    ]
+
+
+def lang_hash(record: dict, kind: str, lang: str) -> str:
+    """Hash der Sätze einer Textart in einer Sprache (Text und Belege), für review.kinds
+    (hashes): SHA-256 über json.dumps der Liste [{"text", "facts"}] mit sort_keys und
+    ensure_ascii=False, die ersten 12 Hex-Zeichen. Ohne Sätze die Liste []."""
+    raw = json.dumps(
+        _plain_sentences(_sentences(record, lang, kind)), ensure_ascii=False, sort_keys=True
+    )
+    return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def kind_hash(record: dict, kind: str, languages: list[str]) -> str:
+    """Hash einer Textart über alle Sprachen (checks.ai.kindHashes): wie lang_hash, über das
+    Objekt {Sprache: Liste der Sätze} aller Sprachen der Konfiguration."""
+    payload = {lang: _plain_sentences(_sentences(record, lang, kind)) for lang in languages}
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def kind_hashes(record: dict, settings: TextSettings) -> dict[str, str]:
+    return {k: kind_hash(record, k, settings.languages) for k in TEXT_KINDS}
+
+
+def ai_current(record: dict, kind: str, settings: TextSettings) -> bool:
+    """Passt die KI-Prüfung zur Textart? Mit checks.ai.kindHashes (seit 0.17.0) pro Textart,
+    ältere Prüfungen über checks.ai.textsHash (alle Texte)."""
+    ai = (record.get("checks") or {}).get("ai") or {}
+    if not ai:
+        return False
+    hashes = ai.get("kindHashes")
+    if hashes:
+        return hashes.get(kind) == kind_hash(record, kind, settings.languages)
+    return ai.get("textsHash") == texts_hash(record)
+
+
+def intervened_kinds(record: dict) -> set[str]:
+    """Textarten mit Eingriff von Hand (review.kinds approved oder rejected). Kein Modell
+    ändert sie (docs/texte.md, Freigabe von Hand)."""
+    kinds = (record.get("review") or {}).get("kinds") or {}
+    return {
+        k
+        for k, v in kinds.items()
+        if k in TEXT_KINDS and (v or {}).get("status") in ("approved", "rejected")
+    }
+
+
+def hand_languages(record: dict, kind: str, settings: TextSettings) -> list[str]:
+    """Sprachen, in denen die Textart gültig von Hand freigegeben ist: review.kinds[kind] hat
+    Status approved, nennt die Sprache unter languages, und hashes[Sprache] gleicht dem Hash
+    der heutigen Sätze (lang_hash). Ändert sich der Text, verfällt die Freigabe."""
+    entry = ((record.get("review") or {}).get("kinds") or {}).get(kind) or {}
+    if entry.get("status") != "approved":
+        return []
+    hashes = entry.get("hashes") or {}
+    listed = set(entry.get("languages") or [])
+    return [
+        lang
+        for lang in settings.languages
+        if lang in listed and hashes.get(lang) == lang_hash(record, kind, lang)
+    ]
 
 
 def _sentences(record: dict, lang: str, kind: str) -> list[dict]:
@@ -532,7 +603,19 @@ def rule_findings(
         f += german_word_findings(record, settings, source)
 
     ai = (record.get("checks") or {}).get("ai")
-    if ai and ai.get("textsHash") != texts_hash(record):
+    if ai and ai.get("kindHashes"):
+        # Seit 0.17.0 pro Textart: Eine Bearbeitung sperrt nur die bearbeitete Textart
+        for kind in TEXT_KINDS:
+            if not ai_current(record, kind, settings):
+                f.append(
+                    _finding(
+                        settings,
+                        "ai_check_outdated",
+                        "Textart nach der KI-Prüfung geändert",
+                        text=kind,
+                    )
+                )
+    elif ai and ai.get("textsHash") != texts_hash(record):
         f.append(_finding(settings, "ai_check_outdated", "Texte nach der KI-Prüfung geändert"))
     elif not ai and record.get("texts"):
         f.append(_finding(settings, "ai_check_missing", "KI-Prüfung fehlt: monitor texts check-ai"))
@@ -671,39 +754,178 @@ def fail_findings(record: dict, settings: TextSettings) -> list[dict]:
     return rules + [x for x in ai_findings_as_rules(record, settings) if x["level"] == "fail"]
 
 
-def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...], str]:
-    """Textarten, die erscheinen dürfen, sonst leer mit dem Grund (docs/texte.md, «Freigabe
-    pro Textart»).
+# Freigabe pro Textart und Sprache (docs/texte.md, «Freigabe pro Textart» und «Freigabe von
+# Hand»). Ausgang pro Textart und Sprache: released (automatisch), hand (gültig von Hand
+# freigegeben), blocked (gesperrt), missing (kein Satz), rejected (von Hand abgelehnt).
+RELEASED, HAND, BLOCKED, MISSING, REJECTED = "released", "hand", "blocked", "missing", "rejected"
+PUBLISHED_REVIEW = ("unreviewed", "reviewed")
 
-    ok oder warn: alle Textarten. fail: mit release.per_kind (seit 0.15.0) die Textarten ohne
-    Befund fail, wenn jeder Befund fail an einer Textart hängt, der Teaser keinen hat und die
-    KI-Prüfung gelaufen ist, zu den heutigen Texten passt und aus einer anderen Modellfamilie
-    stammt (wie für die direkte Veröffentlichung, K18). Sonst nichts. Ein Befund ohne Textart
-    (z. B. ein Zitat, das nicht in der Quelle steht) sperrt das ganze Geschäft."""
-    checks = record.get("checks") or {}
-    state = checks.get("status")
-    if state in ("ok", "warn"):
-        return TEXT_KINDS, ""
-    if state != "fail" or not settings.release_per_kind:
-        return (), f"Prüfung {state}"
-    failing = fail_findings(record, settings)
-    blocked = {x.get("text") for x in failing}
-    if not failing or not blocked <= set(TEXT_KINDS):
-        return (), "Prüfung fail"
-    if "teaser" in blocked:
-        return (), "Prüfung fail im Teaser"
-    ai = checks.get("ai") or {}
+
+@dataclass
+class KindRelease:
+    """Ausgang einer Textart: state und langs (pro Sprache) wie oben. findings: die Befunde
+    fail, die sie sperren (mit «hard»), auch solche ohne Textart. reasons: weitere Gründe
+    (Codes aus review.reasons). hand: gültig von Hand freigegebene Sprachen."""
+
+    state: str
+    langs: dict[str, str]
+    findings: list[dict] = field(default_factory=list)
+    reasons: list[str] = field(default_factory=list)
+    hand: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Release:
+    kinds: dict[str, KindRelease]
+    released: tuple[str, ...]
+    reason: str  # leer, wenn etwas erscheint
+
+
+def _ai_problem(record: dict, kind: str, settings: TextSettings) -> str | None:
+    """Warum die KI-Prüfung für die Textart nicht genügt (wie K18), None = genügt."""
+    ai = (record.get("checks") or {}).get("ai") or {}
+    if not ai:
+        return "ai_check_missing"
+    if not ai_current(record, kind, settings):
+        return "ai_check_outdated"
     writer = ((record.get("generated") or {}).get("writer") or {}).get("family")
     checker = (ai.get("model") or {}).get("family")
-    if not ai or ai.get("textsHash") != texts_hash(record):
-        return (), "Prüfung fail, KI-Prüfung fehlt oder ist veraltet"
     if not writer or not checker or checker == writer:
-        return (), "Prüfung fail, KI-Prüfung aus derselben oder unbekannter Modellfamilie"
+        return "ai_check_same_family"
+    return None
+
+
+_AI_REASONS = {
+    "ai_check_missing": "Prüfung fail, KI-Prüfung fehlt oder ist veraltet",
+    "ai_check_outdated": "Prüfung fail, KI-Prüfung fehlt oder ist veraltet",
+    "ai_check_same_family": "Prüfung fail, KI-Prüfung aus derselben oder unbekannter Modellfamilie",
+}
+
+
+def _nothing(settings: TextSettings, record: dict, reason: str, code: str) -> Release:
+    kinds = {}
+    for kind in TEXT_KINDS:
+        langs = {
+            lang: BLOCKED if _sentences(record, lang, kind) else MISSING
+            for lang in settings.languages
+        }
+        kinds[kind] = KindRelease(BLOCKED, langs, reasons=[code])
+    return Release(kinds, (), reason)
+
+
+def release_state(record: dict, settings: TextSettings, source_hash: str | None = None) -> Release:
+    """Was von einem Text erscheinen darf, pro Textart und Sprache, mit den Gründen. Grundlage
+    für Export, Lauf (Neuschreiben) und Dashboard (docs/texte.md, «Freigabe pro Textart» und
+    «Freigabe von Hand»).
+
+    Ganzes Geschäft: review.status muss unreviewed oder reviewed sein, mit source_hash muss die
+    Quelle gleich sein. checks.status ok oder warn: alle Textarten ausser den abgelehnten.
+    Ohne release.per_kind sonst nichts (Freigabe von Hand gilt dann nicht).
+
+    Mit release.per_kind gilt für jede Textart K und Sprache L: K ist nicht abgelehnt
+    (review.kinds), L hat Sätze, kein harter Befund fail (review.hard_checks) an K in L oder
+    ohne Sprache, kein weicher Befund fail an K in L oder ohne Sprache, ausser K ist in L
+    gültig von Hand freigegeben (hand_languages). Ein Befund fail ohne Textart sperrt alle
+    Textarten, wenn er hart ist, sonst jede, die nicht in allen Sprachen gültig von Hand
+    freigegeben ist. Bei checks.status fail muss die KI-Prüfung für K aktuell sein
+    (ai_current) und aus einer anderen, bekannten Modellfamilie stammen, ausser K ist in allen
+    Sprachen gültig von Hand freigegeben. K erscheint, wenn das für alle Sprachen gilt.
+    Danach: Ist der Teaser nicht frei, erscheint nichts; ist die Zusammenfassung nicht frei,
+    erscheint die einfache Sprache nur, wenn sie den Antrag des Bundesrats in jeder Sprache
+    nennt."""
+    langs = settings.languages
+    checks = record.get("checks") or {}
+    state = checks.get("status")
+    review = record.get("review") or {}
+    if review.get("status", "unreviewed") not in PUBLISHED_REVIEW:
+        code = "review_rejected" if review.get("status") == "rejected" else "source_changed"
+        return _nothing(settings, record, f"Review {review.get('status')}", code)
+    if source_hash is not None and (record.get("source") or {}).get("hash") != source_hash:
+        return _nothing(settings, record, "Quelle geändert", "source_changed")
+    if state not in ("ok", "warn", "fail") or (state == "fail" and not settings.release_per_kind):
+        return _nothing(settings, record, f"Prüfung {state}", "status_fail")
+    per_kind = settings.release_per_kind
+    entries = (review.get("kinds") or {}) if per_kind else {}
+    failing = [
+        {**x, "hard": settings.is_hard(x.get("check", ""))} for x in fail_findings(record, settings)
+    ]
+    if state == "fail" and not failing:
+        return _nothing(settings, record, "Prüfung fail", "status_fail")
+    whole = [x for x in failing if x.get("text") not in TEXT_KINDS]
+    kinds: dict[str, KindRelease] = {}
+    for kind in TEXT_KINDS:
+        if (entries.get(kind) or {}).get("status") == "rejected":
+            kinds[kind] = KindRelease(
+                REJECTED, dict.fromkeys(langs, REJECTED), reasons=["rejected"]
+            )
+            continue
+        hand = hand_languages(record, kind, settings) if per_kind else []
+        full = set(hand) >= set(langs)
+        # Befund ohne Textart: hart sperrt er alles, weich jede Textart ohne volle Freigabe
+        whole_block = [x for x in whole if x["hard"] or not full]
+        blocking = list(whole_block)
+        reasons = []
+        if state == "fail" and not full and (code := _ai_problem(record, kind, settings)):
+            reasons.append(code)
+        own = [x for x in failing if x.get("text") == kind]
+        lang_state = {}
+        for lang in langs:
+            mine = [
+                x for x in own if x.get("lang") in (lang, None) and (x["hard"] or lang not in hand)
+            ]
+            blocking += [x for x in mine if x not in blocking]
+            if not _sentences(record, lang, kind):
+                lang_state[lang] = MISSING
+            elif mine or reasons or whole_block:
+                lang_state[lang] = BLOCKED
+            else:
+                lang_state[lang] = HAND if lang in hand else RELEASED
+        if all(v == MISSING for v in lang_state.values()):
+            kind_state = MISSING
+        elif all(v in (RELEASED, HAND) for v in lang_state.values()):
+            kind_state = HAND if full else RELEASED
+        else:
+            kind_state = BLOCKED
+        kinds[kind] = KindRelease(kind_state, lang_state, blocking, reasons, hand)
+
+    def free(kind: str) -> bool:
+        return kinds[kind].state in (RELEASED, HAND)
+
+    if not free("teaser"):
+        for kind in TEXT_KINDS[1:]:
+            if free(kind):
+                kinds[kind].state = BLOCKED
+                kinds[kind].reasons.append("teaser_blocked")
     # Vorstoss: Den Antrag des Bundesrats verlangt federal_council_position_missing nur in der
-    # Zusammenfassung. Ist sie gesperrt, muss die einfache Sprache ihn in jeder Sprache nennen.
-    if "summary" in blocked and not _cites_position(record, "summaryEasy", settings):
-        blocked.add("summaryEasy")
-    return tuple(k for k in TEXT_KINDS if k not in blocked), ""
+    # Zusammenfassung. Ist sie nicht frei, muss die einfache Sprache ihn in jeder Sprache nennen.
+    if (
+        not free("summary")
+        and free("summaryEasy")
+        and not _cites_position(record, "summaryEasy", settings)
+    ):
+        kinds["summaryEasy"].state = BLOCKED
+        kinds["summaryEasy"].reasons.append("position_missing")
+    released = tuple(k for k in TEXT_KINDS if free(k))
+    reason = ""
+    if not released:
+        teaser = kinds["teaser"]
+        if any(x.get("text") not in TEXT_KINDS for x in teaser.findings):
+            reason = "Prüfung fail"
+        elif teaser.findings:
+            reason = "Prüfung fail im Teaser"
+        elif teaser.reasons and teaser.reasons[0] in _AI_REASONS:
+            reason = _AI_REASONS[teaser.reasons[0]]
+        elif teaser.state == REJECTED:
+            reason = "Teaser abgelehnt"
+        else:
+            reason = "Sprache oder Textart fehlt"
+    return Release(kinds, released, reason)
+
+
+def released_kinds(record: dict, settings: TextSettings) -> tuple[tuple[str, ...], str]:
+    """Textarten, die erscheinen dürfen, sonst leer mit dem Grund (release_state)."""
+    state = release_state(record, settings)
+    return state.released, state.reason
 
 
 def _cites_position(record: dict, kind: str, settings: TextSettings) -> bool:
