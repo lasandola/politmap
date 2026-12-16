@@ -336,10 +336,10 @@ def test_edit_naming_a_member_needs_an_override(stored):  # noqa: F811
 
 
 def test_new_hard_finding_in_the_same_edit_still_blocks(stored):  # noqa: F811
-    """Deutscher Satz mit Namen in der fr-Fassung, person_name übersteuert: übernommen, aber
-    wrong_language (andere harte Regel) sperrt die Sprache."""
+    """Satz mit Namen und ohne Beleg in der fr-Fassung, person_name übersteuert: übernommen,
+    aber sentence_without_fact (andere harte Regel) sperrt die Sprache."""
     content = stored["content"]
-    named = {"kind": "summary", "lang": "fr", "sentence": 1, "text": NAMED, "facts": ["f1"]}
+    named = {"kind": "summary", "lang": "fr", "sentence": 1, "text": NAMED, "facts": []}
     approve = {
         "kind": "summary",
         "action": "approve",
@@ -350,7 +350,7 @@ def test_new_hard_finding_in_the_same_edit_still_blocks(stored):  # noqa: F811
     state = release_state(store.load(BID, content), SETTINGS)
     assert state.kinds["summary"].langs["fr"] == "blocked"
     fr = [x["check"] for x in state.kinds["summary"].findings if x.get("lang") == "fr"]
-    assert fr == ["wrong_language"]  # person_name übersteuert, wrong_language nicht
+    assert fr == ["sentence_without_fact"]  # person_name übersteuert, Satz ohne Beleg nicht
 
 
 # Dashboard --------------------------------------------------------------------------------------

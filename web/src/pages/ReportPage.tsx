@@ -8,6 +8,7 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { ScopePills } from '../layout/ScopePills'
 import { councilCrumbs } from '../lib/crumbs'
+import { useSwitchAnnounce } from '../lib/glide'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf, usePatternParam } from '../lib/patterns'
 import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
@@ -69,6 +70,8 @@ export function ReportPage({ report, sessions }: { report: SessionReport; sessio
   const otherSession = otherIndex?.legislatures.flatMap((l) => l.sessions).find((s) => s.id === `${other}-${scope}`)
   const ownSessions = (index?.legislatures.flatMap((l) => l.sessions) ?? []).filter((s) => s.start < report.start)
   const prev = ownSessions.length ? ownSessions.reduce((a, b) => (b.start > a.start ? b : a)) : null
+  // Ohne Folien sagt die Live-Region nach einem Wechsel den Satz der leeren Karte (sonst die Folien)
+  useSwitchAnnounce(counted > 0 ? null : m.motion.switched(council, title, m.bilanz.headlineNone))
 
   return (
     <main className="page rd-page rd-report" id="main">
@@ -88,6 +91,8 @@ export function ReportPage({ report, sessions }: { report: SessionReport; sessio
               perSession={perSession}
               indexItems={leg?.patterns?.items ?? null}
               countHref={(majority) => `${votesList}${filterSearch({ majority })}`}
+              council={councilSlug}
+              announce={{ council, period: title }}
             />
           ) : (
             <div className="card card-l rd-hero-empty">

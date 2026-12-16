@@ -58,11 +58,6 @@ facts:
 checks:
   status: fail
   rules:
-  - check: wrong_language
-    level: fail
-    lang: de
-    text: teaser
-    detail: Text ist fr
   - check: readability
     level: warn
     lang: de

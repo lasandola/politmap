@@ -4,6 +4,7 @@ import { type CouncilSlug, legislaturePagePath, reportPath, sessionPagePath, spl
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { useWidth } from '../lib/useWidth'
 import { type IndexedSession, Timeline } from '../viz/Timeline'
+import { timelineReturning } from '../lib/timelineHandoff'
 import { Link } from './Link'
 
 interface Props {
@@ -23,7 +24,9 @@ interface Props {
 // Mit council: dieselben Pillen für die Seiten eines Rats (Ratsseite, Legislatur des Rats).
 export function ScopePills({ sessions, scope, legislature, council }: Props) {
   const { lang, m } = useI18n()
-  const [open, setOpen] = useState(false)
+  // Nach einem Sessionwechsel aus der Zeitleiste bleibt sie offen, damit der Rahmen zur neuen Session
+  // gleiten kann (viz/Timeline.tsx); Esc oder ein Klick daneben schliessen sie wie immer
+  const [open, setOpen] = useState(timelineReturning)
   const panelId = useId()
   const ref = useRef<HTMLDivElement>(null)
   const sessionRef = useRef<HTMLButtonElement>(null)

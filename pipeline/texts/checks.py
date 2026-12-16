@@ -57,21 +57,19 @@ def several_sentences(text: str) -> bool:
     return False
 
 
-_STOPWORDS = {
-    "de": set(
-        "der die das und ist nicht mit von für auf dem den eine einer soll sollen wird".split()
-    ),
-    "fr": set("le la les et est pas avec des pour sur une du au aux doit doivent sera".split()),
-    "it": set("il lo la gli le e è non con dei per sul una del al alle deve devono sarà".split()),
-}
-
-
-def language_of(text: str) -> str | None:
-    """Sprache nach häufigen Wörtern, None bei zu wenig Hinweisen."""
+def language_of(text: str, settings: TextSettings) -> str | None:
+    """Sprache nach häufigen, eindeutigen Funktionswörtern (settings.language_words): jedes
+    Wort des Texts in der Liste einer Sprache ist ein Treffer. Erkannt ist die Sprache mit
+    den meisten Treffern, wenn sie mindestens wrong_language.min_lead mehr hat als jede andere,
+    sonst None (knappe Lage, kein Befund)."""
+    vocab = settings.language_words
+    if not vocab:
+        return None
     tokens = [w.lower() for w in words(text)]
-    hits = {lang: sum(t in stop for t in tokens) for lang, stop in _STOPWORDS.items()}
+    hits = {lang: sum(t in listed for t in tokens) for lang, listed in vocab.items()}
     best = max(hits, key=hits.get)
-    if hits[best] < 2 or list(hits.values()).count(hits[best]) > 1:
+    runner_up = max((n for lang, n in hits.items() if lang != best), default=0)
+    if hits[best] - runner_up < settings.language_min_lead:
         return None
     return best
 
@@ -429,7 +427,7 @@ def rule_findings(
                 f.append(_finding(settings, "missing_text", "Text fehlt", lang=lang, text=kind))
                 continue
             joined = " ".join(s.get("text", "") for s in sentences)
-            detected = language_of(joined)
+            detected = language_of(joined, settings)
             if detected and detected != lang:
                 f.append(
                     _finding(

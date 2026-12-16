@@ -21,7 +21,10 @@ import {
   draftSize,
   filterList,
   hardFindings,
+  inSession,
   isOverridden,
+  legislatureText,
+  legislatures,
   normalize,
   overrideText,
   payload,
@@ -30,6 +33,8 @@ import {
   runFinished,
   runKey,
   runRequest,
+  scopeOf,
+  scopeOptions,
   selectable,
   sessionIds,
   setAction,
@@ -44,7 +49,7 @@ const all = { session: 'alle', sub: '', group: '', why: '', q: '' }
 
 test('Testdaten im Format der Spec, ohne Namen', () => {
   assert.equal(data.businesses.length, raw.businesses.length)
-  assert.deepEqual(sessionIds(data), ['5216', '5215', '5214'])
+  assert.deepEqual(sessionIds(data), ['5301', '5216', '5215', '5214'])
   // Geschäfte ohne Datei: fehlende Teile ergänzt
   const open = biz('26.4905')
   assert.equal(open.fileHash, null)
@@ -69,6 +74,32 @@ test('Zählen, Filtern, Gründe', () => {
   // Reihenfolge: nichts freigegeben zuerst, noch ohne Text zuletzt
   assert.equal(data.businesses[0].state, 'nichts')
   assert.equal(data.businesses.at(-1).state, 'offen')
+})
+
+test('Session-Wahl: «Alle» zuerst und vorgewählt, dann die neuste Session, über Legislaturen', () => {
+  assert.deepEqual(scopeOptions(data), [
+    { value: 'alle', label: 'Alle' },
+    { value: '5301', label: 'Aktuelle Session', name: 'Wintersession 2027' },
+  ])
+  // Vorwahl und unbekannte Werte: «Alle»
+  assert.equal(scopeOf(data, 'alle'), 'alle')
+  assert.equal(scopeOf(data, ''), 'alle')
+  assert.equal(scopeOf(data, '5216'), 'alle')
+  assert.equal(scopeOf(data, '5301'), '5301')
+  assert.deepEqual(scopeOptions({ ...data, sessions: {} }), [{ value: 'alle', label: 'Alle' }])
+  // «Alle» umfasst die 52. und die 53. Legislatur, die Auswahl einer Session bleibt
+  assert.equal(data.businesses.filter((b) => inSession(b, all)).length, data.businesses.length)
+  assert.deepEqual(filterList(data.businesses, { ...all, session: '5301' }).map((b) => b.number), ['27.4910'])
+  assert.deepEqual(filterList(data.businesses, { ...all, sub: '5301' }).map((b) => b.number), ['27.4910'])
+  // Legislatur aus den Sessionen des Geschäfts, nicht aus der neusten Session der Daten
+  assert.deepEqual(legislatures(biz('26.4905')), [52])
+  assert.equal(legislatureText(biz('26.4905')), 'der 52. Legislatur')
+  assert.equal(legislatureText(biz('27.4910')), 'der 53. Legislatur')
+  const both = { ...biz('26.4905'), sessions: [5301, 5216, 5215] }
+  assert.deepEqual(legislatures(both), [52, 53])
+  assert.equal(legislatureText(both), 'der 52. und 53. Legislatur')
+  assert.equal(legislatureText({ ...both, sessions: [5401, 5216, 5301] }), 'der 52., 53. und 54. Legislatur')
+  assert.equal(legislatureText({ ...both, sessions: [] }), '')
 })
 
 test('Harte Befunde: Freigeben in dieser Sprache nur mit «harte Regel übersteuern»', () => {

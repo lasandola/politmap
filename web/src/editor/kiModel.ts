@@ -183,6 +183,38 @@ export function sessionIds(data: KiData): string[] {
   return Object.keys(data.sessions).sort((a, b) => Number(b) - Number(a))
 }
 
+// Session-Wahl im Kopf: «Alle» (alle Geschäfte im Dashboard, über alle Legislaturen) zuerst und
+// vorgewählt, dann «Aktuelle Session» (die neuste Session in den Daten)
+export interface ScopeOption {
+  value: string // «alle» oder Session-ID
+  label: string
+  name?: string // Name der Session
+}
+export function scopeOptions(data: KiData): ScopeOption[] {
+  const newest = sessionIds(data)[0]
+  const out: ScopeOption[] = [{ value: 'alle', label: 'Alle' }]
+  if (newest) out.push({ value: newest, label: 'Aktuelle Session', name: data.sessions[newest] })
+  return out
+}
+
+// Gewählte Session-Wahl; unbekannte Werte gelten als «Alle»
+export function scopeOf(data: KiData, session: string): string {
+  return scopeOptions(data).some((o) => o.value === session) ? session : 'alle'
+}
+
+// Legislaturen eines Geschäfts aus seinen Sessionen (Session-ID // 100), älteste zuerst
+export function legislatures(b: Business): number[] {
+  return [...new Set(b.sessions.map((s) => Math.floor(s / 100)))].sort((x, y) => x - y)
+}
+
+// «der 52. Legislatur», «der 52. und 53. Legislatur»; ohne Session leer
+export function legislatureText(b: Business): string {
+  const legs = legislatures(b).map((l) => `${l}.`)
+  if (!legs.length) return ''
+  const list = legs.length === 1 ? legs[0] : `${legs.slice(0, -1).join(', ')} und ${legs.at(-1)}`
+  return `der ${list} Legislatur`
+}
+
 export interface Filter {
   session: string // Session-ID oder «alle»
   sub: string // in «alle»: eine Session oder leer

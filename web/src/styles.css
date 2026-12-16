@@ -9,6 +9,16 @@
 @import './fonts.css';
 
 :root {
+  /* Bewegung (docs/ui.md, Bewegung; A104). Bei «Bewegung reduzieren» alle 0ms (Sammelblock am Ende).
+     Rückmeldung (Zeigen, Fokus, Antippen, Klappe), Umschalten (Ansicht, Hervorheben, Seitenwechsel),
+     Daten (Marken gleiten), Aufbau (gesamt), Staffel (je Schritt, gesamt höchstens 400ms) */
+  --motion-feedback: 140ms;
+  --motion-switch: 240ms;
+  --motion-data: 600ms;
+  --motion-build: 1200ms;
+  --motion-stagger: 30ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* Erscheinen, Rückmeldung */
+  --ease-move: cubic-bezier(0.5, 0, 0.2, 1); /* Gleiten zwischen zwei Werten */
   /* Grundfarben (Design-System). Seiten nehmen die Rollen darunter, nicht diese Stufen. */
   --grey-100: #080808;
   --grey-80: #474747;
@@ -270,7 +280,7 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + var(--scope-h, 0px) + 16
 .scope-pill.active { border-color: var(--ink); font-weight: 600; }
 .chev path { stroke: currentColor; }
 [aria-expanded='true'] > .chev { transform: rotate(180deg); }
-.chev { transition: transform var(--t-fast, 160ms) ease; }
+.chev { transition: transform var(--motion-feedback) var(--ease-out); }
 .scope-meta { margin-left: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font: 400 13px var(--sans); color: var(--sec); }
 .scope-note { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); font-weight: 500; }
 /* Aktive Auswahl im mitlaufenden Band: Thema mit eigenem Knopf zum Aufheben */
@@ -322,6 +332,9 @@ button.link { background: none; border: 0; padding: 0; text-decoration: underlin
 .timeline a .cell { cursor: pointer; }
 .timeline a:focus-visible { outline: none; }
 .timeline a:focus-visible .cell { stroke: var(--ink); stroke-width: 2px; }
+/* Gewählte Session: der Rahmen (.tl-sel) deckt das Feld; der Fokusring liegt mit Abstand darum */
+.timeline .tl-ring { fill: none; stroke: var(--ink); stroke-width: 2px; opacity: 0; }
+.timeline:has(a[aria-current]:focus-visible) .tl-ring { opacity: 1; }
 
 /* Inhalt */
 main.page { display: flex; flex-direction: column; gap: 28px; padding-block: 28px 40px; }
@@ -379,7 +392,7 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
   display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--sans); white-space: nowrap;
   border: 1px solid var(--muted-line); border-radius: 999px; padding: 7px 14px; min-height: 36px;
 }
-.di-toggle svg { transition: transform 200ms ease; }
+.di-toggle svg { transition: transform var(--motion-feedback) var(--ease-out); }
 .di-btn:hover .di-toggle, .di-btn[aria-expanded='true'] .di-toggle { border-color: var(--ink); }
 .di-btn[aria-expanded='true'] .di-toggle svg { transform: rotate(180deg); }
 .di-btn:hover .di-finding { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -390,9 +403,6 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
 .how-to { display: flex; flex-direction: column; gap: 12px; flex: 1 1 260px; max-width: 420px; }
 .how-to p { margin: 0; font: 400 14px/1.5 var(--sans); }
 .how-to .how-to-title { font: 600 13px var(--sans); }
-@media (prefers-reduced-motion: reduce) {
-  .di-toggle svg { transition: none; }
-}
 .chart-scroll { overflow-x: auto; }
 
 .legend { display: flex; gap: 8px 20px; flex-wrap: wrap; align-items: center; font: 400 13px var(--sans); }
@@ -552,8 +562,8 @@ main.page.report { gap: 72px; padding-block: 64px 96px; }
    Geschäftsnummer. */
 :root { --thread-w: 26px; }
 .thread { position: absolute; left: 0; top: 0; bottom: -1px; width: var(--thread-w); pointer-events: none; }
-.thread::before { content: ''; position: absolute; left: 11px; width: 2px; top: 0; bottom: 0; background: var(--muted-line); border-radius: 1px; transition: background-color 180ms ease; }
-.thread::after { content: ''; position: absolute; left: 8px; top: calc(var(--dot-y) - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--muted-line); transition: background-color 180ms ease, transform 180ms ease; }
+.thread::before { content: ''; position: absolute; left: 11px; width: 2px; top: 0; bottom: 0; background: var(--muted-line); border-radius: 1px; transition: background-color var(--motion-feedback) var(--ease-out); }
+.thread::after { content: ''; position: absolute; left: 8px; top: calc(var(--dot-y) - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--muted-line); transition: background-color var(--motion-feedback) var(--ease-out), transform var(--motion-feedback) var(--ease-out); }
 [data-pos='first'] > .thread::before { top: var(--dot-y); }
 [data-pos='last'] > .thread::before { bottom: auto; height: var(--dot-y); }
 .run:hover .thread::before, .run:hover .thread::after, .run:focus-within .thread::before, .run:focus-within .thread::after { background: var(--ink); }
@@ -645,9 +655,6 @@ ul.legend.plain { list-style: none; margin: 0; padding: 0; }
 .mcell.hatched { background: repeating-linear-gradient(45deg, var(--hatch) 0 1.4px, var(--hatch-bg) 1.4px 4px); }
 .mcell.example { outline: 2px solid var(--ink); outline-offset: 2px; position: relative; z-index: 1; }
 .swatch.example { background: transparent; outline: 2px solid var(--ink); outline-offset: -4px; }
-@media (prefers-reduced-motion: reduce) {
-  .guide-stage { animation: none; }
-}
 
 /* Mehrheitsrechner (V8) */
 .calc { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
@@ -951,7 +958,7 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
 .doc-list li::marker { color: var(--muted-line); }
 .doc-more { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .doc-more .btn-outline svg path { stroke: currentColor; }
-.doc-more .btn-outline svg { transition: transform 200ms ease; }
+.doc-more .btn-outline svg { transition: transform var(--motion-feedback) var(--ease-out); }
 .doc-more.open .btn-outline svg { transform: rotate(180deg); }
 .doc-more-body { display: flex; flex-direction: column; gap: 16px; width: 100%; padding: 4px 0 0 18px; border-left: 2px solid var(--rule); }
 .doc-more-body[hidden] { display: none; }
@@ -1077,9 +1084,6 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
   .pipeline li:nth-child(3n):not(:last-child)::after { content: '↓'; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .doc-more .btn-outline svg { transition: none; }
-}
 
 /* Themenfelder (config/topics.yaml). Zeichen einfarbig in der Textfarbe, nie in
    Fraktionsfarben, und immer mit dem Namen daneben (ausser im Teppich, dort im Tooltip). */
@@ -1245,9 +1249,6 @@ main.page.home { gap: 0; padding-block: 0 96px; }
 @keyframes live-pulse {
   0%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 22%, transparent); }
   50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 0%, transparent); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .live-dot { animation: none; }
 }
 .live-text { flex: 1 1 320px; min-width: 0; margin: 0; font: 400 16px/1.45 var(--sans); color: var(--sec); text-wrap: pretty; }
 /* Fester Absatz nach dem fetten Satz (Leinwand-Kommentar 12.12.2026); je Rat ein eigener Block */
@@ -2020,32 +2021,36 @@ main.page.workshop { gap: 32px; padding-block: 40px 96px; }
   .ws-card { overflow-x: clip; }
 }
 
-/* Sanfte Übergänge überall (7.12.2026): Farbwechsel beim Zeigen und Wählen, Einblenden von
-   Auswahl, Abschnitten, Tooltips und Seiten. Bewegung nur ohne «Bewegung reduzieren»; Farbwechsel
-   bleiben, weil sie nichts bewegen. */
-:root { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --t-fast: 160ms; --t-mid: 240ms; }
+/* Übergänge (Bewegung, A104): Farbe, Rahmen und Deckkraft beim Zeigen und Wählen als kurze
+   Rückmeldung; Hervorheben und Verblassen in der Dauer des Umschaltens. Was nur erscheint (Seite,
+   Listenzeilen, Auswahlkarte), steht sofort da. Klappen und Tooltips melden sich kurz, höchstens 4 px. */
 a, button, input, .vote-row, .key-row, .scope, .scope-pill, .pr-row, .biz-card, .topic-chip, .chip, .badge, .lang-switch a, .site-nav a {
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease,
-    box-shadow var(--t-fast) ease, opacity var(--t-fast) ease, text-decoration-color var(--t-fast) ease;
+  transition: background-color var(--motion-feedback) var(--ease-out), color var(--motion-feedback) var(--ease-out),
+    border-color var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out),
+    opacity var(--motion-feedback) var(--ease-out), text-decoration-color var(--motion-feedback) var(--ease-out);
 }
-.vcell, .vc { transition: opacity var(--t-mid) ease, box-shadow var(--t-fast) ease, outline-color var(--t-fast) ease; }
-.unity-seg, .calc-group circle { transition-duration: var(--t-mid); }
+/* Hero der Startseite: Übergänge unverändert wie vor den Tokens, auch bei reduzierter Bewegung
+   (docs/ui.md «Bewegung»: der Hero bleibt eigen). Gleiche Selektoren und Gewichte wie oben. */
+:where(.home-hero) a, :where(.home-hero) button, :where(.home-hero) input, :where(.home-hero) .vote-row, :where(.home-hero) .key-row, :where(.home-hero) .scope, :where(.home-hero) .scope-pill, :where(.home-hero) .pr-row, :where(.home-hero) .biz-card, :where(.home-hero) .topic-chip, :where(.home-hero) .chip, :where(.home-hero) .badge, :where(.home-hero) .lang-switch a, :where(.home-hero) .site-nav a {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, opacity 160ms ease, text-decoration-color 160ms ease;
+}
+.vcell, .vc { transition: opacity var(--motion-switch) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out), outline-color var(--motion-feedback) var(--ease-out); }
+.unity-seg, .calc-group circle { transition-duration: var(--motion-switch); }
 /* Hell/Dunkel: kurz alle Farben überblenden (lib/theme.ts setzt die Klasse beim Umschalten) */
 .theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
   transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, fill 320ms ease, stroke 320ms ease !important;
 }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@keyframes drop-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  main.page { animation: fade-in var(--t-mid) ease-out both; }
-  .scope-card { animation: rise-in var(--t-mid) var(--ease) both; }
-  .scope-dim { animation: fade-in var(--t-mid) ease-out both; }
-  .di.open > .di-body { animation: rise-in var(--t-mid) var(--ease) both; }
-  .tip, .chart-tip { animation: drop-in var(--t-fast) var(--ease) both; }
-  .key-list .key-row, .vote-list .vote-row { animation: fade-in var(--t-fast) ease-out both; }
-  .ai-block, .guide-stage { animation-timing-function: var(--ease); }
-}
+@keyframes open-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } }
+.di.open > .di-body { animation: open-in var(--motion-feedback) var(--ease-out) both; }
+.tip, .chart-tip { animation: tip-in var(--motion-feedback) var(--ease-out) both; }
+.guide-stage { animation-timing-function: var(--ease-out); }
+
+/* Seitenwechsel (lib/route.ts): die Seite überblendet, ohne zu verschieben. Kopf, Tab-Leiste und
+   Kapsel Datenstand tragen ihren Namen nur, wenn sie am selben Ort bleiben (lib/motion.ts). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
+::view-transition-group(*) { animation-duration: var(--motion-switch); animation-timing-function: var(--ease-out); }
 
 /* Abstimmung nach der neuen Vision (PR 4): Satz mit Musterzeichen, Vergleich mit den Mustern, Halbrund daneben */
 main.page.vote-page { gap: 40px; padding-block: 28px 96px; }
@@ -2865,7 +2870,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .ai-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ai-teaser-text { margin: 0; font: 400 16px/1.55 var(--sans); }
 .ai-card .ai-toggle { align-self: flex-start; }
-.ai-toggle svg, .run-toggle svg { transition: transform 200ms ease; }
+.ai-toggle svg, .run-toggle svg { transition: transform var(--motion-feedback) var(--ease-out); }
 .ai-toggle[aria-expanded='true'] svg, .run-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
 .vote-context-links { display: flex; flex-direction: column; gap: 12px; }
 .vote-context-links p { margin: 0; }
@@ -2889,9 +2894,6 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
   .run-sum { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 10px; align-items: start; }
   .run-sum .vr-time { padding-top: 0; }
   .run-sum .run-toggle { grid-column: 2; justify-self: start; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-toggle svg, .run-toggle svg { transition: none; }
 }
 
 /* Suche im Kopf (12.12.2026, Tafeln SucheKopf, SucheMobil, SucheFaelle). Feld ab 961 px, darunter
@@ -3012,7 +3014,7 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 .ls-n { font: 400 14px var(--sans); color: var(--sec); }
 .ls-hit { font: 600 13px var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .ls-toggle { flex: none; white-space: nowrap; }
-.ls-toggle svg { transition: transform 200ms ease; }
+.ls-toggle svg { transition: transform var(--motion-feedback) var(--ease-out); }
 .ls-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
 .ls-body { padding: 0 0 16px; }
 .ls-body .vote-day + .vote-day { margin-top: 20px; }
@@ -3035,9 +3037,6 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 }
 @media (pointer: coarse) {
   .ls-toggle, .ls-more .btn-outline { min-height: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ls-toggle svg { transition: none; }
 }
 /* Schmal mit Touch: Sprachlinks seitlich enger (Höhe bleibt), damit Lupe, Sprachen und Thema neben dem
    Namen Platz haben; breit bleibt jeder Link mindestens 24 px */
@@ -4284,9 +4283,8 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-acc-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rd-acc-n { font: 400 13px/1.3 var(--font); color: var(--sec); }
 .rd-acc-t { font: 700 20px/1.25 var(--font); }
-.rd-chev { flex: none; transition: transform 150ms ease; }
+.rd-chev { flex: none; transition: transform var(--motion-feedback) var(--ease-out); }
 .rd-acc.is-open .rd-chev { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .rd-chev { transition: none; } }
 .rd-acc-body { display: flex; flex-direction: column; gap: 14px; }
 .rd-days { display: flex; flex-direction: column; gap: 12px; }
 .rd-run { display: flex; flex-direction: column; gap: 8px; }
@@ -4946,3 +4944,66 @@ main.page.home { background: var(--surface); }
 .rd-reise-grid.is-narrow .rd-reise-row, .rd-reise-grid.is-narrow .rd-reise-head { grid-template-columns: max-content; row-gap: 10px; }
 .rd-reise-grid.is-narrow .rd-reise-head > div:empty { display: none; }
 .rd-reise-grid.is-narrow .rd-reise-label { max-width: var(--rd-view); }
+
+/* Bewegung, Gleiten beim Wechsel von Rat und Session (docs/ui.md «Bewegung»). Per Web Animations API
+   (lib/glide.ts), hier nur Ursprung der Skalierung und die Vorher-Marke: hohl und blass beim Wert der vorigen Session, bis zur nächsten Auswahl */
+.bk-dot.bk-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); opacity: 0.5; }
+.sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); opacity: 0.5; }
+.rd-report .pr-row .sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--primary); }
+.ctrend .ptrend-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.unity-seg, .tcount-bar { transform-origin: 0 50%; }
+
+/* Bewegung, Hervorheben und Verblassen (docs/ui.md «Bewegung»). Verblassen auf 25 % und Hervorheben
+   gelten auch bei reduzierter Bewegung, dort nur ohne Übergang (Tokens 0ms). */
+/* Muster der Rat-Seite: Karten und Teile der Balken verblassen in --motion-switch; der Rahmen
+   ::after leuchtet nach einer Wahl in Zeitfolge kurz auf (BusinessCards, Web Animations API) */
+.biz-card { transition-property: background-color, color, border-color, box-shadow, opacity, text-decoration-color; transition-duration: var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-switch), var(--motion-feedback); }
+.rd-stack i { position: relative; transition: opacity var(--motion-switch) var(--ease-out); }
+.rd-stack i::after { content: ''; position: absolute; inset: -2px; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); opacity: 0; pointer-events: none; }
+/* Säulen der Legislatur: Zeile der Musterliste als Umschalter über die ganze Fläche (Link darüber),
+   der gewählte Anteil rutscht an die Grundlinie (translateY), die übrigen verblassen */
+.rd-prow.can-pick { position: relative; }
+.rd-prow-pick { position: absolute; inset: 1px -8px 0; min-height: 24px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.rd-prow-pick:hover { background: var(--panel); }
+.rd-prow-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.rd-prow.can-pick > :not(.rd-prow-pick) { position: relative; pointer-events: none; }
+.rd-prow.can-pick .rd-prow-n a { pointer-events: auto; }
+.rd-prow.on .rd-prow-pick { background: var(--panel); box-shadow: inset 3px 0 0 var(--ink); }
+.rd-prow.off > .rd-sw { opacity: 0.25; transition: opacity var(--motion-switch) var(--ease-out); }
+.pcol-stack i { transition: transform var(--motion-data) var(--ease-move), opacity var(--motion-switch) var(--ease-out); }
+.pcol-stack i.off { opacity: 0.25; }
+/* Aufbau der Reise: Startzustand erst nach dem Laden per Klasse (lib/reiseBuild.ts), die Linie mit pathLength 1 */
+.rd-reise.is-build .rd-route:not(.is-open) { stroke-dasharray: 1 2; }
+.rd-reise.is-pre .rd-route:not(.is-open) { stroke-dashoffset: 1; }
+.rd-reise.is-pre :is(.rd-node-at, .rd-sq, .rd-route.is-open, .rd-end, .rd-next) { opacity: 0; }
+/* Nähe-Leiter: gewählte Fraktion in den anderen Zeilen mit Ring, die übrigen Punkte verblassen */
+.ladder-mk, .ladder-ring { transition: opacity var(--motion-switch) var(--ease-out); }
+.ladder-mk.is-off { opacity: 0.25; }
+.ladder-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
+.ladder-mk.is-hi .ladder-ring { opacity: 1; }
+
+/* Bewegung, Herkunft der Abstimmung (docs/ui.md «Bewegung»): das angetippte Kästchen (vt-shared,
+   lib/motion.ts) wächst zur Karte «So stimmte der Rat» im Kopf der Abstimmung. Der Rahmen gleitet und wächst (data, ease-move); das
+   Kästchen blendet rasch aus (feedback), die Karte ein (switch), beide im eigenen Seitenverhältnis.
+   Bei reduzierter Bewegung gibt es keinen Seitenwechsel als View Transition. */
+::view-transition-group(vt-shared) { animation-duration: var(--motion-data); animation-timing-function: var(--ease-move); }
+::view-transition-old(vt-shared), ::view-transition-new(vt-shared) { block-size: 100%; object-fit: contain; animation-timing-function: var(--ease-out); }
+::view-transition-old(vt-shared) { animation-duration: var(--motion-feedback); }
+::view-transition-new(vt-shared) { animation-duration: var(--motion-switch); }
+
+/* Marke «neu» (lib/seenVotes.ts, layout/NewMark.tsx): statisch, ohne Puls und ohne Übergang. Punkt
+   und kurzes Wort in --primary (zu --surface hell 13.9:1, dunkel 9.81:1); im Ablauf nur ein Punkt an
+   der Ecke des Kästchens mit Ring in --surface, erklärt in einer Zeile darüber. */
+.vnew { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font: 600 12px/1.2 var(--font); color: var(--primary); white-space: nowrap; }
+.vnew-dot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.tg-row-res .vnew { align-self: flex-start; }
+.vnew-note { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font: 400 13px/1.35 var(--font); color: var(--sec); }
+.vc-flow.is-new::before { content: ''; position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 1.5px var(--surface); }
+.vc-flow.is-new { position: relative; }
+
+/* Reduzierte Bewegung, Sammelblock (A104): alle Dauern der Tokens auf 0ms, dazu feste Animationen
+   ohne Token. Spezialblöcke (Endbild erzwingen) stehen bei ihren Bausteinen, der Hero bleibt eigen. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-feedback: 0ms; --motion-switch: 0ms; --motion-data: 0ms; --motion-build: 0ms; --motion-stagger: 0ms; }
+  .di.open > .di-body, .tip, .chart-tip, .guide-stage, .live-dot { animation: none; }
+}
