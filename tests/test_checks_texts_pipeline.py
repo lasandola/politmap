@@ -251,11 +251,6 @@ def test_manipulated_export_fails(files, name):
     assert {c for c, _ in _recount(rep, files)} == {code}
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="checks/texts.py vergleicht texts.fileHash noch nicht (docs/texte.md, Freigabe pro "
-    "Textart, letzter Absatz; eigener Auftrag an checks). Danach den Marker entfernen.",
-)
 def test_export_older_than_the_file_is_not_compared(files):
     """Review R1: Nach Freigabe oder Ablehnung baut deploy.yml die Website aus den alten
     Releases. Deren fileHash passt nicht mehr zur Datei; die Nachrechnung vergleicht dann nichts

@@ -6,8 +6,9 @@ umso wichtiger, dass die Kennzeichnung stimmt und jedes Zitat, auf das sich ein 
 wörtlich im amtlichen Text steht.
 
 Freigabe pro Textart und Freigabe von Hand (config/texts.yaml ab 0.17.0): Grundlage ist allein
-docs/texte.md («Freigabe pro Textart», «Freigabe von Hand», «KI-Prüfung pro Textart»). Die
-Hashes der Sätze rechnet diese Datei selbst nach der Doku.
+docs/texte.md («Für den Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von
+Hand», «KI-Prüfung pro Textart»). Die Hashes der Sätze und der Datei (texts.fileHash) rechnet
+diese Datei selbst nach der Doku.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import unicodedata
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -118,14 +120,43 @@ def _hard_checks(cfg: dict) -> set[str] | None:
 
 # Gespeicherte Texte mit ihren Befunden (docs/texte.md, «Ablage und Status»)
 CONTENT = CONFIG.parent / "content" / "businesses"
+# texts.fileHash: die ersten 12 Hex-Zeichen, klein (docs/texte.md, Für den Export)
+FILE_HASH = re.compile(r"[0-9a-f]{12}")
+
+
+class StoredFile(NamedTuple):
+    """content/businesses/<id>.yaml: Hash der Bytes (wie texts.fileHash) und Inhalt."""
+
+    file_hash: str
+    doc: dict
+
+
+def file_hash(data: bytes) -> str:
+    """docs/texte.md, fileHash: SHA-256 über die Bytes der Datei, die ersten 12 Hex-Zeichen."""
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 @cache
-def _stored(business_id: int, folder: Path | None = None) -> dict | None:
+def _stored(business_id: int, folder: Path | None = None) -> StoredFile | None:
     path = (CONTENT if folder is None else folder) / f"{business_id}.yaml"
     if not path.is_file():
         return None
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = path.read_bytes()
+    return StoredFile(file_hash(data), yaml.safe_load(data.decode("utf-8")) or {})
+
+
+# Vergleich mit der Datei nach texts.fileHash (docs/texte.md, Freigabe pro Textart, Nachrechnung)
+FULL, LIMITED, NONE = "voll", "eingeschränkt", "keiner"
+
+
+def compare_mode(exported: object, loaded: StoredFile | None) -> str:
+    """FULL: fileHash gleich der Datei. LIMITED: fileHash fehlt (Export vor 0.17.0), auch ohne
+    Datei. NONE: fileHash weicht ab (Datei neuer als der Export) oder die Datei fehlt."""
+    if exported is None:
+        return LIMITED
+    if loaded is not None and exported == loaded.file_hash:
+        return FULL
+    return NONE
 
 
 def _short_hash(value: object) -> str:
@@ -222,7 +253,7 @@ def _ai_shortfall(stored: dict, kind: str, langs: tuple[str, ...]) -> str | None
 
     Ohne kindHashes gilt die Prüfung als aktuell, wenn checks.ai.textsHash zu allen Texten
     passt. Wie textsHash gebildet wird, beschreibt die Doku nicht; passt er nicht, steht in der
-    Datei der Befund ai_check_outdated ohne Textart, und den prüft release_blocks.
+    Datei der Befund ai_check_outdated ohne Textart, und den prüft finding_blocks.
     """
     checks = stored.get("checks") or {}
     ai = checks.get("ai")
@@ -242,25 +273,46 @@ def _ai_shortfall(stored: dict, kind: str, langs: tuple[str, ...]) -> str | None
     return None
 
 
-def release_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg: dict) -> list[str]:
-    """Gründe, aus denen K nach der Freigaberegel (docs/texte.md, Freigabe pro Textart) nicht
-    erscheinen darf; leer: Die Datei erlaubt K. Ohne Satztext und ohne Detail der Befunde."""
+RESPONSE_FIELDS = ("responseProposal", "response")
+
+
+def rule8_blocks_easy(stored: dict, withheld: list[str], langs: tuple[str, ...]) -> list[str]:
+    """Regel 8 nach der Nachrechnung (docs/texte.md): Sprachen, in denen die einfache Sprache
+    der Datei keinen Satz mit einem Fakt aus responseProposal oder response hat, wenn die
+    Zusammenfassung unter checks.withheld und responseProposal unter source.fields der Datei
+    steht. Leer: Regel 8 sperrt die einfache Sprache nicht."""
+    fields = (stored.get("source") or {}).get("fields") or []
+    if "summary" not in withheld or "responseProposal" not in fields:
+        return []
+    ids = {
+        str(f.get("id"))
+        for f in stored.get("facts") or []
+        if isinstance(f, dict) and f.get("field") in RESPONSE_FIELDS
+    }
+    texts = stored.get("texts") or {}
+    missing = []
+    for lang in langs:
+        cited = [
+            {str(x) for x in s.get("facts") or []} if isinstance(s, dict) else set()
+            for s in (texts.get(lang) or {}).get("summaryEasy") or []
+        ]
+        if not any(ids & c for c in cited):
+            missing.append(lang)
+    return missing
+
+
+def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg: dict) -> list[str]:
+    """Erster Punkt der Nachrechnung: Befunde fail an K oder ohne Textart, die die Regel nicht
+    aufhebt, und bei Datei fail die KI-Prüfung nach Schritt 5. Ohne Satztext und Detail."""
     langs = _languages(cfg)
     reasons: list[str] = []
     status = (stored.get("checks") or {}).get("status")
     findings = fail_findings(stored, cfg)
-    if status is not None and status not in ("ok", "warn", "fail"):
-        # Ohne Eintrag (unvollständige Datei) folgt aus dem Status nichts
-        reasons.append(f"checks.status {status} in der Datei")
-    if status == "fail" and not findings:
-        reasons.append("checks.status fail ohne Befund fail")
     if not _per_kind_release(cfg):
         # Wie vor 0.15.0: fail sperrt alles, eine Freigabe von Hand zählt nicht
         if findings or status == "fail":
             reasons.append("Befund fail ohne release.per_kind")
-        return list(dict.fromkeys(reasons))
-    if _rejected(stored, kind):
-        reasons.append("abgelehnt (review.kinds)")
+        return reasons
     hard = _hard_checks(cfg)
     mine = released.get(kind) or []
     full = set(langs) <= set(mine)
@@ -291,9 +343,35 @@ def release_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
     return list(dict.fromkeys(reasons))
 
 
+def release_blocks(
+    stored: dict, kind: str, released: dict[str, list[str]], cfg: dict, withheld=()
+) -> list[str]:
+    """Gründe, aus denen K nach der Freigaberegel (docs/texte.md, Freigabe pro Textart) nicht
+    erscheinen darf; leer: Die Datei erlaubt K. withheld: checks.withheld des Exports (für
+    Regel 8). Ohne Satztext und ohne Detail der Befunde."""
+    reasons: list[str] = []
+    status = (stored.get("checks") or {}).get("status")
+    if status is not None and status not in ("ok", "warn", "fail"):
+        # Ohne Eintrag (unvollständige Datei) folgt aus dem Status nichts
+        reasons.append(f"checks.status {status} in der Datei")
+    if status == "fail" and not fail_findings(stored, cfg):
+        reasons.append("checks.status fail ohne Befund fail")
+    if _per_kind_release(cfg) and _rejected(stored, kind):
+        reasons.append("abgelehnt (review.kinds)")
+    reasons += finding_blocks(stored, kind, released, cfg)
+    if _per_kind_release(cfg) and kind == "summaryEasy":
+        missing = rule8_blocks_easy(stored, list(withheld), _languages(cfg))
+        if missing:
+            reasons.append(
+                "Regel 8: Zusammenfassung gesperrt, einfache Sprache ohne Antrag des "
+                f"Bundesrats ({', '.join(missing)})"
+            )
+    return list(dict.fromkeys(reasons))
+
+
 def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
-    """Hat der Export dieselben Sätze wie die gespeicherte Datei (also wurde er aus ihr
-    gebaut)? Verglichen wird der Text; der Export entfernt Leerzeichen am Rand."""
+    """Export ohne fileHash: Hat er dieselben Sätze wie die gespeicherte Datei (Text ohne
+    Leerraum am Rand, jede Textart in jeder Sprache dieselbe Folge)?"""
     texts = stored.get("texts") or {}
     for kind in kinds:
         for lang in LANGS:
@@ -353,6 +431,128 @@ def _check_review_kinds_form(kinds: object, shown: list[str], langs: tuple[str, 
             )
 
 
+def _check_shown(stored: dict, released, withheld, shown, cfg, err, blocks) -> None:
+    """Jede erschienene Textart gegen die Freigaberegel der Datei (blocks: release_blocks oder
+    nur finding_blocks)."""
+    for kind in shown:
+        reasons = blocks(stored, kind, released, cfg, withheld)
+        if reasons:
+            err(
+                "text_withheld",
+                kind,
+                "Erschienene Textart ist nach der Freigaberegel und content/businesses gesperrt: "
+                + "; ".join(reasons),
+                expected="kein Text zum Geschäft"
+                if kind == "teaser"
+                else f"{kind} unter checks.withheld",
+                actual=withheld,
+            )
+
+
+def _compare_file(
+    t: dict,
+    loaded: StoredFile | None,
+    withheld: list[str],
+    shown: list[str],
+    cfg: dict,
+    err,
+    findings: Findings,
+    where: str,
+) -> None:
+    """Export gegen content/businesses/<id>.yaml, je nach texts.fileHash (docs/texte.md,
+    Freigabe pro Textart, Nachrechnung): voll, eingeschränkt oder gar nicht."""
+    langs = _languages(cfg)
+    checks = t.get("checks") or {}
+    review = t.get("review") or {}
+    exported = t.get("fileHash")
+    if exported is not None and not (isinstance(exported, str) and FILE_HASH.fullmatch(exported)):
+        err(
+            "text_file_hash",
+            "fileHash",
+            "fileHash nicht in der Form der Doku (die ersten 12 Hex-Zeichen, klein, des SHA-256)",
+            expected="12 Zeichen 0-9a-f",
+            actual=exported,
+        )
+    mode = compare_mode(exported, loaded)
+    stored = loaded.doc if loaded is not None else None
+    no_ai = bool(withheld) and checks.get("aiCheck") is not True
+    if mode == FULL:
+        released = hand_released(stored, langs)
+        if no_ai:
+            # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist oder
+            # Regel 8 die einfache Sprache sperrt, oder die erschienenen voll von Hand
+            # freigegeben sind (sie brauchen dann keine).
+            excused = all(
+                _rejected(stored, kind)
+                or (kind == "summaryEasy" and rule8_blocks_easy(stored, withheld, langs))
+                for kind in withheld
+            ) or all(set(langs) <= set(released.get(kind) or []) for kind in shown)
+            if not excused:
+                err(
+                    "text_withheld",
+                    "checks.aiCheck",
+                    "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 "
+                    "gesperrt, und die erschienenen nicht voll von Hand freigegeben "
+                    "(content/businesses)",
+                    expected=True,
+                    actual=checks.get("aiCheck"),
+                )
+        _check_shown(stored, released, withheld, shown, cfg, err, release_blocks)
+        file_status = (stored.get("checks") or {}).get("status")
+        expected_status = "warn" if withheld or file_status == "fail" else file_status
+        if file_status is not None and checks.get("status") != expected_status:
+            err(
+                "text_status",
+                "checks.status",
+                "Prüfstatus passt nicht zu content/businesses (warn mit gesperrter Textart "
+                "oder Datei fail, sonst der Status der Datei)",
+                expected=expected_status,
+                actual=checks.get("status"),
+            )
+        expected_kinds = expected_review_kinds(stored, shown, released)
+        if review.get("kinds") != expected_kinds:
+            err(
+                "text_review_kinds",
+                "review.kinds",
+                "Freigabe von Hand im Export weicht von content/businesses ab (H(K): "
+                "erschienene Textarten mit gültig freigegebenen Sprachen)",
+                expected=expected_kinds,
+                actual=review.get("kinds"),
+            )
+        return
+    if "kinds" in review:
+        _check_review_kinds_form(review.get("kinds"), shown, langs, err)
+    if mode == NONE:
+        # Datei neuer als der Export (oder fehlt): nichts vergleichen, nur vermerken
+        findings.info(
+            "P4",
+            "text_file_not_compared",
+            f"{where}.fileHash",
+            "Nicht mit content/businesses verglichen: "
+            + ("Datei fehlt" if loaded is None else "Datei neuer als der Export"),
+            expected=None if loaded is None else loaded.file_hash,
+            actual=exported,
+        )
+        return
+    # LIMITED: Export ohne fileHash (vor 0.17.0)
+    if no_ai:
+        err(
+            "text_withheld",
+            "checks.aiCheck",
+            "Gesperrte Textart ohne KI-Prüfung in einem Export ohne fileHash (vor 0.17.0 "
+            "ohne Grund)",
+            expected=True,
+            actual=checks.get("aiCheck"),
+        )
+    if stored is not None and _same_sentences(stored, t, shown):
+        released = hand_released(stored, langs)
+        _check_shown(stored, released, withheld, shown, cfg, err, _finding_blocks_only)
+
+
+def _finding_blocks_only(stored: dict, kind: str, released, cfg: dict, withheld) -> list[str]:
+    return finding_blocks(stored, kind, released, cfg)
+
+
 def check_texts(
     rep: dict, findings: Findings, content: Path | None = None, cfg: dict | None = None
 ) -> None:
@@ -362,7 +562,6 @@ def check_texts(
     config/texts.yaml (Standard die Datei). Beides nur für Tests.
     """
     cfg = _text_config() if cfg is None else cfg
-    langs = _languages(cfg)
     rid = rep.get("id", "?")
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
@@ -457,66 +656,11 @@ def check_texts(
                 actual=status,
             )
         shown = [kind for kind in KINDS if kind not in withheld]
-        # Gespeicherte Datei: Nur wenn ihre Sätze die des Exports sind, wurde er aus ihr gebaut.
-        # Sonst ist sie neuer, und es wird nichts verglichen (docs/texte.md, Freigabe pro
-        # Textart, letzter Absatz).
+        # Vergleich mit content/businesses/<id>.yaml nach texts.fileHash (docs/texte.md,
+        # Freigabe pro Textart, Nachrechnung)
         bid = int(b.get("id") or key)
-        stored = _stored(bid) if content is None else _stored(bid, content)
-        same = stored is not None and _same_sentences(stored, t, shown)
-        released = hand_released(stored, langs) if same else {}
-        if withheld and checks.get("aiCheck") is not True:
-            # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist oder
-            # die erschienenen voll von Hand freigegeben sind (sie brauchen dann keine).
-            excused = same and (
-                all(_rejected(stored, kind) for kind in withheld)
-                or all(set(langs) <= set(released.get(kind) or []) for kind in shown)
-            )
-            if not excused:
-                err(
-                    "text_withheld",
-                    "checks.aiCheck",
-                    "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch die erschienenen "
-                    "voll von Hand freigegeben (content/businesses)",
-                    expected=True,
-                    actual=checks.get("aiCheck"),
-                )
-        if same:
-            for kind in shown:
-                reasons = release_blocks(stored, kind, released, cfg)
-                if reasons:
-                    err(
-                        "text_withheld",
-                        kind,
-                        "Erschienene Textart ist nach der Freigaberegel und content/businesses "
-                        "gesperrt: " + "; ".join(reasons),
-                        expected="kein Text zum Geschäft"
-                        if kind == "teaser"
-                        else f"{kind} unter checks.withheld",
-                        actual=withheld,
-                    )
-            file_status = (stored.get("checks") or {}).get("status")
-            expected_status = "warn" if withheld or file_status == "fail" else file_status
-            if file_status is not None and status != expected_status:
-                err(
-                    "text_status",
-                    "checks.status",
-                    "Prüfstatus passt nicht zu content/businesses (warn mit gesperrter Textart "
-                    "oder Datei fail, sonst der Status der Datei)",
-                    expected=expected_status,
-                    actual=status,
-                )
-            expected_kinds = expected_review_kinds(stored, shown, released)
-            if review.get("kinds") != expected_kinds:
-                err(
-                    "text_review_kinds",
-                    "review.kinds",
-                    "Freigabe von Hand im Export weicht von content/businesses ab (H(K): "
-                    "erschienene Textarten mit gültig freigegebenen Sprachen)",
-                    expected=expected_kinds,
-                    actual=review.get("kinds"),
-                )
-        elif "kinds" in review:
-            _check_review_kinds_form(review.get("kinds"), shown, langs, err)
+        loaded = _stored(bid) if content is None else _stored(bid, content)
+        _compare_file(t, loaded, withheld, shown, cfg, err, findings, where)
         for kind in KINDS:
             per_lang = t.get(kind) or {}
             if kind in withheld:

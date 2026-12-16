@@ -4,6 +4,11 @@ Freigabe pro Textart und Freigabe von Hand (config/texts.yaml 0.17.0): Die Testd
 Hand gebaut, nach «Ablage und Status», «Für den Export», «Freigabe pro Textart», «Freigabe von
 Hand» und «KI-Prüfung pro Textart». Jeder Fall mit Fehler ist eine Mutationsprobe: ein
 absichtlich falscher Export, der rot werden muss.
+
+Vergleich mit der Datei nach texts.fileHash («Freigabe pro Textart», Nachrechnung): `run`
+schreibt die Datei und setzt fileHash im Export auf den Hash ihrer Bytes (voller Vergleich),
+ausser ein Fall gibt ihn vor (None: fehlt, eingeschränkter Vergleich; anderer Wert: Datei neuer
+als der Export, kein Vergleich).
 """
 
 from __future__ import annotations
@@ -19,7 +24,7 @@ import yaml
 
 from checks.config import CONFIG
 from checks.findings import Findings
-from checks.texts import check_texts, hand_released, kind_hash, lang_hash
+from checks.texts import check_texts, file_hash, hand_released, kind_hash, lang_hash
 
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
@@ -148,12 +153,38 @@ def report(texts: dict, kind: str = "session") -> dict:
     }
 
 
-def run(rep: dict, file: dict | None, folder: Path, cfg: dict | None = None) -> Findings:
+MATCH = object()  # fileHash = Hash der geschriebenen Datei
+
+
+def file_bytes(file: dict) -> bytes:
+    return yaml.safe_dump(file, allow_unicode=True, sort_keys=False).encode("utf-8")
+
+
+def doc_file_hash(file: dict) -> str:
+    """fileHash nach docs/texte.md (Für den Export): SHA-256 der Bytes, 12 Hex-Zeichen klein."""
+    return hashlib.sha256(file_bytes(file)).hexdigest()[:12]
+
+
+def run(
+    rep: dict,
+    file: dict | None,
+    folder: Path,
+    cfg: dict | None = None,
+    file_hash: object = MATCH,
+) -> Findings:
+    """Datei schreiben und den Export prüfen. file_hash MATCH: der Hash der geschriebenen Datei
+    (ohne Datei: kein fileHash), None: kein fileHash, sonst dieser Wert."""
     folder.mkdir(parents=True, exist_ok=True)
+    rep = copy.deepcopy(rep)
+    texts = rep["businesses"][str(BID)]["texts"]
+    texts.pop("fileHash", None)
     if file is not None:
-        (folder / f"{BID}.yaml").write_text(
-            yaml.safe_dump(file, allow_unicode=True, sort_keys=False), encoding="utf-8"
-        )
+        (folder / f"{BID}.yaml").write_bytes(file_bytes(file))
+    if file_hash is MATCH:
+        if file is not None:
+            texts["fileHash"] = doc_file_hash(file)
+    elif file_hash is not None:
+        texts["fileHash"] = file_hash
     f = Findings()
     check_texts(rep, f, content=folder, cfg=CFG if cfg is None else cfg)
     return f
@@ -566,13 +597,22 @@ def test_file_fail_released_by_hand_is_warn(tmp_path):
 # Datei neuer als der Export -----------------------------------------------------------------
 
 
-def test_newer_file_is_not_compared(tmp_path):
-    """Weichen die Sätze ab, vergleicht die Prüfung nichts (auch keine Ablehnung)."""
+def test_without_file_hash_other_sentences_are_not_compared(tmp_path):
+    """fileHash fehlt und die Sätze weichen ab: Die Prüfung vergleicht nichts (auch keine
+    Ablehnung und keinen Befund)."""
     rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
     file = stored(kinds={"summaryEasy": rejected})
+    file["checks"]["rules"] = [rule("number_not_in_quotes", "summary", "de")]
+    file["checks"]["status"] = "fail"
     rep = report(export_texts(file))
     rep["businesses"][str(BID)]["texts"]["summary"]["de"][0]["text"] = "Älterer Satz."
-    assert errors(run(rep, file, tmp_path)) == {}
+    assert errors(run(rep, file, tmp_path, file_hash=None)) == {}
+    # Mit fileHash der Datei ist es derselbe Export aus dieser Datei: rot
+    found = errors(run(rep, file, tmp_path / "b"))
+    assert sorted(found["text_withheld"]) == [
+        "nr-5216: businesses[26.001].texts.summary",
+        "nr-5216: businesses[26.001].texts.summaryEasy",
+    ]
 
 
 def test_file_without_status_still_checks_findings(tmp_path):
@@ -592,6 +632,192 @@ def test_legislature_compares_without_facts(tmp_path):
     rep = report(export_texts(file, facts=False), kind="legislature")
     found = errors(run(rep, file, tmp_path))
     assert found == {"text_withheld": ["nr-leg52: businesses[26.001].texts.summaryEasy"]}
+
+
+# Vergleich nach texts.fileHash (Nachrechnung) ------------------------------------------------
+
+REJECTED = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+
+
+def infos(f: Findings) -> list[str]:
+    return [x.code for x in f.items if x.severity == "info"]
+
+
+def test_file_hash_follows_doc():
+    """SHA-256 über die Bytes der Datei, die ersten 12 Hex-Zeichen klein."""
+    assert file_hash(b"id: 20260001\n") == "22fc94db6ce2"
+    assert file_hash("Zusammenfassung: «Ablehnung»\n".encode()) == "fc9b76635470"
+
+
+def test_file_hash_must_be_twelve_lower_hex(tmp_path):
+    file = stored()
+    rep = report(export_texts(file))
+    good = doc_file_hash(file)
+    for i, bad in enumerate([good.upper(), hashlib.sha256(file_bytes(file)).hexdigest(), 12]):
+        found = errors(run(rep, file, tmp_path / str(i), file_hash=bad))
+        assert found == {"text_file_hash": ["nr-5216: businesses[26.001].texts.fileHash"]}
+
+
+def test_old_export_after_approval_without_edit(tmp_path):
+    """deploy.yml baut aus dem alten Release, die Datei hat seither eine Freigabe ohne
+    Bearbeitung (Review R1): gleiche Sätze, anderer fileHash. Kein Fehler, nur ein Hinweis."""
+    before = stored()
+    old = report(export_texts(before))
+    after = copy.deepcopy(before)
+    after["review"]["kinds"] = {"summary": approved("summary")}
+    f = run(old, after, tmp_path, file_hash=doc_file_hash(before))
+    assert errors(f) == {} and infos(f) == ["text_file_not_compared"]
+    # Mutationsprobe: derselbe Export mit dem fileHash der neuen Datei ist rot
+    found = errors(run(old, after, tmp_path / "b"))
+    assert found == {"text_review_kinds": ["nr-5216: businesses[26.001].texts.review.kinds"]}
+
+
+def test_old_export_after_rejection(tmp_path):
+    before = stored()
+    old = report(export_texts(before))
+    after = copy.deepcopy(before)
+    after["review"]["kinds"] = {"summaryEasy": REJECTED}
+    f = run(old, after, tmp_path, file_hash=doc_file_hash(before))
+    assert errors(f) == {} and infos(f) == ["text_file_not_compared"]
+    found = errors(run(old, after, tmp_path / "b"))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+
+
+def test_other_file_hash_skips_withheld_without_ai_check(tmp_path):
+    """Zusammenfassung ohne KI-Prüfung abgelehnt und exportiert, danach die Ablehnung
+    aufgehoben: Mit abweichendem fileHash oder ohne Datei wird die gesperrte Textart nicht mit
+    der Datei verglichen. Ohne fileHash ist sie ein Fehler, auch mit Ablehnung in der Datei."""
+    before = stored(
+        "warn", [rule("ai_check_missing", None, level="warn")], ai={}, kinds={"summary": REJECTED}
+    )
+    rep = report(export_texts(before, withheld=("summary",), ai=False))
+    after = copy.deepcopy(before)
+    after["review"]["kinds"] = {}
+    f = run(rep, after, tmp_path / "a", file_hash=doc_file_hash(before))
+    assert errors(f) == {} and infos(f) == ["text_file_not_compared"]
+    f = run(rep, None, tmp_path / "leer", file_hash=doc_file_hash(before))
+    assert errors(f) == {} and infos(f) == ["text_file_not_compared"]
+    assert errors(run(rep, before, tmp_path / "vorher")) == {}  # voll: Ablehnung belegt
+    where = "nr-5216: businesses[26.001].texts.checks.aiCheck"
+    assert errors(run(rep, after, tmp_path / "voll")) == {"text_withheld": [where]}
+    for i, file in enumerate([after, before, None]):
+        found = errors(run(rep, file, tmp_path / f"ohne{i}", file_hash=None))
+        assert found == {"text_withheld": [where]}
+
+
+def test_without_file_hash_only_findings(tmp_path):
+    """fileHash fehlt, gleiche Sätze: review.kinds, Ablehnung und Status werden nicht
+    verglichen (die Datei kann neuer sein), Befunde ohne gültige Freigabe schon."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        kinds={"summary": approved("summary", ("de",)), "summaryEasy": REJECTED},
+    )
+    rep = report(export_texts(file, status="ok"))
+    f = run(rep, file, tmp_path, file_hash=None)
+    assert errors(f) == {} and infos(f) == []
+    # Mit fileHash: review.kinds, Ablehnung und Status rot
+    found = errors(run(rep, file, tmp_path / "voll"))
+    assert set(found) == {"text_withheld", "text_review_kinds", "text_status"}
+    # Mutationsprobe: Freigabe ungültig (Sätze nach der Freigabe geändert), Befund bleibt
+    file["review"]["kinds"]["summary"]["hashes"]["de"] = "000000000000"
+    found = errors(run(rep, file, tmp_path / "b", file_hash=None))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summary"]}
+
+
+def test_without_file_hash_ai_check_still_needed(tmp_path):
+    """Erster Punkt der Nachrechnung samt Schritt 5: Datei fail, Textart nur teilweise von
+    Hand freigegeben, ohne KI-Prüfung: auch ohne fileHash rot."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        ai={},
+        kinds={"summary": approved("summary", ("de",))},
+    )
+    rep = report(export_texts(file, ai=False))
+    found = errors(run(rep, file, tmp_path, file_hash=None))
+    assert "nr-5216: businesses[26.001].texts.summary" in found["text_withheld"]
+
+
+# Regel 8: Vorstoss mit Antrag des Bundesrats --------------------------------------------------
+
+
+def motion(easy_cites=(), rejected=("summary",)) -> dict:
+    """Vorstoss aus dem Chat (ohne KI-Prüfung): Belegliste mit dem Antrag des Bundesrats (f3),
+    die einfache Sprache nennt ihn in den Sprachen easy_cites."""
+    file = stored("warn", [rule("ai_check_missing", None, level="warn")], ai={})
+    file["source"] = {"fields": ["title", "submittedText", "responseProposal", "response"]}
+    file["facts"] = [
+        {"id": "f1", "field": "submittedText", "lang": "de"},
+        {"id": "f2", "field": "submittedText", "lang": "de"},
+        {"id": "f3", "field": "responseProposal", "lang": "de"},
+    ]
+    for lang in easy_cites:
+        file["texts"][lang]["summaryEasy"][1]["facts"] = ["f1", "f3"]
+    file["review"]["kinds"] = {kind: REJECTED for kind in rejected}
+    return file
+
+
+def cite_everywhere(file: dict, field: str = "responseProposal") -> None:
+    """Die einfache Sprache nennt f3 in jeder Sprache; f3 stammt aus field."""
+    file["facts"][2]["field"] = field
+    for lang in LANGS:
+        file["texts"][lang]["summaryEasy"][0]["facts"] = ["f3"]
+
+
+def test_rule8_withheld_easy_without_ai_check_is_allowed(tmp_path):
+    """Zusammenfassung abgelehnt, einfache Sprache ohne Antrag des Bundesrats: Regel 8 sperrt
+    sie, auch ohne KI-Prüfung erlaubt (Beispiel der Doku)."""
+    file = motion()
+    rep = report(export_texts(file, withheld=("summary", "summaryEasy"), ai=False))
+    assert errors(run(rep, file, tmp_path)) == {}
+    # Antrag nur in de und fr genannt: in it fehlt er, Regel 8 sperrt weiter
+    file = motion(easy_cites=("de", "fr"))
+    assert errors(run(rep, file, tmp_path / "b")) == {}
+    # f3 in jeder Sprache, aber aus einem anderen Feld: kein Antrag, Regel 8 sperrt weiter
+    file = motion()
+    cite_everywhere(file, "submittedText")
+    assert errors(run(rep, file, tmp_path / "c")) == {}
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda file: file["source"]["fields"].remove("responseProposal"),
+        lambda file: cite_everywhere(file),
+        lambda file: cite_everywhere(file, "response"),
+    ],
+    ids=["ohne_antrag_in_der_quelle", "antrag_in_jeder_sprache", "stellungnahme_in_jeder"],
+)
+def test_rule8_exception_needs_its_conditions(tmp_path, mutate):
+    """Mutationsprobe: Ohne Antrag des Bundesrats in der Quelle oder mit einem Fakt aus
+    responseProposal oder response in jeder Sprache sperrt Regel 8 nicht: rot."""
+    file = motion()
+    mutate(file)
+    rep = report(export_texts(file, withheld=("summary", "summaryEasy"), ai=False))
+    found = errors(run(rep, file, tmp_path))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.checks.aiCheck"]}
+
+
+def test_rule8_needs_summary_withheld(tmp_path):
+    """Nur die einfache Sprache gesperrt, Zusammenfassung erschienen: keine Ausnahme."""
+    file = motion(rejected=())
+    rep = report(export_texts(file, withheld=("summaryEasy",), ai=False))
+    found = errors(run(rep, file, tmp_path))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.checks.aiCheck"]}
+
+
+def test_rule8_shown_easy_without_response_is_error(tmp_path):
+    """Regel 8 für die erschienene einfache Sprache: Zusammenfassung abgelehnt (gesperrt),
+    einfache Sprache ohne Antrag in einer Sprache, trotzdem erschienen: rot."""
+    file = motion(easy_cites=LANGS)
+    rep = report(export_texts(file, withheld=("summary",), ai=False))
+    assert errors(run(rep, file, tmp_path)) == {}
+    file = motion(easy_cites=("de", "fr"))
+    f = run(rep, file, tmp_path / "b")
+    assert errors(f) == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+    msg = f.errors()[0].message
+    assert "Regel 8" in msg and "(it)" in msg and "Satz" not in msg
 
 
 # Bestehende Prüfungen bleiben --------------------------------------------------------------

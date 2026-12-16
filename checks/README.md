@@ -102,31 +102,46 @@ und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum
 sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
 
 Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, `texts.py`):
-Grundlage ist allein `docs/texte.md`, Abschnitte «Für den Export», «Freigabe pro Textart»,
-«Freigabe von Hand» und «KI-Prüfung pro Textart», dazu `review.hard_checks`, `release.per_kind`
-und `checks.levels` aus der Konfiguration. Ohne Datei gilt: Eine gesperrte Textart
-(`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, der Status ist `warn`, und
-ohne KI-Prüfung ist das nur erlaubt, wenn die Datei die gesperrten Textarten als abgelehnt oder
-die erschienenen als voll von Hand freigegeben führt. `review.kinds` im Export nennt nur
-erschienene Textarten, mit Datum und Sprachen in der Reihenfolge de, fr, it. Mit der Datei
-`content/businesses/<id>.yaml`, wenn ihre Sätze die des Exports sind (Text ohne Leerraum am
-Rand): Jede erschienene Textart darf nur Befunde fail haben, die die Regel aufhebt (weich und in
-jeder Sprache, für die sie gelten, gültig von Hand freigegeben; ohne Textart: weich und die
-Textart voll freigegeben), sie ist nicht abgelehnt, und bei Datei `fail` braucht jede nicht voll
-freigegebene Textart eine KI-Prüfung aus einer anderen Familie, mit `kindHashes` für diese
-Textart aktuell. Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der
-Doku selbst gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die
-Doku die Bildung von `textsHash` nicht beschreibt. `review.kinds` muss H(K) der Datei gleichen
-(Datum aus der Datei), und `checks.status` muss `warn` sein mit gesperrter Textart oder Datei
-`fail`, sonst der Status der Datei (fehlt der Status in der Datei, folgt aus ihm nichts). Weichen
-die Sätze ab (Datei neuer als der Export), vergleicht die Prüfung nichts
-(`tests/test_checks_texts.py`).
+Grundlage ist allein `docs/texte.md`, Abschnitte «Für den Export», «Freigabe pro Textart» mit
+«Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro Textart», dazu `review.hard_checks`,
+`release.per_kind` und `checks.levels` aus der Konfiguration. An jedem Export: Eine gesperrte
+Textart (`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, und der Status ist
+`warn`; `review.kinds` nennt nur erschienene Textarten, mit Datum und Sprachen in der
+Reihenfolge de, fr, it. Mit der Datei `content/businesses/<id>.yaml` vergleicht die Prüfung je
+nach `texts.fileHash`, den sie selbst rechnet (die ersten 12 Hex-Zeichen, klein, des SHA-256 der
+Bytes der Datei):
+
+- **gleich der Datei** (voller Vergleich): Jede erschienene Textart hat nur Befunde fail, die die
+  Regel aufhebt (weich und in jeder Sprache, für die sie gelten, gültig von Hand freigegeben;
+  ohne Textart: weich und die Textart voll freigegeben), sie ist nicht abgelehnt, bei Datei
+  `fail` hat jede nicht voll freigegebene Textart eine KI-Prüfung aus einer anderen Familie, mit
+  `kindHashes` für diese Textart aktuell, und mit gesperrter Zusammenfassung nennt eine
+  erschienene einfache Sprache bei einem Vorstoss mit `responseProposal` unter `source.fields` in
+  jeder Sprache einen Fakt aus `responseProposal` oder `response` (Regel 8). `review.kinds` gleicht
+  H(K) der Datei (Datum aus der Datei), `checks.status` ist `warn` mit gesperrter Textart oder
+  Datei `fail`, sonst der Status der Datei (fehlt er in der Datei, folgt aus ihm nichts). Eine
+  gesperrte Textart ohne KI-Prüfung ist nur erlaubt, wenn jede gesperrte abgelehnt ist oder die
+  einfache Sprache ist, die Regel 8 sperrt, oder jede erschienene voll von Hand freigegeben ist.
+- **fehlt** (Export vor 0.17.0, eingeschränkt): Nur wenn die Sätze der erschienenen Textarten
+  die der Datei sind (Text ohne Leerraum am Rand), die Befunde fail samt KI-Prüfung bei Datei
+  `fail` wie oben; `review.kinds`, Ablehnung, Regel 8 und Status nicht. Eine gesperrte Textart
+  ohne KI-Prüfung ist immer ein Fehler, auch ohne Datei.
+- **weicht ab oder Datei fehlt** (Datei neuer als der Export, etwa `deploy.yml` aus einem alten
+  Release): kein Vergleich, auch nicht der gesperrten Textarten ohne KI-Prüfung, nur der Hinweis
+  `text_file_not_compared`.
+
+Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der Doku selbst
+gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die Doku die
+Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der Pipeline
+`tests/test_checks_texts_pipeline.py`).
 
 | Kennung | Befund |
 |---|---|
-| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, hart oder weich, abgelehnt, KI-Prüfung fehlt oder veraltet), nie mit Satztext |
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, hart oder weich, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8), nie mit Satztext |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
+| `text_file_hash` | `texts.fileHash` nicht 12 Hex-Zeichen, klein |
+| `text_file_not_compared` | Hinweis (info): `texts.fileHash` weicht von der Datei ab oder die Datei fehlt, nicht verglichen (erwartet Hash der Datei, im Export fileHash) |
 
 Themenfelder (E-A20, Etappe 1 der Themen): Die Prüfung liest die Zuordnung selbst aus
 `config/topics.yaml`. Ein Geschäft gehört zu jedem Feld, dessen `official`-Liste einen seiner
