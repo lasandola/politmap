@@ -20,29 +20,65 @@ texts:
     summary:
     - text: Der Bundesrat beantragt die Annahme eines Zusatzabkommens zum Doppelbesteuerungsabkommen mit Belgien.
       facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um und passt das bestehende Abkommen an die aktuelle Vertragspolitik beider Länder an.
+      facts: [f2, f4]
+    - text: Eine enthaltene Missbrauchsklausel soll verhindern, dass das Abkommen missbräuchlich in Anspruch genommen wird.
+      facts: [f3]
     summaryEasy:
-    - text: Der Bundesrat will ein Abkommen mit Belgien ändern.
+    - text: Der Bundesrat will ein Zusatzabkommen mit Belgien.
       facts: [f1]
+    - text: Es geht um das Doppelbesteuerungsabkommen.
+      facts: [f1]
+    - text: Das Abkommen setzt Mindeststandards um.
+      facts: [f2]
+    - text: Es passt die Regeln an die aktuelle Politik beider Länder an.
+      facts: [f4]
+    - text: Eine neue Klausel soll Missbrauch verhindern.
+      facts: [f3]
   fr:
     teaser:
-    - text: Le Conseil fédéral veut modifier la convention de double imposition entre la Suisse et la Belgique.
+    - text: Le Conseil fédéral veut modifier la Convention de double imposition entre la Suisse et la Belgique.
       facts: [f1]
     summary:
     - text: Le Conseil fédéral demande l'adoption d'un avenant à la convention contre les doubles impositions avec la Belgique.
       facts: [f1]
+    - text: L'avenant met en œuvre des normes minimales et adapte la convention existante à la politique conventionnelle actuelle des deux pays.
+      facts: [f2, f4]
+    - text: Une clause anti-abus incluse doit empêcher que la convention ne soit utilisée de manière abusive.
+      facts: [f3]
     summaryEasy:
-    - text: Le Conseil fédéral veut modifier un accord avec la Belgique.
+    - text: Le Conseil fédéral veut un avenant avec la Belgique.
       facts: [f1]
+    - text: Il s'agit de la convention contre les doubles impositions.
+      facts: [f1]
+    - text: L'avenant met en œuvre des normes minimales.
+      facts: [f2]
+    - text: Il adapte les règles à la politique actuelle des deux pays.
+      facts: [f4]
+    - text: Une nouvelle clause doit empêcher les abus.
+      facts: [f3]
   it:
     teaser:
-    - text: Il Consiglio federale vuole modificare la Convenzione per evitare le doppie imposizioni tra Svizzera e Belgio.
+    - text: Il Consiglio federale vuole modificare la Convenzione tra la Svizzera e il Belgio per evitare le doppie imposizioni.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale propone l'accettazione di un Accordo aggiuntivo alla Convenzione per evitare le doppie imposizioni con il Belgio.
+    - text: Il Consiglio federale chiede l'adozione di un accordo aggiuntivo alla Convenzione per evitare le doppie imposizioni con il Belgio.
       facts: [f1]
+    - text: L'accordo attua gli standard minimi e adegua la convenzione esistente all'attuale politica convenzionale di entrambi i Paesi.
+      facts: [f2, f4]
+    - text: Una clausola antiabuso contenuta nel testo deve impedire che la convenzione venga utilizzata in modo abusivo.
+      facts: [f3]
     summaryEasy:
-    - text: Il Consiglio federale vuole cambiare un accordo con il Belgio.
+    - text: Il Consiglio federale vuole un accordo aggiuntivo con il Belgio.
       facts: [f1]
+    - text: Riguarda la Convenzione per evitare le doppie imposizioni.
+      facts: [f1]
+    - text: L'accordo attua gli standard minimi.
+      facts: [f2]
+    - text: Adegua le regole all'attuale politica di entrambi i Paesi.
+      facts: [f4]
+    - text: Una nuova clausola deve impedire l'abuso.
+      facts: [f3]
 facts:
 - id: f1
   field: initialSituation
@@ -57,51 +93,16 @@ facts:
 - id: f3
   field: initialSituation
   lang: de
-  statement: Das Zusatzabkommen beinhaltet eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des DBA zu verhindern.
+  statement: Das Zusatzabkommen enthält eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des DBA zu verhindern.
   quote: Das Zusatzabkommen enthält insbesondere eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
 - id: f4
   field: initialSituation
   lang: de
-  statement: Das DBA wird in bestimmten Punkten an die aktuelle Vertragspolitik der beiden Länder angepasst.
+  statement: Das DBA wird in einigen Punkten an die aktuelle Vertragspolitik der Schweiz und Belgiens angepasst.
   quote: Es passt das DBA zudem in einigen Punkten an die aktuelle Vertragspolitik beider Länder an.
 checks:
   status: warn
-  rules:
-  - check: sentence_count
-    level: warn
-    lang: de
-    text: summary
-    detail: 1 Sätze, erlaubt 2 bis 4
-  - check: sentence_count
-    level: warn
-    lang: de
-    text: summaryEasy
-    detail: 1 Sätze, erlaubt 2 bis 8
-  - check: sentence_count
-    level: warn
-    lang: fr
-    text: summary
-    detail: 1 Sätze, erlaubt 2 bis 4
-  - check: sentence_count
-    level: warn
-    lang: fr
-    text: summaryEasy
-    detail: 1 Sätze, erlaubt 2 bis 8
-  - check: readability
-    level: warn
-    lang: fr
-    text: summaryEasy
-    detail: Lesbarkeit 57.0, Richtwert 60
-  - check: sentence_count
-    level: warn
-    lang: it
-    text: summary
-    detail: 1 Sätze, erlaubt 2 bis 4
-  - check: sentence_count
-    level: warn
-    lang: it
-    text: summaryEasy
-    detail: 1 Sätze, erlaubt 2 bis 8
+  rules: []
   ai:
     model:
       key: kimi-k2.6
@@ -109,27 +110,51 @@ checks:
       family: kimi
       endpoint: infomaniak
     date: '2026-12-16'
-    promptVersion: '9'
-    textsHash: b39ec92f1c52
+    promptVersion: '10'
+    textsHash: 0a6e4de9045b
     kindHashes:
-      teaser: 52b6def1f4a2
-      summary: 4031b6719df3
-      summaryEasy: d8df818be17b
-    sentences: 9
+      teaser: b0f86b581d76
+      summary: dca0dfa8a9db
+      summaryEasy: ef934839d69c
+    sentences: 27
     findings: []
     usage:
-      inputTokens: 3860
-      outputTokens: 350
-      seconds: 6.3
+      inputTokens: 5061
+      outputTokens: 1176
+      seconds: 9.5
       calls: 3
-      chf: 0.003366
+      chf: 0.006565
       structuredOutput: json_schema
     notes:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: fr
       text: summary
-      sentence: 1
-      detail: '«contre les doubles impositions»: Der deutsche Satz sagt «Doppelbesteuerungsabkommen», nicht «Konvention gegen die Doppelbesteuerung»; die Übersetzung fügt «contre les doubles impositions» hinzu, was im Deutschen nicht steht.'
+      sentence: 2
+      detail: '«L''avenant»: Der deutsche Satz sagt «Das Abkommen», nicht «Der Zusatzabkommen» (avenant). Es geht um das Hauptabkommen, nicht um den Avenant selbst.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''avenant»: Der deutsche Satz sagt «Das Abkommen», nicht «Der Zusatzabkommen» (avenant). Es geht um das Hauptabkommen, nicht um den Avenant selbst.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les règles»: Der deutsche Satz sagt «Es passt die Regeln an», aber «Es» bezieht sich auf «Das Abkommen» (Hauptabkommen). Die Übersetzung fügt explizit «les règles» (die Regeln) hinzu, was im Deutschen nicht steht; der deutsche Satz sagt nur «Es passt ... an», ohne explizites Objekt «Regeln».'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«le regole»: Der deutsche Satz sagt ''die Regeln'', aber im Kontext des vorherigen Satzes geht es um das ''bestehende Abkommen'', nicht um allgemeine Regeln. Die Übersetzung lässt den Bezug zum Abkommen weg und spricht von ''le regole'' ohne diesen spezifischen Bezug, was eine leichte Verschiebung des Gegenstands bedeutet.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«nuova»: Der deutsche Satz sagt nur ''Eine Klausel'', nicht ''Eine neue Klausel''. Das Wort ''neu''/''nuova'' steht nicht im deutschen Satz.'
       kind: addition
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
@@ -144,9 +169,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.0
-  promptVersion: '9'
-  promptHash: d2028e235f55
+  configVersion: 0.18.0
+  promptVersion: '10'
+  promptHash: 1ef6c7abfe37
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -196,7 +221,7 @@ generated:
       abbreviation: CET-S
   - field: organ.council
     key: '1311000'
-    business: 20260068
+    business: 20260425
     de:
       name: Nationalrat
       abbreviation: NR
@@ -208,7 +233,7 @@ generated:
       abbreviation: CN
   - field: organ.council
     key: '1311001'
-    business: 20260068
+    business: 20260425
     de:
       name: Ständerat
       abbreviation: SR
@@ -264,11 +289,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 5481
-    outputTokens: 631
-    seconds: 10.9
+    inputTokens: 6282
+    outputTokens: 1173
+    seconds: 13.8
     calls: 4
-    chf: 0.001349
+    chf: 0.001726
     structuredOutput: json_schema
   translation:
     from: de

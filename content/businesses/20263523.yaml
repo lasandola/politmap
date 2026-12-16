@@ -15,69 +15,63 @@ review:
 texts:
   de:
     teaser:
-    - text: Eine Motion verlangt, dass der Bund die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanziert.
+    - text: Eine Motion fordert, dass der Bund die Nachrüstung von Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanziert.
       facts: [f1]
     summary:
     - text: Die Motion verlangt eine Gesetzesänderung, damit der Bund die Nachrüstung bereits im Verkehr befindlicher Lastwagen mit Sicherheitssystemen zu 50 Prozent mitfinanzieren kann.
       facts: [f1]
-    - text: Ein Teil der Einnahmen aus der Schwerverkehrsabgabe soll laut Begründung für diese Finanzierung verwendet werden.
+    - text: Ein Teil der Einnahmen aus der Schwerverkehrsabgabe soll laut Begründung dafür verwendet werden.
       facts: [f2]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
     summaryEasy:
-    - text: Eine Motion will eine Änderung des Gesetzes.
+    - text: Eine Motion fordert Geld vom Bund für Lastwagen.
       facts: [f1]
-    - text: Der Bund soll die Nachrüstung von Lastwagen mit Sicherheitssystemen mitbezahlen.
-      facts: [f1]
-    - text: Der Bund soll 50 Prozent der Kosten übernehmen.
+    - text: Der Bund soll die Nachrüstung von Sicherheitssystemen zu 50 Prozent bezahlen.
       facts: [f1]
     - text: Laut Begründung soll das Geld aus der Schwerverkehrsabgabe kommen.
       facts: [f2]
-    - text: Der Bundesrat will die Motion ablehnen.
+    - text: Der Bundesrat will diese Motion ablehnen.
       facts: [f6]
   fr:
     teaser:
-    - text: Une Motion demande que la Confédération cofinance à 50 % l'installation de systèmes de sûreté sur les poids lourds.
+    - text: Une motion demande que la Confédération cofinance à 50% l'installation de systèmes de sûreté sur les poids lourds.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification de la loi afin que la Confédération puisse cofinancer à 50 % l'installation de systèmes de sûreté sur des poids lourds déjà en circulation.
+    - text: La motion demande une modification de la loi pour que la Confédération puisse cofinancer à 50% l'installation de systèmes de sûreté sur des poids lourds déjà en circulation.
       facts: [f1]
-    - text: Une partie des recettes de la redevance sur le trafic des poids lourds liée aux prestations doit être utilisée pour ce financement, selon le développement.
+    - text: Une partie des recettes de la redevance sur le trafic des poids lourds liée aux prestations doit être utilisée à cet effet selon le développement.
       facts: [f2]
-    - text: Le Conseil fédéral propose le rejet de la Motion.
+    - text: Le Conseil fédéral propose le rejet de la motion.
       facts: [f6]
     summaryEasy:
-    - text: Une Motion veut changer la loi.
+    - text: Une motion demande de l'argent à la Confédération pour les poids lourds.
       facts: [f1]
-    - text: La Confédération doit aider à payer des systèmes de sûreté pour les camions.
+    - text: La Confédération doit payer 50% de l'installation de systèmes de sûreté.
       facts: [f1]
-    - text: La Confédération doit payer 50 % des coûts.
-      facts: [f1]
-    - text: L'argent doit venir de la LRPL, selon le développement.
+    - text: Selon le développement, l'argent doit venir de la redevance sur le trafic des poids lourds.
       facts: [f2]
-    - text: Le Conseil fédéral veut rejeter la Motion.
+    - text: Le Conseil fédéral veut rejeter cette motion.
       facts: [f6]
   it:
     teaser:
     - text: Una mozione chiede che la Confederazione cofinanzi al 50% l'installazione di sistemi di sicurezza sui camion.
       facts: [f1]
     summary:
-    - text: La mozione chiede una modifica legislativa affinché la Confederazione possa cofinanziare al 50% l'installazione di sistemi di sicurezza su veicoli pesanti già in circolazione.
+    - text: La mozione richiede una modifica legislativa affinché la Confederazione possa cofinanziare al 50% l'installazione di sistemi di sicurezza su veicoli pesanti già in circolazione.
       facts: [f1]
-    - text: Secondo la motivazione, una parte dei proventi della tassa sul traffico pesante dovrebbe essere utilizzata per questo finanziamento.
+    - text: Secondo la motivazione, una parte dei proventi della tassa sul traffico pesante dovrebbe essere utilizzata a tale scopo.
       facts: [f2]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
     summaryEasy:
-    - text: Una mozione vuole cambiare la legge.
+    - text: Una mozione chiede fondi alla Confederazione per i camion.
       facts: [f1]
-    - text: La Confederazione deve contribuire ai costi dei sistemi di sicurezza per i camion.
-      facts: [f1]
-    - text: La Confederazione deve coprire il 50% dei costi.
+    - text: La Confederazione deve pagare il 50% per i sistemi di sicurezza.
       facts: [f1]
     - text: Secondo la motivazione, i soldi devono venire dalla tassa sul traffico pesante.
       facts: [f2]
-    - text: Il Consiglio federale vuole respingere la mozione.
+    - text: Il Consiglio federale vuole respingere questa mozione.
       facts: [f6]
 facts:
 - id: f1
@@ -88,7 +82,7 @@ facts:
 - id: f2
   field: statementOfReasons
   lang: de
-  statement: Die Begründung sieht vor, dass ein Teil der Einnahmen aus der Schwerverkehrsabgabe für diese Mitfinanzierung verwendet wird.
+  statement: Die Begründung sieht vor, dass ein Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung bereits zugelassener Lastwagen verwendet wird.
   quote: Die Motion verlangt, das Schwerverkehrsabgabegesetz dahingehend zu ändern, dass ein kleiner Teil der Einnahmen aus der Schwerverkehrsabgabe für die Mitfinanzierung der Nachrüstung der bereits zugelassenen Lastwagen mit diesen Sicherheitssystemen verwendet werden kann.
 - id: f3
   field: response
@@ -107,49 +101,47 @@ facts:
   quote: Ablehnung
 checks:
   status: warn
-  rules:
-  - check: readability
-    level: warn
-    lang: de
-    text: summaryEasy
-    detail: Lesbarkeit 59.4, Richtwert 60
+  rules: []
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
-    textsHash: 4698f5331f67
-    sentences: 27
+    date: '2026-12-16'
+    promptVersion: '10'
+    textsHash: 859b048ef699
+    kindHashes:
+      teaser: 80d41405663e
+      summary: b0389c03b449
+      summaryEasy: 18cf38e186d6
+    sentences: 24
     findings: []
     usage:
-      inputTokens: 10418
-      outputTokens: 1802
-      seconds: 7.0
-      calls: 6
-      chf: 0.011657
+      inputTokens: 5053
+      outputTokens: 880
+      seconds: 6.7
+      calls: 3
+      chf: 0.005672
       structuredOutput: json_schema
-    rounds: 2
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«liée aux prestations»: Der deutsche Satz sagt nur ''Schwerverkehrsabgabe'', nicht ''leistungsabhängige Schwerverkehrsabgabe'' (LRPL).'
+      detail: '«liée aux prestations»: Der deutsche Satz erwähnt keine ''leistungsabhängige'' Schwerverkehrsabgabe, sondern nur die Schwerverkehrsabgabe allgemein.'
       kind: addition
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 4
-      detail: '«LRPL»: Der deutsche Satz sagt ''Schwerverkehrsabgabe'', nicht ''leistungsabhängige Schwerverkehrsabgabe'' (LRPL).'
+      sentence: 3
+      detail: '«sur le trafic»: Der deutsche Satz sagt nur ''Schwerverkehrsabgabe'', nicht explizit ''Verkehrsabgabe'' oder ''Abgabe auf den Verkehr''.'
       kind: addition
     - check: ai_new_fact
       lang: it
-      text: summaryEasy
+      text: summary
       sentence: 2
-      detail: '«deve contribuire ai costi»: Der deutsche Satz sagt ''mitbezahlen'', nicht ''muss beitragen''; ''deve'' fügt eine stärkere Verpflichtung hinzu, die im Deutschen nicht steht'
+      detail: '«dovrebbe»: Der deutsche Satz sagt «soll», nicht «sollte/dürfte» – es handelt sich um eine Festlegung in der Begründung, nicht um eine Möglichkeit oder Empfehlung'
       kind: addition
 rejectedFacts:
 - id: f4
@@ -159,26 +151,26 @@ rejectedFacts:
   quote: ''
   reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
 source:
-  snapshot: parl_ws/sr/session_5216/20261213T060052Z
-  downloadedAt: '2026-12-13T06:01:34+00:00'
+  snapshot: parl_ws/sr/session_5216/20261216T193102Z
+  downloadedAt: '2026-12-16T19:32:15+00:00'
   fields: [title, submittedText, statementOfReasons, responseProposal, response]
   hash: sha256:d7a5f34cfef459ff
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263523
 generated:
-  date: '2026-12-13'
+  date: '2026-12-16'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
-  promptVersion: '9'
-  promptHash: d2028e235f55
+  configVersion: 0.18.0
+  promptVersion: '10'
+  promptHash: 1ef6c7abfe37
   glossaryVersion: 0.1.0
   glossary:
   - field: type
     key: MOTION
-    business: 20264320
+    business: 20264550
     de:
       name: Motion
       abbreviation: Mo.
@@ -190,7 +182,7 @@ generated:
       abbreviation: Mo.
   - field: response.proposal
     key: '1131000'
-    business: 20264400
+    business: 20264550
     de:
       name: Ablehnung
     fr:
@@ -223,7 +215,7 @@ generated:
       abbreviation: CTT-S
   - field: organ.council
     key: '1311000'
-    business: 20260068
+    business: 20260425
     de:
       name: Nationalrat
       abbreviation: NR
@@ -235,7 +227,7 @@ generated:
       abbreviation: CN
   - field: organ.council
     key: '1311001'
-    business: 20260068
+    business: 20260425
     de:
       name: Ständerat
       abbreviation: SR
@@ -279,11 +271,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 14699
-    outputTokens: 1563
+    inputTokens: 12272
+    outputTokens: 1484
     seconds: 19.2
-    calls: 6
-    chf: 0.003565
+    calls: 5
+    chf: 0.003048
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -292,22 +284,9 @@ generated:
       level: fail
       lang: de
       text: summaryEasy
-      sentence: 4
+      sentence: 3
       detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
     changedSentences: 1
   translation:
     from: de
     languages: [fr, it]
-  aiCorrection:
-    rounds: 1
-    before:
-    - check: ai_new_fact
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«devrait»: Der deutsche Satz sagt ''soll'', nicht ''devrait/sollte''.'
-      kind: addition
-    previous:
-      fr.summary.2: Une partie des recettes de la LRPL devrait être utilisée à cet effet, selon le développement.
-    changedSentences: 0
-    retranslated: [fr.summary.2]

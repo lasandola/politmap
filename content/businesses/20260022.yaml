@@ -20,25 +20,9 @@ texts:
     summary:
     - text: Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu gewähren.
       facts: [f1]
-    - text: Anspruchsberechtigt sollen laut Bundesrat Personen sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten.
-      facts: [f2]
-    - text: Zudem schlägt er einen vom Bund geleiteten runden Tisch sowie eine Beteiligung des Bundes an aussergerichtlichen Vergleichslösungen von maximal 20 Millionen Franken vor.
-      facts: [f3, f4]
-    - text: Aus Solidarität mit den Kantonen schlägt der Bundesrat eine Beteiligung des Bundes von 8,5 Millionen Franken an ausserordentlichen Ausgaben vor.
-      facts: [f5]
     summaryEasy:
-    - text: Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana unterstützen.
+    - text: Der Bundesrat will Opfer einer Brandkatastrophe unterstützen.
       facts: [f1]
-    - text: Schwerverletzte und Angehörige von Verstorbenen sollen einmalig 50 000 Franken erhalten.
-      facts: [f1]
-    - text: Das Geld gibt es laut Bundesrat Personen, die auch Hilfe vom Kanton Wallis bekommen.
-      facts: [f2]
-    - text: Der Bund will einen runden Tisch zur Suche nach Lösungen finanzieren.
-      facts: [f3]
-    - text: Für Vergleiche ausserhalb von Gerichten will der Bund maximal 20 Millionen Franken zahlen.
-      facts: [f4]
-    - text: Der Bund will sich mit 8,5 Millionen Franken an ausserordentlichen Ausgaben beteiligen.
-      facts: [f5]
   fr:
     teaser:
     - text: Le Conseil fédéral veut soutenir financièrement les victimes de la catastrophe de l'incendie de Crans-Montana.
@@ -46,51 +30,19 @@ texts:
     summary:
     - text: Le Conseil fédéral a l'intention d'octroyer une contribution de solidarité unique de 50 000 francs aux victimes gravement blessées et aux proches des personnes décédées.
       facts: [f1]
-    - text: Selon le Conseil fédéral, les personnes qui reçoivent également l'aide financière d'urgence du canton du Valais devraient y avoir droit.
-      facts: [f2]
-    - text: En outre, il propose une table ronde dirigée par la Confédération ainsi qu'une participation de la Confédération aux transactions extrajudiciaires pour un montant maximal de 20 millions de francs.
-      facts: [f3, f4]
-    - text: Par solidarité avec les cantons, le Conseil fédéral propose une participation de la Confédération de 8,5 millions de francs aux dépenses extraordinaires.
-      facts: [f5]
     summaryEasy:
-    - text: Le Conseil fédéral veut soutenir les victimes de l'incendie de Crans-Montana.
+    - text: Le Conseil fédéral veut soutenir les victimes d'un incendie.
       facts: [f1]
-    - text: Les blessés graves et les proches des décédés recevraient 50 000 francs une fois.
-      facts: [f1]
-    - text: Selon le Conseil fédéral, cet argent est pour les personnes aidées par le canton du Valais.
-      facts: [f2]
-    - text: La Confédération veut financer une table ronde pour chercher des solutions.
-      facts: [f3]
-    - text: La Confédération veut payer maximum 20 millions de francs pour des transactions extrajudiciaires.
-      facts: [f4]
-    - text: La Confédération veut participer aux dépenses extraordinaires à hauteur de 8,5 millions de francs.
-      facts: [f5]
   it:
     teaser:
-    - text: Il Consiglio federale vuole sostenere finanziariamente le vittime dell’incendio di Crans-Montana.
+    - text: Il Consiglio federale vuole sostenere finanziariamente le vittime della catastrofe dell'incendio di Crans-Montana.
       facts: [f1]
     summary:
     - text: Il Consiglio federale intende versare un contributo unico di solidarietà di 50 000 franchi ai feriti gravi e alle famiglie delle persone decedute.
       facts: [f1]
-    - text: Secondo il Consiglio federale, ne avrebbero diritto le persone che ricevono anche il contributo di aiuto immediato del Canton Vallese (VS).
-      facts: [f2]
-    - text: Propone inoltre l'istituzione di una tavola rotonda diretta dalla Confederazione e una partecipazione della Confederazione a soluzioni stragiudiziali per un massimo di 20 milioni di franchi.
-      facts: [f3, f4]
-    - text: Per solidarietà verso i Cantoni, il Consiglio federale propone una partecipazione della Confederazione di 8,5 milioni di franchi alle spese straordinarie.
-      facts: [f5]
     summaryEasy:
-    - text: Il Consiglio federale vuole sostenere le vittime dell'incendio di Crans-Montana.
+    - text: Il Consiglio federale vuole aiutare le vittime di un incendio.
       facts: [f1]
-    - text: I feriti gravi e i parenti dei deceduti riceverebbero una volta sola 50 000 franchi.
-      facts: [f1]
-    - text: Secondo il Consiglio federale, il denaro spetta a chi riceve aiuto dal Canton Vallese (VS).
-      facts: [f2]
-    - text: La Confederazione vuole finanziare una tavola rotonda per cercare soluzioni.
-      facts: [f3]
-    - text: Per accordi stragiudiziali la Confederazione vuole pagare massimo 20 milioni di franchi.
-      facts: [f4]
-    - text: La Confederazione vuole partecipare con 8,5 milioni di franchi alle spese straordinarie.
-      facts: [f5]
 facts:
 - id: f1
   field: initialSituation
@@ -100,94 +52,101 @@ facts:
 - id: f2
   field: initialSituation
   lang: de
-  statement: Laut Bundesrat sollen Personen anspruchsberechtigt sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten, insbesondere Verstorbene und Personen mit stationärem Spitalaufenthalt.
+  statement: Anspruchsberechtigt für den Solidaritätsbeitrag sind grundsätzlich jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
   quote: Der Solidaritätsbeitrag soll denselben anspruchsberechtigten Personen ausbezahlt werden, die den Soforthilfebeitrag des Kantons Wallis erhalten. Grundsätzlich ist dies jede verstorbene Person sowie jede Person mit einem stationären Spitalaufenthalt.
 - id: f3
   field: initialSituation
   lang: de
-  statement: Der Bundesrat schlägt die Einrichtung eines vom Bund geleiteten und finanzierten runden Tisches vor, um Betroffene bei der Erarbeitung aussergerichtlicher Vergleichslösungen zu unterstützen.
+  statement: Der Bundesrat schlägt die Einrichtung eines runden Tisches vor, um die Betroffenen bei der Erarbeitung einer aussergerichtlichen Vergleichslösung zu unterstützen.
   quote: Der Bundesrat schlägt weiter vor, dass ein runder Tisch unter der Leitung und auf Kosten des Bundes die Opfer, ihre Angehörigen, die Versicherungen sowie weitere leistungspflichtige Personen und betroffene Behörden bei der Erarbeitung einer Vergleichslösung unterstützen soll.
 - id: f4
   field: initialSituation
   lang: de
-  statement: Das geplante Bundesgesetz sieht vor, dass der Bundesrat sich mit maximal 20 Millionen Franken an aussergerichtlichen Vergleichslösungen beteiligen kann.
+  statement: Im geplanten Bundesgesetz ist vorgesehen, dass der Bund sich mit maximal 20 Millionen Franken an aussergerichtlichen Vergleichslösungen beteiligen kann.
   quote: Im neuen Bundesgesetz ist ausserdem vorgesehen, dass sich der Bundesrat an den aussergerichtlichen Vergleichslösungen mit einem Betrag von maximal 20 Millionen Franken beteiligen könnte.
 - id: f5
   field: initialSituation
   lang: de
-  statement: Zur Unterstützung der betroffenen Kantone bei den Kosten der Opferhilfeleistungen schlägt der Bundesrat eine Beteiligung des Bundes von 8,5 Millionen Franken vor.
+  statement: Zur Unterstützung der kantonalen Opferhilfeleistungen schlägt der Bundesrat eine Beteiligung des Bundes in Höhe von 8,5 Millionen Franken vor.
   quote: Aus Solidarität mit den Kantonen schlägt der Bundesrat vor, dass sich der Bund mit 8,5 Millionen Franken an diesen ausserordentlichen Ausgaben beteiligt.
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 51.2, Richtwert 60
-  - check: over_target
+    detail: Lesbarkeit 22.6, Richtwert 60
+  - check: sentence_count
     level: warn
     lang: fr
     text: summary
-    detail: 657 Zeichen, Ziel 600
-  - check: sentence_over_target
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
     level: warn
     lang: fr
     text: summaryEasy
-    sentence: 3
-    detail: 16 Wörter, Ziel 15
-  - check: over_target
-    level: warn
-    lang: it
-    text: summary
-    detail: 632 Zeichen, Ziel 600
+    detail: 1 Sätze, erlaubt 2 bis 8
   - check: readability
     level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
     lang: it
     text: summaryEasy
-    detail: Lesbarkeit 56.1, Richtwert 60
+    detail: 1 Sätze, erlaubt 2 bis 8
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: b5f078e227a9
-    sentences: 33
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' sein, nicht ''vom Bund geleitet''. ''Leitung'' und ''Geleitung'' sind unterschiedliche Begriffe; die Leitung kann auch eine neutrale Person/Institution meinen, während der Bund die Kosten trägt.'
+    date: '2026-12-16'
+    promptVersion: '10'
+    textsHash: 90291f1cae71
+    kindHashes:
+      teaser: 7010b3244514
+      summary: 08b4689c2e4e
+      summaryEasy: 7155439f41a3
+    sentences: 9
+    findings: []
     usage:
-      inputTokens: 21016
-      outputTokens: 9597
-      seconds: 196.3
-      calls: 10
-      chf: 0.041401
-      structuredOutput: none
+      inputTokens: 4165
+      outputTokens: 380
+      seconds: 2.9
+      calls: 3
+      chf: 0.003639
+      structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 1
-      detail: '«les victimes de l''incendie»: Der deutsche Satz sagt ''Brandkatastrophe'', nicht nur ''Brand'' oder ''Incendie''; die Übersetzung reduziert auf ''l''incendie'', aber dies ist im Kontext akzeptabel. Warte: Kein Befund, da keine Tatsachenänderung.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«cet argent est pour les personnes aidées»: Der deutsche Satz sagt das Geld gibt es Personen, die auch Hilfe vom Kanton bekommen (Anspruchsvoraussetzung). Die Übersetzung sagt, das Geld sei ''für'' die vom Kanton Geholften (Zweckbestimmung), nicht dass diese Bedingung für den Anspruch ist.'
-      kind: subject
+      detail: '«d''un incendie»: Der deutsche Satz sagt ''Brandkatastrophe'', die Übersetzung sagt nur ''incendie'' (Brand) ohne ''katastrophe'''
+      kind: omission
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 4
-      detail: '«per cercare soluzioni»: Der deutsche Satz sagt nicht, dass der runde Tisch zur Suche nach Lösungen dient, sondern nur dass er finanziert wird.'
-      kind: addition
+      sentence: 1
+      detail: '«un incendio»: Der deutsche Satz sagt ''Brandkatastrophe'', die Übersetzung sagt nur ''incendio'' (Brand); der Schweregrad/Katastrophencharakter fehlt'
+      kind: omission
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:24+00:00'
@@ -195,15 +154,15 @@ source:
   hash: sha256:a029be05c519bfc9
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260022
 generated:
-  date: '2026-12-15'
+  date: '2026-12-16'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
-  promptVersion: '9'
-  promptHash: d2028e235f55
+  configVersion: 0.18.0
+  promptVersion: '10'
+  promptHash: 1ef6c7abfe37
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -265,7 +224,7 @@ generated:
       abbreviation: CdF-S
   - field: drafts.competentOrgans.organ
     key: '10012'
-    business: 20260047
+    business: 20260061
     de:
       name: Kommission für Rechtsfragen Nationalrat
       abbreviation: RK-N
@@ -277,7 +236,7 @@ generated:
       abbreviation: CAG-N
   - field: drafts.competentOrgans.organ
     key: '10025'
-    business: 20260047
+    business: 20260061
     de:
       name: Kommission für Rechtsfragen Ständerat
       abbreviation: RK-S
@@ -289,7 +248,7 @@ generated:
       abbreviation: CAG-S
   - field: organ.council
     key: '1311000'
-    business: 20260068
+    business: 20260425
     de:
       name: Nationalrat
       abbreviation: NR
@@ -301,7 +260,7 @@ generated:
       abbreviation: CN
   - field: organ.council
     key: '1311001'
-    business: 20260068
+    business: 20260425
     de:
       name: Ständerat
       abbreviation: SR
@@ -337,7 +296,7 @@ generated:
       abbreviation: Parl
   - field: drafts.competentOffices.office
     key: '1121009'
-    business: 20260022
+    business: 20260061
     de:
       name: Bundesamt für Justiz
       abbreviation: BJ
@@ -357,67 +316,12 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 24357
-    outputTokens: 3234
-    seconds: 42.4
-    calls: 10
-    chf: 0.006165
+    inputTokens: 9033
+    outputTokens: 888
+    seconds: 11.8
+    calls: 4
+    chf: 0.002162
     structuredOutput: json_schema
   translation:
     from: de
     languages: [fr, it]
-  aiCorrection:
-    rounds: 1
-    before:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' sein, nicht ''vom Bund geleitet''. ''Leitung'' und ''Geleitung'' sind nicht dasselbe; die Zuschreibung der Leitung ist im Zitat nicht näher spezifiziert.'
-    previous:
-      de.summary.3: Zudem schlägt der Bundesrat einen vom Bund geleiteten runden Tisch sowie eine Beteiligung an aussergerichtlichen Vergleichslösungen von maximal 20 Millionen Franken vor.
-    changedSentences: 1
-    retranslated: [fr.summary.3, it.summary.3]
-  firstDate: '2026-12-15'
-  rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
-    before:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 4
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 6
-    previous:
-      summary:
-      - Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu gewähren.
-      - Anspruchsberechtigt sollen Personen sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten.
-      - Zudem schlägt der Bundesrat einen unter der Leitung und auf Kosten des Bundes stehenden runden Tisch sowie eine Beteiligung an aussergerichtlichen Vergleichslösungen von maximal 20 Millionen Franken vor.
-      - Zur Unterstützung der betroffenen Kantone sieht er eine Beteiligung des Bundes von 8,5 Millionen Franken vor.
-      summaryEasy:
-      - Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana unterstützen.
-      - Schwerverletzte und Angehörige von Toten sollen einmalig 50 000 Franken erhalten.
-      - Das Geld bekommen Personen, die auch Hilfe vom Kanton Wallis erhalten.
-      - Der Bund will einen runden Tisch für Lösungen ohne Gericht finanzieren.
-      - Dafür will der Bundesrat maximal 20 Millionen Franken zahlen.
-      - Zudem will der Bund den Kantonen 8,5 Millionen Franken geben.
-    accepted: true
-    released: [teaser, summaryEasy]
-    usage:
-      writer:
-        inputTokens: 7765
-        outputTokens: 1240
-        seconds: 18.8
-        calls: 3
-        chf: 0.002049
-        structuredOutput: json_schema
-      checker:
-        inputTokens: 8588
-        outputTokens: 6338
-        seconds: 150.2
-        calls: 4
-        chf: 0.024167
-        structuredOutput: none
