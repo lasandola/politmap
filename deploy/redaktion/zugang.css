@@ -22,3 +22,12 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 .codes { columns: 2; list-style: none; padding: 0; font-size: 1.1rem; }
+[hidden] { display: none !important; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .6; cursor: progress; }
+.passkey { display: grid; gap: .9rem; margin: 1rem 0 1.5rem; }
+.passkey p { margin: 0; }
+.passkeys { list-style: none; padding: 0; }
+.passkeys li { border-top: 1px solid var(--line); padding: .75rem 0; }
+.passkeys form { margin: .5rem 0; }

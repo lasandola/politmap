@@ -248,12 +248,13 @@ jobs:
           else npx playwright install --with-deps chromium >/dev/null; fi
           node prerender.mjs --strict --dist "$GITHUB_WORKSPACE/web/dist" \
             --content "$GITHUB_WORKSPACE/web/src/content/seiten" | tee -a "$GITHUB_STEP_SUMMARY"
-      # Redaktionszugang /redaktion/ (Texte-Editor, docs/inhalte.md): Anmeldung mit App-Code in
-      # PHP, Geheimnisse ausserhalb des Website-Ordners. Ohne Besucherstatistik.
+      # Redaktionszugang /redaktion/ (Texte-Editor, docs/inhalte.md): Anmeldung mit App-Code oder
+      # Passkey in PHP, Geheimnisse ausserhalb des Website-Ordners. Ohne Besucherstatistik.
       # Dashboard «KI-Texte»: redaktion/ki-texte.json aus content/businesses/ (Stand dieses
       # Laufs), dem geprüften Export und den Rohdaten oben. Gesperrte Sätze können Namen
       # enthalten: Die Datei liefert nur index.php nach der Anmeldung aus (/redaktion/.htaccess
-      # leitet alles ausser index.php, assets/ und zugang.css dorthin), der Rauchtest prüft das.
+      # leitet alles ausser index.php, assets/, zugang.css und passkey.js dorthin, auch die
+      # Bibliothek passkeys/), der Rauchtest prüft das.
       # Ein Fehler hier hält die Website nicht auf: Warnung, ohne Datei (online dann keine).
       - name: Redaktion
         run: |
