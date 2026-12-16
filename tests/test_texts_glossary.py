@@ -462,6 +462,8 @@ def test_translate_prompt_and_easy_language_rules(tmp_path):
     assert "secondo, motivazione" in system
     words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
     assert f"höchstens {words} Wörter" in system
+    # Prompts 11: Antrag des Bundesrats als Verb, nicht «chiede il respingere»
+    assert "«propone di respingere la mozione»" in system and "«il respingere»" in system
     write = SETTINGS.prompts["write"]
     assert "Fachwörter kurz erklärt" not in write and "kein Vorwissen" in write
 
