@@ -605,7 +605,8 @@ export interface SessionBothFinal {
   draft: { number: string | null; title: LocalizedText | null } | null
   topicFields: string[]
   // Rat ohne Schlussabstimmung im Paar fehlt
-  votes: Partial<Record<CouncilKey, { id: string; start: string; result: BothVoteResult; groups: BothVoteGroup[]; opposed: boolean }[]>>
+  // pattern, filtered ab Regeln 0.16.0: Kopien aus dem Sessionsbericht (Index in patterns.items, null = übrige)
+  votes: Partial<Record<CouncilKey, { id: string; start: string; result: BothVoteResult; groups: BothVoteGroup[]; opposed: boolean; pattern?: number | null; filtered?: boolean }[]>>
   opposed: boolean // massgebliche (letzte) Schlussabstimmung mindestens eines Rats mit Gegenstimmen
 }
 
@@ -642,6 +643,9 @@ export interface LegislatureBothSession {
   businesses: number // businesses.total der Session-Datei
   finals: { entries: number; opposed: number; nr?: number; sr?: number } // finalsSummary der Session-Datei
   opposed: boolean[] // pro Erlass in der Folge von finals der Session-Datei
+  // ab Regeln 0.16.0, gleiche Folge wie opposed: je Rat die Schlussabstimmungen des Paars (letzte massgeblich),
+  // pattern = Index in councils.<rat>.patterns.items (null = übrige oder gefiltert)
+  finalVotes?: Partial<Record<CouncilKey, { id: string; pattern: number | null; filtered: boolean }[]>>[]
 }
 
 // Schale mit Geschäften über Räte und Sessionen: public/data/sessions/businesses/<k>.json,
