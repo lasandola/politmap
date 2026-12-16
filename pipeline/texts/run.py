@@ -619,8 +619,8 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             [
                 "- Zeitdeckel: Frist "
                 + datetime.fromtimestamp(b.deadline, UTC).strftime("%Y-%m-%d %H:%M")
-                + f" UTC, {len(b.item_seconds)} Geschäfte im Mittel "
-                + f"{b.time_reserve() / 60:.1f} Min."
+                + f" UTC, Mittel {b.time_reserve() / 60:.1f} Min. aus "
+                + f"{len(b.item_seconds)} Geschäft(en)"
             ]
             if b.deadline is not None
             else []

@@ -232,7 +232,11 @@ class TextSettings:
         """Zeitdeckel pro Lauf im Workflow in Minuten (budget.max_minutes_per_run), None = ohne.
         Der Workflow rechnet daraus die Frist (`run --deadline`), der Code liest ihn sonst nicht."""
         value = (self.raw.get("budget") or {}).get("max_minutes_per_run")
-        return float(value) if value is not None else None
+        if value is None:
+            return None
+        if float(value) <= 0:
+            raise SystemExit("budget.max_minutes_per_run muss grösser als 0 sein (oder fehlen)")
+        return float(value)
 
     def new_budget(self, deadline: float | None = None):
         """Kostendeckel für einen Lauf mit den Werten aus config/texts.yaml, mit Frist

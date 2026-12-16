@@ -402,7 +402,7 @@ jobs:
             elif [ -f "$summary" ] && grep -q 'Kostendeckel erreicht' "$summary"; then
               stop="Kostendeckel erreicht"
             elif [ -f "$summary" ] && grep -q 'Zeitdeckel erreicht' "$summary"; then
-              stop="Zeitdeckel erreicht, budget.max_minutes_per_run"
+              stop="Zeitdeckel erreicht"
             fi
             uv run python -m pipeline.texts "${check[@]}"
           done

@@ -11,7 +11,7 @@ bleibt gespeichert; welche Schritte der nächste Lauf wiederholt, steht in docs/
 
 Zeitdeckel (nur mit Frist, `run --deadline`, im Workflow jetzt + budget.max_minutes_per_run):
 Ein neues Geschäft beginnt nur, wenn jetzt + Reserve vor der Frist liegt. Reserve = Mittel
-der Dauer der bisherigen Geschäfte im Lauf, vor dem ersten Geschäft 0 (siehe time_reserve).
+der Dauer der bisherigen Geschäfte im Aufruf, vor dem ersten Geschäft 0 (siehe time_reserve).
 """
 
 import time

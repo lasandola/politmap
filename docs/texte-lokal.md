@@ -234,6 +234,7 @@ Die Supervision prüft jeden Pull Request vor dem Merge. Was nicht ins Git gehö
 | «infomaniak antwortet mit HTTP 404» | Produkt-ID oder Modellname falsch; Modellnamen mit `monitor texts models --endpoint infomaniak` prüfen |
 | «Anfrage abgelehnt (HTTP …)» beim Geschäft | Den Text des Servers zeigt nur das Log (stderr), nie die Datei oder die Zusammenfassung |
 | «Kostendeckel erreicht» | Lauf erneut starten (macht mit den offenen Geschäften weiter) oder `budget.max_chf_per_run` anpassen (Version erhöhen) |
+| «Zeitdeckel erreicht» | Nur mit `--deadline` (Workflow): Lauf erneut starten, er macht mit den offenen Geschäften weiter |
 | «Preis fehlt» | `price_chf_per_mtok` beim Modell in `config/texts.yaml` eintragen |
 | «Illegal instruction» beim Start | Rechner ohne AVX2: `uv run python -m pipeline.texts …` statt `monitor texts …` |
 | «Server lmstudio nicht erreichbar» | `lms server start --port 1234` |

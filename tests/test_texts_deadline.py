@@ -106,7 +106,7 @@ def test_run_stops_at_deadline_and_says_so(api, raw, tmp_path, monkeypatch, caps
     assert "**Zeitdeckel erreicht.** 2 Geschäfte offen." in md
     assert "offen (Zeitdeckel) 2" in md
     assert "Kostendeckel" not in md
-    assert "- Zeitdeckel: Frist " in md and "1 Geschäfte im Mittel 1.7 Min." in md
+    assert "- Zeitdeckel: Frist " in md and "Mittel 1.7 Min. aus 1 Geschäft(en)" in md
 
     # Der nächste Lauf ohne Frist macht mit den offenen Geschäften weiter
     again = runner.run(SETTINGS, sel, writer, checker, no_lms=True, content=content)
@@ -142,3 +142,12 @@ def test_workflow_passes_deadline_to_every_run():
     assert "grep -q 'Zeitdeckel erreicht'" in script
     # Abstand zum Zeitlimit des Jobs für das letzte Geschäft, Prüfungen, Patch und Upload
     assert job["timeout-minutes"] - SETTINGS.max_minutes_per_run >= 45
+
+
+def test_max_minutes_must_be_positive():
+    from pipeline.texts.settings import load_text_settings
+
+    settings = load_text_settings()
+    settings.raw.setdefault("budget", {})["max_minutes_per_run"] = 0
+    with pytest.raises(SystemExit):
+        _ = settings.max_minutes_per_run
