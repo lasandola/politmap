@@ -511,7 +511,7 @@ def test_untranslated_text_of_an_earlier_run_is_rewritten(api, raw, tmp_path):  
     result = _run(SETTINGS, raw, content)
     assert _systems(log) == ["texts", "translate", "translate", "check", "check", "check"]
     assert result.generated[20260001] == "skipped"
-    assert result.checked[20260001] == "untranslated"
+    assert result.checked[20260001] == "checked"
     assert result.rewritten[20260001] == "accepted"
     record = store.load(20260001, content)
     rewrite = record["generated"]["rewrite"]
@@ -561,3 +561,28 @@ def test_untranslated_rewrite_stops_when_every_kind_stays_blocked(api, raw, tmp_
     assert rewrite["accepted"] is False and rewrite["usage"]["checker"]["calls"] == 0
     assert record["checks"]["ai"] is None
     assert record["generated"]["translation"]["skipped"]
+
+
+def test_untranslated_rewrite_rejected_after_the_check(api, raw, tmp_path):  # noqa: F811
+    """Sperrt die Prüfung danach den Teaser: Stand von vorher (nicht übersetzt, ohne
+    Prüfung), der Verbrauch des Prüfers steht im Protokoll und im Kostendeckel."""
+    log: list = []
+    api["transport"] = _server(
+        log,
+        lambda n: [_teaser_finding()],
+        second=lambda: TEXTS,
+        first=lambda: _unknown_fact("summaryEasy"),
+        fix=_no_fix,
+    )
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    result = _run(SETTINGS, raw, content)
+    assert result.checked[20260001] == "untranslated"
+    assert result.rewritten[20260001] == "rejected"
+    record = store.load(20260001, content)
+    rewrite = record["generated"]["rewrite"]
+    assert rewrite["accepted"] is False and rewrite["released"] == []
+    assert record["checks"]["ai"] is None and set(record["texts"]) == {"de"}
+    assert record["generated"]["translation"]["skipped"]
+    assert rewrite["usage"]["checker"]["calls"] == 3
+    assert result.budget.per_model["mistral-small-4"].calls == 3

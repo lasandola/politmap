@@ -818,6 +818,12 @@ def _run_each(
                         label,
                         waiting,
                     )
+                    if (
+                        result.rewritten[bid] == "accepted"
+                        and result.checked[bid] == "untranslated"
+                    ):
+                        # Danach übersetzt und geprüft (rewrite_record)
+                        result.checked[bid] = "checked"
             budget.finish(start)
     finally:
         for client, _ in clients.values():

@@ -1857,8 +1857,11 @@ def rewrite_record(
     base = settings.base_language
     # Nicht übersetzt: neu geschrieben werden die gesperrten Textarten, übersetzt alle
     untranslated = bool((record["generated"].get("translation") or {}).get("skipped"))
-    if untranslated and (record["generated"].get("writer") or {}).get("family") == checker.family:
-        return record
+    if (record["generated"].get("writer") or {}).get("family") == checker.family:
+        # Bei übersetzten Texten schliesst rewrite_kinds das aus, run bricht vorher ab
+        raise SystemExit(
+            "Neuschreiben: Prüfung braucht eine andere Modellfamilie als das Schreiben"
+        )
     before = copy.deepcopy(record)
     released = set(released_kinds(record, settings)[0])
     findings = [
@@ -1910,7 +1913,8 @@ def rewrite_record(
         # Hat jede neue Textart schon in de einen Regelbefund, oder sperrt einer das ganze
         # Geschäft (untranslated_reason), würden Übersetzung und Prüfung nur kosten
         if untranslated_reason(record, settings) or not untranslated and set(kinds) <= still:
-            raise _Unchanged(f"deutsche Fassung mit Befund fail in {', '.join(kinds)}")
+            blocking = [k for k in TEXT_KINDS if k in still] or list(kinds)
+            raise _Unchanged(f"deutsche Fassung mit Befund fail in {', '.join(blocking)}")
         for lang in settings.languages[1:]:
             ids = []
             for kind in TEXT_KINDS if untranslated else kinds:
