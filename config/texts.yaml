@@ -64,7 +64,12 @@
 # 0.17.2 Sprachregel ohne Fehlalarm (wrong_language, 16.12.2026): Wortlisten hier statt im Code,
 #        Wörter mehrerer Sprachen zählen nicht (ignore), mehr Funktionswörter, erkannt erst mit
 #        Vorsprung (min_lead). Ändert die Befunde wrong_language, keinen Text.
-version: "0.17.2"
+# 0.18.0 Audit der KI-Texte vom 16.12.2026 (Entscheid 16.12.2026): fr und it schreiben amtliche
+#        Bezeichnungen aus und klein, wo sie Gattungswörter sind (translate), Einschränkungen,
+#        Forderungen und Zahlungsrichtung bleiben in jeder Textart (write, correct). Neue Regel
+#        glossary_form (warn) mit glossary_form.generic_fields. Prompts 10. Bestand bleibt bei
+#        älterer Prompt-Version (regenerate.on_prompt_change false), bis er gemessen ist.
+version: "0.18.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -78,7 +83,9 @@ version: "0.17.2"
 # 8: KI-Prüfung als enge Frage, Widerspruch oder neue Tatsache (check, check_translation).
 # 9: Art der Abweichung (kind) in fr und it, amtlich «développement»/«motivazione»
 #    (check_translation).
-prompt_version: "9"
+# 10: Bezeichnungen ausgeschrieben und nach der Rechtschreibung der Zielsprache (translate),
+#     Einschränkungen, Forderungen und wer wem zahlt (write, correct).
+prompt_version: "10"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -192,6 +199,10 @@ checks:
     # Begriff der Begriffsliste im deutschen Satz, aber in der fr- oder it-Fassung desselben
     # Satzes weder der amtliche Name noch die amtliche Abkürzung (config/glossary.yaml)
     glossary_term: warn
+    # fr, it: Abkürzung der Begriffsliste, wo der deutsche Satz keine hat, oder Gattungswort
+    # (glossary_form.generic_fields) gross mitten im Satz (0.18.0). warn, nicht fail: Der
+    # Bestand vor Prompts 10 hätte sonst gesperrte Textarten.
+    glossary_form: warn
 
 # Sätze, die sich auf Fakten aus diesen Feldern stützen, geben wieder, was die Urheber
 # sagen. Sie brauchen in jeder Fassung und Sprache eine Zuschreibung (Wortanfang, ohne
@@ -229,6 +240,15 @@ attribution:
 # deutsche Fassung gesperrt und darum nicht übersetzt war: neu geschrieben werden die gesperrten
 # Textarten, danach alle übersetzt und geprüft. Kosten Wintersession 2026: rund
 # 1 Rappen pro Geschäft mit Sperre (Schreiben 0.1, Prüfen 1 Rappen; geschätzt).
+# Bestand bei neuer prompt_version (0.18.0, Entscheid 16.12.2026, Audit der KI-Texte):
+# on_prompt_change false = ein Text, der nur eine ältere Prompt-Version trägt, wird im Lauf
+# nicht neu geschrieben; neu entstehen nur Texte für Geschäfte ohne Text, bei geänderter
+# Quelle, nach einem Fehler oder mit --force (Messlauf am Prüfsatz). Grund: Der neue Auftrag
+# wird zuerst am Prüfsatz gemessen; den Bestand (rund 595 Geschäfte, rund 10 CHF) schreibt
+# erst ein eigener Entscheid neu. true = wie bis 0.17.1.
+regenerate:
+  on_prompt_change: false
+
 correction:
   enabled: true
   max_rounds: 1
@@ -308,6 +328,7 @@ review:
     several_sentences: mehrere Sätze in einem
     missing_attribution: nennt nicht, wer das sagt
     glossary_term: amtlicher Begriff fehlt
+    glossary_form: amtliche Bezeichnung abgekürzt oder gross
     ai_contradiction: "KI: widerspricht den Belegen"
     ai_new_fact: "KI: Tatsache ohne Beleg"
     ai_unsupported: "KI: Beleg passt nicht"
@@ -408,6 +429,14 @@ wrong_language:
   # und einzelne Buchstaben in Verweisen (Bst. e, let. a, lett. i): a, e, i, o.
   ignore: [la, le, il, un, non, si, se, ne, a, qui, sa, ma, ce, con, su, al, des, du, an, sein,
            plus, in, da, alle, per, uno, so, es, bis, e, i, o]
+
+# Schreibweise amtlicher Bezeichnungen in fr und it (glossary_form, 0.18.0,
+# pipeline/texts/checks.py). generic_fields: Felder der Begriffsliste, deren Namen Gattungswörter
+# sind (Geschäftstyp, Antrag des Bundesrats) und mitten im Satz klein stehen («la motion», «le
+# rejet»). Ohne Kommissionen, Behörden, Räte und Kantone: Das sind Eigennamen. Ohne subType:
+# «Rapport du Conseil fédéral» steht auch als Titel einer Vorlage.
+glossary_form:
+  generic_fields: [type, response.proposal]
 
 # Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
 # (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.

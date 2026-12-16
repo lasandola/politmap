@@ -11,6 +11,7 @@ from pipeline.texts.checks import (
     apply_rule_checks,
     german_word_findings,
     glossary_findings,
+    glossary_form_findings,
     rule_findings,
 )
 from pipeline.texts.generate import (
@@ -319,6 +320,67 @@ def test_german_word_finding(tmp_path):
     texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, le budget doit baisser."
     src, record = _record(tmp_path / "b", texts)
     assert german_word_findings(record, SETTINGS, src) == []
+
+
+def test_glossary_form_finding(tmp_path):
+    texts = json.loads(json.dumps(TEXTS))
+    texts["de"]["summary"][0]["text"] = (
+        "Laut Bundesrat soll die Kommission für soziale Sicherheit und Gesundheit Nationalrat "
+        "mit dem Bundesamt für Gesundheit das Testgesetz ändern."
+    )
+    texts["fr"]["summary"][0]["text"] = (
+        "Selon le Conseil fédéral, l'OCF de la CSSS-N modifie avec l'OFSP la loi sur les tests."
+    )
+    texts["it"]["summary"][0]["text"] = (
+        "Secondo il Consiglio federale, l'Oggetto del Consiglio federale modifica la legge."
+    )
+    src, record = _record(tmp_path, texts)
+    found = [
+        (x["lang"], x["text"], x["sentence"], x["detail"], x["level"])
+        for x in glossary_form_findings(record, SETTINGS, src)
+    ]
+    assert found == [
+        (
+            "fr",
+            "summary",
+            1,
+            "Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OCF», Abkürzung «CSSS-N», "
+            "Abkürzung «OFSP»",
+            "warn",
+        ),
+        ("it", "summary", 1, "Amtliche Bezeichnung abgekürzt oder gross: gross «Oggetto»", "warn"),
+    ]
+    # Ohne Rohdaten bleibt der Befund aus dem letzten Lauf stehen; warn sperrt nicht
+    apply_rule_checks(record, SETTINGS, src)
+    apply_rule_checks(record, SETTINGS, None)
+    assert [x["check"] for x in record["checks"]["rules"] if x["check"] == "glossary_form"] == [
+        "glossary_form",
+        "glossary_form",
+    ]
+    assert not any(x["level"] == "fail" for x in record["checks"]["rules"])
+
+    # Kein Befund: Abkürzung auch im deutschen Satz, Abkürzung in Klammern nach dem Namen,
+    # Gattungswort klein oder am Satzanfang, gross nach «, gross als Teil eines Namens aus den
+    # Rohdaten der Zielsprache (gleiches Wort, gleiches nächstes Wort, mitten im Satz)
+    texts["de"]["summary"][0]["text"] = "Laut Bundesrat soll die SGK-N das Testgesetz ändern."
+    texts["fr"]["summary"][0]["text"] = (
+        "Selon le Conseil fédéral, la CSSS-N et l'Office fédéral de la santé publique (OFSP) "
+        "modifient l'objet « Objet spécial » de l'Objet Testgesetz."
+    )
+    texts["it"]["summary"][0]["text"] = "Oggetto del Consiglio federale: la legge cambia."
+    src, record = _record(tmp_path / "a", texts)
+    src.fields["fr"]["initialSituation"] = "La loi complète l'Objet Testgesetz de 2020."
+    assert glossary_form_findings(record, SETTINGS, src) == []
+    # Am Anfang eines Felds zählt nicht als Name: «Adoption» in responseProposal, «Objet du
+    # Conseil fédéral» als Geschäftstyp
+    texts["fr"]["summary"][0]["text"] = "Selon le Conseil fédéral, l'Objet du Conseil fédéral."
+    src, record = _record(tmp_path / "b", texts)
+    assert [x["detail"] for x in glossary_form_findings(record, SETTINGS, src)] == [
+        "Amtliche Bezeichnung abgekürzt oder gross: gross «Objet»"
+    ]
+    # Ohne Begriffsliste in der Datei (ältere Dateien): kein Befund
+    record["generated"].pop("glossary")
+    assert glossary_form_findings(record, SETTINGS, src) == []
 
 
 def test_check_and_confirm_prompts_have_all_languages(tmp_path):

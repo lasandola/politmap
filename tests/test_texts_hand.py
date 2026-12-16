@@ -2,6 +2,7 @@
 Hashes, Freigaberegel (release_state), KI-Prüfung pro Textart, Export und decide."""
 
 import copy
+import dataclasses
 import hashlib
 import json
 
@@ -318,4 +319,9 @@ def test_decide_keeps_texts_with_intervention():
     assert decide(rejected, SOURCE, writer, SETTINGS, False, regenerate=True) == "generate"
     plain = copy.deepcopy(record)
     plain["review"].pop("kinds")
-    assert decide(plain, SOURCE, writer, SETTINGS, force=False) == "generate"
+    # Ohne Eingriff: ältere Prompt-Version schreibt nur mit regenerate.on_prompt_change neu
+    assert decide(plain, SOURCE, writer, SETTINGS, force=False) == "skip"
+    renew = dataclasses.replace(
+        SETTINGS, raw={**SETTINGS.raw, "regenerate": {"on_prompt_change": True}}
+    )
+    assert decide(plain, SOURCE, writer, renew, force=False) == "generate"

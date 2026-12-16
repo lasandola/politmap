@@ -148,7 +148,7 @@ Regel der Auswahl (12.12.2026): die 10 Geschäfte der Session 5216 aus dem Probe
 - 5215: 26.022, 26.029, 26.040 (Bundesrat), 24.4494, 26.3668, 26.3272 (Motion), 25.4599, 26.3136 (Postulat), 25.452 (parlamentarische Initiative), 19.320 (Standesinitiative)
 - 5214: 26.033, 26.026, 25.091 (Bundesrat), 25.4776, 24.3717, 26.3102 (Motion), 24.4219, 24.4119 (Postulat), 24.447 (parlamentarische Initiative), 24.304 (Standesinitiative)
 
-Ein zweiter Messlauf mit derselben Prompt-Version schreibt fehlerfreie Texte desselben Modells nicht neu (wie jeder Lauf); für einen Vergleich nach einer Änderung an den Prompts die Prompt-Version erhöhen oder lokal `--force` setzen.
+Ein zweiter Messlauf mit derselben Prompt-Version schreibt fehlerfreie Texte desselben Modells nicht neu (wie jeder Lauf); für einen Vergleich nach einer Änderung an den Prompts `--force` setzen (der Messlauf am Prüfsatz tut das immer). Eine höhere Prompt-Version allein schreibt seit 0.18.0 nicht neu (`regenerate.on_prompt_change: false`).
 
 ### Prüfer messen (Messsatz)
 

@@ -2018,6 +2018,8 @@ def decide(
     ist dann ein eigener Schritt.
     regenerate (Lauf mit --regenerate, ein Klick im Dashboard): immer neu schreiben, von
     Grund auf, auch geprüfte, abgelehnte und Texte mit Eingriff.
+    Mit regenerate.on_prompt_change false (config/texts.yaml) löst eine ältere
+    Prompt-Version allein kein Neuschreiben aus.
     """
     if existing is None or regenerate:
         return "generate"
@@ -2030,7 +2032,10 @@ def decide(
     same = (
         not changed
         and (same_writer or not replace_other_writer)
-        and gen.get("promptVersion") == settings.prompt_version
+        and (
+            gen.get("promptVersion") == settings.prompt_version
+            or not settings.regenerate_on_prompt_change
+        )
         and not existing.get("error")
     )
     return "skip" if same and not force else "generate"
