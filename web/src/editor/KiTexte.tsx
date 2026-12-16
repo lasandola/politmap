@@ -9,6 +9,7 @@ import {
   type Kind,
   type KindState,
   type Lang,
+  type RunInfo,
   type RunKind,
   type RunRequest,
   ACTION_LABEL,
@@ -18,10 +19,11 @@ import {
   LANGS,
   RUN_COST,
   STATE_LABEL,
+  approveDefault,
   approveOptions,
   canAct,
   canRegenerate,
-  canRewrite,
+  canRegenerateKind,
   clearAction,
   clearEdit,
   counts,
@@ -30,6 +32,7 @@ import {
   draftSize,
   filterList,
   findingLabel,
+  handLangs,
   inSession,
   intervention,
   normalize,
@@ -37,8 +40,13 @@ import {
   percent,
   reasonLine,
   reasonOptions,
+  rewriteOption,
+  runFinished,
+  runKey,
+  runLabel,
   runRequest,
   sentenceFindings,
+  sentencesOf,
   sessionIds,
   setAction,
   setEdit,
@@ -68,6 +76,8 @@ function when(x: string | null | undefined): string {
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 const langList = (ls: readonly string[]) => ls.join(', ')
+// Sprache eines Belegzitats (amtlicher Text in de, fr oder it), für lang (WCAG 3.1.2)
+const quoteLang = (f: { lang?: string | null } | undefined) => (f?.lang && (LANGS as readonly string[]).includes(f.lang) ? f.lang : undefined)
 
 function useMedia(query: string): boolean {
   const [hit, setHit] = useState(() => matchMedia(query).matches)
@@ -96,10 +106,19 @@ export interface KiTexteProps {
   setDraft: (fn: (d: Draft) => Draft) => void
   submitted: Record<string, string>
   setSubmitted: (fn: (s: Record<string, string>) => Record<string, string>) => void
+  started: Record<string, string>
+  setStarted: (fn: (s: Record<string, string>) => Record<string, string>) => void
   onSwitch: (v: View) => void
 }
 
-export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, onSwitch }: KiTexteProps) {
+// Gestartete Läufe: Knöpfe bleiben gesperrt, bis der Lauf in «Letzte Läufe» fertig ist
+interface RunLock {
+  started: Record<string, string>
+  runs: RunInfo[]
+  onStarted: (key: string, at: string) => void
+}
+
+export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, started, setStarted, onSwitch }: KiTexteProps) {
   const [data, setData] = useState<KiData | null>(cache)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>({ session: '', sub: '', group: '', why: '', q: '' })
@@ -236,6 +255,7 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, onS
   }
 
   const byId = (id: string) => data?.businesses.find((b) => String(b.id) === id) ?? null
+  const lock: RunLock = { started, runs: runs?.runs ?? [], onStarted: (key, at) => setStarted((s) => ({ ...s, [key]: at })) }
 
   return (
     <div className={`ki-page${overlay ? ' has-overlay' : ''}`}>
@@ -321,6 +341,7 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, onS
                 what="Startet den Datenlauf: Er rechnet den Export mit allen Textänderungen auf main neu, prüft ihn und lädt die Website hoch, wenn der Prüfbericht grün ist. Danach sind die Texte online."
                 req={{ type: 'veroeffentlichen' }}
                 session={session}
+                lock={lock}
                 onDone={refreshRuns}
               />
             </section>
@@ -386,6 +407,7 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, onS
                     setDraft={setDraft}
                     submittedAt={submitted[String(cur.id)] ?? null}
                     session={session}
+                    lock={lock}
                     legislature={legislature}
                     dialog={narrow}
                     titleRef={titleRef}
@@ -507,14 +529,41 @@ function Table({ list, all, data, curId, draft, onOpen, compact }: { list: Busin
 
 // --- Laufknöpfe -------------------------------------------------------------------------------------
 
-function RunButton({ kind, label, what, req, session, onDone, primary }: { kind: RunKind; label: string; what: string; req: RunRequest; session: Session | null; onDone: () => void; primary?: boolean }) {
+function RunButton({
+  kind,
+  label,
+  what,
+  warn,
+  req,
+  session,
+  lock,
+  onDone,
+  primary,
+}: {
+  kind: RunKind
+  label: string
+  what: string
+  warn?: string
+  req: RunRequest
+  session: Session | null
+  lock: RunLock
+  onDone: () => void
+  primary?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const [st, setSt] = useState<Status>(null)
   const id = useId()
+  // Nach dem Start gesperrt, bis alle Läufe dieser Art seit dem Start fertig sind (Liste «Letzte
+  // Läufe») oder die Seite neu geladen ist: kein zweiter Lauf, keine doppelten Kosten
+  const key = runKey(req)
+  const since = lock.started[key] ?? null
+  const done = since ? runFinished(lock.runs, runLabel(req), since) : false
+  const locked = !!since && !done
   const start = async () => {
     setSt({ kind: 'busy', text: 'Wird gestartet …' })
     try {
       const res = await startRun(session, req)
+      lock.onStarted(key, new Date().toISOString())
       setSt({ kind: 'ok', text: res.message })
       setOpen(false)
       onDone()
@@ -524,11 +573,31 @@ function RunButton({ kind, label, what, req, session, onDone, primary }: { kind:
   }
   return (
     <div className="ki-run">
-      <button type="button" className={`ki-btn${primary ? ' ki-primary' : ''}`} aria-expanded={open} aria-controls={id} onClick={() => (setOpen(!open), setSt(null))}>
+      <button
+        type="button"
+        className={`ki-btn${primary ? ' ki-primary' : ''}`}
+        aria-expanded={open}
+        aria-controls={id}
+        disabled={locked}
+        aria-describedby={since ? `${id}-lock` : undefined}
+        onClick={() => (setOpen(!open), setSt(null))}
+      >
         {label}
       </button>
-      <div id={id} className="ki-confirm" hidden={!open}>
+      {since && (
+        <p className="ki-small" id={`${id}-lock`}>
+          {locked
+            ? `Gestartet um ${stamp.format(new Date(since))}. Gesperrt, bis der Lauf unter «Letzte Läufe» fertig ist (dort «Aktualisieren») oder die Seite neu geladen wird, damit kein zweiter ${kind === 'publish' ? '' : 'bezahlter '}Lauf entsteht.`
+            : `Der Lauf vom ${stamp.format(new Date(since))} ist fertig (Ergebnis unter «Letzte Läufe»). Den neuen Stand zeigt das Dashboard nach dem Website-Lauf; dann die Seite neu laden.`}
+        </p>
+      )}
+      <div id={id} className="ki-confirm" hidden={!open || locked}>
         <p>{what}</p>
+        {warn && (
+          <p className="ki-warn">
+            <strong>Achtung:</strong> {warn}
+          </p>
+        )}
         <p>
           <strong>Kosten:</strong> {RUN_COST[kind]}.
         </p>
@@ -589,10 +658,11 @@ function Runs({ runs, busy, onRefresh }: { runs: RunsResponse | null; busy: bool
 
 // --- Detail -----------------------------------------------------------------------------------------
 
+const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und einfache Sprache.'
 const EXPLAIN = {
   approve: (k: string) =>
     `«${k}» gilt in den gewählten Sprachen als von Hand geprüft und erscheint trotz KI-Befund oder weicher Regel. Harte Regeln (zum Beispiel Name eines Ratsmitglieds, Satz ohne Beleg, Zitat nicht im amtlichen Text, fehlende Sprache) sperren weiter. Ändert sich der Text später, verfällt die Freigabe für diese Sprache.`,
-  reject: (k: string) => `«${k}» erscheint nie, und kein Modell schreibt die Textart später neu.`,
+  reject: (kind: Kind) => `«${KIND_LABEL[kind]}» erscheint nie, und kein Modell schreibt die Textart später neu.${kind === 'teaser' ? ` ${TEASER_REJECT}` : ''}`,
   reset: (k: string) => `Die Freigabe oder Ablehnung von Hand für «${k}» fällt weg; es gilt wieder die automatische Prüfung.`,
   edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter.',
 }
@@ -621,6 +691,7 @@ interface DetailProps {
   setDraft: (fn: (d: Draft) => Draft) => void
   submittedAt: string | null
   session: Session | null
+  lock: RunLock
   legislature: number | null
   dialog: boolean
   titleRef: RefObject<HTMLHeadingElement | null>
@@ -628,12 +699,27 @@ interface DetailProps {
   onRun: () => void
 }
 
-function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submittedAt, session, legislature, dialog, titleRef, onClose, onRun }: DetailProps) {
+function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submittedAt, session, lock, legislature, dialog, titleRef, onClose, onRun }: DetailProps) {
   const k = b.kinds[kind]
   const label = KIND_LABEL[kind]
   const sessions = [...b.sessions].sort((x, y) => y - x).map((s) => data.sessions[String(s)] ?? String(s))
-  const acting = canAct(b) && !submittedAt
+  // KI-Lauf für dieses Geschäft gestartet: Ändert er die Datei, lehnte der Workflow einen Entwurf
+  // auf dem alten Stand ab; darum bis zum Neuladen nichts freigeben oder bearbeiten
+  const runAt = lock.started[runKey(runRequest(b, 'write'))] ?? null
+  const acting = canAct(b) && !submittedAt && !runAt
+  const inDraft = !!draft[String(b.id)]
   const rk = intervention(b, kind)
+  const hand = handLangs(b, kind)
+  const stale = rk?.status === 'approved' ? (rk.languages ?? []).filter((l) => !hand.includes(l)) : []
+  const on = rk?.date ? ` am ${when(rk.date)}` : ''
+  let handNote = ''
+  if (rk?.status === 'rejected') handNote = ` · von Hand abgelehnt${on}`
+  else if (rk?.status === 'approved') {
+    handNote = hand.length ? ` · von Hand freigegeben${on} (${langList(hand)})` : ` · Freigabe von Hand${on}`
+    if (stale.length) handNote += ` · ohne Wirkung in ${langList(stale)} (Text seither geändert oder harte Regel)`
+  }
+  const rw = rewriteOption(b, kind, data.labels)
+  const regenKind = canRegenerateKind(b, kind)
   const pendingAction = draftAction(draft, b, kind)
   const whole = wholeFindings(b, kind, lang)
   const sents = shownSentences(draft, b, kind, lang)
@@ -650,7 +736,6 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
       className="ki-detail"
       aria-labelledby="ki-detail-h"
       role={dialog ? 'dialog' : undefined}
-      aria-modal={dialog ? true : undefined}
     >
       <div className="ki-detail-top">
         <h2 id="ki-detail-h" className="ki-detail-h" tabIndex={-1} ref={titleRef}>
@@ -673,6 +758,12 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
         <span>{sessions.join(', ')}</span>
       </p>
 
+      {runAt && !submittedAt && canAct(b) && (
+        <p className="ki-note">
+          KI-Lauf für dieses Geschäft gestartet um {stamp.format(new Date(runAt))}. Freigeben und Bearbeiten erst wieder nach dem nächsten Website-Lauf und Neuladen: Ändert der Lauf die
+          Datei, lehnte der Workflow einen Entwurf auf dem alten Stand ab.
+        </p>
+      )}
       {submittedAt && (
         <p className="ki-note">
           Übermittelt um {submittedAt}. Das Dashboard zeigt den neuen Stand nach dem nächsten Website-Lauf; bis dahin hier nichts weiter ändern (sonst lehnt der Workflow ab, weil
@@ -697,6 +788,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
             what="Startet einen KI-Lauf nur für dieses Geschäft. Die KI schreibt alle drei Textarten aus dem amtlichen Text, ein zweites Modell prüft sie. Was die Prüfungen erlauben, kommt direkt nach main."
             req={runRequest(b, 'write')}
             session={session}
+            lock={lock}
             onDone={onRun}
           />
         </>
@@ -713,9 +805,10 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
                 <RunButton
                   kind="regenerate"
                   label="Von Grund auf neu schreiben lassen"
-                  what="Schreibt dieses Geschäft von Grund auf neu, aus dem heutigen amtlichen Text. Alle Eingriffe von Hand (Freigaben, Ablehnungen, Bearbeitungen) fallen weg; danach prüft das zweite Modell."
+                  what="Schreibt dieses Geschäft von Grund auf neu, aus dem heutigen amtlichen Text. Alle Eingriffe von Hand (Freigaben, Ablehnungen, Bearbeitungen) fallen weg, der Verlauf bleibt; danach prüft das zweite Modell."
                   req={runRequest(b, 'regenerate')}
                   session={session}
+                  lock={lock}
                   onDone={onRun}
                 />
               )}
@@ -750,7 +843,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
           </div>
           <p className="ki-small">
             In {lang}: {STATE_LABEL[k.langs[lang]]}
-            {rk && ` · ${rk.status === 'approved' ? 'von Hand freigegeben' : 'von Hand abgelehnt'}${rk.date ? ` am ${when(rk.date)}` : ''}${rk.languages?.length ? ` (${langList(rk.languages)})` : ''}`}
+            {handNote}
             {rk?.edited?.length ? ` · bearbeitet (${langList(rk.edited)})` : ''}
           </p>
 
@@ -791,11 +884,14 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
                           <p className="ki-sent-text">
                             {s.deleted && <span className="ki-mark">wird gelöscht</span>}
                             {s.edited && <span className="ki-mark">bearbeitet</span>}
-                            {s.deleted ? <del>{s.text}</del> : s.text}
+                            {s.deleted ? <del lang={lang}>{s.text}</del> : <span lang={lang}>{s.text}</span>}
                           </p>
                           {s.edited && (
                             <p className="ki-small">
-                              Vorher: <span className="ki-before">{s.original.text}</span>
+                              Vorher:{' '}
+                              <span className="ki-before" lang={lang}>
+                                {s.original.text}
+                              </span>
                             </p>
                           )}
                           {own.length > 0 && (
@@ -809,7 +905,7 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
                             <details className="ki-facts">
                               <summary>{plural(facts.length, 'Beleg', 'Belege')}</summary>
                               {facts.map(([id, fact]) => (
-                                <blockquote key={id}>
+                                <blockquote key={id} lang={quoteLang(fact)}>
                                   {fact?.quote ?? 'Beleg fehlt in der Liste'}
                                   <small>
                                     {id}
@@ -846,17 +942,38 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
           {acting && (
             <Actions key={`${kind}:${pendingAction ? JSON.stringify(pendingAction) : ''}`} b={b} kind={kind} label={label} draft={draft} setDraft={setDraft} labels={labels} rk={rk} />
           )}
-          {acting && rk?.status === 'rejected' && <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern.</p>}
-          {canRewrite(b, kind) && !submittedAt && !pendingAction && !draftEdits(draft, b, kind).length && (
+          {acting && rk?.status === 'rejected' && (
+            <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern. Neu schreiben lässt sich eine abgelehnte Textart nur mit dem ganzen Geschäft.</p>
+          )}
+          {!submittedAt && (rw?.allowed || regenKind) && inDraft && (
+            <p className="ki-small">
+              Laufknöpfe erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist: Ein Lauf ändert die Datei, danach lehnte der Workflow den Entwurf ab.
+            </p>
+          )}
+          {!submittedAt && rw?.allowed && !inDraft && (
             <RunButton
               kind="rewrite"
               label="Neu schreiben lassen"
               what={`Nur dieses Geschäft geht an die KI, und nur «${label}» wird neu geschrieben, mit den Befunden als Hinweis (zuerst deutsch, dann neu übersetzt). Freigegebene Textarten bleiben, wie sie sind. Übernommen wird der neue Text nur, wenn danach mehr freigegeben ist.`}
               req={runRequest(b, 'rewrite', [kind])}
               session={session}
+              lock={lock}
               onDone={onRun}
             />
           )}
+          {!submittedAt && regenKind && !inDraft && (
+            <RunButton
+              kind="regenerate"
+              label="Von Grund auf neu schreiben lassen"
+              what={`«${label}» ist von Hand abgelehnt; darum schreibt kein Lauf sie von selbst neu. Dieser Lauf schreibt das ganze Geschäft von Grund auf neu, aus dem heutigen amtlichen Text: Belegliste, alle Textarten, Übersetzung, danach prüft das zweite Modell.`}
+              warn="Neu geschrieben wird das ganze Geschäft, nicht nur diese Textart. Alle Freigaben und Ablehnungen von Hand in diesem Geschäft fallen weg, auch die der anderen Textarten, und ebenso alle Bearbeitungen. Der Verlauf bleibt."
+              req={runRequest(b, 'regenerate')}
+              session={session}
+              lock={lock}
+              onDone={onRun}
+            />
+          )}
+          {!submittedAt && rw && !rw.allowed && <p className="ki-small">«Neu schreiben lassen» geht hier nicht: {rw.reason}</p>}
 
           {prev && prev.length > 0 && (
             <>
@@ -897,9 +1014,13 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
 function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business; kind: Kind; label: string; draft: Draft; setDraft: DetailProps['setDraft']; labels: Record<string, string>; rk: ReturnType<typeof intervention> }) {
   const opts = approveOptions(draft, b, kind, labels)
   const pending = draftAction(draft, b, kind)
-  // Gewählte Sprachen; der Schlüssel der Komponente setzt sie bei anderer Textart oder Entwurf neu
-  const [langs, setLangs] = useState<Lang[]>(() => LANGS.filter((l) => (pending?.action === 'approve' ? pending.languages.includes(l) : opts[l].allowed && !opts[l].viaEdit)))
-  const any = LANGS.some((l) => opts[l].allowed)
+  // Gewählte Sprachen; der Schlüssel der Komponente setzt sie bei anderer Textart oder Entwurf neu.
+  // Vorgewählt nur Sprachen ohne gültige Freigabe; gültige bleiben ohnehin (Häkchen gesetzt, aus).
+  const [langs, setLangs] = useState<Lang[]>(() => (pending?.action === 'approve' ? LANGS.filter((l) => pending.languages.includes(l)) : approveDefault(opts)))
+  const selectable = (l: Lang) => opts[l].allowed && !opts[l].viaEdit && !opts[l].approved
+  const chosen = langs.filter(selectable)
+  // Ohne Satz in jeder Sprache gibt es nichts freizugeben (Zustand «fehlt»)
+  const hasText = LANGS.some((l) => sentencesOf(b, kind, l).length > 0)
   const id = useId()
 
   return (
@@ -911,9 +1032,10 @@ function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business;
           <button type="button" className="ki-btn ki-small" onClick={() => setDraft((d) => clearAction(d, b, kind))}>
             Rückgängig
           </button>
+          {pending.action === 'reject' && kind === 'teaser' && <span className="ki-small ki-warn ki-block">{TEASER_REJECT}</span>}
         </p>
       )}
-      {any && pending?.action !== 'reject' && pending?.action !== 'reset' && (
+      {hasText && pending?.action !== 'reject' && pending?.action !== 'reset' && (
         <fieldset className="ki-approve">
           <legend>{label} freigeben</legend>
           <div className="ki-checks">
@@ -923,30 +1045,23 @@ function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business;
                 <label key={l} className={o.allowed ? '' : 'is-off'}>
                   <input
                     type="checkbox"
-                    checked={o.viaEdit || langs.includes(l)}
-                    disabled={!o.allowed || o.viaEdit}
+                    checked={o.allowed && (o.viaEdit || o.approved || langs.includes(l))}
+                    disabled={!selectable(l)}
                     aria-describedby={o.reason || o.viaEdit || o.approved ? `${id}-${l}` : undefined}
                     onChange={(e) => setLangs((x) => (e.target.checked ? [...x, l] : x.filter((y) => y !== l)))}
                   />
                   {l}
                   {(o.reason || o.viaEdit || o.approved) && (
-                    <small id={`${id}-${l}`}>
-                      {o.viaEdit ? 'durch Bearbeitung' : o.reason ? `gesperrt: ${o.reason}` : 'schon von Hand freigegeben'}
-                    </small>
+                    <small id={`${id}-${l}`}>{o.viaEdit ? 'durch Bearbeitung' : o.reason ? o.reason : 'schon von Hand freigegeben'}</small>
                   )}
                 </label>
               )
             })}
           </div>
-          {LANGS.some((l) => opts[l].hard.length && !opts[l].viaEdit) && (
-            <p className="ki-small">Harte Regeln lassen sich nicht übersteuern. Den Satz bearbeiten oder neu schreiben lassen; irrt die Regel, wird sie per Pull Request korrigiert.</p>
+          {LANGS.some((l) => opts[l].hard.length && !opts[l].viaEdit && sentencesOf(b, kind, l).length > 0) && (
+            <p className="ki-small">Harte Regeln lassen sich nicht übersteuern. Den Satz bearbeiten oder, wo angeboten, neu schreiben lassen; irrt die Regel, wird sie per Pull Request korrigiert.</p>
           )}
-          <button
-            type="button"
-            className="ki-btn ki-primary"
-            disabled={!langs.some((l) => opts[l].allowed && !opts[l].viaEdit)}
-            onClick={() => setDraft((d) => setAction(d, b, { kind, action: 'approve', languages: langs.filter((l) => opts[l].allowed && !opts[l].viaEdit) }))}
-          >
+          <button type="button" className="ki-btn ki-primary" disabled={!chosen.length} onClick={() => setDraft((d) => setAction(d, b, { kind, action: 'approve', languages: chosen }))}>
             {pending?.action === 'approve' ? 'Freigabe ändern' : 'Freigeben'}
           </button>
           <p className="ki-small">{EXPLAIN.approve(label)}</p>
@@ -965,7 +1080,7 @@ function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business;
         )}
       </div>
       <p className="ki-small">
-        {[rk?.status !== 'rejected' && pending?.action !== 'reject' ? EXPLAIN.reject(label) : '', rk && pending?.action !== 'reset' ? EXPLAIN.reset(label) : ''].filter(Boolean).join(' ')}
+        {[rk?.status !== 'rejected' && pending?.action !== 'reject' ? EXPLAIN.reject(kind) : '', rk && pending?.action !== 'reset' ? EXPLAIN.reset(label) : ''].filter(Boolean).join(' ')}
       </p>
     </div>
   )
@@ -978,7 +1093,7 @@ function EditForm({ b, kind, lang, n, text, facts, onDone }: { b: Business; kind
   const id = useId()
   useEffect(() => area.current?.focus(), [])
   // Belegliste des Geschäfts; Ids, die der Satz nennt, aber die Liste nicht kennt, zum Abwählen dazu
-  const all: [string, { quote?: string; statement?: string; field?: string | null }][] = [
+  const all: [string, { quote?: string; statement?: string; field?: string | null; lang?: string | null }][] = [
     ...Object.entries(b.facts),
     ...facts.filter((x) => !(x in b.facts)).map((x) => [x, { quote: 'Beleg fehlt in der Belegliste' }] as [string, { quote: string }]),
   ]
@@ -988,7 +1103,7 @@ function EditForm({ b, kind, lang, n, text, facts, onDone }: { b: Business; kind
       <label className="ki-edit-label" htmlFor={`${id}-t`}>
         Satz {n} ({lang})
       </label>
-      <textarea id={`${id}-t`} ref={area} value={value} rows={3} onChange={(e) => setValue(e.target.value.replace(/\n/g, ' '))} aria-describedby={`${id}-len`} />
+      <textarea id={`${id}-t`} ref={area} lang={lang} value={value} rows={3} onChange={(e) => setValue(e.target.value.replace(/\n/g, ' '))} aria-describedby={`${id}-len`} />
       <p className="ki-small" id={`${id}-len`}>
         {[...clean].length} Zeichen
       </p>
@@ -999,7 +1114,7 @@ function EditForm({ b, kind, lang, n, text, facts, onDone }: { b: Business; kind
             <label key={fid}>
               <input type="checkbox" checked={chosen.includes(fid)} onChange={(e) => setChosen((x) => (e.target.checked ? [...x, fid] : x.filter((y) => y !== fid)))} />
               <span>
-                <b>{fid}</b> {fact.quote ?? fact.statement ?? ''}
+                <b>{fid}</b> <span lang={quoteLang(fact)}>{fact.quote ?? fact.statement ?? ''}</span>
                 {fact.field ? <small> · {fact.field}</small> : null}
               </span>
             </label>
@@ -1059,9 +1174,25 @@ function DraftBar({
   onOpen: (b: Business) => void
   onSave: () => void
 }) {
-  if (!size.changes && !status) return null
+  // Höhe der Leiste als --ki-draft-h: scroll-padding (Fokus nie verdeckt, WCAG 2.4.11) und Abstand
+  const ref = useRef<HTMLElement>(null)
+  const shown = size.changes > 0 || !!status
+  useEffect(() => {
+    const el = ref.current
+    const root = document.documentElement
+    if (!el) return
+    const set = () => root.style.setProperty('--ki-draft-h', `${Math.ceil(el.getBoundingClientRect().height)}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--ki-draft-h')
+    }
+  }, [shown])
+  if (!shown) return null
   return (
-    <section className="ki-draft" aria-label="Entwurf">
+    <section className="ki-draft" aria-label="Entwurf" ref={ref}>
       <div className="ki-wrap">
         {open && size.changes > 0 && (
           <ul className="ki-draft-list" id="ki-draft-list">

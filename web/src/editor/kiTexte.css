@@ -22,8 +22,10 @@
   /* Balken: Stufen Cornflower für freigegeben, Plum für nichts, Grau für übrige; Quelle schraffiert */
   --ki-ganz: var(--cornflower); --ki-teil: #3d6f87; --ki-nichts: var(--plum); --ki-abgelehnt: var(--grey-80);
   --ki-ohne: var(--grey-60); --ki-offen: var(--grey-20); --ki-quelle-a: var(--plum); --ki-quelle-b: var(--cardinal-10);
-  min-height: 100vh; padding-bottom: 120px; font: var(--fs-body)/var(--lh-text) var(--font); color: var(--ink); background: var(--bg);
+  min-height: 100vh; padding-bottom: calc(var(--ki-draft-h, 0px) + 40px); font: var(--fs-body)/var(--lh-text) var(--font); color: var(--ink); background: var(--bg);
 }
+/* Die Entwurfsleiste unten (Höhe --ki-draft-h, gesetzt von KiTexte.tsx) verdeckt nie den Fokus */
+html { scroll-padding-bottom: calc(var(--ki-draft-h, 0px) + 8px); }
 :root[data-theme='dark'] .ki-page {
   --ki-ganz: #c9dae3; --ki-teil: #4f7e96; --ki-nichts: #ff8c96; --ki-abgelehnt: #ababab; --ki-ohne: #6b6b6b; --ki-offen: #333333;
   --ki-quelle-a: #ff8c96; --ki-quelle-b: #3a1418;
@@ -92,6 +94,7 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-text { margin: 0 0 10px; font-size: 15px; color: var(--sec); }
 .ki-small { margin: 6px 0 0; font-size: 14px; color: var(--sec); }
 .ki-warn { color: var(--note); }
+.ki-block { display: block; margin-top: 6px; }
 .ki-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 
 .ki-btn {
@@ -112,6 +115,7 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-status.is-ok { color: var(--done); }
 .ki-status.is-error { color: var(--note); font-weight: 600; }
 .ki-status.is-busy { color: var(--sec); }
+.ki-run { margin-top: 12px; }
 .ki-confirm { margin-top: 10px; padding: 12px 14px; border-radius: var(--r-s); background: var(--panel); font-size: 15px; }
 .ki-confirm p { margin: 0 0 6px; }
 .ki-confirm[hidden] { display: none; }
@@ -155,7 +159,9 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-open { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 24px; }
 .ki-open:hover .ki-num { text-decoration: underline; text-underline-offset: 3px; }
 .ki-num { display: block; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ki-ttl { display: block; margin-top: 2px; font-size: 14px; color: var(--sec); }
+/* Lange Wörter in amtlichen Titeln («Entwicklungsfinanzierungsgesellschaft») brechen um, statt die
+   Tabelle breiter als die Spalte zu machen */
+.ki-ttl { display: block; margin-top: 2px; font-size: 14px; color: var(--sec); overflow-wrap: anywhere; hyphens: auto; }
 .ki-why { font-size: 14px; color: var(--sec); }
 .ki-mark { display: inline-block; margin: 4px 6px 0 0; padding: 0 8px; border-radius: var(--r-pill); border: 1px dashed var(--open-line); font: 600 12px/20px var(--font); color: var(--open); }
 .ki-more { display: flex; margin: 12px auto; }
@@ -182,14 +188,23 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
   .ki-table td:empty { display: none; }
   .ki-table .ki-pill { white-space: normal; }
 }
-/* Geschäft offen daneben: Grund steht dort, die Spalte fällt weg */
-@media (min-width: 1100px) { .ki-table.is-compact th:last-child, .ki-table.is-compact td:last-child { display: none; } }
+/* Geschäft offen daneben: Grund steht dort, die Spalte fällt weg; Statusfelder brechen um, damit
+   alle drei Textarten ohne seitliches Scrollen sichtbar sind */
+@media (min-width: 1100px) {
+  .ki-table.is-compact th:last-child, .ki-table.is-compact td:last-child { display: none; }
+  .ki-table.is-compact th, .ki-table.is-compact td { padding-inline: 8px; }
+  .ki-table.is-compact .ki-pill { white-space: normal; }
+}
 
 /* --- Detail ---------------------------------------------------------------------------------------- */
 .ki-detail { background: var(--surface); border: var(--hairline); border-radius: var(--r-m); padding: 18px; box-shadow: var(--shadow-card); }
-@media (min-width: 1100px) { .ki-detail { position: sticky; top: 12px; max-height: calc(100vh - 24px - 72px); overflow: auto; } }
+/* Desktop: endet über der Entwurfsleiste; Handy: darunter, mit Abstand und scroll-padding */
+@media (min-width: 1100px) { .ki-detail { position: sticky; top: 12px; max-height: calc(100vh - 24px - var(--ki-draft-h, 0px)); overflow: auto; } }
 @media (max-width: 1099px) {
-  .ki-detail { position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; overflow: auto; padding-bottom: 140px; overscroll-behavior: contain; }
+  .ki-detail {
+    position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; overflow: auto; overscroll-behavior: contain;
+    padding-bottom: calc(var(--ki-draft-h, 0px) + 24px); scroll-padding-bottom: calc(var(--ki-draft-h, 0px) + 8px);
+  }
 }
 .ki-detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .ki-detail-h { margin: 0; font: 700 var(--fs-h3)/var(--lh-h3) var(--font); }
@@ -199,7 +214,7 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-close { flex: none; width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 .ki-close:hover { border-color: var(--muted-line); }
 .ki-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 10px; font-size: 14px; color: var(--sec); }
-.ki-links a { color: var(--ink); }
+.ki-links a { display: inline-flex; align-items: center; min-height: 24px; color: var(--ink); }
 .ki-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
 .ki-tabs button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: var(--r-pill);

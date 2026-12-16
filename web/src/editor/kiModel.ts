@@ -273,14 +273,69 @@ export function canAct(b: Business): boolean {
   return !!b.fileHash && (b.state === 'ganz' || b.state === 'teil' || b.state === 'nichts')
 }
 
-// «Neu schreiben lassen» (force rewrite): nur gesperrte Textarten ohne Eingriff
-export function canRewrite(b: Business, kind: Kind): boolean {
-  return canAct(b) && b.kinds[kind].state === 'gesperrt' && !intervention(b, kind)
+// Einträge im Verlauf des Dashboards (docs/texte.md, Dashboard-Daten: history.what)
+const HIST_AI = 'KI-Prüfung'
+const HIST_UNTRANSLATED = 'nicht übersetzt'
+
+// «Neu schreiben lassen» (force rewrite, docs/texte.md «Erzwungene Läufe»): gleiche Bedingungen
+// wie rewrite_kinds in pipeline/texts/generate.py, soweit die Dashboard-Daten sie zeigen. Nur
+// für eine Textart, die nicht freigegeben ist (gesperrt oder fehlt) und keinen Eingriff hat;
+// review.status unreviewed, kein Fehler, KI-Prüfung vorhanden und für jede Textart ohne Eingriff
+// aktuell, jeder Befund fail an einer Textart. Nicht übersetzt (deutsche Fassung gesperrt):
+// ohne KI-Prüfung, mit Regelbefund fail in de, jeder an einer Textart. null: nichts zu sagen
+// (freigegeben, abgelehnt oder ein anderer Weg gilt, z. B. bei geänderter Quelle).
+export interface RewriteOption {
+  allowed: boolean
+  reason: string | null
+}
+export function rewriteOption(b: Business, kind: Kind, labels: Record<string, string> = {}): RewriteOption | null {
+  const st = b.kinds[kind].state
+  if (!canAct(b) || (st !== 'gesperrt' && st !== 'fehlt')) return null
+  const no = (reason: string): RewriteOption => ({ allowed: false, reason })
+  const label = KIND_LABEL[kind]
+  if (intervention(b, kind)) return no(`«${label}» hat einen Eingriff von Hand (Freigabe); eine solche Textart ändert kein Lauf. Zuerst «Eingriff aufheben» speichern.`)
+  if ((b.review?.status ?? 'unreviewed') !== 'unreviewed') return no('Das Geschäft ist als geprüft markiert; kein Modell ändert es.')
+  const fails = b.findings.filter(isFail)
+  const names = (list: Finding[]) => [...new Set(list.map((f) => `«${findingLabel(f, labels)}»`))].join(', ')
+  const whole = (list: Finding[]) => {
+    const loose = list.filter((f) => f.kind == null)
+    return loose.length ? no(`${names(loose)} hängt am ganzen Geschäft, nicht an einer Textart; neu schreiben behebt das nicht.`) : null
+  }
+  const hasAi = b.history.some((h) => h.what === HIST_AI)
+  if (b.history.some((h) => h.what === HIST_UNTRANSLATED)) {
+    if (hasAi) return no('Die deutsche Fassung ist nicht übersetzt, aber schon KI-geprüft; so schreibt der Lauf nicht neu.')
+    const de = fails.filter((f) => f.source !== 'ki' && f.lang === 'de')
+    if (!de.length) return no('Ohne Regelbefund in der deutschen Fassung schreibt der Lauf nichts neu.')
+    return whole(de) ?? { allowed: true, reason: null }
+  }
+  if (!hasAi) return no('Es gibt noch keine KI-Prüfung; ohne sie schreibt der Lauf nicht neu.')
+  const outdated = fails.filter((f) => f.check === 'ai_check_outdated' && (f.kind == null || !intervention(b, f.kind)))
+  if (outdated.length) {
+    const where = outdated.some((f) => f.kind == null) ? 'für die Texte' : `für ${[...new Set(outdated.map((f) => `«${KIND_LABEL[f.kind as Kind]}»`))].join(', ')}`
+    return no(`Die KI-Prüfung ist ${where} nicht mehr aktuell; ohne aktuelle Prüfung schreibt der Lauf nicht neu.`)
+  }
+  if (!fails.length) return no('Kein Befund sperrt; neu schreiben hätte nichts zu beheben.')
+  return whole(fails) ?? { allowed: true, reason: null }
 }
 
-// «Von Grund auf neu schreiben lassen» (force regenerate): geänderte Quelle oder abgelehnt
+export function canRewrite(b: Business, kind: Kind): boolean {
+  return rewriteOption(b, kind)?.allowed === true
+}
+
+// «Von Grund auf neu schreiben lassen» (force regenerate): geänderte Quelle oder abgelehntes
+// Geschäft, und jede Textart, die von Hand abgelehnt ist (sonst schreibt sie kein Lauf neu).
+// Neu geschrieben wird immer das ganze Geschäft; alle Eingriffe fallen weg, der Verlauf bleibt.
 export function canRegenerate(b: Business): boolean {
   return !!b.fileHash && (b.state === 'quelle' || b.state === 'abgelehnt')
+}
+export function canRegenerateKind(b: Business, kind: Kind): boolean {
+  return canAct(b) && intervention(b, kind)?.status === 'rejected'
+}
+
+// Sprachen, in denen die Textart gültig von Hand freigegeben ist (Hash passt): nur aus `langs`,
+// nicht aus review.kinds.languages (dort stehen auch verfallene Freigaben)
+export function handLangs(b: Business, kind: Kind): Lang[] {
+  return LANGS.filter((l) => b.kinds[kind].langs[l] === 'hand')
 }
 
 function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draft {
@@ -392,7 +447,8 @@ export function shownSentences(draft: Draft, b: Business, kind: Kind, lang: Lang
 }
 
 // Freigeben pro Sprache: gesperrt bei hartem Befund (Regel per PR korrigieren, nicht übersteuern)
-// und ohne Text. Eine Bearbeitung im Entwurf gibt die Sprache ohnehin frei.
+// und ohne Text. Eine Bearbeitung im Entwurf gibt die Sprache ohnehin frei. approved: gültig von
+// Hand freigegeben (langs = hand); eine neue Freigabe fügt Sprachen hinzu, die alten bleiben.
 export interface ApproveOption {
   allowed: boolean
   reason: string | null
@@ -402,17 +458,21 @@ export interface ApproveOption {
 }
 export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Record<string, string>): Record<Lang, ApproveOption> {
   const out = {} as Record<Lang, ApproveOption>
-  const rk = intervention(b, kind)
   for (const l of LANGS) {
     const hard = hardFindings(b, kind, l)
     const viaEdit = draftEdits(draft, b, kind, l).length > 0
-    const approved = b.kinds[kind].langs[l] === 'hand' || (rk?.status === 'approved' && !!rk.languages?.includes(l))
+    const approved = b.kinds[kind].langs[l] === 'hand'
     let reason: string | null = null
     if (!sentencesOf(b, kind, l).length) reason = 'kein Text in dieser Sprache'
-    else if (hard.length && !viaEdit) reason = `harte Regel: ${[...new Set(hard.map((f) => findingLabel(f, labels)))].join(', ')}`
+    else if (hard.length && !viaEdit) reason = `harte Regel: ${[...new Set(hard.map((f) => findingLabel(f, labels)))].join(', ')}, zuerst bearbeiten`
     out[l] = { allowed: reason == null, reason, hard, viaEdit, approved }
   }
   return out
+}
+
+// Vorgewählt sind nur Sprachen, die sich freigeben lassen und noch keine gültige Freigabe haben
+export function approveDefault(opts: Record<Lang, ApproveOption>): Lang[] {
+  return LANGS.filter((l) => opts[l].allowed && !opts[l].viaEdit && !opts[l].approved)
 }
 
 // --- Läufe (Spec 7) ---------------------------------------------------------------------------
@@ -428,6 +488,22 @@ export const RUN_COST: Record<RunKind, string> = {
   rewrite: 'etwa 1 Rappen (KI, Infomaniak)',
   regenerate: 'etwa 2 Rappen (KI, Infomaniak)',
   publish: 'ohne KI-Kosten; Rechenzeit auf GitHub, etwa 10 bis 20 Minuten',
+}
+
+// Sperre nach dem Start (kein zweiter bezahlter Lauf): ein Schlüssel pro Geschäft bzw. Datenlauf,
+// gelöst, wenn alle Läufe derselben Art seit dem Start (mit einer Minute Spielraum für die Uhr)
+// fertig sind, oder mit dem Neuladen der Seite
+export function runKey(req: RunRequest): string {
+  return req.type === 'veroeffentlichen' ? 'datenlauf' : `texte:${req.ids.join(',')}`
+}
+export function runLabel(req: RunRequest): string {
+  return req.type === 'veroeffentlichen' ? 'Datenlauf' : 'KI-Texte'
+}
+const DONE = new Set(['erfolgreich', 'fehlgeschlagen', 'abgebrochen', 'übersprungen'])
+export function runFinished(runs: RunInfo[], label: string, since: string): boolean {
+  const from = Date.parse(since) - 60_000
+  const mine = runs.filter((r) => r.label === label && r.created != null && Date.parse(r.created) >= from)
+  return mine.length > 0 && mine.every((r) => DONE.has(r.state))
 }
 
 export function runRequest(b: Business, kind: Exclude<RunKind, 'publish'>, kinds: Kind[] = []): RunRequest {

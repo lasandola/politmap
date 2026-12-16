@@ -130,9 +130,15 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
   Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter: Das Häkchen ist für diese
-  Sprache aus, mit dem Grund daneben. Irrt eine harte Regel, wird die Regel per Pull Request korrigiert.
-- **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu) und **Eingriff aufheben**
-  (zurück zur automatischen Prüfung).
+  Sprache aus, mit dem Grund daneben («harte Regel: …, zuerst bearbeiten»), auch wenn keine Sprache
+  bleibt. Irrt eine harte Regel, wird die Regel per Pull Request korrigiert. Vorgewählt sind nur
+  Sprachen ohne gültige Freigabe; gültig freigegebene stehen abgehakt und aus da (eine neue Freigabe
+  fügt Sprachen hinzu, aufheben geht nur mit «Eingriff aufheben»). «Von Hand freigegeben» zeigt das
+  Dashboard nur, wo die Freigabe gilt (`langs` = `hand`, Hash passt); eine verfallene Sprache steht als
+  «ohne Wirkung» daneben.
+- **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint dann
+  nichts vom Geschäft, das Dashboard sagt es) und **Eingriff aufheben** (zurück zur automatischen
+  Prüfung).
 - **Bearbeiten:** Jeder Satz wird zum Textfeld, die Belege sind eine Auswahl aus der Belegliste des
   Geschäfts; «Satz löschen» entfernt ihn. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
   dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
@@ -143,9 +149,12 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   `base` = Hash der Datei, `actions` mit `approve` und Sprachen, `reject` oder `reset`, `edits` mit Satz,
   Text und Belegen oder `delete`). Der Zugang prüft Form und Grösse
   (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege) und startet «Inhalte» wie bei den
-  Seitentexten. Bis zum nächsten Website-Lauf zeigt das Dashboard den alten Stand; ein übermitteltes
-  Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow lehnte ab, weil sich die Datei
-  inzwischen geändert hat).
+  Seitentexten. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
+  verdrängte sie still); der Editor behält Entwurf bzw. Änderungen und zeigt die Meldung. Das gilt auch
+  für die Seitentexte. Die Rückmeldung richtet sich nach dem Teil: Seitentexte sind nach der Übernahme
+  online, KI-Texte erst mit dem Datenlauf. Bis zum nächsten Website-Lauf zeigt das Dashboard den
+  alten Stand; ein übermitteltes Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow
+  lehnte ab, weil sich die Datei inzwischen geändert hat).
 - **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislatur und
   führt `python -m pipeline.texts apply-draft` aus: Der Hash muss zur Datei auf main passen (sonst
   Abbruch, Dashboard neu laden), geändert werden nur `review.kinds`, `review.history` und die Sätze,
@@ -157,10 +166,19 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Auf der Website** erscheinen Freigaben und Bearbeitungen erst mit dem nächsten Datenlauf (Zeitplan)
   oder mit «Jetzt veröffentlichen». Das sagt auch der Hinweis oben im Dashboard.
 - **Laufknöpfe:** «Text schreiben lassen» (Geschäft noch ohne Text, etwa 2 Rappen), «Neu schreiben
-  lassen» (nur gesperrte Textart ohne Eingriff, mit den Befunden als Hinweis, etwa 1 Rappen), «Von Grund
-  auf neu schreiben lassen» (Quelle geändert oder abgelehnt, löscht die Eingriffe, etwa 2 Rappen) und
-  «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10 bis 20 Minuten auf GitHub). Jeder Knopf zeigt
-  zuerst, was passiert und was es kostet; erst «Lauf starten» startet. `POST api/lauf` startet
+  lassen» (gesperrte oder fehlende Textart ohne Eingriff, mit den Befunden als Hinweis, etwa 1 Rappen;
+  nur wo der Lauf es tut, also mit den Bedingungen aus [texte.md](texte.md), «Erzwungene Läufe», soweit
+  die Daten sie zeigen: `review.status` unreviewed, KI-Prüfung im Verlauf und für jede Textart ohne
+  Eingriff aktuell, jeder Befund fail an einer Textart, bzw. bei nicht übersetztem Text Regelbefunde in
+  de; sonst steht der Grund da, `rewriteOption` in `kiModel.ts`), «Von Grund auf neu schreiben lassen»
+  (Quelle geändert, Geschäft abgelehnt oder eine Textart von Hand abgelehnt; schreibt immer das ganze
+  Geschäft neu, alle Freigaben, Ablehnungen und Bearbeitungen fallen weg, der Verlauf bleibt, etwa
+  2 Rappen) und «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10 bis 20 Minuten auf GitHub).
+  Jeder Knopf zeigt zuerst, was passiert und was es kostet; erst «Lauf starten» startet. Danach ist der
+  Knopf gesperrt, bis alle Läufe dieser Art seit dem Start unter «Letzte Läufe» fertig sind oder die
+  Seite neu geladen ist; nach einem KI-Lauf lassen sich im Geschäft bis zum Neuladen auch keine
+  Freigaben oder Bearbeitungen mehr sammeln (der Lauf ändert die Datei). Liegt für das Geschäft etwas im
+  Entwurf, gibt es keinen Laufknopf, bis er gespeichert oder verworfen ist. `POST api/lauf` startet
   `texte.yml` (`mode` run, `publish` direct, `session` = neuste Session des Geschäfts, `ids` = Nummer,
   `kinds` und `force` nur wenn gesetzt) bzw. den Datenlauf (Ziel als Konstante `PUBLISH_RUN` in
   `deploy/redaktion/lib.php`, vorläufig `zeitplan.yml` mit `publish`). Wartet in derselben Gruppe schon
