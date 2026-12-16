@@ -123,10 +123,15 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-runs a { color: var(--ink); }
 
 .ki-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.ki-field { min-width: 0; max-width: 100%; }
 .ki-field input, .ki-field select {
   min-height: 44px; border: 1px solid var(--muted-line); background: var(--surface); color: var(--ink);
   border-radius: var(--r-s); padding: 8px 12px; font: 16px var(--font); max-width: 100%;
 }
+/* Lange Gründe dürfen die Auswahl nicht breiter als die Spalte machen. */
+.ki-field select { width: 100%; text-overflow: ellipsis; }
+@media (max-width: 640px) { .ki-tools .ki-field { flex: 1 1 100%; } }
+@media (min-width: 641px) { .ki-field select { width: auto; max-width: 22em; } }
 .ki-search { flex: 1 1 240px; }
 .ki-search input { width: 100%; }
 .ki-count { color: var(--sec); font-size: 14px; }
