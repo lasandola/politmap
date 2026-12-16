@@ -13,3 +13,10 @@ export function plannedUpdates(reports: ScheduleReport[], today: string): string
   const running = reports.find((r) => r.status === 'provisional' && today <= r.end && r.updates?.duringSession.length)
   return running?.updates?.duringSession ?? []
 }
+
+// Takt der Prüfung auf neue Abstimmungen (updates.checks, schedule.yaml 1.1.0, Entscheid
+// 16.12.2026), nur solange eine Session läuft wie bei plannedUpdates. Ältere Exporte: null.
+export function checkInterval(reports: ScheduleReport[], today: string): number | null {
+  const running = reports.find((r) => r.status === 'provisional' && today <= r.end && r.updates?.checks)
+  return running?.updates?.checks?.intervalMinutes ?? null
+}

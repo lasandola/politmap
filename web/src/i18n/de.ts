@@ -96,8 +96,14 @@ const de = {
     inCouncil: (council: string, date: string) => `${council} ${date}`,
     fetched: (time: string) => `abgerufen ${time}`,
     fetchedStart: (time: string) => `Abgerufen ${time}`,
-    // Seite Daten, solange eine Session läuft: wie oft geprüft wird, ohne Liste der Abrufzeiten
-    checked: (often: boolean): string => (often ? 'Während der Session mehrmals täglich geprüft' : 'Während der Session täglich geprüft'),
+    // Seite Daten, solange eine Session läuft: wie oft geprüft wird, ohne Liste der Abrufzeiten.
+    // Mit Takt aus dem Export (updates.checks) «alle N Minuten», sonst wie bisher.
+    checked: (often: boolean, interval: number | null): string =>
+      interval
+        ? `Während der Session alle ${interval} Minuten geprüft`
+        : often
+          ? 'Während der Session mehrmals täglich geprüft'
+          : 'Während der Session täglich geprüft',
   },
   lead: {
     kicker: (council: string, title: string, from: string, to: string) => `${council} · ${title} · ${from} bis ${to}`,

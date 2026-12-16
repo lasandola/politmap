@@ -2,7 +2,7 @@
 // Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { plannedUpdates, zurichDay } from '../src/lib/schedule.ts'
+import { checkInterval, plannedUpdates, zurichDay } from '../src/lib/schedule.ts'
 
 const updates = { duringSession: ['07:00', '13:30'] }
 const running = { status: 'provisional', end: '2026-12-18', updates }
@@ -25,4 +25,13 @@ test('mehrere Räte: der laufende zählt', () => {
 test('Kalendertag in Zürcher Zeit', () => {
   assert.equal(zurichDay(new Date('2026-12-18T22:30:00Z')), '2026-12-18')
   assert.equal(zurichDay(new Date('2026-12-18T23:30:00Z')), '2026-12-19')
+})
+
+test('Takt der Prüfung: nur laufende Session mit updates.checks', () => {
+  const checks = { intervalMinutes: 15, from: '08:00', until: '23:00', nightGraceMinutes: 90 }
+  const withChecks = { ...running, updates: { ...updates, checks } }
+  assert.equal(checkInterval([withChecks], '2026-12-18'), 15)
+  assert.equal(checkInterval([withChecks], '2026-12-19'), null)
+  assert.equal(checkInterval([running], '2026-12-10'), null)
+  assert.equal(checkInterval([{ ...withChecks, status: 'final' }], '2026-12-10'), null)
 })

@@ -3,7 +3,7 @@
 # (deploy/zeitplan-ausloeser.php, SLOTS müssen gleich sein, ein Test prüft das). Die Website zeigt
 # damit die nächste Aktualisierung an (Export: updates). Jede Änderung erhöht die Version.
 
-version: "1.0.0"
+version: "1.1.0"
 timezone: Europe/Zurich
 # Während einer Session und am Tag nach ihrem Ende (Schlusslauf). Ratsschluss meist 13, 19
 # oder 20 Uhr; abends vor Redaktionsschluss.
@@ -12,3 +12,19 @@ session_times: ["07:00", "13:30", "20:30"]
 weekly:
   weekday: 1  # ISO: 1 = Montag
   time: "07:00"
+# Kurze Prüfung an Sessionstagen (Entscheid 15./16.12.2026): Im Takt prüft der Workflow
+# «Prüfen» nur die Kennungen der Abstimmungen und startet bei neuen den vollen Lauf. Fenster
+# from..until (Zürich, until exklusiv); danach weiter im Takt, solange die letzte bekannte
+# Abstimmung weniger als night_grace_minutes zurückliegt. Prüftermine auf einer Uhrzeit aus
+# session_times entfallen (dort läuft der volle Lauf). Takt: Vielfaches von 15 (geplante
+# Aufgabe auf dem Hosting läuft alle 15 Minuten), ein Test prüft das.
+checks:
+  interval_minutes: 15
+  from: "08:00"
+  until: "23:00"
+  night_grace_minutes: 90
+# Zwischenstände (Releases daten-<rat>-leg<n>-…) bleiben so viele Stunden ganz erhalten, danach
+# nur der letzte pro Zürcher Tag (Job «Releases aufräumen», deploy/site.py). Betrieb, nicht im
+# Export; deploy/ liest den Wert ohne YAML-Bibliothek: Blockschreibweise beibehalten.
+releases:
+  keep_hours: 48

@@ -520,15 +520,19 @@ const pages: PageMessages = {
       get title() {
         return dataHead.sections.updates.title
       },
-      lead: (times, weekday, weeklyTime) =>
-        times
+      lead: (times, weekday, weeklyTime, checks = null) =>
+        times && checks
+          ? `Durante una sessione verifichiamo dalle ${checks.from} alle ${checks.until} (ora di Zurigo) ogni ${checks.interval} minuti se ci sono nuove votazioni, e scarichiamo i dati solo in quel caso. Se una seduta si prolunga, continuiamo finché arrivano nuove votazioni. Inoltre scarichiamo tutto ogni giorno alle ${times}, e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
+              weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
+            }.`
+          : times
           ? `Durante una sessione scarichiamo i dati ogni giorno alle ${times} (ora di Zurigo), e un’ultima volta il giorno dopo la fine della sessione. Fuori sessione una volta alla settimana${
               weekday && weeklyTime ? `, il ${weekday} alle ${weeklyTime}` : ''
             }.`
           : 'Durante una sessione scarichiamo i dati più volte al giorno, fuori sessione una volta alla settimana.',
       gate: 'Gli aggiornamenti automatici vanno online solo se il rapporto di verifica non mostra errori. Altrimenti resta online l’ultimo stato verificato. La riga della fonte a piè di ogni pagina indica quando sono stati scaricati i dati mostrati.',
       weekdays: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'],
-      why: 'I Servizi del Parlamento non segnalano da sé i nuovi dati. Per questo interroghiamo l’interfaccia a orari fissi, in base alla fine delle sedute.',
+      why: 'I Servizi del Parlamento non segnalano da sé i nuovi dati. Per questo interroghiamo l’interfaccia regolarmente, a intervalli brevi durante le sedute e in più a orari fissi.',
     },
 
     downloads: {

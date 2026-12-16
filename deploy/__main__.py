@@ -7,6 +7,10 @@ uv run python -m deploy shells <dist>               Kopien von index.html entfer
 uv run python -m deploy redaktion <dist> <editor> <zugang>  Redaktionszugang nach dist/redaktion/
 uv run python -m deploy check-release <Tag> <Ordner> Inhalt passt zum Rat im Tag
 uv run python -m deploy status <Tag> … --out <Datei> --commit … --fingerprint … --trigger …
+uv run python -m deploy abruf <Ordner> … --out <Datei>  data/abruf.json (laufende Sessionen)
+… | python3 -m deploy from-main                     Tags aus main (stdin: «Tag Ziel»)
+python3 -m deploy prune-releases --releases <Datei> --tags <Datei> --live <status.json>
+                                                    Releases und Tags zum Löschen (zeitplan.yml)
 python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
                                                     alte Dateien in assets/ (upload.sh)
 
@@ -18,15 +22,24 @@ import argparse
 import json
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .site import (
+    SCHEDULE,
+    abruf,
     add_redaktion,
     apply_csp,
     check_release,
     fingerprint,
+    from_main,
+    live_releases,
     prune_assets,
+    prune_releases,
     prune_shells,
+    prune_tags,
+    read_reports,
+    release_keep_hours,
     select_releases,
     status,
 )
@@ -57,6 +70,16 @@ def main() -> int:
     s.add_argument("--fingerprint", required=True)
     s.add_argument("--trigger", required=True)
     s.add_argument("--checked-at", default=None)
+    b = sub.add_parser("abruf", help="data/abruf.json für den Auslöser schreiben")
+    b.add_argument("folders", nargs="+", type=Path, help="ausgepackte berichte.tar.gz")
+    b.add_argument("--out", type=Path, required=True)
+    sub.add_parser("from-main", help="Tags aus main ausgeben (stdin: «Tag Ziel» pro Zeile)")
+    p = sub.add_parser("prune-releases", help="Alte Zwischenstände und verwaiste Tags bestimmen")
+    p.add_argument("--releases", type=Path, required=True, help="«ID Tag Ziel Entwurf» pro Zeile")
+    p.add_argument("--tags", type=Path, required=True, help="alle Tags des Repos, einer pro Zeile")
+    p.add_argument("--live", type=Path, required=True, help="data/status.json der Website")
+    p.add_argument("--schedule", type=Path, default=SCHEDULE, help="config/schedule.yaml")
+    p.add_argument("--now", default=None, help="UTC-Zeit ISO (Standard: jetzt), für Tests")
     a = sub.add_parser("assets", help="Alte Dateien in assets/ bestimmen (Namen auf stdout)")
     a.add_argument("listing", type=Path, help="Ausgabe von cls -1 in assets/ auf dem Server")
     a.add_argument("index", type=Path, help="bisheriges Verzeichnis .politmap-assets")
@@ -90,6 +113,43 @@ def main() -> int:
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    elif args.command == "abruf":
+        data = abruf(read_reports(args.folders))
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    elif args.command == "from-main":
+        # Gleiche Regel für Website (deploy.yml) und Aufräumen (zeitplan.yml).
+        for line in sys.stdin.read().splitlines():
+            row = line.split()
+            if len(row) >= 2 and from_main(row[1]):
+                print(row[0])
+    elif args.command == "prune-releases":
+        # Ausgabe: «release <ID> <Tag>» und «tag <Tag>». Zählen und gelöscht werden nur
+        # veröffentlichte Releases aus main; andere Branches und Entwürfe nie. Ist der Stand
+        # online oder keep_hours nicht lesbar, Exit 1 und nichts ausgegeben.
+        now = datetime.fromisoformat(args.now) if args.now else datetime.now(UTC)
+        if now.tzinfo is None:
+            parser.error("--now braucht eine Zeitzone, z. B. 2026-12-16T12:00:00+00:00")
+        try:
+            live = live_releases(args.live.read_text("utf-8"))
+            keep_hours = release_keep_hours(args.schedule)
+            rows = [line.split() for line in args.releases.read_text("utf-8").splitlines()]
+            tags = args.tags.read_text("utf-8").split()
+        except (OSError, UnicodeDecodeError, ValueError) as error:
+            print(f"deploy prune-releases: {error}", file=sys.stderr)
+            return 1
+        # Jede Zeile mit Tag zählt als Release (kein verwaistes Tag), auch eine unvollständige.
+        release_tags = {r[1] for r in rows if len(r) >= 2}
+        rows = [r for r in rows if len(r) == 4 and r[0].isdigit()]
+        published = [r for r in rows if r[3] == "false"]
+        main_rows = [r for r in published if from_main(r[2])]
+        delete = set(prune_releases([r[1] for r in main_rows], now, keep_hours, live))
+        for row in main_rows:
+            if row[1] in delete:
+                print("release", row[0], row[1])
+        # Tags der gelöschten Releases löscht der Workflow mit dem Release.
+        for tag in prune_tags(tags, release_tags, now, keep_hours, live):
+            print("tag", tag)
     elif args.command == "assets":
         # Strenges Lesen: Ein unlesbares Verzeichnis bricht ab, upload.sh löscht dann nichts.
         try:

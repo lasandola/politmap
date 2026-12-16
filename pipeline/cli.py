@@ -153,20 +153,25 @@ def _due(args) -> None:
     import sys
     from datetime import UTC, datetime
 
-    from .schedule import build_jobs, load_schedule, plan, planned_time
+    from .schedule import after_check, build_jobs, load_schedule, plan, planned_time
 
     sched = load_schedule()
     now = datetime.now(UTC)
     min_id = min(c.first_complete_session for c in councils().values())
-    sessions, reason = plan(
-        parl_ws.sessions_from(min_id),
-        now,
-        args.cron,
-        sched["session_times"],
-        sched["weekly"]["time"],
-        sched["weekly"]["weekday"],
-        args.slot,
-    )
+    if args.after_check:
+        sessions, reason = after_check(
+            parl_ws.sessions_from(min_id), now, str(sched["checks"]["from"])
+        )
+    else:
+        sessions, reason = plan(
+            parl_ws.sessions_from(min_id),
+            now,
+            args.cron,
+            sched["session_times"],
+            sched["weekly"]["time"],
+            sched["weekly"]["weekday"],
+            args.slot,
+        )
     # Sessionen verwenden die Achse ihrer Legislatur (Entscheid 6.12.2026): darum
     # rechnet der Zeitplan die ganze Legislatur (build), nicht die Session allein (run).
     # Ein Lauf pro Rat und Legislatur; die fälligen Sessionen werden neu geladen.
@@ -174,9 +179,45 @@ def _due(args) -> None:
         sessions, {code.lower(): c.first_complete_session for code, c in councils().items()}
     )
     print(f"{reason}: {[s['name'] for s in sessions] or 'nichts'}", file=sys.stderr)
-    planned = planned_time(args.cron, args.slot, now)
+    # Nach «Prüfen» kein Termin: Der Lauf darf nicht als doppelt übersprungen werden (BM2).
+    planned = None if args.after_check else planned_time(args.cron, args.slot, now)
     print(f"planned={planned.strftime('%Y-%m-%dT%H:%M:%SZ') if planned else ''}")
     print(json.dumps(jobs, ensure_ascii=False))
+
+
+def _check(args) -> None:
+    """Vorabfrage an Sessionstagen: gibt es Abstimmungen, die der letzte Release nicht hat?
+
+    Stdout: Begründungszeilen, als letzte Zeile `new=true|false`. Fehler der Schnittstelle oder
+    eine ungültige Vergleichsdatei: Meldung auf stderr, Exit 1. Speichert keine Rohdaten.
+    """
+    import sys
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from .schedule import load_schedule
+    from .votecheck import run_check
+
+    try:
+        with parl_ws.client(timeout=args.timeout) as c:
+            lines, new = run_check(
+                c, councils(), args.previous_dir, datetime.now(UTC), load_schedule()
+            )
+    except (httpx.HTTPError, RuntimeError, ValueError, KeyError) as e:
+        print(f"check: {type(e).__name__}: {e}", file=sys.stderr)
+        raise SystemExit(1) from None
+    for line in lines:
+        print(line)
+    print(f"new={'true' if new else 'false'}")
+
+
+def _write_vote_ids(council_code: str, snapshot: str, vote_ids: dict) -> None:
+    """data/abstimmungen.json für den Release (Vergleich der Vorabfrage, monitor check)."""
+    from .votecheck import FILE, write
+
+    write(DATA / FILE, council_code, snapshot, vote_ids)
+    print(f"{FILE}: {len(vote_ids)} Sessionen, {sum(len(v) for v in vote_ids.values())} Kennungen")
 
 
 def _combine(folder: Path) -> None:
@@ -229,11 +270,32 @@ def main() -> None:
         "--allow-empty", action="store_true", help="Ohne Abstimmungen ohne Fehler enden"
     )
     due = sub.add_parser("due", help="Zeitplan: heute fällige Sessionen als JSON (stdout)")
-    due.add_argument("--cron", help="Cron-Ausdruck des geplanten Laufs (github.event.schedule)")
-    due.add_argument(
+    when = due.add_mutually_exclusive_group()
+    when.add_argument("--cron", help="Cron-Ausdruck des geplanten Laufs (github.event.schedule)")
+    when.add_argument(
         "--slot",
         type=_slot,
         help="Zürcher Uhrzeit HH:MM eines Starts von aussen (Auslöser auf dem Hosting)",
+    )
+    when.add_argument(
+        "--after-check",
+        action="store_true",
+        help="Start durch den Workflow «Prüfen»: fällige Sessionen, wenn heute eine läuft",
+    )
+    check_ = sub.add_parser(
+        "check", help="Vorabfrage: neue Abstimmungen gegenüber dem letzten Release? (new=…)"
+    )
+    check_.add_argument(
+        "--previous-dir",
+        type=Path,
+        required=True,
+        help="Ordner mit abstimmungen-<rat>.json der letzten Releases",
+    )
+    check_.add_argument(
+        "--timeout",
+        type=float,
+        default=20,
+        help="Sekunden pro Anfrage (Standard 20; der Workflow «Prüfen» hat nur wenige Minuten)",
     )
     changed_ = sub.add_parser("changed", help="Bilanz gegen den letzten Release vergleichen")
     changed_.add_argument("--previous", type=Path, help="bilanz.json des letzten Release")
@@ -245,6 +307,12 @@ def main() -> None:
         "--reports-from",
         type=Path,
         help="data/last_run.json eines build: alle Berichte vergleichen",
+    )
+    changed_.add_argument(
+        "--votes-previous", type=Path, help="abstimmungen.json des letzten Release (Vorabfrage)"
+    )
+    changed_.add_argument(
+        "--votes-current", type=Path, help="abstimmungen.json dieses Laufs (Vorabfrage)"
     )
     combine_ = sub.add_parser(
         "combine",
@@ -275,16 +343,24 @@ def main() -> None:
             print(f"{e}: kein Export")
             return
         _analyze(tables, folder)
+        c = council(args.council)
+        sid = int(folder.parent.name.removeprefix("session_"))
+        _write_vote_ids(c.slug, folder.name, {sid: parl_ws.snapshot_vote_ids(c, folder)})
     elif args.command == "due":
         _due(args)
+    elif args.command == "check":
+        _check(args)
     elif args.command == "changed":
-        from .schedule import changed, changed_reports, read_report
+        from .schedule import changed, changed_reports, changed_vote_ids, read_report
 
         if args.reports_from:
             names = json.loads(args.reports_from.read_text(encoding="utf-8"))["reports"]
             is_changed, reason = changed_reports(args.previous_dir, args.current, names)
         else:
             is_changed, reason = changed(read_report(args.previous), read_report(args.current))
+        if not is_changed and args.votes_current:
+            is_changed, why = changed_vote_ids(args.votes_previous, args.votes_current)
+            reason = why if is_changed else reason
         print(f"Gegenüber dem letzten Release: {reason}")
         print(f"changed={'true' if is_changed else 'false'}")
     elif args.command == "analyze":
@@ -318,6 +394,7 @@ def main() -> None:
             json.dumps(_changes_record(meta, previous), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        _write_vote_ids(c.slug, meta["snapshot"], meta.pop("vote_ids"))
         (DATA / "last_run.json").write_text(json.dumps(meta), encoding="utf-8")
         print(f"Export: {len(meta['reports'])} Dateien, Status {meta['status']}")
         if meta["changes"] is None:

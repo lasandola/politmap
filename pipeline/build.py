@@ -9,7 +9,7 @@ letzten Sessionstag abgerufen wurde, wird er wiederverwendet.
 """
 
 import json
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -187,10 +187,18 @@ def build_legislature(
         raise RuntimeError(f"{council.code}: keine Sessionen mit Daten in Legislatur {legislature}")
 
     parts: list[tuple[dict, Path, dict[str, pl.DataFrame]]] = []
+    # abstimmungen.json (Vorabfrage, votecheck): Kennungen jeder in diesem Lauf neu geladenen
+    # Session aus den Rohdaten. Neu geladen = Snapshot nicht älter als der Beginn des Laufs
+    # (Snapshot-Namen sind UTC-Zeitstempel); ohne Abstimmungen eine leere Liste.
+    started = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    vote_ids: dict[int, list[int]] = {}
     for s in sessions:
         folder = snapshot_for(council, s, refresh=s["id"] in refresh)
         if folder is None:
+            vote_ids[int(s["id"])] = []
             continue
+        if folder.name >= started:
+            vote_ids[int(s["id"])] = parl_ws.snapshot_vote_ids(council, folder)
         tables = transform.load_session(folder, council)
         transform.write_clean(tables, CLEAN / council.slug / folder.parent.name, DB)
         parts.append((s, folder, tables))
@@ -311,6 +319,7 @@ def build_legislature(
         "reports": [p.name for p in written],
         "heads": [p.name for p in heads],
         "changes": changes if previous_dir is not None else None,
+        "vote_ids": vote_ids,
     }
 
 

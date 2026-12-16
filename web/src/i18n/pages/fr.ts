@@ -521,15 +521,19 @@ const pages: PageMessages = {
       get title() {
         return dataHead.sections.updates.title
       },
-      lead: (times, weekday, weeklyTime) =>
-        times
+      lead: (times, weekday, weeklyTime, checks = null) =>
+        times && checks
+          ? `Pendant une session, nous vérifions de ${checks.from} à ${checks.until} (heure de Zurich) toutes les ${checks.interval} minutes s’il y a de nouveaux votes, et ne téléchargeons les données que dans ce cas. Si une séance se prolonge, nous continuons tant que de nouveaux votes arrivent. En outre, nous téléchargeons tout chaque jour à ${times}, et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
+              weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
+            }.`
+          : times
           ? `Pendant une session, nous téléchargeons les données chaque jour à ${times} (heure de Zurich), et une dernière fois le lendemain de la fin de la session. En dehors des sessions, une fois par semaine${
               weekday && weeklyTime ? `, le ${weekday} à ${weeklyTime}` : ''
             }.`
           : 'Pendant une session, nous téléchargeons les données plusieurs fois par jour, en dehors des sessions une fois par semaine.',
       gate: 'Les mises à jour automatiques ne sont publiées que si le rapport de contrôle ne montre aucune erreur. Sinon, le dernier état contrôlé reste en ligne. La ligne de source au pied de chaque page indique quand les données affichées ont été récupérées.',
       weekdays: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
-      why: 'Les Services du Parlement ne signalent pas eux-mêmes les nouvelles données. Nous interrogeons donc l’interface à heures fixes, en fonction de la fin des séances.',
+      why: 'Les Services du Parlement ne signalent pas eux-mêmes les nouvelles données. Nous interrogeons donc l’interface régulièrement, à intervalles courts pendant les séances et en plus à heures fixes.',
     },
 
     downloads: {
