@@ -4936,6 +4936,14 @@ main.page.home { background: var(--surface); }
 .rd-reise-grid.is-narrow .rd-reise-head > div:empty { display: none; }
 .rd-reise-grid.is-narrow .rd-reise-label { max-width: var(--rd-view); }
 
+/* Bewegung: Etappe 2 (B1, B2). Gleiten per Web Animations API (lib/glide.ts), hier nur Ursprung der
+   Skalierung und die Vorher-Marke: hohl und blass beim Wert der vorigen Session, bis zur nächsten Auswahl */
+.bk-dot.bk-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); opacity: 0.5; }
+.sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); opacity: 0.5; }
+.rd-report .pr-row .sb-dot.sb-was { background: transparent; box-shadow: inset 0 0 0 1.5px var(--primary); }
+.ctrend .ptrend-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.unity-seg, .tcount-bar { transform-origin: 0 50%; }
+
 /* Reduzierte Bewegung, Sammelblock (A104): alle Dauern der Tokens auf 0ms, dazu feste Animationen
    ohne Token. Spezialblöcke (Endbild erzwingen) stehen bei ihren Bausteinen, der Hero bleibt eigen. */
 @media (prefers-reduced-motion: reduce) {

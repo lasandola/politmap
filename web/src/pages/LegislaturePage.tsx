@@ -2,12 +2,14 @@ import type { AggregateHead } from '../data/types'
 import { formatMonthYear, pct, pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
+import { SwitchFade } from '../components/SwitchFade'
 import { ShareButton } from '../layout/ShareButton'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
 import { ScopePills } from '../layout/ScopePills'
+import { useSwitchAnnounce } from '../lib/glide'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
@@ -69,6 +71,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
   const cross = report.coalitionTypes.find((c) => c.type === 'cross_camp')
   const crossShare = report.belowMinimum ? null : (cross?.share ?? null)
   const crossScale = report.crossCampScale ?? null
+  useSwitchAnnounce(counted > 0 ? null : m.motion.switched(council_, legLabel, m.bilanz.headlineNone))
 
   return (
     <main className="page rd-page legislature" id="main">
@@ -89,6 +92,7 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
               indexItems={null}
               mode="legislature"
               countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
+              announce={{ council: council_, period: legLabel }}
             />
           ) : (
             <div className="card card-l rd-hero-empty">
@@ -124,24 +128,26 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
 
       {patterns && perSession.length > 0 && (
         <PageSection id="patterns" title={m.legislature.patternsTitle(k)} sub={m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}>
-          <CouncilPatternCard
-            council={council_}
-            groups={groups}
-            items={patterns.items}
-            counted={counted}
-            perSession={perSession}
-            sessions={sessions}
-            hrefOf={(id) => {
-              const x = splitSessionId(id)
-              return reportPath(lang, x.council, x.scope)
-            }}
-            minVotes={report.minVotes}
-            countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
-            sessionCountHref={(id, majority) => {
-              const x = splitSessionId(id)
-              return `${sectionPath(lang, 'votes', x.council, x.scope)}${filterSearch({ majority })}`
-            }}
-          />
+          <SwitchFade>
+            <CouncilPatternCard
+              council={council_}
+              groups={groups}
+              items={patterns.items}
+              counted={counted}
+              perSession={perSession}
+              sessions={sessions}
+              hrefOf={(id) => {
+                const x = splitSessionId(id)
+                return reportPath(lang, x.council, x.scope)
+              }}
+              minVotes={report.minVotes}
+              countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
+              sessionCountHref={(id, majority) => {
+                const x = splitSessionId(id)
+                return `${sectionPath(lang, 'votes', x.council, x.scope)}${filterSearch({ majority })}`
+              }}
+            />
+          </SwitchFade>
           {/* Häppchen «Legislatur» bei den Mustern, nie im Kopf (Tafel IALegislatur) */}
           <LegislaturNugget council={report.council} legislature={legNumber} />
         </PageSection>

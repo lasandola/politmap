@@ -1615,6 +1615,9 @@ const it: Messages = {
     source: 'Servizi web Open Data dei Servizi del Parlamento dell’Assemblea federale',
     sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
   },
+  motion: {
+    switched: (council, period, sentence) => `Visualizzato: ${council}, ${period}. ${sentence}`,
+  },
   state: {
     loading: 'Caricamento dei dati …',
     error: 'Non è stato possibile caricare i dati.',

@@ -1734,6 +1734,10 @@ const de = {
     source: 'Open Data Web Services der Parlamentsdienste der Bundesversammlung',
     sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
   },
+  // Bewegung, Etappe 2: Ansage nach einem Wechsel von Rat oder Session (Live-Region, höflich)
+  motion: {
+    switched: (council: string, period: string, sentence: string) => `Angezeigt: ${council}, ${period}. ${sentence}`,
+  },
   state: {
     loading: 'Lade Daten …',
     error: 'Die Daten konnten nicht geladen werden.',
