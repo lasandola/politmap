@@ -61,8 +61,8 @@ Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den
 | Kennung | Prüfung | Datei |
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py` |
-| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung, Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. Zeitpunkt der letzten Abstimmung (`lastVoteAt`, ab Regeln 0.16.0) aus dem Snapshot der Session. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
+| P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung (auch Abstimmungstyp, ab Regeln 0.17.0 über Gegenstand und Geschäftstyp), Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. Zeitpunkt der letzten Abstimmung (`lastVoteAt`, ab Regeln 0.16.0) aus dem Snapshot der Session. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Abstimmungstypen nur aus den Regeln, `byVoteType` gleich den gezählten Abstimmungen jedes Typs. Kennzeichnung der KI-Texte. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
@@ -222,6 +222,27 @@ sonst ein Hinweis (`not_in_export`). In Legislatur und Sachbereich meldet es das
 | `last_vote_at_offset` | `start` der letzten Abstimmung trägt selbst einen Offset (die Pipeline müsste abbrechen) |
 | `last_vote_at_input` | `start` oder `id` einer Abstimmung nicht lesbar, nicht nachrechenbar |
 
+Abstimmungstyp (`voteType`, `byVoteType`, Regeln ab 0.17.0): Grundlage ist allein
+`docs/methode.md`, Abschnitt «Keine Gewichte». P2 rechnet den Typ jeder Abstimmung aus dem
+Snapshot in drei Schritten: Gegenstand (`subject` der deutschen Antwort, ohne Leerraum am Rand,
+`str.lower`, Muster aus `vote_types` mit `re.search` in der Reihenfolge der Datei), sonst, nur
+wenn die Abstimmung keinem Entwurf mit eigener Nummer gilt (`draft` fehlt oder null,
+`draft.number` null oder 0, unverändert aus der deutschen Antwort), die Abkürzung des
+Geschäftstyps (`business.type.abbreviation`, genau verglichen) in einer Liste von
+`vote_types_by_business_type` (erste passende Liste der Datei, zurzeit nur `proposal`), sonst
+`detail` (auch Artikel eines Entwurfs mit Nummer 1 oder höher zu einer Standesinitiative). Regeln ohne `vote_types_by_business_type` (vor 0.17.0) kennen den zweiten
+Schritt nicht. P4 prüft ohne Rohdaten, dass jeder Typ einer der Regeln ist und `byVoteType`
+genau die gezählten Abstimmungen jedes Typs zählt. In den Stationen der Schalen tragen
+`final`, `overall` und `proposal` die Positionen `groups` (`business_shard_mismatch`).
+
+| Kennung | Befund |
+|---|---|
+| `vote_type_value` | `voteType` einer Abstimmung oder Schlüssel in `byVoteType` ist kein Typ der Regeln (`vote_types`, `vote_types_by_business_type`, `detail`) |
+| `by_type_votes` | `byVoteType.<typ>.votes` oder `.cross` passt nicht zu den gezählten Abstimmungen dieses Typs in `votes` (auch: Typ ohne gezählte Abstimmung) |
+| `by_type_sum` | Summe über `byVoteType` ist nicht `totals.counted` |
+| `case_business_type` | Referenzfall: Geschäftstyp im Fall weicht von den Rohdaten ab |
+| `case_draft_number` | Referenzfall: Entwurfsnummer (`draft_number`) im Fall weicht von den Rohdaten ab |
+
 Index pro Rat (Supervision BV1, `index.py`): Auswahl und Startseite lesen Zahlen aus
 `index-<rat>.json` statt aus den Berichten. Jede Angabe dort muss dem Bericht gleichen, aus dem
 sie stammt: pro Session Status, gezählte Abstimmungen, Daten, Art und Achsengrundlage; für die
@@ -312,9 +333,12 @@ verglichen wird: Anteile 0,0001 (der Export rundet auf 4 Stellen), Achse 0,001, 
 
 ## Referenzfälle
 
-`reference/cases.yaml` enthält zehn echte Abstimmungen der Wintersession 2026, je ein
-Grenzfall (genau 50 %, gespaltene Fraktion, qualifiziertes Mehr, Enthaltung einer ganzen
-Fraktion, kleine Fraktion, Fraktionslose, fast einstimmig). Bevor ein Fall als geprüft gilt,
+`reference/cases.yaml` enthält elf echte Abstimmungen (zehn der Wintersession 2026, eine der
+Herbstsession 2026), je ein Grenzfall (genau 50 %, gespaltene Fraktion, qualifiziertes Mehr,
+Enthaltung einer ganzen Fraktion, kleine Fraktion, Fraktionslose, fast einstimmig,
+Abstimmungstyp über den Geschäftstyp, Artikel eines Entwurfs zu einer Standesinitiative).
+`business_type` und `draft_number` eines Falls werden mit den Rohdaten verglichen
+(`case_business_type`, `case_draft_number`), sobald der Snapshot der Session geladen ist. Bevor ein Fall als geprüft gilt,
 vergleicht ein Mensch die Zahlen mit dem amtlichen Abstimmungsprotokoll auf parlament.ch und
 trägt Name und Datum unter `checked_by` ein. Bis dahin meldet der Bericht eine Warnung.
 
@@ -357,7 +381,8 @@ mit der Folge der Schlüssel aus der Methode,
 aus den Berichten, bei den Schalen die Zuordnung `businessId` mod `shards` (64), jede Schale 0
 bis 63, jedes Geschäft mit Abstimmung genau einmal, Schlüssel aufsteigend, der jüngste Bericht
 für `business` und `source`, Stationen mit Reihenfolge und Inhalt, `groups` nur bei Schluss-
-und Gesamtabstimmungen, `groups` und `totals` pro Rat. In jeder Zuordnung nach Rat steht NR
+und Gesamtabstimmungen und (ab Regeln 0.17.0) Vorstössen (`proposal`), `groups` und `totals`
+pro Rat. In jeder Zuordnung nach Rat steht NR
 vor SR.
 
 `legislature-<n>.json` (Abschnitt «Legislatur beider Räte») wird aus den Legislaturberichten

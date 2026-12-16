@@ -79,6 +79,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Reihenfolge); auf Platz 1 «…, gleichauf mit einem weiteren Muster». Lager-Satz nur mit Fraktionsnamen
   aus `groups[].side`, ohne Zentrum (A49). Die Legislatur-Bilanz behält den bisherigen Kopf.
 - Legende «nicht gezählt (fast einstimmig oder Stimmengleichheit)».
+- Abstimmungstyp `proposal` (ab Regeln 0.17.0): de «Vorstoss», fr «Intervention parlementaire» (kurz
+  «Intervention»), it «Intervento parlamentare» (kurz «Intervento»). Ältere Exporte kennen ihn nicht.
+- Hervorhebung pro Geschäft (16.12.2026): Entscheidend ist die Schlussabstimmung, sonst die
+  Gesamtabstimmung, sonst die Abstimmung über einen Vorstoss, jeweils die späteste (`lib/keyVote.ts`).
+  Gilt für Geschäftsliste, Abstimmungszeilen (`is-key`), Reise und Gegenseite der Geschäftsseite; die
+  Legende der Reise nennt nur vorkommende Typen. In der Abstimmungsliste der Session bleibt eine
+  Vorstoss-Abstimmung, die allein in ihrer Gruppe steht, ohne Rahmen. Die wichtigen Entscheide der Session (KeyVotes,
+  Markierung im Teppich, `isKeyVote`) bleiben bei Schluss- und Gesamtabstimmungen, sonst gingen die
+  Gesetze unter den vielen Vorstössen unter.
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
 - Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`, 16.12.2026): ein Wert für alle

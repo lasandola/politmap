@@ -10,6 +10,12 @@ def test_rules_schema():
     assert 0 < rules.get("group_position", "min_share_for_side") <= 1
     assert "vote_weights" not in rules.raw  # Entscheid: keine Gewichte
     assert set(rules.get("vote_types")) == {"final", "overall", "entry", "procedural"}
+    # Ab 0.17.0: Typ über den Geschäftstyp, wenn kein Gegenstandsmuster passt
+    by_business = rules.get("vote_types_by_business_type")
+    assert set(by_business) == {"proposal"}
+    assert not set(by_business) & set(rules.get("vote_types")) and "detail" not in by_business
+    assert all(isinstance(t, str) and t for types in by_business.values() for t in types)
+    assert "pa. Iv." not in by_business["proposal"]  # Entscheid 16.12.2026
 
 
 def test_rules_cover_every_council():

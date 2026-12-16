@@ -17,7 +17,11 @@
 # 0.16.0: Zeitpunkt der letzten Abstimmung im Sessionsbericht (lastVoteAt) und Muster der
 # Schlussabstimmungen in session-<id>.json und legislature-<n>.json (pattern, filtered,
 # sessions[].finalVotes), reine Kopien, keine Schwelle und keine Kennzahl geändert.
-version: "0.16.0"
+# 0.17.0: Abstimmungstyp «proposal» (Vorstoss) über den Geschäftstyp
+# (vote_types_by_business_type), Eintreten und Rückweisung auch in den Formen des Ständerats
+# («Abstimmung über das Eintreten») und «Entrer en matière» (vote_types.entry). Ändert nur die
+# Aufschlüsselung byVoteType, keine Schwelle, nicht die Kernzahl und nicht die Muster.
+version: "0.17.0"
 
 outcome:
   # Das Ergebnis wird aus den Stimmen bestimmt, weil die Schnittstelle kein Feld dafür hat.
@@ -79,12 +83,27 @@ group_position:
     SR: 3
 
 vote_types:
-  # Zuordnung über den Gegenstand (subject), erste passende Regel gilt, sonst «detail».
+  # Zuordnung über den Gegenstand (subject), erste passende Regel gilt. Passt keine, entscheidet
+  # der Geschäftstyp (vote_types_by_business_type), sonst «detail».
   # Dient nur der Aufschlüsselung, nicht der Gewichtung. Muster in de, fr und it (siehe oben).
   final: "^schlussabstimmung|^vote final|^votazione finale"
   overall: "^gesamtabstimmung|^vote sur l['’]ensemble|^votazione sul(l['’]insieme| complesso)"
-  entry: "^eintreten|^r[üu]ckweisung|^entr[ée]e en mati[èe]re|^renvoi|^entrata in materia|^rinvio"
+  # Ständerat (ab 0.17.0): «Abstimmung über das Eintreten», «Abstimmung zum Eintreten»,
+  # «Abstimmung über die Rückweisung an den Bundesrat» (auch «Abstimmen …», «Äbstimmung …»
+  # wie in den Rohdaten). Nationalrat fr: «Entrer en matière», «Proposition de renvoi»,
+  # «Premier vote sur le renvoi».
+  entry: >-
+    ^eintreten|^r[üu]ckweisung|^[aä]bstimm(ung|en) (über|zum) (das |die )?(eintreten|r[üu]ckweisung)|^entr(er|[ée]e|eé) en mati[èe]re|^renvoi|^proposition de renvoi|^(premier|deuxi[èe]me) vote sur le renvoi|^entrata in materia|^rinvio
   procedural: "ordnungsantrag|motion d['’]ordre|mozione d['’]ordine"
+
+vote_types_by_business_type:
+  # Ab 0.17.0 (Entscheid 16.12.2026): Passt kein Muster aus vote_types, gilt der Typ, in dessen
+  # Liste der Geschäftstyp der Abstimmung steht (Abkürzung business.type.abbreviation der
+  # deutschen Antwort, genau verglichen). Vorstösse: Motion, Postulat, Petition,
+  # Standesinitiative. Parlamentarische Initiativen (pa. Iv.) bewusst nicht: dort mischen sich
+  # Vorprüfung und Artikel eines Entwurfs. Gilt nur für Abstimmungen ohne Entwurf mit eigener
+  # Nummer (draft fehlt oder draft.number 0): Artikel eines Entwurfs bleiben «detail».
+  proposal: ["Mo.", "Po.", "Pet.", "Kt.Iv."]
 
 # Entscheid (6.12.2026): keine Gewichte. Jede Abstimmung zählt gleich; die Kernzahl
 # wird zusätzlich getrennt nach Abstimmungstyp ausgewiesen, jeweils mit Anzahl.

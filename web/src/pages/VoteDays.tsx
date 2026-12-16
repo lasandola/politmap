@@ -3,6 +3,7 @@ import type { Group, SessionReport, VoteSummary } from '../data/types'
 import { formatDayShort, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { Chevron, PatternSwatch, RdAccordion } from '../layout/RdParts'
+import { isBusinessKey } from '../lib/keyVote'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { type CouncilSlug, votePath } from '../lib/route'
 import { markParts, markRanges } from '../lib/search'
@@ -88,7 +89,7 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
                           </H>
                           <ul className="rd-rows">
                             {(cut ? run.items.slice(0, ROWS) : run.items).map((v) => (
-                              <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} />
+                              <VoteRow key={v.id} v={v} report={report} council={council} scope={scope} alone={run.items.length === 1} />
                             ))}
                           </ul>
                           {cut && (
@@ -119,14 +120,16 @@ export function VoteDays({ report, council, scope, votes, runsOpen = false, mark
   )
 }
 
-function VoteRow({ v, report, council, scope }: { v: VoteSummary; report: SessionReport; council: CouncilSlug; scope: string }) {
+function VoteRow({ v, report, council, scope, alone }: { v: VoteSummary; report: SessionReport; council: CouncilSlug; scope: string; alone: boolean }) {
   const { lang, m } = useI18n()
   // Kurz wie auf der Tafel: Gegenstand und Nummer der Vorlage (der Titel der Vorlage steht auf der Abstimmung)
   const subject = [localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang), v.draft?.number ? m.rd.biz.draft(v.draft.number) : '']
     .filter(Boolean)
     .join(' · ')
   const pat = patternOfVoteIndex(v)
-  const key = v.voteType === 'final' || v.voteType === 'overall'
+  // Umrandet nur, wo es etwas hervorhebt: Steht die Abstimmung über einen Vorstoss allein in ihrer
+  // Gruppe, bleibt sie ohne Rahmen (sonst wären in Sessionen mit vielen Vorstössen fast alle umrandet)
+  const key = isBusinessKey(v) && !(alone && v.voteType === 'proposal')
   return (
     <li>
       {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}

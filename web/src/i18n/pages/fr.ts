@@ -273,9 +273,11 @@ const pages: PageMessages = {
       },
       columns: { type: 'Type', votes: 'Comptés', cross: 'Au-delà des camps', share: 'Part' },
       tooFew: 'trop peu',
+      businessTypes: { 'Mo.': 'motion', 'Po.': 'postulat', 'Pet.': 'pétition', 'Kt.Iv.': 'initiative cantonale' },
       more: {
-        types: (types, rest) =>
-          `Nous reconnaissons les types à l’objet du vote (\`vote_types\`)\u202f: ${types}. Tout le reste est classé comme ${rest}.`,
+        types: (types, rest, byType = null) =>
+          `Nous reconnaissons les types à l’objet du vote (\`vote_types\`)\u202f: ${types}.${byType ? ` Si aucun ne correspond, le type de l’objet parlementaire décide (\`vote_types_by_business_type\`)\u202f: ${byType}.` : ''} Tout le reste est classé comme ${rest}.`,
+        byBusinessTypeItem: (type, businessTypes) => `${type} pour ${businessTypes}`,
         minimum: (v) => `Le type sert uniquement à la ventilation. Le minimum de ${v.minVotes} s’applique ici aussi.`,
         perBusiness: (v) =>
           `À titre de contrôle, nous calculons aussi le chiffre clé et les parts des schémas en faisant compter chaque objet autant, quel que soit son nombre de votes. Une part n’est indiquée qu’à partir de ${v.minBusinesses} objets (\`filter.min_businesses\`)\u202f; les votes sans objet ne comptent pas.`,

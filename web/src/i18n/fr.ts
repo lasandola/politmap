@@ -131,6 +131,7 @@ const fr: Messages = {
   voteType: {
     final: 'Vote final',
     overall: "Vote sur l'ensemble",
+    proposal: 'Intervention parlementaire',
     entry: 'Entrée en matière ou renvoi',
     detail: 'Discussion par article',
     procedural: "Motion d'ordre",
@@ -138,6 +139,7 @@ const fr: Messages = {
   voteTypeShort: {
     final: 'Final',
     overall: 'Ensemble',
+    proposal: 'Intervention',
     entry: 'Entrée',
     detail: 'Détail',
     procedural: 'Ordre',
@@ -272,6 +274,7 @@ const fr: Messages = {
     inType: {
       final: 'lors du vote final',
       overall: 'lors du vote sur l’ensemble',
+      proposal: 'lors du vote relatif à l’intervention parlementaire',
       entry: 'sur l’entrée en matière ou le renvoi',
       detail: 'lors de la discussion par article',
       procedural: 'sur une motion d’ordre',
@@ -1272,7 +1275,7 @@ const fr: Messages = {
       topics: 'Thèmes',
       curia: 'Curia Vista',
       reiseSub:
-        'Chaque projet fait la navette entre les conseils jusqu’à ce qu’ils s’accordent. Points\u202f: décisions officielles. Carrés\u202f: les votes correspondants, colorés selon le modèle du conseil concerné, cerclés pour les votes sur l’ensemble et les votes finaux.',
+        'Chaque projet fait la navette entre les conseils jusqu’à ce qu’ils s’accordent. Points\u202f: décisions officielles. Carrés\u202f: les votes correspondants, colorés selon le modèle du conseil concerné, cerclés pour les votes décisifs\u202f: votes sur l’ensemble et votes finaux, pour les interventions parlementaires le vote sur l’intervention.',
       reiseSubNoDrafts: 'Où et quand cet objet a été voté. Carrés\u202f: les votes, colorés selon le modèle du conseil concerné.',
       noDrafts: 'Les décisions officielles sur les projets manquent dans cet export\u202f; le graphique ne montre que les votes.',
       draft: (n) => `Projet ${n}`,
@@ -1290,7 +1293,8 @@ const fr: Messages = {
       open: 'encore ouvert',
       squares: 'Carrés\u202f: un vote, couleur selon le modèle',
       squareRest: 'non compté ou autre majorité',
-      squareKey: 'cerclé\u202f: vote sur l’ensemble ou vote final',
+      squareKey: (bill, proposal) =>
+        `cerclé\u202f: ${bill && proposal ? 'vote sur l’ensemble, vote final ou vote sur une intervention parlementaire' : proposal ? 'vote sur une intervention parlementaire' : 'vote sur l’ensemble ou vote final'}`,
       patternsOf: (council) => `Modèles au ${council}\u202f:`,
       tailAgreed: 'Conseils d’accord, vote final encore ouvert.',
       tailAgreedOnly: 'Conseils d’accord.',

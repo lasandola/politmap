@@ -279,9 +279,13 @@ const pages = {
       },
       columns: { type: 'Typ', votes: 'Gezählt', cross: 'Lager\u00adübergreifend', share: 'Anteil' },
       tooFew: 'zu wenige',
+      // Namen der amtlichen Geschäftstypen zu den Abkürzungen der Regeln (business.type.abbreviation, de)
+      businessTypes: { 'Mo.': 'Motion', 'Po.': 'Postulat', 'Pet.': 'Petition', 'Kt.Iv.': 'Standesinitiative' } as Record<string, string>,
       more: {
-        types: (types: string, rest: string) =>
-          `Die Typen erkennen wir am Gegenstand der Abstimmung (\`vote_types\`): ${types}. Alles andere gilt als ${rest}.`,
+        // byType: Sätze aus vote_types_by_business_type (ab Regeln 0.17.0), sonst null
+        types: (types: string, rest: string, byType: string | null = null) =>
+          `Die Typen erkennen wir am Gegenstand der Abstimmung (\`vote_types\`): ${types}.${byType ? ` Passt keiner, entscheidet der Typ des Geschäfts (\`vote_types_by_business_type\`): ${byType}.` : ''} Alles andere gilt als ${rest}.`,
+        byBusinessTypeItem: (type: string, businessTypes: string) => `${type} bei ${businessTypes}`,
         minimum: (v: Vals) => `Der Typ dient nur der Aufschlüsselung. Auch hier gilt die Mindestzahl von ${v.minVotes}.`,
         perBusiness: (v: Vals) =>
           `Zur Kontrolle rechnen wir die Kernzahl und die Anteile der Muster auch so, dass jedes Geschäft gleich zählt, egal wie viele Abstimmungen es hatte. Einen Anteil gibt es erst ab ${v.minBusinesses} Geschäften (\`filter.min_businesses\`); Abstimmungen ohne Geschäft zählen dabei nicht.`,

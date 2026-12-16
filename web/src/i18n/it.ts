@@ -137,6 +137,7 @@ const it: Messages = {
   voteType: {
     final: 'Votazione finale',
     overall: 'Votazione sul complesso',
+    proposal: 'Intervento parlamentare',
     entry: 'Entrata in materia o rinvio',
     detail: 'Deliberazione di dettaglio',
     procedural: "Mozione d'ordine",
@@ -144,6 +145,7 @@ const it: Messages = {
   voteTypeShort: {
     final: 'Finale',
     overall: 'Complesso',
+    proposal: 'Intervento',
     entry: 'Entrata',
     detail: 'Dettaglio',
     procedural: 'Ordine',
@@ -278,6 +280,7 @@ const it: Messages = {
     inType: {
       final: 'nella votazione finale',
       overall: 'nella votazione sul complesso',
+      proposal: 'nella votazione relativa all’intervento parlamentare',
       entry: 'sull’entrata in materia o il rinvio',
       detail: 'nella deliberazione di dettaglio',
       procedural: 'su una mozione d’ordine',
@@ -1278,7 +1281,7 @@ const it: Messages = {
       topics: 'Temi',
       curia: 'Curia Vista',
       reiseSub:
-        'Ogni progetto passa da un Consiglio all’altro finché sono d’accordo. Punti: decisioni ufficiali. Quadratini: le votazioni relative, colorate secondo il modello del rispettivo Consiglio, bordate le votazioni sul complesso e finali.',
+        'Ogni progetto passa da un Consiglio all’altro finché sono d’accordo. Punti: decisioni ufficiali. Quadratini: le votazioni relative, colorate secondo il modello del rispettivo Consiglio, bordate quelle decisive: votazioni sul complesso e finali, per gli interventi parlamentari la votazione sull’intervento.',
       reiseSubNoDrafts: 'Dove e quando si è votato su questo oggetto. Quadratini: le votazioni, colorate secondo il modello del rispettivo Consiglio.',
       noDrafts: 'In questa esportazione mancano le decisioni ufficiali sui progetti; il grafico mostra solo le votazioni.',
       draft: (n) => `Progetto ${n}`,
@@ -1296,7 +1299,8 @@ const it: Messages = {
       open: 'ancora aperto',
       squares: 'Quadratini: una votazione, colore secondo il modello',
       squareRest: 'non conteggiata o altra maggioranza',
-      squareKey: 'bordato: votazione sul complesso o finale',
+      squareKey: (bill, proposal) =>
+        `bordato: ${bill && proposal ? 'votazione sul complesso, finale o su un intervento parlamentare' : proposal ? 'votazione su un intervento parlamentare' : 'votazione sul complesso o finale'}`,
       patternsOf: (council) => `Modelli nel ${council}:`,
       tailAgreed: 'Consigli d’accordo, votazione finale ancora aperta.',
       tailAgreedOnly: 'Consigli d’accordo.',

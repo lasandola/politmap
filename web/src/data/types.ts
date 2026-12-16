@@ -19,8 +19,10 @@ export interface LocalizedText {
 export type GroupCode = 'V' | 'S' | 'M-E' | 'RL' | 'G' | 'GL' | 'BD' | 'C' | 'CE' | 'M-CEB'
 
 export type CoalitionType = 'cross_camp' | 'one_camp' | 'undetermined'
-// regelbasiert aus subject; entry = Eintreten oder Rückweisung (Grundsatzentscheide)
-export type VoteType = 'final' | 'overall' | 'entry' | 'detail' | 'procedural'
+// regelbasiert aus subject; entry = Eintreten oder Rückweisung (Grundsatzentscheide).
+// proposal = Vorstoss (Motion, Postulat, Petition, Standesinitiative) nach Geschäftstyp, ab Regeln
+// 0.17.0; ältere Exporte führen solche Abstimmungen unter detail.
+export type VoteType = 'final' | 'overall' | 'proposal' | 'entry' | 'detail' | 'procedural'
 // abstain: Die Fraktion hat sich mehrheitlich enthalten und steht auf keiner Seite.
 export type Position = 'yes' | 'no' | 'abstain' | 'split'
 export type Status = 'provisional' | 'final'

@@ -82,6 +82,94 @@ def test_vote_type(subject, kind):
     assert vote_type(subject, RULES) == kind
 
 
+@pytest.mark.parametrize(
+    ("subject", "business_type", "kind"),
+    [
+        # Schritt 1: Gegenstand, ohne Leerzeichen am Rand und klein (auch Ä -> ä)
+        ("Abstimmung über das Eintreten", "BRG", "entry"),
+        ("Abstimmung zum Eintreten", None, "entry"),
+        ("Abstimmung über die Rückweisung an den Bundesrat", "BRG", "entry"),
+        ("ÄBSTIMMUNG ÜBER DAS EINTRETEN", None, "entry"),
+        ("Entrer en matière", "BRG", "entry"),
+        ("Proposition de renvoi", "BRG", "entry"),
+        ("Premier vote sur le renvoi", "BRG", "entry"),
+        ("  Schlussabstimmung", "BRG", "final"),
+        # Muster vor Geschäftstyp
+        ("Schlussabstimmung", "Mo.", "final"),
+        ("Ordnungsantrag", "Po.", "procedural"),
+        # Schritt 2: Geschäftstyp, genau verglichen
+        (None, "Mo.", "proposal"),
+        ("", "Po.", "proposal"),
+        ("Abstimmung über Ziffer 1 der Motion", "Mo.", "proposal"),
+        ("Art. 1", "Pet.", "proposal"),
+        ("Art. 1", "Kt.Iv.", "proposal"),
+        ("Art. 1", "pa. Iv.", "detail"),  # parlamentarische Initiative bewusst nicht
+        ("Art. 1", "mo.", "detail"),  # Gross/klein zählt
+        ("Art. 1", "Mo. ", "detail"),  # Leerzeichen zählen
+        ("Art. 1", "BRG", "detail"),
+        (None, None, "detail"),  # ohne Geschäft oder Typ gilt Schritt 2 nicht
+        # «Art. 1 Abstimmung über …» ist kein Eintreten (Muster am Anfang verankert)
+        ("Art. 1 Abstimmung über das Lösen der Ausgabenbremse", "BRG", "detail"),
+    ],
+)
+def test_vote_type_017(subject, business_type, kind):
+    """Abstimmungstyp ab Regeln 0.17.0 (methode.md «Keine Gewichte»), drei Schritte."""
+    assert tuple(map(int, RULES.version.split("."))) >= (0, 17, 0)
+    assert vote_type(subject, RULES, business_type) == kind
+
+
+@pytest.mark.parametrize(
+    ("subject", "business_type", "draft_number", "kind"),
+    [
+        # Schritt 2 nur ohne Entwurf mit eigener Nummer (draft.number null oder 0)
+        ("Art. 1", "Kt.Iv.", 1, "detail"),  # Artikel eines Entwurfs zu einer Standesinitiative
+        ("Art. 1", "Kt.Iv.", 2, "detail"),
+        (None, "Mo.", 1, "detail"),
+        (None, "Mo.", 0, "proposal"),  # Abstimmung über das Geschäft selbst
+        (None, "Mo.", None, "proposal"),  # draft fehlt oder ohne Nummer
+        ("Art. 1", "Kt.Iv.", 0, "proposal"),
+        ("Art. 1", "BRG", 0, "detail"),
+        # Muster aus Schritt 1 gehen dem Entwurf vor
+        ("Abstimmung zum Eintreten", "Kt.Iv.", 1, "entry"),
+        ("Schlussabstimmung", "Mo.", 1, "final"),
+    ],
+)
+def test_vote_type_017_draft(subject, business_type, draft_number, kind):
+    """Abstimmungstyp ab 0.17.0: Entwurf mit Nummer 1 oder höher bleibt «detail»."""
+    assert vote_type(subject, RULES, business_type, draft_number) == kind
+
+
+def test_classify_uses_draft_number():
+    v = _raw({"+": 120, "-": 70})
+    v.subject, v.business_type, v.draft_number = "Art. 1", "Kt.Iv.", 1
+    assert classify(v, RULES, "NR", []).vote_type == "detail"
+    v.business_type, v.draft_number = "Mo.", 0
+    assert classify(v, RULES, "NR", []).vote_type == "proposal"
+
+
+def test_vote_type_without_business_types_before_017():
+    """Regeln vor 0.17.0 haben vote_types_by_business_type nicht: Vorstösse sind «detail»."""
+    raw = {k: v for k, v in RULES.raw.items() if k != "vote_types_by_business_type"}
+    old = Rules(raw, "alt")
+    assert old.vote_types_by_business_type == {}
+    assert vote_type(None, old, "Mo.") == "detail"
+    assert "proposal" not in old.vote_type_names and "proposal" in RULES.vote_type_names
+
+
+def test_vote_type_first_business_list_wins():
+    raw = {**RULES.raw, "vote_types_by_business_type": {"a": ["Mo."], "b": ["Mo.", "Po."]}}
+    rules = Rules(raw, "test")
+    assert (vote_type(None, rules, "Mo."), vote_type(None, rules, "Po.")) == ("a", "b")
+
+
+def test_classify_uses_business_type():
+    v = _raw({"+": 120, "-": 70})
+    v.subject, v.business_type = None, "Mo."
+    assert classify(v, RULES, "NR", []).vote_type == "proposal"
+    v.business_type = "BRG"
+    assert classify(v, RULES, "NR", []).vote_type == "detail"
+
+
 def _raw(tally, subject="Art. 1", groups=None):
     v = RawVote("1", 1, "2026-12-01T10:00:00", subject, None, None, dict(tally), Counter(tally))
     v.groups = {g: Counter(c) for g, c in (groups or {}).items()}
@@ -386,3 +474,155 @@ def test_console_line_shows_expected_and_actual():
     long = Finding("P2", "error", "m", "a", "b", list(range(100)), "x")
     shown = console_line(long).split("(erwartet ")[1].split(", im Export")[0]
     assert len(shown) == CONSOLE_VALUE_CHARS and shown.endswith("…")
+
+
+def test_raw_vote_reads_business_type(tmp_path):
+    """Abkürzung des Geschäftstyps aus der deutschen Antwort, unverändert (fixture: BRG)."""
+    from checks_fixtures import write_snapshot
+
+    from checks.raw import load_snapshot
+
+    snap = load_snapshot(write_snapshot(tmp_path, n_votes=3), "NR", 200, Findings())
+    assert [v.business_type for v in snap.votes] == ["BRG"] * 3
+
+
+def test_raw_vote_reads_draft_number(tmp_path):
+    """draft.number der deutschen Antwort, unverändert (fixture: Entwurf 1); ohne draft None."""
+    import json
+
+    from checks_fixtures import write_snapshot
+
+    from checks.raw import load_snapshot
+
+    folder = write_snapshot(tmp_path, n_votes=3)
+    snap = load_snapshot(folder, "NR", 200, Findings())
+    assert [v.draft_number for v in snap.votes] == [1] * 3
+    for page in folder.glob("votes_de_p*.json"):
+        env = json.loads(page.read_text(encoding="utf-8"))
+        for v in env["payload"]["content"]:
+            v["draft"] = None
+        page.write_text(json.dumps(env), encoding="utf-8")
+    snap = load_snapshot(folder, "NR", 200, Findings())
+    assert [v.draft_number for v in snap.votes] == [None] * 3
+
+
+def test_reference_case_draft_number_against_raw():
+    """Mutationsprobe: Entwurfsnummer im Fall ≠ Rohdaten wird rot (R11: Kt.Iv., Entwurf 1)."""
+    case = next(c for c in load_cases()["cases"] if c.get("business_type") == "Kt.Iv.")
+    assert (case["draft_number"], case["expect"]["vote_type"]) == (1, "detail")
+    raw = _raw({k: v for k, v in case["result"].items() if v}, case["subject"])
+    raw.groups = {g: Counter(c) for g, c in case["groups"].items()}
+    raw.business_type, raw.draft_number = "Kt.Iv.", 1
+    key = (case["council"], str(case["vote"]))
+    f = Findings()
+    check_cases(RULES, f, {key: (raw, {"S": 7})})
+    assert not {"case_draft_number", "case_rule", "case_business_type"} & f.codes("error")
+    raw.draft_number = 0
+    f = Findings()
+    check_cases(RULES, f, {key: (raw, {"S": 7})})
+    assert {"case_draft_number", "case_rule"} <= f.codes("error")
+    msg = next(x for x in f.items if x.code == "case_draft_number")
+    assert (msg.expected, msg.actual) == (1, 0)
+
+
+def test_reference_case_business_type_against_raw():
+    """Mutationsprobe: Geschäftstyp im Fall ≠ Rohdaten wird rot."""
+    case = next(c for c in load_cases()["cases"] if c.get("business_type") == "Mo.")
+    raw = _raw({k: v for k, v in case["result"].items() if v}, case["subject"])
+    raw.groups = {g: Counter(c) for g, c in case["groups"].items()}
+    raw.business_type = "Mo."
+    key = (case["council"], str(case["vote"]))
+    f = Findings()
+    check_cases(RULES, f, {key: (raw, {"GL": 1})})
+    assert "case_business_type" not in f.codes("error") and "case_rule" not in f.codes("error")
+    raw.business_type = "BRG"
+    f = Findings()
+    check_cases(RULES, f, {key: (raw, {"GL": 1})})
+    assert {"case_business_type", "case_rule"} <= f.codes("error")
+
+
+def _typed_report(types: dict[str, tuple[str, bool, str]], by_type: dict) -> dict:
+    """Bericht mit Abstimmungen (ID -> Typ, gefiltert, Lager) und byVoteType."""
+    votes = [
+        {"id": vid, "voteType": t, "filtered": filt, "coalitionType": ct}
+        for vid, (t, filt, ct) in types.items()
+    ]
+    counted = sum(not filt for _, filt, _ in types.values())
+    return {
+        "id": "nr-5216", "kind": "session", "council": "NR", "groups": [], "votes": votes,
+        "totals": {"votes": len(votes), "counted": counted, "filtered": len(votes) - counted},
+        "byVoteType": by_type, "minVotes": RULES.min_counted_votes,
+    }  # fmt: skip
+
+
+VOTE_TYPE_CODES = {"vote_type_value", "by_type_votes", "by_type_sum"}
+
+
+def _type_findings(rep: dict, rules: Rules = RULES) -> set[str]:
+    from checks.invariants import check_report
+
+    f = Findings()
+    check_report(rep, rules, load_tolerances(), 200, f, allow_old_rules=True)
+    return {x.code for x in f.items if x.code in VOTE_TYPE_CODES}
+
+
+TYPED = {
+    "1": ("proposal", False, "cross_camp"),
+    "2": ("proposal", False, "one_camp"),
+    "3": ("final", False, "cross_camp"),
+    "4": ("entry", True, "one_camp"),  # gefiltert: zählt nicht in byVoteType
+}
+BY_TYPE = {
+    "proposal": {"votes": 2, "cross": 1, "share": None},
+    "final": {"votes": 1, "cross": 1, "share": None},
+}
+
+
+def test_by_vote_type_matches_votes():
+    assert _type_findings(_typed_report(TYPED, BY_TYPE)) == set()
+
+
+@pytest.mark.parametrize(
+    ("mutate", "codes"),
+    [
+        # falsche Anzahl lagerübergreifend
+        (lambda t, b: b["proposal"].update(cross=2), {"by_type_votes"}),
+        # Typ verschoben, Summe bleibt gleich
+        (lambda t, b: (b["proposal"].update(votes=1), b["final"].update(votes=2)),
+         {"by_type_votes"}),
+        # Typ ohne gezählte Abstimmung im Export
+        (lambda t, b: b.update(entry={"votes": 0, "cross": 0, "share": None}), {"by_type_votes"}),
+        # Typ, den die Regeln nicht kennen
+        (lambda t, b: t.update({"5": ("motion", True, "one_camp")}), {"vote_type_value"}),
+    ],
+)  # fmt: skip
+def test_by_vote_type_mutations_turn_red(mutate, codes):
+    """Mutationsprobe: absichtlich falsche Typen oder Anzahlen werden rot."""
+    import copy
+
+    t, b = dict(TYPED), copy.deepcopy(BY_TYPE)
+    mutate(t, b)
+    assert _type_findings(_typed_report(t, b)) == codes
+
+
+def test_proposal_unknown_before_017():
+    """Mit Regeln vor 0.17.0 (ohne vote_types_by_business_type) ist «proposal» kein Typ."""
+    raw = {k: v for k, v in RULES.raw.items() if k != "vote_types_by_business_type"}
+    assert _type_findings(_typed_report(TYPED, BY_TYPE), Rules(raw, "alt")) == {"vote_type_value"}
+
+
+@pytest.mark.parametrize(
+    ("kind", "with_groups"),
+    [("final", True), ("overall", True), ("proposal", True), ("entry", False),
+     ("procedural", False), ("detail", False)],
+)  # fmt: skip
+def test_station_groups_only_for_final_overall_proposal(kind, with_groups):
+    """Stationen: groups nur bei final, overall und (ab Regeln 0.17.0) proposal."""
+    from checks.combined import _station_vote
+
+    v = {"id": "1", "voteType": kind, "result": {"outcome": "accepted"},
+         "groups": [{"group": "S", "position": "yes", "yes": 3}]}  # fmt: skip
+    out = _station_vote(v)
+    assert ("groups" in out) is with_groups
+    if with_groups:
+        assert out["groups"] == [{"group": "S", "position": "yes"}]

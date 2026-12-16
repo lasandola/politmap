@@ -215,6 +215,31 @@ def check_report(
             )
     if sum(e["votes"] for e in (rep.get("byVoteType") or {}).values()) not in (0, counted):
         err("by_type_sum", "byVoteType", "Summe über die Typen ≠ gezählt", expected=counted)
+    # Abstimmungstyp (methode.md «Keine Gewichte»): nur Werte der Regeln, und byVoteType zählt
+    # genau die gezählten Abstimmungen jedes Typs (ein Typ steht nur, wenn er vorkommt).
+    names = rules.vote_type_names
+    unknown = sorted(
+        {str(v.get("voteType")) for v in votes if v.get("voteType") not in names}
+        | {str(k) for k in (rep.get("byVoteType") or {}) if k not in names}
+    )
+    if unknown:
+        err("vote_type_value", "voteType", "Abstimmungstyp nicht in den Regeln",
+            expected=sorted(names), actual=unknown)  # fmt: skip
+    if votes and isinstance(rep.get("byVoteType"), dict):
+        by_list: dict[str, dict[str, int]] = {}
+        for v in counted_votes:
+            e = by_list.setdefault(str(v.get("voteType")), {"votes": 0, "cross": 0})
+            e["votes"] += 1
+            e["cross"] += v.get("coalitionType") == "cross_camp"
+        by_export = {
+            k: {"votes": e.get("votes"), "cross": e.get("cross")}
+            for k, e in rep["byVoteType"].items()
+            if isinstance(e, dict)
+        }
+        if by_export != by_list:
+            err("by_type_votes", "byVoteType", "Anzahlen passen nicht zu den Abstimmungen",
+                expected=dict(sorted(by_list.items())),
+                actual=dict(sorted(by_export.items())))  # fmt: skip
 
     # Fraktionen, Achse und Seiten
     groups = {g["code"]: g for g in rep.get("groups", [])}

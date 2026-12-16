@@ -143,6 +143,7 @@ const de = {
   voteType: {
     final: 'Schlussabstimmung',
     overall: 'Gesamtabstimmung',
+    proposal: 'Vorstoss',
     entry: 'Eintreten oder Rückweisung',
     detail: 'Detailberatung',
     procedural: 'Ordnungsantrag',
@@ -150,6 +151,7 @@ const de = {
   voteTypeShort: {
     final: 'Schluss',
     overall: 'Gesamt',
+    proposal: 'Vorstoss',
     entry: 'Eintreten',
     detail: 'Detail',
     procedural: 'Ordnung',
@@ -286,6 +288,7 @@ const de = {
     inType: {
       final: 'in der Schlussabstimmung',
       overall: 'in der Gesamtabstimmung',
+      proposal: 'in der Abstimmung über den Vorstoss',
       entry: 'über Eintreten oder Rückweisung',
       detail: 'in der Detailberatung',
       procedural: 'über einen Ordnungsantrag',
@@ -1370,7 +1373,7 @@ const de = {
       topics: 'Themen',
       curia: 'Curia Vista',
       reiseSub:
-        'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Punkte: amtliche Beschlüsse. Kästchen: die Abstimmungen dazu, gefärbt nach Muster des jeweiligen Rats, umrandet Gesamt- und Schlussabstimmungen.',
+        'Jede Vorlage pendelt zwischen den Räten, bis sie sich einig sind. Punkte: amtliche Beschlüsse. Kästchen: die Abstimmungen dazu, gefärbt nach Muster des jeweiligen Rats, umrandet die entscheidenden: Gesamt- und Schlussabstimmungen, bei Vorstössen die Abstimmung über den Vorstoss.',
       reiseSubNoDrafts: 'Wo und wann über dieses Geschäft abgestimmt wurde. Kästchen: die Abstimmungen, gefärbt nach Muster des jeweiligen Rats.',
       noDrafts: 'Die amtlichen Beschlüsse zu den Vorlagen fehlen in diesem Export; die Grafik zeigt nur die Abstimmungen.',
       draft: (n: string) => `Vorlage ${n}`,
@@ -1388,7 +1391,9 @@ const de = {
       open: 'noch offen',
       squares: 'Kästchen: Abstimmung, Farbe nach Muster',
       squareRest: 'nicht gezählt oder übrige Mehrheit',
-      squareKey: 'umrandet: Gesamt- oder Schlussabstimmung',
+      // bill: Gesamt- oder Schlussabstimmung kommt vor, proposal: Abstimmung über einen Vorstoss
+      squareKey: (bill: boolean, proposal: boolean) =>
+        `umrandet: ${bill && proposal ? 'Gesamt-, Schlussabstimmung oder Abstimmung über einen Vorstoss' : proposal ? 'Abstimmung über einen Vorstoss' : 'Gesamt- oder Schlussabstimmung'}`,
       patternsOf: (council: string) => `Muster im ${council}:`,
       tailAgreed: 'Räte einig, Schlussabstimmung noch offen.',
       tailAgreedOnly: 'Räte einig.',

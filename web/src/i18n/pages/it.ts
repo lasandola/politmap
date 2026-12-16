@@ -272,9 +272,11 @@ const pages: PageMessages = {
       },
       columns: { type: 'Tipo', votes: 'Contate', cross: 'Trasversali', share: 'Quota' },
       tooFew: 'troppo poche',
+      businessTypes: { 'Mo.': 'mozione', 'Po.': 'postulato', 'Pet.': 'petizione', 'Kt.Iv.': 'iniziativa cantonale' },
       more: {
-        types: (types, rest) =>
-          `Riconosciamo i tipi dall’oggetto della votazione (\`vote_types\`): ${types}. Tutto il resto vale come ${rest}.`,
+        types: (types, rest, byType = null) =>
+          `Riconosciamo i tipi dall’oggetto della votazione (\`vote_types\`): ${types}.${byType ? ` Se nessuno corrisponde, decide il tipo dell’oggetto parlamentare (\`vote_types_by_business_type\`): ${byType}.` : ''} Tutto il resto vale come ${rest}.`,
+        byBusinessTypeItem: (type, businessTypes) => `${type} per ${businessTypes}`,
         minimum: (v) => `Il tipo serve solo alla ripartizione. Anche qui vale il minimo di ${v.minVotes}.`,
         perBusiness: (v) =>
           `Per controllo calcoliamo la cifra chiave e le quote degli schemi anche facendo contare ogni oggetto allo stesso modo, indipendentemente dal numero di votazioni. Una quota è indicata solo a partire da ${v.minBusinesses} oggetti (\`filter.min_businesses\`); le votazioni senza oggetto non contano.`,

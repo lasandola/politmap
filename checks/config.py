@@ -61,6 +61,17 @@ class Rules:
         return dict(self.raw.get("vote_types") or {})
 
     @property
+    def vote_types_by_business_type(self) -> dict[str, list[str]]:
+        """Typ -> Abkürzungen des Geschäftstyps (ab Regeln 0.17.0, sonst leer)."""
+        value = self.raw.get("vote_types_by_business_type") or {}
+        return {str(k): list(v or []) for k, v in value.items()}
+
+    @property
+    def vote_type_names(self) -> set[str]:
+        """Mögliche Werte von voteType: Muster, Geschäftstypen und «detail» (methode.md)."""
+        return {*self.vote_types, *self.vote_types_by_business_type, "detail"}
+
+    @property
     def positive_group(self) -> str:
         return str(self.raw["axis"]["positive_group"])
 
