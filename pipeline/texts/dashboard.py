@@ -6,7 +6,8 @@ Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion li
 enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
 Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
 Export. Von Hand übersteuerte harte Regeln (seit 0.18.0) stehen pro Textart und Sprache unter
-kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard.
+kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard. Die Regeln
+unter review.not_overridable stehen oben unter notOverridable und gelten nie als übersteuert.
 """
 
 import json
@@ -311,13 +312,20 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
             detail += f": {', '.join(x['languages'])}"
         if x.get("sentences"):
             detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
+        # Nie übersteuerbare Regeln (review.not_overridable) nennt der Verlauf nicht: Sie hatten
+        # keine Wirkung, auch wenn eine alte oder von Hand geänderte Datei sie aufführt
         over = x.get("overridden")
-        if isinstance(over, dict) and over:
-            parts = [
-                f"{lang} {', '.join(settings.review_text('labels', c) for c in checks)}"
-                for lang, checks in over.items()
-                if isinstance(checks, list)
+        parts = []
+        for lang, checks in over.items() if isinstance(over, dict) else ():
+            listed = checks if isinstance(checks, list) else []
+            shown = [
+                settings.review_text("labels", c)
+                for c in listed
+                if isinstance(c, str) and c not in settings.not_overridable
             ]
+            if shown:
+                parts.append(f"{lang} {', '.join(shown)}")
+        if parts:
             detail += f" · {word}: {'; '.join(parts)}"
         out.append(
             {
@@ -515,6 +523,7 @@ def build(
         "sessions": {str(k): v for k, v in sorted(catalog.sessions.items())},
         "labels": dict((settings.raw.get("review") or {}).get("labels") or {}),
         "hard": list((settings.raw.get("review") or {}).get("hard_checks") or []),
+        "notOverridable": list(settings.not_overridable),
         "businesses": businesses,
     }
 

@@ -11,7 +11,10 @@ der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext und 
 Bearbeitung, die einen Befund person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen
 von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.18.0): Derselbe Entwurf
 gibt diese Textart in dieser Sprache frei und übersteuert person_name ausdrücklich (override),
-die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist.
+die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist. Regeln unter
+review.not_overridable (missing_text, quote_not_found) machen ein override ungültig. Übernommen
+wird nur Übersteuern mit einem Befund nach den Bearbeitungen; der Rest fällt weg und steht in
+der Zusammenfassung («Übersteuern ohne Befund, nicht übernommen»).
 """
 
 import copy
@@ -73,6 +76,8 @@ class Result:
     changes: list[Change] = field(default_factory=list)
     hard: list[str] = field(default_factory=list)  # neue harte Befunde, ohne Detail
     written: list[Path] = field(default_factory=list)
+    # Übersteuern ohne Befund, weggefallen: «<Nummer> <Textart> <Sprache>: <Regeln>»
+    dropped: list[str] = field(default_factory=list)
 
 
 def _keys(obj: dict, allowed: set[str], where: str) -> None:
@@ -189,10 +194,20 @@ def _normal_checks(checks, settings: TextSettings) -> list[str]:
     return sorted(set(checks), key=lambda c: (order.get(c, len(order)), c))
 
 
+def _overridable_list(settings: TextSettings) -> list[str]:
+    """Regeln, die sich übersteuern lassen, für Meldungen: review.hard_checks ohne
+    review.not_overridable (ohne hard_checks: jede Regel ausser den nie übersteuerbaren)."""
+    fixed = settings.not_overridable
+    raw = (settings.raw.get("review") or {}).get("hard_checks")
+    if raw is None:
+        return [f"jede Regel ausser {', '.join(fixed)}" if fixed else "jede Regel"]
+    return [str(x) for x in raw if str(x) not in fixed]
+
+
 def _check_override(override, chosen: list[str], settings: TextSettings, at: str) -> None:
     """override einer Freigabe: {Sprache: [harte Regel, …]}, nicht leer; jede Sprache bekannt
-    und unter languages der Aktion, jede Liste nicht leer, jede Regel hart (review.hard_checks)
-    und je Sprache einmal."""
+    und unter languages der Aktion, jede Liste nicht leer, jede Regel hart (review.hard_checks),
+    nicht unter review.not_overridable und je Sprache einmal."""
     if not isinstance(override, dict) or not override:
         raise DraftError(f"{at}: override muss ein Objekt {{Sprache: [Regeln]}} sein, nicht leer")
     # Die Meldung ist öffentlich: unbekannte Werte nicht wiederholen
@@ -205,11 +220,19 @@ def _check_override(override, chosen: list[str], settings: TextSettings, at: str
             raise DraftError(f"{at}: override {lang} ohne Freigabe dieser Sprache (languages)")
         if not isinstance(checks, list) or not checks:
             raise DraftError(f"{at}: override {lang} braucht eine Liste harter Regeln")
-        known = [x for x in checks if isinstance(x, str) and settings.is_hard(x)]
+        # Nie übersteuerbar (missing_text, quote_not_found): Nennt die Meldung, die Werte
+        # stammen aus der Konfiguration, nicht aus dem Entwurf
+        fixed = [c for c in settings.not_overridable if c in checks]
+        if fixed:
+            raise DraftError(
+                f"{at}: override {lang}: {', '.join(fixed)} lässt sich nie übersteuern "
+                "(review.not_overridable)"
+            )
+        known = [x for x in checks if isinstance(x, str) and settings.can_override(x)]
         if len(known) != len(checks):
             raise DraftError(
                 f"{at}: override {lang}: nur harte Regeln aus review.hard_checks "
-                f"({', '.join(_hard_list(settings))})"
+                f"({', '.join(_overridable_list(settings))})"
             )
         if len(set(checks)) != len(checks):
             raise DraftError(f"{at}: override {lang}: Regel doppelt")
@@ -225,6 +248,29 @@ def _hard_keys(record: dict, settings: TextSettings) -> Counter:
         for x in fail_findings(record, settings)
         if settings.is_hard(x.get("check", ""))
     )
+
+
+def _present_checks(
+    record: dict, settings: TextSettings, source: BusinessSource, names
+) -> dict[tuple[str, str], set[str]]:
+    """Regeln mit Befund fail pro (Textart, Sprache), mit den Regeln neu gerechnet (auf einer
+    Kopie; die Regeln hängen nicht von review ab). Ein Befund gilt für (K, L), wenn er an K
+    hängt und lang L oder keine lang hat, oder wenn er keine Textart hat, gleich mit welcher
+    lang: Einen Befund ohne Textart hebt nur ein Übersteuern in jeder Sprache auf (Freigabe pro
+    Textart, Schritt 4)."""
+    probe = copy.deepcopy(record)
+    apply_rule_checks(probe, settings, source, names)
+    langs = settings.languages
+    out: dict[tuple[str, str], set[str]] = {}
+    for x in fail_findings(probe, settings):
+        kind, lang = x.get("text"), x.get("lang")
+        if kind in TEXT_KINDS:
+            targets = [(kind, lang_) for lang_ in langs if lang in (lang_, None)]
+        else:
+            targets = [(k, lang_) for k in TEXT_KINDS for lang_ in langs]
+        for key in targets:
+            out.setdefault(key, set()).add(x.get("check"))
+    return out
 
 
 def _name_keys(record: dict, settings: TextSettings, source: BusinessSource, names) -> Counter:
@@ -244,9 +290,10 @@ def apply_business(
     source: BusinessSource,
     names,
     today: str,
-) -> tuple[dict, list[Change], list[str]]:
+) -> tuple[dict, list[Change], list[str], list[str]]:
     """Entwurf auf eine Datei anwenden (Kopie). Ergebnis: neuer Stand, Änderungen, neue
-    harte Befunde (ohne Detail). Ohne Änderung bleibt der Stand gleich."""
+    harte Befunde (ohne Detail) und weggefallenes Übersteuern ohne Befund («<Nummer> <Textart>
+    <Sprache>: <Regeln>»). Ohne Änderung bleibt der Stand gleich."""
     record = copy.deepcopy(record)
     number = str(record.get("number") or record["id"])
     langs = settings.languages
@@ -344,6 +391,11 @@ def apply_business(
                 )
             )
 
+    # Übersteuern nur mit Befund (seit 0.18.0): Schreibt der Entwurf den Eintrag einer
+    # Textart, bleiben in overrides[L] nur Regeln mit einem Befund fail für (K, L) nach den
+    # Bearbeitungen. Sonst verdeckte ein Übersteuern ohne Befund still spätere Befunde.
+    present = _present_checks(record, settings, source, names)
+    dropped: list[str] = []
     kinds = review.setdefault("kinds", {})
     for kind in TEXT_KINDS:
         action = actions.get(kind)
@@ -385,6 +437,7 @@ def apply_business(
         asked = override(kind)
         before_over = valid_over[kind]
         new_over: dict[str, list[str]] = {}
+        gone: dict[str, list[str]] = {}
         for lang in langs:
             if lang in chosen:
                 checks = _normal_checks(asked.get(lang) or [], settings)
@@ -392,7 +445,10 @@ def apply_business(
                 checks = _normal_checks(before_over.get(lang) or [], settings)
             else:
                 checks = []
-            if checks:
+            found = present.get((kind, lang), set())
+            if without := [c for c in checks if c not in found]:
+                gone[lang] = without
+            if checks := [c for c in checks if c in found]:
                 new_over[lang] = checks
         # Eine Bearbeitung gibt ihre Sprache schon frei (Eintrag edited im Verlauf); eine
         # Freigabe steht im Verlauf, wenn sie eine Sprache neu freigibt oder ihr override ändert
@@ -406,7 +462,15 @@ def apply_business(
                 or (lang in mine and new_over.get(lang))
             )
         ]
-        if not new_langs or (not mine and not logged):
+        # Weggefallen: Verlangtes immer nennen, bisheriges nur, wenn der Eintrag neu geschrieben
+        # wird (sonst bleibt die Datei, wie sie ist)
+        write = bool(new_langs) and bool(mine or logged)
+        dropped += [
+            f"{number} {kind} {lang}: {', '.join(c)}"
+            for lang, c in gone.items()
+            if lang in chosen or write
+        ]
+        if not write:
             continue  # nichts Neues
         current = _entry(review, kind)
         entry = {
@@ -431,7 +495,7 @@ def apply_business(
     if not kinds:
         review.pop("kinds", None)
     if not changes:
-        return record, [], []
+        return record, [], [], dropped
     # Feste Reihenfolge in der Datei: bisherige Felder, dann kinds, dann history
     order = ["status", "date", "languages", "note", "kinds", "history"]
     record["review"] = {k: review[k] for k in order if k in review} | {
@@ -453,7 +517,7 @@ def apply_business(
             label = settings.review_text("labels", check)
             note = f", {word}" if key in lifted else ""
             new_hard.append(f"{number}: {check} ({label}){f', {where}' if where else ''}{note}")
-    return record, changes, new_hard
+    return record, changes, new_hard, dropped
 
 
 def apply_draft(
@@ -486,9 +550,12 @@ def apply_draft(
             raise DraftError(
                 f"Geschäft {bid}: nicht in den Rohdaten (für Zitate und Namen nötig, --raw)"
             )
-        new, changes, hard = apply_business(record, item, settings, sources[bid], names, today)
+        new, changes, hard, dropped = apply_business(
+            record, item, settings, sources[bid], names, today
+        )
         result.changes += changes
         result.hard += hard
+        result.dropped += dropped
         if changes:
             pending.append(new)
     for record in pending:
@@ -501,8 +568,9 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
     if error:
         return f"## KI-Texte: Entwurf nicht übernommen\n\n{error}\n"
     lines = ["## KI-Texte: Entwurf übernommen", ""]
+    gone = [dropped_line(result), ""] if result.dropped else []
     if not result.changes:
-        return "\n".join(lines + ["Keine Änderung (alles schon so gespeichert).", ""])
+        return "\n".join(lines + ["Keine Änderung (alles schon so gespeichert).", "", *gone])
     lines += [
         "| Geschäft | Textart | Aktion | Sprachen | Sätze |",
         "| --- | --- | --- | --- | --- |",
@@ -526,6 +594,7 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
             *overridden,
             "",
         ]
+    lines += gone
     if result.hard:
         lines += [
             "Neue harte Befunde (sperren auch nach der Freigabe, ausser von Hand übersteuert, "
@@ -538,14 +607,22 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
     return "\n".join(lines)
 
 
+def dropped_line(result: Result) -> str:
+    """Eine Zeile für weggefallenes Übersteuern ohne Befund (nur Codes, nie Satztext)."""
+    return f"Übersteuern ohne Befund, nicht übernommen: {'; '.join(result.dropped)}"
+
+
 def commit_lines(result: Result) -> list[str]:
-    """Kurzform pro Änderung, z. B. für den Commit-Text: Nummer, Textart, Aktion, Sprachen."""
+    """Kurzform pro Änderung, z. B. für den Commit-Text: Nummer, Textart, Aktion, Sprachen,
+    übersteuerte Regeln (nur die behaltenen); danach, falls etwas wegfiel, dropped_line."""
     out = []
     for c in result.changes:
         langs = f" ({', '.join(c.languages)})" if c.languages else ""
         over = "; ".join(f"{lang}: {', '.join(checks)}" for lang, checks in c.overridden.items())
         over = f", übersteuert {over}" if over else ""
         out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}{over}")
+    if result.dropped:
+        out.append(dropped_line(result))
     return out
 
 

@@ -71,8 +71,10 @@
 #        harter Befund einer anderen Regel sperrt wieder. Ohne Satz hilft nichts (missing_text).
 #        Eine Bearbeitung mit neuem person_name geht nur mit override person_name im selben
 #        Entwurf. Nie übersteuerbar: missing_text, quote_not_found (review.not_overridable).
-#        Ändert keinen Text. Eine Textart mit gültig übersteuerter Regel erscheint;
-#        das Dashboard nennt übersteuerte Regeln (kinds.overridden, findings.overridden).
+#        Übernommen wird nur Übersteuern mit Befund (sonst fällt es weg). Ändert keinen Text.
+#        Eine Textart mit gültig übersteuerter Regel erscheint; das Dashboard nennt übersteuerte
+#        Regeln (kinds.overridden, findings.overridden) und die nie übersteuerbaren
+#        (notOverridable).
 version: "0.18.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.

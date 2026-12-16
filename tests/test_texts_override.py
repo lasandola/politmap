@@ -92,10 +92,10 @@ def test_new_hard_finding_of_another_check_blocks_again():
 
 
 def test_hard_finding_without_kind_needs_full_approval_with_override_everywhere():
-    """Ohne Textart (z. B. quote_not_found, person_name in einem Fakt): Eine Textart erscheint
-    nur, wenn sie voll von Hand freigegeben ist und den check in jeder Sprache übersteuert."""
-    every = {lang: ["quote_not_found"] for lang in LANGS}
-    record = _checked(rules=[_rule("quote_not_found", lang="de")])
+    """Ohne Textart (z. B. person_name in einem Fakt): Eine Textart erscheint nur, wenn sie voll
+    von Hand freigegeben ist und den check in jeder Sprache übersteuert."""
+    every = {lang: ["person_name"] for lang in LANGS}
+    record = _checked(rules=[_rule("person_name", lang="de")])
     for kind in ("teaser", "summary", "summaryEasy"):
         _override(record, kind, every)
     state = release_state(record, SETTINGS)
@@ -113,7 +113,7 @@ def test_hard_finding_without_kind_needs_full_approval_with_override_everywhere(
     record["review"]["kinds"]["summaryEasy"] = {"status": "rejected", "languages": [], "hashes": {}}
     assert finding_overridden(record, finding, SETTINGS)
     # übersteuert in allen Sprachen, aber nicht voll freigegeben: gesperrt
-    partial = _checked(rules=[_rule("quote_not_found", lang="de")])
+    partial = _checked(rules=[_rule("person_name", lang="de")])
     _override(partial, "teaser", every, ["de", "fr"])
     assert release_state(partial, SETTINGS).released == ()
 
@@ -127,6 +127,39 @@ def test_missing_text_cannot_be_overridden():
     state = release_state(record, SETTINGS)
     assert state.kinds["summary"].langs["it"] == "missing"
     assert "summary" not in state.released
+
+
+def test_file_overrides_of_fixed_checks_lift_nothing():
+    """Eine Datei mit quote_not_found oder missing_text unter overrides (alt oder von Hand
+    geändert): O(K, L) nennt sie nicht, sie heben nichts auf, nichts gilt als übersteuert."""
+    every = {lang: ["quote_not_found", "person_name"] for lang in LANGS}
+    record = _checked(rules=[_rule("quote_not_found", lang="de")])
+    for kind in ("teaser", "summary", "summaryEasy"):
+        _override(record, kind, every)
+    assert hand_overrides(record, "summary", SETTINGS) == {lang: ["person_name"] for lang in LANGS}
+    state = release_state(record, SETTINGS)
+    assert state.released == ()
+    assert all(
+        state.kinds[k].overrides == {lang: ["person_name"] for lang in LANGS} for k in state.kinds
+    )
+    assert not finding_overridden(record, record["checks"]["rules"][0], SETTINGS)
+    # quote_not_found an einer Textart, nur diese Regel unter overrides: kein Eintrag in O(K, L)
+    at_kind = _override(
+        _checked(rules=[_rule("quote_not_found", "summary", "de")]),
+        "summary",
+        {"de": ["quote_not_found"]},
+    )
+    assert hand_overrides(at_kind, "summary", SETTINGS) == {}
+    assert release_state(at_kind, SETTINGS).kinds["summary"].langs["de"] == "blocked"
+    # veralteter Befund missing_text, obwohl die Sprache Sätze hat: bleibt gesperrt
+    stale = _override(
+        _checked(rules=[_rule("missing_text", "summary", "de")]),
+        "summary",
+        {lang: ["missing_text"] for lang in LANGS},
+    )
+    assert hand_overrides(stale, "summary", SETTINGS) == {}
+    assert release_state(stale, SETTINGS).kinds["summary"].langs["de"] == "blocked"
+    assert not finding_overridden(stale, stale["checks"]["rules"][0], SETTINGS)
 
 
 def test_soft_findings_and_rejection_stay_as_before():
@@ -184,6 +217,8 @@ def _approve_with(override, languages=("de", "fr")) -> dict:
         (_approve_with({"de": ["unbekannt"]}), "nur harte Regeln"),
         (_approve_with({"de": [1]}), "nur harte Regeln"),
         (_approve_with({"de": ["person_name", "person_name"]}), "doppelt"),
+        (_approve_with({"de": ["quote_not_found"]}), "quote_not_found lässt sich nie"),
+        (_approve_with({"fr": ["person_name", "missing_text"]}), "missing_text lässt sich nie"),
         (_act(kind="summary", action="reject", override={"de": ["person_name"]}),
          "reject ohne override"),
         (_act(kind="summary", action="reset", override={"de": ["person_name"]}),
@@ -197,6 +232,28 @@ def test_invalid_override(data, message):
     assert "unbekannt'" not in str(e.value) and "'rm'" not in str(e.value)
 
 
+def test_not_overridable_from_config():
+    """review.not_overridable aus der Konfiguration, ohne Eintrag nur missing_text (wie vor dem
+    Eintrag). Die Meldung nennt die übersteuerbaren Regeln, ohne die nie übersteuerbaren."""
+    assert SETTINGS.not_overridable == ("missing_text", "quote_not_found")
+    assert set(SETTINGS.not_overridable) <= set(SETTINGS.raw["review"]["hard_checks"])
+    assert not SETTINGS.can_override("quote_not_found")
+    assert not SETTINGS.can_override("ai_new_fact")  # weich
+    assert SETTINGS.can_override("person_name")
+    with pytest.raises(review.DraftError, match="nur harte Regeln") as e:
+        review.parse(_approve_with({"de": ["unbekannt"]}), SETTINGS)
+    assert "person_name" in str(e.value) and "quote_not_found" not in str(e.value)
+    without = _settings(lambda r: r["review"].pop("not_overridable"))
+    assert without.not_overridable == ("missing_text",)
+    parsed = review.parse(_approve_with({"de": ["quote_not_found"]}), without)
+    assert parsed[1]["actions"][0]["override"] == {"de": ["quote_not_found"]}
+    with pytest.raises(review.DraftError, match="missing_text lässt sich nie"):
+        review.parse(_approve_with({"de": ["missing_text"]}), without)
+    # ohne review.hard_checks ist jede Regel hart, die nie übersteuerbaren bleiben gesperrt
+    every = _settings(lambda r: r["review"].pop("hard_checks"))
+    assert every.can_override("ai_new_fact") and not every.can_override("missing_text")
+
+
 def test_valid_override_form():
     parsed = review.parse(_approve_with({"fr": ["person_name", "fact_marker"]}), SETTINGS)
     assert parsed[1]["actions"][0]["override"] == {"fr": ["person_name", "fact_marker"]}
@@ -208,26 +265,27 @@ def _no_fact(lang="de", sentence=1) -> dict:
 
 
 def test_draft_with_override_releases_and_is_logged(stored):  # noqa: F811
+    """Übersteuern mit Befund bleibt, ohne Befund fällt es weg (fact_marker: der bearbeitete Satz
+    hat keine Belegmarke), ohne Fehler; die Freigabe bleibt."""
     content = stored["content"]
     approve = {
         "kind": "summary",
         "action": "approve",
         "languages": list(LANGS),
-        "override": {"de": ["sentence_without_fact", "fact_marker"]},
+        "override": {"de": ["fact_marker", "sentence_without_fact"]},
     }
     result = _apply(stored, {BID: _draft(content, actions=[approve], edits=[_no_fact()])})
     after = store.load(BID, content)
     entry = after["review"]["kinds"]["summary"]
-    # feste Folge wie review.hard_checks
-    assert entry["overrides"] == {"de": ["sentence_without_fact", "fact_marker"]}
+    assert entry["overrides"] == {"de": ["sentence_without_fact"]}
     assert list(entry) == ["status", "date", "languages", "hashes", "overrides", "edited"]
-    assert entry["edited"] == ["de"]
+    assert entry["edited"] == ["de"] and entry["languages"] == list(LANGS)
     assert after["review"]["history"][-1] == {
         "date": TODAY,
         "kind": "summary",
         "action": "approved",
         "languages": ["de", "fr", "it"],
-        "overridden": {"de": ["sentence_without_fact", "fact_marker"]},
+        "overridden": {"de": ["sentence_without_fact"]},
     }
     found = [x for x in after["checks"]["rules"] if x["check"] == "sentence_without_fact"]
     assert [(x["text"], x["lang"]) for x in found] == [("summary", "de")]
@@ -236,13 +294,14 @@ def test_draft_with_override_releases_and_is_logged(stored):  # noqa: F811
     assert state.kinds["summary"].state == "hand"
     md = review.summary_markdown(result)
     assert "Harte Regeln von Hand übersteuert" in md
-    assert "- 26.999 summary de: sentence_without_fact, fact_marker" in md
+    assert "- 26.999 summary de: sentence_without_fact\n" in md
+    assert "Übersteuern ohne Befund, nicht übernommen: 26.999 summary de: fact_marker\n" in md
     assert "26.999: sentence_without_fact (Satz ohne Beleg), summary, de, übersteuert" in md
     assert NEW not in md
-    assert review.commit_lines(result)[-1] == (
-        "26.999 summary: freigegeben (de, fr, it), übersteuert de: sentence_without_fact, "
-        "fact_marker"
-    )
+    assert review.commit_lines(result)[-2:] == [
+        "26.999 summary: freigegeben (de, fr, it), übersteuert de: sentence_without_fact",
+        "Übersteuern ohne Befund, nicht übernommen: 26.999 summary de: fact_marker",
+    ]
 
 
 def test_override_is_replaced_dropped_and_removed(stored):  # noqa: F811
@@ -335,6 +394,100 @@ def test_edit_naming_a_member_needs_an_override(stored):  # noqa: F811
     assert "summary" not in release_state(after, SETTINGS).released
 
 
+def test_override_without_finding_is_dropped(stored):  # noqa: F811
+    """Übersteuern ohne Befund fällt beim Übernehmen weg, ohne Fehler; die Freigabe bleibt, der
+    Verlauf nennt kein overridden, die Zusammenfassung eine Zeile ohne Satztext."""
+    content = stored["content"]
+    approve = {
+        "kind": "teaser",
+        "action": "approve",
+        "languages": ["de", "fr"],
+        "override": {"de": ["person_name"], "fr": ["wrong_language", "fact_marker"]},
+    }
+    result = _apply(stored, {BID: _draft(content, actions=[approve])})
+    after = store.load(BID, content)
+    entry = after["review"]["kinds"]["teaser"]
+    assert entry["status"] == "approved" and entry["languages"] == ["de", "fr"]
+    assert "overrides" not in entry
+    assert after["review"]["history"][-1] == {
+        "date": TODAY,
+        "kind": "teaser",
+        "action": "approved",
+        "languages": ["de", "fr"],
+    }
+    assert [c.overridden for c in result.changes] == [{}]
+    line = (
+        "Übersteuern ohne Befund, nicht übernommen: 26.999 teaser de: person_name; "
+        "26.999 teaser fr: fact_marker, wrong_language"
+    )
+    md = review.summary_markdown(result)
+    assert line in md and "Harte Regeln von Hand übersteuert" not in md
+    assert review.commit_lines(result) == ["26.999 teaser: freigegeben (de, fr)", line]
+    # dieselbe Freigabe noch einmal: keine Änderung, das Verlangte steht trotzdem da
+    path = store.path_for(BID, content)
+    digest = store.file_hash(path)
+    result = _apply(stored, {BID: _draft(content, actions=[approve])})
+    assert result.changes == [] and store.file_hash(path) == digest
+    md = review.summary_markdown(result)
+    assert "Keine Änderung" in md and line in md
+
+
+def test_override_kept_only_where_the_finding_applies(stored):  # noqa: F811
+    """Ein Befund an K mit lang L zählt nur für (K, L), an K ohne lang für jede Sprache."""
+    content = stored["content"]
+    approve = {
+        "kind": "summary",
+        "action": "approve",
+        "languages": list(LANGS),
+        "override": {lang: ["sentence_without_fact"] for lang in LANGS},
+    }
+    result = _apply(stored, {BID: _draft(content, actions=[approve], edits=[_no_fact("fr")])})
+    entry = store.load(BID, content)["review"]["kinds"]["summary"]
+    assert entry["overrides"] == {"fr": ["sentence_without_fact"]}
+    assert result.dropped == [
+        "26.999 summary de: sentence_without_fact",
+        "26.999 summary it: sentence_without_fact",
+    ]
+
+
+def test_finding_without_kind_counts_for_every_kind_and_language(stored):  # noqa: F811
+    """person_name in einem Fakt (ohne Textart, lang de): zählt als Befund für jede Textart in
+    jeder Sprache, sonst liesse er sich nie übersteuern (Freigabe pro Textart, Schritt 4)."""
+    content = stored["content"]
+    record = store.load(BID, content)
+    record["facts"][0]["statement"] = NAMED
+    store.write(record, content)
+    every = {lang: ["person_name"] for lang in LANGS}
+    actions = [
+        {"kind": kind, "action": "approve", "languages": list(LANGS), "override": every}
+        for kind in ("teaser", "summary", "summaryEasy")
+    ]
+    result = _apply(stored, {BID: _draft(content, actions=actions)})
+    after = store.load(BID, content)
+    named = [x for x in after["checks"]["rules"] if x["check"] == "person_name"]
+    assert [(x.get("text"), x.get("lang")) for x in named] == [(None, "de")]
+    assert result.dropped == []
+    for kind in ("teaser", "summary", "summaryEasy"):
+        assert after["review"]["kinds"][kind]["overrides"] == every
+    assert release_state(after, SETTINGS).released == ("teaser", "summary", "summaryEasy")
+    assert finding_overridden(after, named[0], SETTINGS)
+    assert "Muster" not in review.summary_markdown(result)
+
+
+def test_stale_override_of_kept_language_drops_when_rewritten(stored):  # noqa: F811
+    """Eine früher gültig übersteuerte Sprache, deren Befund inzwischen fehlt, verliert ihr
+    Übersteuern, sobald der Entwurf den Eintrag der Textart neu schreibt."""
+    content = stored["content"]
+    record = store.load(BID, content)
+    _override(record, "summary", {"de": ["person_name"]}, ["de"])
+    store.write(record, content)
+    approve = {"kind": "summary", "action": "approve", "languages": ["fr"]}
+    result = _apply(stored, {BID: _draft(content, actions=[approve])})
+    entry = store.load(BID, content)["review"]["kinds"]["summary"]
+    assert entry["languages"] == ["de", "fr"] and "overrides" not in entry
+    assert result.dropped == ["26.999 summary de: person_name"]
+
+
 def test_new_hard_finding_in_the_same_edit_still_blocks(stored):  # noqa: F811
     """Satz mit Namen und ohne Beleg in der fr-Fassung, person_name übersteuert: übernommen,
     aber sentence_without_fact (andere harte Regel) sperrt die Sprache."""
@@ -386,6 +539,34 @@ def test_dashboard_marks_overridden_findings(stored, export):  # noqa: F811
     assert b["kinds"]["summary"]["overridden"] == {}
     assert b["kinds"]["summary"]["langs"]["de"] == "gesperrt"
     assert not any(f["overridden"] for f in b["findings"])
+
+
+def test_dashboard_never_shows_fixed_checks_as_overridden(stored, export):  # noqa: F811
+    """Datei mit quote_not_found unter overrides und im Verlauf (von Hand geändert): Das
+    Dashboard nennt es weder unter kinds[K].overridden noch im Verlauf, der Befund ist nicht
+    übersteuert."""
+    content = stored["content"]
+    record = store.load(BID, content)
+    record["facts"][0]["quote"] = "Steht nicht im amtlichen Text."
+    record["checks"]["rules"].append(
+        {"check": "quote_not_found", "level": "fail", "lang": "de", "detail": "Zitat von f1"}
+    )
+    every = {lang: ["quote_not_found"] for lang in LANGS}
+    for kind in ("teaser", "summary", "summaryEasy"):
+        _override(record, kind, every)
+    record["review"]["history"] = [
+        {"date": TODAY, "kind": "summary", "action": "approved", "languages": list(LANGS),
+         "overridden": every},
+    ]  # fmt: skip
+    store.write(record, content)
+    data = _build(stored, export)
+    assert data["notOverridable"] == ["missing_text", "quote_not_found"]
+    b = _entry(data, BID)
+    assert all(b["kinds"][k]["overridden"] == {} for k in b["kinds"])
+    assert all(b["kinds"][k]["state"] == "gesperrt" for k in b["kinds"])
+    quote = [f for f in b["findings"] if f["check"] == "quote_not_found"]
+    assert quote and all(f["hard"] and not f["overridden"] for f in quote)
+    assert b["history"][-1]["detail"] == "Zusammenfassung: de, fr, it"
 
 
 def test_hand_overrides_ignore_malformed_entries():

@@ -12,7 +12,16 @@ from tests.test_texts_rewrite import SETTINGS
 from tests.test_texts_run import api, raw  # noqa: F401
 from tests.texts_fixtures import write_snapshot
 
-TOP = {"generatedAt", "commit", "configVersion", "sessions", "labels", "hard", "businesses"}
+TOP = {
+    "generatedAt",
+    "commit",
+    "configVersion",
+    "sessions",
+    "labels",
+    "hard",
+    "notOverridable",
+    "businesses",
+}
 ENTRY = {
     "id",
     "number",
@@ -92,6 +101,7 @@ def test_dashboard_shape(stored, export):  # noqa: F811
     assert data["sessions"] == {"5215": "Session 5215", "5216": "Session 5216"}
     assert data["labels"]["number_not_in_quotes"] == "Zahl ohne Beleg"
     assert data["hard"] == SETTINGS.raw["review"]["hard_checks"]
+    assert data["notOverridable"] == ["missing_text", "quote_not_found"]
     assert all(set(b) == ENTRY for b in data["businesses"])
     ids = [b["id"] for b in data["businesses"]]
     # Legislatur 52 aus Export und Rohdaten, ältere Legislatur und session-*.json nicht

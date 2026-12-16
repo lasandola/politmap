@@ -274,16 +274,21 @@ def hand_overrides(
     """Gültig übersteuerte harte Regeln O(K, L) (seit 0.18.0): review.kinds[kind].overrides[L]
     für jede Sprache L, in der die Textart gültig von Hand freigegeben ist (hand_languages).
     Verfällt die Freigabe einer Sprache (Text geändert), verfällt auch ihr Übersteuern. Nur
-    Sprachen mit mindestens einer Regel, Regeln wie gespeichert (Texte, keine anderen Werte)."""
+    Sprachen mit mindestens einer Regel, Regeln wie gespeichert (Texte, keine anderen Werte),
+    ohne die Regeln unter review.not_overridable: Die hebt keine Datei auf, auch eine alte oder
+    von Hand geänderte nicht."""
     entry = ((record.get("review") or {}).get("kinds") or {}).get(kind) or {}
     stored = entry.get("overrides") if entry.get("status") == "approved" else None
     if not isinstance(stored, dict) or not stored:
         return {}
     hand = hand_languages(record, kind, settings) if hand is None else hand
+    fixed = settings.not_overridable
     out = {}
     for lang in hand:
         checks = stored.get(lang)
-        if isinstance(checks, list) and (names := [x for x in checks if isinstance(x, str)]):
+        if not isinstance(checks, list):
+            continue
+        if names := [x for x in checks if isinstance(x, str) and x not in fixed]:
             out[lang] = names
     return out
 
@@ -299,8 +304,9 @@ def finding_overridden(record: dict, finding: dict, settings: TextSettings) -> b
     Textart K: in jeder Sprache, für die er gilt (seine oder ohne lang alle), steht sein check
     in O(K, L). Ohne Textart: Jede nicht abgelehnte Textart ist voll von Hand freigegeben und
     hat den check in O(K, L) jeder Sprache, und es gibt mindestens eine solche Textart. Weiche
-    Befunde und Hinweise: nie (eine Freigabe hebt weiche ohne Übersteuern auf)."""
-    if finding.get("level") != "fail" or not settings.is_hard(finding.get("check", "")):
+    Befunde, Hinweise und Regeln unter review.not_overridable: nie (eine Freigabe hebt weiche
+    ohne Übersteuern auf, die nie übersteuerbaren stehen nicht in O(K, L))."""
+    if finding.get("level") != "fail" or not settings.can_override(finding.get("check", "")):
         return False
     if not settings.release_per_kind:
         return False
@@ -879,7 +885,8 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
     K ist in L gültig von Hand freigegeben (hand_languages). Ein Befund fail ohne Textart sperrt
     jede Textart, die nicht in allen Sprachen gültig von Hand freigegeben ist; ist er hart,
     auch eine voll freigegebene, ausser sie übersteuert seinen check in jeder Sprache. Ohne
-    Satz in L hilft keine Freigabe (missing_text). Bei checks.status fail muss die KI-Prüfung
+    Satz in L hilft keine Freigabe (missing_text), und die Regeln unter review.not_overridable
+    hebt nichts auf (hand_overrides). Bei checks.status fail muss die KI-Prüfung
     für K aktuell sein
     (ai_current) und aus einer anderen, bekannten Modellfamilie stammen, ausser K ist in allen
     Sprachen gültig von Hand freigegeben. K erscheint, wenn das für alle Sprachen gilt.

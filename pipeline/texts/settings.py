@@ -399,6 +399,19 @@ class TextSettings:
         return "*" in hard or check in hard
 
     @property
+    def not_overridable(self) -> tuple[str, ...]:
+        """Harte Regeln, die sich nie von Hand übersteuern lassen (review.not_overridable, seit
+        0.18.0), in der Folge der Konfiguration. Ohne Eintrag nur missing_text: Ohne Satz gibt
+        es nichts freizugeben."""
+        raw = (self.raw.get("review") or {}).get("not_overridable")
+        return tuple(str(x) for x in raw) if raw is not None else ("missing_text",)
+
+    def can_override(self, check: str) -> bool:
+        """Lässt sich ein Befund dieser Regel von Hand übersteuern? Nur harte Regeln, ausser
+        denen unter review.not_overridable."""
+        return self.is_hard(check) and check not in self.not_overridable
+
+    @property
     def max_sentence_chars(self) -> int:
         """Höchstlänge eines Satzes aus dem Dashboard (review.max_sentence_chars)."""
         return int((self.raw.get("review") or {}).get("max_sentence_chars") or 1000)
