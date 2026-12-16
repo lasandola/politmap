@@ -91,5 +91,15 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def all_records_hashed(folder: Path = CONTENT) -> list[tuple[dict, str]]:
+    """Wie all_records, dazu der SHA-256 (Hex) derselben Bytes, aus denen gelesen wurde. Der
+    Export nennt dessen Anfang (texts.fileHash, docs/texte.md «Für den Export»)."""
+    out = []
+    for path in sorted(folder.glob("*.yaml")):
+        data = path.read_bytes()
+        out.append((yaml.safe_load(data.decode("utf-8")), hashlib.sha256(data).hexdigest()))
+    return out
+
+
 def new_review() -> dict:
     return {"status": "unreviewed", "date": None, "languages": [], "note": None}

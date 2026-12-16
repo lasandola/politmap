@@ -10,6 +10,10 @@ Abbildung nach docs/texte.md, «Für den Export». Übernommen wird ein Text nur
 - seine Quelle noch dieselbe ist wie in den Rohdaten dieses Exports (source.hash) und
 - er jede erscheinende Textart in allen Sprachen des Exports hat.
 Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
+
+texts.fileHash nennt die Datei, aus der exportiert wurde (die ersten 12 Hex-Zeichen ihres
+SHA-256): So erkennt die Nachrechnung einen Export, der älter ist als die Datei (etwa nach
+einer Freigabe im Dashboard, wenn die Website aus den alten Releases gebaut wird).
 """
 
 from collections import Counter
@@ -24,6 +28,8 @@ from ..texts.source import BusinessSource, load_sources
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
 EXPORTED_REVIEW = ("unreviewed", "reviewed")
+# Länge von texts.fileHash (Hex-Zeichen), wie die übrigen Hashes der KI-Texte
+FILE_HASH_CHARS = 12
 
 
 def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> list[dict]:
@@ -42,10 +48,13 @@ def export_record(
     source: BusinessSource | None,
     labels: dict[str, str] | None = None,
     settings: TextSettings | None = None,
+    file_hash: str | None = None,
 ) -> tuple[dict | None, str]:
     """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
 
     labels: lesbarer Name pro Modellschlüssel (config/texts.yaml models.<key>.label).
+    file_hash: SHA-256 (Hex) der Datei content/businesses/<id>.yaml, aus der record gelesen
+    wurde; der Export nennt die ersten FILE_HASH_CHARS Zeichen (fileHash).
     """
     checks = record.get("checks") or {}
     review = record.get("review") or {}
@@ -126,6 +135,8 @@ def export_record(
             "url": src.get("url"),
         },
     }
+    if file_hash is not None:
+        out["fileHash"] = file_hash[:FILE_HASH_CHARS].lower()
     return out, ""
 
 
@@ -142,9 +153,9 @@ class BusinessTexts:
         sources = load_sources(snapshots, LANGS, settings.source_fields)
         labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
         out = cls()
-        for _, record in store.all_records(content):
+        for record, digest in store.all_records_hashed(content):
             bid = int(record["id"])
-            exported, reason = export_record(record, sources.get(bid), labels, settings)
+            exported, reason = export_record(record, sources.get(bid), labels, settings, digest)
             if exported is None:
                 out.skipped[bid] = reason
             else:

@@ -445,6 +445,7 @@ export interface BusinessTexts {
     promptVersion: string
   }
   source: { snapshot: string; downloadedAt: string; fields: string[]; url: string }
+  fileHash?: string // Datei, aus der exportiert wurde (12 Hex-Zeichen, für die Nachrechnung)
 }
 
 // Index pro Rat (public/data/sessions/index-<rat>.json) für den Auswahlbereich

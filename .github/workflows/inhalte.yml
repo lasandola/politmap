@@ -10,7 +10,8 @@ name: Inhalte
 # - KI-Texte (Teil `businesses` aus dem Dashboard, docs/inhalte.md): Derselbe Job lädt die
 #   Rohdaten der Legislatur (Regeln wie «Name eines Ratsmitglieds», Quelle) und übernimmt
 #   Freigaben, Ablehnungen und Bearbeitungen mit `pipeline.texts apply-draft` (Basis-Hash wie
-#   auf main, sonst Abbruch; Regeln und Status neu), danach tests/test_texts_content.py.
+#   auf main, sonst Abbruch; Abbruch auch, wenn eine Bearbeitung ein Ratsmitglied nennt;
+#   Regeln und Status neu), danach tests/test_texts_content.py.
 #   Erlaubt sind danach nur web/src/content/seiten/*.json und content/businesses/<id>.yaml der
 #   Geschäfte im Entwurf, nur geändert, nichts neu.
 # - Job «uebernehmen» wendet nur diesen Patch an, wenn er ausschliesslich diese Dateien
@@ -83,8 +84,10 @@ jobs:
         if: steps.apply.outputs.ids != ''
       # KI-Texte aus dem Dashboard: Rohdaten der Legislatur aus den Releases (das Dashboard zeigt
       # nur die 52. Legislatur), dann Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein
-      # Exit-Code ungleich 0 (z. B. Datei inzwischen geändert, neuer harter Befund nicht erlaubt)
-      # bricht ab; main bleibt unverändert.
+      # Exit-Code ungleich 0 bricht ab, main bleibt unverändert: z. B. Datei inzwischen geändert,
+      # oder eine Bearbeitung nennt vermutlich ein Ratsmitglied (mehr Befunde person_name als
+      # vorher; Namen dürfen nie ins öffentliche Repo). Andere neue harte Befunde sind erlaubt,
+      # sperren die Textart und stehen in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
       - name: KI-Texte übernehmen und prüfen
         if: steps.apply.outputs.ids != ''
         env:

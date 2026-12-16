@@ -228,29 +228,102 @@ def test_edit_checks_facts_and_languages_against_the_file(stored):
         _apply(stored, {BID: _draft(content, actions=[approve])})
 
 
-def test_new_hard_findings_are_reported_without_text_or_names(stored):
+def test_new_hard_findings_are_reported_without_text(stored):
+    """Neue harte Befunde ausser person_name sind erlaubt und stehen in der Zusammenfassung,
+    ohne Satztext."""
     content = stored["content"]
-    named = "Laut Muster soll das Gesetz gelten."  # erfundener Name aus den Testdaten
     edits = [
-        {"kind": "summary", "lang": "de", "sentence": 1, "text": named, "facts": ["f1"]},
         {"kind": "summary", "lang": "fr", "sentence": 2, "text": "Sans preuve.", "facts": []},
         {"kind": "summaryEasy", "lang": "it", "sentence": 2, "delete": True},
     ]
     result = _apply(stored, {BID: _draft(content, edits=edits)})
     after = store.load(BID, content)
     hard = {(x["check"], x.get("lang"), x.get("text")) for x in after["checks"]["rules"]}
-    assert ("person_name", "de", "summary") in hard
     assert ("sentence_without_fact", "fr", "summary") in hard
     assert len(after["texts"]["it"]["summaryEasy"]) == 1
     assert after["review"]["history"][-1]["deleted"] == [2]
     # Eine Bearbeitung gibt die Sprache frei, harte Befunde sperren trotzdem
-    assert after["review"]["kinds"]["summary"]["languages"] == ["de", "fr"]
+    assert after["review"]["kinds"]["summary"]["languages"] == ["fr"]
     assert "summary" not in release_state(after, SETTINGS).released
     md = review.summary_markdown(result)
-    assert "26.999: person_name (Name eines Ratsmitglieds), summary, de" in md
     assert "26.999: sentence_without_fact (Satz ohne Beleg), summary, fr" in md
-    assert "Muster" not in md and "Sans preuve" not in md
-    assert "Muster" not in json.dumps(after["review"], ensure_ascii=False)
+    assert "Sans preuve" not in md
+
+
+NAMED = "Laut Muster soll das Gesetz gelten."  # erfundener Name aus den Testdaten
+
+
+def test_edit_naming_a_member_invalidates_the_whole_draft(stored):
+    """Bearbeitung mit neuem Befund person_name: ganzer Entwurf ungültig, keine Datei geändert,
+    Meldung ohne Satztext und ohne Namen (docs/texte.md, Entwurf übernehmen)."""
+    content = stored["content"]
+    paths = [store.path_for(b, content) for b in (BID, 20260002)]
+    digests = [store.file_hash(p) for p in paths]
+    named = {"kind": "summary", "lang": "fr", "sentence": 1, "text": NAMED, "facts": ["f1"]}
+    fine = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f1"]}
+    approve = {"kind": "teaser", "action": "approve", "languages": ["de"]}
+    with pytest.raises(review.DraftError) as e:
+        _apply(
+            stored,
+            {
+                BID: _draft(content, actions=[approve], edits=[fine]),
+                20260002: _draft(content, 20260002, edits=[named]),
+            },
+        )
+    message = str(e.value)
+    expected = "26.999 summary fr: Bearbeitung nennt vermutlich ein Ratsmitglied, nicht übernommen"
+    assert message == expected
+    assert [store.file_hash(p) for p in paths] == digests
+    md = review.summary_markdown(review.Result(), message)
+    assert "Muster" not in md and "Laut" not in md
+    # Mehrere Stellen: jede genannt, in der Folge Textart, Sprache
+    edits = [
+        {"kind": "summaryEasy", "lang": "it", "sentence": 1, "text": NAMED, "facts": ["f1"]},
+        {"kind": "teaser", "lang": "de", "sentence": 1, "text": NAMED, "facts": ["f1"]},
+    ]
+    with pytest.raises(review.DraftError) as e:
+        _apply(stored, {BID: _draft(content, edits=edits)})
+    assert str(e.value).startswith("26.999 teaser de: Bearbeitung nennt")
+    assert "; 26.999 summaryEasy it: Bearbeitung nennt" in str(e.value)
+    assert store.file_hash(paths[0]) == digests[0]
+
+
+def test_name_already_in_the_text_does_not_block(stored):
+    """Nur mehr Befunde person_name als vorher sperren: Eine Bearbeitung, die einen schon
+    gespeicherten Namen in einem anderen Satz stehen lässt, geht durch und entfernt ihn nicht
+    still; ein Satz, der den Namen entfernt, ebenso."""
+    content = stored["content"]
+    record = store.load(BID, content)
+    record["texts"]["de"]["summary"][0]["text"] = NAMED
+    store.write(record, content)
+    edit = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f1"]}
+    _apply(stored, {BID: _draft(content, edits=[edit])})
+    after = store.load(BID, content)
+    assert after["texts"]["de"]["summary"][0]["text"] == NEW
+    assert not [x for x in after["checks"]["rules"] if x["check"] == "person_name"]
+    # Name schon im Text, Bearbeitung eines anderen Satzes derselben Sprache: gleich viele
+    record = store.load(20260002, content)
+    record["texts"]["de"]["summary"][0]["text"] = NAMED
+    store.write(record, content)
+    other = {"kind": "summary", "lang": "de", "sentence": 2, "text": NEW, "facts": ["f1"]}
+    _apply(stored, {20260002: _draft(content, 20260002, edits=[other])})
+    after = store.load(20260002, content)
+    assert [x["check"] for x in after["checks"]["rules"]].count("person_name") == 1
+
+
+def test_edit_without_member_names_is_refused(stored):
+    """Ohne Namen aus den Rohdaten lässt sich person_name nicht prüfen: keine Bearbeitung."""
+    content = stored["content"]
+    digest = store.file_hash(store.path_for(BID, content))
+    edit = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f1"]}
+    parsed = review.parse({"businesses": {str(BID): _draft(content, edits=[edit])}}, SETTINGS)
+    with pytest.raises(review.DraftError, match="nicht prüfbar"):
+        review.apply_draft(parsed, SETTINGS, stored["sources"], None, content)
+    assert store.file_hash(store.path_for(BID, content)) == digest
+    # Freigabe ohne Bearbeitung braucht die Namen nicht
+    approve = {"kind": "teaser", "action": "approve", "languages": ["de"]}
+    parsed = review.parse({"businesses": {str(BID): _draft(content, actions=[approve])}}, SETTINGS)
+    assert review.apply_draft(parsed, SETTINGS, stored["sources"], None, content).changes
 
 
 def test_reject_reset_and_no_op(stored):
@@ -324,6 +397,16 @@ def test_cli_apply_draft(stored, tmp_path, capsys):
     draft.write_text(json.dumps({"businesses": {str(BID): _draft(content, edits=[edit])}}))
     with pytest.raises(SystemExit, match="keine Rohdaten"):
         main([*args[:4], "--raw", str(tmp_path / "leer"), "--content", str(content)])
+    # Bearbeitung nennt ein Ratsmitglied: Exit ungleich 0, Datei gleich, nichts vom Satz im Log
+    digest = store.file_hash(store.path_for(BID, content))
+    named = {"kind": "teaser", "lang": "it", "sentence": 1, "text": NAMED, "facts": ["f1"]}
+    draft.write_text(json.dumps({"businesses": {str(BID): _draft(content, edits=[named])}}))
+    with pytest.raises(SystemExit) as e:
+        main([*args, "--content", str(content)])
+    assert "26.999 teaser it: Bearbeitung nennt vermutlich ein Ratsmitglied" in str(e.value.code)
+    assert store.file_hash(store.path_for(BID, content)) == digest
+    text = summary.read_text(encoding="utf-8")
+    assert "nicht übernommen" in text and "Muster" not in text and "Muster" not in str(e.value)
 
 
 def test_draft_record_is_not_mutated(stored):

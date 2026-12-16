@@ -426,7 +426,8 @@
         "checks": "#TextChecks",
         "generated": "#TextGenerated",
         "source": "#TextSource"
-      }
+      },
+      "optional": {"fileHash": "string"}
     },
     "LangSentences": {
       "required": {"de": "[]#AiSentence", "fr": "[]#AiSentence", "it": "[]#AiSentence"}

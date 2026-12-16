@@ -7,7 +7,9 @@ review.kinds, review.history, die Sätze, checks.ai.kindHashes (Nachtrag vor der
 und die Befunde der Regeln (danach neu, mit Rohdaten). Kein Sprachmodell.
 
 Die Zusammenfassung ist öffentlich (Log, Commit): Nummer, Textart, Aktion, Sprachen, Nummern
-der Sätze und neue harte Befunde, nie Satztext und nie Namen.
+der Sätze und neue harte Befunde, nie Satztext und nie Namen. Eine Bearbeitung, die einen Befund
+person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen von Ratsmitgliedern dürfen nie
+ins öffentliche Repo.
 """
 
 import copy
@@ -25,6 +27,7 @@ from .checks import (
     hand_languages,
     kind_hashes,
     lang_hash,
+    rule_findings,
     texts_hash,
 )
 from .settings import TEXT_KINDS, TextSettings
@@ -175,6 +178,16 @@ def _hard_keys(record: dict, settings: TextSettings) -> Counter:
     )
 
 
+def _name_keys(record: dict, settings: TextSettings, source: BusinessSource, names) -> Counter:
+    """Befunde person_name pro (Textart, Sprache), mit den heutigen Namen gerechnet. Vorher und
+    nachher mit denselben Rohdaten, damit ein veralteter gespeicherter Befund nichts verdeckt."""
+    return Counter(
+        (x.get("text"), x.get("lang"))
+        for x in rule_findings(record, settings, source, names)
+        if x.get("check") == "person_name"
+    )
+
+
 def apply_business(
     record: dict,
     draft: dict,
@@ -192,6 +205,7 @@ def apply_business(
     texts = record.setdefault("texts", {})
     fact_ids = {x["id"] for x in record.get("facts") or []}
     before_hard = _hard_keys(record, settings)
+    before_names = _name_keys(record, settings, source, names) if names is not None else None
     # Nachtrag: Passt die KI-Prüfung noch zu den Texten vor der Bearbeitung, gilt sie danach
     # für jede nicht bearbeitete Textart weiter (kindHashes aus dem Stand vor der Bearbeitung).
     ai = (record.get("checks") or {}).get("ai")
@@ -242,6 +256,33 @@ def apply_business(
             if deleted:
                 entry["deleted"] = sorted(deleted)
             review.setdefault("history", []).append(entry)
+
+    # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo: Hat eine Textart in einer
+    # Sprache nach der Bearbeitung mehr Befunde person_name als vorher, ist der ganze Entwurf
+    # ungültig (keine Datei geändert). Andere neue harte Befunde stehen nur in der
+    # Zusammenfassung. Die Meldung nennt weder Satz noch Namen.
+    if edited:
+        if before_names is None:
+            raise DraftError(
+                f"Geschäft {number}: Bearbeitung ohne Namen der Ratsmitglieder aus den "
+                "Rohdaten nicht prüfbar (person_name), nicht übernommen"
+            )
+        after_names = _name_keys(record, settings, source, names)
+        order = [(kind, lang) for kind in TEXT_KINDS for lang in langs]
+        order += sorted(set(after_names) - set(order), key=str)
+        named = [
+            " ".join(str(x) for x in key if x)
+            for key in order
+            if after_names.get(key, 0) > before_names.get(key, 0)
+        ]
+        if named:
+            raise DraftError(
+                "; ".join(
+                    f"{number} {where}: Bearbeitung nennt vermutlich ein Ratsmitglied, "
+                    "nicht übernommen"
+                    for where in named
+                )
+            )
 
     actions = {a["kind"]: a for a in draft["actions"]}
     kinds = review.setdefault("kinds", {})
