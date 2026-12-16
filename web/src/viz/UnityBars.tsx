@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { ReportHead } from '../data/types'
 import { pick, useI18n } from '../i18n'
+import { useGlide } from '../lib/glide'
 import { groupColor, orderedGroups } from '../lib/groups'
 
 type UnityClass = 'unanimous' | 'deviations' | 'split' | 'notPresent'
@@ -22,9 +23,29 @@ export function UnityBars({ report }: { report: ReportHead }) {
   const classes = CLASSES.filter((c) => c !== 'notPresent' || showNotPresent)
   const below = report.belowMinimum
   const label = (c: UnityClass) => m.cohesion[c]
+  // Bewegung beim Ratswechsel: dasselbe Segment (Fraktion, Klasse) gleitet und dehnt sich von
+  // seiner alten Lage im Balken zur neuen (gemessen, FLIP); neue Segmente und Fraktionen blenden ein
+  const ref = useRef<HTMLDivElement>(null)
+  useGlide(ref, {
+    slot: 'unity',
+    measure: (el) => {
+      const bar = el.parentElement
+      if (!bar || !el.classList.contains('unity-seg')) return []
+      const h = el as HTMLElement
+      const w = bar.offsetWidth || 1
+      const left = h.offsetParent === bar ? h.offsetLeft : h.offsetLeft - bar.offsetLeft
+      return [left / w, h.offsetWidth / w]
+    },
+    offset: (el, from, to) => {
+      const w = el.parentElement?.offsetWidth ?? 0
+      if (!el.classList.contains('unity-seg') || !to[1] || from.length < 2) return null
+      return `translateX(${((from[0] - to[0]) * w).toFixed(2)}px) scaleX(${(from[1] / to[1]).toFixed(4)})`
+    },
+    enter: true,
+  })
 
   return (
-    <div className="unity">
+    <div className="unity" ref={ref}>
       {!below && (
         <ul className="legend unity-legend" aria-hidden="true">
           {classes.map((c) => (
@@ -39,7 +60,7 @@ export function UnityBars({ report }: { report: ReportHead }) {
         {rows.map(({ g, u }) => {
           const abbr = pick(g.abbr, lang)
           return (
-            <li key={g.code} className="unity-row">
+            <li key={g.code} className="unity-row" data-glide={`row:${g.code}`}>
               <span className="unity-group">
                 <span className="swatch" style={{ background: groupColor(g.code) }} aria-hidden="true" />
                 {abbr}
@@ -57,6 +78,7 @@ export function UnityBars({ report }: { report: ReportHead }) {
                     u[c] > 0 ? (
                       <span
                         key={c}
+                        data-glide={`${g.code}:${c}`}
                         className={`unity-seg unity-${c}${hover?.startsWith(`${g.code}:`) && hover !== `${g.code}:${c}` ? ' dim' : ''}`}
                         style={{ flexGrow: u[c] }}
                         title={m.cohesion.segment(abbr, u[c], u.of, label(c))}

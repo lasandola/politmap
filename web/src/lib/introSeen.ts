@@ -2,12 +2,9 @@
 // gilt für den Hinweis «Neu hier?» auf den Unterseiten: Wer die Einführung gesehen oder den Hinweis
 // geschlossen hat, bekommt beides nicht mehr von selbst. Nie in Einbettungen (?theme=, ?embed=,
 // iframe) und nie für automatisierte Browser (Vorrendern, Überwachung).
-const KEY = 'politmap.intro'
+import { automated } from './motion.ts'
 
-function automated(): boolean {
-  const q = new URLSearchParams(location.search)
-  return q.has('theme') || q.has('embed') || window.self !== window.top || navigator.webdriver
-}
+const KEY = 'politmap.intro'
 
 export function introWanted(): boolean {
   try {

@@ -4,6 +4,7 @@ import type { ScopeIndex } from './data/types'
 import { I18nContext, catalogs, pick } from './i18n'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
+import { LiveRegion } from './layout/LiveRegion'
 import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
@@ -441,6 +442,7 @@ export default function App() {
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>
+        <LiveRegion />
         <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
       </PageLinksContext.Provider>
     </I18nContext.Provider>

@@ -215,6 +215,20 @@ def test_page_texts_in_the_same_draft_are_ignored():
     assert review.parse({"files": {}, "businesses": {}}, SETTINGS) == {}
 
 
+def test_draft_as_the_redaktion_delivers_it(stored):
+    """Form von GET api/entwurf/<id> (deploy/redaktion/index.php): created, files, base und
+    businesses. Am 16.12.2026 scheiterte jede Übernahme an «unbekannte Angabe created»."""
+    content = stored["content"]
+    approve = {"kind": "summary", "action": "approve", "languages": ["de"]}
+    draft = {
+        "created": 1797456498,
+        "files": {},
+        "base": {},
+        "businesses": {str(BID): _draft(content, actions=[approve])},
+    }
+    assert set(review.parse(draft, SETTINGS)) == {BID}
+
+
 def test_edit_checks_facts_and_languages_against_the_file(stored):
     content = stored["content"]
     unknown = {"kind": "summary", "lang": "de", "sentence": 1, "text": NEW, "facts": ["f9"]}

@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import type { Group, PatternItem, Patterns, SessionReport } from '../data/types'
 import { listJoin, pct, useI18n } from '../i18n'
 import { abbrs } from '../lib/groups'
+import { useSwitchFade } from '../lib/glide'
 import { useScaleText } from '../lib/useScaleText'
 import { PatternGlyph } from './PatternGlyph'
 import { ScaleBand } from './ScaleBand'
@@ -33,8 +35,12 @@ export function PatternRows({ report, patterns, groups, selected, onSelect, coun
   const max = scaleMax(patterns.items)
   const names = (codes: string[]) => listJoin(abbrs(groups, codes as Group['code'][], lang), m)
   const withBand = !below && patterns.items.some((it) => it.scale)
+  // Bewegung: beim Ratswechsel blenden die Zeilen über, beim Sessionswechsel gleitet der
+  // Punkt eines Musters, das es vorher auch gab (dieselben Fraktionen, derselbe Rat)
+  const root = useRef<HTMLDivElement>(null)
+  useSwitchFade(root)
   return (
-    <div className="pattern-rows">
+    <div className="pattern-rows" ref={root}>
       <div className="pr-head" aria-hidden="true">
         <span>{m.patterns.colPattern}</span>
         <span />
@@ -80,7 +86,7 @@ export function PatternRows({ report, patterns, groups, selected, onSelect, coun
               </span>
               {!below && it.share != null && (
                 <span className="pr-share" aria-hidden="true">
-                  <ScaleBand value={it.scale?.value ?? it.share} scale={it.scale} max={max} />
+                  <ScaleBand value={it.scale?.value ?? it.share} scale={it.scale} max={max} glide={`${report.council}|${it.majority.join('.')}`} />
                   <span className="pr-share-text">
                     <strong>{pct(it.scale?.value ?? it.share)}</strong>
                     {it.scale &&

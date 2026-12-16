@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Group, GroupCode, PatternSessionPoint, SessionRef } from '../data/types'
 import { listJoin, useI18n } from '../i18n'
 import { abbrs } from '../lib/groups'
@@ -33,6 +34,9 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
   const { lang, m } = useI18n()
   const shown = items.slice(0, 4)
   const names = shown.map((it) => listJoin(abbrs(groups, it.majority, lang), m))
+  // Muster antippen: sein Anteil rutscht in den Säulen an die Grundlinie, die übrigen verblassen
+  const [pick, setPick] = useState<number | null>(null)
+  const canPick = perSession.length > 0
   const sessionOf = (id: string) => {
     const s = sessions.find((x) => x.id === id)
     return { title: s ? sessionTitle(s, lang, m) : id, year: s ? s.start.slice(0, 4) : '', href: hrefOf(id) }
@@ -45,7 +49,10 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
       </div>
       <ul className="rd-prow-list">
         {shown.map((it, j) => (
-          <li key={it.index} className="rd-prow">
+          <li key={it.index} className={`rd-prow${canPick ? ' can-pick' : ''}${pick === j ? ' on' : pick != null ? ' off' : ''}`}>
+            {canPick && (
+              <button type="button" className="rd-prow-pick" aria-pressed={pick === j} aria-label={m.legBoth.colsPick(names[j])} onClick={() => setPick(pick === j ? null : j)} />
+            )}
             <i className={`rd-sw pat-${j + 1}`} aria-hidden="true" />
             <PatternGlyph groups={groups} majority={it.majority} size="mini" />
             <span className="rd-prow-names">{names[j]}</span>
@@ -77,6 +84,7 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
             sessionOf={sessionOf}
             label={m.legBoth.colsLabel(council)}
             countHref={sessionCountHref ? (id, j) => (shown[j] ? sessionCountHref(id, shown[j].majority) : null) : undefined}
+            pick={pick}
           />
         </div>
       )}

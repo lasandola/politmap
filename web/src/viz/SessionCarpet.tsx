@@ -4,6 +4,8 @@ import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
 import { splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, isKeyVote, patternOfVote } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
+import { shownSubject } from '../lib/voteText'
 import { MajorityPattern } from './MajorityPattern'
 import { TopicIcons } from './Topics'
 import { VoteTip } from './VoteTip'
@@ -176,7 +178,7 @@ export function SessionCarpet({ report, filter, view = 'day', highlight = null, 
             <div className="carpet-cells">
               {row.votes.map((v) => {
                 const dim = (!!filter && v.voteType !== filter) || (!!highlight && !highlight.has(v.id)) || !inTopic(v)
-                const subject = pick(v.subject, lang)
+                const subject = localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang)
                 const label = [
                   businessLine(v.business, lang),
                   subject,

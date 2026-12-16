@@ -7,6 +7,7 @@ import { Link } from '../layout/Link'
 import { groupColor } from '../lib/groups'
 import { EXPLODE_PAD, type HallGeom, type IntroCouncil, type IntroData, type IntroSlide, type TripForm, UNIT, hallGeoms, tripLayout } from '../lib/intro'
 import { useSwipe } from '../lib/useSwipe'
+import { prefersReducedMotion } from '../lib/motion'
 
 // Intro für den ersten Besuch in sieben Tafeln (A61; Spec «Intro in sieben Plakat-Tafeln», Tafeln
 // ITDesktop, ITMobil, ITDunkel, ITFranz, ITQuer). Vollflächiger Dialog über der Startseite, als Portal
@@ -29,10 +30,6 @@ interface Props {
 }
 
 type Mode = 'm1' | 'm3' | 'm4'
-
-function reducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 // Bildschirmform wie in styles.css: quer am Handy, ab 760 px breit, sonst hochkant
 const LAND = '(orientation: landscape) and (max-height: 500px)'
@@ -77,7 +74,7 @@ export function IntroStory({ data, calcLinks, onClose }: Props) {
   const n = slides.length
   const [idx, setIdx] = useState(0)
   const [said, setSaid] = useState('')
-  const [reduced] = useState(reducedMotion)
+  const [reduced] = useState(prefersReducedMotion)
   const box = useRef<HTMLDivElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const goRef = useRef<HTMLButtonElement>(null)

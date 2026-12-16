@@ -776,6 +776,12 @@ const de = {
     legendLabel: 'Farben der Muster',
     legendOther: 'übrige',
   },
+  // Marke «neu»: Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
+  seen: {
+    mark: 'neu',
+    since: 'seit dem letzten Besuch',
+    flowNote: 'Punkt oben rechts: neu seit dem letzten Besuch',
+  },
   flow: {
     title: 'Ablauf',
     intro: 'Jedes Kästchen ist eine Abstimmung, in der Reihenfolge des Rats. Antippen zeigt das Geschäft.',
@@ -1330,6 +1336,7 @@ const de = {
     colsSub: (min: number) =>
       `Anteil der Muster an den gezählten Abstimmungen jeder Session. Schraffiert: vorläufig. Gestrichelt: unter ${min} gezählten Abstimmungen, kein Anteil. Zeigen, Antippen oder Tastatur blendet die Session ein.`,
     colsLabel: (council: string) => `${council}: Muster Session für Session`,
+    colsPick: (names: string) => `Muster ${names} in den Säulen hervorheben`,
     tipCounted: (n: number, provisional: boolean) => `${provisional ? 'vorläufig · ' : ''}${n} gezählte Abstimmungen`,
     tipOther: 'übrige',
     // Schlussabstimmungen nach Muster je Rat (Tafel DSLegislatur, 16.12.2026); Farben wie die Muster der Karte
@@ -1733,6 +1740,10 @@ const de = {
     place: 'Schweiz',
     source: 'Open Data Web Services der Parlamentsdienste der Bundesversammlung',
     sourceUrl: 'https://www.parlament.ch/de/über-das-parlament/fakten-und-zahlen/open-data-web-services',
+  },
+  // Bewegung: Ansage nach einem Wechsel von Rat oder Session (Live-Region, höflich)
+  motion: {
+    switched: (council: string, period: string, sentence: string) => `Angezeigt: ${council}, ${period}. ${sentence}`,
   },
   state: {
     loading: 'Lade Daten …',

@@ -19,6 +19,7 @@ import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, vo
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
+import { localSubject } from '../i18n/subjects'
 import { shownSubject } from '../lib/voteText'
 import { committeeNames, localizedUrl } from '../lib/votes'
 import { AiSummary } from '../viz/AiText'
@@ -254,13 +255,14 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
   // Ohne Regeln im Export der Schale: Gegenstand weglassen, wenn er nur den Typ nennt (in einer der Sprachen);
   // Ordnungsanträge nur mit dem Typ (ihr Wortlaut nennt Ratsmitglieder)
   const raw = pick(v.subject, lang)
-  const subject = LANGS.some((l) => !shownSubject(raw, v.voteType, undefined, catalogs[l].voteType[v.voteType])) ? '' : raw.trim()
+  const subject = LANGS.some((l) => !shownSubject(raw, v.voteType, undefined, catalogs[l].voteType[v.voteType])) ? '' : localSubject(raw.trim(), lang)
   const draft = v.draft?.number ? m.rd.biz.draft(v.draft.number) : ''
   const what = [subject || m.voteType[v.voteType], draft].filter(Boolean).join(' · ')
   const key = v.voteType === 'final' || v.voteType === 'overall'
   return (
     <li>
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)}>
+      {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
         <span className="rd-row-when">{`${formatDayShort(v.start.slice(0, 10), m).weekday} ${formatDateNumeric(v.start.slice(0, 10), m)}`}</span>
         <span className="rd-row-what">
           <strong>{what}</strong>

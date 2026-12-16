@@ -2,9 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SessionReport, VoteSummary } from '../data/types'
 import { formatDay, formatDayShort, pick, useI18n } from '../i18n'
 import { patternOfVoteIndex } from '../lib/patterns'
+import { useNewVotes } from '../lib/seenVotes'
 import { splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
 import { businessRuns, cellKind, chronological } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
+import { shownSubject } from '../lib/voteText'
 import { VoteTip } from './VoteTip'
 
 interface Props {
@@ -26,6 +29,8 @@ export function SessionFlow({ report, selected, topic }: Props) {
   const [pinned, setPinned] = useState<string | null>(null)
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null)
   const { council, scope } = splitSessionId(report.id)
+  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session: Punkt am Kästchen
+  const fresh = useNewVotes(report.id, report.votes)
 
   const days = useMemo(() => {
     const rows = report.sittingDays.map(() => [] as VoteSummary[])
@@ -33,7 +38,10 @@ export function SessionFlow({ report, selected, topic }: Props) {
     return rows.map((votes, i) => ({ day: report.sittingDays[i], n: i + 1, runs: businessRuns(votes) }))
   }, [report])
 
+  // Kästchen des gezeigten Tooltips: geteiltes Element beim Wechsel zur Abstimmung
+  const cellRef = useRef<HTMLElement | null>(null)
   const place = (el: HTMLElement) => {
+    cellRef.current = el
     const wrap = wrapRef.current
     if (!wrap) return
     const a = el.getBoundingClientRect()
@@ -62,6 +70,12 @@ export function SessionFlow({ report, selected, topic }: Props) {
 
   return (
     <div className="flow" ref={wrapRef} role="group" aria-label={m.flow.aria} onMouseLeave={() => setHover(null)}>
+      {fresh.size > 0 && (
+        <p className="vnew-note">
+          <i className="vnew-dot" aria-hidden="true" />
+          {m.seen.flowNote}
+        </p>
+      )}
       {days.map(({ day, n, runs }) => {
         const { weekday, date } = formatDayShort(day, m)
         return (
@@ -86,9 +100,10 @@ export function SessionFlow({ report, selected, topic }: Props) {
                           formatDay(day, m),
                           v.start.slice(11, 16),
                           m.voteType[v.voteType],
-                          pick(v.subject, lang),
+                          localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang),
                           v.filtered ? m.vote.filtered : m.coalitionType[v.coalitionType],
                           `${v.result.yes} : ${v.result.no}`,
+                          fresh.has(v.id) ? `${m.seen.mark} ${m.seen.since}` : '',
                         ]
                           .filter(Boolean)
                           .join(m.punct.semicolon)
@@ -96,7 +111,7 @@ export function SessionFlow({ report, selected, topic }: Props) {
                           <button
                             key={v.id}
                             type="button"
-                            className={`vc vc-flow ${cellKind(v)}${v.voteType === 'final' ? ' final' : ''}${dim ? ' dim' : ''}`}
+                            className={`vc vc-flow ${cellKind(v)}${v.voteType === 'final' ? ' final' : ''}${dim ? ' dim' : ''}${fresh.has(v.id) ? ' is-new' : ''}`}
                             aria-label={aria}
                             aria-expanded={pinned === v.id}
                             onMouseEnter={(e) => {
@@ -134,6 +149,7 @@ export function SessionFlow({ report, selected, topic }: Props) {
           style={{ left: anchor.x, top: anchor.y }}
           pinned={pinned === shown.id}
           detailHref={votePath(lang, council, scope, shown.id)}
+          detailFrom={() => cellRef.current}
           rules={report.source.rules}
           onClose={() => setPinned(null)}
         />

@@ -42,8 +42,9 @@ ACTION_WORDS = {
 }
 _ID = re.compile(r"[0-9]{1,12}")
 _HASH = re.compile(r"[0-9a-f]{64}")
-# Teile des Entwurfs für Seitentexte (inhalte.yml); hier ohne Bedeutung
-IGNORED = {"files", "base"}
+# Teile des Entwurfs für Seitentexte (inhalte.yml) und der Zeitpunkt, den der Redaktionszugang
+# mitliefert (GET api/entwurf/<id>: created, files, base, businesses); hier ohne Bedeutung
+IGNORED = {"created", "files", "base"}
 
 
 class DraftError(ValueError):

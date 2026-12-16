@@ -5,6 +5,7 @@ import { Link } from '../layout/Link'
 import { NameList } from '../layout/NameList'
 import { abbrs } from '../lib/groups'
 import { committeeNames, localizedUrl, patternOfVote, sidesOf, subjectText, voteKind } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
 import { MajorityPattern } from './MajorityPattern'
 
 interface Props {
@@ -15,12 +16,14 @@ interface Props {
   style: CSSProperties
   pinned: boolean
   detailHref: string
+  // Kästchen, zu dem der Tooltip gehört: wächst beim Wechsel zur Abstimmung zu deren Musterzeichen
+  detailFrom?: () => Element | null
   rules?: Record<string, unknown> // Typmuster für den Untertitel
   onClose: () => void
 }
 
 // Kontext zu einer Abstimmung: Geschäft, Gegenstand, Ergebnis, wer bei der Mehrheit war
-export function VoteTip({ vote, groups, business, topics, style, pinned, detailHref, rules, onClose }: Props) {
+export function VoteTip({ vote, groups, business, topics, style, pinned, detailHref, detailFrom, rules, onClose }: Props) {
   const { lang, m } = useI18n()
   const { majority, minority, other } = sidesOf(vote)
   const outcome = m.vote[vote.result.outcome]
@@ -30,7 +33,7 @@ export function VoteTip({ vote, groups, business, topics, style, pinned, detailH
   const committees = committeeNames(business, lang)
   // Doppelpunkt nach der Bezeichnung, im Französischen mit schmalem Leerzeichen davor
   const colon = m.punct.colon.trimEnd()
-  const subject = voteSubline(vote.draft, subjectText(pick(vote.subject, lang), vote.voteType, rules, m.voteType[vote.voteType]), lang, m)
+  const subject = voteSubline(vote.draft, localSubject(subjectText(pick(vote.subject, lang), vote.voteType, rules, m.voteType[vote.voteType]), lang), lang, m)
   const kind = voteKind(vote)
   return (
     <div className="tip" role={pinned ? 'dialog' : 'tooltip'} style={style}>
@@ -107,7 +110,7 @@ export function VoteTip({ vote, groups, business, topics, style, pinned, detailH
       </p>
       {pinned && (
         <p className="tip-links">
-          <Link href={detailHref}>{m.votes.open} →</Link>
+          <Link href={detailHref} share={detailFrom}>{m.votes.open} →</Link>
           {url && (
             <a href={url} target="_blank" rel="noreferrer">
               {m.vote.businessLink}

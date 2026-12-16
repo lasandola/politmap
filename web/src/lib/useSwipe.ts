@@ -1,5 +1,6 @@
 import { type PointerEvent, useState } from 'react'
 import { SwipeTracker, type SwipeOptions } from './swipe'
+import { prefersReducedMotion } from './motion'
 
 // Wischen auf einem Element (Bühne des Intros, Bühne des Bilanz-Kopfs). Regeln und Werte in
 // lib/swipe.ts. Rückgabe: Pointer-Handler für genau dieses Element (kein globaler Handler), der
@@ -10,10 +11,6 @@ interface Args extends SwipeOptions {
   onSwipe: (dir: 1 | -1) => void // 1 = weiter, -1 = zurück
   canNext: boolean
   canPrev: boolean
-}
-
-function reducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 export function useSwipe({ onSwipe, canNext, canPrev, mouseStart }: Args) {
@@ -39,7 +36,7 @@ export function useSwipe({ onSwipe, canNext, canPrev, mouseStart }: Args) {
       }
     },
     onPointerMove: (e: PointerEvent<HTMLElement>) => {
-      const x = tracker.move(e, (dir) => (dir === 1 ? !canNext : !canPrev), reducedMotion())
+      const x = tracker.move(e, (dir) => (dir === 1 ? !canNext : !canPrev), prefersReducedMotion())
       if (x === null) return
       setOffset(x)
       setDragging(x !== 0)
