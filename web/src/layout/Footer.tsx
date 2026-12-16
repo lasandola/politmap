@@ -1,6 +1,7 @@
 import type { SourceInfo } from '../data/types'
 import { formatDateTime, useI18n } from '../i18n'
 import { sectionPath } from '../lib/route'
+import { BrandMark, BrandName } from './BrandMark'
 import { Link } from './Link'
 
 // Pflichtangaben gemäss Bedingungen der Parlamentsdienste: Quelle, Downloaddatum,
@@ -15,7 +16,10 @@ export function Footer({ source }: { source?: FooterSource }) {
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-top">
-          <span className="footer-brand">{m.brand}</span>
+          <span className="brand footer-brand">
+            <BrandMark className="brand-mark" />
+            <BrandName name={m.brand} />
+          </span>
           <nav className="footer-nav" aria-label={m.footer.nav}>
             <Link href={sectionPath(lang, 'method')}>{m.nav.method}</Link>
             <Link href={sectionPath(lang, 'data')}>{m.nav.data}</Link>

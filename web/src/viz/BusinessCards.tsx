@@ -7,10 +7,7 @@ import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, businessRef, chronological } from '../lib/votes'
-import { AiTeaser } from './AiText'
-import { PatternGlyph } from './PatternGlyph'
 import { TopicPills } from './Topics'
-import { VoteCell } from './VoteCell'
 
 interface Props {
   report: SessionReport
@@ -29,9 +26,10 @@ interface Card {
   counted: number
 }
 
-// Entscheide nach Geschäft: eine Karte pro Geschäft mit gezählten Abstimmungen. Amtlicher Titel
-// unverändert (nur per CSS gekürzt, ganzer Titel im Tooltip), KI-Teaser mit Kennzeichnung, die
-// Abstimmungen als Strang (gleiche Zeichen wie im Ablauf) und die Anzahl pro Muster.
+// Entscheide nach Geschäft: eine Karte pro Geschäft mit gezählten Abstimmungen. Themen,
+// Anzahl gezählter von allen Abstimmungen, Nummer und Datum, amtlicher Titel unverändert (nur per CSS
+// gekürzt, ganzer Titel im Tooltip) und ein Balken: wie oft welches Muster die Mehrheit bildete, in
+// den Stufen der Legende darüber; die Anzahlen stehen zusätzlich als Liste für Screenreader.
 export function BusinessCards({ report, patterns, groups, selected, topic }: Props) {
   const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
@@ -55,6 +53,20 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
 
   return (
     <div className="biz">
+      {patterns && patterns.items.length > 0 && (
+        <ul className="rd-legend" aria-label={m.cards.legendLabel}>
+          {patterns.items.slice(0, 4).map((it, j) => (
+            <li key={it.index}>
+              <i className={`pat-${j + 1}`} aria-hidden="true" />
+              {names(it.majority)}
+            </li>
+          ))}
+          <li>
+            <i className="pat-rest" aria-hidden="true" />
+            {m.cards.legendOther}
+          </li>
+        </ul>
+      )}
       <div className="biz-grid">
         {shown.map((c) => {
           const first = c.votes[0]
@@ -66,54 +78,49 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
             m,
           )
           const idx = c.votes.map((v) => patternOfVoteIndex(v))
-          const per = (patterns?.items ?? []).map((it) => ({ it, n: idx.filter((i) => i === it.index).length })).filter((x) => x.n > 0)
+          const per = (patterns?.items ?? []).map((it, j) => ({ it, j, n: idx.filter((i) => i === it.index).length })).filter((x) => x.n > 0)
           const otherN = c.votes.filter((v, j) => !v.filtered && idx[j] == null).length
           const hit = selected != null ? idx.filter((i) => i === selected).length : c.counted
           const dim = (selected != null && hit === 0) || (!!topic && !voteInTopic(report, first, topic))
           const href = c.counted === 1 ? votePath(lang, council, scope, c.votes.find((v) => !v.filtered)!.id) : `${sectionPath(lang, 'votes', council, scope)}?q=${encodeURIComponent(businessRef(b, lang))}`
           return (
             // id: Sprungziel der Faktenkarte «zum selben Geschäft» im Kopf der Bilanz
-            <article key={c.key} id={`biz-${c.key}`} className={`biz-card${dim ? ' dim' : ''}`}>
-              <p className="biz-meta">
+            <article key={c.key} id={`biz-${c.key}`} className={`card biz-card rd-biz${dim ? ' dim' : ''}`}>
+              <div className="rd-biz-top">
+                <TopicPills report={report} businessId={first.businessId} max={2} />
+                <span className="rd-small rd-biz-count">
+                  {selected != null ? m.cards.selected(hit, c.counted) : m.cards.countedOf(c.counted, c.votes.length)}
+                  {c.votes.some((v) => v.voteType === 'final') && <span className="visually-hidden"> {m.cards.closed}</span>}
+                </span>
+              </div>
+              <p className="rd-small rd-biz-meta">
                 {b.number && (
                   <>
                     <span className="num">{b.number}</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true"> · </span>
                   </>
                 )}
                 <span>{when}</span>
-                <TopicPills report={report} businessId={first.businessId} max={2} />
               </p>
               <Link className="biz-title" href={href} title={title}>
                 {title}
               </Link>
-              <AiTeaser business={report.businesses?.[c.key]} />
-              <span className="biz-strand" aria-hidden="true">
-                {c.votes.map((v, j) => (
-                  <VoteCell key={v.id} vote={v} dim={selected != null && idx[j] !== selected} size="small" />
-                ))}
-              </span>
               {per.length + otherN > 0 && (
-                <ul className="biz-mix">
-                  {per.map(({ it, n }) => (
-                    <li key={it.index} className={selected === it.index ? 'on' : selected != null ? 'off' : ''} title={names(it.majority)}>
-                      <PatternGlyph groups={groups} majority={it.majority} size="mini" />
-                      <span aria-hidden="true">{n}</span>
-                      <span className="visually-hidden">{m.cards.patternCount(names(it.majority), n)}</span>
-                    </li>
-                  ))}
-                  {otherN > 0 && <li className={selected != null ? 'off' : ''}>{m.cards.other(otherN)}</li>}
-                </ul>
+                <>
+                  <span className="rd-stack" aria-hidden="true">
+                    {per.map(({ it, j, n }) => (
+                      <i key={it.index} className={`pat-${j + 1}${selected != null && selected !== it.index ? ' off' : ''}`} style={{ flexGrow: n }} />
+                    ))}
+                    {otherN > 0 && <i className={`pat-rest${selected != null ? ' off' : ''}`} style={{ flexGrow: otherN }} />}
+                  </span>
+                  <ul className="visually-hidden">
+                    {per.map(({ it, n }) => (
+                      <li key={it.index}>{m.cards.patternCount(names(it.majority), n)}</li>
+                    ))}
+                    {otherN > 0 && <li>{m.cards.other(otherN)}</li>}
+                  </ul>
+                </>
               )}
-              <p className="biz-foot">
-                <span>
-                  {selected != null ? m.cards.selected(hit, c.counted) : m.cards.counted(c.counted)}
-                  {c.votes.some((v) => v.voteType === 'final') && <span className="visually-hidden"> {m.cards.closed}</span>}
-                </span>
-                <span className="biz-cta" aria-hidden="true">
-                  {c.counted > 1 ? m.cards.allVotes(c.votes.length) : m.cards.toVote} →
-                </span>
-              </p>
             </article>
           )
         })}

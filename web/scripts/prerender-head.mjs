@@ -134,8 +134,9 @@ export function pageHtml(shell, meta, rootInner) {
 // Satz («Ebenso …», «Fast gleich oft …») Pflicht (Supervision CJ3, BS2). Suchmaschinen kürzen selbst,
 // KI-Dienste lesen alles. Gekürzt wird nur der Stand (ohne Uhrzeit, dann nur das Datum) und Text
 // ausserhalb der Schlagzeile (headline: false), dort nur um ganze Sätze (CJ1).
-// Kurzform seit 12.12.2026: «abgerufen 12.12.2026, 07:01»; die lange Form bleibt erkannt
-const withoutTime = (asOf) => String(asOf ?? '').replace(/(,?\s+(um|à|alle ore|alle)\s+|,\s+)\d{1,2}[:.]\d{2}\s*(Uhr)?$/, '')
+// Stand aus der Kapsel im Kopf: «Stand 15. Dezember, 13:15 Uhr», fr «État au 15 décembre, 13:15»,
+// it «Stato al 15 dicembre, ore 13:15»; ältere Formen mit Abrufzeit bleiben erkannt
+const withoutTime = (asOf) => String(asOf ?? '').replace(/(,?\s+(um|à|alle ore|alle|ore)\s+|,\s+)\d{1,2}[:.]\d{2}\s*(Uhr)?$/, '')
 const dateOnly = (asOf) => String(asOf ?? '').match(/\d{1,2}\.\d{1,2}\.\d{4}|\d{1,2}\.?\s+\p{L}+\s+\d{4}/u)?.[0] ?? withoutTime(asOf)
 
 export function bilanzDescription(lead, status, { headline = true } = {}) {

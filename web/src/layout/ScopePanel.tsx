@@ -27,6 +27,8 @@ interface Props {
   // Zusätzliche Filter der Seite (Liste: Typ, Mehrheit, Suche) und ihr Text für die Zeile
   filters?: ReactNode
   filterText?: string[]
+  // Auf Seiten mit rotem Kopf (Rat, Session, Legislatur beider Räte): Band als Teil des Kopfs
+  brand?: boolean
 }
 
 type Pop = 'session' | 'topic' | 'filters'
@@ -41,7 +43,7 @@ const Chevron = () => (
 // Liste davor der Rat, fixiert unter dem Kopf, weil sie alle Grafiken darunter bestimmt. Session,
 // Thema und Filter öffnen ein Feld darunter, das beim Scrollen von selbst schliesst (7.12.2026).
 // Seit 11.12.2026 ohne Rat am Seitentitel (CouncilSwitch) und ohne gewähltes Muster.
-export function ScopePanel({ sessions, council, scope, report, page = 'report', withCouncil = false, filters, filterText = [] }: Props) {
+export function ScopePanel({ sessions, council, scope, report, page = 'report', withCouncil = false, filters, filterText = [], brand = false }: Props) {
   const { lang, m } = useI18n()
   const [pop, setPop] = useState<Pop | null>(null)
   const [copied, setCopied] = useState(false)
@@ -161,7 +163,7 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
   const topicButton = topicName ? (page === 'votes' ? topicName : m.scope.topicHighlighted(topicName)) : m.scope.allTopicsPill
 
   return (
-    <section className={`scope${stuck ? ' stuck' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={withCouncil ? m.scope.labelWithCouncil : isSession ? m.scope.labelPeriod : m.scope.label} onPointerDown={touch} onKeyDown={touch}>
+    <section className={`scope${brand ? ' on-brand' : ''}${stuck ? ' stuck' : ''}${pop ? ' open' : ''}`} ref={ref} aria-label={withCouncil ? m.scope.labelWithCouncil : isSession ? m.scope.labelPeriod : m.scope.label} onPointerDown={touch} onKeyDown={touch}>
       <div className="wrap scope-row" ref={barRef}>
         {withCouncil && (
         <div className="segmented" role="group" aria-label={m.scope.council}>

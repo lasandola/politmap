@@ -3,7 +3,7 @@ import type { Lang, LocalizedText, SessionReport, TopicFieldStat, VoteSummary } 
 import { pick } from '../i18n'
 import { NAV_EVENT } from './route'
 
-// Themenfelder aus config/topics.yaml (Export topicFields, Etappe 1, 7.12.2026). Sie fassen die
+// Themenfelder aus config/topics.yaml (Export topicFields, 7.12.2026). Sie fassen die
 // amtlichen Sachbereiche zusammen, feste Tabelle ohne Sprachmodell. Ein Geschäft gehört zu jedem
 // seiner Felder, ein Hauptthema gibt es nicht. Reihenfolge immer wie in topics.yaml, nie nach Grösse.
 

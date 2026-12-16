@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { Stories, StoryStack } from '../data/types'
-import { formatDay, formatDayLong, formatFetched, useI18n } from '../i18n'
+import { formatDay, formatDayLong, useI18n } from '../i18n'
+import { PageHero } from '../components/PageHero'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
-import { StatusBadge, fetchedParts } from '../layout/DataStatus'
+import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
-import { latestDownload } from '../lib/combined'
+import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { sessionPagePath, storiesPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
@@ -26,8 +27,6 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
   const title = sessionTitle(stories, lang, m)
   const [today] = useState(() => zurichDay(new Date()))
   const running = isRunning(stories, today)
-  const fetched = latestDownload(stories)
-  const provisional = stories.status === 'provisional'
   const dayName = stack ? (stack.kind === 'sofar' ? m.stories.sofar(!running) : formatDayLong(stack.date, m)) : ''
   const lead = stack
     ? stack.kind === 'sofar'
@@ -35,11 +34,16 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
       : m.stories.page.lead(title, formatDayLong(stack.date, m), stack.cards.length)
     : ''
   const short = stack ? m.stories.page.description(title, formatDay(stack.date, m), stack.cards.length, stack.kind === 'sofar') : m.stories.page.missing
+  // Datenstand je Rat aus der Stories-Datei: Sitzungstage der Session, Abruf je Rat
+  const standHeads: StandHead[] = (['nr', 'sr'] as const).flatMap((c) => {
+    const src = stories.source[c]
+    return src && stories.councils[c] ? [{ council: c === 'nr' ? ('NR' as const) : ('SR' as const), status: stories.status, source: src, sittingDays: stories.sittingDays, end: stories.end }] : []
+  })
   usePageHead({
     lang,
     path: `${stories.sessionId}/stories/${stackId}/`,
     title: stackPageTitle(stories, stack, !running, lang, m),
-    description: stack && provisional && fetched ? `${short} (${m.status.provisional}, ${m.status.fetched(formatFetched(fetched))})` : short,
+    description: stack ? withStand(short, standHeads, m) : short,
     noindex: noindex || !stack,
   })
   if (!stack) {
@@ -53,25 +57,33 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
   const others = entryStacks(stories.stacks, running).filter((s) => s.id !== stack.id)
   const label = (s: StoryStack) => (s.kind === 'sofar' ? m.stories.sofar(!running) : formatDayLong(s.date, m))
   return (
-    <main className="page wrap st-page" id="main">
-      <section className="b-head" aria-labelledby="st-page-h">
-        <Breadcrumbs items={[{ label: title, href: sessionPagePath(lang, stories.sessionId) }, { label: m.stories.page.title(dayName) }]} />
-        <p className="kicker">{title}</p>
-        <h1 id="st-page-h" className="bk-h1">
-          {m.stories.title}
-          <span className="st-page-day">{dayName}</span>
-        </h1>
-        <p className="st-page-lead">{lead}</p>
-        <p className="data-status">
-          <StatusBadge provisional={provisional} />{' '}
-          {fetched && <span>{fetchedParts(m.status.fetchedStart, <time dateTime={fetched}>{formatFetched(fetched)}</time>)}</span>}
-        </p>
-        <p>
-          <button type="button" className="btn-outline st-play" onClick={() => setOpen(true)}>
+    <main className="page st-page" id="main">
+      {/* Kopf auf Rot wie alle Unterseiten */}
+      <PageHero
+        id="st-page-h"
+        className="sx-hero"
+        crumbs={[{ label: title, href: sessionPagePath(lang, stories.sessionId) }, { label: m.stories.page.title(dayName) }]}
+        tags={
+          <>
+            <span className="tag tag-outline sx-kicker">{title}</span>
+            <StandCapsule heads={standHeads} />
+          </>
+        }
+        title={
+          <>
+            {m.stories.title}
+            <span className="st-page-day">{dayName}</span>
+          </>
+        }
+        lead={<p className="sx-lead">{lead}</p>}
+      >
+        <p className="st-play-wrap">
+          <button type="button" className="btn btn-primary st-play" onClick={() => setOpen(true)}>
             {m.stories.page.play}
           </button>
         </p>
-      </section>
+      </PageHero>
+      <div className="wrap">
       <ol className="st-list" aria-label={m.stories.page.cards}>
         {stack.cards.map((card, i) => (
           <li key={i} className="st-list-item">
@@ -91,6 +103,7 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
           </ul>
         </nav>
       )}
+      </div>
       {open && <LazyViewer stories={stories} stack={stack} done={!running} onClose={() => setOpen(false)} />}
     </main>
   )

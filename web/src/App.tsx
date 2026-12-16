@@ -8,13 +8,14 @@ import { ScopePanel } from './layout/ScopePanel'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
 import { orReload } from './lib/reload'
-import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
+import { type CouncilSlug, navigate, parseRoute, preferredLang, reportPath, sectionPath, sessionBusinessesPath, sessionId, sessionPagePath, splitSessionId, useLocationPath } from './lib/route'
 import { zurichDay } from './lib/schedule'
 import { sessionTitle } from './lib/sessions'
 import { isRunning } from './lib/stories'
 import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, useReportHead, useSessionBoth, useStories } from './lib/useReport'
 import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
+import { BusinessesMissing, BusinessesPage } from './pages/BusinessesPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
 import { PageLinksContext } from './pages/doc/links'
@@ -90,7 +91,7 @@ export default function App() {
   const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
   const srHead = useReportHead(isHome ? (latestSr?.id ?? null) : null)
   // Session beider Räte und Geschäft über Räte und Sessionen (11.12.2026)
-  const both = useSessionBoth(route.page === 'session' ? route.sessionId : null)
+  const both = useSessionBoth(route.page === 'session' || route.page === 'businesses' ? route.sessionId : null)
   const business = useBusiness(route.page === 'business' ? route.businessId : null)
   // Legislatur beider Räte (12.12.2026)
   const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' ? route.legislature : null)
@@ -125,6 +126,11 @@ export default function App() {
     if (route.page === 'session') {
       const missing = both?.state === 'ready' && !bothData
       document.title = [bothData ? sessionTitle(bothData, lang, m) : missing ? m.sessionPage.missingTitle : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
+    // Geschäfte der Session beider Räte
+    if (route.page === 'businesses') {
+      document.title = [bothData ? m.rd.list.title(sessionTitle(bothData, lang, m)) : m.rd.biz.crumb, m.brand].join(' · ')
       return
     }
     if (route.page === 'stories') {
@@ -223,7 +229,20 @@ export default function App() {
     strategy: sectionPath(lang, 'strategy'),
     report: reportHref,
   }
-  const active = route.page === 'session' || route.page === 'stories' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group' ? 'report' : route.page === 'votes' || route.page === 'vote' ? 'votes' : route.page === 'later' ? route.section : null
+  // Geschäfte: Geschäftsliste der Session und Seite eines Geschäfts
+  const onBusinesses = route.page === 'business' || route.page === 'businesses'
+  const active = onBusinesses
+    ? 'businesses'
+    : isHome
+      ? 'home'
+      : route.page === 'session' || route.page === 'stories' || route.page === 'legislatureBoth' || route.page === 'report' || route.page === 'workshop' || route.page === 'group'
+        ? 'report'
+        : route.page === 'votes' || route.page === 'vote'
+          ? 'votes'
+          : route.page === 'later'
+            ? route.section
+            : null
+  const businessesHref = newestScope ? sessionBusinessesPath(lang, newestScope) : `${import.meta.env.BASE_URL}${lang}/`
 
   // Quelle im Fuss der Seiten beider Räte: Abruf des Rats mit dem jüngsten Stand bzw. des Berichts,
   // aus dem die Angaben zum Geschäft stammen
@@ -271,6 +290,17 @@ export default function App() {
           sessionId={route.sessionId}
           councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id === sessionId(c, route.sessionId)))}
         />
+      )
+  else if (route.page === 'businesses')
+    body =
+      !both || both.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.rd.list.loading}</p>
+      ) : both.state === 'error' ? (
+        <p className="state wrap">{m.state.error}</p>
+      ) : both.data ? (
+        <BusinessesPage key={both.data.id} session={both.data} />
+      ) : (
+        <BusinessesMissing key={route.sessionId} sessionId={route.sessionId} />
       )
   else if (route.page === 'stories')
     body =
@@ -369,20 +399,20 @@ export default function App() {
   return (
     <I18nContext.Provider value={{ lang, m }}>
       <PageLinksContext.Provider value={links}>
-        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} active={active} />
+        <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} />
         {(route.page === 'report' || route.page === 'workshop') &&
           (index.state === 'ready' ? (
-            <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page={route.page} />
+            <ScopePanel sessions={index.data} council={route.council} scope={route.scope} report={data} page={route.page} brand={route.page === 'report'} />
           ) : (
             // Platz des Auswahlbands, bis der Index da ist (CLS)
-            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state === 'loading' && <div className={`scope scope-wait${route.page === 'report' ? ' on-brand' : ''}`} aria-hidden="true" />
           ))}
         {route.page === 'session' &&
           (index.state === 'ready' ? (
             // council ohne Wirkung: im Modus «session» gelten die Sessionen beider Räte, die Legislatur wählt den Rat
-            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" />
+            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" brand />
           ) : (
-            index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state === 'loading' && <div className="scope scope-wait on-brand" aria-hidden="true" />
           ))}
         {/* Ohne Datei der Legislatur (Fallback-Seite) kein Band: es hätte keine Session dieser Legislatur */}
         {route.page === 'legislatureBoth' &&
@@ -390,9 +420,9 @@ export default function App() {
           !(legBoth?.state === 'ready' && !legBoth.data) &&
           (index.state === 'ready' && legBoth?.state === 'ready' ? (
             // Legislatur beider Räte: Legislatur gewählt, Session öffnet die Zeitleiste zu den Session-Seiten
-            <ScopePanel sessions={index.data} council="nr" scope={`leg${route.legislature}`} report={null} page="legislatureBoth" />
+            <ScopePanel sessions={index.data} council="nr" scope={`leg${route.legislature}`} report={null} page="legislatureBoth" brand />
           ) : (
-            index.state !== 'error' && <div className="scope scope-wait" aria-hidden="true" />
+            index.state !== 'error' && <div className="scope scope-wait on-brand" aria-hidden="true" />
           ))}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
         <div className="app-body">

@@ -121,6 +121,15 @@ test('sentences nimmt nur ganze Sätze (CJ1)', () => {
   assert.ok(c.length <= 60 && c.endsWith('…'))
 })
 
+test('Beschreibung mit Stand aus der Kapsel: bei Platzmangel zuerst ohne Uhrzeit, in allen Sprachen', () => {
+  const long = `${'Satz mit einigen Wörtern. '.repeat(4)}Schluss.`
+  const de = { provisional: true, badge: 'Vorläufig', asOf: 'Stand 15. Dezember, 13:15 Uhr' }
+  assert.equal(bilanzDescription('Kernsatz.', de), 'Kernsatz. (Vorläufig, Stand 15. Dezember, 13:15 Uhr)')
+  assert.ok(bilanzDescription(long + ' Noch mehr Text hier.', de).endsWith('(Vorläufig, Stand 15. Dezember)'))
+  const it = { provisional: true, badge: 'Provvisorio', asOf: 'Stato al 15 dicembre, ore 13:15' }
+  assert.ok(bilanzDescription(long + ' Ancora altro testo qui.', it).endsWith('(Provvisorio, Stato al 15 dicembre)'))
+})
+
 test('Bilanz-Beschreibung nennt «vorläufig» und Abrufzeit (CF2), nur ganze Sätze (CJ1)', () => {
   const status = { provisional: true, badge: 'Vorläufig', asOf: 'Daten abgerufen am 7. Dezember 2026' }
   assert.equal(bilanzDescription('Kernsatz.', status), 'Kernsatz. (Vorläufig, Daten abgerufen am 7. Dezember 2026)')

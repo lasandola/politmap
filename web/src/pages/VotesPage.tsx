@@ -1,190 +1,191 @@
-import { useMemo, useState } from 'react'
-import type { SessionReport, VoteType } from '../data/types'
-import { pick, useI18n } from '../i18n'
-import { DataStatus } from '../layout/DataStatus'
-import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { PageHero } from '../components/PageHero'
+import { PageSection } from '../components/PageSection'
+import { useMemo } from 'react'
+import type { GroupCode, SessionReport } from '../data/types'
+import { listJoin, pick, useI18n } from '../i18n'
+import { StandCapsule } from '../layout/StandCapsule'
+import {} from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
-import { orderedGroups } from '../lib/groups'
+import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
-import { type CouncilSlug, useSearchParam } from '../lib/route'
+import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
+import { type CouncilSlug, navigate, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
 import { textMatches } from '../lib/search'
-import { KINDS, type Kind, VOTE_TYPES, businessPositions, chronological, kindOf } from '../lib/votes'
+import { sessionTitle } from '../lib/sessions'
 import { aiTeaserText } from '../lib/aiTexts'
-import { activeTopic, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
-import { PatternLegend } from '../viz/MajorityPattern'
-import { ScopePanel } from '../layout/ScopePanel'
+import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
+import { chronological } from '../lib/votes'
+import { Link } from '../layout/Link'
 import type { IndexedSession } from '../viz/Timeline'
 import { VoteDays } from './VoteDays'
 
-// Liste aller Abstimmungen einer Session, nach Sitzungstag gruppiert, darin aufeinanderfolgende
-// Abstimmungen zum selben Geschäft zugeklappt (A58). Jede Zeile führt zum Abstimmungsdetail und
-// trägt das Mehrheitsmuster (V1). Rat bleibt im Auswahlband, wie die Tafel ListeGruppiert zeigt.
-export function VotesPage({
-  report,
-  council,
-  scope,
-  sessions,
-}: {
-  report: SessionReport
-  council: CouncilSlug
-  scope: string
-  sessions: IndexedSession[]
-}) {
+const COUNCIL = { nr: 'NR', sr: 'SR' } as const
+
+// Liste aller Abstimmungen einer Session: roter Kopf mit
+// Rat zum Umschalten, Filter (Suche, Session, Thema, Mehrheit, Reihenfolge), Legende der Muster und
+// die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
+// Sprachwechsel bleiben; gefilterte Ansichten ohne Index.
+export function VotesPage({ report, council, scope, sessions }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
-  const [type, setType] = useState<VoteType | null>(null)
-  const [kind, setKind] = useState<Kind | null>(null)
-  // ?q= aus den Geschäftskarten der Bilanz: Liste schon nach der Geschäftsnummer gefiltert. Die Eingabe
-  // steht in der Adresse, damit sie beim Sprachwechsel bleibt und noindex zur Anzeige passt
   const [query, setQuery] = useSearchParam('q')
-  // Reihenfolge: ohne Angabe neuste zuerst (Standard seit 15.12.2026), ?order=old älteste zuerst. In
-  // der Adresse, damit sie beim Sprachwechsel bleibt
   const [order, setOrder] = useSearchParam('order')
+  const [patternParam, setPattern] = useSearchParam('muster')
   const newestFirst = order !== 'old'
-  // Gruppen nach Geschäft: offen oder zu, Schlüssel = erste Abstimmung der Gruppe
-  const [openRuns, setOpenRuns] = useState<Record<string, boolean>>({})
   const [topicParam, setTopic] = useTopicParam()
   const topic = activeTopic(report, topicParam)
-  const groups = useMemo(() => orderedGroups(report), [report])
   const all = useMemo(() => chronological(report.votes), [report])
-  const positions = useMemo(() => businessPositions(report.votes), [report])
+  const patterns = patternsOf(report)?.items ?? []
+  // Muster 1 bis k, «rest» (übrige oder nicht gezählt)
+  const patternSel = /^[1-9]$/.test(patternParam) && Number(patternParam) <= patterns.length ? Number(patternParam) - 1 : patternParam === 'rest' ? 'rest' : null
 
   const q = query.trim()
-  // Gefilterte Ansicht (?q=) nicht in Suchmaschinen; die Liste wird nicht vorgerendert, darum hier
   usePageHead(
-    q || !newestFirst
+    q || !newestFirst || patternSel != null
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )
   const shown = all.filter((v) => {
-    if (type && v.voteType !== type) return false
-    if (kind && kindOf(v) !== kind) return false
-    // Ohne Geschäft oder Sachbereich gehört eine Abstimmung zu keinem Thema
     if (topic && !voteInTopic(report, v, topic)) return false
+    if (patternSel != null) {
+      const p = patternOfVoteIndex(v)
+      if (patternSel === 'rest' ? p != null : p !== patternSel) return false
+    }
     if (!q) return true
-    // Auch im KI-Teaser suchen (z. B. «Mietzins»), angezeigt wird er in der Liste nicht
+    // Auch im KI-Teaser suchen, angezeigt wird er in der Liste nicht. Gegenstand der Ordnungsanträge nicht
     const teaser = aiTeaserText(v.businessId != null ? report.businesses?.[String(v.businessId)] : undefined, lang)
-    // Ohne Akzente und Gross/klein, alle Wörter (wie die Suche im Kopf, lib/search.ts)
-    return textMatches([v.business.number, pick(v.business.title, lang), pick(v.subject, lang), teaser].join(' '), q)
+    const subject = v.voteType === 'procedural' ? '' : pick(v.subject, lang)
+    return textMatches([v.business.number, pick(v.business.title, lang), subject, teaser].join(' '), q)
   })
 
-  const typeCounts = VOTE_TYPES.map((k) => ({ k, n: all.filter((v) => v.voteType === k).length })).filter((t) => t.n > 0)
-  const kindCounts = KINDS.map((k) => ({ k, n: all.filter((v) => kindOf(v) === k).length })).filter((t) => t.n > 0)
-  const kindLabel = (k: Kind) => (k === 'filtered' ? m.votes.notCounted : m.coalitionType[k === 'cross' ? 'cross_camp' : k === 'one' ? 'one_camp' : 'undetermined'])
-  const filtering = type !== null || kind !== null || q !== '' || topic !== null
-  const topicVotes = topic ? all.filter((v) => voteInTopic(report, v, topic)) : []
-  const topicInfo = topic ? topicStat(report, topic) : undefined
+  const name = m.council[report.council]
+  const done = report.status === 'final'
+  const days = new Set(all.map((v) => v.sittingDay)).size
+  const ownSessions = sessions.filter((s) => splitSessionId(s.id).council === council).slice().reverse()
+  const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
+  const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
+  const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
+  const filtering = q !== '' || topic !== null || patternSel != null
+  const topics = topicFieldsOf(report)
 
-  // Filter der Liste im selben Auswahlbereich wie auf der Bilanz (7.12.2026): Rat, Zeitraum und
-  // Thema oben, darunter Typ, Mehrheit und Suche.
-  const filters = (
-    <div className="filters" role="group" aria-label={m.votes.filters}>
-      <div className="filter">
-        <span className="field-label">{m.carpet.typeFilter}</span>
-        <div className="segmented small" role="radiogroup" aria-label={m.carpet.typeFilter}>
-          <button type="button" role="radio" aria-checked={type === null} onClick={() => setType(null)}>
-            {`${m.votes.kindAll} ${all.length}`}
-          </button>
-          {typeCounts.map((t) => (
-            <button key={t.k} type="button" role="radio" aria-checked={type === t.k} onClick={() => setType(t.k)}>
-              {`${m.voteTypeShort[t.k]} ${t.n}`}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="filter">
-        <span className="field-label">{m.votes.kindFilter}</span>
-        <div className="segmented small" role="radiogroup" aria-label={m.votes.kindFilter}>
-          <button type="button" role="radio" aria-checked={kind === null} onClick={() => setKind(null)}>
-            {m.votes.kindAll}
-          </button>
-          {kindCounts.map((t) => (
-            <button key={t.k} type="button" role="radio" aria-checked={kind === t.k} onClick={() => setKind(t.k)}>
-              {`${kindLabel(t.k)} ${t.n}`}
-            </button>
-          ))}
-        </div>
-      </div>
-      <label className="filter search">
-        <span className="field-label">{m.votes.search}</span>
-        <input type="search" value={query} placeholder={m.votes.searchPlaceholder} onChange={(e) => setQuery(e.target.value)} />
-      </label>
+  const councilSwitch = (
+    <div className="rd-seg on-brand-seg" role="group" aria-label={m.rd.list.councils}>
+      {(['nr', 'sr'] as const).map((c) =>
+        c === council ? (
+          <span key={c} className="rd-seg-item is-on" aria-current="page">
+            {m.council[COUNCIL[c]]}
+          </span>
+        ) : otherHas ? (
+          <Link key={c} className="rd-seg-item" href={sectionPath(lang, 'votes', c, scope)}>
+            {m.council[COUNCIL[c]]}
+          </Link>
+        ) : null,
+      )}
     </div>
   )
-  const filterText = [
-    ...(type ? [m.voteType[type]] : []),
-    ...(kind ? [kindLabel(kind)] : []),
-    ...(q ? [m.votes.searchText(query.trim())] : []),
-  ]
 
   return (
-    <>
-      <ScopePanel sessions={sessions} council={council} scope={scope} report={report} page="votes" withCouncil filters={filters} filterText={filterText} />
-    <main className="page wrap" id="main">
-      <Breadcrumbs items={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]} />
-      {/* Kopf schlank (7.12.2026): Titel, Datenstand, eine Zeile mit Anzahl und «So lesen»;
-          Erklärungen nur im Aufklapper, damit die Liste auch mobil gleich sichtbar ist */}
-      <section className="lead list-lead">
-        <h1>{m.votes.title(report.votes.length)}</h1>
-        <DataStatus report={report} />
-      </section>
+    <main className="page rd-page votes-page" id="main">
+      <PageHero
+        id="votes-h1"
+        crumbs={[...councilCrumbs(lang, m, report, council, scope), { label: m.nav.votes }]}
+        tags={<StandCapsule heads={[report]} />}
+        title={m.rd.votes.title(name)}
+        titleAside={councilSwitch}
+      >
+        <p className="rd-lead-sub rd-lead-l">{m.rd.votes.lead(all.length, days, done, newestFirst)}</p>
+      </PageHero>
 
-      {topic && (
-        <p className="list-topic">
-          {m.topics.listActive(topicLabel(report, topic, lang), topicInfo?.businesses ?? 0, topicVotes.length, topicInfo?.counted ?? 0)}{' '}
-          {m.topics.filterHint}
-        </p>
-      )}
-      <div className="list-bar">
-        <p className="list-status" aria-live="polite">
+      <PageSection id="nach-tag" title={m.rd.votes.byDay} share={false}>
+        <div className="rd-filters" role="group" aria-label={m.votes.filters}>
+          <label className="rd-field rd-search">
+            <span className="visually-hidden">{m.rd.list.search}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            <input type="search" value={query} placeholder={`${m.rd.list.search}${m.punct.colon}${m.rd.list.searchPlaceholder}`} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+          {ownSessions.length > 1 && (
+            <label className="rd-field">
+              <span className="visually-hidden">{m.rd.votes.session}</span>
+              <select value={`${council}-${scope}`} onChange={(e) => navigate(sectionPath(lang, 'votes', council, splitSessionId(e.target.value).scope))}>
+                {ownSessions.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {sessionTitle(s, lang, m)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {topics.length > 0 && (
+            <label className="rd-field">
+              <span className="visually-hidden">{m.rd.list.topic}</span>
+              <select value={topic ?? ''} onChange={(e) => setTopic(e.target.value || null)}>
+                <option value="">{m.topics.all}</option>
+                {topics.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {`${pick(t.label, lang)} (${topicStat(report, t.id)?.businesses ?? 0})`}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {patterns.length > 0 && (
+            <label className="rd-field">
+              <span className="visually-hidden">{m.votes.kindFilter}</span>
+              <select value={patternSel == null ? '' : patternSel === 'rest' ? 'rest' : String(patternSel + 1)} onChange={(e) => setPattern(e.target.value)}>
+                <option value="">{m.rd.votes.allPatterns}</option>
+                {patterns.map((p, i) => (
+                  <option key={i} value={String(i + 1)}>
+                    {m.rd.votes.patternOption(i + 1, groupNames(p.majority))}
+                  </option>
+                ))}
+                <option value="rest">{`${m.rd.votes.rest}, ${m.votes.notCounted}`}</option>
+              </select>
+            </label>
+          )}
+          <label className="rd-field">
+            <span className="visually-hidden">{m.votes.order}</span>
+            <select value={newestFirst ? '' : 'old'} onChange={(e) => setOrder(e.target.value)}>
+              <option value="">{m.votes.orderNew}</option>
+              <option value="old">{m.votes.orderOld}</option>
+            </select>
+          </label>
+        </div>
+        {patterns.length > 0 && (
+          <ul className="rd-legend-row rd-pat-legend" aria-label={m.rd.votes.legend}>
+            {patterns.map((p, i) => (
+              <li key={i}>
+                <span className={`rd-swatch rd-pat-${i + 1}`} aria-hidden="true" />
+                {`${m.rd.votes.pattern(i + 1)}${m.punct.colon}${groupNames(p.majority)}`}
+              </li>
+            ))}
+            <li>
+              <span className="rd-swatch rd-pat-rest" aria-hidden="true" />
+              {m.rd.votes.rest}
+            </li>
+          </ul>
+        )}
+        <p className="rd-status-line" aria-live="polite">
+          {topic && `${topicLabel(report, topic, lang)} · `}
           {m.votes.shown(shown.length, all.length)}
           {filtering && (
             <button
               type="button"
               className="link-button"
               onClick={() => {
-                setType(null)
-                setKind(null)
                 setQuery('')
                 setTopic(null)
+                setPattern('')
               }}
             >
               {m.votes.reset}
             </button>
           )}
         </p>
-        <div className="list-order segmented small" role="radiogroup" aria-label={m.votes.order}>
-          <button type="button" role="radio" aria-checked={newestFirst} onClick={() => setOrder('')}>
-            {m.votes.orderNew}
-          </button>
-          <button type="button" role="radio" aria-checked={!newestFirst} onClick={() => setOrder('old')}>
-            {m.votes.orderOld}
-          </button>
-        </div>
-        <details className="b-howto list-howto">
-          <summary>{m.patterns.howTo}</summary>
-          <p>{m.votes.intro}</p>
-          <p className="thread-note">
-            <span className="thread-key" aria-hidden="true" />
-            {m.thread.legend}
-          </p>
-          <PatternLegend groups={groups} label={m.votes.columns} />
-        </details>
-      </div>
-
-      {shown.length === 0 && <p className="state">{m.votes.none}</p>}
-      <VoteDays
-        report={report}
-        council={council}
-        scope={scope}
-        votes={shown}
-        groups={groups}
-        positions={positions}
-        openRuns={openRuns}
-        setOpenRuns={setOpenRuns}
-        runsOpen={q !== ''}
-        newestFirst={newestFirst}
-      />
+        {shown.length === 0 && <p className="state">{m.votes.none}</p>}
+        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== ''} newestFirst={newestFirst} level={3} />
+      </PageSection>
     </main>
-    </>
   )
 }

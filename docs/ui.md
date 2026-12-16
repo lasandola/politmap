@@ -1,6 +1,6 @@
 # Gestaltung, Wortlaut und Responsiv
 
-Stand: 12. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
+Stand: 15. Dezember 2026. Die Werte selbst stehen als CSS-Variablen in `web/src/styles.css` (hell und
 dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Leitlinien
@@ -15,12 +15,25 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 
 ## Look
 
-- Schriften: Inter (`--sans`) für Text und Bedienung; Source Serif 4 (`--serif`, 500) nur für Seiten-
-  und Abschnittstitel, Kennzahlen, Ergebnisse und die Wortmarke (A13). Nur lokale Schriften, nur Latein.
-- Seitentitel (h1) der Bilanz-, Fraktions- und Begleitseiten gleich gross: 48 px, am Handy 32 px
-  (`.bk-h1`, `.group-head h1`, `.doc-hero h1`). Ausnahmen: Startseite (Hero), Abstimmung und Liste.
-- Farbrichtung «Sandstein»: warme Töne, der Hero hebt sich über eine eigene Fläche (`--hero-bg`) und
-  grosse Serifenschrift ab, nie durch Invertieren (A40). Einziger Farbakzent: Lila (`--accent*`). Lila als Fläche nur für Häppchen (und den bestehenden Einstieg «Wie eine Mehrheit entsteht»), sonst nur als Linie oder Grafikelement, etwa die Route der Reise (A56).
+- Schrift: Figtree (variabel, lokal, nur latin und latin-ext) für alles; Ziffern tabellarisch.
+- Marke: Rot-Verlauf Sienna → Plum (`--brand`) nur in Kopf, Hero und Titelflächen (`.on-brand`), Schrift
+  darauf weiss. Daten immer auf Weiss: Fraktionsfarben nie auf Rot. Primär Cornflower (`--primary`) für
+  Knöpfe, Links und Muster-Stufe 1, Muster in vier Cornflower-Stufen, übrige Grau. Grau in sechs Stufen.
+  Tacha nur für Themen-Chips und Sitz und i-Punkt des Logos auf Rot. Dunkel eigene Werte (`--primary`
+  hell), nie automatisch invertiert.
+- Status mit Wort, nie nur Farbe: entschieden Cornflower 10 mit Haarlinie, unterwegs weiss mit
+  gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange.
+- Knöpfe als Pille, mindestens 44 px: auf Weiss Cornflower gefüllt bzw. weiss mit Linie; auf Rot weiss
+  mit Schrift Cornflower, Zweitknopf weiss umrandet. Schalter (`.segmented`) auf Rot weiss umrandet; in
+  weissen Karten, auch im roten Kopf, normale Farben (gewählt `--primary` mit `--on-primary`).
+- Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie.
+- Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
+- Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
+- Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
+  (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
+  darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
+  Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
+  Auf Seiten mit Auswahlband (Rat, Session, Legislatur) gehört das Band zum roten Kopf.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
 - Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband sticky
   darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
@@ -61,10 +74,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Legende «nicht gezählt (fast einstimmig oder Stimmengleichheit)».
 - Unter 30 gezählten Abstimmungen nur Anzahlen, auch in Teilen-Bildern und kopierten Sätzen (M5).
 - Graue Sitze: «ohne ausgewertete Fraktion».
-- Datenstand auf Bilanz und Abstimmungen, kurz (12.12.2026): Symbol und Status in der Kapsel, «Stand
-  ‹letzter Sitzungstag›» (am Sitzungstag selbst mit der Zeit der letzten Abstimmung) und «abgerufen
-  ‹TT.MM.JJJJ, hh:mm›». Haben beide Räte denselben Stand, steht er auf der Session-Seite nur einmal,
-  sonst «Stand Nationalrat …, Ständerat …». Abstimmungsseite nur die Abrufzeit. Die geplanten
+- Datenstand im Kopf jeder Seite als Kapsel (`layout/StandCapsule.tsx`): «Vorläufig · Stand ‹letzter
+  Sitzungstag›» (am Sitzungstag selbst mit der Zeit der letzten Abstimmung) bzw. «Abgeschlossen · Stand
+  ‹letzter Sitzungstag mit Jahr›». Haben beide Räte denselben Stand, steht er nur einmal, sonst «Stand
+  Nationalrat …, Ständerat …». Die Abrufzeit («abgerufen …») nur in der Quellenzeile im Fuss und auf
+  der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Die geplanten
   Abrufe stehen nur auf der Seite Daten unter «Letzter Abruf», solange eine Session läuft (10.12.2026).
   Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
   Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
@@ -84,7 +98,10 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Hero gleich hoch für beide Räte: Satz, Antwort und Vermerk aller Folien liegen im selben Feld übereinander
   (`.home-lead-stack`, `.phemi-stack`, `.phemi-note`), nur die aktuelle sichtbar; die Grafik hat die Höhe des
   höchsten Halbrunds. Beim Wechsel Nationalrat/Ständerat springt nichts, auf keiner Breite.
-- Hero (Sandstein-Fläche, `h1` «Wer mit wem?»): je Rat eine Folie im Halbrund mit dem häufigsten Muster
+- Welcher Zeitraum im Hero: pro Rat die laufende Session, sobald dieser Rat mindestens
+  `filter.min_counted_votes` (rules.yaml) gezählte Abstimmungen hat, bis 14 Tage nach Sessionsende;
+  sonst die Legislatur (`lib/heroScope.ts`). «Entschieden in dieser Session» wechselt gleichzeitig.
+- Hero (rote Fläche, `h1` «Wer mit wem?»): je Rat eine Folie im Halbrund mit dem häufigsten Muster
   der neusten Session (`headline.first` aus dem Kopf der Session), Nationalrat vor Ständerat, ein Punkt
   je Rat. Der Satz folgt dem Rat im Halbrund: Anteil des Musters aus dem Export (unter der Mindestzahl
   «x von y») «der gezählten Abstimmungen im Nationalrat in der Wintersession 2026, bisher: … gemeinsam
@@ -127,7 +144,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Anzahlen nur aus den Köpfen der Sessionen; sind die neusten Sessionen der Räte verschieden, nennt die
   Karte je Rat die Session. «Legislatur» und der Link unter den Seiten führen nur dann auf `/{lang}/leg{n}/`,
   wenn `legislature-<n>.json` da ist, sonst auf die Legislatur des Rats (Nationalrat vor Ständerat).
-- Danach die Grundsätze. Lila nur als Linie oder Grafikelement (Häppchen ausgenommen).
+- Danach die Grundsätze. Lila nur in den Häppchen «Kurz erklärt».
 
 ## Navigation
 

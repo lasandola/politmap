@@ -8,6 +8,8 @@ import type { Lang } from '../data/types'
 //   /{lang}/{rat}/{zeitraum}/workshop/   Werkstatt: alle Kennzahlen für Fachleute (neue Vision)
 //   /{lang}/{rat}/{zeitraum}/group/{code}/ eine Fraktion: mit wem sie stimmte (Vision PR 4), Code klein, z. B. m-e
 //   /{lang}/{sessionId}/                 Session beider Räte, z. B. /de/5216/ (11.12.2026)
+//   /{lang}/{sessionId}/businesses/      Geschäfte der Session beider Räte, Pfadwort
+//                                        wie die übrigen Pfade in allen Sprachen gleich (business, votes)
 //   /{lang}/{sessionId}/stories/{stapel}/ Session-Stories: alle Karten eines Stapels untereinander, ohne
 //                                        JavaScript Ziel der Kacheln; stapel = Tag (2026-12-10) oder sofar (bisher)
 //   /{lang}/leg{n}/                      Legislatur beider Räte, z. B. /de/leg52/ (12.12.2026)
@@ -29,6 +31,7 @@ export type Route =
   | { page: 'group'; lang: Lang; council: CouncilSlug; scope: string; group: string }
   | { page: 'session'; lang: Lang; sessionId: string }
   | { page: 'stories'; lang: Lang; sessionId: string; stack: string }
+  | { page: 'businesses'; lang: Lang; sessionId: string }
   | { page: 'legislatureBoth'; lang: Lang; legislature: string }
   | { page: 'business'; lang: Lang; businessId: string }
   | { page: 'later'; lang: Lang; section: Section; council?: CouncilSlug; scope?: string }
@@ -53,6 +56,7 @@ export function parseRoute(pathname: string): Route {
     return parts.length === 2 ? { page: 'later', lang, section: a } : { page: 'notFound', lang }
   }
   if (/^\d{4}$/.test(a) && parts.length === 2) return { page: 'session', lang, sessionId: a }
+  if (/^\d{4}$/.test(a) && b === 'businesses' && parts.length === 3) return { page: 'businesses', lang, sessionId: a }
   if (/^\d{4}$/.test(a) && b === 'stories' && parts.length === 4 && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(c))
     return { page: 'stories', lang, sessionId: a, stack: c }
   if (/^leg\d{2}$/.test(a) && parts.length === 2) return { page: 'legislatureBoth', lang, legislature: a.slice(3) }
@@ -76,6 +80,11 @@ export function sessionPagePath(lang: Lang, scope: string | number): string {
   return `${base}${lang}/${scope}/`
 }
 
+// Geschäfte der Session beider Räte, Ziel von «Geschäfte» im Kopf
+export function sessionBusinessesPath(lang: Lang, sessionId: string | number): string {
+  return `${base}${lang}/${sessionId}/businesses/`
+}
+
 // Stapel der Session-Stories (12.12.2026): Seite mit allen Karten, Ziel der Kacheln ohne JavaScript
 export function storiesPath(lang: Lang, sessionId: string | number, stack: string): string {
   return `${base}${lang}/${sessionId}/stories/${stack}/`
@@ -85,6 +94,7 @@ export function storiesPath(lang: Lang, sessionId: string | number, stack: strin
 export function legislaturePagePath(lang: Lang, legislature: string | number): string {
   return `${base}${lang}/leg${legislature}/`
 }
+
 
 export function businessPath(lang: Lang, businessId: string | number): string {
   return `${base}${lang}/business/${businessId}/`
