@@ -1,4 +1,5 @@
-"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0): Pipeline gegen Nachrechnung.
+"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0, Übersteuern harter Regeln 0.18.0):
+Pipeline gegen Nachrechnung.
 
 Dateien aus einem Lauf mit Attrappen (die KI-Prüfung meldet die Zusammenfassung), ein Entwurf
 aus dem Dashboard über `pipeline.texts apply-draft` (Freigabe ohne Bearbeitung, Ablehnung,
@@ -259,3 +260,54 @@ def test_export_older_than_the_file_is_not_compared(files):
     _apply(files, _hand_draft(files))
     assert _texts(before, APPROVED)["fileHash"] != _file_hash(files, APPROVED)
     assert _recount(before, files) == set()
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="checks/texts.py kennt review.kinds.overrides (texts.yaml 0.18.0) noch nicht: eigener "
+    "Auftrag an den Agent checks nach docs/texte.md",
+)
+def test_overridden_hard_rules_pass_the_recount(files):
+    """Harte Regeln von Hand übersteuert (override im Entwurf): an einer Textart (Satz ohne Beleg
+    und Name in de, erfundener Name aus den Testdaten) erscheint die Zusammenfassung; der Export
+    behält die Form von review.kinds, die Nachrechnung muss ihn bestehen."""
+    every = list(LANGS)
+    named = "Laut Muster soll das Gesetz gelten."
+    drafts = {
+        APPROVED: _draft(
+            files,
+            APPROVED,
+            actions=[
+                {
+                    "kind": "summary",
+                    "action": "approve",
+                    "languages": every,
+                    "override": {"de": ["sentence_without_fact"]},
+                }
+            ],
+            edits=[{"kind": "summary", "lang": "de", "sentence": 1, "text": EDIT_DE, "facts": []}],
+        ),
+        EDITED: _draft(
+            files,
+            EDITED,
+            actions=[
+                {
+                    "kind": "summary",
+                    "action": "approve",
+                    "languages": every,
+                    "override": {"de": ["person_name"]},
+                }
+            ],
+            edits=[
+                {"kind": "summary", "lang": "de", "sentence": 1, "text": named, "facts": ["f1"]}
+            ],
+        ),
+    }
+    _apply(files, drafts)
+    rep = _export(files)
+    for b in IDS:
+        t = _texts(rep, b)
+        assert "withheld" not in t["checks"] and t["checks"]["status"] == "warn"
+        assert t["review"]["kinds"] == {"summary": {"date": TODAY, "languages": every}}
+        _schema_ok(t)
+    assert _recount(rep, files) == set()

@@ -7,9 +7,11 @@ review.kinds, review.history, die Sätze, checks.ai.kindHashes (Nachtrag vor der
 und die Befunde der Regeln (danach neu, mit Rohdaten). Kein Sprachmodell.
 
 Die Zusammenfassung ist öffentlich (Log, Commit): Nummer, Textart, Aktion, Sprachen, Nummern
-der Sätze und neue harte Befunde, nie Satztext und nie Namen. Eine Bearbeitung, die einen Befund
-person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen von Ratsmitgliedern dürfen nie
-ins öffentliche Repo.
+der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext und nie Namen. Eine
+Bearbeitung, die einen Befund person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen
+von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.18.0): Derselbe Entwurf
+gibt diese Textart in dieser Sprache frei und übersteuert person_name ausdrücklich (override),
+die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist.
 """
 
 import copy
@@ -24,7 +26,9 @@ from . import store
 from .checks import (
     apply_rule_checks,
     fail_findings,
+    finding_overridden,
     hand_languages,
+    hand_overrides,
     kind_hashes,
     lang_hash,
     rule_findings,
@@ -60,6 +64,8 @@ class Change:
     action: str  # approve, reject, reset, edit
     languages: list[str]
     sentences: list[int] = field(default_factory=list)
+    # approve: übersteuerte harte Regeln pro Sprache (nur Sprachen mit Regeln)
+    overridden: dict[str, list[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -105,7 +111,7 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
             at = f"{where}, Aktion {i}"
             if not isinstance(a, dict):
                 raise DraftError(f"{at}: Objekt erwartet")
-            _keys(a, {"kind", "action", "languages"}, at)
+            _keys(a, {"kind", "action", "languages", "override"}, at)
             kind, action = a.get("kind"), a.get("action")
             if kind not in TEXT_KINDS:
                 raise DraftError(f"{at}: unbekannte Textart {kind!r}")
@@ -125,8 +131,12 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
                     raise DraftError(
                         f"{at}: approve braucht languages, je einmal aus {', '.join(langs)}"
                     )
+                if "override" in a:
+                    _check_override(a["override"], chosen, settings, at)
             elif chosen:
                 raise DraftError(f"{at}: {action} ohne languages")
+            elif "override" in a:
+                raise DraftError(f"{at}: {action} ohne override")
         seen_edits: set[tuple] = set()
         for i, e in enumerate(edits, start=1):
             at = f"{where}, Bearbeitung {i}"
@@ -165,6 +175,44 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
                 raise DraftError(f"{at}: facts muss eine Liste von Beleg-IDs sein, je einmal")
         out[int(key)] = {"base": base, "actions": actions, "edits": edits}
     return out
+
+
+def _hard_list(settings: TextSettings) -> list[str]:
+    """review.hard_checks in der Reihenfolge der Konfiguration (ohne Eintrag: jede Regel)."""
+    raw = (settings.raw.get("review") or {}).get("hard_checks")
+    return [str(x) for x in raw] if raw is not None else ["jede Regel"]
+
+
+def _normal_checks(checks, settings: TextSettings) -> list[str]:
+    """Regeln eines override in fester Folge: wie review.hard_checks, übrige nach Code."""
+    order = {c: i for i, c in enumerate(_hard_list(settings))}
+    return sorted(set(checks), key=lambda c: (order.get(c, len(order)), c))
+
+
+def _check_override(override, chosen: list[str], settings: TextSettings, at: str) -> None:
+    """override einer Freigabe: {Sprache: [harte Regel, …]}, nicht leer; jede Sprache bekannt
+    und unter languages der Aktion, jede Liste nicht leer, jede Regel hart (review.hard_checks)
+    und je Sprache einmal."""
+    if not isinstance(override, dict) or not override:
+        raise DraftError(f"{at}: override muss ein Objekt {{Sprache: [Regeln]}} sein, nicht leer")
+    # Die Meldung ist öffentlich: unbekannte Werte nicht wiederholen
+    for lang, checks in override.items():
+        if lang not in settings.languages:
+            raise DraftError(
+                f"{at}: override mit unbekannter Sprache (nur {', '.join(settings.languages)})"
+            )
+        if lang not in chosen:
+            raise DraftError(f"{at}: override {lang} ohne Freigabe dieser Sprache (languages)")
+        if not isinstance(checks, list) or not checks:
+            raise DraftError(f"{at}: override {lang} braucht eine Liste harter Regeln")
+        known = [x for x in checks if isinstance(x, str) and settings.is_hard(x)]
+        if len(known) != len(checks):
+            raise DraftError(
+                f"{at}: override {lang}: nur harte Regeln aus review.hard_checks "
+                f"({', '.join(_hard_list(settings))})"
+            )
+        if len(set(checks)) != len(checks):
+            raise DraftError(f"{at}: override {lang}: Regel doppelt")
 
 
 def _entry(review: dict, kind: str) -> dict:
@@ -213,6 +261,12 @@ def apply_business(
     if ai and not ai.get("kindHashes") and ai.get("textsHash") == texts_hash(record):
         ai["kindHashes"] = kind_hashes(record, settings)
     valid = {kind: hand_languages(record, kind, settings) for kind in TEXT_KINDS}
+    valid_over = {kind: hand_overrides(record, kind, settings, valid[kind]) for kind in TEXT_KINDS}
+    actions = {a["kind"]: a for a in draft["actions"]}
+
+    def override(kind: str) -> dict[str, list[str]]:
+        a = actions.get(kind) or {}
+        return (a.get("override") or {}) if a.get("action") == "approve" else {}
 
     # Bearbeitungen: Satznummern nach dem Stand der Datei; erst ersetzen, dann löschen
     changes: list[Change] = []
@@ -260,8 +314,10 @@ def apply_business(
 
     # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo: Hat eine Textart in einer
     # Sprache nach der Bearbeitung mehr Befunde person_name als vorher, ist der ganze Entwurf
-    # ungültig (keine Datei geändert). Andere neue harte Befunde stehen nur in der
-    # Zusammenfassung. Die Meldung nennt weder Satz noch Namen.
+    # ungültig (keine Datei geändert), ausser derselbe Entwurf gibt sie in dieser Sprache frei
+    # und übersteuert person_name (die Redaktion bestätigt: kein Ratsmitglied genannt). Andere
+    # neue harte Befunde stehen nur in der Zusammenfassung. Die Meldung nennt weder Satz noch
+    # Namen.
     if edited:
         if before_names is None:
             raise DraftError(
@@ -275,6 +331,9 @@ def apply_business(
             " ".join(str(x) for x in key if x)
             for key in order
             if after_names.get(key, 0) > before_names.get(key, 0)
+            and not (
+                key[0] in TEXT_KINDS and "person_name" in override(key[0]).get(key[1] or "", [])
+            )
         ]
         if named:
             raise DraftError(
@@ -285,7 +344,6 @@ def apply_business(
                 )
             )
 
-    actions = {a["kind"]: a for a in draft["actions"]}
     kinds = review.setdefault("kinds", {})
     for kind in TEXT_KINDS:
         action = actions.get(kind)
@@ -322,23 +380,54 @@ def apply_business(
         # Gültige frühere Freigaben bleiben (bearbeitete Sprachen gelten neu)
         keep = set(valid[kind]) - mine
         new_langs = keep | chosen | mine
-        if not new_langs or (not mine and chosen <= keep):
+        # Übersteuern: Eine neue Freigabe einer Sprache ersetzt ihr override, eine Bearbeitung
+        # ohne neue Freigabe lässt es verfallen, übrige gültige Freigaben behalten ihres
+        asked = override(kind)
+        before_over = valid_over[kind]
+        new_over: dict[str, list[str]] = {}
+        for lang in langs:
+            if lang in chosen:
+                checks = _normal_checks(asked.get(lang) or [], settings)
+            elif lang in keep:
+                checks = _normal_checks(before_over.get(lang) or [], settings)
+            else:
+                checks = []
+            if checks:
+                new_over[lang] = checks
+        # Eine Bearbeitung gibt ihre Sprache schon frei (Eintrag edited im Verlauf); eine
+        # Freigabe steht im Verlauf, wenn sie eine Sprache neu freigibt oder ihr override ändert
+        logged = [
+            lang
+            for lang in langs
+            if lang in chosen
+            and (
+                (lang not in keep and lang not in mine)
+                or (lang in keep and set(new_over.get(lang, [])) != set(before_over.get(lang, [])))
+                or (lang in mine and new_over.get(lang))
+            )
+        ]
+        if not new_langs or (not mine and not logged):
             continue  # nichts Neues
         current = _entry(review, kind)
-        kinds[kind] = {
+        entry = {
             "status": "approved",
             "date": today,
             "languages": [lang for lang in langs if lang in new_langs],
             "hashes": {lang: lang_hash(record, kind, lang) for lang in langs if lang in new_langs},
-            "edited": [lang for lang in langs if lang in mine | set(current.get("edited") or [])],
         }
-        # Eine Bearbeitung gibt ihre Sprache schon frei (Eintrag edited im Verlauf)
-        added = [lang for lang in langs if lang in chosen - keep - mine]
-        if added:
-            changes.append(Change(number, kind, "approve", added))
-            review.setdefault("history", []).append(
-                {"date": today, "kind": kind, "action": "approved", "languages": added}
-            )
+        if new_over:
+            entry["overrides"] = new_over
+        entry["edited"] = [
+            lang for lang in langs if lang in mine | set(current.get("edited") or [])
+        ]
+        kinds[kind] = entry
+        if logged:
+            shown = {lang: new_over[lang] for lang in logged if lang in new_over}
+            changes.append(Change(number, kind, "approve", logged, overridden=shown))
+            item = {"date": today, "kind": kind, "action": "approved", "languages": logged}
+            if shown:
+                item["overridden"] = shown
+            review.setdefault("history", []).append(item)
     if not kinds:
         review.pop("kinds", None)
     if not changes:
@@ -350,13 +439,20 @@ def apply_business(
     }
     apply_rule_checks(record, settings, source, names)
     after_hard = _hard_keys(record, settings)
+    lifted = {
+        (x.get("check"), x.get("lang"), x.get("text"))
+        for x in fail_findings(record, settings)
+        if finding_overridden(record, x, settings)
+    }
+    word = settings.review_text("labels", "overridden")
     new_hard = []
     for key, count in sorted(after_hard.items(), key=lambda kv: tuple(str(v) for v in kv[0])):
         if count > before_hard.get(key, 0):
             check, lang, kind = key
             where = ", ".join(str(x) for x in (kind, lang) if x)
             label = settings.review_text("labels", check)
-            new_hard.append(f"{number}: {check} ({label}){f', {where}' if where else ''}")
+            note = f", {word}" if key in lifted else ""
+            new_hard.append(f"{number}: {check} ({label}){f', {where}' if where else ''}{note}")
     return record, changes, new_hard
 
 
@@ -418,9 +514,22 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
             f"{', '.join(c.languages) or '–'} | {sentences} |"
         )
     lines.append("")
+    overridden = [
+        f"- {c.number} {c.kind} {lang}: {', '.join(checks)}"
+        for c in result.changes
+        for lang, checks in c.overridden.items()
+    ]
+    if overridden:
+        lines += [
+            "Harte Regeln von Hand übersteuert (gelten als geprüft, solange der Text gleich "
+            "bleibt, docs/texte.md):",
+            *overridden,
+            "",
+        ]
     if result.hard:
         lines += [
-            "Neue harte Befunde (sperren auch nach der Freigabe, docs/texte.md):",
+            "Neue harte Befunde (sperren auch nach der Freigabe, ausser von Hand übersteuert, "
+            "docs/texte.md):",
             *[f"- {x}" for x in result.hard],
             "",
         ]
@@ -434,7 +543,9 @@ def commit_lines(result: Result) -> list[str]:
     out = []
     for c in result.changes:
         langs = f" ({', '.join(c.languages)})" if c.languages else ""
-        out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}")
+        over = "; ".join(f"{lang}: {', '.join(checks)}" for lang, checks in c.overridden.items())
+        over = f", übersteuert {over}" if over else ""
+        out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}{over}")
     return out
 
 

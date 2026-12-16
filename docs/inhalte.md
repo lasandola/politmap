@@ -143,9 +143,12 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Freigeben:** pro Textart, die Sprachen einzeln abhaken. Eine Freigabe von Hand lässt die Textart in
   dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
   ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
-  Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter: Das Häkchen ist für diese
-  Sprache aus, mit dem Grund daneben («harte Regel: …, zuerst bearbeiten»), auch wenn keine Sprache
-  bleibt. Irrt eine harte Regel, wird die Regel per Pull Request korrigiert. Vorgewählt sind nur
+  Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter, ausser die Freigabe
+  übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml` 0.18.0, `override`
+  im Entwurf, docs/texte.md «Freigabe von Hand»); das Übersteuern verfällt wie die Freigabe mit jeder
+  Änderung des Texts, eine andere harte Regel sperrt wieder, und «Text fehlt» lässt sich nie
+  übersteuern. Solange die Oberfläche das Übersteuern nicht anbietet, ist das Häkchen für eine Sprache
+  mit hartem Befund aus, mit dem Grund daneben («harte Regel: …, zuerst bearbeiten»). Vorgewählt sind nur
   Sprachen ohne gültige Freigabe; gültig freigegebene stehen abgehakt und aus da (eine neue Freigabe
   fügt Sprachen hinzu, aufheben geht nur mit «Eingriff aufheben»). «Von Hand freigegeben» zeigt das
   Dashboard nur, wo die Freigabe gilt (`langs` = `hand`, Hash passt); eine verfallene Sprache steht als

@@ -5,7 +5,8 @@ content/businesses/, die Exporte der Sessionen (<rat>-<session>.json) und auf Wu
 Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion liegt: Sie
 enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
 Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
-Export.
+Export. Von Hand übersteuerte harte Regeln (seit 0.18.0) stehen pro Textart und Sprache unter
+kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard.
 """
 
 import json
@@ -25,6 +26,8 @@ from .checks import (
     RELEASED,
     KindRelease,
     ai_findings_as_rules,
+    finding_overridden,
+    hand_overrides,
     release_state,
 )
 from .settings import TEXT_KINDS, TextSettings
@@ -185,8 +188,9 @@ def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> li
 
 
 def _findings(record: dict, settings: TextSettings) -> list[dict]:
-    """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung und «hard». Das
-    Detail nennt keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
+    """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung, «hard» und
+    «overridden» (harter Befund überall, wo er gilt, von Hand übersteuert). Das Detail nennt
+    keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
     checks = record.get("checks") or {}
     out = []
     for source, items in (
@@ -204,6 +208,7 @@ def _findings(record: dict, settings: TextSettings) -> list[dict]:
                     "label": settings.review_text("labels", check),
                     "level": level,
                     "hard": level == "fail" and settings.is_hard(check),
+                    "overridden": finding_overridden(record, x, settings),
                     "source": source,
                     "lang": x.get("lang"),
                     "kind": x.get("text"),
@@ -270,6 +275,7 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
         if note := rw.get("stopped") or rw.get("error"):
             parts.append(str(note))
         out.append({"what": "neu geschrieben", "date": rw.get("date"), "detail": " · ".join(parts)})
+    word = settings.review_text("labels", "overridden")
     for x in (record.get("review") or {}).get("history") or []:
         kind = x.get("kind")
         detail = settings.review_text("kind_labels", kind) if kind else ""
@@ -277,6 +283,14 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
             detail += f": {', '.join(x['languages'])}"
         if x.get("sentences"):
             detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
+        over = x.get("overridden")
+        if isinstance(over, dict) and over:
+            parts = [
+                f"{lang} {', '.join(settings.review_text('labels', c) for c in checks)}"
+                for lang, checks in over.items()
+                if isinstance(checks, list)
+            ]
+            detail += f" · {word}: {'; '.join(parts)}"
         out.append(
             {
                 "what": HISTORY.get(x.get("action"), str(x.get("action"))),
@@ -314,11 +328,13 @@ def business_entry(
     for kind in TEXT_KINDS:
         kr = rel.kinds[kind]
         kind_state = {"ohne": "ohne", "abgelehnt": "abgelehnt"}.get(state, STATES[kr.state])
+        over = hand_overrides(record, kind, settings) if settings.release_per_kind else {}
         kinds[kind] = {
             "state": kind_state,
             "online": kind in online,
             "why": [] if state == "ohne" else _why(record, kind, kr, settings),
             "langs": {} if state == "ohne" else {k: STATES[v] for k, v in kr.langs.items()},
+            "overridden": {} if state == "ohne" else over,
         }
     texts = record.get("texts") or {}
     rewrite = (record.get("generated") or {}).get("rewrite") or {}
@@ -371,7 +387,8 @@ def open_entry(bid: int, info: dict, sessions: list[int]) -> dict:
         "state": "offen",
         "error": None,
         "kinds": {
-            k: {"state": "offen", "online": False, "why": [], "langs": {}} for k in TEXT_KINDS
+            k: {"state": "offen", "online": False, "why": [], "langs": {}, "overridden": {}}
+            for k in TEXT_KINDS
         },
         "texts": {},
         "facts": {},

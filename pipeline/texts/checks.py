@@ -2,7 +2,8 @@
 
 Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht, Befunde
 ohne Textart sperren das ganze Geschäft; einen weichen Befund hebt eine gültige Freigabe von
-Hand in seiner Sprache auf, release_state) oder warn (Hinweis für das Review).
+Hand in seiner Sprache auf, einen harten nur eine, die ihn ausdrücklich übersteuert,
+release_state) oder warn (Hinweis für das Review).
 Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
 (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
@@ -267,6 +268,54 @@ def hand_languages(record: dict, kind: str, settings: TextSettings) -> list[str]
         for lang in settings.languages
         if lang in listed and hashes.get(lang) == lang_hash(record, kind, lang)
     ]
+
+
+def hand_overrides(
+    record: dict, kind: str, settings: TextSettings, hand: list[str] | None = None
+) -> dict[str, list[str]]:
+    """Gültig übersteuerte harte Regeln O(K, L) (seit 0.18.0): review.kinds[kind].overrides[L]
+    für jede Sprache L, in der die Textart gültig von Hand freigegeben ist (hand_languages).
+    Verfällt die Freigabe einer Sprache (Text geändert), verfällt auch ihr Übersteuern. Nur
+    Sprachen mit mindestens einer Regel, Regeln wie gespeichert (Texte, keine anderen Werte)."""
+    entry = ((record.get("review") or {}).get("kinds") or {}).get(kind) or {}
+    stored = entry.get("overrides") if entry.get("status") == "approved" else None
+    if not isinstance(stored, dict) or not stored:
+        return {}
+    hand = hand_languages(record, kind, settings) if hand is None else hand
+    out = {}
+    for lang in hand:
+        checks = stored.get(lang)
+        if isinstance(checks, list) and (names := [x for x in checks if isinstance(x, str)]):
+            out[lang] = names
+    return out
+
+
+def _lifted(finding: dict, langs: list[str], over: dict[str, list[str]]) -> bool:
+    """Steht der check des Befunds in O(K, L) jeder der Sprachen langs?"""
+    check = finding.get("check")
+    return bool(langs) and all(check in over.get(lang, ()) for lang in langs)
+
+
+def finding_overridden(record: dict, finding: dict, settings: TextSettings) -> bool:
+    """Ist ein harter Befund fail überall, wo er gilt, von Hand übersteuert (Dashboard)? An einer
+    Textart K: in jeder Sprache, für die er gilt (seine oder ohne lang alle), steht sein check
+    in O(K, L). Ohne Textart: Jede nicht abgelehnte Textart ist voll von Hand freigegeben und
+    hat den check in O(K, L) jeder Sprache, und es gibt mindestens eine solche Textart. Weiche
+    Befunde und Hinweise: nie (eine Freigabe hebt weiche ohne Übersteuern auf)."""
+    if finding.get("level") != "fail" or not settings.is_hard(finding.get("check", "")):
+        return False
+    if not settings.release_per_kind:
+        return False
+    langs = settings.languages
+    kind = finding.get("text")
+    if kind in TEXT_KINDS:
+        applies = [finding["lang"]] if finding.get("lang") else list(langs)
+        return _lifted(finding, applies, hand_overrides(record, kind, settings))
+    entries = (record.get("review") or {}).get("kinds") or {}
+    open_kinds = [k for k in TEXT_KINDS if (entries.get(k) or {}).get("status") != "rejected"]
+    return bool(open_kinds) and all(
+        _lifted(finding, langs, hand_overrides(record, k, settings)) for k in open_kinds
+    )
 
 
 def _sentences(record: dict, lang: str, kind: str) -> list[dict]:
@@ -756,7 +805,8 @@ def fail_findings(record: dict, settings: TextSettings) -> list[dict]:
 
 # Freigabe pro Textart und Sprache (docs/texte.md, «Freigabe pro Textart» und «Freigabe von
 # Hand»). Ausgang pro Textart und Sprache: released (automatisch), hand (gültig von Hand
-# freigegeben), blocked (gesperrt), missing (kein Satz), rejected (von Hand abgelehnt).
+# freigegeben, auch mit übersteuerten harten Befunden), blocked (gesperrt), missing (kein Satz),
+# rejected (von Hand abgelehnt).
 RELEASED, HAND, BLOCKED, MISSING, REJECTED = "released", "hand", "blocked", "missing", "rejected"
 PUBLISHED_REVIEW = ("unreviewed", "reviewed")
 
@@ -765,13 +815,15 @@ PUBLISHED_REVIEW = ("unreviewed", "reviewed")
 class KindRelease:
     """Ausgang einer Textart: state und langs (pro Sprache) wie oben. findings: die Befunde
     fail, die sie sperren (mit «hard»), auch solche ohne Textart. reasons: weitere Gründe
-    (Codes aus review.reasons). hand: gültig von Hand freigegebene Sprachen."""
+    (Codes aus review.reasons). hand: gültig von Hand freigegebene Sprachen. overrides: gültig
+    übersteuerte harte Regeln pro Sprache (hand_overrides)."""
 
     state: str
     langs: dict[str, str]
     findings: list[dict] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
     hand: list[str] = field(default_factory=list)
+    overrides: dict[str, list[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -824,10 +876,13 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
 
     Mit release.per_kind gilt für jede Textart K und Sprache L: K ist nicht abgelehnt
     (review.kinds), L hat Sätze, kein harter Befund fail (review.hard_checks) an K in L oder
-    ohne Sprache, kein weicher Befund fail an K in L oder ohne Sprache, ausser K ist in L
-    gültig von Hand freigegeben (hand_languages). Ein Befund fail ohne Textart sperrt alle
-    Textarten, wenn er hart ist, sonst jede, die nicht in allen Sprachen gültig von Hand
-    freigegeben ist. Bei checks.status fail muss die KI-Prüfung für K aktuell sein
+    ohne Sprache, ausser K ist in L gültig von Hand freigegeben und übersteuert seinen check
+    (hand_overrides, seit 0.18.0), kein weicher Befund fail an K in L oder ohne Sprache, ausser
+    K ist in L gültig von Hand freigegeben (hand_languages). Ein Befund fail ohne Textart sperrt
+    jede Textart, die nicht in allen Sprachen gültig von Hand freigegeben ist; ist er hart,
+    auch eine voll freigegebene, ausser sie übersteuert seinen check in jeder Sprache. Ohne
+    Satz in L hilft keine Freigabe (missing_text). Bei checks.status fail muss die KI-Prüfung
+    für K aktuell sein
     (ai_current) und aus einer anderen, bekannten Modellfamilie stammen, ausser K ist in allen
     Sprachen gültig von Hand freigegeben. K erscheint, wenn das für alle Sprachen gilt.
     Danach: Ist der Teaser nicht frei, erscheint nichts; ist die Zusammenfassung nicht frei,
@@ -860,9 +915,13 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
             )
             continue
         hand = hand_languages(record, kind, settings) if per_kind else []
+        over = hand_overrides(record, kind, settings, hand) if per_kind else {}
         full = set(hand) >= set(langs)
-        # Befund ohne Textart: hart sperrt er alles, weich jede Textart ohne volle Freigabe
-        whole_block = [x for x in whole if x["hard"] or not full]
+        # Befund ohne Textart: weich sperrt er jede Textart ohne volle Freigabe, hart auch eine
+        # voll freigegebene, ausser sie übersteuert ihn in jeder Sprache
+        whole_block = [
+            x for x in whole if not full or (x["hard"] and not _lifted(x, list(langs), over))
+        ]
         blocking = list(whole_block)
         reasons = []
         if state == "fail" and not full and (code := _ai_problem(record, kind, settings)):
@@ -870,8 +929,16 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
         own = [x for x in failing if x.get("text") == kind]
         lang_state = {}
         for lang in langs:
+            # hart: gesperrt, ausser in L übersteuert (dann ist L auch gültig freigegeben);
+            # weich: gesperrt, ausser in L gültig von Hand freigegeben
             mine = [
-                x for x in own if x.get("lang") in (lang, None) and (x["hard"] or lang not in hand)
+                x
+                for x in own
+                if x.get("lang") in (lang, None)
+                and (
+                    (x["hard"] and x.get("check") not in over.get(lang, ()))
+                    or (not x["hard"] and lang not in hand)
+                )
             ]
             blocking += [x for x in mine if x not in blocking]
             if not _sentences(record, lang, kind):
@@ -886,7 +953,7 @@ def release_state(record: dict, settings: TextSettings, source_hash: str | None 
             kind_state = HAND if full else RELEASED
         else:
             kind_state = BLOCKED
-        kinds[kind] = KindRelease(kind_state, lang_state, blocking, reasons, hand)
+        kinds[kind] = KindRelease(kind_state, lang_state, blocking, reasons, hand, over)
 
     def free(kind: str) -> bool:
         return kinds[kind].state in (RELEASED, HAND)

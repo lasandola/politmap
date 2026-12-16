@@ -61,7 +61,14 @@
 # 0.17.1 Zeitdeckel pro Lauf im Workflow (budget.max_minutes_per_run, 16.12.2026): Ein Lauf mit
 #        100 Geschäften brauchte über 5 Stunden; beim Zeitlimit des Jobs (6 Stunden) gingen alle
 #        bezahlten Texte verloren. Ändert keinen Text und keine Prüfung.
-version: "0.17.1"
+# 0.18.0 Harte Regeln von Hand übersteuern (Entscheid 16.12.2026: «harte Regeln von Hand
+#        übersteuern können bei Bedarf, komplett»): Eine Freigabe nennt pro Sprache die harten
+#        Regeln, die als von Hand geprüft gelten (override im Entwurf, review.kinds.overrides).
+#        Gilt nur mit gültiger Freigabe (Hash), verfällt mit jeder Änderung des Texts; ein neuer
+#        harter Befund einer anderen Regel sperrt wieder. Ohne Satz hilft nichts (missing_text).
+#        Eine Bearbeitung mit neuem person_name geht nur mit override person_name im selben
+#        Entwurf. Ändert keinen Text, keine Prüfung und keinen Export.
+version: "0.18.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -255,10 +262,12 @@ release:
 # Mensch gibt eine Textart pro Sprache frei (review.kinds in content/businesses/<id>.yaml), lehnt
 # sie ab oder bearbeitet Sätze; eine Bearbeitung gibt die Sprache frei. Eine Freigabe gilt nur,
 # solange die Sätze (Text und Belege) gleich sind wie bei der Freigabe (Hash je Sprache).
-# hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe (Entscheid
-# 16.12.2026). Irrt eine harte Regel, wird die Regel per Pull Request korrigiert, nicht
-# übersteuert. Alle übrigen Befunde fail (Regeln, KI-Prüfung, ai_check_outdated) sind weich: Sie
-# sperren eine Textart in einer Sprache nur, solange sie dort nicht gültig von Hand freigegeben ist.
+# hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe, ausser die
+# Freigabe übersteuert sie ausdrücklich pro Sprache (override, seit 0.18.0, Entscheid 16.12.2026;
+# bis 0.17.1 liess sich eine harte Regel nicht übersteuern). Alle übrigen Befunde fail (Regeln,
+# KI-Prüfung, ai_check_outdated) sind weich: Sie sperren eine Textart in einer Sprache nur,
+# solange sie dort nicht gültig von Hand freigegeben ist. missing_text lässt sich nie übersteuern:
+# Ohne Satz gibt es nichts freizugeben.
 review:
   hard_checks:
     - person_name
@@ -277,7 +286,9 @@ review:
     summary: Zusammenfassung
     summaryEasy: einfache Sprache
   # Befunde (check) und ihre Bezeichnung. Ohne Eintrag zeigt das Dashboard den Code.
+  # overridden ist kein Befund: Bezeichnung eines von Hand übersteuerten harten Befunds (0.18.0).
   labels:
+    overridden: übersteuert
     missing_text: Text fehlt
     wrong_language: falsche Sprache
     unknown_fact: Beleg unbekannt
