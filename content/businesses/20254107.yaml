@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 25.4107, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254107
+number: '25.4107'
+title:
+  de: Einhaltung des humanitären Völkerrechts in Gaza
+  fr: Respect du droit international humanitaire à Gaza
+  it: Rispetto del diritto internazionale umanitario a Gaza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einhaltung des humanitären Völkerrechts in Gaza.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt einen raschen humanitären Zugang zum Gazastreifen sowie den Zugang zu allen festgehaltenen Personen und Geiseln.
+      facts: [f2]
+    - text: Laut Begründung herrscht seit dem 22. August 2025 eine Hungersnot, die eine halbe Million Zivilpersonen betrifft.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Hilfe für den Gazastreifen.
+      facts: [f2]
+    - text: Es soll ein schneller Zugang für humanitäre Hilfe möglich sein.
+      facts: [f2]
+    - text: Auch der Zugang zu Geiseln und anderen Gefangenen wird gefordert.
+      facts: [f2]
+    - text: Laut Begründung gibt es dort seit dem 22. August 2025 eine Hungersnot.
+      facts: [f3]
+    - text: Laut Begründung sind davon eine halbe Million Zivilpersonen betroffen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande le respect du droit international humanitaire à Gaza.
+      facts: [f2]
+    summary:
+    - text: La Motion demande un accès humanitaire rapide à la bande de Gaza ainsi que l'accès à toutes les personnes détenues et aux otages.
+      facts: [f2]
+    - text: Selon le développement, une famine affectant un demi-million de civils règne depuis le 22 août 2025.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion demande de l'aide pour la bande de Gaza.
+      facts: [f2]
+    - text: L'aide humanitaire doit pouvoir y accéder rapidement.
+      facts: [f2]
+    - text: L'accès aux otages et aux autres détenus est aussi demandé.
+      facts: [f2]
+    - text: Selon le développement, il y a une famine depuis le 22 août 2025.
+      facts: [f3]
+    - text: Selon le développement, un demi-million de civils sont touchés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione richiede il rispetto del diritto internazionale umanitario a Gaza.
+      facts: [f2]
+    summary:
+    - text: La Mozione chiede un rapido accesso umanitario alla Striscia di Gaza e l'accesso a tutte le persone detenute e agli ostaggi.
+      facts: [f2]
+    - text: Secondo la motivazione, dal 22 agosto 2025 vige una carestia che colpisce mezzo milione di civili.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede aiuto per la Striscia di Gaza.
+      facts: [f2]
+    - text: Deve essere possibile un rapido accesso per l'aiuto umanitario.
+      facts: [f2]
+    - text: Viene chiesto anche l'accesso agli ostaggi e agli altri detenuti.
+      facts: [f2]
+    - text: Secondo la motivazione, lì vige una carestia dal 22 agosto 2025.
+      facts: [f3]
+    - text: Secondo la motivazione, ne sono colpite mezzo milione di persone civili.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der geforderten Resolution ist ein rascher humanitärer Zugang zum Gazastreifen sowie der Zugang zu allen festgehaltenen Personen und Geiseln.
+  quote: um einen raschen und ungehinderten humanitären Zugang zum Gazastreifen sowie uneingeschränkten Zugang zu allen festgehaltenen Personen, einschliesslich der Geiseln, zu erwirken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass laut der IPC-Skala der Vereinten Nationen seit dem 22. August 2025 eine Hungersnot im Gazastreifen herrscht, die eine halbe Million Zivilpersonen betrifft.
+  quote: Seit dem 22. August 2025 herrscht laut der IPC-Skala (Integrated Food Security Phase Classification) der Vereinten Nationen im Gazastreifen eine Hungersnot (Phase 5), von der eine halbe Million Zivilistinnen und Zivilisten betroffen sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, 23 Millionen Franken für humanitäre Hilfe in Gaza sowie für die Entsendung von Experten in verschiedenen Fachbereichen freizugeben.
+  quote: Das EDA wird dazu sofort 23 Mio. Franken freigeben, einerseits für die humanitäre Hilfe in Gaza, andererseits für die Entsendung von Expertinnen und Experten in den Bereichen humanitäre Hilfe, humanitäres Völkerrecht, Entwaffnung und Entminung.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a8f8610a2c5e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11410
+      outputTokens: 2498
+      seconds: 103.7
+      calls: 7
+      chf: 0.01434
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«il y a»: Der deutsche Satz sagt ''gibt es dort'', die Übersetzung sagt ''il y a'' ohne ''dort/là'', aber der entscheidende Unterschied ist: Der deutsche Satz sagt ''gibt es dort'', die Übersetzung lässt ''dort'' weg. Allerdings ist das kein Befund. Neubetrachtung: Der deutsche Satz sagt ''gibt es dort'', die Übersetzung sagt ''il y a'' ohne Ortsangabe. Aber ''dort'' ist implizit. Kein Befund. Warte: Der deutsche Satz hat ''dort'' explizit, die Übersetzung nicht. Aber das ist ''omission'' nur wenn relevant. Tatsächlich: Der deutsche Satz sagt ''gibt es dort seit dem 22. August 2025 eine Hungersnot'', die Übersetzung ''il y a une famine depuis le 22 août 2025''. ''Il y a'' entspricht ''es gibt'', ''depuis'' entspricht ''seit''. Kein ''dort'' in der Übersetzung, aber das ist implizit durch den Kontext. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«aiuto»: Der deutsche Satz sagt ''Hilfe für den Gazastreifen'', die Übersetzung sagt ''aiuto per la Striscia di Gaza'' – ''aiuto'' entspricht ''Hilfe'', aber der deutsche Satz sagt ''fordert Hilfe'', während die Übersetzung ''chiede aiuto'' sagt. Das ist inhaltlich gleich. Warte – ''fordert'' vs ''chiede'' ist Modus, kein Befund. Aber: Der deutsche Satz sagt ''Hilfe für den Gazastreifen'', die Übersetzung ''aiuto per la Striscia di Gaza'' – das ist gleich. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, bei der Generalversammlung der Vereinten Nationen eine dringliche Resolution einzubringen oder sich für eine ähnliche Resolution einzusetzen.
+  quote: Der Bundesrat wird beauftragt, in Anwendung des gleichlautenden Artikels 1 der vier Genfer Konventionen zur Durchsetzung des humanitären Völkerrechts und gestützt auf seine Neutralität und seine guten Dienste bei der Generalversammlung der Vereinten Nationen eine dringliche Resolution einzubringen – oder, falls eine andere Partei eine ähnliche Resolution einbringen sollte, sich aktiv für diese einzusetzen
+  reason: Zitat hat 408 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b036c0269beb2f9c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254107
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16495
+    outputTokens: 1712
+    seconds: 35.9
+    calls: 8
+    chf: 0.003984
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Resolution»: Die Zitate sprechen nicht von einer ''Resolution'', sondern von einem raschen und ungehinderten humanitären Zugang sowie uneingeschränkten Zugang zu festgehaltenen Personen. Es handelt sich um eine Motion, nicht um eine Resolution.'
+    previous:
+      de.summary.1: Die Motion verlangt eine Resolution für einen raschen humanitären Zugang zum Gazastreifen sowie den Zugang zu allen festgehaltenen Personen und Geiseln.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

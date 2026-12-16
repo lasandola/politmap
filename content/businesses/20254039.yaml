@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 25.4039, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254039
+number: '25.4039'
+title:
+  de: Kein Familiennachzug bei Stellvertreterehen
+  fr: Pas de regroupement familial en cas de mariage par procuration
+  it: Nessun ricongiungimento familiare in caso di matrimonio per procura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Familiennachzug bei Stellvertreterehen verhindert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesänderungen und Massnahmen, um den Familiennachzug für Ehegatten zu verhindern, die in Abwesenheit mindestens eines Partners geheiratet haben. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Die Motion will den Familiennachzug bei Stellvertreterehen stoppen.
+      facts: [f1]
+    - text: Dabei heiraten Paare in Abwesenheit von mindestens einem Partner.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande d'empêcher le regroupement familial en cas de mariage par procuration.
+      facts: [f1]
+    summary:
+    - text: La motion demande des modifications législatives et des mesures pour empêcher le regroupement familial pour les conjoints qui ont été mariés en l'absence d'au moins l'un des partenaires. Le Conseil fédéral propose le rejet.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: La motion veut stopper le regroupement familial pour les mariages par procuration.
+      facts: [f1]
+    - text: Dans ce cas, les couples se marient sans au moins un partenaire.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede di impedire il ricongiungimento familiare in caso di matrimonio per procura.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche legislative e misure per impedire il ricongiungimento familiare ai coniugi che hanno contratto matrimonio in assenza di almeno un partner. Il Consiglio federale ne propone di respingere.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: La mozione vuole fermare il ricongiungimento familiare per i matrimoni per procura.
+      facts: [f1]
+    - text: In questi casi le coppie sposano in assenza di almeno un partner.
+      facts: [f1]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen und Massnahmen, um den Familiennachzug für Ehegatten zu verhindern, die durch Stellvertreterehen in Abwesenheit mindestens eines Partners geheiratet haben.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Gesetzesänderungen zu unterbreiten und alle nötigen Massnahmen zu ergreifen, damit kein Familiennachzug mehr erfolgt für Ehegatten, die mit sog. Stellvertreterehen in Abwesenheit zumindest eines Ehegatten verheiratet worden sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei sogenannten Handschuhehen oft Frauen an Personen mit Aufenthaltsrecht in der Schweiz vermittelt werden, ohne dass eine freie Meinungsbildung möglich war.
+  quote: In der Praxis werden Frauen von Verwandten an jemanden mit Aufenthaltsrecht in der Schweiz vermittelt. Das Ehepaar hat sich oft noch nie oder letztmals als Kinder gesehen, so dass eine freie Meinungsbildung über die Eheschliessung nach hiesigen Massstäben nicht möglich ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führen solche Familiennachzüge häufig zu Problemen, welche die öffentliche Hand über Polizei, Frauenhäuser und Strafverfolgungsbehörden belasten.
+  quote: Das Zusammenleben nach einem solchen Familiennachzug führt häufig zu Problemen, wenn die Erwartungen an den Ehepartner nach Einreise nicht erfüllt werden. Dies wiederum belastet die Polizei, Frauenhäuser, Opferhilfe, Interventionsstellen, Strafverfolgungsbehörden zu Lasten der öffentlichen Hand.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein generelles Verbot des Familiennachzugs bei Stellvertreterehen eine unverhältnismässige Einschränkung des Rechts auf Achtung des Familienlebens darstellen.
+  quote: Ein generelles Verbot des Familiennachzugs für Ehegatten, die durch eine Stellvertretung geheiratet haben, d.h. in Abwesenheit mindestens eines der Ehepartner, würde eine unverhältnismässige Einschränkung des Rechts auf Achtung des Familienlebens darstellen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 60117288fc2e
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4285
+      outputTokens: 462
+      seconds: 15.1
+      calls: 3
+      chf: 0.003957
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein automatisches Verbot die Behörden daran hindern würde, die persönliche Situation der Betroffenen im Einzelfall zu prüfen.
+  quote: Ein automatisches Verbot des Familiennachzugs für die gesamte betroffene Personengruppe würde den schweizerischen Behörden nämlich jegliche Möglichkeit nehmen, die persönliche Situation der Betroffenen zu prüfen (Dauer der Ehe, Dauer eines früheren Aufenthalts in der Schweiz, familiäre Situation und insbesondere Vorhandensein von Kindern, Abhängigkeit von Sozialhilfe usw.) und somit in jedem Einzelfall die erforderliche Verhältnismässigkeitsprüfung vorzunehmen.
+  reason: Zitat hat 465 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9f353bcc1455749a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254039
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10423
+    outputTokens: 1320
+    seconds: 30.8
+    calls: 5
+    chf: 0.002613
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,362 @@
+# KI-Texte zu Geschäft 26.3520, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263520
+number: '26.3520'
+title:
+  de: Doppelbürger und Wehrpflicht
+  fr: Obligation de servir et doubles nationaux
+  it: Obbligo di prestare servizio militare e doppia cittadinanza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen die Erfüllung der Wehrpflicht durch Scheindienstleistungen im Ausland.
+      facts: [f1]
+    summary:
+    - text: Die Motion der Sicherheitspolitischen Kommission Nationalrat fordert, dass ausländische Militärdienstleistungen von Doppelbürgern nur bei Vergleichbarkeit mit dem Schweizer Dienst anerkannt werden.
+      facts: [f2]
+    - text: Bei nicht vergleichbaren Leistungen soll die Wehrpflichtersatzabgabe in vollem Mass zu bezahlen sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Doppelbürger.
+      facts: [f1]
+    - text: Dienste im Ausland sollen nur anerkannt werden, wenn sie mit dem Schweizer Dienst vergleichbar sind.
+      facts: [f2]
+    - text: Sonst müssen die Personen die Wehrpflichtersatzabgabe voll bezahlen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures contre l'accomplissement du service militaire via des pseudo-services à l'étranger.
+      facts: [f1]
+    summary:
+    - text: La motion de la CPS-N demande que les services militaires accomplis à l'étranger par des doubles nationaux ne soient reconnus que s'ils sont comparables au service en Suisse.
+      facts: [f2]
+    - text: En cas de prestations non comparables, la taxe d'exemption de servir devrait être payée dans son intégralité.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les doubles nationaux.
+      facts: [f1]
+    - text: Les services à l'étranger ne seraient reconnus que s'ils sont comparables au service suisse.
+      facts: [f2]
+    - text: Sinon, ces personnes doivent payer l'intégralité de la taxe d'exemption de servir.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede misure contro l'adempimento dell'obbligo militare tramite servizi fittizi all'estero.
+      facts: [f1]
+    summary:
+    - text: La mozione della Commissione della politica di sicurezza Consiglio nazionale chiede che i servizi militari prestati all'estero da persone con doppia cittadinanza siano riconosciuti solo se paragonabili al servizio svizzero.
+      facts: [f2]
+    - text: In caso di prestazioni non paragonabili, la tassa d'esenzione dall'obbligo militare dovrebbe essere pagata integralmente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per i doppii cittadini.
+      facts: [f1]
+    - text: I servizi all'estero devono essere paragonabili a quelli svizzeri per essere riconosciuti.
+      facts: [f2]
+    - text: Altrimenti le persone devono pagare l'intera tassa d'esenzione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen, damit schweizerische Doppelbürger die Wehrpflicht nicht durch Scheindienstleistungen im Ausland erfüllen können.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, damit schweizerische Doppelbürger die Wehrpflicht in der Schweiz nicht durch Scheindienstleistungen im Ausland erfüllen können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Rechtsgrundlagen sollen so angepasst werden, dass ausländische Dienstleistungen nur bei Vergleichbarkeit mit dem Schweizer Dienst anerkannt werden.
+  quote: Dafür sollen die entsprechenden Rechtsgrundlagen dahingehend angepasst werden, dass eine absolvierte militärische Dienstleistung von Doppelbürgern im Ausland in einem vergleichbaren Ausmass wie in der Schweiz geleistet werden muss, damit sie anerkannt wird.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bei nicht vergleichbaren Dienstleistungen im Ausland sollen Doppelbürger die Wehrpflichtersatzabgabe in der Schweiz voll bezahlen müssen.
+  quote: Wird die Dienstleistung im Ausland nicht als vergleichbar eingestuft, so müssen die entsprechenden Doppelbürger in der Schweiz die Wehrpflichtersatzabgabe in der Schweiz in vollem Mass bezahlen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Schweiz-Französische Doppelbürger die Wehrpflicht durch die Teilnahme an einer eintägigen Orientierungsveranstaltung in Frankreich umgehen können.
+  quote: In Frankreich gibt es keine Wehrpflicht und so ist es den Doppelbürgern möglich, in Frankreich nur an der Orientierungsveranstaltung teilzunehmen, wofür Teilnehmer eine Bestätigung erhalten. Diese Bestätigung für die Teilnahme an einem eintägigen Kurs wird von der Schweiz als geleistete Wehrpflicht anerkannt.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat er mit sieben Staaten Vereinbarungen über die gegenseitige Anerkennung der Erfüllung der Militärdienstpflicht von Doppelbürgern geschlossen.
+  quote: Darüber hinaus kann der Bundesrat gemäss Artikel 5 Absatz 3 MG mit anderen Staaten Vereinbarungen über die gegenseitige Anerkennung der Erfüllung der Militärdienstpflicht von Doppelbürgern abschliessen. Bis heute hat der Bundesrat mit sieben Staaten (inkl. Frankreich, Österreich, Deutschland und Italien) solche Vereinbarungen geschlossen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält das geforderte Vorgehen zur Beseitigung der Ungleichbehandlung für nicht verhältnismässig.
+  quote: Der Bundesrat beurteilt das geforderte Vorgehen zur Beseitigung dieser Ungleichbehandlung deshalb als nicht verhältnismässig.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine vollständige Gleichbehandlung der Dienste im In- und Ausland aufgrund unterschiedlicher Systeme für nicht vollständig umsetzbar.
+  quote: Abschliessend beurteilt der Bundesrat die geforderte Umsetzung einer vollständigen Gleichbehandlung der geleisteten Dienste im In- und Ausland als nicht vollständig umsetzbar.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 41dd2a84a633
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Wehrpflichtersatzabgabe»: Das Zitat nennt ''Wehrpflichtersatzabgabe'', nicht ''Wehrpflichtersatzabgabe'' – der Satz hat das Wort falsch geschrieben. Nein, warte: Beide sind identisch. Korrektur: Der Satz sagt ''Wehrpflichtersatzabgabe'', das Zitat sagt ''Wehrpflichtersatzabgabe''. Das ist identisch. Aber: Der Satz sagt ''Wehrpflichtersatzabgabe'', das Zitat sagt ''Wehrpflichtersatzabgabe in der Schweiz''. Nein, auch identisch. Erneute Prüfung: Der Satz hat ''Wehrpflichtersatzabgabe'', das Zitat hat ''Wehrpflichtersatzabgabe'' – das ist derselbe Begriff. Der Satz lässt ''in der Schweiz'' weg, was aber keine neue Tatsache ist. Verdict: ok'
+    usage:
+      inputTokens: 14561
+      outputTokens: 3372
+      seconds: 85.1
+      calls: 9
+      chf: 0.018853
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doivent»: Der deutsche Satz sagt «müssen», was eine Pflicht ausdrückt, aber die Übersetzung verwendet «doivent». Das ist jedoch nicht der Befund. Der deutsche Satz sagt «müssen» (Pflicht), die Übersetzung sagt «doivent» – das ist korrekt. Kein Befund. Warte: Der deutsche Satz lautet «Sonst müssen die Personen die Wehrpflichtersatzabgabe voll bezahlen.» Die Übersetzung sagt «Sinon, ces personnes doivent payer l''intégralité de la taxe d''exemption de servir.» Das ist korrekt. Kein Befund.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«servizi militari prestati all''estero da persone con doppia cittadinanza»: Der deutsche Satz sagt ''ausländische Militärdienstleistungen von Doppelbürgern'', die Übersetzung sagt ''von Personen mit Doppelbürgerschaft im Ausland geleistete Militärdienste'' – die Dienstleistungen werden im Ausland geleistet, aber ''ausländische Militärdienstleistungen'' bedeutet Dienstleistungen für eine ausländische Armee, nicht nur im Ausland geleistet. Zudem fehlt ''ausländisch'' als Attribut der Dienstleistung selbst.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:030ad133c60f37d0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263520
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20263912
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25565
+    outputTokens: 2746
+    seconds: 64.1
+    calls: 11
+    chf: 0.006211
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Der Bundesrat beantragt die Ablehnung der Motion»: Die Ablehnung ist im Zitat ''responseProposal'' vorhanden, aber der Satz kombiniert dies mit der Darstellung des Motion-Inhalts. Die Ablehnung steht jedoch in einem separaten Zitat und ist nicht Teil der submittedText-Zitate. Die amtlichen Angaben enthalten keine Information über die Stellungnahme des Bundesrats.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«strenger prüfen»: Die Motion verlangt Massnahmen, damit Doppelbürger die Wehrpflicht nicht durch Scheindienstleistungen erfüllen können und dass ausländische Dienste vergleichbar sein müssen. ''Strenger prüfen'' ist eine verkürzte, nicht wörtlich belegte Charakterisierung.'
+    previous:
+      de.summary.1: Die Motion der Sicherheitspolitischen Kommission Nationalrat fordert, dass ausländische Militärdienstleistungen von Doppelbürgern nur bei Vergleichbarkeit mit dem Schweizer Dienst anerkannt werden. Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.2: Eine Motion will dies strenger prüfen.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: federal_council_position_missing
+      lang: de
+      text: summary
+    - check: federal_council_position_missing
+      lang: fr
+      text: summary
+    - check: federal_council_position_missing
+      lang: it
+      text: summary
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summary:
+      - Die Motion der Sicherheitspolitischen Kommission Nationalrat fordert, dass ausländische Militärdienstleistungen von Doppelbürgern nur bei Vergleichbarkeit mit dem Schweizer Dienst anerkannt werden.
+      summaryEasy:
+      - Doppelbürger können die Wehrpflicht im Ausland erfüllen.
+      - Eine Motion fordert Massnahmen gegen Scheindienstleistungen im Ausland.
+      - Dienste im Ausland sollen mit dem Schweizer Dienst vergleichbar sein.
+      - Sonst müssen sie die Wehrpflichtersatzabgabe voll bezahlen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7383
+        outputTokens: 891
+        seconds: 22.0
+        calls: 3
+        chf: 0.001833
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4916
+        outputTokens: 1349
+        seconds: 31.2
+        calls: 3
+        chf: 0.006997
+        structuredOutput: json_schema

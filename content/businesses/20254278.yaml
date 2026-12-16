@@ -1,0 +1,359 @@
+# KI-Texte zu Geschäft 25.4278, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254278
+number: '25.4278'
+title:
+  de: Asyl-Beschleunigungspaket dringlich angehen, andere Strategieübungen zurückstellen
+  fr: Priorité absolue au train de mesures visant à accélérer les procédures d'asile
+  it: Priorità assoluta al pacchetto di misure per accelerare le procedure nel settore dell'asilo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die prioritäre Umsetzung eines Asyl-Beschleunigungspakets und das Zurückstellen der angedachten Asylstrategie.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Auftrag für ein Asyl-Beschleunigungspaket prioritär umsetzt und die geplante Asylstrategie zurückstellt.
+      facts: [f1]
+    - text: Laut Begründung befanden sich am 31. August 2025 insgesamt 20'184 Personen im Asylverfahren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will ein Paket zur Beschleunigung des Asylverfahrens.
+      facts: [f1]
+    - text: Die geplante Asylstrategie soll deshalb warten.
+      facts: [f1]
+    - text: Laut Begründung waren am 31. August 2025 20'184 Personen im Asylverfahren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande la priorité au train de mesures visant à accélérer les procédures d'asile et le report de la stratégie.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral exécute en priorité le mandat pour un train de mesures visant à accélérer les procédures d'asile et qu'il reporte la stratégie envisagée en matière d'asile.
+      facts: [f1]
+    - text: Selon le développement, 20184 personnes se trouvaient au total dans le processus asile au 31 août 2025.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Mo. veut un train de mesures pour accélérer les procédures d'asile.
+      facts: [f1]
+    - text: La stratégie d'asile prévue doit donc attendre.
+      facts: [f1]
+    - text: Selon le développement, 20 184 personnes étaient dans le processus asile au 31 août 2025.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'attuazione prioritaria di un pacchetto per accelerare le procedure d'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale attui in via prioritaria il mandato per un pacchetto di misure per accelerare le procedure nel settore dell'asilo e rinvii la prevista strategia in materia d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, al 31 agosto 2025 vi erano in totale 20184 persone in procedura d'asilo.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole un pacchetto per accelerare le procedure d'asilo.
+      facts: [f1]
+    - text: La strategia in materia d'asilo deve quindi essere rinviata.
+      facts: [f1]
+    - text: Secondo la motivazione, al 31 agosto 2025 c'erano 20184 persone in procedura d'asilo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll den Auftrag für ein Asyl-Beschleunigungspaket prioritär umsetzen und die geplante Asylstrategie zurückstellen.
+  quote: Der Bundesrat wird beauftragt, den vom Parlament überwiesene Auftrag für ein Asyl-Beschleunigungspaket (Motion 24.4271) prioritär und dringlich umzusetzen. Die angedachte Asylstrategie ist zurückzustellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass am 31. August 2025 insgesamt 20'184 Personen im Asylverfahren waren.
+  quote: Gesamthaft hat die Schweiz am 31.8.2025 20'184 Personen im Verfahren (N Status (16'746) und hängige S Verfahren (3'438)).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung belaufen sich die monatlichen Kosten für die Globalpauschalen dieser Personen auf 30 Millionen Franken.
+  quote: Allein die Kosten für die Globalpauschalen dieser Personen belaufen sich monatlich auf 30 Mio. (20'000 x CHF 1'500.-), jährlich 360 Mio.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung gibt an, dass die durchschnittliche erstinstanzliche Entscheidungsdauer im erweiterten Verfahren 430 Tage betrug.
+  quote: Bei den Personen im erweiterten Verfahren erfolgte der erstinstanzliche Entscheid im Durchschnitt nach 430 Tagen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Erarbeitung eines Vorverfahrens zum Asylverfahren prioritär, um unbegründete Gesuche zu reduzieren.
+  quote: Prioritär für den Bundesrat ist die Erarbeitung eines Vorverfahrens zum Asylverfahren, um unbegründete Asylgesuche zu reduzieren.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass ein Zurückstellen der Asylstrategie 2027 dem gemeinsamen Vorgehen der drei Staatsebenen widersprechen würde.
+  quote: Ein unilaterales Vorgehen des Bundes und ein Zurückstellen der Asylstrategie 2027 stünde in Widerspruch zum gemeinsam eingeschlagenen Weg und würde bei den zuständigen kantonalen Konferenzen (KKJPD und SODK) sowie dem Städte- und Gemeindeverband auf Ablehnung und Unverständnis stossen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8479208762fb
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10000
+      outputTokens: 1840
+      seconds: 61.6
+      calls: 6
+      chf: 0.01152
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«20184»: Der deutsche Satz sagt 20''184, die Übersetzung lässt das Tausendertrennzeichen weg und macht daraus 20184.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«Una mozione chiede l''attuazione prioritaria di un pacchetto per accelerare le procedure d''asilo»: Der deutsche Satz sagt zusätzlich, dass die geplante Asylstrategie zurückgestellt werden soll; die Übersetzung lässt dies aus'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:57b6f32f0f29f415
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254278
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24016
+    outputTokens: 1885
+    seconds: 33.4
+    calls: 9
+    chf: 0.005557
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''2027'']'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Asylstrategie»: Der Zitat spricht von ''angedachte Asylstrategie'', nicht von ''der Asylstrategie''. Der amtliche Titel sagt ''andere Strategieübungen zurückstellen'', nicht ''die Asylstrategie''.'
+    previous:
+      de.teaser.1: Eine Motion verlangt die prioritäre Umsetzung eines Asyl-Beschleunigungspakets und das Zurückstellen der Asylstrategie.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

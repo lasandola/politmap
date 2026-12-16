@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 25.3635, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253635
+number: '25.3635'
+title:
+  de: Unentgeltliche Rechtspflege im Asylrekursverfahren. Einschränkung von unverhältnismässigen und aussichtslosen Klagen
+  fr: Représentation juridique gratuite dans la procédure de recours en matière d'asile. Limiter les actions en justice disproportionnées et vouées à l'échec
+  it: Gratuito patrocinio nella procedura d'asilo. Limitare i ricorsi sproporzionati e senza probabilità di successo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Einschränkung der unentgeltlichen Rechtsvertretung im Asylverfahren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, um den Anspruch auf unentgeltliche Rechtsvertretung für Personen im Asylverfahren einzuschränken.
+      facts: [f1]
+    - text: In Rechtsmittelverfahren soll die Vertretung künftig nur noch gewährt werden, wenn die Prozessführung als aussichtsreich erscheint.
+      facts: [f2]
+    - text: Laut Begründung sei eine Garantie der unentgeltlichen Vertretung unabhängig von den Erfolgsaussichten unverhältnismässig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die kostenlose Rechtsvertretung im Asylverfahren einschränken.
+      facts: [f1]
+    - text: Die Hilfe soll nur noch bei aussichtsreichen Klagen gegeben werden.
+      facts: [f2]
+    - text: Laut Begründung ist eine unentgeltliche Vertretung ohne Erfolgsaussichten unverhältnismässig.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande de limiter la représentation juridique gratuite dans la procédure d'asile.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la loi afin de limiter le droit à une représentation juridique gratuite pour les personnes engagées dans une procédure d'asile.
+      facts: [f1]
+    - text: Dans les procédures de recours, la représentation ne devrait être accordée à l'avenir que si la conduite du procès semble avoir des chances de succès.
+      facts: [f2]
+    - text: Selon le développement, garantir une représentation gratuite indépendamment des chances de succès serait disproportionné.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut limiter la représentation juridique gratuite dans la procédure d'asile.
+      facts: [f1]
+    - text: L'aide serait donnée seulement pour les plaintes ayant des chances de succès.
+      facts: [f2]
+    - text: Selon le développement, une représentation gratuite sans chances de succès est disproportionnée.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare il gratuito patrocinio nella procedura d'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica legislativa per limitare il diritto al gratuito patrocinio per le persone in procedura d'asilo.
+      facts: [f1]
+    - text: Nelle procedure di ricorso, la rappresentanza dovrebbe essere concessa in futuro solo se la conduzione del processo appare promettente.
+      facts: [f2]
+    - text: Secondo la motivazione, una garanzia della rappresentanza legale gratuita indipendentemente dalle probabilità di successo sarebbe sproporzionata.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole limitare il gratuito patrocinio nella procedura d'asilo.
+      facts: [f1]
+    - text: L'aiuto deve essere dato solo per ricorsi con probabilità di successo.
+      facts: [f2]
+    - text: Secondo la motivazione, l'assistenza legale gratuita senza probabilità di successo è sproporzionata.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, um den Anspruch auf unentgeltliche Rechtsvertretung für Personen im Asylverfahren einzuschränken.
+  quote: Der Bundesrat wird beauftragt, die einschlägigen Gesetzesbestimmungen dahingehend zu ändern, dass der Anspruch auf unentgeltliche Rechtsvertretung für Personen im Asylverfahren eingeschränkt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Rechtsvertretung in Rechtsmittelverfahren soll künftig nur noch gewährt werden, wenn die Prozessführung als aussichtsreich erscheint.
+  quote: Dabei soll diese insbesondere bei Rechtsmittelverfahren nur noch gewährt werden, wenn die Prozessführung als aussichtsreich erscheint.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine unentgeltliche Vertretung für jedes Rechtsmittel unabhängig von den Erfolgsaussichten unverhältnismässig sei.
+  quote: doch erscheint es unverhältnismässig, eine unentgeltliche Vertretung für jedes Rechtsmittel, potenziell bis zum Bundesverwaltungsgericht und unabhängig von den Erfolgsaussichten und dem damit verbundenen Aufwand zu garantieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die kostenlose Rechtsvertretung gerechtfertigt, da Asylsuchende meist über keine Mittel verfügen, die Verfahrenssprachen nicht verstehen und es um existentielle Rechte geht.
+  quote: Bei Asylsuchenden ist dies gerechtfertigt, weil sie in der Regel keine Mittel haben und unsere Verfahrenssprachen nicht verstehen. Zudem geht es im Asylverfahren um existentielle Rechte, es wird über den Schutz von Leib und Leben entschieden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Rechtsvertretung bereits jetzt enden kann, wenn eine Beschwerde an das Bundesverwaltungsgericht als aussichtslos beurteilt wird.
+  quote: die Rechtsvertretung bereits vorzeitig enden, wenn die Vertretung der asylsuchenden Person mitteilt, dass sie wegen Aussichtslosigkeit von einer Beschwerde ans BVGer absieht (Art. 102h Abs. 4 AsylG)
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7af70001d1c1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10407
+      outputTokens: 2109
+      seconds: 71.2
+      calls: 6
+      chf: 0.012571
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«sans chances de succès»: Der deutsche Satz sagt ''ohne Erfolgsaussichten'', die französische Übersetzung ergänzt implizit eine kausale Verknüpfung (''une représentation gratuite sans chances de succès''), während der deutsche Satz zwei getrennte Aussagen macht: unentgeltliche Vertretung ohne Erfolgsaussichten ist unverhältnismässig. Die Formulierung suggeriert, die unentgeltliche Vertretung selbst sei ''ohne Erfolgsaussichten'', nicht dass sie unabhängig von Erfolgsaussichten gewährt wird.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dc2e75b2d8bf3b87
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253635
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16537
+    outputTokens: 1697
+    seconds: 27.0
+    calls: 7
+    chf: 0.003986
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Garantie der Vertretung»: Das Zitat spricht von einer Garantie der unentgeltlichen Vertretung, nicht von einer Garantie der Vertretung allgemein.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«aktuelle Regelung»: Das Zitat sagt nicht, dass die aktuelle Regelung unverhältnismässig ist, sondern dass es unverhältnismässig erscheint, eine unentgeltliche Vertretung unabhängig von den Erfolgsaussichten zu garantieren.'
+    previous:
+      de.summary.3: Laut Begründung sei eine Garantie der Vertretung unabhängig von den Erfolgsaussichten unverhältnismässig.
+      de.summaryEasy.3: Laut Begründung ist die aktuelle Regelung unverhältnismässig.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.3, it.summary.3, it.summaryEasy.3]

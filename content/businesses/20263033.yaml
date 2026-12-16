@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 26.3033, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263033
+number: '26.3033'
+title:
+  de: Faire Regeln für den aktiven Veredelungsverkehr mit Milchgrundstoffen
+  fr: Règles équitables pour le trafic de perfectionnement actif des produits laitiers de base
+  it: Regole eque per il traffico di perfezionamento attivo dei latticini di base
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung der Zollverordnung für den aktiven Veredelungsverkehr mit Milchgrundstoffen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Milchgrundstoffe vom Geltungsbereich von Artikel 165a der Zollverordnung ausgenommen werden und inländische Produkte bei gleichen Bedingungen Vorrang erhalten.
+      facts: [f1, f2]
+    - text: Laut Begründung wird das Instrument des aktiven Veredelungsverkehrs zweckentfremdet, was zum Nachteil der Schweizer Milchproduktions- und Milchverarbeitungsbetriebe führe.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will Regeln für Milchgrundstoffe im Zoll ändern.
+      facts: [f1]
+    - text: Schweizer Produkte sollen bei gleichen Bedingungen Vorrang haben.
+      facts: [f2]
+    - text: Laut Begründung werden Schweizer Produkte aktuell benachteiligt.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adaptation de l'ordonnance sur les douanes pour le trafic de perfectionnement actif des produits laitiers de base.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les produits laitiers de base soient exclus du champ d'application de l'article 165a de l'ordonnance sur les douanes et que les produits indigènes aient la priorité en cas d'équivalence.
+      facts: [f1, f2]
+    - text: Selon le développement, l'instrument du trafic de perfectionnement actif est détourné de son objectif, ce qui se fait au détriment des entreprises suisses de production et de transformation du lait.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut changer les règles douanières pour les produits laitiers de base.
+      facts: [f1]
+    - text: Les produits suisses doivent avoir la priorité à conditions égales.
+      facts: [f2]
+    - text: Selon le développement, les produits suisses sont actuellement désavantagés.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'adeguamento dell'ordinanza doganale per il traffico di perfezionamento attivo dei latticini di base.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i latticini di base siano esclusi dal campo d'applicazione dell'articolo 165a dell'ordinanza doganale e che i prodotti nazionali abbiano la priorità a parità di condizioni.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, lo strumento del traffico di perfezionamento attivo viene impiegato in modo non conforme al suo scopo, a svantaggio dei produttori e dei trasformatori di latte svizzeri.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole doganali per i latticini di base.
+      facts: [f1]
+    - text: I prodotti svizzeri devono avere la priorità a parità di condizioni.
+      facts: [f2]
+    - text: Secondo la motivazione, i prodotti svizzeri sono attualmente svantaggiati.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Zollverordnung, um Milchgrundstoffe vom Geltungsbereich von Artikel 165a auszunehmen.
+  quote: 'Der Bundesrat wird beauftragt, die Zollverordnung (ZV, SR 631.01) so rasch wie möglich dahingehend anzupassen, dass: - Milchgrundstoffe vom Geltungsbereich von Artikel 165a ausgenommen und alle Gesuche um eine Bewilligung für die Veredelung dieser Grundstoffe nach Artikel 165 Absatz 4 behandelt werden'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei Gleichwertigkeit von Preis, Qualität und Menge sollen inländische Milchgrundstoffe bei der Beurteilung der Gesuche Vorrang erhalten.
+  quote: bei Gleichwertigkeit des Preises, der Qualität und der verfügbaren Menge im Sinne von Artikel 12 Absatz 3 des Zollgesetzes (ZG, SR 631.0) bei der Beurteilung der Gesuche den inländischen Milchgrundstoffen Vorrang eingeräumt wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bewilligungen für Milchgrundstoffe nach Artikel 165a de facto automatisch erteilt werden.
+  quote: In den letzten sechs Jahren wurden die Gesuche von der Verwaltung jedoch immer bewilligt, es sei denn, die Gesuche wurden zurückgezogen. Diese Praxis kommt somit einer automatischen Erteilung von Bewilligungen gleich.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wird das Instrument des aktiven Veredelungsverkehrs zweckentfremdet, was zu einer Diskriminierung Schweizer Milchgrundstoffe führe.
+  quote: Das Instrument des aktiven Veredelungsverkehrs wird somit zweckentfremdet. Das Blatt hat sich komplett gewendet, zum Nachteil der Schweizer Milchproduktions- und Milchverarbeitungsbetriebe.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient das vereinfachte Bewilligungsverfahren im aktiven Veredelungsverkehr der Sicherung eines planbaren Zugangs zu wettbewerbsfähigen Rohstoffen für die Nahrungsmittelindustrie.
+  quote: Das Informationsverfahren sichert der Schweizer Nahrungsmittelindustrie einen mengenmässig ausreichenden und planbaren Zugang zu wettbewerbsfähigen Rohstoffen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Verschärfung der Praxis zusätzlichen administrativen Aufwand verursachen und die Nahrungsmittelproduktion ins Ausland verlagern könnte.
+  quote: Eine Verschärfung der Bewilligungspraxis im aktiven Veredelungsverkehr löst keines der von der Motionärin angesprochenen Probleme, verursacht jedoch zusätzlichen administrativen Aufwand, insbesondere für die Wirtschaft, und gefährdet die ausgewogene Balance, die für die Sicherung des Produktions- und Industriestandorts Schweiz entscheidend ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: feb014bf7d9e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10205
+      outputTokens: 4999
+      seconds: 276.2
+      calls: 6
+      chf: 0.02112
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en cas d''équivalence»: Der deutsche Satz sagt «bei gleichen Bedingungen», die Übersetzung sagt «en cas d''équivalence» (im Falle von Gleichwertigkeit/Gleichartigkeit), was eine andere Bedeutung hat als «gleiche Bedingungen»'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«actuellement»: Der deutsche Satz sagt nicht «aktuell»/«actuellement», dies ist eine zeitliche Einschränkung, die hinzugefügt wurde'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in modo non conforme al suo scopo»: Der deutsche Satz sagt ''zweckentfremdet'', was bereits selbst die Nichtkonformität mit dem Zweck impliziert; die Übersetzung fügt jedoch explizit ''in modo non conforme al suo scopo'' hinzu, was eine zusätzliche, nicht im Deutschen stehende explizite Formulierung ist. Nein, warte – ''zweckentfremdet'' bedeutet genau ''nicht konform mit dem Zweck''. Das ist keine neue Tatsache. Aber der deutsche Satz sagt ''führe'' (Konjunktiv), während die Übersetzung ''viene impiegato'' (Indikativ) sagt. Das ist Modusunterschied, kein Faktenunterschied. Aber es gibt noch etwas: Der deutsche Satz sagt ''zweckentfremdet, was zum Nachteil... führe'' – die Übersetzung sagt ''viene impiegato in modo non conforme al suo scopo, a svantaggio...''. ''a svantaggio'' ist ein Adverbiale, nicht ''was zum Nachteil führe''. Die Übersetzung lässt den Kausalkonjunktiv weg und stellt es als gegeben dar. Aber das ist kein Faktenunterschied. Hmm, aber ''in modo non conforme al suo scopo'' vs ''zweckentfremdet'' – das ist Wortwahl. Warte, ich muss genauer prüfen: Der deutsche Satz sagt ''zweckentfremdet'' – das ist ein einziges Wort, das bedeutet, dass etwas von seinem ursprünglichen Zweck abweichend verwendet wird. Die Übersetzung sagt ''in modo non conforme al suo scopo'' – ''nicht konform mit seinem Zweck''. Das ist im Grunde dasselbe. Aber: ''zweckentfremdet'' hat eine stärkere negative Konnotation als ''non conforme''. Dennoch – keine neue Tatsache. Ich ändere auf ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«attualmente»: Der deutsche Satz sagt ''werden... benachteiligt'' ohne zeitliche Einschränkung ''aktuell/attualmente''. Die Übersetzung fügt ''attualmente'' hinzu, was eine zeitliche Einschränkung darstellt, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:656e14c5cea637ea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263033
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260059
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18816
+    outputTokens: 1941
+    seconds: 59.3
+    calls: 7
+    chf: 0.00454
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«zu einer Diskriminierung Schweizer Milchgrundstoffe führe»: Die Zitate sagen ''zum Nachteil der Schweizer Milchproduktions- und Milchverarbeitungsbetriebe'', nicht ''Diskriminierung Schweizer Milchgrundstoffe''.'
+    previous:
+      de.summary.2: Laut Begründung werde das Instrument des aktiven Veredelungsverkehrs zweckentfremdet, was zu einer Diskriminierung Schweizer Milchgrundstoffe führe.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

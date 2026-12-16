@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 26.3348, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263348
+number: '26.3348'
+title:
+  de: eXit. Die Bundesversammlung soll auf die Nutzung der Social-Media-Plattform X verzichten
+  fr: eXit. L'Assemblée fédérale doit quitter le réseau social X
+  it: eXit. L'Assemblea federale deve rinunciare a utilizzare la piattaforma social X
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Bundesversammlung auf die Nutzung der Social-Media-Plattform X verzichtet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Verzicht der Bundesversammlung auf die Nutzung der Social-Media-Plattform X. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will, dass das Parlament die Plattform X nicht mehr nutzt.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une Motion demande que l'Assemblée fédérale renonce à l'utilisation de la plateforme X.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que l'Assemblée fédérale renonce à l'utilisation de la plateforme X. Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une Motion veut que le Parl n'utilise plus la plateforme X.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'Assemblea federale rinunci a utilizzare la piattaforma social X.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'Assemblea federale rinunci a utilizzare la piattaforma social X. Il Consiglio federale ne chiede il respingimento.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede che il Parlamento non usi più la piattaforma X.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Bundesversammlung auf die Nutzung der Social-Media-Plattform X verzichtet.
+  quote: Die Bundesversammlung verzichtet auf die Nutzung der Social-Media-Plattform X.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass auf der Plattform X Hass, Hetze, Verschwörungserzählungen und Desinformation ungehindert verbreitet werden können.
+  quote: Hass, Hetze, Verschwörungserzählungen und Desinformation können ungehindert weiterverbreitet werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Die Parlamentsdienste nutzen X seit 2015, um Medienmitteilungen der Kommissionen, Informationen zur parlamentarischen Diplomatie sowie Reaktionen der Ratspräsidien zu verbreiten.
+  quote: Die Parlamentsdienste setzen X (vormals Twitter) seit 2015 zum raschen und zielgruppengerechten Verbreiten von Medienmitteilungen der Kommissionen (272 im Jahr 2025), von Informationen zur parlamentarischen Diplomatie sowie für rasche Reaktionen der Ratspräsidentinnen und -präsidenten auf wichtige Ereignisse ein.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut den Parlamentsdiensten gibt es derzeit keine vergleichbare Alternative, die ein ebenso breites Publikum erreicht.
+  quote: Derzeit gibt es keine vergleichbare Alternative, die ein ebenso breites Publikum erreicht.
+- id: f5
+  field: response
+  lang: de
+  statement: Ein neues Gesetz über Kommunikationsplattformen soll künftig einen Regulierungsrahmen für Dienste wie Facebook, X, TikTok oder Google schaffen.
+  quote: Der Entwurf eines neuen Gesetzes über Kommunikationsplattformen, der bis zum Februar 2026 in der Vernehmlassung war, soll die Rechte von Nutzerinnen und Nutzern im digitalen Raum künftig stärken und einen umfassenden Regulierungsrahmen für Dienste wie Facebook, X, TikTok oder Google schaffen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 94795a30504c
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 3525
+      outputTokens: 282
+      seconds: 7.2
+      calls: 3
+      chf: 0.002961
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9495eb84fa9c1398
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263348
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8682
+    outputTokens: 907
+    seconds: 12.9
+    calls: 5
+    chf: 0.002099
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 26.3513, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263513
+number: '26.3513'
+title:
+  de: Vermeidung der Verschwendung fossiler Energien durch unnötig laufende Geräte und Anlagen
+  fr: Éviter le gaspillage d'énergies fossiles lié aux appareils et installations qui tournent inutilement
+  it: Evitare lo spreco di energie fossili dovuto al funzionamento a vuoto di apparecchi e impianti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Verschwendung fossiler Energien durch unnötig laufende Geräte.
+      facts: [f1]
+    summary:
+    - text: Das Postulat der Kommission für Umwelt, Raumplanung und Energie Nationalrat fordert eine Erfassung des Potenzials bei der Verschwendung fossiler Energieträger durch Betrieb ohne Nutzen sowie Massnahmen zu deren Vermeidung.
+      facts: [f1]
+    - text: Laut Begründung lässt ein Bericht fossile Energieträger vollständig ausser Acht.
+      facts: [f2]
+    - text: Der Bundesrat erachtet einen gesonderten Bericht aufgrund des Ressourcenaufwands als unverhältnismässig und beantragt die Ablehnung des Postulates.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Verschwendung fossiler Energien.
+      facts: [f1]
+    - text: Es geht um Geräte und Anlagen, die ohne Nutzen laufen.
+      facts: [f1]
+    - text: Laut Begründung sind Beispiele Ölheizungen in leeren Räumen oder Autos im Leerlauf.
+      facts: [f3]
+    - text: Der Bundesrat findet einen eigenen Bericht zu diesem Thema nicht sinnvoll.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le gaspillage d'énergies fossiles lié aux appareils qui tournent inutilement.
+      facts: [f1]
+    summary:
+    - text: Le postulat de la CEATE-N demande une évaluation du potentiel de gaspillage d'énergies fossiles dû à l'exploitation sans utilité ainsi que des mesures pour éviter ce phénomène.
+      facts: [f1]
+    - text: Selon le développement, un rapport ignore complètement les énergies fossiles.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'un rapport distinct serait disproportionné au regard des ressources nécessaires et propose le rejet du Po.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur le gaspillage d'énergies fossiles.
+      facts: [f1]
+    - text: Il s'agit d'appareils et d'installations qui tournent sans utilité.
+      facts: [f1]
+    - text: Selon le développement, des exemples sont les chauffages au mazout dans des pièces vides ou les voitures au ralenti.
+      facts: [f3]
+    - text: Le Conseil fédéral ne trouve pas utile un rapport séparé sur ce thème.
+      facts: [f5]
+    - text: Il propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sullo spreco di energie fossili dovuto al funzionamento a vuoto.
+      facts: [f1]
+    summary:
+    - text: Il postulato della CAPTE-N chiede di rilevare il potenziale di spreco di vettori energetici fossili dovuto al funzionamento a vuoto e di proporre misure per evitarlo.
+      facts: [f1]
+    - text: Secondo la motivazione, un rapporto tralascia completamente i vettori energetici fossili.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un rapporto specifico sia sproporzionato in termini di impiego di risorse e propone di respingere il postulato.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sullo spreco di energie fossili.
+      facts: [f1]
+    - text: Riguarda apparecchi e impianti che funzionano a vuoto.
+      facts: [f1]
+    - text: Secondo la motivazione, esempi sono riscaldamenti a olio in locali vuoti o auto al minimo.
+      facts: [f3]
+    - text: Il Consiglio federale non ritiene utile un rapporto separato.
+      facts: [f5]
+    - text: Propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht das Potenzial der Verschwendung fossiler Energieträger durch den Betrieb ohne Nutzen erfassen und Massnahmen sowie Anreize zur Vermeidung vorschlagen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht das Potenzial der Verschwendung fossiler Energieträger durch den «Betrieb ohne Nutzen» zu erfassen sowie Massnahmenvorschläge und Anreizmechanismen zu dessen Vermeidung zu unterbreiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein vorangegangener Bericht des Bundesrats nur den Stromverbrauch behandelte und fossile Energieträger ausliess.
+  quote: Der Bericht beschränkt sich jedoch ausschliesslich auf den Stromverbrauch und lässt fossile Energieträger vollständig ausser Acht, ohne diese methodische Einschränkung zu begründen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als Beispiele für einen Betrieb ohne Nutzen mit fossilen Energieträgern werden unter anderem Ölheizungen in ungenutzten Räumen und Fahrzeuge im Leerlauf genannt.
+  quote: Unnötig laufende Ölheizungen, die ungenutzte Räume beheizen, Erdgasanlagen ausserhalb der Betriebszeiten oder fossil betriebene Fahrzeuge im Leerlauf sind typische Beispiele für einen «Betrieb ohne Nutzen» mit fossilem Energieträger
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen Energieeffizienzmassnahmen und -potenziale aller Energieträger, einschliesslich fossiler, im Rahmen einer bis Herbst 2027 geplanten Energieeffizienzstrategie analysiert werden.
+  quote: Im Rahmen dieser Strategie, die derzeit erarbeitet und voraussichtlich im Herbst 2027 verabschiedet wird, werden Energieeffizienzmassnahmen und -potenziale in allen Sektoren und über alle Energieträger hinweg, auch bei fossilen Energieträgern, analysiert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält einen separaten Bericht zum Betrieb ohne Nutzen bei fossilen Anlagen aufgrund des Ressourcenaufwands für unverhältnismässig.
+  quote: Ein gesonderter Bericht zum BoN von fossil betriebenen Geräten und Anlagen erachtet der Bundesrat folglich zum aktuellen Zeitpunkt in Bezug auf den Ressourcenaufwand als unverhältnismässig.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 04d06162e557
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12197
+      outputTokens: 2099
+      seconds: 67.0
+      calls: 7
+      chf: 0.013615
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des exemples sont»: Der deutsche Satz sagt ''sind Beispiele'', nicht ''sind Beispiele'' als Zuschreibung; die Übersetzung fügt ''des exemples sont'' hinzu, was im Deutschen nicht explizit als ''Beispiele sind'' steht, sondern als Apposition ''Beispiele sind'' – jedoch ist die Struktur leicht verschoben. Genauer: Der deutsche Satz hat ''sind Beispiele'' als Aussage, die Übersetzung macht daraus ''des exemples sont'' (Beispiele sind), was inhaltlich gleich ist. Prüfung erneut: Der deutsche Satz ''Laut Begründung sind Beispiele Ölheizungen...'' ist ungrammatisch/elliptisch. Die Übersetzung ''des exemples sont les chauffages...'' ist korrekter französischer Satzbau. Kein Befund.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ddececc7dcef3ea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263513
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16284
+    outputTokens: 2041
+    seconds: 32.0
+    calls: 8
+    chf: 0.004073
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«in einem früheren Bericht des Bundesrats»: Das Zitat spricht von «der Bericht» ohne zeitliche Einordnung als «früherer Bericht» und ohne explizite Nennung des Bundesrats als Urheber.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«separaten Bericht»: Das Zitat spricht von «gesonderter Bericht», nicht «separater Bericht»; zudem fehlt im Zitat die explizite Verbindung «und beantragt die Ablehnung» als zusammenhängende Handlung des Bundesrats.'
+    previous:
+      de.summary.2: Laut Begründung wurden fossile Energieträger in einem früheren Bericht des Bundesrats ausgeschlossen.
+      de.summary.3: Der Bundesrat hält einen separaten Bericht aufgrund des Ressourcenaufwands für unverhältnismässig und beantragt die Ablehnung des Postulates.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, it.summary.2, it.summary.3]

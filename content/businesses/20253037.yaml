@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 25.3037, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253037
+number: '25.3037'
+title:
+  de: Militärdienst der französisch-schweizerischen Doppelbürger. Schluss mit der Heuchelei
+  fr: Service militaire des doubles nationaux franco-suisses. Mettre fin à une hypocrisie
+  it: Servizio militare delle persone con doppia nazionalità franco-svizzera. Mettere fine all'ipocrisia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion befasst sich mit der Wehrpflicht für französisch-schweizerische Doppelbürger.
+      facts: [f3]
+    summary:
+    - text: Die Motion verlangt eine Änderung der Regelung für französisch-schweizerische Doppelbürger.
+      facts: [f3, f4]
+    - text: Ein Notenaustausch aus dem Jahr 2010 befreit diese Personen nach der Teilnahme am «Journée Défense et Citoyenneté» von der Wehrpflicht und der Wehrpflichtersatzabgabe in der Schweiz.
+      facts: [f3]
+    - text: Der Bundesrat ist bereit, Verhandlungen mit Frankreich zur Anpassung dieser Note aufzunehmen, beantragt jedoch die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Es geht um die Wehrpflicht für Personen mit zwei Pässen.
+      facts: [f3]
+    - text: Diese Personen haben die Staatsbürgerschaft von Frankreich und der Schweiz.
+      facts: [f3]
+    - text: Ein Abkommen aus dem Jahr 2010 befreit sie von der Wehrpflicht in der Schweiz.
+      facts: [f3]
+    - text: Der Bundesrat will mit Frankreich über eine Änderung sprechen.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. traite de l'obligation de servir pour les doubles nationaux franco-suisses.
+      facts: [f3]
+    summary:
+    - text: La Mo. demande une modification de la réglementation pour les doubles nationaux franco-suisses.
+      facts: [f3, f4]
+    - text: Un échange de notes de 2010 dispense ces personnes de l'obligation de servir et de la taxe d'exemption en Suisse après leur participation à la « Journée défense et citoyenneté ».
+      facts: [f3]
+    - text: Le Conseil fédéral est disposé à entamer des négociations avec la France pour adapter cette note, mais propose le Rejet de la Mo.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il s'agit de l'obligation de servir pour les personnes avec deux passeports.
+      facts: [f3]
+    - text: Ces personnes ont la nationalité française et suisse.
+      facts: [f3]
+    - text: Un accord de 2010 les dispense de l'obligation de servir en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral veut discuter d'un changement avec la France.
+      facts: [f4]
+    - text: Il propose le Rejet de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione riguarda l'obbligo militare per le persone con doppia nazionalità franco-svizzera.
+      facts: [f3]
+    summary:
+    - text: La mozione chiede una modifica della regolamentazione per le persone con doppia nazionalità franco-svizzera.
+      facts: [f3, f4]
+    - text: Uno scambio di note del 2010 esenta queste persone dall'obbligo militare e dalla tassa d'esenzione in Svizzera dopo la partecipazione alla «Giornata della difesa e della cittadinanza».
+      facts: [f3]
+    - text: Il Consiglio federale è disposto ad avviare negoziati con la Francia per adeguare tale nota, ma propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Si tratta dell'obbligo militare per chi ha due passaporti.
+      facts: [f3]
+    - text: Queste persone hanno la cittadinanza di Francia e Svizzera.
+      facts: [f3]
+    - text: Un accordo del 2010 le esenta dall'obbligo militare in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale vuole parlare con la Francia di un cambiamento.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f3
+  field: response
+  lang: de
+  statement: Ein Notenaustausch aus dem Jahr 2010 legt fest, dass die Teilnahme am «Journée Défense et Citoyenneté» zur Befreiung von der Wehrpflicht in der Schweiz und der Wehrpflichtersatzabgabe führt.
+  quote: In einem Notenaustausch zwischen Frankreich und der Schweiz vom 15. Januar /16. Februar 2010 wird definiert, dass die Teilnahme am «Journée Défense et Citoyenneté» einen französisch-schweizerischen Doppelbürger von der Wehrpflicht in der Schweiz befreit und nicht zur Zahlung von Wehrpflichtersatz verpflichtet.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, Verhandlungen mit Frankreich aufzunehmen, um die entsprechende Note anzupassen.
+  quote: Der Bundesrat ist daher bereit, mit Frankreich Verhandlungen aufzunehmen, um die Note vom 15. Januar / 16. Februar 2010 im Sinne des Motionärs anzupassen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 2a0241ebe53a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5447
+      outputTokens: 1120
+      seconds: 32.3
+      calls: 3
+      chf: 0.006628
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«« Journée défense et citoyenneté »»: Der deutsche Satz nennt «Journée Défense et Citoyenneté» ohne französische Anführungszeichen und ohne kleingeschriebene Wörter; die Übersetzung ändert die Schreibweise und setzt Anführungszeichen, aber der inhaltliche Kern stimmt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''obligation de servir»: Der deutsche Satz sagt ''befreit sie von der Wehrpflicht in der Schweiz'', die Übersetzung sagt ''dispense de l''obligation de servir en Suisse''. Die Übersetzung lässt die Wehrpflichtersatzabgabe weg, die im deutschen Satz explizit erwähnt wird (nur in fr.summary.2, nicht in fr.summaryEasy.3). Für fr.summaryEasy.3: Der deutsche Satz sagt nur ''Wehrpflicht'', die Übersetzung sagt ''obligation de servir'' – das ist korrekt. Kein Befund.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«accordo»: Der deutsche Satz sagt ''Notenaustausch'', nicht ''Abkommen'' (accordo). Ein Notenaustausch ist ein spezifisches diplomatisches Instrument, nicht ein allgemeines Abkommen.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, der französischen Regierung mitzuteilen, dass die Teilnahme an einer «Journée défense et citoyenneté» nicht mehr als Ersatzleistung anerkannt wird.
+  quote: Der Bundesrat wird aufgefordert, der Regierung der Französischen Republik mitzuteilen, dass die Teilnahme der französisch-schweizerischen Doppelbürger an einer «Journée défense et citoyenneté» (Tag der Verteidigung und der Staatsbürgerschaft) nicht länger als Ersatzleistung im Sinne von Artikel 5 des Militärgesetzes und im Sinne des Abkommens zwischen dem Schweizerischen Bundesrat und der Regierung der Französischen Republik betreffend den Militärdienst der Doppelbürger vom 16. November 1995 anerkannt wird.
+  reason: Zitat hat 512 Zeichen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können Doppelbürger mit Wohnsitz in der Schweiz vom Militärdienst und der Ersatzabgabe befreit sein, wenn sie sich für Frankreich entscheiden und an einem Sensibilisierungstag teilnehmen.
+  quote: Dementsprechend kann ein französisch-schweizerischer Doppelbürger mit Wohnsitz in der Schweiz vom Militärdienst in der Schweiz und auch von der Ersatzabgabe befreit sein, wenn er vor dem Erreichen des 19. Altersjahres erklärt, seine militärischen Pflichten gegenüber Frankreich erfüllen zu wollen, und vor seinem 25. Altersjahr bestenfalls an einem einzigen solchen Sensibilisierungstag in Frankreich teilnimmt.
+  reason: Zitat hat 411 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:383115ccf14737e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253037
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20263912
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20263912
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20263912
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10382
+    outputTokens: 1593
+    seconds: 31.1
+    calls: 4
+    chf: 0.002714
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

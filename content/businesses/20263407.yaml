@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 26.3407, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263407
+number: '26.3407'
+title:
+  de: Liste der sicheren Herkunftsstaaten ausweiten
+  fr: Allonger la liste des pays d'origine sûrs
+  it: Ampliare l'elenco degli Stati d'origine o di provenienza sicuri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Liste der sicheren Herkunftsstaaten um fünf weitere Länder zu erweitern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Ägypten, Algerien, Marokko, Tunesien und die Türkei als verfolgungssichere Heimat- oder Herkunftsstaaten einzustufen.
+      facts: [f1]
+    - text: Laut Bundesrat erfüllt keiner dieser Staaten die Bedingungen für diese Einstufung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Liste der sicheren Herkunftsstaaten erweitern.
+      facts: [f1]
+    - text: Es sollen Ägypten, Algerien, Marokko, Tunesien und die Türkei ergänzt werden.
+      facts: [f1]
+    - text: Laut Bundesrat erfüllen diese Staaten die Bedingungen nicht.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'allonger la liste des pays d'origine sûrs de cinq pays supplémentaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de classer l'Égypte, l'Algérie, le Maroc, la Tunisie et la Turquie comme États d'origine ou de provenance exempts de persécutions.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, aucun de ces États ne remplit les conditions pour ce classement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut allonger la liste des pays d'origine sûrs.
+      facts: [f1]
+    - text: L'Égypte, l'Algérie, le Maroc, la Tunisie et la Turquie doivent être ajoutés.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ces États ne remplissent pas les conditions.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di ampliare l'elenco degli Stati d'origine o di provenienza sicuri con altri cinque Paesi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di classificare Egitto, Algeria, Marocco, Tunisia e Turchia come Stati d'origine o di provenienza sicuri.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, nessuno di questi Stati adempie alle condizioni per tale classificazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole ampliare l'elenco degli Stati d'origine o di provenienza sicuri.
+      facts: [f1]
+    - text: Vogliono aggiungere Egitto, Algeria, Marocco, Tunisia e Turchia.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questi Stati non adempiono alle condizioni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Liste der verfolgungssicheren Heimat- oder Herkunftsstaaten um Ägypten, Algerien, Marokko, Tunesien und die Türkei zu erweitern.
+  quote: |-
+    Der Bundesrat wird beauftragt, die Liste der verfolgungssicheren Heimat- oder Herkunftsstaaten u.a. um folgende Staaten zu ergänzen (Anh. 2 AsylV1):
+    Ägypten
+    Algerien
+    Marokko
+    Tunesien
+    Türkei
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die EU Ägypten, Marokko und Tunesien im Februar 2026 als sichere Herkunftsstaaten deklariert hat.
+  quote: Die EU hat Ägypten, Marokko und Tunesien im Februar 2026 als sichere Herkunftsstaat deklariert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist es angezeigt, die Türkei als sicheren Herkunftsstaat zu deklarieren, da sie an die Europäische Menschenrechtskonvention gebunden ist und EU-Beitrittskandidat ist.
+  quote: Die Türkei ist als Mitglied des Europarats an die Europäische Menschenrechtskonvention und die Urteile des Europäischen Gerichtshofs für Menschenrechte gebunden. Sie ist zudem EU-Beitrittskandidat
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erfüllt keiner der fünf in der Motion genannten Staaten die Bedingungen zur Einstufung als sicherer Heimat- oder Herkunftsstaat.
+  quote: Keiner der fünf in der Motion genannten Staaten erfüllt die im aktuellen Safe-Country-Konzept genannten Bedingungen zur Einstufung als sicherer Heimat- oder Herkunftsstaat.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat legt dar, dass für Asylsuchende aus einem als Safe Country bezeichneten Land in der Schweiz die Rekursfrist von sieben auf fünf Arbeitstage verkürzt ist.
+  quote: Der einzige Unterschied für Asylsuchende aus einem als Safe Country bezeichneten Land in der Schweiz ist, dass die Rekursfrist von sieben auf fünf Arbeitstage verkürzt ist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 123fe4042e15
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4731
+      outputTokens: 805
+      seconds: 16.8
+      calls: 3
+      chf: 0.005254
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Stati d''origine o di provenienza sicuri»: Der deutsche Satz sagt ''verfolgungssichere Heimat- oder Herkunftsstaaten'', nicht nur ''sichere Herkunftsstaaten''. Die Übersetzung lässt ''verfolgungssicher'' und ''Heimatstaaten'' weg.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9fa985b45ed5827d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263407
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260070
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8995
+    outputTokens: 1484
+    seconds: 19.1
+    calls: 4
+    chf: 0.002393
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

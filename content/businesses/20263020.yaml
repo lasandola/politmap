@@ -1,0 +1,414 @@
+# KI-Texte zu Geschäft 26.3020, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263020
+number: '26.3020'
+title:
+  de: Entwicklung des Wasserkraftpotenzials der Schweiz für den Zeitraum 2030–2080
+  fr: Évolution du potentiel hydraulique suisse à l'horizon 2030–2080
+  it: Sviluppo del potenziale idroelettrico svizzero per il periodo 2030–2080
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über das Wasserkraftpotenzial der Schweiz für den Zeitraum 2030–2080.
+      facts: [f1]
+    summary:
+    - text: Das Postulat der Kommission für Umwelt, Raumplanung und Energie Nationalrat fordert eine Analyse des Wasserkraftpotenzials, die zwischen technischen, wirtschaftlichen und rechtlichen Möglichkeiten unterscheidet. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f8]
+    summaryEasy:
+    - text: Die Kommission für Umwelt, Raumplanung und Energie Nationalrat will einen Bericht.
+      facts: [f1]
+    - text: Es geht um die Wasserkraft in der Schweiz von 2030 bis 2080.
+      facts: [f1]
+    - text: Er soll technisches, wirtschaftliches und rechtliches Potenzial unterscheiden.
+      facts: [f2]
+    - text: Auch die Gletscherschmelze soll untersucht werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur le potentiel hydraulique suisse pour 2030–2080.
+      facts: [f1]
+    summary:
+    - text: Le Po. de la CEATE-N demande une analyse du potentiel hydraulique distinguant les possibilités techniques, économiques et juridiques. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f2, f8]
+    summaryEasy:
+    - text: La CEATE-N veut un rapport.
+      facts: [f1]
+    - text: Il s'agit de l'hydraulique en Suisse de 2030 à 2080.
+      facts: [f1]
+    - text: Il doit distinguer le potentiel technique, économique et juridique.
+      facts: [f2]
+    - text: La fonte des glaciers doit aussi être étudiée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul potenziale idroelettrico della Svizzera per il periodo 2030–2080.
+      facts: [f1]
+    summary:
+    - text: Il postulato della CAPTE-N chiede un'analisi del potenziale idroelettrico che distingua tra possibilità tecniche, economiche e giuridiche. Il Consiglio federale ne chiede il respingimento.
+      facts: [f1, f2, f8]
+    summaryEasy:
+    - text: La CAPTE-N vuole un rapporto.
+      facts: [f1]
+    - text: Riguarda l'energia idroelettrica in Svizzera dal 2030 al 2080.
+      facts: [f1]
+    - text: Deve distinguere tra potenziale tecnico, economico e giuridico.
+      facts: [f2]
+    - text: Deve essere analizzato anche lo scioglimento dei ghiacciai.
+      facts: [f3]
+    - text: Il Consiglio federale chiede di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht vorlegen, der das Wasserkraftpotenzial der Schweiz für den Zeitraum 2030–2080 analysiert.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen, in welchem das Wasserkraftpotenzial der Schweiz für den Zeitraum 2030–2080 analysiert wird
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll zwischen technischem, wirtschaftlich realisierbarem und rechtlich realisierbarem Potenzial unterscheiden.
+  quote: Eine Konsolidierung der in diesen Berichten ausgemachten Potenziale, wobei zwischen technischem Potenzial, wirtschaftlich realisierbarem Potenzial und rechtlich im Rahmen der geltenden Vorschriften realisierbarem Potenzial zu unterscheiden ist.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird eine Beurteilung der Auswirkungen der Gletscherschmelze auf das Wasserkraftpotenzial verlangt.
+  quote: Eine Beurteilung der Entwicklung des Wasserkraftpotenzials im Rahmen der Gletscherschmelze, in welcher die Übergangsphase der möglichen Erhöhung, der Zeithorizont des Produktionspeaks und der mögliche langfristige Rückgang präzisiert werden.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll systemische Risiken im Zusammenhang mit künftigen Konzessionsheimfällen analysieren.
+  quote: Eine Analyse der systemischen Risiken und Auswirkungen im Zusammenhang mit den künftigen Konzessionsheimfällen, insbesondere der möglichen Auswirkungen auf die Investitionsentscheide und Entscheide zur Modernisierung von Anlagen
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist eine Analyse über das Jahr 2030 hinaus nötig, da Wasserkraftanlagen auf einen Zeithorizont von 70 bis 80 Jahre ausgerichtet sind.
+  quote: Vor dem Hintergrund, dass Wasserkraftanlagen auf einen Zeithorizont von 70 bis 80 Jahre ausgerichtet sind, scheint eine vorausschauende Analyse über das Jahr 2030 hinaus notwendig
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat aktualisiert das Bundesamt für Energie derzeit die Potenzialeinschätzungen für die Wasserkraft als Eingabeszenarien für die Energieperspektiven 2060.
+  quote: Das Bundesamt für Energie aktualisiert derzeit die Potenzialeinschätzungen für die Wasserkraft als Eingabeszenarien für die Energieperspektiven 2060.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Beurteilung finanzieller und technischer Auswirkungen für jedes Kraftwerk einzeln erfolgen sollte.
+  quote: Die Beurteilung der finanziellen und technischen Auswirkungen und der Kohärenz über die Konzessionsdauer sollte derweil für jedes Kraftwerk einzeln vorgenommen werden
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 694cf26a2ab7
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 11742
+      outputTokens: 1618
+      seconds: 53.6
+      calls: 7
+      chf: 0.011899
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:77d05948cd4926e2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263020
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23138
+    outputTokens: 1712
+    seconds: 43.8
+    calls: 9
+    chf: 0.005312
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.3]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«soll technische und rechtliche Möglichkeiten prüfen»: Die Zitate sprechen von einer Konsolidierung und Unterscheidung zwischen technischem, wirtschaftlich realisierbarem und rechtlich realisierbarem Potenzial, nicht von einer Prüfung von Möglichkeiten. Zudem fehlt das wirtschaftliche Potenzial im Satz.'
+    previous:
+      de.summaryEasy.3: Der Bericht soll technische und rechtliche Möglichkeiten prüfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

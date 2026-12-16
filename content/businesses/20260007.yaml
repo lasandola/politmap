@@ -1,0 +1,368 @@
+# KI-Texte zu Geschäft 26.007, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20260007
+number: '26.007'
+title:
+  de: Voranschlag 2026. Nachtrag I
+  fr: Budget 2026. Supplément I
+  it: Preventivo 2026. Prima aggiunta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt für das laufende Jahr Mehrausgaben in Höhe von 98 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt Mehrausgaben von 98 Millionen Franken für das laufende Jahr.
+      facts: [f1]
+    - text: Die Kosten für die Europäische Weltraumorganisation steigen um 7,6 Millionen Franken, und für die SBB Cargo AG im Einzelwagenladungsverkehr ist ein Nachtragskredit von 19,9 Millionen Franken vorgesehen.
+      facts: [f3, f4]
+    - text: Zudem soll der Bund die Kosten für den Autoverlad am Simplon in Höhe von rund 2,35 Millionen Franken übernehmen, um den Kanton Wallis zu entlasten.
+      facts: [f5]
+    - text: Insgesamt wird der Bundeshaushalt im Jahr 2026 um 84,4 Millionen Franken zusätzlich belastet.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will für das laufende Jahr 98 Millionen Franken mehr ausgeben.
+      facts: [f1]
+    - text: Die Kosten für die Europäische Weltraumorganisation steigen um 7,6 Millionen Franken.
+      facts: [f3]
+    - text: Die SBB Cargo AG soll 19,9 Millionen Franken erhalten.
+      facts: [f4]
+    - text: Der Bund übernimmt Kosten von rund 2,35 Millionen Franken für den Autoverlad am Simplon.
+      facts: [f5]
+    - text: Damit wird der Kanton Wallis entlastet.
+      facts: [f5]
+    - text: Insgesamt wird der Bundeshaushalt 2026 um 84,4 Millionen Franken mehr belastet.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande des dépenses supplémentaires de 98 millions de francs pour l'année en cours.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande des dépenses supplémentaires de 98 millions de francs pour l'année en cours.
+      facts: [f1]
+    - text: Les coûts pour l'Agence spatiale européenne augmentent de 7,6 millions de francs, et un crédit supplémentaire de 19,9 millions de francs est prévu pour CFF Cargo SA pour le transport par wagons complets isolés.
+      facts: [f3, f4]
+    - text: De plus, la Confédération doit assumer les coûts liés au chargement des automobiles au tunnel du Simplon, d'un montant d'environ 2,35 millions de francs, afin de décharger le canton du Valais (VS).
+      facts: [f5]
+    - text: Au total, le budget fédéral sera grevé de 84,4 millions de francs supplémentaires en 2026.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut dépenser 98 millions de francs de plus cette année.
+      facts: [f1]
+    - text: Les coûts pour l'Agence spatiale européenne augmentent de 7,6 millions de francs.
+      facts: [f3]
+    - text: CFF Cargo SA doit recevoir 19,9 millions de francs.
+      facts: [f4]
+    - text: La Confédération paie environ 2,35 millions de francs pour le chargement des automobiles au Simplon.
+      facts: [f5]
+    - text: Cela décharge le canton du Valais (VS).
+      facts: [f5]
+    - text: Au total, le budget fédéral 2026 est grevé de 84,4 millions de francs de plus.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede maggiori uscite per 98 milioni di franchi per l'anno in corso.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede maggiori uscite per 98 milioni di franchi per l'anno in corso.
+      facts: [f1]
+    - text: I costi per l'Agenzia spaziale europea aumentano di 7,6 milioni di franchi, mentre per FFS Cargo SA nel traffico a carro completo isolato è previsto un credito aggiuntivo di 19,9 milioni di franchi.
+      facts: [f3, f4]
+    - text: Inoltre, la Confederazione intende assumere i costi per il carico di autoveicoli al Sempione per circa 2,35 milioni di franchi, per sollevare il Cantone Vallese (VS).
+      facts: [f5]
+    - text: Nel complesso, il bilancio della Confederazione 2026 subirà un aggravio supplementare di 84,4 milioni di franchi.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole spendere 98 milioni di franchi in più quest'anno.
+      facts: [f1]
+    - text: I costi per l'Agenzia spaziale europea aumentano di 7,6 milioni di franchi.
+      facts: [f3]
+    - text: FFS Cargo SA dovrebbe ricevere 19,9 milioni di franchi.
+      facts: [f4]
+    - text: La Confederazione paga circa 2,35 milioni di franchi per il carico di autoveicoli al Sempione.
+      facts: [f5]
+    - text: Così il Cantone Vallese (VS) viene sollevato.
+      facts: [f5]
+    - text: In totale, il bilancio della Confederazione 2026 aumenta di 84,4 milioni di franchi.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt für das laufende Jahr Mehrausgaben in Höhe von 98 Millionen Franken.
+  quote: Er beantragt damit für das laufende Jahr Mehrausgaben von 98 Millionen Franken.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Aufgrund erhöhter Pflichtbeiträge und der Beteiligung am Programm European Resilience from Space steigen die Kosten für die Europäische Weltraumorganisation um 7,6 Millionen Franken.
+  quote: 'Der ESA-Rat auf Ministerebene hat Ende 2025 die Pflichtbeiträge für die Mitgliedsländer erhöht (Anteil Schweiz für 2026: +2,6 Mio.). Zudem beteiligt sich die Schweiz zusätzlich mit 5 Millionen am ESA-Programm «European Resilience from Space», somit steigen die Kosten im Jahr 2026 um insgesamt 7,6 Millionen Franken.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Ein Nachtragskredit von 19,9 Millionen Franken ist für die Abgeltung der SBB Cargo AG im Bereich des Einzelwagenladungsverkehrs vorgesehen.
+  quote: Ein Nachtragskredit von 19,9 Millionen Franken wird für die Abgeltung der SBB Cargo AG für den sogenannten Einzelwagenladungsverkehr beantragt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bund soll künftig die Kosten für den Autoverlad am Simplon übernehmen, um den Kanton Wallis zu entlasten.
+  quote: Neu übernimmt der Bund auch die entsprechenden Kosten für den Autoverlad am Simplon (rund 2,35 Mio.) und entlastet damit den Kanton Wallis bei dieser Aufgabe.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Nach Abzug von Kompensationen und Kreditübertragungen wird der Bundeshaushalt 2026 insgesamt um 84,4 Millionen Franken zusätzlich belastet.
+  quote: Insgesamt wird der Bundeshaushalt im Jahr 2026 um 84,4 Millionen zusätzlich belastet.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d1b92c2280f3
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11967
+      outputTokens: 2441
+      seconds: 99.2
+      calls: 6
+      chf: 0.014503
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«CFF Cargo SA»: Der deutsche Satz sagt SBB Cargo AG, nicht CFF Cargo SA'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«CFF Cargo SA»: Der deutsche Satz sagt SBB Cargo AG, nicht CFF Cargo SA'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dovrebbe ricevere»: Der deutsche Satz sagt ''soll erhalten'', was eine Verpflichtung oder Zuweisung ausdrückt; ''dovrebbe'' suggeriert eine Vermutung oder Möglichkeit, was eine neue Tatsache (Unsicherheit) hinzufügt, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Für die Teilnahme an EU-Forschungsprogrammen wie Horizon Europe und Euratom wird ein Nachtragskredit von 67,3 Millionen Franken beantragt.
+  quote: Für die Teilnahme an diesen Programmen (Horizon Europe, Euratom und Digital Europe sowie die Teilnahme an der Forschungsinfrastruktur ITER) muss die Schweiz einen Pflichtbeitrag entrichten. Aus verschiedenen Gründen (Erhöhung des Budgets der Forschungsprogramme, Währungskursentwicklung und Reserve für höheren Beitragsschlüssel) wird gegenüber dem Voranschlag 2026 ein Nachtragskredit von 67,3 Millionen Franken erforderlich.
+  reason: Zitat hat 426 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:52ea7d90430f780e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260007
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20264070
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20264070
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14681
+    outputTokens: 2134
+    seconds: 43.6
+    calls: 7
+    chf: 0.00379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Nach Abzug von Kompensationen und Kreditübertragungen»: Die Zitate und amtlichen Angaben erwähnen keine Kompensationen oder Kreditübertragungen, die abgezogen werden.'
+    previous:
+      de.summary.4: Nach Abzug von Kompensationen und Kreditübertragungen wird der Bundeshaushalt 2026 insgesamt um 84,4 Millionen Franken zusätzlich belastet.
+    changedSentences: 1
+    retranslated: [fr.summary.4, it.summary.4]

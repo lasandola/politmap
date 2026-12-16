@@ -1,0 +1,362 @@
+# KI-Texte zu Geschäft 26.3011, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263011
+number: '26.3011'
+title:
+  de: Geothermieprojekte praxisnah fördern und Rechtssicherheit schaffen
+  fr: Projets géothermiques. Encouragement axé sur la pratique et sécurité du droit
+  it: Progetti di geotermia. Promozione incentrata sulla prassi e certezza del diritto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, Geothermieprojekte praxisnah zu fördern und Rechtssicherheit zu schaffen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass die Praxis des Bundesamts für Energie oder die Verordnung angepasst werden oder eine Gesetzesänderung erfolgen.
+      facts: [f2]
+    - text: Laut Begründung werden Projekte derzeit nicht gefördert, wenn die Ressourcentemperatur tiefer ist als die geplante Vorlauftemperatur der Wärmenutzung.
+      facts: [f3]
+    - text: Laut Begründung wird eine Doppelnutzung als indirekte Nutzung eingestuft und daher gesetzlich nicht gefördert.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will die Förderung von Geothermie-Projekten verbessern.
+      facts: [f2]
+    - text: Laut Begründung fördert das Bundesamt für Energie manche Projekte nicht.
+      facts: [f3]
+    - text: Das ist laut Begründung bei zu niedrigen Temperaturen der Fall.
+      facts: [f3]
+    - text: Laut Begründung wird eine Doppelnutzung nicht gefördert.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La Motion demande d'encourager les projets géothermiques de manière axée sur la pratique et d'assurer la sécurité du droit.
+      facts: [f2]
+    summary:
+    - text: La Motion demande d'adapter la pratique de l'OFEN ou l'ordonnance, ou de procéder à une modification de la loi.
+      facts: [f2]
+    - text: Selon le développement, des projets ne sont actuellement pas encouragés si la température des ressources est inférieure à la température de départ prévue pour l'usage de la chaleur.
+      facts: [f3]
+    - text: Selon le développement, une double utilisation est considérée comme une utilisation indirecte et n'est donc pas encouragée au sens de la loi.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La Motion veut améliorer l'encouragement des projets géothermiques.
+      facts: [f2]
+    - text: Selon le développement, l'OFEN n'encourage pas certains projets.
+      facts: [f3]
+    - text: C'est le cas selon le développement quand les températures sont trop basses.
+      facts: [f3]
+    - text: Selon le développement, une double utilisation n'est pas encouragée.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede di promuovere i progetti di geotermia in modo pragmatico e di garantire la certezza del diritto.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che venga adeguata la prassi dell'UFE o l'ordinanza, oppure che avvenga una modifica di legge.
+      facts: [f2]
+    - text: Secondo la motivazione, i progetti attualmente non vengono promossi se la temperatura della risorsa è inferiore alla temperatura di mandata prevista per l'utilizzo del calore.
+      facts: [f3]
+    - text: Secondo la motivazione, un duplice utilizzo è classificato come utilizzo indiretto e quindi non gode della promozione prevista dalla legge.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione vuole migliorare la promozione dei progetti di geotermia.
+      facts: [f2]
+    - text: Secondo la motivazione, l'UFE non promuove alcuni progetti.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò accade se le temperature sono troppo basse.
+      facts: [f3]
+    - text: Secondo la motivazione, un duplice utilizzo non è promosso.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Umsetzung der Motion sollen die Praxis des BFE oder die Verordnung angepasst oder eine Gesetzesänderung vorgelegt werden.
+  quote: Zur Umsetzung soll die Praxis des BFE oder – falls nötig – die Verordnung angepasst beziehungsweise dem Parlament eine Gesetzesänderung unterbreitet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung werden Projekte derzeit nicht gefördert, wenn die Temperatur der Ressourcen tiefer ist als die geplante Vorlauftemperatur der Wärmenutzung.
+  quote: In der aktuellen Praxis des Bundesamts für Energie (BFE) werden zahlreiche Projekte, die die Geothermie für die Wärmebereitstellung direkt nutzen wollen, nicht gefördert, weil die Temperatur ihrer geothermischen Ressourcen tiefer ist als die Temperatur der geplanten Wärmenutzung (Vorlauftemperatur).
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Doppelnutzung aus Wärmetauscher und Wärmepumpe vom BFE als indirekte Nutzung eingestuft und daher gesetzlich nicht gefördert wird.
+  quote: Diese Doppelnutzung wird vom BFE als indirekte Nutzung klassiert und somit per Gesetz nicht gefördert.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Finanzierung der Geothermie-Förderung für direkte Wärmenutzung derzeit im Rahmen des Entlastungspakets 2027 nicht gesichert.
+  quote: Gemäss aktuellem Beratungsstand ist die Finanzierung weder für aktuelle noch für neue Projekte gesichert.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die direkte Nutzung ohne Wärmepumpe im Winter Strom einspart und daher die energieeffizienteste Option sei.
+  quote: Mit der direkten Nutzung der Geothermie wird die Ressource direkt – d.h. ohne Einsatz einer Wärmepumpe - genutzt. Dadurch wird im Vergleich zur indirekten Nutzung im Winter Strom eingespart.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 22011752d7ab
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11271
+      outputTokens: 1900
+      seconds: 45.9
+      calls: 6
+      chf: 0.012463
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Geothermieprojekte mit einer Temperatur über der Rücklauftemperatur des thermischen Netzes und einer möglichen Doppelnutzung als direkte Nutzung gelten und gefördert werden.
+  quote: Der Bundesrat wird beauftragt, sicherzustellen, dass Geothermieprojekte, die geothermale Flüssigkeiten nutzen, deren Temperatur höher als die Rücklauftemperatur des thermischen Netzes liegt und die direkt für dessen Erwärmung genutzt werden können, und allenfalls mit einer Doppelnutzung (direkt per Wärmetauscher und anschliessend indirekt per Wärmepumpe) planen, als Projekte zur direkten Nutzung der Geothermie für die Wärmebereitstellung gelten und entsprechend gefördert werden.
+  reason: Zitat hat 483 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:44:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7918f7e6dcdf83f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263011
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20264070
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20264070
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20264546
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19043
+    outputTokens: 2170
+    seconds: 54.7
+    calls: 8
+    chf: 0.004677
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Kombination aus Wärmetauscher und Wärmepumpe»: Das Zitat spricht von «Doppelnutzung», nicht von einer Kombination aus Wärmetauscher und Wärmepumpe.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Nutzung von Wärmepumpen»: Das Zitat spricht von «Doppelnutzung», nicht von der Nutzung von Wärmepumpen allgemein.'
+    previous:
+      de.summary.3: Laut Begründung wird eine Kombination aus Wärmetauscher und Wärmepumpe als indirekte Nutzung eingestuft und daher gesetzlich nicht gefördert.
+      de.summaryEasy.4: Laut Begründung wird die Nutzung von Wärmepumpen oft nicht gefördert.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

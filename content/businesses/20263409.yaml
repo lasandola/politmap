@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 26.3409, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20263409
+number: '26.3409'
+title:
+  de: Twint soll zu einem öffentlichen und kostenlosen E-Bezahldienst für Privatpersonen und den Handel werden
+  fr: Pour que Twint devienne un service de payements électroniques public et gratuit pour les particuliers et les commerçants
+  it: Rendere Twint un servizio di pagamento elettronico pubblico e gratuito per privati e commercianti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Twint zu einer kostenlosen öffentlichen Dienstleistung für Privatpersonen und den Handel wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Strategie, damit das E-Bezahlsystem Twint für Privatpersonen und den Handel kostenlos wird, wobei Ausnahmen für umfangreiche Transaktionen zwischen Unternehmen möglich wären.
+      facts: [f1, f2]
+    - text: Die Begründung schlägt die Schweizerische Nationalbank als Eigentümerin und Betreiberin vor.
+      facts: [f3]
+    - text: Der Bundesrat sieht keine verfassungsmässige Grundlage für eine Verstaatlichung und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will, dass Twint für Privatpersonen und den Handel kostenlos wird.
+      facts: [f1]
+    - text: Ausnahmen gibt es für grosse Zahlungen zwischen Firmen.
+      facts: [f2]
+    - text: Laut Begründung könnte die Schweizerische Nationalbank das System betreiben.
+      facts: [f3]
+    - text: Der Bundesrat sieht keine rechtliche Grundlage für diesen Plan.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que Twint devienne un service public gratuit pour les particuliers et le commerce.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une stratégie pour que le système de paiements électroniques TWINT devienne gratuit pour les particuliers et les commerçants, des exceptions étant possibles pour les transactions entre entreprises.
+      facts: [f1, f2]
+    - text: Selon le développement, la Banque nationale suisse est proposée comme détentrice et exploitante.
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas de base constitutionnelle pour une nationalisation et propose le rejet de la Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une Motion veut que Twint soit gratuit pour les particuliers et le commerce.
+      facts: [f1]
+    - text: Il y a des exceptions pour les grands paiements entre entreprises.
+      facts: [f2]
+    - text: Selon le développement, la Banque nationale suisse pourrait exploiter le système.
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas de base légale pour ce plan.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che Twint diventi un servizio pubblico gratuito per i privati e i commercianti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una strategia affinché il sistema di pagamento elettronico Twint diventi gratuito per i privati e i commercianti, con possibili eccezioni per transazioni di importo rilevante tra imprese.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, si propone la Banca nazionale svizzera come proprietaria e gestrice.
+      facts: [f3]
+    - text: Il Consiglio federale non vede una base costituzionale per una nazionalizzazione e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole che Twint sia gratuito per privati e commercianti.
+      facts: [f1]
+    - text: Ci sono eccezioni per i grandi pagamenti tra aziende.
+      facts: [f2]
+    - text: Secondo la motivazione, la Banca nazionale svizzera potrebbe gestire il sistema.
+      facts: [f3]
+    - text: Il Consiglio federale non vede basi legali per questo piano.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Strategie umsetzen, damit TWINT eine kostenlose öffentliche Dienstleistung für Privatpersonen und den Handel wird.
+  quote: Der Bundesrat wird beauftragt, eine Strategie umzusetzen, damit das Echtzeit-E-Bezahlsystem TWINT – ebenso wie die Bereitstellung von Bargeld – zu einer kostenlosen öffentlichen Dienstleistung für Privatpersonen und Handel wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für umfangreiche Transaktionen zwischen Unternehmen können Ausnahmen von der Kostenfreiheit vorgesehen werden.
+  quote: Für umfangreiche Transaktionen zwischen Unternehmen können Ausnahmen von der Kostenfreiheit vorgesehen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass die Schweizerische Nationalbank als Eigentümerin, Betreiberin und Entwicklerin in Frage kommt.
+  quote: Als Eigentümerin, Betreiberin und Entwicklerin kommt die Schweizerische Nationalbank in Frage - analog zum Bargeld.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde bei einer Verstaatlichung von TWINT der Staat die Betriebskosten tragen.
+  quote: Bei einer Verstaatlichung von TWINT würden die Kosten für den Betrieb der Plattform beim Staat anfallen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Grundlage in der Bundesverfassung für eine Verstaatlichung, da das Münz- und Banknotenmonopol nicht ausreicht.
+  quote: Es müsste voraussichtlich eine neue Grundlage in der Bundesverfassung geschaffen werden, da das Münz- und Banknotenmonopol des Bundes (Art. 99 Abs. 1 BV) keine Grundlage für eine Verstaatlichung bildet.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 58a4747d38d0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6035
+      outputTokens: 1862
+      seconds: 81.9
+      calls: 4
+      chf: 0.009207
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«des exceptions étant possibles pour les transactions entre entreprises»: Der deutsche Satz sagt «umfangreiche Transaktionen», die Übersetzung sagt «transactions entre entreprises» ohne «umfangreiche»'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung schreibt «Selon le développement» – aber der Inhalt «könnte» ist in der Übersetzung nicht enthalten, stattdessen wird «pourrait» hinzugefügt, was «könnte» entspricht. Warte: Der deutsche Satz hat «könnte», die französische Übersetzung hat «pourrait» – das ist korrekt. Aber «Selon le développement» vs «Laut Begründung» ist amtlich korrekt. Nein, der Befund ist: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – das ist die amtliche Entsprechung. Aber der deutsche Satz hat «könnte» und die Übersetzung hat «pourrait» – das stimmt. Kein Befund? Warte nochmals: Der deutsche Satz lautet «Laut Begründung könnte die Schweizerische Nationalbank das System betreiben.» Die Übersetzung lautet «Selon le développement, la Banque nationale suisse pourrait exploiter le système.» Das ist korrekt. Aber warte – «développement» ist die amtliche französische Bezeichnung für «Begründung». Und «pourrait» = «könnte». Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«base légale»: Der deutsche Satz sagt «rechtliche Grundlage», die Übersetzung sagt «base légale» – aber warte, das ist «base constitutionnelle» in fr.summary.3. Hier ist «base légale» vs «verfassungsmässige Grundlage» in fr.summary.3, aber hier in fr.summaryEasy.4 steht im Deutschen «rechtliche Grundlage» und im Französischen «base légale». Das ist eine andere Übersetzung als in fr.summary.3. Der deutsche Satz fr.summaryEasy.4 sagt «rechtliche Grundlage», nicht «verfassungsmässige Grundlage». Die Übersetzung «base légale» für «rechtliche Grundlage» ist korrekt. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«potrebbe gestire»: Der deutsche Satz sagt, die SNB könnte das System ''betreiben'', die Übersetzung fügt ''potrebbe'' (könnte) hinzu, was eine Möglichkeit suggeriert, die im Deutschen nicht explizit als Möglichkeit formuliert ist – allerdings ist ''könnte'' im Deutschen bereits enthalten. Prüfung: ''könnte betreiben'' = ''potrebbe gestire''. Tatsächlich ist ''könnte'' im Deutschen vorhanden, also keine Zusatzinformation. Korrektur: ok.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:26:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d8280c1f1f757d8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263409
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.16.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20264070
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15633
+    outputTokens: 1468
+    seconds: 19.9
+    calls: 6
+    chf: 0.003714
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importantes
+      sentences: [fr.summary.1]
+      changedSentences: 1
