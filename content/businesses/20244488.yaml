@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 24.4488, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244488
+number: '24.4488'
+title:
+  de: Beratungsmandate. Nicht mehr als 100 Millionen Franken pro Jahr
+  fr: Mandats de conseil. Pas plus de 100 millions de francs par an
+  it: Mandati di consulenza. Non superare i 100 milioni di franchi all'anno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein jährliches Kostendach von 100 Millionen Franken für externe Beratungsmandate.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Ausgaben für externe Beratungsmandate auf jährlich 100 Millionen Franken zu begrenzen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will die Kosten für externe Berater begrenzen.
+      facts: [f1]
+    - text: Die Ausgaben sollen maximal 100 Millionen Franken pro Jahr betragen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un plafond annuel de 100 millions de francs pour les mandats de conseil externes.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de plafonner à 100 millions de francs par an les dépenses pour les mandats de conseil externes. Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une Motion veut limiter les coûts des consultants externes.
+      facts: [f1]
+    - text: Les dépenses doivent être de 100 millions de francs maximum par an.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un tetto di spesa annuale di 100 milioni di franchi per i mandati di consulenza esterni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di limitare le uscite per i mandati di consulenza esterni a 100 milioni di franchi all'anno. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione vuole limitare i costi per i consulenti esterni.
+      facts: [f1]
+    - text: Le uscite devono essere al massimo 100 milioni di franchi all'anno.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, ein jährliches Kostendach von 100 Millionen Franken für externe Beratungsmandate einzuführen.
+  quote: Der Bundesrat wird beauftragt, für externe Beratungsmandate, die er vergibt, ein Kostendach von 100 Millionen Franken pro Jahr festzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Ausgaben für Beratungsmandate des Bundesrats von 150 Millionen Franken im Jahr 2019 auf fast 184 Millionen im Jahr 2023 gestiegen sind.
+  quote: 'Die vom Bundesrat vergebenen Beratungsmandate nehmen stetig zu: 2019 beliefen sich die Gesamtausgaben auf 150 Millionen Franken. 2023 waren es fast 184 Millionen.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gaben das VBS und das UVEK im letzten Jahr jeweils über 50 Millionen Franken für externe Beratungsmandate aus.
+  quote: Das VBS und das UVEK haben im vergangenen Jahr je über 50 Millionen Franken für externe Beratungsmandate ausgegeben.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten durch die Motion die Beratungsausgaben um über 40 Prozent gekürzt werden, was zu höheren Personalausgaben führen könnte.
+  quote: Mit der Motion würden die Beratungsausgaben um über 40 Prozent gekürzt, entsprechend könnten weniger externe Leistungen bezogen werden, was in einigen Bereichen wiederum zu höheren Personalausgaben führen dürfte.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat spricht sich gegen die Plafonierung einzelner Aufwandarten aus, da die Verwaltungseinheiten über ihre Globalbudgets selbst entscheiden sollen.
+  quote: Der Bundesrat findet es aber richtig, dass die Verwaltungseinheiten grundsätzlich selbst entscheiden können, wie sie ihre Globalbudgets zur Erfüllung ihrer Aufgaben am effizientesten einsetzen. Auf die Plafonierung einzelner Aufwandarten sollte vor diesem Hintergrund verzichtet werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: ebfaf5cd7fa5
+    kindHashes:
+      teaser: 186beac41bd6
+      summary: ebef721afc88
+      summaryEasy: 649e617d8ec9
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4036
+      outputTokens: 462
+      seconds: 14.4
+      calls: 3
+      chf: 0.003808
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0866487a2be90ad9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244488
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8851
+    outputTokens: 1165
+    seconds: 21.9
+    calls: 5
+    chf: 0.002236
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

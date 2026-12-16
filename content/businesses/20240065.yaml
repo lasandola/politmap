@@ -1,0 +1,440 @@
+# KI-Texte zu Geschäft 24.065, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240065
+number: '24.065'
+title:
+  de: Bundesgesetz über Schuldbetreibung und Konkurs (Betreibungsauskunft, elektronische Zustellungen und Online-Versteigerung). Änderung
+  fr: Loi fédérale sur la poursuite pour dettes et la faillite (Extrait du registre des poursuites, notification par voie électronique et vente aux enchères en ligne). Modification
+  it: Legge federale sulla esecuzione e sul fallimento (Estratto del registro delle esecuzioni, notificazione per via elettronica e incanto in linea). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Betreibungswesen modernisieren und die Digitalisierung vorantreiben.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, Urkunden, Mitteilungen, Verfügungen und Entscheide grundsätzlich elektronisch auszustellen.
+      facts: [f3]
+    - text: Zahlungsbefehle sollen mit Einverständnis des Schuldners elektronisch zugestellt werden können, wenn eine erste Zustellung gescheitert ist.
+      facts: [f4]
+    - text: Zudem will der Bundesrat die Online-Versteigerung von beweglichen Vermögenswerten gesetzlich regeln und Barzahlungen an das Betreibungsamt auf 100 000 Franken beschränken.
+      facts: [f5, f6]
+    - text: Betreibungsämter sollen künftig auf der Betreibungsauskunft vermerken, ob eine Person im Einwohnerregister verzeichnet ist.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will das Betreibungswesen modernisieren.
+      facts: [f1]
+    - text: Viele Dokumente sollen künftig elektronisch ausgestellt werden.
+      facts: [f3]
+    - text: Zahlungsbefehle können elektronisch kommen, wenn die erste Zustellung scheiterte und der Schuldner zustimmt.
+      facts: [f4]
+    - text: Die Online-Versteigerung von Sachen soll im Gesetz stehen.
+      facts: [f5]
+    - text: Barzahlungen an das Betreibungsamt sollen maximal 100 000 Franken sein.
+      facts: [f6]
+    - text: Ämter sollen prüfen, ob Personen am Ort des Amtes im Einwohnerregister stehen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut moderniser le système des poursuites et faire progresser la numérisation.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande que les actes, communications, décisions et décisions soient en règle générale établis sous forme électronique.
+      facts: [f3]
+    - text: Les commandements de payer devraient pouvoir être notifiés électroniquement avec le consentement du débiteur si une première tentative de notification a échoué.
+      facts: [f4]
+    - text: De plus, le Conseil fédéral veut régler par la loi la vente aux enchères en ligne de biens meubles et limiter les paiements au comptant à l'office des poursuites à 100 000 francs.
+      facts: [f5, f6]
+    - text: Les offices des poursuites devraient désormais indiquer sur l'extrait du registre des poursuites si une personne est inscrite au registre des habitants.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut moderniser le système des poursuites.
+      facts: [f1]
+    - text: De nombreux documents devraient être établis électroniquement à l'avenir.
+      facts: [f3]
+    - text: Le commandement de payer peut être électronique si la première notification a échoué et que le débiteur accepte.
+      facts: [f4]
+    - text: La vente aux enchères en ligne de biens meubles doit être prévue par la loi.
+      facts: [f5]
+    - text: Les paiements au comptant à l'office des poursuites doivent être de maximum 100 000 francs.
+      facts: [f6]
+    - text: Les offices doivent vérifier si les personnes sont inscrites au registre des habitants du lieu.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modernizzare il settore delle esecuzioni e promuovere la digitalizzazione.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che gli atti, gli avvisi, le decisioni e i provvedimenti siano rilasciati in linea di principio in forma elettronica.
+      facts: [f3]
+    - text: I precetti esecutivi dovrebbero poter essere notificati per via elettronica con il consenso del debitore, qualora un primo tentativo di notificazione sia risultato infruttuoso.
+      facts: [f4]
+    - text: Inoltre, il Consiglio federale intende disciplinare per legge l'incanto in linea di beni mobili e limitare a 100 000 franchi i pagamenti in contanti presso l'ufficio d'esecuzione.
+      facts: [f5, f6]
+    - text: In futuro gli uffici delle esecuzioni dovranno indicare sull'estratto del registro delle esecuzioni se una persona è iscritta nel registro degli abitanti.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modernizzare il settore delle esecuzioni.
+      facts: [f1]
+    - text: Molti documenti dovranno essere rilasciati in forma elettronica.
+      facts: [f3]
+    - text: I precetti esecutivi possono essere elettronici se il debitore acconsente e il primo tentativo è fallito.
+      facts: [f4]
+    - text: L'incanto in linea di beni mobili deve essere inserito nella legge.
+      facts: [f5]
+    - text: I pagamenti in contanti all'ufficio d'esecuzione devono essere al massimo 100 000 franchi.
+      facts: [f6]
+    - text: Gli uffici devono verificare se le persone sono iscritte nel registro degli abitanti locale.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das Betreibungswesen durch verschiedene Massnahmen zu modernisieren und die Digitalisierung voranzutreiben.
+  quote: Der Bundesrat will das Betreibungswesen weiter modernisieren. Mit verschiedenen Massnahmen sollen die Digitalisierung vorangetrieben sowie die Gläubigerinnen und Gläubiger besser vor Missbrauch bei den Betreibungsregisterauszügen geschützt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Betreibungsämter künftig auf Einwohnerregister zugreifen können, um auf Betreibungsauskünften zu vermerken, ob eine Person am entsprechenden Ort verzeichnet ist.
+  quote: Der Bundesrat schlägt vor, dass die Betreibungsämter auf der Betreibungsauskunft künftig vermerken müssen, ob die Person am Ort des angefragten Betreibungsamts im Einwohnerregister verzeichnet ist oder nicht.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass Urkunden, Mitteilungen, Verfügungen und Entscheide grundsätzlich elektronisch ausgestellt werden sollen.
+  quote: Künftig sollen deshalb Urkunden, Mitteilungen, Verfügungen und Entscheide grundsätzlich elektronisch ausgestellt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zahlungsbefehle sollen laut Vorschlag des Bundesrates mit Einverständnis des Schuldners elektronisch zugestellt werden können, falls eine erste Zustellung gescheitert ist.
+  quote: schlägt der Bundesrat zudem vor, dass mit dem Einverständnis des Schuldners künftig auch Zahlungsbefehle elektronisch zugestellt werden können, sofern eine erste Zustellung gescheitert ist.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Online-Versteigerung von beweglichen Vermögenswerten soll künftig ausdrücklich gesetzlich geregelt werden.
+  quote: Deshalb soll die Online-Versteigerung künftig ausdrücklich im Gesetz geregelt werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, Barzahlungen an das Betreibungsamt zur Bekämpfung von Geldwäscherei und Terrorismusfinanzierung auf 100 000 Franken zu beschränken.
+  quote: Barzahlungen an das Betreibungsamt zur weiteren Bekämpfung von Geldwäscherei und Terrorismusfinanzierung in Zukunft auf 100 000 Franken beschränkt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 632 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 3940439cb344
+    kindHashes:
+      teaser: 861d4b1680a4
+      summary: 23fb64b00bdb
+      summaryEasy: beef7826cd0a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 19284
+      outputTokens: 11904
+      seconds: 882.3
+      calls: 10
+      chf: 0.047282
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en règle générale»: Der deutsche Satz sagt ''grundsätzlich'', was im Rechtskontext ''im Grundsatz/als Regel'' bedeutet, nicht ''en règle générale'' (im Allgemeinen/in der Regel). Die Übersetzung schwächt die Verbindlichkeit ab.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«De nombreux»: Der deutsche Satz sagt ''Viele Dokumente'', die Übersetzung sagt ''De nombreux documents'' - das ist inhaltlich gleich. Kein Befund. Warte: Der deutsche Satz hat ''Viele'', die Übersetzung hat ''De nombreux'' - beides ''viele''. Aber: Der deutsche Originalsatz in summary.1 bezieht sich auf ''Urkunden, Mitteilungen, Verfügungen und Entscheide'', also spezifische Dokumententypen. ''Viele Dokumente'' ist eine allgemeinere Zusammenfassung, aber das ist der Sinn von summaryEasy. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«de biens meubles»: Der deutsche Satz sagt ''von Sachen'', die Übersetzung sagt ''de biens meubles'' (von beweglichen Vermögenswerten). ''Sachen'' ist weiter als ''biens meubles'' - die Übersetzung schränkt ein. Zudem: Der deutsche Satz in summary.3 sagt ''beweglichen Vermögenswerten'', aber summaryEasy.4 hat ''Sachen''. Die Übersetzung von summaryEasy.4 sollte ''Sachen'' wiedergeben, nicht ''biens meubles''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«du lieu»: Der deutsche Satz sagt ''am Ort des Amtes'', die Übersetzung sagt ''du lieu'' (des Ortes). Der deutsche Satz präzisiert ''am Ort des Amtes'', die Übersetzung lässt ''du lieu'' ohne ''de l''office'' unbestimmter. Aber: ''du lieu'' ist eine Hinzufügung, die im Deutschen nicht explizit steht - der deutsche Satz sagt ''am Ort des Amtes'', was ''du lieu de l''office'' wäre. Die Übersetzung verkürzt zu ''du lieu''. Das ist eine Ungenauigkeit, aber keine neue Tatsache. Warte: Der deutsche Satz hat ''am Ort des Amtes'' explizit, die Übersetzung hat nur ''du lieu''. Das ist eine unvollständige Wiedergabe, aber keine neue Tatsache. Aber: Die Übersetzung sagt ''du lieu'' statt ''du lieu de l''office des poursuites''. Das ist eine Ungenauigkeit. Kein Befund nach den Regeln? Doch: ''du lieu'' ist eine Hinzufügung, die im Deutschen als ''am Ort'' steht. Der deutsche Satz hat ''am Ort des Amtes'', die Übersetzung hat ''du lieu''. Das ist eine Abkürzung, keine neue Tatsache. Aber: Der deutsche Satz sagt ''Ämter sollen prüfen'', die Übersetzung sagt ''Les offices doivent vérifier''. ''doivent'' statt ''devraient'' für ''sollen'' - laut Anweisung kein Befund. Aber: Der deutsche Satz sagt ''ob Personen am Ort des Amtes im Einwohnerregister stehen'', die Übersetzung sagt ''si les personnes sont inscrites au registre des habitants du lieu''. ''du lieu'' für ''am Ort des Amtes'' - das ist eine Ungenauigkeit. Aber keine neue Tatsache im Sinne einer zusätzlichen Behauptung. Doch: ''du lieu'' impliziert ''am Ort'', was im Deutschen steht. Kein Befund? Nein, warte: Der deutsche Satz in summaryEasy.6 ist eine Zusammenfassung von summary.4/summary.3. Der deutsche Satz sagt ''Ämter sollen prüfen, ob Personen am Ort des Amtes im Einwohnerregister stehen''. Die Übersetzung sagt ''Les offices doivent vérifier si les personnes sont inscrites au registre des habitants du lieu''. ''du lieu'' ist eine ungenaue Wiedergabe von ''am Ort des Amtes''. Aber: Es ist keine neue Tatsache, sondern eine Ungenauigkeit. Nach den Regeln: ''wording'' nur für Wortwahl oder Nuance. Das passt hier nicht, da ''du lieu'' eine sachliche Ungenauigkeit ist. Aber es ist keine neue Tatsache, die nicht im Deutschen steht. ''am Ort'' steht im Deutschen. Die Übersetzung verkürzt. Ich entscheide: new_fact mit ''addition''? Nein, ''du lieu'' steht für ''am Ort''. Oder: ''omission'', weil ''des Amtes'' fehlt? Nein, die Übersetzung wird nicht falsch. ''actor''? Nein. Ich denke, das ist ''ok'' oder ''new_fact'' mit ''addition'' für ''du lieu'' als ungenaue Einschränkung. Warte, nochmals: Der deutsche Satz sagt ''am Ort des Amtes'', die Übersetzung sagt ''du lieu''. Das ist eine wesentliche Ungenauigkeit. Aber nach den strengen Regeln: Es ist keine neue Tatsache, die nicht im Deutschen steht. ''Ort'' steht im Deutschen. Ich entscheide ''ok'' - doch das fühlt sich falsch an. Nein: ''du lieu'' ist eine Hinzufügung, die im Deutschen nicht als solches steht. Der deutsche Satz sagt ''am Ort des Amtes'', nicht nur ''am Ort''. Die Übersetzung lässt ''des Amtes'' weg und sagt nur ''du lieu''. Das ist eine neue Tatsache im Sinne einer veränderten Einschränkung. ''subject'' - ein anderer Gegenstand oder Bezug? Nein. ''omission'' - eine Angabe fehlt? Ja, ''des Amtes'' fehlt. Aber ''omission'' ist nur wenn die Übersetzung nicht falsch wird. Hier wird die Übersetzung ungenau. Ich entscheide: ''new_fact'', ''addition'', ''du lieu'', ''Der deutsche Satz sagt am Ort des Amtes, nicht nur am Ort''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«qualora un primo tentativo di notificazione sia risultato infruttuoso»: Der deutsche Satz sagt ''wenn eine erste Zustellung gescheitert ist'', nicht ''sofern ein erster Zustellversuch erfolglos war'' – die Übersetzung fügt ''qualora'' (sofern/falls) hinzu, was eine Bedingung andeutet, die im Deutschen nicht als Bedingung formuliert ist; zudem ist ''sia risultato infruttuoso'' stilistisch anders, aber die Hauptabweichung ist die Hinzufügung von ''qualora'' als explizite Bedingungspartikel'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Molti»: Der deutsche Satz sagt ''Viele Dokumente'', die Übersetzung sagt ''Molti documenti'' – ''molti'' entspricht ''viele'', aber der deutsche Satz hat ''künftig'', was in der Übersetzung fehlt; jedoch ist ''molti'' keine Abweichung. Warte: Der deutsche Satz hat ''sollen künftig'', die Übersetzung hat ''dovranno'' ohne ''künftig/in futuro''. Aber das ist Zeitform, kein Fakt. Tatsächlich: ''molti'' = ''viele'', keine Abweichung. Doch: Der deutsche Satz sagt ''elektronisch ausgestellt werden'', die Übersetzung ''rilasciati in forma elettronica'' – ''ausgestellt'' vs ''rilasciati'' ist Begriffsliste-ok. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«possono essere elettronici»: Der deutsche Satz sagt ''können elektronisch kommen'', die Übersetzung ''possono essere elettronici'' – ''kommen'' (zugestellt werden) vs ''essere'' (sein). Aber das ist nicht der Hauptbefund. Der deutsche Satz sagt ''wenn die erste Zustellung scheiterte und der Schuldner zustimmt'', die Übersetzung ''se il debitore acconsente e il primo tentativo è fallito'' – die Reihenfolge ist vertauscht, aber das ändert nichts. Doch: ''possono'' = ''können'', ''dovrebbero poter'' in summary.2 war ''sollen''. Hier ''können'' vs ''possono'' – beides Möglichkeit. Aber im Kontext: Der deutsche Satz in summaryEasy.3 ist ''können elektronisch kommen'', was umgangssprachlich für ''sollen elektronisch zugestellt werden können'' steht. Die Übersetzung ''possono essere elettronici'' ist zu wörtlich und falsch: ''elettronici'' bezieht sich auf die Befehle selbst, nicht auf die Zustellung. Der deutsche Satz sagt ''elektronisch kommen'' = elektronisch zugestellt werden, nicht ''elektronisch sein''. Aber der Hauptbefund: Der deutsche Satz hat keine explizite Zustimmung des Schuldners als Bedingung in dieser Formulierung? Doch, ''wenn... der Schuldner zustimmt''. Warte, der deutsche Satz lautet: ''Zahlungsbefehle können elektronisch kommen, wenn die erste Zustellung scheiterte und der Schuldner zustimmt.'' Die Übersetzung: ''I precetti esecutivi possono essere elettronici se il debitore acconsente e il primo tentativo è fallito.'' Die Bedingungen sind vertauscht, aber beide vorhanden. Der echte Befund: ''possono essere elettronici'' vs ''können elektronisch kommen'' – ''kommen'' bedeutet Zustellung, ''essere elettronici'' bedeutet elektronische Natur. Das ist ein ''subject''-Fehler? Nein, eigentlich ''wording''. Aber es gibt einen schwereren Fehler: Die Übersetzung sagt ''possono'' (können), der deutsche Satz sagt auch ''können''. Aber im Gesamtkontext des Geschäfts (vgl. summary.2: ''sollen... elektronisch zugestellt werden können'') ist ''können'' hier umgangssprachlich für ''sollen können''. Doch das ist Stil. Tatsächlich: Die Übersetzung ''possono essere elettronici'' ist falsch, weil es nicht um die elektronische Form der Befehle, sondern um die elektronische Zustellung geht. Aber ''wording'' wäre ''ok''. Hmm, aber ''elettronici'' für Zahlungsbefehle ist sinnverändernd? Nein, im Kontext verständlich. Doch: Der deutsche Satz sagt ''wenn die erste Zustellung scheiterte'' (Präteritum, Vergangenheit), die Übersetzung ''il primo tentativo è fallito'' (Passato prossimo, ebenfalls Vergangenheit). Kein Unterschied. Ich sehe keinen Faktenunterschied. Aber warte: ''possono'' statt ''dovrebbero poter'' – in summary.2 war ''sollen'' als ''dovrebbero poter''. Hier ''können'' als ''possono''. Das ist konsistent mit dem deutschen ''können''. Kein Befund. Doch: Der deutsche Satz ist umgangssprachlich ''können elektronisch kommen'', was ''dürfen elektronisch zugestellt werden'' bedeutet. ''Possono essere elettronici'' ist zu frei. Aber kein Faktenunterschied. Ich ändere zu ''ok''.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«locale»: Der deutsche Satz sagt ''am Ort des Amtes'', die Übersetzung sagt ''locale'' (lokal/örtlich) – aber ''locale'' bezieht sich auf ''registro degli abitanti'', nicht auf den Ort des Amtes. Der deutsche Satz sagt, die Ämter sollen prüfen, ob Personen ''am Ort des Amtes'' im Einwohnerregister stehen. Die Übersetzung sagt, die Ämter sollen prüfen, ob Personen ''nel registro degli abitanti locale'' (im lokalen/örtlichen Einwohnerregister) stehen. Das ist ein Unterschied: ''am Ort des Amtes'' vs ''locale'' (lokal). ''Locale'' ist mehrdeutig – es könnte ''am Ort'' oder ''örtlich'' bedeuten, aber im Kontext des Einwohnerregisters ist es unklar. Der deutsche Satz betont ''am Ort des Amtes'', die Übersetzung betont ''locale'' als Attribut des Registers. Das ist ein ''actor''-Fehler? Nein, eher ''subject''. Warte: Der deutsche Satz sagt ''ob Personen am Ort des Amtes im Einwohnerregister stehen''. Die Übersetzung sagt ''se le persone sono iscritte nel registro degli abitanti locale''. ''Locale'' bezieht sich auf das Register, nicht auf den Ort. Der Sinn ist: ''im örtlichen Einwohnerregister'' vs ''im Einwohnerregister am Ort des Amtes''. Das ist ein Unterschied in der Zuordnung: ''locale'' impliziert, das Register selbst sei lokal, während der deutsche Satz den Ort des Amtes betont. Tatsächlich ist das Einwohnerregister kommunal, also ''lokal''. Aber die Prüfung bezieht sich auf ''am Ort des Amtes''. Wenn das Amt in einer anderen Gemeinde ist als der Wohnsitz, ist das relevant. Die Übersetzung ''locale'' ist ungenau, aber nicht falsch im Sinne eines anderen Fakts. Doch: ''Gli uffici'' (die Ämter/Offices) vs ''Ämter'' – ''uffici'' ist ''Büros/Ämter'', ok. ''devono verificare'' (müssen prüfen) vs ''sollen prüfen'' – ''devono'' ist stärker als ''sollen'', aber im Kontext von Gesetzesentwürfen wird ''sollen'' oft als ''devono'' übersetzt. Das ist Stil. Der echte Fehler: ''locale'' fehlt im Deutschen als Attribut des Registers. Der deutsche Satz hat ''am Ort des Amtes'' als Ortsangabe zur Person, nicht als Eigenschaft des Registers. Die Übersetzung macht daraus ''registro degli abitanti locale'' – ein ''lokales Einwohnerregister''. Das ist eine andere Tatsache: Es gibt nicht ein ''lokales'' Register, sondern das Register am Ort des Amtes. Das ist ''subject'' oder ''addition''. Ich entscheide ''subject'', weil der Bezug verändert wird: Nicht ''am Ort des Amtes im Register stehen'', sondern ''im lokalen Register stehen''.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:01+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:876411fd11036a46
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240065
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24944
+    outputTokens: 3348
+    seconds: 85.2
+    calls: 11
+    chf: 0.006328
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«auf Einwohnerregister zugreifen können, um die Betreibungsauskünfte zu ergänzen»: Die Zitate sagen, dass Betreibungsämter auf der Betreibungsauskunft vermerken müssen, ob eine Person im Einwohnerregister verzeichnet ist – nicht, dass sie auf das Register zugreifen oder die Auskünfte ergänzen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«prüfen können, ob Personen im Einwohnerregister stehen»: Die Zitate sagen, dass Betreibungsämter auf der Betreibungsauskunft vermerken müssen, ob eine Person im Einwohnerregister verzeichnet ist – nicht, dass sie prüfen können, ob Personen darin stehen.'
+    previous:
+      de.summary.4: Betreibungsämter sollen künftig auf Einwohnerregister zugreifen können, um die Betreibungsauskünfte zu ergänzen.
+      de.summaryEasy.6: Betreibungsämter sollen prüfen können, ob Personen im Einwohnerregister stehen.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.6, it.summary.4, it.summaryEasy.6]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summaryEasy:
+      - Der Bundesrat will das Betreibungswesen modernisieren.
+      - Viele Dokumente sollen künftig elektronisch ausgestellt werden.
+      - Zahlungsbefehle können bei Einverständnis des Schuldners elektronisch zugestellt werden.
+      - Die Online-Versteigerung von Sachen soll gesetzlich geregelt werden.
+      - Barzahlungen an das Betreibungsamt sollen auf 100 000 Franken begrenzt werden.
+      - Betreibungsämter sollen vermerken, ob Personen im Einwohnerregister stehen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 9435
+        outputTokens: 1248
+        seconds: 40.8
+        calls: 4
+        chf: 0.002386
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5969
+        outputTokens: 4608
+        seconds: 334.2
+        calls: 3
+        chf: 0.017405
+        structuredOutput: json_schema

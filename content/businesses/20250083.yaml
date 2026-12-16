@@ -1,0 +1,288 @@
+# KI-Texte zu Geschäft 25.083, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250083
+number: '25.083'
+title:
+  de: Doppelbesteuerungsabkommen zwischen der Schweiz und Simbabwe
+  fr: Convention de double imposition entre la Suisse et le Zimbabwe
+  it: Convenzione tra la Svizzera e lo Zimbabwe per evitare le doppie imposizioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Doppelbesteuerungsabkommen zwischen der Schweiz und Simbabwe.
+      facts: [f1]
+    summary:
+    - text: Das Abkommen soll Rechtssicherheit für die steuerliche Zusammenarbeit und die bilateralen Wirtschaftsbeziehungen schaffen.
+      facts: [f1]
+    - text: Es vermeidet die Doppelbesteuerung von natürlichen und juristischen Personen bei Einkommenssteuern, etwa bei Zinsen, Dividenden und Lizenzgebühren.
+      facts: [f2]
+    - text: Laut Bundesrat enthält der Vertrag eine Missbrauchsklausel sowie eine Amtshilfeklausel für den Informationsaustausch auf Anfrage.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Die Schweiz und Simbabwe wollen ein Abkommen gegen Doppelbesteuerung.
+      facts: [f1]
+    - text: Das Abkommen schafft Rechtssicherheit für die Wirtschaft.
+      facts: [f1]
+    - text: Personen und Firmen sollen Einkommen nicht zweimal versteuern müssen.
+      facts: [f2]
+    - text: Das gilt zum Beispiel für Zinsen und Dividenden.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es Regeln gegen den Missbrauch.
+      facts: [f3]
+    - text: Die Staaten tauschen auf Anfrage Informationen aus.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral souhaite une convention contre les doubles impositions entre la Suisse et le Zimbabwe.
+      facts: [f1]
+    summary:
+    - text: La convention doit créer une sécurité juridique pour la coopération fiscale et les relations économiques bilatérales.
+      facts: [f1]
+    - text: Elle évite la double imposition des personnes physiques et morales pour les impôts sur le revenu, par exemple pour les intérêts, les dividendes et les redevances de licence.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le traité contient une clause anti-abus ainsi qu'une clause d'assistance administrative pour l'échange de renseignements sur demande.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: La Suisse et le Zimbabwe veulent un accord contre la double imposition.
+      facts: [f1]
+    - text: L'accord crée une sécurité juridique pour l'économie.
+      facts: [f1]
+    - text: Les personnes et les entreprises ne doivent pas payer deux fois l'impôt sur le revenu.
+      facts: [f2]
+    - text: Cela concerne par exemple les intérêts et les dividendes.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il existe des règles contre l'abus.
+      facts: [f3]
+    - text: Les États échangent des informations sur demande.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale desidera una convenzione per evitare le doppie imposizioni tra Svizzera e Zimbabwe.
+      facts: [f1]
+    summary:
+    - text: L'accordo deve creare certezza giuridica per la collaborazione fiscale e le relazioni economiche bilaterali.
+      facts: [f1]
+    - text: Evita la doppia imposizione di persone fisiche e giuridiche per le imposte sul reddito, ad esempio per interessi, dividendi e canoni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il trattato contiene una clausola antiabuso e una clausola sull'assistenza amministrativa per lo scambio di informazioni su domanda.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Svizzera e Zimbabwe vogliono un accordo contro la doppia imposizione.
+      facts: [f1]
+    - text: L'accordo crea certezza giuridica per l'economia.
+      facts: [f1]
+    - text: Persone e aziende non devono pagare due volte le imposte sul reddito.
+      facts: [f2]
+    - text: Questo vale, per esempio, per interessi e dividendi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, esistono regole contro l'abuso.
+      facts: [f3]
+    - text: Gli Stati si scambiano informazioni su domanda.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Doppelbesteuerungsabkommen mit Simbabwe soll Rechtssicherheit für die bilateralen Wirtschaftsbeziehungen und die steuerliche Zusammenarbeit schaffen.
+  quote: Das Abkommen schafft Rechtssicherheit für eine weitere Entwicklung der bilateralen Wirtschaftsbeziehungen und die steuerliche Zusammenarbeit zwischen den beiden Staaten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen vermeidet die Doppelbesteuerung von natürlichen und juristischen Personen bei Einkommenssteuern, etwa bei Zinsen, Dividenden und Lizenzgebühren.
+  quote: Es vermeidet die Doppelbesteuerung von natürlichen und juristischen Personen mit internationalen Anknüpfungspunkten im Bereich der Einkommenssteuern, beispielsweise bei der Besteuerung von Dividenden, Zinsen und Lizenzgebühren.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat enthält das Abkommen eine Missbrauchsklausel, um zu verhindern, dass Personen ohne Ansässigkeit in der Schweiz oder Simbabwe Vergünstigungen nutzen.
+  quote: Es sieht namentlich eine Missbrauchsklausel vor, die verhindern soll, dass eine Person, die weder in der Schweiz noch in Simbabwe ansässig ist, im DBA vorgesehene Vergünstigungen in Anspruch nimmt.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen sieht eine Amtshilfeklausel für den Informationsaustausch auf Anfrage vor.
+  quote: Das DBA enthält ausserdem eine Amtshilfeklausel gemäss aktuellem internationalem Standard zum Informationsaustausch auf Anfrage.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 85bda95d8356
+    kindHashes:
+      teaser: e715f2c94ea2
+      summary: 7f69c78040aa
+      summaryEasy: 39e091001528
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5442
+      outputTokens: 1023
+      seconds: 15.7
+      calls: 3
+      chf: 0.006334
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«sull''assistenza amministrativa»: Der deutsche Satz spricht nur von einer ''Amtshilfeklausel'', nicht von einer ''Verwaltungshilfeklausel'' oder ''Klausel über Verwaltungshilfe'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«e dividendi»: Der deutsche Satz nennt ''Zinsen und Dividenden'', die Übersetzung lässt ''Lizenzgebühren'' aus dem Original weg, aber der deutsche Satz hier hat bereits nur zwei Beispiele'
+      kind: omission
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:25:53+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:a01853ae08f2e36a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250083
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6773
+    outputTokens: 1341
+    seconds: 30.1
+    calls: 4
+    chf: 0.001891
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

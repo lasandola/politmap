@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 24.4330, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244330
+number: '24.4330'
+title:
+  de: Die berufliche Vorsorge der jungen Arbeitnehmenden verbessern
+  fr: Améliorer la prévoyance des jeunes salariés
+  it: Migliorare la previdenza dei giovani salariati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Verbesserung der beruflichen Vorsorge für junge Arbeitnehmende.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2), um die berufliche Vorsorge junger Arbeitnehmender zu verbessern. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Die Motion will die berufliche Vorsorge für junge Arbeitnehmende verbessern.
+      facts: [f1]
+    - text: Dafür soll eine Verordnung geändert werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'amélioration de la prévoyance professionnelle des jeunes salariés.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l'Ordonnance sur la prévoyance professionnelle vieillesse, survivants et invalidité (OPP 2) afin d'améliorer la prévoyance des jeunes salariés. Le Conseil fédéral propose le rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La motion veut améliorer la prévoyance professionnelle des jeunes salariés.
+      facts: [f1]
+    - text: Pour cela, une ordonnance doit être modifiée.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di migliorare la previdenza professionale per i giovani salariati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica dell’ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l’invalidità (OPP 2) per migliorare la previdenza dei giovani salariati. Il Consiglio federale ne chiede il respingimento.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La mozione vuole migliorare la previdenza professionale per i giovani salariati.
+      facts: [f1]
+    - text: Per questo deve essere cambiata un’ordinanza.
+      facts: [f1]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2), um die berufliche Vorsorge junger Arbeitnehmender zu verbessern.
+  quote: Der Bundesrat wird beauftragt, die Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2) zu ändern, um die berufliche Vorsorge der jungen Arbeitnehmenden zu verbessern
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Konkret soll der Höchstbetrag der Einkaufssumme nur noch um Guthaben in der Säule 3a reduziert werden, die die abziehbaren Beiträge ab dem vollendeten 18. Altersjahr übersteigen.
+  quote: Der Höchstbetrag der Einkaufssumme reduziert sich um ein Guthaben in der Säule 3a, soweit es die aufgezinste Summe der jährlichen gemäss Artikel 7 Absatz 1 Buchstabe a der Verordnung vom 13. November 1985 über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen vom Einkommen höchstens abziehbaren Beiträge ab vollendetem 18. Altersjahr der versicherten Person übersteigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Jugendliche, die zwischen 18 und 24 Jahren in die Säule 3a einzahlen, bei späteren Einkäufen benachteiligt werden.
+  quote: Jugendliche, die zwischen 18 und 24 Jahren Beiträge in die Säule 3a einzahlen, benachteiligt, wenn sie in ihrer beruflichen Laufbahn Einkäufe tätigen wollen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die aktuelle Regelung verhindern, dass übermässige Einkäufe in die 2. Säule getätigt werden.
+  quote: Die geltende Regelung soll übermässige Einkäufe in die 2. Säule verhindern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Senkung des Alters auf 18 Jahre primär älteren Versicherten zugutekommen würde.
+  quote: Würde das massgebliche Mindestalter für die Berücksichtigung der Säule 3a von 24 auf 18 Jahre gesenkt, käme die Erhöhung des Einkaufspotenzial in der 2. Säule in erster Linie den vielen älteren Versicherten zugute
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Ablehnung»: amtlich «Respingere»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 03a08aa79fdb
+    kindHashes:
+      teaser: f26ed77e3283
+      summary: 81727ce83b8c
+      summaryEasy: 6abb55a87b13
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4237
+      outputTokens: 462
+      seconds: 12.0
+      calls: 3
+      chf: 0.003928
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:25:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:667f50fd9fd778be
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244330
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10856
+    outputTokens: 1280
+    seconds: 23.4
+    calls: 5
+    chf: 0.002683
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

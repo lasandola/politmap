@@ -1,0 +1,245 @@
+# KI-Texte zu Geschäft 24.3672, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243672
+number: '24.3672'
+title:
+  de: Zwanzig Jahre Liberalisierung des Paketmarktes. Ein Rückschritt für den Service public?
+  fr: Vingt ans de libéralisation du marché des colis. Un recul pour le service public ?
+  it: La liberalizzazione del mercato dei pacchi compie venti anni. Un passo indietro per il servizio pubblico?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Bilanz zur Liberalisierung des Paketmarktes.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Bilanz der Liberalisierung des Paketmarktes und die Option einer Marktbeschränkung.
+      facts: [f1]
+    - text: Zudem sollen der Einfluss auf die ökologische Effizienz sowie die Chancen eines Paketmonopols für die Post und den Service Public im Briefpostbereich geprüft werden.
+      facts: [f2, f4]
+    - text: Der Bundesrat zieht eine positive Bilanz und beantragt die Ablehnung des Postulates.
+      facts: [f5, f8]
+    summaryEasy:
+    - text: Ein Postulat will eine Bilanz zur Öffnung des Paketmarktes.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob die Umwelt durch die Öffnung belastet wurde.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob ein Monopol der Post dem Service Public hilft.
+      facts: [f4]
+    - text: Der Bundesrat sieht die Bilanz positiv.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un bilan de la libéralisation du marché des colis.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur le bilan de la libéralisation du marché des colis et l'option d'une réglementation de ce marché.
+      facts: [f1]
+    - text: L'influence sur l'efficacité écologique ainsi que les chances d'un monopole sur le marché des colis pour la Poste et le service public dans le domaine du courrier doivent également être examinés.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral tire un bilan positif et propose le rejet du postulat.
+      facts: [f5, f8]
+    summaryEasy:
+    - text: Un postulat veut un bilan sur l'ouverture du marché des colis.
+      facts: [f1]
+    - text: Il faut examiner si l'ouverture a nui à l'environnement.
+      facts: [f2]
+    - text: Il faut examiner si un monopole de la Poste aide le service public.
+      facts: [f4]
+    - text: Le Conseil fédéral voit le bilan positivement.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un bilancio sulla liberalizzazione del mercato dei pacchi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul bilancio della liberalizzazione del mercato dei pacchi e l'opzione di una limitazione del mercato.
+      facts: [f1]
+    - text: Inoltre, devono essere esaminati l'influenza sull'efficienza ecologica e le opportunità di un monopolio dei pacchi per la Posta e il servizio pubblico nel settore delle lettere.
+      facts: [f2, f4]
+    - text: Il Consiglio federale trae un bilancio positivo e propone di respingere il postulato.
+      facts: [f5, f8]
+    summaryEasy:
+    - text: Un postulato vuole un bilancio sull'apertura del mercato dei pacchi.
+      facts: [f1]
+    - text: Deve essere esaminato l'impatto dell'apertura sull'ambiente.
+      facts: [f2]
+    - text: Deve essere esaminato se un monopolio della Posta aiuta il servizio pubblico.
+      facts: [f4]
+    - text: Il Consiglio federale vede il bilancio in modo positivo.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft bittet den Bundesrat, Bilanz über die Liberalisierung des Paketmarktes zu ziehen und eine Beschränkung des Marktes wieder in Betracht zu ziehen.
+  quote: Ich bitte den Bundesrat in diesem Kontext darum, in einem Bericht Bilanz zu ziehen und die Option der Beschränkung des Paketmarkts wieder in Betracht zu ziehen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft möchte prüfen lassen, welchen Einfluss die Liberalisierung auf die ökologische Effizienz der Paketzustellung hatte.
+  quote: Ich bitte den Bundesrat, den Einfluss der Liberalisierung auf die ökologische Effizienz der Paketzustellung zu überprüfen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft möchte untersuchen, welche Chancen ein Paketmonopol für die Weiterentwicklung der Post und den Erhalt des Service Publics im Briefpostbereich böte.
+  quote: Welche Chancen böte ein Paketmonopol für die Weiterentwicklung der Post (Skaleneffekte, Investitionen in die Infrastruktur, Netzabdeckung und moderne Zustelltechnologien) bzw. den Erhalt des Service Publics im Briefpostbereich?
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann 20 Jahre nach der Liberalisierung des Paketmarktes eine positive Bilanz gezogen werden.
+  quote: 20 Jahre nach der Liberalisierung des Paketmarkts kann eine positive Bilanz gezogen werden.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat plant eine Modernisierung der postalischen Grundversorgung, wobei das UVEK im Juni 2025 Eckwerte für eine Revision des Postgesetzes unterbreiten wird.
+  quote: Das Eidgenössische Departement für Umwelt, Verkehr, Energie und Kommunikation UVEK wird dem Bundesrat im Juni 2025 die Eckwerte für eine Revision des Postgesetzes (PG; SR 783.0) unterbreiten
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d6b2d5439bfa
+    kindHashes:
+      teaser: c683669f9a87
+      summary: 831506ffbc39
+      summaryEasy: 44a4baa40973
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4805
+      outputTokens: 1128
+      seconds: 45.7
+      calls: 3
+      chf: 0.006267
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«réglementation»: Der deutsche Satz sagt ''Marktbeschränkung'', die Übersetzung sagt ''réglementation'' (Regulierung), was eine andere Richtung ist.'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«a nui à l''environnement»: Der deutsche Satz sagt nur ''ob die Umwelt durch die Öffnung belastet wurde'', die Übersetzung behauptet spezifisch, dass die Öffnung der Umwelt geschadet hat (''a nui'').'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«monopolio dei pacchi per la Posta e il servizio pubblico nel settore delle lettere»: Der deutsche Satz sagt «Paketmonopol für die Post und den Service Public im Briefpostbereich», die Übersetzung macht daraus zwei getrennte Dinge: ein Paketmonopol für die Post UND den Service Public im Briefbereich, statt eines Paketmonopols für die Post und (damit) für den Service Public im Briefbereich'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«impatto dell''apertura sull''ambiente»: Der deutsche Satz fragt, ob die Umwelt belastet wurde («ob die Umwelt durch die Öffnung belastet wurde»), die Übersetzung sagt allgemein «impatto sull''ambiente» ohne die spezifische Frage nach Belastung/negativer Auswirkung'
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft fragt nach den Auswirkungen der Liberalisierung auf die Arbeitsbedingungen in der Zustellbranche sowie auf die Kundenfreundlichkeit.
+  quote: Welchen Einfluss hatte und hat die Liberalisierung auf die Entwicklung der Arbeitsbedingungen in der Zustellbranche? Welche Auswirkungen hatte die Liberalisierung auf die Kundenfreundlichkeit?
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für einen weiteren Bericht, da die Auswirkungen der Marktöffnung bereits in mehreren Berichten thematisiert wurden.
+  quote: Die Auswirkungen der Öffnung des Paketmarktes werden in mehreren Berichten thematisiert (...) Es besteht keine Notwendigkeit für einen weiteren Bericht.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:10+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:9c4dd497593eb095
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243672
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8924
+    outputTokens: 1581
+    seconds: 26.0
+    calls: 4
+    chf: 0.002417
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

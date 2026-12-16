@@ -1,0 +1,273 @@
+# KI-Texte zu Geschäft 24.4092, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244092
+number: '24.4092'
+title:
+  de: Diskriminierung auf dem Wohnungsmarkt
+  fr: Discrimination sur le marché du logement
+  it: Discriminazione nel mercato immobiliare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht und Massnahmen gegen Diskriminierung auf dem Wohnungsmarkt.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht sowie die Prüfung von Massnahmen gegen Diskriminierung auf dem Schweizer Wohnungsmarkt, einschliesslich eines allgemeinen Antidiskriminierungsgesetzes.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über Diskriminierung bei der Wohnungssuche.
+      facts: [f1]
+    - text: Der Bundesrat soll Massnahmen gegen diese Diskriminierung prüfen.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob es ein allgemeines Gesetz gegen Diskriminierung braucht.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport et des mesures contre la discrimination sur le marché du logement.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande un rapport ainsi que l'examen de mesures contre la discrimination sur le marché du logement en Suisse, y compris une loi générale contre la discrimination.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Po. demande un rapport sur la discrimination lors de la recherche de logement.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner des mesures contre cette discrimination.
+      facts: [f1]
+    - text: Il faut examiner si une loi générale contre la discrimination est nécessaire.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto e misure contro la discriminazione nel mercato immobiliare.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede un rapporto e l'esame di misure contro la discriminazione nel mercato immobiliare svizzero, inclusa una legge generale contro la discriminazione.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulato chiede un rapporto sulla discriminazione nella ricerca di un alloggio.
+      facts: [f1]
+    - text: Il Consiglio federale deve esaminare misure contro questa discriminazione.
+      facts: [f1]
+    - text: Deve essere esaminata la necessità di una legge generale contro la discriminazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert den Bundesrat auf, einen Bericht vorzulegen und Massnahmen gegen Diskriminierung auf dem Schweizer Wohnungsmarkt zu prüfen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen und Massnahmen zu prüfen, um Diskriminierung auf dem Schweizer Wohnungsmarkt aufgrund des Alters, des Aufenthaltsstatus, der religiösen oder kulturellen Zugehörigkeit, des sozialen Status oder weiterer Gründe zu bekämpfen und Chancengleichheit für alle Wohnungssuchenden sicherzustellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem die Notwendigkeit eines allgemeinen Antidiskriminierungsgesetzes in der Schweiz prüfen.
+  quote: Evaluation bestehender rechtlicher Rahmenbedingungen und Prüfung der Notwendigkeit eines allgemeinen Antidiskriminierungsgesetzes in der Schweiz
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine bessere Beschreibung der Diskriminierung bei der Wohnungssuche zur Sensibilisierung der Vermieterschaft beitragen könne.
+  quote: Mit einer besseren Beschreibung des Phänomens kann eine Sensibilisierung bei der Vermieterschaft für dieses Thema erreicht werden, welche der erste Schritt für eine Entschärfung der Situation wäre.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kommen rassistische oder fremdenfeindliche Diskriminierungen auch bei der Wohnungssuche vor.
+  quote: Der Bundesrat hat in seiner Antwort auf die Interpellation 23.3258 Atici festgestellt, dass rassistische oder fremdenfeindliche Diskriminierungen auch bei der Wohnungssuche vorkommen.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Bundesamt für Wohnungswesen plant eine wissenschaftliche Studie zur differenzierteren Erfassung der Diskriminierung verschiedener Bevölkerungsgruppen.
+  quote: Das BWO plant zudem eine wissenschaftliche Studie, um die Diskriminierung verschiedener Bevölkerungsgruppen auf dem Wohnungsmarkt differenzierter erfassen und allfällige Massnahmen für eine faire und transparente Wohnungsvergabe ableiten und evaluieren zu können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine breite Analyse aller Diskriminierungsfaktoren für methodisch kaum umsetzbar und zu aufwändig.
+  quote: Eine wie im Postulat geforderte breite Analyse, die alle Faktoren von Diskriminierung auf dem Wohnungsmarkt umfasst, wäre hingegen nicht nur überaus aufwändig, sondern auch methodisch kaum umsetzbar.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8a83ee718a9a
+    kindHashes:
+      teaser: 4eef301c2320
+      summary: c06302f8e095
+      summaryEasy: dcee0ba60dbb
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4588
+      outputTokens: 639
+      seconds: 23.5
+      calls: 3
+      chf: 0.00467
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f9d309adf9f9779f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244092
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9500
+    outputTokens: 1397
+    seconds: 34.0
+    calls: 5
+    chf: 0.002459
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

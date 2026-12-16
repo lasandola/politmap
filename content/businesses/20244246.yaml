@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 24.4246, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244246
+number: '24.4246'
+title:
+  de: Gleichstellung, auch bei Münzen und Noten
+  fr: Même régime pour les pièces de monnaie et les billets de banque
+  it: Uguaglianza anche per le monete e le banconote
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Schweizerische Nationalbank die Umlaufmünzen prägt und ausgibt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Revision des Währungs- und des Nationalbankgesetzes, damit die Schweizerische Nationalbank die Umlaufmünzen prägt und ausgibt.
+      facts: [f1]
+    - text: Laut Begründung liegt das Banknotenmonopol bei der SNB, während das Münzmonopol beim Bund liegt.
+      facts: [f2]
+    - text: Laut Bundesrat würde eine Übertragung der Rückstellung an die SNB das Bundesbudget nicht entlasten.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung von zwei Gesetzen.
+      facts: [f1]
+    - text: Die Schweizerische Nationalbank soll künftig die Münzen prägen und ausgeben.
+      facts: [f1]
+    - text: Aktuell darf nur der Bund Münzen herstellen.
+      facts: [f2]
+    - text: Laut Bundesrat würde das Budget des Bundes dadurch nicht entlastet.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que la Banque nationale suisse frappe et émette les pièces de monnaie courantes.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une révision de la LUMMP et de la LBN afin que la Banque nationale suisse frappe et émette les pièces de monnaie courantes.
+      facts: [f1]
+    - text: Selon le développement, le monopole des billets de banque revient à la BNS, tandis que le monopole de la monnaie revient à la Confédération.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, un transfert de la provision à la BNS n'allégerait pas le budget de la Confédération.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut modifier deux lois.
+      facts: [f1]
+    - text: La BNS doit frapper et émettre les pièces de monnaie.
+      facts: [f1]
+    - text: Selon le développement, seule la Confédération peut produire des pièces.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela n'allégerait pas le budget de la Confédération.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Banca nazionale svizzera conii ed emetta le monete circolanti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una revisione della legge sull’unità monetaria e della legge sulla Banca nazionale, affinché la Banca nazionale svizzera conii ed emetta le monete circolanti.
+      facts: [f1]
+    - text: Secondo la motivazione, il monopolio dell’emissione di banconote spetta alla BNS, mentre il monopolio dell’emissione di monete spetta alla Confederazione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un trasferimento dell’accantonamento alla BNS non sgraverebbe il preventivo della Confederazione.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare due leggi.
+      facts: [f1]
+    - text: La Banca nazionale svizzera dovrebbe coniare ed emettere le monete.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi solo la Confederazione produce monete.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il budget della Confederazione non ne trarrebbe vantaggio.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Revision des Währungs- und des Nationalbankgesetzes, damit die Schweizerische Nationalbank die Umlaufmünzen prägt und ausgibt.
+  quote: Der Bundesrat wird beauftragt mit einer Revision des Bundesgesetzes über die Währung und die Zahlungsmittel (WZG) und des Bundesgesetzes über die Schweizerische Nationalbank (NBG) dafür zu sorgen, dass in Zukunft die Schweizerische Nationalbank die Umlaufmünzen für die Bedürfnisse des Zahlungsverkehrs prägt und ausgibt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Banknotenmonopol bei der SNB liegt, während das Münzmonopol beim Bund liegt.
+  quote: Die SNB verfügt seit ihrer Gründung über das Banknotenmonopol, während das Münzmonopol beim Bund liegt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde ein Übertrag des Münzmonopols an die SNB den Bund von der Bilanzierung der Rückstellung für den Münzumlauf befreien.
+  quote: Ein Übertrag des Münzmonopols an die SNB würde den Bund von der Bilanzierung der Rückstellung für den Münzumlauf befreien.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es kein wesentliches Synergiepotenzial, da die Münzherstellung nicht dem Kernauftrag der SNB entspricht.
+  quote: Da die Herstellung von Münzen sowie das Führen eines Produktionsbetriebes nicht dem Kernauftrag der SNB entsprechen, besteht kein wesentliches Synergiepotenzial zwischen den Aufgaben der Swissmint und der SNB.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Übertragung der Rückstellung an die SNB das Bundesbudget nicht entlasten würde.
+  quote: Eine Übertragung der Rückstellung an die SNB hätte keine Auswirkungen auf die Schuldenbremse, das Bundesbudget würde damit nicht entlastet.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 610db1529989
+    kindHashes:
+      teaser: f39e2d40d26f
+      summary: 08e98ad656b3
+      summaryEasy: e7e5ed446358
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14564
+      outputTokens: 3888
+      seconds: 184.0
+      calls: 9
+      chf: 0.020402
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit»: Der deutsche Satz sagt «soll künftig», die Übersetzung sagt «doit» ohne «künftig»'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«seule la Confédération peut»: Der deutsche Satz sagt «darf nur der Bund», die Übersetzung sagt «seule la Confédération peut» – «darf» vs «peut» ist ein Unterschied in der Modalität, aber «nur» ist korrekt wiedergegeben. Allerdings fehlt «aktuell»/«actuellement» komplett, was eine wesentliche zeitliche Einschränkung ist.'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«cela»: Der deutsche Satz sagt «würde das Budget des Bundes dadurch nicht entlastet», wobei «dadurch» sich auf die Übertragung der Rückstellung bezieht; die Übersetzung sagt allgemein «cela» ohne diesen Bezug herzustellen, was den konkreten Gegenstand verschleiert. Zudem fehlt «würde» als Konditional, «allégerait» ist aber Konditional. Das Hauptproblem ist jedoch, dass «cela» unklar bleibt und nicht «une Übertragung de la provision à la BNS» sagt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«dell''accantonamento»: Der deutsche Satz spricht von der ''Rückstellung'', aber ''accantonamento'' ist eine ungenaue Übersetzung – im Kontext des Geschäfts geht es um die Übertragung des Münzgewinns/der Münzreserven, nicht um eine allgemeine Rückstellung. Zudem fehlt in der Übersetzung die Präzisierung, dass es um die Übertragung der Rückstellung geht, was eine leichte inhaltliche Verschiebung darstellt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«produce»: Der deutsche Satz sagt ''darf... herstellen'' (Befugnis), die Übersetzung sagt ''produce'' (tatsächliche Produktion). Zudem fehlt ''darf''/''può'', was eine sachliche Einschränkung auslässt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:daa0b8faaa919450
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244246
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23134
+    outputTokens: 2521
+    seconds: 57.6
+    calls: 11
+    chf: 0.005635
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: important
+      sentences: [fr.summary.3]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«keinen grossen Nutzen»: Das Zitat spricht von keinem wesentlichen Synergiepotenzial, nicht von keinem grossen Nutzen generell.'
+    previous:
+      de.summaryEasy.4: Der Bundesrat sieht darin keinen grossen Nutzen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert eine Revision des Währungs- und des Nationalbankgesetzes, damit die Schweizerische Nationalbank die Umlaufmünzen prägt und ausgibt.
+      - Laut Begründung würde dies den Bund von der Bilanzierung der Rückstellung für den Münzumlauf befreien.
+      - Der Bundesrat sieht kein wesentliches Synergiepotenzial und beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will eine Änderung von zwei Gesetzen.
+      - Die Schweizerische Nationalbank soll künftig die Münzen prägen und ausgeben.
+      - Laut Begründung würde das den Bund bei der Bilanzierung entlasten.
+      - Der Bundesrat sieht kein wesentliches Synergiepotenzial.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6802
+        outputTokens: 941
+        seconds: 18.2
+        calls: 3
+        chf: 0.001737
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4890
+        outputTokens: 1403
+        seconds: 72.2
+        calls: 3
+        chf: 0.007143
+        structuredOutput: json_schema

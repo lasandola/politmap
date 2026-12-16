@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 24.304, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240304
+number: '24.304'
+title:
+  de: Kostendeckende Tarife für versorgungsrelevante Spitäler
+  fr: Accès aux soins. Pour des tarifs hospitaliers qui couvrent les coûts des prestations
+  it: Tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt kostendeckende Tarife für versorgungsrelevante Spitäler.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen fordert, dass Leistungen in der Tarifstruktur für Spitäler im Durchschnitt kostendeckend vergütet werden, insbesondere für versorgungsrelevante Einrichtungen.
+      facts: [f1]
+    - text: Zudem soll ein Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung eingeführt werden.
+      facts: [f2]
+    - text: Laut Begründung befinden sich viele grosse öffentliche Spitäler aufgrund nicht kostendeckender Tarife in einer kritischen finanziellen Lage.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will neue Regeln für Spitäler.
+      facts: [f1]
+    - text: Die Behandlungen in Spitälern sollen im Durchschnitt die Kosten decken.
+      facts: [f1]
+    - text: Die Tarife sollen auch an die Teuerung angepasst werden.
+      facts: [f2]
+    - text: Laut Begründung haben viele grosse öffentliche Spitäler finanzielle Probleme.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande des tarifs couvrant les coûts pour les hôpitaux essentiels aux soins.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande que les prestations soient rémunérées en moyenne de manière à couvrir les coûts des hôpitaux dans la structure tarifaire, en particulier pour les établissements essentiels aux soins.
+      facts: [f1]
+    - text: En outre, un mécanisme permettant d'adapter les tarifs au renchérissement doit être introduit.
+      facts: [f2]
+    - text: Selon le développement, de nombreux grands hôpitaux publics se trouvent dans une situation financière critique en raison de tarifs qui ne couvrent pas les coûts.
+      facts: [f3]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut de nouvelles règles pour les hôpitaux.
+      facts: [f1]
+    - text: Les traitements en hôpital doivent couvrir les coûts en moyenne.
+      facts: [f1]
+    - text: Les tarifs doivent aussi être adaptés au renchérissement.
+      facts: [f2]
+    - text: Selon le développement, beaucoup de grands hôpitaux publics ont des problèmes financiers.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Cantone San Gallo chiede tariffe a copertura dei costi per gli ospedali rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il Cantone San Gallo chiede che le prestazioni nella struttura tariffaria degli ospedali siano remunerate in media a copertura dei costi, in particolare per le strutture rilevanti per l'assistenza sanitaria.
+      facts: [f1]
+    - text: Inoltre deve essere introdotto un meccanismo per l'adeguamento delle tariffe in base al rincaro.
+      facts: [f2]
+    - text: Secondo la motivazione, molti grandi ospedali pubblici si trovano in una situazione finanziaria critica a causa di tariffe che non coprono i costi.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Cantone San Gallo vuole nuove regole per gli ospedali.
+      facts: [f1]
+    - text: Le cure negli ospedali devono coprire i costi in media.
+      facts: [f1]
+    - text: Le tariffe devono essere adeguate anche al rincaro.
+      facts: [f2]
+    - text: Secondo la motivazione, molti grandi ospedali pubblici hanno problemi finanziari.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert, dass Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, im Durchschnitt kostendeckend vergütet werden.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, dahingehend tätig zu werden, dass die erbrachten Leistungen in der Tarifstruktur für Spitäler, insbesondere für versorgungsrelevante Spitäler, welche Leistungsaufträge für regionale End- und Maximalversorgung wahrnehmen, sowie umfassende Vorhalteleistungen sicherstellen, im Durchschnitt kostendeckend vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Einführung eines Mechanismus zur Berücksichtigung der Teuerung bei der Tarifanpassung gefordert.
+  quote: Es soll auch ein Mechanismus vorgesehen werden, welcher die Anpassung der Tarife an die Teuerung berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele grosse öffentliche Spitäler aufgrund nicht kostendeckender Tarife in einer kritischen finanziellen Lage sind.
+  quote: Viele grosse öffentliche Spitäler in der Schweiz sehen sich aktuell mit einer kritischen finanziellen Situation konfrontiert, da die Tarife für die Behandlungen nicht kostendeckend sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist die Orientierung an kostengünstigen Spitälern problematisch für Einrichtungen mit spezifischen Risiko- und Kostenstrukturen bei End- und Maximalversorgung.
+  quote: Eine solche Orientierung an den kostengünstigen Spitälern ist dann problematisch, wenn Spitäler, welche Leistungsaufträge für End- und Maximalversorgung wahrnehmen und umfassende Vorhalteleistungen erbringen, keine angemessene Vergütung für ihre spezifische Risiko- und Kostenstruktur erhalten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass eine geplante Revision der KVV die Effizienzvorgabe von den 40 Prozent auf die 30 Prozent kostengünstigsten Akutspitäler verschärfen soll.
+  quote: Während man sich bis anhin bezüglich der Effizienzvorgabe an den 40 Prozent kostengünstigsten Akutspitälern orientiert hat, sollen es gemäss einer sich in der Vernehmlassung befindlichen Revision der KVV die 30 Prozent kostengünstigen sein.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Im ambulanten Bereich entstehen laut Begründung für grosse öffentliche Spitäler grosse Defizite durch das Angebot notwendiger, aber unrentabler Leistungen.
+  quote: während sich für alle grossen öffentlichen Spitäler, die auch unrentable Leistungen anbieten müssen, die für die Gesundheitsversorgung notwendig sind, aus dieser Tätigkeit grosse Defizite ergeben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: df80d84e1915
+    kindHashes:
+      teaser: 1d2e10bab68c
+      summary: a1eb8308e4c1
+      summaryEasy: 3d09df5ea071
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5258
+      outputTokens: 1091
+      seconds: 41.0
+      calls: 3
+      chf: 0.006428
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«permettant d''adapter les tarifs au renchérissement»: Der deutsche Satz sagt nur, dass die Teuerung bei der Tarifanpassung berücksichtigt werden soll, nicht dass die Tarife an die Teuerung angepasst werden sollen'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«adaptés au renchérissement»: Der deutsche Satz sagt, die Tarife sollen an die Teuerung angepasst werden; die Übersetzung sagt, die Tarife sollen an die Verteuerung angepasst werden, was sachlich dasselbe ist, aber ''adaptés au renchérissement'' impliziert eine Anpassung nach oben, während ''Berücksichtigung der Teuerung'' neutraler ist'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«deve essere introdotto»: Der deutsche Satz sagt «soll eingeführt werden», die Übersetzung sagt «deve essere introdotto» (muss eingeführt werden) – aber das ist nur Modus (soll/muss), kein Befund. Kein Befund: «in base al rincaro» statt «bei der Tarifanpassung» – die Teuerung soll bei der Tarifanpassung berücksichtigt werden, nicht die Tarife sollen «in base al rincaro» (auf Basis der Teuerung) angepasst werden. Die Übersetzung lässt «bei der Tarifanpassung» weg und sagt implizit, die Tarife selbst werden an die Teuerung angepasst, was derselbe Sinn ist. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f82fc0735b1bc68
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240304
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 9638
+    outputTokens: 1619
+    seconds: 38.5
+    calls: 5
+    chf: 0.002575
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: importants
+      sentences: [fr.teaser.1, fr.summary.1]
+      changedSentences: 2

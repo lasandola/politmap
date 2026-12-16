@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 23.448, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230448
+number: '23.448'
+title:
+  de: Berücksichtigung der realen Beschäftigungsmöglichkeiten gesundheitlich beeinträchtigter Personen
+  fr: Pour une prise en considération des possibilités d'emploi réelles des personnes atteintes dans leur santé
+  it: Prendere in considerazione le possibilità d’impiego reali delle persone con problemi di salute
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Begriffe zur Bestimmung der Beschäftigungsmöglichkeiten im ATSG ändern.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, in den Artikeln 7 und 16 des ATSG den Begriff «ausgeglichener Arbeitsmarkt» durch «realer Arbeitsmarkt» zu ersetzen.
+      facts: [f1]
+    - text: Laut Begründung ignoriert das aktuelle theoretische Modell die konkrete Arbeitsmarktlage sowie regionale oder kantonale Besonderheiten.
+      facts: [f2, f3]
+    - text: Laut Begründung könne dies zu Leistungskürzungen oder Leistungsverweigerungen durch Sozialversicherer führen.
+      facts: [f4]
+    - text: Gemäss Begründung sollen bei einem realen Arbeitsmarkt Faktoren wie Wohnort, Alter und Berufserfahrung der Versicherten berücksichtigt werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Der Begriff «ausgeglichener Arbeitsmarkt» soll durch «realer Arbeitsmarkt» ersetzt werden.
+      facts: [f1]
+    - text: Laut Begründung sei das aktuelle Modell zu theoretisch.
+      facts: [f2]
+    - text: Laut Begründung berücksichtige es die echte Lage nicht.
+      facts: [f2, f3]
+    - text: Laut Begründung könne dies zu weniger Geld führen.
+      facts: [f4]
+    - text: Laut Begründung sollen Alter, Wohnort und Berufserfahrung zählen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut modifier les termes relatifs à la détermination des possibilités d'emploi dans la LPGA.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande de remplacer le terme « marché du travail équilibré » par « marché réel de l'emploi » aux articles 7 et 16 de la LPGA.
+      facts: [f1]
+    - text: Selon le développement, le modèle théorique actuel ignore la situation concrète du marché du travail ainsi que les particularités régionales ou cantonales.
+      facts: [f2, f3]
+    - text: Selon le développement, cela pourrait conduire à des réductions de prestations ou à des refus de prester de la part des assureurs sociaux.
+      facts: [f4]
+    - text: Selon le développement, un marché réel de l'emploi devrait prendre en considération des facteurs tels que le lieu de vie, l'âge et l'expérience professionnelle des assurés.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier une loi.
+      facts: [f1]
+    - text: Le terme « marché du travail équilibré » doit être remplacé par « marché réel de l'emploi ».
+      facts: [f1]
+    - text: Selon le développement, le modèle actuel est trop théorique.
+      facts: [f2]
+    - text: Selon le développement, il ne tient pas compte de la situation réelle.
+      facts: [f2, f3]
+    - text: Selon le développement, cela peut conduire à moins d'argent.
+      facts: [f4]
+    - text: Selon le développement, l'âge, le lieu de vie et l'expérience professionnelle doivent compter.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'Iv.pa. vuole modificare i termini per determinare le possibilità d'impiego nella LPGA.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare chiede di sostituire, negli articoli 7 e 16 della LPGA, il termine «mercato del lavoro equilibrato» con «mercato reale dell'impiego».
+      facts: [f1]
+    - text: Secondo la motivazione, l'attuale modello teorico ignora la situazione concreta del mercato del lavoro e le particolarità regionali o cantonali.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, ciò potrebbe portare a riduzioni delle prestazioni o al rifiuto delle prestazioni da parte degli assicuratori sociali.
+      facts: [f4]
+    - text: Secondo la motivazione, in un mercato reale dell'impiego dovrebbero essere considerati fattori quali il luogo di residenza, l'età e l'esperienza professionale degli assicurati.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'Iv.pa. vuole cambiare una legge.
+      facts: [f1]
+    - text: Il termine «mercato del lavoro equilibrato» deve essere sostituito da «mercato reale dell'impiego».
+      facts: [f1]
+    - text: Secondo la motivazione, il modello attuale è troppo teorico.
+      facts: [f2]
+    - text: Secondo la motivazione, non tiene conto della situazione reale.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, ciò potrebbe portare a meno soldi.
+      facts: [f4]
+    - text: Secondo la motivazione, devono contare l'età, il luogo di residenza e l'esperienza professionale.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, in den Artikeln 7 und 16 des ATSG den Begriff «ausgeglichener Arbeitsmarkt» durch «realer Arbeitsmarkt» zu ersetzen.
+  quote: |-
+    Artikel 7 Absatz 1 ATSG: «ausgeglichener Arbeitsmarkt» ersetzen durch «realer Arbeitsmarkt»;
+    - Artikel 16 ATSG: «ausgeglichener Arbeitsmarkt» ersetzen durch «realer Arbeitsmarkt».
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Begriff des ausgeglichenen Arbeitsmarktes ein theoretisches Modell ist, welches die konkrete Marktlage ignoriert.
+  quote: Dabei handelt es sich um einen theoretischen und abstrakten Begriff, der die konkrete Arbeitsmarktlage nicht berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden zur Bewertung des Einkommens oft statistische Daten oder Tabellenlöhne genutzt, die regionale Besonderheiten nicht berücksichtigen.
+  quote: Die Statistiken werden nur nach Wirtschaftsbranchen und nicht nach einzelnen Stellen unterteilt dargestellt und sie tragen den regionalen oder kantonalen Besonderheiten nicht Rechnung
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung behauptet, dass die aktuelle Berechnungsmethode zu Leistungskürzungen oder Leistungsverweigerungen durch Sozialversicherer führen kann.
+  quote: Dies wiederum führt zu erheblichen Leistungskürzungen oder schlimmstenfalls gar zu einer Verweigerung der Leistung durch die Sozialversicherer.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative will, dass bei der Referenz zum realen Arbeitsmarkt Faktoren wie Wohnort, Alter und Berufserfahrung der Versicherten berücksichtigt werden.
+  quote: Dabei wird den realistischen Chancen der Versicherten, eine Stelle zu finden, Rechnung getragen, unter Berücksichtigung ihres Wohnorts, ihres Alters, ihrer Berufserfahrung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 605 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 625 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 67757154d177
+    kindHashes:
+      teaser: ffb5c7945a45
+      summary: 9984ce073ad5
+      summaryEasy: e5072e8757fc
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11856
+      outputTokens: 2099
+      seconds: 72.6
+      calls: 6
+      chf: 0.013411
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:00+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:ccc357d4235a32de
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230448
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 20870
+    outputTokens: 2640
+    seconds: 46.3
+    calls: 9
+    chf: 0.00523
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 6
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«regionale Besonderheiten»: Die Zitate erwähnen ''regionale oder kantonale Besonderheiten'', nicht ''regionale Besonderheiten'' als eigenständigen Punkt neben der Marktlage; der Satz stellt dies als zwei separate Kritikpunkte dar, während es im Zitat ein Aspekt der fehlenden Berücksichtigung konkreter Arbeitsmarktlage ist.'
+    previous:
+      de.summary.2: Laut Begründung ignoriert das aktuelle theoretische Modell die konkrete Marktlage sowie regionale Besonderheiten.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

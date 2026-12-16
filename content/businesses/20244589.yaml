@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 24.4589, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244589
+number: '24.4589'
+title:
+  de: Realistisches Monitoring für den Gewässerschutz
+  fr: Protection des eaux. Surveillance réaliste
+  it: Monitoraggio realistico della protezione delle acque
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung der Definition für überschrittene Grenzwerte in der Gewässerschutzverordnung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Grenzwerte für Oberflächengewässer als wiederholt und verbreitet überschritten gelten, wenn dies in mindestens 20 Prozent der Gewässer und in vier von fünf Jahren gemessen wird.
+      facts: [f1, f2]
+    - text: Laut Begründung ist die aktuelle Definition kaum risikobasiert und gefährde die Zulassung ökologischer Pflanzenschutzmittel.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will Regeln für den Gewässerschutz ändern.
+      facts: [f1]
+    - text: Es geht um Grenzwerte für Oberflächengewässer.
+      facts: [f1]
+    - text: Ein Grenzwert gilt als wiederholt und verbreitet überschritten, wenn er in 20 Prozent der Gewässer vorkommt.
+      facts: [f2]
+    - text: Dies muss in vier von fünf Jahren gemessen werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adaptation de la définition des valeurs limites dépassées dans l'OEaux.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les valeurs limites pour les eaux superficielles soient considérées comme dépassées de manière répétée et étendue si cela est constaté dans au moins 20 % des eaux analysées et lors d'au moins quatre ans sur une période de cinq ans consécutifs.
+      facts: [f1, f2]
+    - text: Selon le développement, la définition actuelle est guère fondée sur les risques et met en péril l'autorisation de produits phytosanitaires écologiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut changer les règles pour la protection des eaux.
+      facts: [f1]
+    - text: Il s'agit des valeurs limites pour les eaux superficielles.
+      facts: [f1]
+    - text: Une valeur limite est considérée comme dépassée de manière répétée et étendue si elle est constatée dans 20 % des eaux.
+      facts: [f2]
+    - text: Cela doit être mesuré durant quatre ans sur cinq.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di adattare la definizione di superamento dei valori limite nell'OPAc.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i valori limite per le acque superficiali siano considerati superati ripetutamente e ampiamente se ciò viene misurato in almeno il 20 per cento delle acque e in quattro di cinque anni.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'attuale definizione non è basata sul rischio e mette a rischio l'omologazione di prodotti fitosanitari ecologici.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole per la protezione delle acque.
+      facts: [f1]
+    - text: Riguarda i valori limite per le acque superficiali.
+      facts: [f1]
+    - text: Un valore limite è considerato superato ripetutamente e ampiamente se compare nel 20 per cento delle acque.
+      facts: [f2]
+    - text: Questo deve essere misurato in quattro di cinque anni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung von Art. 48a Absatz 4 der Gewässerschutzverordnung bezüglich der Definition von wiederholt und verbreitet überschrittenen Grenzwerten für Oberflächengewässer.
+  quote: Der Bundesrat wird beauftragt, Art. 48a Absatz 4 der Gewässerschutzverordnung wie folgt anzupassen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ein Grenzwert soll als wiederholt und verbreitet überschritten gelten, wenn er in mindestens 20 Prozent aller untersuchten Gewässer überschritten wird und dies in mindestens vier von fünf aufeinanderfolgenden Jahren gemessen wird.
+  quote: 'Ein Grenzwert gemäss Artikel 9 Absatz 3 GSchG gilt dann für Oberflächengewässer als wiederholt und verbreitet überschritten, wenn er: mindestens in 20 Prozent aller untersuchten Gewässer überschritten wird; und eine Verbreitung nach Buchstabe a mindestens in vier von fünf aufeinanderfolgenden Jahren gemessen wird.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Definition für Oberflächengewässer kaum risikobasiert sei und dazu führen könne, dass viele ökologische Pflanzenschutzmittel ihre Zulassung verlieren.
+  quote: Die aktuelle Definition für den Bereich Oberflächengewässer von «wiederholt und verbreitet» ist kaum risikobasiert und von minimer wissenschaftlicher Relevanz sowie unklar definiert. Zusammen mit dem äusserst fürsorglichen Gewässermonitoring führt sie dazu, dass viele ökologische Pflanzenschutzmittel in Kürze ihre Zulassung verlieren werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind Massnahmen wie die geforderte Anpassung der Gewässerschutzverordnung notwendig, da Lücken im Schutz der Kulturen entstanden sind und die inländische Nahrungsmittelproduktion sowie die Versorgungssicherheit geschwächt werden.
+  quote: Er hat im Zwischenbericht Aktionsplan Pflanzenschutzmittel vom 8. Mai 2024 festgestellt, dass Lücken im Schutz der Kulturen entstanden sind, weil vielen Wirkstoffen die Genehmigung entzogen worden ist. Dies führt zu einem Rückgang der inländischen Nahrungsmittelproduktion und schwächt die Versorgungssicherheit.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: fail
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8f21966b4aae
+    kindHashes:
+      teaser: fbcc4d7b6035
+      summary: de5ce1555c6b
+      summaryEasy: 247ca9c3ff23
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«wenn er in 20 Prozent der Gewässer vorkommt»: Die Zitate sagen ''überschritten wird'', nicht ''vorkommt''. Zudem fehlt die zweite Bedingung ''in vier von fünf Jahren gemessen wird'', und es muss ''mindestens in 20 Prozent aller untersuchten Gewässer'' sein, nicht einfach ''in 20 Prozent der Gewässer''.'
+    usage:
+      inputTokens: 16039
+      outputTokens: 3954
+      seconds: 77.1
+      calls: 9
+      chf: 0.021485
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si elle est constatée dans 20 % des eaux»: Der deutsche Satz sagt ''wenn er in 20 Prozent der Gewässer vorkommt'', nicht ''constatée'' (festgestellt/gemessen). Die Übersetzung ändert die Bedingung von ''vorkommt'' zu ''festgestellt wird''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non è basata sul rischio»: Der deutsche Satz sagt «kaum risikobasiert», die Übersetzung sagt «nicht risikobasiert» – ein wichtiger Bedeutungsunterschied.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ripetutamente e ampiamente»: Der deutsche Satz sagt nur «als wiederholt und verbreitet überschritten» nicht, sondern definiert nur die Bedingung «wenn er in 20 Prozent der Gewässer vorkommt». Die Eigenschaft «wiederholt und verbreitet» wird hier nicht als Teil der Definition genannt, sondern fehlt im summaryEasy.3 – doch eigentlich fehlt sie nicht, sie ist im deutschen Satz als «wiederholt und verbreitet überschritten» enthalten. Prüfung: Der deutsche Satz lautet «Ein Grenzwert gilt als wiederholt und verbreitet überschritten, wenn...» – also ist «wiederholt und verbreitet» im Deutschen vorhanden. Die Übersetzung fügt nichts hinzu. Korrektur: verdict ok.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ad4d253513762434
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244589
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20553
+    outputTokens: 2672
+    seconds: 54.3
+    calls: 10
+    chf: 0.005179
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Ein Grenzwert gilt als überschritten, wenn er in 20 Prozent der Gewässer vorkommt»: Der Satz lässt die zweite Bedingung weg (vier von fünf Jahren) und verkürzt ''wiederholt und verbreitet überschritten'' zu ''überschritten''.'
+    previous:
+      de.summaryEasy.3: Ein Grenzwert gilt als überschritten, wenn er in 20 Prozent der Gewässer vorkommt.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will Regeln für den Gewässerschutz ändern.
+      - Es geht um Grenzwerte für Oberflächengewässer.
+      - Ein Grenzwert gilt als wiederholt und verbreitet überschritten, wenn er in 20 Prozent der Gewässer vorkommt.
+      - Dies muss in vier von fünf Jahren gemessen werden.
+      - Der Bundesrat beantragt die Annahme der Motion.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6384
+        outputTokens: 857
+        seconds: 15.0
+        calls: 3
+        chf: 0.00162
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5379
+        outputTokens: 1557
+        seconds: 34.2
+        calls: 3
+        chf: 0.007898
+        structuredOutput: json_schema

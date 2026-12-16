@@ -1,0 +1,222 @@
+# KI-Texte zu Geschäft 24.447, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240447
+number: '24.447'
+title:
+  de: Drei statt fünf Minuten für die Behandlung von Vorstössen von Ratsmitgliedern und Fraktionen
+  fr: Trois minutes au lieu de cinq pour traiter les interventions et initiatives parlementaires
+  it: Tre minuti anziché cinque per trattare gli interventi e le iniziative parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Nationalrat Schwierigkeiten hat, alle Vorstösse der Kategorie IV innerhalb der gesetzlichen Frist von zwei Jahren zu behandeln.
+  quote: Der Nationalrat hat immer wieder Mühe, alle parlamentarischen Vorstösse der Kategorie IV innerhalb der im Parlamentsgesetz vorgeschriebenen zwei Jahre (Art. 119 Abs. 5 Bst. a ParlG) zu behandeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führte ein Pilotversuch zur Verkürzung der Redezeit dazu, dass mehr Vorstösse in der gleichen Zeit behandelt werden konnten.
+  quote: Der Pilotversuch hat gezeigt, dass es durchaus möglich ist, einen Vorstoss in drei Minuten zu vertreten oder zu bekämpfen und dass dadurch in der gleichen Zeit mehr Vorstösse behandelt werden können (+ 66 %).
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert, die Redezeit für die Beratung von parlamentarischen Initiativen sowie Motionen und Postulaten von fünf auf drei Minuten zu begrenzen.
+  quote: Das Geschäftsreglement des Nationalrates (GRN) ist so zu ändern, dass für die Beratung von parlamentarischen Initativen (1. Phase) und von Vorstössen der Ratsmitglieder und Fraktionen, die auf separaten Listen aufgeführt sind (Motionen und Postulate), die Redezeit der Rednerinnen und Redner (Urheberin oder Urheber, Berichterstatterin oder Berichterstatter der Kommission, Sprecherin oder Sprecher der Kommissionsminderheit, Bundesrat, Ratsmitglied, das zuerst die Ablehnung beantragt hat) auf drei Minuten begrenzt ist, gegenüber fünf Minuten heute.
+  reason: Zitat hat 551 Zeichen
+error: nur 2 geprüfte Fakten
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:569e024dc6c416b0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240447
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 2580
+    outputTokens: 760
+    seconds: 12.9
+    calls: 2
+    chf: 0.00082
+    structuredOutput: json_schema

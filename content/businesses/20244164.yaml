@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.4164, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244164
+number: '24.4164'
+title:
+  de: Cybersicherheit. Hotline für Opfer von Cyberangriffen
+  fr: Cybersécurité. Une hotline pour les victimes de cyberattaques
+  it: Cibersicurezza. Una hotline per le vittime di ciberattacchi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Hotline oder Beratungsplattform auf Bundesebene für Opfer von Cyberkriminalität.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Hotline oder Beratungsplattform auf Bundesebene einzurichten, um die Bevölkerung im Umgang mit Cyberkriminalität zu beraten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine Hotline für Opfer von Cyberangriffen.
+      facts: [f1]
+    - text: Diese soll Menschen bei Cyberkriminalität beraten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Mo. demande une hotline ou une plate-forme de conseils au niveau de la Confédération pour les victimes de cybercriminalité.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande au Conseil fédéral de mettre en place une hotline ou une plate-forme de conseils au niveau de la Confédération pour conseiller la population face à la cybercriminalité.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Mo. veut une hotline pour les victimes de cyberattaques.
+      facts: [f1]
+    - text: Elle doit conseiller les gens face à la cybercriminalité.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una Mo. chiede una hotline o una piattaforma di consulenza a livello federale per le vittime di cibercriminalità.
+      facts: [f1]
+    summary:
+    - text: La Mo. incarica il Consiglio federale di istituire una hotline o una piattaforma di consulenza a livello federale per consigliare la popolazione in materia di cibercriminalità.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f7]
+    summaryEasy:
+    - text: Una Mo. vuole una hotline per le vittime di ciberattacchi.
+      facts: [f1]
+    - text: Questa deve dare consigli in caso di cibercriminalità.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Hotline oder Beratungsplattform auf Bundesebene für die Bevölkerung im Umgang mit Cyberkriminalität einzurichten.
+  quote: Der Bundesrat wird beauftragt, auf Bundesebene eine Hotline oder eine Beratungsplattform zu schaffen, die als spezialisierte Einrichtung die Bevölkerung im Umgang mit Cyberkriminalität berät, also eine Art «Dargebotene Hand» für die Opfer von Cyberangriffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass nur ein geringer Teil der Cybervorfälle gemeldet wird.
+  quote: Doch nur 15 Prozent der Vorfälle werden überhaupt gemeldet, sodass Kriminelle weitgehend freie Hand haben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung konzentrieren sich die meisten Massnahmen auf die Wirtschaft, Behörden, Universitäten und kritische Infrastrukturen.
+  quote: Die meisten Massnahmen konzentrieren sich nämlich auf die Wirtschaft, kritische Infrastrukturen, Behörden und Universitäten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Polizei die wichtigste Anlaufstelle für Opfer von Cyberkriminalität, da sie für die Strafverfolgung zuständig ist.
+  quote: Die wichtigste Anlaufstelle für Opfer von Cyberkriminalität ist die Polizei. Diese ist zuständig für die Strafverfolgung und kann gegen die Täter vorgehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf bestehende Angebote wie das Bundesamt für Cybersicherheit, die Plattform «cybercrimepolice.ch» sowie Beratungsstellen der Opferhilfe und des Konsumentenschutzes.
+  quote: Verunsicherte Bürgerinnen und Bürger können sich zudem an die Meldestellen des Bundesamts für Cybersicherheit und der von der Kantonspolizei Zürich betriebenen Plattform «cybercrimepolice.ch» wenden.
+- id: f6
+  field: response
+  lang: de
+  statement: Aufgrund der vorhandenen Angebote sieht der Bundesrat keinen Bedarf für eine weitere staatliche Hotline.
+  quote: Angesichts der bestehenden Angebote sieht der Bundesrat keinen Bedarf für eine zusätzliche staatliche Hotline für Cyberkriminalität.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 61b54ac4a1d4
+    kindHashes:
+      teaser: 40fa76f99af3
+      summary: 575835bfe6b0
+      summaryEasy: a52cbd28e836
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4415
+      outputTokens: 549
+      seconds: 16.1
+      calls: 3
+      chf: 0.004296
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7215ea8c291ef39a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244164
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10078
+    outputTokens: 1237
+    seconds: 28.1
+    calls: 5
+    chf: 0.00251
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

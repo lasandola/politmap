@@ -1,0 +1,479 @@
+# KI-Texte zu Geschäft 24.052, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240052
+number: '24.052'
+title:
+  de: Kantonsverfassungen Bern, Waadt, Genf und Jura. Gewährleistung
+  fr: Constitutions des cantons de Berne, de Vaud, de Genève et du Jura. Garantie
+  it: Costituzioni Cantoni di Berna, Vaud, Ginevra e del Giura. Garanzia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt die Gewährleistung von Verfassungsänderungen in Bern, Waadt und Jura sowie in Genf.
+      facts: [f1, f6]
+    summary:
+    - text: Der Bundesrat beantragt die Gewährleistung der geänderten Verfassungen der Kantone Bern, Waadt und Jura.
+      facts: [f6]
+    - text: Die Änderungen betreffen die Schuldenbremsen in Bern, den Klimaschutz in Waadt sowie die Amtsenthebung von Behördenmitgliedern im Jura.
+      facts: [f7]
+    - text: In Genf will der Bundesrat die 16-wöchige Mutterschaftsversicherung gewährleisten, lehnt jedoch den Teil der Elternschaftsversicherung für Väter oder Partner als nicht bundesrechtskonform ab.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Der Bundesrat will Verfassungsänderungen in Bern, Waadt und Jura gewährleisten.
+      facts: [f6]
+    - text: In Bern geht es um Schuldenbremsen.
+      facts: [f7]
+    - text: In Waadt geht es um den Klimaschutz.
+      facts: [f7]
+    - text: Im Jura geht es um die Amtsenthebung von Behördenmitgliedern.
+      facts: [f7]
+    - text: In Genf gibt es eine neue Elternschaftsversicherung.
+      facts: [f2]
+    - text: Der Bundesrat will die Mutterschaftsversicherung gewährleisten.
+      facts: [f4]
+    - text: Den Teil für Väter oder Partner will er nicht gewährleisten.
+      facts: [f1]
+    - text: Laut Bundesrat passt dieser Teil nicht zum Bundesrecht.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande l'octroi de la garantie fédérale pour des modifications constitutionnelles à Berne, Vaud, Jura et Genève.
+      facts: [f1, f6]
+    summary:
+    - text: Le Conseil fédéral propose au Parlement d'accorder la garantie fédérale aux constitutions modifiées des cantons de Berne, de Vaud et du Jura.
+      facts: [f6]
+    - text: Les modifications concernent les freins à l'endettement à Berne, la protection du climat dans le canton de Vaud ainsi que la destitution des membres d'autorités dans le Jura.
+      facts: [f7]
+    - text: À Genève, le Conseil fédéral veut garantir l'assurance-maternité de 16 semaines, mais refuse le volet de l'assurance de parentalité pour les pères ou partenaires car il n'est pas conforme au droit fédéral.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut garantir des modifications constitutionnelles à Berne (BE), Vaud (VD) et Jura (JU).
+      facts: [f6]
+    - text: À Berne (BE), il s'agit des freins à l'endettement.
+      facts: [f7]
+    - text: À Vaud (VD), il s'agit de la protection du climat.
+      facts: [f7]
+    - text: Au Jura (JU), il s'agit de la destitution des membres d'autorités.
+      facts: [f7]
+    - text: À Genève (GE), il y a une nouvelle assurance de parentalité.
+      facts: [f2]
+    - text: Le Conseil fédéral veut garantir l'assurance-maternité.
+      facts: [f4]
+    - text: Il ne veut pas garantir la partie pour les pères ou les partenaires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cette partie n'est pas compatible avec le droit fédéral.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede la garanzia per le modifiche costituzionali a Berna, Vaud, Giura e Ginevra.
+      facts: [f1, f6]
+    summary:
+    - text: Il Consiglio federale chiede la garanzia per le costituzioni rivedute dei Cantoni di Berna, Vaud e Giura.
+      facts: [f6]
+    - text: Le modifiche riguardano i freni all'indebitamento a Berna, la protezione del clima a Vaud e la destituzione dei membri di autorità nel Giura.
+      facts: [f7]
+    - text: A Ginevra il Consiglio federale vuole garantire l'assicurazione per la maternità di 16 settimane, ma rifiuta la parte dell'assicurazione parentale per i padri o i partner poiché non conforme al diritto federale.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole garantire le modifiche costituzionali a Berna, Vaud e Giura.
+      facts: [f6]
+    - text: A Berna si tratta dei freni all'indebitamento.
+      facts: [f7]
+    - text: A Vaud si tratta della protezione del clima.
+      facts: [f7]
+    - text: Nel Giura si tratta della destituzione di membri di autorità.
+      facts: [f7]
+    - text: A Ginevra c'è una nuova assicurazione parentale.
+      facts: [f2]
+    - text: Il Consiglio federale vuole garantire l'assicurazione per la maternità.
+      facts: [f4]
+    - text: Non vuole garantire la parte per i padri o i partner.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questa parte non è conforme al diritto federale.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, den Teil der Genfer Elternschaftsversicherung, der Väter oder Partner umfasst, nicht zu gewährleisten, da dieser nicht mit dem Bundesrecht vereinbar sei.
+  quote: Der Bundesrat beantragt deshalb in seiner am 22. Mai 2024 verabschiedeten Botschaft dem Parlament, diesen Teil der Elternschaftsversicherung nicht zu gewährleisten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Genfer Stimmbevölkerung hat eine Initiative für eine 24-wöchige Elternschaftsversicherung angenommen, welche die bestehende 16-wöchige Mutterschaftsversicherung ergänzt.
+  quote: Am 18. Juni 2023 hat die Genfer Stimmbevölkerung die Initiative für eine 24-wöchige Elternschaftsversicherung angenommen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Finanzierung der Genfer Mutterschafts- und Elternschaftsversicherung soll über paritätische Beiträge von Arbeitgebern und Arbeitnehmenden erfolgen.
+  quote: Sowohl die Mutterschaftsversicherung als auch die neue Versicherung sollen durch paritätische Beiträge von Arbeitgebern und Arbeitnehmenden finanziert werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sind die Bestimmungen zur 16-wöchigen Mutterschaftsversicherung sowie Änderungen zum Recht auf digitale Integrität und Ernährung in Genf bundesrechtskonform.
+  quote: Die Bestimmungen zur 16-wöchigen Mutterschaftsversicherung sind hingegen bundesrechtskonform und können gewährleistet werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Änderung des Bundesgesetzes über den Erwerbsersatz (EOG) in die Vernehmlassung gegeben, um kantonale Elternschaftsversicherungen zu ermöglichen.
+  quote: Der Bundesrat hat eine entsprechende Änderung des Bundesgesetzes über den Erwerbsersatz (EOG) in die Vernehmlassung gegeben.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Gewährleistung der geänderten Verfassungen der Kantone Bern, Waadt und Jura.
+  quote: Des Weiteren beantragt der Bundesrat dem Parlament, auch die geänderten Verfassungen der Kantone Bern, Waadt und Jura zu gewährleisten.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Verfassungsänderungen in Bern betreffen die Schuldenbremsen, in Waadt den Klimaschutz und im Jura die Amtsenthebung von Behördenmitgliedern.
+  quote: 'im Kanton Bern: die Schuldenbremsen; im Kanton Waadt: den Klimaschutz; im Kanton Jura: die Amtsenthebung von kantonalen und kommunalen Behördenmitgliedern.'
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8a425d9c8fb3
+    kindHashes:
+      teaser: 4549a7c37d6c
+      summary: c559d9637429
+      summaryEasy: 0b6a609c6038
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 22112
+      outputTokens: 5346
+      seconds: 269.3
+      calls: 12
+      chf: 0.029305
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«de Berne, de Vaud et du Jura»: Der deutsche Satz nennt auch Genf, der französische Satz lässt Genf weg.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Berne (BE), Vaud (VD) et Jura (JU)»: Der deutsche Satz nennt auch Genf, der französische Satz lässt Genf weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht, dass die Elternschaftsversicherung neu ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Ginevra»: Zitat steht nicht im Satz. Der deutsche Satz nennt nur Bern, Waadt und Jura; die Übersetzung fügt Genf hinzu und lässt einen der drei genannten Kantone aus.'
+      kind: subject
+      unconfirmable: Zitat steht nicht im Satz
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«nuova»: Der deutsche Satz sagt nicht, dass die Elternschaftsversicherung neu ist'
+      kind: addition
+    followUp:
+      rounds: 2
+      sentences: 3
+      unquoted: 3
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:25:42+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:b540b2073dc51479
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240052
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22437
+    outputTokens: 3733
+    seconds: 84.0
+    calls: 10
+    chf: 0.005981
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Bern, Waadt, Jura und Genf»: Die Zitate erwähnen nur Bern, Waadt und Jura für die Gewährleistung von Verfassungsänderungen. Genf betrifft eine Elternschaftsversicherung, keine Verfassungsänderung in diesem Kontext.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«prüfen»: Die Zitate sprechen von ''gewährleisten'', nicht von ''prüfen''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«neue Elternschaftsversicherung»: Die Zitate nennen eine ''24-wöchige Elternschaftsversicherung'', nicht eine ''neue'' im generischen Sinne.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«erlauben»: Die Zitate sprechen von ''gewährleisten'', nicht von ''erlauben''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«erlauben»: Die Zitate sprechen von ''gewährleisten'', nicht von ''erlauben''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 8
+      detail: '«Diese sei nicht mit dem Bundesrecht vereinbar»: Das Zitat gibt den Bundesrat als Urheber der Einschätzung nicht wieder (''Diese sei''); die Zitate sagen, der Bundesrat beantragt die Nichtgewährleistung, ohne die direkte Aussage ''nicht mit dem Bundesrecht vereinbar'' zu zitieren.'
+    previous:
+      de.teaser.1: Der Bundesrat beantragt die Gewährleistung von Verfassungsänderungen in den Kantonen Bern, Waadt, Jura und Genf.
+      de.summaryEasy.1: Der Bundesrat will Verfassungsänderungen in vier Kantonen prüfen.
+      de.summaryEasy.5: In Genf gibt es eine neue Elternschaftsversicherung.
+      de.summaryEasy.6: Der Bundesrat will die Mutterschaftsversicherung erlauben.
+      de.summaryEasy.7: Die Versicherung für Väter oder Partner will er nicht erlauben.
+      de.summaryEasy.8: Diese sei nicht mit dem Bundesrecht vereinbar.
+    changedSentences: 6
+    retranslated: [fr.teaser.1, fr.summaryEasy.1, fr.summaryEasy.5, fr.summaryEasy.6, fr.summaryEasy.7, fr.summaryEasy.8, it.teaser.1, it.summaryEasy.1, it.summaryEasy.5, it.summaryEasy.6, it.summaryEasy.7, it.summaryEasy.8]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 8
+    previous:
+      summaryEasy:
+      - Der Bundesrat will Verfassungsänderungen in vier Kantonen gewährleisten.
+      - In Bern geht es um die Schuldenbremsen.
+      - In Waadt geht es um den Klimaschutz.
+      - Im Jura geht es um die Amtsenthebung von Behördenmitgliedern.
+      - In Genf gibt es eine 24-wöchige Elternschaftsversicherung.
+      - Der Bundesrat will die Mutterschaftsversicherung gewährleisten.
+      - Die Versicherung für Väter oder Partner will er nicht gewährleisten.
+      - Laut Bundesrat ist diese nicht mit dem Bundesrecht vereinbar.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6739
+        outputTokens: 1114
+        seconds: 34.5
+        calls: 3
+        chf: 0.001793
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 8450
+        outputTokens: 1517
+        seconds: 68.3
+        calls: 5
+        chf: 0.009621
+        structuredOutput: json_schema

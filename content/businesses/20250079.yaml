@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 25.079, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250079
+number: '25.079'
+title:
+  de: Bundesgesetz über das bäuerliche Bodenrecht. Änderung
+  fr: Loi fédérale sur le droit foncier rural. Modification
+  it: Legge federale sul diritto fondiario rurale. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Bundesgesetz über das bäuerliche Bodenrecht ändern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, die Position von Ehepartnern in landwirtschaftlichen Betrieben sowie den Grundsatz der persönlichen Bewirtschaftung zu stärken.
+      facts: [f1]
+    - text: Hierfür schlägt er ein bevorzugtes Vorkaufsrecht für Ehegatten sowie den Widerruf von Erwerbsbewilligungen für landwirtschaftliche Grundstücke vor, wenn die Bedingungen und Auflagen der Selbstbewirtschaftung nicht erfüllt sind.
+      facts: [f2, f3]
+    - text: Zudem sieht die Vorlage eine Erhöhung der Belastungsgrenze bei der Aufnahme von Grundpfandrechten vor, um den unternehmerischen Handlungsspielraum zu erweitern.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz für landwirtschaftliches Land ändern.
+      facts: [f1]
+    - text: Ehepartner sollen ein bevorzugtes Vorkaufsrecht bekommen.
+      facts: [f2]
+    - text: Erwerbsbewilligungen für Land sollen widerrufen werden, wenn Bedingungen nicht erfüllt sind.
+      facts: [f3]
+    - text: Die Belastungsgrenze für Grundpfandrechte soll erhöht werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la Loi fédérale sur le droit foncier rural.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention de renforcer la position des conjoints dans les exploitations agricoles ainsi que le principe de l'exploitation à titre personnel.
+      facts: [f1]
+    - text: À cet effet, il propose un droit de préemption préférentiel pour les conjoints ainsi que le retrait des autorisations d'acquisition d'immeubles agricoles si les conditions et charges de l'exploitation à titre personnel ne sont pas remplies.
+      facts: [f2, f3]
+    - text: En outre, le projet prévoit une augmentation de la limite de charge pour la constitution de droits de gage immobiliers afin d'élargir la liberté entrepreneuriale.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier une loi sur le droit foncier rural.
+      facts: [f1]
+    - text: Les conjoints doivent obtenir un droit de préemption préférentiel.
+      facts: [f2]
+    - text: Les autorisations d'acquisition de terres doivent être retirées si les conditions ne sont pas remplies.
+      facts: [f3]
+    - text: La limite de charge pour les droits de gage immobiliers doit être augmentée.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la Legge federale sul diritto fondiario rurale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende rafforzare la posizione dei coniugi nelle aziende agricole e il principio della coltivazione diretta.
+      facts: [f1]
+    - text: A tal fine, propone un diritto di prelazione privilegiato per i coniugi e la revoca delle autorizzazioni all'acquisto di fondi agricoli se non sono soddisfatti gli oneri e le condizioni della coltivazione diretta.
+      facts: [f2, f3]
+    - text: Inoltre, il progetto prevede l'aumento del limite dell'aggravio per la costituzione di diritti di pegno immobiliare per ampliare il margine di manovra imprenditoriale.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare una legge sul diritto fondiario rurale.
+      facts: [f1]
+    - text: I coniugi dovrebbero ottenere un diritto di prelazione privilegiato.
+      facts: [f2]
+    - text: Le autorizzazioni all'acquisto di terreni dovrebbero essere revocate se non sono soddisfatte le condizioni.
+      facts: [f3]
+    - text: Il limite dell'aggravio per i diritti di pegno immobiliare dovrebbe essere aumentato.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt mit einer Teilrevision des BGBB, die Position von Ehepartnern in landwirtschaftlichen Betrieben sowie den Grundsatz der persönlichen Bewirtschaftung zu stärken.
+  quote: Mit dieser Teilrevision will er die Stellung der Ehepartner auf landwirtschaftlichen Betrieben und den Grundsatz der persönlichen Bewirtschaftung stärken sowie den unternehmerischen Handlungsspielraum für Landwirtinnen und Landwirte erweitern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Zur Verbesserung der Stellung von Ehegatten schlägt der Bundesrat ein bevorzugtes Vorkaufsrecht vor.
+  quote: Dazu schlägt der Bundesrat beispielsweise ein bevorzugtes Vorkaufsrecht der Ehegatten vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Zur Stärkung der Selbstbewirtschaftung sollen Erwerbsbewilligungen für landwirtschaftliche Grundstücke widerrufen werden, falls die entsprechenden Bedingungen nicht erfüllt sind.
+  quote: Zur Stärkung dieses Grundsatzes sollen neu beispielsweise Erwerbsbewilligungen für landwirtschaftliche Grundstücke widerrufen werden, wenn die Bedingungen und Auflagen der Selbstbewirtschaftung nicht erfüllt sind.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht eine Erhöhung der Belastungsgrenze bei der Aufnahme von Grundpfandrechten vor, um den unternehmerischen Handlungsspielraum zu erweitern.
+  quote: Dazu sieht die Vorlage unter anderem die Anhebung der bisherigen Belastungsgrenze bei der Aufnahme von Grundpfandrechten vor.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 33c3f44bbee2
+    kindHashes:
+      teaser: 2ea636701fbf
+      summary: 5c66403c49a9
+      summaryEasy: 1ae6fa4f3bd1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 17705
+      outputTokens: 3539
+      seconds: 36.0
+      calls: 9
+      chf: 0.02124
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f3537102c5d21aa6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250079
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20086
+    outputTokens: 2429
+    seconds: 48.1
+    calls: 10
+    chf: 0.004989
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«den Widerruf von Erwerbsbewilligungen bei nicht erfüllten Bedingungen der Selbstbewirtschaftung»: Die Zitate sagen ''Selbstbewirtschaftung'', nicht ''Bewirtschaftung'' allgemein; außerdem steht im Zitat ''Erwerbsbewilligungen für landwirtschaftliche Grundstücke widerrufen werden, wenn die Bedingungen und Auflagen der Selbstbewirtschaftung nicht erfüllt sind'' – der Satz lässt ''Auflagen'' weg und verkürzt ''Selbstbewirtschaftung'' zu ''Bewirtschaftung''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Bewilligungen für Land»: Die Zitate sprechen von ''Erwerbsbewilligungen für landwirtschaftliche Grundstücke'', nicht von ''Bewilligungen für Land'' allgemein. Es geht spezifisch um Erwerbsbewilligungen, nicht um beliebige Bewilligungen.'
+    previous:
+      de.summary.2: Hierfür schlägt er ein bevorzugtes Vorkaufsrecht für Ehegatten sowie den Widerruf von Erwerbsbewilligungen bei nicht erfüllten Bedingungen der Selbstbewirtschaftung vor.
+      de.summaryEasy.5: Bewilligungen für Land können entzogen werden, wenn Bedingungen nicht erfüllt sind.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.5, it.summary.2, it.summaryEasy.5]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Der Bundesrat will ein Gesetz über landwirtschaftliches Land ändern.
+      - Ehepartner sollen eine bessere Stellung in den Betrieben bekommen.
+      - Sie sollen ein bevorzugtes Vorkaufsrecht erhalten.
+      - Die persönliche Bewirtschaftung des Landes soll gestärkt werden.
+      - Erwerbsbewilligungen für Land können entzogen werden, wenn Bedingungen nicht erfüllt sind.
+      - Landwirte sollen mehr Spielraum für ihre Unternehmerentscheide haben.
+      - Dafür will der Bundesrat die Belastungsgrenze bei Grundpfandrechten erhöhen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5984
+        outputTokens: 565
+        seconds: 11.1
+        calls: 3
+        chf: 0.001423
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5527
+        outputTokens: 726
+        seconds: 6.0
+        calls: 3
+        chf: 0.005494
+        structuredOutput: json_schema

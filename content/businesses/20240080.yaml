@@ -1,0 +1,345 @@
+# KI-Texte zu Geschäft 24.080, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240080
+number: '24.080'
+title:
+  de: «Für eine Einschränkung von Feuerwerk». Volksinitiative
+  fr: « Pour une limitation des feux d’artifice ». Initiative populaire
+  it: «Per una limitazione dei fuochi d’artificio». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für eine Einschränkung von Feuerwerk» fordert einen stärkeren Schutz vor Lärm und Emissionen.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative «Für eine Einschränkung von Feuerwerk» verlangt einen verstärkten Schutz von Umwelt, Tieren und Menschen vor Emissionen und Lärm durch Feuerwerk.
+      facts: [f1]
+    - text: Sie strebt ein Verbot des Verkaufs und der Nutzung lauter Feuerwerkskörper für Privatpersonen an, während lautlose Feuerwerkskörper weiterhin verkauft werden dürften.
+      facts: [f2, f3]
+    - text: Kantone könnten Ausnahmebewilligungen für überregionale Anlässe wie die 1.-August-Feiern erteilen.
+      facts: [f4]
+    - text: Der Bundesrat empfiehlt dem Parlament, die Initiative ohne Gegenentwurf oder Gegenvorschlag abzulehnen, da Kantone und Gemeinden bereits über entsprechende Rechtsgrundlagen verfügen.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Die Volksinitiative «Für eine Einschränkung von Feuerwerk» will Menschen, Tiere und die Umwelt schützen.
+      facts: [f1]
+    - text: Sie will den Verkauf und die Nutzung lauter Feuerwerkskörper für Private verbieten.
+      facts: [f2]
+    - text: Lautlose Feuerwerkskörper sollen weiterhin verkauft werden dürfen.
+      facts: [f3]
+    - text: Kantone könnten für grosse Feste wie die 1.-August-Feiern Ausnahmen machen.
+      facts: [f4]
+    - text: Der Bundesrat will die Initiative ablehnen.
+      facts: [f5]
+    - text: Laut Bundesrat können Kantone und Gemeinden Feuerwerke bereits heute einschränken.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pour une limitation des feux d’artifice » demande une plus grande protection contre le bruit et les émissions.
+      facts: [f1]
+    summary:
+    - text: L’initiative populaire « Pour une limitation des feux d’artifice » demande une plus grande protection de l’environnement, des animaux et des personnes contre les émissions et le bruit causés par les feux d’artifice.
+      facts: [f1]
+    - text: Elle vise l’interdiction de la vente et de l’utilisation de feux d’artifice bruyants pour les particuliers, tandis que les feux d’artifice sans bruit pourraient continuer à être vendus.
+      facts: [f2, f3]
+    - text: Les cantons pourraient accorder des autorisations exceptionnelles pour des manifestations suprarégionales, comme les fêtes du 1er août.
+      facts: [f4]
+    - text: Le Conseil fédéral recommande au Parlement de rejeter l’initiative sans contre-projet, car les cantons et les communes disposent déjà des bases légales correspondantes.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: L’initiative populaire « Pour une limitation des feux d’artifice » veut protéger les personnes, les animaux et l’environnement.
+      facts: [f1]
+    - text: Elle veut interdire la vente et l’utilisation de feux d’artifice bruyants pour les privés.
+      facts: [f2]
+    - text: Les feux d’artifice sans bruit devraient pouvoir continuer à être vendus.
+      facts: [f3]
+    - text: Les cantons pourraient faire des exceptions pour les grandes fêtes comme le 1er août.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter l’initiative.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les cantons et les communes peuvent déjà limiter les feux d’artifice.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Per una limitazione dei fuochi d'artificio» chiede una maggiore protezione da rumore ed emissioni.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare «Per una limitazione dei fuochi d'artificio» richiede una maggiore protezione dell'ambiente, degli animali e delle persone dalle emissioni e dal rumore causati dai fuochi d'artificio.
+      facts: [f1]
+    - text: Mira a vietare la vendita e l'uso di fuochi d'artificio rumorosi per i privati, mentre i fuochi d'artificio non rumorosi potrebbero continuare a essere venduti.
+      facts: [f2, f3]
+    - text: I Cantoni potrebbero concedere autorizzazioni eccezionali per eventi di importanza sovraregionale, come le celebrazioni del 1° agosto.
+      facts: [f4]
+    - text: Il Consiglio federale raccomanda al Parlamento di respingere l'iniziativa senza controprogetto diretto o indiretto, poiché i Cantoni e i Comuni dispongono già delle basi giuridiche corrispondenti.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: L'iniziativa popolare «Per una limitazione dei fuochi d'artificio» vuole proteggere persone, animali e ambiente.
+      facts: [f1]
+    - text: Vuole vietare la vendita e l'uso di fuochi d'artificio rumorosi per i privati.
+      facts: [f2]
+    - text: I fuochi d'artificio non rumorosi dovrebbero poter essere venduti.
+      facts: [f3]
+    - text: I Cantoni potrebbero fare eccezioni per grandi feste come il 1° agosto.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere l'iniziativa.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, Cantoni e Comuni possono già limitare i fuochi d'artificio.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative fordert einen verstärkten Schutz von Umwelt, Tieren und Menschen vor Emissionen und Lärm durch Feuerwerk.
+  quote: Die am 3. November 2023 eingereichte Volksinitiative «Für eine Einschränkung von Feuerwerk (Feuerwerksinitiative)» verlangt einen stärkeren Schutz von Menschen, Tieren und der Umwelt vor Lärm und Emissionen von Feuerwerk.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative strebt ein Verbot des Verkaufs und der Nutzung lauter Feuerwerkskörper für Privatpersonen an.
+  quote: Sie will insbesondere den Verkauf und die Verwendung von lauten Feuerwerkskörpern für Private verbieten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut der Initiative sollen lautlose Feuerwerkskörper weiterhin verkauft werden dürfen.
+  quote: Feuerwerkskörper, die keinen Lärm erzeugen wie bengalische Feuer oder Vulkane, könnten weiterhin verkauft werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Initiative sieht vor, dass Kantone Ausnahmebewilligungen für überregionale Anlässe wie die 1.-August-Feiern erteilen können.
+  quote: Zudem könnten die Kantone für überregionale Veranstaltungen, etwa für 1.-August-Feiern, Ausnahmebewilligungen erteilen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt dem Parlament, die Initiative ohne Gegenentwurf oder Gegenvorschlag abzulehnen.
+  quote: Er empfiehlt dem Parlament, die Initiative ohne direkten Gegenentwurf oder indirekten Gegenvorschlag abzulehnen
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat besitzen Kantone und Gemeinden bereits die rechtlichen Grundlagen, um Feuerwerke einzuschränken.
+  quote: da Kantone und Gemeinden bereits über die Rechtsgrundlagen verfügen, um Feuerwerke einzuschränken.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 706 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 698 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4e8cfb6cb127
+    kindHashes:
+      teaser: b298a895a850
+      summary: 718918b5016c
+      summaryEasy: e2bcdc744eb3
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6286
+      outputTokens: 1106
+      seconds: 46.2
+      calls: 3
+      chf: 0.00709
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«sans contre-projet»: Der deutsche Satz sagt «ohne Gegenentwurf oder Gegenvorschlag», die französische Übersetzung lässt «ou Gegenvorschlag»/«oder Gegenvorschlag» weg'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non rumorosi»: Der deutsche Satz sagt «lautlose Feuerwerkskörper», nicht «nicht laute» – eine Nuance, aber «lautlos» ist stärker als «non rumorosi»'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:7e8531908d8fa2d3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240080
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7307
+    outputTokens: 1809
+    seconds: 36.7
+    calls: 4
+    chf: 0.002185
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

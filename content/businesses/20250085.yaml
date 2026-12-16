@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 25.085, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250085
+number: '25.085'
+title:
+  de: Landesversorgungsgesetz. Änderung
+  fr: Loi sur l’approvisionnement du pays. Modification
+  it: Legge sull’approvvigionamento economico del Paese. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Wirtschaftliche Landesversorgung durch eine Teilrevision des Landesversorgungsgesetzes stärken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Wirtschaftliche Landesversorgung an aktuelle Anforderungen anpassen und für künftige Krisen stärken.
+      facts: [f1]
+    - text: Laut Bundesrat bleibt die Wirtschaft primär für die Versorgung verantwortlich, während der Staat den Privatsektor bei Bedarf unterstützt.
+      facts: [f2]
+    - text: Die Revision sieht präzisere Zeitpunkte für Interventionsmassnahmen, neue Regeln für die Datenerhebung sowie erweiterte Meldepflichten zur Digitalisierung vor.
+      facts: [f3, f4, f6]
+    - text: Zudem sollen Zuwiderhandlungen gegen Vorschriften für die breite Öffentlichkeit im Ordnungsbussenverfahren geahndet werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Landesversorgungsgesetz ändern.
+      facts: [f1]
+    - text: Die Versorgung soll in Krisen besser funktionieren.
+      facts: [f1]
+    - text: Die Wirtschaft ist laut Bundesrat zuerst für die Versorgung zuständig.
+      facts: [f2]
+    - text: Der Staat hilft dem Privatsektor bei Bedarf.
+      facts: [f2]
+    - text: Der Staat will Daten und Meldungen digitaler erfassen.
+      facts: [f4, f6]
+    - text: Massnahmen sollen früher und präziser erfolgen.
+      facts: [f3]
+    - text: Verstösse gegen Regeln für die Öffentlichkeit sollen mit Ordnungsbussen bestraft werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer l’Approvisionnement économique du pays par une révision partielle de la LAP.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut adapter l’Approvisionnement économique du pays aux exigences actuelles et le renforcer en prévision de futures crises.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les milieux économiques conservent la responsabilité première de l’approvisionnement, tandis que l’État soutient le secteur privé en cas de besoin.
+      facts: [f2]
+    - text: La révision prévoit des moments de déclenchement plus précis pour les mesures d’intervention, de nouvelles règles pour la collecte de données ainsi que des obligations de notifier élargies pour la numérisation.
+      facts: [f3, f4, f6]
+    - text: En outre, les infractions à des dispositions s’appliquant au grand public devraient être sanctionnées selon la procédure de l’amende d’ordre.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la LAP.
+      facts: [f1]
+    - text: L’approvisionnement doit mieux fonctionner en cas de crise.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, l’économie est d’abord responsable de l’approvisionnement.
+      facts: [f2]
+    - text: L’État aide le secteur privé en cas de besoin.
+      facts: [f2]
+    - text: L’État veut enregistrer les données et notifications de manière plus numérique.
+      facts: [f4, f6]
+    - text: Les mesures doivent intervenir plus tôt et plus précisément.
+      facts: [f3]
+    - text: Les violations des règles pour le public seront punies par des amendes d’ordre.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rafforzare l’AEP tramite una revisione parziale della LAP.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole adeguare l’AEP alle esigenze attuali e rafforzarlo per le crisi future.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l’economia rimane la principale responsabile dell’approvvigionamento, mentre lo Stato sostiene il settore privato in caso di necessità.
+      facts: [f2]
+    - text: La revisione prevede momenti più precisi per le misure d’intervento, nuove regole per la raccolta dei dati e obblighi di notifica ampliati per la digitalizzazione.
+      facts: [f3, f4, f6]
+    - text: Inoltre, le violazioni delle prescrizioni rivolte al vasto pubblico dovrebbero essere sanzionate tramite la procedura della multa disciplinare.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare la LAP.
+      facts: [f1]
+    - text: L’approvvigionamento deve funzionare meglio nelle crisi.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l’economia è la prima responsabile.
+      facts: [f2]
+    - text: Lo Stato aiuta il settore privato se necessario.
+      facts: [f2]
+    - text: Lo Stato vuole raccogliere dati e notifiche in modo più digitale.
+      facts: [f4, f6]
+    - text: Le misure devono essere attuate prima e in modo più preciso.
+      facts: [f3]
+    - text: Le violazioni delle regole per il pubblico saranno punite con multe disciplinari.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Wirtschaftliche Landesversorgung durch eine Teilrevision des Landesversorgungsgesetzes an aktuelle Anforderungen anzupassen und für künftige Krisen zu stärken.
+  quote: Die Teilrevision ihrer gesetzlichen Basis soll die Wirtschaftliche Landesversorgung (WL) an aktuelle Anforderungen anpassen und für künftige Krisen stärken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat bleibt die Grundkonzeption bestehen, wonach die Wirtschaft primär für die Versorgung verantwortlich ist und der Staat den Privatsektor bei Bedarf unterstützt.
+  quote: Die primäre Verantwortung für die Versorgung liegt weiterhin bei der Wirtschaft. Kann sie die Versorgung mit lebenswichtigen Gütern und Dienstleistungen nicht mehr selber sicherstellen, unterstützt der Staat den Privatsektor gezielt mit Massnahmen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Teilrevision sieht vor, den Zeitpunkt für Interventionsmassnahmen präziser und zeitlich weiter zu fassen.
+  quote: Der Zeitpunkt für WL-Massnahmen wird präzisiert und zeitlich weiter gefasst. So wird ein früheres und den unterschiedlichen Krisenlagen angepasstes Handeln möglich sein.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Erhebung und Bekanntgabe von Daten und Auskünften für Massnahmen der Wirtschaftlichen Landesversorgung sollen gesetzlich neu geregelt werden.
+  quote: Die Erhebung und Bekanntgabe von Auskünften und Daten, die für WL-Massnahmen erforderlich sind, werden gesetzlich neu geregelt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Revision sieht vor, Zuwiderhandlungen gegen Vorschriften, die die breite Öffentlichkeit betreffen, im Ordnungsbussenverfahren zu ahnden.
+  quote: Wo Vorschriften die breite Öffentlichkeit betreffen, sollen Zuwiderhandlungen im Ordnungsbussenverfahren geahndet werden können.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Ein wesentlicher Teil der Revision ist die Erweiterung der Möglichkeiten zur Einführung von Meldepflichten zur Förderung der Digitalisierung in der Analyse von Versorgungslagen.
+  quote: Ein zentraler Aspekt der Revision ist die erweiterte Möglichkeit zur Einführung von Meldepflichten. Diese Neuerung zielt darauf ab, die Digitalisierung in den Bereichen Beobachtung, Analyse und Bewirtschaftung von Versorgungslagen gezielt voranzutreiben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 669 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 780fb38b7d0a
+    kindHashes:
+      teaser: b2d10ed16c3a
+      summary: af22d8bed770
+      summaryEasy: 174d3f5b651b
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6144
+      outputTokens: 1754
+      seconds: 29.3
+      calls: 3
+      chf: 0.008948
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«pour la numérisation»: Der deutsche Satz sagt ''zur Digitalisierung'', was eine Richtung/Bezug angibt, nicht ''für die Digitalisierung'' im Sinne eines Zwecks; die französische Übersetzung suggeriert mit ''élargies pour la numérisation'' eher einen Zweck. Allerdings: ''zur Digitalisierung'' = ''pour la numérisation'' ist akzeptabel. Neubewertung: Die Übersetzung behauptet nichts Neues. ''pour la numérisation'' entspricht ''zur Digitalisierung''. Aber: ''élargies pour la numérisation'' könnte als ''erweitert für die Digitalisierung'' missverstanden werden. Dennoch keine Tatsachenänderung. Korrektur: ok'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«L''État»: Der deutsche Satz sagt nur ''Der Staat'', was ''L''État'' entspricht. Aber: Der deutsche Satz sagt ''Der Staat will'', die französische Übersetzung auch ''L''État veut''. Kein neuer Fakt. Korrektur: ok. Aber ''de manière plus numérique'' = ''digitaler'' ist ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«seront punies»: Der deutsche Satz sagt ''sollen ... bestraft werden'' (Modalverb, noch nicht beschlossen), die Übersetzung sagt ''seront punies'' (werden bestraft werden, Futur als Tatsachenbehauptung), was den beschlossenen/verbindlichen Charakter falsch wiedergibt'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«momenti più precisi»: Der deutsche Satz sagt «präzisere Zeitpunkte», nicht «präzisere Momente». «Momenti» ist in diesem Kontext unüblich und missverständlich; es geht um Zeitpunkte, nicht um Momente im Sinne von Augenblicken oder Phasen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Lo Stato»: Der deutsche Satz sagt nicht explizit, dass der Staat handelt; die Übersetzung fügt «Lo Stato» als Subjekt hinzu, was eine Tatsache behauptet, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«prima»: Der deutsche Satz sagt «früher», was «prima» wäre, aber im Kontext bedeutet «prima» eher «zuerst/vorher» als «früher» im zeitlichen Sinne von «eher». Die Übersetzung «prima» ist missverständlich und ändert die Bedeutung leicht.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:33+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4249dae753c99824
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250085
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121026'
+    business: 20250085
+    de:
+      name: Bundesamt für wirtschaftliche Landesversorgung
+      abbreviation: BWL
+    fr:
+      name: Office fédéral pour l'approvisionnement économique du pays
+      abbreviation: OFAE
+    it:
+      name: Ufficio federale dell’approvvigionamento economico
+      abbreviation: UFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8219
+    outputTokens: 1773
+    seconds: 37.0
+    calls: 4
+    chf: 0.002353
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

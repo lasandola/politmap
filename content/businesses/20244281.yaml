@@ -1,0 +1,228 @@
+# KI-Texte zu Geschäft 24.4281, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244281
+number: '24.4281'
+title:
+  de: Der Voranschlag des Bundes soll lesbarer werden
+  fr: Pour un budget de la Confédération plus lisible
+  it: Per un preventivo della Confederazione più leggibile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Lesbarkeit des Voranschlags des Bundes.
+      facts: [f1, f3]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat will den Voranschlag des Bundes lesbarer machen.
+      facts: [f3]
+    - text: Der Bundesrat soll prüfen, ob er Ausgaben für den Betrieb und Investitionen trennt.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können.
+  quote: Der Bundesrat wird beauftragt zu prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können, so wie es die Kantone und Gemeinden handhaben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Mittel für den normalen Betrieb der Bundesverwaltung getrennt von mehrjährigen Investitionen dargestellt werden müssen.
+  quote: Die jährlich wiederkehrenden Ausgaben und Einnahmen, sprich die Mittel für den normalen Betrieb der Bundesverwaltung, müssen getrennt von den meist mehrjährigen Investitionen dargestellt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel des Postulats ist eine bessere Lesbarkeit des Voranschlags des Bundes und die Übereinstimmung mit kantonalen und kommunalen Budgets.
+  quote: Ziel dieses Postulats ist es, dass der Voranschlag des Bundes lesbarer und klarer wird und mit den kantonalen und kommunalen Budgets übereinstimmt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden die laufenden Ausgaben und die Investitionsausgaben in der Finanzberichterstattung bereits heute getrennt dargestellt.
+  quote: In der Finanzberichterstattung werden die laufenden Ausgaben und die Investitionsausgaben daher bereits heute getrennt dargestellt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: wrong_language
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text ist fr
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7bed8f625a11e822
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244281
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6217
+    outputTokens: 893
+    seconds: 20.6
+    calls: 4
+    chf: 0.001601
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: wrong_language
+      level: fail
+      lang: de
+      text: teaser
+      detail: Text ist fr
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: wrong_language'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [teaser]
+    before:
+    - check: wrong_language
+      lang: de
+      text: teaser
+    previous:
+      teaser:
+      - Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Lesbarkeit des Voranschlags des Bundes.
+    stopped: deutsche Fassung mit Befund fail in teaser
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 1525
+        outputTokens: 180
+        seconds: 3.5
+        calls: 1
+        chf: 0.000377
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

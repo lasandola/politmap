@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 24.4282, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244282
+number: '24.4282'
+title:
+  de: Angestellte von Start-ups sollen steuerlich nicht mehr benachteiligt werden
+  fr: En finir avec la pénalisation fiscale pour les employées et les employés d'entreprises de type start-up
+  it: Gli impiegati delle start-up non devono più essere penalizzati fiscalmente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung der Besteuerung von Gewinnen beim Verkauf von Start-up-Aktien durch Mitarbeitende.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Gewinne aus dem Verkauf von Start-up-Aktien separat und zu einem privilegierten Tarif besteuert werden sollen.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Mitarbeitende von Start-ups können Aktien ihrer Firma verkaufen.
+      facts: [f1]
+    - text: Die Motion will die Steuern auf diesen Gewinn senken.
+      facts: [f1, f2]
+    - text: Der Gewinn soll zu einem tieferen Tarif besteuert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande l'adaptation de l'imposition des gains lors de la vente d'actions de start-up par des employés.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les gains issus de la vente d'actions de start-up soient imposés selon un régime séparé et privilégié.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Les collaborateurs de start-ups peuvent vendre des actions de leur entreprise.
+      facts: [f1]
+    - text: La Motion veut baisser les impôts sur ce gain.
+      facts: [f1, f2]
+    - text: Le gain doit être imposé à un tarif plus bas.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di adeguare l'imposizione degli utili derivanti dalla vendita di azioni di start-up da parte dei collaboratori.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che gli utili derivanti dalla vendita di azioni di start-up siano tassati separatamente e a una tariffa privilegiata.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: I collaboratori delle start-up possono vendere le azioni della loro azienda.
+      facts: [f1]
+    - text: La mozione vuole ridurre le tasse su questo guadagno.
+      facts: [f1, f2]
+    - text: L'utile deve essere tassato con una tariffa più bassa.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Besteuerung von Gewinnen, die Mitarbeitende von Start-ups beim Verkauf ihrer Aktien erzielen.
+  quote: Der Bundesrat wird beauftragt, die Besteuerung des allfälligen Gewinns anzupassen, den die Mitarbeitenden von Start-ups erzielen, wenn sie die Aktien des Start-ups, die ihnen gehören, verkaufen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Gewinn aus dem Aktienverkauf soll separat und zu einem privilegierten Tarif besteuert werden, ähnlich wie beim Bezug von Vorsorgekapital.
+  quote: Der Gewinn soll separat und zu einem privilegierten Tarif besteuert werden, analog der Regelung beim Bezug von Vorsorgekapital.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Ziel der Motion ist die Förderung von Innovation, die Stärkung der Wettbewerbsfähigkeit gegenüber dem Ausland und die Schaffung von Arbeitsplätzen in der Schweiz.
+  quote: Dies mit dem Ziel, die Innovation zu fördern, die Wettbewerbsfähigkeit im Vergleich zu anderen, im Ausland geltenden Systemen zu stärken und dadurch Arbeitsplätze in der Schweiz zu schaffen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bestehende Berechnungsformeln zur Steuerberechnung bei Start-ups oft nicht passen, da diese selten Gewinne oder positive Umsätze aufweisen.
+  quote: Ein Start-up weist jedoch faktisch nur sehr selten Gewinne oder positive Umsätze auf, jedenfalls auf kurze Sicht. Daher passen die Berechnungsformeln für Start-ups nicht und benachteiligen die Angestellten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann die Differenz zwischen einem tiefen Formelwert und hohen Erlösen beim Verkauf von Mitarbeiteraktien zu hohen Steuerabgaben führen.
+  quote: Die Differenz zum tiefen Formelwert der Aktien, in dem keine zukünftige Cashflows eingepreist sind, kann in solchen Fällen zu hohen Steuerabgaben führen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 187ab0fbe3dc
+    kindHashes:
+      teaser: 21c3eb815df7
+      summary: 350945aab923
+      summaryEasy: 2bd35268e850
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 8795
+      outputTokens: 1316
+      seconds: 33.7
+      calls: 6
+      chf: 0.009225
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Anpassungen für eine spezifische Gruppe von Steuerpflichtigen zu Verzerrungen, Abgrenzungsschwierigkeiten und Ungleichbehandlungen führen könnten.
+  quote: Anpassungen zugunsten einer spezifischen Gruppe von Steuerpflichtigen, wie dies die Motion fordert, könnten zu unerwünschten Verzerrungen und Abgrenzungsschwierigkeiten führen. Implikationen einer privilegierten Besteuerung wären Ungleichbehandlungen gegenüber Steuerpflichtigen, die keine Mitarbeiteraktien erhalten sowie gegenüber Mitarbeitenden, die Mitarbeiteraktien zum höheren Verkehrswert erwerben.
+  reason: Zitat hat 405 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:02c146ff2932887c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244282
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18483
+    outputTokens: 1514
+    seconds: 30.1
+    calls: 8
+    chf: 0.004302
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«oft»: Die Zitate sagen nicht, dass Mitarbeitende oft Aktien verkaufen, sondern nur, dass sie Gewinne erzielen, wenn sie verkaufen.'
+    previous:
+      de.summaryEasy.1: Mitarbeitende von Start-ups verkaufen oft Aktien ihrer Firma.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

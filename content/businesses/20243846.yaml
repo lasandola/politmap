@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.3846, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243846
+number: '24.3846'
+title:
+  de: Solidarisierung mit dem Gaststaat. Einführung einer Sicherheitsabgabe für die ausländische Wohnbevölkerung
+  fr: Solidarité avec l'État d'accueil. Instaurer une taxe de sécurité pour la population résidente permanente étrangère
+  it: Solidarietà con lo Stato ospitante. Introduzione di un tributo per la sicurezza per la popolazione straniera residente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Sicherheitsabgabe für die volljährige, ständige Wohnbevölkerung ohne Schweizer Bürgerrecht.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Sicherheitsabgabe für die volljährige, ständige Wohnbevölkerung der Schweiz ohne Schweizer Bürgerrecht, die sich an der Wehrpflichtersatzabgabe orientieren soll.
+      facts: [f1, f2]
+    - text: Laut Begründung profitieren diese Personen von der Solidarleistung der Schweizer Männer, ohne eine Gegenleistung zu erbringen.
+      facts: [f3]
+    - text: Der Bundesrat weist darauf hin, dass eine solche Abgabe eine Änderung der Bundesverfassung erfordern würde.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine neue Sicherheitsabgabe einführen.
+      facts: [f1]
+    - text: Zahlen müssten alle Erwachsenen ohne Schweizer Bürgerrecht, die hier fest wohnen.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll wie bei der Wehrpflichtersatzabgabe sein.
+      facts: [f2]
+    - text: Laut Bundesrat braucht es dafür eine Änderung der Bundesverfassung.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande une taxe de sécurité pour la population résidente permanente majeure sans nationalité suisse.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une taxe de sécurité pour la population résidente permanente majeure de Suisse ne possédant pas la nationalité suisse, laquelle devrait s'inspirer de la taxe d'exemption de l'obligation de servir.
+      facts: [f1, f2]
+    - text: Selon le développement, ces personnes profitent de l'effort de solidarité des hommes suisses sans fournir de contrepartie.
+      facts: [f3]
+    - text: Le Conseil fédéral souligne qu'une telle taxe nécessiterait une modification de la Constitution fédérale.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut introduire une nouvelle taxe de sécurité.
+      facts: [f1]
+    - text: Tous les adultes sans nationalité suisse résidant ici devraient payer.
+      facts: [f1]
+    - text: Le montant serait comme pour la taxe d'exemption de l'obligation de servir.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela nécessite un changement de la Constitution.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un tributo per la sicurezza per la popolazione maggiorenne residente senza cittadinanza svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'introduzione di un tributo per la sicurezza per la popolazione maggiorenne residente in modo permanente in Svizzera senza cittadinanza svizzera, che dovrebbe essere modellato sulla tassa d’esenzione dall’obbligo militare.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, queste persone beneficiano della prestazione di solidarietà degli uomini svizzeri senza fornire alcuna controprestazione.
+      facts: [f3]
+    - text: Il Consiglio federale fa presente che un tale tributo richiederebbe una modifica della Costituzione federale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole introdurre un nuovo tributo per la sicurezza.
+      facts: [f1]
+    - text: Dovrebbero pagare tutti gli adulti senza cittadinanza svizzera residenti qui.
+      facts: [f1]
+    - text: L'importo dovrebbe essere come per la tassa d’esenzione dall’obbligo militare.
+      facts: [f2]
+    - text: Secondo il Consiglio federale serve una modifica della Costituzione federale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung einer Sicherheitsabgabe für die volljährige, ständige Wohnbevölkerung der Schweiz ohne Schweizer Bürgerrecht.
+  quote: Der Bundesrat wird beauftragt, für die volljährige, ständige Wohnbevölkerung der Schweiz ohne Schweizer Bürgerrecht eine Sicherheitsabgabe einzuführen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die neue Abgabe soll sich bei der Berechnung der Höhe und der Dauer an der Wehrpflichtersatzabgabe orientieren.
+  quote: die sich in ihrem Charakter an der Wehrpflichtersatzabgabe orientiert und die gleichen Parameter für die Berechnung der Beitragshöhe und der Entrichtungsdauer vorsieht
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen ohne Schweizer Bürgerrecht von der Dienstpflicht befreit sind, aber von der Solidarleistung der Schweizer Männer profitieren.
+  quote: Personen ohne Schweizer Bürgerrecht - auch wenn sie seit Jahrzehnten in der Schweiz leben - sind von dieser Pflicht befreit, profitieren aber gleichzeitig von dieser Solidarleistung der jungen Schweizer Männer, ohne dafür eine Gegenleistung erbringen zu müssen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre eine Ersatzabgabepflicht nur denkbar, wenn gleichzeitig eine Dienstpflicht bestünde.
+  quote: Eine Ersatzabgabepflicht wäre daher nur denkbar, wenn auch eine Dienstpflicht bestünde
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass eine solche Abgabe eine Änderung der Bundesverfassung erfordern würde.
+  quote: sie würde auch eine Änderung der Bundesverfassung erfordern, da Artikel 59 Absatz 3 BV nur auf Schweizer und nicht auch auf Ausländerinnen und Ausländer anwendbar ist
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4a1e6bef0e04
+    kindHashes:
+      teaser: dbd3d80eb2cb
+      summary: d349f3c7b683
+      summaryEasy: 2928a73b4587
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5610
+      outputTokens: 903
+      seconds: 26.6
+      calls: 3
+      chf: 0.006075
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:452d4a0166c8e29c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243846
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20263722
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8516
+    outputTokens: 1534
+    seconds: 33.2
+    calls: 4
+    chf: 0.002317
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

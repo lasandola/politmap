@@ -1,0 +1,350 @@
+# KI-Texte zu Geschäft 24.073, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240073
+number: '24.073'
+title:
+  de: Umsetzung und Finanzierung der Initiative für eine 13. AHV-Rente
+  fr: Mise en œuvre et financement de l’initiative pour une 13e rente AVS
+  it: Attuazione e finanziamento dell’iniziativa per una 13esima mensilità AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat regelt die Umsetzung und Finanzierung der 13. AHV-Rente.
+      facts: [f1, f2]
+    summary:
+    - text: Die 13. AHV-Altersrente soll ab 2026 jährlich im Dezember ausbezahlt werden, wobei die Ausgaben im Jahr 2026 voraussichtlich rund 4,2 Milliarden Franken betragen.
+      facts: [f1, f5]
+    - text: Der Bundesrat schlägt vor, die Finanzierung durch eine Erhöhung der Mehrwertsteuer um 0,7 Prozentpunkte zu realisieren, wodurch der Normalsatz auf 8,8 Prozent steigen würde.
+      facts: [f2, f3]
+    - text: Zudem beabsichtigt der Bundesrat, den Bundesbeitrag an die AHV-Ausgaben auf 19,5 Prozent zu senken.
+      facts: [f4]
+    - text: Die 13. Altersrente soll bei der Berechnung der Ergänzungsleistungen nicht als anrechenbare Einnahme gelten.
+      facts: [f6]
+    summaryEasy:
+    - text: Ab 2026 gibt es eine 13. AHV-Rente im Dezember.
+      facts: [f1]
+    - text: Die Kosten sind im Jahr 2026 voraussichtlich rund 4,2 Milliarden Franken.
+      facts: [f5]
+    - text: Der Bundesrat will die Mehrwertsteuer um 0,7 Prozentpunkte erhöhen.
+      facts: [f2]
+    - text: Der Normalsatz der Mehrwertsteuer würde dann 8,8 Prozent betragen.
+      facts: [f3]
+    - text: Der Bundesrat will den Bundesbeitrag an die AHV auf 19,5 Prozent senken.
+      facts: [f4]
+    - text: Die 13. Rente zählt nicht als Einnahme bei den Ergänzungsleistungen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral règle la mise en œuvre et le financement de la 13e rente AVS.
+      facts: [f1, f2]
+    summary:
+    - text: La 13e rente AVS devrait être versée annuellement en décembre dès 2026, les dépenses s'élevant vraisemblablement à environ 4,2 milliards de francs en 2026.
+      facts: [f1, f5]
+    - text: Le Conseil fédéral propose de réaliser le financement par un relèvement de la TVA de 0,7 point de pourcentage, ce qui porterait le taux normal à 8,8 %.
+      facts: [f2, f3]
+    - text: De plus, le Conseil fédéral a l'intention de réduire la contribution de la Confédération aux dépenses de l'AVS à 19,5 %.
+      facts: [f4]
+    - text: La 13e rente de vieillesse ne doit pas être considérée comme un revenu déterminant dans le calcul des prestations complémentaires (PC).
+      facts: [f6]
+    summaryEasy:
+    - text: Dès 2026, il y aura une 13e rente AVS en décembre.
+      facts: [f1]
+    - text: Les coûts seraient d'environ 4,2 milliards de francs en 2026.
+      facts: [f5]
+    - text: Le Conseil fédéral veut augmenter la TVA de 0,7 point de pourcentage.
+      facts: [f2]
+    - text: Le taux normal de la TVA serait alors de 8,8 %.
+      facts: [f3]
+    - text: Le Conseil fédéral veut réduire la contribution de la Confédération à l'AVS à 19,5 %.
+      facts: [f4]
+    - text: La 13e rente ne compte pas comme un revenu pour les prestations complémentaires.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale disciplina l'attuazione e il finanziamento della 13a rendita AVS.
+      facts: [f1, f2]
+    summary:
+    - text: La 13a rendita di vecchiaia AVS dovrebbe essere versata annualmente a dicembre a partire dal 2026, con uscite previste per circa 4,2 miliardi di franchi nel 2026.
+      facts: [f1, f5]
+    - text: Il Consiglio federale propone di realizzare il finanziamento attraverso un aumento dell'imposta sul valore aggiunto di 0,7 punti percentuali, portando l'aliquota normale all'8,8 per cento.
+      facts: [f2, f3]
+    - text: Inoltre, il Consiglio federale intende ridurre il contributo della Confederazione alle uscite AVS al 19,5 per cento.
+      facts: [f4]
+    - text: La 13a rendita di vecchiaia non deve essere considerata come reddito computabile nel calcolo delle prestazioni complementari (PC).
+      facts: [f6]
+    summaryEasy:
+    - text: Dal 2026 ci sarà una 13a rendita AVS a dicembre.
+      facts: [f1]
+    - text: I costi nel 2026 saranno presumibilmente di circa 4,2 miliardi di franchi.
+      facts: [f5]
+    - text: Il Consiglio federale vuole aumentare l'IVA di 0,7 punti percentuali.
+      facts: [f2]
+    - text: L'aliquota normale dell'IVA sarebbe quindi dell'8,8 per cento.
+      facts: [f3]
+    - text: Il Consiglio federale vuole ridurre il contributo della Confederazione all'AVS al 19,5 per cento.
+      facts: [f4]
+    - text: La 13a rendita non conta come reddito per le prestazioni complementari.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die 13. AHV-Altersrente soll ab 2026 einmal jährlich im Dezember ausbezahlt werden.
+  quote: Die 13. AHV-Altersrente soll ab 2026 einmal jährlich im Dezember ausbezahlt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die Finanzierung durch eine Erhöhung der Mehrwertsteuer um 0,7 Prozentpunkte zu realisieren.
+  quote: Der Bundesrat schlägt deshalb vor, die Mehrwertsteuer um 0,7 Prozentpunkte zu erhöhen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde der Normalsatz der Mehrwertsteuer bei diesem Vorschlag von 8,1 auf 8,8 Prozent steigen.
+  quote: Der Normalsatz würde von heute 8,1 auf 8,8 Prozent steigen, der Sondersatz für die Hotellerie von 3,8 auf 4,2 Prozent und der reduzierte Satz für Güter des täglichen Bedarfs von 2,6 auf 2,8 Prozent.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Bundesbeitrag an die AHV-Ausgaben auf 19,5 Prozent zu senken.
+  quote: Angesichts der drohenden Defizite im Bundeshaushalt möchte der Bundesrat die zusätzliche Belastung des Bundes begrenzen und den Bundesbeitrag auf 19,5 Prozent senken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Ausgaben für die 13. Altersrente werden im Jahr 2026 voraussichtlich rund 4,2 Milliarden Franken betragen.
+  quote: Im Jahr 2026 werden die Ausgaben für die 13. Altersrente voraussichtlich rund 4,2 Milliarden Franken betragen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die 13. Altersrente soll bei der Berechnung der Ergänzungsleistungen nicht als anrechenbare Einnahme gelten.
+  quote: Sie soll deshalb bei der EL-Berechnung explizit von den anrechenbaren Einnahmen ausgeschlossen werden.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Für die Erhöhung der Mehrwertsteuer ist eine Volksabstimmung erforderlich, die spätestens im September 2025 stattfinden muss.
+  quote: Damit die Erhöhung per Januar 2026 erfolgen kann, muss das Parlament bis spätestens im März 2025 die Vorlage fertig beraten haben und die Abstimmung muss spätestens im September 2025 stattfinden.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a09548fa5d7d
+    kindHashes:
+      teaser: 198b5b22596e
+      summary: 5ad119844ef2
+      summaryEasy: 7f5deb2251c0
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6164
+      outputTokens: 993
+      seconds: 26.1
+      calls: 3
+      chf: 0.006677
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e531f635a6f3c321
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240073
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8711
+    outputTokens: 1998
+    seconds: 42.5
+    calls: 4
+    chf: 0.002541
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

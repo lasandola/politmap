@@ -1,0 +1,231 @@
+# KI-Texte zu Geschäft 24.4116, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244116
+number: '24.4116'
+title:
+  de: Anteil der erneuerbaren Treibstoffe bei der Armee erhöhen. Es braucht konkrete Ziele und Massnahmen
+  fr: Objectifs concrets et mesures pour augmenter la part des carburants renouvelables à l'armée
+  it: Aumento della percentuale di carburanti rinnovabili nell'esercito. Necessità di obiettivi e misure concreti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Erhöhung des Anteils erneuerbarer Treibstoffe bei der Armee.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Prüfung zur Senkung fossiler Treibstoffe sowie konkrete Ziele und Massnahmen für 2030 und 2040.
+      facts: [f1, f2]
+    - text: Laut Begründung ist die Armee bei der Mobilität fast vollständig von importierten fossilen Treibstoffen abhängig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert mehr erneuerbare Treibstoffe bei der Armee.
+      facts: [f1]
+    - text: Die Armee soll Ziele für 2030 und 2040 festlegen.
+      facts: [f2]
+    - text: Laut Begründung nutzt die Armee fast nur importierte fossile Treibstoffe.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un Postulat demande au Conseil fédéral un rapport sur l'augmentation de la part des carburants renouvelables à l'armée.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande un examen pour la réduction des carburants fossiles ainsi que des objectifs et mesures concrets pour 2030 et 2040.
+      facts: [f1, f2]
+    - text: Selon le développement, l'armée dépend presque entièrement des importations de carburants fossiles pour la mobilité.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulat demande plus de carburants renouvelables pour l'armée.
+      facts: [f1]
+    - text: L'armée doit fixer des objectifs pour 2030 et 2040.
+      facts: [f2]
+    - text: Selon le développement, l'armée utilise presque uniquement des carburants fossiles importés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'aumento della quota di carburanti rinnovabili nell'esercito.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un esame per la riduzione dei carburanti fossili, nonché obiettivi e misure concreti per il 2030 e il 2040.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'esercito dipende quasi interamente da carburanti fossili importati per la mobilità.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede più carburanti rinnovabili per l'esercito.
+      facts: [f1]
+    - text: L'esercito deve fissare obiettivi per il 2030 e il 2040.
+      facts: [f2]
+    - text: Secondo la motivazione, l'esercito usa quasi solo carburanti fossili importati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten zu prüfen, wie die Armee den Anteil fossiler Treibstoffe senken und erneuerbare Treibstoffe erhöhen kann.
+  quote: Der Bundesrat wird gebeten, zu prüfen und in einem Bericht darzulegen, wie die Armee den Anteil der fossilen Treibstoffe senken und den Anteil der erneuerbaren Treibstoffe erhöhen kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Armee soll konkrete Ziele für 2030 und 2040 sowie entsprechende Massnahmen zur Nutzung erneuerbarer Treibstoffe definieren.
+  quote: Für die Herstellung und Nutzung erneuerbarer Treibstoffe formuliert die Armee konkrete Ziele bis 2030 und 2040 sowie definiert Massnahmen, wie die Ziele erreicht werden sollen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Armee im Bereich der Mobilität fast vollständig von importierten fossilen Treibstoffen abhängig ist.
+  quote: Im Bereich der Mobilität (Luftfahrt, Panzer, Lastwagen, Personenwagen) ist die Armee praktisch vollständig auf importierte fossile Treibstoffe angewiesen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung liegt ein grosses Potenzial bei erneuerbaren Flugtreibstoffen sowie der Dekarbonisierung von Landfahrzeugen.
+  quote: Grosses Potential liegt bei den erneuerbaren Flugtreibstoffen, Sustainable Aviation Fuel (SAF), sowie der Dekarbonisierung der motorisierten Landfahrzeuge.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Beimischung nachhaltiger Treibstoffe und die Elektrifizierung der Fahrzeugflotte zentrale Massnahmen zur Treibhausgasreduktion.
+  quote: Die Beimischung nachhaltiger Treibstoffe bei den Flugzeugen und Fahrzeugen sowie die sukzessive Elektrifizierung der Fahrzeugflotte sind dabei zentrale Massnahmen für die Treibhausgasreduktion.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das VBS bereits prüft, welche konkreten Ziele bei den Treibstoffen bis 2040 erreicht werden können.
+  quote: Das VBS prüft deshalb bereits, welche konkreten Ziele bei den Treibstoffen bis 2040 erreicht werden können und was der Ressourcenbedarf ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 18fa9a43c8a7
+    kindHashes:
+      teaser: ab5359899c1c
+      summary: 52443fee29ca
+      summaryEasy: a6a369a811a5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4696
+      outputTokens: 973
+      seconds: 45.7
+      calls: 3
+      chf: 0.005737
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«réduction des carburants fossiles»: Der deutsche Satz sagt ''Senkung fossiler Treibstoffe'', die Übersetzung sagt ''réduction des carburants fossiles'' – dies ist inhaltlich gleich, aber ''Senkung'' im Kontext von Treibstoffen bezieht sich auf den Verbrauch/Anteil, nicht auf die Treibstoffe selbst. Prüfung: Die Übersetzung ist inhaltlich identisch, ''réduction'' für ''Senkung'' ist korrekt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«riduzione»: Der deutsche Satz sagt Senkung, aber die Übersetzung sagt Prüfung zur Senkung – ''riduzione'' allein bedeutet aber nur ''Reduktion'', nicht ''Prüfung zur Senkung''. Die Übersetzung lässt ''Prüfung'' weg und behauptet direkt eine Reduktion.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:722341dd2296a8f1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244116
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121073'
+    business: 20260051
+    de:
+      name: Generalsekretariat VBS
+      abbreviation: GS-VBS
+    fr:
+      name: Secrétariat général DDPS
+      abbreviation: SG-DDPS
+    it:
+      name: Segreteria generale DDPS
+      abbreviation: SG-DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8646
+    outputTokens: 1569
+    seconds: 27.9
+    calls: 4
+    chf: 0.002357
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

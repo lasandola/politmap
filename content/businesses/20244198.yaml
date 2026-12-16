@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 24.4198, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244198
+number: '24.4198'
+title:
+  de: Dem Kaufkraftverlust der Renten in der zweiten Säule entgegenwirken
+  fr: Lutter contre la perte de pouvoir d'achat des rentiers du deuxième pilier
+  it: Contrastare la perdita del potere d'acquisto delle rendite del secondo pilastro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Renten aus der beruflichen Vorsorge regelmässig an die Teuerung angepasst werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen für einen regelmässigen Teuerungsausgleich bei Renten der zweiten Säule.
+      facts: [f1]
+    - text: Laut Begründung erfolgt dieser Ausgleich derzeit nur im Ermessen der Pensionskassen.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass der Rentenumwandlungssatz bereits eine Realverzinsung umfasst und ein obligatorischer Ausgleich erhebliche Mehrkosten verursachen würde.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Renten der zweiten Säule sollen regelmässig an die Teuerung angepasst werden.
+      facts: [f1]
+    - text: Laut Begründung entscheiden die Pensionskassen selbst über diesen Ausgleich.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass dies zu hohen Kosten führen würde.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les rentes de la prévoyance professionnelle soient régulièrement adaptées au renchérissement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une adaptation des bases légales pour un ajustement régulier au renchérissement des rentes du deuxième pilier.
+      facts: [f1]
+    - text: Selon le développement, cet ajustement n'est actuellement effectué qu'à la discrétion des caisses de pension.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que le taux de conversion de la rente comprend déjà un taux d'intérêt réel et qu'une compensation obligatoire entraînerait des coûts supplémentaires considérables.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut modifier la loi.
+      facts: [f1]
+    - text: Les rentes du deuxième pilier doivent être adaptées au renchérissement.
+      facts: [f1]
+    - text: Selon le développement, les caisses de pension décident elles-mêmes.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela coûterait trop cher.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che le rendite della previdenza professionale siano regolarmente adeguate al rincaro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica delle basi legali per un adeguamento regolare al rincaro delle rendite del secondo pilastro.
+      facts: [f1]
+    - text: Secondo la motivazione, tale compensazione avviene attualmente solo a discrezione delle casse pensioni.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che l'aliquota di conversione comprenda già una remunerazione reale e che un adeguamento obbligatorio causerebbe costi supplementari considerevoli.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: Le rendite del secondo pilastro devono essere adeguate regolarmente al rincaro.
+      facts: [f1]
+    - text: Secondo la motivazione, decidono le casse pensioni.
+      facts: [f2]
+    - text: Il Consiglio federale dice che questo porterebbe a costi alti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit Renten aus der beruflichen Vorsorge regelmässig an die Teuerung angepasst werden.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen so anzupassen, dass die Renten aus der Beruflichen Vorsorge (BVG) regelmässig der Teuerung angepasst werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Renten der zweiten Säule derzeit nicht obligatorisch, sondern im Ermessen der Pensionskassen der Teuerung angepasst werden.
+  quote: Im Unterschied zu den Renten aus der 1. Säule werden die Renten der 2. Säule nicht obligatorisch der Teuerung angepasst. Der Ausgleich erfolgt im Ermessen der Pensionskassen (Art 36 Abs.2 BVG).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, den Teuerungsausgleich in Anlehnung an den Mischindex der AHV und IV-Renten zu gestalten und den Pensionskassen eine Übergangsfrist zu gewähren.
+  quote: Ein Teuerungsausgleich in der zweiten Säule könnte zum Beispiel in Anlehnung an den Mischindex erfolgen, der für die Anpassung der AHV und IV-Renten verwendet wird. Bei einer Umsetzung ist den Pensionskassen eine angemessene Übergangsfrist zu gewähren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat beinhaltet der Rentenumwandlungssatz bereits ein Zinsversprechen, das eine Realverzinsung umfasst und somit als Teuerungsausgleich fungiert.
+  quote: 'Denn der Rentenumwandlungssatz beinhaltet ein Zinsversprechen, das höher ist als die Inflation: Es umfasst auch eine Realverzinsung.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein obligatorischer Teuerungsausgleich erhebliche Mehrkosten verursachen würde, die über eine Senkung des Umwandlungssatzes oder zusätzliche Beiträge finanziert werden müssten.
+  quote: Wollte man über den bereits in den Renten enthaltenen Teuerungsausgleich und Realzins hinaus noch einen weiteren obligatorischen Teuerungsausgleich einführen, dann hätte dies erhebliche Mehrkosten zur Folge. Für neue Renten müsste die Finanzierung über eine Senkung des Umwandlungssatzes geschehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 38a5e5e5145e
+    kindHashes:
+      teaser: 2798f603289a
+      summary: ba3d5c6f9448
+      summaryEasy: 430b56f8eed8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5322
+      outputTokens: 1039
+      seconds: 36.1
+      calls: 3
+      chf: 0.00631
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«trop cher»: Der deutsche Satz sagt «zu hohen Kosten», nicht «zu teuer»; «trop cher» impliziert eine subjektive Bewertung der Kosten als unangemessen hoch, während «zu hohe Kosten» sich auf die Höhe der Kosten selbst bezieht. Zudem fehlt in der Übersetzung das Modal «würde».'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«decidono»: Der deutsche Satz sagt, die Pensionskassen entscheiden ''selbst'', dieses Element fehlt in der Übersetzung'
+      kind: omission
+source:
+  snapshot: parl_ws/sr/session_5214/20261211T152512Z
+  downloadedAt: '2026-12-11T15:25:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:97b58c92fb7d2410
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244198
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10381
+    outputTokens: 1802
+    seconds: 39.6
+    calls: 5
+    chf: 0.002797
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 24.3514, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243514
+number: '24.3514'
+title:
+  de: Übermittlung von Steuerdaten durch die Kantone an den Bund zu statistischen Zwecken. Für eine formelle Gesetzesgrundlage
+  fr: Transmission de données fiscales par les cantons à la Confédération à des fins statistiques. Nécessité d'une base légale formelle
+  it: Trasmissione di dati fiscali dai Cantoni alla Confederazione a fini statistici. Necessità di una base legale formale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine formelle Gesetzesgrundlage für die Erhebung von Steuerdaten der Kantone zu statistischen Zwecken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament einen Entwurf für eine formelle Gesetzesgrundlage vorlegt, welche die Bedingungen für die Erhebung von Steuerdaten bei den Kantonen zu statistischen Zwecken festlegt.
+      facts: [f1]
+    - text: Laut Begründung ist dies nötig, da die Verletzung des Steuergeheimnisses strafbar ist.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will ein neues Gesetz für Steuerdaten.
+      facts: [f1]
+    - text: Der Bund soll Daten der Kantone für Statistiken nutzen.
+      facts: [f1]
+    - text: Laut Begründung ist die Verletzung des Steuergeheimnisses strafbar.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande une base légale formelle pour la récolte de données fiscales cantonales à des fins statistiques.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral soumette au Parlement un projet de base légale formelle fixant les conditions permettant à la Confédération de récolter auprès des cantons les données fiscales nécessaires aux projets statistiques.
+      facts: [f1]
+    - text: Selon le développement, cela est nécessaire car la violation du secret fiscal est passible d'une sanction pénale.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut une nouvelle base légale pour les données fiscales.
+      facts: [f1]
+    - text: La Confédération doit utiliser les données des cantons pour des statistiques.
+      facts: [f1]
+    - text: Selon le développement, la violation du secret fiscal est un délit pénal.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una base legale formale per la rilevazione di dati fiscali dei Cantoni a fini statistici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento un progetto di base legale formale per definire le condizioni che permettano alla Confederazione di rilevare presso i Cantoni i dati fiscali a fini statistici.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò è necessario poiché la violazione del segreto fiscale è punibile penalmente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una Mo. chiede una nuova base legale per i dati fiscali.
+      facts: [f1]
+    - text: La Confederazione deve usare i dati dei Cantoni per le statistiche.
+      facts: [f1]
+    - text: Secondo la motivazione, la violazione del segreto fiscale è un reato penale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament einen Entwurf für eine formelle Gesetzesgrundlage vorlegen, welche die Bedingungen für die Erhebung von Steuerdaten bei den Kantonen zu statistischen Zwecken festlegt.
+  quote: der Bundesrat beauftragt, dem Parlament einen Entwurf für eine formelle Gesetzesgrundlage vorzulegen, welche die Bedingungen festlegt, unter denen der Bund bei den Kantonen die für statistische Vorhaben erforderlichen Steuerdaten erheben kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat mit einem Entwurf zur neuen Verordnung über die Bundesstatistik verschiedene Steuer- und Personendaten natürlicher Personen erheben will.
+  quote: Der Bundesrat will mit diesem Entwurf verschiedene Steuer- und Personendaten für statistische Zwecke erheben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine neue formelle Gesetzesgrundlage nötig, da die Verletzung des Steuergeheimnisses strafbar ist und Herausforderungen bezüglich Datensicherheit und Privatsphäre bestehen.
+  quote: Es braucht eine neue formelle Gesetzesgrundlage – umso mehr, als die allfällige Verletzung des Steuergeheimnisses strafbar ist.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat bietet das Bundesstatistikgesetz eine ausreichende Grundlage, sofern eine Abwägung zwischen dem öffentlichen Interesse an Statistiken und dem Steuergeheimnis erfolgt.
+  quote: Das BJ kommt darin – analog zu einem externen, auf der Website der Eidgenössischen Steuerverwaltung publizierten Rechtsgutachten – zum Schluss, dass das Bundesstatistikgesetz eine ausreichende bundesrechtliche Grundlage bietet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass nicht anonymisierte Steuerdaten für die Folgenabschätzung von Reformen in der Steuer- und Sozialpolitik sowie für ein nationales Armutsmonitoring essenziell sind.
+  quote: Nicht anonymisierte Steuerdaten sind der Schlüssel für eine zuverlässige Folgenabschätzung zahlreicher Reformvorhaben, insbesondere in den Bereichen Steuer- und Sozialpolitik.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a15d97a96dbb
+    kindHashes:
+      teaser: 886e2d99fc94
+      summary: 708dfee31cb6
+      summaryEasy: 8b9f603fd3f6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15110
+      outputTokens: 4218
+      seconds: 161.3
+      calls: 9
+      chf: 0.02172
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit utiliser»: Der deutsche Satz sagt «soll nutzen» (Aufforderung/Vorschlag), die Übersetzung sagt «doit utiliser» (muss nutzen) – aber eigentlich ist das Problem, dass der deutsche Satz nur «soll» enthält, während «doit» stärker ist. Nein, warte: Der deutsche Satz ist «Der Bund soll Daten der Kantone für Statistiken nutzen» – das ist ein Vorschlag/Antrag. «doit» ist hier als Übersetzung von «soll» im Kontext eines parlamentarischen Geschäfts akzeptabel (Modus). Aber die Übersetzung fügt hinzu, dass die Confédération «doit utiliser» – das ist keine neue Tatsache, sondern die wörtliche Übersetzung des Antrags. Warte, nochmals prüfen: Der deutsche Satz sagt, was die Motion will. Die Übersetzung sagt das Gleiche. «doit» für «soll» ist lt. Anweisung kein Befund. Aber: Fehlt etwas? «Der Bund soll Daten der Kantone für Statistiken nutzen» vs «La Confédération doit utiliser les données des cantons pour des statistiques». Das ist ok. Nein, Moment – ich muss genauer lesen. Der deutsche Satz ist: «Der Bund soll Daten der Kantone für Statistiken nutzen.» Die Übersetzung: «La Confédération doit utiliser les données des cantons pour des statistiques.» Das ist im Grunde gleich. Aber warte – ist «doit» hier falsch? Laut Anweisung: «anderer Modus («doit» oder «devrait» für «soll»)» ist kein Befund. Also ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuova»: Der deutsche Satz sagt nur ''ein neues Gesetz'', was ''una nuova base legale'' entspricht, aber ''nuova'' als Zusatz ist im Deutschen nicht explizit als ''neu'' gegenüber ''neues Gesetz'' – jedoch ist ''neu'' in ''neues Gesetz'' bereits enthalten. Kein Befund, da ''neues Gesetz'' = ''nuova base legale''. Warte: Der deutsche Satz sagt ''ein neues Gesetz'', die Übersetzung ''una nuova base legale''. ''Neu'' ist im Deutschen bereits enthalten. Kein Zusatz. – Doch: ''Mo.'' statt ausgeschriebene ''Mozione'' ist laut Begriffsliste ok. Korrektur: Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9203bf808a60ad17
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243514
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24600
+    outputTokens: 2166
+    seconds: 47.9
+    calls: 11
+    chf: 0.005786
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Herausforderungen bei Datensicherheit und Privatsphäre»: Im Zitat wird nur die Strafbarkeit der Verletzung des Steuergeheimnisses erwähnt, nicht Datensicherheit oder Privatsphäre.'
+    previous:
+      de.summary.2: Laut Begründung ist dies nötig, da die Verletzung des Steuergeheimnisses strafbar ist und Herausforderungen bei Datensicherheit und Privatsphäre bestehen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will ein neues Gesetz für Steuerdaten.
+      - Der Bund soll diese Daten von den Kantonen für Statistiken sammeln.
+      - Laut Begründung ist das Steuergeheimnis geschützt.
+      - Laut Begründung ist ein Verstoss strafbar.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6860
+        outputTokens: 522
+        seconds: 11.9
+        calls: 3
+        chf: 0.001581
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4910
+        outputTokens: 1369
+        seconds: 52.1
+        calls: 3
+        chf: 0.007053
+        structuredOutput: json_schema

@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 25.074, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250074
+number: '25.074'
+title:
+  de: Heilmittelgesetz (Revision 3a). Änderung
+  fr: Loi sur les produits thérapeutiques (révision 3a). Révision
+  it: Legge sugli agenti terapeutici (revisione 3a). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Digitalisierung im Behandlungsprozess fördern und die Medikationssicherheit erhöhen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Revision des Heilmittelgesetzes, um Verschreibungen sowie Medikationspläne elektronisch zu führen.
+      facts: [f2, f3]
+    - text: Private Akteure sollen die entsprechenden Systeme anbieten, während die Verwendung solcher Systeme in Spitälern verpflichtend wird.
+      facts: [f4, f5]
+    - text: Zudem sollen die Bestimmungen für Arzneimittel für neuartige Therapien an das EU-Recht angeglichen und auf den Veterinärbereich ausgeweitet werden.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Der Bundesrat will die Digitalisierung im Gesundheitswesen fördern.
+      facts: [f1]
+    - text: Rezepte und Medikationspläne sollen elektronisch sein.
+      facts: [f2, f3]
+    - text: Private Firmen sollen diese Systeme anbieten.
+      facts: [f4]
+    - text: Spitäler müssen solche elektronischen Systeme verwenden.
+      facts: [f5]
+    - text: Die Regeln für neue Therapien sollen dem EU-Recht entsprechen.
+      facts: [f6]
+    - text: Diese Therapien sollen auch für Tiere zugelassen werden.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut favoriser la numérisation du processus de traitement et accroître la sécurité de la médication.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose la révision de la Loi sur les produits thérapeutiques (LPTh) afin de gérer les prescriptions et les plans de médication sous forme électronique.
+      facts: [f2, f3]
+    - text: Des acteurs privés doivent proposer les systèmes correspondants, tandis que l'utilisation de tels systèmes deviendra obligatoire dans les hôpitaux.
+      facts: [f4, f5]
+    - text: En outre, les dispositions relatives aux médicaments de thérapie innovante doivent être adaptées au droit de l'UE et étendues au domaine vétérinaire.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut favoriser la numérisation dans la santé.
+      facts: [f1]
+    - text: Les prescriptions et les plans de médication doivent être électroniques.
+      facts: [f2, f3]
+    - text: Des entreprises privées doivent proposer ces systèmes.
+      facts: [f4]
+    - text: Les hôpitaux doivent utiliser ces systèmes électroniques.
+      facts: [f5]
+    - text: Les règles pour les nouvelles thérapies doivent suivre le droit de l'UE.
+      facts: [f6]
+    - text: Ces thérapies doivent aussi être autorisées pour les animaux.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole promuovere la digitalizzazione dei processi di trattamento e aumentare la sicurezza della terapia farmacologica.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone la revisione della Legge sugli agenti terapeutici (LATer) per gestire le prescrizioni e i piani farmacologici in modo elettronico.
+      facts: [f2, f3]
+    - text: Attori privati devono offrire i sistemi corrispondenti, mentre l'uso di tali sistemi diventerà obbligatorio negli ospedali.
+      facts: [f4, f5]
+    - text: Inoltre, le disposizioni per i medicamenti per terapie avanzate dovrebbero essere allineate al diritto dell'UE ed estese al settore veterinario.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole promuovere la digitalizzazione nella sanità.
+      facts: [f1]
+    - text: Ricette e piani farmacologici devono essere elettronici.
+      facts: [f2, f3]
+    - text: Ditte private devono offrire questi sistemi.
+      facts: [f4]
+    - text: Gli ospedali devono usare questi sistemi elettronici.
+      facts: [f5]
+    - text: Le regole per le nuove terapie devono corrispondere al diritto dell'UE.
+      facts: [f6]
+    - text: Queste terapie devono essere ammesse anche per gli animali.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, durch die Revision des Heilmittelgesetzes die Digitalisierung im Behandlungsprozess zu fördern und die Medikationssicherheit zu erhöhen.
+  quote: Mit einer Revision des Gesetzes will der Bundesrat die Digitalisierung im Behandlungsprozess fördern und damit die Medikationssicherheit erhöhen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Verschreibungen künftig elektronisch ausgestellt und eingelöst werden müssen.
+  quote: So müssen Verschreibungen künftig elektronisch ausgestellt und eingelöst werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Gesundheitsfachpersonen sollen künftig verpflichtet werden, einen elektronischen Medikationsplan zu erstellen und zu aktualisieren.
+  quote: Mit der vorliegenden Revision des HMG sollen Gesundheitsfachpersonen künftig verpflichtet werden, den Medikationsplan elektronisch zu erstellen und laufend zu aktualisieren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Systeme für das elektronische Rezept und den Medikationsplan sollen von privaten Akteuren angeboten werden.
+  quote: Diese Systeme sollen durch private Akteure angeboten werden. Auf ein System, das vom Bund betrieben wird, wird zum jetzigen Zeitpunkt verzichtet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: In Spitälern soll die Verwendung elektronischer Systeme zur Berechnung von Medikamentendosierungen für Kinder verpflichtend werden.
+  quote: Die Pflicht zur Verwendung solcher Systeme gilt zunächst für Spitäler.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz will ihre Bestimmungen für Arzneimittel für neuartige Therapien an das EU-Recht angleichen.
+  quote: Die Schweiz gleicht ihre Bestimmungen zu den Arzneimitteln für neuartige Therapien an das EU-Recht an und schafft damit vergleichbare regulatorische Grundlagen.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Revision schafft Grundlagen für die Zulassung von Arzneimitteln für neuartige Therapien im Veterinärbereich.
+  quote: Mit der vorliegenden Revision werden die Grundlagen geschaffen, damit Arzneimittel für neuartige Therapien auch im Veterinärbereich zugelassen werden können.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 888eb1d34c7c
+    kindHashes:
+      teaser: 6a04d5f0133b
+      summary: d47ff280e9db
+      summaryEasy: a71ec06cebba
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11045
+      outputTokens: 2776
+      seconds: 54.1
+      calls: 6
+      chf: 0.014955
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«dans la santé»: Der deutsche Satz sagt ''im Gesundheitswesen'', die Übersetzung sagt ''dans la santé'' (in der Gesundheit). ''Gesundheitswesen'' ist breiter als ''santé'', bezieht sich aber auf denselben Bereich; jedoch ist ''dans la santé'' im Französischen eine ungenaue Übersetzung von ''im Gesundheitswesen''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«autorisées»: Der deutsche Satz sagt ''zugelassen werden'', was im Kontext der Ausweitung von Bestimmungen auf den Veterinärbereich bedeutet, dass die Therapien auf Tiere ausgedehnt werden sollen. ''Autorisées'' impliziert eine Genehmigung/Erlaubnis, während ''zugelassen werden'' im Deutschen hier eher ''Anwendung finden''/''geltend gemacht werden'' bedeutet. Die Übersetzung fügt die Nuance einer behördlichen Genehmigung hinzu, die im deutschen Satz nicht explizit steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:26+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e6fb60c3525b08a1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250074
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15271
+    outputTokens: 1774
+    seconds: 37.0
+    calls: 7
+    chf: 0.003764
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«elektronische Dosierungsberechnungen für Kinder»: Die Zitate sprechen von ''solcher Systeme'' (elektronische Systeme für Verschreibungen und Medikationspläne), nicht von Dosierungsberechnungen für Kinder.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Medikamentendosen für Kinder»: Die Zitate sprechen von der Pflicht zur Verwendung elektronischer Systeme für Verschreibungen und Medikationspläne in Spitäler, nicht von Dosierungsberechnungen für Kinder.'
+    previous:
+      de.summary.2: Private Akteure sollen die entsprechenden Systeme anbieten, während in Spitälern elektronische Dosierungsberechnungen für Kinder verpflichtend werden.
+      de.summaryEasy.4: Spitäler müssen Medikamentendosen für Kinder elektronisch berechnen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

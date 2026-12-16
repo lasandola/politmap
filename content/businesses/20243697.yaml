@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 24.3697, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243697
+number: '24.3697'
+title:
+  de: Schleichverkehr eindämmen mithilfe einer höheren LSVA-Abgabe auf Kantonsstrassen
+  fr: Routes cantonales. Endiguer le trafic parasitaire à l'aide d'une redevance RPLP plus élevée
+  it: Limitare il traffico parassita mediante una tassa TTPCP più elevata sulle strade cantonali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über differenzierte LSVA-Abgabensätze je nach Strassentyp.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Wirkung eines differenzierten LSVA-Abgabensatzes je nach Strassentyp. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f8]
+    summaryEasy:
+    - text: Das Postulat will einen Bericht über die LSVA-Abgabe.
+      facts: [f1]
+    - text: Die Abgabe soll je nach Strassentyp unterschiedlich hoch sein.
+      facts: [f1]
+    - text: Auf Kantonsstrassen soll die Abgabe höher sein als auf Autobahnen.
+      facts: [f2]
+    - text: Laut Begründung soll dies den Schleichverkehr reduzieren.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un Po. demande un rapport sur des taux de RPLP différenciés selon le type de route.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral un rapport sur l'impact d'un taux de RPLP différencié selon le type de route. Le Conseil fédéral demande le Rejet.
+      facts: [f1, f8]
+    summaryEasy:
+    - text: Le Po. veut un rapport sur la RPLP.
+      facts: [f1]
+    - text: La redevance doit varier selon le type de route.
+      facts: [f1]
+    - text: Elle doit être plus élevée sur les routes cantonales que sur les autoroutes.
+      facts: [f2]
+    - text: Selon le développement, cela doit réduire le trafic parasitaire.
+      facts: [f4]
+    - text: Le Conseil fédéral demande le Rejet du Po.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto su aliquote della TTPCP differenziate in base al tipo di strada.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sull'impatto di un'aliquota della TTPCP differenziata in base al tipo di strada. Il Consiglio federale ne chiede il respingere.
+      facts: [f1, f8]
+    summaryEasy:
+    - text: Il postulato vuole un rapporto sulla TTPCP.
+      facts: [f1]
+    - text: L'aliquota deve variare in base al tipo di strada.
+      facts: [f1]
+    - text: Sulle strade cantonali l'aliquota deve essere più alta che sulle autostrade.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve ridurre il traffico parassita.
+      facts: [f4]
+    - text: Il Consiglio federale chiede di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Wirkung und das Potenzial eines differenzierten LSVA-Abgabensatzes je nach Strassentyp erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über Potenzial und Wirkung eines differenzierten LSVA-Abgabensatzes auf den verschiedenen Strassentypen vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll die notwendigen rechtlichen Änderungen aufzeigen, um auf Kantonsstrassen einen höheren LSVA-Ansatz als auf Autobahnen einzuführen.
+  quote: Der Bericht soll auch aufzeigen, welche rechtlichen Grundlagen geändert werden müssten, um auf Kantonsstrassen einen höheren LSVA-Ansatz einzuführen als auf Autobahnen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Gleichheit der LSVA-Tarife auf Autobahnen und Kantonsstrassen dazu führt, dass Alternativrouten durch Ortschaften preislich attraktiv sind.
+  quote: Aktuell ist der Tarif der LSVA auf Autobahnen und Kantonsstrassen gleich hoch. Dies führt dazu, dass kürzere Alternativrouten, die auf Kantonsstrassen durch Ortschaften führen, für den Schwerverkehr preislich attraktiv sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte eine höhere LSVA-Abgabe auf Kantonsstrassen den Schleichverkehr reduzieren und die Bevölkerung entlasten.
+  quote: Mit einer höheren LSVA-Abgabe auf Kantonsstrassen könnten solche Alternativrouten unattraktiver gemacht und die betroffene Bevölkerung entlastet werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine tarifliche Differenzierung, die nur den schweren Güterverkehr lenken will, Fehlanreize setzen.
+  quote: Eine tarifliche Differenzierung, die nur am schweren Güterverkehr auf der Strasse ansetzt und nur diesen lenken will, setzt Fehlanreize.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine Differenzierung insbesondere Rand- und Bergregionen ohne Nationalstrassenbenachteiligen würde.
+  quote: Insbesondere würden durch eine solche Differenzierung diejenigen Regionen benachteiligt, die heute nicht durch Nationalstrassen erschlossen sind. Dies würde insbesondere die Rand- und Bergregionen betreffen.
+- id: f7
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrats ist eine Differenzierung nach Strassenhierarchie im Landverkehrsabkommen mit der Europäischen Gemeinschaft nicht vorgesehen.
+  quote: Eine Differenzierung der LSVA-Abgabensätze nach Strassenhierarchie ist zudem im Abkommen zwischen der Schweizerischen Eidgenossenschaft und der Europäischen Gemeinschaft über den Güter- und Personenverkehr auf Schiene und Strasse (Landverkehrsabkommen; SR 0.740.72) nicht vorgesehen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f1a5f0b56c70
+    kindHashes:
+      teaser: 639272dd95a8
+      summary: 30313313edb9
+      summaryEasy: 5a054aa72db2
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4356
+      outputTokens: 720
+      seconds: 18.6
+      calls: 3
+      chf: 0.004774
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«la motivazione»: Der deutsche Satz sagt «laut Begründung», was auf die Begründung des Postulats verweist. «la motivazione» ist die korrekte amtliche Übersetzung für «Begründung» bei einem Vorstoss, nicht «motivazione» als allgemeine Motivation.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ce159b6735386452
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243697
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9928
+    outputTokens: 1544
+    seconds: 27.7
+    calls: 5
+    chf: 0.002603
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

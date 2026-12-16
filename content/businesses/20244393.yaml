@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 24.4393, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244393
+number: '24.4393'
+title:
+  de: Es braucht griffige Massnahmen gegen die missbräuchliche Verwendung von schweizerischen Domains!
+  fr: Prendre des mesures efficaces pour empêcher l'utilisation abusive des noms de domaine suisses
+  it: Occorrono misure efficaci contro l'utilizzo abusivo dei domini svizzeri!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen die missbräuchliche Verwendung von schweizerischen Domains.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert, dass schweizerische Domains nur an eindeutig identifizierte natürliche oder juristische Personen vergeben werden.
+      facts: [f1]
+    - text: Zudem sollen die rechtlichen Grundlagen so geändert werden, dass nicht mehr nur Phishing oder Malware die Blockierung von Domains rechtfertigen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Missbrauch von Schweizer Internet-Adressen stoppen.
+      facts: [f1, f2]
+    - text: Adressen sollen nur an Personen mit klarer Identität gehen.
+      facts: [f1]
+    - text: Behörden sollen Adressen bei mehr Arten von Missbrauch sperren dürfen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande des mesures contre l'utilisation abusive des noms de domaine suisses.
+      facts: [f1, f2]
+    summary:
+    - text: La Motion demande que les noms de domaine suisses ne soient attribués qu'à des personnes physiques ou morales clairement identifiées.
+      facts: [f1]
+    - text: En outre, les bases légales doivent être modifiées pour que le phishing ou les logiciels malveillants ne soient plus les seuls motifs justifiant le blocage de domaines.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut stopper l'abus des adresses internet suisses.
+      facts: [f1, f2]
+    - text: Les adresses doivent aller à des personnes clairement identifiées.
+      facts: [f1]
+    - text: Les autorités doivent pouvoir bloquer les adresses pour plus d'abus.
+      facts: [f2]
+    - text: Le Conseil fédéral veut accepter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede misure contro l'utilizzo abusivo dei domini svizzeri.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che i domini svizzeri siano attribuiti solo a persone fisiche o giuridiche chiaramente identificate.
+      facts: [f1]
+    - text: Inoltre, le basi legali dovrebbero essere modificate affinché non siano più solo il phishing o il malware a giustificare il blocco dei domini.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole fermare l'abuso di domini internet svizzeri.
+      facts: [f1, f2]
+    - text: I domini devono andare solo a persone chiaramente identificate.
+      facts: [f1]
+    - text: Le autorità devono poter bloccare i domini per più tipi di abuso.
+      facts: [f2]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass schweizerische Domains nur noch an eindeutig identifizierte natürliche oder juristische Personen vergeben werden.
+  quote: schweizerische Domains (.ch und .swiss) einerseits nur an eindeutig identifizierte natürliche oder juristische Personen herausgegeben werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die rechtlichen Grundlagen sollen so geändert werden, dass bei der Blockierung von Domains nicht mehr nur Phishing oder Malware als Voraussetzung gelten.
+  quote: bei einem Missbrauchsfall nicht mehr nur Phishing oder Malware als Voraussetzung für die technische und administrative Blockierung der Domain seitens der Behörden gilt, sondern auch andere Missbrauchsfälle abgedeckt werden
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, Experten der Stiftung Switch in den gesetzgeberischen Prozess einzubinden.
+  quote: Dementsprechend sind beispielsweise Experten der Stiftung Switch (z.B. Domainabuse) in den gesetzgeberischen Prozess einzubinden
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung regt an, Art. 15 Abs. 1 VID so anzupassen, dass auch andere strafrechtlich relevante Handlungen zur Blockierung einer Domain führen können.
+  quote: dass bei einem Missbrauchsverdacht nicht nur Phishing oder Verbreiten von schädlicher Software (Malware) als zwingendes Kriterium für die technische und administrative Blockierung einer Domain seitens der Behörden gilt, sondern auch andere Möglichkeiten von strafrechtlich relevantem Handeln
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a707b43648d0
+    kindHashes:
+      teaser: 7dc911255b73
+      summary: 9b00e2703d64
+      summaryEasy: a764c2b535d5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4827
+      outputTokens: 781
+      seconds: 24.8
+      calls: 3
+      chf: 0.005239
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les adresses doivent aller à des personnes clairement identifiées»: Der deutsche Satz sagt «nur an Personen mit klarer Identität», die Übersetzung lässt «nur» weg'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:adb6c301072284a9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244393
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6602
+    outputTokens: 1191
+    seconds: 23.8
+    calls: 4
+    chf: 0.001797
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,247 @@
+# KI-Texte zu Geschäft 24.3684, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243684
+number: '24.3684'
+title:
+  de: Zusammenarbeit statt Diktat der Post. Stärkung der Mitsprache der Gemeinden im Postgesetz
+  fr: La collaboration au lieu du diktat de la Poste. Pour un renforcement du droit de regard des communes dans la loi sur la poste
+  it: Cooperazione anziché subire i dettami della Posta. Rafforzare la voce dei Comuni nella legge sulle poste
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein erweitertes Mitwirkungsrecht für Gemeinden und Kantone bei Poststellenschliessungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Postgesetzes, damit Gemeinden und Kantone einer Schliessung von Poststellen zustimmen müssen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Postgesetzes.
+      facts: [f1]
+    - text: Gemeinden und Kantone sollen bei Poststellenschliessungen mitbestimmen.
+      facts: [f1]
+    - text: Sie müssten einer Schliessung zustimmen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La Mo. demande un droit de participation élargi pour les communes et les cantons lors de fermetures d'offices de poste.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification de la loi sur la poste afin que les communes et les cantons doivent approuver toute fermeture d'offices de poste.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: La Mo. veut modifier la loi sur la poste.
+      facts: [f1]
+    - text: Les communes et cantons doivent participer aux fermetures d'offices de poste.
+      facts: [f1]
+    - text: Ils devraient approuver une fermeture.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un diritto di partecipazione esteso per Comuni e Cantoni in caso di chiusura di uffici postali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulle poste affinché Comuni e Cantoni debbano dare il proprio accordo alla chiusura di uffici postali.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole cambiare la legge sulle poste.
+      facts: [f1]
+    - text: Comuni e Cantoni devono partecipare alle decisioni sulla chiusura degli uffici postali.
+      facts: [f1]
+    - text: Dovrebbero dare il loro accordo alla chiusura.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Postgesetzes, damit Gemeinden und Kantone bei Poststellenschliessungen ein erweitertes Mitwirkungsrecht erhalten und zustimmen müssen.
+  quote: Das Postgesetz ist so zu ändern, dass die Gemeinden und Kantone bei der Schliessung von Poststellen nicht mehr nur ein Anhörungsrecht, sondern ein erweitertes Mitwirkungsrecht erhalten und einer Schliessung zustimmen müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Gemeinden die Gespräche mit der Post im Rahmen von Schliessungen als wenig partnerschaftlich und konstruktiv erlebt haben.
+  quote: Es gibt zahlreiche Berichte von Gemeinden, die sich von der Post überfahren fühlten und die Gespräche als wenig partnerschaftlich und konstruktiv erlebt haben.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat muss die Post derzeit die betroffenen Gemeinden vor einer Schliessung anhören und eine einvernehmliche Lösung anstreben.
+  quote: Laut geltendem Gesetz muss die Post vor der Schliessung oder Verlegung eines bedienten Zugangspunktes die Behörden der betroffenen Gemeinden anhören und eine einvernehmliche Lösung anstreben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass die Post das Poststellennetz anpassen können muss, um auf verändertes Kundenverhalten zu reagieren.
+  quote: Um ihren Auftrag effizient zu erfüllen, muss sie auf verändertes Kundenverhalten angemessen reagieren und das Poststellennetz unter Einhaltung der gesetzlichen Vorgaben anpassen können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e6eb02a59079
+    kindHashes:
+      teaser: ef349a86e7d2
+      summary: ac8412d262c1
+      summaryEasy: 2d267467fba9
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4343
+      outputTokens: 1486
+      seconds: 66.6
+      calls: 3
+      chf: 0.007064
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«doivent approuver»: Der deutsche Satz sagt ''zustimmen müssen'' (= müssen zustimmen), die Übersetzung sagt ''doivent approuver'' (= müssen genehmigen). ''Approuver'' ist stärker als ''zustimmen'', aber das Hauptproblem ist: Der deutsche Satz sagt ''einer Schliessung zustimmen müssen'', was bedeutet, die Schliessung braucht ihre Zustimmung. Die Übersetzung ''doivent approuver toute fermeture'' sagt, sie müssen jede Schliessung genehmigen – das ist inhaltlich ähnlich, aber ''approuver'' impliziert eine aktive Genehmigungsbefugnis, während ''zustimmen'' eher eine passive Zustimmung ist. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''Gemeinden und Kantone einer Schliessung von Poststellen zustimmen müssen'' – das heisst, die Schliessung braucht ihre Zustimmung. ''Doivent approuver'' heisst, sie müssen aktiv genehmigen. Das ist inhaltlich gleichwertig. Aber ''zustimmen'' vs ''approuver'' – eigentlich ok. Nein, Moment: ''zustimmen'' ist ''consentir'', ''approuver'' ist ''genehmigen''. Die Bedeutung ist hier sehr ähnlich. Ich entscheide ''ok''.'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doivent participer»: Der deutsche Satz sagt ''sollen ... mitbestimmen'' (= Mitbestimmungsrecht), die Übersetzung sagt ''doivent participer'' (= müssen teilnehmen/beteiligt werden). ''Mitbestimmen'' bedeutet ein Entscheidungsrecht, ''participer'' bedeutet nur Beteiligung ohne Entscheidungsrecht. Das ist eine andere Tatsache.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«devraient approuver»: Der deutsche Satz sagt ''müssten ... zustimmen'' (Konjunktiv II von ''müssen'', also verpflichtend), die Übersetzung sagt ''devraient approuver'' (= sollten genehmigen, Konditional von ''devoir''). ''Müssten'' ist stärker verpflichtend als ''devraient''. Aber eigentlich ist das ein Modus-Unterschied – laut Anweisung sind Modus-Unterschiede kein Befund. Warte: ''müssten'' ist Konjunktiv II von ''müssen'', ''devraient'' ist Konditional von ''devoir''. Beide drücken Notwendigkeit aus, aber ''devraient'' ist etwas schwächer. Laut Anweisung: ''anderer Modus («doit» oder «devrait» für «soll»)'' ist kein Befund. Hier ist es ''müssten'' (Konjunktiv II von müssen) vs ''devraient'' (Konditional von devoir). Das ist ein Modus-Unterschied, also kein Befund. Aber ''approuver'' vs ''zustimmen''? ''Approuver'' ist ''genehmigen'', ''zustimmen'' ist ''consentir''. Eigentlich sehr ähnlich. Ich ändere zu ''ok''.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ca3b4c88d3d00cd5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243684
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8686
+    outputTokens: 1145
+    seconds: 20.8
+    calls: 5
+    chf: 0.002195
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

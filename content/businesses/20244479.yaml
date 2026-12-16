@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 24.4479, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244479
+number: '24.4479'
+title:
+  de: Mindestens die Kosten für die obligatorische Krankenversicherung sollen bei der direkten Bundessteuer voll abzugsfähig werden
+  fr: Impôt fédéral direct. Déductibilité intégrale au moins des coûts de l'assurance-maladie obligatoire
+  it: Rendere integralmente deducibili dall'imposta federale diretta almeno i costi dell'assicurazione malattia obbligatoria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Kosten für die obligatorische Krankenversicherung bei der direkten Bundessteuer voll abzugsfähig werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Bundesgesetzes über die direkte Bundessteuer, damit mindestens die Kosten für die obligatorische Krankenversicherung voll abzugsfähig sind. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Steuergesetz.
+      facts: [f1]
+    - text: Die Kosten für die obligatorische Krankenversicherung sollen voll abziehbar sein.
+      facts: [f1]
+    - text: Laut Begründung soll dies den Mittelstand unterstützen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Mo. demande que les coûts de l'assurance-maladie obligatoire soient intégralement déductibles de l'impôt fédéral direct.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une modification de la loi fédérale sur l'impôt fédéral direct afin qu'au moins les coûts de l'assurance-maladie obligatoire puissent être intégralement déduits. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Une Mo. veut modifier la loi sur les impôts.
+      facts: [f1]
+    - text: Les coûts de l'assurance-maladie obligatoire doivent être totalement déductibles.
+      facts: [f1]
+    - text: Selon le développement, cela doit soutenir la classe moyenne.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che i costi dell'assicurazione malattia obbligatoria siano integralmente deducibili dall'imposta federale diretta.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare la Legge federale sull'imposta federale diretta affinché almeno i costi dell'assicurazione malattia obbligatoria siano deducibili integralmente. Il Consiglio federale propone di respingere.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sulle tasse.
+      facts: [f1]
+    - text: I costi dell'assicurazione malattia obbligatoria devono essere interamente deducibili.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve sostenere il ceto medio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Artikel 33 des Bundesgesetzes über die direkte Bundessteuer, um die Kosten für die obligatorische Krankenversicherung voll abzugsfähig zu machen.
+  quote: Der Bundesrat wird beauftragt, Artikel 33 des Bundesgesetzes über die direkte Bundessteuer so zu ändern, dass mindestens die Kosten für die obligatorische Krankenversicherung (Prämien und Kostenbeteiligungen) voll abzugsfähig sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die volle Abzugsfähigkeit der Krankenkassenprämien auf Bundesebene sinnvoll sei, um den Mittelstand zu unterstützen.
+  quote: Damit kann der Mittelstand unterstützt werden. Die gleiche Massnahme ist auch auf Bundesebene sinnvoll und lässt sich auf die direkte Bundessteuer anwenden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Vorlage sieht die volle Abzugsfähigkeit der Kosten für die obligatorische Grundversicherung als Minimalvariante vor.
+  quote: Die vorliegende Motion sieht als «Minimalvariante» die volle Abzugsfähigkeit der Kosten für die obligatorische Grundversicherung vor
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 5ca41d8cced9
+    kindHashes:
+      teaser: d20b1196a591
+      summary: 67cae96f6bdb
+      summaryEasy: ea4267277885
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4344
+      outputTokens: 552
+      seconds: 13.0
+      calls: 3
+      chf: 0.004262
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind Steuerabzüge für Krankenkassenprämien nicht geeignet, da sie primär Personen mit hohen Einkommen entlasten und hohe Mindereinnahmen verursachen.
+  quote: Massnahmen im Steuerbereich – namentlich Abzüge von Krankenkassenprämien – sind nach Ansicht des Bundesrates hingegen nicht geeignet, um eine wirksame Entlastung von den stetig steigenden Gesundheitskosten und damit den hohen Krankenkassenprämien zu bewirken, da sie eine Symptombekämpfung darstellen, anstatt das Problem anzugehen; in erster Linie Personen mit hohen Einkommen entlasten; hohe Mindereinnahmen verursachen.
+  reason: Zitat hat 422 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:25+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b5f9bcfef9695bdc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244479
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9543
+    outputTokens: 1206
+    seconds: 27.6
+    calls: 5
+    chf: 0.002391
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

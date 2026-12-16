@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 25.080, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250080
+number: '25.080'
+title:
+  de: Opferhilfegesetz. Änderung
+  fr: Loi sur l'aide aux victimes. Modification
+  it: Legge federale concernente l’aiuto alle vittime di reati. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Unterstützung für Opfer von häuslicher und sexueller Gewalt ausbauen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant eine Teilrevision des Opferhilfegesetzes, um die medizinische Versorgung, die rechtsmedizinische Dokumentation und die Unterbringungsangebote zu verbessern.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Der Bundesrat will die Hilfe für Opfer von Gewalt verbessern.
+      facts: [f1]
+    - text: Die medizinische Versorgung soll besser werden.
+      facts: [f2]
+    - text: Die Dokumentation durch Rechtsmediziner soll kostenlos sein.
+      facts: [f3]
+    - text: Die Kantone sollen mehr Schutzplätze schaffen.
+      facts: [f4]
+    - text: Die Kantone sollen besser über die Hilfe informieren.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer le soutien aux victimes de violence domestique et sexuelle.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral prévoit une révision partielle de la loi sur l’aide aux victimes pour améliorer les prestations médicales, la documentation médico-légale et l’offre d’hébergement.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer l'aide aux victimes de violence.
+      facts: [f1]
+    - text: Les soins médicaux doivent être meilleurs.
+      facts: [f2]
+    - text: La documentation médico-légale doit être gratuite.
+      facts: [f3]
+    - text: Les cantons doivent créer plus de places protégées.
+      facts: [f4]
+    - text: Les cantons doivent mieux informer sur l'aide.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole ampliare il sostegno alle vittime di violenza domestica e sessuale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale pianifica una revisione parziale della legge federale concernente l’aiuto alle vittime di reati per migliorare la presa in carico medica, la documentazione medico-legale e le offerte di alloggio.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare l’aiuto per le vittime di violenza.
+      facts: [f1]
+    - text: La cura medica deve diventare migliore.
+      facts: [f2]
+    - text: La documentazione medico-legale deve essere gratuita.
+      facts: [f3]
+    - text: I Cantoni devono creare più posti d’accoglienza.
+      facts: [f4]
+    - text: I Cantoni devono informare meglio sull’aiuto.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant eine Teilrevision des Opferhilfegesetzes, um die Unterstützung für Opfer von häuslicher und sexueller Gewalt auszubauen.
+  quote: Die Hilfsangebote für Opfer von häuslicher und sexueller Gewalt sollen ausgebaut werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die medizinische Versorgung, die rechtsmedizinische Dokumentation sowie die Unterbringungsangebote verbessert werden.
+  quote: Die medizinische Versorgung, die rechtsmedizinische Dokumentation und die Unterbringungsangebote sollen verbessert werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die rechtsmedizinische Dokumentation soll unabhängig von einer Anzeige kostenlos zur Verfügung stehen.
+  quote: Die rechtsmedizinische Dokumentation soll dabei kostenlos erfolgen – unabhängig davon, ob das Opfer den Täter oder die Täterin anzeigen will.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen Notunterkünfte und vorübergehende Unterbringungsplätze schaffen, um genügend Schutzplätze zu gewährleisten.
+  quote: Darüber hinaus sollen die Kantone Notunterkünfte und vorübergehende Unterbringungsplätze schaffen und sicherstellen, dass genügend Schutzplätze zur Verfügung stehen
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen eine Informationspflicht erfüllen, um den Zugang zu den Hilfsangeboten einfach und niederschwellig zu gestalten.
+  quote: Aus diesem Grund sollen die Kantone umfassend über ihre Hilfsangebote informieren und deren Zugang so einfach und niederschwellig wie möglich gestalten.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d223659ba238
+    kindHashes:
+      teaser: 8a75bb3380f9
+      summary: 4b820e3ed76b
+      summaryEasy: 837f63790522
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4545
+      outputTokens: 792
+      seconds: 12.5
+      calls: 3
+      chf: 0.005103
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«médico-légale»: Der deutsche Satz sagt ''Dokumentation durch Rechtsmediziner'', nicht ''rechtsmedizinische Dokumentation'' im Sinne einer bestimmten Art von Dokumentation; die Übersetzung präzisiert zu ''documentation médico-légale'', was dem deutschen Satz nicht entspricht'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve essere gratuita»: Der deutsche Satz sagt, die Dokumentation soll kostenlos sein (durch Rechtsmediziner), nicht dass die Dokumentation medico-legale insgesamt gratis sein muss; zudem fehlt der Akteur «Rechtsmediziner»'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5216/20261216T123047Z
+  downloadedAt: '2026-12-16T12:31:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:b1ccd46f810cde45
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250080
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7243
+    outputTokens: 1055
+    seconds: 19.3
+    calls: 4
+    chf: 0.001871
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

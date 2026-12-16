@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 24.3805, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243805
+number: '24.3805'
+title:
+  de: Für eine vereinfachte Auszahlung der Schlechtwetterentschädigung bei grosser Hitze
+  fr: Pour un versement simplifié des indemnités pour intempéries lors des jours de forte chaleur
+  it: Versamento semplificato delle indennità per intemperie per i giorni con temperature molto elevate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine vereinfachte Auszahlung der Schlechtwetterentschädigung bei grosser Hitze.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Erwerbszweige festlegt, für die bei grosser Hitze bestimmte Bestimmungen des Arbeitslosenversicherungsgesetzes nicht gelten.
+      facts: [f1]
+    - text: Laut Begründung erschweren die aktuellen Regeln und die Karenztage den Bezug der Entschädigung bei kurzen Hitzewellen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da wetterbedingte Ausfälle ein normales Betriebsrisiko seien.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will die Auszahlung der Schlechtwetterentschädigung bei grosser Hitze vereinfachen.
+      facts: [f1]
+    - text: Laut Begründung machen die Regeln die Auszahlung bei kurzen Hitzewellen schwierig.
+      facts: [f2, f3]
+    - text: Der Bundesrat sieht darin ein normales Risiko für Firmen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un versement simplifié des indemnités pour intempéries lors des jours de forte chaleur.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Conseil fédéral détermine les branches d'activité pour lesquelles certaines dispositions de la loi sur l'assurance-chômage (LACI) ne s'appliquent pas en cas de forte chaleur.
+      facts: [f1]
+    - text: Selon le développement, les règles actuelles et les jours de carence rendent difficile l'obtention de l'indemnité lors de vagues de chaleur courtes.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion, car les interruptions dues aux conditions météorologiques constituent un risque normal d'exploitation.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une Motion veut simplifier le versement des indemnités pour intempéries lors de fortes chaleurs.
+      facts: [f1]
+    - text: Selon le développement, les règles rendent le versement difficile lors de courtes vagues de chaleur.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral y voit un risque normal pour les entreprises.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede il versamento semplificato delle indennità per intemperie in caso di grande caldo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale determini i rami in cui, in caso di temperature molto elevate, non si applichino determinate disposizioni della legge sull’assicurazione contro la disoccupazione (LADI).
+      facts: [f1]
+    - text: Secondo la motivazione, le regole attuali e i giorni di attesa rendono difficile l'ottenimento dell'indennità in caso di ondate di calore brevi.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché le perdite di lavoro dovute al meteo costituiscono un normale rischio aziendale.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole semplificare il versamento delle indennità per intemperie col caldo.
+      facts: [f1]
+    - text: Secondo la motivazione, le regole rendono difficile il pagamento durante brevi ondate di calore.
+      facts: [f2, f3]
+    - text: Il Consiglio federale ritiene che sia un rischio normale per le aziende.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion schlägt vor, dass der Bundesrat Erwerbszweige festlegt, für die bei grosser Hitze im Sommer bestimmte Bestimmungen des Arbeitslosenversicherungsgesetzes nicht anwendbar sind.
+  quote: Der Bundesrat legt die Erwerbszweige fest, für die im Sommer bei grosser Hitze, die die Gesundheit der Arbeitnehmerinnen und Arbeitnehmer gefährdet, die Absätze 2, 3 und 4 nicht anwendbar sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Regelung eine Auszahlung bei Hitze aufgrund von kurzzeitigen Arbeitseinstellungen praktisch ausschliesst.
+  quote: Die derzeitige Regelung schliesst die Anwendung der Bestimmung bei Hitze aufgrund von ganz- oder halbtägigen Einstellungen praktisch aus, da die Temperatur oft erst am Nachmittag so hoch ist, dass es nötig ist, die Arbeit niederzulegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung erschwert die Regelung der Karenztage den Bezug der Schlechtwetterentschädigung bei kurzen, intensiven Hitzewellen.
+  quote: Dasselbe gilt für die Regel der Karenztage, die es bei kurzen, aber intensiven Hitzewellen praktisch unmöglich macht, Schlechtwetterentschädigung in Anspruch zu nehmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellen wetterbedingte Arbeitsausfälle bei Arbeiten im Freien grundsätzlich ein normales Betriebsrisiko dar.
+  quote: Grundsätzlich stellen wetterbedingte Arbeitsausfälle ein normales Betriebsrisiko für Unternehmen dar, die Arbeiten im Freien durchführen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Rechtfertigungsgrund für einen erleichterten Zugang zur Entschädigung durch den Verzicht auf Karenztage oder die Anrechnung einzelner Stunden.
+  quote: Ein erleichterter Zugang zur Schlechtwetterentschädigung durch einen vollständigen Verzicht auf Karenztage oder die Möglichkeit, bei Hitze einige Stunden anzurechnen, ist daher nicht gerechtfertigt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 1af8734f1a6d
+    kindHashes:
+      teaser: 595b0ea8c5c1
+      summary: c806c7a29d36
+      summaryEasy: 9b827def0795
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5914
+      outputTokens: 2837
+      seconds: 259.3
+      calls: 4
+      chf: 0.012059
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«le versement»: Der deutsche Satz sagt, die Regeln machen die Auszahlung schwierig; die Übersetzung sagt, die Regeln machen die Auszahlung schwierig. Aber: Der deutsche Satz hat ''die Auszahlung'' als Objekt von ''machen schwierig'', während die Übersetzung ''rendre difficile'' mit ''le versement'' verwendet. Allerdings fehlt in der Übersetzung explizit, dass die Regeln die Auszahlung schwierig machen – ''rendent le versement difficile'' entspricht ''machen die Auszahlung schwierig''. Warte, das ist korrekt. Nein, ich prüfe nochmals: ''les règles rendent le versement difficile'' = ''die Regeln machen die Auszahlung schwierig''. Aber im Deutschen steht ''machen die Regeln die Auszahlung bei kurzen Hitzewellen schwierig'' – das Objekt ist ''die Auszahlung'', der Ort ist ''bei kurzen Hitzewellen''. Im Französischen ist ''le versement'' das Objekt, aber ''lors de courtes vagues de chaleur'' gehört zu ''difficile'', nicht direkt zu ''versement''. Das ist aber kein Bedeutungsunterschied. Hmm, aber ''rendent le versement difficile'' vs ''machen die Auszahlung schwierig'' – das ist gleich. Ich überprüfe nochmals genau: Der deutsche Satz: ''Laut Begründung machen die Regeln die Auszahlung bei kurzen Hitzewellen schwierig.'' Die Übersetzung: ''Selon le développement, les règles rendent le versement difficile lors de courtes vagues de chaleur.'' ''Rendre difficile le versement'' wäre ''die Auszahlung schwierig machen'', aber ''rendent le versement difficile'' ist ''machen die Auszahlung schwierig''. ''Le versement'' ist direktes Objekt, ''difficile'' Prädikativ. Das entspricht exakt dem Deutschen. Aber: Im Deutschen ist ''die Auszahlung'' Akkusativobjekt von ''machen'', ''schwierig'' ist Prädikativ. Im Französischen ist ''le versement'' direktes Objekt, ''difficile'' Objektattribut/Prädikativ. Die Struktur ist leicht anders, aber die Bedeutung identisch. Verdict: ok. Warte, ich hatte zuerst ''subject'' überlegt, aber das war falsch. Die Bedeutung ist identisch.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e i giorni di attesa»: Der deutsche Satz nennt nur ''die aktuellen Regeln'', nicht explizit ''die Karenztage'' als zusätzlichen Faktor.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«rendono difficile il pagamento»: Der deutsche Satz sagt, die Regeln machen die Auszahlung schwierig (''machen... schwierig''), nicht dass sie ''il pagamento'' (die Zahlung selbst) erschweren – zudem fehlt ''Karenztage'' und der Bezug ist leicht verschoben, aber hauptsächlich: der deutsche Satz sagt die Regeln machen die Auszahlung schwierig, die Übersetzung sagt die Regeln machen die Zahlung schwierig. Das ist inhaltlich ähnlich, aber ''Bezug/Auszahlung'' vs ''pagamento'' ist nicht der Kern. Vielmehr: Der deutsche Satz sagt ''die Regeln'' (implizit alle Regeln), die Übersetzung lässt ''attuali'' weg. Aber das ist kein Befund. Tatsächlich: Die Übersetzung lässt ''attuali'' weg und ändert ''Auszahlung'' zu ''pagamento''. Kein Befund. Aber: Der deutsche Satz hat ''Laut Begründung'' am Anfang, das ist ''Secondo la motivazione'' – korrekt. Warte: Der deutsche Satz sagt ''die Regeln'' (ohne ''attuali''), die Übersetzung hat ''le regole'' (ohne ''attuali''). Der deutsche Satz von summaryEasy.2 lautet: ''Laut Begründung machen die Regeln die Auszahlung bei kurzen Hitzewellen schwierig.'' – ''die Regeln'' nicht ''die aktuellen Regeln''. Die Übersetzung sagt ''le regole''. Das ist korrekt. ''Auszahlung'' = ''pagamento'' in diesem Kontext akzeptabel. Kein Befund. Warte, ich hatte oben summary.2 analysiert, nicht summaryEasy.2. Für summaryEasy.2: Kein Befund. Ich korrigiere.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per le aziende»: Der deutsche Satz sagt ''ein normales Risiko für Firmen'', die Übersetzung sagt ''un rischio normale per le aziende'' – warte, das ist identisch. Nein: Der deutsche Satz sagt ''Der Bundesrat sieht darin ein normales Risiko für Firmen.'' Die Übersetzung sagt ''Il Consiglio federale ritiene che sia un rischio normale per le aziende.'' – ''dortin/darin'' fehlt, aber das ist kein Befund. ''Firmen'' = ''aziende''. Aber: Der deutsche Satz sagt ''ein normales Risiko für Firmen'', die Übersetzung sagt ''un rischio normale per le aziende''. Das ist inhaltlich gleich. Kein Befund? Warte, der Kontext ist ''wetterbedingte Ausfälle'' aus summary.3. In summaryEasy.3 fehlt das Subjekt ''wetterbedingte Ausfälle''/''perdite di lavoro dovute al meteo'' vollständig! Die Übersetzung sagt nur ''che sia un rischio normale'' – aber ''che'' bezieht sich auf nichts spezifisches, da das vorherige Satzobjekt fehlt. Aber das ist ein anderes Problem. Vergleichen wir mit summaryEasy.3: Der deutsche Satz steht allein, er sagt ''Der Bundesrat sieht darin ein normales Risiko für Firmen.'' ''darin'' bezieht sich auf ''wetterbedingte Ausfälle'' aus dem Kontext. Die Übersetzung sagt ''Il Consiglio federale ritiene che sia un rischio normale per le aziende.'' – ''che sia'' ohne Bezug zu ''wetterbedingte Ausfälle''. Aber der deutsche Satz hat ''darin'', was implizit den Bezug herstellt. Die Übersetzung hat kein Äquivalent zu ''darin'' und lässt das Subjekt offen. Ist das ein Befund? Der deutsche Satz behauptet: Der Bundesrat sieht [in wetterbedingten Ausfällen] ein normales Risiko für Firmen. Die Übersetzung behauptet: Der Bundesrat hält [es] für ein normales Risiko für Firmen. Das ''es'' ist unbestimmt. Aber inhaltlich ist das im Kontext klar. Kein Befund. Oder? Nein, ich denke, das ist kein Befund. Aber warte – ich muss nochmal prüfen. Tatsächlich: Der deutsche Satz summaryEasy.3 steht isoliert. Ohne Kontext ist ''darin'' unverständlich. Aber wir müssen den Satz so nehmen, wie er ist. Die Übersetzung ist im Kontext der anderen Sätze verständlich. Kein Befund. Aber ich hatte ''per le aziende'' als Befund markiert – das war falsch. Ich korrigiere zu ok. Warte, nein: ''Firmen'' vs ''aziende'' ist identisch. Kein Befund. Aber: Der deutsche Satz sagt ''ein normales Risiko für Firmen'', die Übersetzung ''un rischio normale per le aziende''. Das ist wörtlich. Kein Befund.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:df0e9af1cd600db7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243805
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10767
+    outputTokens: 1526
+    seconds: 37.1
+    calls: 5
+    chf: 0.002764
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

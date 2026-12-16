@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 24.4248, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244248
+number: '24.4248'
+title:
+  de: Erhöhung der direkten Bundessteuer auf steuerbare Einkommen über einer Million Franken
+  fr: Relèvement du taux de l'impôt fédéral direct applicable aux revenus imposables supérieurs à un million de francs
+  it: Aumento dell'imposta federale diretta sui redditi imponibili superiori a un milione di franchi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat fordert höhere Steuersätze für juristische Personen sowie für natürliche Personen mit Einkommen über einer Million Franken.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert höhere Steuersätze für juristische Personen sowie für natürliche Personen mit steuerbaren Einkommen über einer Million Franken.
+      facts: [f1]
+    - text: Die Begründung führt an, dass die Progressivität der direkten Bundessteuer aufgrund der verfassungsmässigen Begrenzung auf 11,5% sehr gering sei.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat will die direkte Bundessteuer erhöhen.
+      facts: [f1]
+    - text: Dies gilt für Firmen und Personen mit Einkommen über einer Million Franken.
+      facts: [f1]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f3]
+    - text: Laut Bundesrat wäre für die Umsetzung eine Verfassungsänderung nötig.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un Po. demande des taux d'imposition plus élevés pour les personnes morales et physiques gagnant plus d'un million de francs.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande des taux d'imposition plus élevés pour les personnes morales ainsi que pour les personnes physiques ayant des revenus imposables supérieurs à un million de francs.
+      facts: [f1]
+    - text: Selon le développement, la progressivité de l'impôt fédéral direct est très faible en raison de la limitation constitutionnelle à 11,5 %.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet du Postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un Postulat veut augmenter l'impôt fédéral direct.
+      facts: [f1]
+    - text: Cela concerne les entreprises et les personnes avec un revenu supérieur à un million de francs.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter le Postulat.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, une modification de la Constitution serait nécessaire pour la mise en œuvre.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un Postulato chiede aliquote d'imposta più elevate per le persone giuridiche e per le persone fisiche con redditi superiori a un milione di franchi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede aliquote d'imposta più elevate per le persone giuridiche e per le persone fisiche con redditi imponibili superiori a un milione di franchi.
+      facts: [f1]
+    - text: Secondo la motivazione, la progressività dell'imposta federale diretta è molto ridotta a causa della limitazione costituzionale all'11,5%.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato vuole aumentare l'imposta federale diretta.
+      facts: [f1]
+    - text: Questo riguarda le imprese e le persone con redditi superiori a un milione di franchi.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f3]
+    - text: Secondo il Consiglio federale sarebbe necessaria una modifica della Costituzione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert eine Erhöhung der direkten Bundessteuer für juristische Personen sowie für natürliche Personen mit steuerbaren Einkommen über einer Million Franken.
+  quote: Dabei sind sowohl die höchsten Steuersätze für juristische Personen, wie auch diejenigen für natürliche Personen zu erhöhen. Die Erhöhung soll sich ausschliesslich auf die sehr hohen steuerbaren Einkommen (grösser als eine Million) konzentrieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Progressivität der direkten Bundessteuer aufgrund der verfassungsmässigen Begrenzung auf 11,5% sehr gering sei.
+  quote: Der Steuersatz der direkten Bundessteuer ist durch Art. 128 der Bundesverfassung auf 11,5% begrenzt. Damit ist die Progressivität der direkten Bundessteuer und deren Umverteilungswirkung sehr gering.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Steuererhöhung für natürliche Personen ab einer Million Franken eine Verfassungsänderung erfordern.
+  quote: Die Umsetzung des Anliegens der Postulantin würde daher eine Verfassungsänderung bedingen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine zusätzliche Tarifstufe für Unternehmen mit hohen Gewinnen schädlich für den Standort Schweiz wäre.
+  quote: Die Einführung einer zusätzlichen Tarifstufe für Unternehmen mit hohen Gewinnen wäre schädlich für den Standort Schweiz und würde die Entscheidung über die Konzernstruktur verzerren
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat schränken Steuererhöhungen des Bundes die Steuererhebungsmöglichkeiten der Kantone ein, da beide dieselbe Bemessungsgrundlage besteuern.
+  quote: Sowohl bei den natürlichen als auch bei den juristischen Personen besteuern Bund und Kantone dieselbe Bemessungsgrundlage. Steuererhöhungen des Bundes schränken daher die Steuererhebungsmöglichkeiten der Kantone ein.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 9fea547817a4
+    kindHashes:
+      teaser: 696d35aa1dab
+      summary: '484467483399'
+      summaryEasy: 9e66000d9c12
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9514
+      outputTokens: 2078
+      seconds: 90.1
+      calls: 6
+      chf: 0.011942
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«augmenter l''impôt fédéral direct»: Der deutsche Satz sagt, das Postulat will die direkte Bundessteuer erhöhen; die französische Übersetzung sagt dasselbe, aber der deutsche Originalsatz im Geschäft bezieht sich auf höhere Steuersätze für bestimmte Einkommensgruppen, nicht auf eine generelle Erhöhung der direkten Bundessteuer. Die Zusammenfassung vereinfacht jedoch im Sinne des deutschen summaryEasy-Satzes, der als richtig gilt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«progressività dell''imposta federale diretta è molto ridotta»: Der deutsche Satz sagt, die Progressivität sei ''sehr gering'' (molto bassa/bassa), nicht ''molto ridotta'' (sehr reduziert/beschränkt). ''Ridotta'' impliziert einen Rückgang/Vergleich mit früher, was im Deutschen nicht steht.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:64328369e1816b3e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244248
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17638
+    outputTokens: 1925
+    seconds: 40.0
+    calls: 8
+    chf: 0.004298
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 1'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: 'Zahl mit Einheit ohne Beleg: 1 million'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''1'', ''1 million'']'
+      sentences: [it.teaser.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«für Unternehmen und Personen»: Das Zitat spricht von höchsten Steuersätzen für juristische Personen und natürliche Personen mit Einkommen über einer Million; es verlangt nicht für Unternehmen (juristische Personen) eine Millionengrenze.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Firmen und Personen mit Einkommen über einer Million Franken»: Das Zitat spricht von höchsten Steuersätzen für juristische Personen (Firmen) sowie für natürliche Personen; die Millionengrenze gilt nur für die natürlichen Personen, nicht für Firmen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«für Personen»: Das Zitat sagt allgemein ''Die Umsetzung des Anliegens'', nicht spezifisch für Personen; das Postulat betrifft sowohl juristische als auch natürliche Personen.'
+    previous:
+      de.teaser.1: Ein Postulat verlangt eine Erhöhung der direkten Bundessteuer für Unternehmen und Personen mit Einkommen über einer Million Franken.
+      de.summaryEasy.2: Das gilt für Firmen und Personen mit Einkommen über einer Million Franken.
+      de.summaryEasy.4: Laut Bundesrat wäre eine Steuererhöhung für Personen eine Verfassungsänderung nötig.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summaryEasy.2, fr.summaryEasy.4, it.teaser.1, it.summaryEasy.2, it.summaryEasy.4]

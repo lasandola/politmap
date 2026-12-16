@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 25.071, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250071
+number: '25.071'
+title:
+  de: Finanzmarktaufsichtsgesetz und weitere Erlasse. Änderung im Hinblick auf die Zusammenarbeit mit ausländischen Stellen
+  fr: Loi sur la surveillance des marchés financiers et d’autres actes. Modification en vue de la collaboration avec des services étrangers
+  it: Legge sulla vigilanza dei mercati finanziari e altri atti normativi. Modifica in vista della collaborazione con servizi esteri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Rechtsrahmen für die internationale Zusammenarbeit im Finanzmarktbereich anpassen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt Änderungen im Finanzmarktaufsichtsgesetz (FINMAG), im Revisionsaufsichtsgesetz (RAG) und im Nationalbankgesetz (NBG) vor.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will Gesetze im Finanzbereich ändern.
+      facts: [f2]
+    - text: Das Ziel ist eine bessere Zusammenarbeit mit anderen Ländern.
+      facts: [f1]
+    - text: Es geht um das Finanzmarktaufsichtsgesetz, das Revisionsaufsichtsgesetz und das Nationalbankgesetz.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter le cadre juridique pour la coopération internationale dans le domaine des marchés financiers.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose des modifications de la loi sur la surveillance des marchés financiers (LFINMA), de la loi sur la surveillance de la révision (LSR) et de la loi sur la Banque nationale (LBN).
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier des lois dans le domaine financier.
+      facts: [f2]
+    - text: Le but est une meilleure collaboration avec d'autres pays.
+      facts: [f1]
+    - text: Cela concerne la LFINMA, la LSR et la LBN.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole adeguare il quadro normativo per la collaborazione internazionale nel settore dei mercati finanziari.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone modifiche alla legge sulla vigilanza dei mercati finanziari (LFINMA), alla legge sui revisori (LSR) e alla legge sulla Banca nazionale (LBN).
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare delle leggi nel settore finanziario.
+      facts: [f2]
+    - text: L'obiettivo è una migliore collaborazione con altri paesi.
+      facts: [f1]
+    - text: Riguarda la LFINMA, la LSR e la LBN.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Ziel der Gesetzesänderungen ist die Anpassung des Rechtsrahmens für die internationale Zusammenarbeit im Finanzmarktbereich an aktuelle Anforderungen.
+  quote: Ziel der Gesetzesänderungen ist es, den schweizerischen Rechtsrahmen für die internationale Zusammenarbeit im Finanzmarktbereich an die aktuellen Anforderungen im grenzüberschreitenden Finanzgeschäft anzupassen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt Änderungen im Finanzmarktaufsichtsgesetz (FINMAG), im Revisionsaufsichtsgesetz (RAG) und im Nationalbankgesetz (NBG) vor.
+  quote: Der Bundesrat schlägt deshalb Anpassungen im Finanzmarktaufsichtsgesetz (FINMAG), im Revisionsaufsichtsgesetz (RAG) und im Nationalbankgesetz (NBG) vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Im FINMAG sollen unter anderem das Kundenverfahren bei Amtshilfeverfahren in Marktmissbrauchsfällen eingeschränkt und Regelungen zur Informationsübermittlung an ausländische Stellen präzisiert werden.
+  quote: |-
+    Gezielte Einschränkung des Kundenverfahrens bei Amtshilfeverfahren der FINMA in Fällen von Marktmissbrauch
+    Einführung eines neuen Artikels zur internationalen Zusammenarbeit bei Anerkennungs- und Prüfverfahren ausländischer Behörden
+    Präzisierung der Regelungen zur direkten Informationsübermittlung durch Beaufsichtigte an ausländische Stellen
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im RAG soll ein Rechtsrahmen für Fernprüfungen durch ausländische Revisionsaufsichtsbehörden geschaffen werden.
+  quote: Im RAG soll ein klarer Rechtsrahmen für Fernprüfungen durch ausländische Revisionsaufsichtsbehörden geschaffen
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im NBG soll die Mitwirkung der Schweizerischen Nationalbank an internationalen Prüf- und Anerkennungsverfahren gesetzlich verankert werden.
+  quote: im NBG die Mitwirkung der Schweizerischen Nationalbank an internationalen Prüf- und Anerkennungsverfahren ausdrücklich gesetzlich verankert werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c23521f5cd13
+    kindHashes:
+      teaser: 4d76dfc46576
+      summary: 705f0c98ea7c
+      summaryEasy: 1dcd8c4a2083
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4406
+      outputTokens: 462
+      seconds: 6.2
+      calls: 3
+      chf: 0.00403
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1fcfb7d33f542f3f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250071
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6826
+    outputTokens: 1025
+    seconds: 18.3
+    calls: 4
+    chf: 0.001775
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

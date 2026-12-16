@@ -1,0 +1,302 @@
+# KI-Texte zu Geschäft 25.090, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250090
+number: '25.090'
+title:
+  de: Doppelbesteuerungsabkommen zwischen der Schweiz und Kroatien. Änderung
+  fr: Convention de double imposition entre la Suisse et la Croatie. Modification
+  it: Convenzione tra la Svizzera e la Croazia per evitare le doppie imposizioni. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Doppelbesteuerungsabkommen zwischen der Schweiz und Kroatien ändern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung eines Änderungsprotokolls zum Doppelbesteuerungsabkommen mit Kroatien.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit Kroatien ändern.
+      facts: [f1]
+    - text: Es setzt Mindeststandards um.
+      facts: [f2]
+    - text: Das Abkommen soll Missbrauch verhindern.
+      facts: [f3]
+    - text: Die Länder sollen Informationen austauschen.
+      facts: [f4]
+    - text: Die Parlamente beider Länder müssen zustimmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la convention de double imposition entre la Suisse et la Croatie.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande l'approbation d'un protocole modifiant la convention contre les doubles impositions avec la Croatie.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier un accord avec la Croatie.
+      facts: [f1]
+    - text: Il met en œuvre des normes minimales.
+      facts: [f2]
+    - text: L'accord doit empêcher les abus.
+      facts: [f3]
+    - text: Les pays doivent échanger des informations.
+      facts: [f4]
+    - text: Les parlements des deux pays doivent accepter.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la Convenzione per evitare le doppie imposizioni tra Svizzera e Croazia.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale richiede l'approvazione di un Protocollo che modifica la Convenzione per evitare le doppie imposizioni con la Croazia.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare un accordo con la Croazia.
+      facts: [f1]
+    - text: Attua gli standard minimi.
+      facts: [f2]
+    - text: L'accordo deve prevenire gli abusi.
+      facts: [f3]
+    - text: I paesi devono scambiarsi informazioni.
+      facts: [f4]
+    - text: I parlamenti di entrambi i paesi devono acconsentire.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens (DBA) mit Kroatien verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 26. November 2025 die Botschaft zum Änderungsprotokoll des Doppelbesteuerungsabkommens (DBA) mit Kroatien verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Protokoll dient der Umsetzung von Mindeststandards bei Doppelbesteuerungsabkommen.
+  quote: Das Protokoll setzt die Mindeststandards in Sachen Doppelbesteuerungsabkommen um.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll umfasst eine Missbrauchsklausel, um eine missbräuchliche Inanspruchnahme des DBA zu verhindern.
+  quote: Das Änderungsprotokoll enthält insbesondere eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer Gestaltung oder eines Geschäfts abstellt und damit sicherstellt, dass das DBA nicht missbräuchlich in Anspruch genommen wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Protokoll enthält eine Amtshilfeklausel für den Informationsaustausch auf Anfrage nach internationalem Standard.
+  quote: Es beinhaltet zudem eine Amtshilfeklausel nach internationalem Standard in Sachen Informationsaustausch auf Anfrage.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Genehmigung durch die Parlamente beider Länder ist Voraussetzung für das Inkrafttreten.
+  quote: Bevor es in Kraft treten kann, muss es von den Parlamenten beider Länder genehmigt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 503c40dec4f5
+    kindHashes:
+      teaser: 6816ed242c95
+      summary: db8a5437393e
+      summaryEasy: 7ed8beed920c
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 8911
+      outputTokens: 1437
+      seconds: 15.1
+      calls: 6
+      chf: 0.009658
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Attua»: Der deutsche Satz hat kein Subjekt; die Übersetzung fügt «Il Consiglio federale»/«Es» als Subjekt hinzu, was nicht im Deutschen steht. (Anm.: «Es» im Deutschen ist unpersonales Subjekt, nicht der Bundesrat)'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:34+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:5da67b4044bdf0e2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250090
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10614
+    outputTokens: 1100
+    seconds: 19.4
+    calls: 7
+    chf: 0.002563
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Einkommen»: Die Zitate sprechen von ''Doppelbesteuerungsabkommen'' und ''Mindeststandards'', nicht explizit von Einkommen.'
+    previous:
+      de.summaryEasy.2: Es geht um die Besteuerung von Einkommen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

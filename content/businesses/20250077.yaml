@@ -1,0 +1,340 @@
+# KI-Texte zu Geschäft 25.077, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250077
+number: '25.077'
+title:
+  de: Bundesbeschluss über einen Zahlungsrahmen für die Jahre 2030-2034 zur Aufstockung des Fonds de Roulement zugunsten des gemeinnützigen Wohnungsbaus
+  fr: Arrêté fédéral relatif à un plafond de dépenses pour les années 2030-2034 destiné à augmenter la dotation du fonds de roulement en faveur de la construction de logements d’utilité publique
+  it: Decreto federale concernente un limite di spesa per gli anni 2030–2034 per aumentare la dotazione del fondo di rotazione a favore dell’edilizia abitativa di utilità pubblica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Fonds de Roulement für den gemeinnützigen Wohnungsbau bis 2034 aufstocken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, den Fonds de Roulement für den gemeinnützigen Wohnungsbau zwischen 2030 und 2034 um 150 Millionen Franken zu erhöhen.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will mehr Geld für den gemeinnützigen Wohnungsbau geben.
+      facts: [f1]
+    - text: Er will den Fonds für die Jahre 2030 bis 2034 um 150 Millionen Franken erhöhen.
+      facts: [f1]
+    - text: Der Fonds gibt Darlehen an gemeinnützige Wohnbauträger.
+      facts: [f4]
+    - text: Das Geld hilft bei preisgünstigem Wohnraum.
+      facts: [f3]
+    - text: Laut Bundesrat ist dies eine Reaktion auf Zuwanderung und Bevölkerungswachstum.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut augmenter le fonds de roulement pour la construction de logements d’utilité publique d'ici 2034.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande d’augmenter de 150 millions de francs le fonds de roulement en faveur de la construction de logements d’utilité publique entre 2030 et 2034.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut donner plus d'argent pour la construction de logements d’utilité publique.
+      facts: [f1]
+    - text: Il veut augmenter le fonds de 150 millions de francs pour les années 2030 à 2034.
+      facts: [f1]
+    - text: Le fonds accorde des prêts aux maîtres d’ouvrages d’utilité publique.
+      facts: [f4]
+    - text: L'argent aide à créer des logements à prix modérés.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, c'est une réaction à l'immigration et à la croissance démographique.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare il fondo di rotazione a favore dell’edilizia abitativa di utilità pubblica entro il 2034.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede di aumentare di 150 milioni di franchi il fondo di rotazione a favore dell’edilizia abitativa di utilità pubblica tra il 2030 e il 2034.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole dare più soldi per l’edilizia abitativa di utilità pubblica.
+      facts: [f1]
+    - text: Il Consiglio federale vuole aumentare il fondo di 150 milioni di franchi per gli anni 2030-2034.
+      facts: [f1]
+    - text: Il fondo concede mutui a committenti di utilità pubblica.
+      facts: [f4]
+    - text: Il denaro aiuta a creare alloggi a prezzi accessibili.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, è una reazione all’immigrazione e alla crescita demografica.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, den Fonds de Roulement für den gemeinnützigen Wohnungsbau zwischen 2030 und 2034 um 150 Millionen Franken zu erhöhen.
+  quote: Der Fonds de Roulement zugunsten des gemeinnützigen Wohnungsbaus soll für die Jahre 2030 bis 2034 um 150 Millionen Franken aufgestockt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist die Aufstockung eine Reaktion auf Herausforderungen durch Zuwanderung und Bevölkerungswachstum im Wohnungswesen.
+  quote: So reagiert er auf die wachsenden Herausforderungen, die sich aus dem Bevölkerungswachstum und der Zuwanderung für das Wohnungswesen ergeben.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Ziel des Bundes ist die langfristige Schaffung und Erhaltung von qualitativ gutem und preisgünstigem Wohnraum.
+  quote: Der Bund will damit dazu beitragen, dass langfristig preisgünstiger und qualitativ guter Wohnraum geschaffen und erhalten wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Fonds de Roulement vergibt verzinsliche und rückzahlbare Darlehen an gemeinnützige Wohnbauträger für verschiedene Zwecke.
+  quote: Daraus werden gemeinnützigen Wohnbauträgern verzinsliche und rückzahlbare Darlehen für den Neubau, die Erneuerung und den Kauf von Liegenschaften sowie den Erwerb von Baugrundstücken gewährt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Mit der beantragten Erhöhung soll der Fondsbestand auf über 900 Millionen Franken ansteigen.
+  quote: Mit der nun beantragten Aufstockung um 150 Millionen Franken für die Jahre 2030 bis 2034 soll der Fonds auf gut 900 Millionen Franken ansteigen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 20cb48181b62
+    kindHashes:
+      teaser: ba9ee4f6e219
+      summary: c1780eaa55e8
+      summaryEasy: 3d44bfc4ec3f
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 10060
+      outputTokens: 1626
+      seconds: 15.7
+      calls: 6
+      chf: 0.010914
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«d''ici 2034»: Der deutsche Satz sagt ''bis 2034'' als Zeitraum für den gesamten Vorgang, die französische Übersetzung suggeriert mit ''d''ici 2034'' eine Frist bis spätestens 2034, was zeitlich anders wirkt als der deutsche ''bis 2034'' im Kontext der Aufstockung über den Zeitraum'
+      kind: date
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:27+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:05ef36bc7b60ee53
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250077
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14917
+    outputTokens: 1484
+    seconds: 27.3
+    calls: 7
+    chf: 0.003577
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«bis 2034»: Der Zitat sagt «für die Jahre 2030 bis 2034», nicht «bis 2034». Der Fonds wird für den Zeitraum 2030-2034 aufgestockt, nicht bis spätestens 2034.'
+    previous:
+      de.summaryEasy.2: Er will den Fonds de Roulement bis 2034 um 150 Millionen Franken erhöhen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

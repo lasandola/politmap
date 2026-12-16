@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 23.4139, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234139
+number: '23.4139'
+title:
+  de: Diskriminierungsfreie Schichtzulagen von der Lohngleichheitsanalyse ausnehmen
+  fr: Exclure de l'analyse de l'égalité salariale les indemnités pour travail en équipe non discriminatoires
+  it: Escludere dall'analisi della parità salariale le indennità per lavoro a turni non discriminatorie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, Schichtzulagen unter bestimmten Bedingungen von der Lohngleichheitsanalyse auszunehmen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, Schichtzulagen von den relevanten Lohnbestandteilen der Lohngleichheitsanalyse auszunehmen.
+      facts: [f1]
+    - text: Laut Begründung könne ein hoher Anteil an Schichtarbeit das Ergebnis so stark verzerren, dass die Toleranzschwelle von 5% überschritten wird.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung bei der Lohngleichheitsanalyse.
+      facts: [f1]
+    - text: Schichtzulagen sollen nicht mehr mitgezählt werden.
+      facts: [f1]
+    - text: Laut Begründung verzerren Schichtzulagen sonst das Ergebnis.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande d'exclure les indemnités pour travail en équipe de l'analyse de l'égalité salariale.
+      facts: [f1]
+    summary:
+    - text: La Motion demande d'exclure les indemnités pour travail en équipe des éléments de salaire pertinents de l'analyse de l'égalité salariale.
+      facts: [f1]
+    - text: Selon le développement, une part élevée de travail en équipe pourrait fausser le résultat au point de dépasser le seuil de tolérance de 5 %.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut modifier l'analyse de l'égalité salariale.
+      facts: [f1]
+    - text: Les indemnités pour travail en équipe ne doivent plus être comptées.
+      facts: [f1]
+    - text: Selon le développement, ces indemnités faussent sinon le résultat.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di escludere le indennità per lavoro a turni dall'analisi della parità salariale a certe condizioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di escludere le indennità per lavoro a turni dalle componenti rilevanti del salario nell'analisi della parità salariale.
+      facts: [f1]
+    - text: Secondo la motivazione, un'elevata quota di lavoro a turni potrebbe distorcere il risultato al punto che la soglia di tolleranza del 5% venga superata.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un cambiamento nell'analisi della parità salariale.
+      facts: [f1]
+    - text: Le indennità per lavoro a turni non devono più essere conteggiate.
+      facts: [f1]
+    - text: Secondo la motivazione, altrimenti le indennità per lavoro a turni distorcono il risultato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, Schichtzulagen von den relevanten Lohnbestandteilen der Lohngleichheitsanalyse auszunehmen, sofern das Unternehmen die geschlechtsneutrale Ausrichtung bestätigt.
+  quote: Der Bundesrat wird beauftragt, in der Verordnung über die Überprüfung der Lohngleichheitsanalyse Schichtzulagen von den relevanten Lohnbestandteilen auszunehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein hoher Anteil an Schichtarbeit das Ergebnis der Lohngleichheitsanalyse so stark verzerren kann, dass die Toleranzschwelle von 5% überschritten wird.
+  quote: Der starke Männerüberhang verzerrt in Betrieben mit hohem Schichtarbeits-Anteil jedoch das Ergebnis der Lohngleichheitsanalyse so massiv, dass diese Betriebe die Toleranzschwelle von 5% allein aufgrund der Schichtzulagen überschreiten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen alle Vergütungselemente berücksichtigt werden, bei denen ein direktes oder indirektes Diskriminierungspotential besteht.
+  quote: müssen dabei sämtliche Vergütungselemente berücksichtigt werden, die nach der geltenden Lehre und Rechtsprechung zu Artikel 8 Absatz 3 BV und Artikel 3 GlG oder anderen Rechtsgebieten als Lohn qualifiziert werden und bei denen ein direktes oder indirektes Diskriminierungspotential besteht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Verordnung über die Überprüfung der Lohngleichheitsanalyse Ende Juni 2032 ausser Kraft tritt.
+  quote: Diese Verordnung wird auf Ende Juni 2032 zusammen mit der Analysepflicht nach GlG ausser Kraft treten (Art. 11 der Verordnung).
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit zu prüfen, ob das Anliegen durch eine Anpassung der Wegleitung zum Standard-Analyse-Tool des Bundes (Logib) umgesetzt werden kann.
+  quote: Der Bundesrat ist jedoch bereit, das Anliegen der Motion mittels einer Anpassung der Wegleitung zum Standard-Analyse-Tool des Bundes (Logib) zu prüfen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 14552e7fe42a
+    kindHashes:
+      teaser: 2c8009025299
+      summary: 6871fe478e39
+      summaryEasy: 2e632fa9ce6a
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«hoher Anteil an Schichtarbeit»: Die Zitat bezieht sich auf einen ''starken Männerüberhang'' in Betrieben mit hohem Schichtarbeits-Anteil, nicht auf den hohen Anteil an Schichtarbeit selbst als Ursache der Verzerrung.'
+    usage:
+      inputTokens: 16571
+      outputTokens: 4699
+      seconds: 272.7
+      calls: 10
+      chf: 0.02404
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«de l''analyse de l''égalité salariale»: Der deutsche Satz sagt ''unter bestimmten Bedingungen'', die französische Übersetzung lässt diese Einschränkung weg und behauptet pauschal die Ausnahme von der Analyse'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ces indemnités»: Der deutsche Satz sagt ''Schichtzulagen verzerren sonst das Ergebnis'', die französische Übersetzung fügt ''ces'' (diese) hinzu, was eine bestimmte, bereits erwähnte Art von Schichtzulagen impliziert, was im deutschen Satz nicht steht'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:44c5450c9a9ab166
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234139
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24067
+    outputTokens: 2427
+    seconds: 51.1
+    calls: 10
+    chf: 0.005784
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«sofern das Unternehmen die geschlechtsneutrale Ausrichtung bestätigt»: Die Bedingung der geschlechtsneutralen Ausrichtung steht weder im Zitat noch in den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«wenn die Zulagen für alle Geschlechter gleich sind»: Diese Bedingung steht weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.1: Die Motion fordert, Schichtzulagen von den relevanten Lohnbestandteilen der Lohngleichheitsanalyse auszunehmen, sofern das Unternehmen die geschlechtsneutrale Ausrichtung bestätigt.
+      de.summaryEasy.3: Das gilt, wenn die Zulagen für alle Geschlechter gleich sind.
+    changedSentences: 2
+    retranslated: [fr.summary.1, it.summary.1]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, Schichtzulagen von den relevanten Lohnbestandteilen der Lohngleichheitsanalyse auszunehmen.
+      - Laut Begründung könne ein hoher Anteil an Schichtarbeit das Ergebnis so stark verzerren, dass die Toleranzschwelle von 5% überschritten wird.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7391
+        outputTokens: 710
+        seconds: 15.3
+        calls: 3
+        chf: 0.001762
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5231
+        outputTokens: 1079
+        seconds: 55.2
+        calls: 3
+        chf: 0.006376
+        structuredOutput: json_schema

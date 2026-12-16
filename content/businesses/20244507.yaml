@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 24.4507, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244507
+number: '24.4507'
+title:
+  de: Verschärfung der Landesverweisung für straffällige Drittstaatsangehörige
+  fr: Renforcer les expulsions de délinquants originaires d'Etats tiers
+  it: Espulsione più severa per i cittadini di Stati terzi autori di reati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine effizientere Rückführung straffälliger Drittstaatsangehöriger durch eine stärkere Anlehnung an ein EU-Modell.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass die Landesverweisung stärker an ein EU-Modell angelehnt wird, um die Rückführung effizienter zu gestalten.
+      facts: [f2]
+    - text: Laut Begründung weise die aktuelle Umsetzung durch Gerichtsurteile und unterschiedliche kantonale Handhabungen Schwächen auf.
+      facts: [f3]
+    - text: Der Bundesrat gibt an, dass kein spezifisches EU-Modell für einen effizienteren Vollzug existiere, und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will die Landesverweisung für straffällige Personen aus Drittstaaten ändern.
+      facts: [f2]
+    - text: Sie soll sich stärker an einem Modell der EU orientieren.
+      facts: [f2]
+    - text: Das soll die Rückführung effizienter machen.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es kein solches EU-Modell.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande un renvoi plus efficace des délinquants originaires d'États tiers selon un modèle de l'UE.
+      facts: [f2]
+    summary:
+    - text: La Motion demande que l'expulsion soit davantage inspirée d'un modèle de l'UE afin de rendre le renvoi plus efficace.
+      facts: [f2]
+    - text: Selon le développement, la mise en œuvre actuelle présente des faiblesses en raison de décisions de justice et de différences de pratique entre les cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral indique qu'il n'existe aucun modèle spécifique à l'UE pour un meilleur exécution et propose le Rejet de la Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une Motion veut changer l'expulsion des délinquants originaires d'États tiers.
+      facts: [f2]
+    - text: Elle doit s'inspirer davantage d'un modèle de l'UE.
+      facts: [f2]
+    - text: Cela doit rendre le renvoi plus efficace.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, un tel modèle de l'UE n'existe pas.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un rimpatrio più efficiente dei cittadini di Stati terzi autori di reati basato su un modello UE.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che l'espulsione sia maggiormente allineata a un modello UE per rendere il rimpatrio più efficiente.
+      facts: [f2]
+    - text: Secondo la motivazione, l'attuale attuazione presenta lacune a causa di sentenze giudiziarie e differenti prassi cantonali.
+      facts: [f3]
+    - text: Il Consiglio federale afferma che non esiste alcun modello specifico dell'UE per un'esecuzione più efficiente e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare l'espulsione per chi commette reati.
+      facts: [f2]
+    - text: Deve basarsi di più su un modello dell'UE.
+      facts: [f2]
+    - text: Questo deve rendere il rimpatrio più efficiente.
+      facts: [f2]
+    - text: Secondo il Consiglio federale non esiste un tale modello UE.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, dass die Landesverweisung stärker an ein EU-Modell angelehnt wird, um die Rückführung effizienter zu gestalten.
+  quote: Die Anwendung der Landesverweisung stärker an das EU-Modell angelehnt wird, welches unter bestimmten Voraussetzungen eine effizientere Rückführung ermöglicht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Umsetzung der Landesverweisung durch Gerichtsurteile und unterschiedliche kantonale Handhabungen Schwächen aufweise.
+  quote: Die bisherige Umsetzung der Landesverweisung gemäss StGB zeigt erhebliche Schwächen. Gerichtsurteile und unterschiedliche Handhabungen in den Kantonen erschweren die konsequente Umsetzung, obwohl die Ausschaffungsinitiative vom Volk klar angenommen wurde.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es kein spezifisches EU-Modell, welches einen effizienteren Vollzug der Wegweisung aufgrund strafrechtlicher Sanktionen ermöglichen würde.
+  quote: Es besteht kein spezifisches EU-Modell, mit dem ein effizienterer Vollzug einer Wegweisung aufgrund einer strafrechtlichen Sanktion ermöglicht würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d4957329e1c3
+    kindHashes:
+      teaser: 4e47d9bd1e8f
+      summary: 30ecda89e4fe
+      summaryEasy: 5fd837a83ba7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5331
+      outputTokens: 1072
+      seconds: 25.4
+      calls: 3
+      chf: 0.006415
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«un meilleur exécution»: Der deutsche Satz sagt ''effizienteren Vollzug'', nicht ''bessere Durchführung/Exekution''; ''exécution'' ist im juristischen Kontext irreführend (Hinrichtung), korrekt wäre ''exécution'' im Sinne von Vollzug, aber ''meilleur exécution'' ist grammatikalisch falsch (männlich statt weiblich: ''meilleure exécution'') und semantisch abweichend'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«basato su un modello UE»: Der deutsche Satz sagt ''durch eine stärkere Anlehnung an ein EU-Modell'', die Übersetzung sagt ''basato su'' (basiert auf), was stärkere Konformität impliziert als ''Anlehnung'''
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«per chi commette reati»: Der deutsche Satz sagt ausdrücklich ''für straffällige Personen aus Drittstaaten'', die Übersetzung lässt ''aus Drittstaaten'' weg'
+      kind: omission
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Überarbeitung der rechtlichen Grundlagen der Landesverweisung, um eine automatische Rückführung von straffälligen Drittstaatsangehörigen bei schweren oder wiederholten Straftaten ohne weitere Asylprüfungen zu gewährleisten.
+  quote: 'Der Bundesrat wird beauftragt, die rechtlichen Grundlagen der Landesverweisung gemäss Artikel 66a und 66abis des Strafgesetzbuches (StGB) zu überarbeiten und zu ergänzen, um sicherzustellen, dass: Straffällige Drittstaatsangehörige automatisch zurückgeführt werden, wenn sie eine schwere Straftat begangen haben oder wiederholt straffällig geworden sind, ohne dass weitere Asylprüfungen notwendig sind.'
+  reason: Zitat hat 402 Zeichen
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/sr/session_5216/20261216T123047Z
+  downloadedAt: '2026-12-16T12:31:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:10eafe57e7981c7a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244507
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10040
+    outputTokens: 1622
+    seconds: 26.4
+    calls: 4
+    chf: 0.002657
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

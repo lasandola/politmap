@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 24.4165, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244165
+number: '24.4165'
+title:
+  de: Kurzzeitvermietungen. Die Wohnungsnot nicht zusätzlich verschärfen
+  fr: Locations de courte durée. Ne pas aggraver la pénurie de logements
+  it: Affitti brevi. Non aggravare la carenza di alloggi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Grundlagen für die Erhebung von Daten über Kurzzeitvermietungen schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion will die Erhebung von Daten über Kurzzeitvermietungen ermöglichen, um unlauteren Wettbewerb bei Wohnungsnot zu verhindern.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will Daten über Kurzzeitvermietungen sammeln.
+      facts: [f1]
+    - text: Das soll unfairen Wettbewerb bei Wohnungsnot verhindern.
+      facts: [f1]
+    - text: Der Bundesrat hält nationale Statistiken nicht für notwendig.
+      facts: [f6]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral crée les bases pour une collecte de données sur les locations de courte durée.
+      facts: [f1]
+    summary:
+    - text: La Motion veut permettre la collecte de données sur les locations de courte durée afin d'éviter une concurrence déloyale en temps de pénurie de logement.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut collecter des données sur les locations de courte durée.
+      facts: [f1]
+    - text: Cela doit éviter une concurrence déloyale lors de la pénurie de logement.
+      facts: [f1]
+    - text: Le Conseil fédéral juge des statistiques nationales non nécessaires.
+      facts: [f6]
+    - text: Il propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale getti le basi per una raccolta di dati sugli affitti brevi.
+      facts: [f1]
+    summary:
+    - text: La mozione mira a consentire la raccolta di dati sugli affitti brevi per scongiurare la concorrenza sleale in tempi di carenza di alloggi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole raccogliere dati sugli affitti brevi.
+      facts: [f1]
+    - text: Questo deve evitare la concorrenza sleale durante la carenza di alloggi.
+      facts: [f1]
+    - text: Il Consiglio federale non ritiene necessarie statistiche nazionali.
+      facts: [f6]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Grundlagen für die Erhebung von Daten über Kurzzeitvermietungen schaffen, um unlauteren Wettbewerb bei Wohnungsnot zu verhindern.
+  quote: Der Bundesrat wird beauftragt, die Grundlagen für die Erhebung von Daten über Kurzeitvermietungen zu schaffen, damit es bei Wohnungsnot nicht zu unlauterem Wettbewerb kommt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Online-Plattformen für Kurzzeitvermietungen europaweit dafür kritisiert werden, die Wohnungsnot zu verschärfen.
+  quote: Europaweit wird kritisiert, dass Online-Plattformen für Kurzzeitvermietungen wie Airbnb, Booking.com, Expedia und TripAdvisor die Wohnungsnot zusätzlich verschärfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte sich die Schweiz an einer EU-Verordnung orientieren, die eine digitale Infrastruktur zur Erhebung und zum Austausch von Daten vorsieht.
+  quote: Die Schweiz könnte sich an dieser Verordnung orientieren, denn bisher gibt es in unserem Land keine Datenbank mit Informationen über Kurzzeitvermietungen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass der Bund die digitale Infrastruktur für die Datenerhebung schafft und die Daten für die Kantone aufbereitet.
+  quote: Der Bund kann hingegen die digitale Infrastruktur schaffen, die es für die Erhebung und den unbürokratischen Austausch der Daten braucht, und die Daten für die Kantone aufbereiten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegen die Kompetenzen im Zusammenhang mit den Buchungsplattformen hauptsächlich bei den Kantonen, Städten und Gemeinden.
+  quote: Die Kompetenzen im Zusammenhang mit den Buchungsplattformen liegen hauptsächlich bei den Kantonen, Städten und Gemeinden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet weitergehende Datenerhebungen und Statistiken auf nationaler Ebene als nicht notwendig.
+  quote: Weitergehende Datenerhebungen und Statistiken zu diesem Thema erachtet der Bundesrat auf nationaler Ebene nicht als notwendig.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 32fa50f6c862
+    kindHashes:
+      teaser: 01b7f9d725ed
+      summary: 4552026275c5
+      summaryEasy: bd0d6048ef55
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4518
+      outputTokens: 639
+      seconds: 16.7
+      calls: 3
+      chf: 0.004628
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:02a0dc5ab1a4b2da
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244165
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10894
+    outputTokens: 1283
+    seconds: 29.1
+    calls: 5
+    chf: 0.002692
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

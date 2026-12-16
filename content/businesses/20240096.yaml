@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 24.096, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240096
+number: '24.096'
+title:
+  de: Bundesgesetz über die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen. Änderung (Allgemeinverbindlicherklärung von Mindestlöhnen, die unter kantonalen Mindestlöhnen liegen)
+  fr: Loi fédérale permettant d’étendre le champ d’application de la convention collective de travail. Modification (Extension de salaires minimaux inférieurs aux salaires minimaux cantonaux)
+  it: Legge federale concernente il conferimento del carattere obbligatorio generale al contratto collettivo di lavoro. Modifica (Conferimento del carattere obbligatorio generale ai salari minimi inferiori ai salari minimi cantonali)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat befasst sich mit dem Verhältnis zwischen unterschiedlichen Mindestlöhnen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt eine Änderung des Bundesgesetzes über die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen vor.
+      facts: [f4]
+    summaryEasy:
+    - text: Es geht um verschiedene Mindestlöhne.
+      facts: [f1]
+    - text: Der Bundesrat schlägt eine Änderung eines Gesetzes vor.
+      facts: [f4]
+    - text: Mindestlöhne in Gesamtarbeitsverträgen sollen auch unter kantonalen Mindestlöhnen gelten können.
+      facts: [f4]
+    - text: Der Bundesrat empfiehlt, diese Änderung nicht anzunehmen.
+      facts: [f6]
+    - text: Laut Bundesrat widerspricht die Änderung Grundsätzen der Schweizer Rechtsordnung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral s'occupe du rapport entre différents salaires minimaux.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose une modification de la loi fédérale permettant d’étendre le champ d’application de la convention collective de travail (LECCT).
+      facts: [f4]
+    summaryEasy:
+    - text: Il s'agit de différents salaires minimaux.
+      facts: [f1]
+    - text: Le Conseil fédéral propose de modifier une loi.
+      facts: [f4]
+    - text: Les salaires minimaux des CCT pourraient s'appliquer même s'ils sont inférieurs aux salaires minimaux cantonaux.
+      facts: [f4]
+    - text: Le Conseil fédéral recommande de ne pas adopter cette modification.
+      facts: [f6]
+    - text: Selon le Conseil fédéral, la modification contredit des principes de l'ordre juridique suisse.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale esamina il rapporto tra diversi salari minimi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone una modifica della Legge federale concernente il conferimento del carattere obbligatorio generale al contratto collettivo di lavoro.
+      facts: [f4]
+    summaryEasy:
+    - text: Si tratta di diversi salari minimi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di cambiare una legge.
+      facts: [f4]
+    - text: I salari minimi dei CCL dovrebbero valere anche se inferiori a quelli cantonali.
+      facts: [f4]
+    - text: Il Consiglio federale raccomanda di respingere questa modifica.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, la modifica contrasta con i principi dell'ordinamento giuridico svizzero.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage befasst sich mit der Regelung des Verhältnisses zwischen unterschiedlichen Mindestlöhnen.
+  quote: Bundesrat unterbreitet Vorlage zur Regelung des Verhältnisses zwischen unterschiedlichen Mindestlöhnen
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Aktuell ist eine Allgemeinverbindlicherklärung von Mindestlöhnen in einem Gesamtarbeitsvertrag nicht möglich, wenn diese niedriger sind als die kantonalen Mindestlöhne.
+  quote: Folglich ist momentan eine Allgemeinverbindlicherklärung von Mindestlöhnen in einem GAV nicht möglich, wenn diese niedriger sind als die in kantonalen Gesetzen festgelegten Mindestlöhne.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, das AVEG so zu ändern, dass eine Allgemeinverbindlicherklärung von Mindestlöhnen in Gesamtarbeitsverträgen auch dann möglich ist, wenn diese unter kantonalen Mindestlöhnen liegen.
+  quote: Der Bundesrat schlägt eine Änderung des AVEG vor, damit eine Allgemeinverbindlicherklärung von Mindestlöhnen in GAV möglich wird, auch wenn diese unter den in kantonalen Gesetzen festgelegten Mindestlöhnen liegen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat widerspricht die vorgeschlagene Änderung mehreren Grundsätzen der Schweizer Rechtsordnung, unter anderem der Kompetenzverteilung zwischen Bund und Kantonen.
+  quote: In seiner Botschaft zeigt er jedoch auf, dass eine solche Änderung mehreren Grundsätzen der Schweizer Rechtsordnung widerspricht. So verstösst sie beispielsweise gegen die Kompetenzverteilung zwischen dem Bund und den Kantonen
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt, die Änderung nicht anzunehmen.
+  quote: Der Bundesrat empfiehlt daher wie auch schon in der Vernehmlassungvorlage, diese Änderung nicht anzunehmen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c4970e7f98c8
+    kindHashes:
+      teaser: 59eeca79bff5
+      summary: 52c345fec37b
+      summaryEasy: 576a29e63b98
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4885
+      outputTokens: 709
+      seconds: 24.1
+      calls: 3
+      chf: 0.005058
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dovrebbero valere»: Der deutsche Satz sagt «sollen ... gelten können», die Übersetzung sagt «dovrebbero valere» (sollten gelten), lässt das «können» weg und schwächt den Modalcharakter'
+      kind: proposal
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c6d766d134aaad59
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240096
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6991
+    outputTokens: 1264
+    seconds: 25.9
+    calls: 4
+    chf: 0.001904
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

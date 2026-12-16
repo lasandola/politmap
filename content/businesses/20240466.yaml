@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 24.466, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240466
+number: '24.466'
+title:
+  de: Gleichbehandlung von privaten Rundfunkanbietern und privaten Online-Anbietern
+  fr: Egalité de traitement entre les diffuseurs privés et les diffuseurs privés qui opèrent en ligne
+  it: Parità di trattamento tra emittenti radiotelevisive private e offerenti online privati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Zulassung von politischer Werbung für private Rundfunkanbieter.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Anpassung des Bundesgesetzes über Radio- und Fernsehen, um privaten Rundfunkanbietern politische Werbung im Werbebereich zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung verbietet das aktuelle Gesetz diese Werbung für alle konzessionierten Programmanbieter, während sie im Online- und Printbereich zulässig ist.
+      facts: [f2, f3]
+    - text: Die Massnahme soll laut Begründung die Wettbewerbsfähigkeit privater Radios und Fernsehen durch Zusatzeinnahmen steigern.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung des Gesetzes über Radio und Fernsehen.
+      facts: [f1]
+    - text: Private Radios und Fernsehen sollen politische Werbung schalten dürfen.
+      facts: [f1]
+    - text: Laut Begründung ist diese Werbung für alle konzessionierten Anbieter verboten.
+      facts: [f2]
+    - text: Laut Begründung ist sie im Internet und in Zeitungen erlaubt.
+      facts: [f3]
+    - text: Laut Begründung sollen die privaten Anbieter so mehr Geld verdienen.
+      facts: [f4]
+    - text: Das soll laut Begründung ihre Wettbewerbsfähigkeit steigern.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande d'autoriser la publicité politique pour les diffuseurs privés.
+      facts: [f1]
+    summary:
+    - text: L'Iv.pa. demande une adaptation de la loi fédérale sur la radio et la télévision (LRTV) afin de permettre aux diffuseurs privés de faire de la publicité à caractère politique dans le secteur publicitaire.
+      facts: [f1]
+    - text: Selon le développement, la loi actuelle interdit cette publicité à tous les diffuseurs titulaires d'une concession, alors qu'elle est autorisée en ligne et dans la presse papier.
+      facts: [f2, f3]
+    - text: Selon le développement, la mesure doit accroître la compétitivité des radios et télévisions privées grâce à des recettes supplémentaires.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier la loi sur la radio et la télévision.
+      facts: [f1]
+    - text: Les radios et télévisions privées devraient pouvoir diffuser de la publicité politique.
+      facts: [f1]
+    - text: Selon le développement, cette publicité est interdite pour tous les diffuseurs avec concession.
+      facts: [f2]
+    - text: Selon le développement, elle est autorisée sur Internet et dans les journaux.
+      facts: [f3]
+    - text: Selon le développement, les diffuseurs privés devraient ainsi gagner plus d'argent.
+      facts: [f4]
+    - text: Cela doit, selon le développement, augmenter leur compétitivité.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di consentire la pubblicità politica per gli emittenti privati.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede un adeguamento della legge federale sulla radiotelevisione per consentire agli emittenti privati di diffondere pubblicità politica nel settore pubblicitario.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge attuale vieta tale pubblicità per tutti gli emittenti concessionari, mentre è ammessa nel settore online e della stampa.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la misura dovrebbe aumentare la competitività delle radiotelevisioni private attraverso entrate supplementari.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la legge sulla radiotelevisione.
+      facts: [f1]
+    - text: Le radiotelevisioni private dovrebbero poter diffondere pubblicità politica.
+      facts: [f1]
+    - text: Secondo la motivazione, questa pubblicità è vietata per tutti gli emittenti concessionari.
+      facts: [f2]
+    - text: Secondo la motivazione, è invece permessa su Internet e sui giornali.
+      facts: [f3]
+    - text: Secondo la motivazione, così gli emittenti privati guadagnerebbero di più.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò dovrebbe aumentare la loro competitività.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Anpassung des Bundesgesetzes über Radio- und Fernsehen, um privaten Rundfunkanbietern politische Werbung im Werbebereich zu ermöglichen.
+  quote: Es sei Artikel 10 Absatz 1 Buchstabe d des Bundesgesetzes über Radio- und Fernsehen (RTVG) und allenfalls weitere Artikel so anzupassen, dass die privaten Rundfunkanbieter im Werbebereich den privaten Online-Anbietern gleichgestellt werden, sodass für sie politische Werbung zulässig wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung verbietet das aktuelle Radio- und Fernsehgesetz politische Werbung für alle konzessionierten Programmanbieter, sowohl für öffentlich-rechtliche als auch für private.
+  quote: Das aktuelle Radio- und Fernsehgesetz verbietet allen konzessionierten öffentlich-rechtlichen wie privaten Programmanbietern politische Werbung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass politische Werbung im privatwirtschaftlich geregelten Online- und Printbereich zulässig ist.
+  quote: Diese ist aber im privatwirtschaftlich geregelten, mindestens so öffentlichkeitsrelevanten Online- und Printbereich zulässig.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Zulassung politischer Werbung soll laut Begründung die Wettbewerbsfähigkeit privater Radios und Fernsehen durch Zusatzeinnahmen steigern.
+  quote: Die Zulassung von Werbung mit politischem Inhalt - selbstverständlich im Rahmen der Absicht des Gesetzgebers gemäss Artikel 4 und 5 RTVG - würde eine Lücke im hart umkämpften Werbemarkt schliessen und für die privaten Radios und Fernsehen im Sinne ihrer Wettbewerbsfähigkeit erhebliche Zusatzeinnahmen generieren.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4d2f433ca446
+    kindHashes:
+      teaser: ad585342cf6a
+      summary: be02f6043d2d
+      summaryEasy: d7814be46936
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5775
+      outputTokens: 906
+      seconds: 18.5
+      calls: 3
+      chf: 0.006183
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:fe412b80e8330fbf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240466
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 9138
+    outputTokens: 1646
+    seconds: 32.4
+    calls: 5
+    chf: 0.002486
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 24.4141, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244141
+number: '24.4141'
+title:
+  de: Humusierung als Bestattungsart zulassen?
+  fr: Autoriser l'humusation comme modalité funéraire ?
+  it: Autorizzare la terramazione come modalità funeraria?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Zulassung der Humusierung als Bestattungsart.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt eine Prüfung, ob die Humusierung als alternative Bestattungsart eingeführt werden kann und welchen Nutzen dies hätte. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Ein Postulat fragt nach einer neuen Bestattungsart.
+      facts: [f1]
+    - text: Laut Begründung werden Überreste innerhalb von zwölf Monaten zu Humus.
+      facts: [f2]
+    - text: Laut Begründung ist die Methode umweltfreundlich und kostengünstig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral un rapport sur l'autorisation de l'humusation comme modalité funéraire.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande d'examiner si l'humusation peut être introduite comme modalité funéraire alternative et quel en serait l'intérêt. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Un Po. demande une nouvelle modalité funéraire.
+      facts: [f1]
+    - text: Selon le développement, les corps deviennent de l'humus en douze mois.
+      facts: [f2]
+    - text: Selon le développement, cette méthode est écologique et économique.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un rapporto sull'autorizzazione della terramazione come modalità funeraria.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede di esaminare se la terramazione possa essere introdotta come modalità funeraria alternativa e quale sarebbe il vantaggio. Il Consiglio federale ne chiede di respingere.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Un Postulato chiede una nuova modalità funeraria.
+      facts: [f1]
+    - text: Secondo la motivazione, i resti diventano humus entro dodici mesi.
+      facts: [f2]
+    - text: Secondo la motivazione, il metodo è ecologico ed economico.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die Humusierung als alternative Bestattungsart eingeführt werden kann und welchen Nutzen dies hätte.
+  quote: Der Bundesrat wird beauftragt, einen Bericht darüber vorzulegen, ob die Humusierung als Alternative zu den derzeit zulässigen Bestattungsarten eingeführt werden könnte und welchen Nutzen die Einführung hätte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Humusierung wird als Prozess beschrieben, bei dem menschliche Überreste innerhalb von zwölf Monaten in Humus umgewandelt werden.
+  quote: Es ist ein kontrollierter Prozess, bei dem die sterblichen Überreste eines Menschen durch Mikroorganismen in einem Kompost aus zerhäckseltem Baumschnitt innerhalb von zwölf Monaten in gesunden und fruchtbaren Humus umgewandelt werden
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Humusierung umweltfreundlich und kostengünstig sei.
+  quote: Diese Praxis ist umweltfreundlich, da keine giftigen Stoffe in die Atmosphäre, den Boden oder das Grundwasser gelangen und keine fossile Energie verbraucht wird. Ausserdem ist sie kostengünstig, da kein Sarg nötig ist und keine Kosten für die Einbalsamierung, das Grab und die Grabpflege anfallen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für das Bestattungswesen bei den Kantonen und Gemeinden.
+  quote: Das Bestattungswesen liegt in der Kompetenz der Kantone und der Gemeinden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b5c61942c2ac
+    kindHashes:
+      teaser: 393debdf20f2
+      summary: 2c94f30667ca
+      summaryEasy: 3c231d3d7765
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4311
+      outputTokens: 721
+      seconds: 32.4
+      calls: 3
+      chf: 0.00475
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht ''neu'', sondern nur ''eine Bestattungsart'''
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les corps»: Der deutsche Satz sagt ''Überreste'', nicht ''die Leichen/Körper'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«ne chiede di respingere»: Der deutsche Satz sagt ''beantragt die Ablehnung'' (des Postulats), die Übersetzung sagt ''ne chiede di respingere'' (er bittet, es abzulehnen) – das ''ne'' bezieht sich grammatikalisch auf die terramazione/Humusierung, nicht auf das Postulat. Der Bundesrat beantragt die Ablehnung des Postulats, nicht der Humusierung.'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5b4b58f54fdfb990
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244141
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9759
+    outputTokens: 1189
+    seconds: 20.0
+    calls: 5
+    chf: 0.002427
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

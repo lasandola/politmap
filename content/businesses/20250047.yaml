@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 25.047, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250047
+number: '25.047'
+title:
+  de: Bundesgesetz über die politischen Rechte. Änderung
+  fr: Loi fédérale sur les droits politiques. Modification
+  it: Legge federale sui diritti politici. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will verschiedene Änderungen am Bundesgesetz über die politischen Rechte vornehmen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, Volksabstimmungen bei schweren Störungen der Stimmabgabe, Ergebnisermittlung oder Willensbildung verschieben oder absagen zu können.
+      facts: [f2]
+    - text: Zudem sollen die selbständige Stimmabgabe für blinde und sehbehinderte Personen sowie die elektronische Unterschriftensammlung versuchsweise erleichtert werden.
+      facts: [f3, f6]
+    - text: Weitere Änderungen betreffen die Plausibilitätsprüfung beim E-Counting, die Beschwerdemöglichkeiten beim Bundesgericht und die Angaben von Initiativkomitees.
+      facts: [f4, f5, f7]
+    - text: Die erste Abstimmung im Jahr soll künftig frühestens am 22. Februar stattfinden.
+      facts: [f8]
+    summaryEasy:
+    - text: Der Bundesrat will das Gesetz über die politischen Rechte ändern.
+      facts: [f1]
+    - text: Er will Abstimmungen bei schweren Störungen verschieben oder absagen.
+      facts: [f2]
+    - text: Blinde und sehbehinderte Menschen sollen einfacher selbst abstimmen können.
+      facts: [f3]
+    - text: Die elektronische Sammlung von Unterschriften soll versuchsweise möglich sein.
+      facts: [f6]
+    - text: Beim elektronischen Auszählen von Stimmen ist eine Prüfung vorgeschrieben.
+      facts: [f5]
+    - text: Die erste Abstimmung im Jahr findet frühestens am 22. Februar statt.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut apporter diverses modifications à la loi fédérale sur les droits politiques.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande à pouvoir reporter ou annuler des votations populaires en cas de graves perturbations du vote, de l'établissement des résultats ou de la formation de la volonté.
+      facts: [f2]
+    - text: De plus, le vote autonome pour les personnes aveugles et malvoyantes ainsi que la récolte électronique de signatures devraient être facilités à titre expérimental.
+      facts: [f3, f6]
+    - text: D'autres modifications concernent la plausibilisation lors du e-counting, les possibilités de recours auprès du Tribunal fédéral et les informations des comités d'initiative.
+      facts: [f4, f5, f7]
+    - text: La première votation de l'année devra désormais avoir lieu au plus tôt le 22 février.
+      facts: [f8]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la loi fédérale sur les droits politiques.
+      facts: [f1]
+    - text: Il veut reporter ou annuler des votations en cas de graves perturbations.
+      facts: [f2]
+    - text: Les personnes aveugles et malvoyantes doivent pouvoir voter plus facilement seules.
+      facts: [f3]
+    - text: La récolte électronique de signatures doit être possible à titre expérimental.
+      facts: [f6]
+    - text: Un contrôle est prescrit pour le comptage électronique des voix.
+      facts: [f5]
+    - text: La première votation de l'année a lieu au plus tôt le 22 février.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende apportare diverse modifiche alla legge federale sui diritti politici.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di poter differire o annullare le votazioni popolari in caso di gravi turbamenti dell'espressione del voto, dello spoglio o della formazione della volontà.
+      facts: [f2]
+    - text: Inoltre, si intende facilitare l'espressione autonoma del voto per le persone cieche o ipovedenti e, a titolo sperimentale, la raccolta elettronica delle firme.
+      facts: [f3, f6]
+    - text: Ulteriori modifiche riguardano il controllo della plausibilità nell'e-counting, le possibilità di ricorso presso il Tribunale federale e le indicazioni dei comitati d'iniziativa.
+      facts: [f4, f5, f7]
+    - text: In futuro, la prima votazione dell'anno non dovrà tenersi prima del 22 febbraio.
+      facts: [f8]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare la legge federale sui diritti politici.
+      facts: [f1]
+    - text: Vuole poter spostare o annullare le votazioni in caso di gravi disturbi.
+      facts: [f2]
+    - text: Le persone cieche o ipovedenti devono poter votare più facilmente da sole.
+      facts: [f3]
+    - text: La raccolta elettronica di firme deve essere possibile a titolo sperimentale.
+      facts: [f6]
+    - text: Per il conteggio elettronico dei voti è prevista una verifica.
+      facts: [f5]
+    - text: La prima votazione dell'anno si tiene al più presto il 22 febbraio.
+      facts: [f8]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft zu verschiedenen Änderungen des Bundesgesetzes über die politischen Rechte verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 30. April 2025 die Botschaft zu verschiedenen Änderungen des Bundesgesetzes über die politischen Rechte (BPR) verabschiedet
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll er ermächtigt werden, Volksabstimmungen bei schweren Störungen der Stimmabgabe, Ergebnisermittlung oder Willensbildung zu verschieben oder abzusagen.
+  quote: In Umsetzung der Motion 20.3419 soll der Bundesrat ausdrücklich ermächtigt werden, unter strengen Voraussetzungen eine angesetzte Volksabstimmung zu verschieben oder abzusagen. Dies soll aber nur dann möglich sein, wenn eine schwere Störung der Stimmabgabe, der Ergebnisermittlung oder der Willensbildung der Stimmberechtigten eingetreten ist oder unmittelbar droht.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Blinden und sehbehinderten Stimmberechtigten soll die selbständige Stimmabgabe unter Wahrung des Stimmgeheimnisses erleichtert werden.
+  quote: Blinden und sehbehinderten Stimmberechtigten soll es künftig insbesondere bei eidgenössischen Volksabstimmungen leichter möglich sein, ihre Stimme unter Wahrung des Stimmgeheimnisses selbständig abzugeben
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Bei kantonsübergreifenden Unregelmässigkeiten oder Fehlern von Bundesbehörden soll eine direkte Beschwerde an das Bundesgericht möglich sein.
+  quote: Falls jedoch Unregelmässigkeiten gerügt werden, die sich mutmasslich kantonsübergreifend auswirken oder von einer Verwaltungsbehörde des Bundes ausgehen, soll künftig die direkte Beschwerde an das Bundesgericht möglich sein
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Beim elektronischen Auszählen von Stimmzetteln (E-Counting) soll künftig eine gesetzliche Plausibilitätsprüfung vorgeschrieben sein.
+  quote: Beim sogenannten E-Counting, d.h. der elektronischen Erfassung und Auszählung von Stimmzetteln, muss künftig von Gesetzes wegen eine Plausibilitätsprüfung durchgeführt werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Es soll eine gesetzliche Grundlage für Versuche zur elektronischen Unterschriftensammlung bei Volksinitiativen, fakultativen Referenden und Nationalratswahl-Vorschlägen geschaffen werden.
+  quote: Im BPR wird eine gesetzliche Grundlage geschaffen, die versuchsweise die elektronische Unterschriftensammlung (E-Collecting) erlaubt. Die Versuche sollen bei fakultativen Referenden, Volksinitiativen und bei Wahlvorschlägen für die Nationalratswahlen möglich sein.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Mitglieder von Initiativkomitees sollen künftig ihren Wohnort und das Geburtsjahr anstelle ihrer Adresse angeben müssen.
+  quote: Die Mitglieder eines Initiativkomitees sollen anstelle ihrer Adresse künftig ihren Wohnort und das Geburtsjahr angeben müssen
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Verordnung über die politischen Rechte soll so geändert werden, dass die erste Abstimmung im Jahr frühestens am 22. Februar stattfindet.
+  quote: Künftig wird die erste Abstimmung frühestens auf den 22. Februar, in den meisten Fällen aber im März zu liegen kommen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 606 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: b1f0cb89af74
+    kindHashes:
+      teaser: bfe7e5ae3b50
+      summary: 08817aa6e4f9
+      summaryEasy: 89ba126aea37
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6069
+      outputTokens: 1603
+      seconds: 24.6
+      calls: 3
+      chf: 0.00845
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«loi fédérale sur les droits politiques»: Der deutsche Satz sagt «Gesetz über die politischen Rechte», nicht «Bundesgesetz». Die amtlichen Angaben zeigen aber, dass der amtliche Titel «Loi fédérale sur les droits politiques» lautet, also ist dies die amtliche Bezeichnung gemäss Begriffsliste-Erlaubnis.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«comptage électronique des voix»: Der deutsche Satz sagt «elektronisches Auszählen von Stimmen», was E-Counting meint. «Comptage électronique des voix» bedeutet aber «elektronisches Zählen der Stimmen», was auf elektronische Stimmabgabe hindeuten könnte, nicht auf die Plausibilitätsprüfung beim E-Counting. Zudem sagt der deutsche Satz eine Prüfung sei «vorgeschrieben», während das Französische «Un contrôle est prescrit» sagt – aber «contrôle» ist weniger spezifisch als «Plausibilitätsprüfung».'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«a lieu»: Der deutsche Satz sagt «soll künftig frühestens» (Zukunft, Modalität), das Französische sagt «a lieu» (Präsens, als feststehende Tatsache). Es fehlt «désormais»/«künftig» und das Modalverb «soll»/«devra».'
+      kind: date
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«devono poter votare più facilmente»: Der deutsche Satz sagt ''sollen einfacher selbst abstimmen können'' (Ziel/Erleichterung durch den Gesetzentwurf), die Übersetzung sagt ''devono poter'' (müssen können), was einen Zwang oder bestehenden Anspruch suggeriert statt einer geplanten Erleichterung.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«deve essere possibile»: Der deutsche Satz sagt ''soll versuchsweise möglich sein'' (soll ermöglicht werden), die Übersetzung sagt ''deve essere possibile'' (muss möglich sein), was einen bestehenden Zustand oder stärkeren Zwang suggeriert statt einer geplanten Änderung.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«si tiene»: Der deutsche Satz sagt ''findet frühestens am 22. Februar statt'' (Zukunft/Planung), die Übersetzung sagt ''si tiene'' (findet statt/Präsens), was einen bestehenden festen Zeitpunkt suggeriert statt einer künftigen Regelung.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:30+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:99a0f69be697b1b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250047
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260045
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8220
+    outputTokens: 2010
+    seconds: 49.6
+    calls: 4
+    chf: 0.002448
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

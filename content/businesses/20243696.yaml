@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 24.3696, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243696
+number: '24.3696'
+title:
+  de: Lärmradargeräte. Gesetzliche Grundlagen schaffen
+  fr: Créer les bases légales pour les radars antibruit
+  it: Radar acustici. Creare il quadro legale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat gesetzliche Grundlagen für den Einsatz von Lärmradargeräten schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung rechtlicher Grundlagen, um Fahrzeuge mit übermässigem Lärm zu erfassen und die Lenkenden zu büssen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion will neue Gesetze für Lärmradargeräte.
+      facts: [f1]
+    - text: Diese Geräte sollen zu laute Fahrzeuge finden.
+      facts: [f2]
+    - text: Die Fahrer sollen dann eine Busse bezahlen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral crée les bases légales pour l'utilisation de radars antibruit.
+      facts: [f1]
+    summary:
+    - text: La Motion demande la création de bases légales pour détecter les véhicules produisant un bruit excessif et sanctionner les conducteurs par une amende. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles lois pour les radars antibruit.
+      facts: [f1]
+    - text: Ces appareils doivent trouver les véhicules trop bruyants.
+      facts: [f2]
+    - text: Les conducteurs doivent alors payer une amende.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei le basi legali per l'impiego di radar acustici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di basi legali per rilevare i veicoli con rumore eccessivo e multare i conducenti. Il Consiglio federale ne propone il respingere.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove leggi per i radar acustici.
+      facts: [f1]
+    - text: Questi apparecchi devono trovare i veicoli troppo rumorosi.
+      facts: [f2]
+    - text: I conducenti devono poi pagare una multa.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die gesetzlichen Grundlagen für den Einsatz von Lärmradargeräten zu schaffen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen für den Einsatz von Lärmradargeräten («Lärmblitzern») zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, Fahrzeuge mit übermässigem Lärm zu erfassen und die Lenkenden zu büssen.
+  quote: Fahrzeuge, die übermässigen Lärm verursachen, sollen mit Lärmradargeräten erfasst und die Fahrzeuglenkenden gebüsst werden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Pilotprojekt in Genf die technische Machbarkeit der Erfassung von Lärmspitzen und Nummernschildern bestätigt hat.
+  quote: Das vom BAFU im 2023 durchgeführte Pilotprojekt in Genf verlief positiv und bestätigte die technische Machbarkeit. Der Lärmradar konnte unnötige Lärmspitzen identifizieren und die Nummernschilder der zu lauten Fahrzeuge erfassen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut einem Empa-Bericht wäre ein Schwellenwert von 82 dB für Personenwagen und Motorräder angemessen.
+  quote: Der im Bericht vorgeschlagene Schwellenwert von 82 dB für Personenwagen und Motorräder sieht eine genügende Sicherheitsmarge vor, sodass wirklich nur die lautesten Fahrzeuge erfasst würden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Schaffung rechtlicher Grundlagen mit Herausforderungen wie unterschiedlichen Grenzwerten je nach Fahrzeugkategorie verbunden.
+  quote: Die Schaffung von rechtlichen Grundlagen zur Einführung von «Lärmblitzern» ist mit Herausforderungen verbunden. Dazu gehören beispielsweise die unterschiedlichen rechtlichen Anforderungen an die Lärmgrenzwerte je nach Fahrzeugkategorie
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e0aaa9980d12
+    kindHashes:
+      teaser: ddf16fbeb30f
+      summary: 0d713ed70776
+      summaryEasy: 3849142f543a
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4234
+      outputTokens: 552
+      seconds: 17.2
+      calls: 3
+      chf: 0.004196
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:581e96a5c6f02ca1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243696
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661004'
+    business: 20250317
+    de:
+      name: Basel-Landschaft
+      abbreviation: BL
+    fr:
+      name: Bâle-Campagne
+      abbreviation: BL
+    it:
+      name: Basilea-Campagna
+      abbreviation: BL
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9569
+    outputTokens: 1168
+    seconds: 20.8
+    calls: 5
+    chf: 0.002381
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

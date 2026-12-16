@@ -1,0 +1,244 @@
+# KI-Texte zu Geschäft 24.4115, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244115
+number: '24.4115'
+title:
+  de: Klare Vorgaben im Dienstreglement zu Besuchen der Armee an Bildungseinrichtungen
+  fr: Inscrire des directives claires dans le règlement de service en ce qui concerne les visites de l'armée dans les établissements d'enseignement
+  it: Direttive chiare nel Regolamento di servizio sulle visite dell'esercito agli istituti di formazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt klare Vorgaben im Dienstreglement der Armee für Besuche an Bildungseinrichtungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass das VBS Vorgaben für Besuche der Armee an Bildungseinrichtungen festlegt, wobei diese ohne Waffen oder Gefechtsfahrzeuge erfolgen sollen.
+      facts: [f1, f2]
+    - text: Zudem sollen Massnahmen zum Schutz von Kindern und Jugendlichen vor Traumatisierungen getroffen werden.
+      facts: [f3]
+    - text: Der Bundesrat verweist auf bestehende Vorgaben für sachliche und objektive Präsentationen und beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für Besuche der Armee an Schulen.
+      facts: [f1]
+    - text: Die Armee soll ohne Waffen und Fahrzeuge kommen.
+      facts: [f2]
+    - text: Kinder und Jugendliche sollen vor Traumata geschützt werden.
+      facts: [f3]
+    - text: Der Bundesrat sagt, es gibt bereits Regeln für solche Besuche.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande des directives claires dans le règlement de service de l'armée pour les visites dans les établissements d'enseignement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le DDPS fixe des directives pour les visites de l'armée dans des établissements d'enseignement, lesquelles doivent se dérouler sans armes ni véhicules de combat.
+      facts: [f1, f2]
+    - text: Des mesures doivent également être prises pour protéger les enfants et les jeunes contre les traumatismes.
+      facts: [f3]
+    - text: Le Conseil fédéral renvoie aux directives existantes pour des présentations factuelles et objectives et propose le rejet de la Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les visites de l'armée dans les écoles.
+      facts: [f1]
+    - text: L'armée doit venir sans armes et sans véhicules.
+      facts: [f2]
+    - text: Il faut protéger les enfants et les jeunes contre les traumatismes.
+      facts: [f3]
+    - text: Le Conseil fédéral dit qu'il existe déjà des règles pour ces visites.
+      facts: [f5]
+    - text: Il propose le rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede direttive chiare nel Regolamento di servizio dell'esercito per le visite agli istituti di formazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il DDPS stabilisca direttive per le visite dell'esercito agli istituti di formazione, le quali dovrebbero avvenire senza armi o veicoli da combattimento.
+      facts: [f1, f2]
+    - text: Inoltre, dovrebbero essere adottate misure per proteggere i bambini e i giovani da traumi.
+      facts: [f3]
+    - text: Il Consiglio federale rimanda alle direttive esistenti per presentazioni concrete e obiettive e propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le visite dell'esercito a scuola.
+      facts: [f1]
+    - text: L'esercito deve venire senza armi e veicoli.
+      facts: [f2]
+    - text: Bambini e giovani devono essere protetti dai traumi.
+      facts: [f3]
+    - text: Il Consiglio federale dice che esistono già regole per queste visite.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Anpassungen im Dienstreglement der Armee, damit das VBS Vorgaben für Besuche der Armee an Bildungseinrichtungen festlegt.
+  quote: Das VBS verfügt über Vorgaben für den Besuch der Armee an Bildungseinrichtungen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass Besuche der Armee an Bildungseinrichtungen ohne Waffen oder Gefechtsfahrzeuge erfolgen.
+  quote: Besuche der Armee bei Bildungseinrichtungen finden ohne Gefechtsfahrzeuge oder Waffen statt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen zum Schutz von Kindern und Jugendlichen, insbesondere bei Kriegserfahrungen, vor Traumatisierungen.
+  quote: Kinder und Jugendliche sind vor Traumatisierungen zu schützen, insbesondere solche, die Kriegserfahrungen kennen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits Vorgaben für Präsentationen, wonach diese sachlich, objektiv und informativ sein müssen und Sicherheitsvorschriften einzuhalten sind.
+  quote: 'Die Armee kennt bereits heute Vorgaben für solche Präsentationen: Diese müssen sachlich, objektiv und informativ sein, Abstimmungs- und Wahlpropaganda sind verboten, Personen dürfen nicht durch Androhen oder Vorspiegeln einer Gefahr für Leib, Leben oder Eigentum in Schrecken versetzt werden und sämtliche Sicherheitsvorschriften bezüglich des gezeigten Materials müssen jederzeit eingehalten werden.'
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für zusätzliche Vorgaben oder eine vorgängige Orientierung des VBS bei Auftritten an Bildungseinrichtungen.
+  quote: Der Bundesrat ist daher der Ansicht, dass das VBS keine zusätzlichen Vorgaben für Auftritte der Armee bei Bildungseinrichtungen machen oder die Armee das VBS über Auftritte der Armee vorgängig orientieren müsste.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d494cc612f24
+    kindHashes:
+      teaser: 39717dbffa89
+      summary: 49bcdbcbbb38
+      summaryEasy: 40a145e161f3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4902
+      outputTokens: 972
+      seconds: 37.9
+      calls: 3
+      chf: 0.005857
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«sans véhicules»: Der deutsche Satz sagt «ohne Waffen und Fahrzeuge», meint aber spezifisch «Gefechtsfahrzeuge» (véhicules de combat), nicht alle Fahrzeuge.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«veicoli»: Der deutsche Satz sagt «ohne Waffen und Fahrzeuge», wobei «Fahrzeuge» im Kontext «Gefechtsfahrzeuge» meint; die Übersetzung lässt «da combattimento» weg und sagt allgemein «veicoli», was alle Fahrzeuge ausschliesst, nicht nur Kampffahrzeuge.'
+      kind: direction
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit keine spezifischen Vorgaben für Besuche der Armee bei Bildungseinrichtungen und zum Schutz von Kindern und Jugendlichen vor Traumatisierungen bestehen.
+  quote: gemäss den Antworten des Bundesrates wird weiter ersichtlich, dass keine spezifischen Vorgaben bestehen zu Besuchen der Armee bei Bildungseinrichtungen und zum Schutz von Kindern und Jugendlichen vor Traumatisierungen, insbesondere solcher, die Kriegserfahrungen kennen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9961ac524baf0355
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244115
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7629
+    outputTokens: 1499
+    seconds: 37.7
+    calls: 4
+    chf: 0.002125
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,213 @@
+# KI-Texte zu Geschäft 24.4172, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244172
+number: '24.4172'
+title:
+  de: Stärkung des KMU-Forums. Betroffene KMU bei Verordnungen und Regulierungen einbinden
+  fr: Renforcer le Forum PME afin d'associer les PME concernées à l'élaboration des ordonnances et des réglementations
+  it: Rafforzare il Forum PMI per coinvolgere le PMI interessate nell'elaborazione di ordinanze e disposizioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass betroffene KMU bei Verordnungen und Regulierungen systematisch eingebunden werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Ausbau des KMU-Forums, um betroffene KMU bei Verordnungen und niedrigstufigeren Regulierungen systematisch einzubinden.
+      facts: [f1]
+    - text: Laut Begründung geht es dabei um Praktikabilität, Umsetzbarkeit und Verhältnismässigkeit.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will das KMU-Forum ausbauen.
+      facts: [f1]
+    - text: KMU sollen bei Verordnungen und Regeln mitwirken.
+      facts: [f1]
+    - text: Laut Begründung geht es um die praktische Umsetzung.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande que les PME concernées soient systématiquement associées aux ordonnances et réglementations.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande de renforcer le Forum PME afin d'associer systématiquement les PME concernées à l'élaboration des ordonnances et des réglementations de rang inférieur.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de garantir la praticabilité, l'applicabilité et la proportionnalité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Mo. veut renforcer le Forum PME.
+      facts: [f1]
+    - text: Les PME doivent participer aux ordonnances et aux règles.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de la mise en œuvre pratique.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le PMI interessate siano coinvolte sistematicamente in ordinanze e disposizioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di rafforzare il Forum PMI per coinvolgere sistematicamente le PMI interessate nell’elaborazione di ordinanze e disposizioni di rango inferiore.
+      facts: [f1]
+    - text: Secondo la motivazione, si tratta di garantire la praticabilità, l’applicabilità e la proporzionalità.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare il Forum PMI.
+      facts: [f1]
+    - text: Le PMI devono collaborare a ordinanze e regole.
+      facts: [f1]
+    - text: Secondo la motivazione, l’obiettivo è l’attuazione pratica.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Ausbau des KMU-Forums, um betroffene KMU bei Verordnungen und niedrigstufigeren Regulierungen systematisch einzubinden.
+  quote: Der Bundesrat wird gebeten, das KMU-Forum dahingehend auszubauen, dass bei Verordnungen und niedrigstufigeren Regulierungen betroffene KMU direkt aus der Praxis und systematisch eingebunden werden, um Umsetzungsprobleme und praxisferne Regulatorien zu verhindern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es bei der Einbindung nicht um klassische Interessenvertretung, sondern um Praktikabilität, Umsetzbarkeit und Verhältnismässigkeit geht.
+  quote: Es soll hierbei nicht um Interessenvertretung im klassischen Sinn gehen, sondern um die Frage von Praktikabilität, Umsetzbarkeit und Verhältnismässigkeit.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Regulierungen für Unternehmen einer Regulierungsfolgenabschätzung unterzogen, unabhängig von der Normstufe.
+  quote: Deshalb werden Regulierungen, die für Unternehmen gelten, jeweils einer Regulierungsfolgenabschätzung (RFA) unterzogen, um ihre Auswirkungen auf die verschiedenen betroffenen Akteure zu beurteilen. Die RFA-Richtlinien gelten heute für alle von der Bundesverwaltung ausgearbeiteten Rechtsetzungsvorhaben, unabhängig davon, auf welcher Normstufe sie erlassen werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass das Unternehmensentlastungsgesetz neue Pflichten vorsieht, bei deren Umsetzung das KMU-Forum einbezogen werden soll.
+  quote: Ferner ist darauf hinzuweisen, dass die Artikel 1–8 des am 1. Oktober 2024 in Kraft getretenen Unternehmensentlastungsgesetzes (UEG; SR 930.31) diesbezüglich neue Pflichten vorsehen und dass das KMU-Forum im Hinblick auf deren Umsetzung einbezogen werden soll.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: e06af9957329
+    kindHashes:
+      teaser: 51ed401c3feb
+      summary: dbb6576bb54f
+      summaryEasy: 0c538ccc0b16
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4534
+      outputTokens: 808
+      seconds: 24.8
+      calls: 3
+      chf: 0.005144
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''attuazione pratica»: Der deutsche Satz nennt drei Ziele: Praktikabilität, Umsetzbarkeit und Verhältnismässigkeit. Die Übersetzung reduziert dies auf ''praktische Umsetzung'' und lässt Praktikabilität und Verhältnismässigkeit aus.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1f8d1809d15de58e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244172
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9312
+    outputTokens: 1376
+    seconds: 31.9
+    calls: 5
+    chf: 0.002413
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

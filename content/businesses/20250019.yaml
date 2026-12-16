@@ -1,0 +1,397 @@
+# KI-Texte zu Geschäft 25.019, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250019
+number: '25.019'
+title:
+  de: Bundesgesetz über Schuldbetreibung und Konkurs (Sanierungsverfahren für natürliche Personen); Änderung
+  fr: Loi fédérale sur la poursuite pour dettes et la faillite (Assainissement des dettes des personnes physiques); Modification
+  it: Legge federale sulla esecuzione e sul fallimento (Procedura di risanamento per persone fisiche); Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Bundesgesetz über Schuldbetreibung und Konkurs anpassen, um überschuldeten Personen eine zweite Chance zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt eine Anpassung des Bundesgesetzes über Schuldbetreibung und Konkurs vor, um überschuldeten Personen eine zweite Chance auf ein schuldenfreies Leben zu ermöglichen.
+      facts: [f1]
+    - text: Ein vereinfachtes Nachlassverfahren soll es Schuldnern mit regelmässigem Einkommen ermöglichen, durch einen Vergleich einen Teil ihrer Schulden erlassen zu bekommen.
+      facts: [f2]
+    - text: Für hoffnungslos verschuldete Personen sieht der Bundesrat ein konkursrechtliches Sanierungsverfahren mit einer Abzahlungspflicht über mehrere Jahre vor.
+      facts: [f3]
+    - text: Zudem sollen die Kantone den Zugang zu Schulden- und Budgetberatungsstellen gewährleisten.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz ändern.
+      facts: [f1]
+    - text: Überschuldete Personen sollen eine zweite Chance erhalten.
+      facts: [f1]
+    - text: Leute mit festem Einkommen können einen Teil ihrer Schulden erlassen bekommen.
+      facts: [f2]
+    - text: Das geschieht durch ein vereinfachtes Nachlassverfahren.
+      facts: [f2]
+    - text: Andere Personen müssen mehrere Jahre lang alles Geld an die Gläubiger geben.
+      facts: [f3]
+    - text: Das nennt man konkursrechtliches Sanierungsverfahren.
+      facts: [f3]
+    - text: Die Kantone müssen den Zugang zu Beratungsstellen sichern.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter la Loi fédérale sur la poursuite pour dettes et la faillite pour offrir une seconde chance aux personnes surendettées.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose une adaptation de la Loi fédérale sur la poursuite pour dettes et la faillite afin d'offrir aux personnes surendettées une seconde chance de vivre sans dettes.
+      facts: [f1]
+    - text: Une procédure concordataire simplifiée doit permettre aux débiteurs disposant d'un revenu régulier d'obtenir la remise d'une partie de leurs dettes par un concordat.
+      facts: [f2]
+    - text: Pour les personnes dont le surendettement est sans issue, le Conseil fédéral prévoit une procédure d'assainissement des dettes par voie de faillite avec une obligation de versement sur plusieurs années.
+      facts: [f3]
+    - text: En outre, les cantons doivent garantir l'accès à des services de conseil en matière de dettes et de budget.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier une loi.
+      facts: [f1]
+    - text: Les personnes surendettées doivent avoir une seconde chance.
+      facts: [f1]
+    - text: Les personnes avec un revenu régulier peuvent obtenir l'effacement d'une partie de leurs dettes.
+      facts: [f2]
+    - text: Cela se fait par une procédure concordataire simplifiée.
+      facts: [f2]
+    - text: D'autres personnes doivent donner tout leur argent aux créanciers pendant plusieurs années.
+      facts: [f3]
+    - text: C'est ce qu'on appelle une procédure d'assainissement des dettes par voie de faillite.
+      facts: [f3]
+    - text: Les cantons doivent garantir l'accès à des centres de conseil.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la LEF per offrire una seconda opportunità alle persone sovraindebitate.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone una modifica della Legge federale sulla esecuzione e sul fallimento (LEF) per offrire alle persone sovraindebitate una seconda opportunità di condurre una vita senza debiti.
+      facts: [f1]
+    - text: Una procedura concordataria semplificata dovrebbe permettere ai debitori con un reddito regolare di ottenere la condona di una parte dei debiti tramite un concordato.
+      facts: [f2]
+    - text: Per le persone in una situazione di indebitamento senza speranze, il Consiglio federale prevede una procedura di fallimento risanatorio con un obbligo di pagamento per diversi anni.
+      facts: [f3]
+    - text: Inoltre, i Cantoni dovrebbero garantire l'accesso a servizi di consulenza in materia di debiti e di budget.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare una legge.
+      facts: [f1]
+    - text: Le persone sovraindebitate devono avere una seconda opportunità.
+      facts: [f1]
+    - text: Chi ha un reddito regolare può ottenere la cancellazione di parte dei debiti.
+      facts: [f2]
+    - text: Ciò avviene tramite una procedura concordataria semplificata.
+      facts: [f2]
+    - text: Altre persone devono dare tutto il denaro ai creditori per diversi anni.
+      facts: [f3]
+    - text: Questa è la procedura di fallimento risanatorio.
+      facts: [f3]
+    - text: I Cantoni devono garantire l'accesso a centri di consulenza.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine Anpassung des Bundesgesetzes über Schuldbetreibung und Konkurs vor, um überschuldeten Personen eine zweite Chance auf ein schuldenfreies Leben zu ermöglichen.
+  quote: Damit überschuldete Personen in Zukunft eine zweite Chance auf ein schuldenfreies Leben erhalten, wollen Bundesrat und Parlament das Bundesgesetz über Schuldbetreibung und Konkurs (SchKG) anpassen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ein vereinfachtes Nachlassverfahren soll es Schuldnern mit regelmässigem Einkommen ermöglichen, durch einen Vergleich einen Teil ihrer Schulden erlassen zu bekommen.
+  quote: Ein vereinfachtes Nachlassverfahren soll Schuldnern mit einem regelmässigen Einkommen künftig den Weg aus der Verschuldung ermöglichen. Im Rahmen eines Vergleichs soll dem Schuldner ein Teil seiner Schulden erlassen werden
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für hoffnungslos verschuldete Personen sieht der Bundesrat ein konkursrechtliches Sanierungsverfahren vor, bei dem eine dreijährige Abzahlungspflicht aller verfügbaren Mittel besteht.
+  quote: 'Für hoffnungslos verschuldete Personen, bei denen kein Nachlassvertrag gelingen kann, schlägt der Bundesrat ein konkursrechtliches Sanierungsverfahren vor: Der Schuldner muss während mehreren Jahren alle verfügbaren Mittel an die Gläubiger abgeben'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Nach Abschluss eines Sanierungskonkurses darf für einen Zeitraum von zehn Jahren kein neues Verfahren dieser Art eröffnet werden.
+  quote: Wurde ein Schuldner von seinen restlichen Schulden befreit, kann während zehn Jahren kein neuer Sanierungskonkurs mehr eröffnet werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen verpflichtet werden, den Zugang zu Schulden- und Budgetberatungsstellen während der Sanierungsverfahren zu gewährleisten.
+  quote: Die Kantone sollen mit einer neuen Bestimmung verpflichtet werden, den Zugang zu Beratungsstellen im Hinblick auf die neuen Sanierungsverfahren zu gewährleisten, um die nötigen Budgetkompetenzen zu vermitteln.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 663 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 660 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: ad13de77b6c9
+    kindHashes:
+      teaser: f4d7db884dfa
+      summary: f735cc158322
+      summaryEasy: 45105498ba70
+    sentences: 36
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Abzahlungspflicht»: Die Zitate sprechen davon, dass der Schuldner ''alle verfügbaren Mittel an die Gläubiger abgeben'' muss, nicht von einer ''Abzahlungspflicht''.'
+    usage:
+      inputTokens: 18788
+      outputTokens: 4949
+      seconds: 59.0
+      calls: 9
+      chf: 0.02612
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«tout leur argent»: Der deutsche Satz sagt nur ''alles Geld'', nicht ''alles ihr Geld'' im Sinne des gesamten Vermögens; ''tout leur argent'' suggeriert den gesamten Besitz, während der deutsche Satz neutraler ''alles Geld'' (wörtlich: all money) verwendet. Zudem fehlt im Deutschen die Präposition ''an'' bei ''geben'', was im Französischen korrekt wiedergegeben ist, aber ''tout leur argent'' ist stärker als ''alles Geld''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«chi ha un reddito regolare»: Der deutsche Satz sagt «Leute mit festem Einkommen», nicht «Chi ha un reddito regolare» (wer ein regelmässiges Einkommen hat). Zwar ist die Bedeutung ähnlich, aber «reddito regolare» suggeriert ein regelmässiges Einkommen aus Arbeit, während «festes Einkommen» auch andere regelmässige Einkünfte meinen kann. Dennoch: Die Übersetzung fügt keine neue Tatsache hinzu, sondern ist inhaltlich gleich. → ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«dare tutto il denaro ai creditori»: Der deutsche Satz sagt «alles Geld an die Gläubiger geben», was bedeutet, dass sie ihren Überschuss oder verfügbares Einkommen abgeben müssen. Die Übersetzung «dare tutto il denaro» (alles Geld geben) suggeriert, dass sie ihr gesamtes Vermögen und Einkommen abgeben müssen, was zu absoluter Mittellosigkeit führen würde. Der deutsche Satz meint jedoch eine Abzahlungspflicht über mehrere Jahre, nicht die Hingabe des gesamten Geldes. Zudem fehlt «alles Geld» im Deutschen als absolute Formulierung – es geht um eine Abzahlungspflicht, nicht um die Hingabe des gesamten Geldes.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:30+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:0749ca0c7048fb10
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250019
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22159
+    outputTokens: 2982
+    seconds: 70.7
+    calls: 10
+    chf: 0.005625
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«dreijährigen Abzahlungspflicht»: Die Zitate sprechen von ''mehreren Jahren'', nicht spezifisch von drei Jahren.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«verlieren»: Die Zitate sagen, den Schuldnern soll ein Teil der Schulden ''erlassen werden'', nicht dass sie Schulden ''verlieren'' (was bedeuten würde, dass sie nicht mehr zurückzahlen müssen, aber ''verlieren'' ist eine ungenaue/irreführende Formulierung für ''Erlass'').'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«drei Jahre lang»: Die Zitate sprechen von ''mehreren Jahren'', nicht spezifisch von drei Jahren.'
+    previous:
+      de.summary.3: Für hoffnungslos verschuldete Personen sieht der Bundesrat ein konkursrechtliches Sanierungsverfahren mit einer dreijährigen Abzahlungspflicht vor.
+      de.summaryEasy.3: Leute mit festem Einkommen können einen Teil ihrer Schulden verlieren.
+      de.summaryEasy.5: Andere Personen müssen drei Jahre lang alles Geld an die Gläubiger geben.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.3, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Bundesrat schlägt eine Anpassung des Bundesgesetzes über Schuldbetreibung und Konkurs vor, um überschuldeten Personen eine zweite Chance auf ein schuldenfreies Leben zu ermöglichen.
+      - Ein vereinfachtes Nachlassverfahren soll es Schuldnern mit regelmässigem Einkommen ermöglichen, durch einen Vergleich einen Teil ihrer Schulden erlassen zu bekommen.
+      - Für hoffnungslos verschuldete Personen sieht der Bundesrat ein konkursrechtliches Sanierungsverfahren mit einer Abzahlungspflicht über mehrere Jahre vor.
+      - Zudem sollen die Kantone den Zugang zu Schulden- und Budgetberatungsstellen gewährleisten.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6621
+        outputTokens: 802
+        seconds: 19.7
+        calls: 3
+        chf: 0.001645
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6320
+        outputTokens: 1549
+        seconds: 16.9
+        calls: 3
+        chf: 0.008439
+        structuredOutput: json_schema

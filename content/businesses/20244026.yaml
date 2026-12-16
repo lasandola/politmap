@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 24.4026, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244026
+number: '24.4026'
+title:
+  de: Ausbildungsdarlehen und Stipendien für Erwachsene im sekundären Bildungsbereich
+  fr: Bourses et prêts destinés aux adultes suivant une formation du degré secondaire
+  it: Prestiti e borse per gli adulti che seguono una formazione del livello secondario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Gesetz über Bundesbeiträge an kantonale Stipendien und Ausbildungsdarlehen für Erwachsene.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat ein Gesetz für Bundesbeiträge an kantonale Stipendien und Ausbildungsdarlehen im sekundären Bildungsbereich für Erwachsene erarbeitet. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion fordert Bundesbeiträge für Erwachsene.
+      facts: [f1, f3]
+    - text: Laut Begründung soll das Geld für Stipendien und Darlehen in der Sekundarstufe II sein.
+      facts: [f1, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande une loi sur les contributions de la Confédération aux bourses et prêts cantonaux pour adultes.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande que le Conseil fédéral élabore une loi pour des contributions de la Confédération aux bourses et prêts de formation cantonaux dans le domaine secondaire pour adultes. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Selon le développement, une Motion demande des contributions de la Confédération pour les adultes.
+      facts: [f1, f3]
+    - text: Selon le développement, cet argent doit servir aux bourses et prêts au niveau secondaire II.
+      facts: [f1, f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una legge sui contributi federali per borse e prestiti cantonali per adulti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori una legge per i contributi federali alle borse e ai prestiti cantonali nel livello secondario per gli adulti. Il Consiglio federale ne chiede di respingere.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Secondo la motivazione, una mozione chiede contributi federali per gli adulti.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, i soldi servirebbero per borse e prestiti nel livello secondario II.
+      facts: [f1, f3]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein Gesetz erarbeiten, das Beiträge des Bundes an die Kantone für Stipendien und Ausbildungsdarlehen im sekundären Bildungsbereich für Erwachsene regelt.
+  quote: Der Bundesrat wird beauftragt, analog dem Bundesgesetz über Beiträge an die Aufwendungen der Kantone für Stipendien und Studiendarlehen im tertiären Bildungsbereich ein Gesetz zu erarbeiten, welches Beiträge an die Aufwendungen der Kantone für Stipendien und Ausbildungsdarlehen im sekundären Bildungsbereich für Erwachsene regelt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Erwachsene in einigen Kantonen ab einem gewissen Alter keine Stipendien oder Ausbildungsdarlehen mehr beantragen können.
+  quote: In einigen Kantonen können Erwachsene ab einem bestimmten Alter keine Stipendien oder Ausbildungsdarlehen mehr beantragen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, dass Personen, die eine Sek-II-Ausbildung starten, finanziell durch Stipendien oder Ausbildungsdarlehen unterstützt und vom Bund mitfinanziert werden.
+  quote: Deswegen soll der Bundesrat die gesetzlichen Grundlagen dahingehend anpassen, dass Stipendien und Ausbildungsdarlehen auch für Erwachsene gewährt und vom Bund mitfinanziert werden, welche eine Sek-II-Ausbildung starten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegen die Beiträge an die Finanzierung von Ausbildungen ausserhalb der Tertiärstufe in der alleinigen Zuständigkeit der Kantone.
+  quote: Die Beiträge an die Finanzierung von Ausbildungen ausserhalb der Tertiärstufe liegen in der alleinigen Zuständigkeit der Kantone.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet, dass eine Erweiterung der Bundesbeteiligung über den Tertiärbereich hinaus der bestehenden Kompetenzverteilung zuwiderlaufen würde.
+  quote: Jegliche Erweiterung der Bundesbeteiligung an der Finanzierung von Stipendien über den Tertiärbereich hinaus würde der bestehenden Kompetenzverteilung und der mit den Kantonen beschlossenen Überprüfung zuwiderlaufen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: c77d22dc8ebc
+    kindHashes:
+      teaser: 06531758146a
+      summary: f42d48d0bccf
+      summaryEasy: 2fa6d5838c99
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 9516
+      outputTokens: 1429
+      seconds: 73.3
+      calls: 6
+      chf: 0.009997
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung; die Übersetzung fügt hinzu, dass die Forderung laut Begründung erfolgt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als Forderung der Motion selbst dar.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ca473141d124154
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244026
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.0
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22839
+    outputTokens: 1450
+    seconds: 41.1
+    calls: 10
+    chf: 0.005148
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [fr.summaryEasy.1, it.summaryEasy.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«mehr Geld»: Die Zitate sprechen von der Schaffung gesetzlicher Grundlagen für Beiträge, nicht von einer Erhöhung bestehender Gelder.'
+    previous:
+      de.summaryEasy.1: Eine Motion will mehr Geld vom Bund für Erwachsene.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
