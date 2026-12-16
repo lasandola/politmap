@@ -27,13 +27,21 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Tacha nur für Themen-Chips und Sitz und i-Punkt des Logos auf Rot. Dunkel eigene Werte (`--primary`
   hell), nie automatisch invertiert.
 - Status mit Wort, nie nur Farbe: entschieden Cornflower 10 mit Haarlinie, unterwegs weiss mit
-  gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange.
+  gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange. Einzige Ausnahme: der Zustand
+  der Prüfung auf der Seite Daten (aktiv Grün, Nachlauf Orange, pausiert Grau, verzögert Cardinal, `--st-*`,
+  immer mit Wort; Tafel DSDaten, 16.12.2026).
 - Knöpfe als Pille, mindestens 44 px: auf Weiss Cornflower gefüllt bzw. weiss mit Linie; auf Rot weiss
   mit Schrift Cornflower, Zweitknopf weiss umrandet. Schalter (`.segmented`) auf Rot weiss umrandet; in
   weissen Karten, auch im roten Kopf, normale Farben (gewählt `--primary` mit `--on-primary`).
 - Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
+- Kopf aus Glas auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026): schwebende Pille (Weiss 10 %,
+  Unschärfe 20 px, Linie Weiss 22 %, 60 px hoch, am Handy 56 px) auf dem roten Verlauf, darunter die Statusleiste mit
+  dem Datenstand als kleine Glas-Kapsel (`.stand-bar`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
+  Kopf, Leiste und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
+  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` und bei
+  `prefers-reduced-transparency` volle Flächen. Pilot-Plakette in der Pille erst ab 1201 px. Daten bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
@@ -89,7 +97,11 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   Sitzungstag mit Jahr›». Die genaue Angabe je Rat (letzte Abstimmung mit Uhrzeit, Abruf) steht nur auf
   der Seite Daten (Kachel «Abgerufen»); die Abrufzeit sonst nur in der Quellenzeile im Fuss und auf
   der Seite Daten. Beschreibungen vorläufiger Seiten: «Satz. (Vorläufig, Stand …)». Die geplanten
-  Abrufe stehen nur auf der Seite Daten im Abschnitt «Aktualisierung», solange eine Session läuft.
+  Abrufe und der Zustand der Prüfung (aktiv, Nachlauf, pausiert, verzögert, `lib/checkState.ts`, Probe
+  `scripts/checkState.test.mjs`) stehen nur auf der Seite Daten: Glas-Tafel im roten Kopf und Abschnitt «Abruf heute»
+  (Zeitleiste 06–24 Uhr, Zustände als Karten). Gerechnet im Browser nach dem Laden aus `updates.checks`, den Sessionen,
+  `lastVoteAt` und `/pruefung.json` des Auslösers; vorgerendert nur ein neutraler Hinweis. Fehlt die Datei, gilt der
+  Zeitplan allein, «noch keine Meldung», nie ein Fehler. Sessionstag heisst jeder Tag vom ersten bis zum letzten Tag der Session, auch das Wochenende dazwischen (wie Auslöser und Pipeline).
   «Bilanz» heissen nur Seiten beider Räte; Ratsseiten tragen den Rat im Titel («Nationalrat · ‹Session›»).
   Darunter steht immer der wöchentliche Abruf «Ausserhalb der Session: jeden ‹Wochentag›, ‹Zeit› Uhr»,
   Tag und Zeit aus `updates.outsideSession` des Exports; ohne `updates` keine Zeile (10.12.2026).
@@ -177,7 +189,9 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
   ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
   (12.12.2026).
-- Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns im Fuss. Name im Kopf führt zur
+- Oben: Bilanz, Abstimmungen, Angebot. Methode, Daten, Über uns, Datenschutz (`/{lang}/privacy/`, eigene Seite seit
+  16.12.2026, `#privacy` auf Über uns leitet dorthin) im Fuss. Fussseiten im Aufbau der Tafeln DSDaten, DSMethode,
+  DSAngebot, DSUeberUns, DSDatenschutz: roter Kopf, Abschnitte der Tafel, darunter alle Einzelheiten (nichts fällt weg). Name im Kopf führt zur
   Startseite `/{lang}/` (A13, A36).
 - Suche im Kopf jeder Seite (12.12.2026, `layout/SiteSearch.tsx`, Logik `lib/search.ts`): Feld ab 961 px, darunter
   Lupen-Knopf mit Vollbild-Dialog; Taste «/» setzt den Fokus. Der Index der Sprache (`search-<lang>.json`) lädt

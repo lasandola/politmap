@@ -12,6 +12,21 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    summary:
+      status: approved
+      date: '2026-12-16'
+      languages: [de, fr, it]
+      hashes:
+        de: f18656f9308c
+        fr: 470f6bf2144e
+        it: 0ae0b63e4e34
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: summary
+    action: approved
+    languages: [de, fr, it]
 texts:
   de:
     teaser:
@@ -148,6 +163,10 @@ checks:
       sentence: 4
       detail: '«APM»: Der deutsche Satz sagt KESB, nicht APM. APM steht für ''autorità parentale congiunta'', nicht für die Kindes- und Erwachsenenschutzbehörde.'
       kind: actor
+    kindHashes:
+      teaser: f85bfcced13b
+      summary: e24e824f9403
+      summaryEasy: 7922fe139674
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:20+00:00'

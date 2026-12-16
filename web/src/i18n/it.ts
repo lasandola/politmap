@@ -30,6 +30,7 @@ const it: Messages = {
     data: 'Dati',
     about: 'Chi siamo',
     strategy: 'Offerta',
+    privacy: 'Protezione dei dati',
     businesses: 'Oggetti',
     tabs: 'Navigazione mobile',
     home: 'Panoramica',
@@ -87,6 +88,7 @@ const it: Messages = {
   status: {
     provisional: 'Provvisorio',
     final: 'Conclusa',
+    standRegion: 'Stato dei dati',
     stand: (date) => `Stato al ${date}`,
     standTime: (date, time) => `${date}, ore ${time}`,
     standRelative: (rel, time) => `Stato: ${rel === 'today' ? 'oggi' : 'ieri'}${time ? `, ore ${time}` : ''}`,
@@ -94,12 +96,6 @@ const it: Messages = {
     inCouncil: (council, date) => `${council} al ${date}`,
     fetched: (time) => `scaricato il ${time}`,
     fetchedStart: (time) => `Scaricato il ${time}`,
-    checked: (often, interval) =>
-      interval
-        ? `Durante la sessione verificato ogni ${interval} minuti`
-        : often
-          ? 'Durante la sessione verificato più volte al giorno'
-          : 'Durante la sessione verificato ogni giorno',
   },
   lead: {
     kicker: (council, title, from, to) => `${council} · ${title} · dal ${from} al ${to}`,
@@ -412,6 +408,7 @@ const it: Messages = {
       data: 'Fonte, aggiornamenti e download',
       about: 'Chi gestisce Politmap, fase pilota',
       strategy: 'Che cosa offre Politmap a media e organizzazioni',
+      privacy: 'Quali dati registra il sito',
     },
   },
   votesLeg: {

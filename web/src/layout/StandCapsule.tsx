@@ -1,12 +1,23 @@
-import { useEffect, useState } from 'react'
+import { type ReactNode, useContext, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n'
 import { type StandHead, standSummary, standText } from '../lib/dataStatus'
 import { zurichDay } from '../lib/schedule'
 import { relativeDay } from '../lib/standPoint'
 import { Sep } from './DataStatus'
 import { StatusIcon } from './StatusIcon'
+import { StandSlotContext } from './standSlot'
 
 export type { StandHead }
+
+// Statusleiste unter dem Kopf (Tafeln DS*, 16.12.2026): Die Seiten bestimmen den Datenstand, gezeigt
+// wird er auf jeder Seite am selben Ort, als Glas-Kapsel unter der Kopf-Pille (App.tsx, .stand-bar).
+// Die Seiten geben ihn wie bisher als <StandCapsule> ab; er erscheint über ein Portal in der Leiste.
+
+export function InStandBar({ children }: { children: ReactNode }) {
+  const slot = useContext(StandSlotContext)
+  return slot ? createPortal(children, slot) : null
+}
 
 // Zürcher Kalendertag im Browser, erst nach dem Laden: Der erste Render und das Vorrendern (Playwright,
 // navigator.webdriver) zeigen immer das absolute Datum, damit die gespeicherte Fassung ohne Browser-Uhr
@@ -39,6 +50,7 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
   const rel = provisional && point && today ? relativeDay(point.day, today) : null
   const shown = point && rel ? standText(point, m, rel) : line
   return (
+    <InStandBar>
     <p className={`stand-cap${className ? ` ${className}` : ''}`}>
       <StatusIcon provisional={provisional} />
       <span>
@@ -53,5 +65,6 @@ export function StandCapsule({ heads, className }: { heads: StandHead[]; classNa
         )}
       </span>
     </p>
+    </InStandBar>
   )
 }

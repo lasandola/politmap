@@ -11,7 +11,8 @@ Regeln:
 - Übersetze genau, was der deutsche Satz sagt: nichts weglassen, nichts hinzufügen, keine Erklärungen, keine Wertung. Einschränkungen wie «nur», «mindestens», «bis zu», «soll», «dürfte» bleiben.
 - Zahlen, Beträge, Prozente und Daten bleiben unverändert (nur die Schreibweise der Zielsprache, z. B. 1'500 als 1500).
 - Zuschreibungen bleiben erhalten und stehen in jedem Satz, der eine hat: {{attribution_phrases}}. Wörter der Zuschreibung in der Zielsprache: {{attribution_markers}}.
-- Bezeichnungen aus der Begriffsliste, dem amtlichen Titel und dem amtlichen Text in der Zielsprache übernimmst du so, wie sie dort stehen (Name oder Abkürzung). Übersetze sie nicht selbst.
+- Bezeichnungen aus der Begriffsliste, dem amtlichen Titel und dem amtlichen Text übersetzt du nicht selbst: Du nimmst die amtliche Fassung der Zielsprache. Im Satz schreibst du sie aus; eine Abkürzung nur, wo der deutsche Satz selbst eine hat.
+- Schreibe diese Bezeichnungen nach der Rechtschreibung der Zielsprache. Gattungswörter wie Geschäftstyp und Antrag stehen im Satz klein: «la motion», «le postulat», «l'initiative parlementaire», «le rejet», «l'adoption»; «la mozione», «il postulato». Eigennamen (Gesetze, Behörden, Kommissionen, Kantone) behalten ihre amtliche Schreibweise.
 - Keine Namen von Personen. Nichts darüber, was das Parlament entschieden hat.
 - Keine Belegmarken im Text: kein «[f1]», «(f2)» und kein Feldname.
 - teaser: höchstens {{teaser_max_chars}} Zeichen. summary: zusammen höchstens {{summary_max_chars}} Zeichen. summaryEasy: einfache Sprache (Niveau B1), zusammen höchstens {{easy_max_chars}} Zeichen, jeder Satz höchstens {{easy_max_words}} Wörter, gebräuchliche Wörter statt Fachwörter, keine Erklärungen, die nicht im deutschen Satz stehen.

@@ -120,7 +120,7 @@ def test_missing_or_invalid_abruf_does_nothing(tmp_path, content):
         source.write_text(content, "utf-8")
     code = (
         "$now = new DateTimeImmutable('2026-12-15 10:00', new DateTimeZone('Europe/Zurich'));"
-        f"exit(main(['x'], $now, {json.dumps(str(source))}));"
+        f"exit(main(['x'], $now, {json.dumps(str(source))}, null, {json.dumps(str(tmp_path))}));"
     )
     run = _php(code)
     assert run.returncode == 0, run.stderr
@@ -134,7 +134,7 @@ def test_no_check_due_is_silent(tmp_path):
     source.write_text(json.dumps(_abruf()), "utf-8")
     code = (
         "$now = new DateTimeImmutable('2026-12-21 10:00', new DateTimeZone('Europe/Zurich'));"
-        f"exit(main(['x'], $now, {json.dumps(str(source))}));"
+        f"exit(main(['x'], $now, {json.dumps(str(source))}, null, {json.dumps(str(tmp_path))}));"
     )
     run = _php(code)
     assert (run.returncode, run.stdout, run.stderr) == (0, "", "")
@@ -146,7 +146,7 @@ def _main_with_failing_dispatch(tmp_path, now: str) -> subprocess.CompletedProce
     code = (
         f"$now = new DateTimeImmutable({json.dumps(now)}, new DateTimeZone('Europe/Zurich'));"
         "$fail = fn($w, $b) => ['HTTP/1.1 500 Internal Server Error', \"kaputt\\nzweite Zeile\"];"
-        f"exit(main(['x'], $now, {json.dumps(str(source))}, $fail));"
+        f"exit(main(['x'], $now, {json.dumps(str(source))}, $fail, {json.dumps(str(tmp_path))}));"
     )
     return _php(code)
 
@@ -162,6 +162,205 @@ def test_failed_fixed_slot_start_still_fails(tmp_path):
     run = _main_with_failing_dispatch(tmp_path, "2026-12-15 13:35")
     assert run.returncode == 1
     assert "Abruf 13:30 fehlgeschlagen" in run.stderr and run.stdout == ""
+
+
+def _run(tmp_path, now: str, status: str | None, site_dir=True, abruf=None):
+    """main mit einem Dispatch, der `status` zurückgibt (None: Dispatch darf nicht laufen)."""
+    source = tmp_path / "abruf.json"
+    source.write_text(json.dumps(abruf or _abruf()), "utf-8")
+    site = tmp_path / "site"
+    site.mkdir(exist_ok=True)
+    if status is None:
+        fake = "$d = function($w, $b) { throw new RuntimeException('kein Start erwartet'); };"
+    else:
+        fake = f"$d = fn($w, $b) => [{json.dumps(status)}, ''];"
+    target = json.dumps(str(site)) if site_dir else "null"
+    code = (
+        f"$now = new DateTimeImmutable({json.dumps(now)}, new DateTimeZone('Europe/Zurich'));"
+        + fake
+        + f"exit(main(['x'], $now, {json.dumps(str(source))}, $d, {target}));"
+    )
+    return _php(code), site / "pruefung.json"
+
+
+def _status(path: Path) -> dict:
+    return json.loads(path.read_text("utf-8"))
+
+
+def test_status_after_accepted_check(tmp_path):
+    run, path = _run(tmp_path, "2026-12-15 10:00", "HTTP/1.1 204 No Content")
+    assert run.returncode == 0, run.stderr
+    assert _status(path) == {
+        "version": 1,
+        "runAt": "2026-12-15T10:00:00+01:00",
+        "lastCheckAt": "2026-12-15T10:00:00+01:00",
+        "lastCheckOk": True,
+        "lastFullAt": None,
+    }
+    assert oct(path.stat().st_mode & 0o777) == "0o644"
+    # Keine Temporärdatei bleibt liegen
+    assert sorted(p.name for p in path.parent.iterdir()) == ["pruefung.json"]
+
+
+def test_status_carries_over_and_records_failures(tmp_path):
+    """Läufe ohne Start übernehmen die Werte; gescheiterter Start: lastCheckOk false."""
+    _run(tmp_path, "2026-12-15 13:30", "HTTP/1.1 204 No Content")  # fester Termin
+    run, path = _run(tmp_path, "2026-12-15 13:45", "HTTP/1.1 204 No Content")  # Prüfung
+    assert run.returncode == 0, run.stderr
+    run, path = _run(tmp_path, "2026-12-15 14:00", "HTTP/1.1 500 Internal Server Error")
+    assert run.returncode == 0 and "Prüfung 14:00 fehlgeschlagen" in run.stdout
+    assert _status(path) == {
+        "version": 1,
+        "runAt": "2026-12-15T14:00:00+01:00",
+        "lastCheckAt": "2026-12-15T14:00:00+01:00",
+        "lastCheckOk": False,
+        "lastFullAt": "2026-12-15T13:30:00+01:00",
+    }
+    # Tag ohne Session: nichts fällig, nur runAt ändert sich
+    run, path = _run(tmp_path, "2026-12-21 10:00", None)
+    assert (run.returncode, run.stdout, run.stderr) == (0, "", "")
+    assert _status(path) == {
+        "version": 1,
+        "runAt": "2026-12-21T10:00:00+01:00",
+        "lastCheckAt": "2026-12-15T14:00:00+01:00",
+        "lastCheckOk": False,
+        "lastFullAt": "2026-12-15T13:30:00+01:00",
+    }
+
+
+def test_status_summer_time_and_failed_fixed_slot(tmp_path):
+    """Sommerzeit: Offset +02:00. Gescheiterter fester Termin ändert lastFullAt nicht."""
+    run, path = _run(tmp_path, "2027-06-07 07:00", "HTTP/1.1 500 Internal Server Error")
+    assert run.returncode == 1 and run.stdout == ""
+    assert _status(path)["runAt"] == "2027-06-07T07:00:00+02:00"
+    assert _status(path)["lastFullAt"] is None and _status(path)["lastCheckOk"] is None
+
+
+@pytest.mark.parametrize(
+    ("now", "full"),
+    [
+        ("2026-11-30 07:00", True),  # erster Sessionstag
+        ("2026-12-13 13:30", True),  # Sonntag in der Session
+        ("2026-12-18 20:30", True),  # letzter Sessionstag
+        ("2026-12-19 07:00", True),  # Tag nach dem Ende: Schlusslauf
+        ("2026-12-19 20:30", True),
+        ("2026-12-20 07:00", False),  # zwei Tage danach: der Workflow ruft nichts ab
+        ("2026-11-29 20:30", False),  # Tag vor der Session
+    ],
+)
+def test_full_run_day(now, full):
+    code = (
+        f"$now = new DateTimeImmutable({json.dumps(now)}, new DateTimeZone('Europe/Zurich'));"
+        f"$abruf = json_decode({json.dumps(json.dumps(_abruf()))}, true);"
+        "echo json_encode(full_run_day($now, $abruf));"
+    )
+    run = _php(code)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout) is full
+
+
+def test_fixed_slot_without_session_keeps_last_full(tmp_path):
+    """Angenommener fester Termin an einem Tag ohne Session: lastFullAt bleibt."""
+    _run(tmp_path, "2026-12-18 20:30", "HTTP/1.1 204 No Content")
+    run, path = _run(tmp_path, "2026-12-19 07:00", "HTTP/1.1 204 No Content")  # Schlusslauf
+    assert run.returncode == 0, run.stderr
+    assert _status(path)["lastFullAt"] == "2026-12-19T07:00:00+01:00"
+    run, path = _run(tmp_path, "2026-12-21 07:00", "HTTP/1.1 204 No Content")
+    assert run.returncode == 0 and "Abruf 07:00 gestartet" in run.stdout
+    assert _status(path)["runAt"] == "2026-12-21T07:00:00+01:00"
+    assert _status(path)["lastFullAt"] == "2026-12-19T07:00:00+01:00"
+    # Ohne Sessionen in abruf.json (ausserhalb der Session) ebenso
+    run, path = _run(
+        tmp_path, "2027-01-11 07:00", "HTTP/1.1 204 No Content", abruf={**_abruf(), "sessions": []}
+    )
+    assert _status(path)["lastFullAt"] == "2026-12-19T07:00:00+01:00"
+
+
+def test_fixed_slot_with_unreadable_abruf_keeps_last_full(tmp_path):
+    _run(tmp_path, "2026-12-15 13:30", "HTTP/1.1 204 No Content")
+    (tmp_path / "abruf.json").write_text("kein json", "utf-8")
+    site = tmp_path / "site"
+    source = json.dumps(str(tmp_path / "abruf.json"))
+    code = (
+        "$now = new DateTimeImmutable('2026-12-15 20:30', new DateTimeZone('Europe/Zurich'));"
+        "$d = fn($w, $b) => ['HTTP/1.1 204 No Content', ''];"
+        f"exit(main(['x'], $now, {source}, $d, {json.dumps(str(site))}));"
+    )
+    run = _php(code)
+    assert run.returncode == 0, run.stderr
+    assert _status(site / "pruefung.json")["lastFullAt"] == "2026-12-15T13:30:00+01:00"
+
+
+def test_status_written_when_abruf_missing(tmp_path):
+    source = tmp_path / "fehlt.json"
+    code = (
+        "$now = new DateTimeImmutable('2026-12-15 10:00', new DateTimeZone('Europe/Zurich'));"
+        f"exit(main(['x'], $now, {json.dumps(str(source))}, null, {json.dumps(str(tmp_path))}));"
+    )
+    run = _php(code)
+    assert run.returncode == 0, run.stderr
+    assert _status(tmp_path / "pruefung.json")["runAt"] == "2026-12-15T10:00:00+01:00"
+
+
+def test_broken_previous_file_is_replaced(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "pruefung.json").write_text('{"lastCheckAt": 5, "lastCheckOk": "ja"', "utf-8")
+    run, path = _run(tmp_path, "2026-12-21 10:00", None)
+    assert run.returncode == 0, run.stderr
+    assert _status(path) == {
+        "version": 1,
+        "runAt": "2026-12-21T10:00:00+01:00",
+        "lastCheckAt": None,
+        "lastCheckOk": None,
+        "lastFullAt": None,
+    }
+
+
+def test_unset_site_dir_logs_and_still_dispatches(tmp_path):
+    run, path = _run(tmp_path, "2026-12-15 10:00", "HTTP/1.1 204 No Content", site_dir=False)
+    assert (run.returncode, run.stderr) == (0, "")
+    lines = run.stdout.splitlines()
+    assert lines[0].startswith("Prüfung 10:00 gestartet")
+    assert lines[1].startswith("pruefung.json nicht geschrieben: Web-Ordner nicht gesetzt")
+    assert not path.exists()
+
+
+def test_unwritable_site_dir_logs_and_keeps_exit_code(tmp_path):
+    missing = tmp_path / "gibt-es-nicht"
+    source = tmp_path / "abruf.json"
+    source.write_text(json.dumps(_abruf()), "utf-8")
+    code = (
+        "$now = new DateTimeImmutable('2026-12-15 13:30', new DateTimeZone('Europe/Zurich'));"
+        "$d = fn($w, $b) => ['HTTP/1.1 500 Internal Server Error', ''];"
+        f"exit(main(['x'], $now, {json.dumps(str(source))}, $d, {json.dumps(str(missing))}));"
+    )
+    run = _php(code)
+    assert run.returncode == 1
+    assert "nicht beschreibbar" in run.stdout and "Abruf 13:30 fehlgeschlagen" in run.stderr
+
+
+def test_site_dir_from_env_or_file(tmp_path):
+    code = "echo json_encode(site_dir());"
+    prelude = f"define('ZEITPLAN_AUSLOESER_TEST', true); require {json.dumps(str(SCRIPT))};"
+    env = {"PATH": "/usr/bin:/bin", "POLITMAP_SITE_DIR": f"{tmp_path}/"}
+    run = subprocess.run(
+        [PHP, "-r", prelude + code], capture_output=True, text=True, timeout=30, env=env
+    )
+    assert json.loads(run.stdout) == str(tmp_path)
+    # Ohne Variable: Datei neben dem Skript (im Repo nie vorhanden) -> null
+    assert not (SCRIPT.parent / ".politmap-site-dir").exists()
+    env.pop("POLITMAP_SITE_DIR")
+    run = subprocess.run(
+        [PHP, "-r", prelude + code], capture_output=True, text=True, timeout=30, env=env
+    )
+    assert json.loads(run.stdout) is None
+
+
+def test_upload_never_deletes_status_file():
+    text = (ROOT / "deploy" / "upload.sh").read_text("utf-8")
+    assert 'keep="$keep --exclude ^\\.?pruefung\\.json"' in text
+    assert 'keep_upload="$keep ' in text
 
 
 def test_script_has_no_token_output_and_fixed_numbers():

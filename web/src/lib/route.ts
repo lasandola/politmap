@@ -20,10 +20,11 @@ import { withViewTransition } from './motion.ts'
 //   /{lang}/                             Startseite
 //   /{lang}/method/, /data/, /about/     Begleitseiten
 //   /{lang}/strategy/                    Angebot (vorher Strategie)
+//   /{lang}/privacy/                     Datenschutz (eigene Seite seit 16.12.2026, vorher Über uns #privacy)
 // Pfade statt Query-Parameter, damit jede Ansicht eine eigene, teilbare Seite ist.
 
 export type CouncilSlug = 'nr' | 'sr'
-export type Section = 'votes' | 'method' | 'data' | 'about' | 'strategy'
+export type Section = 'votes' | 'method' | 'data' | 'about' | 'strategy' | 'privacy'
 
 export type Route =
   | { page: 'home'; lang: Lang | null }
@@ -56,7 +57,7 @@ export function parseRoute(pathname: string): Route {
   if (!isLang(l)) return parts.length === 0 ? { page: 'home', lang: null } : { page: 'notFound', lang: 'de' }
   const lang = l
   if (!a) return { page: 'home', lang }
-  if (a === 'method' || a === 'data' || a === 'about' || a === 'strategy') {
+  if (a === 'method' || a === 'data' || a === 'about' || a === 'strategy' || a === 'privacy') {
     return parts.length === 2 ? { page: 'later', lang, section: a } : { page: 'notFound', lang }
   }
   if (/^\d{4}$/.test(a) && parts.length === 2) return { page: 'session', lang, sessionId: a }
@@ -193,7 +194,7 @@ export interface NavigateOptions {
 const KEEP = [
   ['.site-header', 'site-header'],
   ['.tabbar', 'site-tabbar'],
-  ['.app-body .stand-cap', 'stand-cap'],
+  ['.stand-bar .stand-cap', 'stand-cap'],
 ] as const
 
 // Neue Seite fertig: kein Lade-Platzhalter mehr im Inhalt

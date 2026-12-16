@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { FilterNote, useFilterParts } from '../layout/FilterNote'
 import { Link } from '../layout/Link'
 import { ScopePanel } from '../layout/ScopePanel'
-import { type StandHead, StandCapsule } from '../layout/StandCapsule'
+import { InStandBar, type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { orderedGroups } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, legislaturePagePath, reportPath, sectionPath, splitSessionId, useSearchParam } from '../lib/route'
@@ -269,7 +269,7 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
           tags={
             <>
               {own[0] && <span className="tag tag-outline">{m.votesLeg.meta(councilName, own.length, formatMonthYear(own[0].start, m))}</span>}
-              {standHeads.length > 0 ? <StandCapsule heads={standHeads} /> : <span className="stand-cap ls-cap-wait" aria-busy="true" />}
+              {standHeads.length > 0 ? <StandCapsule heads={standHeads} /> : <InStandBar><span className="stand-cap ls-cap-wait" aria-busy="true" /></InStandBar>}
             </>
           }
           title={

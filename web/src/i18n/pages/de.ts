@@ -44,7 +44,7 @@ const pages = {
       return methodHead.intro
     },
     meta: (v: Vals) => `Regeln Version ${v.rulesVersion} · Code ${v.code} · [Daten und Quelle](@data)`,
-    stepsTitle: 'In sieben Schritten',
+    stepsTitle: 'Schritt für Schritt',
     steps: [
       { id: 'scope', title: 'Laden.', text: 'Wir laden alle Abstimmungen eines Rats mit der Stimme jedes Ratsmitglieds.' },
       { id: 'filter', title: 'Auswählen.', text: 'Fast einstimmige Abstimmungen fallen weg. Es zählen nur umstrittene.' },
@@ -451,9 +451,6 @@ const pages = {
         [nr != null ? `${nr} im Nationalrat` : null, sr != null ? `${sr} im Ständerat` : null].filter(Boolean).join(', '),
       // Wöchentlicher Abruf ausserhalb der Session, Wochentag aus updates.weekdays (10.12.2026)
       weekly: (weekday: string, time: string) => `Ausserhalb der Session: jeden ${weekday} um ${time} Uhr`,
-      // Genauer Stand je Rat, nur hier (die Kapsel im Kopf zeigt einen Wert für beide Räte, 16.12.2026)
-      perCouncil: (council: string, lastVote: string | null, fetched: string) =>
-        `${council}: ${lastVote ? `letzte Abstimmung ${lastVote}, ` : ''}abgerufen ${fetched}`,
     },
 
     source: {
@@ -617,6 +614,165 @@ const pages = {
     },
   },
 
+  // Fussseiten im Aufbau der Tafeln (DSDaten, DSMethode, DSAngebot, DSUeberUns, DSDatenschutz, 16.12.2026).
+  // Zahlen, Zeiten und Schwellen nur als Werte aus dem Export, nie fest im Text.
+  foot: {
+    details: 'Im Einzelnen',
+    jump: (title: string) => `Zum Abschnitt ${title}`,
+  },
+
+  dataBoard: {
+    live: {
+      label: 'Prüfung auf neue Abstimmungen',
+      state: {
+        active: (n: number) => `Aktiv · alle ${n} Minuten`,
+        grace: 'Nachlauf',
+        paused: 'Pausiert',
+        delayed: 'Verzögert',
+      },
+      sub: {
+        active: (until: string) => `bis ${until} Uhr, danach weiter, solange abgestimmt wird`,
+        grace: (until: string | null) => (until ? `vorerst bis ${until} Uhr, länger, wenn weiter abgestimmt wird` : 'weiter, solange abgestimmt wird'),
+        paused: (next: string | null) => (next ? `nächster voller Lauf ${next}` : 'kein voller Lauf geplant'),
+        delayed: 'Eine Prüfung ist ausgeblieben. Die gezeigten Daten bleiben gültig.',
+      },
+      lastCheck: 'Letzte Prüfung',
+      lastFull: 'Letzter voller Lauf',
+      none: 'noch keine Meldung',
+      time: (t: string) => `${t} Uhr`,
+      dayTime: (day: string, t: string) => `${day}, ${t} Uhr`,
+      nextCheck: (t: string) => `nächste ${t}`,
+      notAccepted: 'nicht gestartet',
+      nextFull: (when: string) => `nächster ${when}`,
+      published: 'online nur mit grünem Prüfbericht',
+      today: 'heute',
+      tomorrow: 'morgen',
+      yesterday: 'gestern',
+      // vor dem Laden im Browser und ohne JavaScript: kein Zustand, nur der Hinweis
+      wait: 'Der aktuelle Stand der Prüfung erscheint, sobald die Seite im Browser geladen ist.',
+    },
+    today: {
+      title: 'Abruf heute',
+      sub: 'Wann wir abrufen und ob die Prüfung gerade läuft. Zeiten in Zürcher Zeit.',
+      noSessionDay: 'Heute ist kein Sessionstag. So läuft ein Sessionstag ab.',
+      aria: (times: string, n: number, from: string, until: string) =>
+        `Abrufe an einem Sessionstag: volle Läufe um ${times} Uhr, dazwischen Prüfung alle ${n} Minuten von ${from} bis ${until} Uhr, danach Nachlauf, solange abgestimmt wird.`,
+      now: (t: string) => `jetzt ${t}`,
+      legend: {
+        full: 'Voller Lauf: abrufen, rechnen, prüfen, online',
+        check: 'Prüfung: gibt es neue Abstimmungen?',
+        window: (from: string, until: string) => `Prüffenster ${from}–${until}`,
+        grace: 'Nachlauf, solange der Rat noch abstimmt',
+      },
+      cards: {
+        current: 'jetzt',
+        active: { title: 'Aktiv', line: (n: number) => `Prüfung alle ${n} Minuten`, text: (from: string, until: string) => `Sessionstag, ${from} bis ${until} Uhr` },
+        grace: {
+          title: 'Nachlauf',
+          line: (until: string | null) => (until ? `Prüfung weiter bis ${until}` : 'Prüfung weiter, solange abgestimmt wird'),
+          text: (until: string, minutes: number) => `Nach ${until} Uhr, solange die letzte Abstimmung weniger als ${minutes} Minuten zurückliegt`,
+        },
+        paused: { title: 'Pausiert', line: (next: string | null) => (next ? `Nächster voller Lauf ${next}` : 'Kein voller Lauf geplant'), text: 'Ausserhalb der Session und nachts' },
+        delayed: {
+          title: 'Verzögert',
+          line: (ago: string | null) => (ago ? `Letzte Prüfung vor ${ago}` : 'Prüfung ausgeblieben'),
+          text: 'Eine Prüfung ist ausgeblieben. Die gezeigten Daten bleiben gültig.',
+        },
+      },
+      ago: (minutes: number) => (minutes < 60 ? `${minutes} Minuten` : minutes < 120 ? '1 Stunde' : `${Math.floor(minutes / 60)} Stunden`),
+      why: (n: number) =>
+        `Die Parlamentsdienste melden neue Daten nicht von sich aus. Darum fragen wir an Sessionstagen alle ${n} Minuten nach, ob es neue Abstimmungen gibt. Nur dann läuft der volle Ablauf, und die Zahlen gehen erst mit grünem Prüfbericht online.`,
+    },
+    evaluated: {
+      title: 'Was ausgewertet ist',
+      sub: 'Die Daten selbst: Quelle, ausgewertete Session und wie viele Abstimmungen zählen.',
+      sourceText: 'Open-Data-Webservice ws.parl.ch. Rohdaten bleiben unverändert, jeder Abruf als eigener Stand.',
+      conditions: 'Bedingungen der Parlamentsdienste',
+      chips: ['Quelle genannt', 'Nicht amtlich', 'Unverändert', 'Abrufzeit gezeigt'],
+      running: (end: string) => `Session läuft bis ${end}. Danach abgeschlossen.`,
+      closed: (end: string) => `Alle Sitzungstage bis ${end} ausgewertet.`,
+      rules: (v: string) => `Regeln ${v}`,
+      downloads: 'Downloads',
+      countedNote: (share: string) => `Gezählt: umstritten, die kleinere Seite hat mindestens ${share}`,
+      of: (total: number) => `von ${total} gezählt`,
+      notCounted: (n: number) => `${n} nicht gezählt (fast einstimmig oder Stimmengleichheit)`,
+      lastVote: (t: string) => `letzte Abstimmung ${t}`,
+      fetched: (t: string) => `abgerufen ${t}`,
+      barLabel: (council: string, counted: number, total: number) => `${council}: ${counted} von ${total} Abstimmungen gezählt`,
+    },
+    coverage: {
+      ofSessions: (total: number) => `von ${total} Sessionen`,
+      special: (n: number) => (n === 1 ? 'dazu 1 Sondersession' : `dazu ${n} Sondersessionen`),
+      since: (session: string) => `ausgewertet ab ${session}`,
+      hint: (leg: number) => `Ein Feld ist eine ordentliche Session der ${leg}. Legislatur. Gefüllt: ausgewertet, gestrichelt: kommt noch.`,
+      gridLabel: (council: string, done: number, total: number) => `${council}: ${done} von ${total} ordentlichen Sessionen ausgewertet`,
+    },
+    pipelineNote: 'Automatische Aktualisierungen gehen nur online, wenn der Prüfbericht keine Fehler zeigt. Sonst bleibt der letzte geprüfte Stand.',
+    rest: {
+      title: 'Downloads, Versionen, Lizenz',
+      downloads: 'Downloads',
+      downloadsText: 'Bilanz als JSON und Rohdaten je Session, Paket je Legislatur, immer mit QUELLE.txt',
+      versions: 'Versionen',
+      versionsText: (parts: string[]) => parts.join(' · '),
+      rules: (v: string) => `Regeln ${v}`,
+      topics: (v: string) => `Themenfelder ${v}`,
+      schedule: (v: string) => `Zeitplan ${v}`,
+      code: (v: string) => `Code ${v}`,
+      license: 'Lizenz und Zitieren',
+      licenseText: 'Auswertungen CC BY 4.0, Code einsehbar mit vorbehaltenen Rechten, Daten nach Bedingungen der Parlamentsdienste',
+      errorTitle: 'Fehler gefunden?',
+      errorText: 'Bitte melden: Korrekturen weisen wir aus.',
+      errorLink: 'Fehler melden',
+    },
+    detailsTitle: 'Alle Angaben im Einzelnen',
+  },
+
+  methodBoard: {
+    stepsLabel: 'Schritt für Schritt',
+    threshold: 'Schwelle',
+    thresholdUnit: 'kleinere Seite mindestens',
+    thresholdText: (min: string) => `Fast einstimmige Abstimmungen sagen nichts darüber, wer mit wem eine Mehrheit bildet. Anteile zeigen wir erst ab ${min} gezählten Abstimmungen.`,
+    countedOf: (total: number) => `von ${total} gezählt`,
+    sessionCouncil: (session: string, council: string) => `${session}, ${council}`,
+    position: {
+      yes: 'Ja',
+      narrow: (share: string) => `Ja, knapp (${share})`,
+      split: 'gespalten, keine Seite',
+      votes: (y: number, n: number) => `${y} Ja, ${n} Nein`,
+      note: (side: string, narrow: string | null) =>
+        `Die Option braucht mindestens ${side} der Anwesenden.${narrow ? ` Unter ${narrow} kennzeichnen wir die Position als knapp.` : ''}`,
+      half: 'die Hälfte',
+      barLabel: (y: number, n: number, label: string) => `${y} Ja, ${n} Nein: ${label}`,
+    },
+    axis: {
+      note: (council: string, leg: string) => `${council}, ${leg}. Breite = Sitze. Zentrum: die Fraktion mit den mittleren Sitzen (umrandet).`,
+      seats: (abbr: string, seats: number, center: boolean) => `${abbr}: ${seats} Sitze${center ? ', Zentrum der Achse' : ''}`,
+    },
+    more: 'Mehr zur Methode',
+    detailsTitle: 'Die Regeln im Einzelnen',
+  },
+
+  aboutBoard: {
+    notTitle: 'Was Politmap nicht ist',
+    not: ['Einzelne Ratsmitglieder', 'Ranglisten', 'Prognosen', 'Wahlhilfe', 'Amtliche Publikation'],
+    notLabel: 'Was Politmap nicht ist',
+    pilotChip: 'Pilot',
+    groupTitle: 'Name, Sprachen, wer dahinter steht',
+    privacyText: 'Keine Angaben nötig, keine Cookies, nichts von Dritten.',
+    privacyLink: 'Zum Datenschutz',
+  },
+
+  strategyBoard: {
+    toolsChip: 'In Arbeit',
+    contactTitle: 'Eine Frage an die Daten?',
+    contactButton: 'Anfrage per E-Mail',
+  },
+
+  privacy: {
+    title: 'Keine Angaben nötig',
+    facts: ['Kein Konto', 'Kein Formular', 'Keine Cookies', 'Nichts von Dritten', 'Server in der Schweiz'],
+    detailsTitle: 'Im Einzelnen',
+  },
   strategy: localize(strategy, 'de', 'strategy'),
   about: localize(about, 'de', 'about'),
 }

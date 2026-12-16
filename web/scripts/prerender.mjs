@@ -1,4 +1,4 @@
-// Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, die Session beider Räte
+// Rendert die Kernseiten vor: Startseite, Methode, Daten, Über uns, Angebot, Datenschutz, die Session beider Räte
 // der neusten Session (Ziel von «Bilanz», 11.12.2026), die neuste Legislatur beider Räte (12.12.2026)
 // sowie die Bilanz der neusten Legislatur und der neusten Session pro Rat, je de/fr/it (33 Dateien), dazu die
 // Stapel der Session-Stories der neusten Session (/de/5216/stories/2026-12-10/, je Stapel drei Dateien; nur
@@ -30,7 +30,7 @@ const dist = resolve(opt('--dist') ?? 'dist')
 const strict = args.includes('--strict')
 const contentDir = opt('--content')
 const site = (opt('--site') || process.env.SITE_URL || 'https://politmap.ch').replace(/\/+$/, '')
-const DOC_PAGES = ['method', 'data', 'about', 'strategy']
+const DOC_PAGES = ['method', 'data', 'about', 'strategy', 'privacy']
 
 const shellPath = join(dist, 'index.html')
 if (!existsSync(shellPath)) {
@@ -143,7 +143,7 @@ for (const lang of LANGS) {
       const firstP = [...(root?.querySelectorAll('main p') ?? [])].map((x) => clean(x.textContent)).find((t) => t.length > 60) ?? ''
       // Datenstand aus der Kapsel im Kopf (layout/StandCapsule.tsx), auf allen Seiten gleich:
       // «Vorläufig · Stand 15. Dezember, 13:15 Uhr». Die Abrufzeit steht nur im Fuss.
-      const cap = root?.querySelector('main .stand-cap')
+      const cap = root?.querySelector('.stand-bar .stand-cap')
       return {
         title: document.title,
         htmlLang: document.documentElement.lang,

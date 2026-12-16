@@ -12,6 +12,38 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    teaser:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summary:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+    summaryEasy:
+      status: rejected
+      date: '2026-12-16'
+      languages: []
+      hashes: {}
+      edited: []
+  history:
+  - date: '2026-12-16'
+    kind: teaser
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summary
+    action: rejected
+    languages: []
+  - date: '2026-12-16'
+    kind: summaryEasy
+    action: rejected
+    languages: []
 texts:
   de:
     teaser:
@@ -169,6 +201,10 @@ checks:
       detail: '«Devono esserci»: Der deutsche Satz sagt «Es soll ... geben», nicht «Es muss ... geben» – die Übersetzung macht daraus eine Verpflichtung statt einer Möglichkeit'
       kind: addition
     rounds: 2
+    kindHashes:
+      teaser: a57019d81014
+      summary: 88515d96b5c3
+      summaryEasy: d78657545f01
 source:
   snapshot: parl_ws/sr/session_5216/20261215T060051Z
   downloadedAt: '2026-12-15T06:01:43+00:00'

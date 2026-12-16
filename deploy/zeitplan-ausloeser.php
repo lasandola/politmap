@@ -18,8 +18,20 @@
 //   (nur Repo lasandola/politmap, Berechtigung «Actions: Read and write»), Rechte 600.
 // - Geplante Aufgabe in Plesk: «PHP-Skript ausführen», alle 15 Minuten (*/15 * * * *),
 //   Benachrichtigung nur bei Fehlern. Die Zeitzone des Servers spielt keine Rolle.
-// - Probe ohne Start (prüft Token, Rechte, Verbindung, abruf.json):
+// - Probe ohne Start (prüft Token, Rechte, Verbindung, abruf.json, pruefung.json):
 //   php zeitplan-ausloeser.php --probe
+// - Für die Anzeige auf der Website (Seite «Daten»): den Web-Ordner der Website einmal angeben,
+//   entweder in der Umgebungsvariable POLITMAP_SITE_DIR oder als erste Zeile der Datei
+//   .politmap-site-dir neben diesem Skript. Dort schreibt jeder Lauf pruefung.json.
+//
+// pruefung.json (Version 1): runAt = dieser Lauf; lastCheckAt, lastCheckOk = letzter Startversuch
+// von «Prüfen» und ob GitHub ihn angenommen hat; lastFullAt = letzter angenommener Start eines
+// festen Termins an einem Tag, an dem der Workflow laut abruf.json wirklich abruft (Session läuft
+// heute oder endete gestern, wie due_sessions in pipeline/schedule.py). An anderen Tagen, oder
+// wenn abruf.json fehlt, bleibt der alte Wert. Den Wochenlauf ausserhalb der Sessionen kennt
+// abruf.json nicht; er ändert lastFullAt nicht. Ohne Start in diesem Lauf bleiben die Werte aus
+// der vorhandenen Datei. Fehlt
+// der Ordner oder ist er nicht beschreibbar: eine Zeile, der Start läuft trotzdem.
 //
 // Feste Termine: in den ersten 15 Minuten nach einer der Uhrzeiten unten. Die Liste muss zu
 // config/schedule.yaml passen (Sessionszeiten und Wochenlauf; ein Test prüft das). Fenster,
@@ -33,6 +45,9 @@ const WORKFLOW = 'zeitplan.yml';
 const CHECK_WORKFLOW = 'pruefen.yml';
 const ABRUF_URL = 'https://politmap.ch/data/abruf.json';
 const ZONE = 'Europe/Zurich';
+const STATUS_FILE = 'pruefung.json';
+const SITE_DIR_ENV = 'POLITMAP_SITE_DIR';
+const SITE_DIR_FILE = '.politmap-site-dir';
 
 function github(string $method, string $path, string $token, ?string $body = null): array
 {
@@ -133,6 +148,16 @@ function sessions_on(array $sessions, string $day): ?string
     return $found;
 }
 
+// Ruft ein fester Termin an diesem Zürcher Tag wirklich ab? Ja, wenn heute eine Session läuft
+// oder gestern lief (Schlusslauf am Tag nach dem Ende), wie due_sessions in pipeline/schedule.py.
+// Rein: liest nichts (Test: tests/test_zeitplan_ausloeser.py).
+function full_run_day(DateTimeImmutable $now, array $abruf): bool
+{
+    $now = $now->setTimezone(new DateTimeZone(ZONE));
+    return sessions_on($abruf['sessions'], $now->format('Y-m-d')) !== null
+        || sessions_on($abruf['sessions'], $now->modify('-1 day')->format('Y-m-d')) !== null;
+}
+
 // Prüftermin «HH:MM» der Viertelstunde, wenn die Vorabfrage jetzt fällig ist, sonst null.
 // Rein: liest nichts und startet nichts (Test: tests/test_zeitplan_ausloeser.py).
 function due_check(DateTimeImmutable $now, array $abruf): ?string
@@ -173,8 +198,85 @@ function dispatch(string $workflow, string $body): array
     return github('POST', '/actions/workflows/' . $workflow . '/dispatches', read_token(), $body);
 }
 
-function main(array $argv, DateTimeImmutable $now, string $abrufSource, ?callable $dispatch = null): int
+// Web-Ordner der Website aus POLITMAP_SITE_DIR oder der Datei .politmap-site-dir, sonst null.
+function site_dir(): ?string
 {
+    $dir = getenv(SITE_DIR_ENV);
+    if (!is_string($dir) || trim($dir) === '') {
+        $lines = @file(__DIR__ . '/' . SITE_DIR_FILE, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $dir = is_array($lines) && $lines !== [] ? $lines[0] : '';
+    }
+    $dir = rtrim(trim($dir), '/');
+    return $dir === '' ? null : $dir;
+}
+
+// Grund, warum pruefung.json nicht geschrieben werden kann, oder null.
+function status_problem(?string $dir): ?string
+{
+    if ($dir === null) {
+        return 'Web-Ordner nicht gesetzt (' . SITE_DIR_ENV . ' oder ' . SITE_DIR_FILE . ')';
+    }
+    if (!is_dir($dir) || !is_writable($dir)) {
+        return 'Web-Ordner fehlt oder ist nicht beschreibbar';
+    }
+    return null;
+}
+
+// Neuer Inhalt von pruefung.json. Rein: $previous ist die vorhandene Datei (oder null),
+// $check = [Zeitpunkt, angenommen] des Startversuchs von «Prüfen», $full = Zeitpunkt des
+// angenommenen festen Termins; null übernimmt den vorigen Wert.
+function status_record(DateTimeImmutable $now, ?array $previous, ?array $check, ?DateTimeImmutable $full): array
+{
+    $iso = fn(DateTimeImmutable $t): string => $t->setTimezone(new DateTimeZone(ZONE))->format('c');
+    $old = fn(string $key): ?string => is_string($previous[$key] ?? null) ? $previous[$key] : null;
+    $oldOk = is_bool($previous['lastCheckOk'] ?? null) ? $previous['lastCheckOk'] : null;
+    $lastCheckAt = $check !== null ? $iso($check[0]) : $old('lastCheckAt');
+    return [
+        'version' => 1,
+        'runAt' => $iso($now),
+        'lastCheckAt' => $lastCheckAt,
+        'lastCheckOk' => $check !== null ? $check[1] : ($lastCheckAt === null ? null : $oldOk),
+        'lastFullAt' => $full !== null ? $iso($full) : $old('lastFullAt'),
+    ];
+}
+
+// pruefung.json atomar schreiben (Temporärdatei im selben Ordner, dann umbenennen). Nie fatal:
+// gibt null oder den Grund des Scheiterns zurück.
+function write_status(?string $dir, DateTimeImmutable $now, ?array $check, ?DateTimeImmutable $full): ?string
+{
+    try {
+        $problem = status_problem($dir);
+        if ($problem !== null) {
+            return $problem;
+        }
+        $target = $dir . '/' . STATUS_FILE;
+        $previous = json_decode((string) @file_get_contents($target), true);
+        $record = status_record($now, is_array($previous) ? $previous : null, $check, $full);
+        $text = json_encode($record, JSON_UNESCAPED_SLASHES) . "\n";
+        // Punkt am Anfang: Der Server liefert die Temporärdatei nie aus (.htaccess).
+        $temp = $dir . '/.' . STATUS_FILE . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($temp, $text) !== strlen($text)) {
+            @unlink($temp);
+            return 'Temporärdatei nicht geschrieben';
+        }
+        @chmod($temp, 0644);
+        if (!@rename($temp, $target)) {
+            @unlink($temp);
+            return 'Umbenennen gescheitert';
+        }
+        return null;
+    } catch (Throwable $e) {
+        return 'Fehler ' . get_class($e);
+    }
+}
+
+function main(
+    array $argv,
+    DateTimeImmutable $now,
+    string $abrufSource,
+    ?callable $dispatch = null,
+    ?string $siteDir = null,
+): int {
     $dispatch ??= 'dispatch';
     $probe = in_array('--probe', $argv, true);
 
@@ -191,11 +293,29 @@ function main(array $argv, DateTimeImmutable $now, string $abrufSource, ?callabl
         $info = $abruf === null
             ? "$problem, keine Prüfungen"
             : 'abruf.json lesbar, ' . count($abruf['sessions']) . ' laufende Session(en)';
+        $statusProblem = status_problem($siteDir);
+        $info .= $statusProblem === null
+            ? '; ' . STATUS_FILE . ' beschreibbar'
+            : '; ' . STATUS_FILE . " nicht beschreibbar: $statusProblem";
         echo "Probe ok: Token gültig, Workflow " . WORKFLOW . " ($state) erreichbar. Jetzt "
             . $now->format('H:i') . ' Zürich, Starts um ' . implode(', ', SLOTS) . "; $info. Nichts gestartet.\n";
         return 0;
     }
 
+    [$code, $check, $full] = run_due($now, $abrufSource, $dispatch);
+    // Nach jedem Lauf, auch ohne Start; ein Fehler hier ändert den Exit-Code nie.
+    $statusProblem = write_status($siteDir, $now, $check, $full);
+    if ($statusProblem !== null) {
+        echo STATUS_FILE . " nicht geschrieben: $statusProblem\n";
+    }
+    return $code;
+}
+
+// Fälligen Workflow starten. Gibt [Exit-Code, Startversuch «Prüfen» als [Zeitpunkt, angenommen]
+// oder null, Zeitpunkt des angenommenen festen Termins an einem Abruftag (full_run_day) oder
+// null] zurück.
+function run_due(DateTimeImmutable $now, string $abrufSource, callable $dispatch): array
+{
     $slot = due_slot($now);
     if ($slot !== null) {
         $workflow = WORKFLOW;
@@ -205,11 +325,11 @@ function main(array $argv, DateTimeImmutable $now, string $abrufSource, ?callabl
         [$abruf, $problem] = load_abruf($abrufSource);
         if ($abruf === null) {
             echo "$problem: keine Prüfung.\n";
-            return 0;
+            return [0, null, null];
         }
         $slot = due_check($now, $abruf);
         if ($slot === null) {
-            return 0;
+            return [0, null, null];
         }
         $workflow = CHECK_WORKFLOW;
         $inputs = ['slot' => $slot];
@@ -218,23 +338,31 @@ function main(array $argv, DateTimeImmutable $now, string $abrufSource, ?callabl
 
     $body = json_encode(['ref' => 'main', 'inputs' => $inputs]);
     [$status, $response] = $dispatch($workflow, $body);
-    if (!preg_match('#^HTTP/\S+ 2\d\d#', $status)) {
+    $accepted = (bool) preg_match('#^HTTP/\S+ 2\d\d#', $status);
+    $check = $workflow === CHECK_WORKFLOW ? [$now, $accepted] : null;
+    if (!$accepted) {
         // Nie den Token ausgeben, nur Status und Antwort von GitHub.
         $line = "Start $label fehlgeschlagen: $status " . substr($response, 0, 500);
         if ($workflow === CHECK_WORKFLOW) {
             // Prüfung: eine Zeile, ohne Fehler (sonst alle 15 Minuten eine Mail von Plesk);
             // die nächste Viertelstunde versucht es wieder. Feste Termine melden den Fehler.
             echo preg_replace('/\s+/', ' ', $line) . "\n";
-            return 0;
+            return [0, $check, null];
         }
         fwrite(STDERR, "$line\n");
-        return 1;
+        return [1, null, null];
     }
     echo "$label gestartet ($status)\n";
-    return 0;
+    if ($workflow !== WORKFLOW) {
+        return [0, $check, null];
+    }
+    // Voller Lauf nur an Tagen, an denen der Workflow laut abruf.json abruft; sonst bleibt
+    // lastFullAt (fehlt abruf.json, ist es unbekannt: ebenfalls der alte Wert).
+    [$abruf] = load_abruf($abrufSource);
+    return [0, null, $abruf !== null && full_run_day($now, $abruf) ? $now : null];
 }
 
 // Der Test lädt nur die Funktionen (Konstante vor dem require).
 if (!defined('ZEITPLAN_AUSLOESER_TEST')) {
-    exit(main($argv ?? [], new DateTimeImmutable('now', new DateTimeZone(ZONE)), ABRUF_URL));
+    exit(main($argv ?? [], new DateTimeImmutable('now', new DateTimeZone(ZONE)), ABRUF_URL, null, site_dir()));
 }
