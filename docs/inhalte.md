@@ -142,7 +142,9 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Bearbeiten:** Jeder Satz wird zum Textfeld, die Belege sind eine Auswahl aus der Belegliste des
   Geschäfts; «Satz löschen» entfernt ihn. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
   dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
-  neu. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+  neu. Nennt eine Bearbeitung ein Ratsmitglied (mehr Befunde `person_name` als vorher), übernimmt der
+  Workflow den ganzen Entwurf nicht, damit kein Name ins öffentliche Repo kommt. Satznummern zählen ab 1
+  im Stand der Datei, wie in den Befunden.
 - **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte (Leiste
   unten, mit Liste und «Entfernen»). Ablehnen oder Aufheben und Bearbeiten derselben Textart schliessen
   sich aus. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft

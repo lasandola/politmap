@@ -664,7 +664,7 @@ const EXPLAIN = {
     `«${k}» gilt in den gewählten Sprachen als von Hand geprüft und erscheint trotz KI-Befund oder weicher Regel. Harte Regeln (zum Beispiel Name eines Ratsmitglieds, Satz ohne Beleg, Zitat nicht im amtlichen Text, fehlende Sprache) sperren weiter. Ändert sich der Text später, verfällt die Freigabe für diese Sprache.`,
   reject: (kind: Kind) => `«${KIND_LABEL[kind]}» erscheint nie, und kein Modell schreibt die Textart später neu.${kind === 'teaser' ? ` ${TEASER_REJECT}` : ''}`,
   reset: (k: string) => `Die Freigabe oder Ablehnung von Hand für «${k}» fällt weg; es gilt wieder die automatische Prüfung.`,
-  edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter.',
+  edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter. Nennt eine Bearbeitung ein Ratsmitglied, wird der ganze Entwurf nicht übernommen.',
 }
 
 function Chip({ f, labels }: { f: Finding; labels: Record<string, string> }) {
