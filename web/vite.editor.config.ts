@@ -1,15 +1,45 @@
-import { readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { type Plugin, defineConfig } from 'vite'
 
 // Editor für die redaktionellen Texte (docs/inhalte.md). Eigener Einstieg editor.html, eigener
 // Build nach dist-editor/; die Website (vite.config.ts) bleibt davon unberührt.
 //   npm run editor        lokal: http://localhost:5174/de/ , Speichern schreibt nach src/content/seiten/
+//                         KI-Texte: http://localhost:5174/de/ki-texte/ (Daten siehe kiTexteFile)
 //   npm run build:editor  für den Zugang auf dem Hosting (deploy/redaktion/)
 // Modus «editor»: content/index.ts liest die Texte live und markiert sie (nur hier).
 
 const seiten = join(import.meta.dirname, 'src', 'content', 'seiten')
+
+// Daten der Ansicht KI-Texte (Format wie `monitor texts dashboard`): Datei aus der Umgebung
+// KI_TEXTE, sonst web/.ki-texte.json (nicht im Git), sonst die erfundenen Testdaten.
+function kiTexteFile(): string {
+  const env = process.env.KI_TEXTE
+  if (env) return resolve(env)
+  const local = join(import.meta.dirname, '.ki-texte.json')
+  return existsSync(local) ? local : join(import.meta.dirname, 'scripts', 'fixtures', 'ki-texte.json')
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown) {
+  res.statusCode = status
+  res.setHeader('Content-Type', 'application/json')
+  res.end(JSON.stringify(body))
+}
+
+function readBody(req: IncomingMessage): Promise<string> {
+  return new Promise((ok, fail) => {
+    let body = ''
+    req.on('data', (c) => (body += c))
+    req.on('end', () => ok(body))
+    req.on('error', fail)
+  })
+}
+
+// Läufe, die lokal «gestartet» wurden (nur Trockenlauf, nichts geht an GitHub)
+const localRuns: { workflow: string; label: string; state: string; created: string }[] = []
 
 // Lokal: dieselben Adressen wie der PHP-Teil, ohne Anmeldung, nur auf diesem Rechner
 function localApi(): Plugin {
@@ -24,33 +54,68 @@ function localApi(): Plugin {
           res.end(JSON.stringify({ mode: 'local', user: 'lokal' }))
           return
         }
-        if (url === '/api/publish' && req.method === 'POST') {
+        if (url === '/api/ki-texte' && req.method === 'GET') {
+          try {
+            res.setHeader('Content-Type', 'application/json')
+            res.end(readFileSync(kiTexteFile()))
+          } catch (e) {
+            sendJson(res, 404, { error: `Datei für KI-Texte nicht lesbar (${String(e)})` })
+          }
+          return
+        }
+        if (url === '/api/laeufe' && req.method === 'GET') {
+          sendJson(res, 200, { runs: [...localRuns].reverse(), errors: [], local: true })
+          return
+        }
+        if ((url === '/api/publish' || url === '/api/lauf') && req.method === 'POST') {
           // Nur der Editor selbst darf speichern (Supervision CG2): JSON und Herkunft localhost:5174,
           // sonst könnte eine andere offene Website per einfachem POST Inhaltsdateien überschreiben
           const origin = req.headers.origin ?? ''
           const okOrigin = /^http:\/\/(localhost|127\.0\.0\.1):5174$/.test(origin)
           const okHost = /^(localhost|127\.0\.0\.1):5174$/.test(req.headers.host ?? '')
           if (!okOrigin || !okHost || !(req.headers['content-type'] ?? '').startsWith('application/json')) {
-            res.statusCode = 403
-            res.setHeader('Content-Type', 'application/json')
-            res.end(JSON.stringify({ error: 'Nur aus dem lokalen Editor' }))
+            sendJson(res, 403, { error: 'Nur aus dem lokalen Editor' })
             return
           }
-          let body = ''
-          req.on('data', (c) => (body += c))
-          req.on('end', () => {
+          readBody(req).then((body) => {
             try {
-              const files = (JSON.parse(body) as { files: Record<string, unknown> }).files
+              const draft = JSON.parse(body) as {
+                files?: Record<string, unknown>
+                businesses?: Record<string, { actions?: unknown[]; edits?: unknown[] }>
+                type?: string
+                ids?: string[]
+                force?: string
+                kinds?: string[]
+              }
+              if (url === '/api/lauf') {
+                // Trockenlauf: nichts geht an GitHub, keine Kosten
+                const label = draft.type === 'veroeffentlichen' ? 'Datenlauf' : 'KI-Texte'
+                localRuns.push({ workflow: draft.type === 'veroeffentlichen' ? 'datenlauf' : 'texte.yml', label, state: 'Trockenlauf', created: new Date().toISOString() })
+                const what = draft.type === 'veroeffentlichen' ? 'Datenlauf' : `KI-Texte für ${(draft.ids ?? []).join(', ')}${draft.force ? ` (${draft.force}${draft.kinds?.length ? `: ${draft.kinds.join(', ')}` : ''})` : ''}`
+                sendJson(res, 200, { message: `Trockenlauf: ${what} wäre jetzt gestartet. Lokal startet nichts.` })
+                return
+              }
+              const messages: string[] = []
+              const files = draft.files ?? {}
               const names = Object.keys(files).filter((n) => /^[a-z]+$/.test(n))
               for (const n of names) {
                 readFileSync(join(seiten, `${n}.json`)) // nur bestehende Dateien
                 writeFileSync(join(seiten, `${n}.json`), `${JSON.stringify(files[n], null, 2)}\n`)
               }
-              res.setHeader('Content-Type', 'application/json')
-              res.end(JSON.stringify({ message: `Lokal gespeichert: ${names.join(', ')}. Prüfen mit npm run check-content.` }))
+              if (names.length) messages.push(`Lokal gespeichert: ${names.join(', ')}. Prüfen mit npm run check-content.`)
+              const biz = draft.businesses ?? {}
+              const ids = Object.keys(biz)
+              if (ids.length) {
+                // KI-Texte lokal nur als Trockenlauf: Entwurf zum Nachprüfen ablegen (z. B. für
+                // `python -m pipeline.texts apply-draft`), content/businesses/ bleibt unberührt
+                const out = join(tmpdir(), 'politmap-ki-entwurf.json')
+                writeFileSync(out, `${JSON.stringify({ created: Math.floor(Date.now() / 1000), files: {}, base: {}, businesses: biz }, null, 2)}\n`)
+                const n = ids.reduce((sum, id) => sum + (biz[id].actions?.length ?? 0) + (biz[id].edits?.length ?? 0), 0)
+                messages.push(`Trockenlauf: ${n} ${n === 1 ? 'Änderung' : 'Änderungen'} in ${ids.length} ${ids.length === 1 ? 'Geschäft' : 'Geschäften'} nicht übernommen, Entwurf in ${out}.`)
+              }
+              sendJson(res, 200, { message: messages.join(' ') || 'Keine Änderungen.' })
             } catch (e) {
-              res.statusCode = 400
-              res.end(JSON.stringify({ error: String(e) }))
+              sendJson(res, 400, { error: String(e) })
             }
           })
           return

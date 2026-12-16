@@ -1,0 +1,1395 @@
+{
+  "generatedAt": "2026-12-16T10:58:00Z",
+  "commit": "0000000",
+  "configVersion": "0.17.0",
+  "sessions": {
+    "5216": "Wintersession 2026",
+    "5215": "Herbstsession 2026",
+    "5214": "Sommersession 2026"
+  },
+  "labels": {
+    "missing_text": "Text fehlt",
+    "wrong_language": "falsche Sprache",
+    "unknown_fact": "Beleg unbekannt",
+    "fact_marker": "Belegmarke im Text",
+    "sentence_without_fact": "Satz ohne Beleg",
+    "quote_not_found": "Zitat steht nicht im amtlichen Text",
+    "number_not_in_quotes": "Zahl ohne Beleg",
+    "person_name": "Name eines Ratsmitglieds",
+    "ai_contradiction": "KI: widerspricht den Belegen",
+    "ai_check_outdated": "KI-Prüfung veraltet",
+    "over_target": "länger als Zielwert",
+    "readability": "Lesbarkeit",
+    "source_changed": "Quelle geändert"
+  },
+  "hard": [
+    "person_name",
+    "sentence_without_fact",
+    "unknown_fact",
+    "fact_marker",
+    "quote_not_found",
+    "missing_text",
+    "wrong_language"
+  ],
+  "businesses": [
+    {
+      "id": 20264901,
+      "number": "26.4901",
+      "title": "Velowege in Berggemeinden fördern",
+      "sessions": [
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264901",
+      "file": "content/businesses/20264901.yaml",
+      "fileHash": "ff5b3340926515cba354e84461d2b906059fe1077da3db1b739577ef534ab7c5",
+      "state": "teil",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        },
+        "summary": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Zahl ohne Beleg"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          }
+        },
+        "summaryEasy": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Satz ohne Beleg"
+          ],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "gesperrt",
+            "it": "freigegeben"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Eine Motion verlangt, dass der Bund Velowege in Berggemeinden stärker unterstützt.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Die Motion verlangt mehr Unterstützung des Bundes für Velowege in Berggemeinden.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Der Bund soll dafür jedes Jahr zusätzliche Mittel bereitstellen.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Der Bundesrat beantragt, die Motion abzulehnen.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Eine Motion will mehr Velowege in den Bergen.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Der Bund soll dafür Geld geben.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Der Bundesrat ist dagegen.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Une motion demande que la Confédération soutienne davantage les pistes cyclables dans les communes de montagne.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "La motion demande un soutien accru de la Confédération aux pistes cyclables dans les communes de montagne.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "La Confédération devrait prévoir chaque année des moyens supplémentaires.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Le Conseil fédéral propose de rejeter la motion.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Une motion veut plus de pistes cyclables à la montagne.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "La Confédération devrait payer pour cela.",
+              "facts": []
+            },
+            {
+              "text": "Le Conseil fédéral est contre.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Una mozione chiede che la Confederazione sostenga di più le piste ciclabili nei comuni di montagna.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "La mozione chiede un maggiore sostegno della Confederazione alle piste ciclabili nei comuni di montagna.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "La Confederazione dovrebbe stanziare ogni anno mezzi supplementari.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Il Consiglio federale propone di respingere la mozione.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Una mozione vuole più piste ciclabili in montagna.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "La Confederazione dovrebbe pagare.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Il Consiglio federale è contrario.",
+              "facts": [
+                "f3"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, den Bau von Velowegen in Berggemeinden stärker zu unterstützen.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Dazu sind im Voranschlag zusätzliche Mittel vorzusehen.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f3": {
+          "quote": "Der Bundesrat beantragt die Ablehnung der Motion.",
+          "field": "federalCouncilProposal",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "number_not_in_quotes",
+          "label": "Zahl ohne Beleg",
+          "level": "fail",
+          "hard": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": 2,
+          "detail": "«jedes Jahr» ohne Beleg"
+        },
+        {
+          "check": "number_not_in_quotes",
+          "label": "Zahl ohne Beleg",
+          "level": "fail",
+          "hard": false,
+          "source": "regel",
+          "lang": "fr",
+          "kind": "summary",
+          "sentence": 2,
+          "detail": "«chaque année» ohne Beleg"
+        },
+        {
+          "check": "number_not_in_quotes",
+          "label": "Zahl ohne Beleg",
+          "level": "fail",
+          "hard": false,
+          "source": "regel",
+          "lang": "it",
+          "kind": "summary",
+          "sentence": 2,
+          "detail": "«ogni anno» ohne Beleg"
+        },
+        {
+          "check": "sentence_without_fact",
+          "label": "Satz ohne Beleg",
+          "level": "fail",
+          "hard": true,
+          "source": "regel",
+          "lang": "fr",
+          "kind": "summaryEasy",
+          "sentence": 2,
+          "detail": ""
+        },
+        {
+          "check": "over_target",
+          "label": "länger als Zielwert",
+          "level": "warn",
+          "hard": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "teaser",
+          "sentence": null,
+          "detail": "Zeichen über dem Zielwert"
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-12-11",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "Regelkorrektur",
+          "date": null,
+          "detail": "ein Satz geändert"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-12-11",
+          "detail": "Prüfmodell"
+        },
+        {
+          "what": "neu geschrieben",
+          "date": "2026-12-12",
+          "detail": "übernommen · summary"
+        }
+      ],
+      "previous": {
+        "summary": [
+          {
+            "text": "Die Motion will mehr Geld für Velowege."
+          },
+          {
+            "text": "Der Bundesrat ist dagegen."
+          }
+        ]
+      }
+    },
+    {
+      "id": 20254902,
+      "number": "25.4902",
+      "title": "Meldepflicht für Lawinenschäden an Kantonsstrassen",
+      "sessions": [
+        5215,
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254902",
+      "file": "content/businesses/20254902.yaml",
+      "fileHash": "047bdf227aacbef29e3826fc14c71e6c0b4a572314683ae33ddb71a55a74682e",
+      "state": "ganz",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        },
+        "summary": {
+          "state": "hand",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "hand",
+            "fr": "hand",
+            "it": "hand"
+          }
+        },
+        "summaryEasy": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Ein Postulat verlangt einen Bericht über Lawinenschäden an Kantonsstrassen.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Das Postulat beauftragt den Bundesrat, Lawinenschäden an Kantonsstrassen zu erfassen.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Der Bericht soll zeigen, welche Strassen besonders betroffen sind.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Ein Postulat will einen Bericht.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Es geht um Lawinen und Strassen.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Un postulat demande un rapport sur les dégâts d'avalanches aux routes cantonales.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Le postulat charge le Conseil fédéral de recenser les dégâts d'avalanches aux routes cantonales.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Le rapport doit montrer quelles routes sont les plus touchées.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Un postulat veut un rapport.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il s'agit d'avalanches et de routes.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Un postulato chiede un rapporto sui danni da valanghe alle strade cantonali.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Il postulato incarica il Consiglio federale di rilevare i danni da valanghe alle strade cantonali.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il rapporto deve mostrare quali strade sono più colpite.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Un postulato vuole un rapporto.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Si tratta di valanghe e strade.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, Lawinenschäden an Kantonsstrassen systematisch zu erfassen.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Der Bericht soll die besonders betroffenen Strassenabschnitte ausweisen.",
+          "field": "reason",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "ai_contradiction",
+          "label": "KI: widerspricht den Belegen",
+          "level": "fail",
+          "hard": false,
+          "source": "ki",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": 2,
+          "detail": "Die Belege nennen Abschnitte, nicht Strassen."
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null,
+        "kinds": {
+          "summary": {
+            "status": "approved",
+            "date": "2026-12-15",
+            "languages": [
+              "de",
+              "fr",
+              "it"
+            ],
+            "hashes": {
+              "de": "1a2b3c",
+              "fr": "4d5e6f",
+              "it": "7a8b9c"
+            },
+            "edited": []
+          }
+        },
+        "history": [
+          {
+            "date": "2026-12-15",
+            "kind": "summary",
+            "action": "approved",
+            "languages": [
+              "de",
+              "fr",
+              "it"
+            ]
+          }
+        ]
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-10-02",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-10-02",
+          "detail": "Prüfmodell"
+        },
+        {
+          "what": "freigegeben",
+          "date": "2026-12-15",
+          "detail": "Zusammenfassung · de, fr, it"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20264903,
+      "number": "26.4903",
+      "title": "Digitale Stimmregister. Bericht des Bundesrates",
+      "sessions": [
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264903",
+      "file": "content/businesses/20264903.yaml",
+      "fileHash": "6af5e44f166a7774a22af8029efa0defe872912506bfa449155e94dc7425b2c2",
+      "state": "nichts",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Name eines Ratsmitglieds"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        },
+        "summary": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "weil der Kurztext gesperrt ist"
+          ],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        },
+        "summaryEasy": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "KI: widerspricht den Belegen"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Ein Ratsmitglied verlangt einen Bericht über digitale Stimmregister.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Der Bundesrat soll in einem Bericht zeigen, wie digitale Stimmregister funktionieren könnten.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Dabei geht es auch um den Schutz der Daten.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Der Bundesrat soll einen Bericht schreiben.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Das Stimmregister soll sofort digital werden.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Un postulat demande un rapport sur les registres électoraux numériques.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Le Conseil fédéral doit montrer dans un rapport comment des registres électoraux numériques pourraient fonctionner.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "La protection des données est aussi concernée.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Le Conseil fédéral doit écrire un rapport.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il s'agit de registres numériques.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Un postulato chiede un rapporto sui registri elettorali digitali.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Il Consiglio federale deve mostrare in un rapporto come potrebbero funzionare i registri elettorali digitali.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Si tratta anche della protezione dei dati.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Il Consiglio federale deve scrivere un rapporto.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Si tratta di registri digitali.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, in einem Bericht Möglichkeiten für digitale Stimmregister aufzuzeigen.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Besonderes Augenmerk ist auf den Datenschutz zu legen.",
+          "field": "submittedText",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "person_name",
+          "label": "Name eines Ratsmitglieds",
+          "level": "fail",
+          "hard": true,
+          "source": "regel",
+          "lang": "de",
+          "kind": "teaser",
+          "sentence": 1,
+          "detail": ""
+        },
+        {
+          "check": "ai_contradiction",
+          "label": "KI: widerspricht den Belegen",
+          "level": "fail",
+          "hard": false,
+          "source": "ki",
+          "lang": "de",
+          "kind": "summaryEasy",
+          "sentence": 2,
+          "detail": "Die Belege verlangen einen Bericht, keine sofortige Umstellung."
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-12-10",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-12-10",
+          "detail": "Prüfmodell"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20264904,
+      "number": "26.4904",
+      "title": "Zollfreie Einfuhr von Ersatzteilen für Landmaschinen",
+      "sessions": [
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264904",
+      "file": "content/businesses/20264904.yaml",
+      "fileHash": "b1b84385990a2bce2b0652db4712e30df690a0aa3f6783dd0bff861a017b3e1e",
+      "state": "ohne",
+      "error": "zu wenig amtlicher Text: 1 belegter Fakt, mindestens 3 nötig",
+      "kinds": {
+        "teaser": {
+          "state": "ohne",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "ohne",
+            "fr": "ohne",
+            "it": "ohne"
+          }
+        },
+        "summary": {
+          "state": "ohne",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "ohne",
+            "fr": "ohne",
+            "it": "ohne"
+          }
+        },
+        "summaryEasy": {
+          "state": "ohne",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "ohne",
+            "fr": "ohne",
+            "it": "ohne"
+          }
+        }
+      },
+      "texts": {},
+      "facts": {},
+      "findings": [],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-12-09",
+          "detail": "ohne Text: zu wenig amtlicher Text"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20264905,
+      "number": "26.4905",
+      "title": "Lärmschutz an Bahnlinien in Wohnquartieren",
+      "sessions": [
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264905",
+      "file": null,
+      "fileHash": null,
+      "state": "offen",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        },
+        "summary": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        },
+        "summaryEasy": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        }
+      }
+    },
+    {
+      "id": 20264909,
+      "number": "26.4909",
+      "title": "Bundesbeiträge an Tierheime",
+      "sessions": [
+        5216
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264909",
+      "file": null,
+      "fileHash": null,
+      "state": "offen",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        },
+        "summary": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        },
+        "summaryEasy": {
+          "state": "offen",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "offen",
+            "fr": "offen",
+            "it": "offen"
+          }
+        }
+      }
+    },
+    {
+      "id": 20254906,
+      "number": "25.4906",
+      "title": "Ausbildungsplätze in der Pflege sichern",
+      "sessions": [
+        5215
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254906",
+      "file": "content/businesses/20254906.yaml",
+      "fileHash": "fc11f8df04465c03ee2afca88a13e3c42e2d36b7c2ed303eb1b83b5ad49fb3f5",
+      "state": "quelle",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Quelle geändert"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          }
+        },
+        "summary": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Quelle geändert"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          }
+        },
+        "summaryEasy": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Quelle geändert"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Eine Motion verlangt mehr Ausbildungsplätze in der Pflege.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Die Motion verlangt, dass Bund und Kantone mehr Ausbildungsplätze in der Pflege schaffen.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Der Bundesrat beantragt, die Motion anzunehmen.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Eine Motion will mehr Plätze für die Ausbildung in der Pflege.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Une motion demande davantage de places de formation dans les soins.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "La motion demande que la Confédération et les cantons créent davantage de places de formation dans les soins.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Le Conseil fédéral propose d'accepter la motion.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Une motion veut plus de places de formation dans les soins.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Una mozione chiede più posti di formazione nelle cure.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "La mozione chiede che Confederazione e Cantoni creino più posti di formazione nelle cure.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il Consiglio federale propone di accogliere la mozione.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Una mozione vuole più posti di formazione nelle cure.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Bund und Kantone schaffen zusätzliche Ausbildungsplätze in der Pflege.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Der Bundesrat beantragt die Annahme der Motion.",
+          "field": "federalCouncilProposal",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "source_changed",
+          "label": "Quelle geändert",
+          "level": "fail",
+          "hard": false,
+          "source": "regel",
+          "lang": null,
+          "kind": null,
+          "sentence": null,
+          "detail": "amtlicher Text seit dem Schreiben geändert"
+        }
+      ],
+      "review": {
+        "status": "source_changed",
+        "date": "2026-12-14",
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-09-20",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-09-20",
+          "detail": "Prüfmodell"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20254907,
+      "number": "25.4907",
+      "title": "Kennzeichnung von Holz aus Schweizer Wäldern",
+      "sessions": [
+        5215
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254907",
+      "file": "content/businesses/20254907.yaml",
+      "fileHash": "71a305073aee437081df2ddaf46e28eca3949fce188834c49e8752c3bf412b74",
+      "state": "abgelehnt",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "abgelehnt",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "abgelehnt",
+            "fr": "abgelehnt",
+            "it": "abgelehnt"
+          }
+        },
+        "summary": {
+          "state": "abgelehnt",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "abgelehnt",
+            "fr": "abgelehnt",
+            "it": "abgelehnt"
+          }
+        },
+        "summaryEasy": {
+          "state": "abgelehnt",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "abgelehnt",
+            "fr": "abgelehnt",
+            "it": "abgelehnt"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Eine Interpellation fragt nach der Herkunftskennzeichnung von Holz.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Wie stellt der Bundesrat sicher, dass die Herkunft von Holz erkennbar ist?",
+          "field": "submittedText",
+          "lang": "de"
+        }
+      },
+      "findings": [],
+      "review": {
+        "status": "rejected",
+        "date": "2026-12-01",
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-09-18",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "abgelehnt",
+          "date": "2026-12-01",
+          "detail": "ganzes Geschäft"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20254908,
+      "number": "25.4908",
+      "title": "Öffnungszeiten von Grenzübergängen",
+      "sessions": [
+        5214,
+        5215
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254908",
+      "file": "content/businesses/20254908.yaml",
+      "fileHash": "19da784f78b5c8bf4e583129a9035d7917d888ddf420eb82ff0def8ec2bfd53d",
+      "state": "teil",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          }
+        },
+        "summary": {
+          "state": "abgelehnt",
+          "online": false,
+          "why": [],
+          "langs": {
+            "de": "abgelehnt",
+            "fr": "abgelehnt",
+            "it": "abgelehnt"
+          }
+        },
+        "summaryEasy": {
+          "state": "fehlt",
+          "online": false,
+          "why": [
+            "Text fehlt"
+          ],
+          "langs": {
+            "de": "fehlt",
+            "fr": "fehlt",
+            "it": "fehlt"
+          }
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Eine Interpellation fragt nach den Öffnungszeiten kleiner Grenzübergänge.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Die Interpellation fragt, warum kleine Grenzübergänge nachts schliessen.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Une interpellation s'enquiert des heures d'ouverture des petits postes-frontière.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "L'interpellation demande pourquoi les petits postes-frontière ferment la nuit.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Un'interpellanza chiede degli orari di apertura dei piccoli valichi di confine.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "L'interpellanza chiede perché i piccoli valichi chiudono di notte.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Weshalb sind kleine Grenzübergänge in der Nacht geschlossen?",
+          "field": "submittedText",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "source": "regel",
+          "lang": null,
+          "kind": "summaryEasy",
+          "sentence": null,
+          "detail": ""
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null,
+        "kinds": {
+          "summary": {
+            "status": "rejected",
+            "date": "2026-12-15",
+            "languages": []
+          }
+        },
+        "history": [
+          {
+            "date": "2026-12-15",
+            "kind": "summary",
+            "action": "rejected"
+          }
+        ]
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-06-12",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "abgelehnt",
+          "date": "2026-12-15",
+          "detail": "Zusammenfassung"
+        }
+      ],
+      "previous": null
+    }
+  ]
+}
