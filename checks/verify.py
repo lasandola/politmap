@@ -297,7 +297,9 @@ class Verifier:
         check_majority_side(rep, rules, self.f, self.tol.share)
         # Zeitpunkt der letzten Abstimmung (ab Regeln 0.16.0) aus votes des Exports
         check_last_vote_at(rep, self.f)
-        check_texts(rep, self.f)
+        # Volle Namen für V(K) aus denselben Einzelstimmen wie die Namensprüfung oben; ohne
+        # Rohdaten keine (V(K) nicht nachrechenbar)
+        check_texts(rep, self.f, member_names=names if self.raw_root is not None else None)
 
     def _recompute(
         self, rep: dict, reports: dict[str, dict], rules: Rules, topics_current: bool = False
