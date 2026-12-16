@@ -101,6 +101,33 @@ amtlichen Feld stehen, das es nennt (Feldpfade aus `config/texts.yaml`, Vergleic
 und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum). Ob ein Satz
 sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
 
+Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, `texts.py`):
+Grundlage ist allein `docs/texte.md`, Abschnitte «Für den Export», «Freigabe pro Textart»,
+«Freigabe von Hand» und «KI-Prüfung pro Textart», dazu `review.hard_checks`, `release.per_kind`
+und `checks.levels` aus der Konfiguration. Ohne Datei gilt: Eine gesperrte Textart
+(`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, der Status ist `warn`, und
+ohne KI-Prüfung ist das nur erlaubt, wenn die Datei die gesperrten Textarten als abgelehnt oder
+die erschienenen als voll von Hand freigegeben führt. `review.kinds` im Export nennt nur
+erschienene Textarten, mit Datum und Sprachen in der Reihenfolge de, fr, it. Mit der Datei
+`content/businesses/<id>.yaml`, wenn ihre Sätze die des Exports sind (Text ohne Leerraum am
+Rand): Jede erschienene Textart darf nur Befunde fail haben, die die Regel aufhebt (weich und in
+jeder Sprache, für die sie gelten, gültig von Hand freigegeben; ohne Textart: weich und die
+Textart voll freigegeben), sie ist nicht abgelehnt, und bei Datei `fail` braucht jede nicht voll
+freigegebene Textart eine KI-Prüfung aus einer anderen Familie, mit `kindHashes` für diese
+Textart aktuell. Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der
+Doku selbst gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die
+Doku die Bildung von `textsHash` nicht beschreibt. `review.kinds` muss H(K) der Datei gleichen
+(Datum aus der Datei), und `checks.status` muss `warn` sein mit gesperrter Textart oder Datei
+`fail`, sonst der Status der Datei (fehlt der Status in der Datei, folgt aus ihm nichts). Weichen
+die Sätze ab (Datei neuer als der Export), vergleicht die Prüfung nichts
+(`tests/test_checks_texts.py`).
+
+| Kennung | Befund |
+|---|---|
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, hart oder weich, abgelehnt, KI-Prüfung fehlt oder veraltet), nie mit Satztext |
+| `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
+| `text_status` | `checks.status` im Export passt nicht zur Datei |
+
 Themenfelder (E-A20, Etappe 1 der Themen): Die Prüfung liest die Zuordnung selbst aus
 `config/topics.yaml`. Ein Geschäft gehört zu jedem Feld, dessen `official`-Liste einen seiner
 amtlichen Sachbereiche enthält (alle Sprachfassungen der Rohdaten vereinigt), in der

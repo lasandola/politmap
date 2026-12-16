@@ -4,10 +4,16 @@ Die Texte zu den Geschäften (Zusammenfassung, Teaser, einfache Sprache) ändern
 stehen aber auf der Seite. Im MVP prüft kein zweites Modell (Entscheide E-K10, E-K11):
 umso wichtiger, dass die Kennzeichnung stimmt und jedes Zitat, auf das sich ein Satz stützt,
 wörtlich im amtlichen Text steht.
+
+Freigabe pro Textart und Freigabe von Hand (config/texts.yaml ab 0.17.0): Grundlage ist allein
+docs/texte.md («Freigabe pro Textart», «Freigabe von Hand», «KI-Prüfung pro Textart»). Die
+Hashes der Sätze rechnet diese Datei selbst nach der Doku.
 """
 
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -92,9 +98,22 @@ def _text_config(path: Path = CONFIG / "texts.yaml") -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def _per_kind_release() -> bool:
+def _per_kind_release(cfg: dict | None = None) -> bool:
     """config/texts.yaml release.per_kind: Darf eine Textart allein gesperrt sein?"""
-    return bool((_text_config().get("release") or {}).get("per_kind", False))
+    cfg = _text_config() if cfg is None else cfg
+    return bool((cfg.get("release") or {}).get("per_kind", False))
+
+
+def _languages(cfg: dict) -> tuple[str, ...]:
+    """Sprachen L der Freigaberegel (config/texts.yaml languages), Reihenfolge der Datei."""
+    return tuple(str(x) for x in cfg.get("languages") or LANGS)
+
+
+def _hard_checks(cfg: dict) -> set[str] | None:
+    """review.hard_checks: Befunde, die keine Freigabe von Hand aufhebt. None: Der Eintrag
+    fehlt, dann ist jeder Befund hart (docs/texte.md, Freigabe von Hand)."""
+    hard = (cfg.get("review") or {}).get("hard_checks")
+    return None if hard is None else {str(x) for x in hard}
 
 
 # Gespeicherte Texte mit ihren Befunden (docs/texte.md, «Ablage und Status»)
@@ -102,42 +121,248 @@ CONTENT = CONFIG.parent / "content" / "businesses"
 
 
 @cache
-def _stored(business_id: int) -> dict | None:
-    path = CONTENT / f"{business_id}.yaml"
+def _stored(business_id: int, folder: Path | None = None) -> dict | None:
+    path = (CONTENT if folder is None else folder) / f"{business_id}.yaml"
     if not path.is_file():
         return None
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def _failing_kinds(stored: dict) -> set:
-    """Textarten mit einem Befund fail in der gespeicherten Datei, None für einen Befund ohne
-    Textart. Regeln tragen ihre Stufe, Befunde der KI-Prüfung haben die Stufe ai_finding aus
-    config/texts.yaml (docs/texte.md, Freigabe pro Textart)."""
-    checks = stored.get("checks") or {}
-    out = {x.get("text") for x in checks.get("rules") or [] if x.get("level") == "fail"}
-    levels = (_text_config().get("checks") or {}).get("levels") or {}
-    if levels.get("ai_finding", "fail") == "fail":
-        out |= {x.get("text") for x in (checks.get("ai") or {}).get("findings") or []}
+def _short_hash(value: object) -> str:
+    """docs/texte.md, Hash der Sätze: json.dumps mit ensure_ascii=False und sort_keys=True
+    (Trennzeichen ", " und ": "), UTF-8, SHA-256, die ersten 12 Zeichen hexadezimal klein."""
+    data = json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
+def hash_sentences(stored: dict, kind: str, lang: str) -> list[dict]:
+    """Sätze texts[L][K] der Datei, jeder nur als {"text": <wie gespeichert>, "facts": [IDs als
+    Text]}; fehlt die Textart, die leere Liste."""
+    out = []
+    for s in ((stored.get("texts") or {}).get(lang) or {}).get(kind) or []:
+        s = s if isinstance(s, dict) else {}
+        out.append({"text": s.get("text"), "facts": [str(f) for f in s.get("facts") or []]})
     return out
+
+
+def lang_hash(stored: dict, kind: str, lang: str) -> str:
+    """Hash der Sätze einer Textart in einer Sprache (Freigabe von Hand, review.kinds.hashes)."""
+    return _short_hash(hash_sentences(stored, kind, lang))
+
+
+def kind_hash(stored: dict, kind: str, langs: tuple[str, ...]) -> str:
+    """Hash von {L: [Sätze]} über alle Sprachen (KI-Prüfung pro Textart, checks.ai.kindHashes)."""
+    return _short_hash({lang: hash_sentences(stored, kind, lang) for lang in langs})
+
+
+def hand_released(stored: dict, langs: tuple[str, ...]) -> dict[str, list[str]]:
+    """H(K): pro Textart die Sprachen mit gültiger Freigabe von Hand, Reihenfolge wie langs.
+
+    Gültig ist eine Freigabe von K in L, wenn review.kinds[K].status approved ist, L unter
+    languages steht und hashes[L] dem Hash der heutigen Sätze gleicht.
+    """
+    entries = (stored.get("review") or {}).get("kinds") or {}
+    out: dict[str, list[str]] = {}
+    for kind in KINDS:
+        entry = entries.get(kind) if isinstance(entries, dict) else None
+        if not isinstance(entry, dict) or entry.get("status") != "approved":
+            out[kind] = []
+            continue
+        approved = entry.get("languages") or []
+        hashes = entry.get("hashes") or {}
+        out[kind] = [
+            lang
+            for lang in langs
+            if lang in approved
+            and isinstance(hashes, dict)
+            and hashes.get(lang) == lang_hash(stored, kind, lang)
+        ]
+    return out
+
+
+def _rejected(stored: dict, kind: str) -> bool:
+    entries = (stored.get("review") or {}).get("kinds") or {}
+    entry = entries.get(kind) if isinstance(entries, dict) else None
+    return isinstance(entry, dict) and entry.get("status") == "rejected"
+
+
+def _date_text(value: object) -> object:
+    """Datum aus YAML (date oder Text) so, wie es im Export steht: ISO-Text."""
+    return value.isoformat() if isinstance(value, dt.date) else value
+
+
+def expected_review_kinds(
+    stored: dict, shown: list[str], released: dict[str, list[str]]
+) -> dict | None:
+    """review.kinds im Export: erschienene Textarten mit mindestens einer gültig freigegebenen
+    Sprache, mit date aus der Datei und den Sprachen H(K). None: Das Feld fehlt."""
+    entries = (stored.get("review") or {}).get("kinds") or {}
+    out = {
+        kind: {"date": _date_text(entries[kind].get("date")), "languages": released[kind]}
+        for kind in KINDS
+        if kind in shown and released.get(kind)
+    }
+    return out or None
+
+
+def fail_findings(stored: dict, cfg: dict) -> list[dict]:
+    """Befunde fail F: checks.rules mit level fail und checks.ai.findings, wenn
+    checks.levels.ai_finding fail ist (checks.ai.notes nie)."""
+    checks = stored.get("checks") or {}
+    out = [x for x in checks.get("rules") or [] if isinstance(x, dict) and x.get("level") == "fail"]
+    levels = (cfg.get("checks") or {}).get("levels") or {}
+    if levels.get("ai_finding", "fail") == "fail":
+        ai = checks.get("ai") or {}
+        out += [x for x in ai.get("findings") or [] if isinstance(x, dict)]
+    return out
+
+
+def _ai_shortfall(stored: dict, kind: str, langs: tuple[str, ...]) -> str | None:
+    """Schritt 5 der Freigaberegel: Was der KI-Prüfung für K fehlt, None wenn nichts.
+
+    Ohne kindHashes gilt die Prüfung als aktuell, wenn checks.ai.textsHash zu allen Texten
+    passt. Wie textsHash gebildet wird, beschreibt die Doku nicht; passt er nicht, steht in der
+    Datei der Befund ai_check_outdated ohne Textart, und den prüft release_blocks.
+    """
+    checks = stored.get("checks") or {}
+    ai = checks.get("ai")
+    if not isinstance(ai, dict) or not ai:
+        return "ohne KI-Prüfung (checks.ai)"
+    family = (ai.get("model") or {}).get("family")
+    writer = ((stored.get("generated") or {}).get("writer") or {}).get("family")
+    if not family:
+        return "Modellfamilie der KI-Prüfung unbekannt"
+    if family == writer:
+        return "KI-Prüfung aus derselben Modellfamilie wie der Schreiber"
+    hashes = ai.get("kindHashes")
+    if hashes is not None and (
+        not isinstance(hashes, dict) or hashes.get(kind) != kind_hash(stored, kind, langs)
+    ):
+        return "KI-Prüfung für diese Textart nicht aktuell (checks.ai.kindHashes)"
+    return None
+
+
+def release_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg: dict) -> list[str]:
+    """Gründe, aus denen K nach der Freigaberegel (docs/texte.md, Freigabe pro Textart) nicht
+    erscheinen darf; leer: Die Datei erlaubt K. Ohne Satztext und ohne Detail der Befunde."""
+    langs = _languages(cfg)
+    reasons: list[str] = []
+    status = (stored.get("checks") or {}).get("status")
+    findings = fail_findings(stored, cfg)
+    if status is not None and status not in ("ok", "warn", "fail"):
+        # Ohne Eintrag (unvollständige Datei) folgt aus dem Status nichts
+        reasons.append(f"checks.status {status} in der Datei")
+    if status == "fail" and not findings:
+        reasons.append("checks.status fail ohne Befund fail")
+    if not _per_kind_release(cfg):
+        # Wie vor 0.15.0: fail sperrt alles, eine Freigabe von Hand zählt nicht
+        if findings or status == "fail":
+            reasons.append("Befund fail ohne release.per_kind")
+        return list(dict.fromkeys(reasons))
+    if _rejected(stored, kind):
+        reasons.append("abgelehnt (review.kinds)")
+    hard = _hard_checks(cfg)
+    mine = released.get(kind) or []
+    full = set(langs) <= set(mine)
+    for x in findings:
+        code = x.get("check")
+        is_hard = hard is None or code in hard
+        target = x.get("text")
+        if target in KINDS:
+            if target != kind:
+                continue
+            applies = [x["lang"]] if x.get("lang") else list(langs)
+            applies = [lang for lang in applies if lang in langs]
+            if not applies:
+                continue
+            if is_hard:
+                reasons.append(f"{code} ({', '.join(applies)}, hart)")
+            elif not set(applies) <= set(mine):
+                missing = [lang for lang in applies if lang not in mine]
+                reasons.append(f"{code} ({', '.join(missing)}, weich, ohne gültige Freigabe)")
+        elif is_hard:
+            reasons.append(f"{code} (ohne Textart, hart)")
+        elif not full:
+            reasons.append(f"{code} (ohne Textart, weich, Textart nicht voll freigegeben)")
+    if status == "fail" and not full:
+        short = _ai_shortfall(stored, kind, langs)
+        if short:
+            reasons.append(short)
+    return list(dict.fromkeys(reasons))
 
 
 def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
     """Hat der Export dieselben Sätze wie die gespeicherte Datei (also wurde er aus ihr
-    gebaut)? Der Export entfernt Leerzeichen am Rand."""
+    gebaut)? Verglichen wird der Text; der Export entfernt Leerzeichen am Rand."""
     texts = stored.get("texts") or {}
     for kind in kinds:
         for lang in LANGS:
             mine = [
-                str(x.get("text") or "").strip() for x in (texts.get(lang) or {}).get(kind) or []
+                str(x.get("text") or "").strip() if isinstance(x, dict) else ""
+                for x in (texts.get(lang) or {}).get(kind) or []
             ]
-            theirs = [str(x.get("text") or "") for x in (t.get(kind) or {}).get(lang) or []]
+            theirs = [
+                str(x.get("text") or "") if isinstance(x, dict) else ""
+                for x in (t.get(kind) or {}).get(lang) or []
+            ]
             if mine != theirs:
                 return False
     return True
 
 
-def check_texts(rep: dict, findings: Findings) -> None:
-    """Kennzeichnung und Form der KI-Texte (ohne Rohdaten)."""
+def _check_review_kinds_form(kinds: object, shown: list[str], langs: tuple[str, ...], err) -> None:
+    """review.kinds im Export ohne Datei: nur erschienene Textarten, Datum als Text, Sprachen
+    nicht leer, bekannt, je einmal und in der Reihenfolge de, fr, it."""
+    if not isinstance(kinds, dict) or not kinds:
+        err(
+            "text_review_kinds",
+            "review.kinds",
+            "review.kinds leer oder kein Objekt (fehlt, wenn leer)",
+            expected="fehlt oder {Textart: {date, languages}}",
+            actual=kinds,
+        )
+        return
+    for kind, entry in kinds.items():
+        if kind not in shown:
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}",
+                "Freigabe von Hand für eine Textart, die nicht erschienen ist",
+                expected=shown,
+                actual=kind,
+            )
+            continue
+        entry = entry if isinstance(entry, dict) else {}
+        languages = entry.get("languages")
+        order = [lang for lang in langs if isinstance(languages, list) and lang in languages]
+        if not isinstance(languages, list) or not languages or languages != order:
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}.languages",
+                "Sprachen leer, unbekannt, doppelt oder nicht in der Reihenfolge der Konfiguration",
+                expected=order or list(langs),
+                actual=languages,
+            )
+        if not isinstance(entry.get("date"), str) or not entry.get("date"):
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}.date",
+                "Freigabe von Hand ohne Datum",
+                expected="Datum als Text",
+                actual=entry.get("date"),
+            )
+
+
+def check_texts(
+    rep: dict, findings: Findings, content: Path | None = None, cfg: dict | None = None
+) -> None:
+    """Kennzeichnung und Form der KI-Texte (ohne Rohdaten).
+
+    content: Ordner der gespeicherten Texte (Standard content/businesses), cfg: Inhalt von
+    config/texts.yaml (Standard die Datei). Beides nur für Tests.
+    """
+    cfg = _text_config() if cfg is None else cfg
+    langs = _languages(cfg)
     rid = rep.get("id", "?")
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
@@ -155,6 +380,7 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "text_check_failed",
                 "checks.status",
                 "Text mit Prüfstatus fail im Export",
+                expected=sorted(EXPORTABLE_STATUS),
                 actual=status,
             )
         if checks.get("aiCheck") is not True:
@@ -164,6 +390,7 @@ def check_texts(rep: dict, findings: Findings) -> None:
                     "text_ai_check_label",
                     "checks",
                     "Ohne KI-Prüfung, aber nicht als ungeprüft (warn, ai_check_missing) markiert",
+                    expected="status warn mit ai_check_missing",
                     actual=checks,
                 )
         review = t.get("review") or {}
@@ -172,17 +399,25 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "text_review_status",
                 "review.status",
                 "Unbekannter Review-Status",
+                expected=sorted(REVIEW_STATUS),
                 actual=review.get("status"),
             )
         languages = review.get("languages") or []
         if not set(languages) <= set(LANGS):
-            err("text_review_languages", "review.languages", "Unbekannte Sprache", actual=languages)
+            err(
+                "text_review_languages",
+                "review.languages",
+                "Unbekannte Sprache",
+                expected=list(LANGS),
+                actual=languages,
+            )
         if review.get("status") == "reviewed" and (not review.get("date") or not languages):
             # Supervision AH6: «geprüft» ohne Datum oder Sprachen ist eine leere Angabe
             err(
                 "text_review_incomplete",
                 "review",
                 "Als geprüft markiert, aber ohne Datum oder geprüfte Sprachen",
+                expected="date und languages",
                 actual=review,
             )
         if review.get("status") == "unreviewed" and languages:
@@ -190,19 +425,27 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "text_review_incomplete",
                 "review",
                 "Ungeprüft, nennt aber geprüfte Sprachen",
+                expected=[],
                 actual=review,
             )
         # Freigabe pro Textart (docs/texte.md, config/texts.yaml release.per_kind): Eine
         # gesperrte Textart steht unter checks.withheld und ist in allen Sprachen leer. Den
         # Teaser sperrt nie nur die Textart, und mit gesperrter Textart ist der Status warn.
         withheld = checks.get("withheld") or []
-        if withheld and not _per_kind_release():
-            err("text_withheld", "checks.withheld", "Gesperrte Textart ohne release.per_kind")
+        if withheld and not _per_kind_release(cfg):
+            err(
+                "text_withheld",
+                "checks.withheld",
+                "Gesperrte Textart ohne release.per_kind",
+                expected=[],
+                actual=withheld,
+            )
         if not set(withheld) <= set(KINDS) - {"teaser"} or len(set(withheld)) != len(withheld):
             err(
                 "text_withheld",
                 "checks.withheld",
                 "Nur summary oder summaryEasy, je einmal",
+                expected=["summary", "summaryEasy"],
                 actual=withheld,
             )
         if withheld and status != "warn":
@@ -210,42 +453,102 @@ def check_texts(rep: dict, findings: Findings) -> None:
                 "text_withheld",
                 "checks.status",
                 "Gesperrte Textart, aber nicht warn",
+                expected="warn",
                 actual=status,
             )
-        if withheld and checks.get("aiCheck") is not True:
-            err("text_withheld", "checks.aiCheck", "Gesperrte Textart ohne KI-Prüfung")
         shown = [kind for kind in KINDS if kind not in withheld]
-        stored = _stored(int(b.get("id") or key))
-        if stored is not None and _same_sentences(stored, t, shown):
-            failing = _failing_kinds(stored)
-            if not failing <= set(KINDS):
+        # Gespeicherte Datei: Nur wenn ihre Sätze die des Exports sind, wurde er aus ihr gebaut.
+        # Sonst ist sie neuer, und es wird nichts verglichen (docs/texte.md, Freigabe pro
+        # Textart, letzter Absatz).
+        bid = int(b.get("id") or key)
+        stored = _stored(bid) if content is None else _stored(bid, content)
+        same = stored is not None and _same_sentences(stored, t, shown)
+        released = hand_released(stored, langs) if same else {}
+        if withheld and checks.get("aiCheck") is not True:
+            # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist oder
+            # die erschienenen voll von Hand freigegeben sind (sie brauchen dann keine).
+            excused = same and (
+                all(_rejected(stored, kind) for kind in withheld)
+                or all(set(langs) <= set(released.get(kind) or []) for kind in shown)
+            )
+            if not excused:
                 err(
                     "text_withheld",
-                    "checks",
-                    "Befund fail ohne Textart in content/businesses, Text dürfte nicht erscheinen",
+                    "checks.aiCheck",
+                    "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch die erschienenen "
+                    "voll von Hand freigegeben (content/businesses)",
+                    expected=True,
+                    actual=checks.get("aiCheck"),
                 )
-            elif failing & set(shown):
+        if same:
+            for kind in shown:
+                reasons = release_blocks(stored, kind, released, cfg)
+                if reasons:
+                    err(
+                        "text_withheld",
+                        kind,
+                        "Erschienene Textart ist nach der Freigaberegel und content/businesses "
+                        "gesperrt: " + "; ".join(reasons),
+                        expected="kein Text zum Geschäft"
+                        if kind == "teaser"
+                        else f"{kind} unter checks.withheld",
+                        actual=withheld,
+                    )
+            file_status = (stored.get("checks") or {}).get("status")
+            expected_status = "warn" if withheld or file_status == "fail" else file_status
+            if file_status is not None and status != expected_status:
                 err(
-                    "text_withheld",
-                    "checks.withheld",
-                    "Erschienene Textart mit Befund fail in content/businesses",
-                    expected=sorted(failing),
-                    actual=withheld,
+                    "text_status",
+                    "checks.status",
+                    "Prüfstatus passt nicht zu content/businesses (warn mit gesperrter Textart "
+                    "oder Datei fail, sonst der Status der Datei)",
+                    expected=expected_status,
+                    actual=status,
                 )
+            expected_kinds = expected_review_kinds(stored, shown, released)
+            if review.get("kinds") != expected_kinds:
+                err(
+                    "text_review_kinds",
+                    "review.kinds",
+                    "Freigabe von Hand im Export weicht von content/businesses ab (H(K): "
+                    "erschienene Textarten mit gültig freigegebenen Sprachen)",
+                    expected=expected_kinds,
+                    actual=review.get("kinds"),
+                )
+        elif "kinds" in review:
+            _check_review_kinds_form(review.get("kinds"), shown, langs, err)
         for kind in KINDS:
             per_lang = t.get(kind) or {}
             if kind in withheld:
-                shown = [lang for lang in LANGS if per_lang.get(lang)]
-                if shown:
-                    err("text_withheld", kind, "Gesperrte Textart mit Sätzen", actual=shown)
+                filled = [lang for lang in LANGS if per_lang.get(lang)]
+                if filled:
+                    err(
+                        "text_withheld",
+                        kind,
+                        "Gesperrte Textart mit Sätzen",
+                        expected=[],
+                        actual=filled,
+                    )
                 continue
             missing = [lang for lang in LANGS if not per_lang.get(lang)]
             if missing:
-                err("text_language_missing", kind, "Textart fehlt in einer Sprache", actual=missing)
+                err(
+                    "text_language_missing",
+                    kind,
+                    "Textart fehlt in einer Sprache",
+                    expected=list(LANGS),
+                    actual=missing,
+                )
             for lang in LANGS:
                 for i, s in enumerate(per_lang.get(lang) or []):
                     if not str(s.get("text") or "").strip():
-                        err("text_empty", f"{kind}.{lang}[{i}]", "Leerer Satz")
+                        err(
+                            "text_empty",
+                            f"{kind}.{lang}[{i}]",
+                            "Leerer Satz",
+                            expected="Satz mit Text",
+                            actual=s.get("text"),
+                        )
         url = (t.get("source") or {}).get("url")
         if url and url != (b.get("urls") or {}).get("curiaVista"):
             err(

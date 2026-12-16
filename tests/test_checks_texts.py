@@ -1,0 +1,613 @@
+"""KI-Texte im Export gegen content/businesses (checks/texts.py, docs/texte.md).
+
+Freigabe pro Textart und Freigabe von Hand (config/texts.yaml 0.17.0): Die Testdaten sind von
+Hand gebaut, nach «Ablage und Status», «Für den Export», «Freigabe pro Textart», «Freigabe von
+Hand» und «KI-Prüfung pro Textart». Jeder Fall mit Fehler ist eine Mutationsprobe: ein
+absichtlich falscher Export, der rot werden muss.
+"""
+
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from checks.config import CONFIG
+from checks.findings import Findings
+from checks.texts import check_texts, hand_released, kind_hash, lang_hash
+
+LANGS = ("de", "fr", "it")
+KINDS = ("teaser", "summary", "summaryEasy")
+BID = 20260001
+CFG = yaml.safe_load((CONFIG / "texts.yaml").read_text(encoding="utf-8"))
+URL = f"https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId={BID}"
+
+
+def doc_hash(value: object) -> str:
+    """Hash nach docs/texte.md, hier unabhängig von checks/texts.py ausgeschrieben."""
+    data = json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
+def sentences(kind: str, lang: str) -> list[dict]:
+    return [
+        {"text": f"Satz eins {kind} {lang}.", "facts": ["f1"]},
+        {"text": f"Satz zwei {kind} {lang}.", "facts": ["f1", "f2"]},
+    ]
+
+
+def stored(status: str = "warn", rules=(), ai: dict | None = None, kinds=None) -> dict:
+    """Gespeicherte Datei content/businesses/<id>.yaml. ai None: KI-Prüfung aus einer anderen
+    Familie, mit aktuellen kindHashes; ai {}: ohne KI-Prüfung."""
+    doc = {
+        "id": BID,
+        "number": "26.001",
+        "review": {"status": "unreviewed", "date": None, "languages": [], "note": None},
+        "texts": {lang: {kind: sentences(kind, lang) for kind in KINDS} for lang in LANGS},
+        "checks": {"status": status, "rules": [dict(r) for r in rules]},
+        "generated": {"writer": {"family": "gemma"}},
+    }
+    if ai is None:
+        doc["checks"]["ai"] = {
+            "model": {"family": "kimi"},
+            "findings": [],
+            "kindHashes": {
+                kind: doc_hash({lang: sentences(kind, lang) for lang in LANGS}) for kind in KINDS
+            },
+        }
+    elif ai:
+        doc["checks"]["ai"] = ai
+    if kinds is not None:
+        doc["review"]["kinds"] = kinds
+    return doc
+
+
+def approved(kind: str, langs=LANGS, date: object = "2026-12-16", file: dict | None = None):
+    """Eintrag review.kinds[kind] mit gültigen Hashes der Sätze (nach der Doku gerechnet)."""
+    texts = (file or {}).get("texts") or {
+        lang: {k: sentences(k, lang) for k in KINDS} for lang in LANGS
+    }
+    return {
+        "status": "approved",
+        "date": date,
+        "languages": list(langs),
+        "hashes": {lang: doc_hash(texts[lang][kind]) for lang in langs},
+        "edited": [],
+    }
+
+
+def rule(check: str, kind: str | None, lang: str | None = None, level: str = "fail") -> dict:
+    out = {"check": check, "level": level, "detail": "Testbefund"}
+    if kind is not None:
+        out["text"] = kind
+    if lang is not None:
+        out["lang"] = lang
+    return out
+
+
+def export_texts(
+    file: dict,
+    withheld=(),
+    status: str = "warn",
+    ai: bool = True,
+    warnings=(),
+    review_kinds: dict | None = None,
+    facts: bool = True,
+) -> dict:
+    """businesses[<id>].texts, wie der Export ihn aus der Datei baut (Sätze ohne Leerraum am
+    Rand, Belege mit Feld, Sprache und Zitat; gesperrte Textarten leer)."""
+
+    def sentence(s: dict, lang: str) -> dict:
+        ids = s.get("facts") or [] if facts else []
+        return {
+            "text": s["text"].strip(),
+            "facts": [
+                {"id": f, "field": "submittedText", "lang": lang, "quote": "Zitat aus der Quelle"}
+                for f in ids
+            ],
+        }
+
+    out = {
+        kind: {
+            lang: []
+            if kind in withheld
+            else [sentence(s, lang) for s in file["texts"][lang].get(kind) or []]
+            for lang in LANGS
+        }
+        for kind in KINDS
+    }
+    review = {"status": "unreviewed", "date": None, "languages": []}
+    if review_kinds is not None:
+        review["kinds"] = review_kinds
+    checks = {"status": status, "aiCheck": ai, "warnings": list(warnings)}
+    if not ai and "ai_check_missing" not in checks["warnings"]:
+        checks["warnings"].append("ai_check_missing")
+    if withheld:
+        checks["withheld"] = list(withheld)
+    out.update(
+        review=review,
+        checks=checks,
+        generated={"date": "2026-12-15", "family": "gemma"},
+        source={"url": URL},
+    )
+    return out
+
+
+def report(texts: dict, kind: str = "session") -> dict:
+    return {
+        "id": "nr-5216" if kind == "session" else "nr-leg52",
+        "kind": kind,
+        "businesses": {
+            str(BID): {"id": BID, "number": "26.001", "urls": {"curiaVista": URL}, "texts": texts}
+        },
+    }
+
+
+def run(rep: dict, file: dict | None, folder: Path, cfg: dict | None = None) -> Findings:
+    folder.mkdir(parents=True, exist_ok=True)
+    if file is not None:
+        (folder / f"{BID}.yaml").write_text(
+            yaml.safe_dump(file, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+    f = Findings()
+    check_texts(rep, f, content=folder, cfg=CFG if cfg is None else cfg)
+    return f
+
+
+def errors(f: Findings) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for x in f.errors():
+        out.setdefault(x.code, []).append(x.where)
+    return out
+
+
+# Hash der Sätze -----------------------------------------------------------------------------
+
+
+def test_hash_follows_doc():
+    """Werte nach der Formel der Doku: JSON mit sort_keys und ensure_ascii=False, SHA-256,
+    die ersten 12 Zeichen."""
+    file = {
+        "texts": {
+            "de": {
+                "summary": [{"text": "Der Bundesrat beantragt «Ablehnung».", "facts": ["f1", "f2"]}]
+            }
+        }
+    }
+    assert lang_hash(file, "summary", "de") == "50f12a3b07aa"
+    assert lang_hash(file, "summary", "fr") == "4f53cda18c2b"  # fehlt: leere Liste
+    one = {"texts": {"de": {"teaser": [{"text": "Ein Satz.", "facts": ["f1"]}]}}}
+    assert kind_hash(one, "teaser", LANGS) == "68b974d2fdb4"
+
+
+def test_hash_ids_as_text_and_text_as_stored():
+    """Belege als Text (eine Zahl als ID gibt denselben Hash), Text wie gespeichert (Leerraum am
+    Rand zählt mit, nur der Export entfernt ihn)."""
+    a = {"texts": {"de": {"summary": [{"text": "Satz.", "facts": [1]}]}}}
+    b = {"texts": {"de": {"summary": [{"text": "Satz.", "facts": ["1"]}]}}}
+    c = {"texts": {"de": {"summary": [{"text": "Satz. ", "facts": ["1"]}]}}}
+    assert lang_hash(a, "summary", "de") == lang_hash(b, "summary", "de")
+    assert lang_hash(b, "summary", "de") != lang_hash(c, "summary", "de")
+
+
+def test_hand_released_only_valid_languages():
+    file = stored()
+    entry = approved("summary", ("de", "fr", "it"))
+    entry["hashes"]["fr"] = "000000000000"  # Sätze nach der Freigabe geändert
+    entry["languages"] = ["it", "de", "fr"]
+    file["review"]["kinds"] = {
+        "summary": entry,
+        "teaser": {**approved("teaser"), "status": "rejected"},
+        "summaryEasy": {**approved("summaryEasy", ("de",)), "languages": []},
+    }
+    assert hand_released(file, LANGS) == {"teaser": [], "summary": ["de", "it"], "summaryEasy": []}
+
+
+# Ohne Eingriff (Stand vor 0.17.0) --------------------------------------------------------------
+
+
+def test_plain_text_passes(tmp_path):
+    file = stored()
+    assert errors(run(report(export_texts(file)), file, tmp_path)) == {}
+
+
+def test_soft_finding_without_release_must_be_withheld(tmp_path):
+    file = stored("fail", [rule("number_not_in_quotes", "summary", "de")])
+    assert "text_withheld" in errors(run(report(export_texts(file)), file, tmp_path))
+    ok = report(export_texts(file, withheld=("summary",)))
+    assert errors(run(ok, file, tmp_path / "b")) == {}
+
+
+def test_finding_without_kind_blocks_everything(tmp_path):
+    file = stored("fail", [rule("quote_not_found", None)])
+    found = errors(run(report(export_texts(file)), file, tmp_path))
+    assert len(found["text_withheld"]) == 3  # jede erschienene Textart
+
+
+def test_fail_without_findings_shows_nothing(tmp_path):
+    file = stored("fail")
+    assert "text_withheld" in errors(run(report(export_texts(file)), file, tmp_path))
+
+
+# Freigabe von Hand ---------------------------------------------------------------------------
+
+
+def test_soft_finding_released_by_hand_is_allowed(tmp_path):
+    """Weicher Befund in de, Zusammenfassung in de gültig freigegeben: erscheint, mit
+    review.kinds im Export (Datum aus der Datei, Sprachen H(K))."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de"), rule("ai_check_outdated", "teaser")],
+        kinds={"summary": approved("summary", ("de",)), "teaser": approved("teaser")},
+    )
+    kinds = {
+        "teaser": {"date": "2026-12-16", "languages": ["de", "fr", "it"]},
+        "summary": {"date": "2026-12-16", "languages": ["de"]},
+    }
+    rep = report(export_texts(file, review_kinds=kinds))
+    assert errors(run(rep, file, tmp_path)) == {}
+
+
+def test_ai_finding_is_soft(tmp_path):
+    ai = stored()["checks"]["ai"]
+    ai["findings"] = [{"check": "ai_contradiction", "lang": "de", "text": "summaryEasy"}]
+    file = stored("fail", ai=ai, kinds={"summaryEasy": approved("summaryEasy", ("de",))})
+    kinds = {"summaryEasy": {"date": "2026-12-16", "languages": ["de"]}}
+    assert errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path)) == {}
+    # ohne Freigabe muss die einfache Sprache gesperrt sein
+    bare = stored("fail", ai=ai)
+    assert "text_withheld" in errors(run(report(export_texts(bare)), bare, tmp_path / "b"))
+
+
+def test_soft_finding_released_in_other_language_only(tmp_path):
+    """Befund in fr, freigegeben nur de: bleibt gesperrt."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "fr")],
+        kinds={"summary": approved("summary", ("de",))},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert list(found) == ["text_withheld"]
+
+
+def test_soft_finding_without_lang_needs_all_languages(tmp_path):
+    file = stored(
+        "fail",
+        [rule("ai_check_outdated", "summary")],  # ohne lang: gilt für jede Sprache
+        kinds={"summary": approved("summary", ("de", "fr"))},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de", "fr"]}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert list(found) == ["text_withheld"]
+
+
+def test_hard_finding_released_by_hand_is_error(tmp_path):
+    file = stored(
+        "fail",
+        [rule("person_name", "summary", "de")],
+        kinds={"summary": approved("summary")},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de", "fr", "it"]}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summary"]}
+    # Meldung ohne Satztext und ohne Detail, mit Regel, Sprache und «hart»
+    f = run(report(export_texts(file, review_kinds=kinds)), file, tmp_path / "b")
+    msg = f.errors()[0].message
+    assert "person_name (de, hart)" in msg and "Testbefund" not in msg and "Satz" not in msg
+
+
+def test_soft_finding_without_kind_needs_full_release(tmp_path):
+    """Weicher Befund ohne Textart: erscheinen dürfen nur voll freigegebene Textarten."""
+    rules = [rule("missing_attribution", None)]
+    full = {kind: approved(kind) for kind in ("teaser", "summary")}
+    file = stored("fail", rules, kinds=full)
+    kinds = {kind: {"date": "2026-12-16", "languages": list(LANGS)} for kind in full}
+    ok = report(export_texts(file, withheld=("summaryEasy",), review_kinds=kinds))
+    assert errors(run(ok, file, tmp_path)) == {}
+    shown = report(export_texts(file, review_kinds=kinds))
+    found = errors(run(shown, file, tmp_path / "b"))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+
+
+def test_hard_finding_without_kind_blocks_despite_release(tmp_path):
+    full = {kind: approved(kind) for kind in KINDS}
+    file = stored("fail", [rule("quote_not_found", None)], kinds=full)
+    kinds = {kind: {"date": "2026-12-16", "languages": list(LANGS)} for kind in KINDS}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert len(found["text_withheld"]) == 3
+
+
+def test_outdated_hash_is_error(tmp_path):
+    """Sätze nach der Freigabe geändert: Die Freigabe verfällt, der weiche Befund sperrt."""
+    entry = approved("summary", ("de",))
+    entry["hashes"]["de"] = doc_hash([{"text": "Früherer Satz.", "facts": ["f1"]}])
+    file = stored("fail", [rule("number_not_in_quotes", "summary", "de")], kinds={"summary": entry})
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert set(found) == {"text_withheld", "text_review_kinds"}
+    # Auch ohne review.kinds im Export bleibt der Befund
+    found = errors(run(report(export_texts(file)), file, tmp_path / "b"))
+    assert set(found) == {"text_withheld"}
+
+
+def test_hard_checks_missing_makes_every_finding_hard(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    cfg["review"].pop("hard_checks")
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        kinds={"summary": approved("summary")},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": list(LANGS)}}
+    rep = report(export_texts(file, review_kinds=kinds))
+    assert errors(run(rep, file, tmp_path)) == {}
+    assert "text_withheld" in errors(run(rep, file, tmp_path / "b", cfg))
+
+
+def test_without_per_kind_release_hand_release_does_not_count(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    cfg["release"]["per_kind"] = False
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        kinds={"summary": approved("summary")},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": list(LANGS)}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path, cfg))
+    assert "text_withheld" in found
+
+
+# Ablehnung ----------------------------------------------------------------------------------
+
+
+def test_rejected_kind_shown_is_error(tmp_path):
+    rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+    file = stored(kinds={"summaryEasy": rejected})
+    found = errors(run(report(export_texts(file)), file, tmp_path))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+    ok = report(export_texts(file, withheld=("summaryEasy",)))
+    assert errors(run(ok, file, tmp_path / "b")) == {}
+
+
+def test_rejected_teaser_shows_nothing(tmp_path):
+    rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+    file = stored(kinds={"teaser": rejected})
+    found = errors(run(report(export_texts(file)), file, tmp_path))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.teaser"]}
+
+
+def test_withheld_by_rejection_without_ai_check_is_allowed(tmp_path):
+    rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+    file = stored(
+        "warn", [rule("ai_check_missing", None, level="warn")], ai={}, kinds={"summary": rejected}
+    )
+    rep = report(export_texts(file, withheld=("summary",), ai=False))
+    assert errors(run(rep, file, tmp_path)) == {}
+
+
+def test_withheld_without_ai_check_otherwise_is_error(tmp_path):
+    """Ohne KI-Prüfung, nicht abgelehnt, erschienene nicht voll freigegeben: wie bisher rot."""
+    file = stored("fail", [rule("number_not_in_quotes", "summary", "de")], ai={})
+    rep = report(export_texts(file, withheld=("summary",), ai=False))
+    found = errors(run(rep, file, tmp_path))
+    assert "nr-5216: businesses[26.001].texts.checks.aiCheck" in found["text_withheld"]
+    # Ohne Datei ist die Ausnahme nicht belegt
+    found = errors(run(rep, None, tmp_path / "leer"))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.checks.aiCheck"]}
+
+
+def test_withheld_without_ai_check_when_shown_fully_released(tmp_path):
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summaryEasy", "de")],
+        ai={},
+        kinds={"teaser": approved("teaser"), "summary": approved("summary")},
+    )
+    kinds = {kind: {"date": "2026-12-16", "languages": list(LANGS)} for kind in KINDS[:2]}
+    rep = report(export_texts(file, withheld=("summaryEasy",), ai=False, review_kinds=kinds))
+    assert errors(run(rep, file, tmp_path)) == {}
+
+
+# KI-Prüfung (Schritt 5, nur bei checks.status fail) ---------------------------------------------
+
+
+def test_partial_release_needs_ai_check(tmp_path):
+    """Datei fail, weicher Befund in de freigegeben, aber keine KI-Prüfung: Die Textart ist nicht
+    voll freigegeben und darf nicht erscheinen."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        ai={},
+        kinds={"summary": approved("summary", ("de",))},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    rep = report(export_texts(file, ai=False, review_kinds=kinds))
+    found = errors(run(rep, file, tmp_path))
+    assert set(found["text_withheld"]) == {
+        f"nr-5216: businesses[26.001].texts.{kind}" for kind in KINDS
+    }
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda ai: ai["kindHashes"].__setitem__("summary", "000000000000"),
+        lambda ai: ai["model"].__setitem__("family", "gemma"),
+        lambda ai: ai["model"].pop("family"),
+    ],
+    ids=["veraltet", "gleiche_familie", "familie_unbekannt"],
+)
+def test_ai_check_must_be_current_and_independent(tmp_path, mutate):
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        kinds={"summary": approved("summary", ("de",))},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    rep = report(export_texts(file, review_kinds=kinds))
+    assert errors(run(rep, file, tmp_path)) == {}
+    mutate(file["checks"]["ai"])
+    found = errors(run(rep, file, tmp_path / "b"))
+    assert "nr-5216: businesses[26.001].texts.summary" in found["text_withheld"]
+
+
+def test_ai_check_not_needed_without_fail(tmp_path):
+    """Texte mit ok oder warn ohne KI-Prüfung (etwa aus dem Chat) erscheinen weiter."""
+    file = stored("warn", [rule("ai_check_missing", None, level="warn")], ai={})
+    assert errors(run(report(export_texts(file, ai=False)), file, tmp_path)) == {}
+
+
+# review.kinds im Export ---------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "kinds",
+    [
+        None,  # fehlt, obwohl gültig freigegeben
+        {"summary": {"date": "2026-12-16", "languages": ["de", "fr"]}},  # fr nicht gültig
+        {"summary": {"date": "2026-12-15", "languages": ["de"]}},  # anderes Datum
+        {
+            "summary": {"date": "2026-12-16", "languages": ["de"]},
+            "teaser": {"date": "2026-12-16", "languages": ["de"]},
+        },
+        {},
+    ],
+    ids=["fehlt", "sprache", "datum", "textart", "leer"],
+)
+def test_review_kinds_must_match_file(tmp_path, kinds):
+    file = stored(kinds={"summary": approved("summary", ("de",))})
+    good = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    assert errors(run(report(export_texts(file, review_kinds=good)), file, tmp_path)) == {}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path / "b"))
+    assert found == {"text_review_kinds": ["nr-5216: businesses[26.001].texts.review.kinds"]}
+
+
+def test_review_kinds_only_for_shown_kinds(tmp_path):
+    """Freigabe von Hand einer gesperrten Textart steht nicht im Export."""
+    file = stored(
+        "fail",
+        [rule("person_name", "summary", "de")],
+        kinds={"summary": approved("summary")},
+    )
+    rep = report(export_texts(file, withheld=("summary",)))
+    assert errors(run(rep, file, tmp_path)) == {}
+    kinds = {"summary": {"date": "2026-12-16", "languages": list(LANGS)}}
+    rep = report(export_texts(file, withheld=("summary",), review_kinds=kinds))
+    assert set(errors(run(rep, file, tmp_path / "b"))) == {"text_review_kinds"}
+
+
+def test_review_kinds_date_from_yaml_date(tmp_path):
+    """date ohne Anführungszeichen ist in YAML ein Datum; im Export steht es als ISO-Text."""
+    file = stored(kinds={"summary": approved("summary", ("de",), date=dt.date(2026, 12, 16))})
+    assert "date: 2026-12-16" in yaml.safe_dump(file)
+    good = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    assert errors(run(report(export_texts(file, review_kinds=good)), file, tmp_path)) == {}
+
+
+@pytest.mark.parametrize(
+    ("kinds", "path"),
+    [
+        ({"summary": {"date": "2026-12-16", "languages": ["fr", "de"]}}, "summary.languages"),
+        ({"summary": {"date": "2026-12-16", "languages": ["de", "de"]}}, "summary.languages"),
+        ({"summary": {"date": "2026-12-16", "languages": ["rm"]}}, "summary.languages"),
+        ({"summary": {"date": "2026-12-16", "languages": []}}, "summary.languages"),
+        ({"summary": {"date": None, "languages": ["de"]}}, "summary.date"),
+        ({"summaryEasy": {"date": "2026-12-16", "languages": ["de"]}}, "summaryEasy"),
+        ({}, ""),
+    ],
+)
+def test_review_kinds_form_without_file(tmp_path, kinds, path):
+    """Ohne Datei (oder mit neueren Sätzen) nur die Form: erschienene Textarten, Sprachen in der
+    Reihenfolge de, fr, it, je einmal, Datum als Text."""
+    file = stored()
+    rep = report(export_texts(file, withheld=("summaryEasy",), review_kinds=kinds))
+    found = errors(run(rep, None, tmp_path))
+    where = "nr-5216: businesses[26.001].texts.review.kinds" + (f".{path}" if path else "")
+    assert found == {"text_review_kinds": [where]}
+
+
+# Status im Export ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("file_status", "withheld", "exported", "bad"),
+    [
+        ("ok", (), "ok", False),
+        ("ok", (), "warn", True),
+        ("warn", (), "ok", True),
+        ("fail", ("summary",), "warn", False),
+    ],
+)
+def test_status_follows_file(tmp_path, file_status, withheld, exported, bad):
+    rules = [rule("number_not_in_quotes", "summary", "de")] if file_status == "fail" else []
+    file = stored(file_status, rules)
+    found = errors(run(report(export_texts(file, withheld, status=exported)), file, tmp_path))
+    assert ("text_status" in found) == bad
+
+
+def test_file_fail_released_by_hand_is_warn(tmp_path):
+    """Datei fail, alle Befunde von Hand aufgehoben: Export warn, nie ok."""
+    file = stored(
+        "fail",
+        [rule("number_not_in_quotes", "summary", "de")],
+        kinds={"summary": approved("summary", ("de",))},
+    )
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    found = errors(run(report(export_texts(file, status="ok", review_kinds=kinds)), file, tmp_path))
+    assert found == {"text_status": ["nr-5216: businesses[26.001].texts.checks.status"]}
+
+
+# Datei neuer als der Export -----------------------------------------------------------------
+
+
+def test_newer_file_is_not_compared(tmp_path):
+    """Weichen die Sätze ab, vergleicht die Prüfung nichts (auch keine Ablehnung)."""
+    rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+    file = stored(kinds={"summaryEasy": rejected})
+    rep = report(export_texts(file))
+    rep["businesses"][str(BID)]["texts"]["summary"]["de"][0]["text"] = "Älterer Satz."
+    assert errors(run(rep, file, tmp_path)) == {}
+
+
+def test_file_without_status_still_checks_findings(tmp_path):
+    """Datei ohne checks.status (unvollständig): Aus dem Status folgt nichts, die Befunde gelten."""
+    file = stored()
+    del file["checks"]["status"]
+    assert errors(run(report(export_texts(file)), file, tmp_path)) == {}
+    file["checks"]["rules"] = [rule("banned_term", "teaser", "fr")]
+    found = errors(run(report(export_texts(file)), file, tmp_path / "b"))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.teaser"]}
+
+
+def test_legislature_compares_without_facts(tmp_path):
+    """Legislatur und Sachbereich führen keine Belege: Vergleich nur über den Text."""
+    rejected = {"status": "rejected", "date": "2026-12-16", "languages": [], "hashes": {}}
+    file = stored(kinds={"summaryEasy": rejected})
+    rep = report(export_texts(file, facts=False), kind="legislature")
+    found = errors(run(rep, file, tmp_path))
+    assert found == {"text_withheld": ["nr-leg52: businesses[26.001].texts.summaryEasy"]}
+
+
+# Bestehende Prüfungen bleiben --------------------------------------------------------------
+
+
+def test_teaser_never_withheld_alone_and_withheld_empty(tmp_path):
+    file = stored("fail", [rule("number_not_in_quotes", "teaser", "de")])
+    rep = report(export_texts(file, withheld=("teaser",)))
+    assert "text_withheld" in errors(run(rep, file, tmp_path))
+    rep = report(export_texts(file, withheld=("summary",)))
+    rep["businesses"][str(BID)]["texts"]["summary"]["it"] = [{"text": "x", "facts": []}]
+    found = errors(run(rep, file, tmp_path / "b"))
+    assert "nr-5216: businesses[26.001].texts.summary" in found["text_withheld"]
+
+
+def test_fail_never_in_export(tmp_path):
+    file = stored()
+    found = errors(run(report(export_texts(file, status="fail")), file, tmp_path))
+    assert "text_check_failed" in found
