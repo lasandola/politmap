@@ -319,6 +319,11 @@ export interface BizDraft {
   base: string
   actions: Action[]
   edits: Edit[]
+  // Nur im Editor, nicht im Teil `businesses`: Teil einer bearbeiteten Sprache in der Freigabe,
+  // bevor ihr Übersteuern direkt in den Entwurf kam (setEditOverride), pro «Textart:Sprache»;
+  // null = die Sprache stand nicht in der Freigabe. Fällt die letzte Bearbeitung der Sprache
+  // weg, gilt wieder dieser Stand (settle).
+  held?: Record<string, string[] | null>
 }
 export type Draft = Record<string, BizDraft>
 
@@ -404,38 +409,67 @@ function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draf
   if (!b.fileHash) return draft
   const key = String(b.id)
   const cur = draft[key] ?? { base: b.fileHash, actions: [], edits: [] }
-  const next = fn({ base: cur.base, actions: [...cur.actions], edits: [...cur.edits] })
+  const next = fn({ base: cur.base, actions: [...cur.actions], edits: [...cur.edits], ...(cur.held ? { held: { ...cur.held } } : {}) })
   const out = { ...draft }
+  if (next.held && !Object.keys(next.held).length) delete next.held
   if (next.actions.length || next.edits.length) out[key] = next
   else delete out[key]
   return out
+}
+
+const heldKey = (kind: Kind, lang: Lang) => `${kind}:${lang}`
+const editedIn = (d: BizDraft, kind: Kind, lang: Lang) => d.edits.some((e) => e.kind === kind && e.lang === lang)
+
+// Freigabe einer Textart setzen: Sprachen in fester Folge, Übersteuern nur für Sprachen dieser
+// Freigabe, je Regel einmal, ohne leere Listen; ohne Sprache fällt die Freigabe weg
+function putApprove(d: BizDraft, kind: Kind, langs: readonly Lang[], over: Overrides | undefined): BizDraft {
+  const actions = d.actions.filter((x) => x.kind !== kind)
+  const languages = LANGS.filter((l) => langs.includes(l))
+  const override: Overrides = {}
+  for (const l of languages) {
+    const checks = [...new Set(over?.[l] ?? [])]
+    if (checks.length) override[l] = checks
+  }
+  if (languages.length) actions.push({ kind, action: 'approve', languages, ...(Object.keys(override).length ? { override } : {}) })
+  return { ...d, actions }
+}
+
+// Ohne Bearbeitung in dieser Sprache gilt ihr Teil der Freigabe wieder wie vor dem ersten
+// direkten Übersteuern (held): «Bearbeitung verwerfen» gibt keine Sprache still frei
+function settle(d: BizDraft, kind: Kind, lang: Lang): BizDraft {
+  const key = heldKey(kind, lang)
+  if (!d.held || !(key in d.held) || editedIn(d, kind, lang)) return d
+  const { [key]: before, ...held } = d.held
+  const cur = d.actions.find((x) => x.kind === kind)
+  if (cur && cur.action !== 'approve') return { ...d, held }
+  const languages = (cur?.languages ?? []).filter((l) => l !== lang)
+  const override: Overrides = { ...cur?.override }
+  delete override[lang]
+  if (before) {
+    languages.push(lang)
+    if (before.length) override[lang] = before
+  }
+  return putApprove({ ...d, held }, kind, languages, override)
+}
+
+function dropHeld(d: BizDraft, kind: Kind): BizDraft {
+  if (!d.held) return d
+  return { ...d, held: Object.fromEntries(Object.entries(d.held).filter(([k]) => !k.startsWith(`${kind}:`))) }
 }
 
 // Eine Aktion pro Textart. Ablehnen und «Eingriff aufheben» schliessen Bearbeitungen derselben
 // Textart aus (beides wäre widersprüchlich); Freigeben ohne Sprache entfernt die Aktion.
 export function setAction(draft: Draft, b: Business, a: Action): Draft {
   return withBiz(draft, b, (d) => {
-    const actions = d.actions.filter((x) => x.kind !== a.kind)
-    let edits = d.edits
-    if (a.action === 'approve') {
-      const languages = LANGS.filter((l) => a.languages.includes(l))
-      // Übersteuern nur für Sprachen dieser Freigabe, je Regel einmal, ohne leere Listen
-      const override: Overrides = {}
-      for (const l of languages) {
-        const checks = [...new Set(a.override?.[l] ?? [])]
-        if (checks.length) override[l] = checks
-      }
-      if (languages.length) actions.push({ kind: a.kind, action: 'approve', languages, ...(Object.keys(override).length ? { override } : {}) })
-    } else {
-      actions.push(a)
-      edits = edits.filter((e) => e.kind !== a.kind)
-    }
-    return { ...d, actions, edits }
+    if (a.action === 'approve') return putApprove(d, a.kind, a.languages, a.override)
+    const actions = [...d.actions.filter((x) => x.kind !== a.kind), a]
+    return dropHeld({ ...d, actions, edits: d.edits.filter((e) => e.kind !== a.kind) }, a.kind)
   })
 }
 
+// Auch das direkte Übersteuern bearbeiteter Sprachen fällt weg (die Liste im Entwurf zeigt es)
 export function clearAction(draft: Draft, b: Business, kind: Kind): Draft {
-  return withBiz(draft, b, (d) => ({ ...d, actions: d.actions.filter((x) => x.kind !== kind) }))
+  return withBiz(draft, b, (d) => dropHeld({ ...d, actions: d.actions.filter((x) => x.kind !== kind) }, kind))
 }
 
 const sameSlot = (a: Edit, b: { kind: Kind; lang: Lang; sentence: number }) => a.kind === b.kind && a.lang === b.lang && a.sentence === b.sentence
@@ -448,12 +482,12 @@ export function setEdit(draft: Draft, b: Business, e: Edit): Draft {
   return withBiz(draft, b, (d) => {
     const edits = d.edits.filter((x) => !sameSlot(x, e))
     const orig = sentencesOf(b, e.kind, e.lang)[e.sentence - 1]
-    if (!orig) return { ...d, edits }
+    if (!orig) return settle({ ...d, edits }, e.kind, e.lang)
     let edit: Edit = e
     if (!('delete' in e)) {
       const text = e.text.replace(/\s+/g, ' ').trim()
       const facts = [...new Set(e.facts)]
-      if (text === orig.text && sameList(facts, orig.facts ?? [])) return { ...d, edits }
+      if (text === orig.text && sameList(facts, orig.facts ?? [])) return settle({ ...d, edits }, e.kind, e.lang)
       edit = { kind: e.kind, lang: e.lang, sentence: e.sentence, text, facts }
     }
     edits.push(edit)
@@ -463,7 +497,54 @@ export function setEdit(draft: Draft, b: Business, e: Edit): Draft {
 }
 
 export function clearEdit(draft: Draft, b: Business, slot: { kind: Kind; lang: Lang; sentence: number }): Draft {
-  return withBiz(draft, b, (d) => ({ ...d, edits: d.edits.filter((x) => !sameSlot(x, slot)) }))
+  return withBiz(draft, b, (d) => settle({ ...d, edits: d.edits.filter((x) => !sameSlot(x, slot)) }, slot.kind, slot.lang))
+}
+
+// Übersteuern einer bearbeiteten Sprache («harte Regel übersteuern», «Namensregel übersteuern»):
+// direkt in den Entwurf, ohne «Freigeben», denn die Bearbeitung gibt die Sprache ohnehin frei;
+// sonst ginge ein gesetztes Häkchen beim Speichern still verloren, und eine Bearbeitung mit neuem
+// Befund person_name liesse den ganzen Entwurf scheitern. override gilt nur für Sprachen der
+// Freigabe: Mit der ersten Regel kommt die Sprache in die Freigabe, mit der letzten geht sie
+// wieder hinaus, ausser sie stand schon vorher darin (held). Ohne Bearbeitung nichts.
+export function setEditOverride(draft: Draft, b: Business, kind: Kind, lang: Lang, checks: readonly string[], on: boolean, hardList: readonly string[] = []): Draft {
+  if (!draftEdits(draft, b, kind, lang).length) return draft
+  return withBiz(draft, b, (d) => {
+    const cur = d.actions.find((x) => x.kind === kind)
+    if (cur && cur.action !== 'approve') return d
+    const key = heldKey(kind, lang)
+    const held = { ...d.held }
+    if (!(key in held)) held[key] = cur?.languages.includes(lang) ? [...(cur.override?.[lang] ?? [])] : null
+    const rules = new Set(cur?.override?.[lang] ?? [])
+    for (const c of checks) {
+      if (on) rules.add(c)
+      else rules.delete(c)
+    }
+    const languages = (cur?.languages ?? []).filter((l) => l !== lang)
+    const override: Overrides = { ...cur?.override }
+    delete override[lang]
+    if (rules.size) {
+      languages.push(lang)
+      override[lang] = hardOrder(rules, hardList.length ? hardList : [NAME_CHECK])
+    } else if (held[key]) languages.push(lang)
+    return putApprove({ ...d, held }, kind, languages, override)
+  })
+}
+
+// Bearbeitung in den Entwurf, mit den Häkchen im Feld «… freigeben» (pick): War bei dieser Sprache
+// «harte Regel übersteuern» gesetzt, aber noch nicht mit «Freigeben» übernommen, kommt das
+// Übersteuern mit der ersten Bearbeitung direkt in den Entwurf, statt still wegzufallen (danach
+// zählt bei der Sprache nur noch der Entwurf)
+export function setEditKeeping(draft: Draft, b: Business, e: Edit, pick: ApproveSelection | null, labels: Record<string, string>, hardList: readonly string[] = []): Draft {
+  const before = approveOptions(draft, b, e.kind, labels, hardList)[e.lang]
+  const next = setEdit(draft, b, e)
+  if (!pick?.over.includes(e.lang) || before.viaEdit || !canOverride(before)) return next
+  return setEditOverride(next, b, e.kind, e.lang, before.checks, true, hardList)
+}
+
+// Übersteuerte Regeln einer Sprache in der Freigabe im Entwurf
+export function draftOverride(draft: Draft, b: Business, kind: Kind, lang: Lang): string[] {
+  const a = draftAction(draft, b, kind)
+  return a?.action === 'approve' ? (a.override?.[lang] ?? []) : []
 }
 
 export function draftAction(draft: Draft, b: Business, kind: Kind): Action | null {
@@ -521,8 +602,10 @@ export function shownSentences(draft: Draft, b: Business, kind: Kind, lang: Lang
 // übersteuern: Eine Sprache mit einem solchen Befund lässt sich nicht freigeben. Eine Bearbeitung
 // im Entwurf gibt die Sprache ohnehin frei; übersteuern lässt sie sich trotzdem, und dazu gibt es
 // das eigene Häkchen «Namensregel übersteuern», weil der Workflow eine Bearbeitung mit neuem
-// Befund person_name nur mit diesem Übersteuern übernimmt. approved: gültig von Hand freigegeben
-// (langs = hand); eine neue Freigabe fügt Sprachen hinzu, die alten bleiben mit ihrem Übersteuern.
+// Befund person_name nur mit diesem Übersteuern übernimmt. Beide Häkchen einer bearbeiteten
+// Sprache schreiben direkt in den Entwurf (setEditOverride), die übrigen erst mit «Freigeben».
+// approved: gültig von Hand freigegeben (langs = hand); eine neue Freigabe fügt Sprachen hinzu,
+// die alten bleiben mit ihrem Übersteuern.
 export const NAME_CHECK = 'person_name'
 // Nie übersteuerbar, wie review.not_overridable in config/texts.yaml (Proben: scripts/ki-model.test.mjs
 // gegen die Konfiguration, tests/redaktion_test.php gegen NOT_OVERRIDABLE im Zugang): Ohne Satz gibt
@@ -535,7 +618,9 @@ export interface ApproveOption {
   reason: string | null // warum nicht
   hard: Finding[] // harte Befunde in dieser Sprache
   blocked: string[] // davon Regeln, die sich nie übersteuern lassen (NO_OVERRIDE)
-  note: string | null // «harte Regel: …» und was es braucht
+  note: string | null // «harte Regel: …» und was es braucht, ohne Übersteuern (langNote)
+  open: boolean // offen für eine neue Freigabe: mit Text, nicht gültig freigegeben oder bearbeitet
+  rules: string[] // harte Regeln mit Befund, die sich übersteuern lassen (ohne NO_OVERRIDE)
   checks: string[] // Regeln, die «harte Regel übersteuern» nennt (Folge wie `hard` der Daten)
   needsOverride: boolean // Freigabe nur mit «harte Regel übersteuern»
   nameOverride: boolean // bearbeitete Sprache: eigenes Häkchen «Namensregel übersteuern»
@@ -558,8 +643,6 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
     const viaEdit = draftEdits(draft, b, kind, l).length > 0
     const approved = b.kinds[kind].langs[l] === 'hand'
     const hasText = sentencesOf(b, kind, l).length > 0
-    const label = new Map(hard.map((f) => [f.check, findingLabel(f, labels)]))
-    const names = (checks: string[]) => checks.map((c) => label.get(c) ?? c).join(', ')
     const all = hardOrder(hard.map((f) => f.check), hardList)
     const blocked = all.filter((c) => NO_OVERRIDE.includes(c))
     // Offen für eine neue Freigabe: mit Text, und noch nicht gültig freigegeben oder bearbeitet
@@ -568,29 +651,48 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
     const checks = open && !blocked.length ? all.filter((c) => !NO_OVERRIDE.includes(c) && !(viaEdit && c === NAME_CHECK)) : []
     const needsOverride = open && !viaEdit && checks.length > 0
     const stuck = hasText && !viaEdit && !approved && blocked.length > 0
-    const others = all.filter((c) => !NO_OVERRIDE.includes(c))
-    // Nicht freizugeben: der Grund nennt die nie übersteuerbare Regel, der Hinweis die übrigen
-    const parts = open
-      ? [
-          others.length ? `harte Regel: ${names(others)}` : '',
-          blocked.length && !stuck ? `harte Regel, nie übersteuerbar: ${names(blocked)}` : '',
-          needsOverride ? 'lässt sich erst mit «harte Regel übersteuern» freigeben' : '',
-        ].filter(Boolean)
-      : []
-    out[l] = {
+    const o: ApproveOption = {
       allowed: hasText && !stuck,
-      reason: !hasText ? 'kein Text in dieser Sprache' : stuck ? `nicht freizugeben, nie übersteuerbar: ${names(blocked)}` : null,
+      reason: !hasText ? 'kein Text in dieser Sprache' : stuck ? `nicht freizugeben, nie übersteuerbar: ${ruleNames(hard, blocked, labels)}` : null,
       hard,
       blocked,
-      note: parts.length ? parts.join(' · ') : null,
+      note: null,
+      open,
+      rules: all.filter((c) => !NO_OVERRIDE.includes(c)),
       checks,
       needsOverride,
       nameOverride: hasText && viaEdit && nameRule,
       viaEdit,
       approved,
     }
+    out[l] = { ...o, note: langNote(o, [], labels) }
   }
   return out
+}
+
+const ruleNames = (hard: Finding[], checks: readonly string[], labels: Record<string, string>) =>
+  checks
+    .map((c) => {
+      const f = hard.find((x) => x.check === c)
+      return f ? findingLabel(f, labels) : labels[c] || c
+    })
+    .join(', ')
+
+// Hinweis bei der Sprache im Feld «… freigeben», mit den Regeln, die dort gerade übersteuert sind
+// (Häkchen gesetzt oder, bei einer bearbeiteten Sprache, im Entwurf): «harte Regel: …» für die
+// übrigen, «übersteuert: …» für diese; «lässt sich erst mit …» nur, solange nichts übersteuert ist.
+// Nicht freizugeben: der Grund nennt die nie übersteuerbare Regel, der Hinweis die übrigen.
+export function langNote(o: ApproveOption, over: readonly string[], labels: Record<string, string>): string | null {
+  if (!o.open) return null
+  const done = o.rules.filter((c) => over.includes(c))
+  const left = o.rules.filter((c) => !over.includes(c))
+  const parts = [
+    left.length ? `harte Regel: ${ruleNames(o.hard, left, labels)}` : '',
+    done.length ? `übersteuert: ${ruleNames(o.hard, done, labels)}` : '',
+    o.blocked.length && o.allowed ? `harte Regel, nie übersteuerbar: ${ruleNames(o.hard, o.blocked, labels)}` : '',
+    o.needsOverride && !done.length ? 'lässt sich erst mit «harte Regel übersteuern» freigeben' : '',
+  ].filter(Boolean)
+  return parts.length ? parts.join(' · ') : null
 }
 
 // Häkchen «harte Regel übersteuern» für diese Sprache anbieten
@@ -603,12 +705,12 @@ export function selectable(o: ApproveOption, overridden: boolean): boolean {
   return o.allowed && !o.viaEdit && !o.approved && (!o.needsOverride || overridden)
 }
 
-// Häkchen im Feld «… freigeben»: gewählte Sprachen (langs), Sprachen mit «harte Regel
-// übersteuern» (over) und bearbeitete Sprachen mit «Namensregel übersteuern» (names)
+// Häkchen im Feld «… freigeben», die erst «Freigeben» in den Entwurf legt: gewählte Sprachen
+// (langs) und Sprachen mit «harte Regel übersteuern» (over). Bei bearbeiteten Sprachen zählt
+// nur der Entwurf (setEditOverride).
 export interface ApproveSelection {
   langs: Lang[]
   over: Lang[]
-  names: Lang[]
 }
 const only = (list: readonly Lang[], l: Lang, on: boolean): Lang[] => LANGS.filter((x) => (x === l ? on : list.includes(x)))
 
@@ -619,51 +721,93 @@ export function toggleLang(opts: Record<Lang, ApproveOption>, sel: ApproveSelect
 }
 
 // «harte Regel übersteuern»: an setzt auch die Sprache, aus nimmt sie weg (ohne Übersteuern lässt
-// sie sich nicht freigeben). Eine bearbeitete Sprache bleibt ohnehin freigegeben.
+// sie sich nicht freigeben). Bei einer bearbeiteten Sprache schreibt das Häkchen direkt in den
+// Entwurf (setEditOverride), hier ändert sich nichts.
 export function toggleOverride(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, l: Lang, on: boolean): ApproveSelection {
-  if (!canOverride(opts[l])) return sel
-  const over = only(sel.over, l, on)
-  if (opts[l].viaEdit) return { ...sel, over }
-  return { ...sel, over, langs: only(sel.langs, l, on && selectable(opts[l], true)) }
+  if (!canOverride(opts[l]) || opts[l].viaEdit) return sel
+  return { ...sel, over: only(sel.over, l, on), langs: only(sel.langs, l, on && selectable(opts[l], true)) }
 }
 
-export function toggleName(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, l: Lang, on: boolean): ApproveSelection {
-  return opts[l].nameOverride ? { ...sel, names: only(sel.names, l, on) } : sel
-}
+export type Choice = { languages: Lang[]; override: Overrides }
 
-// Aktion aus den Häkchen. Eine bearbeitete Sprache mit Übersteuern kommt in die Freigabe, weil
-// override nur für Sprachen der Freigabe gilt. Das Übersteuern nennt nur Regeln mit aktuellem
-// hartem Befund, die Namensregel bei einer bearbeiteten Sprache nur über ihr eigenes Häkchen.
-export function approveChoice(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, hardList: readonly string[] = []): { languages: Lang[]; override: Overrides } {
-  const ticked = (l: Lang) => sel.over.includes(l) && canOverride(opts[l])
-  const named = (l: Lang) => sel.names.includes(l) && opts[l].nameOverride
-  const languages = LANGS.filter((l) => (sel.langs.includes(l) && selectable(opts[l], ticked(l))) || (opts[l].viaEdit && (ticked(l) || named(l))))
+// Was «Freigeben» in den Entwurf legt: Sprachen ohne Bearbeitung aus den Häkchen, bearbeitete
+// Sprachen so, wie sie schon in der Freigabe im Entwurf stehen (pending; ihr Übersteuern schreibt
+// setEditOverride direkt). Das Übersteuern nennt nur Regeln mit aktuellem hartem Befund.
+export function approveChoice(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, hardList: readonly string[] = [], pending: Action | null = null): Choice {
+  const ap = pending?.action === 'approve' ? pending : null
+  const ticked = (l: Lang) => sel.over.includes(l) && canOverride(opts[l]) && !opts[l].viaEdit
+  const languages = LANGS.filter((l) => (opts[l].viaEdit ? !!ap?.languages.includes(l) : sel.langs.includes(l) && selectable(opts[l], ticked(l))))
   const override: Overrides = {}
   for (const l of languages) {
-    const checks = hardOrder([...(ticked(l) ? opts[l].checks : []), ...(named(l) ? [NAME_CHECK] : [])], hardList.length ? hardList : [NAME_CHECK])
-    if (checks.length) override[l] = checks
+    const checks = opts[l].viaEdit ? (ap?.override?.[l] ?? []) : ticked(l) ? opts[l].checks : []
+    if (checks.length) override[l] = hardOrder(checks, hardList.length ? hardList : [NAME_CHECK])
   }
   return { languages, override }
 }
 
+// Nur die Sprachen ohne Bearbeitung (Statuszeile über «Freigeben»)
+export function ownChoice(opts: Record<Lang, ApproveOption>, c: Choice): Choice {
+  const languages = c.languages.filter((l) => !opts[l].viaEdit)
+  return { languages, override: Object.fromEntries(Object.entries(c.override).filter(([l]) => languages.includes(l as Lang))) }
+}
+
+// Freigabe im Entwurf als Wahl (ohne Freigabe: nichts)
+export function choiceOf(a: Action | null): Choice {
+  return a?.action === 'approve' ? { languages: a.languages, override: a.override ?? {} } : { languages: [], override: {} }
+}
+export function sameChoice(a: Choice, b: Choice): boolean {
+  const key = (c: Choice) => JSON.stringify(LANGS.map((l) => [c.languages.includes(l), [...(c.override[l] ?? [])].sort()]))
+  return key(a) === key(b)
+}
+
+// Häkchen geändert, aber nicht mit «Freigeben» übernommen: anders als ohne Änderung (Vorwahl oder
+// Freigabe im Entwurf) und anders als im Entwurf. Speichern und Verlassen der Seite warnen dann.
+export function unapplied(opts: Record<Lang, ApproveOption>, sel: ApproveSelection, pending: Action | null, hardList: readonly string[] = []): boolean {
+  if (pending && pending.action !== 'approve') return false
+  const now = approveChoice(opts, sel, hardList, pending)
+  const untouched = approveChoice(opts, approveSelection(opts, pending), hardList, pending)
+  return !sameChoice(now, untouched) && !sameChoice(now, choiceOf(pending))
+}
+
+// Häkchen pro Geschäft und Textart («Id:Textart»), nur wenn geändert; sie bleiben beim Wechsel der
+// Textart oder des Geschäfts stehen
+export type Picks = Record<string, ApproveSelection>
+export const pickKey = (b: Business, kind: Kind) => `${b.id}:${kind}`
+
+// Geschäfte und Textarten mit Häkchen, die nicht übernommen sind (skip: Geschäft ohne Feld
+// «… freigeben», etwa übermittelt oder nach einem gestarteten Lauf)
+export function unappliedPicks(data: KiData, draft: Draft, picks: Picks, skip: (b: Business) => boolean = () => false): { b: Business; kind: Kind }[] {
+  const out: { b: Business; kind: Kind }[] = []
+  for (const [key, sel] of Object.entries(picks)) {
+    const [id, kind] = key.split(':') as [string, Kind]
+    const b = data.businesses.find((x) => String(x.id) === id)
+    if (!b || !KINDS.includes(kind) || !canAct(b) || skip(b)) continue
+    if (unapplied(approveOptions(draft, b, kind, data.labels, data.hard), sel, draftAction(draft, b, kind), data.hard)) out.push({ b, kind })
+  }
+  return out
+}
+
 // Vorgewählt sind nur Sprachen, die sich ohne Übersteuern freigeben lassen und noch keine gültige
-// Freigabe haben; Übersteuern nie. Mit einer Freigabe im Entwurf deren Sprachen und Übersteuern.
+// Freigabe haben; Übersteuern nie. Mit einer Freigabe im Entwurf deren Sprachen und Übersteuern,
+// ausser sie nennt nur bearbeitete Sprachen (deren Übersteuern kam direkt in den Entwurf und
+// ändert die Vorwahl der übrigen nicht).
 export function approveDefault(opts: Record<Lang, ApproveOption>): Lang[] {
   return LANGS.filter((l) => selectable(opts[l], false))
 }
+export function ownPending(opts: Record<Lang, ApproveOption>, pending: Action | null): Lang[] {
+  return pending?.action === 'approve' ? pending.languages.filter((l) => !opts[l].viaEdit) : []
+}
 export function approveSelection(opts: Record<Lang, ApproveOption>, pending: Action | null): ApproveSelection {
-  if (pending?.action !== 'approve') return { langs: approveDefault(opts), over: [], names: [] }
-  const rules = (l: Lang) => pending.override?.[l] ?? []
+  if (pending?.action !== 'approve' || !ownPending(opts, pending).length) return { langs: approveDefault(opts), over: [] }
   return {
     langs: LANGS.filter((l) => pending.languages.includes(l)),
-    over: LANGS.filter((l) => rules(l).some((c) => c !== NAME_CHECK || !opts[l].nameOverride)),
-    names: LANGS.filter((l) => opts[l].nameOverride && rules(l).includes(NAME_CHECK)),
+    over: LANGS.filter((l) => !opts[l].viaEdit && (pending.override?.[l] ?? []).length > 0),
   }
 }
 
 // Was «Freigeben» in den Entwurf legt, in Worten (Statuszeile im Feld, damit keine Sprache still
 // wegfällt), z. B. «Freigeben legt in den Entwurf: de, fr; übersteuert fr Satz ohne Beleg.»
-export function choiceText(choice: { languages: Lang[]; override: Overrides }, labels: Record<string, string>, opts?: Record<Lang, ApproveOption>): string {
+export function choiceText(choice: Choice, labels: Record<string, string>, opts?: Record<Lang, ApproveOption>): string {
   const open = (o: ApproveOption) => selectable(o, true) || canOverride(o) || o.nameOverride
   if (!choice.languages.length) return opts && !LANGS.some((l) => open(opts[l])) ? 'Hier lässt sich keine Sprache neu freigeben.' : 'Noch keine Sprache gewählt.'
   const over = overrideText(choice.override, labels)
