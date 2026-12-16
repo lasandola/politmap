@@ -11,6 +11,7 @@ Export.
 import json
 import re
 import subprocess
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -57,7 +58,7 @@ HISTORY = {
 
 @dataclass
 class Catalog:
-    """Sessionen der Legislatur und ihre Geschäfte, aus Export und Rohdaten."""
+    """Sessionen der gewählten Legislaturen und ihre Geschäfte, aus Export und Rohdaten."""
 
     sessions: dict[int, str] = field(default_factory=dict)
     members: dict[int, set[int]] = field(default_factory=dict)
@@ -70,15 +71,16 @@ def _legislature_of(session: int) -> int:
     return session // 100
 
 
-def read_exports(folder: Path, legislature: int | None, catalog: Catalog) -> None:
-    """Sessionen, Geschäfte, Titel und was online ist, aus den Exporten <rat>-<session>.json."""
+def read_exports(folder: Path, legislatures: Collection[int] | None, catalog: Catalog) -> None:
+    """Sessionen, Geschäfte, Titel und was online ist, aus den Exporten <rat>-<session>.json.
+    Nur Sessionen der Legislaturen (None: alle); andere Dateien werden nicht gelesen."""
     files = sorted(
         (int(m.group(2)), m.group(1), p)
         for p in folder.glob("*.json")
         if (m := EXPORT_FILE.fullmatch(p.name))
     )
     for session, _, path in files:
-        if legislature is not None and _legislature_of(session) != legislature:
+        if legislatures is not None and _legislature_of(session) not in legislatures:
             continue
         report = json.loads(path.read_text(encoding="utf-8"))
         name = (report.get("title") or {}).get("de")
@@ -119,14 +121,15 @@ def _session_name(folder: Path) -> tuple[str | None, int | None]:
     return payload.get("name"), payload.get("legislature")
 
 
-def read_raw(snapshots: list[Path], legislature: int | None, catalog: Catalog) -> None:
-    """Sessionen und Geschäfte aus den Rohdaten (Geschäfte mit Abstimmungen, beide Räte)."""
+def read_raw(snapshots: list[Path], legislatures: Collection[int] | None, catalog: Catalog) -> None:
+    """Sessionen und Geschäfte aus den Rohdaten (Geschäfte mit Abstimmungen, beide Räte), nur
+    Sessionen der Legislaturen (None: alle)."""
     for folder in snapshots:
         session = snapshot_session(folder)
         if session is None:
             continue
         name, leg = _session_name(folder)
-        if legislature is not None and (leg or _legislature_of(session)) != legislature:
+        if legislatures is not None and (leg or _legislature_of(session)) not in legislatures:
             continue
         if name:
             catalog.sessions.setdefault(session, name)
@@ -148,6 +151,31 @@ def newest_legislature(export: Path | None, snapshots: list[Path]) -> int | None
     ]
     found += [_legislature_of(s) for f in snapshots if (s := snapshot_session(f)) is not None]
     return max(found) if found else None
+
+
+def text_legislatures(records: Iterable[dict]) -> set[int]:
+    """Legislaturen der Geschäfte mit Datei: die der Session ihres Abrufs (source.snapshot,
+    parl_ws/<rat>/session_<id>/<Abruf>), ohne Exporte oder Rohdaten zu lesen."""
+    found = set()
+    for record in records:
+        snapshot = (record.get("source") or {}).get("snapshot")
+        if isinstance(snapshot, str) and (s := snapshot_session(Path(snapshot))) is not None:
+            found.add(_legislature_of(s))
+    return found
+
+
+def legislatures_for(
+    legislature: int | None, newest: int | None, records: Iterable[dict]
+) -> list[int] | None:
+    """Legislaturen des Dashboards (docs/texte.md, «Dashboard-Daten»): mit --legislature nur
+    diese; sonst von der ersten mit einer Datei unter content/businesses/ bis zur neusten in
+    Export und Rohdaten, ohne Datei nur die neuste. None ohne Exporte und Rohdaten."""
+    if legislature:
+        return [legislature]
+    if newest is None:
+        return None
+    first = min(text_legislatures(records), default=newest)
+    return list(range(min(first, newest), newest + 1))
 
 
 def _error_text(error: str | None, settings: TextSettings) -> str | None:
@@ -359,7 +387,7 @@ def business_entry(
 
 
 def open_entry(bid: int, info: dict, sessions: list[int]) -> dict:
-    """Eintrag eines Geschäfts der Legislatur ohne Datei (noch ohne Text)."""
+    """Eintrag eines Geschäfts ohne Datei (noch ohne Text)."""
     return {
         "id": bid,
         "number": info.get("number"),
@@ -420,12 +448,13 @@ def build(
     """Inhalt der Dashboard-Datei (docs/texte.md, «Dashboard-Daten»)."""
     content = content or store.CONTENT
     snapshots = find_snapshots(raw) if raw is not None else []
-    legislature = legislature or newest_legislature(export, snapshots)
+    records = {int(r["id"]): (p, r) for p, r in store.all_records(content)}
+    newest = newest_legislature(export, snapshots)
+    legislatures = legislatures_for(legislature, newest, (r for _, r in records.values()))
     catalog = Catalog()
     if export is not None:
-        read_exports(export, legislature, catalog)
-    read_raw(snapshots, legislature, catalog)
-    records = {int(r["id"]): (p, r) for p, r in store.all_records(content)}
+        read_exports(export, legislatures, catalog)
+    read_raw(snapshots, legislatures, catalog)
     sources = (
         load_sources(
             snapshots,
