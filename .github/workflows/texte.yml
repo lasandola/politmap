@@ -206,9 +206,28 @@ jobs:
             echo "::error::Zuerst den offenen Pull Request mit KI-Texten mergen oder schliessen: $open"
             exit 1
           fi
+      # Neuster Stand von main beim Start des Jobs, nicht der Commit beim Auslösen: Ein Lauf,
+      # der hinter einem anderen wartet, sähe sonst dessen Texte nicht, schriebe dieselben
+      # Geschäfte noch einmal, und die Übernahme scheiterte (16.12.2026). Die Jobs danach
+      # nehmen ebenfalls main beim eigenen Start; hat sich main dazwischen bewegt, passt der
+      # Patch, solange niemand dieselben Dateien geändert hat (sonst Abbruch mit Meldung).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/main
           persist-credentials: false
+      # Die Definition dieses Workflows stammt vom Commit beim Auslösen, der Code von main.
+      # Hat sich texte.yml dazwischen geändert, passen beide womöglich nicht zusammen.
+      - name: Workflow unverändert seit dem Auslösen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          [ "$head" = "$GITHUB_SHA" ] && exit 0
+          changed=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$head" --jq '.files[].filename')
+          if grep -qx '.github/workflows/texte.yml' <<<"$changed"; then
+            echo "::error::Workflow KI-Texte seit dem Auslösen geändert. Lauf neu starten."
+            exit 1
+          fi
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --locked
       # Prüfsatz: Sessionen, Legislatur, Bezeichnung und Branch aus config/texts.yaml. Nur eine
@@ -610,6 +629,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/main  # wie im Job «erzeugen»
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -629,7 +649,8 @@ jobs:
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
-          git apply --index "$patch"
+          git apply --index "$patch" \
+            || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
           count=$(git diff --cached --name-only | wc -l)
           {
             echo "Inhalte: KI-Texte $LABEL"
@@ -700,6 +721,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/main  # wie im Job «erzeugen»
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -719,7 +741,8 @@ jobs:
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
-          git apply --index "$patch"
+          git apply --index "$patch" \
+            || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
           count=$(git diff --cached --name-only | wc -l)
           branch="texte/$SLUG-$(date -u +%Y%m%dT%H%M%SZ)"
           title="Inhalte: KI-Texte $LABEL"
