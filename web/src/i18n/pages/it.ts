@@ -741,6 +741,21 @@ const pages: PageMessages = {
     groupTitle: 'Nome, lingue, chi c’è dietro',
     privacyText: 'Nessun dato richiesto, nessun cookie, niente di terzi.',
     privacyLink: 'Alla protezione dei dati',
+    originTitle: 'Com’è nato',
+    originEyebrow: 'Origine',
+    originHeading: 'Politmap nasce come lavoro di diploma',
+    originText: 'Politmap risale al lavoro di diploma «Politik für alle!» di Sario Haladjian, Interaction Design HF alla Schule für Gestaltung Zürich, 2024. Il lavoro pensava la politica come un insieme, in un solo luogo: elezioni, votazioni, firme per iniziative e referendum e ciò che accade in Parlamento. Politmap ne riprende una parte, chi forma maggioranze con chi in Parlamento, e il design system.',
+    originLink: 'Al lavoro di diploma',
+    newTab: '(si apre in una nuova scheda)',
+    stepsLabel: 'Tappe di Politmap',
+    done: 'raggiunto',
+    upcoming: 'previsto',
+    // Stationen: Jahreszahlen sind feste Tatsachen, keine Zahlen aus Regeln oder Daten (digits-allow.json)
+    steps: [
+      { when: '2024', title: 'Lavoro di diploma «Politik für alle!»', text: 'Interaction Design HF, Schule für Gestaltung Zürich. La politica come un insieme, in un solo luogo.', done: true },
+      { when: 'Dicembre 2026', title: 'Pilota', text: 'Primo bilancio di sessione con dati reali, entrambe le Camere, secondo regole aperte.', done: true },
+      { when: 'Autunno 2027', title: 'Bilancio di legislatura', text: 'Tutta la 52ª legislatura in un colpo d’occhio.', done: false },
+    ],
   },
 
   strategyBoard: {

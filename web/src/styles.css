@@ -5284,6 +5284,24 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 .not-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .not-chips li { padding: 6px 14px; border-radius: 999px; background: var(--panel); font: 700 14px/1.2 var(--font); }
 .not-chips s { text-decoration-thickness: 1.5px; }
+/* Wie es begann (Tafel DSUeberUns, 16.12.2026): Text links, Zeitachse rechts; Punkt gefüllt = erreicht, Ring = geplant */
+.origin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 36px; align-items: start; padding: 28px; }
+.origin-card > * { min-width: 0; }
+.origin-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.origin-h { margin: 0; font: 700 var(--fs-h3)/var(--lh-h3) var(--font); color: var(--ink); }
+.origin-text p { margin: 0; font: 400 16px/1.5 var(--font); color: var(--sec); }
+.origin-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.origin-link svg { flex: none; }
+.origin-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.origin-steps li { display: grid; grid-template-columns: 150px 20px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; position: relative; }
+.origin-steps li:last-child { padding-bottom: 0; }
+.origin-when { font-weight: 700; }
+.origin-mark { position: relative; display: flex; justify-content: center; }
+.origin-mark::before { content: ''; box-sizing: border-box; width: 14px; height: 14px; margin-top: 3px; border-radius: 999px; border: 2px solid var(--primary); background: var(--primary); }
+.is-next .origin-mark::before { background: var(--surface); }
+.origin-steps li:not(:last-child) .origin-mark::after { content: ''; position: absolute; top: 21px; bottom: -18px; left: 50%; width: 2px; margin-left: -1px; background: var(--rule); }
+.origin-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.origin-body .note { font-size: 15px; max-width: none; }
 .num-card { padding: 24px; gap: 8px; }
 .num-big { font: 800 40px/1 var(--font); color: var(--primary); }
 .sq-n { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font: 800 16px var(--font); }
@@ -5318,6 +5336,7 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
   .glass-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .foot-grid.three { grid-template-columns: minmax(0, 1fr); }
   .about-what { grid-template-columns: minmax(0, 1fr); }
+  .origin-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 760px) {
   .foot-grid.two, .cnt-card, .check-list { grid-template-columns: minmax(0, 1fr); }
@@ -5334,6 +5353,11 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
   .glass-steps a { padding: 16px; }
   .glass-steps .gs-n { font-size: 32px; }
   .foot-card, .ct-card, .cnt-card { padding: 20px; }
+  .origin-card { padding: 20px; }
+  .origin-steps li { grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; }
+  .origin-when { grid-column: 2; }
+  .origin-mark { grid-column: 1; grid-row: 1 / span 2; }
+  .origin-body { grid-column: 2; }
   .glass-panel { padding: 18px 20px; }
   .gp-state, .gp-value { font-size: 20px; }
   .axis-strip { padding: 18px 14px; gap: 4px; }
