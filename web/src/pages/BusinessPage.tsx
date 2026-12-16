@@ -260,7 +260,8 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
   const key = v.voteType === 'final' || v.voteType === 'overall'
   return (
     <li>
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)}>
+      {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, lane, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
         <span className="rd-row-when">{`${formatDayShort(v.start.slice(0, 10), m).weekday} ${formatDateNumeric(v.start.slice(0, 10), m)}`}</span>
         <span className="rd-row-what">
           <strong>{what}</strong>

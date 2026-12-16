@@ -9,6 +9,8 @@ import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
 import { SeatHall } from './SeatHall'
 import { Link } from '../layout/Link'
+import { prefersReducedMotion } from '../lib/motion'
+import { memory, useSwitchAnnounce } from '../lib/glide'
 
 // Kopf der Sessionsbilanz als Folienfolge (PLAN M3.10, Spec «Bilanz-Kopf als Folien»,
 // 11.12.2026). Eine Folie = ein Satz (h2) und ein Bild, das dasselbe zeigt: Musterzeichen, Zähler,
@@ -37,6 +39,10 @@ interface Props {
   mode?: 'session' | 'legislature'
   // Ziel der Anzahl im Satz einer Muster-Folie: die Liste genau dieser Abstimmungen (lib/voteFilter.ts)
   countHref?: (majority: GroupCode[]) => string | null
+  // Bewegung beim Wechsel: Rat der Seite, damit der Punkt nur innerhalb eines Rats gleitet, und Rat
+  // mit Zeitraum für die Ansage des neuen Satzes
+  council?: string
+  announce?: { council: string; period: string }
 }
 
 interface Slide {
@@ -52,6 +58,11 @@ interface Slide {
   legBars: (number | null)[] | null
   majority: GroupCode[] | null
   note: ReactNode
+}
+
+// Dieselbe Aussage über Sessionen und Räte hinweg: lagerübergreifend oder das Muster (seine Fraktionen)
+function slideIdentity(s: Slide): string {
+  return s.majority ? s.majority.join('.') : 'cross'
 }
 
 // Setzt Knoten an die Stellen der Platzhalter
@@ -116,11 +127,7 @@ function onPicture(target: Element): boolean {
   return !!target.closest(PICTURE)
 }
 
-function reducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
-export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref }: Props) {
+export function SessionDeck({ report, patterns, groups, perSession, indexItems, mode = 'session', countHref, council, announce }: Props) {
   const { lang, m } = useI18n()
   const counted = report.totals.counted
   const below = report.belowMinimum
@@ -197,9 +204,21 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
   })
 
   const n = slides.length
-  const [idx, setIdx] = useState(0)
+  // Nach einem Wechsel von Rat oder Session dieselbe Aussage wie vorher, wenn es sie hier gibt
+  // (dieselbe Sache: lagerübergreifend oder dasselbe Muster); sonst die erste
+  const deckSlot = `deck|${mode}`
+  const [idx, setIdx] = useState(() => {
+    const was = memory.recall(deckSlot)?.keys().next().value
+    const i = was ? slides.findIndex((s) => slideIdentity(s) === was) : -1
+    return i >= 0 ? i : 0
+  })
+  useEffect(() => {
+    const s = slides[idx]
+    if (s) memory.record(deckSlot, new Map([[slideIdentity(s), [idx]]]))
+  })
+  useSwitchAnnounce(announce && slides[idx] ? m.motion.switched(announce.council, announce.period, slides[idx].text) : null)
   const [said, setSaid] = useState('')
-  const [reduced] = useState(reducedMotion)
+  const [reduced] = useState(prefersReducedMotion)
   const backRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const refocus = useRef<'back' | 'next' | null>(null)
@@ -288,6 +307,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
                   minVotes={report.minVotes}
                   minSessions={minSessions}
                   closedOnly={leg && !!perSession && perSession.some((p) => p.status !== 'final')}
+                  glide={council && !leg ? `${council}|${slideIdentity(s)}` : null}
                   m={m}
                 />
               </div>
@@ -316,13 +336,14 @@ interface BodyProps {
   minVotes: number
   minSessions: number | null
   closedOnly: boolean // Legislatur: die Spanne gilt nur für die abgeschlossenen Sessionen
+  glide: string | null
   m: Messages
 }
 
 // Eine Folie als Raster mit benannten Bereichen (styles.css, .bk-slide): am Handy eine Spalte mit
 // Zeichen und Zähler nebeneinander, ab 1000 px zwei Spalten (links Satz, Zeichen, Lager-Satz;
 // rechts Zähler, Kästchen, Legende, Vergleich). Jeder Teil steht nur einmal im HTML.
-function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisional, below, minVotes, minSessions, closedOnly, m }: BodyProps) {
+function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisional, below, minVotes, minSessions, closedOnly, glide, m }: BodyProps) {
   const cross = s.majority == null
   return (
     <>
@@ -348,7 +369,7 @@ function SlideBody({ slide: s, first, counted, groups, seats, hallLabel, provisi
         {s.legBars ? (
           <LegFigure slide={s} closedOnly={closedOnly} below={below} minVotes={minVotes} m={m} />
         ) : (
-          <SessionFigure slide={s} counted={counted} cross={cross} provisional={provisional} below={below} minVotes={minVotes} minSessions={minSessions} m={m} />
+          <SessionFigure slide={s} counted={counted} cross={cross} provisional={provisional} below={below} minVotes={minVotes} minSessions={minSessions} glide={glide} m={m} />
         )}
       </div>
     </>
@@ -364,6 +385,7 @@ function SessionFigure({
   below,
   minVotes,
   minSessions,
+  glide,
   m,
 }: {
   slide: Slide
@@ -373,6 +395,7 @@ function SessionFigure({
   below: boolean
   minVotes: number
   minSessions: number | null
+  glide: string | null
   m: Messages
 }) {
   const blocks = boxBlocks(counted, s.count)
@@ -405,7 +428,7 @@ function SessionFigure({
         </p>
         </>
       )}
-        <CompareBars value={value} scale={s.scale} bars={s.bars} provisional={provisional} belowMinimum={below} minSessions={minSessions} size="slide" />
+        <CompareBars value={value} scale={s.scale} bars={s.bars} provisional={provisional} belowMinimum={below} minSessions={minSessions} size="slide" glide={glide} />
         {(s.scale || below) && (
           <p className="bk-cap">
             {s.scale && m.deck.caption(s.scale.basis === 'previous_legislature')}

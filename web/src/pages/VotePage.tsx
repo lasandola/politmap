@@ -21,6 +21,7 @@ import { businessTopics, topicLabel } from '../lib/topics'
 import { useReportHead } from '../lib/useReport'
 import { Hemicycle } from '../viz/Hemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
+import { SHARED_TARGET } from '../lib/motion'
 import { VoteUsual } from '../viz/VoteUsual'
 import { KommissionFigure, MajorityFigure, Nugget } from '../viz/Nugget'
 
@@ -172,7 +173,8 @@ export function VotePage({ report, council, scope, voteId }: Props) {
         }
         title={title}
         aside={
-          <section className="card rd-hero-card rd-seats" aria-labelledby="seats-h">
+          // Gegenseite des geteilten Elements: das angetippte Kästchen wächst zu dieser Karte im Kopf
+          <section className="card rd-hero-card rd-seats" aria-labelledby="seats-h" {...{ [SHARED_TARGET]: '' }}>
             <div className="rd-seats-head">
               <h2 id="seats-h">{m.detail.seatsTitle}</h2>
               <span className="rd-seats-res" aria-hidden="true">

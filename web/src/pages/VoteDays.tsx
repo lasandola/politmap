@@ -128,7 +128,8 @@ function VoteRow({ v, report, council, scope }: { v: VoteSummary; report: Sessio
   const key = v.voteType === 'final' || v.voteType === 'overall'
   return (
     <li>
-      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, council, scope, v.id)}>
+      {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
+      <Link className={`rd-row${key ? ' is-key' : ''}`} href={votePath(lang, council, scope, v.id)} share={(a) => a.querySelector('.rd-swatch')}>
         <span className="rd-row-when">{v.start.slice(11, 16)}</span>
         <span className="rd-row-what">
           <strong>{subject || m.voteType[v.voteType]}</strong>

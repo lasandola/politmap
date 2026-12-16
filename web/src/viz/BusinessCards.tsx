@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react'
+import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
+import { NewMark } from '../layout/NewMark'
 import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
+import { staggerDelays } from '../lib/highlight'
+import { motionAllowed, motionEase, motionMs } from '../lib/motion'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
+import { useNewVotes } from '../lib/seenVotes'
 import { filterSearch } from '../lib/voteFilter'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, businessRef, chronological } from '../lib/votes'
@@ -22,6 +26,9 @@ interface Props {
 // So viele Karten zuerst; eine Session hat oft über hundert Geschäfte
 const FIRST = 6
 
+// Geteiltes Element beim Wechsel zur Abstimmung: der Balken der Karte
+const shareStack = (a: HTMLAnchorElement) => a.closest('.biz-card')?.querySelector('.rd-stack') ?? null
+
 interface Card {
   key: string
   votes: VoteSummary[]
@@ -36,6 +43,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
   const { council, scope } = splitSessionId(report.id)
+  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
+  const fresh = useNewVotes(report.id, report.votes)
 
   const { cards, notCounted } = useMemo(() => {
     const byBusiness = new Map<string, VoteSummary[]>()
@@ -51,6 +60,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   }, [report])
 
   const shown = all ? cards : cards.slice(0, FIRST)
+  const grid = useRef<HTMLDivElement>(null)
+  useLitStagger(grid, selected)
   const names = (codes: Group['code'][]) => listJoin(abbrs(groups, codes, lang), m)
 
   return (
@@ -69,7 +80,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           </li>
         </ul>
       )}
-      <div className="biz-grid">
+      <div className="biz-grid" ref={grid}>
         {shown.map((c) => {
           const first = c.votes[0]
           const b = first.business
@@ -86,6 +97,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
               <div className="rd-biz-top">
                 <TopicPills report={report} businessId={first.businessId} max={2} />
                 <span className="rd-small rd-biz-count">
+                  {c.votes.some((v) => fresh.has(v.id)) && <NewMark />}
                   {selected != null ? (
                     m.cards.selected(hit, c.counted)
                   ) : (
@@ -99,14 +111,21 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
                   <span className="num">{b.number}</span>
                 </p>
               )}
-              <Link className="biz-title" href={href} title={title}>
+              {/* Eine Abstimmung: ihr Balken wächst beim Wechsel zum Musterzeichen der Abstimmung */}
+              <Link className="biz-title" href={href} title={title} share={c.counted === 1 ? shareStack : undefined}>
                 {title}
               </Link>
               {per.length + otherN > 0 && (
                 <>
                   <span className="rd-stack" aria-hidden="true">
                     {per.map(({ it, j, n }) => (
-                      <i key={it.index} className={`pat-${j + 1}${selected != null && selected !== it.index ? ' off' : ''}`} style={{ flexGrow: n }} />
+                      <i
+                        key={it.index}
+                        className={`pat-${j + 1}${selected != null && selected !== it.index ? ' off' : ''}`}
+                        style={{ flexGrow: n }}
+                        data-pat={it.index}
+                        data-t={c.votes.find((_, k) => idx[k] === it.index)?.start}
+                      />
                     ))}
                     {otherN > 0 && <i className={`pat-rest${selected != null ? ' off' : ''}`} style={{ flexGrow: otherN }} />}
                   </span>
@@ -134,4 +153,36 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
       )}
     </div>
   )
+}
+
+// Muster der Rat-Seite (docs/ui.md «Bewegung»): Nach einer neuen Wahl leuchten die Abstimmungen des Musters in den
+// Karten in Zeitfolge kurz nacheinander auf (Rahmen per ::after, nur Deckkraft); das Verblassen der
+// übrigen macht CSS. Nicht beim Laden, nicht bei reduzierter Bewegung, nicht in automatisierten
+// Browsern: dort bleibt nur das Verblassen.
+function useLitStagger(grid: RefObject<HTMLDivElement | null>, selected: number | null) {
+  const prev = useRef(selected)
+  useEffect(() => {
+    const was = prev.current
+    prev.current = selected
+    const el = grid.current
+    if (selected == null || selected === was || !el || !motionAllowed()) return
+    const marks = [...el.querySelectorAll<HTMLElement>(`.rd-stack i[data-pat="${selected}"]`)]
+    const delays = staggerDelays(
+      marks.map((x) => x.dataset.t ?? null),
+      motionMs('--motion-stagger'),
+    )
+    const duration = motionMs('--motion-switch')
+    const easing = motionEase('--ease-out')
+    const anims: Animation[] = []
+    marks.forEach((x, i) => {
+      const delay = delays[i]
+      if (delay == null || typeof x.animate !== 'function') return
+      try {
+        anims.push(x.animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration, delay, easing, pseudoElement: '::after' }))
+      } catch {
+        // Ohne Animation von Pseudo-Elementen bleibt es beim Verblassen
+      }
+    })
+    return () => anims.forEach((a) => a.cancel())
+  }, [grid, selected])
 }
