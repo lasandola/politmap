@@ -1712,6 +1712,9 @@ main.page.bilanz { gap: 72px; padding-block: 40px 96px; }
 .bk-fig { display: contents; }
 .bk-count { grid-area: count; margin: 14px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .solo .bk-count { align-items: flex-start; }
+/* Anzahl als Link im Satz: Innenabstand oben und unten vergrössert nur die Tippfläche (mind. 24 px),
+   Zeilenhöhe und Bild bleiben, weil ein Inline-Element damit die Zeile nicht verschiebt */
+.bk-count-link { padding-block: 2px; }
 .bk-l1 { display: flex; align-items: baseline; gap: 6px; }
 .bk-num { font: var(--fw-title) 30px/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 .bk-of { font: 400 14px var(--sans); color: var(--hero-text); }
@@ -4826,6 +4829,9 @@ main.page.home { background: var(--surface); }
   .business-page #weiter .rd-btns .btn { justify-content: center; text-align: center; }
   .business-page .rd-next-session { order: -1; background: var(--primary); color: var(--on-primary); }
   .business-page .rd-next-session:hover { background: var(--primary-hover); color: var(--on-primary); }
+  /* Dunkel: die Regel für .rd-page .btn-tertiary ist spezifischer, hier ausdrücklich übersteuern */
+  :root[data-theme='dark'] .business-page .btn-tertiary.rd-next-session { background: var(--primary); color: var(--on-primary); }
+  :root[data-theme='dark'] .business-page .btn-tertiary.rd-next-session:hover { background: var(--primary-hover); color: var(--on-primary); }
 }
 .business-page .rd-legend-row { font-size: 14px; }
 .business-page .rd-legend-row li { gap: 6px; }
@@ -4891,6 +4897,8 @@ main.page.home { background: var(--surface); }
 .rd-biz-ai { margin: 0; display: flex; align-items: center; gap: 10px; font: 400 16px/1.45 var(--font); }
 .rd-biz-ai .rd-ai-icon { width: 32px; height: 32px; }
 .rd-biz-ai strong { font-weight: 700; }
+.rd-biz-ai-meta { display: block; margin-top: 4px; font: 400 14px/1.45 var(--font); color: var(--sec); }
+.rd-biz-ai-meta a { color: var(--ink); }
 .vote-page .rd-lead-main { display: block; }
 .vote-page .rd-seats-head { align-self: stretch; }
 
@@ -4904,6 +4912,9 @@ main.page.home { background: var(--surface); }
 @media (pointer: coarse) { .rd-run-more { min-height: 44px; } }
 .rd-day-more { margin: 0; }
 .rd-day-more .btn svg { width: 20px; height: 20px; }
+/* Lange Beschriftungen (de, it) dürfen umbrechen statt am Handy überzulaufen */
+.rd-day-more .btn { max-width: 100%; white-space: normal; text-align: center; }
+.rd-run-more { max-width: calc(100% - 14px); white-space: normal; text-align: center; }
 .rd-acc-body > .rd-run + .rd-run, .rd-acc-body .rd-run { margin-top: 0; }
 @media (max-width: 640px) { .votes-page .rd-filters-wrap { padding-top: 32px; } .votes-page #nach-tag { padding-top: 24px; } }
 @media (min-width: 641px) {

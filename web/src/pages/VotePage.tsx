@@ -317,6 +317,10 @@ export function VotePage({ report, council, scope, voteId }: Props) {
                   <span>
                     <strong>{`${isReviewed(aiTexts!, teaser.lang) ? m.rd.aiReviewed : m.rd.aiUnreviewed}${m.punct.colon}`}</strong>
                     <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
+                    {/* Kennzeichnung wie auf der Geschäftsseite: amtlicher Text massgebend, Link zur Methode */}
+                    <span className="rd-biz-ai-meta">
+                      {m.rd.aiOfficial} <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
+                    </span>
                   </span>
                 </p>
               )}

@@ -64,6 +64,8 @@ const de = {
     legislature: 'Legislatur',
     all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
+    // Versteckt hinter der gewählten Pille «Session» für Screenreader
+    chosen: 'gewählt',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
     timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,

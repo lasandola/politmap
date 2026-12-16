@@ -66,6 +66,7 @@ const it: Messages = {
     legislature: 'Legislatura',
     all: 'Tutto',
     laterHint: 'Disponibile non appena saranno analizzate più sessioni.',
+    chosen: 'selezionata',
     timeline: 'Linea del tempo: legislature e sessioni',
     timelineHint: 'Una casella sceglie una sessione. Tratteggiata: non ancora analizzata.',
     legislatureLabel: (n, years) => `${n}a legislatura · ${years}`,

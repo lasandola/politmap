@@ -18,13 +18,15 @@ interface Props {
 // Zeitraum der Seiten beider Räte als zwei Pillen im roten Kopf, unter der Unterzeile (Tafel
 // DSSession): «Session» und «Legislatur». Die gewählte Pille ist weiss. «Session» klappt die
 // Zeitleiste der Sessionen als weisse Karte darunter auf; «Legislatur» führt auf die Legislatur
-// beider Räte, solange ein Rat sie ausgewertet hat, sonst gesperrt. Esc schliesst die Zeitleiste.
+// beider Räte, solange ein Rat sie ausgewertet hat, sonst gesperrt. Esc schliesst die Zeitleiste
+// und gibt den Fokus an «Session» zurück, wenn er in der Karte lag.
 // Mit council: dieselben Pillen für die Seiten eines Rats (Ratsseite, Legislatur des Rats).
 export function ScopePills({ sessions, scope, legislature, council }: Props) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const ref = useRef<HTMLDivElement>(null)
+  const sessionRef = useRef<HTMLButtonElement>(null)
   const isLeg = /^leg\d+$/.test(scope)
   const nrIndex = useCouncilIndex('nr')
   const srIndex = useCouncilIndex('sr')
@@ -45,7 +47,13 @@ export function ScopePills({ sessions, scope, legislature, council }: Props) {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      // Fokus nur zurückholen, wenn er in der Komponente lag; sonst fiele er auf body
+      const inside = !!ref.current?.contains(document.activeElement)
+      setOpen(false)
+      if (inside) sessionRef.current?.focus()
+    }
     const onDown = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) setOpen(false)
     }
@@ -61,6 +69,7 @@ export function ScopePills({ sessions, scope, legislature, council }: Props) {
     <div className="scope-pills" ref={ref}>
       <div className="scope-pills-row" role="group" aria-label={m.scope.period}>
         <button
+          ref={sessionRef}
           type="button"
           className={`scope-pill-b${isLeg ? '' : ' is-on'}`}
           aria-expanded={open}
@@ -69,6 +78,7 @@ export function ScopePills({ sessions, scope, legislature, council }: Props) {
           onClick={() => setOpen((x) => !x)}
         >
           {m.scope.session}
+          {!isLeg && <span className="visually-hidden"> ({m.scope.chosen})</span>}
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="scope-pill-chev">
             <path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

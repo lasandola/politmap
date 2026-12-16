@@ -60,6 +60,7 @@ const fr: Messages = {
     legislature: 'Législature',
     all: 'Tout',
     laterHint: 'Disponible dès que plusieurs sessions sont analysées.',
+    chosen: 'sélectionnée',
     timeline: 'Frise\u202f: législatures et sessions',
     timelineHint: 'Une case choisit une session. En pointillé\u202f: pas encore analysée.',
     legislatureLabel: (n, years) => `${n}e législature · ${years}`,

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { type KeyboardEvent, useId, useState } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
@@ -64,6 +64,23 @@ function status(texts: BusinessTexts, shownLang: TextLang, m: ReturnType<typeof 
 // zeigt auch die Geschäftsseite den Teaser mit Kennzeichnung.
 // noted: ohne eigenen Titel (der Abschnitt hat ihn), statt
 // des Chips der kurze KI-Hinweis mit Zeichen
+type Mode = 'summary' | 'summaryEasy'
+
+// Pfeiltasten in der Auswahl der Fassung (APG «Radio Group»): wechseln und wählen zugleich, gesperrte
+// Fassungen werden übersprungen, am Ende geht es vorne weiter. Nur die gewählte Fassung ist per Tab
+// erreichbar (roving tabindex).
+function radioKeys(enabled: readonly Mode[], current: Mode | undefined, select: (f: Mode) => void) {
+  return (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    if (!step || enabled.length < 2) return
+    e.preventDefault()
+    const i = current ? enabled.indexOf(current) : -1
+    const next = enabled[(i + step + enabled.length) % enabled.length]
+    select(next)
+    e.currentTarget.querySelector<HTMLElement>(`[data-mode="${next}"]`)?.focus()
+  }
+}
+
 export function AiSummary({
   business,
   collapsible = false,
@@ -91,7 +108,8 @@ export function AiSummary({
   if (!modes.length && !teaser) return null
   const canCollapse = !!teaser && modes.length > 0
   const expanded = !canCollapse || open
-  const active = modes.includes(mode as 'summary' | 'summaryEasy') ? mode : modes[0]
+  const active = modes.includes(mode as Mode) ? mode : modes[0]
+  const activeMode = active as Mode | undefined
   const shown = expanded && active ? aiSentences(texts, active, lang)! : teaser!
   const foreign = shown.lang !== lang
   const textLang = foreign ? shown.lang : undefined
@@ -107,7 +125,7 @@ export function AiSummary({
         // Geschäftsseite: Fassung als grosse Pillen über dem KI-Hinweis (Tafel DSGeschaeft). Beide Pillen
         // stehen immer da; fehlt eine Fassung, ist ihre Pille gesperrt und ein kurzer Satz sagt warum.
         <div className="rd-ai-modes">
-          <div className="rd-ai-pills" role="radiogroup" aria-label={m.ai.versions}>
+          <div className="rd-ai-pills" role="radiogroup" aria-label={m.ai.versions} onKeyDown={radioKeys(modes, activeMode, setMode)}>
             {(['summary', 'summaryEasy'] as const).map((f) => {
               const has = modes.includes(f)
               return (
@@ -116,6 +134,8 @@ export function AiSummary({
                   type="button"
                   role="radio"
                   className="rd-ai-pill"
+                  data-mode={f}
+                  tabIndex={has && activeMode === f ? 0 : -1}
                   aria-checked={has && active === f}
                   aria-disabled={has ? undefined : true}
                   aria-describedby={has ? undefined : missingId}
@@ -147,9 +167,9 @@ export function AiSummary({
           <span className="ai-version">{m.ai.easy}</span>
         )}
         {!pageModes && expanded && modes.length > 1 && (
-          <div className="segmented small" role="radiogroup" aria-label={m.ai.versions}>
+          <div className="segmented small" role="radiogroup" aria-label={m.ai.versions} onKeyDown={radioKeys(modes, activeMode, setMode)}>
             {modes.map((f) => (
-              <button key={f} type="button" role="radio" aria-checked={active === f} onClick={() => setMode(f)}>
+              <button key={f} type="button" role="radio" data-mode={f} tabIndex={activeMode === f ? 0 : -1} aria-checked={active === f} onClick={() => setMode(f)}>
                 {f === 'summary' ? m.ai.summary : m.ai.easy}
               </button>
             ))}

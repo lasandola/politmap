@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { AggregateHead, GroupCode, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
@@ -124,6 +125,32 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
     { id: 'data', nav: m.workshop.dataNav },
   ]
   const n = (id: string) => questions.findIndex((q) => q.id === id) + 1
+
+  // Anker in der Adresse (#flow, #guide, #cohesion …, auch nach der Umleitung von der Ratsseite):
+  // pushState und replaceState scrollen nicht von selbst. Nach dem Zeichnen zum Abschnitt springen,
+  // ohne Animation; ein zweiter Versuch nach den Schriften fängt spätere Höhenänderungen auf, aber
+  // nur, solange niemand selbst gescrollt hat.
+  const ids = questions.map((q) => q.id).join(' ')
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (!id || !ids.split(' ').includes(id)) return
+    let done = false
+    let y: number | null = null
+    const go = () => {
+      const el = document.getElementById(id)
+      if (done || !el || (y != null && Math.abs(window.scrollY - y) > 2)) return
+      el.scrollIntoView({ behavior: 'auto', block: 'start' })
+      y = window.scrollY
+    }
+    const raf = requestAnimationFrame(go)
+    void document.fonts?.ready.then(() => requestAnimationFrame(go))
+    const late = window.setTimeout(go, 400)
+    return () => {
+      done = true
+      cancelAnimationFrame(raf)
+      clearTimeout(late)
+    }
+  }, [ids])
 
   return (
     <main className="page workshop wrap" id="main">
