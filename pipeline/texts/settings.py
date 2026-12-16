@@ -227,11 +227,19 @@ class TextSettings:
         (budget.min_reserve_share)."""
         return float((self.raw.get("budget") or {}).get("min_reserve_share") or 0.0)
 
-    def new_budget(self):
-        """Kostendeckel für einen Lauf mit den Werten aus config/texts.yaml."""
+    @property
+    def max_minutes_per_run(self) -> float | None:
+        """Zeitdeckel pro Lauf im Workflow in Minuten (budget.max_minutes_per_run), None = ohne.
+        Der Workflow rechnet daraus die Frist (`run --deadline`), der Code liest ihn sonst nicht."""
+        value = (self.raw.get("budget") or {}).get("max_minutes_per_run")
+        return float(value) if value is not None else None
+
+    def new_budget(self, deadline: float | None = None):
+        """Kostendeckel für einen Lauf mit den Werten aus config/texts.yaml, mit Frist
+        (Unix-Sekunden) auch Zeitdeckel."""
         from .budget import Budget  # budget importiert settings
 
-        return Budget(self.max_chf_per_run, self.min_reserve_share)
+        return Budget(self.max_chf_per_run, self.min_reserve_share, deadline=deadline)
 
     def pattern(self, type_key: str | None, lang: str) -> str:
         patterns = self.raw["type_patterns"]

@@ -82,6 +82,13 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="auch fehlerfreie Texte eines anderen Modells neu schreiben",
     )
     run.add_argument("--no-lms", action="store_true")
+    run.add_argument(
+        "--deadline",
+        type=float,
+        metavar="UNIX_SEKUNDEN",
+        help="Zeitdeckel: kein neues Geschäft, wenn die Zeit bis zu dieser Frist nicht mehr "
+        "für eines reicht (Workflow: jetzt + budget.max_minutes_per_run). Ohne: kein Zeitdeckel",
+    )
     forced = run.add_mutually_exclusive_group()
     forced.add_argument(
         "--rewrite",
@@ -248,6 +255,7 @@ def _run(args, settings) -> None:
         replace_other_writer=args.replace_writer,
         regenerate=args.regenerate,
         rewrite=rewrite,
+        deadline=args.deadline,
     )
     summary = runner.summary_markdown(result, settings)
     if args.summary:
