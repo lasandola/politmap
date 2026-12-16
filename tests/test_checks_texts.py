@@ -613,6 +613,7 @@ def test_without_file_hash_other_sentences_are_not_compared(tmp_path):
         "nr-5216: businesses[26.001].texts.summary",
         "nr-5216: businesses[26.001].texts.summaryEasy",
     ]
+    assert found["text_file_mismatch"] == ["nr-5216: businesses[26.001].texts.summary.de"]
 
 
 def test_file_without_status_still_checks_findings(tmp_path):
@@ -703,6 +704,81 @@ def test_other_file_hash_skips_withheld_without_ai_check(tmp_path):
     for i, file in enumerate([after, before, None]):
         found = errors(run(rep, file, tmp_path / f"ohne{i}", file_hash=None))
         assert found == {"text_withheld": [where]}
+
+
+def _drop_second(sents: list) -> None:
+    del sents[1]
+
+
+def _swap(sents: list) -> None:
+    sents.reverse()
+
+
+def _add_sentence(sents: list) -> None:
+    sents.append({"text": "Ein dritter Satz.", "facts": []})
+
+
+def _edit_first(sents: list) -> None:
+    sents[0]["text"] = sents[0]["text"].replace("eins", "drei")
+
+
+def _pad_first(sents: list) -> None:
+    sents[0]["text"] = " " + sents[0]["text"]
+
+
+def _empty(sents: list) -> None:
+    sents.clear()
+
+
+@pytest.mark.parametrize(
+    "mutate, first, counts",
+    [
+        (_edit_first, 0, (2, 2)),
+        (_drop_second, 1, (2, 1)),
+        (_add_sentence, 2, (2, 3)),
+        (_swap, 0, (2, 2)),
+        (_pad_first, 0, (2, 2)),
+        (_empty, 0, (2, 0)),
+    ],
+    ids=["satz_anders", "satz_fehlt", "satz_mehr", "folge_anders", "leerraum_am_rand", "leer"],
+)
+def test_full_compare_sentences_must_match_file(tmp_path, mutate, first, counts):
+    """Mutationsprobe (fileHash gleich der Datei): Gibt der Export die Sätze einer erschienenen
+    Textart in einer Sprache nicht wieder, ist das rot, mit Ort, erstem abweichendem Satz und
+    Anzahl der Sätze, nie mit Satztext."""
+    file = stored()
+    rep = report(export_texts(file))
+    mutate(rep["businesses"][str(BID)]["texts"]["summaryEasy"]["fr"])
+    f = run(rep, file, tmp_path)
+    found = errors(f)
+    where = "nr-5216: businesses[26.001].texts.summaryEasy"
+    assert found.pop("text_file_mismatch") == [f"{where}.fr"]
+    assert found == ({"text_language_missing": [where]} if mutate is _empty else {})
+    (x,) = [x for x in f.errors() if x.code == "text_file_mismatch"]
+    assert f"[{first}]" in x.message and "Satz eins" not in x.message
+    assert (x.expected, x.actual) == (f"{counts[0]} Sätze", f"{counts[1]} Sätze")
+    # Ohne fileHash vergleicht die Prüfung bei anderen Sätzen nichts, mit anderem nur Hinweis
+    assert "text_file_mismatch" not in errors(run(rep, file, tmp_path / "ohne", file_hash=None))
+    f = run(rep, file, tmp_path / "alt", file_hash="0" * 12)
+    assert "text_file_mismatch" not in errors(f) and infos(f) == ["text_file_not_compared"]
+
+
+def test_full_compare_sentences_match(tmp_path):
+    """Nicht-Treffer: Leerraum am Rand der Datei fällt im Export weg, Belege zählen nicht (nur
+    der Text), eine gesperrte Textart wird nicht verglichen."""
+    file = stored()
+    file["texts"]["it"]["teaser"][0]["text"] = "  Satz eins teaser it.\n"
+    rep = report(export_texts(file))
+    rep["businesses"][str(BID)]["texts"]["teaser"]["it"][0]["facts"] = []
+    assert errors(run(rep, file, tmp_path)) == {}
+    file = stored("fail", [rule("number_not_in_quotes", "summary", "de")])
+    rep = report(export_texts(file, withheld=("summary",)))
+    assert errors(run(rep, file, tmp_path / "gesperrt")) == {}
+    # Mutationsprobe: Sätze einer Sprache in einer anderen
+    texts = rep["businesses"][str(BID)]["texts"]
+    texts["teaser"]["de"] = copy.deepcopy(texts["teaser"]["fr"])
+    found = errors(run(rep, file, tmp_path / "sprache"))
+    assert found == {"text_file_mismatch": ["nr-5216: businesses[26.001].texts.teaser.de"]}
 
 
 def test_without_file_hash_only_findings(tmp_path):

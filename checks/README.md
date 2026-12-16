@@ -111,10 +111,12 @@ Reihenfolge de, fr, it. Mit der Datei `content/businesses/<id>.yaml` vergleicht 
 nach `texts.fileHash`, den sie selbst rechnet (die ersten 12 Hex-Zeichen, klein, des SHA-256 der
 Bytes der Datei):
 
-- **gleich der Datei** (voller Vergleich): Jede erschienene Textart hat nur Befunde fail, die die
-  Regel aufhebt (weich und in jeder Sprache, für die sie gelten, gültig von Hand freigegeben;
-  ohne Textart: weich und die Textart voll freigegeben), sie ist nicht abgelehnt, bei Datei
-  `fail` hat jede nicht voll freigegebene Textart eine KI-Prüfung aus einer anderen Familie, mit
+- **gleich der Datei** (voller Vergleich): Die Sätze jeder erschienenen Textart sind die der
+  Datei (Text ohne Leerraum am Rand, in jeder Sprache dieselbe Folge, Belege zählen nicht). Jede
+  erschienene Textart hat nur Befunde fail, die die Regel aufhebt (weich und in jeder Sprache,
+  für die sie gelten, gültig von Hand freigegeben; ohne Textart: weich und die Textart voll
+  freigegeben), sie ist nicht abgelehnt, bei Datei `fail` hat jede nicht voll freigegebene
+  Textart eine KI-Prüfung aus einer anderen Familie, mit
   `kindHashes` für diese Textart aktuell, und mit gesperrter Zusammenfassung nennt eine
   erschienene einfache Sprache bei einem Vorstoss mit `responseProposal` unter `source.fields` in
   jeder Sprache einen Fakt aus `responseProposal` oder `response` (Regel 8). `review.kinds` gleicht
@@ -140,6 +142,7 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 | `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, hart oder weich, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8), nie mit Satztext |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
+| `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |
 | `text_file_hash` | `texts.fileHash` nicht 12 Hex-Zeichen, klein |
 | `text_file_not_compared` | Hinweis (info): `texts.fileHash` weicht von der Datei ab oder die Datei fehlt, nicht verglichen (erwartet Hash der Datei, im Export fileHash) |
 

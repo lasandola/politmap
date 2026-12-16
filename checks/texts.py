@@ -369,10 +369,22 @@ def release_blocks(
     return list(dict.fromkeys(reasons))
 
 
-def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
-    """Export ohne fileHash: Hat er dieselben Sätze wie die gespeicherte Datei (Text ohne
-    Leerraum am Rand, jede Textart in jeder Sprache dieselbe Folge)?"""
+class SentenceMismatch(NamedTuple):
+    """Textart und Sprache, deren Sätze im Export nicht die der Datei sind, ohne Satztext."""
+
+    kind: str
+    lang: str
+    in_file: int  # Anzahl Sätze der Datei
+    in_export: int  # Anzahl Sätze im Export
+    first: int  # erster abweichender Satz (Index ab 0)
+
+
+def sentence_mismatches(stored: dict, t: dict, kinds: list[str]) -> list[SentenceMismatch]:
+    """Wo die Sätze des Exports nicht die der gespeicherten Datei sind (docs/texte.md,
+    Nachrechnung: Text ohne Leerraum am Rand, jede Textart in jeder Sprache dieselbe Folge).
+    Leer: Der Export gibt die Sätze der Datei wieder."""
     texts = stored.get("texts") or {}
+    out = []
     for kind in kinds:
         for lang in LANGS:
             mine = [
@@ -384,8 +396,15 @@ def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
                 for x in (t.get(kind) or {}).get(lang) or []
             ]
             if mine != theirs:
-                return False
-    return True
+                pairs = enumerate(zip(mine, theirs, strict=False))
+                first = next((i for i, (a, b) in pairs if a != b), min(len(mine), len(theirs)))
+                out.append(SentenceMismatch(kind, lang, len(mine), len(theirs), first))
+    return out
+
+
+def _same_sentences(stored: dict, t: dict, kinds: list[str]) -> bool:
+    """Export ohne fileHash: Hat er dieselben Sätze wie die gespeicherte Datei?"""
+    return not sentence_mismatches(stored, t, kinds)
 
 
 def _check_review_kinds_form(kinds: object, shown: list[str], langs: tuple[str, ...], err) -> None:
@@ -477,6 +496,16 @@ def _compare_file(
     stored = loaded.doc if loaded is not None else None
     no_ai = bool(withheld) and checks.get("aiCheck") is not True
     if mode == FULL:
+        # Der Export stammt aus dieser Datei: Er muss ihre Sätze wiedergeben
+        for m in sentence_mismatches(stored, t, shown):
+            err(
+                "text_file_mismatch",
+                f"{m.kind}.{m.lang}",
+                "Sätze geben content/businesses nicht wieder (Text ohne Leerraum am Rand, "
+                f"dieselbe Folge), erster abweichender Satz [{m.first}]",
+                expected=f"{m.in_file} Sätze",
+                actual=f"{m.in_export} Sätze",
+            )
         released = hand_released(stored, langs)
         if no_ai:
             # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist oder
