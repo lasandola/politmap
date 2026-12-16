@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
+import { Arrow } from '../layout/RdParts'
 import { Link } from '../layout/Link'
 import { navigate, sectionPath } from '../lib/route'
 import { DocPage, FootSection } from './doc/DocLayout'
@@ -8,9 +9,12 @@ import { Rich } from './doc/Rich'
 import { splitLead } from './doc/split'
 
 // Über uns (Tafel DSUeberUns, 16.12.2026): was Politmap ist und nicht ist, Grundsätze als Karten,
-// Pilotbetrieb (#pilot), Name, Sprachen, wer dahinter steht (#who). Alle Texte aus content/seiten/about.json,
+// Ursprung (#origin, Diplomarbeit und Zeitachse, Texte mit Jahreszahlen aus i18n/pages), Pilotbetrieb (#pilot), Name, Sprachen, wer dahinter steht (#who). Alle übrigen Texte aus content/seiten/about.json,
 // vollständig. Der Datenschutz hat eine eigene Seite (/{lang}/privacy/); alte Links auf #privacy führen dorthin,
 // der Abschnitt #privacy bleibt als Verweis stehen.
+// Diplomarbeit, auf die Politmap zurückgeht (eigene Website der Autorin, Link öffnet in neuem Tab)
+const THESIS = 'https://diplom.sariohaladjian.ch/'
+
 export function AboutPage() {
   const t = usePages().about
   const ab = usePages().aboutBoard
@@ -51,7 +55,35 @@ export function AboutPage() {
               </div>
             </div>
           </FootSection>
-          <FootSection id="principles" title={t.principles.title} tone="grey">
+          <FootSection id="origin" title={ab.originTitle} tone="grey">
+            <div className="card origin-card">
+              <div className="origin-text">
+                <span className="eyebrow">{ab.originEyebrow}</span>
+                <h3 className="origin-h">{ab.originHeading}</h3>
+                <p>{ab.originText}</p>
+                <a className="origin-link" href={THESIS} target="_blank" rel="noopener noreferrer">
+                  {ab.originLink}
+                  <span className="visually-hidden"> {ab.newTab}</span> <Arrow />
+                </a>
+              </div>
+              <ol className="origin-steps" aria-label={ab.stepsLabel}>
+                {ab.steps.map((x) => (
+                  <li key={x.when} className={x.done ? 'is-done' : 'is-next'}>
+                    <strong className="origin-when">{x.when}</strong>
+                    <span className="origin-mark" aria-hidden="true" />
+                    <span className="origin-body">
+                      <strong>
+                        {x.title}
+                        <span className="visually-hidden"> ({x.done ? ab.done : ab.upcoming})</span>
+                      </strong>
+                      <span className="note">{x.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </FootSection>
+          <FootSection id="principles" title={t.principles.title}>
             <ol className="foot-grid four plain">
               {principles.map((x, i) => (
                 <li key={i} className="card foot-card num-card">
