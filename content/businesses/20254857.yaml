@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 25.4857, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254857
+number: '25.4857'
+title:
+  de: Schluss mit der Bewilligungsbremse!
+  fr: En finir avec les interminables procédures d’autorisation de construire
+  it: Basta frenare le autorizzazioni!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat Instrumente zur Beschleunigung von Planungs- und Baubewilligungsverfahren im Wohnungsbau.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert vom Bundesrat Vorschläge für organisatorische, rechtliche und digitale Instrumente zur Beschleunigung von Bewilligungsverfahren im Wohnungsbau sowie die Unterstützung bewährter Praxisbeispiele.
+      facts: [f1, f2]
+    - text: Laut Begründung verzögern langsame Verfahren Wohnbauprojekte und verschärfen die Wohnungsknappheit.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat will den Wohnungsbau beschleunigen.
+      facts: [f1]
+    - text: Der Bundesrat soll zeigen, wie man Bewilligungen schneller erteilt.
+      facts: [f1]
+    - text: Laut Begründung gibt es zu wenige Wohnungen.
+      facts: [f4]
+    - text: Laut Begründung verzögern langsame Verfahren den Bau.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral des instruments pour accélérer les procédures de planification et d'autorisation de construire dans le domaine du logement.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral des propositions d'instruments organisationnels, juridiques et numériques pour accélérer les procédures d'autorisation dans le domaine du logement, ainsi que le soutien d'exemples de bonnes pratiques.
+      facts: [f1, f2]
+    - text: Selon le développement, des procédures lentes retardent les projets de construction de logements et aggravent la pénurie de logements.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Po. veut accélérer la construction de logements.
+      facts: [f1]
+    - text: Le Conseil fédéral doit montrer comment délivrer les autorisations plus rapidement.
+      facts: [f1]
+    - text: Selon le développement, il y a trop peu de logements.
+      facts: [f4]
+    - text: Selon le développement, des procédures lentes retardent la construction.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale strumenti per accelerare le procedure di pianificazione e autorizzazione edilizia nel settore abitativo.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale proposte di strumenti organizzativi, giuridici e digitali per accelerare le procedure di autorizzazione nell'edilizia abitativa, nonché il sostegno a esempi di buone pratiche.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, le procedure lente ritardano i progetti edilizi abitativi e aggravano la scarsità di alloggi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulato vuole accelerare la costruzione di abitazioni.
+      facts: [f1]
+    - text: Il Consiglio federale deve mostrare come rilasciare le autorizzazioni più velocemente.
+      facts: [f1]
+    - text: Secondo la motivazione, ci sono troppe poche abitazioni.
+      facts: [f4]
+    - text: Secondo la motivazione, le procedure lente ritardano la costruzione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Instrumente aufzeigen, welche die Planungs- und Baubewilligungsverfahren im Wohnungsbau beschleunigen.
+  quote: Der Bundesrat wird beauftragt, in Rücksprache mit Kantonen und Gemeinden aufzuzeigen, welche organisatorischen, rechtlichen und digitalen Instrumente die Planungs- und Baubewilligungsverfahren im Wohnungsbau nachweislich beschleunigen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bund soll die Anwendung bewährter Praxisbeispiele durch Massnahmen wie Leitfäden oder Modellvorhaben unterstützen.
+  quote: Er legt dem Parlament dar, wo Verfahren bereits heute effizient funktionieren, welche bewährten Praxisbeispiele sich für eine Übernahme oder Weiterentwicklung eignen und wie der Bund deren Anwendung in der Praxis gezielt unterstützen kann – insbesondere durch Leitfäden, Wissensplattformen, Anschubfinanzierungen oder Modellvorhaben.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Zuständigkeit der Gemeinden und Kantone soll durch den Auftrag nicht beeinträchtigt werden.
+  quote: Die Zuständigkeit der Kantone und Gemeinden bleibt uneingeschränkt gewahrt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass langsame Bewilligungsverfahren Wohnbauprojekte verzögern und die Wohnungsknappheit verschärfen.
+  quote: Lange und schwer berechenbare Planungs- und Baubewilligungsverfahren verzögern dringend benötigte Wohnbauprojekte, verteuern das Bauen und verschärfen damit die Wohnungsknappheit.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Baurecht aufgrund der verfassungsrechtlichen Aufgabenverteilung grundsätzlich Sache der Kantone.
+  quote: Das Baurecht ist nach der verfassungsrechtlichen Aufgabenverteilung grundsätzlich Sache der Kantone.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass seine Kenntnisse über die Wirksamkeit konkreter Beschleunigungsmassnahmen beschränkt sind.
+  quote: Aufgrund der Aufgabenverteilung im Bereich des Baurechts ist der Bund nur punktuell in die Baubewilligungsverfahren der Kantone involviert. Seine Kenntnisse über die Wirksamkeit konkreter Beschleunigungsmassahmen sind daher beschränkt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: bewährt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 157 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 22b80151b442
+    kindHashes:
+      teaser: e91f4cb0f9d1
+      summary: 93cd88488a84
+      summaryEasy: d42357f00c56
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5211
+      outputTokens: 889
+      seconds: 7.9
+      calls: 3
+      chf: 0.005794
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ci sono troppe poche abitazioni»: Der deutsche Satz sagt ''zu wenige Wohnungen'', nicht ''troppe poche'' (viel zu wenige/übermässig wenige). ''Troppe poche'' ist eine Verstärkung, die im Deutschen nicht steht.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:add3a76737c608e4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254857
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9596
+    outputTokens: 1549
+    seconds: 17.3
+    calls: 5
+    chf: 0.002539
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

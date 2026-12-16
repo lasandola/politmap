@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 24.4093, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244093
+number: '24.4093'
+title:
+  de: Sarco-Sterbekapsel. Die rechtlichen Voraussetzungen sind zu klären
+  fr: Capsule d'aide au suicide Sarco. Les conditions juridiques doivent être clarifiées
+  it: Capsula per il suicidio Sarco. Chiarire i presupposti legali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat ein Verbot der Sarco-Sterbekapsel prüft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf zu prüfen, ob der Einsatz der Sarco Suizidkapsel durch eine Gesetzesbestimmung verboten werden kann.
+      facts: [f1]
+    - text: Laut Begründung wäre ein Verbot auf Bundesebene zielführender als eine strafrechtliche Klärung durch jeden Kanton.
+      facts: [f2]
+    - text: Der Bundesrat erachtet ein Verbot über das Chemikaliengesetz, das Gesetz über die Produktesicherheit oder ein Spezialgesetz als nicht zielführend.
+      facts: [f3, f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will ein Verbot der Sarco Suizidkapsel prüfen.
+      facts: [f1]
+    - text: Ein Verbot durch den Bund wäre laut Begründung besser als durch die Kantone.
+      facts: [f2]
+    - text: Der Bundesrat sieht keine passende gesetzliche Grundlage für ein Verbot.
+      facts: [f3, f4]
+    - text: Ein eigenes Gesetz gegen die Kapsel sei laut Bundesrat nicht zielführend.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral examine l'interdiction de la capsule d'aide au suicide Sarco.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral d'examiner si l'utilisation de la capsule d'aide au suicide Sarco peut être interdite par une disposition légale.
+      facts: [f1]
+    - text: Selon le développement, une interdiction au niveau fédéral serait plus efficace qu'une clarification pénale par chaque canton.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'une interdiction via la loi sur les produits chimiques, la loi sur la sécurité des produits ou une loi spéciale ne serait pas appropriée.
+      facts: [f3, f4, f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut examiner l'interdiction de la capsule d'aide au suicide Sarco.
+      facts: [f1]
+    - text: Selon le développement, une interdiction par la Confédération serait préférable.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de base légale appropriée.
+      facts: [f3, f4]
+    - text: Une loi spéciale contre la capsule ne serait pas appropriée selon le Conseil fédéral.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di esaminare il divieto della capsula per il suicidio Sarco.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di esaminare se l'impiego della capsula per il suicidio Sarco possa essere vietato tramite una disposizione legale.
+      facts: [f1]
+    - text: Secondo la motivazione, un divieto a livello federale sarebbe più efficace di un chiarimento penale da parte di ogni Cantone.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un divieto tramite la legge sui prodotti chimici, la legge sulla sicurezza dei prodotti o una legge speciale non sia opportuno.
+      facts: [f3, f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole esaminare il divieto della capsula per il suicidio Sarco.
+      facts: [f1]
+    - text: Secondo la motivazione, un divieto a livello federale sarebbe migliore di uno dei Cantoni.
+      facts: [f2]
+    - text: Il Consiglio federale non vede basi legali adatte per un divieto.
+      facts: [f3, f4]
+    - text: Secondo il Consiglio federale, una legge specifica contro la capsula non sarebbe opportuna.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf zu prüfen, ob der Einsatz der Sarco Suizidkapsel in der Schweiz durch eine Gesetzesbestimmung verboten werden kann.
+  quote: Der Bundesrat wird beauftragt, eine Gesetzesbestimmung zu prüfen, beispielsweise im Chemikaliengesetz oder Produktesicherheitsgesetz, ob der Einsatz der Sarco Suizidkapsel in der Schweiz verboten werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Verbot auf Bundesebene zielführender wäre, als wenn jeder Kanton die Situation strafrechtlich klären muss.
+  quote: Es wäre aber zielführender, wenn auf Bundesebene ein Verbot, beispielsweise über das Chemikaliengesetz, geprüft würde, anstatt dass dies strafrechtlich jeder Kanton klären muss.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Gesetz über die Produktesicherheit ein ungeeigneter Ort für ein Verbot von Sterbekapseln zu Suizidzwecken.
+  quote: Für ein Verbot von Sterbekapseln zu Suizidzwecken ist das Gesetz über die Produktesicherheit (SR 930.11) daher ein ungeeigneter Regelungsort.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass auch das Chemikaliengesetz keinen geeigneten Regelungsort für eine rechtliche Verankerung bietet.
+  quote: Hinsichtlich der rechtlichen Verankerung bietet nach Ansicht des Bundesrates auch das Chemikaliengesetz keinen geeigneten Regelungsort.
+- id: f5
+  field: response
+  lang: de
+  statement: Ein explizites spezialgesetzliches Verbot der Sterbekapsel wird vom Bundesrat als nicht zielführend erachtet, da es nur die aktuelle Form der Kapsel unterbinden würde.
+  quote: 'Auch ein explizites spezialgesetzliches Verbot dieser Sterbekapsel wird als nicht zielführend erachtet: So würde ein solches Verbot nur den Einsatz der Sterbekapsel «Sarco» in ihrer heutigen Form unterbinden.'
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d1faf4216abb
+    kindHashes:
+      teaser: ea30095bcd48
+      summary: 82018ae7a80a
+      summaryEasy: f07146a7bf0d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5169
+      outputTokens: 1358
+      seconds: 14.5
+      calls: 3
+      chf: 0.007175
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«veut examiner»: Der deutsche Satz sagt ''Eine Motion will... prüfen'', nicht ''Une Motion veut examiner'' – die Motion selbst ''will'', nicht eine ungenannte Person; zudem ist ''veut'' als Übersetzung von ''will'' für eine Motion ungewöhnlich, aber im Kontext von summaryEasy stilistisch vereinfacht. Die eigentliche Abweichung: Die deutsche Version sagt ''Eine Motion will'', die französische lässt den Akteur der Motion selbst unklar und verwendet ''veut'' statt ''verlangt/demande''.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Una mozione vuole»: Der deutsche Satz sagt nicht, dass die Motion selbst will/prüft, sondern dass sie ein Verbot prüfen will. Die Übersetzung lässt den Akteur des Prüfens unklar und suggeriert, die Motion selbst handle.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«di uno dei Cantoni»: Der deutsche Satz sagt ''als durch die Kantone'' (plural, allgemein), die Übersetzung sagt ''di uno dei Cantoni'' (einer der Kantone, singular/bestimmter), was einen anderen Bezug herstellt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non vede basi legali adatte»: Der deutsche Satz sagt ''keine passende gesetzliche Grundlage'', die Übersetzung sagt ''non vede'' (sieht nicht) – das ist eine subjektive Wahrnehmung, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«una legge specifica contro la capsula»: Der deutsche Satz sagt ''Ein eigenes Gesetz gegen die Kapsel'', die Übersetzung sagt ''una legge specifica'' (spezifisches Gesetz) statt ''eigenes Gesetz''. ''Spezifisch'' und ''eigen'' sind unterschiedliche Konzepte; ''eigenes Gesetz'' bedeutet ein dediziertes/separates Gesetz.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:109759e41d1fa1c5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244093
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11078
+    outputTokens: 1837
+    seconds: 28.5
+    calls: 5
+    chf: 0.00295
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1

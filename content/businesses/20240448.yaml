@@ -12,63 +12,211 @@ review:
   date: null
   languages: []
   note: null
-texts: {}
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will, dass das Büro des Nationalrates über die Notwendigkeit von Sondersessionen entscheidet.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung des Geschäftsreglements des Nationalrates, damit das Büro jährlich über die Durchführung einer Sondersession entscheiden kann.
+      facts: [f1]
+    - text: Laut Begründung sieht die Regelung vor, dass sich der Rat jährlich mindestens einmal zu einer Sondersession versammelt, sofern behandlungsreife Gegenstände vorliegen.
+      facts: [f2]
+    - text: Laut Begründung könnten zusätzliche Zeitfenster in ordentlichen Sessionen oder eine verkürzte Redezeit Alternativen darstellen.
+      facts: [f3]
+    - text: Laut Begründung ist Ziel, die Behandlung von Vorstössen innerhalb der gesetzlichen Frist von zwei Jahren sicherzustellen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für den Nationalrat.
+      facts: [f1]
+    - text: Das Büro soll jedes Jahr entscheiden, ob eine Sondersession nötig ist.
+      facts: [f1]
+    - text: Laut Begründung versammelt sich der Rat jährlich mindestens einmal zu einer Sondersession.
+      facts: [f2]
+    - text: Laut Begründung sind mehr Zeit in normalen Sessionen oder kürzere Reden Alternativen.
+      facts: [f3]
+    - text: Laut Begründung sollen Vorstösse so innerhalb von zwei Jahren behandelt werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut que le Bureau du Conseil national décide de la nécessité de sessions spéciales.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande une modification du Règlement du Conseil national afin que le Bureau puisse décider chaque année de la tenue d'une session spéciale.
+      facts: [f1]
+    - text: Selon le développement, la réglementation prévoit que le Conseil se réunisse au moins une fois par an en session spéciale, pour autant qu'il y ait des objets prêts à être traités.
+      facts: [f2]
+    - text: Selon le développement, des créneaux horaires supplémentaires lors des sessions ordinaires ou un temps de parole réduit pourraient constituer des alternatives.
+      facts: [f3]
+    - text: Selon le développement, l'objectif est de garantir le traitement des interventions dans le délai légal de deux ans.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut une nouvelle règle pour le Conseil national.
+      facts: [f1]
+    - text: Le Bureau doit décider chaque année si une session spéciale est nécessaire.
+      facts: [f1]
+    - text: Selon le développement, le Conseil se réunit au moins une fois par an pour une session spéciale.
+      facts: [f2]
+    - text: Selon le développement, plus de temps en sessions normales ou des discours plus courts sont des alternatives.
+      facts: [f3]
+    - text: Selon le développement, les interventions doivent ainsi être traitées en deux ans.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'Iniziativa parlamentare vuole che l'Ufficio del Consiglio nazionale decida sulla necessità di sessioni speciali.
+      facts: [f1]
+    summary:
+    - text: Un'Iniziativa parlamentare richiede una modifica del regolamento del Consiglio nazionale, affinché l'Ufficio possa decidere annualmente sullo svolgimento di una sessione speciale.
+      facts: [f1]
+    - text: Secondo la motivazione, la norma prevede che il Consiglio si riunisca annualmente almeno una volta in sessione speciale, a condizione che vi siano oggetti pronti per essere trattati.
+      facts: [f2]
+    - text: Secondo la motivazione, finestre temporali supplementari nelle sessioni ordinarie o un tempo di parola ridotto potrebbero rappresentare delle alternative.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è garantire la trattazione degli interventi entro il termine legale di due anni.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'Iniziativa parlamentare vuole una nuova regola per il Consiglio nazionale.
+      facts: [f1]
+    - text: L'Ufficio deve decidere ogni anno se è necessaria una sessione speciale.
+      facts: [f1]
+    - text: Secondo la motivazione, il Consiglio si riunisce almeno una volta all'anno in una sessione speciale.
+      facts: [f2]
+    - text: Secondo la motivazione, più tempo nelle sessioni normali o discorsi più brevi sono alternative.
+      facts: [f3]
+    - text: Secondo la motivazione, gli interventi devono essere trattati entro due anni.
+      facts: [f4]
 facts:
 - id: f1
   field: submittedText
   lang: de
   statement: Die parlamentarische Initiative fordert eine Änderung des Geschäftsreglements des Nationalrates, damit das Büro jährlich über die Notwendigkeit einer Sondersession entscheiden kann.
   quote: Das Geschäftsreglement des Nationalrates (GRN, Art. 33d) ist so zu ändern, dass das Büro des Nationalrates künftig jedes Jahr frei entscheiden kann, ob die Durchführung einer Sondersession nötig ist oder ob es andere Wege gibt, um die Behandlung der parlamentarischen Vorstösse voranzutreiben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Gemäss der Begründung sieht die aktuelle Regelung vor, dass sich der Rat jährlich mindestens einmal zu einer Sondersession versammelt, sofern behandlungsreife Gegenstände vorliegen.
+  quote: Heute sieht Artikel 33d GRN vor, dass sich der Rat jedes Jahr mindestens einmal zu einer Sondersession versammelt, es sei denn es liegen keine behandlungsreifen Beratungsgegenstände vor.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt als Alternativen zu Sondersessionen zusätzliche Zeitfenster in ordentlichen Sessionen oder eine Verkürzung der Redezeit vor.
+  quote: So könnten in den ordentlichen Sessionen zusätzliche Zeitfenster für diese Beratungsgegenstände vorgesehen werden (z. B. der Montagabend) oder die Redezeit könnte bei den Vorstössen von fünf auf drei Minuten verkürzt werden
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der vorgeschlagenen Flexibilisierung ist es, die Behandlung von Vorstössen innerhalb der gesetzlichen Frist von zwei Jahren sicherzustellen.
+  quote: Es gäbe jedoch andere Möglichkeiten, um die Behandlung der Vorstösse innerhalb der im Parlamentsgesetz vorgeschriebenen Frist von zwei Jahren (Art. 119 Abs. 5 Bst. a ParlG) sicherzustellen.
 checks:
   status: fail
   rules:
-  - check: missing_text
-    level: fail
+  - check: over_target
+    level: warn
     lang: de
     text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    detail: 126 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
     lang: de
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    text: teaser
+    sentence: 1
+    detail: Notwendig
+  - check: readability
+    level: warn
     lang: de
     text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    detail: Lesbarkeit 46.6, Richtwert 60
+  - check: over_target
+    level: warn
     lang: fr
     text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    detail: 607 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
     lang: fr
     text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    sentence: 2
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
     lang: it
     text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
+    detail: 634 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
     lang: it
     text: summaryEasy
-    detail: Text fehlt
-  ai: null
-error: nur 1 geprüfte Fakten
+    sentence: 2
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7a8b45cb3632
+    kindHashes:
+      teaser: 127831fd7454
+      summary: e2aaccfbcd3f
+      summaryEasy: 7d1ac620b017
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«versammelt sich»: Das Zitat sagt, dass Art. 33d GRN das ''Versammeln'' vorsieht, nicht dass der Rat sich tatsächlich versammelt; die Initiative will diese Pflicht gerade abschaffen.'
+    usage:
+      inputTokens: 11171
+      outputTokens: 3260
+      seconds: 38.4
+      calls: 6
+      chf: 0.016483
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le Conseil se réunit»: Der deutsche Satz sagt, der Rat versammelt sich jährlich mindestens einmal zu einer Sondersession, sofern behandlungsreife Gegenstände vorliegen; die Übersetzung lässt die Bedingung «sofern behandlungsreife Gegenstände vorliegen» weg und stellt es als feste Regel dar.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ainsi»: Der deutsche Satz sagt «sollen Vorstösse so innerhalb von zwei Jahren behandelt werden»; das Wort «so» bezieht sich auf die zuvor genannten Alternativen, während «ainsi» im Französischen eine kausale oder konsekutive Bedeutung suggeriert, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«la norma»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung setzt diese Zuschreibung nicht fort, sondern behauptet es als allgemeine Regel («la norma»). Zudem fehlt «Laut Begründung» als Zuschreibung.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«si riunisce»: Der deutsche Satz sagt «soll sich jährlich mindestens einmal versammeln» (im Konjunktiv/Zielsetzung), die Übersetzung behauptet als Tatsache «si riunisce» (Indikativ, faktisch).'
+      kind: negation
+    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:05+00:00'
@@ -82,7 +230,7 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.0
+  configVersion: 0.17.1
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -160,9 +308,90 @@ generated:
       name: Parlamento
       abbreviation: Parl
   usage:
-    inputTokens: 866
-    outputTokens: 130
-    seconds: 2.3
-    calls: 1
-    chf: 0.000225
+    inputTokens: 14934
+    outputTokens: 2265
+    seconds: 53.2
+    calls: 9
+    chf: 0.003893
     structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«fast jedes Jahr»: Das Zitat sagt ''jedes Jahr mindestens einmal'', nicht ''fast jedes Jahr''. Die Formulierung ''fast'' weicht ab und schwächt die bestehende Pflicht ab.'
+    previous:
+      de.summaryEasy.3: Laut Begründung muss der Rat fast jedes Jahr eine Sondersession abhalten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine neue Regel für den Nationalrat.
+      - Das Büro soll jedes Jahr entscheiden, ob eine Sondersession nötig ist.
+      - Laut Begründung versammelt sich der Rat jährlich mindestens einmal zu einer Sondersession.
+      - Laut Begründung sind mehr Zeit in normalen Sessionen oder kürzere Reden Alternativen.
+      - Laut Begründung sollen Vorstösse so innerhalb von zwei Jahren behandelt werden.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1614
+        outputTokens: 362
+        seconds: 7.4
+        calls: 1
+        chf: 0.000468
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

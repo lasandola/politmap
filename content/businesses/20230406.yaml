@@ -1,0 +1,395 @@
+# KI-Texte zu Geschäft 23.406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230406
+number: '23.406'
+title:
+  de: Starke Familien durch angepasste Zulagen
+  fr: Des familles fortes grâce à des allocations adaptées
+  it: Famiglie forti grazie ad assegni adeguati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Erhöhung der Kinder- und Ausbildungszulagen.
+      facts: [f1, f2]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Kinderzulage auf mindestens 250 Franken pro Monat zu erhöhen.
+      facts: [f1]
+    - text: Die Ausbildungszulage soll auf mindestens 300 Franken pro Monat angehoben werden.
+      facts: [f2]
+    - text: Laut Begründung belastet die aktuelle Teuerung Familien mit geringerem Einkommen besonders.
+      facts: [f4]
+    - text: Laut Begründung müssen die Kantone derzeit Kinderzulagen von mindestens 200 Franken und Ausbildungszulagen von mindestens 250 Franken auszahlen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will höhere Zulagen für Familien.
+      facts: [f1, f2]
+    - text: Die Kinderzulage soll mindestens 250 Franken pro Monat betragen.
+      facts: [f1]
+    - text: Die Ausbildungszulage soll mindestens 300 Franken pro Monat betragen.
+      facts: [f2]
+    - text: Laut Begründung haben Familien mit wenig Einkommen hohe Kosten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande une augmentation des allocations pour enfants et de formation.
+      facts: [f1, f2]
+    summary:
+    - text: Une Iv.pa. demande d'augmenter l'allocation pour enfant à au moins 250 francs par mois.
+      facts: [f1]
+    - text: L'allocation de formation devrait être portée à au moins 300 francs par mois.
+      facts: [f2]
+    - text: Selon le développement, le renchérissement actuel touche particulièrement les familles aux revenus les plus faibles.
+      facts: [f4]
+    - text: Selon le développement, les cantons doivent actuellement verser des allocations pour enfants d'au moins 200 francs et des allocations de formation d'au moins 250 francs.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut des allocations plus élevées pour les familles.
+      facts: [f1, f2]
+    - text: L'allocation pour enfant doit être d'au moins 250 francs par mois.
+      facts: [f1]
+    - text: L'allocation de formation doit être d'au moins 300 francs par mois.
+      facts: [f2]
+    - text: Selon le développement, les familles avec peu de revenus ont des coûts élevés.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un aumento degli assegni per i figli e di formazione.
+      facts: [f1, f2]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di aumentare l'assegno per i figli ad almeno 250 franchi al mese.
+      facts: [f1]
+    - text: L'assegno di formazione dovrebbe essere elevato ad almeno 300 franchi al mese.
+      facts: [f2]
+    - text: Secondo la motivazione, l'attuale rincaro colpisce in modo particolare le famiglie con redditi più bassi.
+      facts: [f4]
+    - text: Secondo la motivazione, i Cantoni devono attualmente versare assegni per i figli di almeno 200 franchi e assegni di formazione di almeno 250 franchi.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole assegni più alti per le famiglie.
+      facts: [f1, f2]
+    - text: L'assegno per i figli deve essere di almeno 250 franchi al mese.
+      facts: [f1]
+    - text: L'assegno di formazione deve essere di almeno 300 franchi al mese.
+      facts: [f2]
+    - text: Secondo la motivazione, le famiglie con poco reddito hanno costi alti.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, die Kinderzulage auf mindestens 250 Franken pro Monat zu erhöhen.
+  quote: Die Kinderzulage beträgt mindestens 250 Franken pro Monat.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Initiative will die Ausbildungszulage auf mindestens 300 Franken pro Monat anheben.
+  quote: Die Ausbildungszulage beträgt mindestens 300 Franken pro Monat.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Kantone derzeit Kinderzulagen von mindestens 200 Schweizer Franken und Ausbildungszulagen von mindestens 250 Schweizer Franken auszahlen müssen.
+  quote: Infolgedessen müssen alle Kantone seit dem 1. Januar 2009 Kinderzulagen von mindestens 200 Schweizer Franken pro Kind und Monat bis zum Alter von 16 Jahren und Ausbildungszulagen von mindestens 250 Schweizer Franken pro Monat für Jugendliche zwischen 15 und 25 Jahren, die sich in einer nachobligatorischen Ausbildung befinden, auszahlen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung belastet die aktuelle Teuerung insbesondere Familien mit geringerem Einkommen.
+  quote: Die aktuelle Teuerung trifft die Familien mit weniger Einkommen besonders hart, da die höheren Kosten für Treibstoffe, Gas, Strom, Krankenkassenprämien, Mietzinsen, etc. ihr Budget überdurchschnittlich belastet.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass bereits mehrere Kantone Kinderzulagen von 250 Schweizer Franken oder mehr auszahlen.
+  quote: Mehrere Kantone zahlen bereits Kinderzulagen in Höhe von 250 Schweizer Franken oder mehr aus.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 8a6f48f6b95b
+    kindHashes:
+      teaser: 0ee92558dfdc
+      summary: ab74afb0e297
+      summaryEasy: 667b98a2694b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5360
+      outputTokens: 1352
+      seconds: 14.2
+      calls: 3
+      chf: 0.007272
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», nicht «Laut Entwicklung»; «développement» ist zwar die amtliche französische Bezeichnung für «Begründung» eines Vorstosses, aber hier steht im Deutschen explizit «Begründung», was korrekt mit «motivation» oder im Kontext der Parlamentsdienste mit «développement» übersetzt wird – jedoch ist «développement» als Übersetzung von «Begründung» in diesem spezifischen Kontext korrekt laut Anweisung. Prüfung: Die Anweisung sagt ausdrücklich «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement»» – daher ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ont des coûts élevés»: Der deutsche Satz sagt, die Teuerung belastet Familien mit geringem Einkommen besonders; die Übersetzung behauptet, diese Familien hätten hohe Kosten generell, was eine andere Tatsache ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«in modo particolare»: Der deutsche Satz sagt nur, dass die Teuerung Familien mit geringerem Einkommen belastet, nicht dass sie diese ''besonders'' oder ''in modo particolare'' trifft.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«hanno costi alti»: Der deutsche Satz sagt, dass Familien mit wenig Einkommen hohe Kosten haben; die Übersetzung sagt, sie haben hohe Kosten – aber der deutsche Satz sagt eigentlich, dass die Teuerung sie belastet, nicht dass sie hohe Kosten haben. Warte, der deutsche Satz lautet tatsächlich ''haben Familien mit wenig Einkommen hohe Kosten'' – das ist ein anderer Sachverhalt als ''die aktuelle Teuerung belastet Familien mit geringerem Einkommen besonders''. Die Übersetzung behauptet, diese Familien hätten hohe Kosten, während der deutsche Satz sagt, die Teuerung belaste sie besonders.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5214/20261211T154138Z
+  downloadedAt: '2026-12-11T15:43:00+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:27277fb7441689f7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230406
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10183
+    outputTokens: 1450
+    seconds: 20.8
+    calls: 5
+    chf: 0.002617
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

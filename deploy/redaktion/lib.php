@@ -1,5 +1,5 @@
 <?php
-// Bausteine des Redaktionszugangs (index.php): Einmalcodes nach RFC 6238, Zustand, Entwürfe.
+// Bausteine des Redaktionszugangs (index.php): Einmalcodes nach RFC 6238, Passkeys, Zustand, Entwürfe.
 // Ohne Ausgabe und ohne Seiteneffekte beim Einbinden; tests/redaktion_test.php prüft sie.
 
 declare(strict_types=1);
@@ -12,6 +12,12 @@ const MAX_FAILURES_ALL = 20;     // danach Sperre für alle
 const LOCK_SECONDS = 900;        // 15 Minuten
 const DRAFT_TTL = 7200;          // Entwurf abrufbar für 2 Stunden
 const MAX_DRAFT_BYTES = 300000;  // alle Inhaltsdateien zusammen sind heute ~60 KB
+
+// Passkeys (WebAuthn, Entscheid 16.12.2026): zusätzlich zu Passwort und App-Code
+const PASSKEY_MAX = 10;          // höchstens so viele Passkeys
+const PASSKEY_NAME_MAX = 40;     // Zeichen im Namen
+const CHALLENGE_TTL = 300;       // Challenge einmal gültig, 5 Minuten
+const FRESH_SECONDS = 300;       // Passkey hinzufügen oder löschen nur so lange nach einer Bestätigung
 
 // KI-Texte im Entwurf (Dashboard, docs/inhalte.md): Textarten und Sprachen wie config/texts.yaml.
 // Die Grenzen sind nur Form und Grösse; die Textregeln prüft inhalte.yml (pipeline.texts apply-draft).
@@ -512,6 +518,128 @@ function run_summary(array $run, string $workflow, string $label): array
         'created' => is_string($run['created_at'] ?? null) ? $run['created_at'] : null,
         'url' => str_starts_with($url, 'https://github.com/') ? $url : null,
     ];
+}
+
+// ---------------------------------------------------------------- Passkeys
+
+function b64u_encode(string $bytes): string
+{
+    return rtrim(strtr(base64_encode($bytes), '+/', '-_'), '=');
+}
+
+// Streng: nur das Alphabet von base64url ohne Auffüllzeichen, sonst null
+function b64u_decode(mixed $text): ?string
+{
+    if (!is_string($text) || $text === '' || !preg_match('/^[A-Za-z0-9_-]+$/', $text) || strlen($text) % 4 === 1) {
+        return null;
+    }
+    $bytes = base64_decode(strtr($text, '-_', '+/'), true);
+    return $bytes === false ? null : $bytes;
+}
+
+// Host der Anfrage als RP-ID: klein, ohne Port und Schlusspunkt. Adressen aus Ziffern (IPv4,
+// IPv6) und ungültige Namen geben null: WebAuthn verlangt einen Domainnamen.
+function rp_host(string $host): ?string
+{
+    $host = strtolower(trim($host));
+    if ($host === '' || str_starts_with($host, '[')) {
+        return null;
+    }
+    $host = rtrim((string) preg_replace('/:\d{1,5}$/', '', $host), '.');
+    if (strlen($host) > 253 || filter_var($host, FILTER_VALIDATE_IP) !== false
+        || !preg_match('/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/', $host)) {
+        return null;
+    }
+    return $host;
+}
+
+// Erlaubte Herkunft für Passkeys: genau https://<rp_id>, im Testmodus zusätzlich http mit dem
+// Host der Anfrage (Testserver auf localhost), wie same_origin() in index.php.
+function passkey_origins(string $rpId, string $hostHeader, bool $test): array
+{
+    $origins = ['https://' . $rpId];
+    $host = strtolower(trim($hostHeader));
+    if ($test && $rpId === 'localhost' && rp_host($host) === $rpId) {
+        $origins[] = 'http://' . $host;
+    }
+    return $origins;
+}
+
+// Eigene Vorprüfung der Client-Daten vor der Bibliothek: Typ, Challenge und Herkunft genau
+// (die Bibliothek nähme auch Unterdomains der RP-ID an), keine Einbettung in fremde Seiten.
+function client_data_ok(string $json, string $type, string $challenge, array $origins): bool
+{
+    $data = json_decode($json, true);
+    return is_array($data)
+        && ($data['type'] ?? null) === $type
+        && is_string($data['challenge'] ?? null) && hash_equals(b64u_encode($challenge), $data['challenge'])
+        && is_string($data['origin'] ?? null) && in_array($data['origin'], $origins, true)
+        && ($data['crossOrigin'] ?? false) !== true;
+}
+
+// Challenge für die Sitzung: 32 Zufallsbytes, Art (create oder get), Zeitpunkt
+function new_challenge(string $kind, string $bytes, int $time): array
+{
+    return ['kind' => $kind, 'value' => b64u_encode($bytes), 'at' => $time];
+}
+
+// Challenge aus der Sitzung: Art passt, höchstens CHALLENGE_TTL alt. Gibt die Bytes oder null.
+// Der Aufrufer entfernt sie vorher aus der Sitzung (einmal gültig).
+function challenge_bytes(mixed $entry, string $kind, int $time): ?string
+{
+    if (!is_array($entry) || ($entry['kind'] ?? null) !== $kind || !is_int($entry['at'] ?? null)) {
+        return null;
+    }
+    $age = $time - $entry['at'];
+    $bytes = b64u_decode($entry['value'] ?? null);
+    return $age >= 0 && $age <= CHALLENGE_TTL && $bytes !== null && strlen($bytes) === 32 ? $bytes : null;
+}
+
+// Frische Bestätigung für «Passkey hinzufügen» und «Passkey löschen» (Entscheid 16.12.2026): nur
+// Passwort und App-Code (Formular «Bestätigen» oder Anmeldung), höchstens FRESH_SECONDS alt.
+// Anmeldung mit Passkey oder Notfallcode zählt nicht: Ein Passkey soll keinen weiteren freischalten
+// und sich nicht selbst schützen, ein Notfallcode ist für den Notfall.
+function is_fresh(mixed $at, int $time): bool
+{
+    return is_int($at) && $time - $at >= 0 && $time - $at <= FRESH_SECONDS;
+}
+
+// Zähler der Signaturen (WebAuthn §7.2 Schritt 17): Ist einer der beiden Werte nicht 0, muss der
+// neue grösser sein als der gespeicherte. Beide 0 heisst «Gerät ohne Zähler» und gilt.
+function sign_count_ok(int $stored, int $new): bool
+{
+    return ($stored === 0 && $new === 0) || $new > $stored;
+}
+
+// Zähler aus den Authenticator-Daten (Bytes 33 bis 36, big-endian) oder null
+function auth_sign_count(string $authData): ?int
+{
+    return strlen($authData) >= 37 ? unpack('N', substr($authData, 33, 4))[1] : null;
+}
+
+// Name eines Passkeys: ohne Steuer- und Formatzeichen, Leerraum zusammengefasst, höchstens
+// PASSKEY_NAME_MAX Zeichen; leer wird «Passkey <n>». Ausgabe immer mit h().
+function passkey_name(mixed $name, int $n): string
+{
+    $clean = is_string($name) ? preg_replace(['/\s+/u', '/[\p{Cc}\p{Cf}]/u', '/ {2,}/'], [' ', '', ' '], $name) : null;
+    $clean = $clean === null ? '' : trim(mb_substr(trim($clean), 0, PASSKEY_NAME_MAX));
+    return $clean === '' ? "Passkey $n" : $clean;
+}
+
+function find_passkey(array $passkeys, string $id): ?int
+{
+    foreach ($passkeys as $i => $pk) {
+        if (is_array($pk) && is_string($pk['id'] ?? null) && hash_equals($pk['id'], $id)) {
+            return $i;
+        }
+    }
+    return null;
+}
+
+// Ziel nach der Anmeldung: nur Seiten des Editors, sonst der Editor auf Deutsch
+function safe_next(mixed $next): string
+{
+    return is_string($next) && preg_match('#^/redaktion/(de|fr|it)/[a-z0-9/-]*$#', $next) ? $next : '/redaktion/de/';
 }
 
 function is_draft_id(string $id): bool

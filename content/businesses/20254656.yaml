@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 25.4656, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254656
+number: '25.4656'
+title:
+  de: Substitutionspflicht bei austauschbaren Arzneimitteln
+  fr: Obligation de substitution concernant les médicaments interchangeables
+  it: Per l’obbligo di sostituzione di farmaci intercambiabili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Substitutionspflicht bei austauschbaren Arzneimitteln.
+      facts: [f1]
+    summary:
+    - text: Eine Motion verlangt, dass Apotheker verpflichtet werden, medizinisch gleichwertige Generika oder Biosimilars anstelle von Originalpräparaten abzugeben, sofern die ärztliche Verschreibung dies nicht ausschliesst.
+      facts: [f1, f2]
+    - text: Laut Begründung könnten dadurch schätzungsweise eine halbe Milliarde Franken eingespart werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regel für Medikamente.
+      facts: [f1]
+    - text: Apotheker sollen günstigere, gleichwertige Medikamente abgeben.
+      facts: [f1]
+    - text: Das gilt, wenn die Ärztin oder der Arzt es nicht verbietet.
+      facts: [f2]
+    - text: Laut Begründung spart das schätzungsweise eine halbe Milliarde Franken.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La Motion demande une obligation de substitution concernant les médicaments interchangeables.
+      facts: [f1]
+    summary:
+    - text: Une Motion demande que les pharmaciens soient obligés de délivrer des génériques ou des biosimilaires cliniquement équivalents à la place de préparations originales, sauf si la prescription médicale l'exclut.
+      facts: [f1, f2]
+    - text: Selon le développement, cela permettrait d'économiser environ un demi-milliard de francs.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Motion veut une nouvelle règle pour les médicaments.
+      facts: [f1]
+    - text: Les pharmaciens doivent donner des médicaments équivalents moins chers.
+      facts: [f1]
+    - text: Cela vaut si le médecin ne l'interdit pas.
+      facts: [f2]
+    - text: Selon le développement, cela économise environ un demi-milliard de francs.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede l'obbligo di sostituzione di farmaci intercambiabili.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che i farmacisti siano obbligati a dispensare medicamenti generici o biosimilari clinicamente equivalenti al posto di preparati originali, a meno che la prescrizione medica non lo escluda.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, ciò potrebbe consentire un risparmio stimato in circa mezzo miliardo di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola per i medicinali.
+      facts: [f1]
+    - text: I farmacisti devono dare medicinali più economici ed equivalenti.
+      facts: [f1]
+    - text: Questo vale se il medico non lo vieta.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò farebbe risparmiare circa mezzo miliardo di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um Apotheker zur Abgabe von medizinisch gleichwertigen Generika oder Biosimilars anstelle von Original- oder Referenzpräparaten zu verpflichten.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) so zu ändern, dass Apothekerinnen und Apotheker verpflichtet sind, anstelle eines Originalpräparats oder eines Referenzpräparats ein medizinisch gleichwertiges Generikum oder Biosimilar abzugeben
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Substitutionspflicht soll gelten, sofern die ärztliche Verschreibung dies nicht aus medizinischen Gründen ausschliesst.
+  quote: sofern die Ärztin oder der Arzt dies in der Verschreibung nicht aus medizinischen Gründen ausschliesst.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten durch diese Massnahme innerhalb weniger Jahre schätzungsweise eine halbe Milliarde Franken eingespart werden.
+  quote: Dadurch liesse sich innerhalb weniger Jahre schätzungsweise eine halbe Milliarde Franken einsparen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Substitutionspflicht dazu führen, dass Originalpräparate vom Schweizer Markt verschwinden.
+  quote: Die Einführung einer Substitutionspflicht würde bedeuten, dass Originalpräparate vom Schweizer Markt verschwinden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass Originalpräparate als Preisanker für die Festlegung von Generika- und Biosimilarpreisen dienen.
+  quote: Diese sind jedoch der Preisanker für die Festlegung und Überprüfung von Generika- und Biosimilarpreisen mittels definierter Preisabstände
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 4108b2086b36
+    kindHashes:
+      teaser: 08255519ce26
+      summary: 4c05d426a452
+      summaryEasy: 587e589f0884
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4733
+      outputTokens: 905
+      seconds: 6.8
+      calls: 3
+      chf: 0.005555
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«cliniquement équivalents»: Der deutsche Satz sagt ''medizinisch gleichwertige'', nicht ''klinisch äquivalente'''
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«économise»: Der deutsche Satz sagt ''spart... ein'' (Konjunktiv/könnte), die Übersetzung sagt ''économise'' (Indikativ/spart tatsächlich)'
+      kind: direction
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:26abade4fb62c1bb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254656
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9765
+    outputTokens: 1332
+    seconds: 20.8
+    calls: 4
+    chf: 0.002486
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

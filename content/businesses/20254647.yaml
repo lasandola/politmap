@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 25.4647, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254647
+number: '25.4647'
+title:
+  de: Von Schweden lernen. Keine öffentlichen Gelder mehr für Illegale
+  fr: Apprendre de la Suède. Non à l'utilisation de fonds publics pour les personnes en situation illégale
+  it: Imparare dalla Svezia. Basta soldi pubblici per i clandestini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Personen mit einem rechtskräftigen Wegweisungsentscheid keine Sozialhilfe oder Nothilfe erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Personen mit einem rechtskräftigen Wegweisungsentscheid keine Sozialhilfe oder Nothilfe mehr erhalten sollen, sondern lediglich die Ausreisekosten.
+      facts: [f1, f2]
+    - text: Laut Begründung erzeuge die aktuelle Praxis der Nothilfe eine Sogwirkung, welche die illegale Zuwanderung anheize.
+      facts: [f3]
+    - text: Der Bundesrat erachtet das Ziel der Motion als verfassungswidrig und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion will die Sozialhilfe für Personen mit Wegweisungsentscheid stoppen.
+      facts: [f1]
+    - text: Der Staat soll nur noch die Kosten für die Ausreise bezahlen.
+      facts: [f2]
+    - text: Laut Begründung lockt die Nothilfe zu viele Menschen in die Schweiz.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass die Verfassung Hilfe in Notlagen gewährt.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que les personnes frappées d'une décision de renvoi exécutoire ne reçoivent plus d'aide sociale.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les personnes frappées d'une décision de renvoi exécutoire ne bénéficient plus ni de l'aide sociale ni de l'aide d'urgence, mais seulement de la prise en charge des frais de départ.
+      facts: [f1, f2]
+    - text: Selon le développement, la pratique actuelle de l'aide d'urgence créerait un effet d'attraction qui attiserait l'immigration illégale.
+      facts: [f3]
+    - text: Le Conseil fédéral considère l'objectif de la Motion comme contraire à la Constitution et propose le Rejet de la Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une Motion veut stopper l'aide sociale pour les personnes frappées d'une décision de renvoi.
+      facts: [f1]
+    - text: L'État ne doit payer que les frais de départ.
+      facts: [f2]
+    - text: Selon le développement, l'aide d'urgence attire trop de personnes en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que la Constitution accorde l'aide en situation de détresse.
+      facts: [f5]
+    - text: Il propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che le persone con una decisione d²allontanamento passata in giudicato non ricevano aiuti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone con una decisione d²allontanamento passata in giudicato non ricevano più l’aiuto sociale né il soccorso d’emergenza, bensì soltanto le spese di partenza.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l’attuale prassi del soccorso d’emergenza creerebbe un effetto di richiamo che alimenterebbe l’immigrazione illegale.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene l’obiettivo della mozione incostituzionale e ne propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione vuole bloccare l'aiuto sociale per le persone con una decisione d'allontanamento.
+      facts: [f1]
+    - text: Lo Stato dovrebbe pagare solo le spese per la partenza.
+      facts: [f2]
+    - text: Secondo la motivazione, il soccorso d’emergenza attira troppe persone in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale afferma che la Costituzione garantisce l'aiuto in situazioni di bisogno.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Personen mit einem rechtskräftigen Wegweisungsentscheid keine Sozialhilfe oder Nothilfe mehr erhalten sollen.
+  quote: damit Personen, die sich mit rechtskräftigem Wegweisungsentscheid in der Schweiz aufhalten, weder Sozialhilfe noch reduzierte Sozialhilfe (Nothilfe) erhalten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die öffentliche Hand soll bei fehlenden finanziellen Möglichkeiten lediglich die Ausreisekosten übernehmen.
+  quote: einzig die Ausreisekosten bei fehlenden finanziellen Möglichkeiten von der öffentlichen Hand getragen werden
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Praxis der Nothilfe eine Sogwirkung erzeuge, welche die illegale Zuwanderung anheizt.
+  quote: Dies wiederum führt zu einer unerwünschten Sogwirkung, was Wirtschaftsflüchtlinge anzieht, die illegale Zuwanderung anheizt
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf Schweden, wo Abgewiesene nach Ablauf der Ausreisefrist keine Leistungen mehr erhalten.
+  quote: In Schweden gibt es für Abgewiesene nach Ablauf der Ausreisefrist nichts mehr
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Anspruch auf Nothilfe in Artikel 12 der Bundesverfassung verankert und gilt unabhängig vom aufenthaltsrechtlichen Status.
+  quote: Artikel 12 BV gewährt allen Personen, die sich im Hoheitsgebiet der Schweiz in einer Notlage befinden – unabhängig von ihrem aufenthaltsrechtlichen Status –, einen Anspruch auf die für ein menschenwürdiges Dasein unverzichtbaren materiellen Leistungen
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet das Ziel der Motion, die Nothilfe für rechtskräftig weggewiesene Personen zu streichen, als verfassungswidrig.
+  quote: Aufgrund des auf Artikel 12 BV gestützten Anspruchs auf Hilfe in Notlagen ist das Anliegen der Motion, rechtskräftig weggewiesenen Personen nach Ablauf der Ausreisefrist keine Nothilfe mehr zu leisten, verfassungswidrig
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 0f2a5c441414
+    kindHashes:
+      teaser: 9e903c8c6404
+      summary: 973f70126a4f
+      summaryEasy: f4289df72112
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9880
+      outputTokens: 4317
+      seconds: 33.8
+      calls: 6
+      chf: 0.018879
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«frappées d''une décision de renvoi»: Der deutsche Satz sagt ''mit Wegweisungsentscheid'', nicht ''mit rechtskräftigem Wegweisungsentscheid'' wie in anderen Sätzen – hier fehlt aber auch im Deutschen ''rechtskräftig'', also ist es ok. Warte: ''Personen mit Wegweisungsentscheid'' vs ''personnes frappées d''une décision de renvoi'' – beides allgemein, kein Unterschied. Doch: Der deutsche Satz sagt ''Sozialhilfe'', die französische Übersetzung sagt ''l''aide sociale''. Aber der deutsche Satz sagt nur ''Sozialhilfe'', nicht ''Sozialhilfe oder Nothilfe''. Das ist aber keine Änderung einer Tatsache, sondern eine korrekte kürzere Zusammenfassung. Verdict: ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«accorde l''aide en situation de détresse»: Der deutsche Satz sagt, die Verfassung ''gewährt Hilfe in Notlagen'' – die französische Übersetzung sagt ''accorde l''aide en situation de détresse'', was ''gewährt Hilfe in Notsituationen'' bedeutet. Das ist ähnlich. Aber: Der deutsche Satz sagt ''Hilfe in Notlagen gewährt'', die französische Version sagt ''die Verfassung gewährt Hilfe in Notsituationen''. Das ist keine neue Tatsache. Warte nochmal: Der deutsche Satz ist ''Der Bundesrat sagt, dass die Verfassung Hilfe in Notlagen gewährt.'' Die französische Übersetzung sagt ''Le Conseil fédéral dit que la Constitution accorde l''aide en situation de détresse.'' ''Hilfe in Notlagen'' = ''aide en situation de détresse''. Das ist eine Übersetzung, keine neue Tatsache. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«aiuti»: Der deutsche Satz nennt explizit ''Sozialhilfe oder Nothilfe'', die Übersetzung sagt allgemein ''aiuti'' (Hilfen), was zu unspezifisch ist und die wesentliche Einschränkung fehlt'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«ne propone di respingere la mozione»: Der deutsche Satz sagt ''beantragt die Ablehnung der Motion'', die Übersetzung sagt ''ne propone di respingere'' (schlägt vor, sie abzulehnen), wobei ''ne'' sich auf ''l''obiettivo'' bezieht, nicht auf die Motion selbst – der Bezug ist verschoben und grammatisch uneindeutig'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«con una decisione d''allontanamento»: Der deutsche Satz sagt ''mit Wegweisungsentscheid'', die Übersetzung sagt ''con una decisione d''allontanamento'' – fehlt ''rechtskräftig'' bzw. ''passata in giudicato'', was eine wesentliche Einschränkung ist'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:25:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bced0b95284efd67
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254647
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14645
+    outputTokens: 2041
+    seconds: 33.0
+    calls: 7
+    chf: 0.003745
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Personen ohne Aufenthaltsbewilligung»: Die Zitate sprechen von Personen mit rechtskräftigem Wegweisungsentscheid, nicht von Personen ohne Aufenthaltsbewilligung generell.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«die Nothilfe in der Verfassung steht»: Das Zitat sagt, dass Artikel 12 BV einen Anspruch auf Hilfe in Notlagen gewährt, nicht dass die Nothilfe selbst in der Verfassung steht.'
+    previous:
+      de.summaryEasy.1: Eine Motion will die Sozialhilfe für Personen ohne Aufenthaltsbewilligung stoppen.
+      de.summaryEasy.4: Der Bundesrat sagt, dass die Nothilfe in der Verfassung steht.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.4, it.summaryEasy.1, it.summaryEasy.4]

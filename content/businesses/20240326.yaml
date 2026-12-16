@@ -1,0 +1,417 @@
+# KI-Texte zu Geschäft 24.326, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240326
+number: '24.326'
+title:
+  de: Für eine "entwaldungsfreie" Schweizer Politik
+  fr: Une politique fédérale "Zéro déforestation"
+  it: Una politica federale "a deforestazione zero"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt, dass Rohstoffe für den Schweizer Markt oder Export nicht mit Entwaldung in Verbindung stehen.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt eine Anpassung des Bundesrechts, damit Rohstoffe und Nebenprodukte für den Schweizer Markt oder Export nicht mit Entwaldung in Verbindung stehen.
+      facts: [f1]
+    - text: Laut Begründung sind von dieser Regelung beispielsweise Palmöl, Kakao, Kaffee, Rindfleisch, Kautschuk und Holz betroffen.
+      facts: [f2]
+    - text: Laut Bundesrat wird vorerst auf eine Anpassung des Schweizer Rechts verzichtet, solange keine gegenseitige Anerkennung mit der EU gewährleistet ist.
+      facts: [f4]
+    - text: Der Bundesrat begründet dies laut Begründung damit, Unternehmen, die nicht von der EU-Verordnung betroffen sind, Arbeitsaufwand ersparen zu wollen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton Jura will ein neues Gesetz gegen Entwaldung.
+      facts: [f1]
+    - text: Rohstoffe für den Schweizer Markt sollen nicht aus abgeholzten Wäldern kommen.
+      facts: [f1]
+    - text: Laut Begründung betrifft das etwa Kaffee, Kakao oder Rindfleisch.
+      facts: [f2]
+    - text: Laut Begründung will der Bundesrat das Recht vorerst nicht anpassen.
+      facts: [f4]
+    - text: Laut Begründung will er Unternehmen so Arbeit ersparen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Jura demande que les matières premières pour le marché suisse ou l'exportation ne soient pas liées à la déforestation.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande une adaptation du droit fédéral afin que les matières premières et leurs sous-produits pour le marché suisse ou l'exportation ne soient pas associés à la déforestation.
+      facts: [f1]
+    - text: Selon le développement, cette réglementation concerne par exemple l'huile de palme, le cacao, le café, la viande de boeuf, le caoutchouc et le bois.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, on renonce pour l'instant à une adaptation du droit suisse tant qu'une reconnaissance mutuelle avec l'UE n'est pas garantie.
+      facts: [f4]
+    - text: Le Conseil fédéral justifie cela, selon le développement, par la volonté d'épargner du travail aux entreprises non soumises au règlement de l'UE.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Jura veut une nouvelle loi contre la déforestation.
+      facts: [f1]
+    - text: Les matières premières pour le marché suisse ne doivent pas venir de forêts déboisées.
+      facts: [f1]
+    - text: Selon le développement, cela concerne par exemple le café, le cacao ou la viande de boeuf.
+      facts: [f2]
+    - text: Selon le développement, le Conseil fédéral ne veut pas adapter le droit pour l'instant.
+      facts: [f4]
+    - text: Selon le développement, il veut ainsi épargner du travail aux entreprises.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Canton Giura chiede che le materie prime per il mercato svizzero o l'esportazione non siano associate alla deforestazione.
+      facts: [f1]
+    summary:
+    - text: Il Canton Giura chiede un adeguamento del diritto federale affinché le materie prime e i loro sottoprodotti per il mercato svizzero o l'esportazione non siano associati alla deforestazione.
+      facts: [f1]
+    - text: Secondo la motivazione, questa regolamentazione riguarda, ad esempio, l'olio di palma, il cacao, il caffè, la carne bovina, la gomma e il legno.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, per il momento si rinuncia a un adeguamento del diritto svizzero finché non sia garantito un riconoscimento reciproco con l'UE.
+      facts: [f4]
+    - text: Il Consiglio federale motiva ciò, secondo la motivazione, con la volontà di risparmiare oneri amministrativi alle imprese non soggette al regolamento dell'UE.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Canton Giura vuole una nuova legge contro la deforestazione.
+      facts: [f1]
+    - text: Le materie prime per il mercato svizzero non devono venire da foreste abbattute.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò riguarda ad esempio caffè, cacao o carne bovina.
+      facts: [f2]
+    - text: Secondo la motivazione, il Consiglio federale non vuole adeguare il diritto per ora.
+      facts: [f4]
+    - text: Secondo la motivazione, vuole così risparmiare lavoro alle imprese.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlament des Kantons Jura fordert eine Anpassung des Bundesrechts, damit Rohstoffe und Nebenprodukte für den Schweizer Markt oder Export nicht mit Entwaldung in Verbindung stehen.
+  quote: fordert das Parlament des Kantons Jura die Bundesversammlung auf, mit einer Anpassung des Bundesrechts sicherzustellen, dass Rohstoffe und ihre Nebenprodukte, die auf den Schweizer Markt gebracht werden oder für den Export bestimmt sind, nicht in Verbindung mit Entwaldung stehen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die EU-Verordnung über entwaldungsfreie Lieferketten betrifft unter anderem Palmöl, Kakao, Kaffee, Rindfleisch, Kautschuk und Holz.
+  quote: Von dieser Regelung betroffen sind beispielsweise Palmöl, Kakao, Kaffee, Rindfleisch, Kautschuk und Holz.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die EU-Vorgaben gelten für Grossunternehmen ab dem 30. Dezember 2024 und für kleine und mittlere Unternehmen ab dem 30. Juni 2025.
+  quote: Diese neuen Vorgaben gelten für Grossunternehmen ab dem 30. Dezember 2024 und für kleine und mittlere Unternehmen (KMU) ab dem 30. Juni 2025.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesrat wird vorerst auf eine Anpassung des Schweizer Rechts verzichtet, solange keine gegenseitige Anerkennung mit der EU gewährleistet ist.
+  quote: Der Bundesrat teilte in seiner Medienmitteilung vom 14. Februar 2024 mit, dass er bis auf Weiteres – solange die gegenseitige Anerkennung zwischen der Schweiz und der EU nicht gewährleistet ist – auf eine Anpassung des Schweizer Rechts verzichtet.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat begründet seinen Verzicht damit, Unternehmen, die nicht von der EUDR betroffen sind, Arbeitsaufwand ersparen zu wollen.
+  quote: Er begründet diesen Entscheid damit, Unternehmen, die von der EUDR nicht betroffen sind, Arbeitsaufwand ersparen zu wollen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz Rohstoffe im Wert von über 4 Milliarden Franken in die EU exportiert, die der EUDR unterstellt sind.
+  quote: die Schweiz der EUDR unterstellte Rohstoffe im Wert von über 4 Milliarden Franken in die EU exportiert.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 630 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 652 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: fc8a0c4dc750
+    kindHashes:
+      teaser: 8d3cf7c0e75b
+      summary: 94cff9746cbe
+      summaryEasy: 441324383cd7
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«ein neues Gesetz»: Die Zitate sprechen von einer ''Anpassung des Bundesrechts'', nicht von einem neuen Gesetz.'
+    usage:
+      inputTokens: 11889
+      outputTokens: 3152
+      seconds: 33.0
+      calls: 6
+      chf: 0.016589
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«contre la déforestation»: Der deutsche Satz sagt nur ''gegen Entwaldung'', nicht ''ein neues Gesetz gegen Entwaldung''. ''Une nouvelle loi'' ist stärker als ''ein neues Gesetz'' – aber die eigentliche Hinzufügung ist, dass im Deutschen ''gegen Entwaldung'' als Adverbiale/Präpositionalphrase fungiert, während im Französischen ''contre la déforestation'' eindeutig zum Gesetz gehört. Allerdings: ''neues Gesetz gegen Entwaldung'' vs. ''nouvelle loi contre la déforestation'' – das ist inhaltlich äquivalent. Warte: Der deutsche Satz ist ''Der Kanton Jura will ein neues Gesetz gegen Entwaldung.'' Die Übersetzung ist ''Le Jura veut une nouvelle loi contre la déforestation.'' Das ist inhaltlich identisch. ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«déboisées»: Der deutsche Satz sagt ''abgeholzten Wäldern'', was ''défrichées'' oder ''abattues'' bedeutet. ''Déboisées'' bedeutet ''entwaldet'', was stärker ist als ''abgeholzt'' (wo Bäume gefällt wurden, aber nicht unbedingt der Wald verschwunden ist). Zudem fehlt ''Export'' im französischen Satz.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ainsi»: Der deutsche Satz sagt ''so'', was kausal ist (''dadurch'', ''auf diese Weise''). ''Ainsi'' ist äquivalent. Aber: Der deutsche Satz sagt ''Unternehmen so Arbeit ersparen'', die Übersetzung ''épargner du travail aux entreprises'' – das ist äquivalent. Warte: ''il veut ainsi épargner'' – ''ainsi'' entspricht ''so''. Aber im Deutschen steht ''will er Unternehmen so Arbeit ersparen'', was bedeutet ''will er Unternehmen auf diese Weise Arbeit ersparen''. ''Ainsi'' ist korrekt. Aber: Fehlt etwas? ''der Bundesrat'' = ''le Conseil fédéral'', aber hier steht nur ''il''. Das ist aber kein Faktenunterschied. Allerdings: Im Deutschen steht ''Laut Begründung will er Unternehmen so Arbeit ersparen.'' – die Übersetzung sagt ''Selon le développement, il veut ainsi épargner du travail aux entreprises.'' Das ist inhaltlich identisch. ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«non soggette al regolamento dell''UE»: Der deutsche Satz sagt ''nicht von der EU-Verordnung betroffen'', nicht ''nicht unterworfen dem EU-Reglement'' – ''betroffen'' und ''soggette a'' sind semantisch unterschiedlich; ''soggette al regolamento'' impliziert eine rechtliche Unterwerfung, die ''betroffen'' nicht enthält.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«non devono venire da foreste abbattute»: Der deutsche Satz sagt ''sollen nicht mit Entwaldung in Verbindung stehen'', nicht ''sollen nicht aus abgeholzten Wäldern kommen''. Die Übersetzung ändert den Bezug von ''nicht mit Entwaldung assoziiert'' zu ''nicht aus abgeholzten Wäldern''.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:40:58+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:279191e5fb447364
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240326
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17724
+    outputTokens: 2547
+    seconds: 65.9
+    calls: 9
+    chf: 0.004564
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«EU-Verordnung über entwaldungsfreie Lieferketten»: Das Zitat nennt nur ''diese Regelung'', nicht die EU-Verordnung über entwaldungsfreie Lieferketten (EUDR).'
+    previous:
+      de.summary.2: Laut Begründung betrifft die EU-Verordnung über entwaldungsfreie Lieferketten unter anderem Palmöl, Kakao, Kaffee, Rindfleisch, Kautschuk und Holz.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Der Kanton Jura will ein neues Gesetz gegen Entwaldung.
+      - Rohstoffe für den Schweizer Markt sollen nicht aus abgeholzten Wäldern kommen.
+      - Laut Begründung betrifft das etwa Kaffee, Kakao oder Rindfleisch.
+      - Laut Begründung will der Bundesrat das Recht vorerst nicht anpassen.
+      - Laut Begründung will er Unternehmen so Arbeit ersparen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1785
+        outputTokens: 339
+        seconds: 17.0
+        calls: 1
+        chf: 0.000493
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

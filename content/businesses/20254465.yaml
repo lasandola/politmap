@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 25.4465, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254465
+number: '25.4465'
+title:
+  de: Für einen echten, gesunden Wettbewerb in der Krankenzusatzversicherung
+  fr: Pour une vraie et saine concurrence dans le domaine de l'assurance-maladie complémentaire
+  it: Per una concorrenza sana e reale nel settore dell'assicurazione malattia complementare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Versicherte ihre Krankenzusatzversicherung ohne Gesundheitsvorbehalte wechseln können.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, damit Versicherte ihre Krankenzusatzversicherung ohne Vorbehalte bezüglich ihres Gesundheitszustands frei wechseln können.
+      facts: [f1]
+    - text: Laut Begründung haben ältere Menschen oder Personen mit gesundheitlichen Problemen in der Praxis kaum die Möglichkeit zum Wechsel.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin eine unverhältnismässige Einschränkung der Vertragsfreiheit sowie erhebliche Solvenzrisiken für die Versicherer.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Wechsel der Krankenzusatzversicherung erleichtern.
+      facts: [f1]
+    - text: Versicherte sollen ohne Prüfung ihres Gesundheitszustands wechseln können.
+      facts: [f1]
+    - text: Laut Begründung können kranke oder alte Menschen heute kaum wechseln.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin ein Risiko für die Versicherungen.
+      facts: [f5]
+    - text: Er findet, dass die Vertragsfreiheit der Versicherer zu stark eingeschränkt wird.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que les assurés puissent changer d'assurance-maladie complémentaire sans réserves de santé.
+      facts: [f1]
+    summary:
+    - text: La Motion demande une modification de la législation afin de permettre aux assurés de changer librement d'assurance-maladie complémentaire sans réserves liées à leur état de santé.
+      facts: [f1]
+    - text: Selon le développement, les personnes âgées ou celles ayant des problèmes de santé n'ont pratiquement aucune possibilité de changer d'assureur en pratique.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit une restriction disproportionnée de la liberté contractuelle ainsi que des risques considérables de solvabilité pour les assureurs.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut faciliter le changement d'assurance-maladie complémentaire.
+      facts: [f1]
+    - text: Les assurés devraient pouvoir changer sans examen de leur santé.
+      facts: [f1]
+    - text: Selon le développement, les personnes malades ou âgées peuvent kaum changer aujourd'hui.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit un risque pour les assurances.
+      facts: [f5]
+    - text: Il estime que la liberté contractuelle des assureurs est trop restreinte.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli assicurati possano cambiare l'assicurazione malattia complementare senza riserve.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legislazione affinché gli assicurati possano cambiare liberamente la propria assicurazione malattia complementare senza riserve legate allo stato di salute.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone anziane o con problemi di salute hanno in pratica scarse possibilità di cambiare.
+      facts: [f2]
+    - text: Il Consiglio federale vi vede una limitazione sproporzionata della libertà contrattuale e considerevoli rischi di solvibilità per gli assicuratori.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole facilitare il cambio dell'assicurazione malattia complementare.
+      facts: [f1]
+    - text: Gli assicurati dovrebbero poter cambiare senza l'esame dello stato di salute.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi malati o anziani possono cambiare a malapena.
+      facts: [f2]
+    - text: Il Consiglio federale vi vede un rischio per le assicurazioni.
+      facts: [f5]
+    - text: Ritiene che la libertà contrattuale degli assicuratori sia troppo limitata.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit Versicherte ihre Krankenzusatzversicherung ohne Vorbehalte bezüglich ihres Gesundheitszustands frei wechseln können.
+  quote: Der Bundesrat wird beauftragt, die Gesetzgebung so zu ändern, dass Versicherte ihre Krankenzusatzversicherung frei – ohne Vorbehalte aufgrund ihres Gesundheitszustands – wechseln können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen mit gesundheitlichen Problemen oder ältere Menschen in der Praxis kaum die Möglichkeit haben, ihren Zusatzversicherer zu wechseln.
+  quote: Sobald eine versicherte Person gesundheitliche Probleme hat oder als alt gilt – wobei diese Schwelle den Kriterien der Versicherer zufolge zunehmend früher erreicht wird –, kommt sie von ihrem Versicherer praktisch nicht mehr los, da sie wenig Hoffnung hat, einen anderen zu finden, der bereit ist, sie zu versichern.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Versicherer verpflichtet werden, neue Versicherte ohne gesundheitsbedingte Vorbehalte aufzunehmen.
+  quote: Vielmehr müssen die in diesem Bereich tätigen Versicherer verpflichtet werden, neue Versicherte aufzunehmen, ohne dass sie diesen Vorbehalte aufgrund ihres Gesundheitszustands auferlegen können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Recht zum jederzeitigen Wechsel faktisch einen Kontrahierungszwang einführen und die Vertragsfreiheit der Versicherer unverhältnismässig einschränken.
+  quote: Mit dem vom Motionär vorgeschlagenen Recht zum jederzeitigen Wechsel der Krankenzusatzversicherung würde faktisch ein Kontrahierungszwang eingeführt, und die Wirtschafts- und Vertragsfreiheit der Versicherer und damit der Wettbewerb würden unverhältnismässig eingeschränkt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht in einem freien Wechsel ohne Gesundheitsvorbehalte erhebliche Solvenzrisiken für die betroffenen Versicherungsunternehmen.
+  quote: Darüber hinaus könnte ein freier Wechsel ohne Vorbehalte hinsichtlich des Gesundheitszustands der versicherten Person für das betroffene Versicherungsunternehmen erhebliche Solvenzrisiken mit sich bringen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: '724391682677'
+    kindHashes:
+      teaser: 79e8397a4e71
+      summary: 7e8b60c64743
+      summaryEasy: 97054b36e95a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5522
+      outputTokens: 1169
+      seconds: 5.5
+      calls: 3
+      chf: 0.00682
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«peuvent kaum changer»: Der deutsche Satz sagt, sie können ''kaum wechseln'', die Übersetzung mischt französisches ''peuvent'' (können) mit deutschem ''kaum'', was ungrammatikalisch ist und die Bedeutung verwischt'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«un risque pour les assurances»: Der deutsche Satz sagt ''ein Risiko für die Versicherungen'', die Übersetzung sagt ''un risque pour les assurances'' – ''assurances'' bezeichnet die Branche/Institutionen allgemein, nicht spezifisch die Versicherungen als Unternehmen. Zudem fehlt im Deutschen die Bestimmung ''un'' (ein), was im Französischen hinzugefügt wurde'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:191faae1d213b60d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254465
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10255
+    outputTokens: 1652
+    seconds: 22.0
+    calls: 4
+    chf: 0.002712
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

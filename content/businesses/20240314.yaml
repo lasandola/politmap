@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 24.314, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240314
+number: '24.314'
+title:
+  de: Verzicht auf die schriftliche Begründung von Urteilen ermöglichen
+  fr: Permettre de renoncer aux motivations écrites des jugements
+  it: Consentire di rinunciare alla motivazione scritta delle sentenze
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt, den Verzicht auf schriftliche Urteilsbegründungen im Strafprozess auszuweiten.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen fordert eine Anpassung der Schweizerischen Strafprozessordnung, um den Verzicht auf schriftliche Urteilsbegründungen für erst- und zweitinstanzliche Gerichte zu erweitern.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob mündliche Begründungen unabhängig von der Sanktion möglich sind oder ob eine Zusammenfassung genügt, wenn die Parteien verzichten.
+      facts: [f2, f3]
+    - text: Laut Begründung führen eine hohe Geschäftslast und steigende Pendenzen zu diesem Vorstoss.
+      facts: [f4]
+    - text: Zudem fehle derzeit eine Bestimmung für den Verzicht auf schriftliche Begründungen bei zweitinstanzlichen Gerichten.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will die Regeln für Urteile im Strafrecht ändern.
+      facts: [f1]
+    - text: Gerichte sollen öfter auf eine schriftliche Begründung verzichten können.
+      facts: [f1]
+    - text: Eine mündliche Begründung soll eventuell immer möglich sein.
+      facts: [f2]
+    - text: Eine kurze Zusammenfassung soll reichen, wenn die Parteien zustimmen.
+      facts: [f3]
+    - text: Laut Begründung haben die Gerichte zu viele Fälle.
+      facts: [f4]
+    - text: Laut Begründung fehlt für die zweite Instanz heute eine Regel für diesen Verzicht.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande d'étendre la renonciation aux motivations écrites des jugements en procédure pénale.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande une adaptation du code de procédure pénale (CPP) afin d'étendre la possibilité pour les tribunaux de première et de deuxième instance de renoncer à une motivation écrite des jugements.
+      facts: [f1]
+    - text: Il s'agit d'examiner si des motivations orales sont possibles indépendamment de la sanction ou si un résumé suffit lorsque les parties y renoncent.
+      facts: [f2, f3]
+    - text: Selon le développement, une charge de travail élevée et l'augmentation des dossiers en suspens sont à l'origine de cette démarche.
+      facts: [f4]
+    - text: De plus, selon le développement, il manque actuellement une disposition concernant la renonciation aux motivations écrites pour les tribunaux de deuxième instance.
+      facts: [f5]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut changer les règles pour les jugements en droit pénal.
+      facts: [f1]
+    - text: Les tribunaux devraient pouvoir renoncer plus souvent à une motivation écrite.
+      facts: [f1]
+    - text: Une motivation orale devrait éventuellement toujours être possible.
+      facts: [f2]
+    - text: Un court résumé devrait suffire si les parties sont d'accord.
+      facts: [f3]
+    - text: Selon le développement, les tribunaux ont trop de cas.
+      facts: [f4]
+    - text: Selon le développement, il manque aujourd'hui une règle pour ce renoncement en deuxième instance.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Cantone di San Gallo chiede di ampliare la rinuncia alla motivazione scritta delle sentenze nel processo penale.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di San Gallo chiede un adeguamento del Codice di diritto processuale penale svizzero per ampliare la possibilità di rinunciare alla motivazione scritta delle sentenze per i tribunali di primo e secondo grado.
+      facts: [f1]
+    - text: Si deve valutare se siano possibili motivazioni orali indipendentemente dalla sanzione o se sia sufficiente una sintesi qualora le parti rinuncino alla motivazione scritta.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, l'elevato carico di lavoro e l'aumento dei casi pendenti portano a questa iniziativa.
+      facts: [f4]
+    - text: Inoltre, secondo la motivazione, manca attualmente una disposizione per la rinuncia alla motivazione scritta per i tribunali di secondo grado.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Cantone di San Gallo vuole cambiare le regole per le sentenze penali.
+      facts: [f1]
+    - text: I tribunali dovrebbero poter rinunciare più spesso alla motivazione scritta.
+      facts: [f1]
+    - text: Una motivazione orale dovrebbe essere eventualmente sempre possibile.
+      facts: [f2]
+    - text: Una breve sintesi dovrebbe bastare se le parti sono d'accordo.
+      facts: [f3]
+    - text: Secondo la motivazione, i tribunali hanno troppi casi.
+      facts: [f4]
+    - text: Secondo la motivazione, oggi manca una regola per questa rinuncia per il secondo grado.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert eine Anpassung der Schweizerischen Strafprozessordnung, um die Möglichkeiten für erst- und zweitinstanzliche Gerichte zu erweitern, auf schriftliche Urteilsbegründungen zu verzichten.
+  quote: Die Bundesversammlung wird eingeladen, die Schweizerische Strafprozessordnung (SR 312.0; abgekürzt StPO) dahingehend anzupassen, dass die Möglichkeiten für erst- und zweitinstanzliche Gerichte ausgeweitet werden, auf schriftliche Begründungen von Urteilen zu verzichten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob eine mündliche Urteilsbegründung unabhängig von der Sanktion erfolgen kann.
+  quote: Dafür ist für erst- und zweitinstanzliche Urteile einerseits zu prüfen, ob unabhängig von der ausgesprochenen Sanktion eine mündliche Urteilsbegründung im Sinn des heutigen Art. 82 StPO erfolgen kann.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Initiative schlägt vor, dass Gerichte auf eine ausführliche schriftliche Begründung verzichten können, wenn die Parteien dies tun, wobei eine Zusammenfassung der Urteilsgründe genügen soll.
+  quote: Anderseits ist zu prüfen, ob erst- und zweitinstanzliche Gerichte in Zukunft von einer ausführlichen schriftlichen Begründung des Urteils absehen können, wenn die Parteien auf eine solche verzichtet haben. Liegt ein solcher Verzicht vor, soll an die Stelle der tatsächlichen und rechtlichen Erwägungen eine Zusammenfassung der Urteilsgründe mit den wesentlichen Strafzumessungsgründen treten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führen eine hohe Geschäftslast und steigende Pendenzen, unter anderem durch mehr Strafrechtfälle, zu diesem Vorstoss.
+  quote: Die Kreisgerichte und das Kantonsgericht verzeichnen seit mehreren Jahren eine hohe Geschäftslast und steigende Pendenzen. Der Anstieg ist u.a. auf eine Zunahme der Fälle im Strafrecht zurückzuführen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit für zweitinstanzliche Gerichte keine Bestimmung für einen Verzicht auf die schriftliche Begründung existiert.
+  quote: Während die Schweizerische Strafprozessordnung (SR 312.0) für das erstinstanzliche Gericht abhängig von der ausgesprochenen Sanktion einen Verzicht auf die schriftliche Begründung von Urteilen vorsieht, fehlt eine entsprechende Bestimmung für das zweitinstanzliche Gericht.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 645 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7a77ece1a16f
+    kindHashes:
+      teaser: 67a51ba8d48f
+      summary: 03af3ea1e481
+      summaryEasy: ae12f421eabc
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6250
+      outputTokens: 1254
+      seconds: 8.7
+      calls: 3
+      chf: 0.007512
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«et l''augmentation des dossiers en suspens»: Der deutsche Satz sagt ''steigende Pendenzen'', die Übersetzung fügt ''und die Zunahme der hängigen Dossiers'' hinzu, was eine Dopplung/Überspezifizierung ist, aber ''steigende Pendenzen'' sind bereits enthalten. Kein Befund – ''Pendenzen'' = ''dossiers en suspens'', ''steigende'' = ''augmentation''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«le parti»: Der deutsche Satz sagt nur ''wenn verzichtet wird'', nicht wer verzichtet; die Übersetzung fügt hinzu, dass die Parteien verzichten'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«se le parti sono d''accordo»: Der deutsche Satz sagt ''wenn die Parteien zustimmen'', was auf Zustimmung zu einem Verzicht hindeutet; ''essere d''accordo'' suggeriert eher allgemeine Einigung'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:40:57+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c85a69d7b2980ade
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240314
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 9892
+    outputTokens: 1893
+    seconds: 34.0
+    calls: 5
+    chf: 0.002736
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

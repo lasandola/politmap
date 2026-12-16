@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 24.3971, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243971
+number: '24.3971'
+title:
+  de: Informationen über Ökotoxizität und Nachhaltigkeit müssen in die medizinisch-pharmazeutische Arzneimittelinformation für Fachleute und die Öffentlichkeit aufgenommen werden
+  fr: Des informations d'écotoxicité et de durabilité doivent être incluses dans l'information médico-pharmaceutique sur les médicaments destinée aux professionnels et au public
+  it: Includere indicazioni su ecotossicità e sostenibilità nell'informazione medico-farmaceutica destinata a professionisti e grande pubblico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Fachinformationen und Packungsbeilagen von Arzneimitteln Angaben zu Umweltauswirkungen enthalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Fachinformation und Packungsbeilage von Arzneimitteln um eine Rubrik zu Umweltauswirkungen zu ergänzen, welche Herstellung, Transport, Verteilung, Anwendung und Entsorgung umfasst.
+      facts: [f1, f2]
+    - text: Laut Bundesrat sind Umweltinformationen nicht unmittelbar relevant für die sichere Anwendung von Arzneimitteln.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will mehr Infos zu Medikamenten.
+      facts: [f1]
+    - text: Die Packungsbeilagen sollen Infos zur Umwelt enthalten.
+      facts: [f1]
+    - text: Das betrifft die Herstellung, den Transport und die Entsorgung.
+      facts: [f2]
+    - text: Laut Bundesrat sind diese Infos für die sichere Anwendung nicht unmittelbar relevant.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une Motion demande que les informations professionnelles et les notices des médicaments contiennent des données sur l'environnement.
+      facts: [f1]
+    summary:
+    - text: La Motion demande de compléter l'information professionnelle et la notice d'emballage des médicaments par une rubrique sur les effets environnementaux, comprenant la fabrication, le transport, la diffusion, l'utilisation et l'élimination.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, les informations environnementales ne sont pas directement pertinentes pour l'utilisation en toute sécurité des médicaments.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une Motion veut plus d'infos sur les médicaments.
+      facts: [f1]
+    - text: Les notices doivent contenir des infos sur l'environnement.
+      facts: [f1]
+    - text: Cela concerne la fabrication, le transport et l'élimination.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ces infos ne sont pas directement pertinentes pour l'utilisation sûre.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'informazione professionale e il foglietto illustrativo dei medicamenti contengano dati sugli effetti ambientali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare l'informazione professionale e il foglietto illustrativo dei medicamenti con una rubrica sugli effetti ambientali, che comprenda la fabbricazione, il trasporto, la diffusione, l'utilizzo e lo smaltimento.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, le informazioni ambientali non sono direttamente rilevanti per l'impiego sicuro dei medicamenti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole più informazioni sui medicamenti.
+      facts: [f1]
+    - text: I foglietti illustrativi devono contenere informazioni sull'ambiente.
+      facts: [f1]
+    - text: Questo riguarda la produzione, il trasporto e lo smaltimento.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, queste informazioni non sono direttamente rilevanti per l'uso sicuro.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die Fachinformation und Packungsbeilage von Arzneimitteln in der Schweiz um eine Rubrik zu Umweltauswirkungen zu ergänzen.
+  quote: Die Fachinformation und die Packungsbeilage von in der Schweiz verkauften Arzneimitteln müssen um eine Rubrik mit Informationen über die bekannten oder absehbaren direkten und indirekten Auswirkungen auf die Umwelt ergänzt werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderten Informationen sollen die Herstellung, den Transport, die Verteilung, die Anwendung sowie die Entsorgung umfassen.
+  quote: die die Herstellung, der Transport, die Verteilung, die Anwendung bei Mensch oder Tier und die Entsorgung nicht verwendeter Produkte haben
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung müssen Hersteller zwar Ökotoxizitätsangaben bei der Swissmedic einreichen, diese müssen jedoch nicht in der Fachinformation oder Packungsbeilage stehen.
+  quote: In der Verordnung werden kurz die Angaben über die Ökotoxizität genannt, die der Hersteller im Rahmen eines Zulassungsgesuchs bei der Swissmedic einreichen muss. Es ist jedoch nicht vorgesehen, dass diese in der Fachinformation oder der Packungsbeilage enthalten sein müssen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht Umweltinformationen nicht als unmittelbar relevant für die sichere Anwendung von Arzneimitteln an.
+  quote: Umweltinformationen gelten hingegen nicht als unmittelbar relevant für die sichere Anwendung eines Arzneimittels.
+- id: f5
+  field: response
+  lang: de
+  statement: Swissmedic prüft derzeit, ob für Humanarzneimittel ein Entsorgungshinweis auf der Verpackung und in der Packungsbeilage eingeführt werden kann.
+  quote: Um die Sensibilisierung der Bevölkerung zu fördern, prüft Swissmedic, ob analog zur EU auch in der Schweiz ein Entsorgungshinweis auf die Verpackung und in die Packungsbeilage von Humanarzneimitteln aufgenommen werden könnte.
+- id: f6
+  field: response
+  lang: de
+  statement: Bei Tierarzneimitteln ist laut Bundesrat kein Handlungsbedarf, da bereits eine Rubrik zur Umweltverträglichkeit existiert.
+  quote: Bei Tierarzneimitteln, die potenziell in grösseren Mengen in die Umwelt gelangen können, besteht hingegen kein zusätzlicher Handlungsbedarf, da die Rubrik «Umweltverträglichkeit» bereits in die Fachinformation integriert ist
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: a7a73ffe5145
+    kindHashes:
+      teaser: b9df76940a5c
+      summary: 84e43a7c3c96
+      summaryEasy: 517f1d702cd5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4832
+      outputTokens: 964
+      seconds: 5.8
+      calls: 3
+      chf: 0.005791
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«plus d''infos sur les médicaments»: Der deutsche Satz sagt ''mehr Infos zu Medikamenten'', nicht ''über Medikamente''; die Übersetzung suggeriert, die Infos handeln von Medikamenten allgemein, nicht dass es zusätzliche Informationen auf den Medikamenten selbst sein sollen. Zudem fehlt die Einschränkung auf Umwelt/Ökotoxizität und Dauerhaftigkeit.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«più informazioni sui medicamenti»: Die Motion will mehr Infos zur Umwelt bei Medikamenten, nicht mehr Infos zu Medikamenten allgemein.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ffd5e6de5173ec46
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243971
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11015
+    outputTokens: 1728
+    seconds: 23.4
+    calls: 5
+    chf: 0.002894
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: wichtig
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

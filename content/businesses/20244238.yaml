@@ -1,0 +1,355 @@
+# KI-Texte zu Geschäft 24.4238, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244238
+number: '24.4238'
+title:
+  de: Zugang zu Notfallverhütungsmitteln vereinfachen
+  fr: Simplifier l'accès à la contraception d'urgence
+  it: Semplificare l'accesso alla contraccezione d'emergenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den freien Verkauf von Notfallkontrazeptiva durch eine Neukategorisierung zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, den freien Verkauf von Notfallkontrazeptiva durch eine Neukategorisierung in die Medikamentenkategorie D zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung würde eine freie Abgabe ab 18 Jahren die gesundheitliche Autonomie erwachsener Frauen stärken und soziale Hemmschwellen reduzieren.
+      facts: [f2]
+    - text: Der Bundesrat hält ein Beratungsgespräch durch eine Medizinalperson aus Gründen der Patientinnensicherheit für unerlässlich.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den freien Verkauf von Notfallverhütungsmitteln ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung stärkt dies die Selbstbestimmung von Frauen ab 18 Jahren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+    - text: Er sagt, ein Gespräch mit Fachpersonal ist für die Sicherheit nötig.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Motion demande de permettre la vente libre de contraceptifs d'urgence par une recatégorisation.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de permettre la vente libre de contraceptifs d'urgence en les recatégorisant dans la catégorie de remise D.
+      facts: [f1]
+    - text: Selon le développement, une vente libre dès 18 ans renforcerait l'autonomie sanitaire des femmes adultes et réduirait les obstacles psychosociaux.
+      facts: [f2]
+    - text: Le Conseil fédéral juge un entretien de conseil par une personne relevant du corps médical indispensable pour la sécurité des patientes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut permettre la vente libre de contraceptifs d'urgence.
+      facts: [f1]
+    - text: Selon le développement, cela renforce l'autodétermination des femmes dès 18 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+    - text: Il dit qu'un entretien avec du personnel spécialisé est nécessaire pour la sécurité.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede di consentire la libera vendita di contraccettivi d'emergenza tramite una riclassificazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di consentire la libera vendita di contraccettivi d'emergenza mediante la riclassificazione dei preparati nella categoria di dispensazione D.
+      facts: [f1]
+    - text: Secondo la motivazione, la libera dispensazione a partire dai 18 anni rafforzerebbe l'autonomia delle donne adulte nella gestione della loro salute e abbasserebbe la soglia di inibizione sociale.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che una consulenza specialistica con un operatore sanitario sia fondamentale per la sicurezza delle pazienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole consentire la libera vendita di contraccettivi d'emergenza.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò rafforza l'autodeterminazione delle donne dai 18 anni.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+    - text: Afferma che un colloquio con personale specializzato è necessario per la sicurezza.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den freien Verkauf von Notfallkontrazeptiva durch eine Neukategorisierung in die Medikamentenkategorie D zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, den Zugang zu Notfallverhütungsmitteln zu vereinfachen, indem er den freien Verkauf von Notfallkontrazeptiva durch eine Neukategorisierung der entsprechenden Präparate in die Medikamentenkategorie D ermöglicht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine freie Abgabe ab 18 Jahren die gesundheitliche Autonomie erwachsener Frauen stärkt und soziale Hemmschwellen reduziert.
+  quote: Eine freie Abgabe ab 18 Jahren stärkt die Selbstbestimmung und gesundheitliche Autonomie der erwachsenen Frauen und reduziert soziale Hemmschwellen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist aus Gründen der Patientinnensicherheit ein Beratungsgespräch durch eine Medizinalperson vor der Anwendung unerlässlich.
+  quote: Trotzdem ist es aus Gründen der Patientinnensicherheit unerlässlich, dass vor der Anwendung ein Beratungsgespräch durch eine Medizinalperson (Ärztin / Arzt oder Apotheker/in) durchgeführt wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Notfallkontrazeptiva in den meisten EU- und EFTA-Ländern apothekenpflichtig sind oder von medizinischem Fachpersonal abgegeben werden müssen.
+  quote: Wie in der Schweiz sind Notfallkontrazeptiva in den Ländern der EU und EFTA mit Ausnahme von Norwegen, Schweden und den Niederlanden apothekenpflichtig oder müssen von einer medizinischen Fachperson abgegeben werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: stärkt
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 50cfce0f9c92
+    kindHashes:
+      teaser: 816f62920657
+      summary: 74fb2e84bd1a
+      summaryEasy: 9bf232e8e550
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5149
+      outputTokens: 1180
+      seconds: 12.1
+      calls: 3
+      chf: 0.006629
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«psychosociaux»: Der deutsche Satz spricht von ''sozialen Hemmschwellen'', nicht von ''psychosozialen'' Hemmschwellen.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«autodétermination»: Der deutsche Satz sagt ''gesundheitliche Autonomie'' / ''Selbstbestimmung'', die Übersetzung sagt nur ''autodétermination'' ohne Bezug zur Gesundheit; bei fr.summary.2 war ''autonomie sanitaire'' korrekt. Hier fehlt der gesundheitliche Bezug vollständig.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«spécialisé»: Der deutsche Satz sagt ''Fachpersonal'', was ''personnel spécialisé'' entspricht; aber der deutsche Satz sagt explizit ''ein Gespräch mit Fachpersonal ist für die Sicherheit nötig'', während die Übersetzung ''nécessaire pour la sécurité'' sagt – das ist inhaltlich gleich. Warte: Der deutsche Satz sagt ''Er sagt, ein Gespräch mit Fachpersonal ist für die Sicherheit nötig''. Die Übersetzung sagt ''Il dit qu''un entretien avec du personnel spécialisé est nécessaire pour la sécurité''. Das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«a partire dai 18 anni»: Der deutsche Satz sagt nicht ''ab 18 Jahren'', sondern allgemein ''erwachsener Frauen'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dai 18 anni»: Der deutsche Satz sagt ''ab 18 Jahren'' nicht, sondern allgemein ''von Frauen'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c739e10097c09e03
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244238
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10636
+    outputTokens: 1636
+    seconds: 29.4
+    calls: 5
+    chf: 0.002782
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 24.3650, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243650
+number: '24.3650'
+title:
+  de: Familienzulagen für Grenzgängerinnen und Grenzgänger. Anpassung an die italienischen und nicht an die schweizerischen Lebenshaltungskosten
+  fr: Adapter les allocations familiales des frontaliers au coût de la vie en Italie et non en Suisse
+  it: Adeguare gli assegni familiari dei frontalieri al costo della vita italiana e non a quella svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Familienzulagen für im Ausland lebende Kinder an die dortigen Lebenshaltungskosten angepasst werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Familienzulagen für Kinder im Ausland an die jeweiligen Lebenshaltungskosten.
+      facts: [f1]
+    - text: Laut Begründung sieht die aktuelle Regelung Beträge von 200 bzw. 250 Franken pro Monat vor.
+      facts: [f2]
+    - text: Laut Begründung begünstigt dies Haushalte jenseits der Grenze und diskriminiert ansässige Familien.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will die Familienzulagen für Kinder im Ausland ändern.
+      facts: [f1]
+    - text: Die Zulagen sollen sich nach den Lebenskosten im Wohnland richten.
+      facts: [f1]
+    - text: Laut Begründung gibt es 200 oder 250 Franken pro Monat.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Mo. demande d'adapter les allocations familiales pour les enfants vivant à l'étranger au coût de la vie local.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande une adaptation des allocations familiales pour les enfants à l'étranger aux coûts de la vie respectifs.
+      facts: [f1]
+    - text: Selon le développement, la réglementation actuelle prévoit des montants de 200 ou 250 francs par mois.
+      facts: [f2]
+    - text: Selon le développement, cela favorise les ménages de l'autre côté de la frontière et discrimine les familles résidentes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Mo. veut changer les allocations familiales pour les enfants à l'étranger.
+      facts: [f1]
+    - text: Les allocations doivent dépendre du coût de la vie dans le pays.
+      facts: [f1]
+    - text: Selon le développement, le montant est de 200 ou 250 francs par mois.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una Mo. chiede che gli assegni familiari per figli residenti all'estero siano adeguati al costo della vita locale.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede un adeguamento degli assegni familiari per i figli all'estero in base ai rispettivi costi della vita.
+      facts: [f1]
+    - text: Secondo la motivazione, la regolamentazione attuale prevede importi di 200 o 250 franchi al mese.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò favorisce i nuclei familiari frontalieri e discrimina le famiglie residenti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f4]
+    summaryEasy:
+    - text: Una Mo. vuole cambiare gli assegni familiari per i figli all'estero.
+      facts: [f1]
+    - text: Gli assegni devono dipendere dal costo della vita nel paese di residenza.
+      facts: [f1]
+    - text: Secondo la motivazione, l'importo è di 200 o 250 franchi al mese.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la Mo.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Höhe der Familienzulagen für Kinder, die im Ausland leben, an die dortigen Lebenshaltungskosten anpassen.
+  quote: Der Bundesrat wird beauftragt, die Höhe der Familienzulagen für im Ausland lebende Kinder an die Lebenshaltungskosten in dem Land anzupassen, in dem die Kinder leben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Kinder- und Ausbildungszulagen sind derzeit auf 200 bzw. 250 Franken pro Monat festgelegt.
+  quote: Die Beträge (200 Fr. pro Monat für die Kinderzulage, 250 Fr. für die Ausbildungszulage) sind in Artikel 5 festgelegt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen Zulagen Haushalte jenseits der Grenze begünstigen und ansässige Familien diskriminieren.
+  quote: Die derzeitige Situation diskriminiert die ansässigen Familien, da sie die Haushalte jenseits der Grenze begünstigt.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Kaufkraftanpassung der Familienzulagen für EU- und EFTA-Bürger gegen die Regeln zur Koordinierung der sozialen Sicherheit verstossen.
+  quote: Eine Anpassung der Familienzulagen an die Kaufkraft für die Berechtigten Bürgerinnen und Bürger der EU bzw. der EFTA, deren Kinder in einem EU- bzw. EFTA-Land leben, verstösst gegen die Regeln zur Koordinierung der Systeme der sozialen Sicherheit gemäss des Freizügigkeitsabkommens CH-EU (FZA; SR 0.142.112.681) und des EFTA-Übereinkommen (SR 0.632.31).
+- id: f6
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrats könnte eine Indexierung der Zulagen an die Kaufkraft im Verhältnis zur EU nur durch eine Kündigung und Neuverhandlung des Freizügigkeitsabkommens erfolgen.
+  quote: Eine Indexierung der Kinderzulagen an die Kaufkraft könnte im Verhältnis zur EU nur durch die Kündigung und anschließende Neuverhandlung des FZA umgesetzt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 2e2a1aea5195
+    kindHashes:
+      teaser: 1d6b10f8c243
+      summary: c41bf50d70f8
+      summaryEasy: df1f4440722c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4722
+      outputTokens: 879
+      seconds: 4.6
+      calls: 3
+      chf: 0.00547
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le montant est de»: Der deutsche Satz sagt ''gibt es'', nicht ''der Betrag ist''. Die Übersetzung suggeriert, es handele sich um einen festen Betrag, während der Deutsche eher die Existenz von Beträgen ausdrückt.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0e3aaffb8a52df98
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243650
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10827
+    outputTokens: 1573
+    seconds: 25.1
+    calls: 5
+    chf: 0.002795
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

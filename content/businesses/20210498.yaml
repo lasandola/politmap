@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 21.498, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210498
+number: '21.498'
+title:
+  de: Umsetzung des Berichtes zur Evaluation der medizinischen Begutachtung in der IV
+  fr: Mettre en oeuvre le rapport d'évaluation relatif aux expertises médicales dans l'Al
+  it: Attuare il rapporto di valutazione concernente le perizie mediche nell'AI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die vollständige Umsetzung von Empfehlungen bei monodisziplinären IV-Gutachten.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative zielt auf die vollständige Umsetzung der Empfehlungen des Evaluationsberichts bei der Vergabe von monodisziplinären IV-Gutachten ab.
+      facts: [f1]
+    - text: Ein Gesetzesentwurf sieht vor, dass bei fehlender Einigung die IV-Stelle und die versicherte Person je eine Person für ein gemeinsames Gutachten bezeichnen.
+      facts: [f2]
+    - text: Der Bundesrat lehnt diesen Gesetzesentwurf der Kommission für soziale Sicherheit und Gesundheit des Nationalrates ab.
+      facts: [f3]
+    - text: Laut Bundesrat würde das Verfahren die Fallbearbeitungsfristen verlängern, die Organisation komplizieren und die Kosten erhöhen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Regeln für IV-Gutachten ändern.
+      facts: [f1]
+    - text: Ein Gesetzesentwurf schlägt eine neue Lösung bei Uneinigkeit vor.
+      facts: [f2]
+    - text: Dann wählen die IV-Stelle und die versicherte Person je eine Fachperson.
+      facts: [f2]
+    - text: Der Bundesrat lehnt diesen Gesetzesentwurf der Kommission für soziale Sicherheit und Gesundheit des Nationalrates ab.
+      facts: [f3]
+    - text: Laut Bundesrat würden die Kosten steigen.
+      facts: [f4]
+    - text: Die Bearbeitung der Fälle würde länger dauern.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Selon le développement, une Iv.pa. demande la mise en œuvre complète de recommandations pour les expertises AI monodisciplinaires.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, l'Iv.pa. vise la pleine mise en œuvre des recommandations du rapport d'évaluation concernant l'attribution d'expertises AI monodisciplinaires.
+      facts: [f1]
+    - text: Un projet législatif prévoit qu'en cas de désaccord, l'office AI et la personne assurée désignent chacun un expert pour une expertise commune.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette ce projet législatif de la CSSS-N.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la procédure allongerait les délais de traitement, compliquerait l'organisation et augmenterait les coûts.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, une Iv.pa. veut changer les règles pour les expertises AI.
+      facts: [f1]
+    - text: Un projet de loi propose une solution en cas de désaccord.
+      facts: [f2]
+    - text: L'office AI et l'assuré choisissent alors chacun un expert.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette ce projet de la CSSS-N.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les coûts augmenteraient.
+      facts: [f4]
+    - text: Le traitement des dossiers prendrait plus de temps.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Secondo la motivazione, un'Iv.pa. chiede l'attuazione completa di raccomandazioni per le perizie AI monodisciplinari.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, l'Iniziativa parlamentare mira all'attuazione completa delle raccomandazioni del rapporto di valutazione per l'assegnazione di perizie AI monodisciplinari.
+      facts: [f1]
+    - text: Un progetto di legge prevede che, in caso di mancato accordo, l'ufficio AI e la persona assicurata designino ciascuno un esperto per una perizia congiunta.
+      facts: [f2]
+    - text: Il Consiglio federale respinge questo progetto di legge della Commissione della sicurezza sociale e della sanità Consiglio nazionale (CSSS-N).
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la procedura prolungherebbe i tempi di disbrigo degli incarti, complicherebbe l'organizzazione e aumenterebbe i costi.
+      facts: [f4]
+    summaryEasy:
+    - text: Secondo la motivazione, un'Iniziativa parlamentare vuole cambiare le regole per le perizie AI.
+      facts: [f1]
+    - text: Un progetto di legge propone una nuova soluzione in caso di disaccordo.
+      facts: [f2]
+    - text: L'ufficio AI e l'assicurato scelgono ciascuno un esperto.
+      facts: [f2]
+    - text: Il Consiglio federale respinge questo progetto di legge della Commissione della sicurezza sociale e della sanità Consiglio nazionale (CSSS-N).
+      facts: [f3]
+    - text: Secondo il Consiglio federale, i costi aumenterebbero.
+      facts: [f4]
+    - text: La gestione dei casi richiederebbe più tempo.
+      facts: [f4]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Die parlamentarische Initiative zielt darauf ab, die Empfehlungen des Evaluationsberichts bei der Vergabe von monodisziplinären IV-Gutachten vollständig umzusetzen.
+  quote: Diese parlamentarische Initiative hat zum Ziel, die vollständige Umsetzung der Empfehlungen des Evaluationsberichts bei der Vergabe von monodisziplinären IV-Gutachten zu ermöglichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Gesetzesentwurf sieht vor, dass bei fehlender Einigung über eine sachverständige Person die IV-Stelle und die versicherte Person je eine Person bezeichnen, die das Gutachten gemeinsam erstellen.
+  quote: Kommt keine Einigung zustande, so bezeichnen die IV-Stelle und die versicherte Person je eine Sachverständige oder einen Sachverständigen. Diese erstellen das Gutachten gemeinsam.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat lehnt den Gesetzesentwurf der Kommission für soziale Sicherheit und Gesundheit des Nationalrates ab.
+  quote: Der Bundesrat hat sich an seiner Sitzung vom 15. Oktober 2025 gegen einen Gesetzesentwurf der Kommission für soziale Sicherheit und Gesundheit des Nationalrates (SGK-N) ausgesprochen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde das vorgeschlagene Verfahren die Fallbearbeitungsfristen verlängern, die Organisation komplizieren und die Kosten erhöhen.
+  quote: So würden sich die Fristen für die Fallbearbeitung verlängern, was dem Willen des Gesetzgebers entgegensteht, der mit der Weiterentwicklung der IV ein rasches Verfahren für die Versicherten anstrebte. Zudem wäre die Organisation der Gutachten komplizierter, insbesondere angesichts des Mangels an geeigneten Sachverständigen. Die Kosten würden ebenfalls ansteigen
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die angestrebten Ziele bereits mit dem aktuellen Verfahren erreicht werden können.
+  quote: Der Bundesrat erachtet die von der SGK-N vorgebrachten Anliegen als legitim, ist aber der Ansicht, dass das angestrebte Ziel auch mit dem aktuellen Verfahren erreicht werden kann.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 580b05f4a348
+    kindHashes:
+      teaser: 90ee3e625005
+      summary: 0e5c8cc1a40d
+      summaryEasy: 8df8e98a3036
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«je eine Person für ein gemeinsames Gutachten bezeichnen»: Die Zitate sagen: Die IV-Stelle und die versicherte Person bezeichnen je eine Sachverständige oder einen Sachverständigen, und diese erstellen das Gutachten gemeinsam – nicht dass sie je eine Person für ein gemeinsames Gutachten bezeichnen.'
+    usage:
+      inputTokens: 19873
+      outputTokens: 5219
+      seconds: 78.0
+      calls: 11
+      chf: 0.027581
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«un projet législatif»: Der deutsche Satz sagt ''Ein Gesetzesentwurf'', die Übersetzung sagt ''Un projet législatif'' (ein Gesetzgebungsprojekt) – aber der entscheidende Unterschied ist, dass die Übersetzung mit ''prévoit'' (sieht vor) den Inhalt als bereits festgelegt darstellt, während der Deutsche Satz ''sieht vor'' neutraler ist. Tatsächlich ist ''prévoit'' akzeptabel. Nein, warte: Die Übersetzung sagt ''désignent'' (bezeichnen/présent), während der Deutsche Satz ''bezeichnen'' (bezeichnen) im Konjunktiv-Kontext steht. Die Übersetzung verwendet Indikativ ''désignent'' statt Konjunktiv, was eine Tatsachenbehauptung darstellt. Aber eigentlich ist ''prévoit que... désignent'' korrekter Konjunktiv im Französischen. Prüfung: ''prévoit que'' + Indikativ wäre falsch, aber ''désignent'' ist korrekter Konjunktiv Präsens (identisch mit Indikativ für ''ils/elles''). Die Übersetzung ist korrekt. Aber: Der deutsche Satz sagt ''je eine Person'', die Übersetzung sagt ''chacun un expert''. ''Person'' vs ''expert'' – das ist eine leichte Verschärfung, aber ''expert'' passt zum Kontext. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per una perizia congiunta»: Der deutsche Satz sagt ''für ein gemeinsames Gutachten'', nicht ''für ein gemeinsames Gutachten'' als Ziel der Bezeichnung – die italienische Formulierung legt nahe, die Bezeichnung erfolge explizit ''für'' ein gemeinsames Gutachten, was im Deutschen nicht steht. Die Bezeichnung erfolgt für das gemeinsame Gutachten, aber die italienische Formulierung ''per una perizia congiunta'' ist enger gebunden an ''designino''. Allerdings: Prüfung zeigt, dies ist im Grunde dieselbe Bedeutung. Neubewertung: Die Übersetzung sagt nichts hinzu. Aber: ''esperto'' statt ''Person'' – ''Person'' ist allgemeiner. ''Esperto'' ist eine Einschränkung, die im Deutschen nicht steht. Das ist ''new_fact''/''addition''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«esperto»: Der deutsche Satz sagt ''je eine Fachperson'', nicht ''je einen Experten''. ''Esperto'' ist spezifischer als ''Person''/''Fachperson''.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:51+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:120efadc4d260c61
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210498
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27434
+    outputTokens: 3170
+    seconds: 50.2
+    calls: 10
+    chf: 0.006755
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Gesetzesentwurf»: Es handelt sich laut amtlichen Angaben um eine parlamentarische Initiative, nicht um einen Gesetzesentwurf.'
+    previous:
+      de.summary.2: Ein Gesetzesentwurf sieht vor, dass bei Uneinigkeit die IV-Stelle und die versicherte Person je eine Person für ein gemeinsames Gutachten bezeichnen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die parlamentarische Initiative will die Empfehlungen eines Evaluationsberichts bei der Vergabe von monodisziplinären IV-Gutachten vollständig umsetzen.
+      - Die Initiative sieht vor, dass bei Uneinigkeit die IV-Stelle und die versicherte Person je eine Person für ein gemeinsames Gutachten bezeichnen.
+      - Der Bundesrat lehnt diesen Entwurf ab, da er die Fallbearbeitungsfristen verlängern, die Organisation komplizieren und die Kosten erhöhen würde.
+      - Laut Bundesrat können die Ziele bereits mit dem aktuellen Verfahren erreicht werden.
+      summaryEasy:
+      - Eine parlamentarische Initiative will Regeln für medizinische Gutachten in der IV ändern.
+      - Ein Entwurf sieht vor, dass zwei Personen ein Gutachten gemeinsam schreiben.
+      - Dies gilt, wenn man sich nicht auf eine Person einigen kann.
+      - Der Bundesrat lehnt diesen Plan ab.
+      - Laut Bundesrat würde das Verfahren länger dauern und mehr kosten.
+      - Er glaubt, dass das aktuelle Verfahren bereits ausreicht.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8643
+        outputTokens: 1312
+        seconds: 20.1
+        calls: 3
+        chf: 0.002253
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7247
+        outputTokens: 1810
+        seconds: 27.8
+        calls: 4
+        chf: 0.009778
+        structuredOutput: json_schema

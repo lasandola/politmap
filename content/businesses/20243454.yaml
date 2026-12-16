@@ -1,0 +1,387 @@
+# KI-Texte zu Geschäft 24.3454, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243454
+number: '24.3454'
+title:
+  de: Aktionsplan für effiziente und soziale Massnahmen gegen den Kostenanstieg im Gesundheitswesen
+  fr: Concevoir un plan d'action pour des mesures sociales efficaces contre l'augmentation des coûts dans le domaine de la santé
+  it: Piano d’azione per misure sociali efficienti contro l’aumento dei costi nel settore sanitario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Aktionsplan gegen den Kostenanstieg im Gesundheitswesen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert vom Bundesrat einen Aktionsplan, um die Kosten im Gesundheitswesen zu senken.
+      facts: [f1]
+    - text: Vorgeschlagen wird unter anderem eine Verpflichtung zur Abgabe günstigerer Generika sowie eine Stärkung der Grundversorgung.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist ein weiterer Aktionsplan nicht zielführend; zudem wurden Massnahmen zur Förderung von Generika und Biosimilars beschlossen.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Plan gegen steigende Kosten im Gesundheitswesen.
+      facts: [f1]
+    - text: Apotheken und Ärzte sollen günstigere Medikamente abgeben.
+      facts: [f2]
+    - text: Die Grundversorgung soll gestärkt werden.
+      facts: [f3]
+    - text: Der Bundesrat hält einen neuen Plan für nicht sinnvoll.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un plan d'action contre l'augmentation des coûts de la santé.
+      facts: [f1]
+    summary:
+    - text: Le Postulat demande au Conseil fédéral de présenter un plan d'action pour réduire les coûts dans le domaine de la santé.
+      facts: [f1]
+    - text: Il est proposé, entre autres, une obligation de délivrer des génériques moins chers ainsi qu'un renforcement des soins de base.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, un nouveau plan d'action n'est pas nécessaire ; en outre, des mesures pour promouvoir les génériques et les biosimilaires ont été décidées.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un plan contre la hausse des coûts de la santé.
+      facts: [f1]
+    - text: Les pharmacies et médecins doivent donner des médicaments moins chers.
+      facts: [f2]
+    - text: Les soins de base doivent être renforcés.
+      facts: [f3]
+    - text: Le Conseil fédéral juge un nouveau plan inutile.
+      facts: [f5]
+    - text: Il propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un piano d’azione contro l’aumento dei costi nel settore sanitario.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale un piano d’azione per ridurre i costi nel settore sanitario.
+      facts: [f1]
+    - text: Viene proposta, tra l’altro, l’obbligo di vendere generici più economici e un rafforzamento delle cure mediche di base.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, un ulteriore piano d’azione non sarebbe opportuno; inoltre sono state decise misure per promuovere i generici e i biosimilari.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulato chiede un piano contro i costi sanitari crescenti.
+      facts: [f1]
+    - text: Farmacie e medici dovrebbero dare medicinali più economici.
+      facts: [f2]
+    - text: Le cure mediche di base devono essere rafforzate.
+      facts: [f3]
+    - text: Il Consiglio federale non ritiene utile un nuovo piano.
+      facts: [f5]
+    - text: Propone di respingere il Postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Postulant:innen fordern vom Bundesrat einen Aktionsplan zu gesetzlichen und organisatorischen Massnahmen gegen den Kostenanstieg im Gesundheitswesen.
+  quote: Die Postulant:innen bitten den Bundesrat, mit einem Aktionsplan darzulegen, wie die nachfolgenden Ziele erreicht werden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, Apotheker:innen und selbstdispensierende Ärzt:innen zu verpflichten, günstigere Generika abzugeben, sofern keine medizinischen Gründe dagegen sprechen.
+  quote: Apotheker:innen und selbstdispensierende Ärzt:innen sollen verpflichtet werden, bei einer Verschreibung von Originalpräparaten günstigere Generika abzugeben, sofern vom Arzt oder der Ärztin nicht aus medizinischen Gründen eine Substitution ausgeschlossen wird.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Postulant:innen regen an, die Grundversorgung zu stärken, die Fehlversorgung zu reduzieren und die Prävention durch gesetzliche Grundlagen zu verbessern.
+  quote: 'Grundversorgung stärken: Die Ausgaben in der Grundversorgung stagnieren, während jene der Spezialist:innen steigen.'
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es Kostendämpfungspotential ohne Leistungsabbau gebe, wie ein Expertenbericht aus dem Jahr 2017 aufgezeigt habe.
+  quote: 'Es gibt Kostendämpfungspotential ohne Leistungsabbau. Dies hat der Expert:innenbericht aus dem Jahr 2017* (Quelle*: Kostendämpfungsmassnahmen zur Entlastung der obligatorischen Krankenpflegeversicherung, Bericht der Expertengruppe) bereits eindrücklich aufgezeigt.'
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein zusätzlicher Aktionsplan derzeit nicht zielführend, da bereits zahlreiche Massnahmen geprüft und umgesetzt wurden.
+  quote: Einen zusätzlichen Aktionsplan erachtet der Bundesrat zum jetzigen Zeitpunkt daher nicht als zielführend.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat Massnahmen zur Förderung von Generika und Biosimilars beschlossen, um Einsparungen von bis zu 300 Mio. CHF zu erreichen.
+  quote: der Bundesrat hat daher entsprechend dem Auftrag des Parlamentes im Jahr 2023 im patentabgelaufenen Bereich Massnahmen zur Kostendämpfung und Förderung von Generika und Biosimilars beschlossen, um den Generikaanteil zu erhöhen und Einsparungen von bis zu 300 Mio. CHF zu erreichen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: be087641a3f3
+    kindHashes:
+      teaser: cc10f63f05fb
+      summary: 5cc4d7e376c0
+      summaryEasy: a5f674a35eca
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Kosten im Gesundheitswesen zu senken»: Das Zitat spricht von ''Zielen erreichen'', nicht von Kosten senken; der amtliche Titel nennt ''effiziente und soziale Massnahmen gegen den Kostenanstieg'', nicht Kostensenkung'
+    usage:
+      inputTokens: 15957
+      outputTokens: 6097
+      seconds: 59.4
+      calls: 10
+      chf: 0.027865
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«réduire les coûts»: Der deutsche Satz sagt ''senken'' (niedriger machen), nicht ''réduire'' im Sinne von verringern; hier ist die Bedeutung gleich, aber ''réduire'' ist schwächer als ''senken''. Warte – ''senken'' und ''réduire'' sind Bedeutungsgleich. Nein, der deutsche Satz sagt ''die Kosten... zu senken'', die Übersetzung sagt ''pour réduire les coûts''. Das ist inhaltlich gleich. Aber: Der deutsche Satz hat ''das Postulat'' (bestimmter Artikel), die Übersetzung hat ''Le Postulat'' – auch gleich. OK.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«une obligation de délivrer des génériques moins chers»: Der deutsche Satz sagt ''zur Abgabe günstigerer Generika'', die Übersetzung sagt ''obligation de délivrer des génériques moins chers''. ''Günstiger'' heisst preiswerter/billiger, nicht zwingend ''moins chers'' im Vergleich. Aber ''günstiger'' = ''moins chers'' ist OK. Warte: ''Verpflichtung zur Abgabe'' = ''obligation de délivrer'' – hier ist ''délivrer'' (ausgeben/abgeben) korrekt. Aber im Deutschen steht ''günstigerer Generika'' (Komparativ: günstigere), im Französischen ''génériques moins chers'' – auch Komparativ. Das ist gleich. Aber: ''Verpflichtung zur Abgabe'' wird zu ''obligation de délivrer'' – das ist korrekt. Hmm, aber es gibt einen Unterschied: Im Deutschen ist es ''eine Verpflichtung zur Abgabe günstigerer Generika'', im Französischen ''une obligation de délivrer des génériques moins chers''. Das scheint gleich zu sein. Warte – ich prüfe nochmals: ''günstigerer Generika'' = Genitiv Plural von ''günstigeres Generikum'', also ''günstigere Generika''. ''génériques moins chers'' = ''billigere Generika''. Ja, das passt. Aber: Der deutsche Satz sagt ''günstigerer Generika'', was ''preiswertere Generika'' bedeutet, im Vergleich zu den nicht-generischen Originalen. Die Übersetzung sagt ''génériques moins chers'' – das ist gleichbedeutend. OK, ich ändere meine Einschätzung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«n''est pas nécessaire»: Der deutsche Satz sagt ''nicht zielführend'' (nicht zweckdienlich/nicht effektiv), die Übersetzung sagt ''n''est pas nécessaire'' (nicht nötig). Das ist ein unterschiedlicher Sachverhalt: Etwas kann zielführend sein, aber nicht nötig, oder nötig sein, aber nicht zielführend.'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les pharmacies et médecins»: Der deutsche Satz sagt ''Apotheken und Ärzte sollen günstigere Medikamente abgeben'', die Übersetzung sagt ''Les pharmacies et médecins doivent donner des médicaments moins chers''. ''Doivent'' ist stärker als ''sollen'', aber das ist Modus und daher OK. Aber: ''donner'' (geben) ist ungenauer als ''abgeben'' (in pharmazeutischem Sinne ausgeben/dispensieren), aber das ist Wortwahl. Warte – der deutsche Satz sagt ''sollen günstigere Medikamente abgeben'', die Übersetzung sagt ''doivent donner des médicaments moins chers''. ''Médicaments moins chers'' = ''günstigere Medikamente'' – das passt. Aber es gibt einen Unterschied: Im Deutschen steht nicht explizit, dass die Apotheken und Ärzte selbst die Medikamente geben müssen, sondern dass sie ''günstigere Medikamente abgeben sollen''. Die Übersetzung macht daraus ''Les pharmacies et médecins doivent donner'' – das ist inhaltlich gleich. Aber: ''doivent'' statt ''sollen'' – Modus, OK. Hmm, ich sehe keinen Befund. Warte – doch: Der deutsche Satz sagt ''Apotheken und Ärzte sollen günstigere Medikamente abgeben''. Die Übersetzung sagt ''Les pharmacies et médecins doivent donner des médicaments moins chers''. ''Donner'' ist nicht falsch, aber weniger präzise als ''délivrer'' oder ''abgeben''. Aber das ist Wortwahl. Ich bleibe bei OK. Nein, warte: Es gibt einen Fehler! Der deutsche Satz sagt ''günstigere Medikamente'', die Übersetzung sagt ''médicaments moins chers''. Aber im Kontext des Postulats geht es um ''Generika'' (früherer Satz). Hier im summaryEasy.2 steht aber allgemein ''Medikamente'', nicht ''Generika''. Der deutsche Satz des summaryEasy.2 sagt aber auch ''Medikamente'', nicht ''Generika''. Das ist also konsistent mit der Vereinfachung. OK.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«inutile»: Der deutsche Satz sagt ''nicht sinnvoll'' (nicht sinnvoll/nicht zweckmässig), die Übersetzung sagt ''inutile'' (nutzlos, zwecklos). ''Nicht sinnvoll'' bedeutet, dass es keinen Sinn ergibt oder nicht zweckmässig ist; ''inutile'' bedeutet, dass es keinen Nutzen bringt oder überflüssig ist. Das ist eine Nuance, aber ''inutile'' ist stärker und bedeutet eher ''nutzlos'' als ''nicht sinnvoll''. Allerdings: ''nicht sinnvoll'' und ''inutile'' können in bestimmten Kontexten nah beieinander liegen. Aber ''inutile'' entspricht eher ''zwecklos'' oder ''nutzlos'', während ''nicht sinnvoll'' eher ''pas sûr de sens'' oder ''non pertinent'' wäre. Das ist eine Bedeutungsverschiebung. Hmm, aber ist das ein Befund? ''Nicht sinnvoll'' = pas logique, pas raisonnable; ''inutile'' = sans utilité. Der Bundesrat sagt, ein neuer Plan sei ''nicht zielführend'' (früherer Satz) bzw. hier ''nicht sinnvoll''. ''Inutile'' ist eine andere Bewertung. Ich entscheide: Das ist ein Befund, aber welcher? ''wording'' oder ''subject''? Es geht um die Bewertung des Plans, also um den Gegenstand/subject der Aussage. Nein, eigentlich ist es die gleiche Bewertung, nur anders formuliert. ''Nicht sinnvoll'' vs ''inutile'' – das ist Nuance. Ich bleibe bei ''wording''... nein, bei ''ok''. Warte, ich prüfe nochmals: Der deutsche Satz in summaryEasy.4 ist ''Der Bundesrat hält einen neuen Plan für nicht sinnvoll.'' Die Übersetzung: ''Le Conseil fédéral juge un nouveau plan inutile.'' ''Nicht sinnvoll'' = ''pas sensé'' oder ''peu judicieux''; ''inutile'' = ''nutzlos''. Das ist tatsächlich ein Unterschied. Aber ist es ein Befund? Ich denke, das ist ''wording'' – nur Wortwahl oder Nuance. Daher OK.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«cure mediche di base»: Der deutsche Satz sagt ''Grundversorgung'', nicht ''medizinische Grundversorgung'' im Sinne von medizinischen Behandlungen; ''cure mediche'' fügt ''medizinische Behandlungen'' hinzu, was über ''Grundversorgung'' hinausgeht und den Gegenstand verändert'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le cure mediche di base»: Der deutsche Satz sagt ''Die Grundversorgung'', nicht ''die medizinische Grundversorgung''; ''cure mediche'' fügt den Aspekt ''medizinische Behandlungen'' hinzu, was den Gegenstand verändert'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2fc1df019fba2340
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243454
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22953
+    outputTokens: 2890
+    seconds: 51.7
+    calls: 10
+    chf: 0.005747
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«gesetzliche und organisatorische Massnahmen»: Die Zitate sprechen von einem Aktionsplan mit Zielen, nicht von der Forderung nach gesetzlichen und organisatorischen Massnahmen als solchen.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«da bereits Massnahmen zur Förderung von Generika beschlossen wurden»: Die Zitate nennen Massnahmen zur Kostendämpfung und Förderung von Generika und Biosimilars, aber nicht als Begründung für die Nicht-Zielführendheit des Aktionsplans; die Begründung ''da bereits...'' ist eine Schlussfolgerung des Satzes, nicht explizit in den Zitaten.'
+    previous:
+      de.summary.1: Das Postulat fordert gesetzliche und organisatorische Massnahmen, um die Kosten im Gesundheitswesen zu senken.
+      de.summary.3: Laut Bundesrat ist ein weiterer Aktionsplan nicht zielführend, da bereits Massnahmen zur Förderung von Generika beschlossen wurden.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summary.3, it.summary.1, it.summary.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Das Postulat fordert vom Bundesrat einen Aktionsplan, um die Kosten im Gesundheitswesen zu senken.
+      - Vorgeschlagen wird unter anderem eine Verpflichtung zur Abgabe günstigerer Generika sowie eine Stärkung der Grundversorgung.
+      - Laut Bundesrat ist ein weiterer Aktionsplan nicht zielführend; zudem wurden Massnahmen zur Förderung von Generika und Biosimilars beschlossen.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6912
+        outputTokens: 772
+        seconds: 15.7
+        calls: 3
+        chf: 0.001691
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6051
+        outputTokens: 1406
+        seconds: 19.3
+        calls: 4
+        chf: 0.007849
+        structuredOutput: json_schema

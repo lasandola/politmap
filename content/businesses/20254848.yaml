@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 25.4848, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254848
+number: '25.4848'
+title:
+  de: Register zu Femiziden und häuslicher Gewalt
+  fr: Registre des féminicides et de la violence domestique
+  it: Registro dei femminicidi e della violenza domestica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung eines nationalen Registers zu Femiziden und häuslicher Gewalt in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, ein nationales Register zu Femiziden und häuslicher Gewalt einzuführen.
+      facts: [f1]
+    - text: Laut Begründung kostet häusliche Gewalt die Schweiz jährlich mindestens 164 Millionen Franken.
+      facts: [f2]
+    - text: Der Bundesrat gibt an, dass derzeit keine erforderlichen Ressourcen für ein solches Register verfügbar sind.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will ein nationales Register zu Femiziden und häuslicher Gewalt.
+      facts: [f1]
+    - text: Laut Begründung kostet häusliche Gewalt die Schweiz jährlich mindestens 164 Millionen Franken.
+      facts: [f2]
+    - text: Der Bundesrat sagt, es fehlen die nötigen Ressourcen in der Verwaltung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande la mise en place d'un registre national des féminicides et de la violence domestique en Suisse.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de mettre en place un registre national des féminicides et de la violence domestique.
+      facts: [f1]
+    - text: Selon le développement, la violence domestique coûte à la Suisse au minimum 164 millions de francs par année.
+      facts: [f2]
+    - text: Le Conseil fédéral indique que les ressources nécessaires pour un tel registre ne sont pas disponibles actuellement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut un registre national des féminicides et de la violence domestique.
+      facts: [f1]
+    - text: Selon le développement, la violence domestique coûte au moins 164 millions de francs par an.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que l'administration manque de ressources.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione di un registro nazionale dei femminicidi e della violenza domestica in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di introdurre un registro nazionale dei femminicidi e della violenza domestica.
+      facts: [f1]
+    - text: Secondo la motivazione, la violenza domestica costa alla Svizzera almeno 164 milioni di franchi all'anno.
+      facts: [f2]
+    - text: Il Consiglio federale indica che attualmente non sono disponibili le risorse necessarie per un tale registro.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole un registro nazionale dei femminicidi e della violenza domestica.
+      facts: [f1]
+    - text: Secondo la motivazione, la violenza domestica costa alla Svizzera almeno 164 milioni di franchi l'anno.
+      facts: [f2]
+    - text: Il Consiglio federale dice che mancano le risorse necessarie nell'amministrazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, ein nationales Register zu Femiziden und häuslicher Gewalt in der Schweiz einzuführen.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage auszuarbeiten und dem Parlament vorzulegen oder mit einer anderen geeigneten Massnahme dafür zu sorgen, damit ein nationales Register zu Femiziden und häuslicher Gewalt in der Schweiz geführt wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass häusliche Gewalt die Schweiz jährlich auf mindestens 164 Millionen Franken kostet.
+  quote: Häusliche Gewalt kostet die Schweiz vorsichtig geschätzt mindestens 164 Millionen Franken pro Jahr, alleine die Kosten für Polizei und Justiz belaufen sich auf rund 49 Millionen Franken jährlich.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die Machbarkeit eines Registers im Rahmen einer Studie geprüft, deren Ergebnisse voraussichtlich Ende 2027 vorliegen.
+  quote: Diese Studie wird sich auch zur Machbarkeit eines Registers zu Femiziden äussern. Die Ergebnisse dieser Machbarkeitsstudie liegen voraussichtlich Ende 2027 vor und sollen abgewartet werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass für die Einrichtung eines Registers derzeit keine erforderlichen Ressourcen in der Bundesverwaltung verfügbar sind.
+  quote: Die eventuelle Einrichtung eines solchen Registers würde erhebliche Ressourcen erfordern, die derzeit in der Bundesverwaltung nicht verfügbar sind.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: dae94545917f
+    kindHashes:
+      teaser: 63b8efa9f59e
+      summary: 76f01a14c194
+      summaryEasy: 1f81623b58be
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4740
+      outputTokens: 1695
+      seconds: 17.2
+      calls: 3
+      chf: 0.007929
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«le Conseil fédéral indique»: Der deutsche Satz sagt, der Bundesrat gibt an, dass keine erforderlichen Ressourcen verfügbar sind; die Übersetzung lässt ''erforderlichen'' weg und verallgemeinert zu ''les ressources nécessaires'', was aber im Kontext der Einschränkung ''actuellement'' und ''ne sont pas disponibles'' die gleiche Bedeutung hat. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''administration»: Der deutsche Satz sagt ''es fehlen die nötigen Ressourcen'', ohne zu spezifizieren wo; die Übersetzung fügt hinzu ''in der Verwaltung'' (''l''administration''), was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«non sono disponibili»: Der deutsche Satz sagt ''keine erforderlichen Ressourcen verfügbar'', was strukturell passiv ist (''Ressourcen sind verfügbar'' negiert). ''Non sono disponibili'' ist die korrekte direkte Übersetzung dieser Negation. Aber: ''non sono disponibili'' bedeutet ''sind nicht verfügbar'', was korrekt ist. Warte – nochmals prüfen: Der deutsche Satz hat ''keine erforderlichen Ressourcen verfügbar sind'' – das ist ''keine Ressourcen sind verfügbar''. Die Übersetzung sagt ''non sono disponibili le risorse necessarie'' = ''die nötigen Ressourcen sind nicht verfügbar''. Das stimmt. Doch: ''derzeit keine erforderlichen Ressourcen für ein solches Register verfügbar sind'' – die Wortstellung im Deutschen ist ungewöhnlich, aber ''keine Ressourcen sind verfügbar''. Die Übersetzung sagt ''non sono disponibili le risorse necessarie per un tale registro'' = ''die nötigen Ressourcen für ein solches Register sind nicht verfügbar''. Das ist korrekt. Hmm, aber ''derzeit'' ist ''attualmente'', ''ein solches Register'' ist ''un tale registro''. Alles korrekt. Doch warte – ''non sono disponibili'' vs ''sind verfügbar'': ''verfügbar sein'' = ''essere disponibili''. ''Nicht verfügbar'' = ''non disponibili''. ''Non sono disponibili'' = ''sind nicht verfügbar''. Das ist korrekt. Verdict: ok? Nein, warte – ich muss nochmals genau lesen. Der deutsche Satz: ''dass derzeit keine erforderlichen Ressourcen für ein solches Register verfügbar sind''. Das ist eine verschobene Negation: ''keine... verfügbar sind'' = ''sind nicht verfügbar''. Die Übersetzung: ''che attualmente non sono disponibili le risorse necessarie per un tale registro''. Das ist korrekt. Aber: ''non sono disponibili'' – ist das ''nicht verfügbar'' oder ''nicht disponibel''? ''Disponibile'' = verfügbar. Alles korrekt. Verdict: ok. Warte, aber ich hatte zuerst ''contradiction'' gedacht. Nein, es ist ok. Hmm, aber lass mich nochmals prüfen: Gibt es einen Unterschied zwischen ''erford'''
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«nell''amministrazione»: Der deutsche Satz sagt nur ''es fehlen die nötigen Ressourcen'', ohne den Zusatz ''in der Verwaltung''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:40:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:10805e75a0a6625b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254848
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9483
+    outputTokens: 1349
+    seconds: 17.0
+    calls: 5
+    chf: 0.002436
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 24.3917, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243917
+number: '24.3917'
+title:
+  de: Die Rentenlücke der Frauen endlich schliessen – mit Erziehungs- und Betreuungsgutschriften
+  fr: Combler l'écart entre les rentes des femmes et celles des hommes au moyen de bonifications pour tâches d'assistance et tâches éducatives
+  it: Colmare finalmente le lacune pensionistiche delle donne con accrediti per compiti educativi e assistenziali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung von Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert einen Entwurf zur Einführung von Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Eine Motion will neue Gutschriften für die berufliche Vorsorge.
+      facts: [f1]
+    - text: Diese gelten für die Erziehung und Betreuung von Kindern.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande l'introduction de bonifications pour tâches d'assistance et tâches éducatives dans la prévoyance professionnelle.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande un projet visant l'introduction de bonifications pour tâches d'assistance et tâches éducatives dans la prévoyance professionnelle. Le Conseil fédéral propose le Rejet.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Une Mo. veut de nouvelles bonifications pour la prévoyance professionnelle.
+      facts: [f1]
+    - text: Celles-ci concernent l'éducation et l'assistance.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di accrediti per compiti educativi e assistenziali nella previdenza professionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un disegno di atto legislativo per introdurre accrediti per compiti educativi e assistenziali nella previdenza professionale. Il Consiglio federale ne chiede il respingere.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Una mozione vuole nuovi accrediti per la previdenza professionale.
+      facts: [f1]
+    - text: Questi valgono per l'educazione e la cura dei bambini.
+      facts: [f1]
+    - text: Il Consiglio federale chiede di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, einen Entwurf zur Einführung von Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge vorzulegen.
+  quote: Um die Rentenlücke der Frauen endlich zu schliessen, wird der Bundesrat aufgefordert, einen Entwurf zu einem Erlass der Bundesversammlung zur Einführung von Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge vorzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Frauen im Durchschnitt Renten der zweiten Säule erhalten, die nur halb so hoch sind wie die der Männer.
+  quote: Und wenn eine Frau eine Pensionskassenrente erhält, dann ist diese im Durchschnitt nur halb so hoch wie diejenige der Männer.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Motion eine Änderung der Bundesverfassung erfordern.
+  quote: Um die Motion umzusetzen, wäre eine Änderung der Bundesverfassung notwendig, namentlich eine Anpassung der Kategorien von Personen, die in der beruflichen Vorsorge versichert sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Massnahme zu stark ansteigenden Sozialabgaben für Arbeitnehmende und Unternehmen führen würde.
+  quote: Überdies würden mit einer solchen Massnahme die Sozialabgaben der Arbeitnehmenden und der Unternehmen stark ansteigen, was für Frauen und insbesondere Mütter eine Hürde für die Erwerbsbeteiligung wäre
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 6bb67c393d7d
+    kindHashes:
+      teaser: e7ec7a322763
+      summary: 37aa824c949c
+      summaryEasy: 873618cceac8
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 6130
+      outputTokens: 688
+      seconds: 7.2
+      calls: 5
+      chf: 0.005742
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''éducation et l''assistance»: Der deutsche Satz sagt ''Erziehung und Betreuung von Kindern'', die Übersetzung lässt ''von Kindern'' weg und verallgemeinert auf ''éducation et assistance'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuovi»: Der deutsche Satz sagt nicht ''neue'' Gutschriften, sondern nur Gutschriften allgemein.'
+      kind: addition
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6506856ff41bc75b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243917
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9661
+    outputTokens: 992
+    seconds: 21.4
+    calls: 5
+    chf: 0.002329
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

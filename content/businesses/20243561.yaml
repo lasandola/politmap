@@ -1,0 +1,288 @@
+# KI-Texte zu Geschäft 24.3561, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243561
+number: '24.3561'
+title:
+  de: Gesundheitsförderung. Frühe Sprachförderung ist entscheidend
+  fr: Promotion de la santé. Rôle central de l'encouragement précoce du développement linguistique
+  it: Promozione della salute. La promozione linguistica nella prima infanzia è decisiva
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur Integration der frühen Sprachförderung in die Gesundheitsförderung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat begründet den Antrag damit, dass die sprachliche Entwicklung ebenso zur Gesundheit gehört wie die physische und psychische Entwicklung.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat will die frühe Sprachförderung in die Gesundheitsförderung integrieren.
+      facts: [f1]
+    - text: Die sprachliche Entwicklung gehört laut Begründung zur Gesundheit.
+      facts: [f2]
+    - text: Der Bundesrat sieht die Sprachförderung in der Zuständigkeit der Kantone.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'examiner l'intégration de l'encouragement précoce du langage dans la promotion de la santé.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, le Po. justifie la demande par le fait que le développement linguistique appartient à la santé au même titre que le développement physique et psychique.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Po. veut intégrer l'encouragement précoce du langage dans la promotion de la santé.
+      facts: [f1]
+    - text: Selon le développement, le développement linguistique appartient à la santé.
+      facts: [f2]
+    - text: Le Conseil fédéral estime que l'encouragement du langage relève des cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale di esaminare l'integrazione della promozione linguistica precoce nella promozione della salute.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, il postulato giustifica la richiesta affermando che lo sviluppo linguistico appartiene alla salute così come lo sviluppo fisico e psichico.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un Postulato vuole integrare la promozione linguistica precoce nella promozione della salute.
+      facts: [f1]
+    - text: Secondo la motivazione, lo sviluppo linguistico appartiene alla salute.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che la promozione linguistica sia competenza dei Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die frühe Sprachförderung in die Gesundheitsförderung integriert werden soll.
+  quote: Der Bundesrat wird beauftragt zu prüfen, ob die frühe Sprachförderung als ein Teil der Gesundheitsförderung aufgenommen werden soll.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die sprachliche Entwicklung ebenso zur Gesundheit gehört wie die physische und psychische Entwicklung.
+  quote: Die sprachliche Entwicklung ist der Grundstein für die kindliche Entwicklung und gehört ebenso zur Gesundheit wie die physische und phsychische Entwicklung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung werden die negativen Auswirkungen des Medienkonsums bei Kleinkindern unterschätzt, was zu langfristigen Sprachstörungen führen kann.
+  quote: Währenddessen die Negativfolgen des Medienkonsums bei Kleinkindern massiv unterschätzt werden. Die Folgen sind schwerwiegend und können langfristige Sprachstörungen zur Folge haben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die frühe Sprachförderung primär in der Zuständigkeit der Kantone, da sie Teil der frühkindlichen Bildung ist.
+  quote: Da die frühe Sprachförderung jedoch Teil der frühkindlichen Bildung und allgemein der Politik der frühen Kindheit ist, fällt sie im Wesentlichen in die Zuständigkeit der Kantone.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es nicht sinnvoll, die frühe Sprachförderung spezifisch in die Gesundheitsförderung einzubinden.
+  quote: Vor diesem Hintergrund begrüsst der Bundesrat Massnahmen zur frühen Sprachförderung, erachtet es jedoch nicht als sinnvoll, diese spezifisch in die Massnahmen zur Gesundheitsförderung einzubinden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 66681e7908ac
+    kindHashes:
+      teaser: 69cea3b43481
+      summary: 4c1abb0edb5a
+      summaryEasy: 01537169433f
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 8562
+      outputTokens: 2082
+      seconds: 19.2
+      calls: 6
+      chf: 0.011383
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als Tatsache des Postulats dar.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''laut Begründung'', die Übersetzung sagt ''Selon le développement'' (laut der Begründung/dem développement). Das ist korrekt im Sinne der amtlichen Terminologie, aber der deutsche Satz hat ''laut Begründung'' als Herkunftsangabe, nicht als Titel. ''Développement'' ist jedoch die amtliche französische Bezeichnung für ''Begründung'' gemäss Hinweis.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione, il postulato giustifica»: Der deutsche Satz sagt, das Postulat begründet den Antrag; die Übersetzung sagt, die Begründung (motivazione) begründet/rechtfertigt den Antrag, was den Akteur verschiebt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''laut Begründung'' nicht; die Übersetzung fügt diese Zuschreibung hinzu, die im deutschen Satz fehlt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:33fd88d07049a8fb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243561
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14718
+    outputTokens: 1415
+    seconds: 26.4
+    calls: 8
+    chf: 0.00351
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«ebenso zur Gesundheit gehöre wie die physische und psychische Entwicklung»: Das Zitat sagt, die sprachliche Entwicklung gehört ebenso zur Gesundheit wie die physische und psychische Entwicklung – nicht die sprachliche Entwicklung selbst gehöre zur Gesundheit wie die beiden anderen Entwicklungen.'
+    previous:
+      de.summary.1: Das Postulat begründet den Antrag damit, dass die sprachliche Entwicklung ebenso zur Gesundheit gehöre wie die physische und psychische Entwicklung.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

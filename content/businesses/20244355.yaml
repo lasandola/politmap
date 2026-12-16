@@ -1,0 +1,362 @@
+# KI-Texte zu Geschäft 24.4355, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244355
+number: '24.4355'
+title:
+  de: Sachgerechte Abgeltung für Unternehmen, die pflegende Angehörige beschäftigen
+  fr: Réduire les contributions versées aux entreprises qui emploient des proches aidants
+  it: Ridurre i contributi versati alle aziende che assumono familiari curanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt tiefere Abgeltungen für Organisationen, die pflegende Angehörige beschäftigen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt gesetzliche Anpassungen, um den OKP-Pflegebeitrag für Organisationen, die pflegende Angehörige beschäftigen, zu kürzen.
+      facts: [f1]
+    - text: Zudem soll der Bundesrat den Kantonen empfehlen, diesen Organisationen eine tiefere Restkostenabgeltung zu bezahlen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Abgeltungen für bestimmte Organisationen senken.
+      facts: [f1, f2]
+    - text: Der OKP-Pflegebeitrag soll für bestimmte Organisationen tiefer werden.
+      facts: [f1]
+    - text: Auch die Restkostenabgeltung der Kantone an diese Organisationen soll sinken.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande de réduire les contributions versées aux organisations qui emploient des proches aidants.
+      facts: [f1, f2]
+    summary:
+    - text: La Mo. demande des modifications législatives afin de réduire la contribution aux prestations de soins de l'AOS pour les organisations qui emploient des proches aidants.
+      facts: [f1]
+    - text: De plus, le Conseil fédéral doit recommander aux cantons de diminuer le financement résiduel versé à ces organisations.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut baisser les contributions pour certaines organisations.
+      facts: [f1, f2]
+    - text: La contribution de l'AOS doit être plus basse pour certaines organisations.
+      facts: [f1]
+    - text: Le financement résiduel des cantons pour ces organisations doit aussi baisser.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede contributi inferiori per le aziende che assumono familiari curanti.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede modifiche legislative per ridurre il contributo AOMS per le prestazioni di cura versato alle organizzazioni che assumono familiari curanti.
+      facts: [f1]
+    - text: Inoltre, il Consiglio federale dovrebbe raccomandare ai Cantoni di versare a tali aziende un finanziamento dei costi residui inferiore.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole ridurre i contributi per certe aziende.
+      facts: [f1, f2]
+    - text: Il contributo AOMS per certe organizzazioni deve essere più basso.
+      facts: [f1]
+    - text: Anche il finanziamento dei costi residui dei Cantoni deve diminuire.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert gesetzliche Anpassungen, um den OKP-Pflegebeitrag für Organisationen, die pflegende Angehörige beschäftigen, zu kürzen.
+  quote: Der Bundesrat wird aufgefordert, die notwendigen gesetzlichen Anpassungen vorzunehmen, damit der OKP-Pflegebeitrag für Organisationen, die pflegende Angehörige beschäftigen, gekürzt werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass der Bundesrat den Kantonen eine tiefere Restkostenabgeltung für pflegende Angehörige empfiehlt.
+  quote: Zudem soll er den Kantonen empfehlen, diesen Organisationen eine tiefere Restkostenabgeltung für pflegende Angehörige zu bezahlen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass für Leistungen von pflegenden Angehörigen ohne Ausbildung tiefere OKP-Beiträge und eine tiefere Restkostenfinanzierung gelten sollen.
+  quote: Da pflegende Angehörige weder eine Pflegeausbildung haben noch angelehrt sind, sollen für die Leistungen tiefere OKP-Beiträge und eine tiefere Restkostenfinanzierung gelten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird voraussichtlich Mitte 2025 ein Bericht zum Thema pflegende Angehörige vorliegen.
+  quote: Der Bundesrat hat zum Thema pflegende Angehörige einen Bericht in Aussicht gestellt, der voraussichtlich Mitte 2025 vorliegen wird
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält es für verfrüht, Massnahmen zu treffen, bevor der angekündigte Bericht vorliegt.
+  quote: Er erachtet es jedoch als verfrüht, Massnahmen zu treffen, bevor dieser Bericht vorliegt, auch weil bereits verschiedene Instrumente vorhanden sind, mit denen das Leistungsgeschehen beeinflusst werden kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 3e8a2ac45969
+    kindHashes:
+      teaser: b4df5767b800
+      summary: 72043cbb947f
+      summaryEasy: a1d475ffe203
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«tiefere Abgeltungen»: Der Satz behauptet, die Motion verlange tiefere Abgeltungen für Organisationen, die pflegende Angehörige beschäftigen. Die Zitate sagen aber, die Abgeltungen sollen für pflegende Angehörige tiefer werden, nicht für die Organisationen selbst. Die Organisationen sind der Adressat der Massnahme, nicht der Empfänger der tieferen Abgeltung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Abgeltungen für bestimmte Organisationen»: Der Satz behauptet, die Abgeltungen für Organisationen sollen gesenkt werden. Die Zitate sagen aber, die Abgeltungen für pflegende Angehörige sollen tiefer werden, nicht für die Organisationen selbst.'
+    usage:
+      inputTokens: 14232
+      outputTokens: 5252
+      seconds: 62.1
+      calls: 9
+      chf: 0.024295
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«proches aidants»: Der deutsche Satz sagt ''pflegende Angehörige'', die Übersetzung sagt ''proches aidants'' (Angehörige Hilfeleistende), aber das Hauptproblem ist ''organisations'' statt ''Organisationen'' – doch das ist korrekt. Tatsächlich: Der deutsche Satz sagt die Abgeltungen werden tiefer, die Übersetzung sagt die Beiträge werden reduziert. Doch ''proches aidants'' ist die Übersetzung von ''pflegende Angehörige'', nicht von ''Angehörige'' allein. Warte: ''pflegende Angehörige'' = Angehörige, die pflegen. ''proches aidants'' = nahestehende Hilfeleistende. Das ist inhaltlich dasselbe. Aber: Der deutsche Satz sagt ''Abgeltungen'', die Übersetzung ''contributions''. Das ist ok. Nein, der Fehler ist: Der deutsche Titel und Kontext geht um ''proches aidants'' als Beschäftigte, nicht als Empfänger. Der deutsche Satz sagt ''Organisationen, die pflegende Angehörige beschäftigen'' – die Übersetzung sagt ''organisations qui emploient des proches aidants''. ''proches aidants'' = pflegende Angehörige. Das stimmt. Aber ''contributions versées aux organisations'' – der deutsche Satz sagt ''Abgeltungen für Organisationen'', die Übersetzung ''contributions versées aux organisations'' (Beiträge gezahlt an Organisationen). ''Abgeltungen'' sind Zahlungen an die Organisationen, ''contributions versées aux organisations'' auch. Aber der deutsche Satz sagt nicht, dass die Beiträge AN die Organisationen gezahlt werden, sondern dass die Organisationen Abgeltungen erhalten. Das ist inhaltlich ähnlich. Doch: ''proches aidants'' im Titel ist ''Angehörige Hilfeleistende'', nicht ''pflegende Angehörige''. Das ist dieselbe Sache. Ich prüfe nochmals: Der amtliche Titel ist ''Réduire les contributions versées aux entreprises qui emploient des proches aidants'' – ''entreprises'' = Unternehmen, nicht ''organisations''. Die Übersetzung sagt ''organisations'', der amtliche Titel ''entreprises''. Aber der deutsche Satz sagt ''Organisationen''. Also ist ''organisations'' korrekt zum deutschen Satz. Hmm, aber ''proches aidants'' – der deutsche Satz sagt ''pflegende Angehörige''. ''proches aidants'' sind ''nahestehende Hilfeleistende'' oder ''Angehörige Hilfeleistende''. Das ist die offizielle französische Übersetzung. Kein Befund. Also ok? Nein warte – der deutsche Satz sagt ''pflegende Angehörige'', das sind Angehörige, die pflegen. ''proches aidants'' sind Angehörige, die helfen. ''Aidant'' = helfend, nicht pflegend. Aber im Kontext der AOS/OKP ist ''pflegende Angehörige'' der deutsche Begriff, ''proches aidants'' der französische. Das ist die übliche Übersetzung. Also ok. Aber: Der deutsche Satz sagt ''Eine Motion verlangt tiefere Abgeltungen für Organisationen...''. Die Übersetzung sagt ''Une Mo. demande de réduire les contributions versées aux organisations...''. ''tiefere Abgeltungen'' = niedrigere Abgeltungen, ''réduire les contributions'' = die Beiträge reduzieren. ''versées aux'' = gezahlt an. Der deutsche Satz sagt ''für Organisationen'', nicht ''an Organisationen''. Aber ''Abgeltungen für'' = Zahlungen an. Also inhaltlich gleich. Ich denke, das ist ok. Aber warte – ''proches aidants'' vs ''pflegende Angehörige'': ''pflegend'' = qui soignent, qui prodiguent des soins. ''aidant'' = qui aident. Ist das derselbe Sachverhalt? In der Schweizer Sozialversicherung sind ''proches aidants'' definiert als nahestehende Personen, die Pflege und Betreuung leisten. Also ja, derselbe Sachverhalt. Verdict: ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«prestations de soins de l''AOS»: Der deutsche Satz sagt ''OKP-Pflegebeitrag'', die Übersetzung sagt ''contribution aux prestations de soins de l''AOS'' (Beitrag an die Pflegeleistungen der AOS). Der deutsche Satz meint den Beitrag der AOS/OKP, nicht einen Beitrag an die Pflegeleistungen. ''Pflegebeitrag'' = Beitrag für Pflege, nicht Beitrag an Pflegeleistungen. Die Übersetzung dreht die Richtung um oder ändert den Bezug.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c951e76acb3c231e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244355
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24251
+    outputTokens: 2516
+    seconds: 42.8
+    calls: 10
+    chf: 0.005857
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Organisationen, die pflegende Angehörige beschäftigen»: Die Zitate sprechen von ''Organisationen, die pflegende Angehörige beschäftigen'', nicht von ''Organisationen, die pflegende Angehörige beschäftigen'' im Sinne von Dritten – aber eigentlich ist es dieselbe Formulierung. Warte, der Fehler ist: Der Satz sagt ''geringere Abgeltung für Organisationen, die pflegende Angehörige beschäftigen'', aber die Zitate sagen, die Organisationen beschäftigen pflegende Angehörige, und für diese Organisationen soll die Abgeltung gekürzt werden. Der Satz behauptet, die Abgeltung gelte für die Organisationen selbst, nicht dass sie pflegende Angehörige beschäftigen. Tatsächlich: Der Satz ist missverständlich, aber ''Organisationen, die pflegende Angehörige beschäftigen'' ist identisch. Der Fehler ist: Der Satz sagt ''geringere Abgeltung für Organisationen'', aber es geht um Kürzung des OKP-Pflegebeitrags und tiefere Restkostenabgeltung für die Organisationen, nicht generell ''geringere Abgeltung''. Doch das ist Zusammenfassung. Der echte Widerspruch: Der Satz sagt ''geringere Abgeltung für Organisationen, die pflegende Angehörige beschäftigen'' – aber die Zitate sagen, die Organisationen sollen eine tiefere Restkostenabgeltung erhalten, nicht dass sie selbst eine geringere Abgeltung erhalten. Die Abgeltung ist für die pflegenden Angehörigen, nicht für die Organisationen. Der Satz dreht die Richtung um.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«den Kantonen eine tiefere Restkostenabgeltung für diese Organisationen empfehlen»: Das Zitat sagt, der Bundesrat soll den Kantonen empfehlen, diesen Organisationen eine tiefere Restkostenabgeltung zu bezahlen. Der Satz behauptet, der Bundesrat solle den Kantonen eine tiefere Restkostenabgeltung empfehlen – als ob die Kantone die Empfänger wären, nicht die Zahlenden.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Bezahlung für pflegende Angehörige senken»: Die Zitate fordern eine Kürzung der Abgeltung, die an Organisationen für pflegende Angehörige gezahlt wird, nicht eine Senkung der Bezahlung der pflegenden Angehörigen selbst.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Restkostenabgeltung der Kantone»: Das Zitat sagt, die Kantone sollen den Organisationen eine tiefere Restkostenabgeltung bezahlen, nicht dass die Restkostenabgeltung der Kantone selbst sinkt.'
+    previous:
+      de.teaser.1: Eine Motion verlangt eine geringere Abgeltung für Organisationen, die pflegende Angehörige beschäftigen.
+      de.summary.2: Zudem soll der Bundesrat den Kantonen eine tiefere Restkostenabgeltung für diese Organisationen empfehlen.
+      de.summaryEasy.1: Eine Motion will die Bezahlung für pflegende Angehörige senken.
+      de.summaryEasy.3: Auch die Restkostenabgeltung der Kantone soll sinken.
+    changedSentences: 4
+    retranslated: [fr.teaser.1, fr.summary.2, fr.summaryEasy.1, fr.summaryEasy.3, it.teaser.1, it.summary.2, it.summaryEasy.1, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [teaser, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      teaser:
+      - Eine Motion verlangt tiefere Abgeltungen für Organisationen, die pflegende Angehörige beschäftigen.
+      summaryEasy:
+      - Eine Motion will die Abgeltungen für bestimmte Organisationen senken.
+      - Der OKP-Pflegebeitrag soll für bestimmte Organisationen tiefer werden.
+      - Auch die Restkostenabgeltung der Kantone an diese Organisationen soll sinken.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 7239
+        outputTokens: 610
+        seconds: 9.7
+        calls: 3
+        chf: 0.001692
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4662
+        outputTokens: 1222
+        seconds: 12.8
+        calls: 3
+        chf: 0.006463
+        structuredOutput: json_schema

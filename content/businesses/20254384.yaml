@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 25.4384, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254384
+number: '25.4384'
+title:
+  de: Rechtlicher Frühlingsputz im Parlament
+  fr: Coup de balai juridique au Parlement
+  it: Legislazione. Pulizie di primavera in Parlamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass das Parlament jährlich eine Sessionswoche für das Löschen unnötiger Gesetze reserviert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass das Parlament jährlich eine Sessionswoche nutzt, um überflüssige Gesetze und Regulierungen zu identifizieren und zu löschen.
+      facts: [f1]
+    - text: Laut Begründung ist die Seitenzahl des Landesrechts zwischen 2000 und 2020 um über 60% gestiegen.
+      facts: [f2]
+    - text: Laut Begründung sollen zudem Bürgerinnen und Bürger störende Vorschriften melden können.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Parlament soll jedes Jahr eine Woche Zeit reservieren.
+      facts: [f1]
+    - text: In dieser Zeit sollen unnötige Gesetze gesucht und gelöscht werden.
+      facts: [f1]
+    - text: Laut Begründung stieg die Seitenzahl der Gesetze von 2000 bis 2020 stark.
+      facts: [f2]
+    - text: Laut Begründung sollen Menschen störende Regeln melden können.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La Motion demande que le Parlement réserve chaque année une semaine de session pour supprimer les lois inutiles.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que le Parlement utilise chaque année une semaine de session pour identifier et supprimer les lois et réglementations superflues.
+      facts: [f1]
+    - text: Selon le développement, le nombre de pages du droit fédéral a augmenté de plus de 60 % entre 2000 et 2020.
+      facts: [f2]
+    - text: Selon le développement, les citoyennes et citoyens devraient également pouvoir signaler les prescriptions gênantes.
+      facts: [f3]
+    - text: Le Conseil fédéral demande le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Parlement doit réserver une semaine par an.
+      facts: [f1]
+    - text: Pendant ce temps, il faut chercher et supprimer les lois inutiles.
+      facts: [f1]
+    - text: Selon le développement, le nombre de pages des lois a fortement augmenté de 2000 à 2020.
+      facts: [f2]
+    - text: Selon le développement, les gens doivent pouvoir signaler des règles gênantes.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La Mo. chiede che il Parlamento riservi annualmente una settimana di sessione per cancellare le leggi inutili.
+      facts: [f1]
+    summary:
+    - text: La Mo. chiede che il Parlamento utilizzi annualmente una settimana di sessione per identificare e cancellare leggi e regolamenti superflui.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero di pagine del diritto nazionale è aumentato di oltre il 60% tra il 2000 e il 2020.
+      facts: [f2]
+    - text: Secondo la motivazione, inoltre, i cittadini dovrebbero poter segnalare disposizioni inopportune.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Parlamento deve riservare una settimana all'anno.
+      facts: [f1]
+    - text: In questo tempo servono a cercare e cancellare leggi inutili.
+      facts: [f1]
+    - text: Secondo la motivazione, le pagine delle leggi sono aumentate molto dal 2000 al 2020.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone dovrebbero poter segnalare regole fastidiose.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la Mo.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass das Parlament jährlich eine Sessionswoche reserviert, um unnötige Gesetze und Regulierungen zu identifizieren und zu löschen.
+  quote: Es sind die rechtlichen und organisatorischen Grundlagen zu schaffen, dass das Parlament eine der bestehenden Sessionswochen pro Jahr nur für das Identifizieren und Löschen unnötiger und überflüssiger Gesetze und Regulierungen vorsieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Seitenzahl des Landesrechts zwischen 2000 und 2020 um über 60% gestiegen ist.
+  quote: Die Seitenzahl des Landesrechts ist zwischen 2000 und 2020 von knapp 23’000 auf gut 37’000 angestiegen, was einem Wachstum von über 60% entspricht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, dass Bürgerinnen und Bürger störende Vorschriften melden können, was als Input für eine vorbereitende Kommission dienen soll.
+  quote: Bürgerinnen und Bürger könnten zusätzlich störende Regulierungen und Vorschriften über das Jahr hinweg melden. Die so erhobene Liste sollte veröffentlicht werden und als Input einer vorbereitenden Kommission dienen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut dem Büro ist die Aufhebung von Gesetzen an das ordentliche Gesetzgebungsverfahren gebunden, welches durch Motionen, parlamentarische Initiativen oder Vorlagen des Bundesrates ausgelöst wird.
+  quote: Selbst wenn ein Gesetz überflüssig geworden ist, kann es nicht einfach aufgehoben werden. Es muss das ordentliche Gesetzgebungsverfahren durchlaufen, das durch eine Motion, eine parlamentarische Initiative oder eine Vorlage des Bundesrates ausgelöst wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Büro verweist auf das 2023 verabschiedete Bundesgesetz über die Entlastung der Unternehmen von Regulierungskosten, welches Analysen zur Verringerung der Regulierungslast vorsieht.
+  quote: In diesem Zusammenhang ist darauf hinzuweisen, dass das Parlament 2023 das Bundesgesetz über die Entlastung der Unternehmen von Regulierungskosten (UEG; SR 930.31) verabschiedet hat.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: f7a3bdd766ba
+    kindHashes:
+      teaser: 0559a512ddd0
+      summary: b59bf58972d9
+      summaryEasy: 772689520b80
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5024
+      outputTokens: 1351
+      seconds: 12.6
+      calls: 3
+      chf: 0.007067
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«droit fédéral»: Der deutsche Satz sagt ''Landesrechts'', nicht ''Bundesrechts'''
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«semaine par an»: Der deutsche Satz sagt ''eine Woche Zeit'', nicht ''eine Woche pro Jahr'' – ''par an'' suggeriert eine feste Frequenz, die im Deutschen nicht steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«fortement augmenté»: Der deutsche Satz nennt keine konkrete Prozentzahl, aber ''stieg stark'' ist weniger spezifisch als ''fortement augmenté'' – jedoch: der deutsche Originalsatz in summary.2 sagt ''um über 60%'', hier fehlt diese Zahl in summaryEasy.3 komplett, stattdessen nur ''fortement''. Warte: Der deutsche Satz für summaryEasy.3 lautet ''stieg stark'', ohne Prozentangabe. Die französische Übersetzung ''fortement augmenté'' entspricht ''stieg stark''. Aber: Der deutsche Satz sagt ''die Seitenzahl der Gesetze'', die französische Übersetzung ''le nombre de pages des lois'' – das ist gleich. Tatsächlich: ''stieg stark'' = ''a fortement augmenté''. Kein Befund.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«una settimana»: Der deutsche Satz sagt ''eine Woche Zeit'', die Übersetzung lässt ''Zeit'' weg und sagt nur ''eine Woche'', was leicht unvollständig aber nicht falsch ist – jedoch prüfe ich nochmals: ''eine Woche Zeit'' vs ''una settimana'' ist keine Tatsachenänderung. Korrektur: ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e78606c50510fb4d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254384
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20250434
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11091
+    outputTokens: 1722
+    seconds: 25.4
+    calls: 5
+    chf: 0.002907
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

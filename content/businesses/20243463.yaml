@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.3463, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243463
+number: '24.3463'
+title:
+  de: Schluss mit unnötiger Bürokratie. Anspruch auf Prämienverbilligung soll von den Kantonen automatisch geprüft und Beiträge direkt ausbezahlt werden
+  fr: Halte à la bureaucratie ! Examen automatique par les cantons du droit à la réduction des primes et versement direct des subsides
+  it: Basta con la burocrazia inutile. I Cantoni devono verificare automaticamente il diritto alla riduzione del premio e i contributi devono essere versati direttamente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die automatische Prüfung und Auszahlung der individuellen Prämienverbilligung.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um die Kantone zur automatischen Prüfung des Anspruchs auf individuelle Prämienverbilligung zu verpflichten.
+      facts: [f1]
+    - text: Die Beiträge sollen automatisch ausbezahlt werden, sofern die Versicherten nicht aktiv auf den Bezug verzichten.
+      facts: [f2]
+    - text: Laut Bundesrat würde dies in die Autonomie der Kantone eingreifen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Änderungen bei der individuellen Prämienverbilligung.
+      facts: [f1]
+    - text: Die Kantone sollen den Anspruch automatisch prüfen.
+      facts: [f1]
+    - text: Das Geld soll automatisch ausgezahlt werden.
+      facts: [f2]
+    - text: Man kann den Bezug aber aktiv ablehnen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Mo. demande l'examen et le versement automatiques de la réduction individuelle des primes.
+      facts: [f1, f2]
+    summary:
+    - text: La Mo. demande une modification de la LAMal afin d'obliger les cantons à examiner automatiquement le droit à la réduction individuelle des primes.
+      facts: [f1]
+    - text: Les subsides devraient être versés automatiquement, à moins que les assurés ne renoncent activement à les recevoir.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela constituerait une ingérence dans l'autonomie des cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion demande des changements pour la réduction individuelle des primes.
+      facts: [f1]
+    - text: Les cantons doivent examiner le droit automatiquement.
+      facts: [f1]
+    - text: L'argent doit être versé automatiquement.
+      facts: [f2]
+    - text: On peut toutefois refuser activement le versement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la verifica e l'erogazione automatica della riduzione individuale dei premi.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sull’assicurazione malattie per obbligare i Cantoni a verificare automaticamente il diritto alla riduzione individuale dei premi.
+      facts: [f1]
+    - text: I contributi dovrebbero essere versati automaticamente, a meno che gli assicurati non rinuncino attivamente al beneficio.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò interferirebbe nell’autonomia dei Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede modifiche alla riduzione individuale dei premi.
+      facts: [f1]
+    - text: I Cantoni devono verificare il diritto automaticamente.
+      facts: [f1]
+    - text: Il denaro deve essere versato automaticamente.
+      facts: [f2]
+    - text: Si può però rinunciare attivamente al beneficio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um die Kantone zur automatischen Prüfung des Anspruchs auf individuelle Prämienverbilligung zu verpflichten.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG) vorzunehmen, um alle Kantone zu verpflichten, den Anspruch von Versicherten auf individuelle Prämienverbilligung (IPV) automatisch zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die IPV-Beiträge sollen automatisch ausbezahlt werden, sofern die Versicherten nicht über ein Opt-Out-Verfahren aktiv auf den Bezug verzichten.
+  quote: Wenn die Versicherten aber nicht aktiv ihren Verzicht erklären, sollen ihnen die IPV-Beiträge automatisch ausbezahlt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuell sieben Kantone den Anspruch auf Prämienverbilligung automatisch prüfen, während in den anderen ein Antrag nötig ist.
+  quote: Gemäss dem letzten Monitoringbericht zu den Prämienverbilligungen prüfen und berechnen aktuell sieben Kantone den Anspruch auf Prämienverbilligung automatisch. In den anderen Kantonen muss dafür jeweils ein Antrag gestellt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Umsetzung der Motion in die Autonomie der Kantone bei der Gestaltung ihres Prämienverbilligungssystems eingreifen.
+  quote: Der Bundesrat ist der Ansicht, dass eine Umsetzung der vorliegenden Motion in die Autonomie der Kantone bei der Ausgestaltung ihres Prämienverbilligungssystems eingreifen würde.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: d0239e6ae9f8
+    kindHashes:
+      teaser: ad59fb167b70
+      summary: 7eadc8a7d089
+      summaryEasy: 9a0af6e67747
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10146
+      outputTokens: 1902
+      seconds: 11.9
+      calls: 6
+      chf: 0.011794
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a68eea0d431a2c0b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243463
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260068
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14071
+    outputTokens: 1525
+    seconds: 28.0
+    calls: 7
+    chf: 0.003424
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«verbessern»: Die Motion verlangt automatische Prüfung und Auszahlung, aber ''verbessern'' ist keine in den Zitaten oder amtlichen Angaben genannte Kategorie.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«will»: Der Bundesrat ''beantragt'' die Ablehnung (responseProposal: «Ablehnung»), er ''will'' nicht selbst ablehnen, sondern empfiehlt dem Parlament die Ablehnung.'
+    previous:
+      de.summaryEasy.1: Eine Motion will die individuelle Prämienverbilligung verbessern.
+      de.summaryEasy.5: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.5, it.summaryEasy.1, it.summaryEasy.5]

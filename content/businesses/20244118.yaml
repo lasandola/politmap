@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 24.4118, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244118
+number: '24.4118'
+title:
+  de: Krankenversicherung. Analyse eines Dreijahresmodells
+  fr: Assurance-maladie. Analyser un modèle trisannuel
+  it: Assicurazione malattie. Analizzare un modello triennale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Analyse zu einem Dreijahresmodell in der Krankenversicherung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, die Machbarkeit und die Auswirkungen eines Wechsels von einem Jahresmodell zu einem Dreijahresmodell in der Krankenversicherung zu analysieren.
+      facts: [f1]
+    - text: Laut Begründung könnten dadurch Prämienschwankungen abgeschwächt sowie Verwaltungskosten und Marketingausgaben gesenkt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat sieht eine Verschlechterung der Wahlfreiheit und warnt vor finanziellen Schwierigkeiten für erkrankte Versicherte sowie starken Nachholeffekten bei den Prämien.
+      facts: [f4, f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat will ein neues Modell für die Krankenversicherung.
+      facts: [f1]
+    - text: Laut Begründung sollen die Prämien über drei Jahre stabil bleiben.
+      facts: [f2]
+    - text: Laut Begründung soll dies die Verwaltungskosten senken.
+      facts: [f3]
+    - text: Der Bundesrat sieht darin Nachteile für die Versicherten.
+      facts: [f4]
+    - text: Kranke Menschen könnten finanzielle Probleme bekommen.
+      facts: [f5]
+    - text: Die Prämien könnten später stark ansteigen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un Po. demande au Conseil fédéral d'analyser un modèle trisannuel pour l'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: Le Po. demande au Conseil fédéral d'analyser la faisabilité et les impacts d'une transition d'un modèle annuel vers un modèle trisannuel dans l'assurance-maladie.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait atténuer les fluctuations des primes et réduire les coûts administratifs ainsi que les frais de marketing.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, cela entraînerait une détérioration de la liberté de choix et pourrait causer des difficultés financières pour les assurés malades ainsi que des effets de rattrapage sur les primes.
+      facts: [f4, f5, f6]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Po. veut un nouveau modèle pour l'assurance-maladie.
+      facts: [f1]
+    - text: Selon le développement, les primes doivent rester stables sur trois ans.
+      facts: [f2]
+    - text: Selon le développement, cela doit réduire les coûts administratifs.
+      facts: [f3]
+    - text: Le Conseil fédéral y voit des inconvénients pour les assurés.
+      facts: [f4]
+    - text: Les personnes malades pourraient avoir des problèmes financiers.
+      facts: [f5]
+    - text: Les primes pourraient fortement augmenter plus tard.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le Rejet du Po.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un Postulato chiede al Consiglio federale un'analisi su un modello triennale nell'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: Il Postulato chiede al Consiglio federale di analizzare l'attuabilità e gli effetti di un passaggio da un modello annuale a un modello triennale nell'assicurazione malattie.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe attenuare le fluttuazioni dei premi e ridurre i costi amministrativi e le spese di marketing.
+      facts: [f2, f3]
+    - text: Il Consiglio federale ravvisa un peggioramento della libertà di scelta e avverte di possibili difficoltà finanziarie per gli assicurati malati e di forti effetti di recupero sui premi.
+      facts: [f4, f5, f6]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un Postulato vuole un nuovo modello per l'assicurazione malattie.
+      facts: [f1]
+    - text: Secondo la motivazione, i premi devono restare stabili per tre anni.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve ridurre i costi amministrativi.
+      facts: [f3]
+    - text: Il Consiglio federale vi vede degli svantaggi per gli assicurati.
+      facts: [f4]
+    - text: Le persone malate potrebbero avere problemi finanziari.
+      facts: [f5]
+    - text: I premi potrebbero aumentare fortemente in seguito.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il Postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Machbarkeit und die Auswirkungen eines Wechsels von einem Jahresmodell zu einem Dreijahresmodell in der Krankenversicherung analysieren.
+  quote: Der Bundesrat wird beauftragt, für die Krankenversicherung die Machbarkeit und die Auswirkungen eines Wechsels vom heutigen Jahresmodell zu einem Dreijahresmodell zu analysieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Dreijahresmodell Kostenglättungen ermöglichen und die jährlichen Prämienschwankungen abschwächen könnte.
+  quote: 'Kostenglättung: Es gäbe über einen längeren Zeitraum keine Prämienerhöhungen. Dadurch würden die starken jährlichen Schwankungen und der in den letzten Jahren beobachtete Jojo-Effekt, die eine Folge der kurzfristigen Bildung von Reserven sind, abgeschwächt.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten durch längere Zyklen die Verwaltungskosten und Marketingausgaben sinken, da weniger Menschen die Krankenkasse wechseln würden.
+  quote: 'Weniger Krankenkassenwechsel: Mit einem längeren Zyklus würden weniger Menschen die Krankenkasse wechseln, was zu tieferen Verwaltungskosten und geringeren Marketingausgaben führen würde.'
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat beurteilt die Einschränkung des jährlichen Wechsels des Versicherers als eine Verschlechterung der Wahlfreiheit für die Versicherten.
+  quote: Die Versicherten verlieren das Recht, den Versicherer jährlich zu wechseln. Das ist eine Einschränkung der Wahlfreiheit und eine Verschlechterung für die Versicherten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten Versicherte mit hoher Franchise bei Erkrankung über drei Jahre hinweg in finanzielle Schwierigkeiten geraten, da sie Modell und Franchise nicht jährlich anpassen können.
+  quote: Beispielsweise müssen Versicherte mit einer hohen Franchise, die erkranken und viele teure Leistungen benötigen, während drei Jahren Kosten in der Höhe der (hohen) Franchise und zusätzliche Selbstbehalte übernehmen. Dies könnte sie in finanzielle Schwierigkeiten bringen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine hohe Unsicherheit bei der Prämienfestlegung für drei Jahre und warnt vor starken Nachholeffekten bei den Prämien.
+  quote: Es drohen sehr starke Prämienanstiege, wenn die bisherige Prämie die Kosten nicht gedeckt hat und starke Nachholeffekte bestehen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 7e8553a41b65
+    kindHashes:
+      teaser: 95a4526653c6
+      summary: e7533199b20b
+      summaryEasy: e847405db150
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5725
+      outputTokens: 1445
+      seconds: 10.1
+      calls: 3
+      chf: 0.00777
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«pourrait causer»: Der deutsche Satz sagt der Bundesrat ''warnt vor'', nicht ''könnte verursachen''. Die Übersetzung fügt eine Möglichkeitsbehauptung hinzu, die im Deutschen als direkte Warnung formuliert ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doivent rester stables»: Der deutsche Satz sagt ''sollen stabil bleiben'' (Ziel/Vorschrift), die Übersetzung sagt ''doivent rester stables'' (müssen bleiben), was eine stärkere Notwendigkeit oder Gewissheit ausdrückt.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuovo»: Der deutsche Satz sagt nur ''ein neues Modell'', nicht ''will ein neues Modell'' – ''vuole'' ist stilistisch anders, aber ''nuovo'' als ''neu'' ist ok; jedoch fehlt ''Dreijahres-''/triennale. Aber Hauptbefund: ''nuovo'' ist ok, eigentlich kein Befund. Warte: Der deutsche Satz sagt ''will ein neues Modell'', der italienische ''vuole un nuovo modello'' – das ist ok. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono restare stabili»: Der deutsche Satz sagt ''sollen stabil bleiben'' (Ziel/Vorschlag), nicht ''müssen stabil bleiben'' (Zwang/Necessität). ''devono'' ist zu stark.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b065ea763fd668e8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244118
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264400
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260068
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13839
+    outputTokens: 2181
+    seconds: 34.8
+    calls: 6
+    chf: 0.00364
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: importants
+      sentences: [fr.summary.3]
+      changedSentences: 1

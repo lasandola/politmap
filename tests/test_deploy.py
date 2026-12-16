@@ -14,6 +14,7 @@ import pytest
 from deploy.site import (
     ASSET_KEEP_DAYS,
     CSP_PLACEHOLDER,
+    REDAKTION_FILES,
     abruf,
     add_redaktion,
     apply_csp,
@@ -202,22 +203,68 @@ def _editor_build(
     (editor / "editor.html").write_text(html, "utf-8")
     (editor / "assets" / "font-x.woff2").write_bytes(b"schrift")
     (editor / "assets" / "editor-a.js").write_text("x()", "utf-8")
+    (editor / "assets" / "editor-a.css").write_text("a{}", "utf-8")
     return dist, editor
 
 
 def test_add_redaktion_copies_access_and_new_assets_only(tmp_path):
     dist, editor = _editor_build(tmp_path)
-    files = add_redaktion(dist, editor, ROOT / "deploy" / "redaktion")
+    access = ROOT / "deploy" / "redaktion"
+    files = add_redaktion(dist, editor, access)
     assert files == [
         ".htaccess",
         "index.php",
         "lib.php",
         "zugang.css",
+        "passkey.js",
+        "passkeys/WebAuthn.php",
+        "passkeys/WebAuthnException.php",
+        "passkeys/Binary/ByteBuffer.php",
+        "passkeys/CBOR/CborDecoder.php",
+        "passkeys/Attestation/AttestationObject.php",
+        "passkeys/Attestation/AuthenticatorData.php",
+        "passkeys/LICENSE",
         "editor.html",
+        "assets/editor-a.css",
         "assets/editor-a.js",
     ]
+    for name in REDAKTION_FILES:
+        assert (dist / "redaktion" / name).read_bytes() == (access / name).read_bytes(), name
     assert not (dist / "redaktion" / "assets" / "font-x.woff2").exists()
-    assert len(files) < 10  # Deploy: wenige Dateien wegen FTP
+    # Nur im Repo, nicht auf dem Hosting (Herkunft und Pflege der Bibliothek)
+    for name in ("passkeys/README.md", "passkeys/NOTICE.md"):
+        assert not (dist / "redaktion" / name).exists()
+    # Deploy: wenige Dateien wegen FTP (je rund 1 s). Der Build hier entspricht dem echten
+    # (Schriften aus /assets/, dazu ein JS und ein CSS): 15 Dateien, mit ki-texte.json 16
+    # (docs/betrieb.md, Redaktion). Mehr nur nach Absprache mit Betrieb.
+    assert len(files) <= 15
+
+
+def test_redaktion_files_cover_access_folder():
+    """Jede Datei in deploy/redaktion/ kommt mit, ausser den Hinweisen zur Bibliothek.
+
+    Eine neue Datei (etwa nach einem Update der Bibliothek) ohne Eintrag in REDAKTION_FILES
+    fehlte sonst erst auf dem Hosting (require scheitert, Anmeldung mit Passkey kaputt).
+    """
+    access = ROOT / "deploy" / "redaktion"
+    present = {p.relative_to(access).as_posix() for p in access.rglob("*") if p.is_file()}
+    assert present - {"passkeys/README.md", "passkeys/NOTICE.md"} == set(REDAKTION_FILES)
+    library = (access / "passkeys" / "WebAuthn.php").read_text("utf-8")
+    for required in re.findall(r"require_once '([^']+)'", library):
+        assert f"passkeys/{required}" in REDAKTION_FILES, required
+
+
+def test_add_redaktion_refuses_missing_access_file(tmp_path):
+    """Fehlt eine Datei des Zugangs, bricht der Bau ab, und dist/redaktion/ entsteht nicht."""
+    import shutil
+
+    access = tmp_path / "zugang"
+    shutil.copytree(ROOT / "deploy" / "redaktion", access)
+    (access / "passkeys" / "CBOR" / "CborDecoder.php").unlink()
+    dist, editor = _editor_build(tmp_path)
+    with pytest.raises(ValueError, match="passkeys/CBOR/CborDecoder.php fehlt"):
+        add_redaktion(dist, editor, access)
+    assert not (dist / "redaktion").exists()
 
 
 def test_add_redaktion_refuses_changed_shared_asset_and_inline_script(tmp_path):
@@ -252,17 +299,24 @@ def test_redaktion_htaccess_is_strict():
 
 
 def test_redaktion_htaccess_sends_dashboard_through_index():
-    """ki-texte.json (Dashboard KI-Texte) nie direkt, nur über index.php nach der Anmeldung."""
+    """ki-texte.json (Dashboard KI-Texte) und passkeys/ nie direkt, nur über index.php."""
     text = (ROOT / "deploy" / "redaktion" / ".htaccess").read_text("utf-8")
     rules = [line.split() for line in text.splitlines() if line.startswith("RewriteRule ")]
     assert rules[-1] == ["RewriteRule", "^", "index.php", "[L]"]
     # Alle Regeln mit eigenem Muster (Durchreichen, data/, assets/, Punktdateien) lassen die
     # Datei aus; «^» ist die Umleitung auf HTTPS und die letzte Regel nach index.php.
+    # Die Bibliothek passkeys/ ebenso: Ihre PHP-Dateien führt der Server so nie direkt aus,
+    # sie laufen nur per require aus index.php.
+    hidden = ["ki-texte.json", "lib.php", "editor.html"]
+    hidden += [name for name in REDAKTION_FILES if name.startswith("passkeys/")]
+    assert "passkeys/WebAuthn.php" in hidden
     for rule in rules:
         if rule[1] != "^":
-            assert not re.search(rule[1], "ki-texte.json"), rule
+            for name in hidden:
+                assert not re.search(rule[1], name), (rule, name)
     passthrough = next(r for r in rules if r[2] == "-" and r[3] == "[L]")
-    assert re.search(passthrough[1], "zugang.css") and re.search(passthrough[1], "index.php")
+    for name in ("zugang.css", "index.php", "passkey.js"):
+        assert re.search(passthrough[1], name), name
 
 
 def test_website_rebuilds_for_business_texts():
@@ -302,8 +356,12 @@ def test_schedule_publish_without_ai_texts():
     assert "'texte'" not in php  # der Auslöser startet wie bisher mit KI-Texten
 
 
-def _smoke_site(tmp_path, exposed: bool):
-    """Gebauter Stand und ein kleiner Server, der ihn so ausliefert wie das Hosting."""
+def _smoke_site(tmp_path, exposed: str | None):
+    """Gebauter Stand und ein kleiner Server, der ihn so ausliefert wie das Hosting.
+
+    exposed: «dashboard» bzw. «library» liefert ki-texte.json bzw. den Quelltext der
+    Passkey-Bibliothek ohne Anmeldung aus (Server-Regeln greifen nicht).
+    """
     import http.server
     import threading
 
@@ -314,6 +372,9 @@ def _smoke_site(tmp_path, exposed: bool):
     (site / "data" / "status.json").write_text("{}", "utf-8")
     (site / "data" / "sessions" / "nr-1.json").write_text("{}", "utf-8")
     (site / "redaktion" / "ki-texte.json").write_text('{"businesses": []}', "utf-8")
+    (site / "redaktion" / "passkeys").mkdir()
+    (site / "redaktion" / "passkey.js").write_text("start()", "utf-8")
+    (site / "redaktion" / "passkeys" / "WebAuthn.php").write_text("<?php\nclass W {}\n", "utf-8")
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -332,8 +393,14 @@ def _smoke_site(tmp_path, exposed: bool):
                 body = b"x()"
             elif path.startswith("/data/"):
                 body = (site / path.lstrip("/")).read_bytes()
-            elif path == "/redaktion/ki-texte.json" and exposed:
+            elif path == "/redaktion/ki-texte.json" and exposed == "dashboard":
                 body = (site / "redaktion" / "ki-texte.json").read_bytes()
+            elif path == "/redaktion/passkey.js":
+                body = (site / "redaktion" / "passkey.js").read_bytes()
+            elif path == "/redaktion/passkeys/WebAuthn.php":
+                # Hosting: index.php zeigt die Anmeldung; ohne Server-Regeln die Datei selbst
+                library = site / "redaktion" / "passkeys" / "WebAuthn.php"
+                body = library.read_bytes() if exposed == "library" else b"<form></form>"
             else:
                 self.send_response(401 if path.startswith("/redaktion/") else 404)
                 self.end_headers()
@@ -350,7 +417,7 @@ def _smoke_site(tmp_path, exposed: bool):
     return site, server
 
 
-@pytest.mark.parametrize("exposed", [False, True])
+@pytest.mark.parametrize("exposed", [None, "dashboard", "library"])
 def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     import shutil
 
@@ -368,12 +435,16 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
         )
     finally:
         server.shutdown()
-    if exposed:
+    if exposed == "dashboard":
         assert run.returncode == 1
         assert "Dashboard KI-Texte ohne Anmeldung" in run.stderr
+    elif exposed == "library":
+        assert run.returncode == 1
+        assert "PHP-Quelltext der Passkey-Bibliothek" in run.stderr
     else:
         assert run.returncode == 0, run.stderr
         assert "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar" in run.stdout
+        assert "Passkeys: passkey.js wie gebaut, Bibliothek nicht abrufbar" in run.stdout
 
 
 NOW = 1_800_000_000

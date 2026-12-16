@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 24.3533, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243533
+number: '24.3533'
+title:
+  de: Kontaktstelle zur Deutschförderung der Schweiz
+  fr: Organe de contact pour la promotion de l'allemand par la Suisse
+  it: Organo di contatto svizzero per la promozione del tedesco
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einrichtung einer Kontaktstelle zur Deutschförderung der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Kontaktstelle zur Stärkung der Sichtbarkeit von Deutsch weltweit und für die Zusammenarbeit der DACH-Länder einzurichten.
+      facts: [f1]
+    - text: Laut Begründung fehle eine zentrale Koordinations- und Informationsstelle für eine nachhaltige und effiziente Deutschförderung.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass er gemäss Bundesverfassung keinen Auftrag habe, die deutsche Sprache als Mehrheitssprache zu fördern.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine neue Kontaktstelle für die deutsche Sprache.
+      facts: [f1]
+    - text: Diese Stelle soll Deutsch weltweit bekannter machen.
+      facts: [f1]
+    - text: Sie soll die Zusammenarbeit der DACH-Länder verbessern.
+      facts: [f1]
+    - text: Laut Bundesrat hat er keinen Auftrag, Deutsch zu fördern.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Mo. demande la création d'un organe de contact pour la promotion de l'allemand par la Suisse.
+      facts: [f1]
+    summary:
+    - text: La Mo. demande au Conseil fédéral de mettre en place un organe de contact en vue de l’amélioration de la visibilité de la langue allemande dans le monde et de la collaboration avec les pays DACH.
+      facts: [f1]
+    - text: Selon le développement, il manque un organe de coordination et d’information central pour une promotion de l’allemand durable et efficace.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne que, selon la Constitution, la Confédération n'est pas chargée de promouvoir spécifiquement l'allemand en tant que langue majoritaire.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Mo. veut un nouvel organe de contact pour la langue allemande.
+      facts: [f1]
+    - text: Cet organe doit rendre l'allemand plus connu dans le monde.
+      facts: [f1]
+    - text: Il doit améliorer la collaboration des pays DACH.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, il n'a pas pour mission de promouvoir l'allemand.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le Rejet de la Mo.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione di un organo di contatto per la promozione del tedesco.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di istituire un organo di contatto per rafforzare la visibilità del tedesco nel mondo e per la cooperazione tra i Paesi DACH.
+      facts: [f1]
+    - text: Secondo la motivazione, mancherebbe un organo di coordinamento e d'informazione centrale per una promozione del tedesco sostenibile ed efficiente.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che, secondo la Costituzione federale, non ha il compito di promuovere la lingua tedesca quale lingua maggioritaria.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole un nuovo organo di contatto per la lingua tedesca.
+      facts: [f1]
+    - text: Questo organo deve rendere il tedesco più noto nel mondo.
+      facts: [f1]
+    - text: Deve migliorare la cooperazione tra i Paesi DACH.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, non ha il compito di promuovere il tedesco.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Kontaktstelle zur Stärkung der Sichtbarkeit von Deutsch weltweit und für die Zusammenarbeit der DACH-Länder einzurichten.
+  quote: Der Bundesrat wird beauftragt, selbst oder im Mandat eine Kontaktstelle zur Stärkung der Sichtbarkeit von Deutsch in der Welt und für die Zusammenarbeit der DACH-Länder mit einem Pflichtenheft und Budget für Projekte einzurichten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine zentrale Koordinations- und Informationsstelle fehlt, um die Schweizer Deutschförderung nachhaltig und effizient zu gestalten.
+  quote: Es fehlt eine zentrale Koordinations- und Informationsstelle, welche dafür sorgt, dass die Schweizer Deutschförderung koordiniert, nachhaltig und effizient erfolgt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass er gemäss Bundesverfassung keinen Auftrag hat, die deutsche Sprache als Mehrheitssprache zu fördern.
+  quote: Gemäss Bundesverfassung hat der Bund keinen Auftrag, die deutsche Sprache als Mehrheitssprache zu fördern (vgl. Art. 70 Abs. 5 BV).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 49735c384fdf
+    kindHashes:
+      teaser: f80e42269bef
+      summary: e4041be34aca
+      summaryEasy: 587e69eb983d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10514
+      outputTokens: 3064
+      seconds: 40.4
+      calls: 6
+      chf: 0.0155
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en vue de l''amélioration de la visibilité de la langue allemande dans le monde et de la collaboration avec les pays DACH»: Der deutsche Satz sagt ''Zusammenarbeit der DACH-Länder'', die Übersetzung macht daraus ''collaboration avec les pays DACH'' – die Zusammenarbeit soll zwischen den DACH-Ländern sein, nicht mit ihnen; außerdem fehlt die Zielrichtung ''Stärkung der Sichtbarkeit'' als Zweck der Kontaktstelle, stattdessen zwei gleichrangige Ziele'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«en tant que langue majoritaire»: Der deutsche Satz enthält keine Einschränkung ''als Mehrheitssprache'', der Bundesrat lehnt die Förderung von Deutsch schlechthin ab'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non ha il compito di promuovere il tedesco»: Der deutsche Satz sagt ''keinen Auftrag, Deutsch zu fördern'', nicht generell ''keinen Auftrag, Deutsch zu fördern'' ohne Einschränkung – doch tatsächlich ist die Übersetzung hier korrekt. Warte: Der deutsche Satz lautet ''hat er keinen Auftrag, Deutsch zu fördern'' – das ist identisch. Aber: Im deutschen Original steht ''die deutsche Sprache als Mehrheitssprache zu fördern'', in der Übersetzung fehlt ''als Mehrheitssprache''. Das ist eine Tatsachenänderung.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die vorgeschlagene Kontaktstelle soll unter anderem die Schweiz an Zusammenschlüssen im Bereich DaF/DaZ vertreten und als Ansprechpartner für ausländische Anspruchsgruppen dienen.
+  quote: Die Kontaktstelle vertritt die Schweiz an Zusammenschlüssen im Bereich DaF/DaZ, an denen sich auch DE und AT auf ministerialer Ebene beteiligen, ist ein Ansprechpartner für Anspruchsgruppen aus dem Ausland, aus Politik, Kompetenzzentren DaF/DaZ, CH-Botschaften etc;
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keinen Grund für eine neue Stelle, da die Beteiligung der Schweiz an DACH-Aktivitäten bereits über das Organ der Prozessleitung Bildungszusammenarbeit (PL BiZ) koordiniert wird.
+  quote: In der PL BiZ werden sämtliche Fragen zur Beteiligung der Schweiz an den Aktivitäten im Rahmen der DACH-Zusammenarbeit besprochen, wozu auch die alle zwei Jahre stattfindenden DACH-Seminare gehören (das letzte fand im Juni 2024 in Luzern statt und wurde von der EDK organisiert). Letztlich besteht somit kein Anlass, eine neue Informations- und Koordinationsstelle zu schaffen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5213/20261211T154013Z
+  downloadedAt: '2026-12-11T15:41:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cb3d718bf087e937
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243533
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17459
+    outputTokens: 1738
+    seconds: 27.1
+    calls: 7
+    chf: 0.004187
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«darf er die deutsche Sprache nicht fördern»: Das Zitat sagt, der Bund hat ''keinen Auftrag'' zu fördern, nicht dass er es ''nicht darf''.'
+    previous:
+      de.summaryEasy.4: Laut Bundesrat darf er die deutsche Sprache nicht fördern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

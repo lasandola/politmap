@@ -23,6 +23,23 @@ CSP_PLACEHOLDER = "__INLINE_SCRIPT_HASHES__"
 # Inline-Skript = <script> ohne src.
 # Ordner des Redaktionszugangs in dist/ (Texte-Editor, deploy/redaktion/).
 REDAKTION = "redaktion"
+# Dateien aus deploy/redaktion/, die auf das Hosting kommen (Pfade relativ, mit Unterordnern).
+# passkeys/: WebAuthn-Bibliothek, feste Kopie (README dort); README.md und NOTICE.md bleiben im
+# Repo, LICENSE (MIT) kommt mit. Jede Datei kostet beim FTP-Upload rund eine Sekunde.
+REDAKTION_FILES = (
+    ".htaccess",
+    "index.php",
+    "lib.php",
+    "zugang.css",
+    "passkey.js",
+    "passkeys/WebAuthn.php",
+    "passkeys/WebAuthnException.php",
+    "passkeys/Binary/ByteBuffer.php",
+    "passkeys/CBOR/CborDecoder.php",
+    "passkeys/Attestation/AttestationObject.php",
+    "passkeys/Attestation/AuthenticatorData.php",
+    "passkeys/LICENSE",
+)
 INLINE_SCRIPT = re.compile(r"<script\b(?![^>]*\bsrc\s*=)([^>]*)>(.*?)</script>", re.S | re.I)
 # Strukturierte Daten (JSON-LD der vorgerenderten Seiten) führt der Browser nicht aus; die CSP
 # braucht dafür keinen Hash. Nur genau dieser Typ ist ausgenommen, alles andere bekommt einen.
@@ -299,7 +316,8 @@ def prune_shells(dist: Path) -> int:
 def add_redaktion(dist: Path, editor: Path, access: Path) -> list[str]:
     """Legt den Redaktionszugang nach dist/redaktion/ (Texte-Editor, docs/inhalte.md).
 
-    access: deploy/redaktion/ (PHP, Server-Regeln, Stil). editor: Build von
+    access: deploy/redaktion/ mit genau den Dateien in REDAKTION_FILES (PHP, Server-Regeln,
+    Stil, Passkeys); fehlt eine, entsteht nichts. editor: Build von
     `npm run build:editor` (editor.html, assets/). Dateien, die byte-gleich schon in
     dist/assets/ liegen (Schriften), kommen nicht doppelt mit: /redaktion/.htaccess holt sie
     von dort. Jede Datei kostet beim FTP-Upload rund eine Sekunde. Gibt die Dateien zurück.
@@ -313,12 +331,13 @@ def add_redaktion(dist: Path, editor: Path, access: Path) -> list[str]:
         raise ValueError(
             "editor.html enthält ein Inline-Skript; die CSP der Redaktion erlaubt keins"
         )
+    missing = [name for name in REDAKTION_FILES if not (access / name).is_file()]
+    if missing:
+        raise ValueError(f"{access}: {', '.join(missing)} fehlt")
     target.mkdir()
     copied = []
-    access_files = (".htaccess", "index.php", "lib.php", "zugang.css")
-    for name in access_files:
-        if not (access / name).is_file():
-            raise ValueError(f"{access}/{name} fehlt")
+    for name in REDAKTION_FILES:
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(access / name, target / name)
         copied.append(name)
     shutil.copyfile(editor / "editor.html", target / "editor.html")

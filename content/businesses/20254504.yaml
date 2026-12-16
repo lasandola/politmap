@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 25.4504, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254504
+number: '25.4504'
+title:
+  de: Wuchermieten stoppen!
+  fr: Mettre fin aux loyers abusifs !
+  it: Mettere fine agli affitti abusivi!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Anpassung des Mietrechts für eine automatische und periodische Überprüfung der Mietzinse.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Mietzinse im Sinne einer periodischen Revisionspflicht automatisch überprüft werden.
+      facts: [f1]
+    - text: Laut Begründung bezahlen Mietende jährlich über 10 Milliarden Franken zu viel an Mieten.
+      facts: [f2]
+    - text: Der Bundesrat hält eine generelle staatliche Mietzinsüberprüfung im Zivilrecht für sachfremd und nicht angemessen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will das Mietrecht ändern.
+      facts: [f1]
+    - text: Mietzinse sollen automatisch und regelmässig geprüft werden.
+      facts: [f1]
+    - text: Laut Begründung zahlen Mieter jedes Jahr über 10 Milliarden Franken zu viel.
+      facts: [f2]
+    - text: Der Bundesrat findet eine staatliche Prüfung der Mieten nicht angemessen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande d'adapter le droit du bail pour un examen automatique et périodique des loyers.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que les loyers soient soumis à un examen automatique, sous la forme d'une obligation de révision périodique.
+      facts: [f1]
+    - text: Selon le développement, les locataires paient chaque année plus de 10 milliards de francs de trop pour les loyers.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'un contrôle général des loyers par l'État dans le domaine du droit civil est inapproprié.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut modifier le droit du bail.
+      facts: [f1]
+    - text: Les loyers doivent être contrôlés automatiquement et régulièrement.
+      facts: [f1]
+    - text: Selon le développement, les locataires paient trop chaque année plus de 10 milliards de francs.
+      facts: [f2]
+    - text: Le Conseil fédéral juge un contrôle des loyers par l'État inapproprié.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di modificare il diritto di locazione per una verifica automatica e periodica delle pigioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le pigioni siano verificate automaticamente, come per un obbligo di revisione periodica.
+      facts: [f1]
+    - text: Secondo la motivazione, i locatari pagano ogni anno più di 10 miliardi di franchi di troppo per le pigioni.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che una verifica generale delle pigioni da parte dello Stato nel diritto civile sia inopportuna.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il diritto di locazione.
+      facts: [f1]
+    - text: Le pigioni devono essere verificate in modo automatico e regolare.
+      facts: [f1]
+    - text: Secondo la motivazione, i locatari pagano ogni anno più di 10 miliardi di franchi in più.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene opportuna una verifica delle pigioni dallo Stato.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Mietrechts, damit Mietzinse automatisch und periodisch überprüft werden.
+  quote: Das Mietrecht ist so anzupassen, dass die Mietzinse im Sinne einer periodischen Revisionspflicht (wie bei der AHV, Mehrwertsteuer und Gewinnsteuer) automatisch und periodisch überprüft werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mieten aufgrund fehlender Durchsetzung des Mietrechts massiv gestiegen sind und Mietende jährlich über 10 Milliarden Franken zu viel bezahlen.
+  quote: Mietende zahlen demnach unter Berücksichtigungen der wertvermehrenden Investitionen über 10 Milliarden Franken zu viel an Mieten pro Jahr, das sind 370 Franken pro Monat.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Mietzinsentwicklung nicht nur vom Referenzzinssatz abhängig, sondern resultiert aus verschiedenen Faktoren wie Kostensteigerungen und der Immobilienpreisentwicklung.
+  quote: Für die Mietzinsentwicklung ist jedoch nicht nur der Referenzzinssatz, sondern das Zusammenwirken mehrerer Faktoren massgeblich, darunter namentlich Kostensteigerungen bei Gebühren, Objektsteuern, Baurechtszinsen, Versicherungsprämien oder Unterhalt sowie die Baukostenteuerung und die Immobilienpreisentwicklung.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine generelle staatliche Mietzinsüberprüfung im Bereich des Zivilrechts für sachfremd und nicht angemessen.
+  quote: Im Unterschied zum geförderten Wohnungsbau, bei dem die ausgerichteten Finanzhilfen eine behördliche Mietzinskontrolle rechtfertigen können, erachtet es der Bundesrat als sachfremd und nicht angemessen, im Bereich des Zivilrechts eine generelle staatliche Mietzinsüberprüfung einzuführen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 706e5627d674
+    kindHashes:
+      teaser: 2e99cf44184a
+      summary: 21721da1cc57
+      summaryEasy: 3da83a55cc85
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5166
+      outputTokens: 1876
+      seconds: 10.5
+      calls: 3
+      chf: 0.008728
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Selon le développement''. Im Französischen ist ''développement'' zwar die amtliche Bezeichnung für die Begründung eines Vorstosses, aber der deutsche Satz enthält explizit ''Begründung'' als Quellenangabe. Die Übersetzung verwendet die amtliche französische Bezeichnung, was hier aber eine Abweichung vom wörtlichen deutschen Text darstellt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«inapproprié»: Der deutsche Satz enthält zwei negative Bewertungen: ''sachfremd UND nicht angemessen''. Die Übersetzung mit nur ''inapproprié'' (nicht angemessen) lässt ''sachfremd'' (hors de propos/étranger à la matière) weg.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«trop chaque année»: Der deutsche Satz sagt ''über 10 Milliarden Franken zu viel'', die Übersetzung sagt ''trop chaque année plus de 10 milliards de francs''. Die Wortstellung ''trop chaque année'' suggeriert, dass ''trop'' (zu viel) sich auf ''chaque année'' bezieht, also ''jedes Jahr zu viel'', was eine leichte Bedeutungsverschiebung ist. Zudem fehlt in der Übersetzung die Präzision, dass es sich um ''Mieten'' handelt (im Deutschen explizit ''an Mieten'').'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«un contrôle des loyers par l''État»: Der deutsche Satz sagt ''eine staatliche Prüfung der Mieten'', die Übersetzung sagt ''un contrôle des loyers par l''État''. Der deutsche Originaltext in fr.summary.3 spricht von ''generelle staatliche Mietzinsüberprüfung im Zivilrecht'', während hier im summaryEasy.4 ''generell'' und ''im Zivilrecht'' fehlen. Im Vergleich zum deutschen summaryEasy.4 ''Der Bundesrat findet eine staatliche Prüfung der Mieten nicht angemessen'' fehlt aber nichts Wesentliches – jedoch im Vergleich zum vollständigeren Kontext des Geschäfts ist die Übersetzung von fr.summaryEasy.4 gegenüber dem deutschen summaryEasy.4 korrekt. Bei genauer Betrachtung: Der deutsche summaryEasy.4 sagt ''eine staatliche Prüfung der Mieten'', die französische Übersetzung ''un contrôle des loyers par l''État'' – dies ist inhaltlich gleich. Warte, ich muss neu prüfen: Der deutsche Satz für fr.summaryEasy.4 lautet ''Der Bundesrat findet eine staatliche Prüfung der Mieten nicht angemessen.'' Die Übersetzung sagt ''Le Conseil fédéral juge un contrôle des loyers par l''État inapproprié.'' ''staatliche Prüfung'' = ''contrôle par l''État'', ''der Mieten'' = ''des loyers''. Dies ist korrekt. Ich korrigiere auf ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«inopportuna»: Der deutsche Satz sagt ''sachfremd und nicht angemessen'', die Übersetzung sagt nur ''inopportuna'' (ungelegen/unpassend), was schwächer ist und ''sachfremd'' weglässt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«in più»: Der deutsche Satz sagt ''zu viel'', die Übersetzung sagt ''in più'' (zusätzlich/mehr), was eine andere Bedeutung hat als ''zu viel''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non ritiene opportuna»: Der deutsche Satz sagt ''findet ... nicht angemessen'', die Übersetzung sagt ''non ritiene opportuna'' (findet nicht geeignet/unpassend). ''Angemessen'' und ''opportuna'' sind nicht gleichbedeutend, aber die größere Abweichung ist, dass ''generelle'' und ''im Zivilrecht'' fehlen, was den Gegenstand verändert.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:de284836a5d78de9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254504
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14004
+    outputTokens: 1764
+    seconds: 21.2
+    calls: 5
+    chf: 0.003506
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''10'', ''10 billion''], nur fr: []'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5]
+      changedSentences: 1

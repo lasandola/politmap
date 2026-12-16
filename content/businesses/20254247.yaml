@@ -1,0 +1,230 @@
+# KI-Texte zu Geschäft 25.4247, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254247
+number: '25.4247'
+title:
+  de: Hitzeschutz im Mietrecht. Klare Regeln für Mietzinsreduktionen
+  fr: Température excessive dans les logements. Fixer des règles claires en matière de réduction du loyer
+  it: Protezione da temperature eccessive nel diritto di locazione. Chiare regole per una riduzione degli affitti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt klare Regeln für Mietzinsreduktionen bei übermässigen Innenraumtemperaturen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass übermässige Innenraumtemperaturen in Mietobjekten als Mängel im Obligationenrecht klar geregelt werden.
+      facts: [f1]
+    - text: Laut Begründung sollen dabei einheitliche Kriterien zur Mangelbemessung, standardisierte Mietzinsreduktionen sowie Vorgaben für präventive bauliche Massnahmen geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für zu heisse Wohnungen.
+      facts: [f1]
+    - text: Hohe Temperaturen in Mietobjekten sollen als Mangel gelten.
+      facts: [f1]
+    - text: Laut Begründung sollen Mieter dann weniger Miete zahlen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Motion demande des règles claires pour les réductions de loyer en cas de températures excessives.
+      facts: [f1]
+    summary:
+    - text: La Motion demande que la température excessive qui règne dans les logements soit clairement réglementée en tant que défaut au sens du code des obligations.
+      facts: [f1]
+    - text: Selon le développement, des critères uniformes pour mesurer le défaut, un barème pour les réductions de loyer ainsi que des mesures de prévention sur le plan de la construction devraient être examinés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une Motion veut de nouvelles règles pour les logements trop chauds.
+      facts: [f1]
+    - text: Les températures élevées dans les logements doivent être un défaut.
+      facts: [f1]
+    - text: Selon le développement, les locataires devraient alors payer moins de loyer.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede regole chiare per riduzioni d'affitto in caso di temperature interne eccessive.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le temperature interne eccessive negli alloggi in affitto siano chiaramente regolate come difetti ai sensi del Codice delle obbligazioni (CO).
+      facts: [f1]
+    - text: Secondo la motivazione, dovrebbero essere esaminati criteri uniformi per la valutazione del difetto, riduzioni d'affitto standardizzate e prescrizioni per misure edili di prevenzione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le case troppo calde.
+      facts: [f1]
+    - text: Le alte temperature negli alloggi in affitto devono essere un difetto.
+      facts: [f1]
+    - text: Secondo la motivazione, gli inquilini dovrebbero pagare meno affitto.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen oder verordnungsrechtlichen Grundlagen so anpassen, dass übermässige Innenraumtemperaturen in Mietobjekten als Mängel im Obligationenrecht klar geregelt sind.
+  quote: Der Bundesrat wird beauftragt, die Grundlagen auf Gesetzes- und/oder Verordnungsstufe so anzupassen, dass übermässige Innenraumtemperaturen in Mietobjekten als Mängel im Sinne des Obligationenrechts klar geregelt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert die Prüfung von einheitlichen Kriterien zur Mangelbemessung, standardisierten Mietzinsreduktionen sowie Vorgaben für präventive bauliche Massnahmen.
+  quote: Dabei sind insbesondere einheitliche Kriterien zur Bemessung des Mangels (Temperaturschwellen, Dauer und Ausmass der Erhitzung), standardisierte Mietzinsreduktionen sowie Vorgaben für präventive bauliche Massnahmen (z. B. Sonnenschutz, Begrünungen) zu prüfen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellt eine Abweichung von 3 bis 5 Grad vom Normalwert der Raumtemperatur in der Regel einen Mangel dar, der eine Mietzinsreduktion rechtfertigt.
+  quote: Eine Abweichung von 3 bis 5 Grad stellt in der Regel einen Mangel dar, der eine Mietzinsreduktion rechtfertigt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass der Bund nicht für Bestimmungen zuständig ist, die einen verbesserten Hitzeschutz über Bauregeln erreichen sollen.
+  quote: Schliesslich ist, sofern ein verbesserter Hitzeschutz über entsprechende Bauregeln erfolgen sollte, darauf hinzuweisen, dass für solche Bestimmungen nicht der Bund zuständig ist.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: klar
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: 5815ccfca6c0
+    kindHashes:
+      teaser: 1506f12d77d2
+      summary: 3b41cd129bca
+      summaryEasy: 17be385c3322
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4652
+      outputTokens: 884
+      seconds: 9.7
+      calls: 3
+      chf: 0.005443
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«un barème pour les réductions de loyer»: Der deutsche Satz sagt ''standardisierte Mietzinsreduktionen'', nicht ''ein Tarif/Schema für die Reduktionen'' – ''barème'' fügt die Idee eines Berechnungsmaßstabs hinzu, die im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«gli inquilini»: Der deutsche Satz sagt nicht, dass Mieter weniger Miete zahlen sollen, sondern dass weniger Miete gezahlt werden soll (Mietzinsreduktionen). Die Übersetzung fügt hinzu, dass die Mieter selbst zahlen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a9bdd800561e7c07
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254247
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264546
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264546
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10401
+    outputTokens: 1473
+    seconds: 26.7
+    calls: 5
+    chf: 0.002669
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
