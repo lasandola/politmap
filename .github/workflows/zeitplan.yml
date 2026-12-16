@@ -25,6 +25,13 @@ on:
         description: "Zürcher Uhrzeit HH:MM, wie ein geplanter Lauf (Auslöser auf dem Hosting); leer = manuell"
         type: string
         default: ""
+      # «Jetzt veröffentlichen» im Dashboard KI-Texte: publish an, slot leer, texte aus. Der
+      # Lauf rechnet die Legislatur der fälligen Sessionen ganz neu (alle Sessionen mit den
+      # Texten von main) und kostet so keine KI.
+      texte:
+        description: "Nach neuen Daten KI-Texte starten (aus: ohne KI-Kosten, z. B. «Jetzt veröffentlichen»)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -116,11 +123,12 @@ jobs:
   # Name endet nicht auf «/ run»: deploy.yml und plan zählen nur die Datenläufe. Online kommen
   # die Texte mit dem nächsten Datenlauf.
   # Variablen: TEXTE_PUBLISH (direct, pr oder aus; leer = direct), TEXTE_MAX_NEW (leer = 10).
+  # Eingabe texte aus («Jetzt veröffentlichen» der Redaktion): kein Start.
   texte:
     name: KI-Texte anstossen
     needs: [plan, update]
     if: >-
-      always() && inputs.publish && github.ref == 'refs/heads/main'
+      always() && inputs.publish && inputs.texte && github.ref == 'refs/heads/main'
       && needs.update.result != 'skipped' && vars.TEXTE_PUBLISH != 'aus'
     runs-on: ubuntu-latest
     continue-on-error: true

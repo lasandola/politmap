@@ -7,6 +7,11 @@ name: Website
 #   aus main. Vor dem Bauen prüft checks/ genau diese Dateien gegen ihre Rohdaten; bei einem
 #   Fehler wird nichts hochgeladen und der letzte gute Stand bleibt online (E-P12).
 # - Ein Zeitplan-Lauf ohne neue Daten erneuert nur data/status.json (checkedAt).
+# - Dashboard «KI-Texte» der Redaktion: redaktion/ki-texte.json aus content/businesses/ von
+#   main, nur angemeldet über index.php. Ändert sich nur content/businesses/ (KI-Texte,
+#   Redaktion), baut und lädt der Lauf neu, damit das Dashboard den Stand von main zeigt;
+#   die Texte der Website kommen weiter aus den Releases und ändern sich erst mit dem
+#   nächsten Datenlauf. texte.yml und inhalte.yml starten diesen Workflow nach ihrem Commit.
 # - Variable DEPLOY_PAUSED=true hält die automatischen Läufe an (nach einem Rollback).
 # - Der Hosting-Zugang (Secret METANET_FTP_PASSWORD bzw. METANET_SSH_KEY) ist nur im Job
 #   «upload» sichtbar, der keine fremden Actions und keinen API-Schlüssel nutzt. Das FTP-Konto
@@ -25,6 +30,7 @@ on:
     paths:
       - "web/**"
       - "deploy/**"
+      - "content/businesses/**"  # Dashboard KI-Texte, z. B. nach dem Merge eines texte/…
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
@@ -136,9 +142,12 @@ jobs:
             [ "$ran" -gt 0 ] || say "Zeitplan-Lauf ohne erfolgreichen Datenlauf: nichts zu tun." skip
             if [ "$SOURCE_RESULT" = success ]; then checked=$SOURCE_STARTED; fresh=1; fi
           fi
+          # Stand = Releases und Code (web/, deploy/), dazu content/businesses/ für das
+          # Dashboard KI-Texte: Ein Commit nur dort (KI-Texte, Redaktion) ergibt einen Upload,
+          # ändert aber nicht die Texte der Website (die kommen aus den Releases).
           # shellcheck disable=SC2086  # Tags bewusst als einzelne Argumente
           fp=$(python3 -m deploy fingerprint $TAGS --tree "$(git rev-parse HEAD:web)" \
-            --tree "$(git rev-parse HEAD:deploy)")
+            --tree "$(git rev-parse HEAD:deploy)" --tree "$(git rev-parse HEAD:content/businesses)")
           echo "fingerprint=$fp" >> "$GITHUB_OUTPUT"
           # Ohne neuen Zeitplan-Lauf bleibt checkedAt, wie es online steht.
           live=""
@@ -242,10 +251,23 @@ jobs:
             --content "$GITHUB_WORKSPACE/web/src/content/seiten" | tee -a "$GITHUB_STEP_SUMMARY"
       # Redaktionszugang /redaktion/ (Texte-Editor, docs/inhalte.md): Anmeldung mit App-Code in
       # PHP, Geheimnisse ausserhalb des Website-Ordners. Ohne Besucherstatistik.
+      # Dashboard «KI-Texte»: redaktion/ki-texte.json aus content/businesses/ (Stand dieses
+      # Laufs), dem geprüften Export und den Rohdaten oben. Gesperrte Sätze können Namen
+      # enthalten: Die Datei liefert nur index.php nach der Anmeldung aus (/redaktion/.htaccess
+      # leitet alles ausser index.php, assets/ und zugang.css dorthin), der Rauchtest prüft das.
+      # Ein Fehler hier hält die Website nicht auf: Warnung, ohne Datei (online dann keine).
       - name: Redaktion
         run: |
           npm run build:editor --prefix web
           uv run python -m deploy redaktion web/dist web/dist-editor deploy/redaktion
+          out=web/dist/redaktion/ki-texte.json
+          if uv run python -m pipeline.texts dashboard --export web/public/data/sessions \
+              --raw rel/raw --out "$out"; then
+            echo "Dashboard KI-Texte: $(du -h "$out" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f "$out"
+            echo "::warning::Dashboard KI-Texte nicht erzeugt (Log dieses Schritts); die Website geht trotzdem online, das Dashboard hat danach keine Daten."
+          fi
       - name: Server-Regeln und Status
         env:
           TAGS: ${{ needs.decide.outputs.tags }}
