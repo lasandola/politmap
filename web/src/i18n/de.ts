@@ -1187,7 +1187,7 @@ const de = {
   },
   // Session beider Räte (/de/5216/, 11.12.2026) und Geschäft über Räte und Sessionen (/de/business/…/)
   sessionPage: {
-    kicker: (from: string, to: string) => `Session · beide Räte · ${from} bis ${to}`,
+    kicker: (from: string, to: string) => `Bilanz · beide Räte · ${from} bis ${to}`,
     businesses: (n: number) => (n === 1 ? `${n} Geschäft` : `${n} Geschäfte`),
     lead: (total: string, nr: number, sr: number, both: number) =>
       `Nationalrat und Ständerat haben über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
@@ -1233,7 +1233,7 @@ const de = {
     majNone: 'Noch keine gezählte Abstimmung in einem Muster.',
     majTogether: (n: number, c: number) => ({ before: 'gemeinsam bei der Mehrheit in ', strong: `${n} von ${c}`, after: ' gezählten Abstimmungen' }),
     finalsTitle: 'Was das Parlament beschlossen hat',
-    finalsSub: 'Erlasse in der Schlussabstimmung beider Räte, die knappsten zuerst. Oben im Zeichen die Fraktionen der Mehrheit, unten die übrigen.',
+    finalsSub: 'Erlasse in der Schlussabstimmung beider Räte, die knappsten zuerst. Der Balken zeigt den Anteil Ja.',
     finalsEmpty:
       'In dieser Session gibt es bisher keine Schlussabstimmung. Die Räte stimmen in der Regel am letzten Tag der Session über die bereinigten Erlasse ab.',
     result: (yes: number, no: number) => `${yes} : ${no}`,
@@ -1253,6 +1253,13 @@ const de = {
       undetermined: { NR: 'Stimmengleichheit im Nationalrat', SR: 'Stimmengleichheit im Ständerat', both: 'Stimmengleichheit in beiden Räten' },
     },
     toBusiness: 'Zum Geschäft',
+    // Tafel DSSession (15.12.2026): Status-Chips, Knöpfe unter den Beschlüssen und Themen
+    finalsChip: 'Beschlossen',
+    opposedText: (n: number) => (n === 0 ? 'Bei keinem stimmte eine Fraktion dagegen.' : `Bei ${n} stimmte mindestens eine Fraktion dagegen.`),
+    status: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },
+    allBusinesses: (n: number) => (n === 1 ? 'Das Geschäft der Session' : `Alle ${n} Geschäfte der Session`),
+    allTopics: (n: number) => (n === 1 ? 'Das Thema und seine Geschäfte' : `Alle ${n} Themen und ihre Geschäfte`),
+    yesShare: 'Anteil Ja',
     showAll: (n: number) => `Alle ${n} Erlasse zeigen`,
     showFewer: 'Weniger zeigen',
     topicsTitle: 'Die häufigsten Themen',
@@ -1505,6 +1512,7 @@ const de = {
       pattern: 'Häufigste Mehrheit',
     },
     overview: (past: boolean): string => (past ? 'Das Parlament tagte in Bern.' : 'Das Parlament tagt in Bern.'),
+    dayKick: (session: string, day: number): string => `${session} · Sitzungstag ${day}`,
     overviewLine: (sofar: boolean, day: number, week: number, weeks: number, end: string): string =>
       `${sofar ? 'Bis Sitzungstag' : 'Sitzungstag'} ${day} · Woche ${week} von ${weeks} · bis ${end}`,
     overviewSentence: (day: string, councils: string[], past: boolean): string =>

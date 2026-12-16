@@ -1108,7 +1108,7 @@ const it: Messages = {
     snapshot: (id) => `Dati grezzi ${id}.`,
   },
   sessionPage: {
-    kicker: (from, to) => `Sessione · entrambe le Camere · ${from} – ${to}`,
+    kicker: (from, to) => `Bilancio · entrambe le Camere · ${from} – ${to}`,
     businesses: (n) => (n === 1 ? `${n} oggetto` : `${n} oggetti`),
     lead: (total, nr, sr, both) =>
       `Il Consiglio nazionale e il Consiglio degli Stati hanno votato su ${total}: ${nr} nel Consiglio nazionale, ${sr} nel Consiglio degli Stati, di cui ${both} in entrambi.`,
@@ -1153,7 +1153,7 @@ const it: Messages = {
     majNone: 'Finora nessuna votazione contata in uno schema.',
     majTogether: (n, c) => ({ before: 'insieme nella maggioranza in ', strong: `${n} su ${c}`, after: ' votazioni contate' }),
     finalsTitle: 'Che cosa ha deciso il Parlamento',
-    finalsSub: 'Atti in votazione finale di entrambe le Camere, prima i più risicati. In alto nel simbolo i gruppi della maggioranza, in basso gli altri.',
+    finalsSub: 'Atti in votazione finale di entrambe le Camere, prima i più risicati. La barra mostra la quota di sì.',
     finalsEmpty:
       'Finora in questa sessione non c’è stata nessuna votazione finale. Di regola le Camere votano sugli atti appianati l’ultimo giorno della sessione.',
     result: (yes, no) => `${yes} : ${no}`,
@@ -1173,6 +1173,12 @@ const it: Messages = {
       undetermined: { NR: 'parità di voti nel Consiglio nazionale', SR: 'parità di voti nel Consiglio degli Stati', both: 'parità di voti in entrambe le Camere' },
     },
     toBusiness: 'All’oggetto',
+    finalsChip: 'Deciso',
+    opposedText: (n) => (n === 0 ? 'Nessun gruppo ha votato contro.' : `In ${n} casi almeno un gruppo ha votato contro.`),
+    status: { accepted: 'Accolto', rejected: 'Respinto', undetermined: 'Parità di voti' },
+    allBusinesses: (n) => (n === 1 ? 'L’oggetto della sessione' : `Tutti i ${n} oggetti della sessione`),
+    allTopics: (n) => (n === 1 ? 'Il tema e i suoi oggetti' : `Tutti i ${n} temi e i loro oggetti`),
+    yesShare: 'Quota di sì',
     showAll: (n) => `Mostra tutti i ${n} atti`,
     showFewer: 'Mostra meno',
     topicsTitle: 'I temi più frequenti',
@@ -1416,6 +1422,7 @@ const it: Messages = {
       pattern: 'Maggioranza più frequente',
     },
     overview: (past) => (past ? 'Il Parlamento si è riunito a Berna.' : 'Il Parlamento è riunito a Berna.'),
+    dayKick: (session, day) => `${session} · ${day}° giorno di seduta`,
     overviewLine: (sofar, day, week, weeks, end) => `${sofar ? 'Fino al ' : ''}${day}° giorno di seduta · settimana ${week} di ${weeks} · fino al ${end}`,
     overviewSentence: (day, councils, past) =>
       councils.length > 1

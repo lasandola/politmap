@@ -37,6 +37,7 @@ import { useBusiness, useBusinesses } from '../../lib/useReport'
 import { PlayPauseButton } from '../PlayPauseButton'
 import { TopicIcon } from '../Topics'
 import { LazyBundeshaus } from './lazy'
+import { BrandMark, BrandName } from '../../layout/BrandMark'
 import { DecisionMark, KeyMark, StoryBand, StoryBoxes, StoryHall } from './figures'
 import { FitList } from './FitList'
 import { boxLayout, cardAnchor, councilSeats, dayShort, standOfStories, storyParam, voteSeats } from './helpers'
@@ -255,7 +256,14 @@ export function StoryCardView({
             </button>
           )}
         </div>
-        {stand && <p className="st-src">{m.stories.source(stories.status === 'provisional', stand)}</p>}
+        {/* Wortmarke und Quelle in einer Zeile (Tafeln IG*): die Karte trägt ihren Absender auch geteilt */}
+        <div className="st-src-row">
+          <span className="st-logo" aria-hidden="true">
+            <BrandMark className="brand-mark" />
+            <BrandName name={m.brand} />
+          </span>
+          {stand && <p className="st-src">{m.stories.source(stories.status === 'provisional', stand)}</p>}
+        </div>
       </footer>
       </div>
     </article>
@@ -371,12 +379,16 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
       const past = done
       const sitting = COUNCILS.filter((c) => card.councils[c]?.sitting)
       const heads = card.scope === 'day' ? headlineCards(card, x.stack.cards) : []
+      // Tag (Tafel IG1Titel): Session und Sitzungstag als Kicker, das Datum gross, darunter der Satz und
+      // die Hauptentscheide mit ihrem Zeichen. «bisher» behält Titel und Stand der Session.
+      const isDay = card.scope === 'day' && !!x.stack.date
+      const date = isDay ? weekdayDay(x.stack.date, m) : ''
       return {
-        kicker: sessionTitle(stories, lang, m),
-        title: m.stories.overview(past),
+        kicker: isDay ? m.stories.dayKick(sessionTitle(stories, lang, m), card.sittingDay) : sessionTitle(stories, lang, m),
+        title: isDay ? date.charAt(0).toUpperCase() + date.slice(1) : m.stories.overview(past),
         sub: (
           <>
-            {m.stories.overviewLine(sofar, card.sittingDay, card.week, card.weeks, formatDay(stories.end, m))}
+            {isDay ? m.stories.overview(past) : m.stories.overviewLine(sofar, card.sittingDay, card.week, card.weeks, formatDay(stories.end, m))}
             {heads.length > 0 && (
               <span className="st-heads" role="list" aria-label={m.stories.headlines}>
                 {heads.map((d) => {
@@ -384,6 +396,9 @@ function cardBody(card: StoryCard, x: BodyCtx): Body {
                   const text = line()
                   return (
                     <span key={`${d.council}-${d.businessId}-${d.draft.number}`} className={`st-head-line${longName(shortOf(d.title, lang).text) ? ' st-head-long' : ''}`} role="listitem">
+                      <span className="st-head-sign">
+                        <DecisionMark sign={decisionSign(d.class)} />
+                      </span>
                       {d.basis === 'vote' ? (
                         // nach Abstimmung: Stern nach dem Wort des Entscheids, Vorleser hören den Hinweis
                         <>

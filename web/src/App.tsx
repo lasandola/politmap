@@ -300,7 +300,7 @@ export default function App() {
       ) : both.state === 'error' ? (
         <ErrorState wrap />
       ) : both.data ? (
-        <SessionPage key={both.data.id} session={both.data} />
+        <SessionPage key={both.data.id} session={both.data} sessions={index.state === 'ready' ? index.data : []} />
       ) : (
         <SessionMissing
           key={route.sessionId}
@@ -434,13 +434,6 @@ export default function App() {
           ) : (
             // Platz des Auswahlbands, bis der Index da ist (CLS)
             index.state === 'loading' && <div className={`scope scope-wait${route.page === 'report' ? ' on-brand' : ''}`} aria-hidden="true" />
-          ))}
-        {route.page === 'session' &&
-          (index.state === 'ready' ? (
-            // council ohne Wirkung: im Modus «session» gelten die Sessionen beider Räte, die Legislatur wählt den Rat
-            <ScopePanel sessions={index.data} council="nr" scope={route.sessionId} report={null} page="session" brand />
-          ) : (
-            index.state === 'loading' && <div className="scope scope-wait on-brand" aria-hidden="true" />
           ))}
         {/* Ohne Datei der Legislatur (Fallback-Seite) kein Band: es hätte keine Session dieser Legislatur */}
         {route.page === 'legislatureBoth' &&

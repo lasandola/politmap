@@ -57,7 +57,7 @@ const ownLinks = () =>
         // Von der Session beider Räte (Ziel von «Bilanz») aus die Legislatur beider Räte im Auswahlband
         if (/^\/[a-z]{2}\/\d{4}\/$/.test(new URL(href).pathname)) {
           const legHref = await p.evaluate(() => {
-            const a = Array.from(document.querySelectorAll('.scope a')).find((x) => /^\/[a-z]{2}\/leg\d+\/$/.test(new URL(x.href).pathname));
+            const a = Array.from(document.querySelectorAll('.scope a, .scope-pills a')).find((x) => /^\/[a-z]{2}\/leg\d+\/$/.test(new URL(x.href).pathname));
             return a ? a.href : null;
           });
           if (legHref && !seenUrls.has(legHref)) {

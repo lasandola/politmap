@@ -1102,7 +1102,7 @@ const fr: Messages = {
     snapshot: (id) => `Données brutes ${id}.`,
   },
   sessionPage: {
-    kicker: (from, to) => `Session · deux conseils · ${from} – ${to}`,
+    kicker: (from, to) => `Bilan · deux conseils · ${from} – ${to}`,
     businesses: (n) => (n === 1 ? `${n} objet` : `${n} objets`),
     lead: (total, nr, sr, both) =>
       `Le Conseil national et le Conseil des États ont voté sur ${total} : ${nr} au Conseil national, ${sr} au Conseil des États, dont ${both} dans les deux.`,
@@ -1147,7 +1147,7 @@ const fr: Messages = {
     majNone: 'Aucun vote compté dans un schéma pour l’instant.',
     majTogether: (n, c) => ({ before: 'ensemble dans la majorité lors de ', strong: `${n} sur ${c}`, after: ' votes comptés' }),
     finalsTitle: 'Ce que le Parlement a décidé',
-    finalsSub: 'Actes soumis au vote final des deux conseils, les plus serrés d’abord. En haut du symbole, les groupes de la majorité, en bas les autres.',
+    finalsSub: 'Actes soumis au vote final des deux conseils, les plus serrés d’abord. La barre montre la part de oui.',
     finalsEmpty:
       'Aucun vote final pour l’instant durant cette session. En règle générale, les conseils votent sur les actes mis au point le dernier jour de la session.',
     result: (yes, no) => `${yes} : ${no}`,
@@ -1167,6 +1167,12 @@ const fr: Messages = {
       undetermined: { NR: 'égalité des voix au Conseil national', SR: 'égalité des voix au Conseil des États', both: 'égalité des voix dans les deux conseils' },
     },
     toBusiness: 'Vers l’objet',
+    finalsChip: 'Décidé',
+    opposedText: (n) => (n === 0 ? 'Aucun groupe ne s’y est opposé.' : `Au moins un groupe s’est opposé à ${n} d’entre eux.`),
+    status: { accepted: 'Adopté', rejected: 'Rejeté', undetermined: 'Égalité des voix' },
+    allBusinesses: (n) => (n === 1 ? 'L’objet de la session' : `Les ${n} objets de la session`),
+    allTopics: (n) => (n === 1 ? 'Le thème et ses objets' : `Les ${n} thèmes et leurs objets`),
+    yesShare: 'Part de oui',
     showAll: (n) => `Afficher les ${n} actes`,
     showFewer: 'Afficher moins',
     topicsTitle: 'Les thèmes les plus fréquents',
@@ -1410,6 +1416,7 @@ const fr: Messages = {
       pattern: 'Majorité la plus fréquente',
     },
     overview: (past) => (past ? 'Le Parlement a siégé à Berne.' : 'Le Parlement siège à Berne.'),
+    dayKick: (session, day) => `${session} · ${day === 1 ? '1er' : `${day}e`} jour de séance`,
     overviewLine: (sofar, day, week, weeks, end) =>
       `${sofar ? 'Jusqu’au ' : ''}${day === 1 ? '1er' : `${day}e`} jour de séance · semaine ${week} sur ${weeks} · jusqu’au ${end}`,
     overviewSentence: (day, councils, past) =>
