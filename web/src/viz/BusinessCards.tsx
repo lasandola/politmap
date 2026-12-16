@@ -2,12 +2,14 @@ import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
+import { NewMark } from '../layout/NewMark'
 import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
 import { staggerDelays, tokenMs } from '../lib/highlight'
 import { motionAllowed } from '../lib/motion'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
+import { useNewVotes } from '../lib/seenVotes'
 import { filterSearch } from '../lib/voteFilter'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, businessRef, chronological } from '../lib/votes'
@@ -24,6 +26,9 @@ interface Props {
 // So viele Karten zuerst; eine Session hat oft über hundert Geschäfte
 const FIRST = 6
 
+// Geteiltes Element beim Wechsel zur Abstimmung: der Balken der Karte
+const shareStack = (a: HTMLAnchorElement) => a.closest('.biz-card')?.querySelector('.rd-stack') ?? null
+
 interface Card {
   key: string
   votes: VoteSummary[]
@@ -38,6 +43,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
   const { council, scope } = splitSessionId(report.id)
+  // Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session (B9)
+  const fresh = useNewVotes(report.id, report.votes)
 
   const { cards, notCounted } = useMemo(() => {
     const byBusiness = new Map<string, VoteSummary[]>()
@@ -90,6 +97,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
               <div className="rd-biz-top">
                 <TopicPills report={report} businessId={first.businessId} max={2} />
                 <span className="rd-small rd-biz-count">
+                  {c.votes.some((v) => fresh.has(v.id)) && <NewMark />}
                   {selected != null ? (
                     m.cards.selected(hit, c.counted)
                   ) : (
@@ -103,7 +111,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
                   <span className="num">{b.number}</span>
                 </p>
               )}
-              <Link className="biz-title" href={href} title={title}>
+              {/* Eine Abstimmung: ihr Balken wächst beim Wechsel zum Musterzeichen der Abstimmung (B7) */}
+              <Link className="biz-title" href={href} title={title} share={c.counted === 1 ? shareStack : undefined}>
                 {title}
               </Link>
               {per.length + otherN > 0 && (

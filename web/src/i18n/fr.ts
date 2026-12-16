@@ -722,6 +722,11 @@ const fr: Messages = {
     legendLabel: 'Couleurs des schémas',
     legendOther: 'autres',
   },
+  seen: {
+    mark: 'nouveau',
+    since: 'depuis la dernière visite',
+    flowNote: 'Point en haut à droite : nouveau depuis la dernière visite',
+  },
   flow: {
     title: 'Déroulement',
     intro: 'Chaque case est un vote, dans l’ordre du conseil. Un clic affiche l’objet.',

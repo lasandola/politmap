@@ -350,7 +350,8 @@ function RowGraphic({ g, rounds, row, votes, long, item, lastU }: { g: ReiseGeom
   const go = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    navigate(href)
+    // Das Kästchen wächst beim Wechsel zum Musterzeichen der Abstimmung (B7)
+    navigate(href, { from: e.currentTarget.querySelector('rect') })
   }
   return (
     <svg className="rd-reise-svg" width={g.width} height={lanes.height} aria-hidden="true">

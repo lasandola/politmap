@@ -4973,6 +4973,26 @@ main.page.home { background: var(--surface); }
 .ladder-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
 .ladder-mk.is-hi .ladder-ring { opacity: 1; }
 
+/* Bewegung: Etappe 4 */
+/* B7 Herkunft der Abstimmung: das angetippte Kästchen (vt-shared, lib/motion.ts) wächst zur Karte
+   «So stimmte der Rat» im Kopf der Abstimmung. Der Rahmen gleitet und wächst (data, ease-move); das
+   Kästchen blendet rasch aus (feedback), die Karte ein (switch), beide im eigenen Seitenverhältnis.
+   Bei reduzierter Bewegung gibt es keinen Seitenwechsel als View Transition. */
+::view-transition-group(vt-shared) { animation-duration: var(--motion-data); animation-timing-function: var(--ease-move); }
+::view-transition-old(vt-shared), ::view-transition-new(vt-shared) { block-size: 100%; object-fit: contain; animation-timing-function: var(--ease-out); }
+::view-transition-old(vt-shared) { animation-duration: var(--motion-feedback); }
+::view-transition-new(vt-shared) { animation-duration: var(--motion-switch); }
+
+/* B9 Marke «neu» (lib/seenVotes.ts, layout/NewMark.tsx): statisch, ohne Puls und ohne Übergang. Punkt
+   und kurzes Wort in --primary (zu --surface hell 13.9:1, dunkel 9.81:1); im Ablauf nur ein Punkt an
+   der Ecke des Kästchens mit Ring in --surface, erklärt in einer Zeile darüber. */
+.vnew { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font: 600 12px/1.2 var(--font); color: var(--primary); white-space: nowrap; }
+.vnew-dot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.tg-row-res .vnew { align-self: flex-start; }
+.vnew-note { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font: 400 13px/1.35 var(--font); color: var(--sec); }
+.vc-flow.is-new::before { content: ''; position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 1.5px var(--surface); }
+.vc-flow.is-new { position: relative; }
+
 /* Reduzierte Bewegung, Sammelblock (A104): alle Dauern der Tokens auf 0ms, dazu feste Animationen
    ohne Token. Spezialblöcke (Endbild erzwingen) stehen bei ihren Bausteinen, der Hero bleibt eigen. */
 @media (prefers-reduced-motion: reduce) {

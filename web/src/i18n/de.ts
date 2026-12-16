@@ -776,6 +776,12 @@ const de = {
     legendLabel: 'Farben der Muster',
     legendOther: 'übrige',
   },
+  // Marke «neu» (B9): Abstimmungen seit dem letzten Besuch dieses Rats und dieser Session
+  seen: {
+    mark: 'neu',
+    since: 'seit dem letzten Besuch',
+    flowNote: 'Punkt oben rechts: neu seit dem letzten Besuch',
+  },
   flow: {
     title: 'Ablauf',
     intro: 'Jedes Kästchen ist eine Abstimmung, in der Reihenfolge des Rats. Antippen zeigt das Geschäft.',

@@ -1,5 +1,8 @@
+import { useLayoutEffect, useRef } from 'react'
 import type { ScopeIndex } from '../data/types'
 import { useI18n } from '../i18n'
+import { motionAllowed, motionMs, motionToken } from '../lib/motion'
+import { giveHandoff, takeHandoff } from '../lib/timelineHandoff'
 import { type CouncilSlug, navigate, reportPath, splitSessionId } from '../lib/route'
 import { legislatureCalendar, legislatureOf, sessionTitle, slotOf } from '../lib/sessions'
 
@@ -27,9 +30,62 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
   const y0 = 30
   const H = 72
   const starts = cals.map((_, i) => cals.slice(0, i).reduce((s, c) => s + c.slots.length, 0))
+  const legsKey = legs.join(',')
+  // Feld der gewählten Session über alle Legislaturen (null: Legislatur gewählt oder nicht ausgewertet)
+  const selSlot = (() => {
+    const s = sessions.find((x) => x.id === selectedId)
+    const sl = s ? slotOf(s) : null
+    if (!s || !sl) return null
+    const ci = cals.findIndex((c) => c.n === s.legislature)
+    const i = ci >= 0 ? cals[ci].slots.findIndex((x) => x.season === sl.season && x.year === sl.year) : -1
+    return i >= 0 ? starts[ci] + i : null
+  })()
+
+  // Der Rahmen der gewählten Session ist ein eigenes, stabiles Element über den Feldern. Wechselt die
+  // Session, gleitet er vom alten Feld zum neuen (transform, --motion-data, --ease-move); ein neuer
+  // Wechsel startet vom aktuellen Stand. Bei reduzierter Bewegung und automatisiert steht er sofort.
+  const svgRef = useRef<SVGSVGElement>(null)
+  const selRef = useRef<SVGGElement>(null)
+  const last = useRef<{ slot: number | null; pitch: number } | undefined>(undefined)
+  useLayoutEffect(() => {
+    const before = last.current
+    last.current = { slot: selSlot, pitch }
+    const el = selRef.current
+    if (!el || selSlot == null || !motionAllowed()) return
+    const running = el.getAnimations()
+    // Nur die Breite änderte sich (erstes Messen nach dem Aufbau): ein laufendes Gleiten behält seinen
+    // Stand in Feldern und läuft zu Ende
+    if (before && before.slot === selSlot) {
+      if (before.pitch === pitch || !running.length) return
+      const a = running[0]
+      const left = Math.max(0, Number(a.effect?.getTiming().duration ?? 0) - Number(a.currentTime ?? 0))
+      const dx = (new DOMMatrix(getComputedStyle(el).transform).e * pitch) / before.pitch
+      for (const x of running) x.cancel()
+      el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0px)' }], { duration: left, easing: motionToken('--ease-move') || 'ease' })
+      return
+    }
+    let from: number | null = null
+    if (!before) {
+      const h = takeHandoff(legsKey)
+      if (h?.focus) svgRef.current?.querySelector<SVGAElement>('a[aria-current]')?.focus({ preventScroll: true })
+      from = h?.slot ?? null
+    } else from = before.slot
+    if (from == null || from === selSlot) return
+    // Ein neuer Wechsel startet vom aktuellen Stand
+    let dx = (from - selSlot) * pitch
+    if (running.length) {
+      dx += new DOMMatrix(getComputedStyle(el).transform).e
+      for (const a of running) a.cancel()
+    }
+    el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0px)' }], {
+      duration: motionMs('--motion-data'),
+      easing: motionToken('--ease-move') || 'ease',
+    })
+  }, [selSlot, pitch, legsKey])
+  const selX = selSlot != null ? selSlot * pitch : null
 
   return (
-    <svg className="timeline" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="group" aria-label={m.scope.timeline}>
+    <svg ref={svgRef} className="timeline" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="group" aria-label={m.scope.timeline}>
       {cals.map((cal, ci) => {
         const start = starts[ci]
         const x0 = start * pitch
@@ -82,23 +138,20 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
                     aria-current={selected ? 'page' : undefined}
                     onClick={(e) => {
                       e.preventDefault()
+                      giveHandoff({ path: new URL(href, location.href).pathname, legs: legsKey, slot: selSlot, focus: e.currentTarget.matches(':focus-visible') })
                       navigate(href)
                     }}
                   >
+                    {/* Gewählt: darüber liegt der Rahmen (unten) */}
                     <rect
                       className="cell"
-                      x={selected ? x : x + 0.5}
-                      y={selected ? y0 : y0 + 0.5}
-                      width={selected ? cell : cell - 1}
-                      height={selected ? 18 : 17}
+                      x={x + 0.5}
+                      y={y0 + 0.5}
+                      width={cell - 1}
+                      height={17}
                       rx={2}
-                      style={
-                        selected
-                          ? { fill: 'var(--ink)' }
-                          : { fill: 'var(--surface)', stroke: 'var(--sec)', strokeWidth: 1 }
-                      }
+                      style={{ fill: 'var(--surface)', stroke: 'var(--sec)', strokeWidth: 1 }}
                     />
-                    {selected && <circle cx={x + cell / 2} cy={y0 + 9} r={2.2} style={{ fill: 'var(--bg)' }} />}
                     <title>{sessionTitle(s, lang, m)}</title>
                   </a>
                   {yearLabel}
@@ -108,6 +161,12 @@ export function Timeline({ sessions, selectedId, width, pathFor }: Props) {
           </g>
         )
       })}
+      {selX != null && (
+        <g ref={selRef} className="tl-sel" aria-hidden="true" pointerEvents="none">
+          <rect x={selX} y={y0} width={cell} height={18} rx={2} style={{ fill: 'var(--ink)' }} />
+          <circle cx={selX + cell / 2} cy={y0 + 9} r={2.2} style={{ fill: 'var(--bg)' }} />
+        </g>
+      )}
     </svg>
   )
 }
