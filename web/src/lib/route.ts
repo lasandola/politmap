@@ -13,6 +13,7 @@ import type { Lang } from '../data/types'
 //   /{lang}/{sessionId}/stories/{stapel}/ Session-Stories: alle Karten eines Stapels untereinander, ohne
 //                                        JavaScript Ziel der Kacheln; stapel = Tag (2026-12-10) oder sofar (bisher)
 //   /{lang}/leg{n}/                      Legislatur beider Räte, z. B. /de/leg52/ (12.12.2026)
+//   /{lang}/leg{n}/businesses/           Geschäfte der Legislatur beider Räte, nach Session gegliedert
 //   /{lang}/business/{businessId}/       ein Geschäft über Räte und Sessionen, z. B. /de/business/20260041/
 //   /{lang}/                             Startseite
 //   /{lang}/method/, /data/, /about/     Begleitseiten
@@ -33,6 +34,7 @@ export type Route =
   | { page: 'stories'; lang: Lang; sessionId: string; stack: string }
   | { page: 'businesses'; lang: Lang; sessionId: string }
   | { page: 'legislatureBoth'; lang: Lang; legislature: string }
+  | { page: 'legBusinesses'; lang: Lang; legislature: string }
   | { page: 'business'; lang: Lang; businessId: string }
   | { page: 'later'; lang: Lang; section: Section; council?: CouncilSlug; scope?: string }
   | { page: 'notFound'; lang: Lang }
@@ -60,6 +62,7 @@ export function parseRoute(pathname: string): Route {
   if (/^\d{4}$/.test(a) && b === 'stories' && parts.length === 4 && /^(\d{4}-\d{2}-\d{2}|sofar)$/.test(c))
     return { page: 'stories', lang, sessionId: a, stack: c }
   if (/^leg\d{2}$/.test(a) && parts.length === 2) return { page: 'legislatureBoth', lang, legislature: a.slice(3) }
+  if (/^leg\d{2}$/.test(a) && b === 'businesses' && parts.length === 3) return { page: 'legBusinesses', lang, legislature: a.slice(3) }
   if (a === 'business' && parts.length === 3 && /^[1-9]\d{0,11}$/.test(b)) return { page: 'business', lang, businessId: b }
   if ((a === 'nr' || a === 'sr') && b && /^(\d{4}|leg\d{2}|all)$/.test(b)) {
     if (!c) return { page: 'report', lang, council: a, scope: b }
@@ -95,6 +98,10 @@ export function legislaturePagePath(lang: Lang, legislature: string | number): s
   return `${base}${lang}/leg${legislature}/`
 }
 
+// Geschäfte der Legislatur beider Räte, nach Session gegliedert
+export function legBusinessesPath(lang: Lang, legislature: string | number): string {
+  return `${base}${lang}/leg${legislature}/businesses/`
+}
 
 export function businessPath(lang: Lang, businessId: string | number): string {
   return `${base}${lang}/business/${businessId}/`
@@ -103,6 +110,15 @@ export function businessPath(lang: Lang, businessId: string | number): string {
 export function sectionPath(lang: Lang, section: Section, council?: CouncilSlug, scope?: string): string {
   if (section === 'votes' && council && scope) return `${base}${lang}/${council}/${scope}/votes/`
   return `${base}${lang}/${section}/`
+}
+
+// Liste der Abstimmungen eines Berichts (nr-5216 oder nr-leg52) mit Filter, z. B. «?mehrheit=g.s»
+// (lib/voteFilter.ts); ohne Bericht null
+export function reportVotesPath(lang: Lang, report: string | null | undefined, search = ''): string | null {
+  if (!report) return null
+  const [council, scope] = report.split('-')
+  if ((council !== 'nr' && council !== 'sr') || !scope) return null
+  return `${base}${lang}/${council}/${scope}/votes/${search}`
 }
 
 export function workshopPath(lang: Lang, council: CouncilSlug, scope: string): string {
@@ -141,13 +157,14 @@ export const NAV_EVENT = 'monitor:navigate'
 // Parameter, die ein Link ohne eigene mitnimmt: Darstellungsparameter (?theme=, ?embed=) immer; der
 // Listenfilter ?q= gehört nur zu seiner Liste (Suche, 12.12.2026) und bleibt nur beim Wechsel der
 // Sprache auf derselben Seite, damit Adresse, Anzeige und noindex übereinstimmen. Ebenso die
-// Reihenfolge ?order= der Sessionsliste (14.12.2026)
+// Reihenfolge ?order= der Sessionsliste (14.12.2026) und die Filter, mit denen eine Zahl auf ihre
+// Abstimmungen führt (lib/voteFilter.ts)
+const LIST_PARAMS = ['q', 'order', 'mehrheit', 'geschaeft', 'gezaehlt', 'geschlossen']
 export function carriedSearch(fromPath: string, fromSearch: string, toPath: string): string {
   const keep = new URLSearchParams(fromSearch)
   const samePage = withLang(fromPath, 'de') === withLang(toPath, 'de')
   if (!samePage || parseRoute(fromPath).lang === parseRoute(toPath).lang) {
-    keep.delete('q')
-    keep.delete('order')
+    for (const k of LIST_PARAMS) keep.delete(k)
   }
   return keep.toString()
 }

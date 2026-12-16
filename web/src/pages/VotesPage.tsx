@@ -16,6 +16,9 @@ import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
 import { chronological } from '../lib/votes'
 import { Link } from '../layout/Link'
+import { FilterNote, useFilterParts } from '../layout/FilterNote'
+import { hasVoteFilter, matchesVoteFilter } from '../lib/voteFilter'
+import { useVoteFilter } from '../lib/useVoteFilter'
 import type { IndexedSession } from '../viz/Timeline'
 import { VoteDays } from './VoteDays'
 
@@ -24,7 +27,8 @@ const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 // Liste aller Abstimmungen einer Session: roter Kopf mit
 // Rat zum Umschalten, Filter (Suche, Session, Thema, Mehrheit, Reihenfolge), Legende der Muster und
 // die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
-// Sprachwechsel bleiben; gefilterte Ansichten ohne Index.
+// Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
+// ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
 export function VotesPage({ report, council, scope, sessions }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const [query, setQuery] = useSearchParam('q')
@@ -32,6 +36,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
   const [patternParam, setPattern] = useSearchParam('muster')
   const newestFirst = order !== 'old'
   const [topicParam, setTopic] = useTopicParam()
+  const [vf, clearVf] = useVoteFilter()
   const topic = activeTopic(report, topicParam)
   const all = useMemo(() => chronological(report.votes), [report])
   const patterns = patternsOf(report)?.items ?? []
@@ -40,11 +45,12 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
 
   const q = query.trim()
   usePageHead(
-    q || !newestFirst || patternSel != null
+    q || !newestFirst || patternSel != null || hasVoteFilter(vf)
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )
   const shown = all.filter((v) => {
+    if (!matchesVoteFilter(v, vf)) return false
     if (topic && !voteInTopic(report, v, topic)) return false
     if (patternSel != null) {
       const p = patternOfVoteIndex(v)
@@ -64,7 +70,8 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
   const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
-  const filtering = q !== '' || topic !== null || patternSel != null
+  const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
+  const filterParts = useFilterParts(vf, report.groups, vf.business != null ? report.businesses?.[String(vf.business)]?.number : null)
   const topics = topicFieldsOf(report)
 
   const councilSwitch = (
@@ -169,6 +176,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
         <p className="rd-status-line" aria-live="polite">
           {topic && `${topicLabel(report, topic, lang)} · `}
           {m.votes.shown(shown.length, all.length)}
+          <FilterNote parts={filterParts} />
           {filtering && (
             <button
               type="button"
@@ -177,6 +185,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
                 setQuery('')
                 setTopic(null)
                 setPattern('')
+                clearVf()
               }}
             >
               {m.votes.reset}
@@ -184,7 +193,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
           )}
         </p>
         {shown.length === 0 && <p className="state">{m.votes.none}</p>}
-        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== ''} newestFirst={newestFirst} level={3} />
+        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
       </PageSection>
     </main>
   )

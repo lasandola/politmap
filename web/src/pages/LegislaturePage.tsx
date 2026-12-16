@@ -11,6 +11,7 @@ import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { seasonOf, sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
+import { filterSearch } from '../lib/voteFilter'
 import { AgreementLadder } from '../viz/AgreementLadder'
 import { CouncilPatternCard } from '../viz/CouncilPatternCard'
 import { CrossTrend } from '../viz/CrossTrend'
@@ -77,7 +78,15 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
         titleAside={<CouncilSwitch council={council} scope={scope} />}
         aside={
           counted > 0 ? (
-            <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={null} mode="legislature" />
+            <SessionDeck
+              report={report}
+              patterns={patterns}
+              groups={groups}
+              perSession={perSession}
+              indexItems={null}
+              mode="legislature"
+              countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
+            />
           ) : (
             <div className="card card-l rd-hero-empty">
               <h2 className="bk-h bk-lead">{m.bilanz.headlineNone}</h2>
@@ -95,7 +104,16 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
             </span>
           )}
           <span>
-            <strong className="num">{counted}</strong> {m.bilanz.counted}
+            <strong className="num">
+              {counted > 0 ? (
+                <Link className="num-link" href={`${sectionPath(lang, 'votes', council, scope)}${filterSearch({ counted: true })}`} title={m.rd.filter.toList(counted)}>
+                  {counted}
+                </Link>
+              ) : (
+                counted
+              )}
+            </strong>{' '}
+            {m.bilanz.counted}
           </span>
           <span>{period}</span>
         </p>
@@ -115,6 +133,11 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
               return reportPath(lang, x.council, x.scope)
             }}
             minVotes={report.minVotes}
+            countHref={(majority) => `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`}
+            sessionCountHref={(id, majority) => {
+              const x = splitSessionId(id)
+              return `${sectionPath(lang, 'votes', x.council, x.scope)}${filterSearch({ majority })}`
+            }}
           />
           {/* Häppchen «Legislatur» bei den Mustern, nie im Kopf (Tafel IALegislatur) */}
           <LegislaturNugget council={report.council} legislature={legNumber} />

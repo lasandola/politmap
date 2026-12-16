@@ -1,16 +1,19 @@
 import { useState } from 'react'
-import type { CouncilKey, GroupCode, LocalizedText, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
-import { formatDay, listJoin, pick, useI18n } from '../i18n'
+import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
+import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { PageHero } from '../components/PageHero'
 import { ShareButton } from '../layout/ShareButton'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
+import { RdAccordion } from '../layout/RdParts'
+import { NumLink } from '../layout/NumLink'
+import { filterSearch } from '../lib/voteFilter'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
-import { type CouncilSlug, businessPath, reportPath } from '../lib/route'
+import { type CouncilSlug, businessPath, reportPath, reportVotesPath, sessionBusinessesPath } from '../lib/route'
 import { councilMajority, decisiveVote, finalOutcomes, finalSide, finalsForDisplay, sessionWeek, topTopics } from '../lib/sessionView'
 import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
 import { zurichDay } from '../lib/schedule'
@@ -106,7 +109,9 @@ export function SessionPage({ session }: { session: SessionBoth }) {
               {leadB.length ? (
                 <>
                   {leadA}
-                  <strong>{total}</strong>
+                  <strong>
+                    <Link href={sessionBusinessesPath(lang, session.sessionId)}>{total}</Link>
+                  </strong>
                   {leadB.join(total)}
                 </>
               ) : (
@@ -200,14 +205,14 @@ interface Part {
 
 // Was Session- und Legislaturseite beider Räte gemeinsam haben (pages/LegislatureBothPage.tsx)
 interface Shared {
-  session: Pick<SessionBoth, 'councils'>
+  session: Pick<SessionBoth, 'councils'> & { reports?: Partial<Record<CouncilKey, string>> }
   councils: CouncilKey[]
 }
 
 // Karten «Zu den Räten»: Anzahlen und häufigste Mehrheit je Rat, Knopf zur Seite des Rats
 // bare: Rat nur als Kapsel, ohne Anzahlen daneben
 export function CouncilCards({ session, councils, cta, bare = false }: Shared & { cta: (c: CouncilKey) => { href: string; label: string }; bare?: boolean }) {
-  const { m } = useI18n()
+  const { lang, m } = useI18n()
   return (
     <div className="sx-councils">
       {councils.map((c) => {
@@ -215,6 +220,7 @@ export function CouncilCards({ session, councils, cta, bare = false }: Shared & 
         const maj = councilMajority(x)
         const t = maj ? m.sessionPage.majTogether(maj.count, maj.counted) : null
         const link = cta(c)
+        const listHref = maj && !maj.tied ? reportVotesPath(lang, session.reports?.[c], filterSearch({ majority: maj.majority })) : null
         return (
           <article key={c} className="biz-card sx-council">
             {bare ? (
@@ -230,7 +236,7 @@ export function CouncilCards({ session, councils, cta, bare = false }: Shared & 
             {t && (
               <p className="sx-note">
                 {t.before}
-                <strong>{t.strong}</strong>
+                <strong>{maj && listHref ? <NumLink text={t.strong} n={maj.count} href={listHref} /> : t.strong}</strong>
                 {t.after}
               </p>
             )}
@@ -283,14 +289,32 @@ function CouncilMajority({ council, label }: { council: SessionBothCouncil; labe
   )
 }
 
+// Anzahl je Rat als Link zur Liste dieser Abstimmungen; bei Gleichstand mehrerer Muster ohne Link
 function MajorityNote({ session, councils }: Shared) {
-  const { m } = useI18n()
+  const { lang, m } = useI18n()
   const parts = councils.flatMap((c) => {
     const maj = councilMajority(session.councils[c]!)
-    return maj ? [m.sessionPage.majIn[COUNCIL[c]](maj.count, maj.counted)] : []
+    return maj ? [{ c, maj, text: m.sessionPage.majIn[COUNCIL[c]](maj.count, maj.counted) }] : []
   })
   if (!parts.length) return null
-  return <p className="sx-note">{cap(m.sessionPage.majNote(parts.join(', ')))}</p>
+  // Satz mit Markern statt der Teile, dann die Teile mit Link an ihre Stelle
+  const MARK = '\u0000'
+  const [head, ...tail] = cap(m.sessionPage.majNote(parts.map(() => MARK).join(', '))).split(MARK)
+  return (
+    <p className="sx-note">
+      {head}
+      {parts.map((x, i) => {
+        const href = x.maj.tied ? null : reportVotesPath(lang, session.reports?.[x.c], filterSearch({ majority: x.maj.majority }))
+        const text = i === 0 && !head ? cap(x.text) : x.text
+        return (
+          <span key={x.c}>
+            <NumLink text={text} n={x.maj.count} href={href} />
+            {tail[i]}
+          </span>
+        )
+      })}
+    </p>
+  )
 }
 
 // «Schlussabstimmungen»: Anzahl Erlasse, ein Kästchen pro Erlass in der Folge der Karten, gefüllt
@@ -370,10 +394,29 @@ export function MostStat({ session, councils }: Shared) {
   }
   const tied = (t: (typeof tops)[number]['t']) => (t.tiedWith.length ? ` ${m.sessionPage.mostTied(t.tiedWith.length)}` : '')
   const same = tops.length === 2 && tops[0].t.businessId === tops[1].t.businessId
+  const parts = listParts(
+    tops.map((x) => String(x.t.counted)),
+    m,
+  )
   return (
     <article className="biz-card sx-stat">
       <p className="field-label">{m.sessionPage.mostLabel}</p>
-      <p className="kpi-value sx-kpi">{tops.length ? listJoin(tops.map((x) => String(x.t.counted)), m) : '0'}</p>
+      <p className="kpi-value sx-kpi">
+        {tops.length
+          ? parts.map((p, i) => {
+              if (p.type !== 'element') return <span key={i}>{p.value}</span>
+              const x = tops[parts.slice(0, i).filter((q) => q.type === 'element').length]
+              const href = x && !x.t.tiedWith.length ? reportVotesPath(lang, session.reports?.[x.c], filterSearch({ business: x.t.businessId, counted: true })) : null
+              return href ? (
+                <Link key={i} className="num-link" href={href} title={m.rd.filter.toList(x!.t.counted)}>
+                  {p.value}
+                </Link>
+              ) : (
+                <span key={i}>{p.value}</span>
+              )
+            })
+          : '0'}
+      </p>
       {tops.length ? (
         <p className="sx-note">
           {m.sessionPage.mostCounted(tops.every((x) => x.t.counted === 1))}{' '}
@@ -540,12 +583,17 @@ function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; counc
   )
 }
 
-// «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen (Mehrfachzählung im Untertitel)
-export function Topics({ session, sub }: { session: { topicFields: { id: string; label: LocalizedText; businesses: number }[] }; sub: string }) {
+// «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen (Mehrfachzählung im
+// Untertitel), als Aufklapper: weisse Karte mit Haarlinie, darin die Erlasse dieses
+// Themas aus den Schlussabstimmungen (graue Einträge) und der Link zur Geschäftsliste mit diesem Thema,
+// die genau diese Anzahl zeigt.
+export function Topics({ session, sub }: { session: SessionBoth; sub: string }) {
   const { lang, m } = useI18n()
+  const [open, setOpen] = useState<Record<string, boolean>>({})
   const top = topTopics(session.topicFields, (f) => pick(f.label, lang), m.locale, TOPICS)
   if (!top.length) return null
-  const max = top[0].businesses
+  const finals = finalsForDisplay(session.finals)
+  const list = sessionBusinessesPath(lang, session.sessionId)
   return (
     <section className="b-block" aria-labelledby="sx-topics-h">
       <div className="b-block-head">
@@ -554,23 +602,62 @@ export function Topics({ session, sub }: { session: { topicFields: { id: string;
           <p className="b-sub">{sub}</p>
         </div>
       </div>
-      <ol className="sx-topics">
-        {top.map((f) => (
-          <li key={f.id}>
-            <span className="sx-ti">
-              <TopicIcon id={f.id} />
-            </span>
-            <span className="sx-tl">{pick(f.label, lang)}</span>
-            <span className="bar" aria-hidden="true">
-              <span style={{ width: `${(f.businesses / max) * 100}%` }} />
-            </span>
-            <span className="n num">
-              <span aria-hidden="true">{f.businesses}</span>
-              <span className="visually-hidden">{`${m.punct.colon}${m.sessionPage.businesses(f.businesses)}`}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className="sx-topic-acc">
+        {top.map((f, i) => {
+          const own = finals.filter((x) => x.topicFields.includes(f.id))
+          const isOpen = open[f.id] ?? i === 0
+          return (
+            <RdAccordion
+              key={f.id}
+              id={`sx-topic-${f.id}`}
+              count={m.sessionPage.businesses(f.businesses)}
+              title={pick(f.label, lang)}
+              icon={<TopicIcon id={f.id} />}
+              open={isOpen}
+              onToggle={() => setOpen((x) => ({ ...x, [f.id]: !isOpen }))}
+            >
+              {own.length > 0 ? (
+                <ul className="sx-topic-items" aria-label={m.rd.topicAcc.finalsLabel}>
+                  {own.map((x) => (
+                    <TopicFinal key={`${x.businessId}-${x.draft?.number ?? ''}`} f={x} />
+                  ))}
+                </ul>
+              ) : (
+                <p className="rd-small">{m.rd.topicAcc.finalsNone}</p>
+              )}
+              <p className="sx-topic-more">
+                <Link className="btn btn-secondary" href={`${list}?thema=${encodeURIComponent(f.id)}`}>
+                  {m.rd.topicAcc.all(f.businesses)} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </RdAccordion>
+          )
+        })}
+      </div>
+      <p className="sx-topic-all">
+        <Link href={list}>
+          {m.rd.list.title(sessionTitle(session, lang, m))} <span aria-hidden="true">→</span>
+        </Link>
+      </p>
     </section>
+  )
+}
+
+// Eintrag im Aufklapper: Schlussabstimmung, Nummer, Titel des Erlasses, Ergebnis je Rat in Worten
+function TopicFinal({ f }: { f: SessionBothFinal }) {
+  const { lang, m } = useI18n()
+  const title = pick(f.draft?.title, lang).trim() || pick(f.title, lang).trim()
+  const outcomes = finalOutcomes(f)
+  const same = outcomes.length === 2 && outcomes[0].outcome === outcomes[1].outcome
+  const foot = same ? m.sessionPage.outcomeIn[outcomes[0].outcome].both : outcomes.map((o) => m.sessionPage.outcomeIn[o.outcome][COUNCIL[o.council]]).join(', ')
+  return (
+    <li className="sx-topic-item">
+      <span className="tag tag-outline sx-topic-type">{m.voteType.final}</span>
+      {f.number && <span className="rd-small num">{f.number}</span>}
+      <Link className="sx-topic-t" href={businessPath(lang, f.businessId)}>
+        {title}
+      </Link>
+      {foot && <span className="sx-topic-res">{cap(foot)}</span>}
+    </li>
   )
 }

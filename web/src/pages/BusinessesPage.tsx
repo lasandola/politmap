@@ -184,7 +184,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
   )
 }
 
-function BusinessCard({
+export function BusinessCard({
   item,
   scope,
   councilSel,

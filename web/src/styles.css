@@ -4369,3 +4369,49 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .rd-seg { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 640px) { .rd-seg { border-radius: 22px; } .rd-seg-item { white-space: normal; text-align: center; } }
 @media (max-width: 640px) { .rd-lead-main { flex-wrap: wrap; } }
+
+/* Zahl als Link zur Liste genau dieser Abstimmungen (lib/voteFilter.ts): Farbe der Zahl, unterstrichen */
+.num-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.num-link:hover { color: inherit; text-decoration-thickness: 2px; }
+.kpi-value.num-link, .home-slide-value.num-link { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.rd-filter-note { color: var(--ink); font-weight: 600; }
+/* Muster-Zeilen: Knopf über die ganze Zeile, nur die Anzahl liegt als Link darüber */
+.pr-row { position: relative; }
+.pr-pick { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.pr-row > :not(.pr-pick) { pointer-events: none; }
+.pr-row .num-link { position: relative; z-index: 1; pointer-events: auto; }
+.pr-row:has(.pr-pick:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pr-pick:focus-visible { outline: none; }
+
+/* Hinweis «Neu hier?» unter dem Kopf der Unterseiten: ruhig, ohne Lila */
+.new-here { background: var(--surface); border-bottom: 1px solid var(--rule); }
+.new-here-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding-block: 4px; }
+.new-here-text { margin: 0; font: 400 14px/1.4 var(--font); color: var(--sec); }
+.new-here-text a { color: var(--ink); font-weight: 600; }
+.new-here-close { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sec); cursor: pointer; }
+.new-here-close:hover { color: var(--ink); background: var(--bg); }
+.new-here.is-inline { border: var(--hairline); border-radius: var(--r-m, 12px); margin: 0 0 24px; }
+.new-here.is-inline .new-here-in { padding-inline: 16px 12px; }
+
+/* Abstimmungen der Legislatur mit rotem Kopf */
+.ls-page .ls-wrap { padding-block: 28px 56px; }
+.ls-cap-wait { min-width: 220px; min-height: 30px; }
+
+/* Themen der Session als Aufklapper (weiss mit Haarlinie, Einträge Grau 10) */
+.sx-topic-acc { display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
+.rd-acc-ti { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.rd-acc-icon { flex: none; display: inline-flex; }
+.rd-acc-icon .topic-icon { width: 26px; height: 26px; color: var(--ink); }
+.sx-topic-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sx-topic-item { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: 6px 12px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.sx-topic-t { grid-column: 1 / -1; font: 600 16px/1.35 var(--font); overflow-wrap: anywhere; }
+.sx-topic-res { grid-column: 1 / -1; font: 400 14px/1.35 var(--font); color: var(--sec); }
+.sx-topic-type { justify-self: start; }
+.sx-topic-more { margin: 4px 0 0; }
+.sx-topic-all { margin: 16px 0 0; font-weight: 600; }
+
+/* Geschäfte der Legislatur: Sessionen als Aufklapper */
+.lb-sessions .rd-cards { margin: 0; }
+.lb-more { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+/* Handy: die Zeilen der Tage wie die übrigen Listenzeilen (die Spalten oben gelten erst ab 641 px) */
+@media (max-width: 640px) { .rd-days .rd-row { grid-template-columns: minmax(0, 1fr) auto 18px; } }

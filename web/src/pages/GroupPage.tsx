@@ -7,7 +7,9 @@ import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf } from '../lib/patterns'
-import { type CouncilSlug, groupPath, reportPath } from '../lib/route'
+import { type CouncilSlug, groupPath, reportPath, sectionPath } from '../lib/route'
+import { filterSearch } from '../lib/voteFilter'
+import { NumLink } from '../layout/NumLink'
 import { sessionTitle } from '../lib/sessions'
 import { useStandHeads } from '../lib/standHeads'
 import { GeschlossenFigure, Nugget } from '../viz/Nugget'
@@ -129,8 +131,16 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
 
       <PageSection id="unity" title={m.group.unityTitle} sub={m.group.unitySub} tone="grey">
         <div className="rd-unity">
-          <UnityValue report={report} code={g.code} label={m.group.legShort} note={m.group.unitySub} />
-          {session && <UnityValue report={session} code={g.code} label={m.group.sessionLabel(sessionName ?? '', session.status === 'provisional')} note={m.group.unityNote} />}
+          <UnityValue report={report} code={g.code} label={m.group.legShort} note={m.group.unitySub} href={`${sectionPath(lang, 'votes', council, `leg${report.legislature}`)}${filterSearch({ unanimous: g.code })}`} />
+          {session && (
+            <UnityValue
+              report={session}
+              code={g.code}
+              label={m.group.sessionLabel(sessionName ?? '', session.status === 'provisional')}
+              note={m.group.unityNote}
+              href={`${sectionPath(lang, 'votes', council, scope)}${filterSearch({ unanimous: g.code })}`}
+            />
+          )}
         </div>
         <Nugget id="geschlossen" figure={() => <GeschlossenFigure />} />
       </PageSection>
@@ -190,7 +200,7 @@ function pairShare(report: ReportHead, a: GroupCode, b: GroupCode): number | nul
 }
 
 // Geschlossenheit: gezählte Abstimmungen, in denen alle Anwesenden gleich stimmten, als Anzahl
-function UnityValue({ report, code, label, note }: { report: ReportHead; code: GroupCode; label: string; note: string }) {
+function UnityValue({ report, code, label, note, href }: { report: ReportHead; code: GroupCode; label: string; note: string; href: string }) {
   const { m } = useI18n()
   const u = report.unity.find((x) => x.group === code)
   if (!u || !u.of) return null
@@ -198,7 +208,9 @@ function UnityValue({ report, code, label, note }: { report: ReportHead; code: G
   return (
     <div className="card card-l rd-unity-item">
       <span className="rd-small">{label}</span>
-      <span className="rd-unity-value num">{m.bilanz.of(u.unanimous, u.of)}</span>
+      <span className="rd-unity-value num">
+        <NumLink text={m.bilanz.of(u.unanimous, u.of)} n={u.unanimous} href={u.unanimous > 0 ? href : null} />
+      </span>
       <span className="rd-small">{note}</span>
     </div>
   )
