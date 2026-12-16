@@ -1,9 +1,9 @@
 """KI-Texte im Export gegen content/businesses (checks/texts.py, docs/texte.md).
 
-Freigabe pro Textart und Freigabe von Hand (config/texts.yaml 0.17.0): Die Testdaten sind von
-Hand gebaut, nach «Ablage und Status», «Für den Export», «Freigabe pro Textart», «Freigabe von
-Hand» und «KI-Prüfung pro Textart». Jeder Fall mit Fehler ist eine Mutationsprobe: ein
-absichtlich falscher Export, der rot werden muss.
+Freigabe pro Textart und Freigabe von Hand (config/texts.yaml 0.17.0, übersteuerte harte Regeln
+seit 0.18.0): Die Testdaten sind von Hand gebaut, nach «Ablage und Status», «Für den Export»,
+«Freigabe pro Textart», «Freigabe von Hand» und «KI-Prüfung pro Textart». Jeder Fall mit Fehler
+ist eine Mutationsprobe: ein absichtlich falscher Export, der rot werden muss.
 
 Vergleich mit der Datei nach texts.fileHash («Freigabe pro Textart», Nachrechnung): `run`
 schreibt die Datei und setzt fileHash im Export auf den Hash ihrer Bytes (voller Vergleich),
@@ -24,7 +24,14 @@ import yaml
 
 from checks.config import CONFIG
 from checks.findings import Findings
-from checks.texts import check_texts, file_hash, hand_released, kind_hash, lang_hash
+from checks.texts import (
+    check_texts,
+    file_hash,
+    hand_released,
+    kind_hash,
+    lang_hash,
+    overridden_rules,
+)
 
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
@@ -72,18 +79,28 @@ def stored(status: str = "warn", rules=(), ai: dict | None = None, kinds=None) -
     return doc
 
 
-def approved(kind: str, langs=LANGS, date: object = "2026-12-16", file: dict | None = None):
-    """Eintrag review.kinds[kind] mit gültigen Hashes der Sätze (nach der Doku gerechnet)."""
+def approved(
+    kind: str,
+    langs=LANGS,
+    date: object = "2026-12-16",
+    file: dict | None = None,
+    overrides: object = None,
+):
+    """Eintrag review.kinds[kind] mit gültigen Hashes der Sätze (nach der Doku gerechnet).
+    overrides: übersteuerte harte Regeln {Sprache: [Regeln]} (seit 0.18.0), None: ohne Feld."""
     texts = (file or {}).get("texts") or {
         lang: {k: sentences(k, lang) for k in KINDS} for lang in LANGS
     }
-    return {
+    out = {
         "status": "approved",
         "date": date,
         "languages": list(langs),
         "hashes": {lang: doc_hash(texts[lang][kind]) for lang in langs},
         "edited": [],
     }
+    if overrides is not None:
+        out["overrides"] = overrides
+    return out
 
 
 def rule(check: str, kind: str | None, lang: str | None = None, level: str = "fail") -> dict:
@@ -330,7 +347,8 @@ def test_hard_finding_released_by_hand_is_error(tmp_path):
     # Meldung ohne Satztext und ohne Detail, mit Regel, Sprache und «hart»
     f = run(report(export_texts(file, review_kinds=kinds)), file, tmp_path / "b")
     msg = f.errors()[0].message
-    assert "person_name (de, hart)" in msg and "Testbefund" not in msg and "Satz" not in msg
+    assert "person_name (de, hart, nicht übersteuert)" in msg
+    assert "Testbefund" not in msg and "Satz" not in msg
 
 
 def test_soft_finding_without_kind_needs_full_release(tmp_path):
@@ -392,6 +410,232 @@ def test_without_per_kind_release_hand_release_does_not_count(tmp_path):
     kinds = {"summary": {"date": "2026-12-16", "languages": list(LANGS)}}
     found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path, cfg))
     assert "text_withheld" in found
+
+
+# Harte Regeln von Hand übersteuern (config/texts.yaml 0.18.0) -------------------------------
+
+ALL = {"date": "2026-12-16", "languages": list(LANGS)}
+SUMMARY = "nr-5216: businesses[26.001].texts.summary"
+
+
+def test_overridden_rules_follow_doc():
+    """O(K, L): Einträge von overrides[L], die Text sind, nur bei approved und L in H(K); sonst
+    leer (overrides fehlt, kein Objekt, overrides[L] keine Liste)."""
+    file = stored()
+    entry = approved("summary", overrides={"de": ["person_name", 7], "fr": ["fact_marker"]})
+    entry["hashes"]["fr"] = "000000000000"  # fr nicht mehr gültig freigegeben
+    file["review"]["kinds"] = {
+        "summary": entry,
+        "teaser": approved("teaser", ("de",), overrides={"de": "person_name", "fr": ["x"]}),
+        "summaryEasy": {**approved("summaryEasy", overrides={"de": ["x"]}), "status": "rejected"},
+    }
+    got = overridden_rules(file, hand_released(file, LANGS), LANGS)
+    assert got == {
+        "teaser": {"de": set(), "fr": set(), "it": set()},
+        "summary": {"de": {"person_name"}, "fr": set(), "it": set()},
+        "summaryEasy": {"de": set(), "fr": set(), "it": set()},
+    }
+    file["review"]["kinds"]["summary"]["overrides"] = ["de"]
+    got = overridden_rules(file, hand_released(file, LANGS), LANGS)
+    assert got["summary"] == {"de": set(), "fr": set(), "it": set()}
+
+
+def test_overridden_hard_finding_is_allowed(tmp_path):
+    """Beispiel der Doku: sentence_without_fact an summary in de, summary voll gültig freigegeben
+    mit overrides {de: [sentence_without_fact]}: Die Zusammenfassung darf erscheinen, Export warn,
+    review.kinds in der Form {date, languages}."""
+    file = stored(
+        "fail",
+        [rule("sentence_without_fact", "summary", "de")],
+        kinds={"summary": approved("summary", overrides={"de": ["sentence_without_fact"]})},
+    )
+    rep = report(export_texts(file, review_kinds={"summary": ALL}))
+    assert errors(run(rep, file, tmp_path)) == {}
+    # Ohne KI-Prüfung: voll von Hand freigegebene Textarten brauchen keine (Schritt 5)
+    bare = copy.deepcopy(file)
+    del bare["checks"]["ai"]
+    bare["review"]["kinds"].update(teaser=approved("teaser"), summaryEasy=approved("summaryEasy"))
+    rep = report(export_texts(bare, ai=False, review_kinds={kind: ALL for kind in KINDS}))
+    assert errors(run(rep, bare, tmp_path / "ohne_ki")) == {}
+    # Mutationsprobe: einfache Sprache nicht freigegeben, ohne KI-Prüfung nicht erlaubt
+    del bare["review"]["kinds"]["summaryEasy"]
+    rep = report(export_texts(bare, ai=False, review_kinds={k: ALL for k in KINDS[:2]}))
+    found = errors(run(rep, bare, tmp_path / "ohne_ki_b"))
+    assert found == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda e: e.__setitem__("overrides", {"fr": ["sentence_without_fact"]}),
+        lambda e: e.__setitem__("overrides", {"de": ["fact_marker"]}),
+        lambda e: e.pop("overrides"),
+        lambda e: e.__setitem__("overrides", {"de": "sentence_without_fact"}),
+        lambda e: e.__setitem__("overrides", ["sentence_without_fact"]),
+    ],
+    ids=["andere_sprache", "andere_regel", "ohne_overrides", "keine_liste", "kein_objekt"],
+)
+def test_hard_finding_not_overridden_is_error(tmp_path, mutate):
+    """Mutationsprobe (Doku): overrides einer anderen Sprache oder einer anderen Regel, ohne
+    overrides oder in falscher Form: Die erschienene Zusammenfassung ist rot."""
+    entry = approved("summary", overrides={"de": ["sentence_without_fact"]})
+    mutate(entry)
+    file = stored(
+        "fail", [rule("sentence_without_fact", "summary", "de")], kinds={"summary": entry}
+    )
+    rep = report(export_texts(file, review_kinds={"summary": ALL}))
+    f = run(rep, file, tmp_path)
+    assert errors(f) == {"text_withheld": [SUMMARY]}
+    msg = f.errors()[0].message
+    assert "sentence_without_fact (de, hart, nicht übersteuert)" in msg and "Testbefund" not in msg
+    # Gegenprobe: mit gesperrter Zusammenfassung ist derselbe Export richtig
+    ok = report(export_texts(file, withheld=("summary",)))
+    assert errors(run(ok, file, tmp_path / "gesperrt")) == {}
+
+
+def test_override_without_valid_release_is_error(tmp_path):
+    """Hash für de veraltet (Satz nach der Freigabe geändert): de nicht in H(K), also ist auch
+    overrides[de] ungültig, der harte Befund sperrt. Export mit H(K) = fr, it."""
+    entry = approved("summary", overrides={"de": ["sentence_without_fact"]})
+    entry["hashes"]["de"] = doc_hash([{"text": "Früherer Satz.", "facts": ["f1"]}])
+    file = stored(
+        "fail", [rule("sentence_without_fact", "summary", "de")], kinds={"summary": entry}
+    )
+    partial = {"summary": {"date": "2026-12-16", "languages": ["fr", "it"]}}
+    f = run(report(export_texts(file, review_kinds=partial)), file, tmp_path)
+    assert errors(f) == {"text_withheld": [SUMMARY]}
+    assert "sentence_without_fact (de, hart, nicht übersteuert)" in f.errors()[0].message
+    # de nicht unter languages der Freigabe: ebenso ungültig
+    entry = approved("summary", ("fr", "it"), overrides={"de": ["sentence_without_fact"]})
+    file["review"]["kinds"] = {"summary": entry}
+    found = errors(run(report(export_texts(file, review_kinds=partial)), file, tmp_path / "b"))
+    assert found == {"text_withheld": [SUMMARY]}
+    # Abgelehnt mit overrides: nie erschienen
+    file["review"]["kinds"] = {"summary": {**REJECTED, "overrides": {"de": ["x"]}}}
+    found = errors(run(report(export_texts(file)), file, tmp_path / "c"))
+    assert found == {"text_withheld": [SUMMARY]}
+
+
+def test_other_hard_rule_blocks_again(tmp_path):
+    """Übersteuert ist nur die genannte Regel: ein harter Befund einer anderen Regel sperrt."""
+    file = stored(
+        "fail",
+        [rule("sentence_without_fact", "summary", "de"), rule("person_name", "summary", "de")],
+        kinds={"summary": approved("summary", overrides={"de": ["sentence_without_fact"]})},
+    )
+    f = run(report(export_texts(file, review_kinds={"summary": ALL})), file, tmp_path)
+    assert errors(f) == {"text_withheld": [SUMMARY]}
+    msg = f.errors()[0].message
+    assert "person_name (de, hart, nicht übersteuert)" in msg and "sentence_without_fact" not in msg
+    entry = file["review"]["kinds"]["summary"]
+    entry["overrides"] = {"de": ["person_name", "sentence_without_fact"]}
+    rep = report(export_texts(file, review_kinds={"summary": ALL}))
+    assert errors(run(rep, file, tmp_path / "beide")) == {}
+
+
+def test_hard_finding_without_lang_needs_override_in_every_language(tmp_path):
+    """Befund an K ohne lang gilt für jede Sprache: übersteuert erst mit dem check in O(K, L)
+    jeder Sprache."""
+    every = {lang: ["fact_marker"] for lang in LANGS}
+    file = stored(
+        "fail",
+        [rule("fact_marker", "summary")],
+        kinds={"summary": approved("summary", overrides=every)},
+    )
+    rep = report(export_texts(file, review_kinds={"summary": ALL}))
+    assert errors(run(rep, file, tmp_path)) == {}
+    file["review"]["kinds"]["summary"]["overrides"] = {"de": ["fact_marker"], "fr": ["fact_marker"]}
+    f = run(rep, file, tmp_path / "ohne_it")
+    assert errors(f) == {"text_withheld": [SUMMARY]}
+    assert "fact_marker (it, hart, nicht übersteuert)" in f.errors()[0].message
+
+
+def test_hard_finding_without_kind_needs_full_release_and_every_language(tmp_path):
+    """Harter Befund ohne Textart (Schritt 4): K muss voll von Hand freigegeben sein und den check
+    in O(K, L) jeder Sprache haben; die Sprache des Befunds spielt dafür keine Rolle."""
+    every = {lang: ["quote_not_found"] for lang in LANGS}
+    full = {kind: approved(kind, overrides=every) for kind in KINDS}
+    file = stored("fail", [rule("quote_not_found", None, "de")], kinds=full)
+    rep = report(export_texts(file, review_kinds={kind: ALL for kind in KINDS}))
+    assert errors(run(rep, file, tmp_path)) == {}
+    # Mutationsprobe: summaryEasy übersteuert nur in de (der Sprache des Befunds)
+    file["review"]["kinds"]["summaryEasy"]["overrides"] = {"de": ["quote_not_found"]}
+    f = run(rep, file, tmp_path / "nur_de")
+    assert errors(f) == {"text_withheld": ["nr-5216: businesses[26.001].texts.summaryEasy"]}
+    assert "nicht übersteuert in fr, it" in f.errors()[0].message
+    # Gegenprobe: dieselbe Datei mit gesperrter einfacher Sprache ist richtig
+    two = {kind: ALL for kind in KINDS[:2]}
+    ok = report(export_texts(file, withheld=("summaryEasy",), review_kinds=two))
+    assert errors(run(ok, file, tmp_path / "gesperrt")) == {}
+    # Mutationsprobe: Zusammenfassung übersteuert überall, aber nur in de und fr freigegeben
+    file["review"]["kinds"]["summary"] = approved("summary", ("de", "fr"), overrides=every)
+    two["summary"] = {"date": "2026-12-16", "languages": ["de", "fr"]}
+    ok = report(export_texts(file, withheld=("summaryEasy",), review_kinds=two))
+    f = run(ok, file, tmp_path / "nicht_voll")
+    assert errors(f) == {"text_withheld": [SUMMARY]}
+    assert "Textart nicht voll freigegeben" in f.errors()[0].message
+
+
+@pytest.mark.parametrize(
+    ("finding", "texts_de"),
+    [
+        (rule("missing_text", "summary", "de"), None),
+        (rule("missing_text", "summary", "de"), []),
+        (rule("missing_text", "summary"), None),
+        (rule("missing_text", None), None),
+    ],
+    ids=["an_k", "ohne_satz", "ohne_lang", "ohne_textart"],
+)
+def test_missing_text_is_never_overridden(tmp_path, finding, texts_de):
+    """missing_text lässt sich nie übersteuern, auch mit gültiger Freigabe und der Regel unter
+    overrides in jeder Sprache (Freigabe von Hand, Schritt 3)."""
+    file = stored("fail", [finding])
+    if texts_de is not None:
+        file["texts"]["de"]["summary"] = texts_de
+    every = {lang: ["missing_text"] for lang in LANGS}
+    file["review"]["kinds"] = {kind: approved(kind, file=file, overrides=every) for kind in KINDS}
+    kinds = {kind: ALL for kind in KINDS}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert SUMMARY in found.pop("text_withheld")
+    assert found == ({"text_language_missing": [SUMMARY]} if texts_de == [] else {})
+
+
+def test_hard_checks_missing_every_rule_can_be_overridden(tmp_path):
+    """Ohne review.hard_checks ist jede Regel hart und lässt sich übersteuern."""
+    cfg = copy.deepcopy(CFG)
+    cfg["review"].pop("hard_checks")
+    entry = approved("summary", overrides={"de": ["number_not_in_quotes"]})
+    file = stored("fail", [rule("number_not_in_quotes", "summary", "de")], kinds={"summary": entry})
+    rep = report(export_texts(file, review_kinds={"summary": ALL}))
+    assert errors(run(rep, file, tmp_path, cfg)) == {}
+    entry["overrides"] = {"fr": ["number_not_in_quotes"]}
+    assert errors(run(rep, file, tmp_path / "b", cfg)) == {"text_withheld": [SUMMARY]}
+
+
+def test_overrides_not_in_export(tmp_path):
+    """review.kinds im Export behält die Form {date, languages}; overrides stehen nicht darin."""
+    file = stored(
+        "fail",
+        [rule("sentence_without_fact", "summary", "de")],
+        kinds={"summary": approved("summary", overrides={"de": ["sentence_without_fact"]})},
+    )
+    kinds = {"summary": {**ALL, "overrides": {"de": ["sentence_without_fact"]}}}
+    found = errors(run(report(export_texts(file, review_kinds=kinds)), file, tmp_path))
+    assert found == {"text_review_kinds": ["nr-5216: businesses[26.001].texts.review.kinds"]}
+
+
+def test_without_file_hash_overrides_count(tmp_path):
+    """fileHash fehlt, gleiche Sätze: Auch der eingeschränkte Vergleich hebt übersteuerte harte
+    Befunde auf (erster Punkt der Nachrechnung), andere nicht."""
+    entry = approved("summary", overrides={"de": ["sentence_without_fact"]})
+    file = stored(
+        "fail", [rule("sentence_without_fact", "summary", "de")], kinds={"summary": entry}
+    )
+    rep = report(export_texts(file))
+    assert errors(run(rep, file, tmp_path, file_hash=None)) == {}
+    entry["overrides"] = {"fr": ["sentence_without_fact"]}
+    found = errors(run(rep, file, tmp_path / "b", file_hash=None))
+    assert found == {"text_withheld": [SUMMARY]}
 
 
 # Ablehnung ----------------------------------------------------------------------------------

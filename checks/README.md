@@ -101,10 +101,11 @@ amtlichen Feld stehen, das es nennt (Feldpfade aus `config/texts.yaml`, Vergleic
 und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum). Ob ein Satz
 sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
 
-Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, `texts.py`):
-Grundlage ist allein `docs/texte.md`, Abschnitte «Für den Export», «Freigabe pro Textart» mit
-«Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro Textart», dazu `review.hard_checks`,
-`release.per_kind` und `checks.levels` aus der Konfiguration. An jedem Export: Eine gesperrte
+Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, übersteuerte harte
+Regeln ab 0.18.0, `texts.py`): Grundlage ist allein `docs/texte.md`, Abschnitte «Für den
+Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro
+Textart», dazu `review.hard_checks`, `release.per_kind` und `checks.levels` aus der
+Konfiguration. An jedem Export: Eine gesperrte
 Textart (`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, und der Status ist
 `warn`; `review.kinds` nennt nur erschienene Textarten, mit Datum und Sprachen in der
 Reihenfolge de, fr, it. Mit der Datei `content/businesses/<id>.yaml` vergleicht die Prüfung je
@@ -114,8 +115,9 @@ Bytes der Datei):
 - **gleich der Datei** (voller Vergleich): Die Sätze jeder erschienenen Textart sind die der
   Datei (Text ohne Leerraum am Rand, in jeder Sprache dieselbe Folge, Belege zählen nicht). Jede
   erschienene Textart hat nur Befunde fail, die die Regel aufhebt (weich und in jeder Sprache,
-  für die sie gelten, gültig von Hand freigegeben; ohne Textart: weich und die Textart voll
-  freigegeben), sie ist nicht abgelehnt, bei Datei `fail` hat jede nicht voll freigegebene
+  für die sie gelten, gültig von Hand freigegeben; hart und in jeder solchen Sprache übersteuert;
+  ohne Textart: weich und die Textart voll freigegeben, oder hart, die Textart voll freigegeben
+  und in jeder Sprache übersteuert), sie ist nicht abgelehnt, bei Datei `fail` hat jede nicht voll freigegebene
   Textart eine KI-Prüfung aus einer anderen Familie, mit
   `kindHashes` für diese Textart aktuell, und mit gesperrter Zusammenfassung nennt eine
   erschienene einfache Sprache bei einem Vorstoss mit `responseProposal` unter `source.fields` in
@@ -132,6 +134,16 @@ Bytes der Datei):
   Release): kein Vergleich, auch nicht der gesperrten Textarten ohne KI-Prüfung, nur der Hinweis
   `text_file_not_compared`.
 
+Übersteuert (seit 0.18.0): O(K, L) sind die Einträge von `review.kinds[K].overrides[L]` der
+Datei, die Text sind, nur bei `status` `approved` und L in H(K), also mit gültigem Hash der
+Sätze von L (`texts.overridden_rules`); sonst leer, auch wenn `overrides` kein Objekt oder
+`overrides[L]` keine Liste ist. Ein harter Befund an K ist für L aufgehoben, wenn sein `check`
+in O(K, L) steht, ohne `lang` erst mit dem `check` in O(K, L) jeder Sprache; ohne Textart nur
+in einer voll freigegebenen Textart mit dem `check` in O(K, L) jeder Sprache (die Sprache des
+Befunds zählt nicht). `missing_text` ist nie übersteuert, auch wenn es unter `overrides` steht.
+Fehlt `review.hard_checks`, ist jede Regel hart und lässt sich so übersteuern. `overrides`
+stehen nicht im Export: `review.kinds` dort behält die Form `{date, languages}`.
+
 Der Hash der Sätze (Freigabe je Sprache, `kindHashes` je Textart) wird nach der Doku selbst
 gerechnet. Ohne `kindHashes` gilt der Befund `ai_check_outdated` der Datei, weil die Doku die
 Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der Pipeline
@@ -139,7 +151,7 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 
 | Kennung | Befund |
 |---|---|
-| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, hart oder weich, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8), nie mit Satztext |
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8), nie mit Satztext |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
 | `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |

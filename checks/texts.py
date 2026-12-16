@@ -5,10 +5,11 @@ stehen aber auf der Seite. Im MVP prüft kein zweites Modell (Entscheide E-K10, 
 umso wichtiger, dass die Kennzeichnung stimmt und jedes Zitat, auf das sich ein Satz stützt,
 wörtlich im amtlichen Text steht.
 
-Freigabe pro Textart und Freigabe von Hand (config/texts.yaml ab 0.17.0): Grundlage ist allein
-docs/texte.md («Für den Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von
-Hand», «KI-Prüfung pro Textart»). Die Hashes der Sätze und der Datei (texts.fileHash) rechnet
-diese Datei selbst nach der Doku.
+Freigabe pro Textart und Freigabe von Hand (config/texts.yaml ab 0.17.0, übersteuerte harte
+Regeln review.kinds[K].overrides ab 0.18.0): Grundlage ist allein docs/texte.md («Für den
+Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand», «KI-Prüfung pro
+Textart»). Die Hashes der Sätze und der Datei (texts.fileHash) rechnet diese Datei selbst nach
+der Doku.
 """
 
 from __future__ import annotations
@@ -112,10 +113,16 @@ def _languages(cfg: dict) -> tuple[str, ...]:
 
 
 def _hard_checks(cfg: dict) -> set[str] | None:
-    """review.hard_checks: Befunde, die keine Freigabe von Hand aufhebt. None: Der Eintrag
-    fehlt, dann ist jeder Befund hart (docs/texte.md, Freigabe von Hand)."""
+    """review.hard_checks: Befunde, die eine Freigabe von Hand nur aufhebt, wenn sie ihre Regel
+    ausdrücklich übersteuert (seit 0.18.0). None: Der Eintrag fehlt, dann ist jeder Befund hart
+    (docs/texte.md, Freigabe von Hand)."""
     hard = (cfg.get("review") or {}).get("hard_checks")
     return None if hard is None else {str(x) for x in hard}
+
+
+# docs/texte.md, Freigabe von Hand: missing_text lässt sich nie übersteuern (ohne Satz gibt es
+# nichts freizugeben, Freigaberegel Schritt 3), auch wenn die Regel unter overrides steht.
+NEVER_OVERRIDDEN = frozenset({"missing_text"})
 
 
 # Gespeicherte Texte mit ihren Befunden (docs/texte.md, «Ablage und Status»)
@@ -211,6 +218,33 @@ def hand_released(stored: dict, langs: tuple[str, ...]) -> dict[str, list[str]]:
     return out
 
 
+def overridden_rules(
+    stored: dict, released: dict[str, list[str]], langs: tuple[str, ...]
+) -> dict[str, dict[str, set[str]]]:
+    """O(K, L) seit config/texts.yaml 0.18.0 (docs/texte.md, Freigabe pro Textart): pro Textart
+    und Sprache die Einträge der Liste review.kinds[K].overrides[L], die Text sind, wenn
+    review.kinds[K].status approved ist und L in H(K) steht (released). Sonst leer, auch wenn
+    overrides fehlt, kein Objekt ist oder overrides[L] keine Liste ist."""
+    entries = (stored.get("review") or {}).get("kinds") or {}
+    out: dict[str, dict[str, set[str]]] = {}
+    for kind in KINDS:
+        entry = entries.get(kind) if isinstance(entries, dict) else None
+        ok = isinstance(entry, dict) and entry.get("status") == "approved"
+        given = entry.get("overrides") if ok else None
+        given = given if isinstance(given, dict) else {}
+        out[kind] = {}
+        for lang in langs:
+            rules = given.get(lang)
+            valid = lang in (released.get(kind) or []) and isinstance(rules, list)
+            out[kind][lang] = {x for x in rules if isinstance(x, str)} if valid else set()
+    return out
+
+
+def _overridden(code: object, rules: set[str]) -> bool:
+    """Ein harter Befund ist übersteuert, wenn sein check in O(K, L) steht; missing_text nie."""
+    return isinstance(code, str) and code not in NEVER_OVERRIDDEN and code in rules
+
+
 def _rejected(stored: dict, kind: str) -> bool:
     entries = (stored.get("review") or {}).get("kinds") or {}
     entry = entries.get(kind) if isinstance(entries, dict) else None
@@ -303,7 +337,13 @@ def rule8_blocks_easy(stored: dict, withheld: list[str], langs: tuple[str, ...])
 
 def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg: dict) -> list[str]:
     """Erster Punkt der Nachrechnung: Befunde fail an K oder ohne Textart, die die Regel nicht
-    aufhebt, und bei Datei fail die KI-Prüfung nach Schritt 5. Ohne Satztext und Detail."""
+    aufhebt, und bei Datei fail die KI-Prüfung nach Schritt 5. Ohne Satztext und Detail.
+
+    Schritt 3 und 4 der Freigaberegel: Ein weicher Befund an K ist in L aufgehoben, wenn L in
+    H(K) steht; ein harter, wenn sein check in O(K, L) steht (seit 0.18.0), ohne lang in jeder
+    Sprache. Ohne Textart braucht ein weicher K voll freigegeben, ein harter zusätzlich seinen
+    check in O(K, L) jeder Sprache (die Sprache des Befunds zählt dafür nicht).
+    """
     langs = _languages(cfg)
     reasons: list[str] = []
     status = (stored.get("checks") or {}).get("status")
@@ -316,6 +356,7 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
     hard = _hard_checks(cfg)
     mine = released.get(kind) or []
     full = set(langs) <= set(mine)
+    rules = overridden_rules(stored, released, langs)[kind]
     for x in findings:
         code = x.get("check")
         is_hard = hard is None or code in hard
@@ -328,12 +369,20 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
             if not applies:
                 continue
             if is_hard:
-                reasons.append(f"{code} ({', '.join(applies)}, hart)")
+                left = [lang for lang in applies if not _overridden(code, rules[lang])]
+                if left:
+                    reasons.append(f"{code} ({', '.join(left)}, hart, nicht übersteuert)")
             elif not set(applies) <= set(mine):
                 missing = [lang for lang in applies if lang not in mine]
                 reasons.append(f"{code} ({', '.join(missing)}, weich, ohne gültige Freigabe)")
         elif is_hard:
-            reasons.append(f"{code} (ohne Textart, hart)")
+            left = [lang for lang in langs if not _overridden(code, rules[lang])]
+            if not full:
+                reasons.append(f"{code} (ohne Textart, hart, Textart nicht voll freigegeben)")
+            elif left:
+                reasons.append(
+                    f"{code} (ohne Textart, hart, nicht übersteuert in {', '.join(left)})"
+                )
         elif not full:
             reasons.append(f"{code} (ohne Textart, weich, Textart nicht voll freigegeben)")
     if status == "fail" and not full:

@@ -262,11 +262,6 @@ def test_export_older_than_the_file_is_not_compared(files):
     assert _recount(before, files) == set()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="checks/texts.py kennt review.kinds.overrides (texts.yaml 0.18.0) noch nicht: eigener "
-    "Auftrag an den Agent checks nach docs/texte.md",
-)
 def test_overridden_hard_rules_pass_the_recount(files):
     """Harte Regeln von Hand übersteuert (override im Entwurf): an einer Textart (Satz ohne Beleg
     und Name in de, erfundener Name aus den Testdaten) erscheint die Zusammenfassung; der Export
