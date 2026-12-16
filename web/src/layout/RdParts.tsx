@@ -117,3 +117,16 @@ export function TopicChips({ topics, max = 12 }: { topics: { id: string; label: 
     </ul>
   )
 }
+
+// Anzahl im Lead fett wie auf den Tafeln: die erste Zahl mit ihrem Wort («59 Geschäfte», «332 votes»)
+export function BoldCount({ text }: { text: string }) {
+  const hit = /\d+\s\S+/.exec(text)
+  if (!hit) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, hit.index)}
+      <strong>{hit[0]}</strong>
+      {text.slice(hit.index + hit[0].length)}
+    </>
+  )
+}
