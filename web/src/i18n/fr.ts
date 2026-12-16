@@ -1236,6 +1236,7 @@ const fr: Messages = {
     colsSub: (min) =>
       `Part des schémas dans les votes comptés de chaque session. Hachuré : provisoire. Pointillé : moins de ${min} votes comptés, pas de part. Survoler, toucher ou le clavier affiche la session.`,
     colsLabel: (council) => `${council} : schémas session par session`,
+    colsPick: (names) => `Mettre en évidence le schéma ${names} dans les colonnes`,
     tipCounted: (n, provisional) => `${provisional ? 'provisoire · ' : ''}${n} votes comptés`,
     tipOther: 'autres',
     fpTitle: 'Votes finaux',

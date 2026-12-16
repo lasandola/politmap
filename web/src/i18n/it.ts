@@ -1242,6 +1242,7 @@ const it: Messages = {
     colsSub: (min) =>
       `Quota degli schemi sulle votazioni contate di ogni sessione. Tratteggio obliquo: provvisorio. Linea tratteggiata: meno di ${min} votazioni contate, nessuna quota. Passare sopra, toccare o la tastiera mostra la sessione.`,
     colsLabel: (council) => `${council}: schemi sessione per sessione`,
+    colsPick: (names) => `Evidenziare lo schema ${names} nelle colonne`,
     tipCounted: (n, provisional) => `${provisional ? 'provvisorio · ' : ''}${n} votazioni contate`,
     tipOther: 'altri',
     fpTitle: 'Votazioni finali',

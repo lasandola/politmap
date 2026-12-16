@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
 import { listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
+import { staggerDelays, tokenMs } from '../lib/highlight'
+import { motionAllowed } from '../lib/motion'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
@@ -51,6 +53,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
   }, [report])
 
   const shown = all ? cards : cards.slice(0, FIRST)
+  const grid = useRef<HTMLDivElement>(null)
+  useLitStagger(grid, selected)
   const names = (codes: Group['code'][]) => listJoin(abbrs(groups, codes, lang), m)
 
   return (
@@ -69,7 +73,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           </li>
         </ul>
       )}
-      <div className="biz-grid">
+      <div className="biz-grid" ref={grid}>
         {shown.map((c) => {
           const first = c.votes[0]
           const b = first.business
@@ -106,7 +110,13 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
                 <>
                   <span className="rd-stack" aria-hidden="true">
                     {per.map(({ it, j, n }) => (
-                      <i key={it.index} className={`pat-${j + 1}${selected != null && selected !== it.index ? ' off' : ''}`} style={{ flexGrow: n }} />
+                      <i
+                        key={it.index}
+                        className={`pat-${j + 1}${selected != null && selected !== it.index ? ' off' : ''}`}
+                        style={{ flexGrow: n }}
+                        data-pat={it.index}
+                        data-t={c.votes.find((_, k) => idx[k] === it.index)?.start}
+                      />
                     ))}
                     {otherN > 0 && <i className={`pat-rest${selected != null ? ' off' : ''}`} style={{ flexGrow: otherN }} />}
                   </span>
@@ -134,4 +144,35 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
       )}
     </div>
   )
+}
+
+// B3 (docs/ui.md «Bewegung»): Nach einer neuen Wahl leuchten die Abstimmungen des Musters in den
+// Karten in Zeitfolge kurz nacheinander auf (Rahmen per ::after, nur Deckkraft); das Verblassen der
+// übrigen macht CSS. Nicht beim Laden, nicht bei reduzierter Bewegung, nicht in automatisierten
+// Browsern: dort bleibt nur das Verblassen.
+function useLitStagger(grid: RefObject<HTMLDivElement | null>, selected: number | null) {
+  const prev = useRef(selected)
+  useEffect(() => {
+    const was = prev.current
+    prev.current = selected
+    const el = grid.current
+    if (selected == null || selected === was || !el || !motionAllowed()) return
+    const marks = [...el.querySelectorAll<HTMLElement>(`.rd-stack i[data-pat="${selected}"]`)]
+    const delays = staggerDelays(
+      marks.map((x) => x.dataset.t ?? null),
+      tokenMs('--motion-stagger'),
+    )
+    const duration = tokenMs('--motion-switch')
+    const anims: Animation[] = []
+    marks.forEach((x, i) => {
+      const delay = delays[i]
+      if (delay == null || typeof x.animate !== 'function') return
+      try {
+        anims.push(x.animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration, delay, easing: 'ease-out', pseudoElement: '::after' }))
+      } catch {
+        // Ohne Animation von Pseudo-Elementen bleibt es beim Verblassen
+      }
+    })
+    return () => anims.forEach((a) => a.cancel())
+  }, [grid, selected])
 }

@@ -34,7 +34,8 @@ function placeLabels(marks: Omit<Mark, 'lane' | 'lx'>[], width: number, charW: n
 
 // Nähe-Leiter (V3): pro Fraktion eine Zeile von 0 bis 100 %, darauf die anderen Fraktionen dort,
 // wo der Anteil gleicher Positionen liegt. Zeilen in der festen Folge, kein Zentrum, keine Enden mit
-// Namen. Antippen einer Zeile schreibt sie als Satz darüber.
+// Namen. Antippen einer Zeile schreibt sie als Satz darüber und hebt die Fraktion in den anderen
+// Zeilen hervor.
 export function AgreementLadder({ report }: { report: ReportHead }) {
   const { lang, m } = useI18n()
   const [ref, width] = useWidth<HTMLDivElement>(816)
@@ -121,7 +122,9 @@ export function AgreementLadder({ report }: { report: ReportHead }) {
                   ))}
                   <line x1={x(0)} x2={x(1)} y1={top} y2={top} style={{ stroke: 'var(--muted-line)', strokeWidth: 1.2 }} />
                   {marks.map((mk) => (
-                    <g key={mk.code}>
+                    // B6: gewählte Fraktion in den anderen Zeilen hervorgehoben, die übrigen Punkte verblassen
+                    <g key={mk.code} className={`ladder-mk${selected && !on ? (mk.code === selected ? ' is-hi' : ' is-off') : ''}`}>
+                      <circle className="ladder-ring" cx={mk.x} cy={top + mk.dy} r={r + 2.5} />
                       <circle cx={mk.x} cy={top + mk.dy} r={r} style={{ fill: groupColor(mk.code), stroke: 'var(--bg)', strokeWidth: 1.5 }}>
                         <title>{mk.label}</title>
                       </circle>

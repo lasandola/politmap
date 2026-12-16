@@ -4936,6 +4936,35 @@ main.page.home { background: var(--surface); }
 .rd-reise-grid.is-narrow .rd-reise-head > div:empty { display: none; }
 .rd-reise-grid.is-narrow .rd-reise-label { max-width: var(--rd-view); }
 
+/* Bewegung: Etappe 3 (B3 bis B6, docs/ui.md «Bewegung»). Verblassen auf 25 % und Hervorheben
+   gelten auch bei reduzierter Bewegung, dort nur ohne Übergang (Tokens 0ms). */
+/* B3 Muster der Rat-Seite: Karten und Teile der Balken verblassen in --motion-switch; der Rahmen
+   ::after leuchtet nach einer Wahl in Zeitfolge kurz auf (BusinessCards, Web Animations API) */
+.biz-card { transition-property: background-color, color, border-color, box-shadow, opacity, text-decoration-color; transition-duration: var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-feedback), var(--motion-switch), var(--motion-feedback); }
+.rd-stack i { position: relative; transition: opacity var(--motion-switch) var(--ease-out); }
+.rd-stack i::after { content: ''; position: absolute; inset: -2px; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); opacity: 0; pointer-events: none; }
+/* B4 Säulen der Legislatur: Zeile der Musterliste als Umschalter über die ganze Fläche (Link darüber),
+   der gewählte Anteil rutscht an die Grundlinie (translateY), die übrigen verblassen */
+.rd-prow.can-pick { position: relative; }
+.rd-prow-pick { position: absolute; inset: 1px -8px 0; min-height: 24px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.rd-prow-pick:hover { background: var(--panel); }
+.rd-prow-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.rd-prow.can-pick > :not(.rd-prow-pick) { position: relative; pointer-events: none; }
+.rd-prow.can-pick .rd-prow-n a { pointer-events: auto; }
+.rd-prow.on .rd-prow-pick { background: var(--panel); box-shadow: inset 3px 0 0 var(--ink); }
+.rd-prow.off > .rd-sw { opacity: 0.25; transition: opacity var(--motion-switch) var(--ease-out); }
+.pcol-stack i { transition: transform var(--motion-data) var(--ease-move), opacity var(--motion-switch) var(--ease-out); }
+.pcol-stack i.off { opacity: 0.25; }
+/* B5 Reise: Startzustand erst nach dem Laden per Klasse (lib/reiseBuild.ts), die Linie mit pathLength 1 */
+.rd-reise.is-build .rd-route:not(.is-open) { stroke-dasharray: 1 2; }
+.rd-reise.is-pre .rd-route:not(.is-open) { stroke-dashoffset: 1; }
+.rd-reise.is-pre :is(.rd-node-at, .rd-sq, .rd-route.is-open, .rd-end, .rd-next) { opacity: 0; }
+/* B6 Nähe-Leiter: gewählte Fraktion in den anderen Zeilen mit Ring, die übrigen Punkte verblassen */
+.ladder-mk, .ladder-ring { transition: opacity var(--motion-switch) var(--ease-out); }
+.ladder-mk.is-off { opacity: 0.25; }
+.ladder-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
+.ladder-mk.is-hi .ladder-ring { opacity: 1; }
+
 /* Reduzierte Bewegung, Sammelblock (A104): alle Dauern der Tokens auf 0ms, dazu feste Animationen
    ohne Token. Spezialblöcke (Endbild erzwingen) stehen bei ihren Bausteinen, der Hero bleibt eigen. */
 @media (prefers-reduced-motion: reduce) {
