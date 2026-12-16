@@ -1,71 +1,43 @@
-import { type ReactNode, useEffect } from 'react'
+import { useEffect } from 'react'
 import type { SessionReport } from '../data/types'
-import { listJoin, pick, useI18n } from '../i18n'
+import { pick, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
-import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
-import { NumLink } from '../layout/NumLink'
-import { available } from '../lib/compat'
+import { ScopePills } from '../layout/ScopePills'
 import { councilCrumbs } from '../lib/crumbs'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf, usePatternParam } from '../lib/patterns'
 import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
-import { activeTopic, useTopicParam } from '../lib/topics'
-import { useReveal } from '../lib/useReveal'
-import { barValues } from '../lib/deck'
-import { ruleValues } from '../lib/rulesView'
+import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam } from '../lib/topics'
 import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
-import { CompareBars } from '../viz/CompareBars'
-import { GuidedIntro } from '../viz/GuidedIntro'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
-import { SessionFlow } from '../viz/SessionFlow'
-import { CellLegend } from '../viz/VoteCell'
+import type { IndexedSession } from '../viz/Timeline'
 
 // Anker der früheren Detailgrafiken: Sie stehen jetzt in der Werkstatt, geteilte Links führen dorthin
-const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion']
+const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion', 'flow', 'guide']
 
-// href: Liste genau der Abstimmungen, die die Zahl zählt (lib/voteFilter.ts)
-function Kpi({ value, label, children, note, href, title }: { value: string; label: string; children?: ReactNode; note: ReactNode; href?: string | null; title?: string }) {
-  return (
-    <div className="kpi">
-      <p className="kpi-top">
-        {href ? (
-          <Link className="kpi-value num-link" href={href} title={title}>
-            {value}
-          </Link>
-        ) : (
-          <span className="kpi-value">{value}</span>
-        )}
-        <span className="kpi-label">{label}</span>
-      </p>
-      {children}
-      {note && <p className="kpi-note">{note}</p>}
-    </div>
-  )
-}
-
-// Bilanz eines Rats in einer Session: roter Kopf mit Titel und
-// Rat-Schalter, rechts die Aussagen als weisse Karte (Folien mit Halbrund und Vergleich); feste
-// Faktenzeile darunter (Überwachung), die vier Muster, Entscheide nach Geschäft, Ablauf, die
-// Fraktionen, Weiter. Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens
-// eines je Abschnitt: «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
-export function ReportPage({ report }: { report: SessionReport }) {
+// Ratsseite einer Session (Tafel DSRat): roter Kopf mit Titel und Rat-Schalter, rechts die Aussagen
+// als weisse Karte (Folien mit Halbrund und Vergleich), darunter die Zeitraum-Pillen; dann die vier
+// Muster (Klasse kpis: Überwachung und Rauchtest), Entscheide nach Geschäft mit dem Themenfeld, die
+// Fraktionen, Weiter. Ablauf, geführter Einstieg und alle
+// Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens eines je Abschnitt:
+// «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
+export function ReportPage({ report, sessions }: { report: SessionReport; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const patterns = patternsOf(report)
   const groups = orderedGroups(report)
   const [selectedParam, setSelected] = usePatternParam()
   const selected = patterns && selectedParam != null && patterns.items.some((it) => it.index === selectedParam) ? selectedParam : null
-  const [topicParam] = useTopicParam()
+  const [topicParam, setTopic] = useTopicParam()
   const topic = activeTopic(report, topicParam)
-  const { open, toggle } = useReveal(['guide'])
 
   const { council: councilSlug, scope } = splitSessionId(report.id)
   const council = m.council[report.council]
@@ -81,28 +53,15 @@ export function ReportPage({ report }: { report: SessionReport }) {
     if (MOVED.includes(hash)) navigate(`${workshop}#${hash}`, true)
   }, [workshop])
 
-  // Geschäft mit den meisten gezählten Abstimmungen: Faktenkarte 3 (Spec Bilanz-Kopf, Abschnitt 6)
-  const tb = report.topBusiness
-  const bizLabel = (id: number) => {
-    // Leerraum am Rand des amtlichen Titels kürzen, der Wortlaut bleibt (Supervision BT5)
-    const b = report.businesses?.[String(id)]
-    return b ? `${b.number} ${pick(b.title, lang).trim()}` : String(id)
-  }
-  // Kennzahlen
+  // Ohne Muster (keine gezählte Abstimmung, ältere Exporte): kurze Zeile mit Ziffern für .kpis
   const total = report.totals.votes
   const near = report.votes.filter((v) => v.filtered && v.filterReason !== 'tie').length
   const tie = report.votes.filter((v) => v.filtered && v.filterReason === 'tie').length
   const k = patterns?.items.length ?? 0
-  const cov = patterns?.coverage
   // Balken der Kleingrafiken aus dem Rats-Index (11.12.2026); ohne Index Bereichsbalken
   const index = useCouncilIndex(councilSlug)
   const leg = index?.legislatures.find((l) => l.number === report.legislature)
   const perSession = leg?.perSession ?? null
-  const rules = ruleValues(report.source)
-  const scaleDigits = rules.scaleDigits
-  const minSessions = rules.scaleMinSessions
-  const has = available(report)
-  const exampleVote = has.guide ? report.votes.find((v) => v.id === report.exampleVote?.voteId) : undefined
 
   // Weiter: anderer Rat in derselben Session, vorherige Session dieses Rats (aus den Rats-Indexen)
   const other: CouncilSlug = councilSlug === 'nr' ? 'sr' : 'nr'
@@ -119,6 +78,7 @@ export function ReportPage({ report }: { report: SessionReport }) {
         tags={<StandCapsule heads={[report]} />}
         title={m.bilanz.kicker(council, title)}
         titleAside={<CouncilSwitch council={councilSlug} scope={scope} />}
+        lead={<ScopePills sessions={sessions} scope={scope} legislature={report.legislature} council={councilSlug} />}
         aside={
           counted > 0 ? (
             <SessionDeck
@@ -137,117 +97,42 @@ export function ReportPage({ report }: { report: SessionReport }) {
         }
       />
 
-      <div className="wrap rd-facts">
-        {/* Faktenzeile: fest ausserhalb der Folien, enthält immer eine Ziffer (Überwachung, Rauchtest) */}
-        <div className="kpis b-kpis" role="group" aria-label={m.sections.overview}>
-          <Kpi value={String(counted)} label={m.bilanz.counted} note={m.bilanz.countedNote(total, near, tie)} href={counted > 0 ? `${votesList}${filterSearch({ counted: true })}` : null} title={m.rd.filter.toList(counted)} />
-          {cov && counted > 0 && (
-            <Kpi
-              value={m.bilanz.of(cov.count, counted)}
-              label={m.bilanz.coverage(k)}
-              href={cov.count > 0 ? `${votesList}?muster=alle` : null}
-              title={m.rd.filter.toList(cov.count)}
-              note={
-                below ? (
-                  m.bilanz.belowNote(report.minVotes)
-                ) : (
-                  <NumLink
-                    text={m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
-                    n={patterns.other.count}
-                    href={patterns.other.count > 0 ? `${votesList}?muster=rest&gezaehlt=1` : null}
-                  />
-                )
-              }
-            >
-              <CompareBars
-                value={cov.scale?.value ?? cov.share}
-                scale={cov.scale}
-                bars={barValues(cov.scale, perSession, (p) => p.coverage.share, scaleDigits)}
-                provisional={report.status === 'provisional'}
-                belowMinimum={below}
-                minSessions={minSessions}
-                size="card"
-              />
-            </Kpi>
-          )}
-          {tb && counted > 0 && (
-            <Kpi
-              value={tb.tiedWith.length ? m.deck.eachOf(tb.counted, counted) : m.bilanz.of(tb.counted, counted)}
-              label={m.deck.topLabel}
-              href={tb.tiedWith.length ? null : `${votesList}${filterSearch({ business: tb.businessId, counted: true })}`}
-              title={m.rd.filter.toList(tb.counted)}
-              note={
-                tb.tiedWith.length ? (
-                  m.bilanz.topBusinessTied(listJoin([tb.businessId, ...tb.tiedWith].map(bizLabel), m), tb.counted, counted)
-                ) : (
-                  <a href={`#biz-${tb.businessId}`}>{bizLabel(tb.businessId)}</a>
-                )
-              }
-            />
-          )}
+      {!patterns && (
+        <div className="wrap rd-facts">
+          {/* Klasse kpis: Überwachung und Rauchtest verlangen eine Ziffer, auch ohne Muster */}
+          <p className="kpis rd-kpis-note">
+            {counted > 0 ? `${counted} ${m.bilanz.counted}. ` : ''}
+            {m.bilanz.countedNote(total, near, tie)}
+          </p>
         </div>
-
-        {exampleVote && (
-          <div className="guide-wrap">
-            <Disclosure
-              id="guide"
-              label={m.guide.label}
-              finding={m.guide.finding}
-              open={open.has('guide')}
-              onToggle={() => toggle('guide')}
-              icon={<GuideIcon />}
-              showLabel={m.guide.start}
-            >
-              <GuidedIntro report={report} vote={exampleVote} />
-            </Disclosure>
-          </div>
-        )}
-      </div>
+      )}
 
       {patterns && (
         <PageSection
           id="patterns"
           title={m.patterns.title(k)}
-          sub={m.patterns.sub}
-          head={
-            <details className="b-howto">
-              <summary>{m.patterns.howTo}</summary>
-              <p>{m.patterns.howToText}</p>
-              {/* Abschnitte der Methode (PR 90): #patterns und #scale */}
-              <p className="b-howto-links">
-                <Link href={`${sectionPath(lang, 'method')}#patterns`}>{m.patterns.toMethodPatterns}</Link>
-                <Link href={`${sectionPath(lang, 'method')}#scale`}>{m.patterns.toMethodScale}</Link>
-              </p>
-            </details>
-          }
+          sub={m.patterns.subCounted(counted)}
         >
-          <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
-          <p className="b-note">{m.patterns.other(patterns.other.count, patterns.other.combinations)}</p>
+          {/* Klasse kpis: Überwachung und Rauchtest verlangen hier mindestens eine Ziffer, vorgerendert
+              und live gleich (Anzahl und Anteil je Muster aus dem Export) */}
+          <div className="kpis rd-pkpis">
+            <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
+          </div>
+          <p className="b-note rd-pnote">
+            {m.patterns.other(patterns.other.count, patterns.other.combinations)}
+            {!below && patterns.items.some((it) => it.scale) && ` ${m.patterns.bandNote(patterns.items.some((it) => it.scale?.basis === 'previous_legislature'))}`}
+          </p>
           {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
         </PageSection>
       )}
 
-      <PageSection id="businesses" title={m.cards.title} sub={m.cards.intro(new Set(report.votes.filter((v) => !v.filtered && v.businessId != null).map((v) => v.businessId)).size)} tone="grey">
+      <PageSection id="businesses" title={m.cards.title} sub={m.cards.introOrder} tone="grey" head={<TopicSelect report={report} topic={topic} onChange={setTopic} />}>
         <BusinessCards report={report} patterns={patterns} groups={groups} selected={selected} topic={topic} />
         <Nugget id="reise" figure={() => <ReiseFigure />} />
       </PageSection>
 
-      <PageSection id="flow" title={m.flow.title} sub={m.flow.intro}>
-        <CellLegend
-          labels={{
-            label: m.flow.legendLabel,
-            cross: m.flow.legendCross,
-            one: m.flow.legendOne,
-            undetermined: report.votes.some((v) => !v.filtered && v.coalitionType === 'undetermined') ? m.flow.legendUndetermined : undefined,
-            filtered: m.flow.legendFiltered,
-            final: report.votes.some((v) => v.voteType === 'final') ? m.flow.legendFinal : undefined,
-          }}
-        />
-        <SessionFlow report={report} selected={selected} topic={topic} />
-      </PageSection>
-
       {groups.length > 0 && (
-        <PageSection id="groups" title={m.bilanz.groupsTitle} sub={m.bilanz.groupsSub} share={false}>
+        <PageSection id="groups" title={m.bilanz.groupsTitle} sub={m.bilanz.groupsSubSession} share={false}>
           <ul className="rd-gchips">
             {groups.map((g) => (
               <li key={g.code}>
@@ -290,15 +175,24 @@ export function ReportPage({ report }: { report: SessionReport }) {
   )
 }
 
-// Bild vor dem Einstieg: vier Schritte als Punkte auf einem kleinen Halbrund (rein dekorativ)
-function GuideIcon() {
-  const pts = [0.92, 0.64, 0.36, 0.08].map((t) => ({ x: 28 + 22 * Math.cos(Math.PI * t), y: 30 - 22 * Math.sin(Math.PI * t) }))
+// Themenfeld im Kopf von «Entscheide nach Geschäft»: hebt die Geschäfte dieses Felds nur hervor,
+// die Zahlen gelten für alle Themen. Gleicher Parameter wie überall (?thema=…). Felder in der Folge
+// von topics.yaml, nur solche mit Geschäften (und das gewählte).
+function TopicSelect({ report, topic, onChange }: { report: SessionReport; topic: string | null; onChange: (id: string | null) => void }) {
+  const { lang, m } = useI18n()
+  const fields = topicFieldsOf(report).filter((f) => (topicStat(report, f.id)?.businesses ?? 0) > 0 || f.id === topic)
+  if (!fields.length) return null
   return (
-    <svg width="70" height="45" viewBox="0 0 56 36">
-      <path d="M6 30 A22 22 0 0 1 50 30" fill="none" stroke="currentColor" strokeOpacity={0.25} strokeWidth={1.5} />
-      {pts.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={i === 0 ? 5 : 4} fill={i === 0 ? 'currentColor' : 'var(--hero-bg)'} stroke="currentColor" strokeWidth={1.5} />
-      ))}
-    </svg>
+    <label className="rd-field rd-topic-select" title={m.topics.tileHint}>
+      <span className="visually-hidden">{m.scope.topic}</span>
+      <select value={topic ?? ''} onChange={(e) => onChange(e.target.value || null)}>
+        <option value="">{m.scope.allTopicsPill}</option>
+        {fields.map((f) => (
+          <option key={f.id} value={f.id}>
+            {topicLabel(report, f.id, lang)}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }

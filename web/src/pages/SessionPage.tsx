@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { CouncilKey, GroupCode, SessionBoth, SessionBothCouncil, SessionBothFinal } from '../data/types'
 import { formatDay, listJoin, listParts, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
@@ -6,8 +6,8 @@ import { PageHero } from '../components/PageHero'
 import { ShareButton } from '../layout/ShareButton'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
-import { RdAccordion } from '../layout/RdParts'
 import { NumLink, NumLinks } from '../layout/NumLink'
+import { ScopePills } from '../layout/ScopePills'
 import { filterSearch } from '../lib/voteFilter'
 import { councilsOf, latestDownload } from '../lib/combined'
 import { abbrs } from '../lib/groups'
@@ -20,17 +20,18 @@ import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead, useStories } from '../lib/useReport'
 import { RaeteNugget, SessionNugget } from '../viz/NuggetPlaces'
-import { PatternGlyph } from '../viz/PatternGlyph'
 import { TopicIcon } from '../viz/Topics'
+import type { IndexedSession } from '../viz/Timeline'
 import { StoriesEntry } from '../viz/stories/StoriesEntry'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
 
-// Beschlüsse: so viele Karten zuerst (Tafel IASession), am Handy weniger (Tafel IASessionMobil, per CSS)
+// Beschlüsse: so viele Karten zuerst (Tafel DSSession), am Handy weniger (per CSS)
 const FIRST = 6
 const FIRST_NARROW = 4
-// Häufigste Themen: so viele Zeilen (Tafel IASession)
+// Häufigste Themen: so viele Aufklapper, im offenen so viele Schlussabstimmungen (Tafel DSSession)
 const TOPICS = 5
+const TOPIC_FINALS = 3
 // Titel im Satz «Am meisten abgestimmt» kürzen, voll im Tooltip
 const CLIP = 80
 
@@ -43,11 +44,52 @@ function clip(s: string, n: number): string {
   return `${(space > n * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:–-]+$/, '')}…`
 }
 
-// Session beider Räte (/de/5215/, Tafeln IASession und IASessionMobil, 11.12.2026): Ziel von «Bilanz»
-// im Kopf und von a.home-cta. Kopf, drei Aussagen mit Häppchen «Session», Beschlüsse aus den
-// Schlussabstimmungen, häufigste Themen, die Räte mit Häppchen «Zwei Räte». Alle Zahlen aus
-// session-<id>.json; sortiert wird nur für die Anzeige (lib/sessionView.ts).
-export function SessionPage({ session }: { session: SessionBoth }) {
+function Check() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Arrow() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Chev({ up }: { up: boolean }) {
+  return (
+    <svg className="tg-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+// Ergebnis als Status-Chip: angenommen entschieden (Cornflower 10), sonst neutral, immer mit Wort
+function OutcomeChip({ f }: { f: SessionBothFinal }) {
+  const { m } = useI18n()
+  const outcomes = finalOutcomes(f)
+  if (!outcomes.length) return null
+  const same = outcomes.every((o) => o.outcome === outcomes[0].outcome)
+  const text = same ? m.sessionPage.status[outcomes[0].outcome] : cap(outcomes.map((o) => m.sessionPage.outcomeIn[o.outcome][COUNCIL[o.council]]).join(', '))
+  const done = same && outcomes[0].outcome === 'accepted'
+  return (
+    <span className={`tag tg-status ${done ? 'status-done' : 'tag-neutral'}`}>
+      {done && <Check />}
+      {text}
+    </span>
+  )
+}
+
+// Session beider Räte (/de/5215/, Tafel DSSession, 15.12.2026): Ziel von «Bilanz» im Kopf und von
+// a.home-cta. Roter Kopf mit Pillen Session/Legislatur, drei Aussagen mit Häppchen «Session»,
+// Beschlüsse aus den Schlussabstimmungen, häufigste Themen, die Räte mit Häppchen «Zwei Räte»,
+// zuletzt die Stories. Alle Zahlen aus session-<id>.json; sortiert wird nur für die Anzeige
+// (lib/sessionView.ts).
+export function SessionPage({ session, sessions = [] }: { session: SessionBoth; sessions?: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const title = sessionTitle(session, lang, m)
   const councils = councilsOf(session)
@@ -59,9 +101,10 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   const [leadA, ...leadB] = lead.split(total)
   const nuggetReport = councils.length ? { id: session.reports[councils[0]] ?? '', council: COUNCIL[councils[0]] } : null
   const provisional = session.status === 'provisional'
+  const sameYear = session.start.slice(0, 4) === session.end.slice(0, 4)
 
   // Stand je Rat aus der Kopfdatei des Berichts (Sitzungstage), wie die Ratsseite. Gleicher Stand in
-  // beiden Räten: nur einmal genannt (12.12.2026)
+  // beiden Räten: nur einmal genannt
   const nrHead = useReportHead(session.reports.nr ?? null)
   const srHead = useReportHead(session.reports.sr ?? null)
   const sittingDays: Partial<Record<CouncilKey, number>> = {}
@@ -75,11 +118,10 @@ export function SessionPage({ session }: { session: SessionBoth }) {
     if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, end: head.data.end }]
     return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
-  // Session-Stories dieser Session (12.12.2026); ohne Datei kein Einstieg
+  // Session-Stories dieser Session; ohne Datei kein Einstieg
   const stories = useStories(String(session.sessionId))
 
   // Kopf zur Laufzeit (nur die neuste Session ist vorgerendert; deren Kopf bleibt, lib/pageHead.ts).
-  // Beschreibung wie beim Vorrendern: der Satz unter dem Titel, vorläufig mit Status und Abrufzeit.
   usePageHead({
     lang,
     path: `${session.sessionId}/`,
@@ -106,85 +148,86 @@ export function SessionPage({ session }: { session: SessionBoth }) {
   })
 
   return (
-    <main className="page bilanz session-page" id="main">
-      {/* Kopf auf Rot wie alle Unterseiten: Brotkrume, Zeitraum und Datenstand als Kapseln, Titel und
-          Satz. Die Abrufzeit steht im Fuss (Quellenzeile). */}
+    <main className="page bilanz session-page tg-session" id="main">
       <PageHero
         id="s-h"
-        className="sx-hero"
+        className="sx-hero tg-hero"
         crumbs={[{ label: title }]}
         tags={
           <>
-            <span className="tag tag-outline sx-kicker">{m.sessionPage.kicker(formatDay(session.start, m, true), formatDay(session.end, m, true))}</span>
+            <span className="tag tag-outline sx-kicker">{m.sessionPage.kicker(formatDay(session.start, m, !sameYear), formatDay(session.end, m, true))}</span>
             <StandCapsule heads={standHeads} />
           </>
         }
         title={title}
       >
-          {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
-          <div className="kpis sx-kpis" role="group" aria-label={title}>
-            <p className="sx-lead">
-              {leadB.length ? (
-                <>
-                  {leadA}
-                  <strong>
-                    <Link href={sessionBusinessesPath(lang, session.sessionId)}>{total}</Link>
-                  </strong>
-                  {leadB.join(total)}
-                </>
-              ) : (
-                lead
-              )}
-            </p>
-          </div>
+        {/* Klasse kpis: Überwachung und Vorrendern verlangen hier mindestens eine Ziffer (a.home-cta führt her) */}
+        <div className="kpis sx-kpis" role="group" aria-label={title}>
+          <p className="sx-lead">
+            {leadB.length ? (
+              <>
+                {leadA}
+                <strong>
+                  <Link href={sessionBusinessesPath(lang, session.sessionId)}>{total}</Link>
+                </strong>
+                {leadB.join(total)}
+              </>
+            ) : (
+              lead
+            )}
+          </p>
+        </div>
+        <ScopePills sessions={sessions} scope={String(session.sessionId)} legislature={session.legislature} />
       </PageHero>
 
-      <div className="wrap sx-body">
-      {stories?.state === 'loading' ? (
-        <div className="st-entry-wait" aria-busy="true" />
-      ) : (
-        stories?.state === 'ready' && stories.data && <StoriesEntry stories={stories.data} />
-      )}
-
-      <section className="b-block" aria-labelledby="sx-stats-h">
-        <div className="b-block-head">
-          <div>
+      <section className="tg-sec tg-stats-sec" aria-labelledby="sx-stats-h">
+        <div className="wrap tg-sec-in">
+          <div className="tg-sec-head">
             <h2 id="sx-stats-h">{m.sessionPage.statsTitle}</h2>
+            <ShareButton anchor="sx-stats-h" title={m.sessionPage.statsTitle} />
           </div>
-          <ShareButton anchor="sx-stats-h" title={m.sessionPage.statsTitle} />
+          <div className="tg-stats">
+            {provisional && session.finalsSummary.entries === 0 && fetched ? (
+              <StateStat session={session} councils={councils} fetched={fetched} sittingDays={sittingDays} />
+            ) : (
+              <FinalsStat session={session} councils={councils} />
+            )}
+            <MostStat session={session} councils={councils} />
+            <MajorityStat session={session} councils={councils} />
+          </div>
+          {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
         </div>
-        <div className="sx-stats">
-          {provisional && session.finalsSummary.entries === 0 && fetched ? (
-            <StateStat session={session} councils={councils} fetched={fetched} sittingDays={sittingDays} />
-          ) : (
-            <FinalsStat session={session} councils={councils} />
-          )}
-          <MostStat session={session} councils={councils} />
-          <MajorityStat session={session} councils={councils} />
-        </div>
-        {nuggetReport?.id && <SessionNugget report={nuggetReport} />}
       </section>
 
       <Finals session={session} councils={councils} />
 
       <Topics session={session} sub={m.sessionPage.topicsSub(session.businesses.total, councils.length > 1)} />
 
-      <section className="b-block" aria-labelledby="sx-councils-h">
-        <div className="b-block-head">
-          <div>
-            <h2 id="sx-councils-h">{m.sessionPage.councilsTitle}</h2>
-            <p className="b-sub">{m.sessionPage.councilsSub}</p>
+      <section className="tg-sec tg-councils-sec" aria-labelledby="sx-councils-h">
+        <div className="wrap tg-sec-in">
+          <div className="tg-sec-head">
+            <div className="tg-sec-text">
+              <h2 id="sx-councils-h">{m.sessionPage.councilsTitle}</h2>
+              <p className="tg-sub">{m.sessionPage.councilsSub}</p>
+            </div>
           </div>
+          <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
+          <CouncilCards session={session} councils={councils} title={title} />
         </div>
-        <RaeteNugget nr={session.reports.nr} sr={session.reports.sr} />
-        <CouncilCards
-          bare
-          session={session}
-          councils={councils}
-          cta={(c) => ({ href: reportPath(lang, c, String(session.sessionId)), label: m.sessionPage.toCouncilCta[COUNCIL[c]](title) })}
-        />
       </section>
-      </div>
+
+      {stories?.state === 'loading' ? (
+        <div className="wrap tg-stories">
+          <div className="st-entry-wait" aria-busy="true" />
+        </div>
+      ) : (
+        stories?.state === 'ready' &&
+        stories.data && (
+          <div className="wrap tg-stories">
+            <StoriesEntry stories={stories.data} />
+          </div>
+        )
+      )}
     </main>
   )
 }
@@ -221,46 +264,35 @@ interface Part {
   councils: CouncilKey[]
 }
 
-// Was Session- und Legislaturseite beider Räte gemeinsam haben (pages/LegislatureBothPage.tsx)
-interface Shared {
-  session: Pick<SessionBoth, 'councils'> & { reports?: Partial<Record<CouncilKey, string>> }
-  councils: CouncilKey[]
-}
-
-// Karten «Zu den Räten»: Anzahlen und häufigste Mehrheit je Rat, Knopf zur Seite des Rats
-// bare: Rat nur als Kapsel, ohne Anzahlen daneben
-export function CouncilCards({ session, councils, cta, bare = false }: Shared & { cta: (c: CouncilKey) => { href: string; label: string }; bare?: boolean }) {
+// Karten «Zu den Räten» (Tafel DSSession): dunkelblau, Rat als Kapsel, häufigste Mehrheit in Worten,
+// Anzahl als Link zur Liste dieser Abstimmungen, weisser Knopf zur Seite des Rats
+function CouncilCards({ session, councils, title }: Part & { title: string }) {
   const { lang, m } = useI18n()
   return (
-    <div className="sx-councils">
+    <div className="tg-councils">
       {councils.map((c) => {
         const x = session.councils[c]!
         const maj = councilMajority(x)
         const t = maj ? m.sessionPage.majTogether(maj.count, maj.counted) : null
-        const link = cta(c)
         const listHref = maj && !maj.tied ? reportVotesPath(lang, session.reports?.[c], filterSearch({ majority: maj.majority })) : null
         return (
-          <article key={c} className="biz-card sx-council">
-            {bare ? (
-              <h3 className="tag tag-outline sx-council-h">{m.council[COUNCIL[c]]}</h3>
-            ) : (
-              <>
-                <h3>{m.council[COUNCIL[c]]}</h3>
-                <p className="biz-meta">{m.sessionPage.councilMeta(x.totals.counted, x.businesses)}</p>
-              </>
-            )}
-            <p className="field-label sx-council-label">{m.sessionPage.majLabel}</p>
-            <CouncilMajority council={x} />
-            {t && (
-              <p className="sx-note">
+          <article key={c} className="tg-council">
+            <h3 className="tg-council-h">{m.council[COUNCIL[c]]}</h3>
+            <p className="tg-council-label">{m.sessionPage.majLabel}</p>
+            <p className="tg-council-names">{maj ? <MajNames council={x} /> : m.sessionPage.majNone}</p>
+            {t && maj && (
+              <p className="tg-council-note">
                 {t.before}
-                <strong>{maj && listHref ? <NumLink text={t.strong} n={maj.count} href={listHref} /> : t.strong}</strong>
+                <strong>{listHref ? <NumLink text={t.strong} n={maj.count} href={listHref} /> : t.strong}</strong>
                 {t.after}
               </p>
             )}
-            <Link className="sx-cta" href={link.href}>
-              {link.label} →
-            </Link>
+            <p className="tg-council-cta">
+              <Link className="btn tg-btn-white" href={reportPath(lang, c, String(session.sessionId))}>
+                {m.sessionPage.toCouncilCta[COUNCIL[c]](title)}
+                <Arrow />
+              </Link>
+            </p>
           </article>
         )
       })}
@@ -268,75 +300,66 @@ export function CouncilCards({ session, councils, cta, bare = false }: Shared & 
   )
 }
 
-// «Häufigste Mehrheit»: je Rat Zeichen und Kürzel, darunter die Anzahlen
-export function MajorityStat({ session, councils }: Shared) {
-  const { m } = useI18n()
+// Namen der häufigsten Mehrheit eines Rats, mit Zusätzen bei Gleichstand
+function MajNames({ council }: { council: SessionBothCouncil }) {
+  const { lang, m } = useI18n()
+  const maj = councilMajority(council)
+  if (!maj) return null
   return (
-    <article className="biz-card sx-stat">
-      <p className="field-label">{m.sessionPage.majLabel}</p>
-      <p className="kpi-value sx-kpi">{m.sessionPage.majValue}</p>
-      {councils.map((c) => (
-        <CouncilMajority key={c} council={session.councils[c]!} label={m.council[COUNCIL[c]]} />
-      ))}
-      <MajorityNote session={session} councils={councils} />
+    <>
+      {listJoin(abbrs(council.groups, maj.majority, lang), m)}
+      {maj.tied > 0 && `, ${m.sessionPage.majTied(maj.tied)}`}
+      {maj.among && <span className="tg-among">{` (${m.sessionPage.majAmong})`}</span>}
+    </>
+  )
+}
+
+// Aussage als Karte (Tafel DSSession): Status-Chip, grosse Zahl, Satz
+function Stat({ chip, chipClass, value, children }: { chip: ReactNode; chipClass: string; value: ReactNode; children: ReactNode }) {
+  return (
+    <article className="tg-stat">
+      <p className="tg-stat-chip">
+        <span className={`tag ${chipClass}`}>{chip}</span>
+      </p>
+      <p className="tg-stat-value">{value}</p>
+      <div className="tg-stat-text">{children}</div>
     </article>
   )
 }
 
-// Häufigste Mehrheit eines Rats: Musterzeichen mit den Kürzeln daneben (das Zeichen ist dekorativ)
-function CouncilMajority({ council, label }: { council: SessionBothCouncil; label?: string }) {
+// «Häufigste Mehrheit»: je Rat die Fraktionen in Worten, die Anzahl als Link zur Liste
+function MajorityStat({ session, councils }: Part) {
   const { lang, m } = useI18n()
-  const maj = councilMajority(council)
-  const names = (codes: GroupCode[]) => listJoin(abbrs(council.groups, codes, lang), m)
   return (
-    <p className={label ? 'sx-maj' : 'sx-maj sx-maj-plain'}>
-      {label && <span className="sx-cn">{label}</span>}
-      {maj ? (
-        <>
-          <PatternGlyph groups={council.groups} majority={maj.majority} />
-          <span className="sx-maj-names">
-            {names(maj.majority)}
-            {maj.tied > 0 && `, ${m.sessionPage.majTied(maj.tied)}`}
-            {maj.among && <span className="sx-maj-among">{` (${m.sessionPage.majAmong})`}</span>}
-          </span>
-        </>
-      ) : (
-        <span className="sx-maj-names">{m.sessionPage.majNone}</span>
-      )}
-    </p>
+    <Stat chip={m.sessionPage.majLabel} chipClass="tag-neutral" value={m.sessionPage.majValue}>
+      <p>
+        {councils.map((c, i) => {
+          const x = session.councils[c]!
+          const maj = councilMajority(x)
+          const href = maj && !maj.tied ? reportVotesPath(lang, session.reports?.[c], filterSearch({ majority: maj.majority })) : null
+          const of = maj ? m.sessionPage.majTogether(maj.count, maj.counted).strong : ''
+          return (
+            <span key={c}>
+              {i > 0 && ' '}
+              {m.council[COUNCIL[c]]}
+              {m.punct.colon}
+              {maj ? (
+                <>
+                  <MajNames council={x} /> (<NumLink text={of} n={maj.count} href={href} />)
+                </>
+              ) : (
+                m.sessionPage.majNone
+              )}
+              {maj && '.'}
+            </span>
+          )
+        })}
+      </p>
+    </Stat>
   )
 }
 
-// Anzahl je Rat als Link zur Liste dieser Abstimmungen; bei Gleichstand mehrerer Muster ohne Link
-function MajorityNote({ session, councils }: Shared) {
-  const { lang, m } = useI18n()
-  const parts = councils.flatMap((c) => {
-    const maj = councilMajority(session.councils[c]!)
-    return maj ? [{ c, maj, text: m.sessionPage.majIn[COUNCIL[c]](maj.count, maj.counted) }] : []
-  })
-  if (!parts.length) return null
-  // Satz mit Markern statt der Teile, dann die Teile mit Link an ihre Stelle
-  const MARK = '\u0000'
-  const [head, ...tail] = cap(m.sessionPage.majNote(parts.map(() => MARK).join(', '))).split(MARK)
-  return (
-    <p className="sx-note">
-      {head}
-      {parts.map((x, i) => {
-        const href = x.maj.tied ? null : reportVotesPath(lang, session.reports?.[x.c], filterSearch({ majority: x.maj.majority }))
-        const text = i === 0 && !head ? cap(x.text) : x.text
-        return (
-          <span key={x.c}>
-            <NumLink text={text} n={x.maj.count} href={href} />
-            {tail[i]}
-          </span>
-        )
-      })}
-    </p>
-  )
-}
-
-// «Schlussabstimmungen»: Anzahl Erlasse, ein Kästchen pro Erlass in der Folge der Karten, gefüllt
-// mit Gegenstimmen einer Fraktion (opposed), sonst umrandet
+// «Beschlossen»: Anzahl Erlasse in der Schlussabstimmung, je Rat, und wie viele umstritten waren
 function FinalsStat({ session, councils }: Part) {
   const { m } = useI18n()
   const { entries, opposed } = session.finalsSummary
@@ -345,30 +368,27 @@ function FinalsStat({ session, councils }: Part) {
     return n != null ? [m.sessionPage.finalsIn[COUNCIL[c]](n)] : []
   })
   return (
-    <article className="biz-card sx-stat">
-      <p className="field-label">{m.sessionPage.finalsLabel}</p>
-      <p className="kpi-value sx-kpi">{m.sessionPage.erlasse(entries)}</p>
-      {entries > 0 ? (
-        <>
-          <div className="sx-sq" role="img" aria-label={m.sessionPage.finalsAria(entries, opposed)}>
-            {finalsForDisplay(session.finals).map((f) => (
-              <span key={`${f.businessId}-${f.draft?.number ?? ''}`} className={`vc vc-small ${f.opposed ? 'cross' : 'one'}`} />
-            ))}
-          </div>
-          <p className="sx-note">
-            {m.sessionPage.finalsNote(listJoin(per, m))} {m.sessionPage.finalsOpposed(opposed)}
-          </p>
-        </>
-      ) : (
-        <p className="sx-note">{m.sessionPage.finalsNone}</p>
-      )}
-    </article>
+    <Stat
+      chip={
+        entries > 0 ? (
+          <>
+            <Check />
+            {m.sessionPage.finalsChip}
+          </>
+        ) : (
+          m.sessionPage.finalsLabel
+        )
+      }
+      chipClass={entries > 0 ? 'status-done' : 'tag-neutral'}
+      value={entries > 0 ? <a href="#sx-finals-h">{m.sessionPage.erlasse(entries)}</a> : m.sessionPage.erlasse(entries)}
+    >
+      <p>{entries > 0 ? `${m.sessionPage.finalsNote(listJoin(per, m))} ${m.sessionPage.opposedText(opposed)}` : m.sessionPage.finalsNone}</p>
+    </Stat>
   )
 }
 
-// «Stand der Session»: statt «Schlussabstimmungen», solange die Session läuft und noch kein Erlass
-// in der Schlussabstimmung war (die findet am letzten Tag statt). Woche des Abrufs von allen
-// Kalenderwochen der Session (lib/sessionView.ts), ein Kästchen pro Woche, begonnene gefüllt.
+// «Stand der Session»: statt «Beschlossen», solange die Session läuft und noch kein Erlass in der
+// Schlussabstimmung war. Woche des Abrufs von allen Kalenderwochen der Session (lib/sessionView.ts).
 // Abstimmungen aus totals.votes, Sitzungstage aus der Kopfdatei des Berichts (sonst ohne Tage).
 function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched: string; sittingDays: Partial<Record<CouncilKey, number>> }) {
   const { lang, m } = useI18n()
@@ -382,24 +402,17 @@ function StateStat({ session, councils, fetched, sittingDays }: Part & { fetched
   // Sondersessionen haben in der Regel keine Schlussabstimmungen: dann ohne diesen Zusatz
   const finalsAtEnd = session.sessionType !== SESSION_TYPE_SPECIAL
   return (
-    <article className="biz-card sx-stat">
-      <p className="field-label">{m.sessionPage.stateLabel}</p>
-      <p className="kpi-value sx-kpi">{m.sessionPage.stateWeek(week, weeks)}</p>
-      <div className="sx-sq" role="img" aria-label={m.sessionPage.stateAria(week, weeks)}>
-        {Array.from({ length: weeks }, (_, i) => (
-          <span key={i} className={`vc vc-small ${i < week ? 'cross' : 'one'}`} />
-        ))}
-      </div>
-      <p className="sx-note">
+    <Stat chip={m.sessionPage.stateLabel} chipClass="status-open" value={m.sessionPage.stateWeek(week, weeks)}>
+      <p>
         {votesText && <NumLinks text={votesText} links={links} />}
         {m.sessionPage.stateEnd(formatDay(session.end, m, true), finalsAtEnd)}
       </p>
-    </article>
+    </Stat>
   )
 }
 
 // «Am meisten abgestimmt»: topBusiness jedes Rats (gezählte Abstimmungen), Titel gekürzt mit Link
-export function MostStat({ session, councils }: Shared) {
+function MostStat({ session, councils }: Part) {
   const { lang, m } = useI18n()
   const tops = councils.flatMap((c) => {
     const t = session.councils[c]?.topBusiness
@@ -420,10 +433,11 @@ export function MostStat({ session, councils }: Shared) {
     m,
   )
   return (
-    <article className="biz-card sx-stat">
-      <p className="field-label">{m.sessionPage.mostLabel}</p>
-      <p className="kpi-value sx-kpi">
-        {tops.length
+    <Stat
+      chip={m.sessionPage.mostLabel}
+      chipClass="tag-neutral"
+      value={
+        tops.length
           ? parts.map((p, i) => {
               if (p.type !== 'element') return <span key={i}>{p.value}</span>
               const x = tops[parts.slice(0, i).filter((q) => q.type === 'element').length]
@@ -436,10 +450,11 @@ export function MostStat({ session, councils }: Shared) {
                 <span key={i}>{p.value}</span>
               )
             })
-          : '0'}
-      </p>
+          : '0'
+      }
+    >
       {tops.length ? (
-        <p className="sx-note">
+        <p>
           {m.sessionPage.mostCounted(tops.every((x) => x.t.counted === 1))}{' '}
           {same ? (
             <>
@@ -458,117 +473,123 @@ export function MostStat({ session, councils }: Shared) {
           )}
         </p>
       ) : (
-        <p className="sx-note">{m.sessionPage.mostNone}</p>
+        <p>{m.sessionPage.mostNone}</p>
       )}
-    </article>
+    </Stat>
   )
 }
 
-// «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst
+// «Was das Parlament beschlossen hat»: eine Karte pro Erlass, knappste zuerst, auf Grau
 function Finals({ session, councils }: Part) {
-  const { m } = useI18n()
+  const { lang, m } = useI18n()
   const [all, setAll] = useState(false)
   const finals = finalsForDisplay(session.finals)
   const shown = all ? finals : finals.slice(0, FIRST)
   return (
-    <section className="b-block" aria-labelledby="sx-finals-h">
-      <div className="b-block-head">
-        <div>
-          <h2 id="sx-finals-h">{m.sessionPage.finalsTitle}</h2>
-          {finals.length > 0 && <p className="b-sub">{m.sessionPage.finalsSub}</p>}
-        </div>
-        {finals.length > 0 && <ShareButton anchor="sx-finals-h" title={m.sessionPage.finalsTitle} />}
-      </div>
-      {finals.length ? (
-        <div className={`biz sx-finals${all ? ' all' : ''}`}>
-          <div className="biz-grid" id="sx-finals-grid">
-            {shown.map((f, i) => (
-              <FinalCard key={`${f.businessId}-${f.draft?.number ?? ''}`} f={f} session={session} councils={councils} extra={i >= FIRST_NARROW} />
-            ))}
+    <section className="tg-sec tg-grey tg-finals-sec" aria-labelledby="sx-finals-h">
+      <div className="wrap tg-sec-in">
+        <div className="tg-sec-head">
+          <div className="tg-sec-text">
+            <h2 id="sx-finals-h">{m.sessionPage.finalsTitle}</h2>
+            {finals.length > 0 && <p className="tg-sub">{m.sessionPage.finalsSub}</p>}
           </div>
-          {finals.length > FIRST_NARROW && (
-            <button
-              type="button"
-              className={`btn-outline show-more${finals.length <= FIRST ? ' sx-more-narrow' : ''}`}
-              aria-expanded={all}
-              aria-controls="sx-finals-grid"
-              onClick={() => setAll((a) => !a)}
-            >
-              {all ? m.sessionPage.showFewer : m.sessionPage.showAll(finals.length)}
-            </button>
-          )}
+          {finals.length > 0 && <ShareButton anchor="sx-finals-h" title={m.sessionPage.finalsTitle} />}
         </div>
-      ) : (
-        <p className="sx-empty">{m.sessionPage.finalsEmpty}</p>
-      )}
+        {finals.length ? (
+          <div className={`tg-finals${all ? ' all' : ''}`}>
+            <div className="tg-finals-grid" id="sx-finals-grid">
+              {shown.map((f, i) => (
+                <FinalCard key={`${f.businessId}-${f.draft?.number ?? ''}`} f={f} session={session} councils={councils} extra={i >= FIRST_NARROW} />
+              ))}
+            </div>
+            <div className="tg-actions tg-center">
+              {finals.length > FIRST_NARROW && (
+                <button
+                  type="button"
+                  className={`btn btn-primary${finals.length <= FIRST ? ' tg-more-narrow' : ''}`}
+                  aria-expanded={all}
+                  aria-controls="sx-finals-grid"
+                  onClick={() => setAll((a) => !a)}
+                >
+                  {all ? m.sessionPage.showFewer : m.sessionPage.showAll(finals.length)}
+                  <Chev up={all} />
+                </button>
+              )}
+              <Link className="btn btn-secondary" href={sessionBusinessesPath(lang, session.sessionId)}>
+                {m.sessionPage.allBusinesses(session.businesses.total)}
+                <Arrow />
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <p className="tg-empty">{m.sessionPage.finalsEmpty}</p>
+        )}
+      </div>
     </section>
   )
 }
 
 function FinalCard({ f, session, councils, extra }: Part & { f: SessionBothFinal; extra: boolean }) {
   const { lang, m } = useI18n()
-  const draftTitle = pick(f.draft?.title, lang).trim()
-  const businessTitle = pick(f.title, lang).trim()
-  const title = draftTitle || businessTitle
-  const sub = draftTitle && businessTitle && businessTitle !== draftTitle ? businessTitle : null
+  const title = pick(f.draft?.title, lang).trim() || pick(f.title, lang).trim()
   const fields = f.topicFields.flatMap((id) => {
     const x = session.topicFields.find((t) => t.id === id)
     return x ? [{ id, label: pick(x.label, lang) }] : []
   })
-  const outcomes = finalOutcomes(f)
-  const sameAll = outcomes.length === 2 && outcomes[0].outcome === outcomes[1].outcome
-  const foot = sameAll
-    ? m.sessionPage.outcomeIn[outcomes[0].outcome].both
-    : outcomes.map((o) => m.sessionPage.outcomeIn[o.outcome][COUNCIL[o.council]]).join(', ')
+  const hId = `sx-final-${f.businessId}-${f.draft?.number ?? '0'}`
   return (
-    <article className={`biz-card sx-final${extra ? ' sx-extra' : ''}`}>
-      <p className="biz-meta">
-        {f.number && <span className="num">{f.number}</span>}
-        {f.number && <span aria-hidden="true">·</span>}
-        <span>{m.voteType.final}</span>
-        {fields.length > 0 && (
-          <span className="topic-pills" role="list" aria-label={m.topics.fieldsLabel}>
+    <article className={`tg-final${extra ? ' tg-extra' : ''}`} aria-labelledby={hId}>
+      <div className="tg-final-top">
+        {fields.length > 0 ? (
+          <ul className="tg-topics" aria-label={m.topics.fieldsLabel}>
             {fields.map((x) => (
-              <span key={x.id} role="listitem">
-                <span className="topic-pill">
-                  <TopicIcon id={x.id} />
-                  <span className="topic-pill-text">{x.label}</span>
-                </span>
-              </span>
+              <li key={x.id} className="tag tag-topic">
+                <TopicIcon id={x.id} />
+                {x.label}
+              </li>
             ))}
-          </span>
+          </ul>
+        ) : (
+          <span />
         )}
-      </p>
-      <h3 className="sx-final-h">
-        <Link className="biz-title" href={businessPath(lang, f.businessId)} title={title}>
+        <OutcomeChip f={f} />
+      </div>
+      <div className="tg-final-titles">
+        <p className="tg-meta">
+          {f.number && <span className="num">{f.number}</span>}
+          {f.number && ' · '}
+          {m.voteType.final}
+        </p>
+        <h3 className="tg-final-h" id={hId}>
           {title}
-        </Link>
-      </h3>
-      {sub && <p className="sx-sub">{sub}</p>}
-      <div className="biz-mix sx-mix">
+        </h3>
+      </div>
+      <div className="tg-rows">
         {councils.map((c) => (
           <FinalRow key={c} f={f} c={c} council={session.councils[c]!} />
         ))}
       </div>
-      <p className="biz-foot">
-        <span>{cap(foot)}</span>
-        <span className="biz-cta" aria-hidden="true">
-          {m.sessionPage.toBusiness} →
-        </span>
+      <p className="tg-final-foot">
+        <Link className="btn tg-btn-grey tg-btn-s" href={businessPath(lang, f.businessId)}>
+          {m.sessionPage.toBusiness}
+          <span className="visually-hidden"> {f.number ?? title}</span>
+          <Arrow />
+        </Link>
       </p>
     </article>
   )
 }
 
+// Zeile je Rat: Rat als Kapsel, Ja : Nein gross, Balken mit dem Anteil Ja, darunter die Fraktionen
 function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; council: SessionBothCouncil }) {
   const { lang, m } = useI18n()
   const name = m.council[COUNCIL[c]]
   const v = decisiveVote(f, c)
   if (!v)
     return (
-      <div className="sx-c">
-        <span className="sx-cn">{name}</span>
-        <span className="sx-none">{m.sessionPage.noFinal}</span>
+      <div className="tg-row">
+        <span className="tag tag-outline tg-row-c">{name}</span>
+        <span className="tg-row-none">{m.sessionPage.noFinal}</span>
       </div>
     )
   const side = finalSide(v, council.groups)
@@ -588,97 +609,117 @@ function FinalRow({ f, c, council }: { f: SessionBothFinal; c: CouncilKey; counc
         ]
   if (side.split.length) parts.push(t.split(names(side.split)))
   if (side.abstain.length) parts.push(t.abstain(names(side.abstain)))
+  const share = side.yes + side.no > 0 ? (100 * side.yes) / (side.yes + side.no) : 0
   return (
-    <div className="sx-c">
-      <span className="sx-cn">{name}</span>
-      <PatternGlyph groups={council.groups} majority={side.majority} />
-      <span className="sx-res">
+    <div className="tg-row">
+      <span className="tag tag-outline tg-row-c">{name}</span>
+      <span className="tg-row-score num">
         <span aria-hidden="true">{t.result(side.yes, side.no)}</span>
         <span className="visually-hidden">{t.resultSpoken(side.yes, side.no)}</span>
       </span>
-      <span className="sx-ag">
-        {side.majority.length > 0 && <span className="visually-hidden">{`${t.majorityGroups(names(side.majority))}. `}</span>}
-        {parts.join('. ')}
+      <span className="tg-row-res">
+        <span className="tg-track" aria-hidden="true">
+          <i style={{ width: `${share}%` }} />
+        </span>
+        <span className="tg-row-groups">
+          {side.majority.length > 0 && <span className="visually-hidden">{`${t.majorityGroups(names(side.majority))}. `}</span>}
+          {parts.join('. ')}
+        </span>
       </span>
     </div>
   )
 }
 
-// «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen (Mehrfachzählung im
-// Untertitel), als Aufklapper: weisse Karte mit Haarlinie, darin die Erlasse dieses
-// Themas aus den Schlussabstimmungen (graue Einträge) und der Link zur Geschäftsliste mit diesem Thema,
-// die genau diese Anzahl zeigt.
-export function Topics({ session, sub }: { session: SessionBoth; sub: string }) {
+// «Die häufigsten Themen»: Felder nach Anzahl Geschäfte, beide Räte zusammen, als Aufklapper (Tafel
+// DSSession): Anzahl klein, Zeichen und Titel gross, offen die knappsten Schlussabstimmungen des
+// Themas als graue Einträge mit Status, der Knopf zur Geschäftsliste mit diesem Thema (genau diese
+// Anzahl), darunter der Knopf zu allen Themen.
+function Topics({ session, sub }: { session: SessionBoth; sub: string }) {
   const { lang, m } = useI18n()
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const top = topTopics(session.topicFields, (f) => pick(f.label, lang), m.locale, TOPICS)
   if (!top.length) return null
   const finals = finalsForDisplay(session.finals)
   const list = sessionBusinessesPath(lang, session.sessionId)
+  const fieldsWith = session.topicFields.filter((f) => f.businesses > 0).length
   return (
-    <section className="b-block" aria-labelledby="sx-topics-h">
-      <div className="b-block-head">
-        <div>
-          <h2 id="sx-topics-h">{m.sessionPage.topicsTitle}</h2>
-          <p className="b-sub">{sub}</p>
+    <section className="tg-sec tg-topics-sec" aria-labelledby="sx-topics-h">
+      <div className="wrap tg-sec-in">
+        <div className="tg-sec-head">
+          <div className="tg-sec-text">
+            <h2 id="sx-topics-h">{m.sessionPage.topicsTitle}</h2>
+            <p className="tg-sub">{sub}</p>
+          </div>
         </div>
+        <div className="tg-accs">
+          {top.map((f, i) => {
+            const own = finals.filter((x) => x.topicFields.includes(f.id)).slice(0, TOPIC_FINALS)
+            const isOpen = open[f.id] ?? i === 0
+            const id = `sx-topic-${f.id}`
+            return (
+              <div key={f.id} className={`tg-acc${isOpen ? ' is-open' : ''}`}>
+                <h3 className="tg-acc-h">
+                  <button type="button" className="tg-acc-btn" aria-expanded={isOpen} aria-controls={`${id}-body`} onClick={() => setOpen((x) => ({ ...x, [f.id]: !isOpen }))}>
+                    <span className="tg-acc-label">
+                      <span className="tg-acc-n">{m.sessionPage.businesses(f.businesses)}</span>
+                      <span className="tg-acc-t">
+                        <span className="tg-acc-icon" aria-hidden="true">
+                          <TopicIcon id={f.id} />
+                        </span>
+                        {pick(f.label, lang)}
+                      </span>
+                    </span>
+                    <Chev up={isOpen} />
+                  </button>
+                </h3>
+                <div className="tg-acc-body" id={`${id}-body`} hidden={!isOpen}>
+                  {own.length > 0 ? (
+                    <ul className="tg-items" aria-label={m.rd.topicAcc.finalsLabel}>
+                      {own.map((x) => (
+                        <TopicFinal key={`${x.businessId}-${x.draft?.number ?? ''}`} f={x} />
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="tg-small">{m.rd.topicAcc.finalsNone}</p>
+                  )}
+                  <p className="tg-acc-more">
+                    <Link className="btn btn-secondary" href={`${list}?thema=${encodeURIComponent(f.id)}`}>
+                      {m.rd.topicAcc.all(f.businesses)}
+                      <Arrow />
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <p className="tg-actions">
+          <Link className="btn tg-btn-grey" href={list}>
+            {m.sessionPage.allTopics(fieldsWith)}
+            <Arrow />
+          </Link>
+        </p>
       </div>
-      <div className="sx-topic-acc">
-        {top.map((f, i) => {
-          const own = finals.filter((x) => x.topicFields.includes(f.id))
-          const isOpen = open[f.id] ?? i === 0
-          return (
-            <RdAccordion
-              key={f.id}
-              id={`sx-topic-${f.id}`}
-              count={m.sessionPage.businesses(f.businesses)}
-              title={pick(f.label, lang)}
-              icon={<TopicIcon id={f.id} />}
-              open={isOpen}
-              onToggle={() => setOpen((x) => ({ ...x, [f.id]: !isOpen }))}
-            >
-              {own.length > 0 ? (
-                <ul className="sx-topic-items" aria-label={m.rd.topicAcc.finalsLabel}>
-                  {own.map((x) => (
-                    <TopicFinal key={`${x.businessId}-${x.draft?.number ?? ''}`} f={x} />
-                  ))}
-                </ul>
-              ) : (
-                <p className="rd-small">{m.rd.topicAcc.finalsNone}</p>
-              )}
-              <p className="sx-topic-more">
-                <Link className="btn btn-secondary" href={`${list}?thema=${encodeURIComponent(f.id)}`}>
-                  {m.rd.topicAcc.all(f.businesses)} <span aria-hidden="true">→</span>
-                </Link>
-              </p>
-            </RdAccordion>
-          )
-        })}
-      </div>
-      <p className="sx-topic-all">
-        <Link href={list}>
-          {m.rd.list.title(sessionTitle(session, lang, m))} <span aria-hidden="true">→</span>
-        </Link>
-      </p>
     </section>
   )
 }
 
-// Eintrag im Aufklapper: Schlussabstimmung, Nummer, Titel des Erlasses, Ergebnis je Rat in Worten
+// Eintrag im Aufklapper: Typ als graue Kapsel, Nummer, Titel des Erlasses (Link), Status rechts
 function TopicFinal({ f }: { f: SessionBothFinal }) {
   const { lang, m } = useI18n()
   const title = pick(f.draft?.title, lang).trim() || pick(f.title, lang).trim()
-  const outcomes = finalOutcomes(f)
-  const same = outcomes.length === 2 && outcomes[0].outcome === outcomes[1].outcome
-  const foot = same ? m.sessionPage.outcomeIn[outcomes[0].outcome].both : outcomes.map((o) => m.sessionPage.outcomeIn[o.outcome][COUNCIL[o.council]]).join(', ')
   return (
-    <li className="sx-topic-item">
-      <span className="tag tag-outline sx-topic-type">{m.voteType.final}</span>
-      {f.number && <span className="rd-small num">{f.number}</span>}
-      <Link className="sx-topic-t" href={businessPath(lang, f.businessId)}>
-        {title}
-      </Link>
-      {foot && <span className="sx-topic-res">{cap(foot)}</span>}
+    <li className="tg-item">
+      <span className="tg-item-main">
+        <span>
+          <span className="tag tag-neutral tg-item-type">{m.voteType.final}</span>
+        </span>
+        {f.number && <span className="tg-meta num">{f.number}</span>}
+        <Link className="tg-item-t" href={businessPath(lang, f.businessId)}>
+          {title}
+        </Link>
+      </span>
+      <OutcomeChip f={f} />
     </li>
   )
 }

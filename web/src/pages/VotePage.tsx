@@ -15,13 +15,13 @@ import { chronological, committeeNames, localizedUrl, sidesOf, voteKind, voteLab
 import { shownSubject, yesMeaning } from '../lib/voteText'
 import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
-import { aiSentences, aiTextsOf } from '../lib/aiTexts'
+import { aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
+import { AiIcon } from '../icons/ui'
 import { businessTopics, topicLabel } from '../lib/topics'
 import { useReportHead } from '../lib/useReport'
 import { Hemicycle } from '../viz/Hemicycle'
 import { PatternGlyph } from '../viz/PatternGlyph'
 import { VoteUsual } from '../viz/VoteUsual'
-import { AiSummary } from '../viz/AiText'
 import { KommissionFigure, MajorityFigure, Nugget } from '../viz/Nugget'
 
 // Schwelle aus den mitgelieferten Regeln lesen, nie fest im Code
@@ -95,6 +95,13 @@ export function VotePage({ report, council, scope, voteId }: Props) {
   const day = report.sittingDays[vote.sittingDay - 1] ?? vote.start.slice(0, 10)
   const subject = voteSubline(vote.draft, shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]), lang, m)
   const kind = voteKind(vote)
+  const glyph = o !== 'undetermined' && !vote.filtered && sides.majority.length > 0 ? <PatternGlyph groups={groups} majority={sides.majority} /> : null
+  // Kopfsatz wie auf der Tafel: fett bis zum ersten Doppelpunkt («Angenommen mit 132 zu 63:»), danach normal
+  const colonAt = headline.indexOf(':')
+  const headSplit = colonAt > 0 ? { lead: headline.slice(0, colonAt + 1), rest: headline.slice(colonAt + 1) } : { lead: headline, rest: '' }
+  // Ist der Titel der Entwurf selbst, nennt die Zeile nur noch den Gegenstand (z. B. «Art. 10»)
+  const shown = shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]).trim()
+  const heroSubject = pick(vote.draft?.title, lang).trim() ? shown : subject
   const list2 = (codes: typeof sides.majority) => listJoin(abbrs(report.groups, codes, lang), m)
 
   let why: string
@@ -123,7 +130,8 @@ export function VotePage({ report, council, scope, voteId }: Props) {
   const leg = index?.legislatures.find((l) => l.sessions.some((x) => x.id === report.id))
   const hasTopics = businessTopics(report, vote.businessId).length > 0
   const aiTexts = aiTextsOf(business)
-  const hasAi = !!aiTexts && (['teaser', 'summary', 'summaryEasy'] as const).some((f) => aiSentences(aiTexts, f, lang))
+  const teaser = aiTexts ? aiSentences(aiTexts, 'teaser', lang) : null
+  const hasAi = !!teaser
   const hasFacts = topicNames.length > 0 || !!responsible || committees.length > 0 || !!url || vote.businessId != null
   // Häppchen «Mehrheit»: Sitze des Rats aus dem Bericht; ältere Exporte ohne Sitze zeigen es nicht
   const seatsTotal = (report as Partial<SessionReport>).councilSeats?.total ?? null
@@ -177,10 +185,13 @@ export function VotePage({ report, council, scope, voteId }: Props) {
       >
         <div className="rd-lead rd-lead-stack">
           <p className="rd-lead-main">
-            {o !== 'undetermined' && sides.majority.length > 0 && <PatternGlyph groups={groups} majority={sides.majority} />}
-            <strong>{headline}</strong>
+            <span>
+              <strong>{headSplit.lead}</strong>
+              {headSplit.rest}
+            </span>
           </p>
-          {(subject || businessTitle !== title) && <p className="rd-lead-sub">{[businessTitle !== title ? businessTitle : '', subject].filter(Boolean).join(' · ')}</p>}
+          {/* Gegenstand nur, wenn er mehr sagt als der Titel (Tafel DSAbstimmung); das Geschäft steht unten */}
+          {heroSubject && <p className="rd-lead-sub">{heroSubject}</p>}
           {meaning && <p className="rd-lead-sub">{meaning === 'adopt' ? m.rd.vote.yesAdopt : m.rd.vote.yesReject}</p>}
           {vote.result.qualifiedMajority && vote.result.required != null && <p className="rd-lead-sub">{m.detail.qualified(vote.result.required)}</p>}
         </div>
@@ -188,13 +199,18 @@ export function VotePage({ report, council, scope, voteId }: Props) {
 
       {/* Wer mit wem: Begründung der Einordnung, Vergleich mit den Mustern, Häppchen «Mehrheit» */}
       <PageSection id="wer-mit-wem" title={m.detail.usualSection} sub={m.rd.vote.usualSub}>
-        <div className="card rd-card rd-why">
-          <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
-          <p>
-            {why} {narrowText && `${narrowText} `}
-            <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
-          </p>
-          <VoteUsual report={report} vote={vote} leg={leg} />
+        {/* Tafel DSAbstimmung: links das Zeichen der Mehrheit, in der Mitte Einordnung und Vergleich,
+            rechts das Band; die Begründung der Einordnung klein darunter */}
+        <div className={`card rd-card rd-why${glyph ? ' has-glyph' : ''}`}>
+          {glyph && <span className="rd-why-glyph">{glyph}</span>}
+          <div className="rd-why-main">
+            <span className={`badge ${kind}`}>{vote.filtered ? m.vote.filtered : m.coalitionType[vote.coalitionType]}</span>
+            <VoteUsual report={report} vote={vote} leg={leg} />
+            <p className="rd-why-note">
+              {why} {narrowText && `${narrowText} `}
+              <Link href={`${sectionPath(lang, 'method')}#cross-camp`}>{m.carpet.methodLink}</Link>
+            </p>
+          </div>
         </div>
         {seatsTotal != null && <Nugget id="mehrheit" figure={() => <MajorityFigure total={seatsTotal} council={report.council} />} />}
       </PageSection>
@@ -291,39 +307,28 @@ export function VotePage({ report, council, scope, voteId }: Props) {
             <div className="rd-biz-card-main">
               <TopicChips topics={topicChips} />
               <p className="rd-biz-card-t">{businessTitle}</p>
-              {hasAi && <AiSummary key={vote.businessId} business={business} collapsible noted />}
-              {(responsible || committees.length > 0 || topicNames.length > 0) && (
-                <dl className="facts">
-                  {topicNames.length > 0 && (
-                    <>
-                      <dt>{m.topics.official}</dt>
-                      <dd>{topicNames.join(', ')}</dd>
-                    </>
-                  )}
-                  {responsible && (
-                    <>
-                      <dt>{m.vote.responsible}</dt>
-                      <dd>{responsible}</dd>
-                    </>
-                  )}
-                  {committees.length > 0 && (
-                    <>
-                      <dt>{m.vote.committees(committees.length)}</dt>
-                      <dd>{committees.join(', ')}</dd>
-                    </>
-                  )}
-                </dl>
+              {teaser && (
+                // Ein Satz zum Geschäft mit Kennzeichnung (Tafel DSAbstimmung); Zusammenfassung, Angaben und
+                // Links stehen auf der Geschäftsseite
+                <p className="rd-biz-ai">
+                  <span className="rd-ai-icon" aria-hidden="true">
+                    <AiIcon size={18} />
+                  </span>
+                  <span>
+                    <strong>{`${isReviewed(aiTexts!, 'teaser', teaser.lang) ? m.rd.aiReviewed : m.rd.aiUnreviewed}${m.punct.colon}`}</strong>
+                    <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
+                    {/* Kennzeichnung wie auf der Geschäftsseite: amtlicher Text massgebend, Link zur Methode */}
+                    <span className="rd-biz-ai-meta">
+                      {m.rd.aiOfficial} <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
+                    </span>
+                  </span>
+                </p>
               )}
             </div>
             <p className="rd-btns rd-biz-card-go">
               <Link className="btn btn-primary" href={businessPath(lang, vote.businessId)}>
                 {m.sessionPage.toBusiness} <Arrow />
               </Link>
-              {url && (
-                <a className="btn btn-secondary" href={url} target="_blank" rel="noreferrer">
-                  {m.vote.businessLink}
-                </a>
-              )}
             </p>
           </div>
           {committees.length > 0 && <Nugget id="kommission" figure={() => (kom ? <KommissionFigure nr={kom.nr} sr={kom.sr} seatsNote={kom.seatsNote} /> : null)} />}
@@ -347,7 +352,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
               {m.rd.vote.prev}
             </Link>
           )}
-          <Link className="btn btn-secondary" href={reportPath(lang, council, scope)}>
+          <Link className="btn btn-tertiary" href={reportPath(lang, council, scope)}>
             {m.rd.vote.councilSession(m.council[report.council], sessionName)} <Arrow />
           </Link>
         </nav>

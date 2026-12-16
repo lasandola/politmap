@@ -33,10 +33,12 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
   Startseite und Stories behalten eigene Inhalte, aber dieselben Abstände und dieselbe Lage der Kapsel.
-  Auf Seiten mit Auswahlband (Rat, Session, Legislatur) gehört das Band zum roten Kopf.
+  Zeitraum auf Rat, Session und Legislatur als zwei Pillen im roten Kopf («Session ▾», «Legislatur»,
+  `layout/ScopePills.tsx`, Tafeln DSSession, DSRat, 16.12.2026); ein Auswahlband über dem Kopf nur noch
+  in der Werkstatt und der Abstimmungsliste der Legislatur.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
-- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband sticky
-  darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
+- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband (wo es
+  noch steht) sticky darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Sanfte Übergänge, keine Bewegung
   bei «reduzierte Bewegung».
 
 ## Fraktionen
@@ -87,7 +89,9 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   laufenden Session «Nationalrat · Wintersession …, bis ‹letzter Sitzungstag›»; der Rat kommt aus dem
   gezeigten Export (10.12.2026, 12.12.2026).
 - KI-Texte in eigener heller Karte, klar getrennt von amtlichen Daten und als ungeprüft gekennzeichnet (K12).
-  Zusammenfassung und Einfache Sprache als Segment-Auswahl (beides sind Zusammenfassungen), kein Umschalter.
+  Zusammenfassung und Einfache Sprache als zwei grosse Pillen über dem KI-Hinweis der Geschäftsseite (Tafel
+  DSGeschaeft, 16.12.2026; beides sind Zusammenfassungen, kein Umschalter). Fehlt eine Fassung, ist ihre Pille
+  gesperrt und ein Satz sagt warum.
   Die Karte mit Departement, Kommission und Links heisst «Angaben zum Geschäft» (A57).
 
 ## Startseite
@@ -157,9 +161,11 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
   `/{lang}/leg{n}/businesses/` (16.12.2026). «Bilanz» im Kopf und `a.home-cta` führen zur Session-Seite
   der neusten Session («Los geht’s» im Intro schliesst nur das Intro, die Startseite bleibt); fehlt deren `session-<id>.json`, die Ratsseite der neusten Session (NR vor SR).
 - Brotkrumen auf jeder Seite unter dem Kopf: Startseite › Session › Rat › Seite (`layout/Breadcrumbs.tsx`).
-- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); im Auswahlband bleiben Thema
-  und Zeitraum, das Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band).
-- Seiten beider Räte mit Auswahlband ohne Thema (A63): Session öffnet die Zeitleiste zu den
+- Rat steht am Seitentitel (Schalter NR/SR, `layout/CouncilSwitch.tsx`); der Zeitraum steht als Pillen im
+  Kopf, das Thema als Auswahlfeld im Abschnitt «Entscheide nach Geschäft» (hebt nur hervor, `?thema=`), das
+  Muster gehört nicht in die Auswahl (die Liste zeigt den Rat weiter im Band). Ablauf und «Wie eine Mehrheit
+  entsteht» stehen in der Werkstatt, nicht auf der Ratsseite (DSRat, 16.12.2026).
+- Seiten beider Räte: Zeitraum-Pillen ohne Thema (A63): Session öffnet die Zeitleiste zu den
   Session-Seiten, Legislatur führt direkt auf die Legislatur beider Räte `/{lang}/leg{n}/` (dort gewählt;
   ohne ausgewertete Legislatur gesperrt). Die Legislatur je Rat erreicht man über «Zu den Räten»
   (12.12.2026).
@@ -185,8 +191,8 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Geschäfte der Legislatur beider Räte `/{lang}/leg{n}/businesses/`: Karten wie die Geschäfte der Session, nach
   Session gegliedert, neuste offen, jede Session lädt beim Aufklappen ihre Berichte; Anzahl je Session aus
   `legislature-<n>.json`, Filter `?q=` aus dem Suchindex. «Geschäfte» im Kopf aktiv.
-- Hinweis «Neu hier? Einführung ansehen» (`layout/NewHere.tsx`) auf allen Unterseiten direkt unter dem Kopf, nicht
-  im Kopf, ohne Lila; öffnet das Intro der Startseite (`#intro`), Schliessen führt zurück. Weg, sobald das Intro
+- Hinweis «Neu hier? Einführung ansehen» (`layout/NewHere.tsx`) auf allen Unterseiten im roten Kopf als weisse
+  Pille (Tafeln DS*, 16.12.2026), ohne Lila; öffnet das Intro der Startseite (`#intro`), Schliessen führt zurück. Weg, sobald das Intro
   gezeigt oder der Hinweis geschlossen wurde (derselbe Eintrag im Browser wie das Intro).
 - Bilanz und Abstimmungen auf jeder Seite, auch auf Methode, Daten, Über uns und 404 (A22). Prüfen mit
   `tools/qa/nav-check.cjs`.
@@ -205,7 +211,7 @@ Namen («Zur Bilanz der Wintersession 2026», «52. Legislatur»), nicht nur «B
 - Kinder von `.app-body` haben `width: 100%; min-width: 0`. Neue Grid- und Flex-Kinder mit breitem
   Inhalt brauchen `min-width: 0`.
 - Feste Mindestbreiten (`minmax(380px, …)`, `min-width: 620px`) nur mit Media Query darunter.
-- Bewusst seitwärts scrollbar: Auswahlband am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
+- Bewusst seitwärts scrollbar: Auswahlband der Werkstatt und Liste am Handy, Tabellen in Methode und Daten (`.doc-table-wrap`).
 - Breakpoints im Bestand: 1100, 1000, 960, 900, 759/720, 640, 359 px (Kopf). Touch-Anpassungen mit
   `@media (pointer: coarse)`, ohne das Bild zu ändern. Tippflächen mindestens 24 px (WCAG 2.5.8).
 - Tabellen, die am Handy zu Karten werden, bekommen ausdrückliche ARIA-Rollen.

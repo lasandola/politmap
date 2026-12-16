@@ -6,7 +6,8 @@ import { formatDay, formatDayRange, formatDayShort, listJoin, pick, useI18n } fr
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
 import { StandCapsule } from '../layout/StandCapsule'
-import { TopicChips } from '../layout/RdParts'
+import { StatusIcon } from '../layout/StatusIcon'
+import { BoldCount, TopicChips } from '../layout/RdParts'
 import { type ListCouncil, type ListItem, businessList, sortList } from '../lib/businessList'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
@@ -19,7 +20,7 @@ import { type Load, useReport } from '../lib/useReport'
 import { ErrorState, EmptyState } from '../layout/States'
 
 const COUNCIL: Record<CouncilKey, 'NR' | 'SR'> = { nr: 'NR', sr: 'SR' }
-const PAGE = 20 // Karten pro Schritt («Weitere … zeigen»), nur Anzeige
+const PAGE = 8 // Karten zu Beginn (Tafel DSGeschaefte), «Weitere n zeigen» zeigt alle übrigen; nur Anzeige
 
 // Geschäfte der Session beider Räte (/de/5216/businesses/):
 // zuerst die abgeschlossenen (Schlussabstimmung in beiden Räten), dann die übrigen, Standard «Meiste
@@ -102,7 +103,7 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
         }
         title={m.rd.list.title(title)}
       >
-        <p className="rd-lead-sub rd-lead-l">{m.rd.list.lead(session.businesses.total, !provisional)}</p>
+        <p className="rd-lead-sub rd-lead-l"><BoldCount text={m.rd.list.lead(session.businesses.total, !provisional)} /></p>
       </PageHero>
 
       <div className="wrap rd-filters-wrap">
@@ -163,7 +164,10 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
         {done.length ? (
           <ul className="rd-cards">{done.map(card)}</ul>
         ) : (
-          <p className="rd-empty status-open">
+          <p className="rd-empty status-open rd-empty-ico">
+            <span className="rd-empty-i" aria-hidden="true">
+              <StatusIcon provisional />
+            </span>
             {m.rd.list.doneNone}
             {provisional && ` ${m.rd.list.lastDay(formatDay(session.end, m, true))}`}
           </p>
@@ -175,8 +179,11 @@ function BusinessesBody({ session, reports }: { session: SessionBoth; reports: S
         <ul className="rd-cards">{open.slice(0, shownCount).map(card)}</ul>
         {open.length > shownCount && (
           <p className="rd-more">
-            <button type="button" className="btn btn-primary" onClick={() => setShownCount((n) => n + PAGE)}>
-              {m.rd.list.more(Math.min(PAGE, open.length - shownCount))}
+            <button type="button" className="btn btn-primary" onClick={() => setShownCount(open.length)}>
+              {m.rd.list.more(open.length - shownCount)}
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           </p>
         )}

@@ -1,8 +1,8 @@
-import { useId, useState } from 'react'
+import { type KeyboardEvent, useId, useState } from 'react'
 import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { AiNote } from '../layout/RdParts'
+import { AiNote, Arrow } from '../layout/RdParts'
 import { type AiField, aiReview, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
@@ -66,6 +66,23 @@ function status(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: Ret
 // zeigt auch die Geschäftsseite den Teaser mit Kennzeichnung.
 // noted: ohne eigenen Titel (der Abschnitt hat ihn), statt
 // des Chips der kurze KI-Hinweis mit Zeichen
+type Mode = 'summary' | 'summaryEasy'
+
+// Pfeiltasten in der Auswahl der Fassung (APG «Radio Group»): wechseln und wählen zugleich, gesperrte
+// Fassungen werden übersprungen, am Ende geht es vorne weiter. Nur die gewählte Fassung ist per Tab
+// erreichbar (roving tabindex).
+function radioKeys(enabled: readonly Mode[], current: Mode | undefined, select: (f: Mode) => void) {
+  return (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    if (!step || enabled.length < 2) return
+    e.preventDefault()
+    const i = current ? enabled.indexOf(current) : -1
+    const next = enabled[(i + step + enabled.length) % enabled.length]
+    select(next)
+    e.currentTarget.querySelector<HTMLElement>(`[data-mode="${next}"]`)?.focus()
+  }
+}
+
 export function AiSummary({
   business,
   collapsible = false,
@@ -83,6 +100,7 @@ export function AiSummary({
   const [open, setOpen] = useState(false)
   const bodyId = useId()
   const headId = useId()
+  const missingId = useId()
   const Wrap = page && !noted ? 'section' : 'div'
   const Heading = page ? 'h2' : 'h3'
   const texts = aiTextsOf(business)
@@ -92,7 +110,8 @@ export function AiSummary({
   if (!modes.length && !teaser) return null
   const canCollapse = !!teaser && modes.length > 0
   const expanded = !canCollapse || open
-  const active = modes.includes(mode as 'summary' | 'summaryEasy') ? mode : modes[0]
+  const active = modes.includes(mode as Mode) ? mode : modes[0]
+  const activeMode = active as Mode | undefined
   const shownKind: AiField = expanded && active ? active : 'teaser'
   const shown = aiSentences(texts, shownKind, lang)!
   const reviewed = isReviewed(texts, shownKind, shown.lang)
@@ -101,9 +120,43 @@ export function AiSummary({
   const url = localizedUrl(texts.source.url, lang)
   // Belege gibt es nur in der Session-Bilanz; in Legislatur- und Sachbereichsberichten sind sie leer
   const hasEvidence = expanded && shown.sentences.some((s) => s.facts.length > 0)
+  // Geschäftsseite mit Zusammenfassung oder einfacher Sprache: Pillen statt kleiner Auswahl
+  const pageModes = page && noted && expanded && modes.length > 0
 
   return (
-    <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}${noted ? ' ai-noted' : ''}`} aria-labelledby={page && !noted ? headId : undefined}>
+    <Wrap className={`ai-block${collapsible ? ' ai-card' : ''}${page ? ' ai-page' : ''}${noted ? ' ai-noted' : ''}${pageModes ? ' ai-pills' : ''}`} aria-labelledby={page && !noted ? headId : undefined}>
+      {pageModes && (
+        // Geschäftsseite: Fassung als grosse Pillen über dem KI-Hinweis (Tafel DSGeschaeft). Beide Pillen
+        // stehen immer da; fehlt eine Fassung, ist ihre Pille gesperrt und ein kurzer Satz sagt warum.
+        <div className="rd-ai-modes">
+          <div className="rd-ai-pills" role="radiogroup" aria-label={m.ai.versions} onKeyDown={radioKeys(modes, activeMode, setMode)}>
+            {(['summary', 'summaryEasy'] as const).map((f) => {
+              const has = modes.includes(f)
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  className="rd-ai-pill"
+                  data-mode={f}
+                  tabIndex={has && activeMode === f ? 0 : -1}
+                  aria-checked={has && active === f}
+                  aria-disabled={has ? undefined : true}
+                  aria-describedby={has ? undefined : missingId}
+                  onClick={has ? () => setMode(f) : undefined}
+                >
+                  {f === 'summary' ? m.ai.summary : m.ai.easy}
+                </button>
+              )
+            })}
+          </div>
+          {modes.length < 2 && (
+            <p className="rd-ai-missing" id={missingId}>
+              {modes.includes('summary') ? m.ai.easyMissing : m.ai.summaryMissing}
+            </p>
+          )}
+        </div>
+      )}
       <div className="ai-head">
         {noted ? (
           <AiNote reviewed={reviewed} />
@@ -113,14 +166,14 @@ export function AiSummary({
             {m.ai.title}
           </Heading>
         )}
-        {expanded && modes.length === 1 && active === 'summaryEasy' && (
+        {!pageModes && expanded && modes.length === 1 && active === 'summaryEasy' && (
           // Nur die einfache Sprache erschienen (Zusammenfassung gesperrt): Fassung benennen
           <span className="ai-version">{m.ai.easy}</span>
         )}
-        {expanded && modes.length > 1 && (
-          <div className="segmented small" role="radiogroup" aria-label={m.ai.versions}>
+        {!pageModes && expanded && modes.length > 1 && (
+          <div className="segmented small" role="radiogroup" aria-label={m.ai.versions} onKeyDown={radioKeys(modes, activeMode, setMode)}>
             {modes.map((f) => (
-              <button key={f} type="button" role="radio" aria-checked={active === f} onClick={() => setMode(f)}>
+              <button key={f} type="button" role="radio" data-mode={f} tabIndex={activeMode === f ? 0 : -1} aria-checked={active === f} onClick={() => setMode(f)}>
                 {f === 'summary' ? m.ai.summary : m.ai.easy}
               </button>
             ))}
@@ -160,7 +213,31 @@ export function AiSummary({
         )}
         {foreign && <p className="note">{m.ai.onlyGerman}</p>}
 
-        {expanded && (
+        {expanded && pageModes && (
+          // Knöpfe wie auf der Tafel, darunter eine Zeile mit Prüfstatus, Entstehung und Methode
+          // (Kennzeichnung nach docs/texte.md; der Hinweis oben sagt schon «KI, ungeprüft»)
+          <>
+            {(hasEvidence || url) && (
+              <p className="rd-btns ai-page-btns">
+                {hasEvidence && (
+                  <button type="button" className="btn btn-secondary" aria-expanded={evidence} onClick={() => setEvidence((e) => !e)}>
+                    {evidence ? m.ai.hideEvidence : m.ai.showEvidence}
+                  </button>
+                )}
+                {url && (
+                  <a className="btn btn-tertiary" href={url} target="_blank" rel="noreferrer">
+                    {m.ai.official} <Arrow />
+                  </a>
+                )}
+              </p>
+            )}
+            <p className="ai-label ai-page-label">
+              {status(texts, shownKind, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}{' '}
+              <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
+            </p>
+          </>
+        )}
+        {expanded && !pageModes && (
           <>
             <p className="ai-label">
               {m.ai.label} {status(texts, shownKind, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}

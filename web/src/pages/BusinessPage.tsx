@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import type { Business, BusinessAcross, CouncilKey, GroupCode, LocalizedText } from '../data/types'
 import { LANGS, catalogs, formatDayShort, listJoin, pick, useI18n } from '../i18n'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { StatusIcon } from '../layout/StatusIcon'
 import { Link } from '../layout/Link'
 import { type StandHead, StandCapsule } from '../layout/StandCapsule'
 import { Arrow, Chevron, PatternSwatch, RdAccordion, TopicChips } from '../layout/RdParts'
@@ -13,7 +14,7 @@ import { COUNCILS } from '../lib/combined'
 import { abbrOf, abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
-import { decisionClasses } from '../lib/reise'
+import { type DecisionClass, decisionClasses, reiseOf } from '../lib/reise'
 import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, votePath } from '../lib/route'
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
@@ -41,6 +42,9 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const source = item.stations.filter((s) => s.report === item.source.report).at(-1) ?? last
   const asBusiness = b as unknown as Business
   const status = pick(b.status, lang)
+  // Amtlicher Status «Erledigt» (deutscher Wortlaut der Parlamentsdienste, in allen Sprachen gleich gemeint)
+  const done = b.status?.de?.trim() === 'Erledigt'
+  const [detailOpen, setDetailOpen] = useState(false)
   // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
   const [storyParam] = useSearchParam('story')
   const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
@@ -124,9 +128,15 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
         title={title}
         aside={
           status ? (
-            <div className="card rd-hero-card rd-biz-status">
-              <strong>{status}</strong>
-              <span>{m.businessPage.status}</span>
+            // Status mit Zeichen (Tafel DSGeschaeft): erledigt mit Haken, sonst unterwegs (halber Kreis, gestrichelt)
+            <div className={`card rd-hero-card rd-biz-status${done ? ' is-done' : ''}`}>
+              <span className="rd-biz-status-ico" aria-hidden="true">
+                <StatusIcon provisional={!done} />
+              </span>
+              <span className="rd-biz-status-t">
+                <strong>{status}</strong>
+                <span>{m.businessPage.status}</span>
+              </span>
             </div>
           ) : undefined
         }
@@ -150,11 +160,30 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
       </PageSection>
 
       {item.stations.length > 0 && (
-        <PageSection id="reise" title={m.businessPage.journeyTitle} sub={b.drafts ? m.rd.biz.reiseSub : m.rd.biz.reiseSubNoDrafts} tone="grey">
-          <div className="card rd-reise-card">
-            <Reise item={item} classes={classes} laneLabel="auto" />
+        <PageSection
+          id="reise"
+          title={m.businessPage.journeyTitle}
+          sub={
+            <>
+              <span className="rd-reise-sub-long">{b.drafts ? m.rd.biz.reiseSub : m.rd.biz.reiseSubNoDrafts}</span>
+              <span className="rd-reise-sub-short">{m.rd.biz.reiseSubShort}</span>
+            </>
+          }
+          tone="grey"
+        >
+          {/* Handy (Tafel DSGeschaeftMobil): Stationen als Schritte, der Weg je Vorlage auf Wunsch */}
+          <ReiseSteps item={item} classes={classes} />
+          <p className="rd-reise-more">
+            <button type="button" className="btn btn-secondary" aria-expanded={detailOpen} aria-controls="reise-detail" onClick={() => setDetailOpen((o) => !o)}>
+              {detailOpen ? m.rd.biz.detailHide : m.rd.biz.detailShow}
+            </button>
+          </p>
+          <div id="reise-detail" className={`rd-reise-detail${detailOpen ? ' is-open' : ''}`}>
+            <div className="card rd-reise-card">
+              <Reise item={item} classes={classes} laneLabel="auto" />
+            </div>
+            <ReiseLegend item={item} classes={classes} patterns={patterns} />
           </div>
-          <ReiseLegend item={item} classes={classes} patterns={patterns} />
           <Nugget id="differenzen" figure={() => <ReiseFigure />} />
           <StationList item={item} />
         </PageSection>
@@ -302,12 +331,12 @@ function Facts({ item }: { item: BusinessAcross }) {
       {(curia || message) && (
         <p className="rd-btns">
           {curia && (
-            <a className="btn btn-secondary" href={curia} target="_blank" rel="noreferrer">
+            <a className="btn btn-tertiary" href={curia} target="_blank" rel="noreferrer">
               {m.rd.biz.curia} <Arrow />
             </a>
           )}
           {message && (
-            <a className="btn btn-secondary" href={message} target="_blank" rel="noreferrer">
+            <a className="btn btn-tertiary" href={message} target="_blank" rel="noreferrer">
               {b.author?.kind === 'federal_council' ? m.businessPage.message : m.businessPage.report} <Arrow />
             </a>
           )}
@@ -342,7 +371,7 @@ function NextLinks({ item, total }: { item: BusinessAcross; total: number }) {
     <PageSection id="weiter" title={m.rd.next} share={false}>
       <nav className="rd-btns" aria-label={m.rd.next}>
         {total > 0 && (
-          <a className="btn btn-primary" href="#all-votes">
+          <a className="btn btn-primary rd-next-all" href="#all-votes">
             {m.rd.biz.toVotes(total, number)} <Arrow />
           </a>
         )}
@@ -351,10 +380,48 @@ function NextLinks({ item, total }: { item: BusinessAcross; total: number }) {
             {m.rd.biz.moreTopic(pick(topic.label, lang))} <Arrow />
           </Link>
         )}
-        <Link className="btn btn-secondary" href={sessionPagePath(lang, last.sessionId)}>
+        <Link className="btn btn-tertiary rd-next-session" href={sessionPagePath(lang, last.sessionId)}>
           {m.rd.biz.toSession(sessionTitle(last, lang, m))} <Arrow />
         </Link>
       </nav>
     </PageSection>
+  )
+}
+
+// Stationen als Schritte (Tafel DSGeschaeftMobil, nur am Handy sichtbar): je Station Rat, Session und
+// Anzahl Abstimmungen mit einem Kästchen je Abstimmung; danach die Schlussabstimmung beider Räte, wenn
+// eine aussteht (Räte einig) oder schon stattfand. Nur Anzeige, gezählt wird aus der Schale.
+function ReiseSteps({ item, classes }: { item: BusinessAcross; classes: Map<string, DecisionClass> | null }) {
+  const { lang, m } = useI18n()
+  const stations = journeyOf(item)
+  const reise = useMemo(() => reiseOf(item, classes), [item, classes])
+  if (!stations.length) return null
+  const finalCouncils = new Set(stations.filter((s) => s.finals.length > 0).map((s) => s.lane))
+  const finalDone = finalCouncils.size === 2
+  const finalPending = reise.rows.some((r) => r.tail?.kind === 'agreed' && r.tail.finalPending)
+  const showFinal = finalDone || finalPending
+  return (
+    <ol className="rd-steps" aria-label={m.businessPage.journeyLabel} style={{ ['--rd-steps' as string]: String(stations.length + (showFinal ? 1 : 0)) }}>
+      {stations.map((s) => (
+        <li key={s.station.report} className="rd-step is-done">
+          <span className="rd-step-track" aria-hidden="true" />
+          <strong className="rd-step-c">{m.council[COUNCIL[s.lane]]}</strong>
+          <span className="rd-step-s">{sessionTitle(s.station, lang, m)}</span>
+          <span className="rd-step-n">{m.businessPage.votes(s.votes.length)}</span>
+          <span className="rd-step-sq" aria-hidden="true">
+            {s.votes.map((v) => (
+              <i key={v.id} />
+            ))}
+          </span>
+        </li>
+      ))}
+      {showFinal && (
+        <li className={`rd-step${finalDone ? ' is-done' : ''}`}>
+          <span className="rd-step-track" aria-hidden="true" />
+          <strong className="rd-step-c">{m.rd.biz.finalStepBreak}</strong>
+          <span className="rd-step-s">{finalDone ? m.rd.biz.finalBoth : m.rd.biz.finalOpen}</span>
+        </li>
+      )}
+    </ol>
   )
 }

@@ -64,6 +64,8 @@ const de = {
     legislature: 'Legislatur',
     all: 'Komplett',
     laterHint: 'Folgt, sobald mehrere Sessionen ausgewertet sind.',
+    // Versteckt hinter der gewählten Pille «Session» für Screenreader
+    chosen: 'gewählt',
     timeline: 'Zeitleiste: Legislaturen und Sessionen',
     timelineHint: 'Ein Feld wählt eine Session. Gestrichelt: noch nicht ausgewertet.',
     legislatureLabel: (n: number, years: string) => `${n}. Legislatur · ${years}`,
@@ -546,6 +548,8 @@ const de = {
     versions: 'Fassung',
     summary: 'Zusammenfassung',
     easy: 'Einfache Sprache',
+    easyMissing: 'Für dieses Geschäft gibt es noch keine Fassung in einfacher Sprache.',
+    summaryMissing: 'Für dieses Geschäft gibt es nur die Fassung in einfacher Sprache.',
     label: 'Mit KI zusammengefasst aus den Texten der Parlamentsdienste. Massgebend ist der amtliche Text.',
     unreviewed: 'Von Menschen noch nicht geprüft, ohne zweite KI-Prüfung. Zitate und Zahlen automatisch mit dem amtlichen Text abgeglichen.',
     unreviewedChecked: 'Von Menschen noch nicht geprüft. Zitate und Zahlen automatisch mit dem amtlichen Text abgeglichen, dazu von einer zweiten KI geprüft.',
@@ -635,6 +639,7 @@ const de = {
     // Abschnitt «Die Fraktionen» vor den weiteren Links (Tafel IARat, 11.12.2026)
     groupsTitle: 'Die Fraktionen',
     groupsSub: 'Wie stimmte eine Fraktion über die ganze Legislatur, mit wem bildete sie Mehrheiten?',
+    groupsSubSession: 'Geschlossenheit und Übereinstimmung jeder Fraktion in dieser Session.',
     nextTitle: 'Weiter',
     allVotes: 'Alle Abstimmungen',
     workshopShort: 'Werkstatt für Fachleute',
@@ -720,6 +725,9 @@ const de = {
   patterns: {
     title: (k: number) => (k === 1 ? 'Das häufigste Muster in dieser Session' : `Die ${['', '', 'zwei', 'drei', 'vier'][k] ?? k} Muster in dieser Session`),
     sub: 'Antippen hebt die Abstimmungen in den Geschäften und im Ablauf hervor.',
+    // Unterzeile der Ratsseite (Tafel DSRat)
+    subCounted: (n: number) => `Oben die Fraktionen der Mehrheit, unten die übrigen. ${n === 1 ? '1 gezählte Abstimmung' : `${n} gezählte Abstimmungen`}.`,
+    bandNote: (prev: boolean): string => (prev ? 'Band: Sessionen der Vorlegislatur, Punkt: diese Session.' : 'Band: frühere Sessionen dieser Legislatur, Punkt: diese Session.'),
     howTo: 'So lesen',
     toMethodPatterns: 'Muster in der Methode',
     toMethodScale: 'So entsteht das Band',
@@ -752,6 +760,8 @@ const de = {
     allVotes: (n: number) => `Alle ${n} Abstimmungen`,
     toVote: 'Zur Abstimmung',
     showAll: (n: number) => `Alle ${n} Geschäfte zeigen`,
+    introOrder: 'Geschäfte mit den meisten gezählten Abstimmungen zuerst. Der Balken zeigt, welches Muster wie oft die Mehrheit bildete.',
+    showAllCounted: (n: number) => `Alle ${n} Geschäfte mit gezählten Abstimmungen`,
     showFewer: 'Weniger zeigen',
     notCounted: (items: string) => `Ohne gezählte Abstimmung, weil fast einstimmig oder mit Stimmengleichheit: ${items}`,
     countedOf: (n: number, all: number) => `${n} gezählte von ${all}`,
@@ -1187,7 +1197,7 @@ const de = {
   },
   // Session beider Räte (/de/5216/, 11.12.2026) und Geschäft über Räte und Sessionen (/de/business/…/)
   sessionPage: {
-    kicker: (from: string, to: string) => `Session · beide Räte · ${from} bis ${to}`,
+    kicker: (from: string, to: string) => `Bilanz · beide Räte · ${from} bis ${to}`,
     businesses: (n: number) => (n === 1 ? `${n} Geschäft` : `${n} Geschäfte`),
     lead: (total: string, nr: number, sr: number, both: number) =>
       `Nationalrat und Ständerat haben über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
@@ -1233,7 +1243,7 @@ const de = {
     majNone: 'Noch keine gezählte Abstimmung in einem Muster.',
     majTogether: (n: number, c: number) => ({ before: 'gemeinsam bei der Mehrheit in ', strong: `${n} von ${c}`, after: ' gezählten Abstimmungen' }),
     finalsTitle: 'Was das Parlament beschlossen hat',
-    finalsSub: 'Erlasse in der Schlussabstimmung beider Räte, die knappsten zuerst. Oben im Zeichen die Fraktionen der Mehrheit, unten die übrigen.',
+    finalsSub: 'Erlasse in der Schlussabstimmung beider Räte, die knappsten zuerst. Der Balken zeigt den Anteil Ja.',
     finalsEmpty:
       'In dieser Session gibt es bisher keine Schlussabstimmung. Die Räte stimmen in der Regel am letzten Tag der Session über die bereinigten Erlasse ab.',
     result: (yes: number, no: number) => `${yes} : ${no}`,
@@ -1253,6 +1263,13 @@ const de = {
       undetermined: { NR: 'Stimmengleichheit im Nationalrat', SR: 'Stimmengleichheit im Ständerat', both: 'Stimmengleichheit in beiden Räten' },
     },
     toBusiness: 'Zum Geschäft',
+    // Tafel DSSession (15.12.2026): Status-Chips, Knöpfe unter den Beschlüssen und Themen
+    finalsChip: 'Beschlossen',
+    opposedText: (n: number) => (n === 0 ? 'Bei keinem stimmte eine Fraktion dagegen.' : `Bei ${n} stimmte mindestens eine Fraktion dagegen.`),
+    status: { accepted: 'Angenommen', rejected: 'Abgelehnt', undetermined: 'Stimmengleichheit' },
+    allBusinesses: (n: number) => (n === 1 ? 'Das Geschäft der Session' : `Alle ${n} Geschäfte der Session`),
+    allTopics: (n: number) => (n === 1 ? 'Das Thema und seine Geschäfte' : `Alle ${n} Themen und ihre Geschäfte`),
+    yesShare: 'Anteil Ja',
     showAll: (n: number) => `Alle ${n} Erlasse zeigen`,
     showFewer: 'Weniger zeigen',
     topicsTitle: 'Die häufigsten Themen',
@@ -1269,6 +1286,9 @@ const de = {
     kicker: (from: string, to: string) => `Legislatur · beide Räte · ${from} bis ${to}`,
     // Vorläufig: data.end ist nur das Ende der laufenden Session, darum nur der Beginn
     kickerSince: (from: string) => `Legislatur · beide Räte · seit ${from}`,
+    // Kopf der Legislatur beider Räte (Tafel DSLegislatur): Monat und Jahr
+    bilanzKicker: (from: string, to: string) => `Bilanz · beide Räte · ${from} bis ${to}`,
+    bilanzKickerSince: (from: string) => `Bilanz · beide Räte · seit ${from}`,
     lead: (total: string, nr: number, sr: number, both: number) =>
       `Nationalrat und Ständerat haben in dieser Legislatur über ${total} abgestimmt: ${nr} im Nationalrat, ${sr} im Ständerat, ${both} davon in beiden.`,
     leadOne: (council: string, total: string) => `Der ${council} hat in dieser Legislatur über ${total} abgestimmt.`,
@@ -1313,6 +1333,13 @@ const de = {
     aiReviewed: 'KI-Zusammenfassung, von Menschen geprüft',
     aiOfficial: 'Massgebend ist der amtliche Text.',
     biz: {
+      finalStep: 'Schlussabstimmung',
+      finalStepBreak: 'Schluss\u00adabstimmung',
+      finalBoth: 'beide Räte',
+      finalOpen: 'beide Räte, noch offen',
+      reiseSubShort: 'Wo und wann über dieses Geschäft abgestimmt wurde.',
+      detailShow: 'Weg je Vorlage zeigen',
+      detailHide: 'Weg je Vorlage ausblenden',
       crumb: 'Geschäfte',
       type: 'Typ',
       topics: 'Themen',
@@ -1393,6 +1420,8 @@ const de = {
       pattern: (i: number) => `Muster ${i}`,
       patternOption: (i: number, names: string) => `Muster ${i}: ${names}`,
       rest: 'übrige',
+      runAll: (n: number, number: string) => `Alle ${n} Abstimmungen zu ${number} an diesem Tag`,
+      dayAll: (n: number) => `Alle ${n} Abstimmungen dieses Tages`,
       byDay: 'Nach Sitzungstag',
       dayTitle: (date: string, n: number) => `${date} · Sitzungstag ${n}`,
       legend: 'Muster dieser Legislatur',
@@ -1505,6 +1534,7 @@ const de = {
       pattern: 'Häufigste Mehrheit',
     },
     overview: (past: boolean): string => (past ? 'Das Parlament tagte in Bern.' : 'Das Parlament tagt in Bern.'),
+    dayKick: (session: string, day: number): string => `${session} · Sitzungstag ${day}`,
     overviewLine: (sofar: boolean, day: number, week: number, weeks: number, end: string): string =>
       `${sofar ? 'Bis Sitzungstag' : 'Sitzungstag'} ${day} · Woche ${week} von ${weeks} · bis ${end}`,
     overviewSentence: (day: string, councils: string[], past: boolean): string =>
