@@ -6,6 +6,9 @@ import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
 import { LiveRegion } from './layout/LiveRegion'
 import { ScopePanel } from './layout/ScopePanel'
+import { StandCapsule } from './layout/StandCapsule'
+import { StandSlotContext } from './layout/standSlot'
+import { useBrandBox } from './lib/useBrandBox'
 import { trackPage } from './lib/analytics'
 import { latestDownload } from './lib/combined'
 import { orReload } from './lib/reload'
@@ -35,6 +38,7 @@ const MethodPage = lazy(() => orReload(import('./pages/MethodPage')).then((x) =>
 const DataPage = lazy(() => orReload(import('./pages/DataPage')).then((x) => ({ default: x.DataPage })))
 const AboutPage = lazy(() => orReload(import('./pages/AboutPage')).then((x) => ({ default: x.AboutPage })))
 const StrategyPage = lazy(() => orReload(import('./pages/StrategyPage')).then((x) => ({ default: x.StrategyPage })))
+const PrivacyPage = lazy(() => orReload(import('./pages/PrivacyPage')).then((x) => ({ default: x.PrivacyPage })))
 const LegislaturePage = lazy(() => orReload(import('./pages/LegislaturePage')).then((x) => ({ default: x.LegislaturePage })))
 const GroupPage = lazy(() => orReload(import('./pages/GroupPage')).then((x) => ({ default: x.GroupPage })))
 const VotesLegPage = lazy(() => orReload(import('./pages/VotesLegPage')).then((x) => ({ default: x.VotesLegPage })))
@@ -92,7 +96,10 @@ export default function App() {
   const report = useReport(reportId)
   // Startseite und Begleitseiten brauchen nur den Kopf (Sitze, Sätze, Quelle), nicht die Abstimmungen
   const nrHead = useReportHead(!reportId && (docSection || isHome) ? (latestNr?.id ?? null) : null)
-  const srHead = useReportHead(isHome ? (latestSr?.id ?? null) : null)
+  const srHead = useReportHead(!reportId && (docSection || isHome) ? (latestSr?.id ?? null) : null)
+  // Statusleiste unter dem Kopf: Ziel der Kapsel Datenstand (layout/StandCapsule.tsx)
+  const [standSlot, setStandSlot] = useState<HTMLElement | null>(null)
+  useBrandBox()
   // Session beider Räte und Geschäft über Räte und Sessionen (11.12.2026)
   const both = useSessionBoth(route.page === 'session' || route.page === 'businesses' ? route.sessionId : null)
   const business = useBusiness(route.page === 'business' ? route.businessId : null)
@@ -245,6 +252,7 @@ export default function App() {
     data: sectionPath(lang, 'data'),
     about: sectionPath(lang, 'about'),
     strategy: sectionPath(lang, 'strategy'),
+    privacy: sectionPath(lang, 'privacy'),
     report: reportHref,
   }
   // Geschäfte: Geschäftsliste der Session und Seite eines Geschäfts
@@ -279,6 +287,7 @@ export default function App() {
   else if (docSection === 'data') body = <DataPage sessions={sessions} failed={index.state === 'error'} />
   else if (docSection === 'about') body = <AboutPage />
   else if (docSection === 'strategy') body = <StrategyPage />
+  else if (docSection === 'privacy') body = <PrivacyPage />
   else if (route.page === 'later') body = <p className="state wrap">{m.state.later}</p>
   else if (isHome)
     body = (
@@ -427,6 +436,7 @@ export default function App() {
 
   return (
     <I18nContext.Provider value={{ lang, m }}>
+      <StandSlotContext.Provider value={standSlot}>
       <PageLinksContext.Provider value={links}>
         <Header path={path} homeHref={`${import.meta.env.BASE_URL}${lang}/`} reportHref={reportHref} votesHref={votesHref} businessesHref={businessesHref} active={active} />
         {/* Auswahlband nur noch in der Werkstatt; Rats-, Legislatur- und Session-Seiten tragen den
@@ -439,12 +449,21 @@ export default function App() {
             index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
           ))}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
+        {/* Statusleiste: Datenstand als Glas-Kapsel unter der Kopf-Pille, auf jeder Seite am selben Ort */}
+        <div className="stand-bar" role="region" aria-label={m.status.standRegion}>
+          <div className="wrap" ref={setStandSlot} />
+        </div>
+        {/* Begleitseiten: Datenstand der neusten Sessionen beider Räte */}
+        {docSection && (
+          <StandCapsule heads={[nrHead, srHead].flatMap((h) => (h?.state === 'ready' && h.data ? [h.data] : []))} />
+        )}
         <div className="app-body">
           <Suspense fallback={<p className="state wrap" aria-busy="true">{m.state.loading}</p>}>{body}</Suspense>
         </div>
         <LiveRegion />
         <Footer source={legScope ? agg?.source : (data?.source ?? bothSource ?? storiesSource ?? legBothSource ?? businessSource ?? (nrHead?.state === 'ready' ? nrHead.data.source : undefined))} />
       </PageLinksContext.Provider>
+      </StandSlotContext.Provider>
     </I18nContext.Provider>
   )
 }

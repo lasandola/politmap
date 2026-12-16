@@ -1,5 +1,6 @@
-import { Breadcrumbs } from '../../layout/Breadcrumbs'
-import { NewHere } from '../../layout/NewHere'
+import { PageHero } from '../../components/PageHero'
+import { PageSection } from '../../components/PageSection'
+import type { Crumb } from '../../layout/Breadcrumbs'
 import { type ReactNode, useEffect, useState } from 'react'
 import { usePages } from '../../i18n/pages'
 import { NAV_EVENT } from '../../lib/route'
@@ -81,56 +82,90 @@ interface PageProps {
   intro: string
   meta?: ReactNode
   toc: TocEntry[]
-  top?: ReactNode // zwischen Kopf und Abschnitten, volle Breite (Schritte, Kacheln)
-  children: ReactNode
+  hero?: ReactNode // im roten Kopf unter der Unterzeile (Glas-Tafel, Schritte, Merkmale)
+  top?: ReactNode // Abschnitte der Tafel zwischen Kopf und Einzelheiten, volle Breite (FootSection)
+  children?: ReactNode // Einzelheiten mit Inhaltsverzeichnis (DocSection), unter «Genauer»
+  detailsTitle?: string
   className?: string
   crumb?: string // Name der Seite im Pfad (wie im Fuss)
+  crumbs?: Crumb[] // ganzer Pfad nach der Startseite, z. B. Über uns › Datenschutz
 }
 
-// Gemeinsamer Aufbau von Methode, Daten und Über uns: Kopf, Überblick, dann die Abschnitte mit
-// einem Inhaltsverzeichnis daneben (am Desktop mitlaufend).
-export function DocPage({ kicker, title, intro, meta, toc, top, children, className, crumb }: PageProps) {
+// Gemeinsamer Aufbau der Fussseiten (Tafeln DSDaten, DSMethode, DSAngebot, DSUeberUns, DSDatenschutz,
+// 16.12.2026): roter Kopf wie alle Unterseiten (components/PageHero.tsx) mit Kapsel der Seite, Titel und
+// Unterzeile, darunter die Abschnitte der Tafel auf Weiss und Grau und zuletzt alle Einzelheiten mit
+// Inhaltsverzeichnis (am Desktop mitlaufend). Nichts aus den Einzelheiten fällt weg.
+export function DocPage({ kicker, title, intro, meta, toc, hero, top, children, detailsTitle, className, crumb, crumbs }: PageProps) {
   const p = usePages()
   const ids = toc.map((t) => t.id)
   const active = useActive(ids)
   useHashTarget(ids)
   return (
-    <main className={`page doc wrap${className ? ` ${className}` : ''}`} id="main">
-      {crumb && <Breadcrumbs items={[{ label: crumb }]} />}
-      <header className="doc-hero">
-        <p className="kicker">{kicker}</p>
-        <h1>{title}</h1>
-        <p className="hero-intro">
-          <Rich text={intro} />
-        </p>
+    <main className={`page doc${className ? ` ${className}` : ''}`} id="main">
+      <PageHero
+        id="doc-h"
+        className="foot-hero"
+        crumbs={crumbs ?? (crumb ? [{ label: crumb }] : [])}
+        tags={<span className="tag tag-outline">{kicker}</span>}
+        title={title}
+        lead={
+          <p className="rd-lead">
+            <Rich text={intro} />
+          </p>
+        }
+      >
         {meta}
         {p.common.draft && <p className="doc-draft">{p.common.draft}</p>}
-      </header>
-      <NewHere inline />
+        {hero}
+      </PageHero>
       {top}
-      <div className="doc-body">
-        <nav className="doc-toc" aria-label={p.common.toc}>
-          <p className="field-label">{p.common.toc}</p>
-          <ol>
-            {toc.map((t) => (
-              <li key={t.id}>
-                <a
-                  href={`#${t.id}`}
-                  aria-current={active === t.id ? 'location' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    jumpTo(t.id)
-                  }}
-                >
-                  {t.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="doc-main">{children}</div>
-      </div>
+      {children && (
+        <section className="rd-sec doc-details" aria-labelledby="doc-details-h">
+          <div className="wrap rd-sec-in">
+            {detailsTitle && (
+              <div className="rd-sec-head">
+                <div className="rd-sec-text">
+                  <h2 id="doc-details-h">{detailsTitle}</h2>
+                </div>
+              </div>
+            )}
+            <div className={`doc-body${toc.length ? '' : ' no-toc'}`}>
+              {toc.length > 0 && (
+                <nav className="doc-toc" aria-label={p.common.toc}>
+                  <p className="field-label">{p.common.toc}</p>
+                  <ol>
+                    {toc.map((t) => (
+                      <li key={t.id}>
+                        <a
+                          href={`#${t.id}`}
+                          aria-current={active === t.id ? 'location' : undefined}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            jumpTo(t.id)
+                          }}
+                        >
+                          {t.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+              <div className="doc-main">{children}</div>
+            </div>
+          </div>
+        </section>
+      )}
     </main>
+  )
+}
+
+// Abschnitt der Tafel: volle Breite, Weiss oder Grau, Titel und Unterzeile (wie PageSection, ohne Teilen)
+export function FootSection({ id, title, sub, tone = 'white', children, className }: { id: string; title: string; sub?: ReactNode; tone?: 'white' | 'grey'; children: ReactNode; className?: string }) {
+  return (
+    <PageSection id={id} title={title} sub={sub} tone={tone} share={false} className={`foot-sec${className ? ` ${className}` : ''}`}>
+      {children}
+    </PageSection>
   )
 }
 

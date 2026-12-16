@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import type { GroupCode, Scale, SessionReport, VoteType } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { standSummary } from '../lib/dataStatus'
@@ -15,7 +15,7 @@ import { AgreementFormula } from '../viz/method/AgreementFormula'
 import { CampScheme } from '../viz/method/CampScheme'
 import { PositionBars } from '../viz/method/PositionBars'
 import { type SpanGroup, SpanChart } from '../viz/method/SpanChart'
-import { DocPage, DocSection, RichList, RichP } from './doc/DocLayout'
+import { DocPage, DocSection, FootSection, RichList, RichP } from './doc/DocLayout'
 import { jumpTo } from './doc/scroll'
 import { Rich } from './doc/Rich'
 import { valsOf } from './doc/vals'
@@ -44,6 +44,13 @@ const SECTIONS = [
   'references',
 ] as const
 
+// Beispiele für die Position einer Fraktion (Ja, Nein), nur zur Veranschaulichung der Regeln
+const POS_EXAMPLES: [number, number][] = [
+  [25, 2],
+  [7, 5],
+  [6, 6],
+]
+
 const ALT_KEYS = ['center_counts_right', 'center_counts_left', 'center_both_sides'] as const
 
 function crossShare(r: SessionReport) {
@@ -65,6 +72,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
   const { lang, m } = useI18n()
   const p = usePages()
   const t = p.method
+  const mb = p.methodBoard
   const ex = useExamples(sessions, failed)
   const { open, toggle } = useReveal(SECTIONS)
   const [chosen, setChosen] = useState<CouncilKey>('NR')
@@ -108,6 +116,12 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
   }
 
   const sec = (id: (typeof SECTIONS)[number]) => ({ id, title: titleOf(id), open: open.has(id), onToggle: () => toggle(id) })
+  // Sprung in die Einzelheiten: Abschnitt öffnen und hinscrollen
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    if ((SECTIONS as readonly string[]).includes(id) && !open.has(id)) toggle(id as (typeof SECTIONS)[number])
+    jumpTo(id)
+  }
 
   // Fraktionen unter der Mindestgrösse, pro Rat
   const excluded = reports.flatMap(({ k, r: x }) =>
@@ -267,27 +281,102 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
         </p>
       }
       toc={toc}
+      detailsTitle={mb.detailsTitle}
+      hero={
+        <ol className="glass-steps" aria-label={mb.stepsLabel} style={{ '--steps': t.steps.length } as CSSProperties}>
+          {t.steps.map((st, i) => (
+            <li key={st.id}>
+              <a href={`#${st.id}`} onClick={jump(st.id)}>
+                <span className="gs-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <strong>{st.title.replace(/\.$/, '')}</strong>
+                <span>{st.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      }
       top={
-        <section className="doc-steps" aria-labelledby="steps-h">
-          <h2 id="steps-h">{t.stepsTitle}</h2>
-          <ol>
-            {t.steps.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    jumpTo(s.id)
-                  }}
-                >
-                  <span>
-                    <strong>{s.title}</strong> {s.text}
+        <>
+          <FootSection id="counts" title={t.filter.title}>
+            <div className="foot-grid two">
+              {rules.minMinority != null && (
+                <div className="card foot-card">
+                  <span className="eyebrow">{mb.threshold}</span>
+                  <span className="big-num">
+                    <b>{pct(rules.minMinority, m)}</b> {mb.thresholdUnit}
                   </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
+                  <span className="note">{mb.thresholdText(v.minVotes)}</span>
+                </div>
+              )}
+              <div className="card foot-card">
+                <span className="eyebrow">{mb.sessionCouncil(session, cName)}</span>
+                <span className="big-num">
+                  <b>{counted}</b> {mb.countedOf(r.totals.votes)}
+                </span>
+                <span className="cnt-bar" role="img" aria-label={`${cName}${m.punct.colon}${p.common.of(counted, r.totals.votes)}`}>
+                  <i style={{ width: `${r.totals.votes ? (counted / r.totals.votes) * 100 : 0}%` }} />
+                  <i className="rest" />
+                </span>
+              </div>
+            </div>
+          </FootSection>
+          {rules.sideShare != null && (
+            <FootSection id="position-ex" title={t.position.title} tone="grey">
+              <ul className="foot-grid three plain">
+                {POS_EXAMPLES.map(([y, n]) => {
+                  const share = y / (y + n)
+                  const label =
+                    y === n ? mb.position.split : rules.narrowBelow != null && share < rules.narrowBelow ? mb.position.narrow(pct(share, m)) : mb.position.yes
+                  return (
+                    <li key={`${y}-${n}`} className="card foot-card">
+                      <span className="cnt-bar pos-bar" role="img" aria-label={mb.position.barLabel(y, n, label)}>
+                        <i style={{ width: `${share * 100}%` }} />
+                        <i className="rest solid" />
+                      </span>
+                      <strong>{label}</strong>
+                      <span className="note">{mb.position.votes(y, n)}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className="note foot-note">
+                {mb.position.note(v.sideShareHalf ? mb.position.half : pct(rules.sideShare, m), rules.narrowBelow != null ? pct(rules.narrowBelow, m) : null)}
+              </p>
+            </FootSection>
+          )}
+          <FootSection id="axis-ex" title={t.axis.title}>
+            <ul className="card axis-strip" aria-label={`${cName}, ${m.scope.legislatureN(r.legislature)}`}>
+              {[...r.groups]
+                .sort((a, c) => a.axisOrder - c.axisOrder)
+                .map((g) => (
+                  <li key={g.code} style={{ flexGrow: g.seats }} aria-label={mb.axis.seats(pick(g.abbr, lang), g.seats, g.code === centerCode)}>
+                    <i className={g.code === centerCode ? 'is-center' : undefined} style={{ background: `var(--g-${g.code}, var(--g-other))` }} />
+                    <strong aria-hidden="true">{pick(g.abbr, lang)}</strong>
+                    <span className="note" aria-hidden="true">
+                      {g.seats}
+                    </span>
+                  </li>
+                ))}
+            </ul>
+            <p className="note foot-note">{mb.axis.note(cName, m.scope.legislatureN(r.legislature))}</p>
+          </FootSection>
+          <FootSection id="more-method" title={mb.more} tone="grey">
+            <ul className="foot-grid four plain">
+              {SECTIONS.map((id) => (
+                <li key={id}>
+                  <a className="card more-card" href={`#${id}`} onClick={jump(id)}>
+                    {titleOf(id)}
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </FootSection>
+        </>
       }
     >
       {examplesBar}

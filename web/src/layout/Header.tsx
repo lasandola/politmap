@@ -13,7 +13,7 @@ interface Props {
   reportHref: string
   votesHref: string
   businessesHref: string // Geschäftsliste der neusten Session beider Räte
-  active: 'home' | 'report' | 'businesses' | 'votes' | 'method' | 'data' | 'about' | 'strategy' | null
+  active: 'home' | 'report' | 'businesses' | 'votes' | 'method' | 'data' | 'about' | 'strategy' | 'privacy' | null
 }
 
 export function Header({ path, homeHref, reportHref, votesHref, businessesHref, active }: Props) {
@@ -40,7 +40,9 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
       <a className="skip-link" href="#main">
         {m.skipToContent}
       </a>
+      {/* Glas-Pille auf dem roten Verlauf (Tafeln DS*, 16.12.2026): Logo, Menü, Suche, Sprachen, Thema */}
       <div className="wrap">
+        <div className="site-pill">
         <div className="brand-group">
           <Link className="brand" href={homeHref}>
             <BrandMark className="brand-mark" />
@@ -75,6 +77,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
             ))}
           </div>
           <ThemeToggle />
+        </div>
         </div>
       </div>
       {/* Handy: Tab-Leiste unten, dieselben Ziele wie oben plus Übersicht und Suche.

@@ -38,7 +38,7 @@ export function Footer({ source }: { source?: FooterSource }) {
           <Link href={sectionPath(lang, 'data')}>{m.nav.data}</Link>
           <Link href={sectionPath(lang, 'strategy')}>{m.nav.strategy}</Link>
           <Link href={sectionPath(lang, 'about')}>{m.nav.about}</Link>
-          <Link href={`${sectionPath(lang, 'about')}#privacy`}>{m.footer.privacy}</Link>
+          <Link href={sectionPath(lang, 'privacy')}>{m.footer.privacy}</Link>
         </nav>
       </div>
     </footer>

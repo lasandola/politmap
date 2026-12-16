@@ -22,7 +22,8 @@ Was bei der Wiedergabe gilt:
 - [Daten]({{SITE}}/de/data/): Quelle, Abruf, Downloads, Versionen und Lizenz
 - [Index Nationalrat (JSON)]({{SITE}}/data/sessions/index-nr.json): alle ausgewerteten Sessionen und Legislaturen mit Kernzahlen
 - [Index Ständerat (JSON)]({{SITE}}/data/sessions/index-sr.json): dasselbe für den Ständerat
-- [Über uns]({{SITE}}/de/about/): wer dahintersteht, Kontakt und Datenschutz
+- [Über uns]({{SITE}}/de/about/): wer dahintersteht und Kontakt
+- [Datenschutz]({{SITE}}/de/privacy/): was beim Besuch der Website erhoben wird und was nicht
 
 ## Lizenz und Zitieren
 
