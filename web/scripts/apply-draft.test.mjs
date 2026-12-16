@@ -61,7 +61,10 @@ test('KI-Texte: Aktionen ohne Satztext in der Liste, Dateien unverändert (die �
   const businesses = {
     20264901: {
       base: yamlHash,
-      actions: [{ kind: 'summary', action: 'approve', languages: ['de', 'fr'] }],
+      actions: [
+        { kind: 'summary', action: 'approve', languages: ['de', 'fr'], override: { fr: ['sentence_without_fact', 'person_name'] } },
+        { kind: 'teaser', action: 'approve', languages: ['de'] },
+      ],
       edits: [
         { kind: 'summary', lang: 'de', sentence: 1, text: 'Neuer geheimer Satz.', facts: ['f1'] },
         { kind: 'teaser', lang: 'it', sentence: 1, delete: true },
@@ -72,7 +75,9 @@ test('KI-Texte: Aktionen ohne Satztext in der Liste, Dateien unverändert (die �
   const r = run({ files: {}, base: {}, businesses })
   assert.equal(r.code, 0, r.err)
   assert.equal(r.yaml, YAML)
-  assert.match(r.report, /26\.4901: Zusammenfassung freigegeben \(de, fr\)/)
+  // Übersteuerte harte Regeln mit Sprache und Code, wie commit_lines in pipeline/texts/review.py
+  assert.match(r.report, /26\.4901: Zusammenfassung freigegeben \(de, fr\), übersteuert fr: sentence_without_fact, person_name\n/)
+  assert.match(r.report, /26\.4901: Kurztext freigegeben \(de\)\n/)
   assert.match(r.report, /26\.4901: Zusammenfassung de, Satz 1 bearbeitet/)
   assert.match(r.report, /26\.4901: Kurztext it, Satz 1 gelöscht/)
   assert.ok(!r.report.includes('geheim'), r.report)
@@ -94,5 +99,14 @@ test('KI-Texte: alter Stand, fremde Ids und ungültige Aktionen brechen ab, bevo
   assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'title', action: 'reject' }] } } }).code, 0)
   assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'teaser', action: 'approve', languages: ['en'] }] } } }).code, 0)
   assert.notEqual(run({ businesses: { 20264901: { base: yamlHash, actions: [], edits: [] } } }).code, 0)
+  // Übersteuern: nur beim Freigeben, nur für freigegebene Sprachen, Listen mit Regel-Codes
+  const approve = (override, action = 'approve') => run({ businesses: { 20264901: { base: yamlHash, actions: [{ kind: 'summary', action, ...(action === 'approve' ? { languages: ['de'] } : {}), override }] } } })
+  for (const bad of [{}, [], { fr: ['person_name'] }, { de: [] }, { de: 'person_name' }, { de: ['<b>x</b>'] }, { en: ['person_name'] }]) {
+    const r = approve(bad)
+    assert.notEqual(r.code, 0, JSON.stringify(bad))
+    assert.match(r.err, /Übersteuern ungültig/)
+  }
+  assert.notEqual(approve({ de: ['person_name'] }, 'reject').code, 0)
+  assert.equal(approve({ de: ['person_name'] }).code, 0)
   assert.notEqual(run({ files: {}, businesses: {} }).code, 0)
 })

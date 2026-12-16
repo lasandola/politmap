@@ -3,7 +3,8 @@
 // Aufruf: node scripts/apply-draft.mjs <entwurf.json> <aenderungen.md>
 // Schreibt nur src/content/seiten/<seite>.json für Seiten aus schema.json; alles andere bricht ab.
 // KI-Texte (Teil `businesses`, Dashboard): hier nur Form und Stand prüfen und die Aktionen ohne
-// Satztext auflisten (Commit-Text); die Dateien ändert danach `python -m pipeline.texts apply-draft`.
+// Satztext auflisten (Commit-Text, mit übersteuerten harten Regeln); die Dateien ändert danach
+// `python -m pipeline.texts apply-draft`.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -53,7 +54,21 @@ for (const [id, item] of Object.entries(businesses)) {
     if (!isObj(a) || !KINDS[a.kind] || !ACTIONS[a.action]) fail(`Geschäft ${number}: Aktion ungültig`)
     const langs = a.action === 'approve' ? a.languages : []
     if (!Array.isArray(langs) || (a.action === 'approve' && !langs.length) || langs.some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Sprachen ungültig`)
-    kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}`)
+    // Übersteuerte harte Regeln (override, nur beim Freigeben): nur Codes in die Liste; ob es
+    // harte Regeln sind, prüft pipeline.texts apply-draft gegen review.hard_checks
+    const over = a.override
+    if (over !== undefined && (a.action !== 'approve' || !isObj(over) || !Object.keys(over).length)) fail(`Geschäft ${number}: Übersteuern ungültig`)
+    const overridden = []
+    for (const l of LANGS) {
+      if (!over || !(l in over)) continue
+      const checks = over[l]
+      if (!langs.includes(l) || !Array.isArray(checks) || !checks.length || checks.some((c) => typeof c !== 'string' || !/^[a-z][a-z_]{0,39}$/.test(c))) {
+        fail(`Geschäft ${number}: Übersteuern ungültig`)
+      }
+      overridden.push(`${l}: ${checks.join(', ')}`)
+    }
+    if (over && Object.keys(over).some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Übersteuern ungültig`)
+    kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}${overridden.length ? `, übersteuert ${overridden.join('; ')}` : ''}`)
   }
   for (const e of edits) {
     if (!isObj(e) || !KINDS[e.kind] || !LANGS.includes(e.lang) || !Number.isInteger(e.sentence) || e.sentence < 1) fail(`Geschäft ${number}: Bearbeitung ungültig`)

@@ -19,9 +19,11 @@ import {
   LANGS,
   RUN_COST,
   STATE_LABEL,
+  approveChoice,
   approveDefault,
   approveOptions,
   canAct,
+  canOverride,
   canRegenerate,
   canRegenerateKind,
   clearAction,
@@ -35,7 +37,9 @@ import {
   handLangs,
   inSession,
   intervention,
+  isOverridden,
   normalize,
+  overrideText,
   payload,
   percent,
   reasonLine,
@@ -45,6 +49,7 @@ import {
   runKey,
   runLabel,
   runRequest,
+  selectable,
   sentenceFindings,
   sentencesOf,
   sessionIds,
@@ -433,6 +438,7 @@ export function KiTexte({ session, draft, setDraft, submitted, setSubmitted, sta
           setDraft(() => ({}))
           setStatus(null)
         }}
+        labels={data?.labels ?? {}}
         onRemove={(b, what) => setDraft((d) => (what.type === 'action' ? clearAction(d, b, what.kind) : clearEdit(d, b, what)))}
         onOpen={(b) => open(b)}
         onSave={onSave}
@@ -661,17 +667,20 @@ function Runs({ runs, busy, onRefresh }: { runs: RunsResponse | null; busy: bool
 const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und einfache Sprache.'
 const EXPLAIN = {
   approve: (k: string) =>
-    `«${k}» gilt in den gewählten Sprachen als von Hand geprüft und erscheint trotz KI-Befund oder weicher Regel. Harte Regeln (zum Beispiel Name eines Ratsmitglieds, Satz ohne Beleg, Zitat nicht im amtlichen Text, fehlende Sprache) sperren weiter. Ändert sich der Text später, verfällt die Freigabe für diese Sprache.`,
+    `«${k}» gilt in den gewählten Sprachen als von Hand geprüft und erscheint trotz KI-Befund oder weicher Regel. Eine Sprache mit harter Regel (zum Beispiel Name eines Ratsmitglieds, Satz ohne Beleg, Zitat nicht im amtlichen Text) lässt sich erst freigeben, wenn «harte Regel übersteuern» gesetzt ist; diese Regeln gelten dort dann als von Hand geprüft. Ohne Text gibt es nichts freizugeben. Ändert sich der Text später, verfallen Freigabe und Übersteuern für diese Sprache.`,
   reject: (kind: Kind) => `«${KIND_LABEL[kind]}» erscheint nie, und kein Modell schreibt die Textart später neu.${kind === 'teaser' ? ` ${TEASER_REJECT}` : ''}`,
   reset: (k: string) => `Die Freigabe oder Ablehnung von Hand für «${k}» fällt weg; es gilt wieder die automatische Prüfung.`,
-  edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter. Nennt eine Bearbeitung ein Ratsmitglied, wird der ganze Entwurf nicht übernommen.',
+  edit: 'Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in dieser Sprache als von Hand freigegeben. Nach dem Speichern prüft der Workflow die Regeln neu; harte Befunde sperren weiter, ausser die Freigabe dieser Sprache übersteuert sie. Erkennt die Regel in der Bearbeitung einen neuen Namen eines Ratsmitglieds, übernimmt der Workflow den ganzen Entwurf nur, wenn die Freigabe dieser Sprache «Name eines Ratsmitglieds» übersteuert: dazu unter «… freigeben» bei dieser Sprache «harte Regel übersteuern» setzen.',
 }
 
+// Harter Befund: «hart» und sperrend; von Hand übersteuert: «übersteuert», sperrt nicht
 function Chip({ f, labels }: { f: Finding; labels: Record<string, string> }) {
-  const hard = f.level === 'fail' && f.hard
+  const over = isOverridden(f)
+  const hard = f.level === 'fail' && f.hard && !over
   return (
-    <li className={`ki-chip is-${f.level === 'fail' ? 'fail' : 'warn'}${hard ? ' is-hard' : ''}`}>
+    <li className={`ki-chip is-${f.level === 'fail' && !over ? 'fail' : 'warn'}${hard ? ' is-hard' : ''}${over ? ' is-overridden' : ''}`}>
       {hard && <span className="ki-hard">hart</span>}
+      {over && <span className="ki-over">{labels.overridden || 'übersteuert'}</span>}
       <span className="ki-chip-name">{findingLabel(f, labels)}</span>
       {f.detail ? <span className="ki-chip-detail"> {f.detail}</span> : null}
       {f.source === 'ki' ? <span className="ki-chip-src"> · KI-Prüfung</span> : null}
@@ -718,6 +727,8 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
     handNote = hand.length ? ` · von Hand freigegeben${on} (${langList(hand)})` : ` · Freigabe von Hand${on}`
     if (stale.length) handNote += ` · ohne Wirkung in ${langList(stale)} (Text seither geändert oder harte Regel)`
   }
+  const kept = overrideText(k.overridden, data.labels)
+  if (kept) handNote += ` · harte Regel übersteuert: ${kept}`
   const rw = rewriteOption(b, kind, data.labels)
   const regenKind = canRegenerateKind(b, kind)
   const pendingAction = draftAction(draft, b, kind)
@@ -940,7 +951,17 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
           )}
 
           {acting && (
-            <Actions key={`${kind}:${pendingAction ? JSON.stringify(pendingAction) : ''}`} b={b} kind={kind} label={label} draft={draft} setDraft={setDraft} labels={labels} rk={rk} />
+            <Actions
+              key={`${kind}:${pendingAction ? JSON.stringify(pendingAction) : ''}`}
+              b={b}
+              kind={kind}
+              label={label}
+              draft={draft}
+              setDraft={setDraft}
+              labels={labels}
+              hardList={data.hard}
+              rk={rk}
+            />
           )}
           {acting && rk?.status === 'rejected' && (
             <p className="ki-small">Abgelehnt: Zum Bearbeiten zuerst «Eingriff aufheben» speichern. Neu schreiben lässt sich eine abgelehnte Textart nur mit dem ganzen Geschäft.</p>
@@ -1011,16 +1032,40 @@ function Detail({ b, data, kind, lang, setKind, setLang, draft, setDraft, submit
   )
 }
 
-function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business; kind: Kind; label: string; draft: Draft; setDraft: DetailProps['setDraft']; labels: Record<string, string>; rk: ReturnType<typeof intervention> }) {
-  const opts = approveOptions(draft, b, kind, labels)
+function Actions({
+  b,
+  kind,
+  label,
+  draft,
+  setDraft,
+  labels,
+  hardList,
+  rk,
+}: {
+  b: Business
+  kind: Kind
+  label: string
+  draft: Draft
+  setDraft: DetailProps['setDraft']
+  labels: Record<string, string>
+  hardList: string[]
+  rk: ReturnType<typeof intervention>
+}) {
+  const opts = approveOptions(draft, b, kind, labels, hardList)
   const pending = draftAction(draft, b, kind)
-  // Gewählte Sprachen; der Schlüssel der Komponente setzt sie bei anderer Textart oder Entwurf neu.
-  // Vorgewählt nur Sprachen ohne gültige Freigabe; gültige bleiben ohnehin (Häkchen gesetzt, aus).
-  const [langs, setLangs] = useState<Lang[]>(() => (pending?.action === 'approve' ? LANGS.filter((l) => pending.languages.includes(l)) : approveDefault(opts)))
-  const selectable = (l: Lang) => opts[l].allowed && !opts[l].viaEdit && !opts[l].approved
-  const chosen = langs.filter(selectable)
+  const pendingApprove = pending?.action === 'approve' ? pending : null
+  // Gewählte Sprachen und Sprachen mit «harte Regel übersteuern»; der Schlüssel der Komponente
+  // setzt sie bei anderer Textart oder Entwurf neu. Vorgewählt nur Sprachen ohne gültige Freigabe
+  // und ohne harten Befund; gültige bleiben ohnehin (Häkchen gesetzt, aus). Übersteuern nie vorgewählt.
+  const [langs, setLangs] = useState<Lang[]>(() => (pendingApprove ? LANGS.filter((l) => pendingApprove.languages.includes(l)) : approveDefault(opts)))
+  const [over, setOver] = useState<Lang[]>(() => (pendingApprove ? LANGS.filter((l) => (pendingApprove.override?.[l]?.length ?? 0) > 0) : []))
+  const chosen = approveChoice(opts, langs, over)
   // Ohne Satz in jeder Sprache gibt es nichts freizugeben (Zustand «fehlt»)
   const hasText = LANGS.some((l) => sentencesOf(b, kind, l).length > 0)
+  const hardHere = LANGS.some((l) => canOverride(opts[l]) && opts[l].needsOverride)
+  const editHere = LANGS.some((l) => canOverride(opts[l]) && opts[l].viaEdit)
+  const loose = LANGS.some((l) => canOverride(opts[l]) && opts[l].hard.some((f) => f.kind == null))
+  const ruleNames = (checks: string[]) => checks.map((c) => labels[c] || c).join(', ')
   const id = useId()
 
   return (
@@ -1028,7 +1073,8 @@ function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business;
       {pending && (
         <p className="ki-pending">
           Im Entwurf: {label} {ACTION_LABEL[pending.action]}
-          {pending.action === 'approve' ? ` (${langList(pending.languages)})` : ''}{' '}
+          {pendingApprove ? ` (${langList(pendingApprove.languages)})` : ''}
+          {pendingApprove?.override ? ` · harte Regel übersteuert: ${overrideText(pendingApprove.override, labels)}` : ''}{' '}
           <button type="button" className="ki-btn ki-small" onClick={() => setDraft((d) => clearAction(d, b, kind))}>
             Rückgängig
           </button>
@@ -1038,30 +1084,72 @@ function Actions({ b, kind, label, draft, setDraft, labels, rk }: { b: Business;
       {hasText && pending?.action !== 'reject' && pending?.action !== 'reset' && (
         <fieldset className="ki-approve">
           <legend>{label} freigeben</legend>
-          <div className="ki-checks">
+          <div className={`ki-checks${LANGS.some((l) => canOverride(opts[l])) ? ' is-stacked' : ''}`}>
             {LANGS.map((l) => {
               const o = opts[l]
+              const ticked = over.includes(l)
+              const sel = selectable(o, ticked)
+              const kept = o.approved && !o.viaEdit ? (b.kinds[kind].overridden[l] ?? []) : []
+              const state = o.viaEdit
+                ? 'durch Bearbeitung'
+                : o.reason
+                  ? o.reason
+                  : o.approved
+                    ? `schon von Hand freigegeben${kept.length ? `, übersteuert: ${ruleNames(kept)}` : ''}`
+                    : null
+              const desc = [state, o.note].filter(Boolean).join(' · ')
               return (
-                <label key={l} className={o.allowed ? '' : 'is-off'}>
-                  <input
-                    type="checkbox"
-                    checked={o.allowed && (o.viaEdit || o.approved || langs.includes(l))}
-                    disabled={!selectable(l)}
-                    aria-describedby={o.reason || o.viaEdit || o.approved ? `${id}-${l}` : undefined}
-                    onChange={(e) => setLangs((x) => (e.target.checked ? [...x, l] : x.filter((y) => y !== l)))}
-                  />
-                  {l}
-                  {(o.reason || o.viaEdit || o.approved) && (
-                    <small id={`${id}-${l}`}>{o.viaEdit ? 'durch Bearbeitung' : o.reason ? o.reason : 'schon von Hand freigegeben'}</small>
+                <div key={l} className="ki-lang">
+                  <label className={sel || o.viaEdit || o.approved ? '' : 'is-off'}>
+                    <input
+                      type="checkbox"
+                      checked={o.allowed && (o.viaEdit || o.approved || (sel && langs.includes(l)))}
+                      disabled={!sel}
+                      aria-describedby={desc ? `${id}-${l}` : undefined}
+                      onChange={(e) => setLangs((x) => (e.target.checked ? [...x, l] : x.filter((y) => y !== l)))}
+                    />
+                    {l}
+                    {desc && <small id={`${id}-${l}`}>{desc}</small>}
+                  </label>
+                  {canOverride(o) && (
+                    <label className="ki-override">
+                      <input
+                        type="checkbox"
+                        checked={ticked}
+                        aria-describedby={`${id}-${l}-o`}
+                        onChange={(e) => {
+                          const on = e.target.checked
+                          setOver((x) => (on ? [...x, l] : x.filter((y) => y !== l)))
+                          if (!on) setLangs((x) => x.filter((y) => y !== l))
+                        }}
+                      />
+                      harte Regel übersteuern<span className="ki-sr"> ({l})</span>
+                      <small id={`${id}-${l}-o`}>gilt für: {ruleNames(o.checks)}</small>
+                    </label>
                   )}
-                </label>
+                </div>
               )
             })}
           </div>
-          {LANGS.some((l) => opts[l].hard.length && !opts[l].viaEdit && sentencesOf(b, kind, l).length > 0) && (
-            <p className="ki-small">Harte Regeln lassen sich nicht übersteuern. Den Satz bearbeiten oder, wo angeboten, neu schreiben lassen; irrt die Regel, wird sie per Pull Request korrigiert.</p>
+          {hardHere && (
+            <p className="ki-small">
+              Übersteuern nur, wenn die Regel hier irrt, etwa bei einem gewöhnlichen Wort, das wie der Name eines Ratsmitglieds lautet. Sonst den Satz bearbeiten oder, wo angeboten, neu
+              schreiben lassen.
+              {loose ? ' Ein harter Befund ohne Textart (etwa in einem Beleg) gilt erst als übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert.' : ''}
+            </p>
           )}
-          <button type="button" className="ki-btn ki-primary" disabled={!chosen.length} onClick={() => setDraft((d) => setAction(d, b, { kind, action: 'approve', languages: chosen }))}>
+          {editHere && (
+            <p className="ki-small">
+              Bei einer bearbeiteten Sprache nennt das Übersteuern auch «Name eines Ratsmitglieds»: Erkennt die Regel in der Bearbeitung einen neuen Namen, übernimmt der Workflow den
+              Entwurf nur so. Nur setzen, wenn der Satz sicher kein Ratsmitglied nennt.
+            </p>
+          )}
+          <button
+            type="button"
+            className="ki-btn ki-primary"
+            disabled={!chosen.languages.length}
+            onClick={() => setDraft((d) => setAction(d, b, { kind, action: 'approve', languages: chosen.languages, override: chosen.override }))}
+          >
             {pending?.action === 'approve' ? 'Freigabe ändern' : 'Freigeben'}
           </button>
           <p className="ki-small">{EXPLAIN.approve(label)}</p>
@@ -1123,7 +1211,7 @@ function EditForm({ b, kind, lang, n, text, facts, onDone }: { b: Business; kind
           <p className="ki-small">Keine Belege in der Liste.</p>
         )}
       </fieldset>
-      {!chosen.length && <p className="ki-small ki-warn">Ohne Beleg sperrt die harte Regel «Satz ohne Beleg».</p>}
+      {!chosen.length && <p className="ki-small ki-warn">Ohne Beleg sperrt die harte Regel «Satz ohne Beleg», ausser die Freigabe übersteuert sie.</p>}
       <p className="ki-small">{EXPLAIN.edit}</p>
       <div className="ki-row">
         <button
@@ -1157,6 +1245,7 @@ function DraftBar({
   setOpen,
   status,
   server,
+  labels,
   onDiscard,
   onRemove,
   onOpen,
@@ -1169,6 +1258,7 @@ function DraftBar({
   setOpen: (o: boolean) => void
   status: Status
   server: boolean
+  labels: Record<string, string>
   onDiscard: () => void
   onRemove: (b: Business, what: DraftItem) => void
   onOpen: (b: Business) => void
@@ -1208,7 +1298,8 @@ function DraftBar({
                     {d.actions.map((a) => (
                       <li key={a.kind}>
                         {KIND_LABEL[a.kind]}: {ACTION_LABEL[a.action]}
-                        {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}{' '}
+                        {a.action === 'approve' ? ` (${langList(a.languages)})` : ''}
+                        {a.action === 'approve' && a.override ? ` · harte Regel übersteuert: ${overrideText(a.override, labels)}` : ''}{' '}
                         <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'action', kind: a.kind })}>
                           Entfernen
                         </button>

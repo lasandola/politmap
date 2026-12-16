@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-16T10:58:00Z",
   "commit": "0000000",
-  "configVersion": "0.17.0",
+  "configVersion": "0.18.0",
   "sessions": {
     "5216": "Wintersession 2026",
     "5215": "Herbstsession 2026",
@@ -20,7 +20,8 @@
     "ai_check_outdated": "KI-Prüfung veraltet",
     "over_target": "länger als Zielwert",
     "readability": "Lesbarkeit",
-    "source_changed": "Quelle geändert"
+    "source_changed": "Quelle geändert",
+    "overridden": "übersteuert"
   },
   "hard": [
     "person_name",
@@ -53,7 +54,8 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -65,7 +67,8 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -77,7 +80,8 @@
             "de": "freigegeben",
             "fr": "gesperrt",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -253,6 +257,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "summary",
@@ -264,6 +269,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "fr",
           "kind": "summary",
@@ -275,6 +281,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "it",
           "kind": "summary",
@@ -286,6 +293,7 @@
           "label": "Satz ohne Beleg",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": "fr",
           "kind": "summaryEasy",
@@ -297,6 +305,7 @@
           "label": "länger als Zielwert",
           "level": "warn",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "teaser",
@@ -365,7 +374,8 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "hand",
@@ -375,6 +385,11 @@
             "de": "hand",
             "fr": "hand",
             "it": "hand"
+          },
+          "overridden": {
+            "de": [
+              "person_name"
+            ]
           }
         },
         "summaryEasy": {
@@ -385,7 +400,8 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -518,10 +534,23 @@
       },
       "findings": [
         {
+          "check": "person_name",
+          "label": "Name eines Ratsmitglieds",
+          "level": "fail",
+          "hard": true,
+          "overridden": true,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": 1,
+          "detail": ""
+        },
+        {
           "check": "ai_contradiction",
           "label": "KI: widerspricht den Belegen",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "ki",
           "lang": "de",
           "kind": "summary",
@@ -548,6 +577,11 @@
               "fr": "4d5e6f",
               "it": "7a8b9c"
             },
+            "overrides": {
+              "de": [
+                "person_name"
+              ]
+            },
             "edited": []
           }
         },
@@ -560,7 +594,12 @@
               "de",
               "fr",
               "it"
-            ]
+            ],
+            "overridden": {
+              "de": [
+                "person_name"
+              ]
+            }
           }
         ]
       },
@@ -578,7 +617,7 @@
         {
           "what": "freigegeben",
           "date": "2026-12-15",
-          "detail": "Zusammenfassung · de, fr, it"
+          "detail": "Zusammenfassung: de, fr, it · übersteuert: de Name eines Ratsmitglieds"
         }
       ],
       "previous": null
@@ -606,7 +645,8 @@
             "de": "gesperrt",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -618,7 +658,8 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -630,7 +671,8 @@
             "de": "gesperrt",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -767,6 +809,7 @@
           "label": "Name eines Ratsmitglieds",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "teaser",
@@ -778,6 +821,7 @@
           "label": "KI: widerspricht den Belegen",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "ki",
           "lang": "de",
           "kind": "summaryEasy",
@@ -826,7 +870,8 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "ohne",
@@ -836,7 +881,8 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "ohne",
@@ -846,7 +892,8 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {},
@@ -888,7 +935,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "offen",
@@ -898,7 +946,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "offen",
@@ -908,7 +957,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         }
       }
     },
@@ -933,7 +983,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "offen",
@@ -943,7 +994,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "offen",
@@ -953,7 +1005,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         }
       }
     },
@@ -980,7 +1033,8 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "gesperrt",
@@ -992,7 +1046,8 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -1004,7 +1059,8 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -1123,6 +1179,7 @@
           "label": "Quelle geändert",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": null,
           "kind": null,
@@ -1171,7 +1228,8 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "abgelehnt",
@@ -1181,7 +1239,8 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "abgelehnt",
@@ -1191,7 +1250,8 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -1256,7 +1316,8 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "abgelehnt",
@@ -1266,7 +1327,8 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "fehlt",
@@ -1278,7 +1340,8 @@
             "de": "fehlt",
             "fr": "fehlt",
             "it": "fehlt"
-          }
+          },
+          "overridden": {}
         }
       },
       "texts": {
@@ -1350,6 +1413,7 @@
           "label": "Text fehlt",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": null,
           "kind": "summaryEasy",
