@@ -6,6 +6,8 @@ import { useNewVotes } from '../lib/seenVotes'
 import { splitSessionId, votePath } from '../lib/route'
 import { voteInTopic } from '../lib/topics'
 import { businessRuns, cellKind, chronological } from '../lib/votes'
+import { localSubject } from '../i18n/subjects'
+import { shownSubject } from '../lib/voteText'
 import { VoteTip } from './VoteTip'
 
 interface Props {
@@ -98,7 +100,7 @@ export function SessionFlow({ report, selected, topic }: Props) {
                           formatDay(day, m),
                           v.start.slice(11, 16),
                           m.voteType[v.voteType],
-                          pick(v.subject, lang),
+                          localSubject(shownSubject(pick(v.subject, lang), v.voteType, report.source.rules, m.voteType[v.voteType]), lang),
                           v.filtered ? m.vote.filtered : m.coalitionType[v.coalitionType],
                           `${v.result.yes} : ${v.result.no}`,
                           fresh.has(v.id) ? `${m.seen.mark} ${m.seen.since}` : '',
