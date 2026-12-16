@@ -36,6 +36,10 @@ class RawVote:
     # Fraktion -> Token -> Anzahl; None = ohne Fraktion (fraktionslos)
     groups: dict[str | None, Counter] = field(default_factory=dict)
     members: dict[str | None, set[int]] = field(default_factory=dict)
+    # Abkürzung des Geschäftstyps (business.type.abbreviation der deutschen Antwort), unverändert
+    business_type: str | None = None
+    # draft.number der deutschen Antwort, unverändert (None ohne draft oder ohne Nummer)
+    draft_number: object = None
 
     @property
     def day(self) -> str:
@@ -127,6 +131,8 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
             business_id=business.get("id"),
             business_number=business.get("number"),
             result={k: int(n) for k, n in (v.get("result") or {}).items()},
+            business_type=(business.get("type") or {}).get("abbreviation"),
+            draft_number=(v.get("draft") or {}).get("number"),
         )
         day = date.fromisoformat(v["start"][:10])
         if not start <= day <= end:

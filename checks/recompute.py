@@ -91,10 +91,34 @@ class Vote:
         return pos == self.winner
 
 
-def vote_type(subject: str | None, rules: Rules) -> str:
+def has_own_draft(draft_number: object) -> bool:
+    """Gilt die Abstimmung einem Entwurf mit eigener Nummer (draft.number weder null noch 0)?"""
+    return draft_number is not None and draft_number != 0
+
+
+def vote_type(
+    subject: str | None,
+    rules: Rules,
+    business_type: str | None = None,
+    draft_number: object = None,
+) -> str:
+    """Abstimmungstyp nach methode.md «Keine Gewichte», das Erste, was zutrifft, gilt.
+
+    1. Gegenstand ohne Leerzeichen am Rand und klein (str.lower), Muster aus vote_types in der
+       Reihenfolge der Datei mit re.search ohne weitere Optionen.
+    2. Nur ohne Entwurf mit eigener Nummer (draft fehlt oder null, draft.number null oder 0):
+       Abkürzung des Geschäftstyps, genau verglichen, in einer Liste von
+       vote_types_by_business_type (ab Regeln 0.17.0; ältere Regeln haben den Block nicht).
+    3. Sonst «detail» (auch Abstimmungen zu einem Entwurf mit Nummer 1 oder höher).
+    """
+    text = (subject or "").strip().lower()
     for key, pattern in rules.vote_types.items():
-        if subject and re.search(pattern, subject, re.IGNORECASE):
+        if re.search(pattern, text):
             return key
+    if business_type is not None and not has_own_draft(draft_number):
+        for key, abbreviations in rules.vote_types_by_business_type.items():
+            if business_type in abbreviations:
+                return key
     return "detail"
 
 
@@ -113,7 +137,7 @@ def classify(raw: RawVote, rules: Rules, council: str, groups: list[str]) -> Vot
         outcome = "undetermined"
     vote = Vote(
         raw=raw,
-        vote_type=vote_type(raw.subject, rules),
+        vote_type=vote_type(raw.subject, rules, raw.business_type, raw.draft_number),
         outcome=outcome,
         qualified=qualified,
         required=required,

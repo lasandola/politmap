@@ -31,6 +31,8 @@ def raw_from_case(case: dict) -> RawVote:
         business_number=case.get("business"),
         result=result,
         tally=Counter({k: v for k, v in result.items() if v}),
+        business_type=case.get("business_type"),
+        draft_number=case.get("draft_number"),
     )
     for g, counts in (case.get("groups") or {}).items():
         code = None if g == NO_GROUP else g
@@ -108,6 +110,24 @@ def check_cases(
                     "Resultat im Fall ≠ Rohdaten",
                     expected=case["result"],
                     actual=dict(raw.tally),
+                )
+            if "business_type" in case and case["business_type"] != raw.business_type:
+                findings.error(
+                    "REF",
+                    "case_business_type",
+                    where,
+                    "Geschäftstyp im Fall ≠ Rohdaten",
+                    expected=case["business_type"],
+                    actual=raw.business_type,
+                )
+            if "draft_number" in case and case["draft_number"] != raw.draft_number:
+                findings.error(
+                    "REF",
+                    "case_draft_number",
+                    where,
+                    "Entwurfsnummer im Fall ≠ Rohdaten",
+                    expected=case["draft_number"],
+                    actual=raw.draft_number,
                 )
             for g, counts in groups.items():
                 code = None if g == NO_GROUP else g

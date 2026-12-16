@@ -17,10 +17,24 @@ def _matches(patterns: list[str], *texts: str | None) -> bool:
     return any(re.search(p, joined) for p in patterns)
 
 
-def vote_type(subject: str | None, rules: Rules) -> str:
+def vote_type(
+    subject: str | None,
+    business_type: str | None,
+    rules: Rules,
+    draft_number: str | None = None,
+) -> str:
+    """Typ einer Abstimmung (docs/methode.md, «Keine Gewichte»): zuerst die Muster des
+    Gegenstands (`vote_types`, erste passende gilt), dann der Geschäftstyp
+    (`vote_types_by_business_type`, Abkürzung genau verglichen), nur wenn die Abstimmung
+    keinem Entwurf mit eigener Nummer gilt (Entwurf fehlt oder Nummer 0), sonst «detail»."""
     text = (subject or "").strip().lower()
     for name, pattern in rules.get("vote_types").items():
         if re.search(pattern, text):
+            return name
+    if draft_number not in (None, "0"):
+        return "detail"
+    for name, types in rules.get("vote_types_by_business_type").items():
+        if business_type is not None and business_type in types:
             return name
     return "detail"
 
@@ -47,7 +61,7 @@ def vote_outcomes(votes: pl.DataFrame, rules: Rules) -> pl.DataFrame:
             outcome = "undetermined"
         valid = yes + no
         minority_share = min(yes, no) / valid if valid else 0.0
-        vtype = vote_type(v["subject"], rules)
+        vtype = vote_type(v["subject"], v.get("business_type"), rules, v.get("draft_number"))
         rows.append(
             {
                 "vote_id": v["vote_id"],

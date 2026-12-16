@@ -13,7 +13,7 @@
 # Noch ohne echten Fall (Session 5216 hat keinen): Gleichstand im Rat, Stimmcode X,
 # Vakanz. Diese Regeln prüfen bis dahin synthetische Tests (tests/test_checks_units.py).
 
-version: "1.0.0"
+version: "1.2.0"
 snapshots:
   NR: "nr/session_5216/20261206T184921Z"
   SR: "sr/session_5216/20261206T184923Z"
@@ -95,11 +95,13 @@ cases:
     business: "26.051"
     time: "2026-12-01 10:22"
     subject: "Art. 6 Abs. 2"
+    business_type: "BRG"
     result: {"+": 105, "-": 61, "=": 29, "0": 2, "E": 2, "P": 1}
     groups:
       G: {"=": 22, "E": 1}
     expect:
       outcome: accepted
+      vote_type: detail
       positions: {G: "abstain"}
       in_majority: {G: null}
       unity: {G: unanimous}
@@ -145,12 +147,17 @@ cases:
     business: "26.4049"
     time: "2026-12-01 11:58"
     subject: "Abstimmung über Ziffer 1 der Motion"
+    business_type: "Mo."
+    draft_number: 0
     result: {"+": 30, "-": 13, "=": 1, "0": 0, "E": 1, "P": 1}
     groups:
       GL: {"=": 1}
     expect:
       outcome: accepted
       excluded: [GL]
+      # Kein Muster passt, Entwurf 0 (Abstimmung über das Geschäft selbst), der Geschäftstyp
+      # Motion ergibt «proposal» (ab Regeln 0.17.0)
+      vote_type: proposal
     checked_by: null
 
   - id: R9
@@ -182,4 +189,23 @@ cases:
       qualified: true
       required: 24
       filter: near_unanimous
+    checked_by: null
+
+  - id: R11
+    what: Artikel eines Entwurfs (Nummer 1) zu einer Standesinitiative bleibt «detail»
+    # Herbstsession 2026 (Snapshot sr/session_5215); abgeglichen, wenn deren Snapshot geladen ist
+    council: SR
+    vote: "11925"
+    business: "19.300"
+    time: "2026-09-16 09:19"
+    subject: "Art. 101 Abs. 1 Bst. f und Abs. 3"
+    business_type: "Kt.Iv."
+    draft_number: 1
+    result: {"+": 18, "-": 25, "=": 2, "0": 0, "E": 0, "P": 1}
+    groups:
+      S: {"+": 7}
+    expect:
+      outcome: rejected
+      # Kein Muster passt; Schritt 2 gilt nicht, weil die Abstimmung Entwurf 1 gilt
+      vote_type: detail
     checked_by: null

@@ -11,6 +11,7 @@ import { Arrow, Chevron, PatternSwatch, RdAccordion, TopicChips } from '../layou
 import { aiTeaserText } from '../lib/aiTexts'
 import { type StationVote, journeyOf } from '../lib/businessView'
 import { COUNCILS } from '../lib/combined'
+import { isBusinessKey } from '../lib/keyVote'
 import { abbrOf, abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
@@ -258,7 +259,7 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
   const subject = LANGS.some((l) => !shownSubject(raw, v.voteType, undefined, catalogs[l].voteType[v.voteType])) ? '' : localSubject(raw.trim(), lang)
   const draft = v.draft?.number ? m.rd.biz.draft(v.draft.number) : ''
   const what = [subject || m.voteType[v.voteType], draft].filter(Boolean).join(' · ')
-  const key = v.voteType === 'final' || v.voteType === 'overall'
+  const key = isBusinessKey(v)
   return (
     <li>
       {/* Das Kästchen des Musters wächst beim Wechsel zum Musterzeichen der Abstimmung */}
@@ -283,7 +284,7 @@ function StationRow({ v, lane, scope, groups }: { v: StationVote; lane: CouncilK
   )
 }
 
-// Schluss- oder Gesamtabstimmung: Fraktionen auf der Gegenseite (wie die Beschlüsse der Session-Seite)
+// Entscheidende Abstimmung (Schluss, Gesamt, Vorstoss): Fraktionen auf der Gegenseite (wie die Beschlüsse der Session-Seite)
 function FinalLine({ v, groups }: { v: StationVote; groups: { code: GroupCode; abbr: LocalizedText }[] }) {
   const { lang, m } = useI18n()
   const t = m.sessionPage
