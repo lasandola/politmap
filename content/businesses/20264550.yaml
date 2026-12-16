@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 26.4550, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264550
+number: '26.4550'
+title:
+  de: Schutzstatus S. Finanzielle Unterstützung gewährleisten, ohne Kantone und Gemeinden zu belasten
+  fr: Statut S. Garantir le soutien financier sans pénaliser les cantons et les communes
+  it: Statuto S. Garantire il sostegno finanziario senza penalizzare Cantoni e Comuni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die aktuellen Rechtsgrundlagen zum Schutzstatus S beibehält.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die derzeit geltenden einschlägigen Rechtsgrundlagen beizubehalten.
+      facts: [f1]
+    - text: Laut Begründung verkürzt ein Entlastungspaket des Bundes die Dauer der Bundesbeiträge im Asylbereich von sieben auf fünf Jahre.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die aktuellen Regeln zum Schutzstatus S behalten.
+      facts: [f1]
+    - text: Laut Begründung will der Bund die Beiträge im Asylbereich verkürzen.
+      facts: [f2]
+    - text: Laut Begründung sollen diese nur noch fünf Jahre gezahlt werden.
+      facts: [f2, f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une Motion demande que le Conseil fédéral maintienne les bases légales actuelles du statut S.
+      facts: [f1]
+    summary:
+    - text: La Motion demande au Conseil fédéral de maintenir les bases légales pertinentes actuellement en vigueur.
+      facts: [f1]
+    - text: Selon le développement, un programme d'allègement budgétaire de la Confédération réduit la durée des contributions fédérales dans le domaine de l'asile de sept à cinq ans.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le Rejet de la Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une Motion veut garder les règles actuelles du statut S.
+      facts: [f1]
+    - text: Selon le développement, la Confédération veut réduire les contributions dans le domaine de l'asile.
+      facts: [f2]
+    - text: Selon le développement, celles-ci ne doivent être payées que pendant cinq ans.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral veut rejeter la Motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale mantenga le basi legali attuali sullo statuto di protezione S.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di mantenere le pertinenti basi legali attualmente in vigore.
+      facts: [f1]
+    - text: Secondo la motivazione, un programma di sgravio della Confederazione riduce la durata dei contributi federali nel settore dell’asilo da sette a cinque anni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole mantenere le regole attuali sullo statuto di protezione S.
+      facts: [f1]
+    - text: Secondo la motivazione, la Confederazione vuole accorciare i contributi nel settore dell’asilo.
+      facts: [f2]
+    - text: Secondo la motivazione, questi devono essere pagati solo per cinque anni.
+      facts: [f2, f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die aktuell geltenden Rechtsgrundlagen beizubehalten.
+  quote: Der Bundesrat wird beauftragt, die derzeit geltenden einschlägigen Rechtsgrundlagen beizubehalten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Entlastungspaket des Bundes die Dauer der Bundesbeiträge im Asylbereich von sieben auf fünf Jahre verkürzt.
+  quote: Das Entlastungspaket des Bundes sieht im Asylbereich vor, die Dauer der Bundesbeiträge von sieben auf fünf Jahre zu verkürzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung wird die finanzielle Belastung für den Kanton Tessin im Zeitraum 2027–2032 auf über 300 Millionen Franken geschätzt.
+  quote: Für den Kanton Tessin wird die Gesamtbelastung auf der Grundlage der aktuellen Prognosen für den Zeitraum 2027–2032 auf über 300 Millionen Franken geschätzt
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erhalten die Kantone für Personen aus dem Asyl- und Flüchtlingsbereich künftig nur noch fünf Jahre lang eine Globalpauschale für Sozialhilfekosten.
+  quote: Die Kantone erhalten neu für alle Personen aus dem Asyl- und Flüchtlingsbereich nur noch während fünf Jahren eine Globalpauschale für die Abgeltung der Sozialhilfekosten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant eine Anpassung der Asylverordnung 2, damit Kantone die Höhe der Sozialhilfe für Personen mit Schutzstatus S nach fünf Jahren Aufenthalt selbst bestimmen können.
+  quote: Entsprechend werden die Kantone die Höhe der Sozialhilfeleistungen für Personen mit Schutzstatus S, die seit fünf Jahren in der Schweiz sind, selbst bestimmen können.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '9'
+    textsHash: aedc7d17ebc6
+    kindHashes:
+      teaser: e0977e6f7bbb
+      summary: b7328ca5d644
+      summaryEasy: 6ed005e4e62f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6053
+      outputTokens: 6151
+      seconds: 50.0
+      calls: 4
+      chf: 0.022085
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«dans le domaine de l''asile»: Der deutsche Satz sagt ''die Beiträge im Asylbereich'', die Übersetzung lässt ''Asylbereich'' weg und sagt nur ''dans le domaine de l''asile'' – doch ''contributions'' ohne Spezifizierung ist ungenauer; jedoch ist dies Wortwahl. Prüfung: ''Beiträge im Asylbereich'' = ''contributions dans le domaine de l''asile'' – korrekt. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la Confederazione vuole»: Der deutsche Satz sagt nur, der Bund will die Beiträge verkürzen; der italienische Satz fügt hinzu, dass die Confederazione dies will, was zwar im Kontext steht, aber im deutschen Satz nicht ausdrücklich als Wille der Confederazione formuliert ist. Jedoch: ''der Bund'' = ''la Confederazione'', also keine neue Tatsache. Prüfung: Der deutsche Satz sagt ''will der Bund'', der italienische ''la Confederazione vuole'' – dies ist korrekt. Aber: Der deutsche Satz sagt nicht, dass die Confederazione dies will, sondern der Bund. Da ''Bund'' = ''Confederazione'' lt. Begriffsliste, ist dies keine neue Tatsache. Warte: Der deutsche Satz ist ''Laut Begründung will der Bund die Beiträge im Asylbereich verkürzen.'' Der italienische sagt ''Secondo la motivazione, la Confederazione vuole accorciare i contributi nel settore dell''asilo.'' ''der Bund'' = ''la Confederazione'' ist korrekt. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5216/20261216T193102Z
+  downloadedAt: '2026-12-16T19:32:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b4d5e4369063492a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264550
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.17.1
+  promptVersion: '9'
+  promptHash: d2028e235f55
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9847
+    outputTokens: 1512
+    seconds: 20.9
+    calls: 5
+    chf: 0.002574
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
