@@ -127,6 +127,7 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "why": [],
         "langs": dict.fromkeys(("de", "fr", "it"), "freigegeben"),
         "overridden": {},
+        "fullName": [],
     }
     assert b["texts"]["de"]["summary"][0]["facts"] == ["f1"]
     assert set(b["facts"]["f1"]) == {"quote", "field", "lang"}
@@ -209,6 +210,7 @@ def test_dashboard_states_for_error_source_and_rejection(stored, export):  # noq
         "why": [],
         "langs": {},
         "overridden": {},
+        "fullName": [],
     }
     record["review"]["status"] = "rejected"
     store.write(record, content)

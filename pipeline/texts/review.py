@@ -11,7 +11,9 @@ der Sätze, übersteuerte harte Regeln und neue harte Befunde, nie Satztext und 
 Bearbeitung, die einen Befund person_name hinzufügt, macht den ganzen Entwurf ungültig: Namen
 von Ratsmitgliedern dürfen nie ins öffentliche Repo. Ausnahme (seit 0.19.0): Derselbe Entwurf
 gibt diese Textart in dieser Sprache frei und übersteuert person_name ausdrücklich (override),
-die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist. Regeln unter
+die Redaktion bestätigt also, dass kein Ratsmitglied genannt ist. Das hilft nur bei Fehlalarmen
+der Nachnamen: Steht in einem Satz dieser Textart und Sprache oder in einem Beleg, den diese
+Sätze nennen, ein voller Name (Vor- und Nachname), ist der ganze Entwurf ungültig. Regeln unter
 review.not_overridable (missing_text, quote_not_found) machen ein override ungültig. Übernommen
 wird nur Übersteuern mit einem Befund nach den Bearbeitungen; der Rest fällt weg und steht in
 der Zusammenfassung («Übersteuern ohne Befund, nicht übernommen»).
@@ -27,9 +29,11 @@ from pathlib import Path
 
 from . import store
 from .checks import (
+    PERSON_NAME,
     apply_rule_checks,
     fail_findings,
     finding_overridden,
+    full_name_kinds,
     hand_languages,
     hand_overrides,
     kind_hashes,
@@ -391,6 +395,34 @@ def apply_business(
                 )
             )
 
+    # Ein voller Name lässt sich nie übersteuern: Die unabhängige Nachrechnung sucht «Vorname
+    # Nachname» und «Nachname Vorname» im ganzen Export, auch im Zitat eines Belegs, und ein
+    # Treffer macht den Prüfbericht rot (keine Veröffentlichung). override person_name hilft nur
+    # bei Fehlalarmen der Nachnamen. Geprüft wird jede Textart und Sprache, für die der Entwurf
+    # person_name übersteuert, nach den Bearbeitungen: Sätze und die Belege, die sie nennen. Die
+    # Meldung nennt weder Satz noch Namen.
+    asked = [
+        (kind, lang)
+        for kind in TEXT_KINDS
+        for lang in langs
+        if PERSON_NAME in override(kind).get(lang, [])
+    ]
+    if asked:
+        if names is None:
+            raise DraftError(
+                f"Geschäft {number}: override person_name ohne Namen der Ratsmitglieder aus den "
+                "Rohdaten nicht prüfbar, nicht übernommen"
+            )
+        full = full_name_kinds(record, settings, names, {k for k, _ in asked})
+        if hits := [f"{kind} {lang}" for kind, lang in asked if (kind, lang) in full]:
+            raise DraftError(
+                "; ".join(
+                    f"{number} {where}: Satz oder Beleg nennt ein Ratsmitglied mit Vor- und "
+                    "Nachnamen, person_name lässt sich nicht übersteuern, nicht übernommen"
+                    for where in hits
+                )
+            )
+
     # Übersteuern nur mit Befund (seit 0.19.0): Schreibt der Entwurf den Eintrag einer
     # Textart, bleiben in overrides[L] nur Regeln mit einem Befund fail für (K, L) nach den
     # Bearbeitungen. Sonst verdeckte ein Übersteuern ohne Befund still spätere Befunde.
@@ -506,7 +538,7 @@ def apply_business(
     lifted = {
         (x.get("check"), x.get("lang"), x.get("text"))
         for x in fail_findings(record, settings)
-        if finding_overridden(record, x, settings)
+        if finding_overridden(record, x, settings, names)
     }
     word = settings.review_text("labels", "overridden")
     new_hard = []

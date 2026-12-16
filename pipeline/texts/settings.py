@@ -394,8 +394,10 @@ class TextSettings:
     @property
     def hard_checks(self) -> frozenset[str]:
         """Harte Regeln (review.hard_checks, seit 0.17.0): Ein Befund fail dieser Prüfungen
-        sperrt auch nach einer Freigabe von Hand. Ohne Eintrag ist jede Regel hart (keine
-        Freigabe von Hand hebt einen Befund auf)."""
+        sperrt auch nach einer Freigabe von Hand, ausser die Freigabe übersteuert seine Regel
+        in dieser Sprache ausdrücklich (overrides, seit 0.19.0; nie die Regeln unter
+        review.not_overridable und nie person_name bei einem vollen Namen). Ohne Eintrag ist
+        jede Regel hart: Eine Freigabe hebt einen Befund dann nur mit Übersteuern auf."""
         raw = (self.raw.get("review") or {}).get("hard_checks")
         return frozenset(str(x) for x in raw) if raw is not None else frozenset({"*"})
 

@@ -306,3 +306,27 @@ def test_overridden_hard_rules_pass_the_recount(files):
         assert t["review"]["kinds"] == {"summary": {"date": TODAY, "languages": every}}
         _schema_ok(t)
     assert _recount(rep, files) == set()
+
+
+def test_full_name_stays_out_even_when_overridden(files):
+    """Datei mit gültigem Übersteuern person_name, deren Satz einen vollen Namen nennt
+    (erfundener Name aus den Testdaten, etwa nach geänderten Rohdaten): Der Export sperrt die
+    Zusammenfassung, trägt den Namen nicht, und die Nachrechnung besteht."""
+    record = store.load(APPROVED, files["content"])
+    record["texts"]["de"]["summary"][0]["text"] = "Laut Anna Muster soll das Gesetz gelten."
+    kinds = record["review"].setdefault("kinds", {})
+    kinds["summary"] = {
+        "status": "approved",
+        "date": TODAY,
+        "languages": list(LANGS),
+        "hashes": {lang: lang_hash(record, "summary", lang) for lang in LANGS},
+        "edited": [],
+        "overrides": {"de": ["person_name"]},
+    }
+    store.write(record, files["content"])
+    rep = _export(files)
+    t = _texts(rep, APPROVED)
+    assert t["checks"]["withheld"] == ["summary"] and t["checks"]["status"] == "warn"
+    assert "Anna Muster" not in str(rep)
+    _schema_ok(t)
+    assert _recount(rep, files) == set()
