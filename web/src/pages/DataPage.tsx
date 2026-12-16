@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { SessionReport } from '../data/types'
 import { formatDateTime, formatDay, listJoin, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
-import { plannedUpdates, zurichDay } from '../lib/schedule'
+import { checkInterval, plannedUpdates, zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { useReveal } from '../lib/useReveal'
 import { useWidth } from '../lib/useWidth'
@@ -89,6 +89,8 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
   const weekday = u ? (t.updates.weekdays[u.outsideSession.isoWeekday - 1] ?? null) : null
   // Unter dem letzten Abruf die geplanten Abrufe, nur solange eine Session läuft (10.12.2026)
   const planned = plannedUpdates(reports.map(({ r }) => r), today)
+  const interval = checkInterval(reports.map(({ r }) => r), today)
+  const checks = u?.checks ? { interval: u.checks.intervalMinutes, from: u.checks.from, until: u.checks.until } : null
 
   const tv = textsVersions(reports.map(({ r }) => r))
   const rulesVersions = [...new Set(reports.map(({ r }) => r.source.rulesVersion))].join(', ')
@@ -137,7 +139,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
                 {text}
               </dd>
             ))}
-            {planned.length > 0 && <dd className="doc-tile-note">{m.status.checked(planned.length > 1)}</dd>}
+            {planned.length > 0 && <dd className="doc-tile-note">{m.status.checked(planned.length > 1, interval)}</dd>}
             {/* Wöchentlicher Abruf ausserhalb der Session steht immer, sofern der Export einen Zeitplan hat (10.12.2026) */}
             {u && weekday && <dd className="doc-tile-note">{t.tiles.weekly(weekday, u.outsideSession.time)}</dd>}
           </div>
@@ -222,7 +224,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
         <PipelineScheme />
       </DocSection>
 
-      <DocSection {...sec('updates')} lead={t.updates.lead(times, weekday, u?.outsideSession.time ?? null)}>
+      <DocSection {...sec('updates')} lead={t.updates.lead(times, weekday, u?.outsideSession.time ?? null, checks)}>
         <RichP text={t.updates.gate} />
         <p className="note">{t.updates.why}</p>
       </DocSection>

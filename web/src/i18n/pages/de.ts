@@ -533,15 +533,25 @@ const pages = {
       get title() {
         return dataHead.sections.updates.title
       },
-      lead: (times: string | null, weekday: string | null, weeklyTime: string | null) =>
-        times
+      // checks: Prüfung auf neue Abstimmungen aus dem Export (updates.checks), fehlt in älteren
+      lead: (
+        times: string | null,
+        weekday: string | null,
+        weeklyTime: string | null,
+        checks: { interval: number; from: string; until: string } | null = null,
+      ) =>
+        times && checks
+          ? `Während einer Session prüfen wir von ${checks.from} bis ${checks.until} Uhr (Zürcher Zeit) alle ${checks.interval} Minuten, ob es neue Abstimmungen gibt, und laden die Daten nur dann. Dauert eine Sitzung länger, prüfen wir weiter, solange neue Abstimmungen kommen. Dazu rufen wir täglich um ${times} Uhr alles ab, am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
+              weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
+            }.`
+          : times
           ? `Während einer Session rufen wir die Daten täglich um ${times} Uhr ab (Zürcher Zeit), am Tag nach dem Sessionsende ein letztes Mal. Ausserhalb der Sessionen einmal pro Woche${
               weekday && weeklyTime ? `, am ${weekday} um ${weeklyTime} Uhr` : ''
             }.`
           : 'Während einer Session rufen wir die Daten mehrmals täglich ab, ausserhalb der Sessionen einmal pro Woche.',
       gate: 'Automatische Aktualisierungen gehen nur online, wenn der Prüfbericht keine Fehler zeigt. Sonst bleibt der letzte geprüfte Stand. In der Quellenzeile im Fuss jeder Seite steht, wann die gezeigten Daten abgerufen wurden.',
       weekdays: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
-      why: 'Die Parlamentsdienste melden neue Daten nicht von sich aus. Darum fragen wir zu festen Zeiten nach, abgestimmt auf das Ende der Sitzungen.',
+      why: 'Die Parlamentsdienste melden neue Daten nicht von sich aus. Darum fragen wir regelmässig nach, während der Sitzungen in kurzem Takt und zusätzlich zu festen Zeiten.',
     },
 
     downloads: {

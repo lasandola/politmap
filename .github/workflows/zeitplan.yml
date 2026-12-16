@@ -13,6 +13,17 @@ name: Zeitplan
 # Darum hat dieser Workflow keine eigenen Startzeiten mehr (Entscheid 8.12.2026).
 # Startet der Auslöser denselben Termin doppelt, wartet der zweite Lauf (concurrency) und
 # überspringt den Termin, wenn er schon abgerufen ist (siehe plan).
+#
+# An Sessionstagen startet zusätzlich der Workflow «Prüfen» (pruefen.yml) diesen Lauf mit
+# `trigger: pruefen`, sobald die Vorabfrage neue Abstimmungen findet (Entscheid 16.12.2026).
+# Der Job «website» startet danach die Website, der Job «aufraeumen» löscht ältere
+# Zwischenstände (Releases) nach deploy/site.py.
+
+# Titel des Laufs zeigt den Auslöser; «Prüfen» erkennt daran seine eigenen Starts.
+run-name: >-
+  ${{ inputs.trigger == 'pruefen' && 'Zeitplan (Prüfen)'
+  || inputs.slot != '' && format('Zeitplan {0}', inputs.slot)
+  || 'Zeitplan (von Hand)' }}
 
 on:
   workflow_dispatch:
@@ -23,6 +34,10 @@ on:
         default: false
       slot:
         description: "Zürcher Uhrzeit HH:MM, wie ein geplanter Lauf (Auslöser auf dem Hosting); leer = manuell"
+        type: string
+        default: ""
+      trigger:
+        description: "Leer, oder «pruefen»: Start durch den Workflow «Prüfen» (neue Abstimmungen)"
         type: string
         default: ""
       # «Jetzt veröffentlichen» im Dashboard KI-Texte: publish an, slot leer, texte aus. Der
@@ -59,11 +74,18 @@ jobs:
         env:
           PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
           SLOT: ${{ inputs.slot }}
+          TRIGGER: ${{ inputs.trigger }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          out=$(uv run monitor due ${SLOT:+--slot "$SLOT"})
+          # Start durch «Prüfen»: laufende Sessionen wie ein Sessionstermin, ohne planned= (BM2
+          # entfällt, jeder Prüfstart hat neue Abstimmungen gemeldet).
+          case "$TRIGGER" in
+            pruefen) out=$(uv run monitor due --after-check) ;;
+            "") out=$(uv run monitor due ${SLOT:+--slot "$SLOT"}) ;;
+            *) echo "::error::Unbekannter trigger: $TRIGGER"; exit 1 ;;
+          esac
           jobs=$(tail -n 1 <<<"$out")
           planned=$(sed -n 's/^planned=//p' <<<"$out")
           # Der Auslöser auf dem Hosting startet denselben Termin womöglich zweimal.
@@ -160,9 +182,18 @@ jobs:
           started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .run_started_at)
           [[ "$started" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] \
             || { say "Startzeit dieses Laufs unlesbar ($started): nicht gestartet."; exit 0; }
-          new=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]
-            | select((.tag_name | startswith(\"daten-\")) and .target_commitish == \"$GITHUB_SHA\"
-              and (.published_at // \"\") >= \"$started\") | .tag_name] | join(\" \")")
+          # Über alle Seiten: Die Liste ist nach created_at sortiert (Datum des Commits), und an
+          # Sessionstagen gibt es viele Releases (15-Minuten-Prüfung).
+          : > releases.txt
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
+              --jq '.[] | "\(.tag_name) \(.target_commitish) \(.published_at // "-")"' > page.txt \
+              || { say "Releases nicht lesbar: nicht gestartet."; exit 0; }
+            [ -s page.txt ] || break
+            cat page.txt >> releases.txt
+          done
+          new=$(awk -v sha="$GITHUB_SHA" -v t="$started" \
+            '$1 ~ /^daten-/ && $2 == sha && $3 >= t { print $1 }' releases.txt | xargs)
           if [ -z "$new" ]; then say "keine neuen Daten in diesem Lauf, nicht gestartet."; exit 0; fi
           if [ "$PUBLISH" = pr ]; then
             open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
@@ -175,6 +206,132 @@ jobs:
           gh workflow run texte.yml --repo "$GITHUB_REPOSITORY" --ref main \
             -f mode=run -f session="$sessions" -f publish="$PUBLISH" -f max_new="$MAX_NEW"
           say "gestartet für Session(en) $sessions ($PUBLISH, höchstens $MAX_NEW Geschäfte ohne Text; neue Daten: $new)."
+
+  # Website nach einem Start durch «Prüfen»: Ob GitHub «Website» (deploy.yml, workflow_run)
+  # auch nach einem Zeitplan startet, den «Prüfen» mit GITHUB_TOKEN ausgelöst hat, ist nicht
+  # belegt. Darum startet dieser Job sie selbst (workflow_dispatch startet immer), sobald dieser
+  # Lauf einen neuen Release angelegt hat (gleiche Erkennung wie «texte»). Startet GitHub sie
+  # zusätzlich, erkennt der zweite Lauf den Stand am Fingerprint und erneuert nur checkedAt.
+  # DEPLOY_PAUSED gilt auch hier (ein Start von Hand übergeht die Pause). Name endet nicht auf
+  # «/ run».
+  website:
+    name: Website anstossen
+    needs: [plan, update]
+    if: >-
+      always() && inputs.trigger == 'pruefen' && inputs.publish
+      && github.ref == 'refs/heads/main' && vars.DEPLOY_PAUSED != 'true'
+      && needs.update.result != 'skipped'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    permissions:
+      contents: read  # Releases dieses Laufs lesen
+      actions: write  # Workflow «Website» starten
+    steps:
+      - name: Neuer Release, Website starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          say() { echo "Website: $1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .run_started_at)
+          [[ "$started" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] \
+            || { say "Startzeit dieses Laufs unlesbar ($started): nicht gestartet."; exit 0; }
+          # Release dieses Laufs: Code dieses Laufs, veröffentlicht nach seinem Start (wie «texte»),
+          # über alle Seiten (Liste nach created_at = Datum des Commits, nicht der Veröffentlichung).
+          : > releases.txt
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
+              --jq '.[] | "\(.tag_name) \(.target_commitish) \(.published_at // "-")"' > page.txt \
+              || { say "Releases nicht lesbar: nicht gestartet."; exit 0; }
+            [ -s page.txt ] || break
+            cat page.txt >> releases.txt
+          done
+          new=$(awk -v sha="$GITHUB_SHA" -v t="$started" \
+            '$1 ~ /^daten-/ && $2 == sha && $3 >= t { print $1 }' releases.txt | xargs)
+          if [ -z "$new" ]; then say "kein neuer Release in diesem Lauf, nicht gestartet."; exit 0; fi
+          if gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f upload=true; then
+            say "gestartet (neue Daten: $new)."
+          else
+            say "::warning::Start gescheitert; der nächste feste Termin bringt die Daten online."
+          fi
+
+  # Zwischenstände aufräumen (Entscheid 16.12.2026): Die 15-Minuten-Prüfung legt an
+  # Sessionstagen viele Releases an. Gezählt und gelöscht werden nur Releases aus main, nach
+  # derselben Regel wie die Website (deploy/site.py from_main); Releases anderer Branches nie.
+  # Pro Rat und Legislatur bleiben der neuste, alle der letzten keep_hours (config/schedule.yaml,
+  # releases) und pro Zürcher Tag der letzte (prune_releases); dazu immer die Releases in der
+  # status.json online. Ist sie nicht lesbar, oder ist DEPLOY_PAUSED gesetzt (Rollback), wird
+  # nichts gelöscht. Zusätzlich verwaiste Tags (ohne Release, älter als keep_hours). Fehler färben
+  # den Lauf nicht rot (continue-on-error): Der nächste Lauf räumt nach. Name endet nicht auf
+  # «/ run».
+  aufraeumen:
+    name: Releases aufräumen
+    needs: update
+    if: always() && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    permissions:
+      contents: write  # Releases und Tags löschen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Herkunft der Releases prüfen (Commit in main), wie deploy.yml
+          persist-credentials: false
+          sparse-checkout: |
+            deploy
+            config
+      - name: Ältere Zwischenstände löschen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}
+        run: |
+          say() { echo "Aufräumen: $1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          if [ "$DEPLOY_PAUSED" = true ]; then say "DEPLOY_PAUSED gesetzt, nichts gelöscht."; exit 0; fi
+          [ -n "$SITE_URL" ] || { say "Variable SITE_URL fehlt, Stand online unbekannt: nichts gelöscht."; exit 0; }
+          curl -fsS --max-time 30 "${SITE_URL%/}/data/status.json" > live.json \
+            || { say "status.json online nicht lesbar, nichts gelöscht."; exit 0; }
+          # Liste ganz lesen (alle Seiten); unvollständig oder unlesbar: nichts löschen.
+          # $1 Endpunkt, $2 jq-Ausdruck pro Seite, $3 Zieldatei.
+          pages() {
+            : > "$3"
+            for page in $(seq 1 50); do
+              gh api "repos/$GITHUB_REPOSITORY/$1?per_page=100&page=$page" --jq "$2" > page.txt || return 1
+              [ -s page.txt ] || return 0
+              cat page.txt >> "$3"
+            done
+            return 1  # mehr als 50 Seiten: Liste womöglich unvollständig
+          }
+          pages releases '.[] | "\(.id) \(.tag_name) \(if (.target_commitish // "") == "" then "-" else .target_commitish end) \(.draft)"' releases.txt \
+            || { say "Liste der Releases nicht (ganz) lesbar, nichts gelöscht."; exit 0; }
+          pages tags '.[].name' tags.txt \
+            || { say "Liste der Tags nicht (ganz) lesbar, nichts gelöscht."; exit 0; }
+          python3 -m deploy prune-releases --releases releases.txt --tags tags.txt \
+            --live live.json > delete.txt \
+            || { say "Stand online oder releases.keep_hours nicht lesbar, nichts gelöscht."; exit 0; }
+          if [ ! -s delete.txt ]; then say "nichts zu löschen ($(wc -l < releases.txt) Releases)."; exit 0; fi
+          # «release <ID> <Tag>»: Release und Tag; «tag <Tag>»: nur das verwaiste Tag.
+          remove() {
+            if [ "$1" = release ]; then
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$2" \
+                && gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$3"
+            else
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$2"
+            fi
+          }
+          deleted=0
+          while read -r kind id tag; do
+            label=${tag:-$id}
+            if remove "$kind" "$id" "$tag" >/dev/null; then
+              echo "Gelöscht: $label ($kind)"
+              deleted=$((deleted + 1))
+            else
+              echo "::warning::$label nicht (ganz) gelöscht, der nächste Lauf versucht es wieder."
+            fi
+          done < delete.txt
+          say "$deleted von $(wc -l < delete.txt) älteren Zwischenständen und verwaisten Tags gelöscht."
 
   # GitHub startet geplante Läufe unzuverlässig, am 7.12.2026 auch die Überwachung nie. Der
   # Auslöser auf dem Hosting startet diesen Workflow jeden Tag um 07:00, 13:30 und 20:30, auch

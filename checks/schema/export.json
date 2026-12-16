@@ -14,9 +14,10 @@
     "personKeys: verbotene Schlüssel an jeder Stelle (auch in Zuordnungen und source.rules). Verglichen wird",
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
+    "updates.checks (config/schedule.yaml, Block checks): ganze Zahlen > 0 und «HH:MM» prüft checks/invariants.py (updates_checks).",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.9.0",
+  "version": "1.11.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -179,6 +180,15 @@
         "outsideSession": "#OutsideSession",
         "onlyWithPassedChecks": "boolean",
         "scheduleVersion": "string"
+      },
+      "optional": {"checks": "#UpdateChecks"}
+    },
+    "UpdateChecks": {
+      "required": {
+        "intervalMinutes": "number",
+        "from": "string",
+        "until": "string",
+        "nightGraceMinutes": "number"
       }
     },
     "OutsideSession": {

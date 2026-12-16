@@ -88,7 +88,12 @@ const fr: Messages = {
     inCouncil: (council, date) => `${council} au ${date}`,
     fetched: (time) => `téléchargé le ${time}`,
     fetchedStart: (time) => `Téléchargé le ${time}`,
-    checked: (often) => (often ? 'Pendant la session, vérifié plusieurs fois par jour' : 'Pendant la session, vérifié chaque jour'),
+    checked: (often, interval) =>
+      interval
+        ? `Pendant la session, vérifié toutes les ${interval} minutes`
+        : often
+          ? 'Pendant la session, vérifié plusieurs fois par jour'
+          : 'Pendant la session, vérifié chaque jour',
   },
   lead: {
     kicker: (council, title, from, to) => `${council} · ${title} · du ${from} au ${to}`,

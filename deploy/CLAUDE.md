@@ -9,7 +9,15 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   Prüfbericht kein Upload, online bleibt der letzte gute Stand (DECISIONS P12).
 - Den Zeitplan startet nur der Auslöser auf dem Hosting (`workflow_dispatch` mit `slot`), keine
   GitHub-Crons. Die Überwachung läuft einmal täglich nach dem Lauf von 07:00.
-- Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain.
+- An Sessionstagen startet der Auslöser alle 15 Minuten «Prüfen» (`pruefen.yml`, Vorabfrage);
+  nur bei neuen Abstimmungen startet es den Zeitplan mit `trigger: pruefen`. Grundlage ist
+  `data/abruf.json` der Website (`deploy abruf`). Fehler dort enden grün; Notfall: `PRUEFEN_PAUSED`.
+- Der Job «aufraeumen» im Zeitplan löscht alte Zwischenstände nach `prune_releases` (deploy/site.py),
+  nur Releases aus main (`from_main`, gleiche Regel wie deploy.yml); der neuste pro Rat und
+  Legislatur und der Stand in status.json online bleiben immer. `keep_hours` in schedule.yaml.
+- Nach einem Zeitplan aus «Prüfen» startet der Job «website» die Website selbst (workflow_dispatch).
+- Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain. Ausnahme: der
+  Auslöser auf dem Hosting sieht keine Variablen und liest `ABRUF_URL` (öffentliche Adresse).
 
 ## Stolpersteine
 

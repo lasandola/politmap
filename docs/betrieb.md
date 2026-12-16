@@ -4,10 +4,10 @@ Stand: 16. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Uplo
 
 ## Ablauf
 
-1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12).
+1. Der **Zeitplan** (`zeitplan.yml`) ruft die Daten ab, rechnet und prüft sie. Nur mit grünem Prüfbericht entsteht ein Release (E-P12). Er startet zu festen Terminen und an Sessionstagen zusätzlich, wenn der Workflow **Prüfen** neue Abstimmungen meldet (unten, «Prüfen alle 15 Minuten»).
 2. Danach startet der Workflow **Website** (`deploy.yml`). Er nimmt pro Rat und Legislatur den neusten Release `daten-<rat>-leg<n>-*`, der mit Code aus `main` gerechnet wurde. Session-Releases aus `run` zählen nie (Achse der Legislatur, Entscheid 6.12.2026). Testläufe von anderen Branches gehen nie online.
 3. Er prüft genau diese Dateien noch einmal mit `checks/` gegen ihre Rohdaten. Bei einem Fehler bricht er ab, und online bleibt der letzte gute Stand.
-4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json` und die Datei des Dashboards «KI-Texte» (`redaktion/ki-texte.json`, siehe Redaktion).
+4. Er baut die Website, trägt die erlaubten Skripte in die Server-Regeln ein (`python -m deploy csp`) und schreibt `data/status.json`, `data/abruf.json` (für den Auslöser, siehe «Prüfen alle 15 Minuten») und die Datei des Dashboards «KI-Texte» (`redaktion/ki-texte.json`, siehe Redaktion).
 5. Er lädt per FTPS (verschlüsseltes FTP) hoch: zuerst die Dateien mit Hash im Namen, dann Seiten und Daten, zuletzt löscht er, was nicht mehr dazugehört. Jede Datei kommt erst unter temporärem Namen an und wird dann umbenannt. Alte Dateien in `assets/` bleiben 7 Tage nach dem letzten Upload, zu dem sie gehörten (siehe unten, «Alte Dateien in assets/»).
 6. Ein **Rauchtest** prüft, dass die Website genau den gebauten Stand ausliefert: Programm, alle Daten Byte für Byte, Schutz-Header, Umleitung auf HTTPS.
 
@@ -23,6 +23,14 @@ Die Kennung des Stands (`fingerprint`) umfasst die Releases und die Git-Bäume v
 | `checkedAt` | Beginn des letzten Zeitplan-Laufs, der Daten abrief und grün endete |
 | `releases` | Releases, aus denen die Website besteht |
 | `commit`, `fingerprint`, `trigger` | Code-Stand, Kennung des Stands, Auslöser |
+
+`data/abruf.json` (für den Auslöser auf dem Hosting, `python -m deploy abruf`; ändert sich nur mit neuen Daten, ein Lauf ohne Änderung lädt es nicht neu):
+
+| Feld | Bedeutung |
+| --- | --- |
+| `generated`, `timezone` | Wann geschrieben (UTC); Zeitzone der Uhrzeiten |
+| `sessionTimes`, `checks` | Feste Termine und Fenster, Takt, Nachlauf der Prüfungen, aus dem Export-Feld `updates` (`config/schedule.yaml`). `checks` ist `null`, solange die Releases mit älterem Code gerechnet sind: dann prüft der Auslöser nicht |
+| `sessions` | Nur laufende Sessionen (Status vorläufig): Rat, ID, erster und letzter Sessionstag, `lastVote` = Beginn der letzten Abstimmung (Zürcher Ortszeit, `null` ohne Abstimmung) |
 
 ## Einrichtung (einmalig)
 
@@ -49,6 +57,7 @@ Was nur die Projektleitung tun kann, weil es Zugang zu Metanet und zu den Repo-E
 | `METANET_TLS_FINGERPRINT` | Variable | Letzter Ausweg, wenn kein Servername zum Zertifikat passt: SHA-1-Fingerabdruck genau dieses Zertifikats (steht in der Fehlermeldung). Muss nach jeder Erneuerung des Zertifikats ersetzt werden, sonst bricht jeder Upload ab |
 | `SITE_URL` | Variable | Öffentliche Adresse, z. B. `https://example.ch` (für Rauchtest und Vergleich) |
 | `DEPLOY_PAUSED` | Variable | `true` hält die automatischen Läufe an |
+| `PRUEFEN_PAUSED` | Variable | `true` schaltet die 15-Minuten-Prüfung ab (Workflow «Prüfen» tut nichts); die festen Termine laufen weiter |
 
 Der Upload ist nur verschlüsselt möglich (Anmeldung, Listen und Dateien über TLS, Zertifikat geprüft); ein Server ohne TLS bricht ab. `METANET_HOST` muss der Name sein, auf den das Zertifikat des Servers lautet, nicht die IP-Adresse.
 
@@ -95,7 +104,9 @@ Lokal geprüft mit Apache 2.4 (mod_rewrite, mod_headers, mod_ssl): Header, Umlei
 3. Run workflow mit `rollback_run` = diese Run-ID. Der Stand von damals wird unverändert hochgeladen und geprüft. Es zählen nur erfolgreiche Website-Läufe auf `main`; es bleiben nur der aktuelle und die zwei vorherigen Builds von `main`, höchstens 3 Tage (Speicher). Ist der gute Stand älter: Daten mit `releases` (unten) wählen oder den Code auf `main` zurücksetzen (Revert, danach baut ein Push die Website neu).
 4. Ursache beheben, dann `DEPLOY_PAUSED` löschen.
 
-**Älterer Datenstand mit aktuellem Code:** Run workflow mit `releases` = gewünschte Tags (mit Leerschlag getrennt). Auch sie werden vorher geprüft.
+**Älterer Datenstand mit aktuellem Code:** Run workflow mit `releases` = gewünschte Tags (mit Leerschlag getrennt). Auch sie werden vorher geprüft. Von Ständen älter als 48 Stunden gibt es nur noch den letzten pro Tag (unten, «Zwischenstände aufräumen»).
+
+**Zu viele Läufe an Sessionstagen, Vorabfrage stört:** Variable `PRUEFEN_PAUSED` auf `true` setzen. Ab dem nächsten Start tut «Prüfen» nichts mehr (Lauf ohne Job, keine Kosten); die festen Termine 07:00, 13:30, 20:30 laufen wie vorher. Zurück: Variable löschen. Sollen auch keine Läufe «Prüfen» mehr entstehen: die frühere Fassung von `zeitplan-ausloeser.php` (Git-Historie) wieder aufs Hosting legen.
 
 **Rauchtest rot.** Der Upload ist erfolgt, aber die Seite liefert nicht den gebauten Stand. Häufige Ursachen: falscher `METANET_PATH`, `.htaccess` wird nicht gelesen (Header fehlen), Umleitungsschleife bei HTTPS hinter einem Proxy. Im Zweifel Rollback.
 
@@ -109,6 +120,8 @@ Automatisch:
 
 | Workflow | Wann | Was |
 | --- | --- | --- |
+| Prüfen (`pruefen.yml`) | an Sessionstagen alle 15 Minuten (Auslöser auf dem Hosting) | Nur Kennungen der Abstimmungen abfragen; bei neuen den Zeitplan starten (unten, «Prüfen alle 15 Minuten») |
+| Releases aufräumen (Job in `zeitplan.yml`) | nach jedem Zeitplan-Lauf mit `publish` | Ältere Zwischenstände löschen (unten, «Zwischenstände aufräumen») |
 | Überwachung (`ueberwachung.yml`) | täglich gegen 07:30 (aus dem Zeitplan nach dem Abruf von 07:00), nach jedem Upload | Seite erreichbar, Zertifikat noch mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt, Kennzahlen im Browser sichtbar auf Startseite und Bilanz (über den Link «Zur Bilanz» oder die Weiterleitung), Deutsch und Französisch |
 | Sicherheit (`audit.yml`) | Montag 06:15, bei PRs mit neuen Abhängigkeiten oder Workflows | Bekannte Schwachstellen in Python- und Website-Paketen (pip-audit, npm audit), Workflows (zizmor) |
 | Dependabot (`.github/dependabot.yml`) | monatlich, gebündelt | Update-PRs für Python, Website und Actions, pro Bereich höchstens einer für kleine Updates und einer für grosse Versionssprünge; neue Versionen erst nach 7 Tagen. Sicherheitsupdates sofort, sobald eingeschaltet (Einrichtung, Schritt 9) |
@@ -139,13 +152,50 @@ Von Hand:
 
 ## Auslöser des Datenabrufs auf dem Hosting
 
-GitHub verwirft geplante Läufe unter Last ohne Meldung (7.12.2026: 12:30 und 13:30 fielen aus). Darum startet eine geplante Aufgabe in Plesk den Workflow «Zeitplan» über die API (Entscheid 7.12.2026). Das Skript `deploy/zeitplan-ausloeser.php` läuft alle 15 Minuten und startet nur in den ersten 15 Minuten nach 07:00, 13:30 oder 20:30 Zürcher Zeit, immer mit `publish: true` und der Uhrzeit als `slot`. Was abgerufen wird, entscheidet `monitor due` auf GitHub, die Prüfsperre gilt wie bei geplanten Läufen. Mehr im Abschnitt Zeitplan von [architektur.md](architektur.md).
+GitHub verwirft geplante Läufe unter Last ohne Meldung (7.12.2026: 12:30 und 13:30 fielen aus). Darum startet eine geplante Aufgabe in Plesk den Workflow «Zeitplan» über die API (Entscheid 7.12.2026). Das Skript `deploy/zeitplan-ausloeser.php` läuft alle 15 Minuten und startet in den ersten 15 Minuten nach 07:00, 13:30 oder 20:30 Zürcher Zeit den Zeitplan, immer mit `publish: true` und der Uhrzeit als `slot`. Was abgerufen wird, entscheidet `monitor due` auf GitHub, die Prüfsperre gilt wie bei geplanten Läufen. Mehr im Abschnitt Zeitplan von [architektur.md](architektur.md).
+
+Ist kein fester Termin fällig, liest es `https://politmap.ch/data/abruf.json` (höchstens 10 Sekunden) und startet den Workflow «Prüfen» (`pruefen.yml`, Eingabe `slot` = Viertelstunde), wenn
+
+- heute ein Sessionstag ist (erster bis letzter Tag einer Session in `abruf.json`) und die Viertelstunde im Fenster `checks.from` bis vor `checks.until` liegt (08:00 bis 23:00), oder
+- es ausserhalb des Fensters ist (abends nach `until`: heute Sessionstag; vor `from`: gestern Sessionstag) und die letzte Abstimmung (`lastVote`) weniger als `checks.nightGraceMinutes` (90) Minuten zurückliegt (Nachtsitzungen),
+- und die Viertelstunde keine Uhrzeit eines festen Termins ist und in den Takt `checks.intervalMinutes` passt (15: jede Viertelstunde; 30: jede zweite).
+
+Fenster, Takt und Nachlauf stehen nicht im Skript, sondern in `config/schedule.yaml` (über den Export in `abruf.json`). Fehlt `abruf.json`, ist sie unlesbar oder ohne `checks`, startet das Skript keine Prüfung, schreibt eine Zeile und endet ohne Fehler (keine Mail von Plesk). Die Probe (`--probe`) zeigt zusätzlich, ob `abruf.json` lesbar ist.
+
+**Nach dem Merge der 15-Minuten-Prüfung (einmalig, Projektleitung):** das neue `deploy/zeitplan-ausloeser.php` aus `main` über die alte Datei im Ordner `zeitplan/` auf dem Hosting kopieren (Token-Datei und Plesk-Aufgabe bleiben), dann `php zeitplan/zeitplan-ausloeser.php --probe` ausführen. Bis dahin läuft alles wie bisher: nur die festen Termine. Gestartet wird «Prüfen» erst, wenn nach dem Merge ein Website-Lauf `abruf.json` mit `checks` hochgeladen hat, also nach dem ersten Zeitplan-Lauf mit neuem Code und neuen Daten. Der Token braucht keine weiteren Rechte («Actions: Read and write» gilt für alle Workflows des Repos).
 
 1. **Token:** Fine-grained Token auf GitHub (Settings → Developer settings → Fine-grained tokens), nur dieses Repo, nur die Berechtigung «Actions: Read and write», Ablauf «No expiration» (Entscheid 7.12.2026). Bei Verdacht auf Missbrauch sofort löschen und neu ausstellen. Bei einem neuen Repo (siehe unten) neu anlegen.
 2. **Ablage:** Skript und Token ausserhalb von `httpdocs`, z. B. im Home unter `zeitplan/`. Der Token steht nie im PHP-Code, sondern allein in der Datei `zeitplan/.zeitplan-token` (Rechte 600).
 3. **Plesk-Aufgabe:** Geplante Aufgaben → «PHP-Skript ausführen» (nicht «URL abrufen»), Skript `zeitplan/zeitplan-ausloeser.php`, Cron-Stil `*/15 * * * *`, Benachrichtigung nur bei Fehlern. Probe mit dem Argument `--probe` startet nichts. Das Skript gibt den Token nie aus, nur Status und Antwort von GitHub.
 4. **Restrisiko:** «Actions: write» erlaubt auch, den Workflow «Website» von Hand zu starten, also einen Rollback auf einen älteren guten Stand oder `ziel_leeren`. Code, Daten und Secrets kann der Token nicht ändern, und vor jedem Upload laufen die Prüfungen aus `checks/`. Bei Verdacht den Token auf GitHub widerrufen.
-5. **Notfall:** Die Aufgabe in Plesk deaktivieren. Seit 8.12.2026 hat der Zeitplan keine eigenen Startzeiten bei GitHub mehr (D20): Ohne Auslöser gibt es keinen automatischen Abruf, bis die Aufgabe wieder läuft.
+5. **Notfall:** Die Aufgabe in Plesk deaktivieren. Seit 8.12.2026 hat der Zeitplan keine eigenen Startzeiten bei GitHub mehr (D20): Ohne Auslöser gibt es keinen automatischen Abruf, bis die Aufgabe wieder läuft. Nur die Prüfungen abschalten: Variable `PRUEFEN_PAUSED` = `true` (Notfall oben).
+
+### Prüfen alle 15 Minuten (`pruefen.yml`)
+
+Entscheid 16.12.2026: An Sessionstagen alle 15 Minuten kurz nachsehen, ob es neue Abstimmungen gibt, und nur dann voll abrufen. Der Lauf dauert rund eine Minute und braucht nur `PARL_API_KEY`, Rechte `contents: read` und `actions: write`, höchstens 5 Minuten. Ablauf:
+
+1. Läuft oder wartet ein Zeitplan, nichts tun.
+2. War der letzte abgeschlossene Zeitplan von «Prüfen» gestartet (Titel «Zeitplan (Prüfen)», `run-name`) und rot, oder grün ohne neuen Release, nichts starten: Der nächste feste Termin versucht es wieder. Das begrenzt Fehler-Mails und Leerläufe, wenn Vorabfrage und Abruf sich nicht einig sind.
+3. Pro Rat `abstimmungen.json` aus dem neusten Release `daten-<rat>-leg<n>-*` laden (Kennungen der Abstimmungen pro Session, aus den Rohdaten; Liste der Releases über alle Seiten). Hat der Release die Datei nicht, gilt alles als neu; scheitert der Download, startet «Prüfen» nichts (grün, Hinweis).
+4. `monitor check --previous-dir prev --timeout 20` fragt pro laufender Session nur die Kennungen ab und vergleicht, höchstens 150 Sekunden, 20 Sekunden pro Anfrage. Neue oder entfallene Kennungen: `new=true`.
+5. Bei `new=true` (nur auf `main`) nochmals prüfen, ob inzwischen ein Zeitplan läuft oder wartet (dann nichts starten), sonst `gh workflow run zeitplan.yml -f publish=true -f trigger=pruefen`. Der Zeitplan ruft dann mit `monitor due --after-check` die laufenden Sessionen ab, ohne die Sperre gegen doppelte Termine (BM2); Prüfbericht und Release wie bei festen Terminen.
+6. Website: Ob GitHub «Website» (`workflow_run`) nach einem Zeitplan startet, den «Prüfen» mit `GITHUB_TOKEN` ausgelöst hat, ist nicht belegt. Darum startet der Job «Website anstossen» im Zeitplan (nur `trigger: pruefen`, `publish`, `main`, `DEPLOY_PAUSED` nicht `true`) die Website selbst mit `upload=true`, sobald dieser Lauf einen neuen Release angelegt hat. Startet GitHub sie zusätzlich, erkennt der zweite Lauf den Stand am Fingerprint und erneuert nur `checkedAt`. Läuft nur der Start von Hand, bleibt `checkedAt` bis zum nächsten festen Termin auf dem alten Wert.
+
+Jeder Schritt schreibt seinen Grund in die Zusammenfassung des Laufs. Jeder Fehler (GitHub, Schnittstelle der Parlamentsdienste, Einrichtung) endet grün mit Hinweis (`continue-on-error`), damit nicht alle 15 Minuten eine Mail kommt; rot werden nur die festen Termine. Auch der Auslöser auf dem Hosting meldet einen gescheiterten Start von «Prüfen» nur mit einer Zeile und ohne Fehler; ein gescheiterter fester Termin endet weiter mit Fehler (Mail von Plesk).
+
+«Prüfen» läuft an allen Tagen einer Session, auch am Wochenende dazwischen: Der Auslöser kennt nur erster und letzter Sessionstag. An Tagen ohne Sitzung findet die Vorabfrage nichts Neues; der Lauf dauert dann rund eine Minute, startet keinen Abruf und kostet im öffentlichen Repo nichts.
+
+**Änderung am Block `checks` in `config/schedule.yaml`** (Fenster, Takt, Nachlauf) wirkt erst mit den nächsten neuen Daten: Der Auslöser liest die Werte aus `abruf.json`, und die entsteht aus dem Export-Feld `updates` der Releases. `updates` zählt beim Vergleich mit dem letzten Release nicht als Änderung, ein Lauf ohne neue Abstimmungen legt also keinen Release an und die Website behält die alten Werte. Ein Neubau der Website (`force`) hilft nicht, er liest dieselben Releases; es braucht einen neuen Release mit neuen Abstimmungen.
+
+### Zwischenstände aufräumen
+
+Die Prüfungen legen an Sessionstagen viele Releases an. Der Job «Releases aufräumen» in `zeitplan.yml` läuft nach jedem Zeitplan-Lauf mit `publish` auf `main` und löscht Release und Tag nach `prune_releases` in `deploy/site.py`:
+
+- Gezählt und gelöscht werden nur veröffentlichte Releases aus `main`, nach derselben Regel wie die Website (`from_main`, Schritt «Releases wählen» in `deploy.yml`). Releases anderer Branches und Entwürfe fasst der Job nie an; sie können «neuster» oder «letzter des Tages» nicht verdrängen.
+- Pro Rat und Legislatur bleiben der neuste Release, alle der letzten `releases.keep_hours` Stunden (48, `config/schedule.yaml`; nicht im Export) und pro Zürcher Kalendertag der letzte.
+- Immer bleiben die Releases, die `data/status.json` online (`SITE_URL`, Feld `releases`) nennt. Ist sie nicht lesbar, fehlt `SITE_URL` oder ist `DEPLOY_PAUSED` = `true` (etwa nach einem Rollback), löscht der Job nichts.
+- Verwaiste Tags (`daten-<rat>-leg<n>-<Zeitstempel>` ohne Release, älter als `keep_hours`) löscht er ebenfalls, etwa wenn früher nur der Release gelöscht wurde.
+- Nur Tags `daten-<rat>-leg<n>-<Zeitstempel>`; Session-Releases und andere Tags bleiben immer. Ist eine Liste (Releases, Tags) nicht ganz lesbar, löscht er nichts; Fehler färben den Lauf nicht rot, der nächste Lauf räumt nach.
 
 ## Redaktion (Texte-Editor unter /redaktion/)
 

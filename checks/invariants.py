@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -472,6 +473,8 @@ def check_report(
                 actual=str(local),
             )
 
+    _check_update_checks(rep.get("updates"), err)
+
     # Keine Personen
     name_hits: dict[str, bool] = {}
     for path, obj in _walk(rep):
@@ -496,6 +499,29 @@ def check_report(
             )
         else:
             err("person_name", field, "Name eines Ratsmitglieds im Export")
+
+
+CLOCK_TIME = re.compile(r"([01][0-9]|2[0-3]):[0-5][0-9]")
+UPDATE_CHECK_MINUTES = ("intervalMinutes", "nightGraceMinutes")
+UPDATE_CHECK_TIMES = ("from", "until")
+
+
+def _check_update_checks(updates: object, err: Callable[..., None]) -> None:
+    """updates.checks (optional, config/schedule.yaml Block checks): Takt und Nachlauf ganze
+    Minuten > 0, Fenster als Uhrzeit «HH:MM». Fehlende Schlüssel und Typen meldet das Schema."""
+    block = updates.get("checks") if isinstance(updates, dict) else None
+    if not isinstance(block, dict):
+        return
+    for key in UPDATE_CHECK_MINUTES:
+        value = block.get(key)
+        if key in block and (type(value) is not int or value <= 0):
+            err("updates_checks", f"updates.checks.{key}", "Minuten keine ganze Zahl > 0",
+                expected="ganze Zahl > 0", actual=value)  # fmt: skip
+    for key in UPDATE_CHECK_TIMES:
+        value = block.get(key)
+        if key in block and not (isinstance(value, str) and CLOCK_TIME.fullmatch(value)):
+            err("updates_checks", f"updates.checks.{key}", "Uhrzeit nicht im Format HH:MM",
+                expected="HH:MM", actual=value)  # fmt: skip
 
 
 SIDE_RANK = {"left": 0, "center": 1, "right": 2}

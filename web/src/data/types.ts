@@ -113,6 +113,10 @@ export interface SessionReport {
     outsideSession: { isoWeekday: number; time: string }
     onlyWithPassedChecks: boolean
     scheduleVersion: string
+    // Prüfung auf neue Abstimmungen an Sessionstagen (schedule.yaml 1.1.0, Entscheid
+    // 16.12.2026): alle intervalMinutes von from bis until, danach, solange die letzte
+    // Abstimmung weniger als nightGraceMinutes zurückliegt. Fehlt in älteren Exporten.
+    checks?: { intervalMinutes: number; from: string; until: string; nightGraceMinutes: number }
   }
   // Fraktionen unter der Mindestgrösse (rules.yaml, group_position.min_members), z. B. GLP
   // im Ständerat: nicht ausgewertet, ohne Stimmenzahlen, nur zum Ausweisen
