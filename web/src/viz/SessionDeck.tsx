@@ -98,14 +98,16 @@ function linkedSentence(text: string, count: number, names: ReactNode, href: str
   const at = text.search(re)
   if (at < 0) return fill(text, [names])
   const start = text.slice(at).startsWith(String(count)) ? at : at + 1
-  const marked = `${text.slice(0, start)}${TOKEN[2]}${text.slice(start + String(count).length)}`
-  return fill(marked, [
-    names,
-    null,
+  // Aussage fett bis vor die Anzahl, Anzahl und Rest normal (Tafel DSRat)
+  return [
+    <b key="pre" className="bk-pre">
+      {fill(text.slice(0, start), [names])}
+    </b>,
     <Link key="n" className="bk-count-link" href={href} title={title}>
       {count}
     </Link>,
-  ])
+    <span key="post">{fill(text.slice(start + String(count).length), [names])}</span>,
+  ]
 }
 
 // Maus-Ziehen beginnt nur auf dem Bild einer Folie, nie auf Text

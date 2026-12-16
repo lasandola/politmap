@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import type { Group, Patterns, SessionReport, VoteSummary } from '../data/types'
-import { formatDay, listJoin, pick, useI18n } from '../i18n'
+import { listJoin, pick, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
-import { GroupNames } from '../layout/NameList'
+import { NumLink } from '../layout/NumLink'
 import { abbrs } from '../lib/groups'
 import { patternOfVoteIndex } from '../lib/patterns'
 import { sectionPath, splitSessionId, votePath } from '../lib/route'
+import { filterSearch } from '../lib/voteFilter'
 import { voteInTopic } from '../lib/topics'
 import { businessLine, businessRef, chronological } from '../lib/votes'
 import { TopicPills } from './Topics'
@@ -27,8 +28,8 @@ interface Card {
   counted: number
 }
 
-// Entscheide nach Geschäft: eine Karte pro Geschäft mit gezählten Abstimmungen. Themen,
-// Anzahl gezählter von allen Abstimmungen, Nummer und Datum, amtlicher Titel unverändert (nur per CSS
+// Entscheide nach Geschäft (Tafel DSRat): eine Karte pro Geschäft mit gezählten Abstimmungen. Themen,
+// Anzahl gezählter von allen Abstimmungen (Link zur Liste genau dieser), Nummer, amtlicher Titel unverändert (nur per CSS
 // gekürzt, ganzer Titel im Tooltip) und ein Balken: wie oft welches Muster die Mehrheit bildete, in
 // den Stufen der Legende darüber; die Anzahlen stehen zusätzlich als Liste für Screenreader.
 export function BusinessCards({ report, patterns, groups, selected, topic }: Props) {
@@ -59,7 +60,7 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           {patterns.items.slice(0, 4).map((it, j) => (
             <li key={it.index}>
               <i className={`pat-${j + 1}`} aria-hidden="true" />
-              <span><GroupNames codes={it.majority} groups={groups} council={council} scope={scope} lang={lang} /></span>
+              <span>{names(it.majority)}</span>
             </li>
           ))}
           <li>
@@ -73,11 +74,6 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
           const first = c.votes[0]
           const b = first.business
           const title = pick(b.title, lang).trim()
-          const days = [...new Set(c.votes.map((v) => report.sittingDays[v.sittingDay - 1] ?? v.start.slice(0, 10)))]
-          const when = listJoin(
-            days.map((d) => formatDay(d, m)),
-            m,
-          )
           const idx = c.votes.map((v) => patternOfVoteIndex(v))
           const per = (patterns?.items ?? []).map((it, j) => ({ it, j, n: idx.filter((i) => i === it.index).length })).filter((x) => x.n > 0)
           const otherN = c.votes.filter((v, j) => !v.filtered && idx[j] == null).length
@@ -90,19 +86,19 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
               <div className="rd-biz-top">
                 <TopicPills report={report} businessId={first.businessId} max={2} />
                 <span className="rd-small rd-biz-count">
-                  {selected != null ? m.cards.selected(hit, c.counted) : m.cards.countedOf(c.counted, c.votes.length)}
+                  {selected != null ? (
+                    m.cards.selected(hit, c.counted)
+                  ) : (
+                    <NumLink text={m.cards.countedOf(c.counted, c.votes.length)} n={c.counted} href={`${sectionPath(lang, 'votes', council, scope)}${filterSearch({ business: Number(c.key), counted: true })}`} />
+                  )}
                   {c.votes.some((v) => v.voteType === 'final') && <span className="visually-hidden"> {m.cards.closed}</span>}
                 </span>
               </div>
-              <p className="rd-small rd-biz-meta">
-                {b.number && (
-                  <>
-                    <span className="num">{b.number}</span>
-                    <span aria-hidden="true"> · </span>
-                  </>
-                )}
-                <span>{when}</span>
-              </p>
+              {b.number && (
+                <p className="rd-small rd-biz-meta">
+                  <span className="num">{b.number}</span>
+                </p>
+              )}
               <Link className="biz-title" href={href} title={title}>
                 {title}
               </Link>
@@ -127,8 +123,8 @@ export function BusinessCards({ report, patterns, groups, selected, topic }: Pro
         })}
       </div>
       {cards.length > FIRST && (
-        <button type="button" className="btn-outline show-more" aria-expanded={all} onClick={() => setAll((a) => !a)}>
-          {all ? m.cards.showFewer : m.cards.showAll(cards.length)}
+        <button type="button" className="btn btn-secondary show-more" aria-expanded={all} onClick={() => setAll((a) => !a)}>
+          {all ? m.cards.showFewer : m.cards.showAllCounted(cards.length)}
         </button>
       )}
       {notCounted.length > 0 && (

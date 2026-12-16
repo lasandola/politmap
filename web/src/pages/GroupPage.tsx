@@ -123,11 +123,6 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
                 )
               })}
           </ul>
-          <p className="gagree-axis" aria-hidden="true">
-            <span>0 %</span>
-            <span>50 %</span>
-            <span>100 %</span>
-          </p>
         </div>
         {/* Häppchen «Fraktion» im ersten Inhaltsabschnitt (nie im Kopf, nie direkt vor «Geschlossenheit») */}
         {hall && <Nugget id="fraktion" figure={() => <FraktionFigure halls={[hall]} order={groups.map((x) => x.code)} seatsNote={m.intro.seatsAsOf(seatsAsOf ?? legLabel)} />} />}
@@ -177,7 +172,7 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
             </Link>
           )}
           <Link className="btn btn-secondary" href={legPath}>
-            {m.group.toLegislature(legLabel)} <span aria-hidden="true">→</span>
+            {legLabel} <span aria-hidden="true">→</span>
           </Link>
         </div>
         <nav className="rd-other" aria-label={m.group.pick}>

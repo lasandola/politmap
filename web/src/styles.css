@@ -4445,3 +4445,41 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
 .state-empty .state-actions { margin-top: 12px; }
 /* Legende im Halbrund der Startseite liegt auf der weissen Karte im roten Hero: Schrift der Karte */
 .on-brand .phemi-legend .group-link { color: var(--ink); }
+
+/* Tafelgenau: Rat, Legislatur, Fraktion */
+/* Kopf: Brotkrume, Kapsel und Titel unten bündig mit der Karte rechts; Titel der Legislatur und der
+   Fraktion grösser als auf der Ratsseite */
+@media (min-width: 1000px) {
+  :is(.rd-report, .leg-both-page, .group-page) .rd-hero.with-aside .rd-hero-in { align-items: end; }
+  :is(.leg-both-page, .group-page) .rd-hero-title h1 { font-size: 52px; }
+}
+.leg-both-page .rd-hero .sx-lead { font-size: 20px; line-height: 1.4; }
+/* Aussage: fett bis vor die Anzahl, die Anzahl als Link normal; Pfeile als Pillen */
+.rd-report .bk-card .bk-h:has(.bk-pre) { font-weight: 400; }
+.bk-card .bk-pre { font-weight: 700; }
+.rd-report .bk-card .bk-arrow { width: 46px; height: 40px; }
+/* Musterzeilen: Anteil ohne Fettschrift, Notiz unter den Zeilen */
+.rd-report .pr-share-text strong { font-weight: 400; color: inherit; }
+.rd-report .rd-pnote { margin: 0; font: 400 14px/1.45 var(--font); color: var(--sec); }
+/* Entscheide nach Geschäft: Themen-Chips wie die Tafel, «+n» als graue Kapsel, Anzahl als Link über der Kartenfläche */
+.rd-report .rd-biz { gap: 12px; }
+.rd-report .rd-biz-top .topic-pills { gap: 8px; }
+.rd-report .rd-biz-top .topic-pill { min-height: 30px; padding: 6px 14px 6px 10px; font: 700 14px/1.2 var(--font); }
+.rd-report .rd-biz-top .topic-more { display: inline-flex; align-items: center; min-height: 30px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--grey-20); color: var(--ink); font: 700 14px/1.2 var(--font); }
+:root[data-theme='dark'] .rd-report .rd-biz-top .topic-more { background: #2a2a2a; }
+.rd-report .rd-biz-count { position: relative; z-index: 1; font-size: 14px; }
+.rd-report .rd-biz-count .num-link { color: var(--ink); }
+.rd-report .rd-biz-meta { margin-bottom: -6px; font-size: 14px; }
+.rd-report .biz .show-more { margin-top: 0; }
+/* Legislatur: Muster je Rat mit Trennlinien wie die Tafel, auch über der ersten Zeile */
+.leg-both-page .rd-prow-names { font-size: 16px; }
+/* Legende der Muster in einer Zeile (die gleichnamige Klasse der Reise stapelt sonst untereinander) */
+.rd-report ul.rd-legend { flex-direction: row; gap: 8px 20px; }
+/* Musterzeichen in den Zeilen der Legislatur so gross wie auf der Tafel */
+.leg-both-page .rd-prow .pg-mini { gap: 3px; }
+.leg-both-page .rd-prow .pg-mini .pg-cell { width: 13px; height: 13px; border-radius: 3px; }
+@media (max-width: 479px) { .leg-both-page .rd-prow .pg-mini .pg-cell { width: 10px; height: 10px; border-radius: 2px; } }
+.rd-report .biz .show-more { white-space: normal; text-align: left; max-width: 100%; }
+/* Band der Musterzeilen wie die Tafel: feine Spur, Punkt 13 px in Primär mit weissem Rand */
+.rd-report .pr-row .sb-track { top: 8px; height: 2px; }
+.rd-report .pr-row .sb-dot { top: 2.5px; width: 13px; height: 13px; margin-left: -6.5px; background: var(--primary); box-shadow: 0 0 0 2px var(--surface); }

@@ -15,6 +15,9 @@ import { AgreementMatrix, AgreementScale, AxisChart } from '../viz/AxisChart'
 import { MajorityCalculator } from '../viz/MajorityCalculator'
 import { UnityBars } from '../viz/UnityBars'
 import { VoteTypeBars } from '../viz/VoteTypeBars'
+import { GuidedIntro } from '../viz/GuidedIntro'
+import { SessionFlow } from '../viz/SessionFlow'
+import { CellLegend } from '../viz/VoteCell'
 import { type SpanGroup, SpanChart } from '../viz/method/SpanChart'
 
 const ALT_KEYS = ['center_counts_right', 'center_counts_left', 'center_both_sides'] as const
@@ -44,6 +47,8 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
   const below = report.belowMinimum
   const has = available(report)
   const session = report.kind === 'session' ? report : null
+  // Ablauf und geführter Einstieg (bis zur Tafel DSRat auf der Ratsseite) brauchen die Abstimmungen der Session
+  const exampleVote = session && has.guide ? session.votes.find((v) => v.id === session.exampleVote?.voteId) : undefined
   const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
 
   const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')
@@ -114,6 +119,8 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
     { id: 'axis-experts', nav: m.workshop.axisNav },
     ...(has.unity ? [{ id: 'cohesion', nav: m.workshop.cohesionNav }] : []),
     ...(has.calculator && session ? [{ id: 'calculator', nav: m.workshop.calculatorNav }] : []),
+    ...(session && session.votes.length > 0 ? [{ id: 'flow', nav: m.flow.title }] : []),
+    ...(exampleVote ? [{ id: 'guide', nav: m.guide.label }] : []),
     { id: 'data', nav: m.workshop.dataNav },
   ]
   const n = (id: string) => questions.findIndex((q) => q.id === id) + 1
@@ -200,6 +207,28 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
           {has.calculator && session && (
             <Question id="calculator" n={n('calculator')} title={m.workshop.calculatorTitle} intro={m.calculator.intro} wide>
               <MajorityCalculator report={session} />
+            </Question>
+          )}
+
+          {session && session.votes.length > 0 && (
+            <Question id="flow" n={n('flow')} title={m.flow.title} intro={m.flow.intro} wide>
+              <CellLegend
+                labels={{
+                  label: m.flow.legendLabel,
+                  cross: m.flow.legendCross,
+                  one: m.flow.legendOne,
+                  undetermined: session.votes.some((v) => !v.filtered && v.coalitionType === 'undetermined') ? m.flow.legendUndetermined : undefined,
+                  filtered: m.flow.legendFiltered,
+                  final: session.votes.some((v) => v.voteType === 'final') ? m.flow.legendFinal : undefined,
+                }}
+              />
+              <SessionFlow report={session} selected={null} topic={null} />
+            </Question>
+          )}
+
+          {session && exampleVote && (
+            <Question id="guide" n={n('guide')} title={m.guide.label} intro={m.guide.finding} wide>
+              <GuidedIntro report={session} vote={exampleVote} />
             </Question>
           )}
 

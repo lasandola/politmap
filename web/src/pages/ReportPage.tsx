@@ -5,32 +5,26 @@ import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
-import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
-import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { groupColor, orderedGroups } from '../lib/groups'
 import { patternsOf, usePatternParam } from '../lib/patterns'
 import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
 import { activeTopic, useTopicParam } from '../lib/topics'
-import { useReveal } from '../lib/useReveal'
 import { barValues } from '../lib/deck'
 import { ruleValues } from '../lib/rulesView'
 import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { CompareBars } from '../viz/CompareBars'
-import { GuidedIntro } from '../viz/GuidedIntro'
 import { MajorityFigure, Nugget, ReiseFigure } from '../viz/Nugget'
 import { PatternRows } from '../viz/PatternRows'
 import { SessionDeck } from '../viz/SessionDeck'
-import { SessionFlow } from '../viz/SessionFlow'
-import { CellLegend } from '../viz/VoteCell'
 
 // Anker der früheren Detailgrafiken: Sie stehen jetzt in der Werkstatt, geteilte Links führen dorthin
-const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion']
+const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion', 'flow', 'guide']
 
 // href: Liste genau der Abstimmungen, die die Zahl zählt (lib/voteFilter.ts)
 function Kpi({ value, label, children, note, href, title }: { value: string; label: string; children?: ReactNode; note: ReactNode; href?: string | null; title?: string }) {
@@ -52,11 +46,11 @@ function Kpi({ value, label, children, note, href, title }: { value: string; lab
   )
 }
 
-// Bilanz eines Rats in einer Session: roter Kopf mit Titel und
-// Rat-Schalter, rechts die Aussagen als weisse Karte (Folien mit Halbrund und Vergleich); feste
-// Faktenzeile darunter (Überwachung), die vier Muster, Entscheide nach Geschäft, Ablauf, die
-// Fraktionen, Weiter. Alle Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens
-// eines je Abschnitt: «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
+// Ratsseite einer Session (Tafel DSRat): roter Kopf mit Titel und Rat-Schalter, rechts die Aussagen
+// als weisse Karte (Folien mit Halbrund und Vergleich); feste Faktenzeile darunter (Überwachung), die
+// vier Muster, Entscheide nach Geschäft, die Fraktionen, Weiter. Ablauf, geführter Einstieg und alle
+// Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens eines je Abschnitt:
+// «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
 export function ReportPage({ report }: { report: SessionReport }) {
   const { lang, m } = useI18n()
   const patterns = patternsOf(report)
@@ -65,7 +59,6 @@ export function ReportPage({ report }: { report: SessionReport }) {
   const selected = patterns && selectedParam != null && patterns.items.some((it) => it.index === selectedParam) ? selectedParam : null
   const [topicParam] = useTopicParam()
   const topic = activeTopic(report, topicParam)
-  const { open, toggle } = useReveal(['guide'])
 
   const { council: councilSlug, scope } = splitSessionId(report.id)
   const council = m.council[report.council]
@@ -101,8 +94,6 @@ export function ReportPage({ report }: { report: SessionReport }) {
   const rules = ruleValues(report.source)
   const scaleDigits = rules.scaleDigits
   const minSessions = rules.scaleMinSessions
-  const has = available(report)
-  const exampleVote = has.guide ? report.votes.find((v) => v.id === report.exampleVote?.voteId) : undefined
 
   // Weiter: anderer Rat in derselben Session, vorherige Session dieses Rats (aus den Rats-Indexen)
   const other: CouncilSlug = councilSlug === 'nr' ? 'sr' : 'nr'
@@ -186,68 +177,30 @@ export function ReportPage({ report }: { report: SessionReport }) {
             />
           )}
         </div>
-
-        {exampleVote && (
-          <div className="guide-wrap">
-            <Disclosure
-              id="guide"
-              label={m.guide.label}
-              finding={m.guide.finding}
-              open={open.has('guide')}
-              onToggle={() => toggle('guide')}
-              icon={<GuideIcon />}
-              showLabel={m.guide.start}
-            >
-              <GuidedIntro report={report} vote={exampleVote} />
-            </Disclosure>
-          </div>
-        )}
       </div>
 
       {patterns && (
         <PageSection
           id="patterns"
           title={m.patterns.title(k)}
-          sub={m.patterns.sub}
-          head={
-            <details className="b-howto">
-              <summary>{m.patterns.howTo}</summary>
-              <p>{m.patterns.howToText}</p>
-              {/* Abschnitte der Methode (PR 90): #patterns und #scale */}
-              <p className="b-howto-links">
-                <Link href={`${sectionPath(lang, 'method')}#patterns`}>{m.patterns.toMethodPatterns}</Link>
-                <Link href={`${sectionPath(lang, 'method')}#scale`}>{m.patterns.toMethodScale}</Link>
-              </p>
-            </details>
-          }
+          sub={m.patterns.subCounted(counted)}
         >
           <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
-          <p className="b-note">{m.patterns.other(patterns.other.count, patterns.other.combinations)}</p>
+          <p className="b-note rd-pnote">
+            {m.patterns.other(patterns.other.count, patterns.other.combinations)}
+            {!below && patterns.items.some((it) => it.scale) && ` ${m.patterns.bandNote(patterns.items.some((it) => it.scale?.basis === 'previous_legislature'))}`}
+          </p>
           {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
         </PageSection>
       )}
 
-      <PageSection id="businesses" title={m.cards.title} sub={m.cards.intro(new Set(report.votes.filter((v) => !v.filtered && v.businessId != null).map((v) => v.businessId)).size)} tone="grey">
+      <PageSection id="businesses" title={m.cards.title} sub={m.cards.introOrder} tone="grey">
         <BusinessCards report={report} patterns={patterns} groups={groups} selected={selected} topic={topic} />
         <Nugget id="reise" figure={() => <ReiseFigure />} />
       </PageSection>
 
-      <PageSection id="flow" title={m.flow.title} sub={m.flow.intro}>
-        <CellLegend
-          labels={{
-            label: m.flow.legendLabel,
-            cross: m.flow.legendCross,
-            one: m.flow.legendOne,
-            undetermined: report.votes.some((v) => !v.filtered && v.coalitionType === 'undetermined') ? m.flow.legendUndetermined : undefined,
-            filtered: m.flow.legendFiltered,
-            final: report.votes.some((v) => v.voteType === 'final') ? m.flow.legendFinal : undefined,
-          }}
-        />
-        <SessionFlow report={report} selected={selected} topic={topic} />
-      </PageSection>
-
       {groups.length > 0 && (
-        <PageSection id="groups" title={m.bilanz.groupsTitle} sub={m.bilanz.groupsSub} share={false}>
+        <PageSection id="groups" title={m.bilanz.groupsTitle} sub={m.bilanz.groupsSubSession} share={false}>
           <ul className="rd-gchips">
             {groups.map((g) => (
               <li key={g.code}>
@@ -287,18 +240,5 @@ export function ReportPage({ report }: { report: SessionReport }) {
         )}
       </PageSection>
     </main>
-  )
-}
-
-// Bild vor dem Einstieg: vier Schritte als Punkte auf einem kleinen Halbrund (rein dekorativ)
-function GuideIcon() {
-  const pts = [0.92, 0.64, 0.36, 0.08].map((t) => ({ x: 28 + 22 * Math.cos(Math.PI * t), y: 30 - 22 * Math.sin(Math.PI * t) }))
-  return (
-    <svg width="70" height="45" viewBox="0 0 56 36">
-      <path d="M6 30 A22 22 0 0 1 50 30" fill="none" stroke="currentColor" strokeOpacity={0.25} strokeWidth={1.5} />
-      {pts.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={i === 0 ? 5 : 4} fill={i === 0 ? 'currentColor' : 'var(--hero-bg)'} stroke="currentColor" strokeWidth={1.5} />
-      ))}
-    </svg>
   )
 }
