@@ -299,6 +299,13 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-draft-list > li { padding: 6px 0; border-bottom: var(--hairline); }
 .ki-draft-list ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; }
 .ki-draft-list ul li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 0; }
+/* «Speichern» mit nicht übernommenen Häkchen: Warnung über der Zeile, erst dann speichern */
+.ki-draft-warn { margin: 4px 0 8px; padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--note-line); background: var(--note-bg); color: var(--ink); font-size: 14px; max-height: 40vh; overflow: auto; }
+.ki-draft-warn:focus { outline: none; }
+.ki-draft-warn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ki-draft-warn p { margin: 0; }
+.ki-draft-warn ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; }
+.ki-draft-warn .ki-linkbtn { font-size: 14px; min-height: 24px; }
 @media (max-width: 640px) {
   .ki-draft-row { justify-content: stretch; }
   .ki-draft-row .ki-btn:not(.ki-small) { flex: 1 1 auto; }

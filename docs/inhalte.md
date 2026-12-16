@@ -154,13 +154,23 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   - Im Feld «… freigeben» steht bei einer Sprache mit hartem Befund «harte Regel: … · lässt sich
     erst mit «harte Regel übersteuern» freigeben» und darunter das Häkchen «harte Regel
     übersteuern» mit den Regeln, für die es gilt: nur Regeln mit aktuellem hartem Befund in dieser
-    Textart und Sprache (auch Befunde ohne Textart, etwa ein Name in einem Beleg; ein solcher
-    Befund ist erst übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und
-    ihn in jeder übersteuert). Die beiden Häkchen hängen zusammen: Übersteuern an setzt die
+    Textart und Sprache (auch Befunde ohne Textart, etwa an einem Beleg; ein solcher Befund ist
+    erst übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder
+    übersteuert). Ist das Häkchen gesetzt, zeigt die Sprache den neuen Zustand, etwa «übersteuert:
+    Satz ohne Beleg» (`langNote`). Die beiden Häkchen hängen zusammen: Übersteuern an setzt die
     Sprache, Sprache aus oder Übersteuern aus nimmt beides weg (`toggleLang`, `toggleOverride`).
     Das Häkchen der Sprache bleibt bis dahin per Tastatur erreichbar (`aria-disabled`), damit der
     Fokus beim Abwählen nicht verloren geht. Über «Freigeben» steht, was in den Entwurf kommt
-    (Sprachen und Übersteuern, `choiceText`, als Statuszeile).
+    (Sprachen ohne Bearbeitung und ihr Übersteuern, `choiceText`, als Statuszeile).
+  - Diese Häkchen kommen erst mit «Freigeben» in den Entwurf. Bis dahin bleiben sie pro Geschäft
+    und Textart stehen, auch beim Wechsel der Textart oder des Geschäfts (`Picks` in `kiModel.ts`).
+    Sind sie geändert, aber nicht übernommen (`unapplied`), sagt die Statuszeile «Noch nicht
+    übernommen.»; «Speichern» zeigt dann zuerst die Warnung «Nicht übernommen» mit den Geschäften
+    und Textarten (ein Klick öffnet sie) und speichert erst mit «Trotzdem speichern» (Esc oder
+    «Abbrechen» führt zurück zu «Speichern»), und das Verlassen der Seite warnt. Häkchen einer
+    bearbeiteten Sprache stehen dagegen sofort im Entwurf (siehe «Bearbeiten»); wird eine Sprache
+    mit gesetztem, nicht übernommenem «harte Regel übersteuern» bearbeitet, kommt das Übersteuern
+    mit der Bearbeitung in den Entwurf (`setEditKeeping`).
   - Hat eine Sprache einen Befund, der sich nie übersteuern lässt, steht «nicht freizugeben, nie
     übersteuerbar: …» da, und es gibt kein Übersteuern (auch nicht für andere Regeln dieser
     Sprache, sie bliebe gesperrt); lässt sich keine Sprache neu freigeben, sagt es die Statuszeile.
@@ -169,8 +179,11 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     lassen» ändern sie nicht, eine neue Belegliste schreibt nur «Von Grund auf neu schreiben
     lassen» (nach dem Ablehnen einer Textart). Eine Sprache ohne Text lässt sich nie freigeben.
   - Übersteuern nur, wenn die Regel irrt; sonst den Satz bearbeiten oder neu schreiben lassen. Das
-    Beispiel mit dem gleichlautenden Wort steht nur da, wo die Namensregel greift. Das Übersteuern
-    verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte Regel sperrt wieder.
+    Beispiel mit dem gleichlautenden Wort steht nur da, wo die Namensregel greift. Einen vollen
+    Namen (Vor- und Nachname) eines Ratsmitglieds in einem Satz oder einem zitierten Beleg lässt
+    die Pipeline nie übersteuern, weil die unabhängige Nachrechnung sonst die ganze
+    Veröffentlichung sperrt; das Feld sagt es bei der Namensregel. Das Übersteuern verfällt wie
+    die Freigabe mit jeder Änderung des Texts, eine andere harte Regel sperrt wieder.
   - Anzeige: Ob ein harter Befund «übersteuert» oder «hart» ist, rechnet das Dashboard pro Textart
     und Sprache aus `kinds[K].overridden` (docs/texte.md, «Übersteuert erkennen»; `overriddenIn`),
     nicht aus `findings[].overridden`: Ein Befund ohne Textart kann in einer Textart übersteuert sein
@@ -181,7 +194,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     (eine neue Freigabe fügt Sprachen hinzu, aufheben geht nur mit «Eingriff aufheben»). «Von Hand
     freigegeben» zeigt das Dashboard nur, wo die Freigabe gilt (`langs` = `hand`, Hash passt); eine
     verfallene Sprache steht als «ohne Wirkung» daneben und braucht bei hartem Befund ein neues
-    Übersteuern. Logik in `approveOptions`, `approveChoice` und `approveSelection` (`kiModel.ts`).
+    Übersteuern. Logik in `approveOptions`, `approveChoice`, `approveSelection` und `unapplied`
+    (`kiModel.ts`).
 - **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint dann
   nichts vom Geschäft, das Dashboard sagt es) und **Eingriff aufheben** (zurück zur automatischen
   Prüfung).
@@ -191,12 +205,23 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   neu, und ein bisheriges Übersteuern dieser Sprache fällt weg. Nennt eine Bearbeitung ein
   Ratsmitglied (mehr Befunde `person_name` als vorher), übernimmt der Workflow den ganzen Entwurf
   nicht, damit kein Name ins öffentliche Repo kommt; ausser derselbe Entwurf gibt diese Textart in
-  dieser Sprache frei und übersteuert «Name eines Ratsmitglieds» (die Regel kennt nur Nachnamen und
-  trifft auch gleichlautende Wörter). Darum hat eine bearbeitete Sprache im Feld «… freigeben» ein
-  eigenes Häkchen «Namensregel übersteuern» («nur setzen, wenn der bearbeitete Satz sicher kein
-  Ratsmitglied nennt»), sofern die Namensregel hart ist; es schickt `person_name` im `override`.
+  dieser Sprache frei und übersteuert «Name eines Ratsmitglieds» (die Regel sucht Nachnamen und
+  trifft auch gleichlautende Wörter; einen vollen Namen lässt die Pipeline nie übersteuern). Darum
+  hat eine bearbeitete Sprache im Feld «… freigeben» ein eigenes Häkchen «Namensregel übersteuern»
+  («Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt
+  sich nie übersteuern.»), sofern die Namensregel hart ist; es schickt `person_name` im `override`.
   Das Häkchen «harte Regel übersteuern» nennt auch hier nur Regeln mit aktuellem hartem Befund, ohne
-  die Namensregel. Jedes der beiden bringt die bearbeitete Sprache in die Freigabe. Das
+  die Namensregel. Bei einer bearbeiteten Sprache schreiben beide Häkchen sofort in den Entwurf,
+  ohne «Freigeben» («steht sofort im Entwurf»; `setEditOverride`), weil die Bearbeitung die Sprache
+  ohnehin freigibt und ein gesetztes Häkchen sonst beim Speichern still wegfiele. Mit der ersten
+  Regel kommt die Sprache in die Freigabe (`override` gilt nur dort), mit der letzten geht sie
+  wieder hinaus, ausser sie stand schon vorher darin. Fällt die letzte Bearbeitung
+  der Sprache weg («Bearbeitung verwerfen», «Entfernen»), gilt ihre Freigabe im Entwurf wieder wie
+  vor dem ersten Häkchen (`held`, nur im Editor, nicht im Teil `businesses`); so gibt kein
+  verworfener Satz eine Sprache still frei. «Rückgängig» bei der Freigabe nimmt auch dieses
+  Übersteuern weg. Einen harten Befund, den erst die Bearbeitung erzeugt, bietet das Feld noch
+  nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
+  übersteuern» freigeben (ausser der Namensregel, die hat das eigene Häkchen). Das
   Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
 - **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte (Leiste
   unten, mit Liste und «Entfernen»). Ablehnen oder Aufheben und Bearbeiten derselben Textart schliessen
