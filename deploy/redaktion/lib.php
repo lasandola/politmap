@@ -13,6 +13,25 @@ const LOCK_SECONDS = 900;        // 15 Minuten
 const DRAFT_TTL = 7200;          // Entwurf abrufbar für 2 Stunden
 const MAX_DRAFT_BYTES = 300000;  // alle Inhaltsdateien zusammen sind heute ~60 KB
 
+// KI-Texte im Entwurf (Dashboard, docs/inhalte.md): Textarten und Sprachen wie config/texts.yaml.
+// Die Grenzen sind nur Form und Grösse; die Textregeln prüft inhalte.yml (pipeline.texts apply-draft).
+const KINDS = ['teaser', 'summary', 'summaryEasy'];
+const LANGS = ['de', 'fr', 'it'];
+const MAX_BUSINESSES = 50;          // Geschäfte pro Entwurf
+const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
+const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
+const MAX_SENTENCE_CHARS = 1000;    // technische Obergrenze pro Satz
+const MAX_FACTS = 30;               // Belege pro Satz
+
+// Läufe aus dem Dashboard (POST api/lauf). KI-Texte: texte.yml, immer run und direct.
+const TEXTS_WORKFLOW = 'texte.yml';
+// «Jetzt veröffentlichen»: Datenlauf, der alle Textänderungen auf main auf die Website bringt.
+// Vorläufiges Ziel; Workflow und Eingaben legt der Betrieb fest, nur hier ändern.
+const PUBLISH_RUN = ['workflow' => 'zeitplan.yml', 'inputs' => ['publish' => 'true']];
+// Status eines Laufs, der noch auf seinen Start wartet (concurrency): Ein neuer Start derselben
+// Gruppe verdrängte ihn, darum startet der Zugang dann nicht.
+const WAITING = ['queued', 'pending', 'waiting', 'requested'];
+
 function base32_encode(string $bytes): string
 {
     $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -189,16 +208,25 @@ function register_success(array $state, string $ip): array
     return $state;
 }
 
-// Entwurf aus dem Editor: nur bekannte Seiten, jede ein JSON-Objekt. Die inhaltliche Prüfung
-// (Schema, Platzhalter, Sprachen, Ziffern) macht der Workflow inhalte.yml mit check-content.
+// Entwurf aus dem Editor: Seitentexte (`files`, nur bekannte Seiten, jede ein JSON-Objekt) und
+// KI-Texte (`businesses`, validate_businesses). Die inhaltliche Prüfung (Schema, Platzhalter,
+// Sprachen, Ziffern, Textregeln) macht der Workflow inhalte.yml.
 function validate_draft(mixed $body): array
 {
-    if (!is_array($body) || !isset($body['files']) || !is_array($body['files']) || $body['files'] === []) {
+    if (!is_array($body)) {
         return [null, 'Keine Änderungen übermittelt'];
+    }
+    $hasFiles = isset($body['files']) && $body['files'] !== [];
+    $hasBusinesses = isset($body['businesses']) && $body['businesses'] !== [];
+    if (!$hasFiles && !$hasBusinesses) {
+        return [null, 'Keine Änderungen übermittelt'];
+    }
+    if ($hasFiles && !is_array($body['files'])) {
+        return [null, 'Seitentexte: kein Objekt'];
     }
     $files = [];
     $base = [];
-    foreach ($body['files'] as $name => $doc) {
+    foreach ($hasFiles ? $body['files'] : [] as $name => $doc) {
         if (!is_string($name) || !in_array($name, PAGES, true)) {
             return [null, 'Unbekannte Seite: ' . substr((string) $name, 0, 40)];
         }
@@ -213,11 +241,252 @@ function validate_draft(mixed $body): array
         }
         $base[$name] = $hash;
     }
-    $json = json_encode($files, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $businesses = null;
+    if ($hasBusinesses) {
+        [$businesses, $error] = validate_businesses($body['businesses']);
+        if ($error !== null) {
+            return [null, $error];
+        }
+    }
+    $draft = ['files' => $files, 'base' => $base] + ($businesses === null ? [] : ['businesses' => $businesses]);
+    $json = json_encode($draft, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if ($json === false || strlen($json) > MAX_DRAFT_BYTES) {
         return [null, 'Entwurf zu gross'];
     }
-    return [['files' => $files, 'base' => $base], null];
+    return [$draft, null];
+}
+
+function only_keys(array $item, array $allowed): bool
+{
+    return array_diff(array_keys($item), $allowed) === [];
+}
+
+function lang_list(mixed $value): ?array
+{
+    if (!is_array($value) || !array_is_list($value)) {
+        return null;
+    }
+    foreach ($value as $lang) {
+        if (!is_string($lang) || !in_array($lang, LANGS, true)) {
+            return null;
+        }
+    }
+    return count(array_unique($value)) === count($value) ? $value : null;
+}
+
+// KI-Texte im Entwurf (Bauplan Abschnitt 6): pro Geschäft die Basis (SHA-256 der Datei, die das
+// Dashboard gelesen hat), Aktionen pro Textart (approve mit Sprachen, reject, reset) und
+// Bearbeitungen pro Satz (Text mit Belegen oder delete). Nur Form und Grösse; ob die Basis zu
+// main passt und was die Regeln danach sagen, prüft inhalte.yml.
+function validate_businesses(mixed $part): array
+{
+    if (!is_array($part) || $part === [] || array_is_list($part)) {
+        return [null, 'KI-Texte: keine Geschäfte übermittelt'];
+    }
+    if (count($part) > MAX_BUSINESSES) {
+        return [null, 'KI-Texte: höchstens ' . MAX_BUSINESSES . ' Geschäfte pro Entwurf'];
+    }
+    $out = [];
+    foreach ($part as $id => $item) {
+        $id = (string) $id;
+        if (!preg_match('/^[1-9][0-9]{0,11}$/', $id)) {
+            return [null, 'KI-Texte: unbekannte Geschäftsnummer ' . substr($id, 0, 20)];
+        }
+        $where = "Geschäft $id";
+        if (!is_array($item) || array_is_list($item) || !only_keys($item, ['base', 'actions', 'edits'])) {
+            return [null, "$where: Form ungültig"];
+        }
+        if (!is_string($item['base'] ?? null) || !preg_match('/^[a-f0-9]{64}$/', $item['base'])) {
+            return [null, "$where: Stand fehlt. Bitte Dashboard neu laden."];
+        }
+        $actions = $item['actions'] ?? [];
+        $edits = $item['edits'] ?? [];
+        if (!is_array($actions) || !array_is_list($actions) || !is_array($edits) || !array_is_list($edits)) {
+            return [null, "$where: Aktionen und Bearbeitungen als Liste"];
+        }
+        if ($actions === [] && $edits === []) {
+            return [null, "$where: keine Änderung"];
+        }
+        if (count($edits) > MAX_EDITS) {
+            return [null, "$where: höchstens " . MAX_EDITS . ' Bearbeitungen'];
+        }
+        $cleanActions = [];
+        foreach ($actions as $a) {
+            if (!is_array($a) || !only_keys($a, ['kind', 'action', 'languages'])
+                || !in_array($a['kind'] ?? null, KINDS, true)
+                || !in_array($a['action'] ?? null, ['approve', 'reject', 'reset'], true)) {
+                return [null, "$where: Aktion ungültig"];
+            }
+            if (isset($cleanActions[$a['kind']])) {
+                return [null, "$where: {$a['kind']} zweimal"];
+            }
+            $clean = ['kind' => $a['kind'], 'action' => $a['action']];
+            if ($a['action'] === 'approve') {
+                $langs = lang_list($a['languages'] ?? null);
+                if ($langs === null || $langs === []) {
+                    return [null, "$where: Freigabe ohne gültige Sprachen"];
+                }
+                $clean['languages'] = $langs;
+            } elseif (($a['languages'] ?? []) !== []) {
+                return [null, "$where: Sprachen nur beim Freigeben"];
+            }
+            $cleanActions[$a['kind']] = $clean;
+        }
+        $cleanEdits = [];
+        $seen = [];
+        foreach ($edits as $e) {
+            if (!is_array($e) || !only_keys($e, ['kind', 'lang', 'sentence', 'text', 'facts', 'delete'])
+                || !in_array($e['kind'] ?? null, KINDS, true)
+                || !in_array($e['lang'] ?? null, LANGS, true)
+                || !is_int($e['sentence'] ?? null) || $e['sentence'] < 1 || $e['sentence'] > MAX_SENTENCE_NO) {
+                return [null, "$where: Bearbeitung ungültig"];
+            }
+            $slot = "{$e['kind']}/{$e['lang']}/{$e['sentence']}";
+            if (isset($seen[$slot])) {
+                return [null, "$where: Satz $slot zweimal"];
+            }
+            $seen[$slot] = true;
+            $clean = ['kind' => $e['kind'], 'lang' => $e['lang'], 'sentence' => $e['sentence']];
+            if (array_key_exists('delete', $e)) {
+                if ($e['delete'] !== true || array_key_exists('text', $e) || array_key_exists('facts', $e)) {
+                    return [null, "$where: Löschen ohne Text"];
+                }
+                $clean['delete'] = true;
+            } else {
+                $text = $e['text'] ?? null;
+                if (!is_string($text) || trim($text) === '' || mb_strlen($text) > MAX_SENTENCE_CHARS
+                    || preg_match('/[\x00-\x1F\x7F]/u', $text) !== 0) {
+                    return [null, "$where: Satz $slot leer, zu lang oder mit Steuerzeichen"];
+                }
+                $facts = $e['facts'] ?? [];
+                if (!is_array($facts) || !array_is_list($facts) || count($facts) > MAX_FACTS
+                    || count(array_unique($facts, SORT_REGULAR)) !== count($facts)) {
+                    return [null, "$where: Belege zu Satz $slot ungültig"];
+                }
+                foreach ($facts as $fact) {
+                    if (!is_string($fact) || !preg_match('/^[A-Za-z0-9_-]{1,16}$/', $fact)) {
+                        return [null, "$where: Belege zu Satz $slot ungültig"];
+                    }
+                }
+                $clean['text'] = $text;
+                $clean['facts'] = $facts;
+            }
+            $cleanEdits[] = $clean;
+        }
+        $out[$id] = ['base' => $item['base'], 'actions' => array_values($cleanActions), 'edits' => $cleanEdits];
+    }
+    return [$out, null];
+}
+
+// Lauf aus dem Dashboard (Bauplan Abschnitt 7). Gibt Workflow, Eingaben und Bezeichnung zurück.
+//   {"type": "texte", "session": 5215, "ids": ["25.4111"], "kinds": ["summary"], "force": "rewrite"}
+//   {"type": "veroeffentlichen"}
+// kinds nur mit force rewrite; ohne force schreibt texte.yml Geschäfte ohne Text.
+function validate_run(mixed $body): array
+{
+    if (!is_array($body) || !in_array($body['type'] ?? null, ['texte', 'veroeffentlichen'], true)) {
+        return [null, 'Unbekannter Lauf'];
+    }
+    if ($body['type'] === 'veroeffentlichen') {
+        if (!only_keys($body, ['type'])) {
+            return [null, 'Datenlauf ohne weitere Angaben'];
+        }
+        return [['workflow' => PUBLISH_RUN['workflow'], 'inputs' => PUBLISH_RUN['inputs'], 'label' => 'Datenlauf',
+            'what' => 'Datenlauf'], null];
+    }
+    if (!only_keys($body, ['type', 'session', 'ids', 'kinds', 'force'])) {
+        return [null, 'Lauf: unbekannte Angaben'];
+    }
+    $session = $body['session'] ?? null;
+    if (!is_int($session) || $session < 1000 || $session > 9999) {
+        return [null, 'Lauf: Session fehlt (vierstellige ID)'];
+    }
+    $ids = $body['ids'] ?? null;
+    if (!is_array($ids) || !array_is_list($ids) || $ids === [] || count($ids) > 20) {
+        return [null, 'Lauf: Geschäfte fehlen'];
+    }
+    foreach ($ids as $id) {
+        if (!is_string($id) || !preg_match('/^[0-9]{1,12}(\.[0-9]{1,6})?$/', $id)) {
+            return [null, 'Lauf: Geschäftsnummer ungültig'];
+        }
+    }
+    $force = $body['force'] ?? '';
+    if (!in_array($force, ['', 'rewrite', 'regenerate'], true)) {
+        return [null, 'Lauf: force ungültig'];
+    }
+    $kinds = $body['kinds'] ?? [];
+    if (!is_array($kinds) || !array_is_list($kinds) || count(array_unique($kinds, SORT_REGULAR)) !== count($kinds)) {
+        return [null, 'Lauf: Textarten ungültig'];
+    }
+    foreach ($kinds as $kind) {
+        if (!in_array($kind, KINDS, true)) {
+            return [null, 'Lauf: Textarten ungültig'];
+        }
+    }
+    if (($force === 'rewrite') !== ($kinds !== [])) {
+        return [null, 'Lauf: Textarten nur und immer mit force rewrite'];
+    }
+    $inputs = ['session' => (string) $session, 'ids' => implode(',', $ids), 'mode' => 'run', 'publish' => 'direct'];
+    // kinds und force nur, wenn gesetzt: «Text schreiben lassen» braucht sie nicht
+    if ($force !== '') {
+        $inputs['force'] = $force;
+    }
+    if ($kinds !== []) {
+        $inputs['kinds'] = implode(',', $kinds);
+    }
+    $what = 'KI-Texte für ' . implode(', ', $ids) . match ($force) {
+        'rewrite' => ' (' . implode(', ', $kinds) . ' neu schreiben)',
+        'regenerate' => ' (von Grund auf neu)',
+        default => '',
+    };
+    return [['workflow' => TEXTS_WORKFLOW, 'inputs' => $inputs, 'label' => 'KI-Texte', 'what' => $what], null];
+}
+
+// Workflows der Liste «Letzte Läufe» (GET api/laeufe)
+function run_sources(): array
+{
+    return [TEXTS_WORKFLOW => 'KI-Texte', 'inhalte.yml' => 'Inhalte', PUBLISH_RUN['workflow'] => 'Datenlauf'];
+}
+
+// Erster Lauf, der noch auf seinen Start wartet, oder null
+function waiting_run(array $runs): ?array
+{
+    foreach ($runs as $run) {
+        if (is_array($run) && in_array($run['status'] ?? '', WAITING, true)) {
+            return $run;
+        }
+    }
+    return null;
+}
+
+function run_state(array $run): string
+{
+    $status = (string) ($run['status'] ?? '');
+    if (in_array($status, WAITING, true)) {
+        return 'wartet';
+    }
+    if ($status !== 'completed') {
+        return 'läuft';
+    }
+    return match ((string) ($run['conclusion'] ?? '')) {
+        'success' => 'erfolgreich',
+        'cancelled' => 'abgebrochen',
+        'skipped' => 'übersprungen',
+        default => 'fehlgeschlagen',
+    };
+}
+
+// Ein Lauf für das Dashboard: nur Bezeichnung, Status, Zeit und Link auf GitHub
+function run_summary(array $run, string $workflow, string $label): array
+{
+    $url = (string) ($run['html_url'] ?? '');
+    return [
+        'workflow' => $workflow,
+        'label' => $label,
+        'state' => run_state($run),
+        'created' => is_string($run['created_at'] ?? null) ? $run['created_at'] : null,
+        'url' => str_starts_with($url, 'https://github.com/') ? $url : null,
+    ];
 }
 
 function is_draft_id(string $id): bool
