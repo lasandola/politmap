@@ -3,8 +3,8 @@
 Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint nicht, Befunde
 ohne Textart sperren das ganze Geschäft; einen weichen Befund hebt eine gültige Freigabe von
 Hand in seiner Sprache auf, release_state) oder warn (Hinweis für das Review).
-Zitate, Personennamen und deutsche Wörter in fr und it brauchen die Rohdaten
-(SOURCE_CHECKS), alles andere prüft
+Zitate, Personennamen, deutsche Wörter und die Schreibweise amtlicher Bezeichnungen in fr und it
+brauchen die Rohdaten (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
 """
 
@@ -18,7 +18,7 @@ from .markers import marker_pattern
 from .settings import TEXT_KINDS, TextSettings
 from .source import BusinessSource, normalize
 
-SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word"}
+SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word", "glossary_form"}
 
 # Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
 # Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
@@ -601,6 +601,7 @@ def rule_findings(
                     )
                 )
         f += german_word_findings(record, settings, source)
+        f += glossary_form_findings(record, settings, source)
 
     ai = (record.get("checks") or {}).get("ai")
     if ai and ai.get("kindHashes"):
@@ -685,6 +686,105 @@ def german_word_findings(
                             settings,
                             "german_word",
                             f"Deutsches Wort in der Übersetzung: {', '.join(found)}",
+                            lang=lang,
+                            text=kind,
+                            sentence=n,
+                        )
+                    )
+    return out
+
+
+# Satzanfang für glossary_form: Textanfang oder direkt nach diesen Zeichen (ohne Leerraum)
+_OPENING = '.!?«‹"“„(['
+
+
+def _inner(text: str, start: int) -> bool:
+    """Steht die Stelle mitten im Satz (nicht am Anfang, nicht nach «, ( oder Satzende)?"""
+    before = text[:start].rstrip()
+    return bool(before) and before[-1] not in _OPENING
+
+
+def _next_word(text: str, end: int) -> str:
+    m = re.match(r"\s+([^\W_]+)", text[end:])
+    return m.group(1) if m else ""
+
+
+def _exact(text: str, word: str) -> list[re.Match]:
+    """Vorkommen als ganzes Wort, genau so geschrieben (mit Gross-/Kleinschreibung)."""
+    return list(re.finditer(rf"(?<!\w){re.escape(word)}(?!\w)", text))
+
+
+def glossary_form_findings(
+    record: dict, settings: TextSettings, source: BusinessSource
+) -> list[dict]:
+    """glossary_form (0.18.0): Bezeichnung der Begriffsliste in fr oder it abgekürzt oder ein
+    Gattungswort gross geschrieben (Audit vom 16.12.2026: «Une Mo. demande», «au Parl», «le
+    Rejet de la Motion»). Für jede Zielsprache und jeden Text mit gleich vielen Sätzen in de
+    und der Zielsprache, Satz Nummer n, Einträge aus generated.glossary:
+    - Abkürzung: Die Abkürzung eines Eintrags in der Zielsprache steht im Satz (ganzes Wort,
+      genau so geschrieben, nicht direkt in Klammern wie «Berne (BE)»), und der deutsche Satz
+      Nummer n enthält die deutsche Abkürzung desselben Eintrags nicht (hat der Eintrag keine
+      deutsche Abkürzung, zählt jedes Vorkommen).
+    - Gross geschrieben: Das erste Wort des Namens in der Zielsprache eines Eintrags aus den
+      Feldern glossary_form.generic_fields (Gattungswörter: Geschäftstyp, Antrag), sofern es
+      dort gross beginnt, steht genau so mitten im Satz: nicht am Textanfang und nicht direkt
+      nach einem Zeichen aus _OPENING. Ausnahme als Teil eines Namens: Dasselbe Wort mit
+      demselben nächsten Wort steht so mitten in einem Satz der Rohdaten der Zielsprache
+      (amtlicher Titel, Geschäftstyp, Urheberschaft, Behörde, Quellfelder).
+    Ein Befund pro Satz, Abkürzungen und Wörter in der Reihenfolge der Begriffsliste."""
+    entries = ((record.get("generated") or {}).get("glossary")) or []
+    if not entries:
+        return []
+    generic = set((settings.raw.get("glossary_form") or {}).get("generic_fields") or [])
+    base = settings.languages[0]
+    out = []
+    for lang in settings.languages[1:]:
+        words = []
+        for e in entries:
+            name = (e.get(lang) or {}).get("name") or ""
+            first = normalize(name).split()[0] if name.strip() else ""
+            if e.get("field") in generic and first[:1].isupper() and first not in words:
+                words.append(first)
+        official = [source.title, source.type_name, source.author, source.authority]
+        known = [normalize(x.get(lang) or "") for x in official]
+        known += [normalize(v) for v in (source.fields.get(lang) or {}).values() if v]
+        names = {
+            (w, _next_word(t, m.end()))
+            for w in words
+            for t in known
+            for m in _exact(t, w)
+            if _inner(t, m.start())
+        }
+        for kind in TEXT_KINDS:
+            german, other = _sentences(record, base, kind), _sentences(record, lang, kind)
+            if not german or len(german) != len(other):
+                continue
+            for n, (a, b) in enumerate(zip(german, other, strict=True), start=1):
+                de_text, text = normalize(a.get("text", "")), normalize(b.get("text", ""))
+                found = []
+                for e in entries:
+                    abbr = normalize((e.get(lang) or {}).get("abbreviation") or "")
+                    de_abbr = normalize((e.get(base) or {}).get("abbreviation") or "")
+                    label = f"Abkürzung «{abbr}»"
+                    if not abbr or label in found or (de_abbr and _exact(de_text, de_abbr)):
+                        continue
+                    if any(
+                        not (text[: m.start()].endswith("(") and text[m.end() :].startswith(")"))
+                        for m in _exact(text, abbr)
+                    ):
+                        found.append(label)
+                for w in words:
+                    if any(
+                        _inner(text, m.start()) and (w, _next_word(text, m.end())) not in names
+                        for m in _exact(text, w)
+                    ):
+                        found.append(f"gross «{w}»")
+                if found:
+                    out.append(
+                        _finding(
+                            settings,
+                            "glossary_form",
+                            f"Amtliche Bezeichnung abgekürzt oder gross: {', '.join(found)}",
                             lang=lang,
                             text=kind,
                             sentence=n,
@@ -958,7 +1058,7 @@ def apply_rule_checks(
     found = rule_findings(record, settings, source, names)
     kept = []
     if source is None:
-        kept += [x for x in previous if x["check"] in ("quote_not_found", "german_word")]
+        kept += [x for x in previous if x["check"] in SOURCE_CHECKS - {"person_name"}]
     if names is None:
         kept += [x for x in previous if x["check"] == "person_name"]
     checks["rules"] = kept + found

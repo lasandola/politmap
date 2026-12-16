@@ -61,7 +61,11 @@
 # 0.17.1 Zeitdeckel pro Lauf im Workflow (budget.max_minutes_per_run, 16.12.2026): Ein Lauf mit
 #        100 Geschäften brauchte über 5 Stunden; beim Zeitlimit des Jobs (6 Stunden) gingen alle
 #        bezahlten Texte verloren. Ändert keinen Text und keine Prüfung.
-version: "0.17.1"
+# 0.18.0 Audit der KI-Texte vom 16.12.2026 (Entscheid 16.12.2026): fr und it schreiben amtliche
+#        Bezeichnungen aus und klein, wo sie Gattungswörter sind (translate), Einschränkungen,
+#        Forderungen und Zahlungsrichtung bleiben in jeder Textart (write, correct). Neue Regel
+#        glossary_form (warn) mit glossary_form.generic_fields. Prompts 10.
+version: "0.18.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -75,7 +79,9 @@ version: "0.17.1"
 # 8: KI-Prüfung als enge Frage, Widerspruch oder neue Tatsache (check, check_translation).
 # 9: Art der Abweichung (kind) in fr und it, amtlich «développement»/«motivazione»
 #    (check_translation).
-prompt_version: "9"
+# 10: Bezeichnungen ausgeschrieben und nach der Rechtschreibung der Zielsprache (translate),
+#     Einschränkungen, Forderungen und wer wem zahlt (write, correct).
+prompt_version: "10"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -189,6 +195,10 @@ checks:
     # Begriff der Begriffsliste im deutschen Satz, aber in der fr- oder it-Fassung desselben
     # Satzes weder der amtliche Name noch die amtliche Abkürzung (config/glossary.yaml)
     glossary_term: warn
+    # fr, it: Abkürzung der Begriffsliste, wo der deutsche Satz keine hat, oder Gattungswort
+    # (glossary_form.generic_fields) gross mitten im Satz (0.18.0). warn, nicht fail: Der
+    # Bestand vor Prompts 10 hätte sonst gesperrte Textarten.
+    glossary_form: warn
 
 # Sätze, die sich auf Fakten aus diesen Feldern stützen, geben wieder, was die Urheber
 # sagen. Sie brauchen in jeder Fassung und Sprache eine Zuschreibung (Wortanfang, ohne
@@ -305,6 +315,7 @@ review:
     several_sentences: mehrere Sätze in einem
     missing_attribution: nennt nicht, wer das sagt
     glossary_term: amtlicher Begriff fehlt
+    glossary_form: amtliche Bezeichnung abgekürzt oder gross
     ai_contradiction: "KI: widerspricht den Belegen"
     ai_new_fact: "KI: Tatsache ohne Beleg"
     ai_unsupported: "KI: Beleg passt nicht"
@@ -368,6 +379,14 @@ german_word:
   ignore:
     fr: []
     it: []
+
+# Schreibweise amtlicher Bezeichnungen in fr und it (glossary_form, 0.18.0,
+# pipeline/texts/checks.py). generic_fields: Felder der Begriffsliste, deren Namen Gattungswörter
+# sind (Geschäftstyp, Antrag des Bundesrats) und mitten im Satz klein stehen («la motion», «le
+# rejet»). Ohne Kommissionen, Behörden, Räte und Kantone: Das sind Eigennamen. Ohne subType:
+# «Rapport du Conseil fédéral» steht auch als Titel einer Vorlage.
+glossary_form:
+  generic_fields: [type, response.proposal]
 
 # Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
 # (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.
