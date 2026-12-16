@@ -2,6 +2,7 @@
 
 import json
 import re
+from dataclasses import replace
 
 import httpx
 import pytest
@@ -508,6 +509,20 @@ def test_decide_never_overwrites_reviewed_texts(source, tmp_path):
     new_src = changed[20269999]
     assert new_src.hash() != src.hash()
     assert decide(record, new_src, writer, SETTINGS, force=True) == "source_changed"
+
+
+def test_decide_older_prompt_version(source):
+    _, src = source
+    writer = SETTINGS.model("apertus-8b")
+    record = generate_record(
+        src, SETTINGS, writer, ChatClient(writer.endpoint, transport=fake_server([]))
+    )
+    record["generated"]["promptVersion"] = "1"
+    keep = replace(SETTINGS, raw={**SETTINGS.raw, "regenerate": {"on_prompt_change": False}})
+    assert decide(record, src, writer, keep, force=False) == "skip"
+    assert decide(record, src, writer, keep, force=True) == "generate"
+    renew = replace(SETTINGS, raw={**SETTINGS.raw, "regenerate": {"on_prompt_change": True}})
+    assert decide(record, src, writer, renew, force=False) == "generate"
 
 
 def test_store_roundtrip(source, tmp_path):

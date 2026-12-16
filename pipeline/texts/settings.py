@@ -138,6 +138,11 @@ class TextSettings:
     def prompt_version(self) -> str:
         return str(self.raw["prompt_version"])
 
+    @property
+    def regenerate_on_prompt_change(self) -> bool:
+        """Ob ein Text mit älterer Prompt-Version im Lauf neu geschrieben wird (fehlt: ja)."""
+        return bool((self.raw.get("regenerate") or {}).get("on_prompt_change", True))
+
     @cached_property
     def prompt_hash(self) -> str:
         h = hashlib.sha256()

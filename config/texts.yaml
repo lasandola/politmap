@@ -64,7 +64,8 @@
 # 0.18.0 Audit der KI-Texte vom 16.12.2026 (Entscheid 16.12.2026): fr und it schreiben amtliche
 #        Bezeichnungen aus und klein, wo sie Gattungswörter sind (translate), Einschränkungen,
 #        Forderungen und Zahlungsrichtung bleiben in jeder Textart (write, correct). Neue Regel
-#        glossary_form (warn) mit glossary_form.generic_fields. Prompts 10.
+#        glossary_form (warn) mit glossary_form.generic_fields. Prompts 10. Bestand bleibt bei
+#        älterer Prompt-Version (regenerate.on_prompt_change false), bis er gemessen ist.
 version: "0.18.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
@@ -236,6 +237,15 @@ attribution:
 # deutsche Fassung gesperrt und darum nicht übersetzt war: neu geschrieben werden die gesperrten
 # Textarten, danach alle übersetzt und geprüft. Kosten Wintersession 2026: rund
 # 1 Rappen pro Geschäft mit Sperre (Schreiben 0.1, Prüfen 1 Rappen; geschätzt).
+# Bestand bei neuer prompt_version (0.18.0, Entscheid 16.12.2026, Audit der KI-Texte):
+# on_prompt_change false = ein Text, der nur eine ältere Prompt-Version trägt, wird im Lauf
+# nicht neu geschrieben; neu entstehen nur Texte für Geschäfte ohne Text, bei geänderter
+# Quelle, nach einem Fehler oder mit --force (Messlauf am Prüfsatz). Grund: Der neue Auftrag
+# wird zuerst am Prüfsatz gemessen; den Bestand (rund 595 Geschäfte, rund 10 CHF) schreibt
+# erst ein eigener Entscheid neu. true = wie bis 0.17.1.
+regenerate:
+  on_prompt_change: false
+
 correction:
   enabled: true
   max_rounds: 1
