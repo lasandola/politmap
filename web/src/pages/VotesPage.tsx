@@ -16,15 +16,21 @@ import { aiTeaserText } from '../lib/aiTexts'
 import { activeTopic, topicFieldsOf, topicLabel, topicStat, useTopicParam, voteInTopic } from '../lib/topics'
 import { chronological } from '../lib/votes'
 import { Link } from '../layout/Link'
+import { GroupNames } from '../layout/NameList'
+import { FilterNote, useFilterParts } from '../layout/FilterNote'
+import { hasVoteFilter, knownGroups, matchesVoteFilter } from '../lib/voteFilter'
+import { useVoteFilter } from '../lib/useVoteFilter'
 import type { IndexedSession } from '../viz/Timeline'
 import { VoteDays } from './VoteDays'
+import { EmptyState } from '../layout/States'
 
 const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 
 // Liste aller Abstimmungen einer Session: roter Kopf mit
 // Rat zum Umschalten, Filter (Suche, Session, Thema, Mehrheit, Reihenfolge), Legende der Muster und
 // die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
-// Sprachwechsel bleiben; gefilterte Ansichten ohne Index.
+// Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
+// ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
 export function VotesPage({ report, council, scope, sessions }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[] }) {
   const { lang, m } = useI18n()
   const [query, setQuery] = useSearchParam('q')
@@ -32,23 +38,29 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
   const [patternParam, setPattern] = useSearchParam('muster')
   const newestFirst = order !== 'old'
   const [topicParam, setTopic] = useTopicParam()
+  const [rawVf, clearVf] = useVoteFilter()
+  // Fraktionen aus der Adresse nur, wenn es sie in dieser Session gibt (sonst keine Abstimmung bzw. kein Filter)
+  const vf = useMemo(() => knownGroups(rawVf, report.groups.map((g) => g.code)), [rawVf, report])
   const topic = activeTopic(report, topicParam)
   const all = useMemo(() => chronological(report.votes), [report])
   const patterns = patternsOf(report)?.items ?? []
   // Muster 1 bis k, «rest» (übrige oder nicht gezählt)
-  const patternSel = /^[1-9]$/.test(patternParam) && Number(patternParam) <= patterns.length ? Number(patternParam) - 1 : patternParam === 'rest' ? 'rest' : null
+  // «alle»: eines der Muster (Zahl «folgen den vier Mustern» der Ratsseite)
+  const patternSel =
+    /^[1-9]$/.test(patternParam) && Number(patternParam) <= patterns.length ? Number(patternParam) - 1 : patternParam === 'rest' ? 'rest' : patternParam === 'alle' && patterns.length ? 'alle' : null
 
   const q = query.trim()
   usePageHead(
-    q || !newestFirst || patternSel != null
+    q || !newestFirst || patternSel != null || hasVoteFilter(vf)
       ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
       : null,
   )
   const shown = all.filter((v) => {
+    if (!matchesVoteFilter(v, vf)) return false
     if (topic && !voteInTopic(report, v, topic)) return false
     if (patternSel != null) {
       const p = patternOfVoteIndex(v)
-      if (patternSel === 'rest' ? p != null : p !== patternSel) return false
+      if (patternSel === 'rest' ? p != null : patternSel === 'alle' ? p == null : p !== patternSel) return false
     }
     if (!q) return true
     // Auch im KI-Teaser suchen, angezeigt wird er in der Liste nicht. Gegenstand der Ordnungsanträge nicht
@@ -64,7 +76,8 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)
   const groupNames = (codes: GroupCode[]) => listJoin(abbrs(report.groups, codes, lang), m)
-  const filtering = q !== '' || topic !== null || patternSel != null
+  const filtering = q !== '' || topic !== null || patternSel != null || hasVoteFilter(vf)
+  const filterParts = useFilterParts(vf, report.groups, vf.business != null ? (report.businesses?.[String(vf.business)]?.number ?? null) : null)
   const topics = topicFieldsOf(report)
 
   const councilSwitch = (
@@ -133,8 +146,9 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
           {patterns.length > 0 && (
             <label className="rd-field">
               <span className="visually-hidden">{m.votes.kindFilter}</span>
-              <select value={patternSel == null ? '' : patternSel === 'rest' ? 'rest' : String(patternSel + 1)} onChange={(e) => setPattern(e.target.value)}>
+              <select value={patternSel == null ? '' : typeof patternSel === 'string' ? patternSel : String(patternSel + 1)} onChange={(e) => setPattern(e.target.value)}>
                 <option value="">{m.rd.votes.allPatterns}</option>
+                <option value="alle">{m.rd.votes.anyPattern(patterns.length)}</option>
                 {patterns.map((p, i) => (
                   <option key={i} value={String(i + 1)}>
                     {m.rd.votes.patternOption(i + 1, groupNames(p.majority))}
@@ -157,7 +171,8 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
             {patterns.map((p, i) => (
               <li key={i}>
                 <span className={`rd-swatch rd-pat-${i + 1}`} aria-hidden="true" />
-                {`${m.rd.votes.pattern(i + 1)}${m.punct.colon}${groupNames(p.majority)}`}
+                {`${m.rd.votes.pattern(i + 1)}${m.punct.colon}`}
+                <span><GroupNames codes={p.majority} groups={report.groups} council={council} scope={scope} lang={lang} /></span>
               </li>
             ))}
             <li>
@@ -169,6 +184,7 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
         <p className="rd-status-line" aria-live="polite">
           {topic && `${topicLabel(report, topic, lang)} · `}
           {m.votes.shown(shown.length, all.length)}
+          <FilterNote parts={filterParts} />
           {filtering && (
             <button
               type="button"
@@ -177,14 +193,15 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
                 setQuery('')
                 setTopic(null)
                 setPattern('')
+                clearVf()
               }}
             >
               {m.votes.reset}
             </button>
           )}
         </p>
-        {shown.length === 0 && <p className="state">{m.votes.none}</p>}
-        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== ''} newestFirst={newestFirst} level={3} />
+        {shown.length === 0 && <EmptyState>{m.votes.none}</EmptyState>}
+        <VoteDays report={report} council={council} scope={scope} votes={shown} runsOpen={q !== '' || vf.business != null} newestFirst={newestFirst} level={3} />
       </PageSection>
     </main>
   )

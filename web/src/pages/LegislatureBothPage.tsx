@@ -6,13 +6,15 @@ import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
 import { Link } from '../layout/Link'
+import { NumLink } from '../layout/NumLink'
 import { councilsOf } from '../lib/combined'
 import { abbrs, orderedGroups } from '../lib/groups'
 import { SESSION_TYPE_SPECIAL } from '../lib/nuggets'
 import { withStand } from '../lib/dataStatus'
 import { usePageHead } from '../lib/pageHead'
 import { useStandHeads } from '../lib/standHeads'
-import { type CouncilSlug, reportPath, sessionPagePath, splitSessionId } from '../lib/route'
+import { type CouncilSlug, legBusinessesPath, reportPath, sectionPath, sessionPagePath, splitSessionId } from '../lib/route'
+import { filterSearch } from '../lib/voteFilter'
 import { legSessionLine, legSessionsState } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
@@ -80,7 +82,9 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
               {leadB.length ? (
                 <>
                   {leadA}
-                  <strong>{total}</strong>
+                  <strong>
+                    <Link href={legBusinessesPath(lang, data.legislature)}>{total}</Link>
+                  </strong>
                   {leadB.join(total)}
                 </>
               ) : (
@@ -110,6 +114,11 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
                   return reportPath(lang, council, scope)
                 }}
                 minVotes={h.minVotes}
+                countHref={(majority) => `${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${data.legislature}`)}${filterSearch({ majority })}`}
+                sessionCountHref={(id, majority) => {
+                  const { council, scope } = splitSessionId(id)
+                  return `${sectionPath(lang, 'votes', council, scope)}${filterSearch({ majority })}`
+                }}
               />
             ))}
           </div>
@@ -126,6 +135,9 @@ export function LegislatureBothPage({ data }: { data: LegislatureBoth }) {
               {sessionTitle(newest, lang, m)} <span aria-hidden="true">→</span>
             </Link>
           )}
+          <Link className="btn btn-secondary" href={legBusinessesPath(lang, data.legislature)}>
+            {m.rd.legList.toLeg} <span aria-hidden="true">→</span>
+          </Link>
           {councils.map((c) => (
             <Link key={c} className="btn btn-secondary" href={reportPath(lang, c, `leg${data.legislature}`)}>
               {m.legBoth.toCouncilCta[COUNCIL[c]]} <span aria-hidden="true">→</span>
@@ -184,7 +196,9 @@ function HeroCards({ hubs }: { hubs: Hub[] }) {
             <PatternGlyph groups={groups} majority={it.majority} />
             {it.share != null && <p className="rd-hero-pct num">{pct(it.share, m)}</p>}
             <p className="rd-hero-names">{listJoin(abbrs(groups, it.majority, lang), m)}</p>
-            <p className="rd-small">{m.legBoth.heroOf(it.count, h.counted)}</p>
+            <p className="rd-small">
+              <NumLink text={m.legBoth.heroOf(it.count, h.counted)} n={it.count} href={`${sectionPath(lang, 'votes', h.council === 'NR' ? 'nr' : 'sr', `leg${h.leg.number}`)}${filterSearch({ majority: it.majority })}`} />
+            </p>
           </article>
         )
       })}

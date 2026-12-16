@@ -2,6 +2,8 @@ import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { Group, GroupCode, PatternItem, SessionHead } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
+import { Link } from '../layout/Link'
+import { groupPath, splitSessionId } from '../lib/route'
 import { arcPoints } from '../lib/seats'
 import { useWidth } from '../lib/useWidth'
 import { PatternGlyph } from './PatternGlyph'
@@ -310,12 +312,18 @@ export function PatternHemicycle({ slides, onSlide, compact = false }: Props) {
       </div>
       {compact && (
         <ul className="phemi-legend" aria-label={m.home.hemi.legend}>
-          {groups.map((g) => (
-            <li key={g.code}>
-              <span className="phemi-legend-dot" style={{ background: groupColor(g.code) }} aria-hidden="true" />
-              {pick(g.abbr, lang)}
-            </li>
-          ))}
+          {/* Kürzel führen zur Fraktionsseite im Rat und in der Session der Sitze */}
+          {groups.map((g) => {
+            const { council: c, scope: sc } = splitSessionId(slide.seatsFrom.id)
+            return (
+              <li key={g.code}>
+                <span className="phemi-legend-dot" style={{ background: groupColor(g.code) }} aria-hidden="true" />
+                <Link className="group-link" href={groupPath(lang, c, sc, g.code)}>
+                  {pick(g.abbr, lang)}
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       )}
 

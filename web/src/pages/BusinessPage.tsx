@@ -14,7 +14,7 @@ import { abbrOf, abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
 import { decisionClasses } from '../lib/reise'
-import { sessionBusinessesPath, sessionPagePath, votePath } from '../lib/route'
+import { sessionBusinessesPath, sessionPagePath, storiesPath, useSearchParam, votePath } from '../lib/route'
 import { finalSide } from '../lib/sessionView'
 import { sessionTitle } from '../lib/sessions'
 import { useReportHead } from '../lib/useReport'
@@ -41,6 +41,10 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
   const source = item.stations.filter((s) => s.report === item.source.report).at(-1) ?? last
   const asBusiness = b as unknown as Business
   const status = pick(b.status, lang)
+  // Von einer Story-Karte gekommen (?story=5216.2026-12-10.3): Rückweg zu genau dieser Karte
+  const [storyParam] = useSearchParam('story')
+  const sm = /^(\d{4})\.(\d{4}-\d{2}-\d{2}|sofar)\.([1-9]\d?)$/.exec(storyParam)
+  const storyBack = sm ? `${storiesPath(lang, sm[1], sm[2])}#karte-${sm[3]}` : null
   // Brotkrume: Session und Geschäftsliste der jüngsten Session, in der das Geschäft behandelt wurde
   // (Stationen nach Beginn), nicht der neusten Session überhaupt
   const crumbs = [
@@ -87,11 +91,13 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
         '@id': url,
         url,
         name: `${number} ${title}`,
-        description: aiTeaserText(asBusiness, lang) || title,
+        // Nur Fakten: amtlicher Titel (KI-Texte gehören nicht in strukturierte Daten)
+        description: title,
         inLanguage: m.locale,
         isPartOf: { '@type': 'WebSite', '@id': `${site}/#website`, name: m.brand, url: `${site}/` },
         ...(source ? { dateModified: source.downloadedAt } : {}),
         ...(b.urls?.curiaVista ? { isBasedOn: localizedUrl(b.urls.curiaVista, lang) } : {}),
+        ...(item.stations.length ? { temporalCoverage: `${item.stations[0].start.slice(0, 10)}/${item.stations.at(-1)!.end.slice(0, 10)}` } : {}),
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -125,6 +131,14 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
           ) : undefined
         }
       >
+        {storyBack && (
+          <p className="st-back">
+            <Link href={storyBack}>
+              <span aria-hidden="true">← </span>
+              {m.stories.back}
+            </Link>
+          </p>
+        )}
         <TopicChips topics={item.topicFields.map((t) => ({ id: t.id, label: pick(t.label, lang) }))} />
       </PageHero>
 
@@ -141,7 +155,7 @@ export function BusinessPage({ item }: { item: BusinessAcross }) {
             <Reise item={item} classes={classes} laneLabel="auto" />
           </div>
           <ReiseLegend item={item} classes={classes} patterns={patterns} />
-          <Nugget id="reise" figure={() => <ReiseFigure />} />
+          <Nugget id="differenzen" figure={() => <ReiseFigure />} />
           <StationList item={item} />
         </PageSection>
       )}

@@ -42,6 +42,7 @@ export type NuggetId =
   | 'mehrheit'
   | 'raete'
   | 'reise'
+  | 'differenzen'
   | 'kommission'
   | 'session'
   | 'geschlossen'

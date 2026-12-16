@@ -1,5 +1,6 @@
 import type { CouncilKey, GroupCode, Lang, Stories, StoriesCouncil, StoryStack, StoryVote } from '../../data/types'
 import { type Messages, formatDay } from '../../i18n'
+import { standLine } from '../../lib/dataStatus'
 import { sessionTitle } from '../../lib/sessions'
 import { boxCells, boxColumnsFor } from '../../lib/stories'
 
@@ -49,23 +50,20 @@ export function dayShort(iso: string, m: Messages, year?: string): string {
   return `${wd} ${Number(dd)}.${Number(mm)}.${year && yy !== year ? yy : ''}`
 }
 
-// Abrufzeit kurz in Zürcher Zeit: Tag «12.12.» und Uhrzeit «13:32»
-function fetchedShort(iso: string): { day: string; time: string } {
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat('de-CH', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Zurich' })
-      .formatToParts(new Date(iso))
-      .map((x) => [x.type, x.value]),
-  )
-  return { day: `${p.day}.${p.month}.`, time: `${p.hour}:${p.minute}` }
-}
+// Adresse einer Karte: Seite ihres Stapels mit Sprung zur Karte (#karte-3). Links zum Geschäft tragen
+// ?story=5216.2026-12-10.3, damit die Geschäftsseite «Zurück zur Story» anbieten kann.
+export const cardAnchor = (i: number) => `karte-${i + 1}`
+export const storyParam = (sessionId: number | string, stack: string, i: number) => `${sessionId}.${stack}.${i + 1}`
 
-// «12.12., 13:32» für einen Rat; mehrere Räte am gleichen Tag «12.12., NR 13:32, SR 07:01»
-export function fetchedLine(stories: Stories, councils: CouncilKey[], m: Messages): string | null {
-  const list = councils.flatMap((c) => (stories.source[c]?.downloadedAt ? [{ c, ...fetchedShort(stories.source[c].downloadedAt) }] : []))
-  if (!list.length) return null
-  if (list.length === 1) return `${list[0].day}, ${list[0].time}`
-  if (list.every((x) => x.day === list[0].day)) return [list[0].day, ...list.map((x) => `${m.stories.councilShort[COUNCIL[x.c]]} ${x.time}`)].join(', ')
-  return list.map((x) => `${m.stories.councilShort[COUNCIL[x.c]]} ${x.day}, ${x.time}`).join(', ')
+// Stand der Karte (Kom-Konzept «Datenstand»): bis wohin die Daten reichen, der letzte Sitzungstag je Rat,
+// abgeschlossen mit Jahr. Gleicher Tag in allen Räten nur einmal, sonst je Rat. Nie die Abrufzeit.
+export function standOfStories(stories: Stories, councils: CouncilKey[], m: Messages): string | null {
+  const done = stories.status !== 'provisional'
+  const dates = councils.flatMap((c) => {
+    const day = stories.councils[c]?.sittingDays.at(-1)
+    return day ? [{ council: m.council[COUNCIL[c]], date: formatDay(day, m, done) }] : []
+  })
+  return standLine(dates, m)
 }
 
 // Titel der Seite eines Stapels (Browser, Vorrendern): kurzer Tag ohne Wochentag und Jahr (das Jahr steht

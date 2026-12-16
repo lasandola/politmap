@@ -16,6 +16,7 @@ import { type Load, useAggregate, useBusiness, useLegislatureBoth, useReport, us
 import { voteLabel } from './lib/votes'
 import { BusinessMissing, BusinessPage } from './pages/BusinessPage'
 import { BusinessesMissing, BusinessesPage } from './pages/BusinessesPage'
+import { LegBusinessesMissing, LegBusinessesPage } from './pages/LegBusinessesPage'
 import { HomePage } from './pages/HomePage'
 import { LegislatureBothMissing, LegislatureBothPage } from './pages/LegislatureBothPage'
 import { PageLinksContext } from './pages/doc/links'
@@ -26,6 +27,7 @@ import { stackPageTitle } from './viz/stories/helpers'
 import { VotePage } from './pages/VotePage'
 import { VotesPage } from './pages/VotesPage'
 import type { IndexedSession } from './viz/Timeline'
+import { ErrorState } from './layout/States'
 
 // Begleitseiten mit Texten in drei Sprachen erst bei Bedarf laden
 const MethodPage = lazy(() => orReload(import('./pages/MethodPage')).then((x) => ({ default: x.MethodPage })))
@@ -94,7 +96,7 @@ export default function App() {
   const both = useSessionBoth(route.page === 'session' || route.page === 'businesses' ? route.sessionId : null)
   const business = useBusiness(route.page === 'business' ? route.businessId : null)
   // Legislatur beider Räte (12.12.2026)
-  const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' ? route.legislature : null)
+  const legBoth = useLegislatureBoth(route.page === 'legislatureBoth' || route.page === 'legBusinesses' ? route.legislature : null)
   const legBothData = legBoth?.state === 'ready' ? legBoth.data : null
   // Seite eines Stapels der Session-Stories (12.12.2026)
   const storiesLoad = useStories(route.page === 'stories' ? route.sessionId : null)
@@ -146,6 +148,13 @@ export default function App() {
         .join(' · ')
       return
     }
+    // Geschäfte der Legislatur beider Räte
+    if (route.page === 'legBusinesses') {
+      const missing = legBoth?.state === 'ready' && !legBothData
+      const legTitle = legBothData ? pick(legBothData.title, lang).trim() || m.scope.legislatureN(legBothData.legislature) : null
+      document.title = [legTitle ? m.rd.legList.title(legTitle) : missing ? m.rd.biz.crumb : null, m.brand].filter(Boolean).join(' · ')
+      return
+    }
     if (route.page === 'business') {
       const b = businessData?.business
       const missing = business?.state === 'ready' && !businessData
@@ -159,6 +168,14 @@ export default function App() {
     }
     if (legScope && route.page === 'votes') {
       document.title = [m.nav.votes, m.council[route.council === 'nr' ? 'NR' : 'SR'], m.scope.legislatureN(Number(legScope.slice(3))), m.brand].join(' · ')
+      return
+    }
+    // Fraktionsseite: die Fraktion vorn, dann Rat und Zeitraum
+    if (route.page === 'group') {
+      const src = data ?? agg
+      const g = src?.groups.find((x) => x.code.toLowerCase() === route.group)
+      const period = data ? sessionTitle(data, lang, m) : agg ? m.scope.legislatureN(agg.legislature ?? 0) : null
+      document.title = [g ? m.crumbs.group(pick(g.abbr, lang)) : null, src ? m.council[src.council] : null, period, m.brand].filter(Boolean).join(' · ')
       return
     }
     if (legScope && agg && (route.page === 'report' || route.page === 'workshop')) {
@@ -230,7 +247,7 @@ export default function App() {
     report: reportHref,
   }
   // Geschäfte: Geschäftsliste der Session und Seite eines Geschäfts
-  const onBusinesses = route.page === 'business' || route.page === 'businesses'
+  const onBusinesses = route.page === 'business' || route.page === 'businesses' || route.page === 'legBusinesses'
   const active = onBusinesses
     ? 'businesses'
     : isHome
@@ -281,7 +298,7 @@ export default function App() {
       !both || both.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.sessionPage.loading}</p>
       ) : both.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : both.data ? (
         <SessionPage key={both.data.id} session={both.data} />
       ) : (
@@ -296,7 +313,7 @@ export default function App() {
       !both || both.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.rd.list.loading}</p>
       ) : both.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : both.data ? (
         <BusinessesPage key={both.data.id} session={both.data} />
       ) : (
@@ -307,7 +324,7 @@ export default function App() {
       !storiesLoad || storiesLoad.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.stories.page.loading}</p>
       ) : storiesLoad.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : storiesLoad.data ? (
         // Vorgerendert und in der Sitemap nur die Stapel der neusten Session (web/seo.ts); ältere ohne Index
         <StoriesPage key={`${route.sessionId}-${route.stack}`} stories={storiesLoad.data} stackId={route.stack} noindex={!!newestScope && newestScope !== route.sessionId} />
@@ -319,7 +336,7 @@ export default function App() {
       !legBoth || legBoth.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.legBoth.loading}</p>
       ) : legBoth.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : legBoth.data ? (
         <LegislatureBothPage key={legBoth.data.id} data={legBoth.data} />
       ) : (
@@ -329,12 +346,23 @@ export default function App() {
           councils={(['nr', 'sr'] as const).filter((c) => sessions?.some((s) => s.id.startsWith(`${c}-`) && s.legislature === Number(route.legislature)))}
         />
       )
+  else if (route.page === 'legBusinesses')
+    body =
+      !legBoth || legBoth.state === 'loading' ? (
+        <p className="state wrap" aria-busy="true">{m.rd.legList.loading}</p>
+      ) : legBoth.state === 'error' ? (
+        <ErrorState wrap />
+      ) : legBoth.data ? (
+        <LegBusinessesPage key={legBoth.data.id} data={legBoth.data} />
+      ) : (
+        <LegBusinessesMissing key={route.legislature} legislature={route.legislature} />
+      )
   else if (route.page === 'business')
     body =
       !business || business.state === 'loading' ? (
         <p className="state wrap" aria-busy="true">{m.businessPage.loading}</p>
       ) : business.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : business.data ? (
         <BusinessPage key={business.data.businessId} item={business.data} />
       ) : (
@@ -345,7 +373,7 @@ export default function App() {
       aggregate?.state === 'ready' ? (
         <LegislaturePage key={aggregate.data.id} report={aggregate.data} council={route.council} scope={legScope} sessions={index.state === 'ready' ? index.data : []} />
       ) : aggregate?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
       )
@@ -355,14 +383,14 @@ export default function App() {
       aggregate?.state === 'ready' ? (
         <WorkshopPage key={aggregate.data.id} report={aggregate.data} />
       ) : aggregate?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.legislature.loading}</p>
       )
   else if (route.page === 'group' && (legScope || reportId))
     body =
       aggregate?.state === 'error' || report?.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : aggregate?.state === 'ready' && (legScope || report?.state === 'ready') ? (
         <GroupPage
           report={aggregate.data}
@@ -381,13 +409,13 @@ export default function App() {
       index.state === 'ready' ? (
         <VotesLegPage key={`${route.council}-${legScope}`} council={route.council} scope={legScope} sessions={index.data} />
       ) : index.state === 'error' ? (
-        <p className="state wrap">{m.state.error}</p>
+        <ErrorState wrap />
       ) : (
         <p className="state wrap" aria-busy="true">{m.state.loading}</p>
       )
   else if (!reportId) body = <p className="state wrap">{m.state.later}</p>
   else if (!report || report.state === 'loading') body = <p className="state wrap" aria-busy="true">{m.state.loading}</p>
-  else if (report.state === 'error') body = <p className="state wrap">{m.state.error}</p>
+  else if (report.state === 'error') body = <ErrorState wrap />
   else if (route.page === 'votes') body = (
       <VotesPage key={report.data.id} report={report.data} council={route.council} scope={route.scope} sessions={index.state === 'ready' ? index.data : []} />
     )

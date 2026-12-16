@@ -75,8 +75,8 @@ export function collectRoutes(dist: string): SiteRoutes {
   for (const index of readIndexes(dataDir)) {
     for (const leg of index.legislatures ?? []) {
       const council = String(leg.id ?? '').split('-')[0] || String(index.council ?? '').toLowerCase()
-      // Legislatur beider Räte, sobald monitor combine ihre Datei geschrieben hat
-      if (existsSync(join(dataDir, `legislature-${leg.number}.json`))) sessions.add(`leg${leg.number}/`)
+      // Legislatur beider Räte, sobald monitor combine ihre Datei geschrieben hat, mit ihren Geschäften
+      if (existsSync(join(dataDir, `legislature-${leg.number}.json`))) sessions.add(`leg${leg.number}/`).add(`leg${leg.number}/businesses/`)
       if (council) pages.push(`${council}/leg${leg.number}/`)
       // Alle Abstimmungen der Legislatur, nach Session gegliedert (12.12.2026), wie die Sessionslisten
       if (council && (leg.sessions ?? []).length) pages.push(`${council}/leg${leg.number}/votes/`)

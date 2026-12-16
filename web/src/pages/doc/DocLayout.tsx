@@ -1,4 +1,5 @@
 import { Breadcrumbs } from '../../layout/Breadcrumbs'
+import { NewHere } from '../../layout/NewHere'
 import { type ReactNode, useEffect, useState } from 'react'
 import { usePages } from '../../i18n/pages'
 import { NAV_EVENT } from '../../lib/route'
@@ -105,6 +106,7 @@ export function DocPage({ kicker, title, intro, meta, toc, top, children, classN
         {meta}
         {p.common.draft && <p className="doc-draft">{p.common.draft}</p>}
       </header>
+      <NewHere inline />
       {top}
       <div className="doc-body">
         <nav className="doc-toc" aria-label={p.common.toc}>

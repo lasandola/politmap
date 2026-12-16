@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Stories, StoryStack } from '../data/types'
 import { formatDay, formatDayLong, useI18n } from '../i18n'
 import { PageHero } from '../components/PageHero'
@@ -11,8 +11,9 @@ import { sessionPagePath, storiesPath } from '../lib/route'
 import { zurichDay } from '../lib/schedule'
 import { sessionTitle } from '../lib/sessions'
 import { entryStacks, isRunning } from '../lib/stories'
+import { ShareButton } from '../layout/ShareButton'
 import { StoryCardView } from '../viz/stories/StoryCard'
-import { stackPageTitle } from '../viz/stories/helpers'
+import { cardAnchor, stackPageTitle } from '../viz/stories/helpers'
 import { LazyViewer } from '../viz/stories/lazy'
 
 // Ein Stapel der Session-Stories als Seite (/de/5216/stories/2026-12-10/): alle Karten untereinander,
@@ -46,6 +47,12 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
     description: stack ? withStand(short, standHeads, m) : short,
     noindex: noindex || !stack,
   })
+  // Adresse einer Karte (#karte-3, Rückweg vom Geschäft): nach dem Zeichnen zur Karte springen
+  const hasStack = !!stack
+  useEffect(() => {
+    if (!hasStack || !/^#karte-\d{1,2}$/.test(location.hash)) return
+    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }, [hasStack, stackId])
   if (!stack) {
     return (
       <main className="page wrap st-page" id="main">
@@ -86,8 +93,11 @@ export function StoriesPage({ stories, stackId, noindex = false }: { stories: St
       <div className="wrap">
       <ol className="st-list" aria-label={m.stories.page.cards}>
         {stack.cards.map((card, i) => (
-          <li key={i} className="st-list-item">
-            <StoryCardView card={card} ctx={{ stories, stack, done: !running, today }} quer={false} heading="h2" />
+          <li key={i} id={cardAnchor(i)} className="st-list-item">
+            <StoryCardView card={card} ctx={{ stories, stack, done: !running, today, index: i }} quer={false} heading="h2" />
+            <p className="st-list-share">
+              <ShareButton anchor={cardAnchor(i)} title={m.stories.goTo(i + 1, stack.cards.length)} />
+            </p>
           </li>
         ))}
       </ol>

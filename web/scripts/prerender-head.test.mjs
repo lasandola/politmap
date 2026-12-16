@@ -3,7 +3,7 @@
 // die der Texte-Editor ohne Review veröffentlicht.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { bilanzDescription, clip, esc, headFor, jsonLd, ldJson, newestSession, pageHtml, sentences } from './prerender-head.mjs'
+import { bilanzDescription, clip, esc, headFor, jsonLd, ldJson, newestSession, pageGraph, pageHtml, sentences } from './prerender-head.mjs'
 
 const SITE = 'https://politmap.ch'
 const SHELL = `<!doctype html>
@@ -80,6 +80,21 @@ test('Dataset nennt Lizenz und schliesst amtliche Daten aus (CF3)', () => {
   assert.equal(ds.temporalCoverage, '2023-12-04/2026-12-07')
   assert.equal(ds.distribution[0].contentUrl, `${SITE}/data/sessions/index-nr.json`)
   assert.equal(jsonLd({ kind: 'page', site: SITE }), null)
+})
+
+test('JSON-LD der Seite (Session als Dataset) kommt ins Vorrendern, mit Adressen der Website', () => {
+  const origin = 'http://127.0.0.1:5555'
+  const text = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Dataset', name: 'Wintersession', url: `${origin}/de/5216/` }] })
+  const graph = pageGraph(text, origin, 'https://politmap.ch')
+  assert.deepEqual(graph, [{ '@type': 'Dataset', name: 'Wintersession', url: 'https://politmap.ch/de/5216/' }])
+  assert.equal(pageGraph('kein json', origin, 'https://politmap.ch'), null)
+  assert.equal(pageGraph('', origin, 'https://politmap.ch'), null)
+  const head = headFor({ lang: 'de', path: '5216/', kind: 'sessionBoth', title: 'T', description: 'D', site: 'https://politmap.ch', brand: 'Politmap', pageLd: graph })
+  assert.match(head, /application\/ld\+json/)
+  assert.match(head, /"@type":"Dataset"/)
+  // Startseite behält ihr eigenes JSON-LD
+  const home = headFor({ lang: 'de', path: '', kind: 'home', title: 'T', description: 'D', site: 'https://politmap.ch', brand: 'Politmap', pageLd: graph })
+  assert.doesNotMatch(home, /"@type":"Dataset"/)
 })
 
 test('pageHtml ersetzt den Kopf und füllt #root', () => {

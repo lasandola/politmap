@@ -2,6 +2,7 @@ import type { AggregateHead, GroupCode, SessionReport } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
 import { usePages } from '../i18n/pages'
 import { Breadcrumbs } from '../layout/Breadcrumbs'
+import { NewHere } from '../layout/NewHere'
 import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { Link } from '../layout/Link'
 import { available } from '../lib/compat'
@@ -127,6 +128,7 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
         </div>
         <p className="ws-lead">{m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)}</p>
       </header>
+      <NewHere inline />
 
       <div className="ws-layout">
         <nav className="ws-toc" aria-label={m.workshop.toc}>

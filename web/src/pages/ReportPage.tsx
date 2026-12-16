@@ -7,6 +7,7 @@ import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Disclosure } from '../layout/Disclosure'
 import { Link } from '../layout/Link'
+import { NumLink } from '../layout/NumLink'
 import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
 import { groupColor, orderedGroups } from '../lib/groups'
@@ -17,6 +18,7 @@ import { activeTopic, useTopicParam } from '../lib/topics'
 import { useReveal } from '../lib/useReveal'
 import { barValues } from '../lib/deck'
 import { ruleValues } from '../lib/rulesView'
+import { filterSearch } from '../lib/voteFilter'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
 import { BusinessCards } from '../viz/BusinessCards'
 import { CompareBars } from '../viz/CompareBars'
@@ -30,11 +32,18 @@ import { CellLegend } from '../viz/VoteCell'
 // Anker der früheren Detailgrafiken: Sie stehen jetzt in der Werkstatt, geteilte Links führen dorthin
 const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion']
 
-function Kpi({ value, label, children, note }: { value: string; label: string; children?: ReactNode; note: ReactNode }) {
+// href: Liste genau der Abstimmungen, die die Zahl zählt (lib/voteFilter.ts)
+function Kpi({ value, label, children, note, href, title }: { value: string; label: string; children?: ReactNode; note: ReactNode; href?: string | null; title?: string }) {
   return (
     <div className="kpi">
       <p className="kpi-top">
-        <span className="kpi-value">{value}</span>
+        {href ? (
+          <Link className="kpi-value num-link" href={href} title={title}>
+            {value}
+          </Link>
+        ) : (
+          <span className="kpi-value">{value}</span>
+        )}
         <span className="kpi-label">{label}</span>
       </p>
       {children}
@@ -64,6 +73,7 @@ export function ReportPage({ report }: { report: SessionReport }) {
   const counted = report.totals.counted
   const below = report.belowMinimum
   const workshop = workshopPath(lang, councilSlug, scope)
+  const votesList = sectionPath(lang, 'votes', councilSlug, scope)
 
   // Geteilte Links auf frühere Detailgrafiken (#axis, #cohesion …) öffnen die Werkstatt
   useEffect(() => {
@@ -111,7 +121,14 @@ export function ReportPage({ report }: { report: SessionReport }) {
         titleAside={<CouncilSwitch council={councilSlug} scope={scope} />}
         aside={
           counted > 0 ? (
-            <SessionDeck report={report} patterns={patterns} groups={groups} perSession={perSession} indexItems={leg?.patterns?.items ?? null} />
+            <SessionDeck
+              report={report}
+              patterns={patterns}
+              groups={groups}
+              perSession={perSession}
+              indexItems={leg?.patterns?.items ?? null}
+              countHref={(majority) => `${votesList}${filterSearch({ majority })}`}
+            />
           ) : (
             <div className="card card-l rd-hero-empty">
               <h2 className="bk-h bk-lead">{m.bilanz.headlineNone}</h2>
@@ -123,9 +140,25 @@ export function ReportPage({ report }: { report: SessionReport }) {
       <div className="wrap rd-facts">
         {/* Faktenzeile: fest ausserhalb der Folien, enthält immer eine Ziffer (Überwachung, Rauchtest) */}
         <div className="kpis b-kpis" role="group" aria-label={m.sections.overview}>
-          <Kpi value={String(counted)} label={m.bilanz.counted} note={m.bilanz.countedNote(total, near, tie)} />
+          <Kpi value={String(counted)} label={m.bilanz.counted} note={m.bilanz.countedNote(total, near, tie)} href={counted > 0 ? `${votesList}${filterSearch({ counted: true })}` : null} title={m.rd.filter.toList(counted)} />
           {cov && counted > 0 && (
-            <Kpi value={m.bilanz.of(cov.count, counted)} label={m.bilanz.coverage(k)} note={below ? m.bilanz.belowNote(report.minVotes) : m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}>
+            <Kpi
+              value={m.bilanz.of(cov.count, counted)}
+              label={m.bilanz.coverage(k)}
+              href={cov.count > 0 ? `${votesList}?muster=alle` : null}
+              title={m.rd.filter.toList(cov.count)}
+              note={
+                below ? (
+                  m.bilanz.belowNote(report.minVotes)
+                ) : (
+                  <NumLink
+                    text={m.bilanz.coverageNote(patterns.other.count, patterns.other.combinations)}
+                    n={patterns.other.count}
+                    href={patterns.other.count > 0 ? `${votesList}?muster=rest&gezaehlt=1` : null}
+                  />
+                )
+              }
+            >
               <CompareBars
                 value={cov.scale?.value ?? cov.share}
                 scale={cov.scale}
@@ -141,6 +174,8 @@ export function ReportPage({ report }: { report: SessionReport }) {
             <Kpi
               value={tb.tiedWith.length ? m.deck.eachOf(tb.counted, counted) : m.bilanz.of(tb.counted, counted)}
               label={m.deck.topLabel}
+              href={tb.tiedWith.length ? null : `${votesList}${filterSearch({ business: tb.businessId, counted: true })}`}
+              title={m.rd.filter.toList(tb.counted)}
               note={
                 tb.tiedWith.length ? (
                   m.bilanz.topBusinessTied(listJoin([tb.businessId, ...tb.tiedWith].map(bizLabel), m), tb.counted, counted)
@@ -186,7 +221,7 @@ export function ReportPage({ report }: { report: SessionReport }) {
             </details>
           }
         >
-          <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} />
+          <PatternRows report={report} patterns={patterns} groups={groups} selected={selected} onSelect={setSelected} countHref={(i) => `${votesList}?muster=${i + 1}`} />
           <p className="b-note">{m.patterns.other(patterns.other.count, patterns.other.combinations)}</p>
           {report.councilSeats.total > 0 && <Nugget id="mehrheit" figure={() => <MajorityFigure total={report.councilSeats.total} council={report.council} />} />}
         </PageSection>
