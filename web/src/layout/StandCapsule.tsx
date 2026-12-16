@@ -10,12 +10,17 @@ export type { StandHead }
 
 // Zürcher Kalendertag im Browser, erst nach dem Laden: Der erste Render und das Vorrendern (Playwright,
 // navigator.webdriver) zeigen immer das absolute Datum, damit die gespeicherte Fassung ohne Browser-Uhr
-// stimmt und Beschreibung und Kapsel gleich lauten.
+// stimmt und Beschreibung und Kapsel gleich lauten. Wird die Seite wieder sichtbar (Tab über Nacht
+// offen), neu bestimmen, damit «heute» nicht zu «gestern» veraltet.
 function useBrowserToday(): string | null {
   const [today, setToday] = useState<string | null>(null)
   useEffect(() => {
     if (navigator.webdriver) return
-    setToday(zurichDay(new Date()))
+    const update = () => setToday(zurichDay(new Date()))
+    const onVisible = () => document.visibilityState === 'visible' && update()
+    update()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
   }, [])
   return today
 }

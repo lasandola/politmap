@@ -1328,9 +1328,10 @@ const de = {
     tipOther: 'übrige',
     // Schlussabstimmungen nach Muster je Rat (Tafel DSLegislatur, 16.12.2026); Farben wie die Muster der Karte
     fpTitle: 'Schlussabstimmungen',
-    fpSub: 'Jedes Kästchen eine Schlussabstimmung, gefärbt nach Muster; grau: andere Mehrheit oder fast einstimmig.',
+    fpSub: 'Jedes Kästchen eine Schlussabstimmung, gefärbt nach Muster; leer: andere Mehrheit oder fast einstimmig.',
     fpLabel: (council: string) => `${council}: Schlussabstimmungen nach Muster, Session für Session`,
     fpNone: 'keine',
+    fpNoneYet: 'noch keine',
     // Für Screenreader je Session: «3 Schlussabstimmungen, davon 2 mit SVP, FDP und Mitte; 1 mit anderer Mehrheit oder fast einstimmig»
     fpCount: (n: number, parts: string[]) => `${n} ${n === 1 ? 'Schlussabstimmung' : 'Schlussabstimmungen'}${parts.length ? `, davon ${parts.join('; ')}` : ''}`,
     fpPart: (n: number, names: string) => `${n} mit ${names}`,

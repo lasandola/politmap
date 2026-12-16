@@ -12,14 +12,6 @@ export interface StatusReport {
   lastVoteAt?: string | null
 }
 
-// Stand mehrerer Räte je Rat («Stand Nationalrat 10. Dezember, Ständerat 9. Dezember»), nur noch für
-// die Karten der Session-Stories; die Kapsel im Kopf zeigt einen einzigen Wert (standSummary)
-export function standLine(dates: { council: string; date: string }[], m: Messages): string | null {
-  if (!dates.length) return null
-  if (dates.every((d) => d.date === dates[0].date)) return m.status.stand(dates[0].date)
-  return m.status.standCouncils(dates.map((d) => m.status.inCouncil(d.council, d.date)))
-}
-
 // Datenstand je Rat für die Kapsel im Kopf (layout/StandCapsule.tsx) und die Beschreibung der Seite
 export interface StandHead extends StatusReport {
   council: 'NR' | 'SR'

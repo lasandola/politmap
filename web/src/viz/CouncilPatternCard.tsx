@@ -6,6 +6,8 @@ import { PatternColumns } from './PatternColumns'
 import { PatternGlyph } from './PatternGlyph'
 import { Link } from '../layout/Link'
 
+type FinalsView = { key: string; title: string; slots: (number | null)[]; provisional?: boolean }
+
 interface Props {
   council: string // Name des Rats
   showCouncil?: boolean // Kapsel mit dem Rat oben (Legislatur beider Räte)
@@ -20,8 +22,8 @@ interface Props {
   countHref?: (majority: GroupCode[]) => string | null
   sessionCountHref?: (sessionId: string, majority: GroupCode[]) => string | null
   // Schlussabstimmungen nach Muster je Session (lib/legFinals.ts); slot = Stelle unter den gezeigten
-  // Mustern, null = grau. Ohne (ältere Exporte, Legislatur eines Rats) kein Block.
-  finals?: { key: string; title: string; slots: (number | null)[] }[] | null
+  // Mustern, null = leeres Kästchen (übrige); provisional = laufende Session. Ohne (ältere Exporte, Legislatur eines Rats) kein Block.
+  finals?: FinalsView[] | null
 }
 
 // Karte eines Rats: die Muster der Legislatur mit Stufenfarbe, Zeichen, Fraktionen
@@ -84,9 +86,9 @@ export function CouncilPatternCard({ council, showCouncil = false, groups, items
 }
 
 // Eine Zeile pro Session: Name links, rechts ein Kästchen pro Schlussabstimmung in der Farbe ihres
-// Musters (gleiche Stufen wie Liste und Säulen darüber), grau für die übrigen. Die Kästchen sind
+// Musters (gleiche Stufen wie Liste und Säulen darüber), leer (nur Rand) für die übrigen. Die Kästchen sind
 // aria-hidden; Screenreader lesen je Zeile die Anzahl je Muster mit den Fraktionen.
-function FinalsByPattern({ council, names, rows }: { council: string; names: string[]; rows: { key: string; title: string; slots: (number | null)[] }[] }) {
+function FinalsByPattern({ council, names, rows }: { council: string; names: string[]; rows: FinalsView[] }) {
   const { m } = useI18n()
   const t = m.legBoth
   const spoken = (slots: (number | null)[]) => {
@@ -118,7 +120,7 @@ function FinalsByPattern({ council, names, rows }: { council: string; names: str
                 <span className="visually-hidden">{spoken(r.slots)}</span>
               </>
             ) : (
-              <span className="rd-fp-none rd-small">{t.fpNone}</span>
+              <span className="rd-fp-none rd-small">{r.provisional ? t.fpNoneYet : t.fpNone}</span>
             )}
           </li>
         ))}

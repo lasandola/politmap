@@ -52,7 +52,7 @@ export function LegislatureBothPage({ data, sessions }: { data: LegislatureBoth;
     const byId = new Map(data.sessions.map((s) => [s.sessionId, s]))
     return rows?.map((r) => {
       const s = byId.get(r.sessionId)
-      return { key: String(r.sessionId), title: s ? sessionTitle(s, lang, m) : String(r.sessionId), slots: r.slots }
+      return { key: String(r.sessionId), title: s ? sessionTitle(s, lang, m) : String(r.sessionId), slots: r.slots, provisional: s?.status === 'provisional' }
     })
   }
   // Datenstand im Kopf wie auf allen Seiten: je Rat Sitzungstage aus seiner jüngsten Session
