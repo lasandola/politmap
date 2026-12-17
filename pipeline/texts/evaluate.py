@@ -56,6 +56,7 @@ from .generate import (
     sentence_ids,
 )
 from .llm import LlmClient, ModelError, Usage, make_client
+from .reasons import reason_outcome
 from .settings import TEXT_KINDS, Model, TextSettings
 
 MESSUNG = DATA / "texts" / "messung"
@@ -421,6 +422,10 @@ def verify_check(
                     or x.get("kind") in settings.check_blocking_kinds
                     or not quoted_in_sentence(x.get("words"), text)
                 )
+                # Begründung wie im Lauf (seit 0.20.4, reasons.py): ok am Ende oder
+                # Selbstkorrektur sperren nicht
+                if blocks and x["verdict"] != "ok":
+                    blocks = reason_outcome(x.get("reason"), settings) is None
                 if x["verdict"] != "ok" and blocks:
                     flags.setdefault(x["id"], []).append(
                         {

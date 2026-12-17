@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..paths import RAW
-from . import compare, store
+from . import compare, reasons, store
 from . import run as runner
 from .budget import Budget
 from .checks import apply_rule_checks
@@ -62,6 +62,15 @@ def register(sub: argparse._SubParsersAction) -> None:
 
     chk = actions.add_parser("check", help="Regelbasierte Prüfungen erneut ausführen")
     selection(chk)
+
+    tidy = actions.add_parser(
+        "ai-tidy",
+        help="Gespeicherte Befunde der KI-Prüfung nach ihrer Begründung neu einteilen "
+        "(ohne Sprachmodell, docs/texte.md «Begründung der KI-Prüfung»)",
+    )
+    tidy.add_argument("--content", type=Path, default=store.CONTENT, help="Ordner mit den Texten")
+    tidy.add_argument("--dry-run", action="store_true", help="nur zählen, nichts schreiben")
+    tidy.add_argument("--json", type=Path, help="Ergebnis zusätzlich als JSON-Datei")
 
     run = actions.add_parser(
         "run", help="Lauf für einen Pull Request: erzeugen, KI-Prüfung, Prüfungen, Zusammenfassung"
@@ -256,6 +265,27 @@ def _check(args, settings) -> None:
         if src is None:
             counts["ohne Rohdaten (Zitate, Namen und deutsche Wörter aus dem letzten Lauf)"] += 1
     print(dict(counts) or "Keine Dateien in content/businesses/")
+
+
+def _ai_tidy(args, settings) -> None:
+    """Befunde und Hinweise der KI-Prüfung in den gespeicherten Dateien nach ihrer Begründung
+    einteilen (reasons.tidy_folder), Status neu, Hashes der Prüfung unverändert."""
+    result = reasons.tidy_folder(args.content, settings, write=not args.dry_run)
+    t = result["totals"]
+    verb = "würde ändern" if args.dry_run else "geändert"
+    print(
+        f"ai-tidy ({verb}): {result['businesses']} Geschäfte; Befunde: {t['findingsOk']} "
+        f"entfernt (Urteil ok in der Begründung), {t['findingsUnclear']} zu Hinweisen "
+        f"ai_unclear; Hinweise: {t['notesOk']} entfernt, {t['notesUnclear']} gekürzt (ai_unclear)"
+    )
+    for x in result["released"]:
+        before = ", ".join(x["before"]) or "nichts"
+        print(f"- {x['number']}: erscheint {', '.join(x['after'])} (vorher {before})")
+    if result["clearedBase"]:
+        base = settings.base_language
+        print(f"ohne Befund der KI-Prüfung in {base}: {', '.join(result['clearedBase'])}")
+    if args.json:
+        args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _kinds_option(value: str | None, flag: str) -> tuple[str, ...] | None:
@@ -507,6 +537,8 @@ def run(args: argparse.Namespace) -> None:
         _check_ai(args, settings)
     elif command == "check":
         _check(args, settings)
+    elif command == "ai-tidy":
+        _ai_tidy(args, settings)
     elif command == "run":
         _run(args, settings)
     elif command == "dashboard":

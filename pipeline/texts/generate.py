@@ -47,6 +47,7 @@ from .checks import (
 )
 from .llm import AnswerPending, EndpointError, LlmClient, ModelError, Usage
 from .markers import clean_sentences, marker_pattern
+from .reasons import OK, UNCLEAR, UNCLEAR_CHECK, UNCLEAR_ISSUE, UNQUOTED, reason_outcome
 from .settings import TEXT_KINDS, TRANSLATION_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
 from .store import new_review
@@ -100,6 +101,8 @@ VERDICTS = ("ok", "contradiction", "new_fact")
 ISSUES = (
     "contradiction",
     "new_fact",
+    # Begründung widersprüchlich (seit 0.20.4, reasons.py): immer Hinweis ai_unclear, sperrt nie
+    UNCLEAR_ISSUE,
     "unsupported",
     "number",
     "unattributed",
@@ -200,14 +203,21 @@ def _check_validator(ids: list[str], kinds: bool = False):
     return validate
 
 
-def _as_findings(x: dict) -> dict:
-    """Urteil der engen Prüfung in der inneren Form (verdict ok/problem, findings)."""
+def _as_findings(x: dict, settings: TextSettings) -> dict:
+    """Urteil der engen Prüfung in der inneren Form (verdict ok/problem, findings). Seit
+    texts.yaml 0.20.4 mit der Begründung ausgewertet (reasons.reason_outcome): Nennt reason
+    am Ende selbst ein Urteil ok, gilt ok; zeigt reason eine Selbstkorrektur, wird der Befund
+    ein Hinweis ai_unclear mit kurzem Text (ai_check.reason.unclear_detail) statt reason."""
     if x["verdict"] == "ok":
         return {"id": x["id"], "verdict": "ok", "findings": []}
+    reason = (x.get("reason") or "").strip()
+    outcome = reason_outcome(reason, settings)
+    if outcome == OK:
+        return {"id": x["id"], "verdict": "ok", "findings": []}
     finding = {
-        "issue": x["verdict"],
+        "issue": UNCLEAR_ISSUE if outcome == UNCLEAR else x["verdict"],
         "words": x.get("words") or "",
-        "explanation": (x.get("reason") or "").strip(),
+        "explanation": settings.check_reason.unclear_detail if outcome == UNCLEAR else reason,
     }
     if x.get("kind") in TRANSLATION_KINDS:
         finding["kind"] = x["kind"]
@@ -1574,7 +1584,7 @@ def _confirm(
 
 
 # Befunde ohne Prüfgegenstand: keine zweite Meinung, sie sperren direkt (P8)
-UNQUOTED = "Zitat steht nicht im Satz"
+# UNQUOTED kommt aus reasons.py (derselbe Text vor der Erklärung, ai-tidy erkennt ihn)
 NO_FINDING = "Urteil «problem» ohne Angabe eines Befunds"
 
 
@@ -1582,7 +1592,7 @@ def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
     """Übernimmt ein Urteil; Befunde, deren Wörter nicht im Satz stehen, gekennzeichnet."""
     for y in x["findings"]:
         if not quoted_in_sentence(y.get("words"), text):
-            y["explanation"] = "Zitat steht nicht im Satz. " + y.get("explanation", "")
+            y["explanation"] = f"{UNQUOTED}. " + y.get("explanation", "")
             y["unconfirmable"] = UNQUOTED
     found[x["id"]] += x["findings"]
     if x["verdict"] == "problem":
@@ -1608,7 +1618,9 @@ def ai_check(
     gekennzeichnet; ebenso ein verworfenes Urteil, zu dem die Nachfrage keines mehr liefert. Fehlen
     danach noch Urteile, gilt das Geschäft als nicht geprüft (ModelError, der Verbrauch aller
     Aufrufe zählt). Gespeichert werden die Urteile contradiction und new_fact als Befunde
-    (ai_contradiction, ai_new_fact); ein Urteil ok ist kein Befund, auch mit Wörtern oder Grund. Mit
+    (ai_contradiction, ai_new_fact); ein Urteil ok ist kein Befund, auch mit Wörtern oder Grund.
+    Seit 0.20.4 zählt die Begründung (reasons.py): Nennt sie am Ende selbst ein Urteil ok, ist es
+    keiner; zeigt sie eine Selbstkorrektur, ist es ein Hinweis ai_unclear unter notes. Mit
     ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
     ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen Stelle aus Quelle oder
     Belegen, die der Code nachprüft (_confirm_validator); verworfene Befunde stehen unter
@@ -1708,7 +1720,7 @@ def judge_sentences(
             usage.add(u)
             last = attempt == rounds - 1
             retry: set[str] = set()
-            for x in map(_as_findings, data["sentences"]):
+            for x in (_as_findings(y, settings) for y in data["sentences"]):
                 la, kind, n = where[x["id"]]
                 text = record["texts"][la][kind][n - 1]["text"]
                 unquoted = [
@@ -1767,7 +1779,8 @@ def judge_sentences(
     base = settings.base_language
 
     def is_note(x: dict) -> bool:
-        if x["lang"] not in blocking_langs:
+        # Widersprüchliche Begründung (seit 0.20.4): Hinweis in jeder Sprache, auch in de
+        if x["check"] == UNCLEAR_CHECK or x["lang"] not in blocking_langs:
             return True
         return (
             x["lang"] != base

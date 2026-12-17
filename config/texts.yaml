@@ -166,7 +166,16 @@
 #        translation.resumeFailed und wiederholt sich erst mit anderem promptHash. Ein Geschäft
 #        mit error «nur N geprüfte Fakten» bekommt keinen Auftrag mehr, bis sich seine Quelle
 #        ändert (K44). Prompts 13. Bestand bleibt (regenerate.on_prompt_change false).
-version: "0.20.3"
+# 0.20.4 Begründung der KI-Prüfung auswerten (Meldung der Redaktion vom 17.12.2026: Kimi schrieb
+#        sein Hin und Her in reason und meldete trotzdem einen Befund, etwa 25.063 «Warte: Das ist
+#        nur Schreibweise … Verdict: ok.» bei verdict contradiction). Nennt reason am Ende selbst
+#        ein Urteil ok (ai_check.reason.ok_endings), gilt das Urteil ok, kein Befund; zeigt reason
+#        eine Selbstkorrektur (ai_check.reason.unclear_markers), wird der Befund ein Hinweis
+#        ai_unclear unter checks.ai.notes (warn, sperrt nie) mit kurzem Text ohne die Begründung.
+#        Prompts 14: reason höchstens zwei kurze Sätze, nur das Ergebnis, das Urteil nur in
+#        verdict; die Schreibweise einer Zahl ist nie ein Befund (check, check_translation).
+#        Bestand ohne Sprachmodell mit monitor texts ai-tidy (dieselbe Auswertung, Hashes bleiben).
+version: "0.20.4"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -188,7 +197,10 @@ version: "0.20.3"
 # 13: Form der Bundesstellen und Hinweis auf den heutigen Namen (write, correct, translate),
 #     Hinweis «heute …» kein Befund (check, check_translation), Begriffsliste mit Merkmalen der
 #     Bundesstellen (glossary.prompt_block).
-prompt_version: "13"
+# 14: reason der KI-Prüfung höchstens zwei kurze Sätze, nur das Ergebnis, ohne Überlegungen und
+#     Selbstkorrekturen, das Urteil nur in verdict; Schreibweise einer Zahl nie ein Befund
+#     (check, check_translation).
+prompt_version: "14"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -553,6 +565,7 @@ review:
     ai_translation: "KI: Übersetzung weicht ab"
     ai_other: "KI: anderer Befund"
     ai_note: KI-Hinweis
+    ai_unclear: "KI: Begründung widersprüchlich (Hinweis)"
   # Weitere Gründe einer Sperre im Dashboard (kein Befund in der Datei)
   reasons:
     teaser_blocked: weil der Kurztext gesperrt ist
@@ -585,6 +598,45 @@ ai_check:
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
   min_evidence_words: 3
+  # Begründung (reason) eines Urteils contradiction oder new_fact auswerten (0.20.4, docs/texte.md
+  # «Begründung der KI-Prüfung»). Meldung der Redaktion vom 17.12.2026: Kimi schrieb sein Hin
+  # und Her in reason und meldete trotzdem einen Befund (25.063: «Warte: Das ist nur
+  # Schreibweise. … Nein, beides gleich. Verdict: ok.» bei verdict contradiction).
+  # 1. ok_endings: Endet reason mit einer dieser Wendungen (ganze Wörter, ohne Gross-/
+  #    Kleinschreibung; am Ende zählen Leerraum und . ! ' " « » ‹ › “ ” „ ‘ ’ ) ] * ` nicht) und
+  #    steht direkt davor keines der Wörter unter negations, gilt das Urteil ok (kein Befund).
+  # 2. unclear_markers: Sonst, wenn einer dieser regulären Ausdrücke (Python re, irgendwo in
+  #    reason, ohne Gross-/Kleinschreibung) passt, wird der Befund ein Hinweis ai_unclear unter
+  #    checks.ai.notes (warn, sperrt nie, auch in de) mit dem Text unclear_detail statt reason.
+  # Nur eindeutige Zeichen einer Selbstkorrektur: «tatsächlich» nur mit Doppelpunkt, «Moment»
+  # nur am Satzanfang oder nach aber, doch, nein (nicht «im Moment»), «Nein» nur am Satzanfang.
+  # Bestand 17.12.2026 (3593 Befunde und Hinweise): in de 251 Befunde, davon 12 nach 1 und 2
+  # nach 2; die übrigen 237 ohne Treffer, darunter keiner mit Denkschleife.
+  reason:
+    ok_endings: [ok, okay, kein befund]
+    negations: [nicht, kein, keine, keineswegs, nie, niemals, not, no, non]
+    unclear_markers:
+      - '\bwarte\b'
+      - '\bwait\b'
+      - '\bactually\b'
+      - '\bhmm+\b'
+      - '(?:^|[.!?;:,–—]\s*|\b(?:aber|doch|nein)\s+)moment\b'
+      - '\btatsächlich\s*:'
+      - '(?:^|[.!?;:–—]\s*)nein\s*[,.:;!–—]'
+      - '\bkorrektur\s*:'
+      - '\bkorrigiere\b'
+      - '\bdoch\s*:'
+      - '\blass\s+mich\b'
+      - '\bneubewertung\b'
+      - '\berneute\s+prüfung\b'
+      - '(?:^|[.!?]\s+)prüfung\s*:'
+      - '\bich\s+(?:prüfe|ändere|korrigiere|bleibe)\b'
+      - '\bprüfe\s+(?:ich\s+)?nochmals?\b'
+      - '\bnochmals?\s+prüfen\b'
+      - '\bich\s+habe\s+(?:mich\s+geirrt|einen\s+fehler)'
+      - '\b(?:verdict|urteil)\s*[:=]?\s*[''"«]?ok\b'
+      - '\bok\s*\?'
+    unclear_detail: KI-Begründung widersprüchlich
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/

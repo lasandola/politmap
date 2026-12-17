@@ -40,6 +40,18 @@ TRANSLATION_KINDS = (
 
 
 @dataclass(frozen=True)
+class ReasonRules:
+    """Auswertung der Begründung der KI-Prüfung (ai_check.reason, seit 0.20.4, docs/texte.md
+    «Begründung der KI-Prüfung»). ok_endings: Wendungen als Folge ganzer Wörter in
+    Kleinbuchstaben; markers: reguläre Ausdrücke ohne Gross-/Kleinschreibung."""
+
+    ok_endings: tuple[tuple[str, ...], ...] = ()
+    negations: frozenset[str] = frozenset()
+    markers: tuple[re.Pattern, ...] = ()
+    unclear_detail: str = "KI-Begründung widersprüchlich"
+
+
+@dataclass(frozen=True)
 class Endpoint:
     name: str
     base_url: str
@@ -438,6 +450,32 @@ class TextSettings:
         """Deutsche Bezeichnung aus review.<section> (labels, reasons, kind_labels)."""
         value = ((self.raw.get("review") or {}).get(section) or {}).get(key)
         return str(value) if value is not None else (default if default is not None else key)
+
+    @cached_property
+    def check_reason(self) -> ReasonRules:
+        """ai_check.reason (seit 0.20.4): Wendungen für ein Urteil ok am Ende der Begründung,
+        Wörter der Verneinung davor, Zeichen einer Selbstkorrektur und der kurze Text eines
+        Hinweises ai_unclear. Ohne Eintrag wirkt nichts davon (wie vor 0.20.4)."""
+        raw = (self.raw.get("ai_check") or {}).get("reason") or {}
+        endings = []
+        for phrase in raw.get("ok_endings") or []:
+            words = tuple(re.findall(r"[^\W_]+", str(phrase).casefold()))
+            if not words or " ".join(words) != " ".join(str(phrase).casefold().split()):
+                raise SystemExit(f"ai_check.reason.ok_endings: «{phrase}» nur Wörter")
+            endings.append(words)
+        markers = []
+        for pattern in raw.get("unclear_markers") or []:
+            try:
+                markers.append(re.compile(str(pattern), re.IGNORECASE))
+            except re.error as e:
+                raise SystemExit(f"ai_check.reason.unclear_markers: «{pattern}»: {e}") from e
+        detail = str(raw.get("unclear_detail") or ReasonRules.unclear_detail).strip()
+        return ReasonRules(
+            ok_endings=tuple(endings),
+            negations=frozenset(str(x).casefold() for x in raw.get("negations") or []),
+            markers=tuple(markers),
+            unclear_detail=detail,
+        )
 
     @property
     def check_follow_up_rounds(self) -> int:

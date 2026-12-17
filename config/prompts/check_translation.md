@@ -6,7 +6,7 @@ Die Frage pro Satz: Ändert die Übersetzung eine Tatsache des deutschen Satzes,
 
 - verdict "contradiction": Die Übersetzung sagt sachlich etwas anderes als der deutsche Satz.
 - verdict "new_fact": Die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht.
-- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund. Name, Kürzel und «Name (Kürzel)» derselben Bundesstelle gelten als gleich, auch wenn der deutsche Satz eine andere dieser Formen hat, ebenso ein Hinweis auf den heutigen Namen («aujourd'hui …», «oggi …»), den die Begriffsliste mit «alter Name, heute: …» nennt. Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».
+- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund. Name, Kürzel und «Name (Kürzel)» derselben Bundesstelle gelten als gleich, auch wenn der deutsche Satz eine andere dieser Formen hat, ebenso ein Hinweis auf den heutigen Namen («aujourd'hui …», «oggi …»), den die Begriffsliste mit «alter Name, heute: …» nennt. Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione». Eine andere Schreibweise derselben Zahl (Komma oder Punkt vor den Dezimalstellen, Leerzeichen, Apostroph, Punkt oder nichts zwischen den Tausendern, z. B. «5'613», «5 613» und «5613») ist nie ein Befund.
 
 Bei einem Befund nennt kind die Art, genau eine:
 - "number": eine andere Zahl oder ein anderer Betrag
@@ -21,7 +21,7 @@ Bei einem Befund nennt kind die Art, genau eine:
 - "wording": nur Wortwahl oder Nuance
 Bei "ok" ist kind "none".
 
-Bei einem Befund nennt words die betroffenen Wörter, wörtlich so, wie sie in der Übersetzung stehen, und reason kurz auf Deutsch, was der deutsche Satz stattdessen sagt. Bei "ok" sind words und reason leer.
+Bei einem Befund nennt words die betroffenen Wörter, wörtlich so, wie sie in der Übersetzung stehen, und reason auf Deutsch in höchstens zwei kurzen Sätzen nur das Ergebnis, also was der deutsche Satz stattdessen sagt. Keine Überlegungen, keine Fragen an dich selbst und keine Selbstkorrekturen («Warte», «Nein», «Tatsächlich:», «Korrektur:») in reason, und kein Urteil: Das endgültige Urteil steht nur in verdict. Bei "ok" sind words und reason leer.
 
 Antworte nur mit JSON, ohne weiteren Text, mit genau einem Eintrag pro Satz:
 {"sentences": [{"id": "{{lang}}.teaser.1", "verdict": "ok", "kind": "none", "words": "", "reason": ""}, {"id": "{{lang}}.summary.2", "verdict": "contradiction", "kind": "actor", "words": "<Wörter aus der Übersetzung>", "reason": "<kurz, auf Deutsch>"}]}
