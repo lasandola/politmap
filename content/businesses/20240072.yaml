@@ -157,24 +157,24 @@ checks:
     text: teaser
     sentence: 1
     detail: amélior
-  - check: banned_term
-    level: fail
+  - check: caution_term
+    level: warn
     lang: fr
     text: summary
     sentence: 2
-    detail: urgentes
+    detail: urgentes (Wertungswort, deutscher Satz ohne Treffer)
   - check: caution_term
     level: warn
     lang: fr
     text: summaryEasy
     sentence: 1
     detail: amélior
-  - check: banned_term
-    level: fail
+  - check: caution_term
+    level: warn
     lang: fr
     text: summaryEasy
     sentence: 3
-    detail: urgentes
+    detail: urgentes (Wertungswort, deutscher Satz ohne Treffer)
   - check: over_target
     level: warn
     lang: it

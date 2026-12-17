@@ -112,7 +112,7 @@ facts:
   statement: Anpassungen an den Steuerzuteilungsregeln sind nicht vorgesehen.
   quote: Es sieht hingegen keine Anpassungen an den Steuerzuteilungsregeln vor.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: caution_term
     level: warn
@@ -143,30 +143,18 @@ checks:
     text: summaryEasy
     sentence: 4
     detail: amélior
-  - check: banned_term
-    level: fail
-    lang: it
-    text: summary
-    sentence: 3
-    detail: controvers
   - check: caution_term
     level: warn
     lang: it
     text: summary
     sentence: 3
-    detail: miglior
-  - check: banned_term
-    level: fail
-    lang: it
-    text: summaryEasy
-    sentence: 4
-    detail: controvers
+    detail: miglior, controvers (Wertungswort, deutscher Satz ohne Treffer)
   - check: caution_term
     level: warn
     lang: it
     text: summaryEasy
     sentence: 4
-    detail: miglior
+    detail: miglior, controvers (Wertungswort, deutscher Satz ohne Treffer)
   ai:
     model:
       key: kimi-k2.6
