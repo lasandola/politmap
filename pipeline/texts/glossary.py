@@ -178,11 +178,15 @@ def _word_pattern(word: str, last: bool) -> str:
     das gross beginnt, und das letzte Wort, beide mit Buchstabe am Ende, dürfen gebeugt
     stehen. Endet es auf «isch» mit e, es, er, en oder em, steht der Stamm mit einer dieser
     Endungen («des Eidgenössischen Departements»), sonst das Wort mit s, es, n oder en dahinter
-    («des Bundesamts für Gesundheit»). Übrige Wörter genau so («für», «des»)."""
+    («des Bundesamts für Gesundheit»). Endet das letzte Wort auf «er», steht es
+    auch schwach gebeugt, mit e oder en statt er («des Eidgenössischen Datenschutz- und
+    Öffentlichkeitsbeauftragten»). Übrige Wörter genau so («für», «des»)."""
     if not word[-1].isalpha() or not (word[0].isupper() or last):
         return re.escape(word)
     if m := _ADJECTIVE.fullmatch(word):
         return re.escape(m.group(1)) + "(?:e|es|er|en|em)"
+    if last and len(word) > 2 and word.endswith("er"):
+        return f"(?:{re.escape(word)}(?:e?s|e?n)?|{re.escape(word[:-2])}en?)"
     return re.escape(word) + "(?:e?s|e?n)?"
 
 

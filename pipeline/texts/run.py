@@ -41,6 +41,7 @@ from .generate import (
     generate_record,
     lms_load,
     model_info,
+    resume_failed,
     resume_translation,
     review_record,
     rewrite_kinds,
@@ -232,25 +233,31 @@ def _resume_one(
     settings: TextSettings,
     writer: Model,
     client,
+    info: dict,
     budget: Budget,
     names,
     content: Path,
     label: str,
 ) -> tuple[str, dict, list[Path]]:
     """Ausgelassene Übersetzung nachholen (resume_translation, K43). Ergebnis: translated
-    (Datei mit Übersetzung, ohne KI-Prüfung), translate_failed (keine gültige Antwort, Datei
-    unverändert) oder pending (Ablauf «chat», Datei unverändert). Der Verbrauch zählt zum
-    Kostendeckel, auch bei einem Fehler."""
+    (Datei mit Übersetzung, ohne KI-Prüfung), translate_failed (keine gültige Antwort: Texte
+    unverändert, der Fehlversuch steht in der Datei, resume_failed) oder pending (Ablauf
+    «chat», Datei unverändert). Der Verbrauch zählt zum Kostendeckel, auch bei einem Fehler."""
     reason = record["generated"]["translation"]["skipped"]
     try:
-        new = resume_translation(src, record, settings, writer, client, names)
+        new = resume_translation(src, record, settings, writer, client, names, info)
     except AnswerPending as e:
         print(f"{label} {src.number}: Übersetzung wartet auf {len(e.paths)} Antwort(en)")
         return "pending", record, list(e.paths)
     except ModelError as e:
         budget.add(writer, e.usage.as_dict(writer.price))
-        print(f"{label} {src.number}: Übersetzung nicht nachgeholt ({e}), Stand von vorher")
-        return "translate_failed", record, []
+        failed = resume_failed(record, settings, writer, e)
+        store.write(failed, content)
+        print(
+            f"{label} {src.number}: Übersetzung nicht nachgeholt ({e}), Fehlversuch "
+            "festgehalten, nächster Versuch erst mit anderen Prompts"
+        )
+        return "translate_failed", failed, []
     path = store.write(new, content)
     budget.add(writer, new["generated"]["translation"]["resumed"]["usage"])
     print(
@@ -590,7 +597,7 @@ GENERATED_LABELS = {
     "skipped": "übersprungen (schon vorhanden)",
     "thin_source": "zu wenig amtlicher Text (kein Auftrag bis zur nächsten Änderung der Quelle)",
     "translated": "Übersetzung nachgeholt (Grund der Auslassung weg)",
-    "translate_failed": "Übersetzung nicht nachgeholt (ohne gültige Antwort, Stand von vorher)",
+    "translate_failed": "Übersetzung nicht nachgeholt (ohne gültige Antwort, Fehlversuch vermerkt)",
     "source_changed": "Quelle geändert (geprüfter Text bleibt)",
     "pending": "wartet auf Antwort",
     "budget": "offen (Kostendeckel)",
@@ -1070,9 +1077,9 @@ def _run_each(
                 result.generated[bid] = outcome
                 waiting.extend(paths)
             elif resume:
-                client, _ = client_for(writer)
+                client, info = client_for(writer)
                 outcome, record, paths = _resume_one(
-                    src, existing, settings, writer, client, budget, names, content, label
+                    src, existing, settings, writer, client, info, budget, names, content, label
                 )
                 result.generated[bid] = outcome
                 waiting.extend(paths)

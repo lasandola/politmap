@@ -7,27 +7,35 @@ deutschen Satz, ausgelassene Übersetzung nachholen, kein Auftrag bei zu wenig a
 import copy
 import json
 
+import httpx
 import pytest
 
 from pipeline.texts import glossary as gloss
 from pipeline.texts import run as runner
 from pipeline.texts import store
+from pipeline.texts.budget import Budget
 from pipeline.texts.checks import (
     SOURCE_CHECKS,
     apply_rule_checks,
     fail_findings,
     office_form_findings,
     rule_findings,
+    rule_glossary,
+    saying_pattern,
 )
 from pipeline.texts.generate import (
+    check_messages,
+    correction_messages,
     decide,
     resume_translation,
     too_few_facts,
+    translation_messages,
     translation_resumable,
+    write_messages,
 )
 from pipeline.texts.llm import ModelError, Usage
-from pipeline.texts.settings import TEXT_KINDS, load_text_settings
-from pipeline.texts.source import BusinessSource
+from pipeline.texts.settings import TEXT_KINDS, TextSettings, load_text_settings
+from pipeline.texts.source import BusinessSource, normalize
 from tests.test_texts_rewrite import (  # noqa: F401
     NO_REWRITE,
     WHOLE,
@@ -51,11 +59,14 @@ AUTHORITY = "drafts.competentAuthorities.authority"
 # --- Liste in config/glossary.yaml -----------------------------------------------------------
 
 
-def test_glossary_lists_66_offices_with_evidence():
+def test_glossary_lists_71_offices_with_evidence():
+    """66 Stellen der Fehleranalyse, dazu 5 aus der Nachprüfung der Rohdaten (Name in de, fr und
+    it belegt): Bundesanwaltschaft, Preisüberwacher, Postkommission, Nuklearsicherheits-
+    inspektorat, Revisionsaufsichtsbehörde."""
     assert gloss.version(CFG) == "0.2.0"
     entries = [e for e in CFG["entries"] if e.get("kind")]
     offices = CFG["offices"]
-    assert len(entries) == 16 and len(offices) == 50
+    assert len(entries) == 21 and len(offices) == 50
     keys = [str(e["key"]) for e in CFG["entries"]] + [str(o["key"]) for o in offices]
     assert len(keys) == len(set(keys))
     for item in [*entries, *offices]:
@@ -71,13 +82,19 @@ def test_glossary_lists_66_offices_with_evidence():
             "Aufsicht",
             "Kommission",
             "Institut",
+            "Behörde",
         }
     assert {o["field"] for o in offices} == {OFFICE, AUTHORITY}
     # Nachfolger: ein Schlüssel der Liste
     former = {str(x["key"]): str(x["former"]) for x in [*entries, *offices] if x.get("former")}
     assert set(former.values()) <= set(keys) and len(former) == 3
     # Eigene Einträge mit Namen in allen Sprachen (sonst fielen sie weg)
-    assert len([e for e in gloss.config_entries(CFG, LANGS) if e.get("kind")]) == 16
+    assert len([e for e in gloss.config_entries(CFG, LANGS) if e.get("kind")]) == 21
+    added = {e["key"]: e for e in CFG["entries"]}
+    assert added["bundesanwaltschaft"]["kind"] == "Behörde"
+    # Ohne Kürzel, wo die Rohdaten keines belegen
+    for key in ("preisueberwacher", "nuklearsicherheitsinspektorat", "revisionsaufsichtsbehoerde"):
+        assert all("abbreviation" not in added[key][lang] for lang in LANGS), key
 
 
 def test_glossary_traits_of_the_decision():
@@ -87,10 +104,26 @@ def test_glossary_traits_of_the_decision():
     ambiguous = {
         str(x["key"]): x["ambiguous_abbreviation"] for x in items if x.get("ambiguous_abbreviation")
     }
-    assert set(ambiguous) == {"1151000", "1121061", "1121008", "1121017", "1121037"}
+    assert set(ambiguous) == {
+        "1151000",
+        "1121061",
+        "1121008",
+        "1121017",
+        "1121037",
+        "1121026",
+        "bundesanwaltschaft",
+    }
     assert ambiguous["1151000"] == ["de", "it"] and ambiguous["1121017"] == ["de", "fr", "it"]
+    assert ambiguous["1121026"] == ["de"] and ambiguous["bundesanwaltschaft"] == ["de"]
+    # Nicht in der Liste: nur im Kommentar der Datei genannt (YAML ohne Kommentare geladen),
+    # kein Eintrag mit diesem Namen, kein Schlüssel unter offices
+    text = gloss.GLOSSARY.read_text(encoding="utf-8")
+    comment = text.split("Nicht in der Liste", 1)[1].split("\n\n", 1)[0]
+    names = {
+        e[lang]["name"] for e in [*CFG["entries"], *CFG["offices"]] for lang in LANGS if e.get(lang)
+    }
     for name in ("Parlament", "Gruppe Verteidigung", "Politische Direktion"):
-        assert name not in json.dumps(CFG, ensure_ascii=False).split("Nicht in der Liste")[0]
+        assert name in comment and name not in names
     keys = {str(o["key"]) for o in CFG["offices"]}
     assert not keys & {"1401004", "1121076", "1121090", "1121101", "1121102"}
 
@@ -179,6 +212,41 @@ def test_inflected_names_count_in_german():
     assert [x[2] for x in found] == [True, False, True]
 
 
+EDOEB = _raw_entry(
+    OFFICE,
+    "1121054",
+    ("Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter", "EDÖB"),
+    ("Préposé fédéral à la protection des données et à la transparence", "PFPDT"),
+    ("Incaricato federale della protezione dei dati e della trasparenza", "IFPDT"),
+)
+
+
+def test_last_word_on_er_also_counts_weakly_inflected():
+    """Letztes Wort auf «er» auch mit e oder en statt er (Review: «des Eidgenössischen
+    Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)»; in den Rohdaten so belegt)."""
+    edoeb = EDOEB["de"]
+    for text in (
+        "Laut dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten fehlt eine Regel.",
+        "Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte prüft.",
+        "Ein Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter prüft.",
+    ):
+        assert gloss.mentions(text, edoeb, True, 3, abbreviation=False), text
+    found = gloss.find(
+        "Laut dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) fehlt",
+        edoeb,
+        True,
+        3,
+    )
+    assert [x[2] for x in found] == [False, True]
+    single = {"name": "Öffentlichkeitsbeauftragter"}
+    assert not gloss.mentions("die Öffentlichkeitsbeauftragtenstelle", single, True, 3)
+    preis = {"name": "Preisüberwacher"}
+    assert gloss.mentions("die Kompetenzen des Preisüberwachers", preis, True, 3)
+    assert not gloss.mentions("die Preisüberwachung", preis, True, 3)
+    # fr und it ohne Beugung, wie bisher
+    assert not gloss.mentions("les Préposées", {"name": "Préposé"}, False, 3)
+
+
 def _source(text: str, glossary: list[dict] | None = None, **fields) -> BusinessSource:
     src = BusinessSource(
         id=20260001,
@@ -202,6 +270,43 @@ def test_ambiguous_abbreviation_does_not_select_and_successor_comes_along():
     assert "1151000" in keys
     keys = {e["key"] for e in _source("Die Eidgenössische Zollverwaltung prüft.").glossary}
     assert {"1121053", "bazg"} <= keys
+
+
+def test_inflected_office_selects_its_entry():
+    entries = gloss.apply_offices([copy.deepcopy(EDOEB)], CFG, LANGS)
+    src = _source(
+        "Laut dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten fehlt eine Regel.",
+        glossary=[],
+    )
+    chosen = gloss.for_source(src, entries, LANGS, gloss.min_abbreviation_chars(CFG))
+    assert [e["key"] for e in chosen] == ["1121054"] and chosen[0]["kind"] == "Amt"
+
+
+def test_added_offices_are_found_in_the_source():
+    """Nachprüfung der Rohdaten: Bundesanwaltschaft (Kürzel mehrdeutig), Preisüberwacher,
+    Postkommission, Nuklearsicherheitsinspektorat, Revisionsaufsichtsbehörde."""
+    text = (
+        "Die Bundesanwaltschaft, der Preisüberwacher, die Eidgenössische Postkommission, das "
+        "Eidgenössische Nuklearsicherheitsinspektorat und die Eidgenössische "
+        "Revisionsaufsichtsbehörde prüfen."
+    )
+    keys = [e["key"] for e in _source(text).glossary]
+    for key in (
+        "bundesanwaltschaft",
+        "preisueberwacher",
+        "postcom",
+        "nuklearsicherheitsinspektorat",
+        "revisionsaufsichtsbehoerde",
+    ):
+        assert key in keys, key
+    # «BA» allein wählt die Bundesanwaltschaft nicht (mehrdeutig, und kürzer als die Schwelle)
+    assert "bundesanwaltschaft" not in {e["key"] for e in _source("Die BA prüft.").glossary}
+    rules = gloss.prompt_block(_source(text).glossary, ["de", "fr"], rules=True)
+    assert (
+        "- de: Bundesanwaltschaft (BA) | fr: Ministère public de la Confédération (MPC) "
+        "[Bundesstelle: Behörde; Kürzel mehrdeutig, nur der Name]"
+    ) in rules
+    assert "- de: Preisüberwacher | fr: Surveillant des prix [Bundesstelle: Aufsicht]" in rules
 
 
 def test_prompt_block_names_traits_and_todays_name():
@@ -315,6 +420,43 @@ def test_office_form_ambiguous_and_foreign_abbreviation():
     }
 
 
+def test_office_form_ignores_fact_markers():
+    """Belegmarken fallen weg wie bei den übrigen Satzregeln (Review R9)."""
+    texts = {
+        "de": {
+            "summary": [
+                "Das Bundesamt für Gesundheit [f1] (BAG) prüft.",
+                "Das BAG (f1) berichtet, fedpol [submittedText] hilft.",
+            ]
+        }
+    }
+    assert _details(texts, SRC) == {}
+    texts = {"de": {"teaser": ["Das BAG [f1] prüft."]}}
+    assert _details(texts, SRC) == {
+        ("de", "teaser", 1): "Form einer Bundesstelle: Kürzel «BAG» statt Vollname"
+    }
+
+
+def test_office_form_accepts_weakly_inflected_full_name():
+    src = _source(
+        "Der EDÖB prüft.", glossary=gloss.apply_offices([copy.deepcopy(EDOEB)], CFG, LANGS)
+    )
+    texts = {
+        "de": {
+            "summary": [
+                "Laut dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) "
+                "fehlt eine Regel.",
+                "Der EDÖB prüft.",
+            ]
+        }
+    }
+    assert _details(texts, src) == {}
+    texts["de"]["summary"] = ["Der EDÖB prüft."]
+    assert _details(texts, src) == {
+        ("de", "summary", 1): "Form einer Bundesstelle: Kürzel «EDÖB» ohne Vollname davor"
+    }
+
+
 def test_old_name_with_hint_has_no_false_alarm():
     """K41: «die Eidgenössische Zollverwaltung (EZV, heute BAZG)»: kein Befund einer Regel, die
     der Hinweis treffen könnte (office_form, german_word, glossary_form, glossary_term,
@@ -415,6 +557,58 @@ def test_check_prompts_treat_forms_as_equal():
     assert SETTINGS.prompt_version == "13" and not SETTINGS.regenerate_on_prompt_change
 
 
+def test_jobs_carry_the_office_traits():
+    """Die Anweisung zu Bundesstellen und die Merkmale stehen in den echten Aufträgen zum
+    Schreiben, Korrigieren und Übersetzen; die KI-Prüfung bekommt nur den heutigen Namen."""
+    src = _source(
+        "Das Bundesamt für Gesundheit, fedpol, die Bundeskanzlei und die Eidgenössische "
+        "Zollverwaltung prüfen."
+    )
+    facts = [
+        {
+            "id": "f1",
+            "field": "submittedText",
+            "lang": "de",
+            "statement": "s",
+            "quote": "Das Bundesamt für Gesundheit prüft.",
+        }
+    ]
+    bag = "- de: Bundesamt für Gesundheit (BAG) [Bundesstelle: Amt]"
+    fedpol = "- de: Bundesamt für Polizei (fedpol) [Bundesstelle: Amt; Kürzel darf allein stehen]"
+    bk = "- de: Bundeskanzlei (BK) [Bundesstelle: Bundeskanzlei; Kürzel mehrdeutig, nur der Name]"
+    ezv = (
+        "[Bundesstelle: Verwaltung; alter Name, heute: de: Bundesamt für Zoll und "
+        "Grenzsicherheit (BAZG)]"
+    )
+    system, user = write_messages(src, facts, "de", SETTINGS)
+    assert "Bundesstellen (in der Begriffsliste mit «Bundesstelle»): Im summary" in system
+    assert (
+        "Ohne Vollname davor steht ein Kürzel nur bei Stellen, deren Kürzel der Name ist" in system
+    )
+    assert "ein Departement nur" not in system
+    for line in (bag, fedpol, bk, ezv):
+        assert line in user, line
+    record = _record(
+        {"de": {k: ["Das Bundesamt für Gesundheit (BAG) prüft."] for k in TEXT_KINDS}}, facts
+    )
+    fails = [{"check": "office_form", "lang": "de", "text": "teaser", "sentence": 1, "detail": "x"}]
+    system, user = correction_messages(src, record, SETTINGS, fails, ["de.teaser.1"])
+    assert "Bundesstellen (in der Begriffsliste mit «Bundesstelle»): im summary" in system
+    for line in (bag, fedpol, bk, ezv):
+        assert line in user, line
+    system, user = translation_messages(src, record, SETTINGS, "fr", ["fr.teaser.1"])
+    assert "Bundesstellen (in der Begriffsliste mit «Bundesstelle») stehen in derselben" in system
+    assert "«(AFD, aujourd'hui OFDF)» oder «(AFD, oggi UDSC)»" in system
+    assert (
+        "- de: Bundesamt für Gesundheit (BAG) | fr: Office fédéral de la santé publique (OFSP) "
+        "[Bundesstelle: Amt]"
+    ) in user
+    assert "fr: Chancellerie fédérale (ChF) [Bundesstelle: Bundeskanzlei; Kürzel mehrdeutig" in user
+    # KI-Prüfung: ohne die Merkmale, aber mit dem heutigen Namen
+    _, user = check_messages(src, record, SETTINGS)
+    assert "Bundesstelle:" not in user and "alter Name, heute: de: Bundesamt für Zoll" in user
+
+
 # --- banned_term (K42, M3) --------------------------------------------------------------------
 
 
@@ -464,6 +658,68 @@ def test_banned_word_in_french_only_blocks_with_a_german_hit():
     ) == {("caution_term", "fr", 1, "importants (Wertungswort, deutscher Satz ohne Treffer)")}
 
 
+def test_spelling_pattern_never_comes_from_the_quote():
+    """«ß» ist Rechtschreibung, kein Wertungswort: nie erlaubt, auch nicht aus dem Zitat."""
+    spelling = [
+        (lang, t["term"])
+        for lang in LANGS
+        for t in SETTINGS.banned_terms(lang)
+        if t.get("from_quote", True) is False
+    ]
+    assert spelling == [("de", "ß")]
+    facts = [
+        {
+            "id": "f1",
+            "field": "submittedText",
+            "lang": "de",
+            "statement": "s",
+            "quote": "Die Straße ist zu sanieren.",
+        }
+    ]
+    found = rule_findings(
+        _record({"de": {"summary": ["Laut Motion ist die Straße zu sanieren."]}}, facts), SETTINGS
+    )
+    assert ("banned_term", "ß") in {(x["check"], x["detail"]) for x in found}
+
+
+def test_only_saying_words_allow_a_quoted_banned_word():
+    """Für die Ausnahme zählen nur Wörter des Sagens und Forderns, als ganze Wörter
+    (attribution.saying_words): «lautet» ist kein «laut», «Motion» keine Zuschreibung."""
+    hit = {("banned_term", "de", 1, "wichtig")}
+    assert _banned(["Der Auftrag lautet, die wichtigsten Grenzübergänge zu kontrollieren."]) == hit
+    assert _banned(["In der Motion stehen die wichtigsten Grenzübergänge."]) == hit
+    assert _banned(["Die Begründung nennt die wichtigsten Grenzübergänge."]) == hit
+    for sentence in (
+        "Die Motion will die wichtigsten Grenzübergänge kontrollieren.",
+        "Gemäss Motion sind die wichtigsten Grenzübergänge zu kontrollieren.",
+        "Die Kantone verlangen, die wichtigsten Grenzübergänge zu kontrollieren.",
+    ):
+        assert _banned([sentence]) == set(), sentence
+    words = SETTINGS.raw["attribution"]["saying_words"]
+    assert set(words) == set(LANGS)
+    de = saying_pattern(words["de"])
+    assert de.search("Laut Bundesrat") and not de.search("Der Text lautet")
+    assert saying_pattern(words["fr"]).search(normalize("D’après la motion"))
+    assert saying_pattern(words["it"]).search("Secondo il Consiglio federale")
+    assert saying_pattern([]) is None
+
+
+def test_missing_attribution_still_uses_markers():
+    """missing_attribution bleibt bei attribution.markers (Wortanfang): «Motion» genügt dort."""
+    facts = [
+        {"id": "f1", "field": "statementOfReasons", "lang": "de", "statement": "s", "quote": QUOTE}
+    ]
+    found = rule_findings(
+        _record(
+            {"de": {"summary": ["In der Motion stehen die wichtigsten Grenzübergänge."]}}, facts
+        ),
+        SETTINGS,
+    )
+    checks = {(x["check"], x["lang"], x.get("text")) for x in found if x.get("sentence") == 1}
+    assert ("missing_attribution", "de", "summary") not in checks
+    assert ("banned_term", "de", "summary") in checks
+
+
 # --- Übersetzung nachholen (K43) ---------------------------------------------------------------
 
 
@@ -502,8 +758,19 @@ def test_skipped_translation_is_resumed_when_the_reason_is_gone(api, raw, tmp_pa
     record = store.load(20260001, content)
     translation = record["generated"]["translation"]
     assert "skipped" not in translation and translation["languages"] == ["fr", "it"]
-    assert translation["resumed"]["skipped"] == reason
-    assert translation["resumed"]["usage"]["calls"] == 2
+    resumed = translation["resumed"]
+    assert resumed["skipped"] == reason and resumed["usage"]["calls"] == 2
+    # Angaben des Auftrags wie generated beim Schreiben, Begriffsliste der Übersetzung (R4)
+    assert resumed["writer"]["key"] == WRITER.key
+    assert resumed["configVersion"] == NO_REWRITE.version
+    assert resumed["promptVersion"] == NO_REWRITE.prompt_version
+    assert resumed["promptHash"] == NO_REWRITE.prompt_hash
+    assert resumed["glossaryVersion"] == gloss.version()
+    assert resumed["glossary"] == gloss.record_entries(
+        runner.select(NO_REWRITE, raw, ids="20260001").sources[20260001].glossary
+    )
+    assert rule_glossary(record) == resumed["glossary"]
+    assert record["generated"]["promptHash"] == before["generated"]["promptHash"]
     assert record["generated"]["usage"]["calls"] == before["generated"]["usage"]["calls"] + 2
     assert set(record["texts"]) == set(LANGS) and record["checks"]["ai"]
     assert "translated" in runner.GENERATED_LABELS
@@ -531,6 +798,134 @@ def test_resume_needs_an_untouched_text_of_the_same_writer(api, raw, tmp_path): 
         assert not translation_resumable(other, NO_REWRITE, WRITER.key)
 
 
+def test_rules_after_resume_use_the_glossary_of_the_translation():
+    """glossary_term (und glossary_form, german_word) prüfen fr und it gegen die Liste, mit der
+    übersetzt wurde: nach dem Nachholen resumed.glossary, sonst generated.glossary."""
+    record = _record(
+        {
+            "de": {"summary": ["Das Bundesamt für Gesundheit (BAG) prüft."]},
+            "fr": {"summary": ["L'office examine."]},
+        }
+    )
+
+    def terms(r):
+        found = rule_findings(r, SETTINGS)
+        return [
+            (x["lang"], x["text"], x["sentence"]) for x in found if x["check"] == "glossary_term"
+        ]
+
+    record["generated"] = {"glossary": []}
+    assert rule_glossary(record) == [] and terms(record) == []
+    today = gloss.record_entries(SRC.glossary)
+    record["generated"]["translation"] = {"from": "de", "resumed": {"glossary": today}}
+    assert rule_glossary(record) == today and terms(record) == [("fr", "summary", 1)]
+    # Eine leere Liste der Übersetzung gilt auch (nicht die Liste beim Schreiben)
+    record["generated"]["glossary"] = today
+    record["generated"]["translation"]["resumed"]["glossary"] = []
+    assert rule_glossary(record) == [] and terms(record) == []
+    del record["generated"]["translation"]["resumed"]
+    assert terms(record) == [("fr", "summary", 1)]
+
+
+def _failing_translation(log: list, state: dict) -> httpx.MockTransport:
+    """Wie _server, aber Übersetzungen ohne gültige Antwort, solange state["fail"] gilt."""
+    inner = _server(log, lambda n: [], first=lambda: _unknown_fact("summaryEasy"), fix=_no_fix)
+
+    def handler(request):
+        body = json.loads(request.content)
+        if state["fail"] and "Du übersetzt" in body["messages"][0]["content"]:
+            log.append(body)
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [{"message": {"content": "keine Antwort"}}],
+                    "usage": {"prompt_tokens": 100, "completion_tokens": 50},
+                },
+            )
+        return inner.handle_request(request)
+
+    return httpx.MockTransport(handler)
+
+
+def _run_no_rewrite(settings, raw, content):  # noqa: F811
+    return runner.run(
+        settings,
+        runner.select(settings, raw, ids="20260001"),
+        WRITER,
+        settings.model("mistral-small-4"),
+        no_lms=True,
+        content=content,
+    )
+
+
+def test_failed_resume_is_noted_and_waits_for_new_prompts(api, raw, tmp_path):  # noqa: F811
+    """Keine gültige Antwort beim Nachholen: Fehlversuch mit Datum und promptHash in der Datei,
+    Verbrauch im Kostendeckel und in generated.usage; der nächste Lauf versucht es mit denselben
+    Prompts nicht wieder, mit anderen schon (Review R10)."""
+    log: list = []
+    state = {"fail": False}
+    api["transport"] = _failing_translation(log, state)
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    before = store.load(20260001, content)
+    state["fail"] = True
+    log.clear()
+    result = _run_no_rewrite(NO_REWRITE, raw, content)
+    calls = len(log)
+    assert calls >= 2 and set(_systems(log)) == {"translate"}
+    assert result.generated[20260001] == "translate_failed"
+    assert result.checked[20260001] == "untranslated"
+    assert result.budget.per_model[WRITER.key].calls == calls
+    record = store.load(20260001, content)
+    translation = record["generated"]["translation"]
+    failed = translation["resumeFailed"]
+    assert translation["skipped"] == before["generated"]["translation"]["skipped"]
+    assert failed["promptHash"] == NO_REWRITE.prompt_hash and failed["date"]
+    assert failed["usage"]["calls"] == calls and failed["error"]
+    assert record["generated"]["usage"]["calls"] == before["generated"]["usage"]["calls"] + calls
+    assert record["texts"] == before["texts"] and "resumed" not in translation
+    assert "translate_failed" in runner.GENERATED_LABELS
+    # Gleiche Prompts: kein neuer Versuch
+    log.clear()
+    result = _run_no_rewrite(NO_REWRITE, raw, content)
+    assert log == [] and result.generated[20260001] == "skipped"
+    assert result.checked[20260001] == "untranslated"
+    assert not translation_resumable(record, NO_REWRITE, WRITER.key)
+    # Andere Prompts: wieder nachholen; danach fällt der Fehlversuch weg
+    prompts = dict(NO_REWRITE.prompts, translate=NO_REWRITE.prompts["translate"] + "\n")
+    other = TextSettings(raw=NO_REWRITE.raw, prompts=prompts)
+    assert other.prompt_hash != NO_REWRITE.prompt_hash
+    assert translation_resumable(record, other, WRITER.key)
+    state["fail"] = False
+    result = _run_no_rewrite(other, raw, content)
+    assert result.generated[20260001] == "translated"
+    after = store.load(20260001, content)["generated"]["translation"]
+    assert "resumeFailed" not in after and "skipped" not in after
+    assert after["resumed"]["promptHash"] == other.prompt_hash
+
+
+def test_resume_waits_for_the_budget(api, raw, tmp_path):  # noqa: F811
+    """Erschöpfter Kostendeckel: kein Auftrag, Ergebnis budget, Datei unverändert."""
+    log: list = []
+    api["transport"] = _server(
+        log, lambda n: [], first=lambda: _unknown_fact("summaryEasy"), fix=_no_fix
+    )
+    content = tmp_path / "content"
+    _run(WHOLE, raw, content)
+    before = store.load(20260001, content)
+    raw_ = json.loads(json.dumps(NO_REWRITE.raw))
+    raw_["budget"]["max_chf_per_run"] = 0
+    tight = TextSettings(raw=raw_, prompts=NO_REWRITE.prompts)
+    assert translation_resumable(apply_rule_checks(copy.deepcopy(before), tight), tight, WRITER.key)
+    log.clear()
+    result = _run_no_rewrite(tight, raw, content)
+    assert log == [] and result.budget.reached
+    assert result.generated[20260001] == "budget" and result.checked[20260001] == "budget"
+    after = store.load(20260001, content)
+    assert after["texts"] == before["texts"]
+    assert after["generated"]["translation"] == before["generated"]["translation"]
+
+
 def test_failed_resume_keeps_the_file(api, raw, tmp_path):  # noqa: F811
     log: list = []
     api["transport"] = _server(
@@ -554,10 +949,9 @@ def test_failed_resume_keeps_the_file(api, raw, tmp_path):  # noqa: F811
 # --- zu wenig amtlicher Text (K44) -------------------------------------------------------------
 
 
-def test_thin_source_gets_no_job_until_the_source_changes(api, raw, tmp_path):  # noqa: F811
-    sel = runner.select(SETTINGS, raw, ids="20260001")
-    src = sel.sources[20260001]
-    existing = {
+def _thin(src: BusinessSource) -> dict:
+    """Datei eines Geschäfts mit zu wenig geprüften Fakten bei gleicher Quelle."""
+    return {
         "id": 20260001,
         "number": src.number,
         "title": dict(src.title),
@@ -569,6 +963,12 @@ def test_thin_source_gets_no_job_until_the_source_changes(api, raw, tmp_path):  
         "generated": {"writer": {"key": WRITER.key}, "promptVersion": SETTINGS.prompt_version},
         "error": "nur 1 geprüfte Fakten",
     }
+
+
+def test_thin_source_gets_no_job_until_the_source_changes(api, raw, tmp_path):  # noqa: F811
+    sel = runner.select(SETTINGS, raw, ids="20260001")
+    src = sel.sources[20260001]
+    existing = _thin(src)
     assert too_few_facts(existing, SETTINGS) == 1
     assert decide(existing, src, WRITER, SETTINGS, force=False) == "thin_source"
     assert decide(existing, src, WRITER, SETTINGS, force=True) == "generate"
@@ -594,3 +994,20 @@ def test_thin_source_gets_no_job_until_the_source_changes(api, raw, tmp_path):  
     assert log == [] and result.generated[20260001] == "thin_source"
     assert store.load(20260001, content)["error"] == "nur 1 geprüfte Fakten"
     assert "thin_source" in runner.GENERATED_LABELS
+
+
+def test_thin_source_in_generate_many(api, raw, tmp_path):  # noqa: F811
+    """Auch `monitor texts generate` (generate_many) gibt keinen Auftrag (Review R13)."""
+    sel = runner.select(SETTINGS, raw, ids="20260001")
+    content = tmp_path / "content"
+    store.write(_thin(sel.sources[20260001]), content)
+    log: list = []
+    api["transport"] = _server(log, lambda n: [])
+    out = runner.generate_many(sel, SETTINGS, WRITER, Budget(None), content=content, no_lms=True)
+    assert out == {20260001: "thin_source"} and log == []
+    assert store.load(20260001, content)["error"] == "nur 1 geprüfte Fakten"
+    # Mit force schreibt generate_many trotzdem
+    out = runner.generate_many(
+        sel, SETTINGS, WRITER, Budget(None), force=True, content=content, no_lms=True
+    )
+    assert out[20260001] in ("generated", "error") and log

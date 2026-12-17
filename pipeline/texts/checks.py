@@ -26,6 +26,18 @@ PERSON_NAME = "person_name"
 AI_OUTDATED = "ai_check_outdated"
 # Grund einer Sperre (review.reasons): Übersetzung älter als die Bearbeitung in de (0.19.5)
 TRANSLATION_STALE = "translation_stale"
+# Fehler eines Geschäfts mit zu wenig geprüften Fakten (facts.min), meist zu wenig amtlicher
+# Text (Petitionen mit nur einem Titel). Einzige Quelle für Schreiben (generate_record), Lesen
+# (facts_error_count: decide, too_few_facts, Dashboard) und Doku (docs/texte.md, error).
+FACTS_ERROR = "nur {n} geprüfte Fakten"
+_FACTS_ERROR = re.compile(re.escape(FACTS_ERROR).replace(re.escape("{n}"), r"(\d+)"))
+
+
+def facts_error_count(error: str | None) -> int | None:
+    """Anzahl Fakten, wenn error genau FACTS_ERROR mit einer ganzen Zahl ist, sonst None."""
+    m = _FACTS_ERROR.fullmatch(str(error or ""))
+    return int(m.group(1)) if m else None
+
 
 # Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
 # Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
@@ -731,22 +743,37 @@ def _in_quotes(word: str, quotes: list[str]) -> bool:
 
 
 def _banned_hits(
-    patterns: list[str], text: str, title: str, quotes: list[str], attributed: bool
+    terms: list[dict], text: str, title: str, quotes: list[str], attributed: bool
 ) -> list[str]:
     """banned_term (seit 0.20.3, Entscheid der Redaktion vom 17.12.2026, K42): wie
-    _term_hits, aber ein Treffer ist erlaubt, wenn der Satz zuschreibt (attributed) und das
-    ganze Wort des Treffers wörtlich in einem Zitat eines Belegs des Satzes steht (quotes).
+    _term_hits, aber ein Treffer ist erlaubt, wenn der Satz zuschreibt (attributed,
+    saying_pattern) und das ganze Wort des Treffers wörtlich in einem Zitat eines Belegs des
+    Satzes steht (quotes). Nie bei einem Muster mit from_quote false (Rechtschreibung, «ß»).
     Gemeldet wird pro Muster der erste Treffer, der nicht erlaubt ist."""
     hits = []
-    for p in patterns:
+    for t in terms:
+        p = t["term"]
         if re.search(p, title, flags=re.IGNORECASE):
             continue
+        exempt = attributed and t.get("from_quote", True) is not False
         for m in re.finditer(p, text, flags=re.IGNORECASE):
-            if attributed and _in_quotes(_whole_words(text, m.start(), m.end()), quotes):
+            if exempt and _in_quotes(_whole_words(text, m.start(), m.end()), quotes):
                 continue
             hits.append(m.group(0))
             break
     return hits
+
+
+def saying_pattern(words_: Iterable[str]) -> re.Pattern | None:
+    """Wörter des Sagens und Forderns (attribution.saying_words, seit 0.20.3, K42) als ganze
+    Wörter: ohne Buchstabe, Ziffer oder _ davor und danach, ohne Gross-/Kleinschreibung, für
+    den Satz nach der Vereinheitlichung der Zitate (source.normalize). «laut» trifft «lautet»
+    nicht. None ohne Wörter."""
+    forms = sorted({normalize(str(w)) for w in words_ if str(w).strip()}, key=len, reverse=True)
+    if not forms:
+        return None
+    alternatives = "|".join(re.escape(w) for w in forms)
+    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", re.IGNORECASE)
 
 
 def _without(text: str, phrases: list[str]) -> str:
@@ -920,6 +947,12 @@ def rule_findings(
         for lang, words_ in (attribution.get("markers") or {}).items()
         if words_
     }
+    # Zuschreibung für die Ausnahme bei banned_term: nur Wörter des Sagens und Forderns, als
+    # ganze Wörter (seit 0.20.3, K42); missing_attribution nutzt weiter markers
+    saying = {
+        lang: saying_pattern(words_)
+        for lang, words_ in (attribution.get("saying_words") or {}).items()
+    }
 
     # Belegmarken, die nach dem Schreiben im Text blieben (markers.py): eigener Befund,
     # ohne Folgebefunde aus den Ziffern («f1») oder Wörtern der Marke.
@@ -1073,9 +1106,10 @@ def rule_findings(
                     )
                 allowed = settings.allowed_phrases(lang)
                 plain, plain_title = _without(text, allowed), _without(title, allowed)
-                banned = [t["term"] for t in settings.banned_terms(lang)]
+                banned = settings.banned_terms(lang)
                 quotes = [facts[i].get("quote") or "" for i in ids if i in facts]
-                attributed = bool(marker and marker.search(text))
+                says = saying.get(lang)
+                attributed = bool(says and says.search(normalize(text)))
                 softened: list[str] = []
                 if hits := _banned_hits(banned, plain, plain_title, quotes, attributed):
                     if lang == settings.languages[0] or (kind, n) in banned_base:
@@ -1207,6 +1241,18 @@ def rule_findings(
     return f
 
 
+def rule_glossary(record: dict) -> list[dict]:
+    """Begriffsliste der Regeln, die fr und it mit dem deutschen Satz vergleichen
+    (glossary_term, glossary_form, german_word): die Liste, mit der übersetzt wurde. Nach einer
+    nachgeholten Übersetzung (seit 0.20.3, K43) generated.translation.resumed.glossary, sonst
+    generated.glossary (die Liste beim Schreiben)."""
+    gen = record.get("generated") or {}
+    resumed = (gen.get("translation") or {}).get("resumed") or {}
+    if "glossary" in resumed:
+        return list(resumed.get("glossary") or [])
+    return list(gen.get("glossary") or [])
+
+
 def german_word_findings(
     record: dict, settings: TextSettings, source: BusinessSource
 ) -> list[dict]:
@@ -1223,7 +1269,7 @@ def german_word_findings(
     min_chars = int(cfg.get("min_chars", 3))
     endings = tuple(str(x).casefold() for x in cfg.get("endings") or [])
     ignore = cfg.get("ignore") or {}
-    entries = ((record.get("generated") or {}).get("glossary")) or []
+    entries = rule_glossary(record)
     base = settings.languages[0]
     out = []
     for lang in settings.languages[1:]:
@@ -1304,7 +1350,7 @@ def glossary_form_findings(
     """glossary_form (0.18.0): Bezeichnung der Begriffsliste in fr oder it abgekürzt oder ein
     Gattungswort gross geschrieben (Audit vom 16.12.2026: «Une Mo. demande», «au Parl», «le
     Rejet de la Motion»). Für jede Zielsprache und jeden Text mit gleich vielen Sätzen in de
-    und der Zielsprache, Satz Nummer n, Einträge aus generated.glossary:
+    und der Zielsprache, Satz Nummer n, Einträge aus rule_glossary:
     - Abkürzung: Die Abkürzung eines Eintrags in der Zielsprache steht im Satz (ganzes Wort,
       genau so geschrieben, nicht direkt in Klammern wie «Berne (BE)»), und der deutsche Satz
       Nummer n enthält die deutsche Abkürzung desselben Eintrags nicht (hat der Eintrag keine
@@ -1316,7 +1362,7 @@ def glossary_form_findings(
       demselben nächsten Wort steht so mitten in einem Satz der Rohdaten der Zielsprache
       (amtlicher Titel, Geschäftstyp, Urheberschaft, Behörde, Quellfelder).
     Ein Befund pro Satz, Abkürzungen und Wörter in der Reihenfolge der Begriffsliste."""
-    entries = ((record.get("generated") or {}).get("glossary")) or []
+    entries = rule_glossary(record)
     if not entries:
         return []
     generic = set((settings.raw.get("glossary_form") or {}).get("generic_fields") or [])
@@ -1446,6 +1492,9 @@ def office_form_findings(
     if not entries:
         return []
     langs = settings.languages
+    # Belegmarken weg wie bei den übrigen Satzregeln (seit 0.20.3): «Bundesamt für Gesundheit
+    # [f1] (BAG)» ist «Vollname (Kürzel)»
+    marker_rx = marker_pattern(["title", *settings.source_fields])
     out = []
     for lang in langs:
         listed = [e for e in entries if e.get(lang)]
@@ -1466,7 +1515,7 @@ def office_form_findings(
             introduced: set[int] = set()
             seen_old: set[int] = set()
             for n, s in enumerate(_sentences(record, lang, kind), start=1):
-                text = normalize(s.get("text", ""))
+                text = normalize(marker_rx.sub(" ", s.get("text", "")))
                 spans = _office_spans(text, listed, lang, lang == langs[0])
                 named = {x[2] for x in spans}
                 parts: list[str] = []
@@ -1518,11 +1567,11 @@ def office_form_findings(
 
 
 def glossary_findings(record: dict, settings: TextSettings) -> list[dict]:
-    """glossary_term: Ein Begriff der Begriffsliste des Geschäfts (generated.glossary) steht
+    """glossary_term: Ein Begriff der Begriffsliste des Geschäfts (rule_glossary) steht
     im deutschen Satz, aber die fr- oder it-Fassung desselben Satzes (gleicher Text, gleiche
     Nummer) nennt weder den amtlichen Namen noch die amtliche Abkürzung. Nur wenn beide
     Fassungen gleich viele Sätze haben. Ein Befund pro Satz und Eintrag."""
-    entries = ((record.get("generated") or {}).get("glossary")) or []
+    entries = rule_glossary(record)
     if not entries:
         return []
     base = settings.languages[0]

@@ -27,8 +27,10 @@ from pathlib import Path
 from ..paths import DATA
 from . import glossary as gloss
 from .checks import (
+    FACTS_ERROR,
     ai_current,
     apply_rule_checks,
+    facts_error_count,
     fail_findings,
     hand_languages,
     intervened_kinds,
@@ -279,19 +281,15 @@ def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, st
 
 
 NAME_IN_FACT = "Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen"
-# Fehler eines Geschäfts mit zu wenig geprüften Fakten (facts.min), meist zu wenig amtlicher
-# Text (Petitionen mit nur einem Titel). Dashboard und decide lesen ihn (too_few_facts).
-FACTS_ERROR = "nur {n} geprüfte Fakten"
-_FACTS_ERROR = re.compile(r"nur (\d+) geprüfte Fakten")
 
 
 def too_few_facts(record: dict | None, settings: TextSettings) -> int | None:
-    """Anzahl geprüfter Fakten, wenn record["error"] genau FACTS_ERROR ist und die Zahl unter
-    facts.min liegt, sonst None (seit texts.yaml 0.20.3, K44)."""
-    m = _FACTS_ERROR.fullmatch(str((record or {}).get("error") or ""))
-    if not m or int(m.group(1)) >= settings.raw["facts"]["min"]:
+    """Anzahl geprüfter Fakten, wenn record["error"] genau FACTS_ERROR (checks.py) ist und die
+    Zahl unter facts.min liegt, sonst None (seit texts.yaml 0.20.3, K44)."""
+    n = facts_error_count((record or {}).get("error"))
+    if n is None or n >= settings.raw["facts"]["min"]:
         return None
-    return int(m.group(1))
+    return n
 
 
 def verify_facts(
@@ -561,13 +559,18 @@ def translation_resumable(record: dict | None, settings: TextSettings, writer_ke
     """Übersetzung nachholen (seit texts.yaml 0.20.3, Entscheid der Redaktion vom 17.12.2026,
     K43)? Wahr, wenn die Übersetzung ausgelassen wurde (generated.translation.skipped), die
     Datei kein error hat, deutsche Sätze, review.status unreviewed, keinen Eingriff von Hand
-    (review.kinds approved oder rejected) und das Schreibmodell writer_key, und wenn
-    untranslated_reason mit den heutigen Regeln keinen Grund mehr nennt. Die Befunde in
-    checks.rules müssen vorher mit den heutigen Regeln gerechnet sein (apply_rule_checks)."""
+    (review.kinds approved oder rejected) und das Schreibmodell writer_key, wenn kein
+    Fehlversuch mit den heutigen Prompts festgehalten ist (translation.resumeFailed.promptHash
+    gleich settings.prompt_hash) und wenn untranslated_reason mit den heutigen Regeln keinen
+    Grund mehr nennt. Die Befunde in checks.rules müssen vorher mit den heutigen Regeln
+    gerechnet sein (apply_rule_checks)."""
     if not record:
         return False
     gen = record.get("generated") or {}
-    if not (gen.get("translation") or {}).get("skipped") or record.get("error"):
+    translation = gen.get("translation") or {}
+    if not translation.get("skipped") or record.get("error"):
+        return False
+    if (translation.get("resumeFailed") or {}).get("promptHash") == settings.prompt_hash:
         return False
     if not any((record.get("texts") or {}).get(settings.base_language, {}).values()):
         return False
@@ -585,15 +588,26 @@ def resume_translation(
     writer: Model,
     client: LlmClient,
     names=None,
+    writer_info: dict | None = None,
+    today: str | None = None,
 ) -> dict:
     """Holt eine ausgelassene Übersetzung nach (translation_resumable) und gibt die neue Fassung
     zurück: Alle Textarten werden übersetzt wie nach dem Schreiben (translate_record, danach
-    Regeln und einmal neue Übersetzung bei Regelbefunden), translation.skipped fällt weg,
-    generated.translation.resumed hält Datum, den früheren Grund und den Verbrauch fest (P8),
-    generated.usage zählt ihn dazu. Die KI-Prüfung folgt im Lauf wie bei jedem ungeprüften
-    Text. Liefert die Übersetzung keine gültige Antwort, geht der ModelError mit dem ganzen
-    Verbrauch (e.usage) an den Aufrufer, und die Datei bleibt, wie sie war (gearbeitet wird an
-    einer Kopie); ebenso AnswerPending im Ablauf «chat»."""
+    Regeln und einmal neue Übersetzung bei Regelbefunden), translation.skipped und ein früherer
+    translation.resumeFailed fallen weg.
+
+    generated.translation.resumed hält den Auftrag fest wie generated das Schreiben (P8): date,
+    skipped (der frühere Grund), writer (Modell wie generated.writer), configVersion,
+    promptVersion, promptHash, glossaryVersion, glossary (die heutige Begriffsliste des
+    Geschäfts, mit der übersetzt wurde, auch leer) und usage. Die übrigen Angaben unter
+    generated bleiben die des Schreibens. Die Regeln, die fr und it mit dem deutschen Satz
+    vergleichen, nehmen danach resumed.glossary (checks.rule_glossary). generated.usage zählt
+    den Verbrauch dazu. Die KI-Prüfung folgt im Lauf wie bei jedem ungeprüften Text.
+
+    Liefert die Übersetzung keine gültige Antwort, geht der ModelError mit dem ganzen
+    Verbrauch (e.usage) an den Aufrufer, und die übergebene Datei bleibt, wie sie war
+    (gearbeitet wird an einer Kopie; den Fehlversuch hält resume_failed fest); ebenso
+    AnswerPending im Ablauf «chat»."""
     record = copy.deepcopy(record)
     usage = Usage()
     previous = record["generated"]["translation"].get("skipped")
@@ -603,13 +617,46 @@ def resume_translation(
     except ModelError as e:
         usage.add(e.usage)
         raise ModelError(str(e), usage) from e
-    resumed = {"date": date.today().isoformat(), "skipped": previous}
+    resumed = {
+        "date": today or date.today().isoformat(),
+        "skipped": previous,
+        "writer": writer_info or writer.describe(),
+        "configVersion": settings.version,
+        "promptVersion": settings.prompt_version,
+        "promptHash": settings.prompt_hash,
+        "glossaryVersion": gloss.version(),
+        "glossary": gloss.record_entries(src.glossary),
+    }
     record["generated"]["translation"]["resumed"] = resumed
     apply_rule_checks(record, settings, src, names)
     retranslate_fails(src, record, settings, writer, client, names, usage)
     resumed["usage"] = usage.as_dict(writer.price)
     record["generated"]["usage"] = _merge_usage(old_usage, usage.as_dict(), writer.price)
     return apply_rule_checks(record, settings, src, names)
+
+
+def resume_failed(
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    error: ModelError,
+    today: str | None = None,
+) -> dict:
+    """Fehlversuch beim Nachholen der Übersetzung (resume_translation ohne gültige Antwort,
+    seit 0.20.3): Kopie der Datei mit generated.translation.resumeFailed {date, promptHash,
+    error, usage}; skipped bleibt, Texte und Prüfungen bleiben, generated.usage zählt den
+    Verbrauch dazu. Mit demselben promptHash versucht kein Lauf es wieder
+    (translation_resumable), erst nach einer Änderung der Prompts."""
+    record = copy.deepcopy(record)
+    gen = record["generated"]
+    gen["translation"]["resumeFailed"] = {
+        "date": today or date.today().isoformat(),
+        "promptHash": settings.prompt_hash,
+        "error": str(error),
+        "usage": error.usage.as_dict(writer.price),
+    }
+    gen["usage"] = _merge_usage(gen.get("usage"), error.usage.as_dict(), writer.price)
+    return record
 
 
 def translation_schema(ids: list[str]) -> dict:
@@ -2509,7 +2556,7 @@ def decide(
     thin_source (seit texts.yaml 0.20.3, Entscheid der Redaktion vom 17.12.2026, K44): Die
     Datei hat error mit zu wenig geprüften Fakten (too_few_facts) und dieselbe Quelle
     (source.hash): kein neuer Auftrag, bis sich die Quelle ändert; die Redaktion schaut solche
-    Geschäfte von Hand an (Text von Hand, seit 0.19.7). force und regenerate schreiben trotzdem.
+    Geschäfte von Hand an (Text von Hand, seit 0.20.1). force und regenerate schreiben trotzdem.
 
     replace_other_writer=False (Lauf `monitor texts run`): Ein fehlerfreier Text eines
     anderen Modells mit gleicher Quelle und Prompt-Version bleibt stehen. Neu schreiben

@@ -156,12 +156,16 @@
 #        Prüfung als gleich (K40). Neue Regel office_form (warn, sperrt nie). Alte Namen wie im
 #        Zitat mit Hinweis auf den heutigen aus der Liste, z. B. «(EZV, heute BAZG)» (K41).
 #        banned_term: erlaubt, wenn das Wort wörtlich im Zitat eines Belegs des Satzes steht und
-#        der Satz zuschreibt (attribution.markers); in fr und it sperrt es nur, wenn auch der
-#        deutsche Satz derselben Nummer einen Befund banned_term hat, sonst Hinweis caution_term
-#        (K42, M3). Ausgelassene Übersetzung (translation.skipped) holt ein normaler Lauf nach,
-#        sobald der Grund mit den heutigen Regeln weg ist (K43). Ein Geschäft mit error «nur N
-#        geprüfte Fakten» bekommt keinen Auftrag mehr, bis sich seine Quelle ändert (K44).
-#        Prompts 13. Bestand bleibt (regenerate.on_prompt_change false).
+#        der Satz zuschreibt (neue Liste attribution.saying_words, ganze Wörter; nie bei
+#        from_quote false, «ß»); in fr und it sperrt es nur, wenn auch der deutsche Satz
+#        derselben Nummer einen Befund banned_term hat, sonst Hinweis caution_term (K42, M3).
+#        office_form ohne Belegmarken. Ausgelassene Übersetzung (translation.skipped) holt ein
+#        normaler Lauf nach, sobald der Grund mit den heutigen Regeln weg ist (K43), mit
+#        translation.resumed (Angaben des Auftrags, Begriffsliste der Übersetzung für
+#        glossary_term, glossary_form, german_word); ein Fehlversuch steht unter
+#        translation.resumeFailed und wiederholt sich erst mit anderem promptHash. Ein Geschäft
+#        mit error «nur N geprüfte Fakten» bekommt keinen Auftrag mehr, bis sich seine Quelle
+#        ändert (K44). Prompts 13. Bestand bleibt (regenerate.on_prompt_change false).
 version: "0.20.3"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
@@ -346,9 +350,10 @@ checks:
     sentence_count: warn          # seit 0.14.0 nur markiert
     sentence_too_long: warn       # einfache Sprache: Wörter pro Satz über der Grenze (0.14.0)
     sentence_over_target: warn    # einfache Sprache: über dem Zielwert, unter der Grenze
-    banned_term: fail             # wertendes Wort; seit 0.19.8 erlaubt, wenn wörtlich im
-                                  # Zitat eines Belegs und zugeschrieben; in fr und it nur mit
-                                  # Befund im deutschen Satz derselben Nummer, sonst caution_term
+    banned_term: fail             # wertendes Wort; seit 0.20.3 erlaubt, wenn wörtlich im
+                                  # Zitat eines Belegs und zugeschrieben (saying_words, nie «ß»);
+                                  # in fr und it nur mit Befund im deutschen Satz derselben
+                                  # Nummer, sonst caution_term
     loaded_term: fail             # Kampfbegriff
     person_name: fail             # Nachname oder voller Name eines Ratsmitglieds (Rohdaten)
     ai_finding: fail              # Befund der KI-Prüfung
@@ -377,7 +382,7 @@ checks:
     # (glossary_form.generic_fields) gross mitten im Satz (0.18.0). warn, nicht fail: Der
     # Bestand vor Prompts 10 hätte sonst gesperrte Textarten.
     glossary_form: warn
-    # Form einer Bundesstelle (0.19.8, K40 und K41): Kürzel ohne Vollname davor, Kürzel in
+    # Form einer Bundesstelle (0.20.3, K40 und K41): Kürzel ohne Vollname davor, Kürzel in
     # teaser oder summaryEasy, mehrdeutiges Kürzel, alter Name ohne den heutigen, Kürzel einer
     # anderen Sprache. Nur Hinweis, sperrt nie (Entscheid der Redaktion vom 17.12.2026).
     office_form: warn
@@ -391,6 +396,16 @@ attribution:
     de: [laut, gemäss, begründung, motion, postulat, initiative, urheber, verlangt, fordert]
     fr: [selon, d'après, développement, motion, postulat, initiative, auteur, demande, texte]
     it: [secondo, motivazione, mozione, postulato, iniziativa, autore, chiede, testo]
+  # Wörter des Sagens und Forderns für die Ausnahme bei banned_term (seit 0.20.3, K42): Ein
+  # Wertungswort aus dem Zitat eines Belegs ist nur erlaubt, wenn eines dieser Wörter als ganzes
+  # Wort im Satz steht (nach der Vereinheitlichung der Zitate, ohne Gross-/Kleinschreibung;
+  # «laut» trifft «lautet» nicht, gebeugte Formen stehen einzeln in der Liste). Eigene Liste,
+  # weil markers als Wortanfang auch «lautet», «Motion» oder «Begründung» treffen.
+  # missing_attribution nutzt weiter markers.
+  saying_words:
+    de: [laut, gemäss, fordert, fordern, verlangt, verlangen, will, wollen, beantragt, beantragen, schreibt, schreiben]
+    fr: [selon, "d'après", demande, demandent, propose, proposent, estime, estiment, veut, veulent]
+    it: [secondo, chiede, chiedono, propone, propongono, ritiene, ritengono, vuole, vogliono]
   # Wendungen der Zuschreibung, wie sie die Übersetzung wiedergibt (Auftrag translate)
   phrases:
     - {de: "laut Begründung", fr: "selon le développement", it: "secondo la motivazione"}
@@ -421,7 +436,7 @@ attribution:
 # Bestand bei neuer prompt_version (0.18.0, Entscheid 16.12.2026, Audit der KI-Texte):
 # on_prompt_change false = ein Text, der nur eine ältere Prompt-Version trägt, wird im Lauf
 # nicht neu geschrieben; neu entstehen nur Texte für Geschäfte ohne Text, bei geänderter
-# Quelle, nach einem Fehler (seit 0.19.8 nicht nach «nur N geprüfte Fakten» bei gleicher Quelle,
+# Quelle, nach einem Fehler (seit 0.20.3 nicht nach «nur N geprüfte Fakten» bei gleicher Quelle,
 # K44) oder mit --force (Messlauf am Prüfsatz). Grund: Der neue Auftrag
 # wird zuerst am Prüfsatz gemessen; den Bestand (rund 595 Geschäfte, rund 10 CHF) schreibt
 # erst ein eigener Entscheid neu. true = wie bis 0.17.1.
@@ -646,7 +661,9 @@ terms:
   # Reguläre Ausdrücke, Gross-/Kleinschreibung egal. Ein Treffer ist erlaubt, wenn der
   # Begriff im amtlichen Titel derselben Sprache steht. «instead» geht auch an das Modell.
   #
-  # banned: wertende Wörter, unabhängig von einer politischen Seite.
+  # banned: wertende Wörter, unabhängig von einer politischen Seite. Seit 0.20.3 (K42) ist ein
+  # Treffer auch erlaubt, wenn er wörtlich im Zitat eines Belegs steht und der Satz zuschreibt
+  # (attribution.saying_words); from_quote: false nimmt ein Muster davon aus (Rechtschreibung).
   banned:
     de:
       - {term: "\\bwichtig", instead: "weglassen oder zuschreiben («laut Bundesrat»)"}
@@ -657,7 +674,7 @@ terms:
       - {term: "glücklicherweise|zum glück", instead: "weglassen"}
       - {term: "skandal", instead: "weglassen"}
       - {term: "\\bchaos", instead: "sachliche Beschreibung"}
-      - {term: "ß", instead: "ss (Schweizer Rechtschreibung)"}
+      - {term: "ß", instead: "ss (Schweizer Rechtschreibung)", from_quote: false}
     fr:
       - {term: "\\bimportante?s?\\b", instead: "omettre ou attribuer (« selon le Conseil fédéral »)"}
       - {term: "\\burgente?s?\\b", instead: "omettre ou attribuer"}

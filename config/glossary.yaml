@@ -13,8 +13,8 @@
 # was fehlt, fehlt (z. B. ein Kürzel, das die Rohdaten nicht belegen).
 #
 # Bundesstellen (Entscheid der Redaktion vom 17.12.2026, K40, Fehleranalyse vom 16.12.2026,
-# Liste der 66 Stellen): eine feste Liste. 16 Stellen, die nur in amtlichen Texten vorkommen,
-# stehen unter «entries» mit Namen und «kind». Die 50 Stellen aus den Feldern
+# Liste der 66 Stellen, dazu 5 aus der Nachprüfung der Rohdaten): eine feste Liste. 21 Stellen,
+# die nur in amtlichen Texten vorkommen, stehen unter «entries» mit Namen und «kind». Die 50 Stellen aus den Feldern
 # drafts.competentAuthorities.authority und drafts.competentOffices.office stehen unter
 # «offices» nur mit Feld, Schlüssel und Merkmalen; ihre Namen kommen aus den Rohdaten und werden
 # hier nicht doppelt geführt. Nicht in der Liste (Name gleich Kürzel oder keine einzelne Stelle):
@@ -22,12 +22,12 @@
 # allgemeine «Staatssekretariat» (1121101), Staatssekretariat EDA (1121102).
 # Merkmale einer Bundesstelle:
 # - kind: Departement, Bundeskanzlei, Staatssekretariat, Amt, Verwaltung, Direktion,
-#   Generalsekretariat, Aufsicht, Kommission, Institut.
+#   Generalsekretariat, Aufsicht, Kommission, Institut, Behörde (Bundesanwaltschaft).
 # - abbreviation_as_name: true, wenn das Kürzel selbst der Name ist und allein stehen darf
 #   (fedpol, swisstopo, armasuisse, Swissmedic, MeteoSchweiz; Frage F3).
 # - ambiguous_abbreviation: Sprachen, in denen das Kürzel mehrdeutig ist; dann nie das Kürzel,
 #   nur der Vollname, und das Kürzel zählt beim Suchen in der Quelle nicht (BK, Caf, ARE, EPA,
-#   BIT, DV; Frage F5).
+#   BIT, DV; Frage F5; nach demselben Massstab BA und BWL, «Betriebswirtschaftslehre»).
 # - former: Schlüssel des Nachfolgers (ein «key» unter entries oder offices), wenn der Name
 #   nicht mehr gilt. Ein Text nennt den alten Namen wie im Zitat, mit kurzem Hinweis auf den
 #   heutigen aus dieser Liste (Entscheid der Redaktion vom 17.12.2026, K41).
@@ -40,8 +40,13 @@
 
 # 0.1.0: Struktur, Bundesrat, Nationalrat, Ständerat (12.12.2026).
 # 0.2.0: Bundesstellen nach fester Liste (Entscheid der Redaktion vom 17.12.2026, K40 und K41):
-#        16 Stellen aus amtlichen Texten unter entries, 50 aus den Feldern der Rohdaten unter
-#        offices, Merkmale kind, abbreviation_as_name, ambiguous_abbreviation, former.
+#        21 Stellen aus amtlichen Texten unter entries (16 aus der Fehleranalyse, dazu
+#        Bundesanwaltschaft, Preisüberwacher, Eidgenössische Postkommission, Eidgenössisches
+#        Nuklearsicherheitsinspektorat, Eidgenössische Revisionsaufsichtsbehörde, alle mit Namen
+#        in de, fr und it aus den Rohdaten), 50 aus den Feldern der Rohdaten unter offices,
+#        Merkmale kind, abbreviation_as_name, ambiguous_abbreviation (auch BWL), former. Deutsche
+#        Namen: letztes Wort auf «er» auch schwach gebeugt («des Eidgenössischen Datenschutz- und
+#        Öffentlichkeitsbeauftragten»).
 version: "0.2.0"
 
 match:
@@ -155,6 +160,43 @@ entries:
     fr: {name: "Institut fédéral de métrologie", abbreviation: "METAS"}
     it: {name: "Istituto federale di metrologia", abbreviation: "METAS"}
     evidence: "Text 23.040 (de «Eidgenössische Institut für Metrologie»)"
+  # Nachprüfung der Rohdaten vom 17.12.2026: nur Stellen, deren Name in de, fr und it belegt ist
+  - key: bundesanwaltschaft
+    kind: Behörde
+    # «BA» ist mehrdeutig: nie das Kürzel, nur der Name
+    ambiguous_abbreviation: [de]
+    de: {name: "Bundesanwaltschaft", abbreviation: "BA"}
+    fr: {name: "Ministère public de la Confédération", abbreviation: "MPC"}
+    it: {name: "Ministero pubblico della Confederazione", abbreviation: "MPC"}
+    evidence: "Text 25.4718 (eingereichter Text, alle drei mit Kürzel), 25.4728"
+  - key: preisueberwacher
+    kind: Aufsicht
+    # Kürzel nur für die Preisüberwachung belegt (22.3976: PUE, SPR, SPr), nicht für den
+    # Preisüberwacher
+    de: {name: "Preisüberwacher"}
+    fr: {name: "Surveillant des prix"}
+    it: {name: "Sorvegliante dei prezzi"}
+    evidence: "Titel 23.4242 (de «durch den Preisüberwacher»), Text 23.3924"
+  - key: postcom
+    kind: Kommission
+    de: {name: "Eidgenössische Postkommission", abbreviation: "PostCom"}
+    fr: {name: "Commission fédérale de la poste", abbreviation: "PostCom"}
+    it: {name: "Commissione federale delle poste", abbreviation: "PostCom"}
+    evidence: "Text 24.3684 (Stellungnahme des Bundesrats, alle drei mit Kürzel)"
+  - key: nuklearsicherheitsinspektorat
+    kind: Aufsicht
+    # Kürzel (de ENSI, fr und it IFSN) stehen in keinem amtlichen Text der Rohdaten
+    de: {name: "Eidgenössisches Nuklearsicherheitsinspektorat"}
+    fr: {name: "Inspection fédérale de la sécurité nucléaire"}
+    it: {name: "Ispettorato federale della sicurezza nucleare"}
+    evidence: "Text 25.450 (Begründung; de «das Eidgenössische Nuklearsicherheitsinspektorat»)"
+  - key: revisionsaufsichtsbehoerde
+    kind: Aufsicht
+    # Kürzel (de RAB, fr und it ASR) stehen in keinem amtlichen Text der Rohdaten
+    de: {name: "Eidgenössische Revisionsaufsichtsbehörde"}
+    fr: {name: "Autorité fédérale de surveillance en matière de révision"}
+    it: {name: "Autorità federale di sorveglianza dei revisori"}
+    evidence: "Text 25.450 (Begründung)"
   # Alte Namen, nur in älteren Texten (former: Nachfolger)
   - key: bfm
     kind: Amt
@@ -207,7 +249,7 @@ offices:
   - {field: drafts.competentOffices.office, key: "1121023", kind: Amt, evidence: "Feld 20.4339 (ASTRA)"}
   - {field: drafts.competentOffices.office, key: "1121024", kind: Amt, evidence: "Feld 22.3971 (BAFU)"}
   - {field: drafts.competentOffices.office, key: "1121025", kind: Amt, evidence: "Feld 23.055 (BAV)"}
-  - {field: drafts.competentOffices.office, key: "1121026", kind: Amt, evidence: "Feld 23.056 (BWL)"}
+  - {field: drafts.competentOffices.office, key: "1121026", kind: Amt, ambiguous_abbreviation: [de], evidence: "Feld 23.056 (BWL; de auch «Betriebswirtschaftslehre»)"}
   - {field: drafts.competentOffices.office, key: "1121027", kind: Amt, evidence: "Feld 25.065 (BWO)"}
   - {field: drafts.competentOffices.office, key: "1121028", kind: Amt, evidence: "Feld 25.033 (ZIVI)"}
   - {field: drafts.competentOffices.office, key: "1121029", kind: Amt, evidence: "Feld 25.086 (BAZL)"}
