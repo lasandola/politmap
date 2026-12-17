@@ -167,11 +167,11 @@ checks:
       sentence: 2
       detail: '«Damit sollen Versicherte»: Der Satz schreibt den Zweck (''Damit'') den Versicherten selbst zu, während das Zitat sagt, dass die versicherte Person durch die Wahl einer Einrichtung dies kann – es ist eine Möglichkeit, keine Pflicht oder Zielsetzung für Versicherte.'
     usage:
-      inputTokens: 20851
-      outputTokens: 4281
-      seconds: 29.1
-      calls: 10
-      chf: 0.025354
+      inputTokens: 28131
+      outputTokens: 6605
+      seconds: 147.7
+      calls: 13
+      chf: 0.036694
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -339,11 +339,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22954
-    outputTokens: 3007
-    seconds: 41.5
-    calls: 10
-    chf: 0.005794
+    inputTokens: 30335
+    outputTokens: 3881
+    seconds: 53.9
+    calls: 13
+    chf: 0.007619
     structuredOutput: json_schema
   translation:
     from: de
@@ -382,7 +382,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.2, fr.summaryEasy.6, it.summary.2, it.summary.3, it.summaryEasy.6]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -399,16 +400,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 6842
-        outputTokens: 841
-        seconds: 13.7
+        inputTokens: 7381
+        outputTokens: 874
+        seconds: 12.4
         calls: 3
-        chf: 0.001705
+        chf: 0.001826
         structuredOutput: json_schema
       checker:
-        inputTokens: 7914
-        outputTokens: 1462
-        seconds: 16.9
-        calls: 4
-        chf: 0.009134
+        inputTokens: 7280
+        outputTokens: 2324
+        seconds: 118.6
+        calls: 3
+        chf: 0.01134
         structuredOutput: json_schema

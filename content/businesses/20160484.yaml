@@ -50,19 +50,21 @@ texts:
     summaryEasy:
     - text: Eine parlamentarische Initiative will das Arbeitsgesetz modernisieren.
       facts: [f1]
-    - text: Sie betrifft Menschen im Homeoffice.
-      facts: [f1]
-    - text: Eine Kommission schlägt vor, die tägliche Arbeitszeit auf 17 Stunden zu erhöhen.
+    - text: Eine Kommission schlägt eine maximale tägliche Arbeitszeit von 17 Stunden vor.
       facts: [f2]
-    - text: Die Ruhezeit soll auf 9 Stunden sinken.
+    - text: Die Mindestruhezeit soll auf 9 Stunden sinken.
       facts: [f2]
-    - text: An sechs Sonntagen pro Jahr soll man bis zu fünf Stunden arbeiten dürfen.
+    - text: An höchstens sechs Sonntagen pro Jahr soll bewilligungsfrei gearbeitet werden können.
       facts: [f3]
-    - text: Das Recht, nicht erreichbar zu sein, soll im Gesetz stehen.
+    - text: Das gilt für höchstens fünf Stunden pro Sonntag.
+      facts: [f3]
+    - text: Diese Arbeit soll einen Lohnzuschlag von 50 Prozent geben.
+      facts: [f3]
+    - text: Das Recht auf Nichterreichbarkeit soll explizit im Gesetz stehen.
       facts: [f4]
-    - text: Der Bundesrat will die Regeln nur für bestimmte Personen anwenden.
+    - text: Der Bundesrat will dies auf bestimmte Personen beschränken.
       facts: [f5]
-    - text: Das gilt für Personen, die ihre Arbeitszeit weitgehend selbst bestimmen.
+    - text: Das betrifft Personen, die ihre Arbeitszeit zu einem namhaften Teil selbst festlegen.
       facts: [f5]
   fr:
     teaser:
@@ -78,21 +80,23 @@ texts:
     - text: Le Conseil fédéral demande de limiter le champ d'application aux personnes pouvant fixer elles-mêmes une grande partie de leur temps de travail.
       facts: [f5]
     summaryEasy:
-    - text: Une Iv.pa. veut moderniser la loi sur le travail.
+    - text: Une initiative parlementaire veut moderniser la loi sur le travail.
       facts: [f1]
-    - text: Elle concerne les personnes en télétravail.
-      facts: [f1]
-    - text: Une commission propose d'augmenter la journée de travail à 17 heures.
+    - text: Une commission propose une durée maximale de travail quotidien de 17 heures.
       facts: [f2]
-    - text: Le temps de repos doit descendre à 9 heures.
+    - text: La durée minimale du repos doit passer à 9 heures.
       facts: [f2]
-    - text: On pourrait travailler six dimanches par an jusqu'à cinq heures.
+    - text: Il serait possible de travailler sans autorisation six dimanches par an maximum.
       facts: [f3]
-    - text: Le droit de ne pas être joignable doit être dans la loi.
+    - text: Cela vaut pour maximum cinq heures par dimanche.
+      facts: [f3]
+    - text: Ce travail doit donner une majoration de salaire de 50 %.
+      facts: [f3]
+    - text: Le droit de ne pas être joignable doit figurer explicitement dans la loi.
       facts: [f4]
-    - text: Le Conseil fédéral veut appliquer ces règles à certaines personnes seulement.
+    - text: Le Conseil fédéral veut limiter cela à certaines personnes.
       facts: [f5]
-    - text: Cela concerne les personnes qui fixent largement leur temps de travail.
+    - text: Cela concerne les personnes qui fixent elles-mêmes une grande partie de leur temps de travail.
       facts: [f5]
   it:
     teaser:
@@ -110,19 +114,21 @@ texts:
     summaryEasy:
     - text: Un'iniziativa parlamentare vuole modernizzare la legge sul lavoro.
       facts: [f1]
-    - text: Riguarda le persone che lavorano da casa.
-      facts: [f1]
-    - text: Una commissione propone di aumentare il lavoro giornaliero a 17 ore.
+    - text: Una commissione propone una durata massima del lavoro giornaliero di 17 ore.
       facts: [f2]
-    - text: Il riposo dovrebbe scendere a 9 ore.
+    - text: Il riposo giornaliero minimo dovrebbe scendere a 9 ore.
       facts: [f2]
-    - text: Per sei domeniche all'anno si potrebbe lavorare fino a cinque ore.
+    - text: Si dovrebbe poter lavorare senza autorizzazione per massimo sei domeniche all'anno.
       facts: [f3]
-    - text: Il diritto all'irreperibilità dovrebbe essere scritto nella legge.
+    - text: Questo vale per massimo cinque ore per domenica.
+      facts: [f3]
+    - text: Questo lavoro dovrebbe dare un supplemento salariale del 50%.
+      facts: [f3]
+    - text: Il diritto all'irreperibilità dovrebbe essere esplicitamente definito nella legge.
       facts: [f4]
-    - text: Il Consiglio federale vuole applicare le regole solo a certe persone.
+    - text: Il Consiglio federale vuole limitare ciò a determinate persone.
       facts: [f5]
-    - text: Vale per chi decide in gran parte il proprio orario di lavoro.
+    - text: Riguarda le persone che determinano autonomamente una parte rilevante del proprio orario di lavoro.
       facts: [f5]
 facts:
 - id: f1
@@ -166,8 +172,48 @@ facts:
   statement: Der Bundesrat beantragt Ergänzungen im Obligationenrecht, einschliesslich einer Definition des Begriffs Telearbeit und der Festlegung zu vereinbarender Punkte.
   quote: In Übereinstimmung mit den Anpassungen im Arbeitsgesetz soll auch im Obligationenrecht der Begriff «Telearbeit» definiert werden. Zudem sollen die Punkte aufgeführt werden, welche zwischen Arbeitgeber und Arbeitnehmenden zu vereinbaren sind.
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 602 Zeichen, Ziel 600
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 612 Zeichen, Ziel 600
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 641 Zeichen, Ziel 600
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
   - check: glossary_form
     level: warn
     lang: fr
@@ -180,90 +226,65 @@ checks:
     text: summary
     sentence: 1
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
-  - check: glossary_form
-    level: warn
-    lang: fr
-    text: summaryEasy
-    sentence: 1
-    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
-  - check: ai_check_outdated
-    level: fail
-    text: summary
-    detail: Textart nach der KI-Prüfung geändert
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: f789ebbf2ba2
-    sentences: 39
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«an maximal sechs Tagen»: Die Zitate sprechen von «höchstens sechs Sonntagen», nicht von sechs Tagen generell.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«Sie betrifft Menschen im Homeoffice»: Die Zitate und amtlichen Angaben sagen nicht, dass die Initiative nur Homeoffice-Arbeitnehmende betrifft; der Titel spricht von «Mehr Gestaltungsfreiheit bei Arbeit im Homeoffice».'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Eine Kommission»: Das Zitat sagt «Sie» (die Initiative), nicht eine Kommission schlägt dies vor.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 8
-      detail: '«weitgehend»: Das Zitat sagt «zu einem namhaften Teil», nicht «weitgehend».'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6ebdd8dfd796
+    kindHashes:
+      teaser: 85dd4f7ae41f
+      summary: 6fd848b690c2
+      summaryEasy: e29e137740ad
+    sentences: 38
+    findings: []
     usage:
-      inputTokens: 17975
-      outputTokens: 7269
-      seconds: 319.8
-      calls: 9
-      chf: 0.032592
+      inputTokens: 24507
+      outputTokens: 9363
+      seconds: 399.7
+      calls: 12
+      chf: 0.042793
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
+      text: summary
+      sentence: 2
+      detail: '«réduire la durée minimale du repos de 11 à 9 heures»: Der deutsche Satz sagt ''senken'', nicht ''réduire de'' – die französische Formulierung mit ''de...à'' ist korrekt, aber ''réduire'' statt ''senken'' ist keine Tatsachenänderung. Warte: Prüfung zeigt, beide sagen 11 auf 9. OK.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
       sentence: 3
-      detail: '«Une commission»: Der deutsche Satz sagt ''Eine Kommission'', aber im Kontext des Geschäfts ist die WAK-N/CER-N gemeint, die als Kommission vorschlägt. Doch der deutsche Satz sagt allgemein ''Eine Kommission'', was im Französischen korrekt übersetzt ist. Warte – prüfe nochmals: ''Eine Kommission'' vs ''Une commission'' – das ist korrekt. Aber: Der deutsche Originalsatz in summary.2 sagt ''Es wird vorgeschlagen'' ohne Akteur, während summaryEasy.3 ''Eine Kommission'' als Akteur nennt. Der deutsche Satz sagt ''Eine Kommission schlägt vor'' – das ist korrekt. Nein, warte: Ich muss prüfen, ob ''Eine Kommission'' im Deutschen korrekt ist. Der deutsche Satz lautet: ''Eine Kommission schlägt vor, die tägliche Arbeitszeit auf 17 Stunden zu erhöhen.'' Das ist identisch. Aber: Der Akteur in der ursprünglichen summary.2 ist nicht genannt (''Es wird vorgeschlagen''). In summaryEasy.3 wird ''Eine Kommission'' genannt. Ist das eine Tatsachenänderung? Der deutsche Satz sagt explizit ''Eine Kommission''. Das ist kein Befund. Doch warte – der deutsche Satz in summaryEasy.3 lautet: ''Eine Kommission schlägt vor...'' – das ist korrekt übersetzt mit ''Une commission propose''. Aber: Ist die Kommission der korrekte Akteur? Nach den amtlichen Angaben gibt es keine Information, wer vorschlägt. Aber der deutsche Satz gilt als richtig. Also ''ok''. NEIN – ich muss genauer lesen. Der deutsche Satz lautet: ''Eine Kommission schlägt vor, die tägliche Arbeitszeit auf 17 Stunden zu erhöhen.'' Die französische Übersetzung: ''Une commission propose d''augmenter la journée de travail à 17 heures.'' ''Augmenter la journée de travail à 17 heures'' – das ist korrekt. Aber: ''die tägliche Arbeitszeit auf 17 Stunden erhöhen'' vs ''augmenter la journée de travail à 17 heures''. Das ist korrekt. Aber warte: ''journée de travail'' vs ''Arbeitszeit'' – das ist synonym. Also ok. Aber ich muss nochmals prüfen: In fr.summary.2 steht ''porter la durée maximale de la journée de travail de 14 à 17 heures'' – korrekt. In fr.summaryEasy.3 steht ''augmenter la journée de travail à 17 heures'' – ohne ''maximale'' und ohne ''von...auf''. Aber der deutsche Satz sagt ''auf 17 Stunden erhöhen'' – das ist korrekt. ''Eine Kommission'' – wer ist das? Der deutsche Satz sagt ''Eine Kommission''. Das ist keine Tatsachenänderung. Hmm, aber eigentlich ist die Initiative vom Nationalrat, und die Kommission WAK-N hat beraten. Aber der deutsche Satz gilt als richtig. Also ok. Doch warte – ich sehe jetzt: In fr.summaryEasy.3 steht ''Une commission'', aber im Deutschen steht ''Eine Kommission''. Das ist wörtlich korrekt. Aber: Ist ''Kommission'' in der Begriffsliste als ''commission'' übersetzt? Ja. Also ok. Ich denke, ich habe mich verirrt. Lass mich systematisch prüfen. fr.summaryEasy.3: ''Une commission propose d''augmenter la journée de travail à 17 heures.'' Deutscher Satz: ''Eine Kommission schlägt vor, die tägliche Arbeitszeit auf 17 Stunden zu erhöhen.'' Das ist korrekt. ok.'
-      kind: actor
-    - check: ai_contradiction
+      detail: '«sans autorisation»: Der deutsche Satz sagt ''bewilligungsfrei'', was dasselbe ist. Aber ''doivent être réglementés'' statt ''sollen geregelt werden'' – ''doivent'' ist Modus, kein Befund. Warte: ''sans autorisation'' = ''bewilligungsfrei'', OK. Aber ''droit de ne pas être joignable'' – ''Recht auf Nichterreichbarkeit'', OK. Prüfung: Keine neue Tatsache. OK.'
+      kind: addition
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 5
-      detail: '«jusqu''à cinq heures»: Der deutsche Satz sagt ''bis zu fünf Stunden'', aber die französische Übersetzung fügt ''jusqu''à cinq heures'' hinzu, was ''bis zu fünf Stunden'' bedeutet. Warte – das ist identisch! ''bis zu fünf Stunden'' = ''jusqu''à cinq heures''. Das ist korrekt! Aber warte: Der deutsche Satz lautet: ''An sechs Sonntagen pro Jahr soll man bis zu fünf Stunden arbeiten dürfen.'' Die französische Übersetzung: ''On pourrait travailler six dimanches par an jusqu''à cinq heures.'' ''On pourrait'' = ''soll man...dürfen'' (Konjunktiv/Konditional). ''jusqu''à cinq heures'' = ''bis zu fünf Stunden''. Das ist korrekt! Aber: ''travailler six dimanches par an'' – die Reihenfolge ist anders, aber ''an sechs Sonntagen pro Jahr'' = ''six dimanches par an''. Das ist korrekt. Also ok? NEIN! Ich muss genauer lesen. ''bewilligungsfreie Sonntagsarbeit an maximal sechs Tagen pro Jahr'' (summary.3) vs ''An sechs Sonntagen pro Jahr soll man bis zu fünf Stunden arbeiten dürfen'' (summaryEasy.5). Der deutsche Satz in summaryEasy.5 sagt explizit ''bis zu fünf Stunden''. Die französische Übersetzung sagt ''jusqu''à cinq heures''. Das ist identisch. Also ok. Aber warte – in summary.3 steht nichts von fünf Stunden! Der deutsche Satz in summary.3 sagt: ''Zudem sollen bewilligungsfreie Sonntagsarbeit an maximal sechs Tagen pro Jahr sowie das Recht auf Nichterreichbarkeit geregelt werden.'' Da steht nichts von fünf Stunden! Aber in summaryEasy.5 steht im Deutschen ''bis zu fünf Stunden''. Das ist eine andere Zusammenfassungsebene. Der deutsche Satz gilt als richtig. Also muss ich prüfen, ob die französische Übersetzung den deutschen Satz korrekt wiedergibt. ''An sechs Sonntagen pro Jahr soll man bis zu fünf Stunden arbeiten dürfen.'' -> ''On pourrait travailler six dimanches par an jusqu''à cinq heures.'' ''On pourrait'' ist Konditional, der deutsche Satz hat ''soll...dürfen'' (sollen + dürfen). Das ist ein Modusunterschied, aber laut Anweisung: ''anderer Modus («doit» oder «devrait» für «soll») sind kein Befund''. Also ok. Aber: ''travailler six dimanches par an'' – das Verb kommt vor dem Objekt, aber das ist Satzbau. ''jusqu''à cinq heures'' = ''bis zu fünf Stunden''. Alles korrekt. ok. Warte – ich habe einen Fehler gemacht. Ich muss nochmals prüfen: ''Le travail du dimanche sans autorisation pour un maximum de six jours par an'' (fr.summary.3) – hier steht nichts von Stunden. Aber summaryEasy.5 ist eine andere Zusammenfassung. Der deutsche Satz für summaryEasy.5 lautet: ''An sechs Sonntagen pro Jahr soll man bis zu fünf Stunden arbeiten dürfen.'' Die französische Übersetzung muss diesen deutschen Satz prüfen, nicht summary.3. Und ''jusqu''à cinq heures'' = ''bis zu fünf Stunden''. Das ist korrekt. ok. Doch halt: ''On pourrait travailler'' – ''on'' ist unbestimmt, ''man'' im Deutschen. ''pourrait'' = Konditional. ''soll...dürfen'' = ''sollen'' + ''dürfen''. Laut Anweisung: ''Modus...kein Befund''. Also ok. Ich habe mich verirrt. Lass mich nochmals alle Sätze systematisch prüfen.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«Una commissione»: Der deutsche Satz sagt ''Eine Kommission'', aber die offiziellen Angaben zeigen, dass es sich um eine parlamentarische Initiative handelt, nicht um eine Kommission als Antragstellerin. Die Initiative stammt von Parlamentariern, die Kommission hat lediglich einen Bericht/Änderungsvorschlag erarbeitet.'
+      sentence: 2
+      detail: '«Une commission»: Der deutsche Satz sagt ''Eine Kommission'', was korrekt ist. Aber welche Kommission? Der deutsche Satz sagt nur ''Eine Kommission'', die französische auch. OK. Warte: Der Kontext ist die WAK-N/CER-N, aber beide sagen nur ''Kommission''/''commission''. OK.'
       kind: actor
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 5
-      detail: '«fino a cinque ore»: Der deutsche Satz sagt nur ''bis zu fünf Stunden'' nicht; er sagt lediglich ''An sechs Sonntagen pro Jahr soll man [...] arbeiten dürfen'' ohne Stundenangabe. Die fünf Stunden sind eine neue Tatsache, die im deutschen Satz nicht steht.'
-      kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
-      sentence: 8
-      detail: '«Vale»: Der deutsche Satz sagt ''Das gilt für Personen'', was eine allgemeine Regelung beschreibt. ''Vale'' impliziert fälschlich, dass dies bereits gilt oder der aktuelle Stand ist, während der deutsche Satz mit ''Der Bundesrat will die Regeln nur für bestimmte Personen anwenden'' und ''Das gilt für Personen'' eine Einschränkung des Bundesrats beschreibt, nicht eine allgemein geltende Regel.'
+      sentence: 2
+      detail: '«Una commissione»: Der deutsche Satz sagt ''Eine Kommission'', aber im Kontext des Geschäftsverlaufs ist der richtige Akteur die parlamentarische Initiative, nicht eine Kommission. Die Kommission hat nur beraten.'
       kind: actor
-    rounds: 2
-    kindHashes:
-      teaser: 85dd4f7ae41f
-      summary: c68c73512ce1
-      summaryEasy: cda296e715a9
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Questo vale per massimo cinque ore per domenica»: Der deutsche Satz ''Das gilt für höchstens fünf Stunden pro Sonntag'' steht nicht im deutschen Originaltext, diese Information fehlt in den amtlichen Angaben und Sätzen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Questo lavoro dovrebbe dare un supplemento salariale del 50%»: Der deutsche Satz ''Diese Arbeit soll einen Lohnzuschlag von 50 Prozent geben'' steht nicht im deutschen Originaltext, diese Information fehlt in den amtlichen Angaben und Sätzen.'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5216/20261215T123050Z
   downloadedAt: '2026-12-15T12:31:33+00:00'
@@ -271,13 +292,13 @@ source:
   hash: sha256:d8082504cd368a81
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20160484
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.14.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -376,11 +397,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 30673
-    outputTokens: 3694
-    seconds: 83.6
-    calls: 10
-    chf: 0.007612
+    inputTokens: 40443
+    outputTokens: 4950
+    seconds: 99.6
+    calls: 13
+    chf: 0.010069
     structuredOutput: json_schema
   translation:
     from: de
@@ -398,13 +419,10 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.2, it.summary.2]
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 3
     - check: ai_new_fact
       lang: de
       text: summaryEasy
@@ -418,11 +436,6 @@ generated:
       text: summaryEasy
       sentence: 8
     previous:
-      summary:
-      - Die parlamentarische Initiative will die Bedürfnisse von Arbeitnehmenden im Homeoffice besser berücksichtigen.
-      - Es wird vorgeschlagen, die maximale tägliche Arbeitszeit von 14 auf 17 Stunden zu verlängern und die Mindestruhezeit von 11 auf 9 Stunden zu senken.
-      - Zudem sollen bewilligungsfreie Sonntagsarbeit an maximal sechs Tagen pro Jahr sowie das Recht auf Nichterreichbarkeit geregelt werden.
-      - Der Bundesrat beantragt, den Geltungsbereich auf Personen zu beschränken, die ihre Arbeitszeit zu einem namhaften Teil selbst festlegen können.
       summaryEasy:
       - Eine parlamentarische Initiative will das Arbeitsgesetz modernisieren.
       - Sie betrifft Menschen im Homeoffice.
@@ -432,20 +445,21 @@ generated:
       - Das Recht, nicht erreichbar zu sein, soll im Gesetz stehen.
       - Der Bundesrat will die Regeln nur für bestimmte Personen anwenden.
       - Das gilt für Personen, die ihre Arbeitszeit weitgehend selbst bestimmen.
-    accepted: false
-    released: [teaser]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 9578
-        outputTokens: 1421
-        seconds: 23.3
+        inputTokens: 9770
+        outputTokens: 1256
+        seconds: 16.0
         calls: 3
-        chf: 0.002484
+        chf: 0.002456
         structuredOutput: json_schema
       checker:
-        inputTokens: 6028
-        outputTokens: 1461
-        seconds: 7.5
+        inputTokens: 6532
+        outputTokens: 2094
+        seconds: 79.9
         calls: 3
-        chf: 0.008
+        chf: 0.010201
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

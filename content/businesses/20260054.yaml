@@ -174,11 +174,11 @@ checks:
       sentence: 7
       detail: '«Es ist für»: Der Zitat sagt, der Bundesbeitrag wird für vier verschiedene Zwecke verwendet, nicht nur für unvorhergesehene Kosten. Der Satz behauptet fälschlich, das gesamte Geld sei nur für diesen einen Zweck bestimmt.'
     usage:
-      inputTokens: 20613
-      outputTokens: 5434
-      seconds: 36.8
-      calls: 11
-      chf: 0.02867
+      inputTokens: 27527
+      outputTokens: 7727
+      seconds: 150.3
+      calls: 14
+      chf: 0.039697
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
@@ -344,11 +344,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 24418
-    outputTokens: 3347
-    seconds: 48.9
-    calls: 10
-    chf: 0.006222
+    inputTokens: 32429
+    outputTokens: 4392
+    seconds: 63.1
+    calls: 13
+    chf: 0.008243
     structuredOutput: json_schema
   translation:
     from: de
@@ -397,47 +397,50 @@ generated:
     retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
   firstDate: '2026-12-13'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 1
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 4
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 7
     previous:
-      summary:
-      - Der Bundesrat befürwortet die Austragung der Olympischen und Paralympischen Winterspiele 2038 in der Schweiz.
-      - Er beantragt einen maximalen Bundesbeitrag von 200 Millionen Franken, sofern Kantone und Gemeinden mindestens den gleichen Betrag beisteuern.
-      - Die Mittel fliessen in die Paralympischen Spiele, die ÖV-Nutzung, die Trägerorganisation sowie mögliche, heute noch nicht absehbare Aufwände.
-      - Laut Bundesrat übernimmt der Bund keine Haftung für etwaige Defizite.
       summaryEasy:
-      - Der Bundesrat will die Olympischen und Paralympischen Winterspiele 2038 in der Schweiz.
-      - Der Bund will maximal 200 Millionen Franken bezahlen.
-      - Kantone und Gemeinden müssen mindestens den gleichen Betrag geben.
-      - Das Geld ist für die Paralympischen Spiele, den ÖV und die Trägerorganisation.
-      - Der Bund bezahlt keine Verluste der Spiele.
-    accepted: true
+      - Der Bundesrat steht den Olympischen und Paralympischen Winterspielen 2038 in der Schweiz positiv gegenüber.
+      - Er plant einen Bundesbeitrag von maximal 200 Millionen Franken.
+      - Kantone und Gemeinden müssen mindestens den gleichen Betrag bezahlen.
+      - Das Geld ist für die Mitfinanzierung der Paralympischen Spiele (60 Millionen).
+      - Es ist für die Verbilligung der ÖV-Nutzung (50 Millionen).
+      - Es ist für Aufwände der Trägerorganisation (80 Millionen).
+      - Es ist für unvorhergesehene Kosten (10 Millionen).
+      - Der Bund haftet nicht für mögliche Defizite.
+    accepted: false
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 7992
-        outputTokens: 1350
-        seconds: 25.4
+        inputTokens: 8011
+        outputTokens: 1045
+        seconds: 14.2
         calls: 3
-        chf: 0.002138
+        chf: 0.00202
         structuredOutput: json_schema
       checker:
-        inputTokens: 6420
-        outputTokens: 1798
-        seconds: 12.9
+        inputTokens: 6914
+        outputTokens: 2293
+        seconds: 113.5
         calls: 3
-        chf: 0.009246
+        chf: 0.011027
         structuredOutput: json_schema
