@@ -372,18 +372,119 @@ def _date_text(value: object) -> object:
     return value.isoformat() if isinstance(value, dt.date) else value
 
 
+# Seit config/texts.yaml 0.20.2 (docs/texte.md, Für den Export): Schlüssel eines Eintrags
+# review.kinds[K] im Export in dieser Reihenfolge, translator mit genau diesen Schlüsseln.
+KIND_ENTRY_KEYS = ("date", "languages", "written", "translator")
+TRANSLATOR_KEYS = ("model", "label", "date")
+# Datum der Form JJJJ-MM-TT (nur die Form, Ziffern 0-9)
+DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _day(value: object) -> str | None:
+    """Datum der Form JJJJ-MM-TT: ein Text dieser Form oder ein Datum, wie YAML es ohne
+    Anführungszeichen liest (dann als JJJJ-MM-TT). Ein Zeitpunkt (Datum mit Uhrzeit) ist kein
+    Datum dieser Form; die Doku nennt ihn nicht. None: kein solches Datum."""
+    if isinstance(value, dt.datetime):
+        return None
+    if isinstance(value, dt.date):
+        return value.isoformat()
+    return value if isinstance(value, str) and DAY.fullmatch(value) else None
+
+
+def written_languages(stored: dict, kind: str, released: list[str]) -> list[str]:
+    """written seit config/texts.yaml 0.20.2 (docs/texte.md, Für den Export, Herkunft eines
+    Satzes): die Sprachen L aus H(K), in derselben Reihenfolge, in denen texts[L][K] der Datei
+    mindestens einen Satz hat und jeder Satz hand: true trägt (andere Werte als true gelten wie
+    ein fehlender Schlüssel). Leer: Das Feld fehlt."""
+    texts = stored.get("texts")
+    texts = texts if isinstance(texts, dict) else {}
+    out = []
+    for lang in released:
+        per_kind = texts.get(lang)
+        sents = per_kind.get(kind) if isinstance(per_kind, dict) else None
+        if (
+            isinstance(sents, list)
+            and sents
+            and all(isinstance(s, dict) and s.get("hand") is True for s in sents)
+        ):
+            out.append(lang)
+    return out
+
+
+def translator_entry(stored: dict, kind: str, cfg: dict) -> dict | None:
+    """translator seit config/texts.yaml 0.20.2 (docs/texte.md, Für den Export), ohne die
+    Bedingung an written: E = der letzte Eintrag in review.history (Folge der Liste, nur
+    Objekte) mit kind K und action translated, nach dem kein Eintrag mit action regenerated
+    (gleich welche Textart) mehr folgt. None ohne E, ohne E.model als nicht leeren Text oder
+    ohne E.date als Datum der Form JJJJ-MM-TT. label aus models.<E.writer>.label in
+    config/texts.yaml, wenn E.writer ein Text ist und das Modell dort einen label (nicht
+    leeren Text) hat, sonst E.model. Ein Verlauf, der keine Liste ist, gilt wie ohne Verlauf."""
+    history = (stored.get("review") or {}).get("history")
+    if not isinstance(history, list):
+        return None
+    last = None
+    for entry in history:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("action") == "regenerated":
+            last = None
+        elif entry.get("action") == "translated" and entry.get("kind") == kind:
+            last = entry
+    model = last.get("model") if last is not None else None
+    if not isinstance(model, str) or not model:
+        return None
+    day = _day(last.get("date"))
+    if day is None:
+        return None
+    writer, models = last.get("writer"), cfg.get("models")
+    spec = models.get(writer) if isinstance(writer, str) and isinstance(models, dict) else None
+    label = spec.get("label") if isinstance(spec, dict) else None
+    label = label if isinstance(label, str) and label else model
+    return {"model": model, "label": label, "date": day}
+
+
 def expected_review_kinds(
-    stored: dict, shown: list[str], released: dict[str, list[str]]
+    stored: dict,
+    shown: list[str],
+    released: dict[str, list[str]],
+    langs: tuple[str, ...] = LANGS,
+    cfg: dict | None = None,
 ) -> dict | None:
     """review.kinds im Export: erschienene Textarten mit mindestens einer gültig freigegebenen
-    Sprache, mit date aus der Datei und den Sprachen H(K). None: Das Feld fehlt."""
+    Sprache, mit date aus der Datei und den Sprachen H(K). None: Das Feld fehlt.
+
+    Seit config/texts.yaml 0.20.2 dazu written (written_languages, fehlt wenn leer) und
+    translator (translator_entry), dieser nur mit B (der ersten Sprache) in written und
+    mindestens einer Sprache ausserhalb von written. Schlüssel in der Reihenfolge
+    KIND_ENTRY_KEYS."""
+    cfg = _text_config() if cfg is None else cfg
     entries = (stored.get("review") or {}).get("kinds") or {}
-    out = {
-        kind: {"date": _date_text(entries[kind].get("date")), "languages": released[kind]}
-        for kind in KINDS
-        if kind in shown and released.get(kind)
-    }
+    out = {}
+    for kind in KINDS:
+        if kind not in shown or not released.get(kind):
+            continue
+        entry = {"date": _date_text(entries[kind].get("date")), "languages": released[kind]}
+        written = written_languages(stored, kind, released[kind])
+        if written:
+            entry["written"] = written
+        if langs and langs[0] in written and not set(langs) <= set(written):
+            translator = translator_entry(stored, kind, cfg)
+            if translator is not None:
+                entry["translator"] = translator
+        out[kind] = entry
     return out or None
+
+
+def _key_order(kinds: object) -> dict[str, list[str]]:
+    """Schlüssel jedes Eintrags von review.kinds in ihrer Folge, nur die aus KIND_ENTRY_KEYS
+    (weitere meldet das Schema)."""
+    if not isinstance(kinds, dict):
+        return {}
+    return {
+        str(kind): [k for k in entry if k in KIND_ENTRY_KEYS]
+        for kind, entry in kinds.items()
+        if isinstance(entry, dict)
+    }
 
 
 def fail_findings(stored: dict, cfg: dict) -> list[dict]:
@@ -756,6 +857,89 @@ def _check_review_kinds_form(kinds: object, shown: list[str], langs: tuple[str, 
                 expected="Datum als Text",
                 actual=entry.get("date"),
             )
+        _check_written_form(kind, entry, languages, langs, err)
+    _check_key_order(kinds, err)
+
+
+def _check_written_form(
+    kind: str, entry: dict, languages: object, langs: tuple[str, ...], err
+) -> None:
+    """Form von written und translator seit config/texts.yaml 0.20.2, ohne Datei prüfbar
+    (docs/texte.md, Für den Export): written eine nicht leere Liste ohne Doppel, jede Sprache
+    darin unter languages, in derselben Reihenfolge; translator nur mit B (der ersten Sprache)
+    in written und mindestens einer Sprache ausserhalb von written, mit genau den Schlüsseln
+    model, label, date, alle nicht leere Texte, date in der Form JJJJ-MM-TT. Beide dürfen
+    fehlen (Exporte bis 0.20.1)."""
+    given = languages if isinstance(languages, list) else []
+    written = entry.get("written")
+    if "written" in entry:
+        order = [x for x in given if isinstance(written, list) and x in written]
+        if (
+            not isinstance(written, list)
+            or not written
+            or len(set(map(str, written))) != len(written)
+            or written != order
+        ):
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}.written",
+                "written leer, doppelt, ausserhalb von languages oder in anderer Reihenfolge "
+                "(fehlt, wenn leer)",
+                expected=order or "fehlt",
+                actual=written,
+            )
+    if "translator" not in entry:
+        return
+    mine = [x for x in written if isinstance(x, str)] if isinstance(written, list) else []
+    if not (langs and langs[0] in mine and not set(langs) <= set(mine)):
+        err(
+            "text_review_kinds",
+            f"review.kinds.{kind}.translator",
+            f"translator nur mit {langs[0] if langs else 'de'} in written und mindestens einer "
+            "Sprache ausserhalb von written",
+            expected="fehlt",
+            actual=written,
+        )
+    translator = entry.get("translator")
+    keys = list(translator) if isinstance(translator, dict) else None
+    if keys is None or set(keys) != set(TRANSLATOR_KEYS):
+        err(
+            "text_review_kinds",
+            f"review.kinds.{kind}.translator",
+            "translator ohne genau die Schlüssel model, label, date",
+            expected=list(TRANSLATOR_KEYS),
+            actual=keys if keys is not None else translator,
+        )
+        return
+    for key in TRANSLATOR_KEYS:
+        value = translator[key]
+        ok = isinstance(value, str) and bool(value)
+        if ok and key == "date":
+            ok = bool(DAY.fullmatch(value))
+        if not ok:
+            want = "Datum der Form JJJJ-MM-TT" if key == "date" else "nicht leerer Text"
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}.translator.{key}",
+                f"translator.{key} kein {want}",
+                expected=want,
+                actual=value,
+            )
+
+
+def _check_key_order(kinds: object, err) -> None:
+    """Schlüssel jedes Eintrags von review.kinds in der Reihenfolge date, languages, written,
+    translator (seit config/texts.yaml 0.20.2, docs/texte.md, Für den Export)."""
+    for kind, keys in _key_order(kinds).items():
+        expected = [k for k in KIND_ENTRY_KEYS if k in keys]
+        if keys != expected:
+            err(
+                "text_review_kinds",
+                f"review.kinds.{kind}",
+                "Schlüssel nicht in der Reihenfolge " + ", ".join(KIND_ENTRY_KEYS),
+                expected=expected,
+                actual=keys,
+            )
 
 
 def _check_shown(
@@ -888,16 +1072,20 @@ def _compare_file(
                 expected=expected_status,
                 actual=checks.get("status"),
             )
-        expected_kinds = expected_review_kinds(stored, shown, released)
+        expected_kinds = expected_review_kinds(stored, shown, released, langs, cfg)
         if review.get("kinds") != expected_kinds:
             err(
                 "text_review_kinds",
                 "review.kinds",
                 "Freigabe von Hand im Export weicht von content/businesses ab (H(K): "
-                "erschienene Textarten mit gültig freigegebenen Sprachen)",
+                "erschienene Textarten mit gültig freigegebenen Sprachen, seit 0.20.2 mit "
+                "written aus hand der Sätze und translator aus review.history)",
                 expected=expected_kinds,
                 actual=review.get("kinds"),
             )
+        else:
+            # Gleicher Inhalt, die Folge der Schlüssel jedes Eintrags zählt mit (0.20.2)
+            _check_key_order(review.get("kinds"), err)
         return
     if "kinds" in review:
         _check_review_kinds_form(review.get("kinds"), shown, langs, err)

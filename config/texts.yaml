@@ -139,8 +139,8 @@
 #        Fakten») und danach einen Satz in de mit gültiger Freigabe von Hand, fällt error weg
 #        (Verlauf hand_text). dashboard --sources schreibt den amtlichen Text pro Session für das
 #        Markieren. Werte unverändert, neu nur review.max_new_facts; Prompts unverändert.
-# 0.20.2 Kennzeichnung von Hand geschriebener Texte (Entscheid der Redaktion vom 17.12.2026,
-#        «Erst Kennzeichnung, dann mergen»): apply-draft setzt hand: true an jedem angehängten
+# 0.20.2 Kennzeichnung von Hand geschriebener Texte (Entscheid der Redaktion vom 17.12.2026):
+#        apply-draft setzt hand: true an jedem angehängten
 #        Satz und an jedem ersetzten Satz mit anderem Text (nur andere Belege: Herkunft bleibt);
 #        Sätze aus Schreiben, Korrektur, Neuschreiben und Übersetzung haben kein hand. Kein Hash
 #        zählt hand. Der Verlauf translated nennt das Modell (writer, model). Export: optional

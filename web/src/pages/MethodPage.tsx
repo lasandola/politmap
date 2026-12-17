@@ -1,6 +1,7 @@
 import { type CSSProperties, useState } from 'react'
 import type { GroupCode, Scale, SessionReport, VoteType } from '../data/types'
 import { listJoin, pct, pick, useI18n } from '../i18n'
+import { hasModelText } from '../lib/aiTexts'
 import { standSummary } from '../lib/dataStatus'
 import { usePages } from '../i18n/pages'
 import { abbrOf, abbrs, displayOrderOf, orderedGroups } from '../lib/groups'
@@ -58,12 +59,13 @@ function crossShare(r: SessionReport) {
   return { count: c?.count ?? 0, share: c?.share ?? null }
 }
 
-// Erstes Modell, das in diesem Bericht KI-Texte geschrieben hat (Label und Kennung)
+// Erstes Modell, das in diesem Bericht KI-Texte geschrieben hat (Label und Kennung). Geschäfte, deren Texte
+// in de von Menschen geschrieben sind, zählen nicht: generated nennt dort einen früheren Lauf.
 function aiWriter(r: SessionReport | null): { label: string; model: string } | null {
   if (!r) return null
   for (const b of Object.values(r.businesses ?? {})) {
     const g = b.texts?.generated
-    if (g) return { label: g.label || g.model, model: g.model }
+    if (g && hasModelText(b.texts!)) return { label: g.label || g.model, model: g.model }
   }
   return null
 }
@@ -750,6 +752,7 @@ export function MethodPage({ sessions, failed }: { sessions: IndexedSession[] | 
               t.aiTexts.more.review(m.ai.chipUnreviewed),
               t.aiTexts.more.style,
               t.aiTexts.more.languages,
+              t.aiTexts.more.hand(m.ai.chipWritten, m.rd.aiTranslatedUnreviewed, m.rd.aiTranslatedReviewed),
             ]}
           />
         }

@@ -395,7 +395,9 @@ const pages: PageMessages = {
           `Un secondo modello di un altro produttore verifica ogni frase tedesca rispetto alle sue citazioni. Se trova una contraddizione o un fatto senza fonte, il modello che scrive corregge la frase una volta. Se il rilievo rimane, il modello che scrive riscrive una volta questa parte del testo e il secondo modello verifica di nuovo. Se rimane ancora un rilievo, questa parte non viene pubblicata, per esempio la versione in lingua semplice; se riguarda la breve frase introduttiva, non viene pubblicato alcun testo. Il francese e l’italiano sono controllati da regole, per esempio perché indichino gli stessi numeri del tedesco. Nessuna persona verifica i testi prima della pubblicazione, per questo portano la dicitura «${chip}». Se una persona ha verificato una lingua, ciò figura con la data accanto al testo.`,
         style: 'Nessun nome, nessun giudizio, nulla su come si è votato. Designazioni ufficiali invece di termini militanti.',
         languages:
-          'I testi esistono in tedesco, francese e italiano. Sono scritti in tedesco e poi tradotti in francese e italiano con le designazioni ufficiali dei Servizi del Parlamento. Ogni testo indica modello, stato della verifica, fonte e data del download.',
+          'I testi esistono in tedesco, francese e italiano. Sono scritti in tedesco e poi tradotti in francese e italiano con le designazioni ufficiali dei Servizi del Parlamento. Ogni testo IA indica modello, stato della verifica, fonte e data del download.',
+        hand: (written, unreviewed, reviewed) =>
+          `Se un testo è scritto da persone, porta la dicitura «${written}», senza modello. Se il testo tedesco è scritto da persone, un modello lo traduce in francese e in italiano. La traduzione porta allora la dicitura «${unreviewed}», con modello e data della traduzione, e dopo la verifica da parte di persone «${reviewed}».`,
       },
     },
 

@@ -548,6 +548,11 @@ const de = {
     chipLabel: 'Mit KI zusammengefasst, von Menschen noch nicht geprüft',
     chipUnreviewed: 'KI, ungeprüft',
     chipLabelReviewed: 'Mit KI zusammengefasst, von Menschen geprüft',
+    // Text der Redaktion (review.kinds[K].written) und Übersetzung daraus (Entscheid der Redaktion 17.12.2026);
+    // eine Übersetzung trägt ihren eigenen Prüfstatus (K12)
+    chipWritten: 'Von Menschen geschrieben',
+    chipLabelTranslatedReviewed: 'Von Menschen geschrieben, mit KI übersetzt, Übersetzung von Menschen geprüft',
+    chipLabelTranslatedUnreviewed: 'Von Menschen geschrieben, mit KI übersetzt, Übersetzung von Menschen noch nicht geprüft',
     more: 'Mehr zum Geschäft',
     fullText: 'Ganzer Text',
     less: 'Weniger',
@@ -558,10 +563,18 @@ const de = {
     easyMissing: 'Für dieses Geschäft gibt es noch keine Fassung in einfacher Sprache.',
     summaryMissing: 'Für dieses Geschäft gibt es nur die Fassung in einfacher Sprache.',
     label: 'Mit KI zusammengefasst aus den Texten der Parlamentsdienste. Massgebend ist der amtliche Text.',
+    labelWritten: 'Von Menschen zusammengefasst aus den Texten der Parlamentsdienste. Massgebend ist der amtliche Text.',
     unreviewed: 'Von Menschen noch nicht geprüft, ohne zweite KI-Prüfung. Zitate und Zahlen automatisch mit dem amtlichen Text abgeglichen.',
     unreviewedChecked: 'Von Menschen noch nicht geprüft. Zitate und Zahlen automatisch mit dem amtlichen Text abgeglichen, dazu von einer zweiten KI geprüft.',
     reviewed: (date: string) => `Von Menschen geprüft am ${date}.`,
     generated: (date: string, model: string) => `Erstellt am ${date} mit ${model}.`,
+    // Datum des Eintrags der Textart (review.kinds[K].date): letzte Änderung, nicht das Datum des Schreibens
+    edited: (date: string) => `Zuletzt bearbeitet am ${date}.`,
+    // Übersetzung eines Texts der Redaktion: Entstehung, danach der Prüfstatus der Übersetzung
+    translated: (date: string, model: string) => `Auf Deutsch von Menschen geschrieben, mit KI übersetzt am ${date} mit ${model}.`,
+    translatedUnknown: 'Auf Deutsch von Menschen geschrieben, mit KI übersetzt.',
+    translationReviewed: 'Die Übersetzung ist von Menschen geprüft.',
+    translationUnreviewed: 'Die Übersetzung ist von Menschen noch nicht geprüft.',
     onlyGerman: 'Diesen Text gibt es nur auf Deutsch.',
     showEvidence: 'Belege zeigen',
     hideEvidence: 'Belege ausblenden',
@@ -1355,6 +1368,9 @@ const de = {
     next: 'Weiter',
     aiUnreviewed: 'KI-Zusammenfassung, ungeprüft',
     aiReviewed: 'KI-Zusammenfassung, von Menschen geprüft',
+    aiWritten: 'Von Menschen geschrieben',
+    aiTranslatedReviewed: 'Von Menschen geschrieben, KI-Übersetzung von Menschen geprüft',
+    aiTranslatedUnreviewed: 'Von Menschen geschrieben, KI-Übersetzung ungeprüft',
     aiOfficial: 'Massgebend ist der amtliche Text.',
     biz: {
       finalStep: 'Schlussabstimmung',

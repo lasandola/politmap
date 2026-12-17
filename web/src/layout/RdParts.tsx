@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '../i18n'
-import { AiIcon } from '../icons/ui'
+import { AiIcon, PenIcon } from '../icons/ui'
+import type { AiMark } from '../lib/aiTexts'
 import { patternClass } from '../lib/reise'
 import { TopicIcon } from '../viz/Topics'
 
@@ -8,16 +9,38 @@ import { TopicIcon } from '../viz/Topics'
 // Musterfeld, Aufklapper, Pfeile, Themen-Chips. Kopf und Abschnitte: components/PageHero.tsx und
 // components/PageSection.tsx.
 
+// Wortlaut des kurzen Hinweises nach der Kennzeichnung (lib/aiTexts.ts aiMark): von Menschen geschrieben,
+// daraus mit KI übersetzt und die Übersetzung geprüft oder ungeprüft, sonst KI-Zusammenfassung geprüft oder ungeprüft
+export function AiMarkName({ mark }: { mark: AiMark }) {
+  const { m } = useI18n()
+  const r = m.rd
+  const names: Record<AiMark, string> = {
+    written: r.aiWritten,
+    translatedReviewed: r.aiTranslatedReviewed,
+    translatedUnreviewed: r.aiTranslatedUnreviewed,
+    reviewed: r.aiReviewed,
+    unreviewed: r.aiUnreviewed,
+  }
+  return <>{names[mark]}</>
+}
+
+// Zeichen des Hinweises: Stift für Texte der Redaktion, sonst die Funken der KI (auch bei Übersetzungen)
+export function AiMarkIcon({ mark, size = 18 }: { mark: AiMark; size?: number }) {
+  return mark === 'written' ? <PenIcon size={size} /> : <AiIcon size={size} />
+}
+
 // KI-Hinweis kurz mit eigenem Zeichen
-export function AiNote({ reviewed }: { reviewed: boolean }) {
+export function AiNote({ mark }: { mark: AiMark }) {
   const { m } = useI18n()
   return (
     <p className="rd-ai-note">
       <span className="rd-ai-icon" aria-hidden="true">
-        <AiIcon size={18} />
+        <AiMarkIcon mark={mark} />
       </span>
       <span className="rd-ai-text">
-        <strong>{reviewed ? m.rd.aiReviewed : m.rd.aiUnreviewed}</strong>
+        <strong>
+          <AiMarkName mark={mark} />
+        </strong>
         <span>{m.rd.aiOfficial}</span>
       </span>
     </p>
