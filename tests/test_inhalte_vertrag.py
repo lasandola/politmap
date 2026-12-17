@@ -213,6 +213,7 @@ def run_pruefen(checkout: dict, base: str, draft_id: str) -> dict:
     context = {
         "inputs.entwurf": draft_id,
         "vars.SITE_URL": base,
+        "vars.SITE_URL != ''": "true",  # Vorabprobe (M4)
         "github.token": "kein-token",
         "github.repository": "test/politmap",
     }
