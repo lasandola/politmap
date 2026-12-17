@@ -1,0 +1,155 @@
+name: Nachkontrolle
+
+# Monatlicher Abgleich abgeschlossener Sessionen (M10, 17.12.2026): Korrigieren die
+# Parlamentsdienste später eine Abstimmung, bliebe online sonst der alte Stand. Pro Rat ruft
+# `monitor recheck` die abgeschlossenen Sessionen der neusten Legislatur neu ab (eigener Ordner,
+# nie data/raw) und vergleicht sie mit den Rohdaten des Release, der online ist (Auswahl wie
+# «Website»: neuster Release daten-<rat>-leg<n>-* aus main). Regeln: docs/architektur.md,
+# «Nachkontrolle abgeschlossener Sessionen»; Ablauf und Übernahme einer Korrektur:
+# docs/betrieb.md, «Nachkontrolle und Übernahme einer Korrektur».
+#
+# - Meldet nur, veröffentlicht nichts. Kein actions/cache: neue Snapshots kämen sonst ungeprüft
+#   in den nächsten Zeitplan. Übernommen wird eine Korrektur bewusst über «Pipeline» mit refresh.
+# - Unterschiede (Exit 1, Arten aus recheck.exit_on in config/schedule.yaml): Job rot, Störung
+#   «Nachkontrolle <Rat>» (Klasse A). Abruf- oder Lesefehler (Exit 2): Klasse B, der erste
+#   Fehlversuch endet grün und startet nach rund 30 Minuten einen zweiten Versuch für diesen Rat.
+# - Nur das Secret PARL_API_KEY, Rechte contents: read. Bericht als Artefakt nachkontrolle-<rat>.
+# - GitHub startet geplante Läufe unzuverlässig; einmal im Monat genügt, ein ausgefallener Lauf
+#   lässt sich von Hand starten (Run workflow).
+
+on:
+  schedule:
+    - cron: "30 1 1 * *"  # 1. des Monats, 02:30 Zürcher Winterzeit
+  workflow_dispatch:
+    inputs:
+      rat:
+        description: "Rat: beide, nr oder sr"
+        type: choice
+        options: [beide, nr, sr]
+        default: beide
+      sessions:
+        description: "Nur diese Session-IDs mit Leerzeichen (leer = Fenster aus config/schedule.yaml)"
+        required: false
+      attempt:
+        description: "Versuch (1; 2 = automatischer Nachversuch)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nachkontrolle
+  cancel-in-progress: false
+
+jobs:
+  rat:
+    name: Nachkontrolle ${{ matrix.council }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90  # Nationalrat rund 40 Minuten, Ständerat rund 20
+    strategy:
+      fail-fast: false
+      matrix:
+        council: ${{ fromJSON((inputs.rat == 'nr' || inputs.rat == 'sr') && format('["{0}"]', inputs.rat) || '["nr", "sr"]') }}
+    permissions:
+      contents: read  # Releases lesen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Herkunft der Releases prüfen (Commit in main), wie deploy.yml
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Vergleichsstand laden
+        id: baseline
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNCIL: ${{ matrix.council }}
+        run: |
+          set -o pipefail
+          {
+            : > candidates.txt
+            for page in 1 2 3 4 5 6 7 8 9 10; do
+              gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
+                --jq '.[] | select(.draft | not) | "\(.tag_name) \(.target_commitish)"' > page.txt
+              [ -s page.txt ] || break
+              cat page.txt >> candidates.txt
+            done
+            # Wie «Website»: nur aus main, neuster pro Rat und Legislatur, davon die neuste.
+            tag=$(python3 -m deploy from-main < candidates.txt | python3 -m deploy select \
+              | grep "^daten-$COUNCIL-leg" | tail -n 1 || true)
+            [ -n "$tag" ] || { echo "::error::Kein Release daten-$COUNCIL-leg<n>-* aus main"; exit 1; }
+            legislature=$(sed -E 's/^daten-[a-z]+-leg([0-9]+)-.*/\1/' <<<"$tag")
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p rohdaten.tar.gz -D baseline-release
+            mkdir -p baseline
+            tar -xzf baseline-release/rohdaten.tar.gz -C baseline
+            rm -rf baseline-release
+            echo "legislature=$legislature" >> "$GITHUB_OUTPUT"
+            echo "Vergleichsstand: $tag (Legislatur $legislature)" | tee -a "$GITHUB_STEP_SUMMARY"
+          } 2>&1 | tee "$RUNNER_TEMP/baseline.log"
+      - name: Fehler beim Laden einordnen
+        if: steps.baseline.outcome == 'failure'
+        env:
+          COUNCIL: ${{ matrix.council }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+        run: >
+          python3 -m deploy klasse --scope "nachkontrolle-$COUNCIL" --area github-api
+          --attempt "$ATTEMPT" --log "$RUNNER_TEMP/baseline.log" --retry-input "rat=$COUNCIL"
+      - name: Neu abrufen und vergleichen
+        id: recheck
+        if: steps.baseline.outcome == 'success'
+        continue-on-error: true
+        env:
+          PARL_API_KEY: ${{ secrets.PARL_API_KEY }}
+          COUNCIL: ${{ matrix.council }}
+          LEGISLATURE: ${{ steps.baseline.outputs.legislature }}
+          SESSIONS: ${{ inputs.sessions }}
+        run: |
+          [[ "$SESSIONS" =~ ^[0-9\ ]*$ ]] || { echo "::error::sessions: Session-IDs mit Leerzeichen"; exit 1; }
+          rc=0
+          # shellcheck disable=SC2086  # Session-IDs bewusst als einzelne Argumente
+          uv run monitor recheck --council "$COUNCIL" --legislature "$LEGISLATURE" \
+            ${SESSIONS:+--sessions $SESSIONS} --baseline baseline --out recheck \
+            --report "nachkontrolle-$COUNCIL.json" --summary "$GITHUB_STEP_SUMMARY" || rc=$?
+          echo "exit=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Ergebnis einordnen
+        if: steps.recheck.outcome == 'failure'
+        env:
+          COUNCIL: ${{ matrix.council }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+          EXIT: ${{ steps.recheck.outputs.exit }}
+          SESSIONS: ${{ inputs.sessions }}
+        run: >
+          python3 -m deploy klasse --scope "nachkontrolle-$COUNCIL" --area nachkontrolle
+          --attempt "$ATTEMPT" --exit-code "${EXIT:-1}" --recheck-report "nachkontrolle-$COUNCIL.json"
+          --retry-input "rat=$COUNCIL" --retry-input "sessions=$SESSIONS"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles(format('nachkontrolle-{0}.json', matrix.council)) != '' }}
+        with:
+          name: nachkontrolle-${{ matrix.council }}
+          path: nachkontrolle-${{ matrix.council }}.json
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-nachkontrolle-${{ matrix.council }}
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
+
+  stoerung:
+    name: Störungen
+    needs: rat
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: nachkontrolle.yml
+      attempt: ${{ inputs.attempt || '1' }}
+      retry_inputs: ${{ toJSON(inputs) }}

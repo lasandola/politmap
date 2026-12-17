@@ -40,13 +40,53 @@ from typing import NamedTuple
 import yaml
 
 from .config import CONFIG
-from .findings import Findings
+from .findings import Findings, TextTarget
 
 LANGS = ("de", "fr", "it")
 KINDS = ("teaser", "summary", "summaryEasy")
 # Was die Seite zeigen darf: fail wird nie exportiert (docs/texte.md)
 EXPORTABLE_STATUS = {"ok", "warn"}
 REVIEW_STATUS = {"unreviewed", "reviewed"}
+# Code eines Befunds in withheldByChecks und in der Liste für --withhold-texts (docs/texte.md,
+# Zurückgehalten von checks): a-z, 0-9 und _, beginnend mit einem Buchstaben, höchstens 64
+FINDING_CODE = re.compile(r"[a-z][a-z0-9_]{0,63}")
+BUSINESS_KEY = re.compile(r"[1-9][0-9]*")
+# Pfad eines Satzes in einem Bericht (invariants._walk): businesses.<id>.texts.<Textart>.<L>[i]
+TEXT_PATH = re.compile(
+    r"businesses\.([^.\[]+)\.texts\.(" + "|".join(KINDS) + r")\.(" + "|".join(LANGS) + r")\["
+)
+
+
+def business_id(key: object, b: object) -> int | None:
+    """ID eines Geschäfts, wie --withhold-texts sie verlangt: der Schlüssel unter businesses als
+    ganze Zahl > 0 (docs/texte.md, Zurückgehalten von checks; nicht die Geschäftsnummer). Führt
+    der Eintrag eine id, muss sie dieselbe sein. None: nicht eindeutig zuzuordnen."""
+    if not BUSINESS_KEY.fullmatch(str(key)):
+        return None
+    bid = int(str(key))
+    own = b.get("id") if isinstance(b, dict) else None
+    if own is not None and (isinstance(own, bool) or own != bid):
+        return None
+    return bid
+
+
+def text_target(key: object, b: object, kind: object, lang: object = None) -> TextTarget | None:
+    """Ziel eines Befunds an einem KI-Text (Geschäft, Textart, Sprache), None ohne eindeutiges
+    Geschäft oder ohne bekannte Textart: Ein solcher Befund ist nie ein Textbefund."""
+    bid = business_id(key, b)
+    if bid is None or kind not in KINDS:
+        return None
+    return TextTarget(bid, str(kind), lang if lang in LANGS else None)
+
+
+def target_for_path(rep: dict, path: str) -> TextTarget | None:
+    """Ziel eines Befunds im ganzen Bericht nach seinem Pfad (person_name in invariants.py):
+    nur ein Satz einer Textart (Text oder Beleg), sonst None."""
+    m = TEXT_PATH.match(path)
+    if m is None:
+        return None
+    b = (rep.get("businesses") or {}).get(m[1])
+    return text_target(m[1], b, m[2], m[3]) if isinstance(b, dict) else None
 
 
 def source_fields(path: Path = CONFIG / "texts.yaml") -> dict[str, str]:
@@ -477,6 +517,34 @@ def rule8_blocks_easy(stored: dict, withheld: list[str], langs: tuple[str, ...])
     return missing
 
 
+def facts_by_id(stored: dict) -> dict[str, list[dict]]:
+    """Fakten der Datei (facts) nach ihrer ID als Text; nur Einträge, die Objekte sind."""
+    facts: dict[str, list[dict]] = {}
+    for f in stored.get("facts") or []:
+        if isinstance(f, dict):
+            facts.setdefault(str(f.get("id")), []).append(f)
+    return facts
+
+
+def full_name_places(stored: dict, kind: str, lang: str, names: FullNames) -> list[str]:
+    """Stellen von K in L mit vollem Namen, ohne den Namen: «[i]» für Satz i, «[i].facts[<id>]»
+    für Zitat oder Aussage (quote, statement) eines Fakts, den Satz i unter facts nennt."""
+    facts = facts_by_id(stored)
+    out = []
+    for i, s in enumerate(((stored.get("texts") or {}).get(lang) or {}).get(kind) or []):
+        if not isinstance(s, dict):
+            continue
+        if names.found(s.get("text")):
+            out.append(f"[{i}]")
+        for fid in s.get("facts") or []:
+            if any(
+                names.found(f.get("quote")) or names.found(f.get("statement"))
+                for f in facts.get(str(fid), [])
+            ):
+                out.append(f"[{i}].facts[{fid}]")
+    return list(dict.fromkeys(out))
+
+
 def full_name_languages(
     stored: dict, kind: str, langs: tuple[str, ...], names: FullNames
 ) -> list[str]:
@@ -484,23 +552,7 @@ def full_name_languages(
     in denen ein Satz von K in L oder Zitat oder Aussage (quote, statement; Form der Belegliste
     in config/prompts/facts.md) eines Fakts aus facts, dessen ID ein Satz von K in L unter facts
     nennt, einen vollen Namen enthält. Ein Fakt, den kein Satz nennt, zählt nicht."""
-    facts: dict[str, list[dict]] = {}
-    for f in stored.get("facts") or []:
-        if isinstance(f, dict):
-            facts.setdefault(str(f.get("id")), []).append(f)
-    texts = stored.get("texts") or {}
-    out = []
-    for lang in langs:
-        for s in (texts.get(lang) or {}).get(kind) or []:
-            if not isinstance(s, dict):
-                continue
-            cited = [f for fid in s.get("facts") or [] for f in facts.get(str(fid), [])]
-            if names.found(s.get("text")) or any(
-                names.found(f.get("quote")) or names.found(f.get("statement")) for f in cited
-            ):
-                out.append(lang)
-                break
-    return out
+    return [lang for lang in langs if full_name_places(stored, kind, lang, names)]
 
 
 def named_kinds(stored: dict, langs: tuple[str, ...], names: FullNames) -> dict[str, list[str]]:
@@ -706,9 +758,12 @@ def _check_review_kinds_form(kinds: object, shown: list[str], langs: tuple[str, 
             )
 
 
-def _check_shown(stored: dict, released, withheld, shown, cfg, err, blocks, named=None) -> None:
+def _check_shown(
+    stored: dict, released, withheld, shown, cfg, err, blocks, named=None, target=None
+) -> None:
     """Jede erschienene Textart gegen die Freigaberegel der Datei (blocks: release_blocks oder
-    nur finding_blocks; named: V(K) oder None)."""
+    nur finding_blocks; named: V(K) oder None). target: Textart -> Ziel des Befunds (Geschäft
+    und Textart, für --text-findings) oder None."""
     for kind in shown:
         reasons = blocks(stored, kind, released, cfg, withheld, named)
         if reasons:
@@ -721,6 +776,7 @@ def _check_shown(stored: dict, released, withheld, shown, cfg, err, blocks, name
                 if kind == "teaser"
                 else f"{kind} unter checks.withheld",
                 actual=withheld,
+                target=None if target is None else target(kind),
             )
 
 
@@ -734,10 +790,14 @@ def _compare_file(
     findings: Findings,
     where: str,
     names: FullNames | None = None,
+    by_checks=(),
+    target=None,
 ) -> None:
     """Export gegen content/businesses/<id>.yaml, je nach texts.fileHash (docs/texte.md,
     Freigabe pro Textart, Nachrechnung): voll, eingeschränkt oder gar nicht. names: volle Namen
-    aus den Rohdaten (None: ohne Rohdaten, V(K) nicht nachrechenbar)."""
+    aus den Rohdaten (None: ohne Rohdaten, V(K) nicht nachrechenbar). by_checks: Textarten
+    unter checks.withheldByChecks (von checks zurückgehalten, seit texts.yaml 0.20.0). target:
+    Textart -> Ziel eines Befunds (für --text-findings)."""
     langs = _languages(cfg)
     checks = t.get("checks") or {}
     review = t.get("review") or {}
@@ -769,13 +829,16 @@ def _compare_file(
         if no_ai:
             # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist, Regel
             # 8 die einfache Sprache sperrt oder sie einen vollen Namen nennt (V(K), nur mit
-            # Rohdaten), oder jede erschienene voll von Hand freigegeben ist oder A(K) mit leerem
-            # S(K) erfüllt (seit 0.19.5; sie braucht dann keine).
+            # Rohdaten), checks sie zurückhielt (withheldByChecks, seit 0.20.0; Regel 8 mit
+            # zurückgehaltener Zusammenfassung zählt oben mit), oder jede erschienene voll von
+            # Hand freigegeben ist oder A(K) mit leerem S(K) erfüllt (seit 0.19.5; sie braucht
+            # dann keine).
             unexplained = [
                 kind
                 for kind in withheld
                 if not (
-                    _rejected(stored, kind)
+                    kind in by_checks
+                    or _rejected(stored, kind)
                     or (kind == "summaryEasy" and rule8_blocks_easy(stored, withheld, langs))
                     or (named is not None and named.get(kind))
                 )
@@ -813,7 +876,7 @@ def _compare_file(
                     expected=True,
                     actual=checks.get("aiCheck"),
                 )
-        _check_shown(stored, released, withheld, shown, cfg, err, release_blocks, named)
+        _check_shown(stored, released, withheld, shown, cfg, err, release_blocks, named, target)
         file_status = (stored.get("checks") or {}).get("status")
         expected_status = "warn" if withheld or file_status == "fail" else file_status
         if file_status is not None and checks.get("status") != expected_status:
@@ -862,7 +925,9 @@ def _compare_file(
         )
     if stored is not None and _same_sentences(stored, t, shown):
         released = hand_released(stored, langs)
-        _check_shown(stored, released, withheld, shown, cfg, err, _finding_blocks_only)
+        _check_shown(
+            stored, released, withheld, shown, cfg, err, _finding_blocks_only, target=target
+        )
 
 
 def _finding_blocks_only(
@@ -891,6 +956,10 @@ def check_texts(
     rid = rep.get("id", "?")
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
+        if "textsWithheldByChecks" in b:
+            _check_texts_withheld_by_checks(
+                b, f"{rid}: businesses[{b.get('number') or key}]", findings
+            )
         if not t:
             continue
         where = f"{rid}: businesses[{b.get('number') or key}].texts"
@@ -982,11 +1051,53 @@ def check_texts(
                 actual=status,
             )
         shown = [kind for kind in KINDS if kind not in withheld]
+        # Von checks zurückgehalten (texts.yaml 0.20.0, docs/texte.md, Zurückgehalten von
+        # checks): Form streng, Schlüssel unter checks.withheld, nie der Teaser, ohne Sätze. Ob
+        # dazu ein Befund vorlag, prüft nur der Abgleich mit der Liste (--withhold-texts,
+        # withhold.check_withheld_covered); der Befund lag im ersten Lauf vor.
+        by_checks: list[str] = []
+        if "withheldByChecks" in checks:
+            value = checks.get("withheldByChecks")
+            for field, message, expected, actual in withheld_by_checks_form(
+                value, teaser=False, withheld=withheld
+            ):
+                err(
+                    "text_withheld_by_checks",
+                    f"checks.withheldByChecks{field}",
+                    message,
+                    expected=expected,
+                    actual=actual,
+                )
+            named = [k for k in KINDS if isinstance(value, dict) and k in value]
+            for kind in named:
+                filled = [lang for lang in LANGS if (t.get(kind) or {}).get(lang)]
+                if kind not in withheld and filled:
+                    # Unter checks.withheld meldet das text_withheld (gesperrt mit Sätzen)
+                    err(
+                        "text_withheld_by_checks",
+                        kind,
+                        "Von checks zurückgehaltene Textart steht mit Sätzen im Export",
+                        expected=[],
+                        actual=filled,
+                    )
+            by_checks = [k for k in named if k in withheld]
         # Vergleich mit content/businesses/<id>.yaml nach texts.fileHash (docs/texte.md,
         # Freigabe pro Textart, Nachrechnung)
         bid = int(b.get("id") or key)
         loaded = _stored(bid) if content is None else _stored(bid, content)
-        _compare_file(t, loaded, withheld, shown, cfg, err, findings, where, names)
+        _compare_file(
+            t,
+            loaded,
+            withheld,
+            shown,
+            cfg,
+            err,
+            findings,
+            where,
+            names,
+            by_checks,
+            lambda kind, k=key, e=b: text_target(k, e, kind),
+        )
         for kind in KINDS:
             per_lang = t.get(kind) or {}
             if kind in withheld:
@@ -1030,16 +1141,117 @@ def check_texts(
             )
 
 
-def check_quotes(
-    rep: dict, snapshot_dirs: list[Path], findings: Findings, fields: dict[str, str] | None = None
-) -> None:
-    """Jedes Zitat (facts[].quote) steht wörtlich im genannten amtlichen Feld (P1).
+def withheld_by_checks_form(
+    value: object, teaser: bool, withheld: list | None = None
+) -> list[tuple[str, str, object, object]]:
+    """Form von checks.withheldByChecks (teaser False) bzw. businesses[<id>].textsWithheldByChecks
+    (teaser True) nach docs/texte.md, Zurückgehalten von checks: nicht leeres Objekt, Schlüssel
+    nur Textarten in der Folge teaser, summary, summaryEasy, je eine nicht leere Liste von Codes
+    (FINDING_CODE), alphabetisch ohne Wiederholung. withheldByChecks nennt nie den Teaser, seine
+    Schlüssel stehen unter checks.withheld; textsWithheldByChecks nennt immer den Teaser.
+    Ergebnis: (Pfad unter dem Feld, Meldung, erwartet, im Export) je Befund, leer: Form stimmt."""
+    out: list[tuple[str, str, object, object]] = []
+    if not isinstance(value, dict) or not value:
+        out.append(
+            (
+                "",
+                "Kein Objekt oder leer (das Feld fehlt, wenn nichts zurückgehalten ist)",
+                "{Textart: [Codes]}",
+                value,
+            )
+        )
+        return out
+    keys = list(value)
+    unknown = [k for k in keys if k not in KINDS]
+    if unknown:
+        out.append(("", "Unbekannte Textart", list(KINDS), unknown))
+    known = [k for k in keys if k in KINDS]
+    if known != [k for k in KINDS if k in known]:
+        out.append(
+            (
+                "",
+                "Textarten nicht in der Folge teaser, summary, summaryEasy",
+                [k for k in KINDS if k in known],
+                known,
+            )
+        )
+    if teaser and "teaser" not in value:
+        out.append(
+            (
+                "",
+                "Ohne Teaser: dann steht der Vermerk unter texts.checks.withheldByChecks",
+                "teaser unter den Schlüsseln",
+                known,
+            )
+        )
+    if not teaser and "teaser" in value:
+        out.append(
+            (
+                ".teaser",
+                "Teaser zurückgehalten, aber texts im Export (dann fehlt texts, "
+                "Vermerk unter textsWithheldByChecks)",
+                "kein teaser",
+                known,
+            )
+        )
+    if not teaser:
+        outside = [k for k in known if k != "teaser" and k not in (withheld or [])]
+        if outside:
+            out.append(("", "Textart nicht unter checks.withheld", withheld or [], outside))
+    for kind in known:
+        codes = value[kind]
+        ok = (
+            isinstance(codes, list)
+            and codes
+            and all(isinstance(c, str) and FINDING_CODE.fullmatch(c) for c in codes)
+        )
+        if not ok:
+            out.append(
+                (
+                    f".{kind}",
+                    "Keine nicht leere Liste von Codes (a-z, 0-9, _, mit "
+                    "Buchstaben am Anfang, höchstens 64 Zeichen)",
+                    "[Codes]",
+                    codes,
+                )
+            )
+        elif codes != sorted(set(codes)):
+            out.append(
+                (f".{kind}", "Codes nicht alphabetisch oder doppelt", sorted(set(codes)), codes)
+            )
+    return out
 
-    Gesucht wird in den Snapshots des Exports; ein Zitat gilt als gefunden, wenn es in einem
-    davon steht (Legislatur: mehrere Abrufe). Legislatur und Sachbereich führen keine Zitate.
-    """
-    fields = fields if fields is not None else source_fields()
-    rid = rep.get("id", "?")
+
+def _check_texts_withheld_by_checks(b: dict, where: str, findings: Findings) -> None:
+    """businesses[<id>].textsWithheldByChecks: Form wie oben (mit Teaser), und das Geschäft hat
+    kein texts: Mit dem Teaser hielt checks den ganzen Text zurück."""
+    for field, message, expected, actual in withheld_by_checks_form(
+        b.get("textsWithheldByChecks"), teaser=True
+    ):
+        findings.error(
+            "P4",
+            "text_withheld_by_checks",
+            f"{where}.textsWithheldByChecks{field}",
+            message,
+            expected=expected,
+            actual=actual,
+        )
+    if "texts" in b:
+        t = b.get("texts")
+        filled = [k for k in KINDS if isinstance(t, dict) and any((t.get(k) or {}).values())]
+        findings.error(
+            "P4",
+            "text_withheld_by_checks",
+            f"{where}.texts",
+            "Teaser von checks zurückgehalten, aber texts im Export (dann fehlt texts)",
+            expected="kein texts",
+            actual=filled or "texts ohne Sätze",
+        )
+
+
+def payload_reader(snapshot_dirs: list[Path]):
+    """(Geschäft, Sprache) -> amtliche Antworten (payload von businesses/<id>_<lang>.json) aus
+    den Snapshots, in deren Reihenfolge; leer, wenn keiner das Geschäft in der Sprache führt."""
     cache: dict[tuple[int, str], list[dict]] = {}
 
     def payloads(bid: int, lang: str) -> list[dict]:
@@ -1052,6 +1264,20 @@ def check_quotes(
             cache[(bid, lang)] = found
         return cache[(bid, lang)]
 
+    return payloads
+
+
+def check_quotes(
+    rep: dict, snapshot_dirs: list[Path], findings: Findings, fields: dict[str, str] | None = None
+) -> None:
+    """Jedes Zitat (facts[].quote) steht wörtlich im genannten amtlichen Feld (P1).
+
+    Gesucht wird in den Snapshots des Exports; ein Zitat gilt als gefunden, wenn es in einem
+    davon steht (Legislatur: mehrere Abrufe). Legislatur und Sachbereich führen keine Zitate.
+    """
+    fields = fields if fields is not None else source_fields()
+    rid = rep.get("id", "?")
+    payloads = payload_reader(snapshot_dirs)
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
         if not t:
@@ -1060,22 +1286,38 @@ def check_quotes(
         where = f"{rid}: businesses[{b.get('number') or key}].texts"
         for kind in KINDS:
             for lang, sentences in sorted((t.get(kind) or {}).items()):
+                # Ziel für --text-findings: Geschäft (ID), Textart und Sprache des Satzes
+                target = text_target(key, b, kind, lang)
                 for i, s in enumerate(sentences or []):
                     for fact in s.get("facts") or []:
-                        _check_fact(
+                        check_fact(
                             fact,
                             bid,
                             payloads,
                             fields,
                             findings,
                             f"{where}.{kind}.{lang}[{i}].facts[{fact.get('id')}]",
+                            target,
                         )
 
 
-def _check_fact(fact: dict, bid: int, payloads, fields, findings: Findings, where: str) -> None:
+def check_fact(
+    fact: dict,
+    bid: int,
+    payloads,
+    fields,
+    findings: Findings,
+    where: str,
+    target: TextTarget | None = None,
+) -> None:
+    """Ein Beleg {field, lang, quote}: Feld bekannt, Geschäft in der Sprache in den Rohdaten,
+    Zitat wörtlich im Feld (Vergleichsform ohne Markup). Auch für `checks texts`. target: der
+    KI-Text, zu dem der Beleg gehört (Befunde mit Ziel können Textbefunde sein)."""
     name, lang, quote = fact.get("field"), fact.get("lang"), fact.get("quote") or ""
     if name != "title" and name not in fields:
-        findings.error("P1", "text_quote_field", where, "Unbekanntes Quellfeld", actual=name)
+        findings.error(
+            "P1", "text_quote_field", where, "Unbekanntes Quellfeld", actual=name, target=target
+        )
         return
     sources = payloads(bid, lang)
     if not sources:
@@ -1085,6 +1327,7 @@ def _check_fact(fact: dict, bid: int, payloads, fields, findings: Findings, wher
             where,
             "Geschäft in dieser Sprache nicht in den Rohdaten",
             actual=lang,
+            target=target,
         )
         return
     wanted = comparable(quote)
@@ -1098,4 +1341,5 @@ def _check_fact(fact: dict, bid: int, payloads, fields, findings: Findings, wher
         where,
         "Zitat steht nicht im amtlichen Text",
         actual=quote[:200],
+        target=target,
     )

@@ -15,6 +15,12 @@ Commit die Tests aus `CLAUDE.md`.
 - Gebaute Seite ansehen: `npm run build && npx vite preview --port 4173` (nicht `python -m http.server`,
   dort fehlt der Rückfall für Adressen ohne Datei).
 
+## Verträge zwischen Teilen
+
+- Editor, Redaktionszugang und «Inhalte»: `tests/test_inhalte_vertrag.py` (Details in
+  [inhalte.md](inhalte.md), Vertragstest). Braucht Node 22, PHP, jq, curl und git; fehlt eines,
+  überspringt er lokal und scheitert in der CI.
+
 ## Kernstellen
 
 Bei jedem PR, der sie berührt, besonders genau prüfen: Übereinstimmung (Agreement-Index),
@@ -57,6 +63,22 @@ Texte berührt: Inhaltsprüfung, Ziffernprüfung der Oberflächentexte (`web/scr
 dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessions/` (rund 8 s; ohne
 Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
 `git config core.hooksPath .githooks`.
+
+KI-Texte ohne Export: `uv run python -m checks texts --raw data/raw [--files …] [--json …]` prüft
+Dateien unter `content/businesses/` mit den Regeln von `checks/` gegen die Rohdaten (Zitat im
+amtlichen Text jedes Snapshots mit dem Geschäft, kein voller Name eines Ratsmitglieds, Form der
+Textarten, die erscheinen). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
+Aufruf, Kennungen und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export».
+
+Textbefund sperrt nur den Text (Entscheid E1): `checks verify … --text-findings <liste.json>`
+schreibt die Fehler, die nur einen KI-Text betreffen (Codes unter `text_findings` in
+`config/checks.yaml`, mit Geschäft als ID und Textart), als Liste für `--withhold-texts` der
+Pipeline. Exit 0 grün, 1 hart rot (mindestens ein anderer Fehler), 3 rot nur mit Textbefunden:
+dann zweiter Export mit der Liste und erneut `checks verify … --withhold-texts <liste.json>`
+(keine genannte Textart darf Sätze haben, und jeder Vermerk `withheldByChecks` oder
+`textsWithheldByChecks` muss in der Liste stehen, sonst `text_withheld_unlisted`, Exit 1).
+Format und Kennungen: `checks/README.md`, Abschnitt
+«Textbefunde und zurückgehaltene Texte».
 
 Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in
 `pipeline/` zeigt `tests/test_checks_pipeline.py` Abweichungen. Bei einer Regeländerung (Version in

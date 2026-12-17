@@ -118,6 +118,17 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   Nummer (128 Bit) zwei Stunden abrufbar; er enthält nur Text, der danach öffentlich ist.
 - **Nach dem Veröffentlichen** zeigt der Editor bis zum nächsten Upload noch den alten Stand, weil er
   die Texte aus dem Build liest. Erst nach dem Upload neu laden und weiterarbeiten.
+- **Vertragstest** (Konzept M4, nach den drei Fehlläufen vom 16.12.2026, «unbekannte Angabe
+  created»): `tests/test_inhalte_vertrag.py` in der CI (Python, mit Node 22, PHP, jq). Er baut
+  Entwürfe für Seitentexte und KI-Texte mit dem Code des Editors (`tests/inhalte_editor.mjs` ruft
+  `model.ts`, `kiModel.ts` und `draft.ts`, den Rumpf von POST api/publish), reicht sie im
+  Zugang (PHP-Server) ein, holt sie über `api/entwurf/<id>` und führt die `run`-Skripte des Jobs
+  «pruefen» aus `inhalte.yml` unverändert in einer Kopie des Repos aus. Ohne Netz: Rohdaten aus
+  Testdaten statt «Rohdaten der KI-Texte laden», von «Prüfen wie die CI» nur `check-content`.
+  Rot, wenn der Editor ein Feld dazunimmt oder weglässt (Liste `FORMS` im Test), der Zugang etwas
+  ändert oder dazugibt (ausser `created`), die Prüfung ablehnt oder `inhalte.yml` einen Schritt
+  bekommt, den der Test nicht kennt. Wer das Entwurfsformat ändert, führt Editor, `lib.php`,
+  `apply-draft.mjs`, `pipeline/texts/review.py` und `FORMS` zusammen nach.
 
 ## Dashboard KI-Texte
 

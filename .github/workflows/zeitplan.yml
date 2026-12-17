@@ -18,6 +18,15 @@ name: Zeitplan
 # `trigger: pruefen`, sobald die Vorabfrage neue Abstimmungen findet (Entscheid 16.12.2026).
 # Der Job «website» startet danach die Website, der Job «aufraeumen» löscht ältere
 # Zwischenstände (Releases) nach deploy/site.py.
+#
+# Textbefunde (M2, Entscheid E1): Ein Befund von checks in einem KI-Text sperrt nur diesen Text.
+# pipeline.yml rechnet dann den Export ohne ihn noch einmal und veröffentlicht mit grünem
+# Prüfbericht; der Job «Störungen» meldet «KI-Text zurückgehalten» pro Rat als Issue.
+# Störungen (M6, M7): Der letzte Job «Störungen» (stoerung.yml) führt pro Ursache ein Issue
+# «Störung: …» (Planung, Datenlauf pro Rat, zurückgehaltene Texte, Überwachung) und schliesst es
+# beim ersten grünen Lauf. Daten- und Prüffehler bleiben sofort rot (Klasse A). Ist nur die
+# Website bei der Überwachung nicht erreichbar (Klasse B), endet der Lauf grün mit Hinweis, und
+# «Nachversuch» prüft nach rund 30 Minuten noch einmal. Der Name endet nicht auf «/ run».
 
 # Titel des Laufs zeigt den Auslöser; «Prüfen» erkennt daran seine eigenen Starts.
 run-name: >-
@@ -336,11 +345,33 @@ jobs:
   # GitHub startet geplante Läufe unzuverlässig, am 7.12.2026 auch die Überwachung nie. Der
   # Auslöser auf dem Hosting startet diesen Workflow jeden Tag um 07:00, 13:30 und 20:30, auch
   # ausserhalb der Sessionen. Einmal täglich, nach dem Abruf von 07:00 (also gegen 07:30), prüft
-  # er dabei die Website (Supervision CC1, Entscheid 7.12.2026: «einmal täglich um 7:30»).
-  # Ein roter Befund färbt den Zeitplan-Lauf rot (E-Mail); den Datenabruf hält er nicht auf.
+  # er dabei die Website (Supervision CC1, Entscheid 7.12.2026: «einmal täglich um 7:30»), auch
+  # an Tagen ohne Upload. Sie läuft vor dem Upload dieses Termins; die Frische pro Rat prüft sie
+  # darum für den vorherigen Termin (deploy/freshness.py). Jeden festen Termin selbst prüft der
+  # Job check in deploy.yml nach seinem Upload (M8, Review R4): «Website» startet erst nach dem
+  # ganzen Zeitplan (workflow_run), eine Überwachung hier um 13:30 und 20:30 hielte die Daten
+  # bis zu 20 Minuten auf. Ein roter Befund färbt den Zeitplan-Lauf rot (E-Mail); den Datenabruf
+  # hält er nicht auf.
   ueberwachung:
     needs: [plan, update]
     if: always() && inputs.slot == '07:00'
     permissions:
       contents: read
+      actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
     uses: ./.github/workflows/ueberwachung.yml
+
+  # Störungen pro Ursache (M7), nur auf main; ein abgebrochener Lauf meldet nichts (Klasse C).
+  # Liest die Jobs dieses Laufs (Namen «<rat> Legislatur <n> / run» und «… / release») und die
+  # Befunde stoerung-* (zurückgehaltene Texte aus pipeline.yml, Überwachung). Färbt den Lauf nie
+  # rot (continue-on-error in stoerung.yml).
+  stoerung:
+    name: Störungen
+    needs: [plan, update, ueberwachung]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: zeitplan.yml

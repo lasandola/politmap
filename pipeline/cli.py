@@ -9,7 +9,7 @@ from .config import load_rules
 from .councils import Council, council, councils
 from .export.patterns import add_patterns, top_patterns
 from .export.session import build_report, write_council_index, write_report
-from .export.texts import BusinessTexts
+from .export.texts import BusinessTexts, WithholdError, load_withhold
 from .metrics.coalitions import analyze
 from .paths import CLEAN, DATA, DB, RAW, WEB_DATA
 from .sources import parl_ws
@@ -51,13 +51,27 @@ def _changes_record(meta: dict, previous: Path) -> dict:
     }
 
 
-def _analyze(tables: dict[str, pl.DataFrame], folder: Path) -> Path:
+def _withhold(path: Path | None) -> dict[int, dict[str, list[str]]] | None:
+    """--withhold-texts: Textbefunde von checks lesen; ungültig = Abbruch vor jedem Export."""
+    if path is None:
+        return None
+    try:
+        return load_withhold(path)
+    except WithholdError as e:
+        raise SystemExit(f"--withhold-texts: {e}") from None
+
+
+def _analyze(
+    tables: dict[str, pl.DataFrame],
+    folder: Path,
+    withhold: dict[int, dict[str, list[str]]] | None = None,
+) -> Path:
     snapshot = folder.name
     rules = load_rules()
     result = analyze(tables["votes"], tables["ballots"], rules)
     titles = dict(tables["session_titles"].iter_rows())
     report = build_report(tables, result, rules, titles, snapshot)
-    texts = BusinessTexts.load([folder])
+    texts = BusinessTexts.load([folder], withhold=withhold)
     texts.attach(report)
     # Einzelner Lauf ohne Legislatur: Muster der Session selbst, kein Massstab (Vision PR 1)
     add_patterns(report, top_patterns(report, rules.get("patterns", "count")), report["id"], rules)
@@ -212,6 +226,89 @@ def _check(args) -> None:
     print(f"new={'true' if new else 'false'}")
 
 
+def _overlaps(a: Path, b: Path) -> bool:
+    a, b = a.resolve(), b.resolve()
+    return a == b or a in b.parents or b in a.parents
+
+
+def _recheck(args) -> int:
+    """Nachkontrolle (M10): abgeschlossene Sessionen neu abrufen und vergleichen.
+
+    Schreibt den Bericht (--report), optional eine Zusammenfassung in Markdown (--summary,
+    angehängt), und gibt den Exit-Code zurück: 0 ohne Unterschied, 1 mit, 2 bei Fehler.
+    Neue Rohdaten nur unter --out/parl_ws; nie in data/raw oder in den Vergleichsstand.
+    """
+    import sys
+
+    import httpx
+
+    from . import recheck
+    from .schedule import load_schedule
+
+    c = council(args.council)
+    sched = load_schedule()
+    try:
+        cfg = recheck.settings(sched)
+    except ValueError as e:
+        raise SystemExit(f"recheck: {e}") from None
+    target = args.out / parl_ws.SOURCE
+    for other, label in ((RAW, "data/raw"), (args.baseline, "dem Vergleichsstand")):
+        if _overlaps(target, other):
+            raise SystemExit(f"recheck: --out {args.out} überschneidet sich mit {label}")
+    if not (args.baseline / c.slug).is_dir():
+        print(f"recheck: Vergleichsstand {args.baseline}/{c.slug} fehlt", file=sys.stderr)
+    entries: list[dict] = []
+    error = None
+    fetch_errors = (httpx.HTTPError, RuntimeError, ValueError, KeyError, TypeError, OSError)
+    try:
+        with parl_ws.client() as client_:
+            sessions_all = parl_ws.sessions_from(c.first_complete_session, client_)
+            try:
+                chosen = recheck.select_sessions(
+                    sessions_all, c, args.legislature, recheck.today(), cfg, args.sessions
+                )
+            except ValueError as e:
+                raise SystemExit(f"recheck: {e}") from None
+            print(
+                f"Nachkontrolle {c.code} Legislatur {args.legislature}: {len(chosen)} Sessionen "
+                f"({', '.join(str(s['id']) for s in chosen) or 'keine'})"
+            )
+            for s in chosen:
+                try:
+                    try:
+                        fresh = parl_ws.fetch_snapshot_into(client_, c, s, args.out)
+                    except parl_ws.NoVotesError:
+                        fresh = None
+                    entry = recheck.check_session(c, s, fresh, args.baseline, cfg)
+                except fetch_errors as e:
+                    entry = {
+                        "id": int(s["id"]),
+                        "name": s["name"],
+                        "end": str(s["end"])[:10],
+                        "error": f"{type(e).__name__}: {e}",
+                    }
+                entries.append(entry)
+                print(recheck.session_line(c, entry))
+                for line in recheck.detail_lines(entry):
+                    print(line)
+    except fetch_errors as e:
+        error = f"{type(e).__name__}: {e}"
+        print(f"recheck: {error}", file=sys.stderr)
+    report = recheck.finish(
+        c, args.legislature, entries, cfg, str(sched["version"]), args.baseline, args.out, error
+    )
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(
+        json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    if args.summary:
+        with args.summary.open("a", encoding="utf-8") as f:
+            f.write(recheck.summary_markdown(c, report))
+    print(f"Bericht: {args.report}")
+    print(f"differences={'true' if report['differences'] else 'false'}")
+    return recheck.exit_code(report)
+
+
 def _write_vote_ids(council_code: str, snapshot: str, vote_ids: dict) -> None:
     """data/abstimmungen.json für den Release (Vergleich der Vorabfrage, monitor check)."""
     from .votecheck import FILE, write
@@ -269,6 +366,24 @@ def main() -> None:
     run.add_argument(
         "--allow-empty", action="store_true", help="Ohne Abstimmungen ohne Fehler enden"
     )
+    for p in (run, an, build):
+        p.add_argument(
+            "--withhold-texts",
+            type=Path,
+            help=(
+                "JSON-Liste der Textbefunde von checks ({business, kind, lang, code}): diese "
+                "Textarten weglassen und vermerken (docs/texte.md, «Zurückgehalten von checks»)"
+            ),
+        )
+    build.add_argument(
+        "--snapshots-from",
+        type=Path,
+        help=(
+            "data/last_run.json eines früheren Laufs: genau dessen Snapshots, Sessionsliste "
+            "und Stichtag nehmen, nichts laden, kein API-Schlüssel (Export wiederholen, z. B. "
+            "mit --withhold-texts)"
+        ),
+    )
     due = sub.add_parser("due", help="Zeitplan: heute fällige Sessionen als JSON (stdout)")
     when = due.add_mutually_exclusive_group()
     when.add_argument("--cron", help="Cron-Ausdruck des geplanten Laufs (github.event.schedule)")
@@ -296,6 +411,41 @@ def main() -> None:
         type=float,
         default=20,
         help="Sekunden pro Anfrage (Standard 20; der Workflow «Prüfen» hat nur wenige Minuten)",
+    )
+    recheck_ = sub.add_parser(
+        "recheck",
+        help=(
+            "Nachkontrolle: abgeschlossene Sessionen neu abrufen und mit dem Vergleichsstand "
+            "vergleichen (Exit 0 gleich, 1 Unterschied, 2 Fehler); veröffentlicht nichts"
+        ),
+    )
+    recheck_.add_argument("--council", required=True, choices=[c.lower() for c in councils()])
+    recheck_.add_argument("--legislature", required=True, type=int)
+    recheck_.add_argument(
+        "--sessions",
+        type=int,
+        nargs="*",
+        default=None,
+        help="Nur diese Session-IDs (statt des Fensters aus config/schedule.yaml, recheck)",
+    )
+    recheck_.add_argument(
+        "--baseline",
+        type=Path,
+        default=RAW / parl_ws.SOURCE,
+        help=(
+            "Vergleichsstand <rat>/session_<id>/<Zeitstempel>: entpacktes rohdaten.tar.gz des "
+            "letzten Release oder der Cache (Standard data/raw/parl_ws); wird nur gelesen"
+        ),
+    )
+    recheck_.add_argument(
+        "--out",
+        type=Path,
+        default=DATA / "recheck",
+        help="Ordner für die neuen Rohdaten (unter <out>/parl_ws), nie data/raw",
+    )
+    recheck_.add_argument("--report", type=Path, required=True, help="Bericht als JSON")
+    recheck_.add_argument(
+        "--summary", type=Path, help="Zusammenfassung in Markdown anhängen (GITHUB_STEP_SUMMARY)"
     )
     changed_ = sub.add_parser("changed", help="Bilanz gegen den letzten Release vergleichen")
     changed_.add_argument("--previous", type=Path, help="bilanz.json des letzten Release")
@@ -333,6 +483,7 @@ def main() -> None:
     elif args.command == "fetch":
         _fetch(council(args.council), args.session)
     elif args.command == "run":
+        withhold = _withhold(args.withhold_texts)
         try:
             folder, tables = _fetch(council(args.council), args.session)
         except (transform_parl_ws.NoVotes, parl_ws.NoVotesError) as e:
@@ -342,7 +493,7 @@ def main() -> None:
             # bricht schon der Abruf ab (NoVotesError), nicht erst die Umwandlung.
             print(f"{e}: kein Export")
             return
-        _analyze(tables, folder)
+        _analyze(tables, folder, withhold)
         c = council(args.council)
         sid = int(folder.parent.name.removeprefix("session_"))
         _write_vote_ids(c.slug, folder.name, {sid: parl_ws.snapshot_vote_ids(c, folder)})
@@ -350,6 +501,8 @@ def main() -> None:
         _due(args)
     elif args.command == "check":
         _check(args)
+    elif args.command == "recheck":
+        raise SystemExit(_recheck(args))
     elif args.command == "changed":
         from .schedule import changed, changed_reports, changed_vote_ids, read_report
 
@@ -365,12 +518,22 @@ def main() -> None:
         print(f"changed={'true' if is_changed else 'false'}")
     elif args.command == "analyze":
         c = council(args.council)
+        withhold = _withhold(args.withhold_texts)
         folder = parl_ws.latest_snapshot(c, args.session_id)
-        _analyze(transform_parl_ws.load_session(folder, c), folder)
+        _analyze(transform_parl_ws.load_session(folder, c), folder, withhold)
     elif args.command == "build":
-        from .build import build_legislature
+        from .build import build_legislature, reused_run
 
         c = council(args.council)
+        withhold = _withhold(args.withhold_texts)
+        reuse = None
+        if args.snapshots_from:
+            if args.refresh:
+                raise SystemExit("--snapshots-from und --refresh schliessen sich aus")
+            try:
+                reuse = reused_run(args.snapshots_from, c)
+            except RuntimeError as e:
+                raise SystemExit(str(e)) from None
         # Export des letzten veröffentlichten Stands (im Workflow aus dem letzten Release der
         # Legislatur, Supervision L4), um geänderte Einordnungen auszuweisen.
         previous = DATA / "previous" / c.slug
@@ -381,6 +544,8 @@ def main() -> None:
             WEB_DATA,
             previous if previous.is_dir() else None,
             refresh=frozenset(args.refresh),
+            withhold=withhold,
+            reuse=reuse,
         )
         release = previous / "RELEASE"
         meta["comparedWith"] = (
@@ -394,7 +559,12 @@ def main() -> None:
             json.dumps(_changes_record(meta, previous), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        _write_vote_ids(c.slug, meta["snapshot"], meta.pop("vote_ids"))
+        vote_ids = meta.pop("vote_ids")
+        if reuse is None:
+            _write_vote_ids(c.slug, meta["snapshot"], vote_ids)
+        else:
+            # Nichts neu geladen: abstimmungen.json des früheren Laufs gilt weiter
+            print("abstimmungen.json: unverändert aus dem früheren Lauf (--snapshots-from)")
         (DATA / "last_run.json").write_text(json.dumps(meta), encoding="utf-8")
         print(f"Export: {len(meta['reports'])} Dateien, Status {meta['status']}")
         if meta["changes"] is None:
