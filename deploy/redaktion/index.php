@@ -35,8 +35,8 @@
 //   früherer Stand und Neustart nur für Läufe, die api/status gerade anbietet).
 // - Hosting auf der Seite Status (M17): das neuste Artefakt metanet-status von main (bereinigter
 //   Stand der Statusseite von Metanet aus deploy/metanet.py). Die API leitet auf den Speicher
-//   weiter; dorthin geht die zweite Anfrage ohne Token. Entpackt mit ZipArchive; fehlt es, steht
-//   der Teil als «nicht abrufbar» da. Den Link zur Statusseite liest index.php aus
+//   weiter; dorthin geht die zweite Anfrage ohne Token. Entpackt mit zip_entry (lib.php, nur zlib,
+//   ohne die Erweiterung zip); ist es nicht lesbar, steht der Teil als «nicht abrufbar» da. Den Link zur Statusseite liest index.php aus
 //   redaktion-daten/metanet-statusseite.txt (optional, die Adresse steht nicht im Repo).
 
 declare(strict_types=1);
@@ -1001,16 +1001,12 @@ function collect_status(string $token, int $now): array
     if (!is_array($json['artifacts'] ?? null)) {
         $fail('metanet', $code);
     } elseif (($art = metanet_artifact($json['artifacts'])) !== null) {
-        if (!class_exists('ZipArchive')) {
-            $errors['metanet'] = 'PHP ohne ZipArchive: Stand von Metanet hier nicht lesbar (docs/betrieb.md).';
+        [$code, $zip] = artifact_zip($art['id'], $token, $deadline);
+        $out['metanet'] = $zip === null ? null : metanet_from_zip($zip);
+        if ($out['metanet'] === null) {
+            $errors['metanet'] = $zip === null ? status_problem($code) : 'Artefakt metanet-status nicht lesbar.';
         } else {
-            [$code, $zip] = artifact_zip($art['id'], $token, $deadline);
-            $out['metanet'] = $zip === null ? null : metanet_from_zip($zip);
-            if ($out['metanet'] === null) {
-                $errors['metanet'] = $zip === null ? status_problem($code) : 'Artefakt metanet-status nicht lesbar.';
-            } else {
-                $out['metanet']['artifactAt'] = $art['created'];
-            }
+            $out['metanet']['artifactAt'] = $art['created'];
         }
     }
 

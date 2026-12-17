@@ -790,7 +790,9 @@ export function hostingView(data: StatusData, now: Date): HostingView {
         : 'Die Statusseite von Metanet ist noch nicht verbunden. Bis dahin zeigt die Überwachung, ob die Website erreichbar ist.',
       rows: [{ label: 'Statusseite von Metanet', line: problem ? { text: `nicht abrufbar: ${problem}`, tone: 'none' } : { text: 'noch nicht verbunden', tone: 'none' } }, monitor],
       messages: null,
-      empty: 'Statusseite von Metanet: noch nicht verbunden. Sobald sie verbunden ist, stehen hier Zustand des Servers, Netzwerk, DNS und angekündigte Wartungen.',
+      empty: problem
+        ? 'Meldungen und Wartungen von Metanet sind gerade nicht abrufbar (Grund oben).'
+        : 'Statusseite von Metanet: noch nicht verbunden. Sobald sie verbunden ist, stehen hier Zustand des Servers, Netzwerk, DNS und angekündigte Wartungen.',
       policy: 'Ist das Hosting beim Upload nicht erreichbar, versucht es das System nach einer Wartezeit ein zweites Mal. Erst wenn auch das scheitert, öffnet sich eine Störung.',
       page,
     }

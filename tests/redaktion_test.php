@@ -645,6 +645,23 @@ if (class_exists('ZipArchive')) {
     check(metanet_from_zip($other) === null && metanet_from_zip('kein zip') === null && metanet_from_zip('') === null
         && metanet_from_zip(str_repeat('x', METANET_ZIP_MAX + 1)) === null, 'Metanet: kaputtes oder fremdes Zip null');
 }
+// Zip ohne die Erweiterung zip lesen: von Hand gebaut (gespeichert und deflate), wie ein Artefakt
+$zipOf = function (string $name, string $text, int $method, ?int $crc = null): string {
+    $data = $method === 8 ? gzdeflate($text) : $text;
+    $crc ??= crc32($text);
+    $local = "PK\x03\x04" . pack('vvvvvVVVvv', 20, 0, $method, 0, 0, $crc, strlen($data), strlen($text), strlen($name), 0) . $name . $data;
+    $cd = "PK\x01\x02" . pack('vvvvvvVVVvvvvvVV', 20, 20, 0, $method, 0, 0, $crc, strlen($data), strlen($text), strlen($name), 0, 0, 0, 0, 0, 0) . $name;
+    return $local . $cd . "PK\x05\x06" . pack('vvvvVVv', 0, 0, 1, 1, strlen($cd), strlen($local), 0);
+};
+$json = json_encode($raw);
+check(metanet_from_zip($zipOf('metanet.json', $json, 8)) === $m && metanet_from_zip($zipOf('metanet.json', $json, 0)) === $m,
+    'Metanet: Zip ohne Erweiterung gelesen (deflate und gespeichert)');
+check(metanet_from_zip($zipOf('metanet.json', $json, 8, 12345)) === null && metanet_from_zip($zipOf('anderes.json', $json, 8)) === null
+    && metanet_from_zip($zipOf('metanet.json', $json, 12)) === null && metanet_from_zip(substr($zipOf('metanet.json', $json, 8), 0, 60)) === null
+    && zip_entry($zipOf('a', str_repeat('a', 5000), 8), 'a', 4000) === null, 'Metanet: falsche Prüfsumme, anderer Name, unbekannte Methode, abgeschnitten, zu gross null');
+if (class_exists('ZipArchive')) {
+    check(zip_entry($bytes, 'metanet.json', METANET_ZIP_MAX) === json_encode($raw), 'Metanet: Zip von ZipArchive ohne Erweiterung gelesen');
+}
 check(metanet_page_url("https://status.example.org/\n") === 'https://status.example.org/'
     && metanet_page_url('http://status.example.org') === null && metanet_page_url('https://a:b@x.org') === null
     && metanet_page_url('javascript:alert(1)') === null && metanet_page_url(false) === null, 'Metanet: Link zur Statusseite nur https');

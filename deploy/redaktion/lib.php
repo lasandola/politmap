@@ -1309,31 +1309,68 @@ function artifact_location(array $headers, bool $test): ?string
     return null;
 }
 
-// metanet.json aus dem Zip des Artefakts; null ohne ZipArchive, bei kaputtem Zip oder zu gross
+// metanet.json aus dem Zip des Artefakts (ohne Erweiterung zip); null bei kaputtem Zip oder zu gross
 function metanet_from_zip(string $bytes): ?array
 {
-    if (!class_exists('ZipArchive') || $bytes === '' || strlen($bytes) > METANET_ZIP_MAX) {
+    if ($bytes === '' || strlen($bytes) > METANET_ZIP_MAX) {
         return null;
     }
-    $file = tempnam(sys_get_temp_dir(), 'metanet');
-    if ($file === false) {
+    $text = zip_entry($bytes, METANET_FILE, METANET_ZIP_MAX);
+    return $text === null ? null : metanet_status(json_decode($text, true));
+}
+
+// Eine Datei aus einem Zip lesen, ohne die PHP-Erweiterung zip (auf dem Hosting nicht sicher da):
+// Verzeichnis am Ende des Zips, Eintrag mit genau diesem Namen, gespeichert (0) oder deflate (8,
+// gzinflate aus zlib), Grösse höchstens $max, Prüfsumme CRC-32 wie im Verzeichnis. Sonst null.
+function zip_entry(string $bytes, string $name, int $max): ?string
+{
+    $len = strlen($bytes);
+    $eocd = strrpos(substr($bytes, max(0, $len - 22 - 65535)), "PK\x05\x06");
+    if ($eocd === false) {
         return null;
     }
-    try {
-        if (file_put_contents($file, $bytes) === false) {
-            return null;
-        }
-        $zip = new ZipArchive();
-        if ($zip->open($file, ZipArchive::RDONLY) !== true) {
-            return null;
-        }
-        $stat = $zip->statName(METANET_FILE);
-        $text = is_array($stat) && $stat['size'] <= METANET_ZIP_MAX ? $zip->getFromName(METANET_FILE) : false;
-        $zip->close();
-        return is_string($text) ? metanet_status(json_decode($text, true)) : null;
-    } finally {
-        @unlink($file);
+    $eocd += max(0, $len - 22 - 65535);
+    if ($eocd + 22 > $len) {
+        return null;
     }
+    $end = unpack('vcount/Vsize/Voffset', substr($bytes, $eocd + 10, 10));
+    $pos = $end['offset'];
+    for ($i = 0; $i < min($end['count'], 1000); $i++) {
+        if ($pos + 46 > $len || substr($bytes, $pos, 4) !== "PK\x01\x02") {
+            return null;
+        }
+        $e = unpack('vmethod/vtime/vdate/Vcrc/Vcsize/Vusize/vnlen/vxlen/vclen/vdisk/vint/Vext/Vlocal', substr($bytes, $pos + 10, 36));
+        $entry = substr($bytes, $pos + 46, $e['nlen']);
+        $pos += 46 + $e['nlen'] + $e['xlen'] + $e['clen'];
+        if ($entry !== $name) {
+            continue;
+        }
+        if ($e['usize'] > $max || $e['csize'] > $max || $e['csize'] === 0xFFFFFFFF) {
+            return null;
+        }
+        $local = $e['local'];
+        if ($local + 30 > $len || substr($bytes, $local, 4) !== "PK\x03\x04") {
+            return null;
+        }
+        $h = unpack('vnlen/vxlen', substr($bytes, $local + 26, 4));
+        $start = $local + 30 + $h['nlen'] + $h['xlen'];
+        if ($start + $e['csize'] > $len) {
+            return null;
+        }
+        $data = substr($bytes, $start, $e['csize']);
+        if ($e['method'] === 0) {
+            $text = $data;
+        } elseif ($e['method'] === 8 && function_exists('gzinflate')) {
+            $text = @gzinflate($data, $max);
+        } else {
+            return null;
+        }
+        if (!is_string($text) || strlen($text) !== $e['usize'] || (crc32($text) & 0xFFFFFFFF) !== $e['crc']) {
+            return null;
+        }
+        return $text;
+    }
+    return null;
 }
 
 function metanet_text(mixed $value, int $max = 160): string
