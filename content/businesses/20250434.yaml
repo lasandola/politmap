@@ -1,0 +1,382 @@
+# KI-Texte zu Geschäft 25.434, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250434
+number: '25.434'
+title:
+  de: Urheberrechte. Für eine klare Rechteverwertung bei Konzerten
+  fr: Droits d'auteur. Pour une gestion claire des droits lors de concerts
+  it: Diritti d'autore. Per una gestione trasparente dei diritti durante i concerti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine klare Rechteverwertung bei nicht theatralischen Musikwerken.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative der Kommission für Wissenschaft, Bildung und Kultur Ständerat verlangt eine klare Rechteverwertung nicht theatralischer Musikwerke sowie klare Bedingungen für Direktlizenzierungen.
+      facts: [f1]
+    - text: Die Begründung führt aus, dass Direktlizenzierungen zu einem Verlust an Planungssicherheit und zum Risiko von Doppelzahlungen für Konzertveranstalter führen.
+      facts: [f2]
+    - text: Die Begründung nennt zudem Mehraufwand und Kostenrisiken durch die Abklärung von Rechteinhaberschaften und Gebührenverhandlungen.
+      facts: [f6]
+    - text: Die Begründung schlägt vor, die Ausnahme der persönlichen Verwertung nur bei eigenen Werken und eigenem Auftritt gelten zu lassen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Rechte bei Musikkonzerten klären.
+      facts: [f1]
+    - text: Sie fordert klare Regeln für die Verwertung von Musikwerken.
+      facts: [f1]
+    - text: Die Begründung nennt oft Doppelzahlungen für Konzertveranstalter.
+      facts: [f2]
+    - text: Die Begründung nennt zudem einen hohen Aufwand bei den Gebühren.
+      facts: [f6]
+    - text: Die Begründung will die persönliche Verwertung stärker begrenzen.
+      facts: [f3]
+    - text: Sie soll nur gelten, wenn Musiker eigene Werke selbst vortragen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une gestion claire des droits pour les œuvres musicales non théâtrales.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire de la Commission de la science, de l'éducation et de la culture Conseil des États demande une gestion claire des droits des œuvres musicales non théâtrales ainsi que des conditions claires pour l'octroi direct de licences.
+      facts: [f1]
+    - text: Le développement explique que les licences directes entraînent une perte de sécurité dans la planification et un risque de double paiement pour les organisateurs de concerts.
+      facts: [f2]
+    - text: Le développement mentionne en outre un surcroît de travail et des risques financiers liés à la clarification de la propriété des droits et aux négociations sur les redevances.
+      facts: [f6]
+    - text: Le développement propose que l'exception de la gestion personnelle des droits ne s'applique que pour les œuvres propres et en cas de prestation personnelle.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut clarifier les droits lors des concerts.
+      facts: [f1]
+    - text: Elle demande des règles claires pour l'exploitation des œuvres musicales.
+      facts: [f1]
+    - text: Le développement mentionne souvent des doubles paiements pour les organisateurs de concerts.
+      facts: [f2]
+    - text: Selon le développement, les frais entraînent aussi un effort élevé.
+      facts: [f6]
+    - text: Le développement veut limiter davantage la gestion personnelle des droits.
+      facts: [f3]
+    - text: Elle ne doit s'appliquer que si les musiciens jouent leurs propres œuvres.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare richiede uno sfruttamento trasparente dei diritti per le opere musicali non teatrali.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare della Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati richiede uno sfruttamento trasparente dei diritti per le opere musicali non teatrali e condizioni chiare per le licenze dirette.
+      facts: [f1]
+    - text: Secondo la motivazione, le licenze dirette portano a una perdita di sicurezza nella pianificazione e al rischio di doppi pagamenti per gli organizzatori di concerti.
+      facts: [f2]
+    - text: Secondo la motivazione, l'identificazione dei titolari dei diritti e le negoziazioni sulle tariffe comportano inoltre un onere supplementare e rischi in termini di costi.
+      facts: [f6]
+    - text: La motivazione propone che l'eccezione della gestione personale sia valida solo per le opere proprie e in caso di esibizione dell'autore stesso.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole chiarire i diritti per i concerti musicali.
+      facts: [f1]
+    - text: Richiede regole chiare per lo sfruttamento delle opere musicali.
+      facts: [f1]
+    - text: La motivazione cita spesso i doppi pagamenti per gli organizzatori di concerti.
+      facts: [f2]
+    - text: Secondo la motivazione, ci sono inoltre costi elevati per le tariffe.
+      facts: [f6]
+    - text: La motivazione vuole limitare maggiormente la gestione personale.
+      facts: [f3]
+    - text: Questa deve valere solo se i musicisti eseguono le proprie opere.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wissenschaft, Bildung und Kultur des Ständerates strebt eine klare Rechteverwertung nicht theatralischer Musikwerke sowie klare Bedingungen für Direktlizenzierungen an.
+  quote: Die WBK-S spricht sich für eine klare Rechteverwertung nicht theatralischer Musikwerke und für klare Bedingungen für Direktlizenzierungen aus.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat führt die Zunahme von Direktlizenzierungen dazu, dass Konzertveranstalter Planungssicherheit verlieren und das Risiko von Doppelzahlungen tragen.
+  quote: Das bewährte Prinzip der zentralen Abrechnung über die SUISA wird derzeit durch eine Zunahme von Direktlizenzierungen ausgehöhlt. Da diese Akteure oft unvollständige Rechteportfolios vertreten, verlieren Konzertveranstalter jegliche Planungssicherheit und tragen das Risiko teurer Doppelzahlungen (an Direktlizenzierer und an die SUISA).
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die Ausnahme der persönlichen Verwertung so zu begrenzen, dass sie nur gilt, wenn Interpretinnen und Interpreten selbst auftreten und nur eigene Werke vortragen.
+  quote: Die Ausnahme gilt künftig nur noch, wenn Interpretinnen und Interpreten selbst auf der Bühne stehen und ausschliesslich eigene Werke vortragen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Zustimmung zum Entwurf der Kommission.
+  quote: Der Bundesrat beantragt Zustimmung zum Entwurf der Kommission.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Direktlizenzierungsagenturen für Konzertveranstalter einen Mehraufwand und Kostenrisiken verursachen, da Rechteinhaberschaften abgeklärt und verschiedene Gebühren verhandelt werden müssen.
+  quote: Dadurch entsteht für Konzertveranstalter ein nicht zu vernachlässigender Mehraufwand und ein erhebliches Kostenrisiko, weil sie die Rechteinhaberschaft abklären, mit verschiedenen Rechteinhabern verhandeln und unterschiedliche Lizenzgebühren zahlen müssen.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 631 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 757 Zeichen, höchstens 750 (Ziel 600)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 723 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 85c3e4dddfc5
+    kindHashes:
+      teaser: edf4249d2bcc
+      summary: 8632ec959d71
+      summaryEasy: be419481dfeb
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«zu einem Verlust an Planungssicherheit»: Die Zitate sagen, die Veranstalter ''verlieren jegliche Planungssicherheit'', nicht dass es ''zu einem Verlust an Planungssicherheit führt'' – das ist schwächer formuliert, aber im Kern keine widersprüchliche Zahl/Datum/Akteur. Nein, warte: ''verlieren jegliche'' vs ''zu einem Verlust'' – das ist keine contradiction im Sinne der Anweisung. Prüfung: ''führen'' statt ''verlieren'' – keine contradiction. Aber ''Direktlizenzierungen'' als Ursache – im Zitat sind es ''diese Akteure'' (die Direktlizenzierer mit unvollständigen Portfolios). Der Satz verkürzt. Keine contradiction. Doch: ''führen zu'' vs ''verlieren/tragen das Risiko'' – das ist Zuschreibung/Begründung. verdict ok.'
+    usage:
+      inputTokens: 17656
+      outputTokens: 4559
+      seconds: 53.0
+      calls: 9
+      chf: 0.024271
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«surcroît de travail et des risques financiers»: Der deutsche Satz nennt ''Mehraufwand und Kostenrisiken'', nicht ''surcroît de travail'' (Mehrarbeit/Arbeitszunahme) und ''risques financiers'' (finanzielle Risiken). ''Kostenrisiken'' sind Risiken bezüglich Kosten, nicht allgemeine finanzielle Risiken.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les frais entraînent aussi un effort élevé»: Der deutsche Satz sagt, die Begründung nenne ''einen hohen Aufwand bei den Gebühren'', nicht dass ''die Gebühren einen hohen Aufwand verursachen''. Die Übersetzung macht die Gebühren zum Ursache des Aufwands, im Deutschen ist der Aufwand bei den Gebühren (also im Zusammenhang mit Gebühren).'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spesso»: Der deutsche Satz sagt ''nennt oft'', was nicht ''zitiert oft'' bedeutet, sondern ''erwähnt häufig''. ''Cita'' bedeutet ''zitiert'', was eine andere Tatsache behauptet als ''nennt'' (erwähnt/nennt als Punkt).'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«costi elevati»: Der deutsche Satz sagt ''hoher Aufwand'' (hoher Arbeitsaufwand/Mehraufwand), nicht ''hohe Kosten''. Die Übersetzung behauptet hohe Kosten statt hohen Aufwand.'
+      kind: direction
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die persönliche Verwertung des Rechts zur Aufführung nichttheatralischer Musikwerke soll dann nicht der Bundesaufsicht unterstellt sein, wenn der Urheber als Interpret mitwirkt und ausschliesslich eigene Werke aufgeführt werden.
+  quote: 'Die persönliche Verwertung des ausschliesslichen Rechts zur Aufführung nichttheatralischer Werke der Musik durch den Urheber oder die Urheberin ist nicht der Bundesaufsicht unterstellt, wenn: der Urheber oder die Urheberin an der Aufführung als Interpret oder Interpretin mitwirkt, und an der Aufführung ausschliesslich Werke aufgeführt werden, deren Urheber oder Urheberin alleiniger Inhaber oder alleinige Inhaberin des Rechts zur Aufführung ist.'
+  reason: Zitat hat 448 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261216T193102Z
+  downloadedAt: '2026-12-16T19:31:59+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:7453d08e94cc3f59
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250434
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10018'
+    business: 20250434
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26671
+    outputTokens: 3063
+    seconds: 43.0
+    calls: 11
+    chf: 0.006559
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: important
+      sentences: [fr.summaryEasy.4]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der Begründung der parlamentarischen Initiative der WBK-S, nicht vom Bundesrat.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Der Bundesrat schlägt vor»: Der Satz schreibt den Vorschlag dem Bundesrat zu, aber das Zitat stammt aus der Begründung der parlamentarischen Initiative der WBK-S, nicht vom Bundesrat.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der Begründung der parlamentarischen Initiative der WBK-S, nicht vom Bundesrat.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat will»: Der Satz schreibt den Willen dem Bundesrat zu, aber das Zitat stammt aus der Begründung der parlamentarischen Initiative der WBK-S, nicht vom Bundesrat.'
+    previous:
+      de.summary.2: Laut Bundesrat führen Direktlizenzierungen zu einem Verlust an Planungssicherheit und zum Risiko von Doppelzahlungen für Konzertveranstalter.
+      de.summary.4: Der Bundesrat schlägt vor, die Ausnahme der persönlichen Verwertung nur bei eigenen Werken und eigenem Auftritt gelten zu lassen.
+      de.summaryEasy.3: Laut Bundesrat gibt es heute oft Doppelzahlungen für Konzertveranstalter.
+      de.summaryEasy.5: Der Bundesrat will die persönliche Verwertung stärker begrenzen.
+    changedSentences: 4
+    retranslated: [fr.summary.2, fr.summary.4, fr.summaryEasy.3, fr.summaryEasy.5, it.summary.2, it.summary.4, it.summaryEasy.3, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die parlamentarische Initiative der Kommission für Wissenschaft, Bildung und Kultur Ständerat verlangt eine klare Rechteverwertung nicht theatralischer Musikwerke sowie klare Bedingungen für Direktlizenzierungen.
+      - Die Begründung führt aus, dass Direktlizenzierungen zu einem Verlust an Planungssicherheit und zum Risiko von Doppelzahlungen für Konzertveranstalter führen.
+      - Die Begründung nennt zudem Mehraufwand und Kostenrisiken durch die Abklärung von Rechteinhaberschaften und Gebührenverhandlungen.
+      - Die Begründung schlägt vor, die Ausnahme der persönlichen Verwertung nur bei eigenen Werken und eigenem Auftritt gelten zu lassen.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7179
+        outputTokens: 642
+        seconds: 11.9
+        calls: 3
+        chf: 0.001693
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5690
+        outputTokens: 1640
+        seconds: 15.7
+        calls: 3
+        chf: 0.008334
+        structuredOutput: json_schema

@@ -123,7 +123,37 @@ facts:
   quote: Ablehnung
 checks:
   status: warn
-  rules: []
+  rules:
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6

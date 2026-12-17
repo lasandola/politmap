@@ -118,7 +118,13 @@ facts:
   quote: Ablehnung
 checks:
   status: fail
-  rules: []
+  rules:
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   ai:
     model:
       key: kimi-k2.6
