@@ -250,9 +250,11 @@ def _official(src: BusinessSource, lang: str) -> str:
     return "\n".join(lines)
 
 
-def _glossary_block(src: BusinessSource, langs: list[str]) -> str:
-    """Begriffsliste des Geschäfts für einen Auftrag, leer ohne Einträge."""
-    lines = gloss.prompt_block(src.glossary, langs)
+def _glossary_block(src: BusinessSource, langs: list[str], rules: bool = False) -> str:
+    """Begriffsliste des Geschäfts für einen Auftrag, leer ohne Einträge. rules: mit den
+    Merkmalen der Bundesstellen für Aufträge zum Schreiben, Übersetzen und Korrigieren
+    (glossary.prompt_block); den alten Namen mit dem heutigen nennt jeder Auftrag."""
+    lines = gloss.prompt_block(src.glossary, langs, rules)
     if not lines:
         return ""
     return f"\n\nBegriffsliste (amtliche Bezeichnungen der Parlamentsdienste):\n{lines}"
@@ -277,6 +279,19 @@ def facts_messages(src: BusinessSource, settings: TextSettings) -> tuple[str, st
 
 
 NAME_IN_FACT = "Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen"
+# Fehler eines Geschäfts mit zu wenig geprüften Fakten (facts.min), meist zu wenig amtlicher
+# Text (Petitionen mit nur einem Titel). Dashboard und decide lesen ihn (too_few_facts).
+FACTS_ERROR = "nur {n} geprüfte Fakten"
+_FACTS_ERROR = re.compile(r"nur (\d+) geprüfte Fakten")
+
+
+def too_few_facts(record: dict | None, settings: TextSettings) -> int | None:
+    """Anzahl geprüfter Fakten, wenn record["error"] genau FACTS_ERROR ist und die Zahl unter
+    facts.min liegt, sonst None (seit texts.yaml 0.20.3, K44)."""
+    m = _FACTS_ERROR.fullmatch(str((record or {}).get("error") or ""))
+    if not m or int(m.group(1)) >= settings.raw["facts"]["min"]:
+        return None
+    return int(m.group(1))
 
 
 def verify_facts(
@@ -401,7 +416,7 @@ def write_messages(
         ),
     )
     user = f"{_official(src, lang)}\n\nBelegliste (geprüft):\n{_belegliste(facts)}"
-    user += _glossary_block(src, [lang])
+    user += _glossary_block(src, [lang], rules=True)
     if lang != settings.base_language:
         limit = settings.raw["source"]["max_chars_per_field"]
         user += (
@@ -472,7 +487,7 @@ def generate_record(
         if rejected:
             record["rejectedFacts"] = rejected
         if len(facts) < settings.raw["facts"]["min"]:
-            raise ModelError(f"nur {len(facts)} geprüfte Fakten")
+            raise ModelError(FACTS_ERROR.format(n=len(facts)))
         fields = ["title", *settings.source_fields]
         markers = {"removed": 0, "split": 0}
         system, user = write_messages(src, facts, base, settings)
@@ -540,6 +555,61 @@ def untranslated_reason(record: dict, settings: TextSettings) -> str | None:
         return None
     checks = sorted({x["check"] for x in fails})
     return f"deutsche Fassung nach der Korrektur mit Befund fail: {', '.join(checks)}"
+
+
+def translation_resumable(record: dict | None, settings: TextSettings, writer_key: str) -> bool:
+    """Übersetzung nachholen (seit texts.yaml 0.20.3, Entscheid der Redaktion vom 17.12.2026,
+    K43)? Wahr, wenn die Übersetzung ausgelassen wurde (generated.translation.skipped), die
+    Datei kein error hat, deutsche Sätze, review.status unreviewed, keinen Eingriff von Hand
+    (review.kinds approved oder rejected) und das Schreibmodell writer_key, und wenn
+    untranslated_reason mit den heutigen Regeln keinen Grund mehr nennt. Die Befunde in
+    checks.rules müssen vorher mit den heutigen Regeln gerechnet sein (apply_rule_checks)."""
+    if not record:
+        return False
+    gen = record.get("generated") or {}
+    if not (gen.get("translation") or {}).get("skipped") or record.get("error"):
+        return False
+    if not any((record.get("texts") or {}).get(settings.base_language, {}).values()):
+        return False
+    if (record.get("review") or {}).get("status", "unreviewed") != "unreviewed":
+        return False
+    if intervened_kinds(record) or (gen.get("writer") or {}).get("key") != writer_key:
+        return False
+    return untranslated_reason(record, settings) is None
+
+
+def resume_translation(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client: LlmClient,
+    names=None,
+) -> dict:
+    """Holt eine ausgelassene Übersetzung nach (translation_resumable) und gibt die neue Fassung
+    zurück: Alle Textarten werden übersetzt wie nach dem Schreiben (translate_record, danach
+    Regeln und einmal neue Übersetzung bei Regelbefunden), translation.skipped fällt weg,
+    generated.translation.resumed hält Datum, den früheren Grund und den Verbrauch fest (P8),
+    generated.usage zählt ihn dazu. Die KI-Prüfung folgt im Lauf wie bei jedem ungeprüften
+    Text. Liefert die Übersetzung keine gültige Antwort, geht der ModelError mit dem ganzen
+    Verbrauch (e.usage) an den Aufrufer, und die Datei bleibt, wie sie war (gearbeitet wird an
+    einer Kopie); ebenso AnswerPending im Ablauf «chat»."""
+    record = copy.deepcopy(record)
+    usage = Usage()
+    previous = record["generated"]["translation"].get("skipped")
+    old_usage = record["generated"].get("usage")
+    try:
+        translate_record(src, record, settings, writer, client, usage)
+    except ModelError as e:
+        usage.add(e.usage)
+        raise ModelError(str(e), usage) from e
+    resumed = {"date": date.today().isoformat(), "skipped": previous}
+    record["generated"]["translation"]["resumed"] = resumed
+    apply_rule_checks(record, settings, src, names)
+    retranslate_fails(src, record, settings, writer, client, names, usage)
+    resumed["usage"] = usage.as_dict(writer.price)
+    record["generated"]["usage"] = _merge_usage(old_usage, usage.as_dict(), writer.price)
+    return apply_rule_checks(record, settings, src, names)
 
 
 def translation_schema(ids: list[str]) -> dict:
@@ -651,7 +721,7 @@ def translation_messages(
         s = record["texts"][base][kind][n - 1]
         lines.append(f"[{sid}] ({kind}{_attribution_note(s, record, settings, lang)}) {s['text']}")
     limit = settings.raw["source"]["max_chars_per_field"]
-    user = f"{_official(src, lang)}" + _glossary_block(src, [base, lang])
+    user = f"{_official(src, lang)}" + _glossary_block(src, [base, lang], rules=True)
     block = _source_block(src, lang, limit, with_title=False)
     if block:
         user += (
@@ -1071,7 +1141,7 @@ def correction_messages(
     heading = "Befunde der KI-Prüfung" if ai else "Befunde der Regelprüfung"
     user = (
         f"{_official(src, base)}\n\nBelegliste (geprüft):\n{_belegliste(record['facts'])}"
-        + _glossary_block(src, [base])
+        + _glossary_block(src, [base], rules=True)
         + "\n\nDeine Sätze:\n"
         + "\n".join(lines)
         + f"\n\n{heading}:\n"
@@ -2432,8 +2502,14 @@ def decide(
     replace_other_writer: bool = True,
     regenerate: bool = False,
 ) -> str:
-    """generate, skip oder source_changed. Geprüfte Texte werden nie überschrieben, ebenso
-    Texte mit Eingriff von Hand (review.kinds): Ändert sich ihre Quelle, source_changed.
+    """generate, skip, thin_source oder source_changed. Geprüfte Texte werden nie
+    überschrieben, ebenso Texte mit Eingriff von Hand (review.kinds): Ändert sich ihre Quelle,
+    source_changed.
+
+    thin_source (seit texts.yaml 0.20.3, Entscheid der Redaktion vom 17.12.2026, K44): Die
+    Datei hat error mit zu wenig geprüften Fakten (too_few_facts) und dieselbe Quelle
+    (source.hash): kein neuer Auftrag, bis sich die Quelle ändert; die Redaktion schaut solche
+    Geschäfte von Hand an (Text von Hand, seit 0.19.7). force und regenerate schreiben trotzdem.
 
     replace_other_writer=False (Lauf `monitor texts run`): Ein fehlerfreier Text eines
     anderen Modells mit gleicher Quelle und Prompt-Version bleibt stehen. Neu schreiben
@@ -2449,6 +2525,8 @@ def decide(
     changed = (existing.get("source") or {}).get("hash") != src.hash()
     if review in ("reviewed", "rejected", "source_changed") or intervened_kinds(existing):
         return "source_changed" if changed and review != "source_changed" else "skip"
+    if not changed and not force and too_few_facts(existing, settings) is not None:
+        return "thin_source"
     gen = existing.get("generated") or {}
     same_writer = (gen.get("writer") or {}).get("key") == writer.key
     same = (

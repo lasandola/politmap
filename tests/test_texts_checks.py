@@ -340,7 +340,11 @@ def test_official_phrases_are_allowed():
     assert ("banned_term", "fr", "summary") not in found
     assert ("banned_term", "it", "summary") not in found
     r["texts"]["fr"]["summary"][0]["text"] = "Une modification urgente."
-    assert ("banned_term", "fr", "summary") in checks_of(r)
+    # Seit 0.20.3 (K42, M3): in fr nur ein Hinweis, solange der deutsche Satz keinen Treffer hat
+    assert ("banned_term", "fr", "summary") not in checks_of(r)
+    assert ("caution_term", "fr", "summary") in checks_of(r)
+    r["texts"]["de"]["summary"][0]["text"] = "Eine dringende Änderung."
+    assert {("banned_term", "de", "summary"), ("banned_term", "fr", "summary")} <= checks_of(r)
 
 
 def test_percentage_points_are_not_percent():

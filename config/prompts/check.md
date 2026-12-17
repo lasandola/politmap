@@ -16,6 +16,7 @@ Eine Zuschreibung («laut Begründung», «laut Bundesrat», «der Bundesrat bea
 
 Ebenfalls kein Befund:
 - Dieselbe Bundesstelle mit Name, Kürzel oder «Name (Kürzel)», auch gebeugt («des Bundesamts für Umwelt»). Name, Kürzel und «Name (Kürzel)» derselben Stelle gelten als gleich; die Begriffsliste nennt die amtlichen Bezeichnungen.
+- Ein Hinweis auf den heutigen Namen einer Stelle («die Eidgenössische Zollverwaltung (EZV, heute BAZG)»), wenn die Begriffsliste den alten Namen mit «alter Name, heute: …» nennt. Der Hinweis ist keine neue Tatsache.
 - Eine Zahl oder ein Datum, das so im Zitat steht, auch in anderer Schreibweise («10.12.2024» und «10. Dezember 2024»).
 
 Die amtlichen Angaben (Geschäftstyp, Urheberschaft, amtlicher Titel, zuständige Behörde, Antrag des Bundesrats) belegen Aussagen darüber, um welche Art Geschäft es sich handelt, wer es vorlegt und was der Bundesrat beantragt, z. B. «Eine Motion verlangt …». Stil, Wortwahl, Länge und Verständlichkeit sind nicht gefragt.

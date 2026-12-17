@@ -4,8 +4,8 @@ Ein Befund hat eine Stufe aus config/texts.yaml: fail (seine Textart erscheint n
 ohne Textart sperren das ganze Geschäft; einen weichen Befund hebt eine gültige Freigabe von
 Hand in seiner Sprache auf, einen harten nur eine, die ihn ausdrücklich übersteuert,
 release_state) oder warn (Hinweis für das Review).
-Zitate, Personennamen, deutsche Wörter und die Schreibweise amtlicher Bezeichnungen in fr und it
-brauchen die Rohdaten (SOURCE_CHECKS), alles andere prüft
+Zitate, Personennamen, deutsche Wörter, die Schreibweise amtlicher Bezeichnungen in fr und it
+und die Form der Bundesstellen brauchen die Rohdaten (SOURCE_CHECKS), alles andere prüft
 nur die Datei selbst und läuft deshalb auch in CI.
 """
 
@@ -21,7 +21,7 @@ from .markers import marker_pattern
 from .settings import TEXT_KINDS, TextSettings
 from .source import BusinessSource, member_name_sets, normalize
 
-SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word", "glossary_form"}
+SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word", "glossary_form", "office_form"}
 PERSON_NAME = "person_name"
 AI_OUTDATED = "ai_check_outdated"
 # Grund einer Sperre (review.reasons): Übersetzung älter als die Bearbeitung in de (0.19.5)
@@ -711,6 +711,44 @@ def _term_hits(patterns: list[str], text: str, title: str) -> list[str]:
     return hits
 
 
+def _whole_words(text: str, start: int, end: int) -> str:
+    """Der Treffer start:end, an beiden Enden bis zum ganzen Wort erweitert."""
+    while start > 0 and (text[start - 1].isalnum() or text[start - 1] == "_"):
+        start -= 1
+    while end < len(text) and (text[end].isalnum() or text[end] == "_"):
+        end += 1
+    return text[start:end]
+
+
+def _in_quotes(word: str, quotes: list[str]) -> bool:
+    """Steht das Wort (oder die Wortfolge) als ganze Wörter in einem der Zitate? Nach der
+    Vereinheitlichung (source.normalize), ohne Gross-/Kleinschreibung (str.lower)."""
+    w = normalize(word).lower()
+    if not w:
+        return False
+    rx = re.compile(rf"(?<!\w){re.escape(w)}(?!\w)")
+    return any(rx.search(normalize(q).lower()) for q in quotes)
+
+
+def _banned_hits(
+    patterns: list[str], text: str, title: str, quotes: list[str], attributed: bool
+) -> list[str]:
+    """banned_term (seit 0.20.3, Entscheid der Redaktion vom 17.12.2026, K42): wie
+    _term_hits, aber ein Treffer ist erlaubt, wenn der Satz zuschreibt (attributed) und das
+    ganze Wort des Treffers wörtlich in einem Zitat eines Belegs des Satzes steht (quotes).
+    Gemeldet wird pro Muster der erste Treffer, der nicht erlaubt ist."""
+    hits = []
+    for p in patterns:
+        if re.search(p, title, flags=re.IGNORECASE):
+            continue
+        for m in re.finditer(p, text, flags=re.IGNORECASE):
+            if attributed and _in_quotes(_whole_words(text, m.start(), m.end()), quotes):
+                continue
+            hits.append(m.group(0))
+            break
+    return hits
+
+
 def _without(text: str, phrases: list[str]) -> str:
     """Amtliche Wendungen (z. B. «loi fédérale déclarée urgente») vor der Begriffsprüfung
     entfernen.
@@ -794,6 +832,9 @@ class MemberNames:
 
 # Zusatz zum Detail eines Befunds person_name bei vollem Namen (ohne den Namen). In einem Fakt
 # ist er nur dort nicht übersteuerbar, wo ein Satz den Fakt nennt (full_name_kinds).
+# Zusatz eines Treffers banned_term in fr oder it, dessen deutscher Satz keinen hat: dann nur
+# Hinweis unter caution_term (seit 0.20.3, K42, Fehleranalyse M3)
+BANNED_SOFTENED = "Wertungswort, deutscher Satz ohne Treffer"
 FULL_NAME_DETAIL = " mit Vor- und Nachnamen (nicht übersteuerbar)"
 FULL_NAME_FACT_DETAIL = " mit Vor- und Nachnamen (nicht übersteuerbar, wo ein Satz ihn nennt)"
 
@@ -887,6 +928,9 @@ def rule_findings(
     def unmarked(text: str) -> str:
         return marker_rx.sub(" ", text)
 
+    # Sätze der Ausgangssprache mit Befund banned_term (Textart, Nummer): In fr und it sperrt
+    # banned_term nur, wenn auch der deutsche Satz derselben Nummer einen hat (seit 0.20.3, K42)
+    banned_base: set[tuple[str, int]] = set()
     numbers_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     words_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
     facts_by_kind: dict[str, dict[str, set[str]]] = {k: {} for k in TEXT_KINDS}
@@ -1030,12 +1074,20 @@ def rule_findings(
                 allowed = settings.allowed_phrases(lang)
                 plain, plain_title = _without(text, allowed), _without(title, allowed)
                 banned = [t["term"] for t in settings.banned_terms(lang)]
-                if hits := _term_hits(banned, plain, plain_title):
-                    f.append(_finding(settings, "banned_term", ", ".join(hits), **where))
+                quotes = [facts[i].get("quote") or "" for i in ids if i in facts]
+                attributed = bool(marker and marker.search(text))
+                softened: list[str] = []
+                if hits := _banned_hits(banned, plain, plain_title, quotes, attributed):
+                    if lang == settings.languages[0] or (kind, n) in banned_base:
+                        f.append(_finding(settings, "banned_term", ", ".join(hits), **where))
+                        banned_base.add((kind, n))
+                    else:
+                        softened = [f"{h} ({BANNED_SOFTENED})" for h in hits]
                 loaded = [t["term"] for t in settings.loaded_terms(lang)]
                 if hits := _term_hits(loaded, plain, plain_title):
                     f.append(_finding(settings, "loaded_term", ", ".join(hits), **where))
-                if hits := _term_hits(settings.caution_terms(lang), plain, plain_title):
+                hits = _term_hits(settings.caution_terms(lang), plain, plain_title) + softened
+                if hits:
                     f.append(_finding(settings, "caution_term", ", ".join(hits), **where))
                 if names is not None and names.search(text):
                     # Ohne den Namen im Detail: Die Datei ist öffentlich. Ein voller Name lässt
@@ -1133,6 +1185,7 @@ def rule_findings(
                 )
         f += german_word_findings(record, settings, source)
         f += glossary_form_findings(record, settings, source)
+        f += office_form_findings(record, settings, source)
 
     ai = (record.get("checks") or {}).get("ai")
     if ai and ai.get("kindHashes"):
@@ -1317,6 +1370,145 @@ def glossary_form_findings(
                             settings,
                             "glossary_form",
                             f"Amtliche Bezeichnung abgekürzt oder gross: {', '.join(found)}",
+                            lang=lang,
+                            text=kind,
+                            sentence=n,
+                        )
+                    )
+    return out
+
+
+# Textarten, in denen eine Bundesstelle nur mit dem Vollnamen steht (K40); in summary zuerst
+# «Vollname (Kürzel)», danach das Kürzel
+NAME_ONLY_KINDS = ("teaser", "summaryEasy")
+
+
+def _office_spans(text: str, entries: list[dict], lang: str, base: bool) -> list[tuple]:
+    """Stellen der Bundesstellen im vereinheitlichten Satz: (Anfang, Ende, Index, ist Kürzel),
+    ohne Stellen, die ganz in einer längeren Stelle eines anderen Eintrags liegen («VBS» in
+    «GS-VBS»). Jede Abkürzung zählt, auch eine kurze (min_abbr 0)."""
+    spans = [
+        (a, b, i, abbr)
+        for i, e in enumerate(entries)
+        for a, b, abbr in gloss.find(text, e[lang], base, 0)
+    ]
+    return sorted(
+        x
+        for x in spans
+        if not any(
+            y[2] != x[2] and y[0] <= x[0] and x[1] <= y[1] and y[1] - y[0] > x[1] - x[0]
+            for y in spans
+        )
+    )
+
+
+def _abbreviation_place(text: str, span: tuple, spans: list[tuple]) -> str | None:
+    """Wo steht ein Kürzel? «inside»: Teil des Namens desselben Eintrags; «after»: als
+    «Vollname (Kürzel» direkt nach dem Namen desselben Eintrags (zwischen Namen und Kürzel nur
+    Leerraum und eine öffnende Klammer); sonst None (allein)."""
+    a, b, i, _ = span
+    place = None
+    for c, d, j, abbr in spans:
+        if j != i or abbr:
+            continue
+        if c <= a and b <= d:
+            return "inside"
+        if d <= a and re.fullmatch(r"\s*\(\s*", text[d:a]):
+            place = "after"
+    return place
+
+
+def office_form_findings(
+    record: dict, settings: TextSettings, source: BusinessSource
+) -> list[dict]:
+    """office_form (seit 0.20.3, Entscheide der Redaktion vom 17.12.2026, K40 und K41): Form
+    einer Bundesstelle. Nur Hinweis (warn), sperrt nie. Einträge: Bundesstellen (mit kind) der
+    Begriffsliste des Geschäfts aus den Rohdaten (source.glossary, die aktuelle Liste), mit
+    Namen in der Sprache des Texts. Für jede Sprache und Textart Satz für Satz in der
+    Reihenfolge des Texts, Stellen nach _office_spans (de mit gebeugten Namen wie
+    glossary.mentions), nach Anfang geordnet. Teile pro Satz:
+    - «alter Name «N» ohne heutigen»: Eine Stelle mit Nachfolger (former) in der Liste steht
+      zum ersten Mal in der Textart im Satz, der Nachfolger nicht (spätere Vorkommen zählen
+      nicht).
+    - «mehrdeutiges Kürzel «X»»: Kürzel eines Eintrags, der in dieser Sprache als mehrdeutig
+      gilt (ambiguousAbbreviation), wo immer es steht.
+    - Sonst gilt ein Kürzel nie bei abbreviationAsName und nie als Teil des Namens desselben
+      Eintrags. teaser und summaryEasy: «Kürzel «X» statt Vollname». summary: erlaubt als
+      «Vollname (Kürzel» (_abbreviation_place «after»), danach im ganzen Text; erlaubt auch das
+      Kürzel eines Nachfolgers in einem Satz, der eine seiner alten Stellen nennt («die
+      Eidgenössische Zollverwaltung (EZV, heute BAZG)»); sonst «Kürzel «X» ohne Vollname davor».
+    - Danach, pro Eintrag in der Reihenfolge der Liste: «Kürzel einer anderen Sprache «X»»,
+      wenn das Kürzel des Eintrags in einer anderen Sprache als ganzes Wort genau so im Satz
+      steht, nicht innerhalb einer Stelle, und weder in dieser Sprache das Kürzel eines
+      Eintrags der Begriffsliste des Geschäfts ist (auch «SECO» in allen Sprachen).
+    Ein Befund pro Satz, gleiche Teile nur einmal."""
+    entries = [e for e in source.glossary if e.get("kind")]
+    if not entries:
+        return []
+    langs = settings.languages
+    out = []
+    for lang in langs:
+        listed = [e for e in entries if e.get(lang)]
+        if not listed:
+            continue
+        keys = {e["key"]: i for i, e in enumerate(listed)}
+        successor = {i: keys.get(e.get("former") or "") for i, e in enumerate(listed)}
+        former_of: dict[int, set[int]] = {}
+        for i, after in successor.items():
+            if after is not None:
+                former_of.setdefault(after, set()).add(i)
+        own_abbrs = {
+            normalize(e[lang]["abbreviation"])
+            for e in source.glossary
+            if (e.get(lang) or {}).get("abbreviation")
+        }
+        for kind in TEXT_KINDS:
+            introduced: set[int] = set()
+            seen_old: set[int] = set()
+            for n, s in enumerate(_sentences(record, lang, kind), start=1):
+                text = normalize(s.get("text", ""))
+                spans = _office_spans(text, listed, lang, lang == langs[0])
+                named = {x[2] for x in spans}
+                parts: list[str] = []
+                for span in spans:
+                    a, b, i, abbr = span
+                    e = listed[i]
+                    if successor[i] is not None and i not in seen_old:
+                        # Nur das erste Vorkommen der alten Stelle in der Textart zählt
+                        seen_old.add(i)
+                        if successor[i] not in named:
+                            parts.append(f"alter Name «{e[lang]['name']}» ohne heutigen")
+                    if not abbr:
+                        continue
+                    label = text[a:b]
+                    place = _abbreviation_place(text, span, spans)
+                    if lang in (e.get("ambiguousAbbreviation") or []):
+                        parts.append(f"mehrdeutiges Kürzel «{label}»")
+                    elif e.get("abbreviationAsName") or place == "inside":
+                        continue
+                    elif kind in NAME_ONLY_KINDS:
+                        parts.append(f"Kürzel «{label}» statt Vollname")
+                    elif place == "after":
+                        introduced.add(i)
+                    elif i not in introduced and not former_of.get(i, set()) & named:
+                        parts.append(f"Kürzel «{label}» ohne Vollname davor")
+                for e in listed:
+                    for other in langs:
+                        foreign = normalize((e.get(other) or {}).get("abbreviation") or "")
+                        if other == lang or not foreign or foreign in own_abbrs:
+                            continue
+                        if any(
+                            not any(c <= m.start() and m.end() <= d for c, d, *_ in spans)
+                            for m in _exact(text, foreign)
+                        ):
+                            parts.append(f"Kürzel einer anderen Sprache «{foreign}»")
+                parts = list(dict.fromkeys(parts))
+                if parts:
+                    out.append(
+                        _finding(
+                            settings,
+                            "office_form",
+                            f"Form einer Bundesstelle: {', '.join(parts)}",
                             lang=lang,
                             text=kind,
                             sentence=n,

@@ -20,6 +20,7 @@ Regeln:
 - Zuschreibung: Ein Satz, der sich auf einen Fakt aus dem Feld {{attribution_fields}} stützt (Begründung der Urheberschaft), sagt, wer das sagt, mit einem dieser Wörter: {{attribution_markers}}. Beispiel: «Laut Begründung …», «Selon le développement …», «Secondo la motivazione …». Eine Zuschreibung, die schon im Satz steht, bleibt bei jeder Korrektur erhalten.
 - Einschränkungen und Bedingungen aus den Zitaten («nur», «neu», «mindestens», «höchstens», «bis zu», «wenn möglich», «voraussichtlich», «kann», «prüfen») bleiben bei jeder Korrektur, auch beim Kürzen und in der einfachen Sprache. Eine Forderung eines Vorstosses bleibt eine Forderung, nie etwas, das der Bundesrat tut oder schon tut. Bei Zahlungen und Leistungen bleibt klar, wer wem zahlt oder leistet, wie im Zitat.
 - Wertende Wörter und Kampfbegriffe weglassen oder durch die amtliche Bezeichnung ersetzen. Keine Namen von Personen. Nichts darüber, was das Parlament entschieden hat.
+- Bundesstellen (in der Begriffsliste mit «Bundesstelle»): im summary zuerst «Vollname (Kürzel)», danach das Kürzel; im teaser und in summaryEasy nur der Vollname. Ein Kürzel allein nur bei «Kürzel darf allein stehen», nie bei «Kürzel mehrdeutig, nur der Name». Ein alter Name aus dem Zitat behält den Hinweis auf den heutigen aus der Begriffsliste («die Eidgenössische Zollverwaltung (EZV, heute BAZG)»).
 - Die Sprache bleibt Deutsch; die Übersetzungen entstehen danach aus deinen Sätzen. Halte die korrigierten Sätze im Einklang mit den übrigen Fassungen (teaser, summary, summaryEasy).
 {{language_rules}}
 

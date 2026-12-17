@@ -235,7 +235,7 @@ def test_correction_prompt_names_limits_from_config(source):
     words = SETTINGS.limit("summaryEasy", "max_words_per_sentence")
     assert f"höchstens {words} Wörter" in system
     assert "statementOfReasons" in system and "laut" in system
-    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "12"
+    assert "correct" in SETTINGS.prompts and SETTINGS.prompt_version == "13"
 
 
 def test_missing_attribution_is_corrected(tmp_path):

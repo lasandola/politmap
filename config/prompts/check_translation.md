@@ -6,7 +6,7 @@ Die Frage pro Satz: Ändert die Übersetzung eine Tatsache des deutschen Satzes,
 
 - verdict "contradiction": Die Übersetzung sagt sachlich etwas anderes als der deutsche Satz.
 - verdict "new_fact": Die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht.
-- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund. Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».
+- verdict "ok": sonst. Andere Wortwahl mit derselben Bedeutung, anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund. Name, Kürzel und «Name (Kürzel)» derselben Bundesstelle gelten als gleich, auch wenn der deutsche Satz eine andere dieser Formen hat, ebenso ein Hinweis auf den heutigen Namen («aujourd'hui …», «oggi …»), den die Begriffsliste mit «alter Name, heute: …» nennt. Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».
 
 Bei einem Befund nennt kind die Art, genau eine:
 - "number": eine andere Zahl oder ein anderer Betrag
