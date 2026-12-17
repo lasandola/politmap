@@ -74,6 +74,14 @@ export interface KindInfo {
   // Nachnamen nennt (seit config/texts.yaml 0.19.0, nur wenn mit Rohdaten gebaut, sonst leer):
   // gesperrt, person_name dort nie übersteuerbar (docs/texte.md, «Voller Name»)
   fullName: Lang[]
+  // Sprachen aus fr, it, die ein Lauf mit force translate jetzt neu aus de übersetzen würde,
+  // etwa nach einer gescheiterten Übersetzung (seit config/texts.yaml 0.19.4; fehlt in älteren
+  // Exporten: leer, dann kein Knopf «fr und it neu übersetzen»)
+  translateDue: Lang[]
+  // Sprachen, in denen die Textart gültig von Hand freigegeben ist, wie die Pipeline rechnet
+  // (hand_languages: Hash passt, auch bei hartem Befund); fehlt in älteren Exporten: undefined,
+  // dann gilt `langs` = hand
+  handLanguages?: Lang[]
 }
 export interface ReviewKind {
   status: 'approved' | 'rejected'
@@ -82,9 +90,17 @@ export interface ReviewKind {
   overrides?: Overrides
   edited?: Lang[]
 }
+// Eintrag in review.history der Datei: edited (Bearbeitung), translated (fr und it neu übersetzt
+// nach einer Bearbeitung in de, seit config/texts.yaml 0.19.4) und weitere
+export interface ReviewEntry {
+  action?: string
+  kind?: string
+  languages?: string[]
+}
 export interface Review {
   status?: string
   kinds?: Partial<Record<Kind, ReviewKind>>
+  history?: ReviewEntry[]
 }
 export interface HistoryEntry {
   what: string
@@ -147,7 +163,10 @@ export function normalize(raw: unknown): KiData {
       const langs = {} as Record<Lang, KindState>
       for (const l of LANGS) langs[l] = (isObj(ki.langs) && typeof ki.langs[l] === 'string' ? ki.langs[l] : ks) as KindState
       const fullName = LANGS.filter((l) => strs(ki.fullName).includes(l))
-      kinds[k] = { state: ks, online: typeof ki.online === 'boolean' ? ki.online : undefined, why: strs(ki.why), langs, overridden: overridesOf(ki.overridden), fullName }
+      const translateDue = LANGS.filter((l) => l !== 'de' && strs(ki.translateDue).includes(l))
+      const handLanguages = Array.isArray(ki.handLanguages) ? LANGS.filter((l) => strs(ki.handLanguages).includes(l)) : undefined
+      kinds[k] = { state: ks, online: typeof ki.online === 'boolean' ? ki.online : undefined, why: strs(ki.why), langs, overridden: overridesOf(ki.overridden), fullName, translateDue }
+      if (handLanguages) kinds[k].handLanguages = handLanguages
     }
     businesses.push({
       id: b.id,
@@ -326,15 +345,27 @@ export function findingLabel(f: Finding, labels: Record<string, string>): string
 
 export type Action = { kind: Kind; action: 'approve'; languages: Lang[]; override?: Overrides } | { kind: Kind; action: 'reject' } | { kind: Kind; action: 'reset' }
 export type Edit = { kind: Kind; lang: Lang; sentence: number; text: string; facts: string[] } | { kind: Kind; lang: Lang; sentence: number; delete: true }
+// fr und it nach einer Bearbeitung in de neu übersetzen (Entscheid der Redaktion vom 17.12.2026):
+// Session wie runRequest (neuste des Geschäfts), Textarten mit Bearbeitung in de, je einmal
+export interface Translate {
+  session: number
+  kinds: Kind[]
+}
 export interface BizDraft {
   base: string
   actions: Action[]
   edits: Edit[]
+  // Im Teil `businesses`; gerechnet aus den Bearbeitungen in de und noTranslate (withTranslate)
+  translate?: Translate
   // Nur im Editor, nicht im Teil `businesses`: Teil einer bearbeiteten Sprache in der Freigabe,
   // bevor ihr Übersteuern direkt in den Entwurf kam (setEditOverride), pro «Textart:Sprache»;
   // null = die Sprache stand nicht in der Freigabe. Fällt die letzte Bearbeitung der Sprache
   // weg, gilt wieder dieser Stand (settle).
   held?: Record<string, string[] | null>
+  // Nur im Editor: Textarten mit Bearbeitung in de, deren Häkchen «fr und it danach neu
+  // übersetzen» abgewählt ist (vorgewählt ist es immer). Fällt die letzte Bearbeitung in de weg,
+  // fällt auch die Wahl weg.
+  noTranslate?: Kind[]
 }
 export type Draft = Record<string, BizDraft>
 
@@ -431,12 +462,53 @@ function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draf
   if (!b.fileHash) return draft
   const key = String(b.id)
   const cur = draft[key] ?? { base: b.fileHash, actions: [], edits: [] }
-  const next = keepText(fn({ base: cur.base, actions: [...cur.actions], edits: [...cur.edits], ...(cur.held ? { held: { ...cur.held } } : {}) }), b)
+  const copy: BizDraft = {
+    base: cur.base,
+    actions: [...cur.actions],
+    edits: [...cur.edits],
+    ...(cur.held ? { held: { ...cur.held } } : {}),
+    ...(cur.noTranslate ? { noTranslate: [...cur.noTranslate] } : {}),
+  }
+  const next = withTranslate(keepText(fn(copy), b), b)
   const out = { ...draft }
-  if (next.held && !Object.keys(next.held).length) delete next.held
   if (next.actions.length || next.edits.length) out[key] = next
   else delete out[key]
   return out
+}
+
+// Neuste Session des Geschäfts (wie runRequest); 0 ohne Session
+export function newestSession(b: Business): number {
+  return b.sessions.length ? Math.max(...b.sessions) : 0
+}
+const isSession = (s: number) => Number.isInteger(s) && s >= 1000 && s <= 9999
+
+// Höchstens so viele Geschäfte mit «fr und it danach neu übersetzen» pro Entwurf: so viele
+// Läufe «KI-Texte» startet «Inhalte» nach der Übernahme (wie MAX_TRANSLATE im Zugang,
+// deploy/redaktion/lib.php, und die Grenze in .github/workflows/inhalte.yml)
+export const MAX_TRANSLATE = 20
+
+// Textarten, deren deutsche Fassung im Entwurf bearbeitet ist (Text oder Löschen), ohne die, in
+// denen alle Sätze in de gelöscht sind (ohne deutschen Satz gibt es nichts zu übersetzen)
+function deEdited(d: BizDraft, b: Business): Kind[] {
+  return KINDS.filter((k) => editedIn(d, k, 'de') && !emptiedIn(d, b, k, 'de'))
+}
+
+// Übersetzungsauftrag aus den Bearbeitungen: jede Textart mit Bearbeitung in de, ausser ihr
+// Häkchen ist abgewählt (noTranslate); ohne gültige Session keiner. Feste Folge der Felder, damit
+// sameDraft gleiche Entwürfe erkennt.
+function withTranslate(d: BizDraft, b: Business): BizDraft {
+  const session = newestSession(b)
+  const de = isSession(session) ? deEdited(d, b) : []
+  const off = de.filter((k) => d.noTranslate?.includes(k))
+  const kinds = de.filter((k) => !off.includes(k))
+  return {
+    base: d.base,
+    actions: d.actions,
+    edits: d.edits,
+    ...(kinds.length ? { translate: { session, kinds } } : {}),
+    ...(d.held && Object.keys(d.held).length ? { held: d.held } : {}),
+    ...(off.length ? { noTranslate: off } : {}),
+  }
 }
 
 const heldKey = (kind: Kind, lang: Lang) => `${kind}:${lang}`
@@ -612,10 +684,12 @@ export function payload(draft: Draft): Record<string, BizDraft> {
   const out: Record<string, BizDraft> = {}
   for (const id of Object.keys(draft).sort()) {
     const d = draft[id]
+    const tr = d.translate
     out[id] = {
       base: d.base,
       actions: [...d.actions].sort((a, b) => kindIx(a.kind) - kindIx(b.kind)),
       edits: [...d.edits].sort((a, b) => kindIx(a.kind) - kindIx(b.kind) || langIx(a.lang) - langIx(b.lang) || a.sentence - b.sentence),
+      ...(tr?.kinds.length ? { translate: { session: tr.session, kinds: KINDS.filter((k) => tr.kinds.includes(k)) } } : {}),
     }
   }
   return out
@@ -902,6 +976,7 @@ export function kindDraftText(draft: Draft, b: Business, kind: Kind, labels: Rec
     over ? `übersteuert ${over}` : '',
     eds.length - del ? `${plural(eds.length - del, 'Satz', 'Sätze')} bearbeitet` : '',
     del ? `${plural(del, 'Satz', 'Sätze')} gelöscht` : '',
+    translateOn(draft, b, kind) ? TRANSLATE_SHORT : '',
   ]
     .filter(Boolean)
     .join(' · ')
@@ -1003,18 +1078,98 @@ export function overrideText(over: Overrides | undefined, labels: Record<string,
     .join('; ')
 }
 
+// --- fr und it danach neu übersetzen (Entscheid der Redaktion vom 17.12.2026) -------------------
+
+// Was die Redaktion in de schreibt, prüft keine KI mehr; fr und it übersetzt die KI danach aus der neuen
+// deutschen Fassung (`translate` im Entwurf, inhalte.yml startet danach texte.yml mit force
+// translate). Häkchen pro Textart, vorgewählt; abwählen geht (etwa bei einem Tippfehler).
+export const TRANSLATE_LABEL = 'fr und it danach neu übersetzen'
+export const TRANSLATE_HINT = 'Die KI übersetzt deine deutsche Fassung dieser Textart, sobald der Entwurf übernommen ist (ca. 0.2 Rp.). Von Hand bearbeitetes fr oder it bleibt.'
+export const TRANSLATE_DRAFT = 'de bearbeitet, fr und it werden danach neu übersetzt'
+export const TRANSLATE_SHORT = 'fr und it werden danach neu übersetzt'
+
+// Häkchen anbieten: Textart mit Bearbeitung in de (nicht alle Sätze gelöscht), Geschäft mit
+// gültiger Session
+export function translateOffered(draft: Draft, b: Business, kind: Kind): boolean {
+  const d = draft[String(b.id)]
+  return !!d && isSession(newestSession(b)) && editedIn(d, kind, 'de') && !emptiedIn(d, b, kind, 'de')
+}
+
+// Häkchen gesetzt: Die Textart steht unter translate im Entwurf
+export function translateOn(draft: Draft, b: Business, kind: Kind): boolean {
+  return !!draft[String(b.id)]?.translate?.kinds.includes(kind)
+}
+
+// Häkchen setzen oder abwählen; ohne Bearbeitung in de nichts
+export function setTranslate(draft: Draft, b: Business, kind: Kind, on: boolean): Draft {
+  if (!translateOffered(draft, b, kind) || translateOn(draft, b, kind) === on) return draft
+  return withBiz(draft, b, (d) => {
+    const off = (d.noTranslate ?? []).filter((k) => k !== kind)
+    return { ...d, noTranslate: on ? off : [...off, kind] }
+  })
+}
+
+// Gültig von Hand freigegeben, wie die Pipeline beim Übersetzen rechnet: aus
+// kinds[K].handLanguages (hand_languages, Hash passt, auch bei hartem Befund); ältere Exporte
+// ohne das Feld: aus `langs` (dort fehlt eine Sprache mit hartem Befund)
+export function handValid(b: Business, kind: Kind, lang: Lang): boolean {
+  const hl = b.kinds[kind].handLanguages
+  return hl ? hl.includes(lang) : b.kinds[kind].langs[lang] === 'hand'
+}
+
+// Bleibt fr bzw. it bei der neuen Übersetzung stehen? Nur eine von Hand bearbeitete Fassung:
+// im selben Entwurf bearbeitet, oder in der Datei gültig von Hand freigegeben (handValid) und
+// nach der letzten Übersetzung dieser Textart von Hand bearbeitet (review.history: edited nach
+// translated, wie hand_edited_languages der Pipeline: nur Einträge, die die Sprache nennen; ein
+// translated ohne Sprachen setzt nichts zurück). Eine nur freigegebene Fassung ersetzt die
+// Übersetzung; ihre Freigabe verfällt.
+export function translateKeeps(draft: Draft, b: Business, kind: Kind, lang: Lang): boolean {
+  if (lang === 'de') return false
+  if (draftEdits(draft, b, kind, lang).length) return true
+  if (!handValid(b, kind, lang)) return false
+  const hist = b.review?.history
+  let edited = false
+  for (const h of Array.isArray(hist) ? hist : []) {
+    if (!isObj(h) || h.kind !== kind || !strs(h.languages).includes(lang)) continue
+    if (h.action === 'edited') edited = true
+    else if (h.action === 'translated') edited = false
+  }
+  return edited
+}
+
+// Knopf «fr und it neu übersetzen» (Lauf mit force translate): Sprachen aus kinds[K].translateDue,
+// etwa wenn eine Übersetzung nach einer Bearbeitung in de gescheitert ist (Modellfehler, Deckel,
+// Lauf verdrängt, Datei inzwischen geändert). Nicht bei einer von Hand abgelehnten Textart und
+// nicht ohne gültige Session (der Zugang verlangt eine vierstellige)
+export function retranslateLangs(b: Business, kind: Kind): Lang[] {
+  if (intervention(b, kind)?.status === 'rejected' || !isSession(newestSession(b))) return []
+  return b.kinds[kind].translateDue
+}
+
+// Name des Knopfs: «fr und it neu übersetzen», bzw. nur die Sprache, die der Lauf neu übersetzt
+export function retranslateLabel(langs: readonly Lang[]): string {
+  return `${langs.join(' und ')} neu übersetzen`
+}
+
+// Geschäfte des Entwurfs mit Übersetzungsauftrag
+export function translateCount(draft: Draft): number {
+  return Object.values(draft).filter((d) => d.translate?.kinds.length).length
+}
+
 // --- Läufe (Spec 7) ---------------------------------------------------------------------------
 
 export type RunRequest =
-  | { type: 'texte'; session: number; ids: string[]; kinds?: Kind[]; force?: 'rewrite' | 'regenerate' }
+  | { type: 'texte'; session: number; ids: string[]; kinds?: Kind[]; force?: 'rewrite' | 'regenerate' | 'translate' }
   | { type: 'veroeffentlichen' }
-export type RunKind = 'write' | 'rewrite' | 'regenerate' | 'publish'
+export type RunKind = 'write' | 'rewrite' | 'regenerate' | 'translate' | 'publish'
 
 // Kosten nach dem Bauplan (Stand 16.12.2026): Schätzung pro Geschäft, gezeigt vor jedem Start
 export const RUN_COST: Record<RunKind, string> = {
   write: 'etwa 2 Rappen (KI, Infomaniak)',
   rewrite: 'etwa 1 Rappen (KI, Infomaniak)',
   regenerate: 'etwa 2 Rappen (KI, Infomaniak)',
+  // wie beim Häkchen «fr und it danach neu übersetzen» (TRANSLATE_HINT)
+  translate: 'etwa 0.2 Rappen pro Textart (KI, Infomaniak)',
   publish: 'ohne KI-Kosten; Rechenzeit auf GitHub, etwa 10 bis 20 Minuten',
 }
 
@@ -1035,9 +1190,9 @@ export function runFinished(runs: RunInfo[], label: string, since: string): bool
 }
 
 export function runRequest(b: Business, kind: Exclude<RunKind, 'publish'>, kinds: Kind[] = []): RunRequest {
-  const session = b.sessions.length ? Math.max(...b.sessions) : 0
+  const session = newestSession(b)
   const ids = [b.number ?? String(b.id)]
-  if (kind === 'rewrite') return { type: 'texte', session, ids, kinds: KINDS.filter((k) => kinds.includes(k)), force: 'rewrite' }
+  if (kind === 'rewrite' || kind === 'translate') return { type: 'texte', session, ids, kinds: KINDS.filter((k) => kinds.includes(k)), force: kind }
   if (kind === 'regenerate') return { type: 'texte', session, ids, force: 'regenerate' }
   return { type: 'texte', session, ids }
 }

@@ -355,6 +355,8 @@ def test_ki_dashboard(site):
                     },
                     {"kind": "teaser", "lang": "it", "sentence": 1, "delete": True},
                 ],
+                # fr und it danach neu übersetzen (Häkchen im Dashboard)
+                "translate": {"session": 5216, "kinds": ["summary"]},
             }
         }
     }
@@ -376,8 +378,15 @@ def test_ki_dashboard(site):
         status, body = api(c, session, "/redaktion/api/publish", wrong)
         assert status == 400 and "Übersteuern" in body["error"], body
     assert FakeGitHub.dispatches == []
+    # Übersetzen nur für Textarten mit Bearbeitung in de (teaser hat nur eine in it)
+    wrong = json.loads(json.dumps(draft))
+    wrong["businesses"]["20254111"]["translate"] = {"session": 5216, "kinds": ["teaser"]}
+    status, body = api(c, session, "/redaktion/api/publish", wrong)
+    assert status == 400 and "Übersetzen" in body["error"], body
+    assert FakeGitHub.dispatches == []
     status, body = api(c, session, "/redaktion/api/publish", draft)
     assert status == 200 and "KI-Texte von 1 Geschäft" in body["message"], body
+    assert "übersetzt die KI fr und it von 1 Geschäft neu" in body["message"], body
     assert "Seitentexte" not in body["message"]
     [dispatch] = FakeGitHub.dispatches
     assert dispatch["workflow"] == "inhalte.yml"
@@ -439,6 +448,48 @@ def test_ki_dashboard(site):
         "ref": "main",
         "inputs": {"publish": True, "texte": False},
     }
+
+    # «fr und it neu übersetzen» pro Textart: force translate wie rewrite mit kinds, nur ein
+    # Geschäft; eigene Warteschlange in texte.yml, wartet nicht hinter einem laufenden Lauf
+    FakeGitHub.dispatches = []
+    FakeGitHub.runs = {"texte.yml": [{"status": "in_progress"}]}
+    translate = {
+        "type": "texte",
+        "session": 5216,
+        "ids": ["24.472"],
+        "kinds": ["summary"],
+        "force": "translate",
+    }
+    for bad in (
+        {**translate, "kinds": []},
+        {k: v for k, v in translate.items() if k != "kinds"},
+        {**translate, "ids": ["24.472", "24.473"]},
+        {**translate, "ids": []},
+        {k: v for k, v in translate.items() if k != "session"},
+    ):
+        assert api(c, session, "/redaktion/api/lauf", bad)[0] == 400, bad
+    assert FakeGitHub.dispatches == []
+    status, body = api(c, session, "/redaktion/api/lauf", translate)
+    assert status == 200 and "fr und it neu übersetzen" in body["message"], body
+    assert "beginnt, sobald" not in body["message"]
+    assert FakeGitHub.dispatches == [
+        {
+            "workflow": "texte.yml",
+            "ref": "main",
+            "inputs": {
+                "session": "5216",
+                "ids": "24.472",
+                "mode": "run",
+                "publish": "direct",
+                "force": "translate",
+                "kinds": "summary",
+            },
+        }
+    ]
+    # rewrite dagegen reiht sich hinter den laufenden ein und sagt es
+    status, body = api(c, session, "/redaktion/api/lauf", rewrite)
+    assert status == 200 and "beginnt, sobald" in body["message"], body
+    FakeGitHub.runs = {}
 
     # Wartet schon ein Lauf derselben Gruppe, startet nichts (ein neuer verdrängte ihn)
     FakeGitHub.dispatches = []

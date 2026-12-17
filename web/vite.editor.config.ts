@@ -81,7 +81,7 @@ function localApi(): Plugin {
             try {
               const draft = JSON.parse(body) as {
                 files?: Record<string, unknown>
-                businesses?: Record<string, { actions?: unknown[]; edits?: unknown[] }>
+                businesses?: Record<string, { actions?: unknown[]; edits?: unknown[]; translate?: { kinds?: string[] } }>
                 type?: string
                 ids?: string[]
                 force?: string
@@ -112,6 +112,9 @@ function localApi(): Plugin {
                 writeFileSync(out, `${JSON.stringify({ created: Math.floor(Date.now() / 1000), files: {}, base: {}, businesses: biz }, null, 2)}\n`)
                 const n = ids.reduce((sum, id) => sum + (biz[id].actions?.length ?? 0) + (biz[id].edits?.length ?? 0), 0)
                 messages.push(`Trockenlauf: ${n} ${n === 1 ? 'Änderung' : 'Änderungen'} in ${ids.length} ${ids.length === 1 ? 'Geschäft' : 'Geschäften'} nicht übernommen, Entwurf in ${out}.`)
+                // fr und it danach neu übersetzen: auf dem Hosting startete «Inhalte» danach «KI-Texte»
+                const tr = ids.filter((id) => biz[id].translate?.kinds?.length).length
+                if (tr) messages.push(`Keine Übersetzung: fr und it würden für ${tr} ${tr === 1 ? 'Geschäft' : 'Geschäfte'} nach der Übernahme neu übersetzt.`)
               }
               sendJson(res, 200, { message: messages.join(' ') || 'Keine Änderungen.' })
             } catch (e) {

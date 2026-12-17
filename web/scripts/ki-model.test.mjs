@@ -9,8 +9,12 @@ import { test } from 'node:test'
 import {
   FULL_NAME_HINT,
   LANGS,
+  MAX_TRANSLATE,
   NAME_CHECK,
   NO_OVERRIDE,
+  RUN_COST,
+  TRANSLATE_HINT,
+  TRANSLATE_SHORT,
   allDeleted,
   approveAll,
   approveAllLangs,
@@ -47,9 +51,12 @@ import {
   overriddenIn,
   payload,
   reasonOptions,
+  handValid,
   rejectWhole,
   resetWhole,
   resetWholeInDraft,
+  retranslateLabel,
+  retranslateLangs,
   rewriteOption,
   runFinished,
   runKey,
@@ -63,7 +70,12 @@ import {
   setEdit,
   setEditOverride,
   setLang,
+  setTranslate,
   shownSentences,
+  translateCount,
+  translateKeeps,
+  translateOffered,
+  translateOn,
   undoResetWhole,
   undoWhole,
   wholeInDraft,
@@ -537,6 +549,8 @@ test('Entwurf: eine Aktion pro Textart, Bearbeitungen pro Satz, Form wie Spec 6'
         { kind: 'summary', lang: 'de', sentence: 2, text: 'Der Bund soll dafür zusätzliche Mittel bereitstellen.', facts: ['f2'] },
         { kind: 'summary', lang: 'fr', sentence: 3, delete: true },
       ],
+      // Bearbeitung in de: fr und it danach neu übersetzen (vorgewählt)
+      translate: { session: 5216, kinds: ['summary'] },
     },
   })
   const shown = shownSentences(d, b, 'summary', 'de')
@@ -701,6 +715,32 @@ test('Läufe nach Spec 7: eine Session, Nummer, Textarten nur mit rewrite', () =
   assert.deepEqual(runRequest(b, 'write'), { type: 'texte', session: 5215, ids: ['25.4908'] })
   assert.deepEqual(runRequest(b, 'rewrite', ['summaryEasy', 'teaser']), { type: 'texte', session: 5215, ids: ['25.4908'], kinds: ['teaser', 'summaryEasy'], force: 'rewrite' })
   assert.deepEqual(runRequest(biz('25.4906'), 'regenerate'), { type: 'texte', session: 5215, ids: ['25.4906'], force: 'regenerate' })
+  // «fr und it neu übersetzen»: wie rewrite, eine Textart, force translate (deploy/redaktion/lib.php)
+  assert.deepEqual(runRequest(b, 'translate', ['summary']), { type: 'texte', session: 5215, ids: ['25.4908'], kinds: ['summary'], force: 'translate' })
+  assert.equal(runKey(runRequest(b, 'translate', ['summary'])), runKey(runRequest(b, 'write'))) // gleiche Sperre wie alle KI-Läufe
+})
+
+test('fr und it neu übersetzen als Laufknopf: nur mit translateDue aus den Daten', () => {
+  const b = biz('25.4902')
+  assert.deepEqual(retranslateLangs(b, 'summary'), ['fr', 'it'])
+  assert.deepEqual(retranslateLangs(b, 'teaser'), [])
+  assert.equal(retranslateLabel(['fr', 'it']), 'fr und it neu übersetzen')
+  assert.equal(retranslateLabel(['it']), 'it neu übersetzen')
+  assert.deepEqual(runRequest(b, 'translate', ['summary']), { type: 'texte', session: Math.max(...b.sessions), ids: ['25.4902'], kinds: ['summary'], force: 'translate' })
+  // Kosten wie beim Häkchen
+  assert.match(RUN_COST.translate, /0\.2 Rappen pro Textart/)
+  assert.match(TRANSLATE_HINT, /0\.2 Rp\./)
+  // Ältere Exporte ohne das Feld: kein Knopf; de, Fremdes und Unsinn fallen weg
+  const old = normalize({ businesses: [{ id: 1, number: '26.1', sessions: [5216], state: 'teil', kinds: { summary: { state: 'gesperrt' } } }] }).businesses[0]
+  assert.deepEqual(old.kinds.summary.translateDue, [])
+  assert.deepEqual(retranslateLangs(old, 'summary'), [])
+  const odd = normalize({ businesses: [{ id: 1, number: '26.1', sessions: [5216], state: 'teil', kinds: { summary: { state: 'gesperrt', translateDue: ['it', 'de', 'xx', 3, 'fr'] } } }] }).businesses[0]
+  assert.deepEqual(odd.kinds.summary.translateDue, ['fr', 'it'])
+  // Ohne gültige Session (der Zugang verlangt eine vierstellige) und bei abgelehnter Textart: kein Knopf
+  assert.deepEqual(retranslateLangs({ ...odd, sessions: [] }, 'summary'), [])
+  const rejected = structuredClone(odd)
+  rejected.review = { kinds: { summary: { status: 'rejected' } } }
+  assert.deepEqual(retranslateLangs(rejected, 'summary'), [])
 })
 
 test('Alle Sätze einer Sprache gelöscht: Sprache fällt aus der Freigabe, sonst lehnte die Pipeline ab', () => {
@@ -795,4 +835,137 @@ test('Ablehnung aufheben im Entwurf: Band statt Knopf, Rückgängig nimmt nur di
   // Nur bei einem Geschäft mit drei abgelehnten Textarten
   const b = biz('26.4901')
   assert.equal(resetWholeInDraft(setAction({}, b, { kind: 'teaser', action: 'reset' }), b), false)
+})
+
+test('fr und it danach neu übersetzen: Häkchen pro Textart mit Bearbeitung in de, vorgewählt', () => {
+  const b = biz('26.4901')
+  const id = String(b.id)
+  const ed = (d, kind, lang, n, text = 'Neuer Satz.') => setEdit(d, b, { kind, lang, sentence: n, text, facts: ['f1'] })
+  // Ohne Bearbeitung in de kein Häkchen; eine Bearbeitung nur in fr auch nicht
+  assert.equal(translateOffered({}, b, 'summary'), false)
+  const fr = ed({}, 'summary', 'fr', 1, 'Texte nouveau.')
+  assert.equal(translateOffered(fr, b, 'summary'), false)
+  assert.equal('translate' in payload(fr)[id], false)
+  // Bearbeitung in de: vorgewählt, Session wie runRequest (neuste des Geschäfts)
+  let d = ed({}, 'summary', 'de', 1)
+  assert.ok(translateOffered(d, b, 'summary') && translateOn(d, b, 'summary'))
+  assert.deepEqual(payload(d)[id].translate, { session: runRequest(b, 'write').session, kinds: ['summary'] })
+  assert.equal(kindDraftText(d, b, 'summary', data.labels), `freigegeben de · 1 Satz bearbeitet · ${TRANSLATE_SHORT}`)
+  // Zweite Textart: eigenes Häkchen, Folge wie KINDS
+  d = ed(d, 'teaser', 'de', 1)
+  assert.deepEqual(payload(d)[id].translate.kinds, ['teaser', 'summary'])
+  assert.equal(translateCount(d), 1)
+  // Abwählen pro Textart; die Wahl bleibt bei weiteren Bearbeitungen derselben Textart und geht
+  // nicht an den Zugang
+  const off = setTranslate(d, b, 'summary', false)
+  assert.deepEqual(payload(off)[id].translate, { session: 5216, kinds: ['teaser'] })
+  assert.equal('noTranslate' in payload(off)[id], false)
+  assert.equal(kindDraftText(off, b, 'summary', data.labels), 'freigegeben de · 1 Satz bearbeitet')
+  assert.equal(translateOn(ed(off, 'summary', 'de', 2), b, 'summary'), false)
+  // Wieder an: derselbe Entwurf (auch für den Rückgängig-Stapel); gleicher Zustand ändert nichts
+  assert.deepEqual(setTranslate(off, b, 'summary', true), d)
+  assert.ok(sameDraft(setTranslate(off, b, 'summary', true), d))
+  assert.equal(setTranslate(d, b, 'summary', true), d)
+  const empty = {}
+  assert.equal(setTranslate(empty, b, 'summary', true), empty)
+  // Beide abgewählt: kein Feld translate, die Bearbeitungen bleiben
+  const none = setTranslate(off, b, 'teaser', false)
+  assert.equal('translate' in payload(none)[id], false)
+  assert.equal(payload(none)[id].edits.length, 2)
+  assert.equal(translateCount(none), 0)
+  // Letzte Bearbeitung in de zurückgenommen: Auftrag und Wahl fallen weg; eine neue Bearbeitung
+  // ist wieder vorgewählt
+  const back = clearEdit(off, b, { kind: 'summary', lang: 'de', sentence: 1 })
+  assert.deepEqual(payload(back)[id].translate.kinds, ['teaser'])
+  assert.equal(back[id].noTranslate, undefined)
+  assert.ok(translateOn(ed(back, 'summary', 'de', 1), b, 'summary'))
+  // Ablehnen, «Rückgängig» der Karte und das ganze Geschäft ablehnen nehmen den Auftrag mit
+  assert.deepEqual(payload(setAction(d, b, { kind: 'summary', action: 'reject' }))[id].translate.kinds, ['teaser'])
+  assert.deepEqual(payload(clearKind(d, b, 'teaser'))[id].translate.kinds, ['summary'])
+  assert.equal('translate' in payload(rejectWhole(d, b))[id], false)
+  assert.deepEqual(undoWhole(rejectWhole(d, b), b, null), {})
+  assert.deepEqual(undoWhole(rejectWhole(d, b), b, d[id]), d)
+  // Satz in de gelöscht: übersetzen; alle Sätze in de gelöscht: nichts zu übersetzen
+  const del = (x, n) => setEdit(x, b, { kind: 'summary', lang: 'de', sentence: n, delete: true })
+  assert.ok(translateOn(del({}, 1), b, 'summary'))
+  const gone = b.texts.de.summary.reduce((x, _, i) => del(x, i + 1), {})
+  assert.ok(allDeleted(gone, b, 'summary', 'de'))
+  assert.equal(translateOffered(gone, b, 'summary'), false)
+  assert.equal('translate' in payload(gone)[id], false)
+  assert.deepEqual(setTranslate(gone, b, 'summary', true), gone)
+  // Ohne gültige Session kein Auftrag (der Zugang verlangt eine vierstellige)
+  const nos = { ...b, sessions: [] }
+  const dn = setEdit({}, nos, { kind: 'summary', lang: 'de', sentence: 1, text: 'Neuer Satz.', facts: ['f1'] })
+  assert.equal(translateOffered(dn, nos, 'summary'), false)
+  assert.equal('translate' in payload(dn)[id], false)
+  // Neuste Session mehrerer
+  const two = biz('25.4902')
+  assert.equal(payload(setEdit({}, two, { kind: 'teaser', lang: 'de', sentence: 1, text: 'Neuer Satz.', facts: ['f1'] }))[two.id].translate.session, 5216)
+  // Grenze wie im Zugang und in inhalte.yml
+  assert.equal(MAX_TRANSLATE, 20)
+  const wf = readFileSync(join(import.meta.dirname, '..', '..', '.github', 'workflows', 'inhalte.yml'), 'utf-8')
+  assert.match(wf, new RegExp(`MAX_TRANSLATE: ${MAX_TRANSLATE}\\b`))
+})
+
+test('fr und it neu übersetzen: nur von Hand bearbeitetes fr oder it bleibt', () => {
+  const b = biz('26.4901')
+  const d = setEdit({}, b, { kind: 'summary', lang: 'de', sentence: 1, text: 'Neuer Satz.', facts: ['f1'] })
+  assert.ok(!translateKeeps(d, b, 'summary', 'fr') && !translateKeeps(d, b, 'summary', 'it') && !translateKeeps(d, b, 'summary', 'de'))
+  // Im selben Entwurf bearbeitet: bleibt
+  const both = setEdit(d, b, { kind: 'summary', lang: 'fr', sentence: 1, text: 'Texte nouveau.', facts: ['f1'] })
+  assert.ok(translateKeeps(both, b, 'summary', 'fr') && !translateKeeps(both, b, 'summary', 'it'))
+  // Datei: gültig von Hand freigegeben, aber nicht bearbeitet: wird ersetzt (Freigabe verfällt)
+  const hand = structuredClone(biz('25.4902'))
+  assert.equal(hand.kinds.summary.langs.fr, 'hand')
+  assert.equal(translateKeeps({}, hand, 'summary', 'fr'), false)
+  // Von Hand bearbeitet (review.history edited) und gültig freigegeben: bleibt
+  hand.review.history.push({ date: '2026-12-16', kind: 'summary', action: 'edited', languages: ['fr'] })
+  assert.ok(translateKeeps({}, hand, 'summary', 'fr') && !translateKeeps({}, hand, 'summary', 'it'))
+  assert.equal(translateKeeps({}, hand, 'teaser', 'fr'), false)
+  // Danach neu übersetzt: Die alte Bearbeitung zählt nicht mehr; eine spätere wieder
+  hand.review.history.push({ date: '2026-12-17', kind: 'summary', action: 'translated', languages: ['fr', 'it'] })
+  assert.equal(translateKeeps({}, hand, 'summary', 'fr'), false)
+  hand.review.history.push({ date: '2026-12-18', kind: 'summary', action: 'edited', languages: ['fr'] })
+  assert.equal(translateKeeps({}, hand, 'summary', 'fr'), true)
+  // Freigabe verfallen (Text seither geändert): wird ersetzt
+  hand.kinds.summary.handLanguages = ['de', 'it']
+  assert.equal(translateKeeps({}, hand, 'summary', 'fr'), false)
+})
+
+test('fr und it neu übersetzen: von Hand freigegeben wie die Pipeline (handLanguages, hand_edited_languages)', () => {
+  const base = structuredClone(biz('25.4902'))
+  base.review.history.push({ date: '2026-12-16', kind: 'summary', action: 'edited', languages: ['fr'] })
+  // Gültig von Hand freigegeben trotz hartem Befund: langs sagt «gesperrt», handLanguages nennt fr.
+  // Die Pipeline behält fr (hand_languages prüft nur den Hash), die Spalte sagt «bleibt»
+  const hard = structuredClone(base)
+  hard.kinds.summary.langs.fr = 'gesperrt'
+  assert.ok(handValid(hard, 'summary', 'fr') && translateKeeps({}, hard, 'summary', 'fr'))
+  // Umgekehrt: langs «hand», aber nicht unter handLanguages: wird neu übersetzt
+  const notHand = structuredClone(base)
+  notHand.kinds.summary.handLanguages = ['de']
+  assert.ok(!handValid(notHand, 'summary', 'fr') && !translateKeeps({}, notHand, 'summary', 'fr'))
+  // Ältere Exporte ohne handLanguages: wie bisher aus langs
+  const old = structuredClone(base)
+  delete old.kinds.summary.handLanguages
+  assert.ok(handValid(old, 'summary', 'fr') && translateKeeps({}, old, 'summary', 'fr'))
+  old.kinds.summary.langs.fr = 'gesperrt'
+  assert.ok(!handValid(old, 'summary', 'fr') && !translateKeeps({}, old, 'summary', 'fr'))
+  // normalize: handLanguages nur, wenn die Daten es nennen (leer ist etwas anderes als fehlt)
+  const raw1 = (kinds) => normalize({ businesses: [{ id: 1, state: 'teil', kinds: { summary: { state: 'hand', langs: { de: 'hand', fr: 'hand', it: 'hand' }, ...kinds } } }] }).businesses[0]
+  assert.equal(raw1({}).kinds.summary.handLanguages, undefined)
+  assert.deepEqual(raw1({ handLanguages: [] }).kinds.summary.handLanguages, [])
+  assert.equal(handValid(raw1({ handLanguages: [] }), 'summary', 'fr'), false)
+  assert.deepEqual(raw1({ handLanguages: ['it', 'xx', 'fr'] }).kinds.summary.handLanguages, ['fr', 'it'])
+  // translated ohne Sprachen setzt nichts zurück (wie die Pipeline); mit fr schon
+  const tr = structuredClone(base)
+  tr.review.history.push({ date: '2026-12-17', kind: 'summary', action: 'translated', languages: [] })
+  tr.review.history.push({ date: '2026-12-17', kind: 'summary', action: 'translated' })
+  assert.equal(translateKeeps({}, tr, 'summary', 'fr'), true)
+  tr.review.history.push({ date: '2026-12-17', kind: 'summary', action: 'translated', languages: ['it'] })
+  assert.equal(translateKeeps({}, tr, 'summary', 'fr'), true)
+  tr.review.history.push({ date: '2026-12-17', kind: 'summary', action: 'translated', languages: ['fr'] })
+  assert.equal(translateKeeps({}, tr, 'summary', 'fr'), false)
+  // Einträge anderer Textarten zählen nicht
+  tr.review.history.push({ date: '2026-12-18', kind: 'teaser', action: 'edited', languages: ['fr'] })
+  assert.equal(translateKeeps({}, tr, 'summary', 'fr'), false)
 })

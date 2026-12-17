@@ -36,6 +36,11 @@ const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
 const MAX_SENTENCE_CHARS = 1000;    // technische Obergrenze pro Satz
 const MAX_FACTS = 30;               // Belege pro Satz
+// fr und it nach einer Bearbeitung in de neu übersetzen (translate im Entwurf, seit
+// config/texts.yaml 0.19.4): so viele Läufe «KI-Texte» startet inhalte.yml höchstens pro
+// Entwurf (wie MAX_TRANSLATE dort und in web/src/editor/kiModel.ts, Probe
+// tests/test_inhalte_workflow.py)
+const MAX_TRANSLATE = 20;
 
 // Läufe aus dem Dashboard (POST api/lauf). KI-Texte: texte.yml, immer run und direct.
 const TEXTS_WORKFLOW = 'texte.yml';
@@ -328,10 +333,46 @@ function override_map(mixed $value, array $langs): array
     return [$out, null];
 }
 
+// Übersetzungsauftrag eines Geschäfts: {"session": 1000–9999, "kinds": [Textart, …]}, nur diese
+// Schlüssel, Textarten aus KINDS je einmal und jede mit einer Bearbeitung in de im selben
+// Entwurf ($deKinds: Textarten der Bearbeitungen in de, Text oder Löschen), keine, die derselbe
+// Entwurf ablehnt oder aufhebt ($dropped). Bereinigt in der Folge von KINDS. Die Meldung
+// wiederholt keinen unbekannten Wert.
+function translate_order(mixed $value, array $deKinds, array $dropped = []): array
+{
+    if (!is_array($value) || $value === [] || array_is_list($value) || !only_keys($value, ['session', 'kinds'])) {
+        return [null, 'Übersetzen: Form ungültig'];
+    }
+    $session = $value['session'] ?? null;
+    if (!is_int($session) || $session < 1000 || $session > 9999) {
+        return [null, 'Übersetzen: Session fehlt (vierstellige ID)'];
+    }
+    $kinds = $value['kinds'] ?? null;
+    if (!is_array($kinds) || !array_is_list($kinds) || $kinds === []) {
+        return [null, 'Übersetzen: Textarten fehlen'];
+    }
+    foreach ($kinds as $kind) {
+        if (!is_string($kind) || !in_array($kind, KINDS, true)) {
+            return [null, 'Übersetzen: Textarten nur aus ' . implode(', ', KINDS)];
+        }
+        if (!in_array($kind, $deKinds, true)) {
+            return [null, "Übersetzen: $kind ohne Bearbeitung in de"];
+        }
+        if (in_array($kind, $dropped, true)) {
+            return [null, "Übersetzen: $kind wird im selben Entwurf abgelehnt oder aufgehoben"];
+        }
+    }
+    if (count(array_unique($kinds)) !== count($kinds)) {
+        return [null, 'Übersetzen: Textart doppelt'];
+    }
+    return [['session' => $session, 'kinds' => array_values(array_filter(KINDS, fn ($k) => in_array($k, $kinds, true)))], null];
+}
+
 // KI-Texte im Entwurf (Bauplan Abschnitt 6): pro Geschäft die Basis (SHA-256 der Datei, die das
 // Dashboard gelesen hat), Aktionen pro Textart (approve mit Sprachen und optional override,
-// reject, reset) und Bearbeitungen pro Satz (Text mit Belegen oder delete). Nur Form und Grösse;
-// ob die Basis zu main passt und was die Regeln danach sagen, prüft inhalte.yml.
+// reject, reset), Bearbeitungen pro Satz (Text mit Belegen oder delete) und optional translate
+// (fr und it danach neu übersetzen, translate_order; höchstens MAX_TRANSLATE Geschäfte). Nur
+// Form und Grösse; ob die Basis zu main passt und was die Regeln danach sagen, prüft inhalte.yml.
 function validate_businesses(mixed $part): array
 {
     if (!is_array($part) || $part === [] || array_is_list($part)) {
@@ -341,13 +382,14 @@ function validate_businesses(mixed $part): array
         return [null, 'KI-Texte: höchstens ' . MAX_BUSINESSES . ' Geschäfte pro Entwurf'];
     }
     $out = [];
+    $translating = 0;
     foreach ($part as $id => $item) {
         $id = (string) $id;
         if (!preg_match('/^[1-9][0-9]{0,11}$/', $id)) {
             return [null, 'KI-Texte: unbekannte Geschäftsnummer ' . substr($id, 0, 20)];
         }
         $where = "Geschäft $id";
-        if (!is_array($item) || array_is_list($item) || !only_keys($item, ['base', 'actions', 'edits'])) {
+        if (!is_array($item) || array_is_list($item) || !only_keys($item, ['base', 'actions', 'edits', 'translate'])) {
             return [null, "$where: Form ungültig"];
         }
         if (!is_string($item['base'] ?? null) || !preg_match('/^[a-f0-9]{64}$/', $item['base'])) {
@@ -437,14 +479,32 @@ function validate_businesses(mixed $part): array
             $cleanEdits[] = $clean;
         }
         $out[$id] = ['base' => $item['base'], 'actions' => array_values($cleanActions), 'edits' => $cleanEdits];
+        if (array_key_exists('translate', $item)) {
+            $deKinds = array_values(array_unique(array_map(fn ($e) => $e['kind'],
+                array_filter($cleanEdits, fn ($e) => $e['lang'] === 'de'))));
+            $dropped = array_keys(array_filter($cleanActions, fn ($a) => $a['action'] !== 'approve'));
+            [$order, $error] = translate_order($item['translate'], $deKinds, $dropped);
+            if ($error !== null) {
+                return [null, "$where: $error"];
+            }
+            if (++$translating > MAX_TRANSLATE) {
+                return [null, 'KI-Texte: höchstens ' . MAX_TRANSLATE . ' Geschäfte mit Übersetzung pro Entwurf'];
+            }
+            $out[$id]['translate'] = $order;
+        }
     }
     return [$out, null];
 }
 
 // Lauf aus dem Dashboard (Bauplan Abschnitt 7). Gibt Workflow, Eingaben und Bezeichnung zurück.
 //   {"type": "texte", "session": 5215, "ids": ["25.4111"], "kinds": ["summary"], "force": "rewrite"}
+//   {"type": "texte", "session": 5215, "ids": ["25.4111"], "kinds": ["summary"], "force": "translate"}
 //   {"type": "veroeffentlichen"}
-// kinds nur mit force rewrite; ohne force schreibt texte.yml Geschäfte ohne Text.
+// kinds nur und immer mit force rewrite oder translate; ohne force schreibt texte.yml Geschäfte
+// ohne Text. force translate (Knopf «fr und it neu übersetzen», seit config/texts.yaml 0.19.4)
+// übersetzt fr und it der kinds aus der deutschen Fassung neu, nur für ein Geschäft (der Knopf
+// gehört zu einer Textart eines Geschäfts); texte.yml gibt jedem solchen Lauf eine eigene
+// Warteschlange.
 function validate_run(mixed $body): array
 {
     if (!is_array($body) || !in_array($body['type'] ?? null, ['texte', 'veroeffentlichen'], true)) {
@@ -474,7 +534,7 @@ function validate_run(mixed $body): array
         }
     }
     $force = $body['force'] ?? '';
-    if (!in_array($force, ['', 'rewrite', 'regenerate'], true)) {
+    if (!in_array($force, ['', 'rewrite', 'regenerate', 'translate'], true)) {
         return [null, 'Lauf: force ungültig'];
     }
     $kinds = $body['kinds'] ?? [];
@@ -486,8 +546,11 @@ function validate_run(mixed $body): array
             return [null, 'Lauf: Textarten ungültig'];
         }
     }
-    if (($force === 'rewrite') !== ($kinds !== [])) {
-        return [null, 'Lauf: Textarten nur und immer mit force rewrite'];
+    if (in_array($force, ['rewrite', 'translate'], true) !== ($kinds !== [])) {
+        return [null, 'Lauf: Textarten nur und immer mit force rewrite oder translate'];
+    }
+    if ($force === 'translate' && count($ids) !== 1) {
+        return [null, 'Lauf: fr und it neu übersetzen nur für ein Geschäft'];
     }
     $inputs = ['session' => (string) $session, 'ids' => implode(',', $ids), 'mode' => 'run', 'publish' => 'direct'];
     // kinds und force nur, wenn gesetzt: «Text schreiben lassen» braucht sie nicht
@@ -500,9 +563,12 @@ function validate_run(mixed $body): array
     $what = 'KI-Texte für ' . implode(', ', $ids) . match ($force) {
         'rewrite' => ' (' . implode(', ', $kinds) . ' neu schreiben)',
         'regenerate' => ' (von Grund auf neu)',
+        'translate' => ' (' . implode(', ', $kinds) . ': fr und it neu übersetzen)',
         default => '',
     };
-    return [['workflow' => TEXTS_WORKFLOW, 'inputs' => $inputs, 'label' => 'KI-Texte', 'what' => $what], null];
+    // own_queue: eigene Warteschlange in texte.yml (concurrency), wartet nicht hinter laufenden
+    return [['workflow' => TEXTS_WORKFLOW, 'inputs' => $inputs, 'label' => 'KI-Texte', 'what' => $what,
+        'own_queue' => $force === 'translate'], null];
 }
 
 // Workflows der Liste «Letzte Läufe» (GET api/laeufe)
@@ -518,6 +584,7 @@ function publish_message(array $draft, bool $busy): string
 {
     $pages = array_keys($draft['files'] ?? []);
     $n = isset($draft['businesses']) ? count($draft['businesses']) : 0;
+    $translate = count(array_filter($draft['businesses'] ?? [], fn ($b) => isset($b['translate'])));
     $parts = [];
     if ($pages !== []) {
         $parts[] = 'Seitentexte (' . implode(', ', $pages) . ')';
@@ -531,8 +598,10 @@ function publish_message(array $draft, bool $busy): string
         $pages !== [] => ' Danach sind sie online.',
         default => ' Auf der Website erscheinen sie erst mit dem nächsten Datenlauf oder mit «Jetzt veröffentlichen».',
     };
+    $after = $translate > 0 ? ' Danach übersetzt die KI fr und it von ' . $translate
+        . ($translate === 1 ? ' Geschäft' : ' Geschäften') . ' neu (Lauf «KI-Texte»).' : '';
     return 'Übermittelt: ' . implode('; ', $parts) . '. GitHub prüft die Texte und übernimmt sie nach main, '
-        . 'wenn alles stimmt (meist 5 bis 10 Minuten).' . $online
+        . 'wenn alles stimmt (meist 5 bis 10 Minuten).' . $after . $online
         . ($busy ? ' Eine frühere Übernahme läuft noch; diese beginnt danach.' : '');
 }
 

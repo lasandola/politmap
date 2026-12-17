@@ -346,6 +346,176 @@ def hand_languages(record: dict, kind: str, settings: TextSettings) -> list[str]
     ]
 
 
+def hand_edited_languages(record: dict, kind: str, settings: TextSettings) -> list[str]:
+    """Übersetzungen, die eine neue Übersetzung auf Klick (--translate, seit 0.19.4) stehen
+    lässt: Sprachen ausser der Ausgangssprache, in denen die Textart gültig von Hand
+    freigegeben ist (hand_languages) und die review.history nach der letzten Übersetzung
+    dieser Textart in dieser Sprache (Eintrag translated) als bearbeitet führt (Eintrag edited
+    mit dieser Textart und Sprache). Reihenfolge wie in der Konfiguration."""
+    base = settings.base_language
+    hand = set(hand_languages(record, kind, settings))
+    history = (record.get("review") or {}).get("history") or []
+    out = []
+    for lang in settings.languages:
+        if lang == base or lang not in hand:
+            continue
+        edited = False
+        for x in history:
+            if not isinstance(x, dict) or x.get("kind") != kind:
+                continue
+            if lang not in (x.get("languages") or []):
+                continue
+            if x.get("action") == "edited":
+                edited = True
+            elif x.get("action") == "translated":
+                edited = False
+        if edited:
+            out.append(lang)
+    return out
+
+
+def stale_languages(record: dict, kind: str, settings: TextSettings) -> list[str]:
+    """Übersetzungen der Textart, die älter sind als die letzte Bearbeitung der Ausgangssprache
+    (seit 0.19.4, Lauf mit --translate): Sprachen ausser der Ausgangssprache B, für die
+    review.history (in der Folge der Liste) nach dem letzten Eintrag edited mit dieser Textart
+    und B unter languages keinen Eintrag translated mit dieser Textart und dieser Sprache hat.
+    Ein Eintrag regenerated (Geschäft von Grund auf neu, mit neuer Übersetzung) setzt zurück.
+    Ohne Bearbeitung von B keine. Reihenfolge wie in der Konfiguration."""
+    base = settings.base_language
+    others = [lang for lang in settings.languages if lang != base]
+    stale: set[str] = set()
+    for x in (record.get("review") or {}).get("history") or []:
+        if not isinstance(x, dict):
+            continue
+        action = x.get("action")
+        if action == "regenerated":
+            stale = set()
+            continue
+        if x.get("kind") != kind:
+            continue
+        langs = x.get("languages") or []
+        if action == "edited" and base in langs:
+            stale = set(others)
+        elif action == "translated":
+            stale -= {lang for lang in others if lang in langs}
+    return [lang for lang in others if lang in stale]
+
+
+def translate_targets(
+    record: dict, settings: TextSettings, kinds: Iterable[str]
+) -> tuple[dict[str, list[str]], dict[str, list[str]], dict[str, str]]:
+    """Was --translate neu übersetzt (seit 0.19.4), eine Quelle für Lauf und Dashboard
+    (translate_due). Ergebnis (targets, kept, skipped), je in der Folge von TEXT_KINDS:
+    targets Textart -> Sprachen ohne die Ausgangssprache, die aus der heutigen deutschen
+    Fassung neu übersetzt werden: älter als die letzte Bearbeitung in de (stale_languages) und
+    nicht von Hand behalten; kept Textart -> Sprachen, die als Bearbeitung von Hand stehen
+    bleiben (hand_edited_languages); skipped Textart -> Grund, warum die Textart nichts
+    übersetzt: de nicht gültig von Hand freigegeben (auch abgelehnt), ohne Sätze in de, jede
+    Übersetzung von Hand bearbeitet, oder nichts fällig (schon aus der heutigen Fassung
+    übersetzt)."""
+    base = settings.base_language
+    others = [lang for lang in settings.languages if lang != base]
+    texts = record.get("texts") or {}
+    targets: dict[str, list[str]] = {}
+    kept: dict[str, list[str]] = {}
+    skipped: dict[str, str] = {}
+    wanted = set(kinds)
+    for kind in TEXT_KINDS:
+        if kind not in wanted:
+            continue
+        if base not in hand_languages(record, kind, settings):
+            skipped[kind] = f"{base} nicht gültig von Hand freigegeben"
+            continue
+        if not (texts.get(base) or {}).get(kind):
+            skipped[kind] = f"ohne Sätze in {base}"
+            continue
+        stay = hand_edited_languages(record, kind, settings)
+        stale = stale_languages(record, kind, settings)
+        langs = [x for x in stale if x not in stay]
+        if stay:
+            kept[kind] = stay
+        if langs:
+            targets[kind] = langs
+        elif all(x in stay for x in others):
+            skipped[kind] = "jede Übersetzung von Hand bearbeitet"
+        elif stay:
+            skipped[kind] = (
+                "nichts fällig: von Hand bearbeitet oder schon aus der heutigen deutschen "
+                "Fassung übersetzt"
+            )
+        else:
+            skipped[kind] = "nichts fällig: schon aus der heutigen deutschen Fassung übersetzt"
+    return targets, kept, skipped
+
+
+def translate_blocked(
+    record: dict | None,
+    settings: TextSettings,
+    source_hash: str | None = None,
+    checker_family: str | None = None,
+) -> str | None:
+    """Warum --translate bei einem Geschäft gar nichts tut (seit 0.19.4), None = Textarten
+    prüfen (translate_targets): no_text (keine Datei, keine Texte oder error), source_changed
+    (mit source_hash: Quelle seit dem Text geändert), review_status (review.status weder
+    unreviewed noch reviewed), same_family (die Datei hat eine KI-Prüfung, und das schreibende
+    Modell der Datei gehört zur Familie checker_family des Prüfers)."""
+    if not record or record.get("error") or not record.get("texts"):
+        return "no_text"
+    if source_hash is not None and (record.get("source") or {}).get("hash") != source_hash:
+        return "source_changed"
+    if (record.get("review") or {}).get("status", "unreviewed") not in PUBLISHED_REVIEW:
+        return "review_status"
+    family = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    if checker_family and (record.get("checks") or {}).get("ai") and family == checker_family:
+        return "same_family"
+    return None
+
+
+def translate_due(
+    record: dict | None,
+    settings: TextSettings,
+    kind: str,
+    source_hash: str | None = None,
+    checker_family: str | None = None,
+) -> list[str]:
+    """Sprachen, die ein Lauf `run --translate <kind>` für dieses Geschäft jetzt neu übersetzen
+    würde (Dashboard kinds[K].translateDue): leer, wenn translate_blocked einen Grund nennt,
+    sonst targets[kind] aus translate_targets. Leer heisst: Der Lauf ruft kein Modell auf."""
+    if translate_blocked(record, settings, source_hash, checker_family):
+        return []
+    return translate_targets(record, settings, (kind,))[0].get(kind, [])
+
+
+def unchecked_translations(record: dict, settings: TextSettings) -> dict[str, list[str]]:
+    """Übersetzungen auf Klick ohne KI-Prüfung (checks.ai.unchecked, seit 0.19.4): Textart ->
+    Sprachen, deren neu übersetzte Sätze die KI-Prüfung nicht bekamen (keine gültige Antwort
+    oder Abbruch). Nur Textarten, deren Prüfung nicht aktuell ist (ai_current), nur Sprachen
+    ausser der Ausgangssprache mit Sätzen, die nicht gültig von Hand freigegeben sind; Folge
+    von TEXT_KINDS und der Konfiguration. Ein normaler Lauf holt ihre Prüfung nach."""
+    ai = (record.get("checks") or {}).get("ai") or {}
+    stored = ai.get("unchecked")
+    if not isinstance(stored, dict):
+        return {}
+    base = settings.base_language
+    out = {}
+    for kind in TEXT_KINDS:
+        langs = stored.get(kind)
+        if not isinstance(langs, list) or ai_current(record, kind, settings):
+            continue
+        hand = hand_languages(record, kind, settings)
+        mine = [
+            lang
+            for lang in settings.languages
+            if lang != base
+            and lang in langs
+            and lang not in hand
+            and _sentences(record, lang, kind)
+        ]
+        if mine:
+            out[kind] = mine
+    return out
+
+
 def hand_overrides(
     record: dict,
     kind: str,

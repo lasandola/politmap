@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import subprocess
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
@@ -29,14 +30,19 @@ from .checks import (
     ai_current,
     apply_rule_checks,
     fail_findings,
+    hand_languages,
     intervened_kinds,
+    kind_hash,
     kind_hashes,
     quote_numbers,
     released_kinds,
     sentence_numbers,
+    stale_languages,
     texts_hash,
+    translate_targets,
+    unchecked_translations,
 )
-from .llm import AnswerPending, LlmClient, ModelError, Usage
+from .llm import AnswerPending, EndpointError, LlmClient, ModelError, Usage
 from .markers import clean_sentences, marker_pattern
 from .settings import TEXT_KINDS, TRANSLATION_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
@@ -1483,12 +1489,57 @@ def ai_check(
     ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen Stelle aus Quelle oder
     Belegen, die der Code nachprüft (_confirm_validator); verworfene Befunde stehen unter
     checks.ai.dismissed und sperren nicht. Befunde mit Zitat, das nicht im Satz steht, und ai_other
-    ohne Befund gehen nicht in die zweite Meinung, sie sperren direkt."""
+    ohne Befund gehen nicht in die zweite Meinung, sie sperren direkt.
+
+    Seit 0.19.4 ohne die deutschen Sätze einer Textart, die in de gültig von Hand freigegeben
+    ist (judge_sentences): Sie haben danach keinen Befund der KI-Prüfung, und die Prüfung gilt
+    trotzdem für ihre Textart (kindHashes), denn de ist von Hand freigegeben."""
     writer_family = (record.get("generated") or {}).get("writer", {}).get("family")
     if writer_family and writer_family == checker.family:
         raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
+    part = judge_sentences(src, record, settings, checker, client)
+    record.setdefault("checks", {})["ai"] = {
+        "model": checker_info or checker.describe(),
+        "date": date.today().isoformat(),
+        "promptVersion": settings.prompt_version,
+        "textsHash": texts_hash(record),
+        # Seit 0.17.0 pro Textart: Eine Bearbeitung von Hand macht nur ihre Textart veraltet
+        "kindHashes": kind_hashes(record, settings),
+        "sentences": part["sentences"],
+        "findings": part["findings"],
+        "usage": part["usage"].as_dict(checker.price),
+    }
+    for key in ("notes", "dismissed", "confirm", "followUp"):
+        if part.get(key):
+            record["checks"]["ai"][key] = part[key]
+    return apply_rule_checks(record, settings, src)
+
+
+def judge_sentences(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client: LlmClient,
+    only: set[str] | None = None,
+) -> dict:
+    """Urteile der KI-Prüfung (ai_check) für alle Sätze oder nur die Satz-IDs only (Übersetzung
+    auf Klick, translate_after_edit). Ergebnis: sentences (Anzahl), findings (sperrende
+    Befunde), notes (Hinweise), dismissed, confirm, followUp (nur wenn nicht leer) und usage
+    (Usage). Ohne vollständiges Urteil ModelError mit dem Verbrauch aller Aufrufe.
+
+    Nie beurteilt (seit 0.19.4): die Sätze der Ausgangssprache einer Textart, die dort gültig
+    von Hand freigegeben ist (hand_languages). Was die Redaktion in de schreibt oder freigibt,
+    prüft keine KI; diese Sätze kosten nichts und bekommen keinen Befund. Als deutscher Satz
+    unter fr und it stehen sie weiter im Auftrag."""
+    base = settings.base_language
+    hand_base = {k for k in TEXT_KINDS if base in hand_languages(record, k, settings)}
     where = sentence_ids(record, settings)
-    ids = list(where)
+    ids = [
+        i
+        for i in where
+        if (only is None or i in only) and not (where[i][0] == base and where[i][1] in hand_base)
+    ]
     found: dict[str, list[dict]] = {i: [] for i in ids}
     problem: set[str] = set()
     usage = Usage()
@@ -1513,7 +1564,9 @@ def ai_check(
                     "im Satz stehen."
                 )
             else:
-                system, user = check_messages(src, record, settings, lang=lang)
+                # Nur die Sätze dieser Runde (ohne die deutschen Sätze von Hand, oben); mit
+                # allen Sätzen der Sprache gleich wie ohne only
+                system, user = check_messages(src, record, settings, only=asked, lang=lang)
             kinds = lang != settings.base_language
             try:
                 data, u = client.complete_json(
@@ -1610,28 +1663,17 @@ def ai_check(
         )
     # Kennzeichnung nur für die zweite Meinung, nicht gespeichert
     findings = [{k: v for k, v in x.items() if k != "unconfirmable"} for x in findings]
-    record.setdefault("checks", {})["ai"] = {
-        "model": checker_info or checker.describe(),
-        "date": date.today().isoformat(),
-        "promptVersion": settings.prompt_version,
-        "textsHash": texts_hash(record),
-        # Seit 0.17.0 pro Textart: Eine Bearbeitung von Hand macht nur ihre Textart veraltet
-        "kindHashes": kind_hashes(record, settings),
-        "sentences": len(ids),
-        "findings": findings,
-        "usage": usage.as_dict(checker.price),
-    }
-    if notes:
-        record["checks"]["ai"]["notes"] = notes
-    if dismissed:
-        record["checks"]["ai"]["dismissed"] = dismissed
-    if confirm:
-        record["checks"]["ai"]["confirm"] = confirm
     if unquoted_total:
         follow_up["unquoted"] = unquoted_total
-    if follow_up["rounds"]:
-        record["checks"]["ai"]["followUp"] = follow_up
-    return apply_rule_checks(record, settings, src)
+    return {
+        "sentences": len(ids),
+        "findings": findings,
+        "notes": notes,
+        "dismissed": dismissed,
+        "confirm": confirm,
+        "followUp": follow_up if follow_up["rounds"] else None,
+        "usage": usage,
+    }
 
 
 # Korrektur der Befunde der KI-Prüfung (docs/texte.md, Korrektur)
@@ -2036,6 +2078,331 @@ def rewrite_record(
     }
     record["generated"]["rewrite"] = log
     return apply_rule_checks(record, settings, src, names)
+
+
+# Übersetzung auf Klick nach einer Bearbeitung von Hand in de (seit 0.19.4, docs/texte.md
+# «Erzwungene Läufe»). Welche Sprachen fällig sind, rechnet checks.translate_targets (eine
+# Quelle für Lauf und Dashboard).
+
+
+class TranslationStopped(Exception):
+    """Technischer Fehler (EndpointError) mitten in translate_after_edit: record und log halten
+    fest, was fertig ist (zum Speichern, bezahlte Übersetzungen gehen nicht verloren), cause ist
+    der Fehler, mit dem der Lauf danach abbricht."""
+
+    def __init__(self, record: dict, log: dict, cause: EndpointError):
+        super().__init__(str(cause))
+        self.record = record
+        self.log = log
+        self.cause = cause
+
+
+def _finding_order(settings: TextSettings):
+    """Sortierschlüssel für Befunde der KI-Prüfung: Sprache, Textart, Satz (wie ai_check)."""
+    langs = list(settings.languages)
+
+    def key(x: dict) -> tuple:
+        lang, kind = x.get("lang"), x.get("text")
+        return (
+            langs.index(lang) if lang in langs else len(langs),
+            TEXT_KINDS.index(kind) if kind in TEXT_KINDS else len(TEXT_KINDS),
+            int(x.get("sentence") or 0),
+        )
+
+    return key
+
+
+def _judge_translations(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client: LlmClient | None,
+    ids_by_lang: dict[str, list[str]],
+    usage: Usage,
+    errors: dict[str, str],
+) -> tuple[dict[str, dict], EndpointError | None]:
+    """KI-Prüfung der Satz-IDs pro Sprache, ein Auftrag pro Sprache (judge_sentences). Ergebnis:
+    Urteile der geprüften Sprachen und ein technischer Fehler, nach dem nichts mehr geprüft
+    wurde. Eine Sprache ohne gültiges Urteil (ModelError) bleibt ungeprüft, mit dem Fehler
+    unter errors; der Verbrauch aller Aufrufe zählt zu usage."""
+    parts: dict[str, dict] = {}
+    for lang, ids in ids_by_lang.items():
+        try:
+            part = judge_sentences(src, record, settings, checker, client, set(ids))
+        except ModelError as e:
+            usage.add(e.usage)
+            errors[lang] = f"KI-Prüfung: {e}"
+            continue
+        except EndpointError as e:
+            # Meldung nur im Log des Laufs: Sie kann die Adresse des Servers nennen
+            errors[lang] = "KI-Prüfung: technischer Fehler (EndpointError)"
+            return parts, e
+        usage.add(part["usage"])
+        parts[lang] = part
+    return parts, None
+
+
+def _merge_translation_check(
+    record: dict,
+    settings: TextSettings,
+    ai: dict,
+    replaced: set[tuple[str, str]],
+    parts: dict[str, dict],
+    checked: set[tuple[str, str]],
+    usage: Usage,
+    checker: Model,
+    kinds: Iterable[str],
+) -> None:
+    """Ergebnis einer Prüfung nur einzelner Paare (Sprache, Textart) in checks.ai zusammenführen
+    (Übersetzung auf Klick und ihr Nachholen im normalen Lauf).
+
+    findings, notes, dismissed: Einträge der Paare replaced (neu übersetzt oder geprüft)
+    fallen weg, die Urteile aus parts kommen dazu, sortiert (Sprache, Textart, Satz); die
+    übrigen bleiben. unchecked (Textart -> Sprachen): bisherige und neu übersetzte Paare ohne
+    Prüfung, ohne die Paare checked und ohne Sprachen, die in der Textart gültig von Hand
+    freigegeben sind; fehlt, wenn leer. kindHashes[K] für K aus kinds neu, wenn
+    de in K gültig von Hand freigegeben ist und jede weitere Sprache von K von Hand freigegeben
+    ist oder aus der heutigen deutschen Fassung übersetzt (stale_languages) und nicht unter
+    unchecked steht; textsHash neu, wenn danach jede Textart aktuell ist. Verbrauch zu usage."""
+    base = settings.base_language
+    order = _finding_order(settings)
+    for name in ("findings", "notes", "dismissed") if replaced else ():
+        items = [x for x in ai.get(name) or [] if (x.get("lang"), x.get("text")) not in replaced]
+        items = sorted(items + [x for p in parts.values() for x in p[name]], key=order)
+        if items or name == "findings":
+            ai[name] = items
+        else:
+            ai.pop(name, None)
+    old = ai.get("unchecked") if isinstance(ai.get("unchecked"), dict) else {}
+    pending: dict[str, list[str]] = {}
+    for k in TEXT_KINDS:
+        before = old.get(k) if isinstance(old.get(k), list) else []
+        # Von Hand freigegeben zählt als geprüft (Freigabe von Hand), der Eintrag fällt weg
+        hand = hand_languages(record, k, settings)
+        langs = [
+            lang
+            for lang in settings.languages
+            if (lang in before or (lang, k) in replaced)
+            and (lang, k) not in checked
+            and lang not in hand
+        ]
+        if langs:
+            pending[k] = langs
+    if pending:
+        ai["unchecked"] = pending
+    else:
+        ai.pop("unchecked", None)
+    fresh = {}
+    for k in TEXT_KINDS:
+        if k not in kinds:
+            continue
+        hand = hand_languages(record, k, settings)
+        stale = stale_languages(record, k, settings)
+        ready = base in hand and all(
+            lang in hand or (lang not in stale and lang not in pending.get(k, []))
+            for lang in settings.languages
+            if lang != base
+        )
+        if ready:
+            fresh[k] = kind_hash(record, k, settings.languages)
+    if fresh:
+        hashes = (ai.get("kindHashes") or {}) | fresh
+        ai["kindHashes"] = {k: hashes[k] for k in TEXT_KINDS if k in hashes}
+    if ai.get("kindHashes") and all(ai_current(record, k, settings) for k in TEXT_KINDS):
+        ai["textsHash"] = texts_hash(record)
+    if usage.calls:
+        ai["usage"] = _merge_usage(ai.get("usage"), usage.as_dict(), checker.price)
+
+
+def _follow_up_totals(parts: dict[str, dict]) -> dict[str, int]:
+    follow = [p["followUp"] for p in parts.values() if p.get("followUp")]
+    totals = {
+        key: sum(int(x.get(key) or 0) for x in follow)
+        for key in ("rounds", "sentences", "unquoted")
+    }
+    return {k: v for k, v in totals.items() if v}
+
+
+def translate_after_edit(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    writer_client: LlmClient,
+    checker: Model,
+    checker_client: LlmClient | None,
+    names=None,
+    kinds: tuple[str, ...] = (),
+    today: str | None = None,
+) -> tuple[dict, dict]:
+    """fr und it der Textarten kinds aus der heutigen deutschen Fassung neu übersetzen (Lauf mit
+    --translate, Häkchen beim Speichern im Dashboard). Arbeitet auf einer Kopie; Ergebnis: neuer
+    Stand und Protokoll (generated.retranslation). Ohne Ziel (translate_targets) unverändert
+    und ohne Aufruf eines Modells.
+
+    de bleibt Wort für Wort (Text von Hand, keine KI-Prüfung in de). Pro Sprache ein Auftrag
+    über alle ihre Textarten, Satz für Satz wie translate_record: Anzahl Sätze und Belege aus
+    de. Danach die Regeln und, wenn die Datei eine KI-Prüfung hat, die KI-Prüfung nur der neu
+    übersetzten Sätze, ein Auftrag pro Sprache (judge_sentences; in fr und it Hinweise, solange
+    ai_check.blocking_languages sie nicht nennt). Scheitert die Übersetzung einer Sprache
+    (ModelError), gilt für sie der Stand von vorher. Scheitert nur ihre KI-Prüfung, bleibt die
+    bezahlte Übersetzung; die Prüfung fehlt dann (checks.ai.unchecked, kindHashes der Textart
+    alt, also ai_check_outdated), und ein normaler Lauf holt sie nach (check_unchecked). Ein
+    technischer Fehler (EndpointError) beendet die Arbeit: Was fertig ist, kommt mit
+    TranslationStopped zurück und wird gespeichert, der Lauf bricht danach ab.
+
+    Zusammenführen in checks.ai (_merge_translation_check): Befunde, Hinweise und verworfene
+    Befunde der neu übersetzten Paare (Sprache, Textart) fallen weg, die neuen Urteile kommen
+    dazu, die übrigen bleiben; Modell, Datum und Prompt-Version der bisherigen Prüfung bleiben,
+    der Verbrauch kommt dazu. Verlauf: pro Textart ein Eintrag translated mit den übernommenen
+    (übersetzten) Sprachen. Der Verbrauch zählt immer (generated.usage, checks.ai.usage,
+    Protokoll)."""
+    record = copy.deepcopy(record)
+    base = settings.base_language
+    today = today or date.today().isoformat()
+    targets, kept, skipped = translate_targets(record, settings, kinds)
+    if not targets:
+        return record, {}
+    ai = (record.get("checks") or {}).get("ai") or None
+    writer_family = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    if ai and writer_family and writer_family == checker.family:
+        raise ValueError(f"{checker.key} gehört zur selben Familie wie das schreibende Modell")
+    if ai and not ai.get("kindHashes") and ai.get("textsHash") == texts_hash(record):
+        # Ältere Prüfung ohne kindHashes, passend zu den Texten vor der Übersetzung: gilt für
+        # die übrigen Textarten weiter (wie beim Übernehmen eines Entwurfs)
+        ai["kindHashes"] = kind_hashes(record, settings)
+    by_lang = {
+        lang: [k for k in TEXT_KINDS if lang in targets.get(k, [])]
+        for lang in settings.languages
+        if lang != base
+    }
+    written, checked = Usage(), Usage()
+    errors: dict[str, str] = {}
+    done: dict[str, list[str]] = {}
+    pending: list = []
+    stop: EndpointError | None = None
+    german = record["texts"][base]
+    for lang, lang_kinds in by_lang.items():
+        if not lang_kinds:
+            continue
+        ids = [f"{lang}.{k}.{n}" for k in lang_kinds for n in range(1, len(german[k]) + 1)]
+        try:
+            texts = _translate(src, record, settings, writer, writer_client, written, lang, ids)
+        except AnswerPending as e:
+            pending.extend(e.paths)
+            continue
+        except ModelError as e:
+            errors[lang] = f"Übersetzung: {e}"
+            continue
+        except EndpointError as e:
+            # Meldung nur im Log des Laufs: Sie kann die Adresse des Servers nennen
+            errors[lang] = "Übersetzung: technischer Fehler (EndpointError)"
+            stop = e
+            break
+        current = record["texts"].setdefault(lang, {})
+        for k in lang_kinds:
+            current[k] = [dict(s) for s in german[k]]
+        for sid, text in texts.items():
+            _set_translation(record, settings, sid, text)
+        done[lang] = ids
+    if pending:
+        # Ablauf «chat»: erst mit allen Antworten (der Aufrufer schreibt nichts)
+        raise AnswerPending(pending)
+    taken = {k: [lang for lang in langs if lang in done] for k, langs in targets.items()}
+    taken = {k: v for k, v in taken.items() if v}
+    history = record.setdefault("review", new_review()).setdefault("history", [])
+    for k, langs in taken.items():
+        history.append({"date": today, "kind": k, "action": "translated", "languages": langs})
+    apply_rule_checks(record, settings, src, names)
+    parts: dict[str, dict] = {}
+    checked_pairs: set[tuple[str, str]] = set()
+    if ai:
+        if stop is None:
+            parts, stop = _judge_translations(
+                src, record, settings, checker, checker_client, done, checked, errors
+            )
+        replaced = {(lang, k) for lang in done for k in by_lang[lang]}
+        checked_pairs = {(lang, k) for lang in parts for k in by_lang[lang]}
+        _merge_translation_check(
+            record, settings, ai, replaced, parts, checked_pairs, checked, checker, targets
+        )
+    log: dict = {
+        "date": today,
+        "kinds": [k for k in TEXT_KINDS if k in kinds],
+        "languages": taken,
+        "writer": writer.key,
+    }
+    if ai:
+        log["checker"] = checker.key
+        if totals := _follow_up_totals(parts):
+            log["followUp"] = totals
+        unchecked = {
+            k: [lang for lang in langs if (lang, k) not in checked_pairs]
+            for k, langs in taken.items()
+        }
+        if unchecked := {k: v for k, v in unchecked.items() if v}:
+            log["unchecked"] = unchecked
+    if kept:
+        log["kept"] = kept
+    if skipped:
+        log["skipped"] = skipped
+    if errors:
+        log["error"] = "; ".join(f"{lang}: {errors[lang]}" for lang in by_lang if lang in errors)
+    log["usage"] = {
+        "writer": written.as_dict(writer.price),
+        "checker": checked.as_dict(checker.price),
+    }
+    gen = record.setdefault("generated", {})
+    gen["usage"] = _merge_usage(gen.get("usage"), written.as_dict(), writer.price)
+    gen["retranslation"] = log
+    apply_rule_checks(record, settings, src, names)
+    if stop is not None:
+        raise TranslationStopped(record, log, stop)
+    return record, log
+
+
+def check_unchecked(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client: LlmClient,
+    names=None,
+) -> tuple[dict, Usage]:
+    """KI-Prüfung nachholen, die nach einer Übersetzung auf Klick fehlt (normaler Lauf, seit
+    0.19.4): nur die Sätze der Paare aus unchecked_translations, ein Auftrag pro Sprache, dann
+    zusammenführen wie translate_after_edit (_merge_translation_check). Arbeitet auf einer
+    Kopie; Ergebnis: neuer Stand und Verbrauch. Ohne gültiges Urteil in jeder dieser Sprachen
+    ModelError mit dem Verbrauch aller Aufrufe (Stand unverändert); eine Sprache ohne Urteil
+    bleibt sonst unter unchecked. Ein technischer Fehler geht an den Aufrufer."""
+    record = copy.deepcopy(record)
+    ai = record["checks"]["ai"]
+    wanted = unchecked_translations(record, settings)
+    ids_by_lang = {}
+    for lang in settings.languages:
+        lang_kinds = [k for k in TEXT_KINDS if lang in wanted.get(k, [])]
+        ids = [
+            f"{lang}.{k}.{n}"
+            for k in lang_kinds
+            for n in range(1, len(record["texts"][lang][k]) + 1)
+        ]
+        if ids:
+            ids_by_lang[lang] = ids
+    usage = Usage()
+    errors: dict[str, str] = {}
+    parts, stop = _judge_translations(
+        src, record, settings, checker, client, ids_by_lang, usage, errors
+    )
+    if stop is not None:
+        raise stop
+    if not parts:
+        message = "; ".join(f"{lang}: {errors[lang]}" for lang in ids_by_lang if lang in errors)
+        raise ModelError(message, usage)
+    checked = {(lang, k) for lang in parts for k in wanted if lang in wanted[k]}
+    _merge_translation_check(record, settings, ai, checked, parts, checked, usage, checker, wanted)
+    apply_rule_checks(record, settings, src, names)
+    return record, usage
 
 
 def decide(
