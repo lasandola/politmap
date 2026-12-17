@@ -5,7 +5,9 @@ Anleitung: docs/texte-lokal.md
 """
 
 import argparse
+import copy
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -62,6 +64,27 @@ def register(sub: argparse._SubParsersAction) -> None:
 
     chk = actions.add_parser("check", help="Regelbasierte Prüfungen erneut ausführen")
     selection(chk)
+    chk.add_argument(
+        "--files",
+        nargs="+",
+        type=Path,
+        metavar="DATEI",
+        help="nur diese Dateien content/businesses/<id>.yaml, ohne Rohdaten (Befunde aus Zitaten, "
+        "Namen und Begriffen bleiben aus dem letzten Lauf); geschrieben wird nur, wenn sich "
+        "Befunde oder Status ändern (Workflow KI-Texte, docs/texte.md)",
+    )
+    chk.add_argument(
+        "--summary", type=Path, help="nur mit --files: Zusammenfassung (Markdown) in diese Datei"
+    )
+
+    tidy = actions.add_parser(
+        "ai-tidy",
+        help="Gespeicherte Befunde der KI-Prüfung nach ihrer Begründung neu einteilen "
+        "(ohne Sprachmodell, docs/texte.md «Begründung der KI-Prüfung»)",
+    )
+    tidy.add_argument("--content", type=Path, default=store.CONTENT, help="Ordner mit den Texten")
+    tidy.add_argument("--dry-run", action="store_true", help="nur zählen, nichts schreiben")
+    tidy.add_argument("--json", type=Path, help="Ergebnis zusätzlich als JSON-Datei")
 
     tidy = actions.add_parser(
         "ai-tidy",
@@ -252,7 +275,80 @@ def _cost_line(budget: Budget) -> None:
         )
 
 
+def _canonical(record: dict) -> str:
+    """Inhalt einer Datei zum Vergleich, die Befunde unter checks.rules ohne Reihenfolge (ohne
+    Rohdaten stehen die Befunde aus dem letzten Lauf vorne, sonst in der Folge der Regeln)."""
+    checks = dict(record.get("checks") or {})
+    checks["rules"] = sorted(
+        json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
+        for x in checks.get("rules") or []
+    )
+    return json.dumps({**record, "checks": checks}, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def check_files(paths: list[Path], settings, content: Path | None = None) -> list[dict]:
+    """`check --files`: Regelbefunde genau dieser Dateien neu rechnen, ohne Rohdaten (Workflow
+    KI-Texte: Befunde mit dem Code des neusten main, wenn sich Regeln oder Code seit dem Start
+    des Laufs geändert haben, Entscheid vom 17.12.2026). Wie `check` ohne Auswahl bleiben die
+    Befunde der SOURCE_CHECKS aus dem letzten Lauf stehen. Geschrieben wird eine Datei nur, wenn
+    sich danach mehr als die Reihenfolge der Befunde ändert. Zuerst werden alle Pfade geprüft:
+    nur bestehende Dateien <content>/<id>.yaml mit passender id, sonst Abbruch ohne Schreiben.
+    Ergebnis: die geschriebenen Dateien mit Nummer und Status vorher und nachher."""
+    folder = (content or store.CONTENT).resolve()
+    records = []
+    for path in dict.fromkeys(Path(p) for p in paths):
+        if (
+            not re.fullmatch(r"[0-9]+\.yaml", path.name)
+            or path.resolve().parent != folder
+            or not path.is_file()
+        ):
+            raise SystemExit(
+                f"--files: nur bestehende Dateien content/businesses/<id>.yaml: {path}"
+            )
+        record = store.read(path)
+        if not isinstance(record, dict) or str(record.get("id")) != path.stem:
+            raise SystemExit(f"--files: id in der Datei passt nicht zum Namen: {path}")
+        records.append(record)
+    changed = []
+    for record in records:
+        before = copy.deepcopy(record)
+        apply_rule_checks(record, settings)
+        if _canonical(before) == _canonical(record):
+            continue
+        store.write(record, folder)
+        changed.append(
+            {
+                "id": record["id"],
+                "number": record.get("number") or str(record["id"]),
+                "before": (before.get("checks") or {}).get("status"),
+                "after": record["checks"]["status"],
+            }
+        )
+    return changed
+
+
+def _check_files(args, settings) -> None:
+    if args.snapshot or args.session or args.ids or args.limit or args.set:
+        raise SystemExit("--files nicht zusammen mit --snapshot, --session, --ids, --limit, --set")
+    changed = check_files(args.files, settings)
+    total = len(set(args.files))
+    if changed:
+        lines = [f"Befunde nachgeführt in {len(changed)} von {total} Dateien (ohne Rohdaten):"]
+        lines += [f"- {x['number']}: Prüfung {x['before']} → {x['after']}" for x in changed]
+    else:
+        lines = [f"Befunde aktuell, keine Datei geändert ({total} geprüft)."]
+    if args.summary:
+        args.summary.parent.mkdir(parents=True, exist_ok=True)
+        args.summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print({"nachgeführt": len(changed), "unverändert": total - len(changed)})
+
+
 def _check(args, settings) -> None:
+    if args.files is not None:
+        _check_files(args, settings)
+        return
+    if args.summary:
+        raise SystemExit("--summary nur mit --files")
     if args.session or args.ids or args.limit or args.set:
         sel = _selection(args, settings)
         names = runner.names_for(sel.snapshots, settings)
