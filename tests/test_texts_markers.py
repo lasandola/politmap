@@ -233,7 +233,7 @@ def test_check_prompt_has_all_fields_and_quotes_per_sentence(source):  # noqa: F
     assert "### Feld:" not in user
     assert "[de.summary.2] Gemeinden sollen bis zu 1'500 Franken pro Jahr erhalten." in user
     quote = record["facts"][1]["quote"]
-    assert f"    Zitat (initialSituation): «{quote}»" in user
+    assert f"    Zitat (Ausgangslage): «{quote}»" in user
     ids = check_schema(["de.teaser.1"])["properties"]["sentences"]["items"]["properties"]["id"]
     assert ids["enum"] == ["de.teaser.1"]
 
