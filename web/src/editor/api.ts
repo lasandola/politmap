@@ -1,7 +1,8 @@
 // Verbindung des Editors zum Server. Auf dem Hosting (/redaktion/) beantwortet der PHP-Teil diese
 // Adressen nur nach der Anmeldung mit App-Code; lokal (npm run editor) schreibt Vite die Seitentexte
 // direkt in src/content/seiten/ und nimmt KI-Entwürfe und Läufe nur als Trockenlauf an.
-import type { BizDraft, RunInfo, RunRequest } from './kiModel'
+import type { BusinessesDraft, PagesDraft } from './draft'
+import type { RunInfo, RunRequest } from './kiModel'
 
 export interface Session {
   mode: 'local' | 'server'
@@ -33,9 +34,9 @@ export async function loadSession(): Promise<Session> {
   return (await res.json()) as Session
 }
 
-export async function publish(session: Session | null, files: Record<string, unknown>, fileHashes: Record<string, string>): Promise<{ message: string }> {
-  // base: Hash der Datei, auf der die Änderung beruht (pro Seite)
-  const res = await call<{ message?: string }>('publish', session, { files, base: fileHashes })
+// Seitentexte: Entwurf aus pagesDraft (draft.ts), unverändert als Rumpf
+export async function publish(session: Session | null, body: PagesDraft): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('publish', session, body)
   return { message: res.message ?? 'Gespeichert.' }
 }
 
@@ -44,9 +45,9 @@ export async function loadKiTexte(): Promise<unknown> {
   return call<unknown>('ki-texte', null)
 }
 
-// Freigaben, Ablehnungen und Bearbeitungen: Teil `businesses` des Entwurfs, Basis = fileHash
-export async function publishBusinesses(session: Session | null, businesses: Record<string, BizDraft>): Promise<{ message: string }> {
-  const res = await call<{ message?: string }>('publish', session, { businesses })
+// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash
+export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('publish', session, body)
   return { message: res.message ?? 'Übermittelt.' }
 }
 

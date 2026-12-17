@@ -15,6 +15,12 @@ Commit die Tests aus `CLAUDE.md`.
 - Gebaute Seite ansehen: `npm run build && npx vite preview --port 4173` (nicht `python -m http.server`,
   dort fehlt der Rückfall für Adressen ohne Datei).
 
+## Verträge zwischen Teilen
+
+- Editor, Redaktionszugang und «Inhalte»: `tests/test_inhalte_vertrag.py` (Details in
+  [inhalte.md](inhalte.md), Vertragstest). Braucht Node 22, PHP, jq, curl und git; fehlt eines,
+  überspringt er lokal und scheitert in der CI.
+
 ## Kernstellen
 
 Bei jedem PR, der sie berührt, besonders genau prüfen: Übereinstimmung (Agreement-Index),
